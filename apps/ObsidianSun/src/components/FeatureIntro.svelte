@@ -13,7 +13,7 @@
 
 	/**
 	 * The loading-screen feature cards: the title wordmark and three illustrated
-	 * cards — the tumble, the dragon pearls, the free-game
+	 * cards — the tumble, the sun gems, the free-game
 	 * running total. Side by side in landscape, stacked in portrait.
 	 * The pictures carry no text; every figure on the cards comes from config.
 	 */
@@ -51,18 +51,18 @@
 	const panels = [
 		{
 			key: 'mgIntro1',
-			title: 'TIDE TUMBLE',
-			body: `8+ of a symbol anywhere ${T.pays}. Winners wash away and new symbols drop in.`,
+			title: 'SUN TUMBLE',
+			body: `8+ of a symbol anywhere ${T.pays}. Winners crumble away and new symbols drop in.`,
 		},
 		{
 			key: 'mgIntro2',
-			title: 'DRAGON PEARLS',
-			body: `On a spin with a win, every dragon pearl on the board multiplies the whole spin.`,
+			title: 'SUN GEMS',
+			body: `On a spin with a win, every sun gem on the board multiplies the whole spin.`,
 		},
 		{
 			key: 'mgIntro3',
 			title: 'FREE SPINS',
-			body: `Pearls, up to ${maxFree}×, add to a TOTAL that never resets.`,
+			body: `Gems, up to ${maxFree}×, add to a TOTAL that never resets.`,
 		},
 	];
 

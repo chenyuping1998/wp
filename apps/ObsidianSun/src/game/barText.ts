@@ -64,7 +64,7 @@ const BAR_TEXT = {
 	multiplierTip: {
 		ar: 'مضاعفات الفوز',
 		de: 'GEWINNMULTIPLIKATOREN',
-		en: 'DRAGON PEARL MULTIPLIERS',
+		en: 'SUN GEM MULTIPLIERS',
 		es: 'MULTIPLICADORES',
 		fr: 'MULTIPLICATEURS',
 		id: 'PENGGANDA KEMENANGAN',

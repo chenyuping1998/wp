@@ -31,16 +31,16 @@
 	// Names follow the Dragon Tide symbol art (art/symbols v3; lows are the five
 	// dragon-scale jade plaques). If the art changes, these names move with it.
 	const SYMBOL_LABEL: Record<string, string> = {
-		H1: 'Wave Crown',
-		H2: 'Trident',
-		H3: 'Jade Ruyi',
-		H4: 'Gold Ingot',
-		L1: 'Gold Scale',
-		L2: 'Red Scale',
-		L3: 'Purple Scale',
-		L4: 'Jade Scale',
-		L5: 'Blue Scale',
-		S: 'Dragon Gate — Scatter',
+		H1: 'Jade Mask',
+		H2: 'Feathered Serpent',
+		H3: 'Jaguar Helm',
+		H4: 'Obsidian Mirror',
+		L1: 'Flower Glyph',
+		L2: 'Rain Glyph',
+		L3: 'Reed Glyph',
+		L4: 'House Glyph',
+		L5: 'Wind Glyph',
+		S: 'Sun Stone — Scatter',
 	};
 
 	// No W: a wild in a pay-anywhere game joins every symbol's count at once.
@@ -182,14 +182,14 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-section-title">DRAGON PEARLS</h3>
+			<h3 class="wp-section-title">SUN GEMS</h3>
 			<p class="wp-note">
-				Winning symbols wash away, and the symbols above fall to replace them; the chain
-				continues until nothing more {T.pays}. Dragon pearls ({pearlRules.min}&times; to
+				Winning symbols crumble away, and the symbols above fall to replace them; the chain
+				continues until nothing more {T.pays}. Sun gems ({pearlRules.min}&times; to
 				{pearlRules.max}&times;) can land anywhere and stay put; any number can be on the board and
 				their values add up. When the chain ends, a spin that won is multiplied by the sum of its
-				pearls. In Free Spins the pearls are added to a TOTAL MULTIPLIER that multiplies each winning
-				spin that has pearls. Dragon Gate {T.payout}s are never multiplied. Max win is capped at
+				gems. In Free Spins the gems are added to a TOTAL MULTIPLIER that multiplies each winning
+				spin that has gems. Sun Stone {T.payout}s are never multiplied. Max win is capped at
 				{maxWin.toLocaleString()}&times; {T.totalBet}.
 			</p>
 		</div>

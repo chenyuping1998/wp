@@ -29,7 +29,7 @@
 		{
 			icons: [{ kind: 'buy' }],
 			name: T.buyBonusName,
-			text: `The yellow tile at the left end of the bar, marked with the Dragon Gate. Opens the feature menu, where Free Spins can be ${T.bought} outright for the stated multiple of your ${T.bet}; the amount is shown before you confirm, and the ${T.bet} can still be changed with the − and + keys at the top of that menu. It is unlit while a round is playing and hidden during Free Spins.`,
+			text: `The yellow tile at the left end of the bar, marked with the stepped temple. Opens the feature menu, where Free Spins can be ${T.bought} outright for the stated multiple of your ${T.bet}; the amount is shown before you confirm, and the ${T.bet} can still be changed with the − and + keys at the top of that menu. It is unlit while a round is playing and hidden during Free Spins.`,
 		},
 		{
 			icons: [{ kind: 'menu' }],
@@ -84,7 +84,7 @@
 		{
 			icons: [{ kind: 'turbo' }],
 			name: 'Turbo',
-			text: "The lower small button at the right end of the console. Press once for Turbo (the button turns black with a gold bolt): quicker drops and win presentations. Press again for Turbo 2 (two gold bolts): the board drops quicker still and each chain step is shorter. A third press turns turbo off. Dragon pearls are always shown at a readable speed.",
+			text: "The lower small button at the right end of the console. Press once for Turbo (the button turns black with a gold bolt): quicker drops and win presentations. Press again for Turbo 2 (two gold bolts): the board drops quicker still and each chain step is shorter. A third press turns turbo off. Sun gems are always shown at a readable speed.",
 		},
 	];
 
@@ -111,12 +111,12 @@
 		{
 			name: 'Base game',
 			price: `1× ${T.bet}`,
-			text: `Every spin. ${minPayingCount}+ of a symbol anywhere ${T.pays}, chains continue until nothing more does, dragon pearls multiply a spin that won, and ${fs.trigger}+ Dragon Gates award ${fs.spins} Free Spins.`,
+			text: `Every spin. ${minPayingCount}+ of a symbol anywhere ${T.pays}, chains continue until nothing more does, sun gems multiply a spin that won, and ${fs.trigger}+ Sun Stones award ${fs.spins} Free Spins.`,
 		},
 		{
 			name: extraName,
 			price: `${config.betModes?.ante?.cost}× ${T.bet}`,
-			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Dragon Gates land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Turn it off in the same menu.`,
+			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Sun Stones land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Turn it off in the same menu.`,
 		},
 		{
 			name: 'Free Spins',
@@ -134,7 +134,7 @@
 	type BetMode = { cost?: number; rtp?: number; max_win?: number };
 	const modeRows = (
 		[
-			['Base game', 'base', `Every spin — or land ${fs.trigger} or more Dragon Gates`],
+			['Base game', 'base', `Every spin — or land ${fs.trigger} or more Sun Stones`],
 			[extraName, 'ante', `Every spin at ${config.betModes?.ante?.cost}× with ${extraName} on`],
 			['Free Spins', 'bonus', `${entryVerb} for ${config.betModes?.bonus?.cost}×`],
 			['Super Free Spins', 'super_bonus', `${entryVerb} for ${config.betModes?.super_bonus?.cost}×`],
@@ -161,7 +161,7 @@
 					Obsidian Sun is a {reelCount}&times;{rowCount} {T.payAnywhere} video slot. There are no
 					{T.paylines} and symbols do not need to touch: if {minPayingCount} or more of the same symbol
 					are anywhere on the board, they {T.pay}. The more of that symbol there are, the higher the
-					{T.payValue}. Winning symbols then wash away, the symbols above them fall,
+					{T.payValue}. Winning symbols then crumble away, the symbols above them fall,
 					and new ones drop in from the top &mdash; if that leaves {minPayingCount} or more of a symbol
 					again it {T.pays} too, and the chain continues until nothing more {T.pays}. Wins from
 					different symbols are added together. The theoretical return to player (RTP) is {rtpPct}.
@@ -229,43 +229,43 @@
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Dragon pearls</h3>
+				<h3><span class="wp-accent-bar"></span>Sun gems</h3>
 				<p>
-					A dragon pearl can land in any cell, on the first board or among the new symbols that drop
-					in, and a chain never removes it. Each pearl shows its multiplier, from
-					{pearls.values.join('×, ')}×. Any number of pearls can be on the board; their values add up.
+					A sun gem can land in any cell, on the first board or among the new symbols that drop
+					in, and a chain never removes it. Each gem shows its multiplier, from
+					{pearls.values.join('×, ')}×. Any number of gems can be on the board; their values add up.
 				</p>
 				<p>
 					When the chain has finished, <strong>if the spin had a win from the chain</strong>, that
-					chain win is multiplied by the sum of every pearl on the board. If the spin had no chain win
-					(nothing, or only a Dragon Gate {T.payout}), the pearls add nothing.
+					chain win is multiplied by the sum of every gem on the board. If the spin had no chain win
+					(nothing, or only a Sun Stone {T.payout}), the gems add nothing.
 				</p>
 			</section>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>Free Spins &mdash; TOTAL MULTIPLIER</h3>
 				<p>
-					In Free Spins the pearls feed a <strong>TOTAL MULTIPLIER</strong>. On a spin with a win
-					from the chain, the sum of the pearls on the board is added to the total, and that spin's
-					chain win is multiplied by the new total. Pearls are worth {pearls.values.join('×, ')}×;
-					in Super Free Spins every pearl is worth {pearls.superValues.join('×, ')}×.
+					In Free Spins the gems feed a <strong>TOTAL MULTIPLIER</strong>. On a spin with a win
+					from the chain, the sum of the gems on the board is added to the total, and that spin's
+					chain win is multiplied by the new total. Gems are worth {pearls.values.join('×, ')}×;
+					in Super Free Spins every gem is worth {pearls.superValues.join('×, ')}×.
 				</p>
 				<ul class="wp-tiers">
-					<li>A spin with a win and pearls: the pearls are added, then the win is multiplied by the total.</li>
-					<li>A spin with a win and no pearl: the win is {T.paid} as it is, &times;1. The total is kept.</li>
-					<li>Pearls on a spin with no chain win are not added.</li>
+					<li>A spin with a win and gems: the gems are added, then the win is multiplied by the total.</li>
+					<li>A spin with a win and no gem: the win is {T.paid} as it is, &times;1. The total is kept.</li>
+					<li>Gems on a spin with no chain win are not added.</li>
 				</ul>
 				<p>The total starts at 0, never goes down during the feature, and resets when the feature ends.</p>
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Dragon Gate &mdash; Scatter</h3>
+				<h3><span class="wp-accent-bar"></span>Sun Stone &mdash; Scatter</h3>
 				<p>
-					The Dragon Gate can land anywhere and is never removed by a chain. If {scatterPays[0]?.count ?? 4}
+					The Sun Stone can land anywhere and is never removed by a chain. If {scatterPays[0]?.count ?? 4}
 					or more are on the board when the chain ends they {T.pay}
 					{#each scatterPays as pay, i (pay.count)}{i > 0 ? (i === scatterPays.length - 1 ? ' or ' : ', ') : ''}{pay.value}&times;
 						for {pay.count === topScatter ? `${pay.count} or more` : pay.count}{/each}
-					the {T.totalBet}. This {T.payout} is never multiplied by a pearl. {fs.trigger} or more Dragon Gates in
+					the {T.totalBet}. This {T.payout} is never multiplied by a gem. {fs.trigger} or more Sun Stones in
 					the base game award <strong>{fs.spins} Free Spins</strong>.
 				</p>
 			</section>
@@ -273,21 +273,21 @@
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>Retriggers</h3>
 				<p>
-					During Free Spins, {fs.retrigger} or more Dragon Gates on the board when a chain ends add
+					During Free Spins, {fs.retrigger} or more Sun Stones on the board when a chain ends add
 					<strong>{fs.retriggerSpins} more Free Spins</strong>. There is no maximum number of Free
 					Spins; the feature ends when its spins run out or the maximum win is reached. This applies to
-					Free Spins won with Dragon Gates and to rounds {T.bought} from the menu.
+					Free Spins won with Sun Stones and to rounds {T.bought} from the menu.
 				</p>
 			</section>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 				<p>
-					Instead of waiting for the Dragon Gates, you can {T.buy} direct entry into Free Spins for
+					Instead of waiting for the Sun Stones, you can {T.buy} direct entry into Free Spins for
 					{config.betModes?.bonus?.cost}&times; your {T.bet} ({bonusRtpPct} RTP), or into Super Free Spins
 					for {config.betModes?.super_bonus?.cost}&times; your {T.bet}
-					({((config.betModes?.super_bonus?.rtp ?? 0) * 100).toFixed(2)}% RTP), where every pearl is worth
-					{pearls.superMin}&times; or more. The round opens with {fs.trigger} or more Dragon Gates on the
+					({((config.betModes?.super_bonus?.rtp ?? 0) * 100).toFixed(2)}% RTP), where every gem is worth
+					{pearls.superMin}&times; or more. The round opens with {fs.trigger} or more Sun Stones on the
 					board and plays exactly like Free Spins won in the base game.
 				</p>
 			</section>

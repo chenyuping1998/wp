@@ -58,9 +58,9 @@
 						</div>
 						<div class="ticket-body">
 							<h3>{superMode?'SUPER FREE SPINS':'FREE SPINS'}</h3>
-							<div class="watch-range">PEARL VALUES <strong>×{min} – ×{max}</strong></div>
-							<div class="formula" aria-label="Pearl multipliers add together"><span>×{min}</span><i>+</i><span>×{superMode?25:5}</span><i>=</i><b>×{min+(superMode?25:5)}</b></div>
-							<p>Pearls on a winning spin add to the TOTAL.<br/>{superMode?`Every pearl is ×${min} or more.`:'The total stays for the whole feature.'}</p>
+							<div class="watch-range">GEM VALUES <strong>×{min} – ×{max}</strong></div>
+							<div class="formula" aria-label="Gem multipliers add together"><span>×{min}</span><i>+</i><span>×{superMode?25:5}</span><i>=</i><b>×{min+(superMode?25:5)}</b></div>
+							<p>Gems on a winning spin add to the TOTAL.<br/>{superMode?`Every gem is ×${min} or more.`:'The total stays for the whole feature.'}</p>
 							<div class="ticket-divider"><span></span><b>{mode.costMultiplier}× {social?'AMOUNT':'BET'}</b><span></span></div>
 							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY FEATURE':'BUY FEATURE'}</span><strong>{numberToCurrencyString(stateBet.betAmount*mode.costMultiplier)}</strong></button>
 							<div class="card-foot"><span>{(cfg.rtp*100).toFixed(2)}% RTP</span><span>{canBuy?'CONFIRM ON NEXT SCREEN':'INSUFFICIENT BALANCE'}</span></div>
@@ -75,7 +75,7 @@
 					<button class="extra-toggle" onclick={toggleAnte}>{anteOn?'TURN OFF':'TURN ON'}</button>
 				</section>
 			{/if}
-			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString()}×</strong><span>PEARLS MULTIPLY A WINNING SPIN</span></footer>
+			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString()}×</strong><span>GEMS MULTIPLY A WINNING SPIN</span></footer>
 		</div>
 	</Popup>
 {/if}
