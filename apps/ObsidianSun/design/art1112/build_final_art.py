@@ -528,6 +528,27 @@ def flame(item: str, rim_y: int) -> Image.Image:
     return im
 
 
+
+def heal_floor_seam(im: Image.Image, seam=1405, top=588, reach=260) -> Image.Image:
+    """the delivered plaza has a brighter floor plane pasted from x 1405 down (a straight vertical
+    edge behind the cast): lift the floor on the left of it towards the plane's brightness over
+    `reach` px, row by row, so the light area behind the cast stays (house rule B7) and the edge goes"""
+    a = np.array(im).astype(float)
+    left = a[:, seam - 60:seam - 4].mean(1)                     # per-row colour just left of the edge
+    right = a[:, seam + 4:seam + 60].mean(1)
+    gain = right / np.maximum(left, 1)
+    gain = ndimage.uniform_filter1d(gain, 41, axis=0)
+    x = np.arange(a.shape[1])
+    ramp = np.clip((x - (seam - reach)) / reach, 0, 1)
+    ramp = ramp * ramp * (3 - 2 * ramp)
+    ramp[x >= seam] = 0
+    rows = np.clip((np.arange(a.shape[0]) - top) / 30, 0, 1)
+    g = 1 + (gain[:, None, :] - 1) * ramp[None, :, None] * rows[:, None, None]
+    out = np.clip(a * g, 0, 255).astype(np.uint8)
+    mask = np.zeros(out.shape[:2], np.uint8)
+    mask[top:, seam - 3:seam + 3] = 255                        # the hairline left on the cut itself
+    return Image.fromarray(cv2.inpaint(out, mask, 5, cv2.INPAINT_TELEA))
+
 def to169(im: Image.Image, keep='right') -> Image.Image:
     w = round(im.height * 16 / 9)
     x0 = {'right': im.width - w, 'left': 0, 'center': (im.width - w) // 2}[keep]
@@ -535,7 +556,7 @@ def to169(im: Image.Image, keep='right') -> Image.Image:
 
 
 def backdrops():
-    base = to169(raw('bg-mg-base'), 'right')
+    base = heal_floor_seam(to169(raw('bg-mg-base'), 'right'))
     base.save(BGD / 'bg_base.jpg', quality=90)
     hall = to169(raw('bg-fg-base'), 'center').convert('RGBA')
     wheel, _ = crop_pad(clean(keyed('fg-sunwheel'), min_comp=400))
