@@ -1,0 +1,330 @@
+{
+ "width": 2048,
+ "height": 2048,
+ "parts": {
+  "arm_l_lower": {
+   "x": 575,
+   "y": 1415,
+   "width": 254,
+   "height": 164,
+   "cropX": 255,
+   "cropY": 515,
+   "sourceSha256": "249a511735622b539a63142dbb0f52bb2fe1bd762433fcedbf3d59fd652cd661"
+  },
+  "arm_l_upper": {
+   "x": 1668,
+   "y": 1177,
+   "width": 189,
+   "height": 240,
+   "cropX": 274,
+   "cropY": 380,
+   "sourceSha256": "fd7d42357877eb33fae5d4582b08f00e1effab6cecaf45ee2d5f49f04886666b"
+  },
+  "arm_r_lower": {
+   "x": 1861,
+   "y": 1177,
+   "width": 101,
+   "height": 197,
+   "cropX": 690,
+   "cropY": 366,
+   "sourceSha256": "1bce63781ea0f5684098c5c50de3ec0be248708873156432b7aaff6780a8478b"
+  },
+  "arm_r_upper": {
+   "x": 2,
+   "y": 1202,
+   "width": 142,
+   "height": 179,
+   "cropX": 578,
+   "cropY": 424,
+   "sourceSha256": "031d505b5b9719ba6aa696bebe575656113ff3d753863e6ca97208842433bb9f"
+  },
+  "foot_l": {
+   "x": 1427,
+   "y": 1130,
+   "width": 101,
+   "height": 244,
+   "cropX": 247,
+   "cropY": 1213,
+   "sourceSha256": "b7563361f6d6896157da051341baf3b7e6f5db6e7aa8e18f27a557b94da0108f"
+  },
+  "foot_r": {
+   "x": 1532,
+   "y": 1130,
+   "width": 132,
+   "height": 243,
+   "cropX": 621,
+   "cropY": 1205,
+   "sourceSha256": "ac0f33cc900504bcb0a7f57e95c2909556731977638a516a1272d9362c59d6c9"
+  },
+  "hair_back_1": {
+   "x": 2,
+   "y": 1398,
+   "width": 344,
+   "height": 171,
+   "cropX": 245,
+   "cropY": 262,
+   "sourceSha256": "b0b1f0eebc2d554d789404d382e00f9b368ea8cb7b3d1ad185cc742430ebdad7"
+  },
+  "hair_back_2": {
+   "x": 258,
+   "y": 1192,
+   "width": 356,
+   "height": 202,
+   "cropX": 133,
+   "cropY": 339,
+   "sourceSha256": "acab9cb5a18f4331fd45e5948d54d68822445d026eb0f28625e5c67f80211eaa"
+  },
+  "hair_back_3": {
+   "x": 1310,
+   "y": 1385,
+   "width": 299,
+   "height": 185,
+   "cropX": 171,
+   "cropY": 440,
+   "sourceSha256": "c536d27157858e9721eadb20c965854e4f77946e2cdf0e70691d386d1aed81f4"
+  },
+  "hand_l_hip": {
+   "x": 833,
+   "y": 1415,
+   "width": 145,
+   "height": 90,
+   "cropX": 388,
+   "cropY": 581,
+   "sourceSha256": "75ea83d755aa26d435a964da66357294aeeb4a21b1f12b7f3dc81b9e8e81d5be"
+  },
+  "hand_r_open": {
+   "x": 982,
+   "y": 1415,
+   "width": 128,
+   "height": 84,
+   "cropX": 727,
+   "cropY": 335,
+   "sourceSha256": "81185813ba57b07dd6197f351c461d1559f5256156a18331001dde5e571fd108"
+  },
+  "head_blink": {
+   "x": 801,
+   "y": 783,
+   "width": 252,
+   "height": 315,
+   "cropX": 370,
+   "cropY": 85,
+   "sourceSha256": "c2cd061b42f445940e13cc9ab370fd5cd3519f845a1412e3ae6b38955ee763e9"
+  },
+  "head_focus": {
+   "x": 1435,
+   "y": 811,
+   "width": 252,
+   "height": 315,
+   "cropX": 370,
+   "cropY": 85,
+   "sourceSha256": "2d2db6edcddaee294e0d08bdf3331d52dd03e4ee2d45158fc99da2c4b21758a9"
+  },
+  "head_grin": {
+   "x": 1691,
+   "y": 858,
+   "width": 252,
+   "height": 315,
+   "cropX": 370,
+   "cropY": 85,
+   "sourceSha256": "b085f0f16c3837aa358b93201b9a2da3761de72630c6df04abd3392c4c2958a0"
+  },
+  "head_idle": {
+   "x": 2,
+   "y": 883,
+   "width": 252,
+   "height": 315,
+   "cropX": 370,
+   "cropY": 85,
+   "sourceSha256": "51c8f224560ec44be74244dfe466ceb9b992a4682901d5ceeb2b22670c6d742f"
+  },
+  "leg_l_lower": {
+   "x": 1823,
+   "y": 434,
+   "width": 189,
+   "height": 420,
+   "cropX": 270,
+   "cropY": 992,
+   "sourceSha256": "569dee77ffbddac5d0435a187bb075802148b7fd5b33c23f7b961da3052d72f4"
+  },
+  "leg_l_upper": {
+   "x": 1632,
+   "y": 2,
+   "width": 187,
+   "height": 432,
+   "cropX": 347,
+   "cropY": 672,
+   "sourceSha256": "678c4d1c2f88bcf9b22b54b591efced685e180f00b928e1e2fd22af43abe4247"
+  },
+  "leg_r_lower": {
+   "x": 1823,
+   "y": 2,
+   "width": 91,
+   "height": 428,
+   "cropX": 576,
+   "cropY": 991,
+   "sourceSha256": "055e20657f2925cff21dde4e5b8146f672db6440d07809324e8282e40461800d"
+  },
+  "leg_r_upper": {
+   "x": 1495,
+   "y": 2,
+   "width": 133,
+   "height": 441,
+   "cropX": 528,
+   "cropY": 670,
+   "sourceSha256": "00a004dd54cf2a458497913f315ea5931722740499ff28bafed244a8ae2109f5"
+  },
+  "neck": {
+   "x": 1861,
+   "y": 1378,
+   "width": 100,
+   "height": 166,
+   "cropX": 477,
+   "cropY": 284,
+   "sourceSha256": "0dccf833b71554b55de8cd8a705de159e32773caafb6bef5a5de8550383829ba"
+  },
+  "pelvis": {
+   "x": 350,
+   "y": 1398,
+   "width": 221,
+   "height": 168,
+   "cropX": 434,
+   "cropY": 607,
+   "sourceSha256": "e51b1cb582a587e7e3284c477bcc3fef990efa7e54d574edaae193b8d3c1db45"
+  },
+  "prop": {
+   "x": 1966,
+   "y": 1015,
+   "width": 65,
+   "height": 60,
+   "cropX": 759,
+   "cropY": 305,
+   "sourceSha256": "92b2e96c9013759126f66143813148b9febb3e2603ff5069a27d061c610a6053"
+  },
+  "ribbon_l_1": {
+   "x": 1153,
+   "y": 777,
+   "width": 278,
+   "height": 327,
+   "cropX": 91,
+   "cropY": 514,
+   "sourceSha256": "b46a38cdce6c288b95b0f83576ae903349df0409ed44ae88229981c17c44cdf9"
+  },
+  "ribbon_l_2": {
+   "x": 637,
+   "y": 1112,
+   "width": 128,
+   "height": 291,
+   "cropX": 82,
+   "cropY": 747,
+   "sourceSha256": "fc467ee67e7b8902e88525eec8e8d95288a362eb8a2874fb349441dee8578b21"
+  },
+  "ribbon_l_3": {
+   "x": 1310,
+   "y": 1108,
+   "width": 113,
+   "height": 273,
+   "cropX": 101,
+   "cropY": 943,
+   "sourceSha256": "4a71ca956476a5e0c107a1fb48b0576e9812cfaf7de3a0a40551e1f372b7ae28"
+  },
+  "ribbon_r_1": {
+   "x": 396,
+   "y": 883,
+   "width": 237,
+   "height": 295,
+   "cropX": 717,
+   "cropY": 534,
+   "sourceSha256": "733fa6bbc264b69c863f0c039b60f5f3d545ae89b5cc2c936680c201206cc299"
+  },
+  "ribbon_r_2": {
+   "x": 1156,
+   "y": 1108,
+   "width": 150,
+   "height": 292,
+   "cropX": 813,
+   "cropY": 735,
+   "sourceSha256": "f9c22bae64294bb59d340956eb1315e2117cacadb1a2eb448913d27aeadb0530"
+  },
+  "ribbon_r_3": {
+   "x": 258,
+   "y": 883,
+   "width": 134,
+   "height": 305,
+   "cropX": 797,
+   "cropY": 933,
+   "sourceSha256": "e1b7fca73302b1d585dd8ff877e5c7b6082f3e4e573ddb6feb7b88c47c395d3e"
+  },
+  "robe_front": {
+   "x": 2,
+   "y": 2,
+   "width": 659,
+   "height": 877,
+   "cropX": 165,
+   "cropY": 532,
+   "sourceSha256": "e2993b3f33952eaf5ac9e7769df62cddbea1310e6aa56042f004a75309b61198"
+  },
+  "robe_l": {
+   "x": 665,
+   "y": 2,
+   "width": 484,
+   "height": 777,
+   "cropX": 132,
+   "cropY": 512,
+   "sourceSha256": "48d31fe2d922359352b41ca52e8ef3a704461ea4a4e47fe68f169759ea3d4bee"
+  },
+  "robe_r": {
+   "x": 1153,
+   "y": 2,
+   "width": 338,
+   "height": 771,
+   "cropX": 513,
+   "cropY": 517,
+   "sourceSha256": "492eca848550e8f1907d37af82c8f1387e6026578244fdd785aba3001417a51e"
+  },
+  "sleeve_l": {
+   "x": 1495,
+   "y": 447,
+   "width": 220,
+   "height": 360,
+   "cropX": 229,
+   "cropY": 426,
+   "sourceSha256": "8b789cb4fba4c9cd1e654cf9ff94b8e620a7e2de3d7a9adcbb05ba82d59aa14e"
+  },
+  "sleeve_r": {
+   "x": 665,
+   "y": 783,
+   "width": 132,
+   "height": 325,
+   "cropX": 625,
+   "cropY": 459,
+   "sourceSha256": "04cf56dec23560f4b5400c80ecfcbb0f8929252954549cd4c742ef1d0a73dc48"
+  },
+  "tassel_1": {
+   "x": 1156,
+   "y": 1404,
+   "width": 104,
+   "height": 135,
+   "cropX": 558,
+   "cropY": 194,
+   "sourceSha256": "5c3affbfa5d37c824c2dd192220fff2faca175bf09db5a93f7e75191b851be05"
+  },
+  "tassel_2": {
+   "x": 1966,
+   "y": 858,
+   "width": 74,
+   "height": 153,
+   "cropX": 591,
+   "cropY": 238,
+   "sourceSha256": "d91760685b9955b6c95da40cdbba4477b9fe3ab983b92db2d5c8b8c61c1ba39c"
+  },
+  "torso": {
+   "x": 801,
+   "y": 1108,
+   "width": 351,
+   "height": 303,
+   "cropX": 296,
+   "cropY": 310,
+   "sourceSha256": "0f634a6ff4a1868b35090fca4b236302f4a2308d4bf4010317a6c690769d5fd2"
+  }
+ }
+}
