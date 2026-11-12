@@ -1,65 +1,61 @@
 <script lang="ts">
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 	import { stateBet } from 'state-shared';
-	import { ColorMatrixFilter } from 'pixi.js';
-	import { SYMBOL_SIZE, HYPNO_TINT, TIDE_TEAL } from '../game/constants';
+	import { SYMBOL_SIZE } from '../game/constants';
 	import { getSymbolInfo } from '../game/utils';
 	import { getContext } from '../game/context';
 	import { tumbleTiming } from '../game/animationTimeline';
-	import { clamp01 } from '../game/symbolMotion';
+	import { clamp01, winScale } from '../game/symbolMotion';
 	import SymbolArtMesh from './SymbolArtMesh.svelte';
+
+	/**
+	 * A winner acting for the whole mark (天使奧丁: gold frame 1.47 s + the symbol's own win
+	 * animation 1.43 s, then it turns to light and bursts — TumbleLayer).
+	 *
+	 * Review 2026-11-12, "Poor animations" x2: this used to be Medusa's petrify reskinned — a
+	 * 2-5 % wobble for 0.76 s, then the symbol washed pale under a teal spiral. Now the winner
+	 * keeps its colours and acts for the full mark: a pop to 1.22x with a hop, a rock and a
+	 * breathe while the amount floats out, two shine sweeps, and a warm glow behind it that
+	 * swells with the pop and again as it gathers before the burst.
+	 */
 	type Props = { x?: number; y?: number; name: string; symbolInfo: ReturnType<typeof getSymbolInfo>; oncomplete?: () => void; petrify?: boolean };
 	const props: Props = $props(), context = getContext();
 	const timing = tumbleTiming({ chain: context.stateGame.tumbleChain, turbo: stateBet.isTurbo, turboLevel: stateBet.turboLevel });
-	const duration = props.petrify === false ? 360 : timing.markMs;
-	const stoneFilter = new ColorMatrixFilter(), stoneFilters = [stoneFilter];
+	// a scatter that pays acts briefly on its own; a tumble winner acts for the whole mark
+	const scatter = props.petrify === false;
+	const duration = scatter ? 360 : timing.markMs;
 	let elapsed = $state(0);
 	onMount(() => {
-		if (props.petrify !== false) props.oncomplete?.(); // ScatterWins owns the shared hold.
+		if (!scatter) props.oncomplete?.(); // ScatterWins owns the shared hold.
 		let raf = 0, done = false;
 		const start = performance.now();
-		const finish = () => { if (!done) { done = true; if (props.petrify === false) props.oncomplete?.(); } };
+		const finish = () => { if (!done) { done = true; if (scatter) props.oncomplete?.(); } };
 		const tick = (now: number) => { elapsed = Math.min(duration, now - start); if (elapsed < duration) raf = requestAnimationFrame(tick); else finish(); };
 		raf = requestAnimationFrame(tick);
 		const fallback = setTimeout(finish, duration + 100);
 		return () => { done = true; cancelAnimationFrame(raf); clearTimeout(fallback); };
 	});
-	const action = $derived(clamp01(elapsed / (props.petrify === false ? duration : timing.highlightMs)));
-	const stone = $derived(props.petrify === false ? 0 : clamp01((elapsed - timing.highlightMs) / timing.stoneMs));
-	const crackProgress = $derived(props.petrify === false ? 0 : clamp01((elapsed - timing.highlightMs - timing.stoneMs) / timing.crackMs));
-	// Taken by the tide: the symbol washes toward sea foam and a teal whirl
-	// winds up over it before the tumble washes it away.
-	const tint = $derived(
-		(Math.round(255 + (((HYPNO_TINT >> 16) & 255) - 255) * stone) << 16)
-		| (Math.round(255 + (((HYPNO_TINT >> 8) & 255) - 255) * stone) << 8)
-		| Math.round(255 + ((HYPNO_TINT & 255) - 255) * stone),
-	);
-	$effect(() => { stoneFilter.saturate(-0.45 * stone, false); stoneFilter.brightness(1 + 0.06 * stone, true); });
-	const drawSpiral = (g: PixiGraphics) => {
-		g.clear();
-		const turns = 3, steps = 90, r = Math.min(width, height) * 0.5;
-		const reach = stone * (0.55 + 0.45 * crackProgress);
-		g.moveTo(0, 0);
-		for (let i = 1; i <= steps * reach; i++) {
-			const a = (i / steps) * turns * Math.PI * 2;
-			g.lineTo(Math.cos(a) * r * (i / steps), Math.sin(a) * r * (i / steps));
-		}
-		g.stroke({ color: TIDE_TEAL, width: 5, alpha: 0.85 * stone, cap: 'round' });
-	};
+	const action = $derived(clamp01(elapsed / duration));
 	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
+	// the glow: in with the pop, a slow breathe, and up again as the symbol gathers
+	const glow = $derived(
+		scatter ? 0 : clamp01(action / 0.1) * (0.4 + 0.12 * Math.sin(action * Math.PI * 4)) + clamp01((action - 0.8) / 0.2) * 0.25,
+	);
 </script>
 
 <Container x={props.x} y={props.y}>
-	<Container filters={stoneFilters}>
-		<SymbolArtMesh name={props.name} assetKey={props.symbolInfo.assetKey} progress={action} {width} {height} {tint} />
-	</Container>
-	{#if stone > 0}
-		<Container>
-			<Sprite isMask anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} />
-			<Graphics draw={drawSpiral} rotation={-(stone + crackProgress) * Math.PI * 1.6} />
-		</Container>
+	{#if glow > 0}
+		<Sprite
+			key="fxGlow"
+			anchor={0.5}
+			width={SYMBOL_SIZE * 1.3 * winScale(action)}
+			height={SYMBOL_SIZE * 1.3 * winScale(action)}
+			tint={0xffd77a}
+			blendMode="add"
+			alpha={glow}
+		/>
 	{/if}
+	<SymbolArtMesh name={props.name} assetKey={props.symbolInfo.assetKey} progress={action} {width} {height} />
 </Container>

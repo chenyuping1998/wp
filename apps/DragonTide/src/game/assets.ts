@@ -179,6 +179,12 @@ export default {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/dragonArt/fs_outro.png', import.meta.url).href,
 	},
+	// the delivered gold win frame (gen-order-1109 win-frame.png, hairline thickened for cell size)
+	winFrameArt: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/win_frame.png', import.meta.url).href,
+		preload: true,
+	},
 	mgFsPanel: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/dragonArt/fs_counter.png', import.meta.url).href,

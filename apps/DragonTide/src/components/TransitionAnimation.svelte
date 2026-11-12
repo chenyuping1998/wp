@@ -27,22 +27,18 @@
  const grow=$derived(Math.min(1,elapsed/GROW_MS));
  const radius=$derived(reach*(grow<.35?.12*(grow/.35)**.7:.12+.88*((grow-.35)/.65)**2.2));
  const spin=$derived(elapsed*.0011);
- const palette=$derived(gold?{arm:0xf2b632,gap:0xfff3d6,ink:0x5a3208,core:0xfff8e8}:{arm:0x1f7f86,gap:0xe3f3ee,ink:0x12343a,core:0xf6fcfa});
- const ARMS=6,STEPS=28,TWIST=Math.PI*2.4;
+ // Review 2026-11-12 "Poor animations": the inside of the gate was six flat two-tone stripes —
+ // the template's hypnosis spiral recoloured, nothing like the painted art round it. Now the
+ // hole is deep water lit from its eye, and the delivered wave ring itself is the whirlpool:
+ // three smaller copies of it turn ever faster towards the centre, so everything that moves
+ // is painted.
+ const palette=$derived(gold?{deep:0x8a5a17,light:0xffe3a0,core:0xfff8e8}:{deep:0x0f4d55,light:0x7fe6d6,core:0xf6fcfa});
  const drawPortal=(g:PixiGraphics)=>{
   g.clear();
   if(elapsed>=COVER_MS+100||radius<=0)return;
-  const turn=elapsed*.011;
-  g.circle(0,0,radius).fill(palette.gap);
-  for(let k=0;k<ARMS;k++){
-   const base=turn+k*Math.PI*2/ARMS,points:number[]=[];
-   for(let i=0;i<=STEPS;i++){const r=radius*i/STEPS,a=base+TWIST*i/STEPS;points.push(Math.cos(a)*r,Math.sin(a)*r);}
-   for(let i=STEPS;i>=0;i--){const r=radius*i/STEPS,a=base+Math.PI/ARMS+TWIST*i/STEPS;points.push(Math.cos(a)*r,Math.sin(a)*r);}
-   g.poly(points).fill(palette.arm).stroke({color:palette.ink,width:3,alpha:.55});
-  }
-  // the eye of the whirlpool flares as it opens
-  g.circle(0,0,Math.min(radius*.22,60+radius*.05)).fill({color:palette.core,alpha:.9});
+  g.circle(0,0,radius).fill(palette.deep);
  };
+ const INNER=[{k:.62,spin:1.8,alpha:.95},{k:.38,spin:3.1,alpha:.85},{k:.2,spin:4.6,alpha:.7}];
  // the painted ring hugs the whirlpool's rim: its hole (measured on the art) = the radius
  const ringScale=$derived(radius*1.04/ring.hole.rx);
  onMount(()=>{
@@ -69,6 +65,16 @@
     <Container scale={{x:1,y:squash}}>
      <Graphics draw={drawPortal}/>
     </Container>
+    <!-- light welling up from the eye -->
+    <Sprite key="fxGlow" anchor={0.5} width={radius*2.1} height={radius*2.1*squash} tint={palette.light} blendMode="add" alpha={.75}/>
+    <Sprite key="fxGlow" anchor={0.5} width={radius*.8} height={radius*.8*squash} tint={palette.core} blendMode="add" alpha={.9}/>
+    <!-- the whirlpool: the painted ring again, smaller and faster towards the centre -->
+    {#each INNER as inner, i (i)}
+     <Container rotation={spin*inner.spin}>
+      <Sprite key={gold?'mgPortalOut':'mgPortalIn'} anchor={{x:ring.hole.x/ring.width,y:ring.hole.y/ring.height}}
+       width={ring.width*ringScale*inner.k} height={ring.height*ringScale*inner.k} alpha={inner.alpha}/>
+     </Container>
+    {/each}
     <Sprite key={gold?'mgPortalOut':'mgPortalIn'} anchor={{x:ring.hole.x/ring.width,y:ring.hole.y/ring.height}}
      width={ring.width*ringScale} height={ring.height*ringScale}/>
    </Container>

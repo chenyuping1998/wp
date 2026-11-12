@@ -157,6 +157,12 @@
 	let totalEnter = $state(0);
 	let plateLevel = $state(0);
 	let scoreBump = $state(0);
+	// Review 2026-11-12 "Poor animations": the readout plaque only faded in. It now springs in
+	// (openScale), a jade halo behind it flares with every pearl that lands (scoreBump), and a
+	// band of light crosses its face each time the number changes (sheen 0..1, -1 = idle).
+	let openScale = $state(1);
+	let sheen = $state(-1);
+	const runSheen = (ms: number) => { void tween(ms, (t) => (sheen = t < 1 ? t : -1)); };
 	let plateBeam = $state(0);
 	let beamTarget = $state({ x: 0, y: 0 });
 
@@ -410,7 +416,10 @@
 		// never sits on the readout's lettering.
 		const covered = watches.filter((watch) => watch.y > READOUT_TOP - 44 && watch.y < READOUT_TOP + READOUT_HEIGHT + 44 && Math.abs(watch.x - center.x) < READOUT_HALF_WIDTH + 40);
 		const lifts = covered.map((watch) => ({ id: watch.id, from: watch.y }));
+		openScale = 0.62;
+		runSheen(fast ? 300 : 520);
 		const opening = tween(plan.openMs, (t) => {
+			openScale = 0.62 + 0.38 * (1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2);
 			if (pop) pop = { ...pop, alpha: t };
 			if (amount) amount = { ...amount, alpha: t };
 			for (const lift of lifts) update(lift.id, { y: lift.from + (READOUT_TOP - 44 - lift.from) * easeOut(t) });
@@ -423,6 +432,7 @@
 		const arrive = (value: number) => {
 			shown = value;
 			pop = { text: `×${shown}`, scale: 1, alpha: 1 };
+			runSheen(fast ? 220 : 380);
 			// the sum line now carries the base win; the paid amount comes after
 			amount = null;
 			void tween(fast ? 120 : 200, (t) => {
@@ -477,6 +487,7 @@
 		broadcast({ type: 'soundOnce', name: 'sfx_multiplier_update' });
 		try {
 			// ATG: the readout turns into the paid amount in one beat
+			runSheen(fast ? 260 : 440);
 			await countUp(baseWin, totalWin, fast ? 120 : 220);
 			void tween(fast ? 140 : 240, (t) => (scoreBump = recoil(t)));
 			if (toTotal) {
@@ -746,8 +757,17 @@
 		</Container>
 	{/if}
 
-	<Container x={center.x} y={center.y} pivot={center} scale={1 + 0.1 * scoreBump}>
+	<Container x={center.x} y={center.y} pivot={center} scale={openScale * (1 + 0.1 * scoreBump)}>
+		{#if pop && pop.alpha > 0}
+			<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={600 * (1 + 0.12 * scoreBump)} height={360 * (1 + 0.12 * scoreBump)}
+				tint={0x6fe8d6} blendMode="add" alpha={pop.alpha * (0.32 + 0.55 * scoreBump)} />
+		{/if}
 		<Graphics x={center.x} y={center.y} draw={drawReadoutBack} />
+		{#if pop && sheen >= 0}
+			<!-- a band of light crossing the plaque, kept inside its 416 x 238 face -->
+			<Sprite key="fxGlow" anchor={0.5} x={center.x - 180 + 360 * sheen} y={center.y} width={70} height={220}
+				rotation={0.35} tint={0xfff4d0} blendMode="add" alpha={pop.alpha * 0.55 * Math.sin(Math.PI * sheen)} />
+		{/if}
 		{#if pop}
 			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:0xffedc1,stroke:{color:0x3d1918,width:3}}}/>
 			<Text

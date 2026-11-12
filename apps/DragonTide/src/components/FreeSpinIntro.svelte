@@ -83,7 +83,8 @@
 				a 232px box that also has to hold a title above and a caption below — the
 				numeral's descender box ran straight through AWARDED.
 			-->
-			<Container y={sizes.height * 0.02} scale={keyframes(ms, COUNT_SCALE)}>
+			<!-- the count beats with the plaque's loop after it lands -->
+			<Container y={sizes.height * 0.02} scale={keyframes(ms, COUNT_SCALE) * (1 + (ms > 850 ? 0.07 * Math.max(0, Math.sin(((ms - 850) / 850) * Math.PI)) : 0))}>
 				<GoldText
 					text={freeSpinsFromEvent}
 					fontSize={Math.min(sizes.width * 0.2, sizes.height * 0.29)}

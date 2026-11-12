@@ -5,16 +5,34 @@ export const windowPulse = (t: number) => Math.sin(Math.PI * clamp01(t));
 const local = (x: number, y: number, cx: number, cy: number, rx: number, ry: number) =>
 	Math.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
 
+/**
+ * A winner's act over the whole mark (0..1 = the 1.3 s the gold frame is up; 天使奧丁's
+ * symbol win anim runs 1.43 s). Review 2026-11-12 tagged "Poor animations" with the old act
+ * at 2-5 % of a cell: now every winner pops to 1.22x with a hop on the first beat, rocks and
+ * breathes while its amount floats out, and gathers to 1.12x just before it turns to light.
+ * Each symbol keeps its own accent so a mixed win does not move as one block.
+ */
+const easeOutBack = (k: number) => { const c = 1.9; const x = clamp01(k) - 1; return 1 + (c + 1) * x ** 3 + c * x ** 2; };
+export const winScale = (t: number) => {
+	if (t < 0.12) return 1 + 0.22 * easeOutBack(t / 0.12);
+	if (t < 0.3) return 1.22 - 0.14 * Math.sin(((t - 0.12) / 0.18) * Math.PI * 0.5);
+	if (t < 0.86) return 1.08 + 0.035 * Math.sin(((t - 0.3) / 0.56) * Math.PI * 4);
+	return 1.08 + 0.04 * Math.sin(((t - 0.86) / 0.14) * Math.PI * 0.5);
+};
 export const symbolPose = (name: string, time: number) => {
 	const t = clamp01(time), hit = windowPulse(t), recoil = Math.sin(t * Math.PI * 3) * hit;
-	const pose = { x: 0, y: 0, rotation: 0, sx: 1, sy: 1, glint: hit ** 3 * 0.28 };
-	if (name === 'H1') { pose.y = -0.045 * hit; pose.rotation = -0.035 * recoil; }
-	else if (name === 'H2') { pose.y = -0.023 * hit; pose.rotation = 0.045 * recoil; }
-	else if (name === 'H3') { pose.rotation = -0.065 * hit; pose.y = -0.015 * hit; }
-	else if (name === 'H4') { pose.rotation = 0.115 * recoil; pose.y = -0.02 * hit; }
-	else if (name === 'H5') { pose.y = -0.025 * hit; pose.rotation = 0.025 * recoil; }
-	else if (name === 'S') { pose.sx = 1 + 0.055 * hit; pose.sy = 1 + 0.055 * hit; }
-	else { pose.sx = 1 - 0.12 * hit; pose.rotation = (name === 'L2' || name === 'L4' ? -1 : 1) * 0.055 * hit; pose.y = -0.025 * hit; }
+	const s = winScale(t), hop = t < 0.3 ? Math.sin((t / 0.3) * Math.PI) : 0;
+	const rock = Math.sin(t * Math.PI * 5) * (1 - t) * hit;
+	// two shine sweeps: on the pop, and again as it gathers before the burst
+	const glint = Math.max(0, Math.sin(clamp01(t / 0.32) * Math.PI)) * 0.42 + Math.max(0, Math.sin(clamp01((t - 0.62) / 0.3) * Math.PI)) * 0.3;
+	const pose = { x: 0, y: -0.07 * hop, rotation: 0, sx: s, sy: s, glint };
+	if (name === 'H1') { pose.y -= 0.03 * hit; pose.rotation = -0.06 * rock; }
+	else if (name === 'H2') { pose.rotation = 0.09 * rock; }
+	else if (name === 'H3') { pose.rotation = -0.12 * rock; pose.y -= 0.015 * hit; }
+	else if (name === 'H4') { pose.rotation = 0.15 * recoil; }
+	else if (name === 'H5') { pose.rotation = 0.05 * rock; pose.y -= 0.02 * hit; }
+	else if (name === 'S') { pose.sx = 1 + 0.08 * hit; pose.sy = 1 + 0.08 * hit; pose.y = 0; pose.glint *= 0.5; }
+	else { pose.sx = s * (1 - 0.06 * recoil); pose.sy = s * (1 + 0.04 * recoil); pose.rotation = (name === 'L2' || name === 'L4' ? -1 : 1) * 0.1 * rock; }
 	return pose;
 };
 
