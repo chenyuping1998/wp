@@ -254,12 +254,12 @@ def scatter():
     opened = clean(keyed('s-open'), min_comp=400)
     l1, t1, r1, b1 = shut.getbbox(); l2, t2, r2, b2 = opened.getbbox()
     box = (min(l1, l2), min(t1, t2), max(r1, r2), max(b1, b2))
-    s = 430 / max(box[2] - box[0], box[3] - box[1])
-    band = ribbon(330)
+    s = 376 / max(box[2] - box[0], box[3] - box[1])
+    band = ribbon(262)
     for im, out in ((shut, 's.png'), (opened, 's_open.png')):
         c = scaled(im.crop(box), s)
-        canvas = place((512, 512), c, 256 - c.width / 2, 236 - c.height / 2)
-        canvas.alpha_composite(band, (256 - band.width // 2, 512 - band.height - 18))
+        canvas = place((512, 512), c, 256 - c.width / 2, 244 - c.height / 2)
+        canvas.alpha_composite(band, (256 - band.width // 2, 512 - band.height - 48))
         save(canvas, SYM / out)
         if out == 's.png':
             SYMBOL_HULLS['S'] = {'hull': hull(canvas), 'source': 'dragonSymbols/s.png'}
