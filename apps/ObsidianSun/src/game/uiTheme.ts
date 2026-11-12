@@ -7,7 +7,7 @@ import geometry from './artGeometry.json';
 // Dragon Tide (art/gen-order-1109): a jade strip edged in gold with wave-scroll ends, jade
 // discs with one gold rim, cream lettering inked in deep jade. Gold is the accent (WIN, hover);
 // red stays reserved for the red pearl, the palace gate and the big wins.
-const JADE = 0x4f938a, JADE_DEEP = 0x24524d, JADE_INK = 0x16302d, GOLD = 0xe8b84a, CREAM = 0xfff2d6;
+const JADE = 0x3fa7a3, JADE_DEEP = 0x2b2831, JADE_INK = 0x141218, GOLD = 0xd8aa50, CREAM = 0xfff2d6;  // Obsidian Sun: turquoise, obsidian, matte gold (names kept from Dragon Tide)
 // Applied once at module load (imported by Game.svelte).
 setUiTheme({
 	fontFamily: GAME_FONT,
@@ -25,9 +25,9 @@ setUiTheme({
 	panelBorder: JADE_INK,
 
 	buttonFill: JADE,
-	buttonFillLight: 0x7cc0b4,
-	buttonFillDisabled: 0x5d6e6b,
-	buttonFillActive: 0x5fae9f,
+	buttonFillLight: 0x7fcfc8,
+	buttonFillDisabled: 0x5f5c66,
+	buttonFillActive: 0x3fa7a3,
 	buttonBorder: GOLD,
 	// All round controls share one jade face and a single gold edge.
 	buttonBorderWidth: 6,
@@ -53,7 +53,7 @@ setUiTheme({
 	betAccent: { border: JADE_INK, label: CREAM },
 	valueFill: 0xfffaf0,
 	valueStroke: JADE_INK,
-	valueShadow: 0x0c1c1a,
+	valueShadow: 0x141218,
 	readoutScale: 0.82,
 	readoutOffsetY: -4,
 	// the status line between Win and the stepper (BarMessage.svelte sets the text)
@@ -122,7 +122,7 @@ setUiTheme({
 	// hover never greys a control out: it lights in the game's own colour
 	hoverHighlight: true,
 	// Hover lights the same single-edge artwork, without adding an inner ring.
-	hoverPlateLight: 0x9fe0d2,
+	hoverPlateLight: 0xffe2a8,
 	pressFeedback: true,
 	// no breathing halo on Spin (a flaring halo was part of a "poor UI" review)
 	spinButtonGlow: false,

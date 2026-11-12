@@ -76,14 +76,14 @@
 	const pixiApp=getContextApp();
 
 	// ── palette (sampled from the capture) ─────────────────────────────────────
-	// Dragon Tide dress (2026-11-11): roof gold, deep jade console, ink from the line art, cream discs
-	const GOLD = 0xe8b854;
+	// Obsidian Sun dress (2026-11-12): matte gold, obsidian console (bar_strip art), cream stone discs
+	const GOLD = 0xd8aa50;
 	const INK = 0x2a2620;
-	const CONSOLE = 0x1d5650;
-	const BOX = 0x123a36;
+	const CONSOLE = 0x2b2831;
+	const BOX = 0x1b1920;
 	const WHITE = 0xfdf6e3;
-	const POPUP = 0x1d5650;
-	const CELL = 0x0f302d;
+	const POPUP = 0x2b2831;
+	const CELL = 0x141218;
 	// Nunito (static/fonts, OFL) — CJK labels fall through to the system's
 	const FONT = BAR_FONT;
 

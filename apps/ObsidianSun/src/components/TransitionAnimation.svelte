@@ -32,7 +32,7 @@
  // hole is deep water lit from its eye, and the delivered wave ring itself is the whirlpool:
  // three smaller copies of it turn ever faster towards the centre, so everything that moves
  // is painted.
- const palette=$derived(gold?{deep:0x8a5a17,light:0xffe3a0,core:0xfff8e8}:{deep:0x0f4d55,light:0x7fe6d6,core:0xf6fcfa});
+ const palette=$derived(gold?{deep:0x8a5a17,light:0xffe3a0,core:0xfff8e8}:{deep:0x24433f,light:0xffd98a,core:0xfff6e0});
  const drawPortal=(g:PixiGraphics)=>{
   g.clear();
   if(elapsed>=COVER_MS+100||radius<=0)return;

@@ -1,4 +1,4 @@
-// Dragon Tide backdrop motion (src/game/backgroundScene.ts), replayed for 120 s at 60 fps:
+// Obsidian Sun backdrop motion (src/game/backgroundScene.ts), replayed for 120 s at 60 fps:
 // every moving bit keeps its whole painted extent left of FX_RIGHT (cast strip stays still,
 // cast-reads-off-background), alphas stay bounded, the sea and the hall both visibly move.
 import assert from 'node:assert/strict';
@@ -31,4 +31,4 @@ for(const night of [false,true]){
 assert.ok(maxRight<=FX_RIGHT+1e-6,`moving bits reach x ${maxRight.toFixed(1)} (cast strip starts at ${FX_RIGHT})`);
 assert.ok(moved.sea>1000&&moved.hall>1000,'both backdrops visibly move');
 scene.destroy();
-console.log(`Background: sea crests/lanterns/leaping fish/glints and hall shafts/weeds/bubbles move for 120 s, all left of x ${FX_RIGHT} (max ${maxRight.toFixed(0)}).`);
+console.log(`Background: plaza clouds/banners/fire/macaw and hall garlands/torch fire/skylight move for 120 s, all left of x ${FX_RIGHT} (max ${maxRight.toFixed(0)}).`);
