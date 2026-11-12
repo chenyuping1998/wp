@@ -12,6 +12,7 @@
 	import GoldText from './GoldText.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import geometry from '../game/artGeometry.json';
+	import config from '../game/config';
 
 	/**
 	 * The card a replay opens on.
@@ -90,6 +91,27 @@
 	// 1.259, not 1.26. Up to 6 decimals; Intl prints the fewest that are exact.
 	const FULL = 6;
 	const fmtMoney = (value: number) => numberToCurrencyString(Number(value.toFixed(FULL)), FULL);
+
+	// Engine guideline 174: the replay names the mode and, for a mode costing more than 1x, the
+	// base bet, the cost multiplier and the real cost (self-check 2026-11-12; Capo Nostra's card
+	// has the same three rows). stateBet.betAmount is the base bet the link carried.
+	const MODE_NAMES: Record<string, string> = {
+		BASE: 'BASE GAME',
+		ANTE: T.social ? 'EXTRA PLAY' : 'EXTRA BET',
+		BONUS: 'FREE SPINS',
+		SUPER_BONUS: 'SUPER FREE SPINS',
+	};
+	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
+	const modeName = $derived(MODE_NAMES[modeKey] ?? modeKey.replace(/_/g, ' '));
+	const costMultiplier = $derived(
+		(config.betModes as Record<string, { cost?: number }>)[modeKey.toLowerCase()]?.cost ?? 1,
+	);
+	const costLine = $derived(
+		costMultiplier > 1
+			? `${T.social ? 'BASE AMOUNT' : 'BASE BET'} ${numberToCurrencyString(stateBet.betAmount)}  ×  ${costMultiplier}  =  ${T.social ? 'TOTAL AMOUNT' : 'TOTAL COST'} ${numberToCurrencyString(stateBet.betAmount * costMultiplier)}`
+			: `${T.social ? 'AMOUNT' : 'BET'} ${numberToCurrencyString(stateBet.betAmount)}`,
+	);
+	const PLAQUE_H = (SYMBOL_SIZE * 6.4 * 922) / 1706;
 </script>
 
 {#if isReplay}
@@ -144,6 +166,36 @@
 						}}
 					/>
 				{/if}
+				</Container>
+				<!-- mode and stake, under the plaque on the dimmed board -->
+				<Container y={PLAQUE_H / 2 + SYMBOL_SIZE * 0.3}>
+					<Text
+						anchor={0.5}
+						text={modeName}
+						style={{
+							fontFamily: TITLE_FONT,
+							fontWeight: GAME_FONT_WEIGHT,
+							fontSize: SYMBOL_SIZE * 0.22,
+							letterSpacing: 3,
+							fill: 0xf2b632,
+							stroke: { color: 0x10241f, width: 5 },
+						}}
+					/>
+					<Text
+						anchor={0.5}
+						y={SYMBOL_SIZE * 0.3}
+						text={costLine}
+						style={{
+							fontFamily: GAME_FONT,
+							fontWeight: GAME_FONT_WEIGHT,
+							fontSize: SYMBOL_SIZE * 0.17,
+							fill: 0xfdf6e3,
+							stroke: { color: 0x10241f, width: 4 },
+							wordWrap: true,
+							wordWrapWidth: SYMBOL_SIZE * 7.4,
+							align: 'center',
+						}}
+					/>
 				</Container>
 			</Container>
 		</MainContainer>

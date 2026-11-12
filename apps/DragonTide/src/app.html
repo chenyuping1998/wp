@@ -33,6 +33,11 @@
 				font-style: normal;
 				font-display: block;
 			}
+			/* an inline canvas sits on the text baseline and leaves a 4-5 px gap under it,
+			   which made the page 581 px tall in a 576 px frame (self-check 2026-11-12) */
+			canvas {
+				display: block;
+			}
 			@font-face {
 				font-family: 'Ultra';
 				src: url('%sveltekit.assets%/fonts/Ultra.ttf') format('truetype');

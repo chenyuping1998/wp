@@ -13,10 +13,13 @@
  const amounts=$derived([...new Set(stateConfig.betAmountOptions.length?stateConfig.betAmountOptions:stateConfig.betMenuOptions)].filter(v=>v>0).sort((a,b)=>a-b));
  let panel:HTMLDivElement,grid:HTMLDivElement;
  let box=$state({left:12,top:12,width:360,height:420});
+ // the footer hint only while there really is more below (self-check 11-12: it showed with 5 levels and at the end)
+ let more=$state(false);
+ const checkMore=()=>{more=!!grid&&grid.scrollHeight-grid.scrollTop-grid.clientHeight>4;};
  const close=()=>stateModal.modal=null;
  const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight});};
  const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});};
- $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();});}});
+ $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();checkMore();});}});
  const keys=(e:KeyboardEvent)=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){
   const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
@@ -30,10 +33,10 @@
    <header><h2 id="inline-bet-title">{i18nDerived.betAmount()}</h2><button class="bet-close" aria-label="Close" onclick={close}>×</button></header>
    <div class="bet-current">{stateUrlDerived.social()?'PLAY AMOUNT':'BASE BET'} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
    {#if (stateBetDerived.activeBetMode()?.costMultiplier??1)>1}<div class="bet-total">{stateUrlDerived.social()?'TOTAL PLAY AMOUNT':'TOTAL PER SPIN'}: {numberToCurrencyString(stateBetDerived.betCost())}</div>{/if}
-   <div class="bet-amount-grid" bind:this={grid}>
+   <div class="bet-amount-grid" bind:this={grid} onscroll={checkMore}>
     {#each amounts as amount (amount)}<button type="button" class:selected={stateBet.betAmount===amount} aria-pressed={stateBet.betAmount===amount} onclick={()=>choose(amount)}>{numberToCurrencyString(amount)}</button>{/each}
    </div>
-   <footer><span>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
+   <footer><span>{more?'SCROLL FOR MORE':''}</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
   </div>
  </div>
 {/if}
