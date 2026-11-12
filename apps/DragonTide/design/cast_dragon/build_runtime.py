@@ -1,11 +1,11 @@
-"""Pack the r13 Dragon King / Dragon Princess layers for the app-owned 4.3 renderer.
+"""Pack the r14 Dragon King / Dragon Princess layers for the app-owned 4.3 renderer.
 
-Source of truth: new-games/sea-dragon/art/cast-layers-1105/r13/{mg,fg}/layers (built by
-build_r13.sh) and the Spine 4.3 exports in r13/spine/{mg,fg}. Every Spine image must be the
+Source of truth: new-games/sea-dragon/art/cast-layers-1105/r14/{mg,fg}/layers (built by
+build_r14.sh) and the Spine 4.3 exports in r14/spine/{mg,fg}. Every Spine image must be the
 same bytes as its source layer, so the game never draws an older revision than the rig.
 
 Each 1024x1536 layer is cropped to its alpha box and packed (skyline, full resolution) into
-one 2048x2048 page per character. The renderer draws the crop at (cropX, cropY) inside the
+one 2048-wide page per character (2048 tall, 2304 when it does not fit). The renderer draws the crop at (cropX, cropY) inside the
 attachment's full canvas, so the rig's attachment sizes stay 1024x1536.
 """
 from pathlib import Path
@@ -14,8 +14,9 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
-R11 = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r13')  # r13 = r12 + 11-11 idle arm / ribbon / neck fixes, see r13/報告.md
-PAGE = 2048
+R11 = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14')  # r14 = r13 + 11-12 belt / akimbo hand / staff wrist / shoulder fixes, see r14/報告.md
+PAGE = 2048        # page width
+PAGE_HEIGHTS = (2048, 2304)   # page height: the smallest that fits; r14 added pauldron_r and the dragon king no longer fits 2048 (86% fill)
 CAST = {
     'mg': ('dragon_king', 'dragonKing'),
     'fg': ('dragon_princess', 'dragonPrincess'),
@@ -26,7 +27,7 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def skyline(rects):
+def skyline(rects, PAGE_H):
     """Bottom-left skyline packing; rects = [(name, w, h)] already padded."""
     sky = [(0, 0, PAGE)]
     place = {}
@@ -42,7 +43,7 @@ def skyline(rects):
                 continue
             if best is None or top + h < best[0]:
                 best = (top + h, x, top)
-        assert best and best[0] <= PAGE, f'atlas overflow at {name}'
+        assert best and best[0] <= PAGE_H, f'atlas overflow at {name}'
         bottom, x, top = best
         place[name] = (x, top)
         new = []
@@ -77,8 +78,13 @@ def build(who: str):
         entries[path.stem] = (image.crop(box), box, sha(path))
     used = {name for slot in rig['skins'][0]['attachments'].values() for name in slot}
     assert used <= set(entries), f'rig needs images that are missing: {sorted(used - set(entries))}'
-    place = skyline([(n, im.width + 4, im.height + 4) for n, (im, _, _) in entries.items()])
-    atlas = Image.new('RGBA', (PAGE, PAGE))
+    rects = [(n, im.width + 4, im.height + 4) for n, (im, _, _) in entries.items()]
+    for PAGE_H in PAGE_HEIGHTS:
+        try:
+            place = skyline(rects, PAGE_H); break
+        except AssertionError:
+            if PAGE_H == PAGE_HEIGHTS[-1]: raise
+    atlas = Image.new('RGBA', (PAGE, PAGE_H))
     parts = {}
     for name, (image, box, digest) in entries.items():
         x, y = place[name]; x += 2; y += 2
@@ -89,17 +95,17 @@ def build(who: str):
     out = folder / f'{who}-atlas.png'
     atlas.save(out, optimize=True)
     game = APP / 'src/game'
-    (game / f'{key}Atlas.json').write_text(json.dumps({'width': PAGE, 'height': PAGE, 'parts': parts}, indent=1) + '\n')
+    (game / f'{key}Atlas.json').write_text(json.dumps({'width': PAGE, 'height': PAGE_H, 'parts': parts}, indent=1) + '\n')
     shutil.copy2(spine / f'{stem}.json', game / f'{key}Data.json')
     # Figure metrics in canvas pixels (y down), from the setup assembly the kit verified.
     assembled = Image.open(R11 / who / 'assembled.png').getchannel('A').getbbox()
     return {'atlas': str(out.relative_to(APP)), 'atlasSha256': sha(out), 'spine': str(spine / f'{stem}.json'),
             'spineSha256': sha(spine / f'{stem}.json'), 'layers': len(parts), 'assembledInkBox': assembled,
-            'usedPixels': sum(p['width'] * p['height'] for p in parts.values())}
+            'usedPixels': sum(p['width'] * p['height'] for p in parts.values()), 'pageHeight': PAGE_H}
 
 
 if __name__ == '__main__':
     manifest = {who: build(who) for who in CAST}
     (HERE / 'runtime-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     for who, m in manifest.items():
-        print(who, m['layers'], 'layers ->', m['atlas'], 'ink box', m['assembledInkBox'], f"fill {m['usedPixels'] / PAGE / PAGE:.0%}")
+        print(who, m['layers'], 'layers ->', m['atlas'], 'ink box', m['assembledInkBox'], f"page {PAGE}x{m['pageHeight']} fill {m['usedPixels'] / PAGE / m['pageHeight']:.0%}")

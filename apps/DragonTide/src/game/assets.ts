@@ -6,7 +6,7 @@ export default {
 	// Dragon Tide: r12 cast, H1-H4 v3, backdrops v2, and the gen-order-1109 delivery
 	// (UI, panels, pearls, L1-L5, S, banners, cards, backdrop props) cut and registered by
 	// design/art1109/build_final_art.py into dragonArt/ + dragonSymbols/.
-	// r11 cast, packed by design/cast_dragon/build_runtime.py (one 2048 page each)
+	// r14 cast, packed by design/cast_dragon/build_runtime.py (dragon king 2048×2304, princess 2048×2048)
 	dragonKingAtlas: { type:'sprite', src:new URL('../../assets/sprites/dragonCast/mg-atlas.png',import.meta.url).href, preload:true },
 	dragonPrincessAtlas: { type:'sprite', src:new URL('../../assets/sprites/dragonCast/fg-atlas.png',import.meta.url).href, preload:true },
 	mgLoader: { type:'sprite', src:new URL('../../assets/sprites/dragonArt/loader.png',import.meta.url).href, preload:true },

@@ -60,6 +60,9 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 	const parts = atlas.parts;
 	const meshes = new Map<string, { mesh: Mesh; geometry: MeshGeometry; positions: Float32Array }>();
 	let hidden = new Set<string>(), reduced = false, disposed = false, inspection = false, silhouetteOn = false;
+	// runtime slots, for the slot alpha the rig keys (r14: the Dragon King's front pauldron fades out while the
+	// raised sleeve sweeps over it in cast / transform, and back in on the way down)
+	const runtimeSlots = rig.slots.map((s) => skeleton.findSlot(s.name)!);
 	state.setAnimation(0, 'idle', true);
 
 	function matrix(slotName: string, drawing: string) {
@@ -97,6 +100,8 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 			let drawing: string | null = slot.attachment;
 			for (const key of animation?.slots?.[slot.name]?.attachment ?? []) if ((key.time ?? 0) <= time + 1e-6) drawing = key.name ?? null;
 			if (!drawing || !parts[drawing]) continue;
+			const alpha = runtimeSlots[index].getAppliedPose().color.a;
+			if (alpha <= 0.001) continue;
 			const part = parts[drawing]; let item = meshes.get(drawing);
 			if (!item) {
 				const positions = new Float32Array(8);
@@ -108,7 +113,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 			const m = matrix(slot.name, drawing);
 			const points = [[part.cropX, part.cropY], [part.cropX + part.width, part.cropY], [part.cropX + part.width, part.cropY + part.height], [part.cropX, part.cropY + part.height]];
 			for (const [i, [x, y]] of points.entries()) { item.positions[i * 2] = m.x + m.a * x - m.b * y; item.positions[i * 2 + 1] = -(m.y + m.c * x - m.d * y); }
-			item.geometry.getBuffer('aPosition').update(); item.mesh.visible = true; item.mesh.zIndex = index;
+			item.geometry.getBuffer('aPosition').update(); item.mesh.visible = true; item.mesh.zIndex = index; item.mesh.alpha = alpha;
 		}
 		figure.sortChildren();
 	}

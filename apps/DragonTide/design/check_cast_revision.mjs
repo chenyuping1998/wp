@@ -1,4 +1,4 @@
-// The cast that ships is the r12 revision: layers = Spine images, Spine JSON = runtime JSON,
+// The cast that ships is the packed revision (r14): layers = Spine images, Spine JSON = runtime JSON,
 // runtime atlas = the one design/cast_dragon/build_runtime.py packed (AGENTS.md: every stage
 // must describe the same final revision). The r12 art folder lives outside the repo; when it
 // is absent (another machine) only the in-repo half is checked.
@@ -29,4 +29,4 @@ for(const kind of ['mg','fg']){
   notes.push(`${kind} ${images.length} layers = Spine images`);
  }else notes.push(`${kind} r12 art folder not on this machine (in-repo half only)`);
 }
-console.log(`Cast revision: runtime JSON + atlas = packed r12 export; ${notes.join('; ')}.`);
+console.log(`Cast revision: runtime JSON + atlas = packed cast export; ${notes.join('; ')}.`);

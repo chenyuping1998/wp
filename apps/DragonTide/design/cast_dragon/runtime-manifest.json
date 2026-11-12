@@ -1,23 +1,24 @@
 {
   "mg": {
     "atlas": "static/assets/sprites/dragonCast/mg-atlas.png",
-    "atlasSha256": "5b51c6fe72c8acba7523e9614bc998653b77d9877a322ce436d7bf712ad469bd",
-    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r13/spine/mg/dragon_king.json",
-    "spineSha256": "565d25a1bbc6d390c5694e6010333272b7864505f7869304126af75dbca046ed",
-    "layers": 34,
+    "atlasSha256": "6024aa9ab1e9b395fad7a4f23525380349701236de0e54476cddfd4d08d46fb3",
+    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14/spine/mg/dragon_king.json",
+    "spineSha256": "bbf9b87ed2ead6d2930745dfc572e9c7170bb21f2870a476c50346d61915e144",
+    "layers": 35,
     "assembledInkBox": [
       67,
       87,
       957,
       1457
     ],
-    "usedPixels": 3485996
+    "usedPixels": 3519486,
+    "pageHeight": 2304
   },
   "fg": {
     "atlas": "static/assets/sprites/dragonCast/fg-atlas.png",
     "atlasSha256": "35e2e569ea5f3b83370e63e8a692fe3a32f01f4e446b7f736601955b49b408b2",
-    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r13/spine/fg/dragon_princess.json",
-    "spineSha256": "bed3b050e98ce8ac74644c8664299d3a19c91281855d3ada282997e8334bde48",
+    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14/spine/fg/dragon_princess.json",
+    "spineSha256": "f2c5f2c3f744a1aa87dbc97c1d5dff73cec859a2e75b14ca3f52868479f577d2",
     "layers": 36,
     "assembledInkBox": [
       82,
@@ -25,6 +26,7 @@
       963,
       1457
     ],
-    "usedPixels": 2813829
+    "usedPixels": 2813829,
+    "pageHeight": 2048
   }
 }
