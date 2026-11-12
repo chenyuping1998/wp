@@ -459,10 +459,22 @@ def portals():
 
 
 def buy_cards():
-    im = raw('buy-super')
-    im = Image.fromarray(np.array(im)).convert('RGBA')
-    canvas, _, _ = fit(im, (480, 600), align='bottom')
-    save(canvas, OUT / 'buy_super.png')
+    for item, out in (('buy-super', 'buy_super'), ('buy-fg', 'buy_fg')):
+        canvas, _, _ = fit(raw(item).convert('RGBA'), (480, 600), align='bottom')
+        save(canvas, OUT / f'{out}.png')
+
+
+def cards():
+    """loading cards (no text on the art; titles and numbers are set by FeatureIntro.svelte).
+    Positions measured on the delivered 1448 x 1086 paintings."""
+    for i in (1, 2, 3):
+        raw(f'card-{i}').resize((960, 720), Image.LANCZOS).save(OUT / f'intro_{i}.jpg', quality=90)
+    W, H = 1448, 1086
+    # card 2: the two gems falling from the priest's staff (red jasper, turquoise)
+    GEO['card2'] = [{'x': round(x / W, 4), 'y': round(y / H, 4), 'r': round(60 / W, 4), 'value': v}
+                    for (x, y), v in (((273, 573), 500), ((343, 689), 25))]
+    # card 3: the gems flying into the round TOTAL badge
+    GEO['card3'] = {'small': [], 'total': {'x': round(1200 / W, 4), 'y': round(694 / H, 4), 'r': round(210 / W, 4)}}
 
 
 # ---------------------------------------------------------------------------- tumble burst (from the shard sheet)
@@ -615,7 +627,7 @@ def compress():
 def main():
     only = set(sys.argv[1:])
     steps = [symbols, gems, frames, logo, bar, buttons, buy_bonus, total_plates, fs_counter,
-             fs_panels, banners, portals, buy_cards, burst, backdrops, compress]
+             fs_panels, banners, portals, buy_cards, cards, burst, backdrops, compress]
     for step in steps:
         if only and step.__name__ not in only:
             continue
