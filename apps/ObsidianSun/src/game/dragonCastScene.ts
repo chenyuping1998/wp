@@ -6,9 +6,13 @@ import princessRig from './dragonPrincessData.json';
 import princessAtlas from './dragonPrincessAtlas.json';
 import extents from './dragonCastExtents.json';
 
-// Dragon King (base game) and Dragon Princess (free game), r11 layers exported by the
-// stand34 kit as Spine 4.3. Bones and curves run in the real 4.3 runtime; every region
-// attachment is a full 1024x1536 canvas, drawn here as one Pixi mesh over its alpha crop.
+// Obsidian Sun (2026-11-13): the sun priest (base game) and the feathered-serpent priestess
+// (free game) on the stand34 kit's Spine 4.3 rigs, finished by art/cast/tools/finish_rig.py:
+// a separately painted raised arm swaps in on the fastest frame of each swing (黑帝斯 act1),
+// with the arm IK off and the elbow and wrist held at the painted angles while it is up.
+// Built by design/cast_obsidian/build_runtime.py (file names kept from Dragon Tide). Bones and
+// curves run in the real 4.3 runtime; every region attachment is a full 1024x1536 canvas,
+// drawn here as one Pixi mesh over its alpha crop.
 //
 // Root space: x right, y down, feet at y≈0, origin = canvas x 512 / y 1456. Both are drawn
 // facing screen-left (face, eyes and body turned toward the board on their left), so neither
@@ -21,20 +25,21 @@ const loader = {
 	newPointAttachment: () => null, newClippingAttachment: () => null,
 } as unknown as AttachmentLoader;
 type Attachment = { x?: number; y?: number; rotation?: number; width: number; height: number };
-type Part = { x: number; y: number; width: number; height: number; cropX: number; cropY: number };
+/** width/height: the crop in canvas pixels; aw/ah: its size in the atlas (smaller when packed scaled) */
+type Part = { x: number; y: number; width: number; height: number; aw?: number; ah?: number; cropX: number; cropY: number };
 type Rig = typeof kingRig;
 type Box = { minX: number; maxX: number; minY: number; maxY: number };
 export type DragonCastKind = 'mg' | 'fg';
 
 const CAST: Record<DragonCastKind, {
 	rig: Rig; atlas: { width: number; height: number; parts: Record<string, Part> }; mirror: boolean;
-	/** canvas pixels on the prop: the trident's centre prong / the night pearl */
+	/** canvas pixels on the prop: the centre of the sun disc / of the obsidian mirror */
 	release: { slot: string; drawing: string; x: number; y: number };
 	/** canvas y of the hip joint (portrait tucks everything below it behind the frame) */
 	hipY: number;
 }> = {
-	mg: { rig: kingRig, atlas: kingAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 797, y: 140 }, hipY: 760 },
-	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 791, y: 335 }, hipY: 700 },
+	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 765, y: 322 }, hipY: 800 },
+	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 786, y: 292 }, hipY: 760 },
 };
 const ORIGIN = { x: 512, y: 1456 };
 
@@ -53,7 +58,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 	const skeleton = new Skeleton(data);
 	const stateData = new AnimationStateData(data); stateData.defaultMix = 0.12;
 	const state = new AnimationState(stateData);
-	const root = new Container(); root.label = `Dragon Tide / ${kind === 'mg' ? 'Dragon King' : 'Dragon Princess'} / Spine 4.3`;
+	const root = new Container(); root.label = `Obsidian Sun / ${kind === 'mg' ? 'Sun Priest' : 'Serpent Priestess'} / Spine 4.3`;
 	root.eventMode = 'none';
 	const figure = new Container(); figure.sortableChildren = true; figure.scale.x = cast.mirror ? -1 : 1; root.addChild(figure);
 	const skin = rig.skins[0].attachments as unknown as Record<string, Record<string, Attachment>>;
@@ -100,7 +105,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 			const part = parts[drawing]; let item = meshes.get(drawing);
 			if (!item) {
 				const positions = new Float32Array(8);
-				const u0 = part.x / atlas.width, v0 = part.y / atlas.height, u1 = (part.x + part.width) / atlas.width, v1 = (part.y + part.height) / atlas.height;
+				const u0 = part.x / atlas.width, v0 = part.y / atlas.height, u1 = (part.x + (part.aw ?? part.width)) / atlas.width, v1 = (part.y + (part.ah ?? part.height)) / atlas.height;
 				const geometry = new MeshGeometry({ positions, uvs: new Float32Array([u0, v0, u1, v0, u1, v1, u0, v1]), indices: new Uint32Array([0, 1, 2, 0, 2, 3]) });
 				const mesh = new Mesh({ geometry, texture }); mesh.tint = silhouetteOn ? SILHOUETTE.tint : 0xffffff;
 				figure.addChild(mesh); item = { mesh, geometry, positions }; meshes.set(drawing, item);

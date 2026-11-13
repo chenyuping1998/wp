@@ -6,6 +6,7 @@
 	import { createDragonCastScene } from '../game/dragonCastScene';
 	import { BOARD_SIZES } from '../game/constants';
 	import { medusaAnchors, publishMedusaAnchors } from '../game/medusaAnchors.svelte';
+	import geometry from '../game/artGeometry.json';
 	const props: { mode?: 'mg' | 'fg'; portrait: boolean; figureHeight: number; action: { name: string; token: number } } = $props();
 	const context = getContext(), parent = getContextParent();
 	let scene = $state.raw<ReturnType<typeof createDragonCastScene>>();
@@ -33,7 +34,10 @@
 	// bottom line, its idle ink kept FRAME + GAP clear of the board (cast-never-overlaps-board).
 	// Acts may reach further (the king's cast swings the trident tip toward the board and its
 	// butt out to his outer side; ink boxes from design/cast_dragon/motion_extents.mjs).
-	const FRAME = 32, GAP = 14, FEET_BELOW_BOARD = 6;
+	// FRAME: the painted frame's right bar past the board (boardFrameScene draws the art at half
+	// size, its hole 2 art px inside the board), per mode
+	const GAP = 14, FEET_BELOW_BOARD = 6;
+	const frameRight = (kind: 'mg' | 'fg') => Math.ceil((geometry.frame[kind].width - geometry.frame[kind].hole.right - 2) * 0.5);
 	// Portrait has no side strip: the figure stands above the board's right part with
 	// everything below the hips tucked behind the frame, so arms and prop still act.
 	// The figure may hang 60 past the board's right edge (the portrait screen is ~110 wider
@@ -52,7 +56,7 @@
 		} else {
 			const scale = props.figureHeight / height;
 			scene.root.scale.set(scale);
-			scene.root.position.set(BOARD_SIZES.width + FRAME + GAP - rest.minX * scale, BOARD_SIZES.height + FEET_BELOW_BOARD);
+			scene.root.position.set(BOARD_SIZES.width + frameRight(props.mode === 'fg' ? 'fg' : 'mg') + GAP - rest.minX * scale, BOARD_SIZES.height + FEET_BELOW_BOARD);
 			scene.root.mask = null; if (clip) clip.visible = false;
 		}
 	});
