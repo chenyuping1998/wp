@@ -1,4 +1,4 @@
-import { Container, Sprite, Texture } from 'pixi.js';
+import { Container, Sprite, Texture, TextureSource } from 'pixi.js';
 import { BACKGROUND_SIZE } from './backgroundMotion';
 
 // Obsidian Sun backdrops (gen-order-1112, 1920x1080): the pyramid-top plaza in the morning for
@@ -7,9 +7,10 @@ import { BACKGROUND_SIZE } from './backgroundMotion';
 //
 // Background must move (house rule C2), with the painted objects delivered as separate layers:
 // on the plaza, two cloud bands breathing in the sky, the feather banners on their poles, the
-// copal fire in both braziers and a scarlet macaw that now and then crosses the sky; in the
+// copal fire in both braziers (with its smoke rising, drawn in code: the painted smoke keyed to
+// pink fragments) and a scarlet macaw that now and then crosses the sky; in the
 // hall, the feather garlands under the beams, the fire in both wall torches and the patch of
-// skylight on the floor. Nothing that moves reaches the cast strip right of FX_RIGHT; the
+// skylight on the floor, torch smoke climbing to the beams. Nothing that moves reaches the cast strip right of FX_RIGHT; the
 // middle third (what a phone held upright shows) has its own bird, garland and light patch.
 
 /** the painted props, loaded with the backdrops */
@@ -22,6 +23,7 @@ export const FX_RIGHT = 1500;
 type Cloud = { s: Sprite; x: number; y: number; drift: number; phase: number; alpha: number };
 type Hanging = { s: Sprite; phase: number; amp: number; speed: number };
 type Fire = { s: Sprite; k: number; phase: number };
+type Puff = { s: Sprite; x: number; y: number; k: number; a: number; life: number; offset: number; seed: number };
 type Flight = { up: Sprite; down: Sprite; from: [number, number]; to: [number, number]; k: number; every: number; offset: number; dur: number };
 
 // the braziers, poles, torches and beams as painted (measured on the 16:9 backdrops)
@@ -29,6 +31,11 @@ const BRAZIERS = [{ x: 163, y: 452, k: 0.92 }, { x: 281, y: 505, k: 0.66 }];
 const BANNERS = [{ key: 'bgMgBanner1', x: 286, y: 34, k: 1 }, { key: 'bgMgBanner2', x: 166, y: 232, k: 0.72 }];
 const TORCHES = [{ x: 98, y: 414, k: 1.25 }, { x: 333, y: 497, k: 0.85 }];
 const GARLANDS = [{ key: 'bgFgGarland1', x: 205, y: 150, k: 0.9 }, { key: 'bgFgGarland3', x: 282, y: 168, k: 0.72 }, { key: 'bgFgGarland2', x: 1180, y: -6, k: 0.62 }];
+
+/** smoke puffs use the game's soft white glow (fx_glow.png), tinted per backdrop. (A canvas-drawn
+ *  puff was tried: WebGPU drew it fully clear.) */
+export const SMOKE_KEY = 'fxGlow';
+const SMOKE_SIZE = 128;
 
 export function createBackgroundScene(textures: Record<string, Texture>) {
 	const root = new Container(); root.label = 'Obsidian Sun / pyramid plaza + sun temple hall'; root.eventMode = 'none';
@@ -50,6 +57,19 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 		const s = new Sprite(tex(key)); s.anchor.set(0.5, 0.02); s.position.set(x, y); s.scale.set(k); plazaFx.addChild(s);
 		return { s, phase: i * 1.7, amp: 0.045 - i * 0.01, speed: 0.95 + i * 0.2 };
 	});
+	// (the node bounds check passes no glow: a blank of the glow's size keeps its numbers honest)
+	const smoke = textures[SMOKE_KEY] ?? new Texture({ source: new TextureSource({ width: SMOKE_SIZE, height: SMOKE_SIZE }) });
+	// smoke from a fire: puffs born at the flame tip rise, widen, lean with the breeze and fade (seven
+	// per fire, evenly spaced in a 5 s life, so the column is continuous); drawn behind the flame
+	const puffs: Puff[] = [];
+	const smokeFrom = (layer: Container, x: number, y: number, k: number, flameKey: string, tint: number, a: number, phase: number) => {
+		const top = y - (tex(flameKey).height || 120) * k * 0.95;
+		for (let i = 0; i < 7; i++) {
+			const s = new Sprite(smoke); s.anchor.set(0.5); s.tint = tint; s.alpha = 0; layer.addChild(s);
+			puffs.push({ s, x, y: top, k, a, life: 5, offset: phase + i * 5 / 7, seed: phase * 3.1 + i * 1.37 });
+		}
+	};
+	for (const [i, { x, y, k }] of BRAZIERS.entries()) smokeFrom(plazaFx, x, y, k, 'bgMgFlame', 0xb8b0a6, 0.62, i * 1.3);
 	const braziers: Fire[] = BRAZIERS.map(({ x, y, k }, i) => {
 		const s = new Sprite(tex('bgMgFlame')); s.anchor.set(0.5, 0.97); s.position.set(x, y); s.scale.set(k); plazaFx.addChild(s);
 		return { s, k, phase: i * 2.4 };
@@ -75,6 +95,7 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 		const s = new Sprite(tex(key)); s.anchor.set(0.5, 0.01); s.position.set(x, y); s.scale.set(k); hallFx.addChild(s);
 		return { s, phase: i * 2.1, amp: 0.05, speed: 0.8 + i * 0.15 };
 	});
+	for (const [i, { x, y, k }] of TORCHES.entries()) smokeFrom(hallFx, x, y, k, 'bgFgTorchFlame', 0xcdbfaa, 0.5, 0.6 + i * 1.9);
 	const torches: Fire[] = TORCHES.map(({ x, y, k }, i) => {
 		const s = new Sprite(tex('bgFgTorchFlame')); s.anchor.set(0.5, 0.97); s.position.set(x, y); s.scale.set(k); hallFx.addChild(s);
 		return { s, k, phase: 1 + i * 2.7 };
@@ -104,6 +125,15 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 			h.s.rotation = (Math.sin(t * h.speed + h.phase) * h.amp + Math.sin(t * h.speed * 2.7 + h.phase) * h.amp * 0.25) * burst;
 		}
 		for (const f of [...braziers, ...torches]) flicker(f, t, burst);
+		for (const p of puffs) {
+			const age = ((t + p.offset) % p.life) / p.life;
+			const lean = (Math.sin(t * 0.6 + p.seed) * 9 * age + age * age * 30) * p.k;
+			p.s.position.set(p.x + lean, p.y - age * 230 * p.k);
+			const sc = (0.6 + 2.0 * age) * p.k;
+			p.s.scale.set(sc * (1 + 0.12 * Math.sin(p.seed + t * 0.8)), sc);
+			p.s.rotation = p.seed + age * 0.7;
+			p.s.alpha = p.a * Math.min(1, age / 0.25) * (1 - age) ** 0.8;
+		}
 		for (const f of flights) {
 			const into = (t + f.offset) % f.every, live = !reduced && into < f.dur, p = into / f.dur;
 			const alpha = live ? Math.min(1, into / 0.3, (f.dur - into) / 0.3) : 0;

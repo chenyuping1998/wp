@@ -11,6 +11,14 @@
 # A green run is not a verified game — open the build and look.
 set -e
 
+# ripgrep: the sanity checks need it. This Mac only has Claude Code's bundled copy, which an
+# interactive shell reaches through a function a script does not inherit; without it every
+# grep below counted 0 and printed "all clean" (preflight A2). No rg at all = stop.
+if ! command -v rg >/dev/null 2>&1; then
+  if [[ -x /Users/stone/.local/bin/claude ]]; then rg() { ARGV0=rg /Users/stone/.local/bin/claude "$@"; }
+  else print "ship.sh: rg not found - the sanity checks cannot run"; exit 1; fi
+fi
+
 ROOT=/Users/stone/stake-engine
 APP=$ROOT/wp-obsidian/apps/ObsidianSun
 GAME=obsidian_sun
@@ -40,7 +48,7 @@ checks() {
     || { print "  FAIL: 20,000x cap not present in the shipped bundle"; fail=1; }
   # the shipped cast is the packed r13 revision (AGENTS.md: same final revision everywhere)
   for k in mg fg; do
-    local want=$(python3 -c "import json;print(json.load(open('$APP/design/cast_dragon/runtime-manifest.json'))['$k']['atlasSha256'])")
+    local want=$(python3 -c "import json;print(json.load(open('$APP/design/cast_obsidian/runtime-manifest.json'))['$k']['atlasSha256'])")
     local got=$(shasum -a 256 $OUT/frontend/assets/sprites/dragonCast/$k-atlas.png | cut -d' ' -f1)
     [[ "$want" != "$got" ]] && { print "  FAIL: shipped $k cast atlas is not the packed r13 one"; fail=1; }
   done

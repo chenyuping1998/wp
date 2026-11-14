@@ -4,7 +4,7 @@
 	import type { Texture, Ticker } from 'pixi.js';
 	import { getContext } from '../game/context';
 	import { BACKGROUND_KEYS } from '../game/backgroundMotion';
-	import { createBackgroundScene, PROP_KEYS } from '../game/backgroundScene';
+	import { createBackgroundScene, PROP_KEYS, SMOKE_KEY } from '../game/backgroundScene';
 	import { boardShake } from '../game/boardShake.svelte';
 	const context = getContext();
 	const parent = getContextParent();
@@ -21,7 +21,7 @@
 	$effect(() => {
 		const loaded = context.stateApp.loadedAssets;
 		const application = context.stateApp.pixiApplication;
-		const keys = [...BACKGROUND_KEYS, ...PROP_KEYS];
+		const keys = [...BACKGROUND_KEYS, ...PROP_KEYS, SMOKE_KEY];
 		if (disposed || scene || !application || !keys.every(key => loaded?.[key])) return;
 		scene = createBackgroundScene(Object.fromEntries(keys.map(key => [key, loaded![key] as Texture])));
 		// addToParent registers onMount and must only be called synchronously
