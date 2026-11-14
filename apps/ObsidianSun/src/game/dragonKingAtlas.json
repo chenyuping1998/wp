@@ -4,8 +4,8 @@
  "scale": 1.0,
  "parts": {
   "arm_l_lower": {
-   "x": 1778,
-   "y": 1110,
+   "x": 1777,
+   "y": 1136,
    "width": 254,
    "height": 177,
    "aw": 254,
@@ -15,8 +15,8 @@
    "sourceSha256": "c1d75fc8bbebfe1011a3f01de6e27a1d8e3306f09729daa13c8cecd680b4ead4"
   },
   "arm_l_upper": {
-   "x": 1292,
-   "y": 1155,
+   "x": 736,
+   "y": 1124,
    "width": 277,
    "height": 200,
    "aw": 277,
@@ -26,8 +26,8 @@
    "sourceSha256": "01773e12d40c47dab4bbf34bd526c7e95f0d2e8a68555593fba3cd289d1659ad"
   },
   "arm_r_lower": {
-   "x": 856,
-   "y": 1157,
+   "x": 1602,
+   "y": 1145,
    "width": 170,
    "height": 165,
    "aw": 170,
@@ -37,8 +37,8 @@
    "sourceSha256": "0e0e013f85e3c352ba808bc39ceb91bc101faa1179b54903779b568348f7a2e7"
   },
   "arm_r_lower_up": {
-   "x": 1633,
-   "y": 1110,
+   "x": 797,
+   "y": 913,
    "width": 141,
    "height": 207,
    "aw": 141,
@@ -48,8 +48,8 @@
    "sourceSha256": "651a877765a7a6fc4b0861bb0a974ce240588d80116e955e1e73d873a0fef037"
   },
   "arm_r_upper": {
-   "x": 1776,
-   "y": 815,
+   "x": 1062,
+   "y": 886,
    "width": 165,
    "height": 291,
    "aw": 165,
@@ -59,7 +59,7 @@
    "sourceSha256": "05567020f1b06eca91a368af64768965d72cbe55a0036d1f92f57871ce056119"
   },
   "arm_r_upper_up": {
-   "x": 1087,
+   "x": 1231,
    "y": 886,
    "width": 201,
    "height": 286,
@@ -70,8 +70,8 @@
    "sourceSha256": "e8d264c3a97587c9f4353282ec672123f6802a1aa20f890671608a410b8c7404"
   },
   "foot_l": {
-   "x": 676,
-   "y": 1249,
+   "x": 128,
+   "y": 1258,
    "width": 117,
    "height": 106,
    "aw": 117,
@@ -81,7 +81,7 @@
    "sourceSha256": "a218677de0ad1f3525616635979718cc92df5586f36ab52a29d4ccf6823ad829"
   },
   "foot_r": {
-   "x": 367,
+   "x": 249,
    "y": 1258,
    "width": 175,
    "height": 100,
@@ -92,8 +92,8 @@
    "sourceSha256": "c079c78dbca6fc7edd99f34767daa1939616975b8a5032b0dc74d24bdb66e13b"
   },
   "hand_l_hip": {
-   "x": 550,
-   "y": 1249,
+   "x": 2,
+   "y": 1258,
    "width": 122,
    "height": 109,
    "aw": 122,
@@ -103,8 +103,8 @@
    "sourceSha256": "9704f18787d09df05f052893fc4a19abdf78adb9be04b710246bd56c3918d1b1"
   },
   "hand_r_grip": {
-   "x": 1030,
-   "y": 1176,
+   "x": 550,
+   "y": 1172,
    "width": 98,
    "height": 132,
    "aw": 98,
@@ -114,8 +114,8 @@
    "sourceSha256": "3ce92787656cbda29582422a0ce155a8c01fd50e21c7b84a906cd755828b936e"
   },
   "hand_r_up": {
-   "x": 1132,
-   "y": 1176,
+   "x": 1017,
+   "y": 1181,
    "width": 98,
    "height": 130,
    "aw": 98,
@@ -125,7 +125,7 @@
    "sourceSha256": "d57b7bae6545bcad9ce6ab1e73c8b0fbb6943cd1718fe9ece51e0fb0be2ee95d"
   },
   "head_blink": {
-   "x": 1164,
+   "x": 1126,
    "y": 459,
    "width": 302,
    "height": 423,
@@ -136,7 +136,7 @@
    "sourceSha256": "79401dac00e763c44bb20ef12466a1673fef354b51fe66b8fa9aa799f7dd8c3d"
   },
   "head_focus": {
-   "x": 1470,
+   "x": 1432,
    "y": 459,
    "width": 302,
    "height": 423,
@@ -147,8 +147,8 @@
    "sourceSha256": "19fa826a600f037905f669e99dc1415197ba5a8fc7b56f6f9dbb801fe5ff5a44"
   },
   "head_idle": {
-   "x": 550,
-   "y": 822,
+   "x": 1738,
+   "y": 459,
    "width": 302,
    "height": 423,
    "aw": 302,
@@ -158,8 +158,8 @@
    "sourceSha256": "c95327556002e962230e73324100995dff00d5cb95f3f68ab1dff276671fe717"
   },
   "leg_l_lower": {
-   "x": 901,
-   "y": 557,
+   "x": 550,
+   "y": 822,
    "width": 182,
    "height": 346,
    "aw": 182,
@@ -169,8 +169,8 @@
    "sourceSha256": "76b119671e51943a4b78e59c4f40db21e59658ac0fbb2116c62a86dd69421868"
   },
   "leg_l_upper": {
-   "x": 856,
-   "y": 907,
+   "x": 1777,
+   "y": 886,
    "width": 175,
    "height": 246,
    "aw": 175,
@@ -180,8 +180,8 @@
    "sourceSha256": "d55b358a16f470bbb85399bd324cc709d203decd9d5cf7f2a3bf077e12671e0f"
   },
   "leg_r_lower": {
-   "x": 1776,
-   "y": 459,
+   "x": 901,
+   "y": 557,
    "width": 157,
    "height": 352,
    "aw": 157,
@@ -191,7 +191,7 @@
    "sourceSha256": "02aada05d046801a231c7965038d69d5f18f74cfb10ab0c95135f4adbb6b429c"
   },
   "leg_r_upper": {
-   "x": 1292,
+   "x": 1436,
    "y": 886,
    "width": 162,
    "height": 265,
@@ -202,8 +202,8 @@
    "sourceSha256": "262828fca95b801e10409e104ab597201a7b420d3b96c5a898881ba9014287a6"
   },
   "neck": {
-   "x": 1778,
-   "y": 1291,
+   "x": 428,
+   "y": 1308,
    "width": 133,
    "height": 93,
    "aw": 133,
@@ -213,15 +213,15 @@
    "sourceSha256": "064c486e10dbfbaae76de66865c3c82f96eb5eb8d3d7c986a2eea450934dbbe1"
   },
   "pelvis": {
-   "x": 2,
-   "y": 1258,
+   "x": 1231,
+   "y": 1176,
    "width": 361,
    "height": 161,
    "aw": 361,
    "ah": 161,
    "cropX": 300,
    "cropY": 760,
-   "sourceSha256": "9c8f43c7fe950b6c4be01419c2ff3a0ef4a426940433f935e432a1d8f5ede7b5"
+   "sourceSha256": "da471e8609c6a5413809754c3b71db2991ac1e9fc57bd5d3495eabd9527e5e8e"
   },
   "prop": {
    "x": 2,
@@ -232,7 +232,7 @@
    "ah": 1252,
    "cropX": 641,
    "cropY": 194,
-   "sourceSha256": "bfd1be590da9ec5cbc99448d753472db941674db943d1886c2f543572d33615c"
+   "sourceSha256": "06868955b6c37d6cfe54a1144e8ab478b0682f3e3b266198bd11eb95a4a8c271"
   },
   "prop_up": {
    "x": 276,
@@ -254,21 +254,21 @@
    "ah": 816,
    "cropX": 138,
    "cropY": 442,
-   "sourceSha256": "9ea4d868f77f79133125e90fbd1e9ee1e37e5de3bed7769684354ab3c9b868c3"
+   "sourceSha256": "303bd3952eb37fc37e17059da8ff6e394914bc413fc68fe7daf3c842b50af367"
   },
   "robe_front": {
    "x": 901,
    "y": 2,
-   "width": 259,
+   "width": 221,
    "height": 551,
-   "aw": 259,
+   "aw": 221,
    "ah": 551,
-   "cropX": 388,
+   "cropX": 426,
    "cropY": 748,
-   "sourceSha256": "a378c659cb21cb9f2bc44951645c57f9dc006c2e243c097cd362cc1d4d138df3"
+   "sourceSha256": "53f7684ac8f4a3b1a9181e159eba22ca72c94e326d30b35999619c6d33a6a7c1"
   },
   "robe_l": {
-   "x": 1458,
+   "x": 1602,
    "y": 886,
    "width": 171,
    "height": 255,
@@ -276,11 +276,11 @@
    "ah": 255,
    "cropX": 269,
    "cropY": 813,
-   "sourceSha256": "5502cc619bcb2dfdd968fd7250372a18e753987040fa96f1e1109d2a1a057273"
+   "sourceSha256": "12b4e52ef56a596e0f87d4187f95421dfeb0ddfd67f802fb08ec39ca21d2453c"
   },
   "robe_r": {
-   "x": 1945,
-   "y": 459,
+   "x": 736,
+   "y": 822,
    "width": 57,
    "height": 261,
    "aw": 57,
@@ -290,7 +290,7 @@
    "sourceSha256": "a6c6db3a465e1d7909c10608bbf971188c771e8b3d7a25571e7f8b1236fe3c1d"
   },
   "torso": {
-   "x": 1602,
+   "x": 1564,
    "y": 2,
    "width": 424,
    "height": 453,
@@ -298,10 +298,10 @@
    "ah": 453,
    "cropX": 266,
    "cropY": 432,
-   "sourceSha256": "2b202002efa163b0a4b57d25a0797b9bcd0b6474177f1eb8ed04036d4e133000"
+   "sourceSha256": "936e8999628eab6e2951e50b347d016f69479821c709673268533e8f9bd13393"
   },
   "torso_up": {
-   "x": 1164,
+   "x": 1126,
    "y": 2,
    "width": 434,
    "height": 453,
