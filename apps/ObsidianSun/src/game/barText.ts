@@ -75,7 +75,7 @@ const BAR_TEXT = {
 		ru: 'МНОЖИТЕЛИ ВЫИГРЫШЕЙ',
 		tr: 'KAZANÇ ÇARPANLARI',
 		vi: 'HỆ SỐ NHÂN THẮNG',
-		zh: '龍珠倍率加成',
+		zh: '贏分倍率加成',
 		fi: 'VOITTOKERTOIMET',
 		hi: 'जीत के गुणक',
 	},
