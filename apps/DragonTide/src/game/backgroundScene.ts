@@ -120,7 +120,9 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 			if (!live) return;
 			const spot = LEAP_SPOTS[leap % LEAP_SPOTS.length], p = into / LEAP_S, dir = leap % 2 ? -1 : 1;
 			const x = spot.x + dir * (p - 0.5) * 170, y = spot.y - 4 * p * (1 - p) * 120;
-			s.position.set(x, y); s.scale.set(0.36 * dir, 0.36);
+			// the delivered fish art faces LEFT: mirror it when the leap goes right, so the
+			// nose always leads (Stone 11-16: the fish were jumping tail-first)
+			s.position.set(x, y); s.scale.set(-0.36 * dir, 0.36);
 			s.rotation = Math.atan2(-(1 - 2 * p) * 480, 170) * dir;
 		});
 		for (const s of glints) {

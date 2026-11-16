@@ -426,6 +426,7 @@
   type Mapping = { cue: string; rate?: number; volume?: number };
   const SILENT: Mapping = { cue: "", volume: 0 };
   const sfx = (cue: DragonCue, rate = 1, volume = 1): Mapping => ({ cue, rate, volume });
+  const REEL_STOP_VOLUME = 1.5;
   // this spin's link number, 1-5 (link 5 and on stay on 5; every reveal starts again at 1)
   const link = () => Math.max(1, Math.min(5, context.stateGame.tumbleChain || 1));
   const freegame = () => context.stateGame.gameType === "freegame";
@@ -436,12 +437,17 @@
     sfx_buybonus_confirm: sfx("sfx_buy_confirm"),
     sfx_btn_general: sfx("sfx_button"),
     sfx_btn_spin: sfx("sfx_spin_press"),
-    // one drop on jade per reel, a step up each reel
-    sfx_reel_stop_1: sfx("sfx_reel_stop", 0.92),
-    sfx_reel_stop_2: sfx("sfx_reel_stop", 1),
-    sfx_reel_stop_3: sfx("sfx_reel_stop", 1.09),
-    sfx_reel_stop_4: sfx("sfx_reel_stop", 1.19),
-    sfx_reel_stop_5: sfx("sfx_reel_stop", 1.3),
+    // a jade tile set down per reel (take 2, Stone 11-16 「停輪音效有點突兀」: the old water
+    // "bloop" climbed x0.92 -> x1.30 like a beep scale). Now a small step only; the file is
+    // peak-normalised with a low body, so it plays at x1.5: ~3.5 dB under
+    // the old stop at its loudest, ~7 dB under it in the bright band (x1.85 made the limiter
+    // squeeze a gate gong landing with the stops; mixlab)
+    // (new-games/sea-dragon/audio/add-reelstop-1116)
+    sfx_reel_stop_1: sfx("sfx_reel_stop", 0.96, REEL_STOP_VOLUME),
+    sfx_reel_stop_2: sfx("sfx_reel_stop", 0.98, REEL_STOP_VOLUME),
+    sfx_reel_stop_3: sfx("sfx_reel_stop", 1, REEL_STOP_VOLUME),
+    sfx_reel_stop_4: sfx("sfx_reel_stop", 1.02, REEL_STOP_VOLUME),
+    sfx_reel_stop_5: sfx("sfx_reel_stop", 1.05, REEL_STOP_VOLUME),
     // the gong, a step up for each gate already on the board
     sfx_scatter_stop_1: sfx("sfx_gate_land", 1),
     sfx_scatter_stop_2: sfx("sfx_gate_land", 1.06),
@@ -474,8 +480,8 @@
     sfx_multiplier_update: sfx("sfx_win_multiply"),
     sfx_multiplier_win: sfx("sfx_pearl_add"),
     // a column of the refill settling: a light drop (the refill itself is sfx_refill)
-    sfx_royals_landing: sfx("sfx_reel_stop", 1, 0.6),
-    sfx_symbols_landing: sfx("sfx_reel_stop", 1, 0.6),
+    sfx_royals_landing: sfx("sfx_reel_stop", 1, 0.6 * REEL_STOP_VOLUME),
+    sfx_symbols_landing: sfx("sfx_reel_stop", 1, 0.6 * REEL_STOP_VOLUME),
     sfx_winlevel_end: sfx("sfx_bigwin_end"),
     // the win frame: resolved per link in mappedCue
     sfx_winlevel_nice: sfx("sfx_score_1"),
