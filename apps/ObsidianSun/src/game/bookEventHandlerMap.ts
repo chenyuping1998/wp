@@ -106,6 +106,8 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
+const TURBO_DEAD_BOARD_HOLD_MS = 500;
+
 /** Pace tier shared by the win marks and anything else that has four speeds. */
 const currentPace = () =>
 	stateGame.gameType === 'freegame'
@@ -159,6 +161,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (pearls > 0) {
 			const next = bookEvents[bookEvents.indexOf(bookEvent) + 1];
 			await eventEmitter.broadcastAsync({ type: 'hypnoWatchSettle', pace: currentPace(), wasted: next?.type !== 'winInfo' });
+		} else if (stateBet.isTurbo && bookEvents[bookEvents.indexOf(bookEvent) + 1]?.type !== 'winInfo') {
+			// house rule A7 (11-15): in turbo a board that pays nothing still stays ~0.5 s so it can be read
+			// before the next spin (autoplay, free spins) takes it away
+			await waitForTimeout(TURBO_DEAD_BOARD_HOLD_MS);
 		}
 
 	},
