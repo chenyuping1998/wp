@@ -1,6 +1,6 @@
 # Obsidian Sun
 
-PLATFORM STATE: see the first line written by the upload step below this one (updated after every upload / publish).
+PUBLISHED 2026-11-17: math v1 + front v1 on the platform (slug obsidian-sun, team silver-stars) = this package (wp-obsidian 0409bddb). First publish. Not submitted for approval; store thumbnail / cover not yet set in Studio (upload them from thumbnail/ and cover/). Local naming: the maths here is 'math v2' in math-sdk (= Dragon Tide math v4 books); the platform calls it v1.
 
 Aztec-style highland temple slot on the 天使奧丁 rule set (the Dragon Tide machine and maths, unchanged), original art only. 6 reels x 5 rows, scatter pays (8+ of a symbol anywhere), tumbles. Sun gems (x2-x1000, any number per board) land on the board; in the base game a winning tumble sequence is multiplied by the sum of the gems on the board, in Free Spins every gem adds to a TOTAL multiplier that starts at 0 and never resets. Sun Stone scatter: 4/5/6+ pay 3x/5x/100x (not multiplied); 4+ award 15 Free Spins, 3+ in Free Spins award +5. Max win 20,000x bet.
 
