@@ -479,42 +479,103 @@ def cards():
 
 # ---------------------------------------------------------------------------- tumble burst (from the shard sheet)
 
+BURST_FRAMES, BURST_SIZE, BURST_SPAN = 12, 320, 2.2   # 12 frames of 320 px, each frame 2.2 cells wide
+
+
+def obsidian_glass(p: Image.Image) -> Image.Image:
+    """a painted stone chip turned into black volcanic glass: dark body, the paint strokes kept as a cool sheen"""
+    arr = np.array(p).astype(float)
+    lum = arr[..., :3].mean(2) / 255
+    dark, sheen = np.array([22, 20, 30]), np.array([150, 160, 190])
+    k = np.clip((lum - 0.55) / 0.45, 0, 1) ** 1.6
+    arr[..., :3] = dark + (sheen - dark) * k[..., None]
+    return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+
+
 def burst():
-    """8-frame crumble: the delivered chips and gold flakes, cut apart and flown outward from the
-    cell centre with gravity, spin and a fade (one fixed random seed, so rebuilds are identical)"""
+    """Stone 11-17: 「這款消除效果好像沒有龍潮那麼厲害」. The first sheet had the chips the size of a third
+    of the cell drifting 0.3-0.6 cell from a clump, beige on the pale board: a pile fading in place,
+    where Dragon Tide's splash shoots up past the cell. Now: a flash and a shock ring at the cell centre,
+    the chips (sand, turquoise, three turned to black obsidian glass, gold flakes) start packed in the
+    centre, pop to size and fly out 0.75-1.05 cell with spin and gravity, a sand puff swells behind
+    them, each chip carries a soft shadow so it reads on the pale board. 12 frames, each 2.2 cells wide
+    (GoldBurst draws it centred on the cell). One fixed seed, so rebuilds are identical."""
+    from PIL import ImageFilter
     sheet = clean(keyed('burst-shards'), lo=8, min_comp=40, solid=False)
     a = np.array(sheet.getchannel('A')) > 24
     lab, n = ndimage.label(a)
     pieces = []
     for sl in ndimage.find_objects(lab):
-        p = sheet.crop((sl[1].start - 2, sl[0].start - 2, sl[1].stop + 2, sl[0].stop + 2))
-        pieces.append(p)
+        pieces.append(sheet.crop((sl[1].start - 2, sl[0].start - 2, sl[1].stop + 2, sl[0].stop + 2)))
     pieces.sort(key=lambda p: -p.width * p.height)
-    biggest = max(max(p.size) for p in pieces)
-    rng = np.random.default_rng(1112)
-    out = Image.new('RGBA', (256 * 8, 256), (0, 0, 0, 0))
-    plan = []
-    for i, p in enumerate(pieces[:18]):
-        ang = rng.uniform(0, 2 * math.pi)
-        speed = rng.uniform(60, 120)
-        start = (rng.uniform(-48, 48), rng.uniform(-48, 48))          # spread over the symbol's own area
-        plan.append((p, ang, speed, rng.uniform(-200, 200), 62 / biggest * rng.uniform(0.7, 1.15), start))
-    for f in range(8):
-        t = (f + 1) / 8
-        frame = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
-        for p, ang, speed, spin, k, (sx, sy) in plan:
-            x = 128 + sx + math.cos(ang) * speed * t
-            y = 128 + sy + math.sin(ang) * speed * t + 90 * t * t
-            q = scaled(p, k).rotate(spin * t, expand=True, resample=Image.BICUBIC)
-            fade = 1 - max(0, (t - 0.55) / 0.45)
-            if fade <= 0:
-                continue
-            alpha = q.getchannel('A').point(lambda v: int(v * fade))
-            q.putalpha(alpha)
-            frame.alpha_composite(q, (round(x - q.width / 2), round(y - q.height / 2)))
-        out.alpha_composite(frame, (f * 256, 0))
+    rocks, flakes = pieces[:12], pieces[12:]
+    cell = BURST_SIZE / BURST_SPAN
+    c = BURST_SIZE / 2
+    rng = np.random.default_rng(1117)
+    chips = []
+    order = rng.permutation(len(rocks) + len(flakes))      # colours mixed round the circle
+    for i, p in enumerate(rocks + flakes):
+        rock = i < len(rocks)
+        if rock and i in (1, 6, 9):
+            p = obsidian_glass(p)
+        size = cell * (rng.uniform(0.22, 0.30) if rock else rng.uniform(0.18, 0.24))
+        k = size / max(p.size)
+        ang = (order[i] * 2.39996 + rng.uniform(-0.25, 0.25)) % (2 * math.pi)   # golden angle: spread all round
+        dist = cell * rng.uniform(0.45, 1.05) * (1 if rock else 1.15)          # near and far, not a wreath
+        start = (rng.uniform(-0.12, 0.12) * cell, rng.uniform(-0.12, 0.12) * cell)
+        chips.append((p, k, ang, dist, start, rng.uniform(140, 420) * rng.choice([-1, 1]), rock))
+    puffs = [((rng.uniform(-0.25, 0.25) * cell, rng.uniform(-0.15, 0.2) * cell), rng.uniform(0.28, 0.4) * cell) for _ in range(5)]
+    out = Image.new('RGBA', (BURST_SIZE * BURST_FRAMES, BURST_SIZE), (0, 0, 0, 0))
+    yy, xx = np.mgrid[0:BURST_SIZE, 0:BURST_SIZE].astype(np.float32)
+    rr = np.hypot(xx - c, yy - c)
+    for f in range(BURST_FRAMES):
+        t = (f + 0.6) / BURST_FRAMES
+        frame = Image.new('RGBA', (BURST_SIZE, BURST_SIZE), (0, 0, 0, 0))
+        # sand puff behind everything: swells, rises a little and thins out
+        dust = Image.new('RGBA', (BURST_SIZE, BURST_SIZE), (0, 0, 0, 0))
+        d = ImageDraw.Draw(dust)
+        for (px, py), r in puffs:
+            grow = r * (0.6 + 0.9 * (1 - (1 - t) ** 2))
+            alpha = int(150 * max(0.0, 1 - t) ** 1.3)
+            cx, cy = c + px * (1 + t), c + py - 0.25 * cell * t
+            d.ellipse([cx - grow, cy - grow, cx + grow, cy + grow], fill=(214, 190, 150, alpha))
+        frame.alpha_composite(dust.filter(ImageFilter.GaussianBlur(cell * 0.12)))
+        # flash: warm white core into gold, gone by a third of the way
+        if t < 0.4:
+            fk = t / 0.4
+            radius = cell * (0.35 + 0.55 * fk)
+            glow = np.clip(1 - rr / radius, 0, 1) ** 1.5 * (1 - fk) ** 1.2
+            rgb = np.array([255, 246, 216]) * (glow[..., None] > 0.5) + np.array([242, 199, 92]) * (glow[..., None] <= 0.5)
+            layer = np.dstack([rgb, glow * 255]).astype(np.uint8)
+            frame.alpha_composite(Image.fromarray(layer))
+        # shock ring
+        if t < 0.55:
+            rk = t / 0.55
+            ring_r = cell * (0.3 + 0.75 * (1 - (1 - rk) ** 2))
+            width = 7 * (1 - rk) + 1
+            ring = np.clip(1 - np.abs(rr - ring_r) / width, 0, 1) * (1 - rk) * 0.9
+            frame.alpha_composite(Image.fromarray(np.dstack([np.full_like(ring, 255), np.full_like(ring, 222), np.full_like(ring, 140), ring * 255]).astype(np.uint8)))
+        # chips
+        fade = 1 - max(0.0, (t - 0.6) / 0.4)
+        pop = min(1.0, 0.55 + t / 0.12 * 0.45)
+        shadows = Image.new('RGBA', (BURST_SIZE, BURST_SIZE), (0, 0, 0, 0))
+        bodies = Image.new('RGBA', (BURST_SIZE, BURST_SIZE), (0, 0, 0, 0))
+        for p, k, ang, dist, (sx, sy), spin, rock in chips:
+            travel = 1 - (1 - t) ** 2.2
+            x = c + sx + math.cos(ang) * dist * travel
+            y = c + sy + math.sin(ang) * dist * travel - 0.25 * cell * travel + 0.55 * cell * t * t
+            q = scaled(p, k * pop * (1 - 0.15 * t)).rotate(spin * t, expand=True, resample=Image.BICUBIC)
+            q.putalpha(q.getchannel('A').point(lambda v: int(v * fade)))
+            px, py = round(x - q.width / 2), round(y - q.height / 2)
+            sh = Image.new('RGBA', q.size, (20, 12, 8, 0))
+            sh.putalpha(q.getchannel('A').point(lambda v: int(v * 0.45)))
+            shadows.alpha_composite(sh, (px + 2, py + 4))
+            bodies.alpha_composite(q, (px, py))
+        frame.alpha_composite(shadows.filter(ImageFilter.GaussianBlur(2.2)))
+        frame.alpha_composite(bodies)
+        out.alpha_composite(frame, (f * BURST_SIZE, 0))
     save(out, OUT / 'burst_sheet.png')
-    GEO['burst'] = {'frames': 8, 'size': 256}
+    GEO['burst'] = {'frames': BURST_FRAMES, 'size': BURST_SIZE, 'span': BURST_SPAN}
 
 
 # ---------------------------------------------------------------------------- backdrops and their moving objects

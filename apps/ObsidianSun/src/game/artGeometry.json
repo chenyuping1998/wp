@@ -265,8 +265,9 @@
   }
  },
  "burst": {
-  "frames": 8,
-  "size": 256
+  "frames": 12,
+  "size": 320,
+  "span": 2.2
  },
  "props": {
   "mgCloud1": [

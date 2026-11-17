@@ -6,16 +6,20 @@
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
 	import { splashFrames } from '../game/splashFrames';
+	import geometry from '../game/artGeometry.json';
 
 	/**
 	 * A cleared symbol bursting (ATG 戰神賽特 tumble, research ATG-Seth-Capture §2):
 	 * a pale-gold star of 7 spikes flares out over the first third, then fine
-	 * gold motes drift upward and fade for the rest. Over it the painted splash
-	 * (burst_sheet.png, gen-order-1109: water and gold scales, 8 frames) plays once.
+	 * gold motes drift upward and fade for the rest. Over it the painted burst
+	 * (burst_sheet.png: flash, shock ring, sand puff and the chips flying out,
+	 * design/art1112/build_final_art.py burst()) plays once, centred on the cell and
+	 * geometry.burst.span cells wide (Stone 11-17: the old sheet was a pile fading in place).
 	 */
 	type Props = { x: number; y: number; durationMs?: number; seed?: number; oncomplete: () => void };
 	const props: Props = $props();
 	const DURATION = props.durationMs ?? 310;
+	const SPAN = (geometry.burst as { span?: number }).span ?? 1.25;
 	const seed = props.seed ?? Math.random() * 100;
 	const rand = (i: number) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
 	const SPIKES = 7;
@@ -66,6 +70,6 @@
 
 <Graphics x={props.x} y={props.y} draw={draw} />
 {#if frame && t < 1}
-	<!-- the splash rises from the cell's lower third, a little wider than the cell -->
-	<BaseSprite texture={frame} anchor={{ x: 0.5, y: 1 }} x={props.x} y={props.y + SYMBOL_SIZE * 0.42} width={SYMBOL_SIZE * 1.25} height={SYMBOL_SIZE * 1.25} />
+	<!-- the chips fly out from the cell centre, over the neighbouring cells -->
+	<BaseSprite texture={frame} anchor={0.5} x={props.x} y={props.y} width={SYMBOL_SIZE * SPAN} height={SYMBOL_SIZE * SPAN} />
 {/if}
