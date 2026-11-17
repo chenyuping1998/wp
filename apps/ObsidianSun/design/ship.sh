@@ -36,7 +36,7 @@ checks() {
   local m=$(rg -oP --glob "*.html" --glob "*.js" --glob "*.json" "(?<![A-Za-z_$])Medusa(?![A-Z][a-z]*[(:=,.])" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
   [[ "$m" != "0" ]] && { print "  FAIL: 'Medusa' x$m in the upload frontend"; fail=1; }
   for term in "MEDUSA" "Aegis" "AEGIS" "Gorgon" "Petrif" "PETRIF" "Hypno Monkey" "HYPNO" "Hypnotist" "HYPNOTIST" \
-              "Dragon Tide" "DRAGON TIDE" "Dragon King" "DRAGON KING" "Dragon Princess" "Dragon Pearl" "DRAGON PEARL" "Dragon Gate" "DRAGON GATE" "pocket watch" "Pocket Watch" "POCKET WATCH" "WATCHES" "Watches" "WATCH " "Circus" "CIRCUS" "Sunglasses" "sunglasses"; do
+              "Dragon Tide" "DRAGON TIDE" "Dragon King" "DRAGON KING" "Dragon Princess" "Dragon Pearl" "DRAGON PEARL" "Dragon Gate" "DRAGON GATE" "dragon pearl" "dragon gate" "Dragon pearl" "every pearl" "the pearls" "pocket watch" "Pocket Watch" "POCKET WATCH" "WATCHES" "Watches" "WATCH " "Circus" "CIRCUS" "Sunglasses" "sunglasses"; do
     local n=$(rg -o --glob "*.html" --glob "*.js" --glob "*.json" "$term" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
     [[ "$n" != "0" ]] && { print "  FAIL: '$term' x$n in the upload frontend"; fail=1; }
   done

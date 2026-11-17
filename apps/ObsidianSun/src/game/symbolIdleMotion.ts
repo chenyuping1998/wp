@@ -1,4 +1,4 @@
-/** Settled-board acting: two layers (ambient loop + a short act), authored per Dragon Tide symbol.
+/** Settled-board acting: two layers (ambient loop + a short act), authored per symbol (Dragon Tide timings, Obsidian Sun art).
  * H1–H4 are framed tiles that fill the cell, so their acts lift and pulse rather than swing:
  * a tile corner must never leave the cell (design/check_symbol_idle.mjs). */
 export const SYMBOL_IDLE_WRAP = 120;
@@ -6,17 +6,17 @@ const TAU=Math.PI*2;
 const bell=(u:number)=>u<0?0:Math.sin(Math.PI*u)**2;
 const ring=(u:number,n=3)=>u<0?0:Math.sin(Math.PI*n*u)*Math.sin(Math.PI*u);
 export const SYMBOL_IDLE_SPECS = {
- H1:{loop:3,cycle:6,duration:1.2,pivotX:0,pivot:0,description:'Wave crown tile lifts and swells'},
- H2:{loop:2.5,cycle:5,duration:1,pivotX:0,pivot:0,description:'Trident tile pulses with a small twist'},
- H3:{loop:4,cycle:8,duration:1.6,pivotX:0,pivot:0,description:'Jade ruyi tile settles and swells'},
- H4:{loop:1,cycle:4,duration:.8,pivotX:0,pivot:0,description:'Gold ingot tile hops with a squash'},
- L1:{loop:4,cycle:6,duration:1,pivotX:0,pivot:0,description:'Gold scale plaque drifts and flicks upward'},
- L2:{loop:5,cycle:5,duration:1.2,pivotX:0,pivot:-.24,description:'Red scale plaque narrows then opens'},
- L3:{loop:2.5,cycle:8,duration:1.1,pivotX:0,pivot:-.34,description:'Purple scale diamond pendulum kick'},
- L4:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Jade scale shield double beat'},
- L5:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Blue scale plaque pulses'},
- M:{loop:2,cycle:4,duration:1,pivotX:0,pivot:0,description:'Dragon pearl mount breathes'},
- S:{loop:2,cycle:4,duration:1.4,pivotX:0,pivot:.3,description:'Dragon Gate sways and swings open a touch'},
+ H1:{loop:3,cycle:6,duration:1.2,pivotX:0,pivot:0,description:'Top mask tile lifts and swells'},
+ H2:{loop:2.5,cycle:5,duration:1,pivotX:0,pivot:0,description:'Second mask tile pulses with a small twist'},
+ H3:{loop:4,cycle:8,duration:1.6,pivotX:0,pivot:0,description:'Third high tile settles and swells'},
+ H4:{loop:1,cycle:4,duration:.8,pivotX:0,pivot:0,description:'Fourth high tile hops with a squash'},
+ L1:{loop:4,cycle:6,duration:1,pivotX:0,pivot:0,description:'Day-sign tablet drifts and flicks upward'},
+ L2:{loop:5,cycle:5,duration:1.2,pivotX:0,pivot:-.24,description:'Day-sign tablet narrows then opens'},
+ L3:{loop:2.5,cycle:8,duration:1.1,pivotX:0,pivot:-.34,description:'Day-sign tablet pendulum kick'},
+ L4:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Day-sign tablet double beat'},
+ L5:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Day-sign tablet pulses'},
+ M:{loop:2,cycle:4,duration:1,pivotX:0,pivot:0,description:'Sun gem mount breathes'},
+ S:{loop:2,cycle:4,duration:1.4,pivotX:0,pivot:.3,description:'Sun Stone sways and turns a touch'},
 } as const;
 export type IdleFrame={x:number;y:number;rotation:number;sx:number;sy:number;act:number;u:number;loop:number};
 export const idleCellPhase=(reel:number,row:number)=>((reel*37+row*61+reel*row*13)%127)/127*119;

@@ -72,11 +72,11 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`EXTRA BET costs ${anteCost}× your bet and brings more dragon gates, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins and big-win levels are still counted on your base bet. EXTRA BET stays on until you turn it off.`,
-					`EXTRA PLAY totals ${anteCost}× your amount and brings more dragon gates, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins are still counted on your base amount. EXTRA PLAY stays on until you turn it off.`,
+					`EXTRA BET costs ${anteCost}× your bet and brings more Sun Stones, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins and big-win levels are still counted on your base bet. EXTRA BET stays on until you turn it off.`,
+					`EXTRA PLAY totals ${anteCost}× your amount and brings more Sun Stones, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins are still counted on your base amount. EXTRA PLAY stays on until you turn it off.`,
 				);
 			},
-			description: 'More dragon gates: a higher chance of FREE SPINS.',
+			description: 'More Sun Stones: a higher chance of FREE SPINS.',
 			button: 'ACTIVATE',
 			get betAmountLabel() {
 				return pick('EXTRA BET', 'EXTRA PLAY');
@@ -105,8 +105,8 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			// spending, so it must not drift from the maths.
 			get dialog() {
 				return pick(
-					`Buy direct entry into FREE SPINS for ${cost}× your bet, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every dragon pearl on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your bet.`,
-					`Enter FREE SPINS directly for ${cost}× your amount, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every dragon pearl on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your amount.`,
+					`Buy direct entry into FREE SPINS for ${cost}× your bet, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every sun gem on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your bet.`,
+					`Enter FREE SPINS directly for ${cost}× your amount, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every sun gem on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your amount.`,
 				);
 			},
 			get description() {
@@ -139,14 +139,14 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`Buy direct entry into SUPER FREE SPINS for ${superCost}× your bet, at ${superRtp} RTP. ${fsSpins} free spins. Every dragon pearl is ×${superMin} or more. On a spin with a win, the pearls join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your bet.`,
-					`Enter SUPER FREE SPINS directly for ${superCost}× your amount, at ${superRtp} RTP. ${fsSpins} free spins. Every dragon pearl is ×${superMin} or more. On a spin with a win, the pearls join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your amount.`,
+					`Buy direct entry into SUPER FREE SPINS for ${superCost}× your bet, at ${superRtp} RTP. ${fsSpins} free spins. Every sun gem is ×${superMin} or more. On a spin with a win, the gems join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your bet.`,
+					`Enter SUPER FREE SPINS directly for ${superCost}× your amount, at ${superRtp} RTP. ${fsSpins} free spins. Every sun gem is ×${superMin} or more. On a spin with a win, the gems join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your amount.`,
 				);
 			},
 			get description() {
 				return pick(
-					`${superCost}× BET → FREE SPINS, every pearl ×${superMin} or more`,
-					`${superCost}× AMOUNT → FREE SPINS, every pearl ×${superMin} or more`,
+					`${superCost}× BET → FREE SPINS, every sun gem ×${superMin} or more`,
+					`${superCost}× AMOUNT → FREE SPINS, every sun gem ×${superMin} or more`,
 				);
 			},
 			get button() {
