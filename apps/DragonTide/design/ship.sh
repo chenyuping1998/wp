@@ -11,6 +11,14 @@
 # A green run is not a verified game — open the build and look.
 set -e
 
+# ripgrep: the sanity checks need it. This Mac only has Claude Code's bundled copy, which an
+# interactive shell reaches through a function a script does not inherit; without it every
+# grep below counted 0 and printed "all clean" (preflight A2, found on Obsidian Sun 11-17). No rg at all = stop.
+if ! command -v rg >/dev/null 2>&1; then
+  if [[ -x /Users/stone/.local/bin/claude ]]; then rg() { ARGV0=rg /Users/stone/.local/bin/claude "$@"; }
+  else print "ship.sh: rg not found - the sanity checks cannot run"; exit 1; fi
+fi
+
 ROOT=/Users/stone/stake-engine
 APP=$ROOT/wp-dragon/apps/DragonTide
 GAME=dragon_tide
