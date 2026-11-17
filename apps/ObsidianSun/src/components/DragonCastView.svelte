@@ -36,7 +36,7 @@
 	// butt out to his outer side; ink boxes from design/cast_dragon/motion_extents.mjs).
 	// FRAME: the painted frame's right bar past the board (boardFrameScene draws the art at half
 	// size, its hole 2 art px inside the board), per mode
-	const GAP = 14, FEET_BELOW_BOARD = 6;
+	const GAP = 40, FEET_BELOW_BOARD = 6; // GAP ~3% of the width off the frame (house rule D7); stateGame CAST_REACH counts it
 	const frameRight = (kind: 'mg' | 'fg') => Math.ceil((geometry.frame[kind].width - geometry.frame[kind].hole.right - 2) * 0.5);
 	// Portrait has no side strip: the figure stands above the board's right part with
 	// everything below the hips tucked behind the frame, so arms and prop still act.

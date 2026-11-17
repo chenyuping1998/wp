@@ -120,7 +120,13 @@ const BOARD_SHRINK = 0.89;
 const GROW_MAX = 1.2;
 const TOP = 16, WELL_GAP = 18, GATE_GAP = 32, EDGE = 10, SIDE = 16;
 const LOGO_ABOVE = 109, FRAME_BELOW = 48, FRAME_SIDE = 38;
-const CAST_REACH = 1102, CAST_ABOVE_PORTRAIT = 388;
+// CAST_REACH: from the board's left edge to the sun priest's staff tip at its widest swing (cast, 762 in
+// dragonCastExtents.json): 588 board + 68 frame + CAST_GAP 40 + (762 + 386) x 0.98*490/1454 = 1076
+const CAST_REACH = 1076, CAST_ABOVE_PORTRAIT = 388;
+// house rule D7 (11-15, Bounty Blade, "like Wild Alchemy"): the board is centred, the bet bar on the same
+// centre line under it, the cast in the strip to its right ~3% of the width off the frame; a wide board
+// takes at most BOARD_MAX_W of the width
+const BOARD_MAX_W = 0.58;
 // the Buy Bonus gate spans 2 x 208 standard units per unit of buyBonusPlateScale, centred on
 // the rail (measured on the art, whose palace gate fills its whole 640 canvas)
 const GATE_HALF_PER_PLATE = 208;
@@ -146,16 +152,23 @@ function boardStage(base: BoardPlace, main: { width: number; height: number }, s
 	const barTop = std.height - uiTheme.barHeight;
 	const well = (barTop + (0.5 - artGeometry.bar.panel.h / 2) * (uiTheme.barHeight - uiTheme.barFrameBottom)) * k;
 	const gateRight = (uiTheme.railWidth * 0.5 + GATE_HALF_PER_PLATE * uiTheme.buyBonusPlateScale) * k;
-	const top = TOP * k, foot = well - WELL_GAP * k, minX = gateRight + GATE_GAP * k, maxX = main.width - EDGE * k;
+	// the bar sits on the screen's bottom edge: on a screen taller than the 16:9 box (4:3) that is below the
+	// box, so the board's foot follows it down (D7: the board stands on the bar at every aspect)
+	const canvas = stateLayoutDerived.canvasSizes?.();
+	const scaleOnScreen = (main as { scale?: number }).scale ?? 0;
+	const below = canvas && scaleOnScreen > 0 ? Math.max(0, (canvas.height / scaleOnScreen - main.height) / 2) : 0;
+	const top = TOP * k, foot = well - WELL_GAP * k + below, maxX = main.width - EDGE * k, cx = main.width / 2;
+	void gateRight; void GATE_GAP; // (the Buy Bonus gate now sits under the board's left corner, in the bar group)
 	const byHeight = (foot - top) / (LOGO_ABOVE + BH + FRAME_BELOW);
-	const byWidth = (maxX - minX) / (FRAME_SIDE + CAST_REACH);
-	const scale = Math.min(cap, byHeight, byWidth);
-	if (scale <= base.scale) return base;
-	// between the gate and the staff's reach; between the box top and the strip
-	const boardLeft = (minX + FRAME_SIDE * scale + maxX - CAST_REACH * scale) / 2;
-	const slack = foot - top - (LOGO_ABOVE + BH + FRAME_BELOW) * scale;
-	const boardTop = top + slack / 2 + LOGO_ABOVE * scale;
-	return { x: boardLeft + (BW / 2) * scale, y: boardTop + (BH / 2) * scale, scale };
+	// centred: the staff's widest swing stays EDGE inside the right edge; the framed board within BOARD_MAX_W
+	const byReach = (maxX - cx) / (CAST_REACH - BW / 2);
+	const byMaxW = (BOARD_MAX_W * main.width) / (BW + 2 * FRAME_SIDE);
+	const scale = Math.min(cap, byHeight, byReach, byMaxW);
+	// standing on the strip (D7: the frame's foot WELL_GAP above the bar, never floating mid-screen);
+	// whatever height is left over stays above the wordmark
+	const boardTop = foot - (BH + FRAME_BELOW) * scale;
+	void top;
+	return { x: cx, y: boardTop + (BH / 2) * scale, scale };
 }
 
 const boardLayout = () => {

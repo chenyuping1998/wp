@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { uiTheme } from 'components-ui-pixi';
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
@@ -36,7 +37,11 @@
 		}
 		const board = context.stateGameDerived.boardLayout();
 		const main = context.stateLayoutDerived.mainLayout();
-		return (board.y + board.height * 0.5 + main.height) * 0.5;
+		const mid = (board.y + board.height * 0.5 + main.height) * 0.5;
+		if (context.stateLayoutDerived.layoutType() === 'portrait') return mid;
+		// landscape: never on the bet bar (the board stands on it since D7, 11-17; the line sat over BALANCE)
+		const barTop = main.height - uiTheme.barHeight * (main.width / context.stateLayoutDerived.mainLayoutStandard().width);
+		return Math.min(mid, barTop - 8);
 	});
 </script>
 

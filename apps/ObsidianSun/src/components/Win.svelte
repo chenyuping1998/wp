@@ -303,9 +303,11 @@
 				{/if}
 
 				<MainContainer>
+					<!-- landscape: lifted a little (the board stands on the bet bar since D7, 11-17), so the
+					     PRESS ANYWHERE line fits between the amount and the bar -->
 					<Container
 						x={context.stateGameDerived.boardLayout().x}
-						y={context.stateGameDerived.boardLayout().y}
+						y={context.stateGameDerived.boardLayout().y - (context.stateLayoutDerived.layoutType() === 'portrait' ? 0 : 52)}
 					>
 						{#if isBigWin}
 							{@const alias = shownData?.alias ?? 'big'}

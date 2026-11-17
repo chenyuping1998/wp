@@ -426,6 +426,10 @@
   type Mapping = { cue: string; rate?: number; volume?: number };
   const SILENT: Mapping = { cue: "", volume: 0 };
   const sfx = (cue: DragonCue, rate = 1, volume = 1): Mapping => ({ cue, rate, volume });
+  // the stone slab set down per reel sits under the win sounds (Dragon Tide 11-16, Stone 「停輪音效有點突兀」:
+  // a stop that climbs like a beep scale at hero-beat level). This file peaks at -9 dB RMS (score_1: -12),
+  // so x0.45 puts it ~4 dB under the first win frame, ~5 dB under it in the bright band.
+  const REEL_STOP_VOLUME = 0.45;
   // this spin's link number, 1-5 (link 5 and on stay on 5; every reveal starts again at 1)
   const link = () => Math.max(1, Math.min(5, context.stateGame.tumbleChain || 1));
   const freegame = () => context.stateGame.gameType === "freegame";
@@ -437,11 +441,12 @@
     sfx_btn_general: sfx("sfx_button"),
     sfx_btn_spin: sfx("sfx_spin_press"),
     // one drop on jade per reel, a step up each reel
-    sfx_reel_stop_1: sfx("sfx_reel_stop", 0.92),
-    sfx_reel_stop_2: sfx("sfx_reel_stop", 1),
-    sfx_reel_stop_3: sfx("sfx_reel_stop", 1.09),
-    sfx_reel_stop_4: sfx("sfx_reel_stop", 1.19),
-    sfx_reel_stop_5: sfx("sfx_reel_stop", 1.3),
+    // a small step per reel only (Dragon Tide 11-16: x0.92 -> x1.30 read as a beep scale)
+    sfx_reel_stop_1: sfx("sfx_reel_stop", 0.96, REEL_STOP_VOLUME),
+    sfx_reel_stop_2: sfx("sfx_reel_stop", 0.98, REEL_STOP_VOLUME),
+    sfx_reel_stop_3: sfx("sfx_reel_stop", 1, REEL_STOP_VOLUME),
+    sfx_reel_stop_4: sfx("sfx_reel_stop", 1.02, REEL_STOP_VOLUME),
+    sfx_reel_stop_5: sfx("sfx_reel_stop", 1.05, REEL_STOP_VOLUME),
     // the gong, a step up for each gate already on the board
     sfx_scatter_stop_1: sfx("sfx_gate_land", 1),
     sfx_scatter_stop_2: sfx("sfx_gate_land", 1.06),
@@ -474,8 +479,8 @@
     sfx_multiplier_update: sfx("sfx_win_multiply"),
     sfx_multiplier_win: sfx("sfx_pearl_add"),
     // a column of the refill settling: a light drop (the refill itself is sfx_refill)
-    sfx_royals_landing: sfx("sfx_reel_stop", 1, 0.6),
-    sfx_symbols_landing: sfx("sfx_reel_stop", 1, 0.6),
+    sfx_royals_landing: sfx("sfx_reel_stop", 1, 0.6 * REEL_STOP_VOLUME),
+    sfx_symbols_landing: sfx("sfx_reel_stop", 1, 0.6 * REEL_STOP_VOLUME),
     sfx_winlevel_end: sfx("sfx_bigwin_end"),
     // the win frame: resolved per link in mappedCue
     sfx_winlevel_nice: sfx("sfx_score_1"),
