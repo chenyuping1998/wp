@@ -119,9 +119,11 @@
 		<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.62} />
 
 		<MainContainer>
+			<!-- landscape: lifted like the big win (the board stands on the bar since D7, 11-17) so the
+			     PRESS ANYWHERE line under it never covers the mode / cost lines (self-check 11-17 [174]) -->
 			<Container
 				x={context.stateGameDerived.boardLayout().x}
-				y={context.stateGameDerived.boardLayout().y}
+				y={context.stateGameDerived.boardLayout().y - (context.stateLayoutDerived.layoutType() === 'portrait' ? 0 : 52)}
 			>
 				<!-- the gold water gate the free game ends on; its cream plaque carries the text -->
 				<Sprite

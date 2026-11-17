@@ -38,7 +38,8 @@
 		const board = context.stateGameDerived.boardLayout();
 		const main = context.stateLayoutDerived.mainLayout();
 		const mid = (board.y + board.height * 0.5 + main.height) * 0.5;
-		if (context.stateLayoutDerived.layoutType() === 'portrait') return mid;
+		// portrait: just under the frame (halfway down it ran into the turbo button on the right; self-check 11-17)
+		if (context.stateLayoutDerived.layoutType() === 'portrait') return Math.min(mid, board.y + (board.height * 0.5 + 48) * board.scale + 64);
 		// landscape: never on the bet bar (the board stands on it since D7, 11-17; the line sat over BALANCE)
 		const barTop = main.height - uiTheme.barHeight * (main.width / context.stateLayoutDerived.mainLayoutStandard().width);
 		return Math.min(mid, barTop - 8);

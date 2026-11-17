@@ -34,7 +34,7 @@
 	// greying them, Spin stays pressable when the balance is short so the player
 	// is told why, the menu's speaker is drawn (no emoji) and its panel is
 	// opaque, and the bar tells the background where the props' row starts.
-	import { GraphicsPath, Matrix } from 'pixi.js';
+	import { GraphicsPath, Matrix, CanvasTextMetrics, TextStyle } from 'pixi.js';
 	import { BUY_ICON } from '../../game/buyIcon';
 	import { Tween } from 'svelte/motion';
 	import { MainContainer } from 'components-layout';
@@ -180,9 +180,20 @@
 		bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount),
 	);
 	const showWin = $derived(stateBet.winBookEventAmount > 0);
-	let balanceWidth = $state(150);
-	let balanceLabelWidth = $state(0);
-	let winWidth = $state(0);
+	const text = (size: number, fill: number, weight = '800') => ({
+		fontFamily: FONT,
+		fontWeight: weight as '800',
+		fontSize: size,
+		fill,
+	});
+	// (self-check 11-17 [219]: the Text onresize callback fires before the text updates and reports the
+	// scaled, previous width, so these never followed the amount - long amounts ran past the bet box and
+	// onto the arrows. The widths are measured here from the string and its style instead.)
+	const measure = (str: string, style: ReturnType<typeof text>) =>
+		typeof document === 'undefined' ? 0 : CanvasTextMetrics.measureText(str, new TextStyle(style)).width;
+	const balanceWidth = $derived(Math.max(150, measure(replay ? '—' : balanceText, text(38, WHITE))));
+	const balanceLabelWidth = $derived(measure(i18nDerived.balance(), text(22, GOLD, '700')));
+	const winWidth = $derived(measure(winText, text(38, GOLD)));
 	// WIN starts past the wider of BALANCE's caption and its amount: with a dash
 	// for the amount (replay) the template's WIN sat on the caption (fixed in
 	// Pickle Panic's copy first, 2026-11-10)
@@ -238,7 +249,7 @@
 		barFade.set(buyMenuOpen ? 0 : 1);
 	});
 
-	let betValueWidth = $state(100);
+	const betValueWidth = $derived(measure(numberToCurrencyString(stateBetDerived.betCost()), text(36, WHITE)));
 	const betValueScale = $derived(Math.min(1, (BETBOX.w - 18) / Math.max(1, betValueWidth)));
 
 	const openBetMenu = (event:FederatedPointerEvent) => {
@@ -368,12 +379,6 @@
 	});
 
 	// ── drawing helpers ────────────────────────────────────────────────────────
-	const text = (size: number, fill: number, weight = '800') => ({
-		fontFamily: FONT,
-		fontWeight: weight as '800',
-		fontSize: size,
-		fill,
-	});
 
 	// ── icons, redrawn off the reference at 5-8x zoom (2026-11-07) ────────────
 
@@ -651,14 +656,12 @@
 				anchor={{ x: 0, y: 0.5 }}
 				text={i18nDerived.balance()}
 				style={text(22, GOLD, '700')}
-				onresize={({ width }) => (balanceLabelWidth = width)}
 			/>
 			<Text
 				y={12}
 				anchor={{ x: 0, y: 0.5 }}
 				text={replay ? '—' : balanceText}
 				style={text(38, WHITE)}
-				onresize={({ width }) => (balanceWidth = width)}
 			/>
 			{#if showWin}
 				<Text x={winX} y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.win()} style={text(22, GOLD, '700')} />
@@ -668,7 +671,6 @@
 					anchor={{ x: 0, y: 0.5 }}
 					text={winText}
 					style={text(38, GOLD)}
-					onresize={({ width }) => (winWidth = width)}
 				/>
 			{/if}
 		</Container>
@@ -708,7 +710,6 @@
 				scale={betValueScale}
 				text={numberToCurrencyString(stateBetDerived.betCost())}
 				style={text(36, idle&&!replay&&(hover==='bet'||pressed==='bet')?INK:WHITE)}
-				onresize={({ width }) => (betValueWidth = width)}
 			/>
 		</Container>
 

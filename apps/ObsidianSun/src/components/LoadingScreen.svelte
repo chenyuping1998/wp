@@ -2,7 +2,7 @@
 	import { Graphics, Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 	import { FadeContainer } from 'components-pixi';
-	import { MainContainer } from 'components-layout';
+	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
 	import { TITLE_FONT } from '../game/fonts';
@@ -60,16 +60,11 @@
 			height={1080 * bgCover}
 		/>
 
-		<!-- a light wash keeps the busy plaza behind the lettering -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				g.rect(0, 0, w, h).fill({ color: 0x1e4950, alpha: 0.28 });
-				g.rect(0, h * 0.72, w, h * 0.28).fill({ color: 0x1e4950, alpha: 0.18 });
-			}}
-		/>
+	</MainContainer>
+	<!-- a light wash keeps the busy plaza behind the lettering: the whole canvas (self-check 11-17: a
+	     rectangle drawn from the game box left a hard-edged dark block over the top-left as it faded) -->
+	<CanvasSizeRectangle backgroundColor={0x1e4950} backgroundAlpha={0.33} />
+	<MainContainer>
 
 		{#if !context.stateApp.loaded}
 		<Sprite

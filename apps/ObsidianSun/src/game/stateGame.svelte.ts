@@ -118,6 +118,7 @@ const BOARD_SHRINK = 0.89;
 // Margins are standard-layout units; everything else is measured in board units on the art
 // (frame and wordmark: boardFrameScene; cast reach: dragonCastExtents.json, MG cast / win_big).
 const GROW_MAX = 1.2;
+const BAR_CLEAR = 10;
 const TOP = 16, WELL_GAP = 18, GATE_GAP = 32, EDGE = 10, SIDE = 16;
 const LOGO_ABOVE = 109, FRAME_BELOW = 48, FRAME_SIDE = 38;
 // CAST_REACH: from the board's left edge to the sun priest's staff tip at its widest swing (cast, 762 in
@@ -157,7 +158,10 @@ function boardStage(base: BoardPlace, main: { width: number; height: number }, s
 	const canvas = stateLayoutDerived.canvasSizes?.();
 	const scaleOnScreen = (main as { scale?: number }).scale ?? 0;
 	const below = canvas && scaleOnScreen > 0 ? Math.max(0, (canvas.height / scaleOnScreen - main.height) / 2) : 0;
-	const top = TOP * k, foot = well - WELL_GAP * k + below, maxX = main.width - EDGE * k, cx = main.width / 2;
+	// the frame's foot (its corner suns) clears the bar's top rim, not just its inner well (self-check 11-17:
+	// the bar covered the lower half of both corner suns)
+	void well;
+	const top = TOP * k, foot = (barTop - BAR_CLEAR) * k + below, maxX = main.width - EDGE * k, cx = main.width / 2;
 	void gateRight; void GATE_GAP; // (the Buy Bonus gate now sits under the board's left corner, in the bar group)
 	const byHeight = (foot - top) / (LOGO_ABOVE + BH + FRAME_BELOW);
 	// centred: the staff's widest swing stays EDGE inside the right edge; the framed board within BOARD_MAX_W

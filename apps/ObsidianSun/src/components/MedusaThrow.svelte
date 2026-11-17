@@ -193,8 +193,8 @@
 	const plate = $derived(
 		portrait
 			? { x: PLATE_WIDTH * 0.2, y: -PLATE_HEIGHT * 1.35 }
-			// (-40: the tier 3-4 plates are wider and reached 9-29 units into the frame's left bar)
-			: { x: -PLATE_WIDTH * 0.76 - 40, y: BOARD_SIZES.height * 0.45 },
+			// (-55: the tier 3-4 plates are wider and reached 9-29 units into the frame's left bar)
+			: { x: -PLATE_WIDTH * 0.76 - 55, y: BOARD_SIZES.height * 0.45 },
 	);
 	// the ×N sits on the plaque at the right; the pearl window is on the left
 	const plateValue = $derived({ x: plate.x + WELL_X, y: plate.y + WELL_H * 0.14 });
