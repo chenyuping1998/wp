@@ -30,10 +30,13 @@
 		| { type: 'hypnoWatchReveal'; pace: WinPace; count: number; top?: number }
 		| { type: 'hypnoWatchSettle'; pace: WinPace; wasted: boolean }
 		| { type: 'hypnoWatchClear' }
+		| { type: 'hypnoWatchShift'; shifts: WatchShift[]; settled: Promise<void> }
 		| { type: 'medusaTotalShow' }
 		| { type: 'medusaTotalHide' };
 
 	export type WatchDrop = { value: number; x: number; fromY: number; toY: number; delayMs: number; durationMs: number };
+	/** A pearl already on the board whose cell falls in a tumble: it rides `y()` until `settled`, then rests at `toY`. */
+	export type WatchShift = { x: number; fromY: number; toY: number; y: () => number };
 </script>
 
 <script lang="ts">
@@ -43,10 +46,12 @@
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
+	import type { RawSymbol } from '../game/types';
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, NUMBER_FACE_NAME } from '../game/fonts';
 	import {symbolIdleClock,useSymbolIdleClock} from '../game/symbolIdleClock.svelte';
 	import {
 		BOARD_SIZES,
+		BOARD_DIMENSIONS,
 		REEL_PADDING,
 		SYMBOL_SIZE,
 		orbKeyFor,
@@ -137,6 +142,8 @@
 	onMount(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const change=()=>reducedMotion=media.matches;change();media.addEventListener('change',change);return()=>media.removeEventListener('change',change);});
 
 	let orbs = $state<Orb[]>([]);
+	// dev only (the branch is dropped from the build): QA reads where the pearls are drawn
+	if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__orbsDebug = () => ({ orbs: orbs.filter((o) => o.cell).map((o) => ({ x: o.x, y: o.y, value: o.value })), readout: pop !== null || amount !== null });
 	let gaze = $state(0);
 	let gazeProgress=$state(-1);
 	let baseAmount=$state('');
@@ -559,46 +566,58 @@
 			// Follow the actual reel carriers, including turbo/stop and landing bounce.
 			// The reserved raw symbol draws no totem from the moment it is installed.
 			watchesLanded = new Promise<void>((resolve) => {
-				const ids = new Map<string, number>();
-				const impacts = new Set<string>();
-				const shown = new Set<string>();
+				// keyed by the pearl itself, not by its slot: a pearl seen in two slots while its reel
+				// drops was counted twice, the count was met early and a pearl still falling was never
+				// drawn (Stone 11-17, a blank cell in the free game)
+				const ids = new Map<RawSymbol, number>();
+				const cellOf = new Map<RawSymbol, { reel: number; slot: number }>();
+				const impacts = new Set<RawSymbol>();
+				const shown = new Set<RawSymbol>();
 				const started = performance.now();
 				const follow = () => {
 					if (!alive) { resolve(); return; }
-					let landed = 0;
+					const landed = new Set<RawSymbol>();
 					const allStopped = context.stateGame.board.every((reel) => reel.reelState.motion === 'stopped');
 					context.stateGame.board.forEach((reel, reelIndex) => {
 						reel.reelState.symbols.forEach((symbol, slot) => {
-							const value = symbol.rawSymbol.watchValue;
-							if (value === undefined || previousRaw.has(symbol.rawSymbol)) return;
-							const key = `${reelIndex}:${slot}`;
-							let id = ids.get(key);
+							const raw = symbol.rawSymbol;
+							const value = raw.watchValue;
+							if (value === undefined || previousRaw.has(raw)) return;
+							cellOf.set(raw, { reel: reelIndex, slot });
+							let id = ids.get(raw);
 							if (id === undefined) {
-								id = nextId++; ids.set(key, id);
+								id = nextId++; ids.set(raw, id);
 								orbs = [...orbs, { id, value, x: getSymbolX(reelIndex), y: symbol.symbolY.current, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1 }];
 							}
 							const y = symbol.symbolY.current;
-							update(id, { y, alpha: Math.max(0, Math.min(1, (y + 20) / 60)) });
+							update(id, { x: getSymbolX(reelIndex), y, alpha: Math.max(0, Math.min(1, (y + 20) / 60)) });
 							// reference FX1: the strike is timed off the pearl's own cell (it lands into
 							// its bounce here), not off the whole column coming to rest
 							if (reel.reelState.motion === 'stopped' || y >= getSymbolY(slot - 1) - SYMBOL_SIZE * 0.2) {
-								if (!shown.has(key)) {
-									shown.add(key);
+								if (!shown.has(raw)) {
+									shown.add(raw);
 									broadcast({ type: 'soundMedusa', cue: 'pearlShow', value, speed: fast ? 1.25 : 1 });
 								}
 								// an x100+ pearl is struck once the WHOLE board has landed (ATG red ball:
 								// the knock comes on a finished board, not while the other reels still fall)
 								if (value >= HEAVY && !allStopped) return;
-								landed++;
-								if (!impacts.has(key)) {
-									impacts.add(key);
+								landed.add(raw);
+								if (!impacts.has(raw)) {
+									impacts.add(raw);
 									reveals.push(revealWatch(id, getSymbolX(reelIndex), y, value, fast, freegame, value >= HEAVY ? 0 : STRIKE_DELAY_MS));
 								}
 							}
 						});
 					});
-					if (landed >= count || performance.now() - started > 12000) void Promise.all(reveals).then(() => resolve());
-					else requestAnimationFrame(follow);
+					// follow until the reels are at rest too: a pearl counts as landed a fifth of a cell
+					// early, and the last one read used to stay there, off its cell, until the next spin
+					if ((landed.size >= count && allStopped) || performance.now() - started > 12000) {
+						for (const [raw, id] of ids) {
+							const cell = cellOf.get(raw);
+							if (cell) update(id, { x: getSymbolX(cell.reel), y: getSymbolY(cell.slot - 1) });
+						}
+						void Promise.all(reveals).then(() => resolve());
+					} else requestAnimationFrame(follow);
 				};
 				requestAnimationFrame(follow);
 			});
@@ -609,6 +628,7 @@
 		hypnoWatchSettle: async ({ pace, wasted }) => {
 			const fast = pace === 'turbo' || pace === 'turboFreegame';
 			await watchesLanded;
+			reconcileWatches();
 			const big = orbs.filter((orb) => orb.cell && orb.value >= HEAVY);
 			if (!big.length) return;
 			const k = fast ? SETTLE.turbo : 1;
@@ -624,6 +644,27 @@
 		},
 		hypnoWatchDrop: (event) => {
 			watchesLanded = dropWatches(event);
+		},
+		// Stone 11-17 「盤面有時候會有空白格」: when cells under a pearl burst, the pearl's cell falls
+		// and the pearl has to fall with it. It used to stay where it was, over the symbol that
+		// dropped into its old cell, and its own cell showed nothing (the cell draws no totem).
+		hypnoWatchShift: ({ shifts, settled }) => {
+			const riders = shifts.flatMap((shift) => {
+				const orb = orbs.find((o) => o.cell && Math.abs(o.x - shift.x) < 2 && Math.abs(o.y - shift.fromY) < SYMBOL_SIZE * 0.3);
+				return orb ? [{ id: orb.id, shift }] : [];
+			});
+			if (!riders.length) return;
+			let done = false;
+			void settled.then(() => {
+				done = true;
+				if (alive) for (const rider of riders) update(rider.id, { y: rider.shift.toY });
+			});
+			const follow = () => {
+				if (!alive || done) return;
+				for (const rider of riders) update(rider.id, { y: rider.shift.y() });
+				requestAnimationFrame(follow);
+			};
+			requestAnimationFrame(follow);
 		},
 		// The watches leave with the board on the next spin (actor preSpin, or the
 		// reveal inside a feature): each follows its reserved carrier as it falls out,
@@ -680,6 +721,45 @@
 
 		},
 	});
+
+	/**
+	 * Board at rest (after a board's pearls struck, after every tumble): every pearl cell has its
+	 * pearl drawn on it, and no pearl rests on a cell that holds none (Stone 11-17, a blank cell in
+	 * the free game: a cell that holds a pearl draws no totem, so a missing pearl leaves it empty).
+	 */
+	const reconcileWatches = () => {
+		const board = context.stateGame.board;
+		if (board.some((reel) => reel.reelState.motion !== 'stopped')) return;
+		const fixes: string[] = [];
+		const used = new Set<number>();
+		board.forEach((reel, reelIndex) => {
+			reel.reelState.symbols.forEach((symbol, slot) => {
+				const value = symbol.rawSymbol.watchValue;
+				if (slot < 1 || slot > BOARD_DIMENSIONS.y || value === undefined) return;
+				const x = getSymbolX(reelIndex), y = getSymbolY(slot - 1);
+				const orb = orbs.find((o) => o.cell && !used.has(o.id) && Math.abs(o.x - x) < 2 && Math.abs(o.y - y) < SYMBOL_SIZE * 0.45);
+				if (orb) {
+					used.add(orb.id);
+					if (orb.y !== y) update(orb.id, { y });
+					return;
+				}
+				const id = nextId++;
+				used.add(id);
+				orbs = [...orbs, { id, value, x, y, scale: CELL_SCALE, alpha: 1, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1 }];
+				fixes.push(`added ${value}x at reel ${reelIndex} row ${slot}`);
+			});
+		});
+		const strays = orbs.filter((o) => o.cell && !used.has(o.id));
+		if (strays.length) {
+			orbs = orbs.filter((o) => !strays.includes(o));
+			fixes.push(...strays.map((o) => `removed ${o.value}x at x ${Math.round(o.x)} y ${Math.round(o.y)}`));
+		}
+		if (fixes.length && import.meta.env.DEV) {
+			console.warn('[pearls] board and pearls disagreed:', fixes.join('; '));
+			const log = ((window as unknown as Record<string, unknown>).__pearlFixes ??= []) as string[];
+			log.push(...fixes);
+		}
+	};
 
 	const drawHeavy = (g: PixiGraphics) => {
 		g.clear();

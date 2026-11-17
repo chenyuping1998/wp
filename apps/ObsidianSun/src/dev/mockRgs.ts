@@ -36,12 +36,13 @@ export const installMockRgs = async () => {
 	// dynamic import from the devtools does not work: `state-shared` is a bare
 	// specifier the browser cannot resolve, and importing by path would create a
 	// second copy of every singleton rather than the ones the game is using.
-	const [shared, game, emitter, utils, layout] = await Promise.all([
+	const [shared, game, emitter, utils, layout, xstate] = await Promise.all([
 		import('state-shared'),
 		import('../game/stateGame.svelte'),
 		import('../game/eventEmitter'),
 		import('../game/utils'),
 		import('../game/stateLayout'),
+		import('../game/stateXstate'),
 	]);
 	(window as unknown as Record<string, unknown>).__ef = {
 		...shared,
@@ -49,6 +50,7 @@ export const installMockRgs = async () => {
 		...emitter,
 		...utils,
 		...layout,
+		...xstate,
 	};
 
 	// The press-to-continue gate is a Pixi hit area, which cannot be driven from a
@@ -102,6 +104,7 @@ export const installMockRgs = async () => {
 		'bonusRetrigger',
 	];
 	const forced = params.get('book');
+	const latencyMs = Number(params.get('latency') ?? 0);
 	const sequence: DevBook[] = forced
 		? (books[forced] ?? [])
 		: ORDER.flatMap((key) => books[key] ?? []);
@@ -130,6 +133,8 @@ export const installMockRgs = async () => {
 		const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 
 		if (!url.includes('mock.local')) return realFetch(input as RequestInfo, init);
+		// &latency=ms: each play / end-round answers this late, like the live RGS over the network
+		if (latencyMs > 0 && (url.endsWith('/wallet/play') || url.endsWith('/wallet/end-round'))) await new Promise((resolve) => setTimeout(resolve, latencyMs));
 
 		if (url.endsWith('/wallet/authenticate')) {
 			return json({

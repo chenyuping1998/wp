@@ -88,9 +88,14 @@ export const playBet = async (bet: Bet) => {
 		// anyway, so there is nothing left to protect by staying stuck.
 		console.error('[ObsidianSun] round aborted', error);
 	}
-	// Let the finished board sit before the spin button comes back. Enabling it on
-	// the same tick the last event resolves means an autoplay or a held spin can
-	// start tearing the board down while the player is still reading it.
+};
+
+/**
+ * Let the finished board sit before the spin button comes back. Enabling it on the same tick the last
+ * event resolves means an autoplay or a held spin can start tearing the board down while the player is
+ * still reading it. The round machine runs this alongside end-round (actor.ts onRoundEndHold).
+ */
+export const roundEndHold = async () => {
 	await waitForTimeout(stateBet.isTurbo ? ROUND_END_HOLD_MS_FAST : ROUND_END_HOLD_MS);
 	eventEmitter.broadcast({ type: 'stopButtonEnable' });
 };

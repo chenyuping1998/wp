@@ -6,7 +6,7 @@ import { createPrimaryMachines, createIntermediateMachines, createGameActor } fr
 
 import type { Bet } from './typesBookEvent';
 import { stateXstateDerived } from './stateXstate';
-import { playBet, convertTorResumableBet } from './utils';
+import { playBet, roundEndHold, convertTorResumableBet } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
@@ -55,6 +55,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		await playBet(bet);
 	},
 	checkIsBonusGame: (bet) => checkIsMultipleRevealEvents({ bookEvents: bet.state }),
+	onRoundEndHold: roundEndHold,
 });
 
 const intermediateMachines = createIntermediateMachines(primaryMachines);

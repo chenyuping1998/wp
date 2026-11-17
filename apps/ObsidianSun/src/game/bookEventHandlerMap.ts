@@ -10,7 +10,7 @@ import { winLevelMap, type WinLevelData } from './winLevelMap';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position, RawSymbol, SymbolName } from './types';
-import { BOARD_DIMENSIONS } from './constants';
+import { BOARD_DIMENSIONS, ROUND_END_HOLD_MS_FAST } from './constants';
 import config from './config';
 import { featureTotal } from './featureTotal';
 import { plaqueLevelForAmount } from './winTiers';
@@ -106,7 +106,12 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
-const TURBO_DEAD_BOARD_HOLD_MS = 500;
+// house rule A7: in turbo a board that pays nothing stands ~0.5 s. In the base game the round-end pause
+// (utils roundEndHold, ROUND_END_HOLD_MS_FAST) is part of that half second, so this is only the rest: it
+// was 500 on its own and a dead base board stood 0.8 s (Stone 11-17: base-game turbo a little slow).
+// A free spin has no round-end pause before the next one, so there it is the whole half second.
+const TURBO_DEAD_BOARD_MS = 500;
+const turboDeadBoardHoldMs = () => (stateGame.gameType === 'freegame' ? TURBO_DEAD_BOARD_MS : TURBO_DEAD_BOARD_MS - ROUND_END_HOLD_MS_FAST);
 
 /** Pace tier shared by the win marks and anything else that has four speeds. */
 const currentPace = () =>
@@ -164,7 +169,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		} else if (stateBet.isTurbo && bookEvents[bookEvents.indexOf(bookEvent) + 1]?.type !== 'winInfo') {
 			// house rule A7 (11-15): in turbo a board that pays nothing still stays ~0.5 s so it can be read
 			// before the next spin (autoplay, free spins) takes it away
-			await waitForTimeout(TURBO_DEAD_BOARD_HOLD_MS);
+			await waitForTimeout(turboDeadBoardHoldMs());
 		}
 
 	},

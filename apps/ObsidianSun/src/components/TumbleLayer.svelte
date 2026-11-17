@@ -69,7 +69,39 @@
 		return Array.from({ length: count }, (_, i) => pool[Math.round(((i + 0.5) * pool.length) / count - 0.5)]);
 	};
 
-	const runTumble = async ({ explodingSymbols, newSymbols, watches = [], pace = 'normal' }: { explodingSymbols: Position[]; newSymbols: RawSymbol[][]; watches?: number[]; pace?: WinPace }) => {
+	/**
+	 * Pearls already on the board fall with their cells when cells under them burst (Stone 11-17,
+	 * a blank cell in the free game). MedusaThrow draws the pearl, so it is told which carrier to
+	 * ride; a column that has settled reports its final cell (the carriers are then re-dealt).
+	 */
+	const runTumble = async (event: { explodingSymbols: Position[]; newSymbols: RawSymbol[][]; watches?: number[]; pace?: WinPace }) => {
+		const board = context.stateGame.board;
+		const removed = new Map<number, number[]>();
+		for (const pos of event.explodingSymbols) {
+			if (!removed.has(pos.reel)) removed.set(pos.reel, []);
+			removed.get(pos.reel)!.push(pos.row);
+		}
+		const settledReels = new Set<number>();
+		const shifts = [...removed].flatMap(([reel, rows]) => {
+			const symbols = board[reel].reelState.symbols;
+			const plan = planCascadeColumn(symbols.map((s) => s.rawSymbol), rows, event.newSymbols[reel] ?? [], BOARD_DIMENSIONS.y);
+			return plan.moves
+				.filter((move) => !move.incoming && move.from !== move.to && move.rawSymbol.watchValue !== undefined)
+				.map((move) => {
+					const carrier = symbols[move.carrier];
+					return { x: getSymbolX(reel), fromY: slotY(move.from), toY: slotY(move.to), y: () => (settledReels.has(reel) ? slotY(move.to) : carrier.symbolY.current) };
+				});
+		});
+		let settle = () => {};
+		if (shifts.length) context.eventEmitter.broadcast({ type: 'hypnoWatchShift', shifts, settled: new Promise<void>((resolve) => (settle = resolve)) });
+		try {
+			await runCascade(event, settledReels);
+		} finally {
+			settle();
+		}
+	};
+
+	const runCascade = async ({ explodingSymbols, newSymbols, watches = [], pace = 'normal' }: { explodingSymbols: Position[]; newSymbols: RawSymbol[][]; watches?: number[]; pace?: WinPace }, settledReels: Set<number>) => {
 		let bookPearlCells: { reel: number; row: number; rows: number; rank: number; value: number }[] = [];
 		const run = ++generation, current = () => alive && run === generation;
 		const timing = tumbleTiming({ chain: context.stateGame.tumbleChain, turbo: stateBet.isTurbo, turboLevel: stateBet.turboLevel });
@@ -192,6 +224,7 @@
 			// Settle THIS column when it arrives. Waiting for all six columns made
 			// every landing squash start together and removed the staggered impact.
 			reel.setSymbolsWithRawSymbols(plan.column);
+			settledReels.add(reelIndex);
 			reel.reelState.symbols.forEach((symbol, slot) => { void symbol.symbolY.set(slotY(slot), { duration: 0 }); });
 			for (const move of moving) {
 				const symbol = reel.reelState.symbols[move.to]; symbol.symbolState = 'land';

@@ -87,6 +87,8 @@ type Options<TBet extends BaseBet> = {
 	onNewGameError: () => any;
 	onPlayGame: (bet: TBet) => Promise<void>;
 	checkIsBonusGame: (bet: TBet) => boolean;
+	/** The finished board's pause before the next round can start; end-round is sent during it, not after it. */
+	onRoundEndHold?: () => Promise<void>;
 };
 
 function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
@@ -97,6 +99,7 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		onNewGameError,
 		onPlayGame,
 		checkIsBonusGame,
+		onRoundEndHold,
 	} = options;
 
 	const BET_TYPE_METHODS_MAP = {
@@ -154,9 +157,22 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		// converges here. Check immediately before the request, using the selected
 		// mode's full multiplier, so an unaffordable round never reaches /wallet/play.
 		requireAffordablePlay();
-		await onNewGameStart();
-
-		const data = await handleRequestBet({ onError: onNewGameError });
+		// The request goes out as the old board starts to leave, not after it has left: on the live
+		// RGS a round used to wait a whole network round trip on top of the board-out (Obsidian Sun,
+		// Stone 2026-11-17: turbo feels slow). Both finish before the round plays; a failed request
+		// restores the board only once the board-out is over.
+		const leaving = Promise.resolve(onNewGameStart());
+		const requested = handleRequestBet({ onError: () => undefined }).then(
+			(data) => ({ data, failed: false as const }),
+			(error: unknown) => ({ error, failed: true as const }),
+		);
+		await leaving;
+		const result = await requested;
+		if (result.failed) {
+			onNewGameError();
+			throw result.error;
+		}
+		const data = result.data;
 
 		if (data) {
 			if (data.balance) {
@@ -214,10 +230,10 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 	const endGame = fromPromise<void, { bet: TBet | null; rawBet: TBet | null }>(
 		async ({ input }) => {
 			const targetBet = input.rawBet || input.bet;
-			if (targetBet) {
-				const betType = getBetType({ bet: targetBet });
-				await BET_TYPE_METHODS_MAP[betType].endGame();
-			}
+			// end-round runs while the finished board stands, so the player does not wait for the
+			// network after the pause (it used to come after it)
+			const ending = targetBet ? BET_TYPE_METHODS_MAP[getBetType({ bet: targetBet })].endGame() : Promise.resolve();
+			await Promise.all([ending, onRoundEndHold?.()]);
 			// A BOUGHT round is one round. Bought through the feature menu's confirm,
 			// the mode was set and `bet` broadcast, and nothing set it back — the spin
 			// button and autoplay reset a buy mode, the confirm path never did. So
