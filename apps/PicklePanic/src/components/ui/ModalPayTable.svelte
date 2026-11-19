@@ -100,453 +100,308 @@
 		});
 		return { name, img: imgSrc(name), label: SYMBOL_LABEL[name] ?? name, pays };
 	});
+	// REVIEW 2026-11-18 ("The Game Info could be more polished"): the table was a
+	// narrow cream list with 40 px icons, the royals overprinted with a second
+	// black letter, and every row the same weight. It is now laid out like the
+	// board: specials as feature cards, premiums and royals on the game's own
+	// paper symbol cards at a size the art can be seen, pays as big figures.
+	const paper = (assets.gbSymbolPaper as { src?: string } | undefined)?.src ?? '';
+	const specials = rows.filter((r) => ['W', 'P', 'S'].includes(r.name));
+	const premiums = rows.filter((r) => /^H\d$/.test(r.name));
+	const royals = rows.filter((r) => /^L\d$/.test(r.name));
+	const specialText = (name: string) =>
+		name === 'S'
+			? `${T.doesNotPay}. 3, 4 or 5 Scatters award ${scatterSpins} Free Spins.`
+			: name === 'P'
+				? 'Carries a value. Every Cook on the board collects every Jar.'
+				: 'Stands in for every symbol except Scatter and Pickle Jar, and collects every Jar. Reels 2 to 5.';
+	const specialTag = (name: string) => (name === 'W' ? 'WILD' : name === 'S' ? 'SCATTER' : 'COLLECT');
 </script>
 
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-paytable">
-			<h2>{T.payTableUpper}</h2>
-			<p class="wp-note">
-				{T.paysStart} shown as a multiple of {T.totalBet}, per winning way. Wins
-				{T.winsDirection} on adjacent reels, in any position &mdash; there are no fixed lines.
+		<div class="pt" style:--paper={`url('${paper}')`}>
+			<header class="pt-head"><h2>{T.payTableUpper}</h2></header>
+			<p class="pt-lede">
+				{T.paysStart} shown as a multiple of {T.totalBet}, per winning way. Wins {T.winsDirection} on adjacent reels,
+				in any position &mdash; there are no fixed lines.
 			</p>
 
-			<div class="wp-grid">
-				{#each rows as row, i (row.name)}
-					<div class="wp-row" style="animation-delay: {i * 50}ms">
-						<div class="wp-symbol">
-							{#if row.img}
-								<div class="wp-symbol-glow">
-									<img src={row.img} alt={row.label} />
-									<!-- the royals share one blank plate; the reels typeset the
-									     letter on it at runtime, so the table has to as well -->
-									{#if /^L\d$/.test(row.name)}
-										<span class="wp-letter" aria-hidden="true">{row.label}</span>
-									{/if}
-								</div>
-							{/if}
-							<span class="wp-symbol-name">{row.label}</span>
+			<div class="pt-sec" role="heading" aria-level="3">Special symbols</div>
+			<div class="pt-specials">
+				{#each specials as row, i (row.name)}
+					<article class="pt-card pt-special" style="animation-delay: {i * 60}ms">
+						<div class="pt-art big"><img src={row.img} alt={row.label} /></div>
+						<div class="pt-special-body">
+							<span class="pt-tag" class:red={row.name !== 'P'}>{specialTag(row.name)}</span>
+							<h4>{row.label.replace(/ — .*/, '')}</h4>
+							<p>{specialText(row.name)}</p>
 						</div>
-						<div class="wp-pays">
-							{#if row.name === 'S'}
-								<span class="wp-special"
-									>{T.doesNotPay} &mdash; 3, 4 or 5 Scatters award {scatterSpins} Free Spins</span
-								>
-							{:else if row.name === 'P'}
-								<span class="wp-special">Carries a value; every Cook on the board collects every Jar</span>
-							{:else if row.name === 'W'}
-								<span class="wp-special">Substitutes and collects &mdash; reels 2 to 5</span>
-							{:else if row.pays.length}
-								{#each row.pays as pay (pay.count)}
-									<span class="wp-pay-chip"><b>{pay.count}</b> &times; <em>{pay.value}</em></span>
-								{/each}
-							{/if}
-						</div>
-					</div>
+					</article>
 				{/each}
 			</div>
 
-			<h3 class="wp-lines-title">{waysCount.toLocaleString()} {T.waysUpper}</h3>
-			<p class="wp-note">
-				<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
-				     already starts with "start from", and the two collided. -->
-				A symbol counts wherever it lands. Wins {T.winsDirection}, beginning on reel 1, and the
-				number of {T.ways} is the count on each reel <strong>multiplied together</strong>.
-			</p>
+			<div class="pt-sec" role="heading" aria-level="3">Premium symbols</div>
+			<div class="pt-grid premium">
+				{#each premiums as row, i (row.name)}
+					<article class="pt-card" style="animation-delay: {180 + i * 50}ms">
+						<div class="pt-art"><img src={row.img} alt={row.label} /></div>
+						<h4>{row.label}</h4>
+						<ul class="pt-pays">
+							{#each row.pays as pay (pay.count)}
+								<li><span class="n">{pay.count}</span><span class="x">&times;</span><span class="v">{pay.value}</span></li>
+							{/each}
+						</ul>
+					</article>
+				{/each}
+			</div>
 
-			<div class="wp-ways-examples">
+			<div class="pt-sec" role="heading" aria-level="3">Royals</div>
+			<div class="pt-grid royal">
+				{#each royals as row, i (row.name)}
+					<article class="pt-card small" style="animation-delay: {380 + i * 40}ms">
+						<div class="pt-art"><img src={row.img} alt={row.label} /></div>
+						<ul class="pt-pays">
+							{#each row.pays as pay (pay.count)}
+								<li><span class="n">{pay.count}</span><span class="x">&times;</span><span class="v">{pay.value}</span></li>
+							{/each}
+						</ul>
+					</article>
+				{/each}
+			</div>
+
+			<div class="pt-sec" role="heading" aria-level="3">{waysCount.toLocaleString()} {T.waysUpper}</div>
+			<div class="pt-ways">
 				{#each examples as ex (ex.title)}
-					<figure class="wp-ways-example">
-						<div class="wp-line-grid">
+					<figure class="pt-ways-board">
+						<div class="pt-mini">
 							{#each Array(ROWS) as _, row (row)}
 								{#each Array(REELS) as _, reel (reel)}
-									<span
-										class="wp-cell"
-										class:lit={isLit(ex.lit, reel, row)}
-										class:split={ex.split.includes(reel)}
-									></span>
+									<span class="pt-cell" class:lit={isLit(ex.lit, reel, row)}></span>
 								{/each}
 							{/each}
 						</div>
-						<figcaption>
-							<span class="wp-ways-title">{ex.title}</span>
-							<span class="wp-ways-sum">{ex.sum} = <b>{ex.ways}</b> {T.ways}</span>
-						</figcaption>
+						<figcaption>{ex.sum} = <b>{ex.ways}</b> {T.ways}</figcaption>
 					</figure>
 				{/each}
+				<p class="pt-note">
+					<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
+					     already starts with "start from", and the two collided. -->
+					A symbol counts wherever it lands. Wins {T.winsDirection}, beginning on reel 1, and the number of
+					{T.ways} is the count on each reel <strong>multiplied together</strong>.
+				</p>
 			</div>
 
-			<p class="wp-note">
-				When a <strong>Cook</strong> and a <strong>Pickle Jar</strong> are on the board
-				together, every Cook collects the value of every Jar. In Free Spins the Cook meter
-				adds spins and replaces all 10, then J, then Q symbols with Pickle Jars on later spins. Collections stay at ×1.
-			</p>
-
-			<p class="wp-note">
-				The Cook Wild substitutes for all symbols except Scatter and Pickle Jar, and does not {T.pay} as a
-				symbol of its own. Only the highest win per symbol is {T.paid}. Max win is capped at
-				{maxWin.toLocaleString()}&times;
-				{T.totalBet}.
-			</p>
+			<div class="pt-foot">
+				<p class="pt-note">
+					When a <strong>Cook</strong> and a <strong>Pickle Jar</strong> are on the board together, every Cook
+					collects the value of every Jar. In Free Spins the Cook meter adds spins and replaces all 10, then J, then Q
+					symbols with Pickle Jars on later spins. Collections stay at ×1.
+				</p>
+				<p class="pt-note">
+					The Cook Wild substitutes for all symbols except Scatter and Pickle Jar, and does not {T.pay} as a symbol
+					of its own. Only the highest win per symbol is {T.paid}. Max win is capped at
+					{maxWin.toLocaleString()}&times; {T.totalBet}.
+				</p>
+			</div>
 		</div>
 	</Popup>
 {/if}
 
 <style lang="scss">
-	/* ─── entrance animation ─── */
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
+	$ink: #20231d;
+	$paper: #fff0cf;
+	$paper2: #f3e5c6;
+	$green: #31572c;
+	$pickle: #6a9f35;
+	$mustard: #e9b83e;
+	$red: #c84a36;
+	@keyframes ptIn {
+		from { opacity: 0; transform: translateY(14px) scale(0.97); }
+		to { opacity: 1; transform: none; }
 	}
-
-	@keyframes rowSlideIn {
-		from {
-			opacity: 0;
-			transform: translateX(-12px);
-		}
-		to {
-			opacity: 1;
-			transform: translateX(0);
-		}
+	@keyframes ptBob {
+		0%, 100% { transform: translateY(0) rotate(0deg); }
+		50% { transform: translateY(-4px) rotate(-1.5deg); }
 	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	.wp-paytable {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
+	.pt {
 		position: relative;
 		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		gap: 0.85rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
+		width: min(66rem, 94vw);
+		max-height: 86vh;
 		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
 		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		color: #fff;
+		-webkit-overflow-scrolling: touch;
+		box-sizing: border-box;
+		padding: 0 clamp(0.8rem, 2.4vw, 2rem) 1.6rem;
+		background: $paper;
+		border: 4px solid $ink;
+		border-radius: 14px;
+		box-shadow: 9px 10px 0 rgba(32, 35, 29, 0.85);
+		color: $ink;
+		text-align: left;
+		animation: ptIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+		&::-webkit-scrollbar { width: 8px; }
+		&::-webkit-scrollbar-thumb { background: $ink; border-radius: 4px; }
+	}
+	.pt-head {
+		position: sticky;
+		top: 0;
+		z-index: 3;
+		margin: 0 calc(-1 * clamp(0.8rem, 2.4vw, 2rem)) 0.9rem;
+		padding: 0.75rem 1rem 0.65rem;
+		background: $green;
+		border-bottom: 4px solid $ink;
 		text-align: center;
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		/* custom scrollbar */
-		&::-webkit-scrollbar {
-			width: 5px;
-		}
-		&::-webkit-scrollbar-track {
-			background: rgba(255, 255, 255, 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, #ffd75e 0%, #ffe98a 100%);
-			border-radius: 4px;
-		}
-
 		h2 {
-			margin: 0 0 0.25rem;
-			font-size: 1.75rem;
-			font-weight: 800;
-			letter-spacing: 0.1em;
-			background: linear-gradient(135deg, #ffe98a 0%, #ffd75e 50%, #9ec44a 100%);
-			background-size: 200% auto;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
-			animation: shimmer 4s linear infinite;
-			filter: drop-shadow(0 0 18px rgba(255, 215, 94, 0.4));
+			margin: 0;
+			color: $paper !important;
+			font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+			letter-spacing: 0.08em !important;
+			text-shadow: 3px 3px 0 $ink, -1px -1px 0 $ink, 1px -1px 0 $ink, -1px 1px 0 $ink;
 		}
 	}
-
-	.wp-note {
-		margin: 0;
-		font-size: 0.82rem;
-		opacity: 0.7;
+	.pt-lede, .pt-note {
+		margin: 0 0 0.4rem;
+		font-size: clamp(0.85rem, 1.5vw, 0.98rem);
 		line-height: 1.5;
-		letter-spacing: 0.02em;
+		color: #3b3a33;
+		strong { color: $ink; }
 	}
-
-	.wp-grid {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-	}
-
-	/* ─── payline diagrams: 15 mini 5x5 boards, lit cells in reel gold ─── */
-	.wp-lines-title {
-		margin: 0.5rem 0 0;
-		font-size: 1.05rem;
-		font-weight: 800;
-		letter-spacing: 0.14em;
-		color: #ffd75e;
-	}
-
-	.wp-lines {
-		display: grid;
-		/* auto-fit keeps the sheet readable from phone to desktop without
-		   hard-coding a column count */
-		grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
-		gap: 0.55rem;
-	}
-
-	/* Two worked ways examples, side by side so the blast's effect is a
-	   comparison rather than a claim. Wider than the old payline thumbnails
-	   because each carries a caption with the arithmetic. */
-	.wp-ways-examples {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 0.7rem 0 0.2rem;
-	}
-
-	.wp-ways-example {
-		flex: 1 1 9rem;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.4rem;
-		padding: 0.6rem 0.5rem 0.5rem;
-		border-radius: 0.6rem;
-		background: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-
-		figcaption {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 0.15rem;
-			text-align: center;
-		}
-	}
-
-	/* The grid's 5 columns are the REELS and stay correct at any row count —
-	   20 cells flow into 5 columns as 4 rows. Only the width needs overriding:
-	   4.2rem was sized for the old payline thumbnails, and these are figures
-	   the player is meant to read. */
-	.wp-ways-example .wp-line-grid {
-		max-width: 7rem;
-	}
-
-	.wp-ways-title {
-		font-size: 0.72rem;
-		opacity: 0.75;
-	}
-
-	.wp-ways-sum {
-		font-size: 0.82rem;
-
-		b {
-			color: #ffd75e;
-		}
-	}
-
-	/* A blasted reel's cells: outlined rather than filled, so the filled reel reads
-	   as a property of the cell instead of a second win. */
-	.wp-cell.split {
-		box-shadow: inset 0 0 0 1px rgba(255, 215, 94, 0.65);
-	}
-
-	.wp-line {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.28rem;
-		padding: 0.45rem 0.3rem 0.35rem;
-		border-radius: 0.6rem;
-		background: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-		transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.1);
-			border-color: rgba(255, 215, 94, 0.24);
-		}
-	}
-
-	.wp-line-grid {
-		display: grid;
-		grid-template-columns: repeat(5, 1fr);
-		gap: 2px;
-		width: 100%;
-		max-width: 4.2rem;
-	}
-
-	.wp-cell {
-		aspect-ratio: 1;
-		border-radius: 2px;
-		background: rgba(255, 255, 255, 0.07);
-
-		&.lit {
-			background: linear-gradient(160deg, #ffe98a, #ffc93c);
-			box-shadow: 0 0 6px rgba(255, 215, 94, 0.65);
-		}
-	}
-
-	.wp-line-id {
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		color: rgba(255, 215, 94, 0.85);
-	}
-
-	.wp-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.55rem 0.8rem;
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.04);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.1);
-			border-color: rgba(255, 215, 94, 0.22);
-			box-shadow: 0 0 20px rgba(255, 215, 94, 0.14),
-			            inset 0 0 20px rgba(255, 215, 94, 0.05);
-			transform: translateX(4px);
-		}
-	}
-
-	.wp-symbol {
+	.pt-lede { text-align: center; }
+	.pt-sec {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		min-width: 9.5rem;
+		margin: 1.3rem 0 0.7rem;
+		color: $red;
+		font-family: var(--gb-display-font);
+		font-size: clamp(1rem, 2vw, 1.3rem);
+		letter-spacing: 0.04em;
+		&::after { content: ''; flex: 1; height: 3px; background: $ink; border-radius: 2px; opacity: 0.85; }
 	}
-
-	.wp-symbol-glow {
+	.pt-card {
 		position: relative;
-		width: 3.2rem;
-		height: 3.2rem;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		justify-content: center;
-
-		img {
-			width: 3rem;
-			height: 3rem;
-			object-fit: contain;
-			transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-			            filter 0.3s ease;
-			position: relative;
-			z-index: 1;
-		}
-
-		/* glow ring on hover */
-		&::after {
-			content: '';
-			position: absolute;
-			inset: -3px;
-			border-radius: 50%;
-			background: radial-gradient(circle, rgba(210, 74, 44, 0.25) 0%, transparent 70%);
-			opacity: 0;
-			transition: opacity 0.3s ease;
+		gap: 0.45rem;
+		padding: 0.8rem 0.7rem 0.75rem;
+		background: $paper2;
+		border: 3px solid $ink;
+		border-radius: 12px;
+		box-shadow: 5px 5px 0 rgba(32, 35, 29, 0.8);
+		animation: ptIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+		transition: transform 0.18s ease;
+		&:hover { transform: translate(-2px, -2px); }
+		&:hover .pt-art img { animation: ptBob 0.9s ease-in-out infinite; }
+		h4 {
+			margin: 0;
+			font-size: clamp(0.82rem, 1.5vw, 1rem);
+			text-align: center;
+			color: $ink !important;
 		}
 	}
-
-	.wp-letter {
-		position: absolute;
-		inset: 0;
-		display: flex;
+	.pt-art {
+		width: clamp(5.5rem, 11vw, 8rem);
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		background: var(--paper) center / 100% 100% no-repeat;
+		img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(3px 3px 0 rgba(32, 35, 29, 0.35)); }
+		&.big { width: clamp(5.5rem, 10vw, 7.5rem); flex: none; }
+	}
+	.pt-specials {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+		gap: 0.9rem;
+	}
+	.pt-special {
+		flex-direction: row;
 		align-items: center;
-		justify-content: center;
-		z-index: 2;
-		font-family: var(--gb-display-font, sans-serif);
-		font-size: 1.35rem;
-		color: #171c1a;
-		pointer-events: none;
+		gap: 0.9rem;
+		padding: 0.8rem 1rem;
+		background: $paper2;
 	}
-
-	.wp-row:hover .wp-symbol-glow {
-		img {
-			transform: scale(1.12);
-			filter: drop-shadow(0 0 6px rgba(210, 74, 44, 0.45));
-		}
-		&::after {
-			opacity: 1;
-		}
-	}
-
-	.wp-symbol-name {
-		font-size: 0.95rem;
-		font-weight: 700;
-		letter-spacing: 0.03em;
-		color: rgba(255, 255, 255, 0.92);
-	}
-
-	.wp-pays {
+	.pt-special-body {
 		display: flex;
-		gap: 0.5rem;
+		flex-direction: column;
+		gap: 0.3rem;
+		h4 { text-align: left; font-size: clamp(0.95rem, 1.8vw, 1.15rem); }
+		p { margin: 0; font-size: clamp(0.82rem, 1.4vw, 0.94rem); line-height: 1.45; color: #3b3a33; }
+	}
+	.pt-tag {
+		align-self: flex-start;
+		padding: 0.12rem 0.55rem;
+		font-family: var(--gb-display-font);
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+		color: $paper;
+		background: $green;
+		border: 2px solid $ink;
+		border-radius: 6px;
+		&.red { background: $red; }
+	}
+	.pt-grid {
+		display: grid;
+		gap: 0.9rem;
+		&.premium { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+		&.royal { grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); }
+	}
+	.pt-card.small .pt-art { width: clamp(4.6rem, 8.5vw, 6.2rem); }
+	.pt-pays {
+		list-style: none;
+		margin: 0.15rem 0 0;
+		padding: 0;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		li {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			padding: 0.18rem 0.6rem;
+			background: $paper;
+			border: 2px solid $ink;
+			border-radius: 7px;
+			font-family: var(--gb-display-font) !important;
+		}
+		.n { font-size: 0.95rem; color: $ink; }
+		.x { font-size: 0.8rem; color: #6b6656; margin: 0 0.3rem; }
+		.v { margin-left: auto; font-family: 'Anton', var(--gb-display-font); font-size: 1.25rem; letter-spacing: 0.02em; color: $red; }
+	}
+	.pt-ways {
+		display: flex;
 		flex-wrap: wrap;
-		justify-content: flex-end;
-		font-size: 0.92rem;
-	}
-
-	.wp-pay-chip {
-		display: inline-flex;
 		align-items: center;
-		gap: 0.2rem;
-		padding: 0.2rem 0.55rem;
-		border-radius: 0.5rem;
-		background: rgba(255, 233, 138, 0.07);
-		border: 1px solid rgba(255, 233, 138, 0.12);
-		transition: all 0.25s ease;
-
-		b {
-			color: #ffe98a;
-			font-weight: 800;
-		}
-
-		em {
-			font-style: normal;
-			font-weight: 600;
-			background: linear-gradient(135deg, #ffe98a, #d8a334);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
-		}
+		gap: 1rem 1.4rem;
+		.pt-note { flex: 1 1 16rem; margin: 0; }
 	}
-
-	.wp-row:hover .wp-pay-chip {
-		background: rgba(255, 233, 138, 0.12);
-		border-color: rgba(255, 233, 138, 0.2);
-		box-shadow: 0 0 8px rgba(255, 233, 138, 0.12);
+	.pt-ways-board {
+		margin: 0;
+		padding: 0.7rem;
+		background: $paper2;
+		border: 3px solid $ink;
+		border-radius: 12px;
+		box-shadow: 5px 5px 0 rgba(32, 35, 29, 0.8);
+		figcaption { margin-top: 0.45rem; text-align: center; font-family: var(--gb-display-font); font-size: 0.9rem; b { color: $red; } }
 	}
-
-	/* Screenprint modal: keep pay values legible without gradients or halos. */
-	.wp-paytable { background: #f5e6be; border: 5px solid #4a4846; color: #171c1a; }
-	.wp-paytable h2 { background: none; -webkit-text-fill-color: #4a4846; color: #4a4846; animation: none; filter: none; }
-	.wp-paytable::-webkit-scrollbar-thumb { background: #4a4846; }
-	.wp-row, .wp-row:hover, .wp-ways-example { background: #f5e6be; border: 2px solid #4a4846; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; }
-	.wp-cell { background: #d9d7c8; }
-	.wp-cell.lit { background: #c45240; box-shadow: none; }
-	.wp-cell.split { box-shadow: inset 0 0 0 2px #171c1a; }
-	.wp-symbol-glow::after { display: none; }
-	.wp-row:hover .wp-symbol-glow img { filter: none; transform: none; }
-	.wp-lines-title, .wp-ways-sum b, .wp-pay-chip em, .wp-special { color: #c45240; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
-	.wp-symbol-name { color: #171c1a; }
-	.wp-pay-chip, .wp-row:hover .wp-pay-chip { background: #f5e6be; border: 1px solid #4a4846; box-shadow: none; }
-	.wp-pay-chip b { color: #4a4846; }
-
-	.wp-special {
-		color: #c45240;
-		font-weight: 700;
-		text-shadow: none;
+	.pt-mini {
+		display: grid;
+		grid-template-columns: repeat(5, 1.9rem);
+		gap: 4px;
+	}
+	.pt-cell {
+		aspect-ratio: 1;
+		background: #ddd3b8;
+		border: 2px solid $ink;
+		border-radius: 4px;
+		&.lit { background: $mustard; }
+	}
+	.pt-foot {
+		margin-top: 1.2rem;
+		padding-top: 0.9rem;
+		border-top: 3px dashed rgba(32, 35, 29, 0.55);
 	}
 </style>

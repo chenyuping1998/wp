@@ -3,6 +3,12 @@
 Sources/provenance are in source/production_v2/voice_sources/LICENSES.md.
 Run AFTER the procedural SFX generator; it intentionally replaces its voices.
 """
+import sys as _sys
+if '--force-retired' not in _sys.argv:
+    raise SystemExit('Retired 2026-11-18: the shipped Pickle Panic sound set is built by '
+                     'design/generate_pickle_audio_v3.py. Running this would overwrite it '
+                     '(pass --force-retired only to reproduce the old set somewhere else).')
+
 from pathlib import Path
 import json, hashlib, sys, wave, zipfile, shutil
 import numpy as np

@@ -177,8 +177,8 @@
 
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-rules">
-			<h2>PICKLE PANIC — GAME RULES</h2>
+		<div class="wp-rules" style:--paper={`url('${ICONS}/low_label.png')`}>
+			<header class="gr-head"><h2>PICKLE PANIC — GAME RULES</h2></header>
 
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>How to play</h3>
@@ -289,6 +289,13 @@
 			     a player of other ways games will not already know. -->
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>Pickle Jars &amp; the Cook</h3>
+				<div class="gr-art" aria-hidden="true">
+					<span class="gr-sym"><img src={`${ICONS}/w.png`} alt="" /></span>
+					<span class="gr-op">+</span>
+					<span class="gr-sym"><img src={`${ICONS}/p.png`} alt="" /></span>
+					<span class="gr-op">&rarr;</span>
+					<span class="gr-badge">COLLECT</span>
+				</div>
 				<p>
 					<strong>Pickle Jars</strong> are green jars with a cream number label. They land carrying a value from {config.prizeRanges.base.min}&times; to {config.prizeRanges.base.max}&times; the
 					{T.bet} (up to {config.prizeRanges.free.max}&times; in Free Spins), printed on the jar. A Jar does not form combinations and does not {T.pay} on
@@ -313,9 +320,16 @@
 					Spins</strong> are added and the <strong>next low symbol type is replaced by Pickle Jars</strong> for every
 					later free spin:
 				</p>
-				<ul class="wp-tiers">
-					{#each rungs as rung (rung.at)}
-						<li><strong>{rung.at} Cooks</strong> &mdash; +{meter.spinsAdded} spins, all {rung.removed} symbols become Pickle Jars</li>
+				<ul class="wp-tiers gr-rungs">
+					{#each rungs as rung, i (rung.at)}
+						<li>
+							<span class="gr-rung-art" aria-hidden="true">
+								<span class="gr-sym sm"><img src={`${ICONS}/${['l5_10', 'l4_j', 'l3_q'][i] ?? 'l3_q'}.png`} alt="" /></span>
+								<span class="gr-op">&rarr;</span>
+								<span class="gr-sym sm"><img src={`${ICONS}/p.png`} alt="" /></span>
+							</span>
+							<span><strong>{rung.at} Cooks</strong> &mdash; +{meter.spinsAdded} spins, all {rung.removed} symbols become Pickle Jars</span>
+						</li>
 					{/each}
 				</ul>
 				<p>
@@ -326,7 +340,7 @@
 
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>Wild</h3>
-				<p>
+				<p class="gr-with-art"><span class="gr-sym float"><img src={`${ICONS}/w.png`} alt="" /></span>
 					The Cook Wild substitutes for every symbol except the Scatter and the Pickle Jar. It
 					does not {T.pay} as a symbol of its own.
 				</p>
@@ -334,7 +348,7 @@
 
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>Scatter</h3>
-				<p>
+				<p class="gr-with-art"><span class="gr-sym float"><img src={`${ICONS}/s.png`} alt="" /></span>
 					The Order Bell Scatter appears on all five reels in the base game. It does not {T.pay} on its
 					own and does not need to form a combination &mdash; its only job is to open the feature.
 					Landing {Object.keys(config.scatterSpins).join(", ")} Scatters in a single spin awards {scatterSpins} Free Spins
@@ -362,6 +376,10 @@
 			{#if buyTiers.length}
 				<section class="wp-card">
 					<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
+					<div class="gr-art buy" aria-hidden="true">
+						<img src={`${ICONS}/buy_boss.png`} alt="" />
+						<img src={`${ICONS}/buy_chef.png`} alt="" />
+					</div>
 					<p>
 						Instead of waiting for Scatters, you can {T.buy} direct entry into Free Spins. Two
 						rounds are available, both with the same number of spins:
@@ -818,4 +836,84 @@
 		line-height: 1.45;
 		letter-spacing: 0.02em;
 	}
+
+	/* ── REVIEW 2026-11-18 ("The Game Info could be more polished") ──────────
+	   Wider sheet, a pickle-green title band that stays put while the rules
+	   scroll, sections as inked cards with an offset print shadow, and the
+	   game's own art beside the rules that describe it. */
+	.wp-rules {
+		width: min(60rem, 94vw) !important;
+		max-width: none !important;
+		max-height: 86vh !important;
+		padding: 0 clamp(0.8rem, 2.4vw, 2rem) 1.6rem !important;
+		background: #fff0cf !important;
+		border: 4px solid #20231d !important;
+		border-radius: 14px !important;
+		box-shadow: 9px 10px 0 rgba(32, 35, 29, 0.85) !important;
+	}
+	.gr-head {
+		position: sticky;
+		top: 0;
+		z-index: 3;
+		margin: 0 calc(-1 * clamp(0.8rem, 2.4vw, 2rem)) 1rem;
+		padding: 0.75rem 1rem 0.65rem;
+		background: #31572c;
+		border-bottom: 4px solid #20231d;
+		text-align: center;
+		h2 {
+			margin: 0 !important;
+			color: #fff0cf !important;
+			-webkit-text-fill-color: #fff0cf !important;
+			background: none !important;
+			font-size: clamp(1.2rem, 3vw, 2rem) !important;
+			letter-spacing: 0.06em !important;
+			text-shadow: 3px 3px 0 #20231d, -1px -1px 0 #20231d, 1px -1px 0 #20231d, -1px 1px 0 #20231d;
+		}
+	}
+	.wp-card {
+		background: #f3e5c6 !important;
+		border: 3px solid #20231d !important;
+		border-radius: 12px !important;
+		box-shadow: 5px 5px 0 rgba(32, 35, 29, 0.8) !important;
+		padding: 0.9rem 1.1rem !important;
+		margin-bottom: 0.9rem;
+		p, li { font-size: clamp(0.86rem, 1.5vw, 0.98rem) !important; line-height: 1.55 !important; }
+		h3 { font-size: clamp(1rem, 2vw, 1.25rem) !important; }
+	}
+	.gr-art {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0.2rem 0 0.6rem;
+		&.buy img { height: clamp(7rem, 14vw, 9.5rem); width: auto; object-fit: contain; border: 3px solid #20231d; border-radius: 10px; box-shadow: 4px 4px 0 rgba(32, 35, 29, 0.8); background: #fff0cf; }
+	}
+	.gr-sym {
+		display: inline-grid;
+		place-items: center;
+		width: clamp(4rem, 8vw, 5.5rem);
+		aspect-ratio: 1;
+		background: var(--paper) center / 100% 100% no-repeat;
+		img { width: 86%; height: 86%; object-fit: contain; }
+		&.sm { width: clamp(2.6rem, 5vw, 3.4rem); }
+		&.float { float: left; margin: 0 0.8rem 0.3rem 0; }
+	}
+	.gr-op { font-family: var(--gb-display-font); font-size: 1.6rem; color: #20231d; }
+	.gr-badge {
+		padding: 0.2rem 0.7rem;
+		font-family: var(--gb-display-font);
+		letter-spacing: 0.08em;
+		color: #fff0cf;
+		background: #c84a36;
+		border: 2px solid #20231d;
+		border-radius: 7px;
+	}
+	.gr-with-art::after { content: ''; display: block; clear: both; }
+	.gr-rungs li {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin-bottom: 0.45rem;
+		list-style: none;
+	}
+	.gr-rung-art { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; }
 </style>

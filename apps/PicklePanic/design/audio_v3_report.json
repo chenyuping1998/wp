@@ -1,0 +1,780 @@
+{
+ "files": {
+  "hover.wav": {
+   "seconds": 0.373,
+   "I": -30.0,
+   "M": -30.0,
+   "S": -38.8,
+   "TP": -10.53,
+   "target_M": -30.0,
+   "sha256": "c9479dfe486505fb086b36d6dd3ddecb5ef14e045bef07de1d99c9d6252bb034"
+  },
+  "btn.wav": {
+   "seconds": 0.317,
+   "I": -23.0,
+   "M": -23.0,
+   "S": -31.8,
+   "TP": -2.53,
+   "target_M": -23.0,
+   "sha256": "e2120b75c97f99fc7baa1734e1f3a2f82e9a2091f343acc9ed27d10f4e6ebd37"
+  },
+  "spin.wav": {
+   "seconds": 1.015,
+   "I": -20.7,
+   "M": -19.0,
+   "S": -27.6,
+   "TP": -3.7,
+   "target_M": -19.0,
+   "sha256": "083dc6eccf2f3339fe90876368297e96611e2704469fc7192d62cbc893aa6887"
+  },
+  "reel_stop.wav": {
+   "seconds": 0.68,
+   "I": -21.3,
+   "M": -18.2,
+   "S": -26.9,
+   "TP": -2.67,
+   "target_M": -18.2,
+   "sha256": "2a0f300096e9d76ea322d82c41cf3343544f621586256dc384c46a4a8a5c5cd2"
+  },
+  "reel_stop_e.wav": {
+   "seconds": 0.682,
+   "I": -20.4,
+   "M": -16.8,
+   "S": -25.5,
+   "TP": -4.34,
+   "target_M": -16.8,
+   "sha256": "a447ebd576ff72b6adcc6f7f40c3475c0739cb8bb53553773298f4376c164c9c"
+  },
+  "bandit_land.wav": {
+   "seconds": 1.29,
+   "I": -19.9,
+   "M": -15.5,
+   "S": -24.0,
+   "TP": -2.19,
+   "target_M": -16.5,
+   "sha256": "e501329ee685c64370cad8380b52fa48c40943fe8bc0d8bdbcd1798d27d35b49"
+  },
+  "sack_land.wav": {
+   "seconds": 1.242,
+   "I": -24.2,
+   "M": -19.4,
+   "S": -27.8,
+   "TP": -4.0,
+   "target_M": -20.0,
+   "sha256": "22ae6f11ac53a13f8ecfee824943f036aad28e3cba505106ff1e28ccab8e5166"
+  },
+  "scatter_1.wav": {
+   "seconds": 2.954,
+   "I": -23.4,
+   "M": -17.5,
+   "S": -23.6,
+   "TP": -9.35,
+   "target_M": -17.5,
+   "sha256": "ebc91cc75847ea2e0e6cfd8276bea521da9640396d33eecc5891edd04826905c"
+  },
+  "scatter_5.wav": {
+   "seconds": 3.515,
+   "I": -18.4,
+   "M": -13.2,
+   "S": -19.2,
+   "TP": -5.22,
+   "target_M": -13.2,
+   "sha256": "21ccd8b0ce630489738d53edbf9e45465b3e705c8a1431d16c2b3a9210fca387"
+  },
+  "win_tick.wav": {
+   "seconds": 0.572,
+   "I": -24.7,
+   "M": -23.0,
+   "S": -31.8,
+   "TP": -10.99,
+   "target_M": -23.0,
+   "sha256": "05e0e10a614222b9f55444ca485e71bb6de1e3959d29d8309386cc301df8b9ec"
+  },
+  "win_small.m4a": {
+   "seconds": 3.305,
+   "I": -20.7,
+   "M": -16.5,
+   "S": -24.4,
+   "TP": -3.52,
+   "target_M": -16.5,
+   "sha256": "e230626a3eb32f69719b83b01d4c638b5d0c1ddb50d2c1ae6dcbe7f4be7e521a"
+  },
+  "hover_b.wav": {
+   "seconds": 0.308,
+   "I": -30.0,
+   "M": -30.0,
+   "S": -38.8,
+   "TP": -8.66,
+   "target_M": -30.0,
+   "sha256": "64026bf6973ef7e42cea304c8cbcb98c48145fd947fba25e5c2d682375fbfd1e"
+  },
+  "hover_c.wav": {
+   "seconds": 0.315,
+   "I": -30.0,
+   "M": -30.0,
+   "S": -38.8,
+   "TP": -6.22,
+   "target_M": -30.0,
+   "sha256": "15ff6bc879d98fac8e9e4594810874a77089322a3da7fc9323ccc9cdfde1e7f7"
+  },
+  "btn_b.wav": {
+   "seconds": 0.352,
+   "I": -23.0,
+   "M": -23.0,
+   "S": -31.8,
+   "TP": -2.64,
+   "target_M": -23.0,
+   "sha256": "645db473dfd9b00fc0fb8be95225e5cdb00e3cad4b4991694acebe885ab0dc50"
+  },
+  "btn_c.wav": {
+   "seconds": 0.314,
+   "I": -23.0,
+   "M": -23.0,
+   "S": -31.8,
+   "TP": -2.56,
+   "target_M": -23.0,
+   "sha256": "f8ff56e385450b1457acab1005996d8f8ca0f31b4b13596672be425019641509"
+  },
+  "spin_b.wav": {
+   "seconds": 0.998,
+   "I": -21.0,
+   "M": -19.0,
+   "S": -27.6,
+   "TP": -3.42,
+   "target_M": -19.0,
+   "sha256": "c24ff8e09bc60f5fd1b251e6de9fdf0205b59363eeca2f0e5658ce19107a2f5b"
+  },
+  "spin_c.wav": {
+   "seconds": 1.061,
+   "I": -20.7,
+   "M": -19.0,
+   "S": -27.6,
+   "TP": -5.69,
+   "target_M": -19.0,
+   "sha256": "f42967dc501e6558338c3336ba7f425dbecd5134db8b2e970cfee48f06f08361"
+  },
+  "safe_open.wav": {
+   "seconds": 2.26,
+   "I": -18.0,
+   "M": -17.0,
+   "S": -20.4,
+   "TP": -6.28,
+   "target_M": -17.0,
+   "sha256": "40a6f228c5e6232c93db81797657028d57291a1cce23761caf66e0c86a6bb5a8"
+  },
+  "buy_pick.wav": {
+   "seconds": 0.5,
+   "I": -22.6,
+   "M": -21.0,
+   "S": -29.8,
+   "TP": -4.56,
+   "target_M": -21.0,
+   "sha256": "d9f7aa7d36ce07bb9e52dc1acf000a5a122581c9f40cbed7a16e366aea98e02e"
+  },
+  "buy_confirm.wav": {
+   "seconds": 2.474,
+   "I": -19.1,
+   "M": -15.5,
+   "S": -21.7,
+   "TP": -9.15,
+   "target_M": -15.5,
+   "sha256": "f98d3ea6cb15cee7b88b5641860c22cc3309c0f3f83d06e29881cf5d889e3922"
+  },
+  "reel_stop_b.wav": {
+   "seconds": 0.696,
+   "I": -21.5,
+   "M": -17.9,
+   "S": -26.6,
+   "TP": -1.72,
+   "target_M": -17.9,
+   "sha256": "e62955098ab3428074cebc9348ba516afd80a7e1d30079ea79052d34747bcaf1"
+  },
+  "reel_stop_c.wav": {
+   "seconds": 0.662,
+   "I": -21.0,
+   "M": -17.6,
+   "S": -26.3,
+   "TP": -2.09,
+   "target_M": -17.6,
+   "sha256": "3c5c36e39a714ea495582fa280aff1bf9bf2320164f314a3545b550b0327ec7d"
+  },
+  "reel_stop_d.wav": {
+   "seconds": 0.702,
+   "I": -21.0,
+   "M": -17.3,
+   "S": -26.0,
+   "TP": -3.99,
+   "target_M": -17.3,
+   "sha256": "3a148e418c47ddc97d495aa47043e35095066a35542ba92ff80d5d535a1966b0"
+  },
+  "reel_tension.wav": {
+   "seconds": 3.6,
+   "I": -21.0,
+   "M": -20.0,
+   "S": -20.7,
+   "TP": -9.31,
+   "target_M": -20.0,
+   "sha256": "a8a720ebc6b45338e92a39c46b3cf4618c15ca73f7bb4edf32f9804cea351680"
+  },
+  "sack_land_b.wav": {
+   "seconds": 1.37,
+   "I": -24.9,
+   "M": -19.8,
+   "S": -28.3,
+   "TP": -10.46,
+   "target_M": -20.0,
+   "sha256": "0d6548cd9054b6a9f077c7338850dfa7e7104dad9d72d366761cef1bd2d49822"
+  },
+  "sack_land_c.wav": {
+   "seconds": 1.198,
+   "I": -24.7,
+   "M": -19.4,
+   "S": -28.1,
+   "TP": -5.8,
+   "target_M": -20.0,
+   "sha256": "d3f83de29e566abd9d42c6bb9d26f47a8f1cb7f0ac66db92097b2a49f5d74ebb"
+  },
+  "scatter_2.wav": {
+   "seconds": 2.999,
+   "I": -20.9,
+   "M": -16.5,
+   "S": -22.0,
+   "TP": -9.81,
+   "target_M": -16.5,
+   "sha256": "5b2fadcbf615832a80c44077f405ea30d9ad40f6de4fe0e81d1e99ab0b0f200e"
+  },
+  "scatter_3.wav": {
+   "seconds": 2.921,
+   "I": -19.4,
+   "M": -15.2,
+   "S": -20.1,
+   "TP": -6.48,
+   "target_M": -15.2,
+   "sha256": "671be243f85401054e1528ff75d2300059dfc825cc536567cde084b3bda55977"
+  },
+  "scatter_4.wav": {
+   "seconds": 3.524,
+   "I": -17.1,
+   "M": -14.2,
+   "S": -18.4,
+   "TP": -6.15,
+   "target_M": -14.2,
+   "sha256": "0def82d435de50fb53da949759127ab0aca7514433f6bf2aca1f3e9aae177db0"
+  },
+  "win_mid.m4a": {
+   "seconds": 2.251,
+   "I": -19.3,
+   "M": -16.0,
+   "S": -22.2,
+   "TP": -10.12,
+   "target_M": -16.0,
+   "sha256": "6d0a093d330d50575c65cbcfbe29761ac1efd76fc62218825f5f1aa755be0fd3"
+  },
+  "bigwin_slam.wav": {
+   "seconds": 2.625,
+   "I": -23.8,
+   "M": -18.0,
+   "S": -25.8,
+   "TP": -7.75,
+   "target_M": -18.0,
+   "sha256": "cb15bd3a6bca7579143791e7bbecaacf46dbefb67c134402455832530e2c7c23"
+  },
+  "win_big.m4a": {
+   "seconds": 4.523,
+   "I": -19.0,
+   "M": -15.4,
+   "S": -18.8,
+   "TP": -4.97,
+   "target_M": -15.4,
+   "sha256": "a0f7ad131ccfc4c99c01035917dc25368453ea3ae98dbc633ed79493d73b5271"
+  },
+  "win_super.m4a": {
+   "seconds": 6.844,
+   "I": -16.9,
+   "M": -14.4,
+   "S": -16.2,
+   "TP": -2.34,
+   "target_M": -14.4,
+   "sha256": "60511c512ed308f3fabb1fdc8eb6f414559bac7f868898ae3f60c422bab69439"
+  },
+  "win_mega.m4a": {
+   "seconds": 6.827,
+   "I": -15.6,
+   "M": -13.5,
+   "S": -15.1,
+   "TP": -2.34,
+   "target_M": -13.5,
+   "sha256": "b462654ef139aad0ba4fb019bb25302a40ba3277957c1963af67ce5a825216dd"
+  },
+  "win_epic.m4a": {
+   "seconds": 11.153,
+   "I": -15.3,
+   "M": -12.6,
+   "S": -14.2,
+   "TP": -2.23,
+   "target_M": -12.6,
+   "sha256": "ea5493c84c7efc9d9413efe26c62fda331e74a7af973baf253ccdcc9169660f3"
+  },
+  "win_max.m4a": {
+   "seconds": 12.552,
+   "I": -15.3,
+   "M": -11.6,
+   "S": -14.0,
+   "TP": -2.33,
+   "target_M": -11.6,
+   "sha256": "97e5d1922a6fd871c52cb0e2c7c6e05423f2d74400c9825be2eb1db4f43a939f"
+  },
+  "win_cap.m4a": {
+   "seconds": 5.11,
+   "I": -14.5,
+   "M": -12.5,
+   "S": -15.0,
+   "TP": -2.81,
+   "target_M": -12.5,
+   "sha256": "1f5d9e9a91baa14f4ffef678b9a49adc9e501bf5ea022086c8fb9065bc8aeb20"
+  },
+  "bill_counter.wav": {
+   "seconds": 12.6,
+   "I": -30.2,
+   "M": -24.0,
+   "S": -28.1,
+   "TP": -11.08,
+   "target_M": -24.0,
+   "sha256": "7708256b03122355600cf28d555391d9cb73e80ee2cde37d3628c67c117d2464"
+  },
+  "cash_register.wav": {
+   "seconds": 2.517,
+   "I": -19.3,
+   "M": -15.5,
+   "S": -21.4,
+   "TP": -8.77,
+   "target_M": -15.5,
+   "sha256": "59d2e875dd91a907eb104bb2ff599d9bdabfe0ae2bde5f990a11608ed9d2efb2"
+  },
+  "fs_outro.wav": {
+   "seconds": 3.705,
+   "I": -18.5,
+   "M": -16.0,
+   "S": -19.6,
+   "TP": -5.57,
+   "target_M": -16.0,
+   "sha256": "bb487185a9fed3fa6ed44245b526e0d92e4ab00f6c9d43c0fed1044312028605"
+  },
+  "collect_grab.wav": {
+   "seconds": 1.004,
+   "I": -22.6,
+   "M": -19.0,
+   "S": -27.7,
+   "TP": -5.42,
+   "target_M": -19.0,
+   "sha256": "5a8f3198aff6d0ba51d21849b256042e16862e492b02e4b25eb45b0f7c6776eb"
+  },
+  "collect_grab_b.wav": {
+   "seconds": 0.948,
+   "I": -22.8,
+   "M": -19.0,
+   "S": -27.7,
+   "TP": -3.79,
+   "target_M": -19.0,
+   "sha256": "088bc55cb076666283e60f355123c4c2aa1ec278e105063be1a69bd0b36d537d"
+  },
+  "collect_grab_c.wav": {
+   "seconds": 0.948,
+   "I": -22.8,
+   "M": -19.0,
+   "S": -27.7,
+   "TP": -2.29,
+   "target_M": -19.0,
+   "sha256": "a43766b9c0a02f6ea8da514e6c03cfbeefd835ccb22f939b18f5b09cb1d8923e"
+  },
+  "coin_in.wav": {
+   "seconds": 1.012,
+   "I": -24.0,
+   "M": -20.5,
+   "S": -29.2,
+   "TP": -9.18,
+   "target_M": -20.5,
+   "sha256": "c77282a1fa9a0ff7a9b11e98889d3085d6c0bf75c3563d12d83f70cd166bc16b"
+  },
+  "coin_in_b.wav": {
+   "seconds": 0.995,
+   "I": -24.2,
+   "M": -20.5,
+   "S": -29.2,
+   "TP": -9.26,
+   "target_M": -20.5,
+   "sha256": "9209728e8114a6b27f040b29cd342e1b3d986f9ea521fc80acc29d9bde0119c2"
+  },
+  "coin_in_c.wav": {
+   "seconds": 0.928,
+   "I": -24.0,
+   "M": -20.5,
+   "S": -29.2,
+   "TP": -8.39,
+   "target_M": -20.5,
+   "sha256": "34450d8d84a1e25f34a72a64d053706a44efdb28c6f96e7dbd5793855a5bbca6"
+  },
+  "collect_stamp.wav": {
+   "seconds": 1.48,
+   "I": -22.6,
+   "M": -17.5,
+   "S": -25.4,
+   "TP": -4.03,
+   "target_M": -17.5,
+   "sha256": "06ae2b70753244ad28be6dc2d0218450f2f166040c75bc524309bcb6a84b93c7"
+  },
+  "collect_stamp_b.wav": {
+   "seconds": 1.356,
+   "I": -20.5,
+   "M": -17.5,
+   "S": -24.3,
+   "TP": -4.92,
+   "target_M": -17.5,
+   "sha256": "216c120ae06b1252703771a98c64287d75d9ce28fdbe260f8e61b817f3b67b57"
+  },
+  "collect_stamp_c.wav": {
+   "seconds": 1.523,
+   "I": -21.6,
+   "M": -17.5,
+   "S": -24.9,
+   "TP": -4.49,
+   "target_M": -17.5,
+   "sha256": "3f4f422db9f112c46a882b5ffc6d082dd478e4233943f6dc39d8f339e4e0e72e"
+  },
+  "tumbler_up.wav": {
+   "seconds": 2.272,
+   "I": -19.8,
+   "M": -15.5,
+   "S": -22.9,
+   "TP": -6.32,
+   "target_M": -15.5,
+   "sha256": "895c3f96e282cf517bcdb8d1cca8d39209038267b4e09c5873454013063b4e95"
+  },
+  "dial_tick.wav": {
+   "seconds": 0.06,
+   "I": -27.0,
+   "M": -27.0,
+   "S": -35.8,
+   "TP": -4.81,
+   "target_M": -27.0,
+   "sha256": "e8e8c3eeefce79ede3ac66b195584bfee37a24a86dfc50fd26ac50d015356ab1"
+  },
+  "dial_tick_b.wav": {
+   "seconds": 0.06,
+   "I": -27.0,
+   "M": -27.0,
+   "S": -35.8,
+   "TP": -3.56,
+   "target_M": -27.0,
+   "sha256": "1fb38691baf35d63e9ac78bc359ec74b90a57c9617a510705f742433dba574d1"
+  },
+  "dial_tick_c.wav": {
+   "seconds": 0.06,
+   "I": -27.0,
+   "M": -27.0,
+   "S": -35.8,
+   "TP": -4.83,
+   "target_M": -27.0,
+   "sha256": "ec250a4fe7a768799790311bf97f104a02e79e0497c501e29d06256983c62430"
+  },
+  "sack_throw.wav": {
+   "seconds": 0.958,
+   "I": -19.4,
+   "M": -18.0,
+   "S": -26.7,
+   "TP": -6.16,
+   "target_M": -18.0,
+   "sha256": "9f965774c7ad504961b537f3d23e47dbe441d0d07e0c4517a5ff79cb4b8637c2"
+  },
+  "cook_chop.wav": {
+   "seconds": 2.672,
+   "I": -20.6,
+   "M": -13.5,
+   "S": -21.4,
+   "TP": -2.15,
+   "target_M": -13.0,
+   "sha256": "5adddcbcdb755769d19f6fd8fe1158754521cf19e43450228b6de26e13d351b7"
+  },
+  "shutter_slam.wav": {
+   "seconds": 1.142,
+   "I": -19.0,
+   "M": -15.2,
+   "S": -23.9,
+   "TP": -1.35,
+   "target_M": -15.0,
+   "sha256": "e6b4f6f592f07fbc15eaa3055f75966c6b65367bdf0a270219ca58188c8c5858"
+  },
+  "shutter_down.wav": {
+   "seconds": 1.742,
+   "I": -21.3,
+   "M": -19.0,
+   "S": -25.9,
+   "TP": -6.48,
+   "target_M": -19.0,
+   "sha256": "1b573a15d9614aec877373fc5a5a8f1a7bb2877d1f9a84ec77941b7f7099f88e"
+  },
+  "alarm_bell.wav": {
+   "seconds": 4.303,
+   "I": -16.3,
+   "M": -14.0,
+   "S": -17.9,
+   "TP": -6.64,
+   "target_M": -14.0,
+   "sha256": "eb97b87fec4423e2de0abb1de3f233acd9e72f6c68efc70788be7d47e315eebe"
+  },
+  "alarm_trip.wav": {
+   "seconds": 3.156,
+   "I": -16.2,
+   "M": -15.0,
+   "S": -19.5,
+   "TP": -7.0,
+   "target_M": -15.0,
+   "sha256": "13ad056b16387f32060f59989637353529d2e0d54b05b6bf253c3377ceaef6f7"
+  },
+  "door_slide.wav": {
+   "seconds": 1.377,
+   "I": -20.9,
+   "M": -19.0,
+   "S": -27.1,
+   "TP": -10.06,
+   "target_M": -19.0,
+   "sha256": "40d25b76cd30ac5a16bb62e8f591fe5706ce249221d982e07e80e68f0ee3943e"
+  },
+  "door_clack.wav": {
+   "seconds": 3.372,
+   "I": -18.9,
+   "M": -13.0,
+   "S": -20.0,
+   "TP": -1.29,
+   "target_M": -13.0,
+   "sha256": "72e2085b2a33e54c23249977d54300e3fee0d0948f0b93fd6562e5a8613796bb"
+  },
+  "door_lock.wav": {
+   "seconds": 1.403,
+   "I": -18.8,
+   "M": -17.0,
+   "S": -25.0,
+   "TP": -2.53,
+   "target_M": -17.0,
+   "sha256": "c06f236c27b623b6c2d3856708ea8d5a74e1563173d77fa7e2630eb93b2bdf01"
+  },
+  "door_steam.wav": {
+   "seconds": 1.129,
+   "I": -22.3,
+   "M": -21.0,
+   "S": -29.6,
+   "TP": -13.62,
+   "target_M": -21.0,
+   "sha256": "a4ffa125ee5aff09d9cd79efae30bbbaba745140187fd293b0342032fe584517"
+  },
+  "door_open.wav": {
+   "seconds": 1.811,
+   "I": -22.0,
+   "M": -18.0,
+   "S": -25.9,
+   "TP": -8.93,
+   "target_M": -18.0,
+   "sha256": "44dd7c56df88597ee351575b86e545738b6bac001ef56eb0c48aa80cf5cb91e2"
+  },
+  "fs_intro.m4a": {
+   "seconds": 4.612,
+   "I": -17.0,
+   "M": -14.5,
+   "S": -17.2,
+   "TP": -3.67,
+   "target_M": -14.5,
+   "sha256": "9ca5a4abe6ce8e71eb215a1cba44cea109f239b0aa31064206fd200f7e4cc0fa"
+  },
+  "voice_laugh.wav": {
+   "seconds": 2.445,
+   "I": -19.5,
+   "M": -16.5,
+   "S": -21.9,
+   "TP": -7.64,
+   "target_M": -16.5,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "765227c933d5e557d5fbe99630afc132af6a9433b430f38c444c3e4a96cd5187"
+  },
+  "voice_laugh_b.wav": {
+   "seconds": 2.294,
+   "I": -19.2,
+   "M": -16.5,
+   "S": -22.1,
+   "TP": -8.2,
+   "target_M": -16.5,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "ceed6210055026d519703b95cd18d991238b06f5c89230fff857cee8e96cd8a1"
+  },
+  "voice_laugh_c.wav": {
+   "seconds": 2.11,
+   "I": -19.0,
+   "M": -16.5,
+   "S": -22.1,
+   "TP": -8.16,
+   "target_M": -16.5,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "09f122a97e925e160da0433795d0f4a6e95fb6df1883ed46ce00e951bb852e4b"
+  },
+  "voice_laugh_fg.wav": {
+   "seconds": 1.715,
+   "I": -21.4,
+   "M": -17.0,
+   "S": -24.5,
+   "TP": -5.38,
+   "target_M": -17.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "330055b4f07d4f58d1c1b29187a94e10203e854bdaa34c682faf0f03b6c80f92"
+  },
+  "voice_laugh_fg_b.wav": {
+   "seconds": 1.713,
+   "I": -21.1,
+   "M": -17.0,
+   "S": -24.6,
+   "TP": -5.01,
+   "target_M": -17.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "029258ff8ed3b8ebc8a4ca118537e91a656d3a1a1d54e6d93b9042522cd04a43"
+  },
+  "voice_laugh_fg_c.wav": {
+   "seconds": 1.591,
+   "I": -20.6,
+   "M": -17.0,
+   "S": -24.8,
+   "TP": -5.0,
+   "target_M": -17.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "2f978dc957327efcd6699f816392cfe3e561fd240a76008096a8e03047122398"
+  },
+  "voice_hup.wav": {
+   "seconds": 0.627,
+   "I": -21.3,
+   "M": -19.0,
+   "S": -27.8,
+   "TP": -10.68,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "fc3780e3132f26d1a23af16f743c64e26bf7f96ee877c8121e9d1da91a9ca16e"
+  },
+  "voice_hup_b.wav": {
+   "seconds": 0.881,
+   "I": -20.2,
+   "M": -19.0,
+   "S": -27.6,
+   "TP": -7.67,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "6b6fc9b06cafa492c9576e94aaa7b2027cbccd0263d0f39f15d580879bfc9ab8"
+  },
+  "voice_hup_c.wav": {
+   "seconds": 0.734,
+   "I": -19.9,
+   "M": -19.0,
+   "S": -27.7,
+   "TP": -9.24,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "9dd7d30826c02f8e0271b9658a322b92d79aa55215700d8b7de55862c2c1f018"
+  },
+  "voice_hup_fg.wav": {
+   "seconds": 0.449,
+   "I": -19.0,
+   "M": -19.0,
+   "S": -27.8,
+   "TP": -4.96,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "3c4a96282f2ac2f67ef1b09489199b6d2e75f497d019d85a8f05487a399933a3"
+  },
+  "voice_hup_fg_b.wav": {
+   "seconds": 0.513,
+   "I": -20.5,
+   "M": -19.0,
+   "S": -27.8,
+   "TP": -6.82,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "a00f5af1a20201a66350a825bf3792e59ad88b6691ead8d862a0f32e536aa3e1"
+  },
+  "voice_hup_fg_c.wav": {
+   "seconds": 0.902,
+   "I": -21.5,
+   "M": -19.0,
+   "S": -27.7,
+   "TP": -6.02,
+   "target_M": -19.0,
+   "source": "CC0 human recording (see source/production_v2/voice_sources/LICENSES.md), re-mastered",
+   "sha256": "86abeba5cfba3e569b822b4435a0653311d08f1508f19a4228ad654494f649d4"
+  },
+  "bgm_main__mix": {
+   "I": -20.0,
+   "TP": -5.73,
+   "loop_seconds": 64.8
+  },
+  "bgm_main_bed.m4a": {
+   "seconds": 64.8,
+   "loop_seconds": 64.8,
+   "pad_seconds": 0.5,
+   "I": -25.6,
+   "M": -22.2,
+   "S": -24.3,
+   "TP": -13.24,
+   "sha256": "96db943ad134eb4593f132f97a7d817cdb6349b05f31f606dafb4e2035dd1081"
+  },
+  "bgm_main_percussion.m4a": {
+   "seconds": 64.8,
+   "loop_seconds": 64.8,
+   "pad_seconds": 0.5,
+   "I": -25.8,
+   "M": -20.5,
+   "S": -23.9,
+   "TP": -10.73,
+   "sha256": "7cd5eac1a49058e2ea541d77a79436d403e4e11dda6c64cb2bc130be3fa157e8"
+  },
+  "bgm_main_lead.m4a": {
+   "seconds": 64.8,
+   "loop_seconds": 64.8,
+   "pad_seconds": 0.5,
+   "I": -23.4,
+   "M": -18.7,
+   "S": -20.7,
+   "TP": -9.06,
+   "sha256": "9e6035fb1932c3714144fa81ba321a5122f1ec3c09f66d3772875b4104516c34"
+  },
+  "bgm_fs__mix": {
+   "I": -20.0,
+   "TP": -5.55,
+   "loop_seconds": 66.0
+  },
+  "bgm_fs_bed.m4a": {
+   "seconds": 66.0,
+   "loop_seconds": 66.0,
+   "pad_seconds": 0.5,
+   "I": -23.7,
+   "M": -18.2,
+   "S": -19.9,
+   "TP": -8.74,
+   "sha256": "a3f53e921c992b60736b18128484f0028d276abebded10eb57189e64e84367ea"
+  },
+  "bgm_fs_l2.m4a": {
+   "seconds": 66.0,
+   "loop_seconds": 66.0,
+   "pad_seconds": 0.5,
+   "I": -24.9,
+   "M": -22.8,
+   "S": -23.7,
+   "TP": -11.81,
+   "sha256": "0bbdec6b6bc1a1df0c795760b15c03fd842c97255dcddd7ec0096c676127114f"
+  },
+  "bgm_fs_l3.m4a": {
+   "seconds": 66.0,
+   "loop_seconds": 66.0,
+   "pad_seconds": 0.5,
+   "I": -25.5,
+   "M": -19.7,
+   "S": -22.8,
+   "TP": -10.19,
+   "sha256": "e64803f21ce796737edb1dc4cc76efb9744dc5866c1e517a11ec46b6737067c9"
+  }
+ },
+ "duplicates": []
+}

@@ -145,6 +145,9 @@
 	// the 16:9 plate fills the screen at its own aspect, cropped about the centre
 	// (see Background.svelte) — sized straight to the layout it was squeezed in
 	// portrait
+	const canvasCover = $derived(
+		Math.max(context.stateLayoutDerived.canvasSizes().width / 1920, context.stateLayoutDerived.canvasSizes().height / 1080),
+	);
 	const bgCover = $derived(
 		Math.max(context.stateLayoutDerived.mainLayout().width / 1920, context.stateLayoutDerived.mainLayout().height / 1080),
 	);
@@ -152,32 +155,27 @@
 
 <!-- Go Bananas jungle-commando branded loading screen -->
 <FadeContainer show={loadingType === 'start'}>
+	<!-- Plate and overlay are sized to the CANVAS, not the fitted main layout
+	     (review 2026-11-18): at 16:10 the layout box is shorter than the screen,
+	     and the bright game behind showed as two strips above and below. -->
+	<Sprite
+		key="gbBgBase"
+		anchor={0.5}
+		x={context.stateLayoutDerived.canvasSizes().width * 0.5}
+		y={context.stateLayoutDerived.canvasSizes().height * 0.5}
+		width={1920 * canvasCover}
+		height={1080 * canvasCover}
+	/>
+	<Graphics
+		draw={(g) => {
+			const w = context.stateLayoutDerived.canvasSizes().width;
+			const h = context.stateLayoutDerived.canvasSizes().height;
+			g.clear();
+			g.rect(0, 0, w, h).fill({ color: 0x171c1a, alpha: 0.58 });
+			g.rect(0, h * 0.72, w, h * 0.28).fill({ color: 0x171c1a, alpha: 0.22 });
+		}}
+	/>
 	<MainContainer>
-		<!-- Background image (山水 theme) -->
-		<Sprite
-			key="gbBgBase"
-			anchor={0.5}
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.5}
-			width={1920 * bgCover}
-			height={1080 * bgCover}
-		/>
-
-		<!-- Dark overlay for readability -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				g.beginFill(0x171c1a, 0.58);
-				g.drawRect(0, 0, w, h);
-				g.endFill();
-
-				g.beginFill(0x171c1a, 0.22);
-				g.drawRect(0, h * 0.72, w, h * 0.28);
-				g.endFill();
-			}}
-		/>
 
 		<!--
 			NO WARM GLOW UNDER THE TITLE.

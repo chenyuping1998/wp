@@ -10,7 +10,7 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
 	import { onDestroy } from 'svelte';
-	import { Container, Sprite, Text } from 'pixi-svelte';
+	import { Container, Sprite, Text, Graphics } from 'pixi-svelte';
 	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
 	import InkNumber from './InkNumber.svelte';
 	import WinTierArt from './WinTierArt.svelte';
@@ -238,7 +238,21 @@
 		<WinCountUpProvider {amount} {duration} oncomplete={() => onCountUpComplete()}>
 			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
 				{#if isBigWin}
-					<CanvasSizeRectangle backgroundColor={0x252735} backgroundAlpha={0.55} />
+					<!-- The scrim dims the BOARD only (review 2026-11-18): drawn
+					     over the whole canvas it also darkened the cook, so his
+					     big-win celebration happened in the shadows. -->
+					{@const bl = context.stateGameDerived.boardLayout()}
+					<MainContainer>
+						<Graphics draw={(g) => {
+							g.clear();
+							const sc = bl.scale ?? 1;
+							const pad = SYMBOL_SIZE * 0.35 * sc;
+							const scrimW = bl.width * sc;
+							const scrimH = bl.height * sc;
+							g.roundRect(bl.x - scrimW / 2 - pad, bl.y - scrimH / 2 - pad, scrimW + pad * 2, scrimH + pad * 2, SYMBOL_SIZE * 0.2 * sc);
+							g.fill({ color: 0x252735, alpha: 0.6 });
+						}} />
+					</MainContainer>
 				{/if}
 
 				<OnMount
@@ -311,16 +325,16 @@
 								
 							{/if}
 						{:else}
-							<!-- small wins: the rolling amount stamped over the board, cream
-							     on a heavy ink outline so it reads over the dimmed tiles -->
-							<Container scale={pop.scale} rotation={pop.rotation}>
-								<GoldText
-									maxWidth={SYMBOL_SIZE * 4.4}
-									text={bookEventAmountToCountUpString(countUpAmount, amount)}
-									fontSize={SYMBOL_SIZE * 0.82}
-									fill={0xfff0cf}
-									stroke={0x171c1a}
-								/>
+							<!-- small wins (review 2026-11-18): the amount used to be loose
+							     type stamped straight over the symbols. It now rides on the
+							     game's own painted order ticket — clean paper, ink figures,
+							     an offset ink shadow — so the number never sits on artwork. -->
+							{@const tw = SYMBOL_SIZE * 2.7}
+							{@const th = tw * (200 / 894)}
+							<Container scale={pop.scale} rotation={pop.rotation - 0.035}>
+								<Sprite key="gbUiTicker" anchor={0.5} x={SYMBOL_SIZE * 0.05} y={SYMBOL_SIZE * 0.06} width={tw} height={th} tint={0x171c1a} alpha={0.55} />
+								<Sprite key="gbUiTicker" anchor={0.5} width={tw} height={th} />
+								<InkNumber text={bookEventAmountToCountUpString(countUpAmount, amount)} fontSize={th * 0.62} maxWidth={tw * 0.76} />
 							</Container>
 						{/if}
 					</Container>

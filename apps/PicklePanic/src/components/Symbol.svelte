@@ -14,6 +14,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 	import { SYMBOL_SIZE, PLATE_SCALE, JAR_LABEL_Y } from '../game/constants';
 	import { idleLife, registerIdle, fidgetDone, FIDGET_NAMES } from '../game/idleLife.svelte';
+	import { everyFrame } from '../game/frameLoop';
 
 	type Props = {
 		x?: number;
@@ -27,6 +28,9 @@
 		// lands (see ReelSymbol, which knows both the reel motion and the tier)
 		blur?: number;
 		impact?: number;
+		// false for the padding tiles just outside the window: SymbolWrap draws them
+		// (so a half-entered tile is not a hole) but they must not take an idle fidget
+		inView?: boolean;
 	};
 
 	const props: Props = $props();
@@ -48,12 +52,47 @@
 	// themselves forward; the shared scheduler picks one at a time.
 	const idleId = `s${Math.random().toString(36).slice(2)}`;
 	const canFidget = $derived(
-		(props.state === 'static' || props.state === 'postWinStatic') && isSprite && FIDGET_NAMES.has(props.rawSymbol.name),
+		(props.state === 'static' || props.state === 'postWinStatic') && isSprite && (props.inView ?? true) && FIDGET_NAMES.has(props.rawSymbol.name),
 	);
 	$effect(() => {
 		if (canFidget) return registerIdle(idleId);
 	});
 	const fidgeting = $derived(canFidget && idleLife.featured === idleId);
+
+	// WHOLE-CARD WIN POP (review 2026-11-18, 4.3/9 "symbol win animations could
+	// be improved"). Filmed at 110 ms a frame, a win was a mustard ring plus the
+	// scrim on the losers: the paper card never moved and the letter inside grew
+	// a few percent, so the royals read as "lit", not as "won". The card now
+	// pops out with the symbol — a dip, an overshoot to 1.2, a proud hold that
+	// rocks, and a settle — with a flash on the paper as it lands. The frame is
+	// inside the same container, so it rides along.
+	let winMs = $state(-1);
+	$effect(() => {
+		if (!isWin) {
+			winMs = -1;
+			return;
+		}
+		const start = performance.now();
+		winMs = 0;
+		return everyFrame(() => {
+			winMs = performance.now() - start;
+		});
+	});
+	const cardPop = $derived.by(() => {
+		const t = winMs;
+		if (t < 0) return { s: 1, r: 0, flash: 0 };
+		const ease = (p: number) => 1 - (1 - p) ** 3;
+		let s = 1;
+		if (t < 80) s = 1 - 0.05 * (t / 80);
+		else if (t < 240) s = 0.95 + 0.25 * ease((t - 80) / 160);
+		else if (t < 400) s = 1.2 - 0.08 * ((t - 240) / 160);
+		else if (t < 1050) s = 1.12 + 0.018 * Math.sin(((t - 400) / 650) * Math.PI * 2);
+		else if (t < 1250) s = 1.12 - 0.12 * ease((t - 1050) / 200);
+		const rock = t >= 240 && t < 1150 ? 0.045 * Math.sin(((t - 240) / 455) * Math.PI) * Math.max(0, 1 - (t - 240) / 910) : 0;
+		const flash = t >= 150 && t < 400 ? 0.32 * (1 - (t - 150) / 250) : 0;
+		return { s, r: rock, flash };
+	});
+	const cardKey = $derived(props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper');
 
 </script>
 
@@ -115,9 +154,12 @@
 	{/if}
 {/snippet}
 
-<Container x={props.x ?? 0} y={props.y ?? 0}>
+<Container x={props.x ?? 0} y={props.y ?? 0} scale={cardPop.s} rotation={cardPop.r}>
 		<!-- Shared menu-slip frame remains present in spin/land/win/static states. -->
-		<Sprite key={props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper'} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} />
+		<Sprite key={cardKey} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} />
+		<!-- always mounted: a conditionally mounted sprite is appended last in pixi
+		     and would wash over the symbol instead of lighting the paper under it -->
+		<Sprite key={cardKey} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} alpha={cardPop.flash} visible={cardPop.flash > 0} blendMode="add" />
 	{@render body(props.oncomplete)}
 	{#if isWin}
 		<WinCellFrame size={SYMBOL_SIZE * 0.9} />

@@ -20,7 +20,13 @@
 	// No motes, no light shafts: a screenprint poster has neither, and anything
 	// glowing on it reads as a different medium (ART_BRIEF.md §0).
 	const OVERSCAN = 1.06;
-	const PLATE = [1920, 1080];
+	// Tall screens get their own 1080x1920 plates (review 2026-11-18): the 16:9
+	// plate cropped to a phone was a 2.4x blow-up of a plain purple wall.
+	const portrait = $derived.by(() => {
+		const { width, height } = context.stateLayoutDerived.canvasSizes();
+		return width / height < 0.8;
+	});
+	const PLATE = $derived(portrait ? [1080, 1920] : [1920, 1080]);
 	const parallax = $derived.by(() => {
 		const { width, height } = context.stateLayoutDerived.canvasSizes();
 		const cover = Math.max(width / PLATE[0], height / PLATE[1]);
@@ -55,11 +61,11 @@
 <Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0xd8d2ed} zIndex={-3} />
 
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
-	<Sprite key="gbBgBase" {...parallax} />
-	<BackgroundFx mode="base" x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />
+	<Sprite key={portrait ? 'gbBgBasePortrait' : 'gbBgBase'} {...parallax} />
+	{#key portrait}<BackgroundFx mode="base" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
-	<Sprite key="gbBgFeature" {...parallax} />
-	<BackgroundFx mode="feature" x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />
+	<Sprite key={portrait ? 'gbBgFeaturePortrait' : 'gbBgFeature'} {...parallax} />
+	{#key portrait}<BackgroundFx mode="feature" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
 </FadeContainer>

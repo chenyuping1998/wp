@@ -73,11 +73,37 @@ const RESTRICTED = {
 	payline: 'playline',
 	paylines: 'playlines',
 	paytable: 'play table',
+	// THE OTHER FORMS OF THE SAME WORDS (2026-10-04). The match is whole-word, so
+	// the table above never saw "buys": Boat's rules said "what a dearer round
+	// buys is more crates" in both modes and certification flagged it with this
+	// guard green. Every restricted verb/noun needs its inflections listed.
+	buys: 'plays',
+	buying: 'playing',
+	purchases: 'plays',
+	purchased: 'played',
+	purchasing: 'playing',
+	costs: 'totals',
+	costing: 'totalling',
+	paying: 'winning',
+	payouts: 'wins',
+	bettor: 'player',
+	stakes: 'play amounts',
+	staked: 'played',
+	wagers: 'plays',
+	wagered: 'played',
+	wagering: 'playing',
+	gambling: 'playing',
+	deposits: 'get coins',
+	withdrawal: 'redemption',
+	credits: 'balance',
 };
 
 // longest first so "total bet" is reported rather than the bare "bet" inside it
 const terms = Object.keys(RESTRICTED).sort((a, b) => b.length - a.length);
-const pattern = new RegExp(`(?<![\\w-])(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
+// A hyphen is a word boundary here (Stake review 2026-11-18): the old
+// `(?<![\\w-])…(?![\\w-])` skipped hyphenated compounds, so the rules'
+// "pay-anywhere" passed this guard and the reviewer underlined its "pay".
+const pattern = new RegExp(`(?<!\\w)(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
 
 // NOTHING is exempt any more. This used to drop "Stake Engine" before scanning,
 // on the reasoning that the platform's own name is not a wagering term — and
@@ -147,6 +173,14 @@ for (const file of svelteFiles(path.join(appRoot, 'src'))) {
 	for (const line of text.split('\n')) {
 		const hits = line.match(pattern);
 		if (hits) report(file, 'literal template text', line, hits);
+	}
+
+	// pixi <Text text="…"> puts its copy in an ATTRIBUTE, which the tag strip
+	// above throws away. DinerOrderBoard's text="PAYOUT" sat on screen in social
+	// play with this gate green (2026-10-16); ported here 2026-10-17.
+	for (const m of markup.matchAll(/\btext="([^"{]*)"/g)) {
+		const hits = m[1].match(pattern);
+		if (hits) report(file, 'literal text= attribute', m[1], hits);
 	}
 }
 
@@ -223,6 +257,26 @@ for (const file of PLAIN_COPY_SOURCES) {
 		const text = stripInterpolations(m[2]);
 		const hits = text.match(pattern);
 		if (hits) report(file, 'plain copy constant', text, hits);
+	}
+}
+
+// ── rule 5: the bet bar's status line (src/game/barText.ts) ─────────────────
+// BarMessage.svelte shows these in BOTH modes, except `placeBet`, which it swaps
+// for `comePlay` in social play. The table is keyed by phrase, so rules 1-4 see
+// none of it: a banned word in the English of any other key would ship to social
+// players with this guard reporting clean (seen: 'PLACE YOUR BET NOW' injected
+// into comePlay passed before this rule existed). Only English is checked — social
+// play forces English.
+const BAR_TEXT = path.join(appRoot, 'src/game/barText.ts');
+const BAR_NORMAL_ONLY = new Set(['placeBet']);
+if (fs.existsSync(BAR_TEXT)) {
+	const source = fs.readFileSync(BAR_TEXT, 'utf8').replace(/\/\/.*/g, '');
+	for (const m of source.matchAll(/\n\t([A-Za-z]+): \{([\s\S]*?)\n\t\}/g)) {
+		if (BAR_NORMAL_ONLY.has(m[1])) continue;
+		const en = m[2].match(/\ben: (['"])(.*?)\1/);
+		if (!en) continue;
+		const hits = en[2].match(pattern);
+		if (hits) report(BAR_TEXT, `status line "${m[1]}" (shown in social play)`, en[2], hits);
 	}
 }
 

@@ -428,6 +428,11 @@
 	scheduleGlance();
 	onDestroy(() => clearTimeout(glanceTimer));
 
+	// held true while a big-win plaque is up: he keeps celebrating (cheer and
+	// the big cheer alternate) instead of freezing into one held pose
+	let celebrating = false;
+	let lastFgReact = 0;
+	let reactedThisRound = false;
 	const play = (name: string, loops: boolean) => {
 		animationName = name;
 		loop = loops;
@@ -481,6 +486,7 @@
 			// feature, and a mascot who celebrates everything is celebrating
 			// nothing.
 			if (winLevelData.type !== 'big') return;
+			celebrating = true;
 			play('bigwin_cheer',false);
 		},
 		// The gorilla, for the biggest way into the feature. Deliberately not the
@@ -489,7 +495,9 @@
 		mascotChestBeat: () => beatChest(),
 		mascotFsTrigger:()=>{play('fs_trigger',false);startSingleImpact('fs');},
 		mascotUpgradeSlam:()=>{if(context.stateGame.gameType==='freegame'){play('upgrade_slam',false);startSingleImpact('upgrade');}},
-		winHide:()=>{if(['bigwin_cheer','bigwin_hold'].includes(animationName))play('idle',true);},
+		// winHide also ends every SMALL win ~1.5 s in; a cheer started by an
+		// ordinary win must play out, so only a big-win celebration is cut here
+		winHide:()=>{const wasCelebrating=celebrating;celebrating=false;if(['bigwin_cheer','bigwin_hold'].includes(animationName)||(wasCelebrating&&animationName==='cheer'))play('idle',true);},
 
 		// Interrupts whatever he was doing, unlike the others. A transition is the
 		// scene being torn down; finishing a shrug first would put the wind-up
@@ -520,10 +528,26 @@
 		// otherwise cut the celebration short with a shrug, and the free game is
 		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
 		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
-			if (context.stateGame.gameType !== 'basegame') return;
-			if (animationName !== 'idle') return;
-			play('nod', false);
+		// REVIEW 2026-11-18 ("character animations could be improved"): the nod
+		// on every base win was so small it read as standing still, and the free
+		// game had no reaction at all. A win worth 2x the bet or more now gets the
+		// full cheer, a smaller one the nod; in the free game he reacts too, but
+		// only to wins that matter (≥2x) and never more than once every 2 spins'
+		// worth of time, so the feature does not turn into constant bouncing.
+		// the win lines replay in a loop after the round: react to the first pass only
+		boardWinAnimCancel: () => { reactedThisRound = false; },
+		winLinesShow: ({ wins }) => {
+			if (animationName !== 'idle' || reactedThisRound) return;
+			reactedThisRound = true;
+			const total = (wins ?? []).reduce((sum, w) => sum + (w.win ?? 0), 0);
+			const now = performance.now();
+			if (context.stateGame.gameType !== 'basegame') {
+				if (total < 200 || now - lastFgReact < 4500) return;
+				lastFgReact = now;
+				play('cheer', false);
+				return;
+			}
+			play(total >= 200 ? 'cheer' : 'nod', false);
 		},
 
 		// A rung up the Cook meter: he takes notice and leans in.
@@ -575,7 +599,8 @@
 					const finished = entry.animation?.name;
 					// idle loops, so complete fires on every pass — only the
 					// one-shots have anywhere to go from here.
-					if(finished==='bigwin_cheer')play('bigwin_hold',true);
+					if(finished==='bigwin_cheer')play(celebrating?'cheer':'bigwin_hold',!celebrating);
+					else if(finished==='cheer'&&celebrating)play('bigwin_cheer',false);
 					else if (finished && ONE_SHOTS.includes(finished)) play('idle', true);
 				},
 			}}

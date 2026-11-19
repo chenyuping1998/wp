@@ -41,7 +41,9 @@
 		const start = performance.now();
 		const tick = (now: number) => {
 			t = now - start;
-			if (t < STAMP_AT + 1200) raf = requestAnimationFrame(tick);
+			// keeps running while the card waits for the press (review 2026-11-18:
+			// a waiting card must move — it used to freeze 2 s after the stamp)
+			if (show) raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
 	};
@@ -56,6 +58,18 @@
 		if (k >= 1) return 1;
 		return k < 0.45 ? 2.6 - 1.75 * (k / 0.45) : 0.85 + 0.15 * Math.sin(((k - 0.45) / 0.55) * Math.PI * 0.5);
 	});
+	// after the stamp: the bells re-ring every 2.4 s, the count beats, the title bobs
+	const afterStamp = $derived(Math.max(0, t - STAMP_AT - 400));
+	const ring = $derived.by(() => {
+		const ph = (t - STAMP_AT) % 2400;
+		return Math.sin(ph / 90) * 0.12 * Math.max(0, 1 - ph / 1100);
+	});
+	const beat = $derived.by(() => {
+		if (afterStamp <= 0) return 1;
+		const ph = (afterStamp % 1400) / 1400;
+		return 1 + 0.07 * Math.max(0, Math.sin(ph * Math.PI * 2)) ** 3;
+	});
+	const bob = $derived(afterStamp > 0 ? Math.sin(afterStamp / 520) * 4 : 0);
 	let stamped = false;
 	$effect(() => {
 		if (stampScale > 0 && stampScale <= 1 && !stamped && t > STAMP_AT + 150) {
@@ -87,7 +101,7 @@
 			<!-- title slot = top 30% of the paper, sized by title_free.png's INK
 			     (214..1385 x 177..322 of 1600x500) so it can never reach the frame -->
 			{@const ts = Math.min((sizes.width * 0.9) / 1171, (sizes.height * 0.3 * 0.9) / 145)}
-			<Container y={-sizes.height * 0.35 + 0.5 * ts + titlePose.y} alpha={titlePose.alpha}>
+			<Container y={-sizes.height * 0.35 + 0.5 * ts + titlePose.y + bob} alpha={titlePose.alpha}>
 				<Text text={title} anchor={0.5} style={{fontFamily:GAME_FONT,fontSize:Math.min(sizes.width*.105,sizes.height*.2),fill:0x171c1a}}/>
 			</Container>
 			<!-- The bells that won it, either side of the count, so the board's own
@@ -97,13 +111,13 @@
 				{@const bell = Math.min(sizes.height * 0.8, sizes.width * 0.24)}
 				{#each [-1, 1] as side (side)}
 					<Container x={side * sizes.width * 0.33} y={sizes.height * 0.04} scale={Math.min(1, stampScale)}
-						rotation={side * 0.1 + Math.sin((t - STAMP_AT) / 90) * 0.12 * Math.max(0, 1 - (t - STAMP_AT) / 1100)}>
+						rotation={side * 0.1 + ring * side}>
 						<Sprite key="gbS" anchor={0.5} width={bell} height={bell} />
 					</Container>
 				{/each}
 			{/if}
 			{#if stampScale > 0}
-				<Container y={sizes.height * 0.025} scale={stampScale} rotation={-0.06}>
+				<Container y={sizes.height * 0.025} scale={stampScale * beat} rotation={-0.06}>
 					<InkNumber text={freeSpinsFromEvent} fontSize={Math.min(sizes.width * 0.22, sizes.height * 0.42)} role="fs"/>
 				</Container>
 			{/if}

@@ -1,3 +1,7 @@
+## 2026-11-19 — 4.3 review fixes published as front v19 (math v2)
+
+Rejected 11-18 at 4.3/9. Diagnosis by filming v17 (design/qa/review_1118/診斷_1118.jpg). Fixed: whole-card win pop + beads/shards, small-win amount on the painted ticket, board-only big-win scrim with a cheering cook, moving plaques/intro/FG cards, Codex background objects + 9:16 portrait plates (design/art_request_1118/), Game Info redesign, audio v3 on Web Audio (design/generate_pickle_audio_v3.py; preview design/audio_preview_2026-11-18.m4a — Stone has not listened), reel-start holes (SymbolWrap culling ±1 cell). Evidence in design/qa/review_1118/ (film_*, sheet_*, 對照_1118.jpg). Staged upload/PicklePanic (backup upload/_backup_PicklePanic_1118_pre); uploaded 111 files / 3 deletes as v18, then the final-build fixes (fidget gate for padding rows, wind-up kept, slow drift, shorter lamp; shared packages untouched) as v19. Final build proven: book 74 desktop + portrait, Extra Dill buy, max tier, turbo, mute, social audit. Approval closed — resubmission is done on the website. Nothing committed.
+
 ## 2026-11-02 — 腳踝修正已發布 front14／math2
 
 v13的角色腳踝驗收已撤回：裁平鞋口與分開襪鞋造成使用者截圖的斷腳。兩角四條腿已重畫完整大腿至鞋底來源，改連續 weighted mesh；腿權重重建，骨骼／動畫曲線／physics／動作幅度不變。舊 apply_review_1101.mjs 已阻擋還原退役鞋層，後續使用 apply_ankle_review_1101.mjs。

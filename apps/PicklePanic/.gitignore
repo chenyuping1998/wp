@@ -6,3 +6,7 @@ build-replaytest/
 design/qa/
 # template assets parked during the reskin; nothing ships or builds from them
 design/_template_reference/
+# raw Codex output and pre-v3 audio copies: kept on disk, the picked/ cut and the
+# generators are what rebuild the shipped files
+design/art_request_*/raw/
+design/_audio_backup_*/

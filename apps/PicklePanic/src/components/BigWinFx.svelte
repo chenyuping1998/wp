@@ -8,7 +8,7 @@
 </script>
 <Container x={props.x??0} y={props.y??0}>
  <Container rotation={t*.045}>
-  {#each [0,1,2,3,4,5,6,7] as i}<Sprite key="v8Ray" anchor={{x:.5,y:1}} rotation={i*Math.PI/4} width={radius*.5} height={radius} alpha={.14}/>{/each}
+  {#each [0,1,2,3,4,5,6,7] as i}<Sprite key="v8Ray" anchor={{x:.5,y:1}} rotation={i*Math.PI/4} width={radius*.5} height={radius} alpha={.24}/>{/each}
  </Container>
  {#each scraps as p}
   {@const phase=(t*p.v*.22+p.phase)%1}

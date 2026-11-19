@@ -80,8 +80,8 @@
 <MainContainer>
 	<Container
 		x={context.stateGameDerived.boardLayout().x}
-		y={context.stateGameDerived.boardLayout().y + dropY.current}
-		rotation={swing.current}
+		y={context.stateGameDerived.boardLayout().y + dropY.current + Math.sin(signEnv.t / 1700) * 5 * Math.min(1, Math.max(0, (signEnv.t - 1800) / 600))}
+		rotation={swing.current + 0.02 * Math.sin((signEnv.t - 1800) / 2600 * Math.PI * 2) * Math.min(1, Math.max(0, (signEnv.t - 1800) / 600))}
 	>
 		<!-- drawn through its mesh (game/meshWin/fsSign.ts), same box -->
 		<Sprite key={props.settlement ? "v8FgTotal" : "v8FgIntro"} anchor={.5} {...SIGN_SIZES} rotation={Math.sin(signEnv.t/2000*Math.PI*2)*.012}/>

@@ -2,6 +2,7 @@
 	import Symbol from './Symbol.svelte';
 	import SymbolWrap from './SymbolWrap.svelte';
 	import { getSymbolInfo, getSymbolX } from '../game/utils';
+	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import type { SymbolState } from '../game/types';
 
@@ -67,6 +68,7 @@
 	>
 		<Symbol
 			reelIndex={props.reelIndex}
+			inView={props.reelSymbol.symbolY() >= 0 && props.reelSymbol.symbolY() <= SYMBOL_SIZE * BOARD_DIMENSIONS.y}
 			state={props.reelSymbol.symbolState}
 			rawSymbol={props.reelSymbol.rawSymbol}
 			{blur}

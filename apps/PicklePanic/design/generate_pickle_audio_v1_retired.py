@@ -1,4 +1,10 @@
 """Original garage-synth score and glass/pressure/comic effects, no sampled audio."""
+import sys as _sys
+if '--force-retired' not in _sys.argv:
+    raise SystemExit('Retired 2026-11-18: the shipped Pickle Panic sound set is built by '
+                     'design/generate_pickle_audio_v3.py. Running this would overwrite it '
+                     '(pass --force-retired only to reproduce the old set somewhere else).')
+
 from pathlib import Path
 import json, wave
 import numpy as np

@@ -43,7 +43,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	import { waitForTimeout } from 'utils-shared/wait';
 	import { SECOND } from 'constants-shared/time';
 	import { stateBet, stateModal, stateSoundDerived } from 'state-shared';
 	import { base } from '$app/paths';
@@ -53,13 +52,14 @@
 	const context = getContext();
 	const voiceTake:Record<string,number> = {};
 
-	// ─── heist-caper sound set (synthesized — see design/generate_audio_heist.py) ───
-	// Spy-jazz combo plus the hardware of a robbery: safe dial, tumblers, sacks,
-	// coins, bill counter, register, roller shutter, alarm bell. The first
-	// submission shipped the Go Bananas jungle set unchanged and came back "Bad
-	// sound design" / "Reused assets" (2026-10-04); none of these files exist in
-	// any other game. Every sprite name is mapped below, so the template sprite
-	// (sounds.json) is never the thing that sounds.
+	// ─── the sound set: v3, 2026-11-18 (design/generate_pickle_audio_v3.py) ───
+	// An underground sci-fi diner run by pickle cooks: surf band (spring-tank
+	// guitar, combo organ, bass, drums), theremin and saucer warble, and the
+	// hardware of the place — service bells, glass jars, steel trays, the
+	// register, griddle, steam valves and fermentation tanks. Rebuilt whole after
+	// the 2026-11-18 rejection ("Bad sound design"); every tonal cue is drawn from
+	// G A B C D E, the notes both scores share. File levels carry the mix, so the
+	// volumes below are mostly 1 — see design/audio_measure_2026-11-18.md.
 	type CnSfxName =
 		| 'spin_b'
 		| 'spin_c'
@@ -79,13 +79,18 @@
 		| 'hover_c'
 
 		| 'door_steam'
+		| 'door_lock'
 		| 'fs_outro'
 		| 'hover'
 		| 'btn'
+		| 'buy_pick'
+		| 'buy_confirm'
 		| 'spin'
 		| 'reel_stop'
 		| 'reel_stop_b'
 		| 'reel_stop_c'
+		| 'reel_stop_d'
+		| 'reel_stop_e'
 		| 'scatter_1'
 		| 'scatter_2'
 		| 'scatter_3'
@@ -102,6 +107,7 @@
 		| 'alarm_bell'
 		| 'alarm_trip'
 		| 'sack_throw'
+		| 'cook_chop'
 		| 'shutter_down'
 		| 'door_slide'
 		| 'door_clack'
@@ -109,6 +115,7 @@
 		| 'shutter_slam'
 		| 'safe_open'
 		| 'fs_intro'
+		| 'win_tick'
 		| 'win_small'
 		| 'win_mid'
 		| 'bill_counter'
@@ -135,13 +142,18 @@
 
 	const CN_SFX_FILES: Record<CnSfxName, string> = {
 		btn: 'pickle/btn.wav',
+		buy_pick: 'pickle/buy_pick.wav',
+		buy_confirm: 'pickle/buy_confirm.wav',
 		door_steam: 'pickle/door_steam.wav',
+		door_lock: 'pickle/door_lock.wav',
 		fs_outro: 'pickle/fs_outro.wav',
 		hover: 'pickle/hover.wav',
 		spin: 'pickle/spin.wav',
 		reel_stop: 'pickle/reel_stop.wav',
 		reel_stop_b: 'pickle/reel_stop_b.wav',
 		reel_stop_c: 'pickle/reel_stop_c.wav',
+		reel_stop_d: 'pickle/reel_stop_d.wav',
+		reel_stop_e: 'pickle/reel_stop_e.wav',
 		scatter_1: 'pickle/scatter_1.wav',
 		scatter_2: 'pickle/scatter_2.wav',
 		scatter_3: 'pickle/scatter_3.wav',
@@ -158,6 +170,7 @@
 		alarm_bell: 'pickle/alarm_bell.wav',
 		alarm_trip: 'pickle/alarm_trip.wav',
 		sack_throw: 'pickle/sack_throw.wav',
+		cook_chop: 'pickle/cook_chop.wav',
 		shutter_down: 'pickle/shutter_down.wav',
 		door_slide: 'pickle/door_slide.wav',
 		door_clack: 'pickle/door_clack.wav',
@@ -165,6 +178,7 @@
 		shutter_slam: 'pickle/shutter_slam.wav',
 		safe_open: 'pickle/safe_open.wav',
 		fs_intro: 'pickle/fs_intro.m4a',
+		win_tick: 'pickle/win_tick.wav',
 		win_small: 'pickle/win_small.m4a',
 		win_mid: 'pickle/win_mid.m4a',
 		bill_counter: 'pickle/bill_counter.wav',
@@ -206,17 +220,21 @@
 		voice_hup_fg_c: 'pickle/voice_hup_fg_c.wav',
 	};
 
+	// Decoded first, in this order: what the very first spin needs.
+	const SFX_FIRST: CnSfxName[] = [
+		'spin', 'spin_b', 'spin_c', 'btn', 'btn_b', 'btn_c', 'hover', 'hover_b', 'hover_c',
+		'reel_stop', 'reel_stop_b', 'reel_stop_c', 'reel_stop_d', 'reel_stop_e',
+		'win_tick', 'win_small', 'sack_land', 'sack_land_b', 'sack_land_c', 'bandit_land',
+		'scatter_1', 'scatter_2', 'scatter_3', 'reel_tension', 'win_mid',
+	];
+
 	// He is a character in the scene, not the interface, so he sits UNDER
 	// everything the game says with a sound of its own. Per clip, because they
 	// were levelled against each other and not against the rest of the set: the
 	// chirp plays on most paying spins and has to disappear into the mix, the
 	// chest-beat roar is the loudest thing he ever does.
-	// Louder than the first pass. These play UNDER a big-win blast, a coin
-	// shimmer and the fast free-game bed, and at 0.6 the cheer was mixed low
-	// enough to be arguable whether it was there at all — which is not a level,
-	// it is an absence with a volume control on it.
 	// Two characters, two voices: the Boss in the base game, the Spicy Chef in
-	// free spins (design/generate_pickle_audio_v2.py, laugh() / hup()).
+	// free spins (CC0 human takes, re-mastered in generate_pickle_audio_v3.py).
 	const MASCOT_VOICE_FILE: Record<'basegame' | 'freegame', Record<MascotVoice, CnSfxName>> = {
 		basegame: { roar: 'voice_laugh', effort: 'voice_hup' },
 		freegame: { roar: 'voice_laugh_fg', effort: 'voice_hup_fg' },
@@ -226,47 +244,46 @@
 		effort: 0.8,
 	};
 
-	// Sprite sound names re-routed to the Chinese set.
+	// Sprite sound names re-routed to the pickle set.
 	//
-	// `rate` sets playbackRate, which on a short percussive sample reads as pitch.
-	// The five reel stops share one file and used to be indistinguishable — worse,
-	// only _1 was ever played, so every reel landed on the identical click. They
-	// now rise reel by reel, which is what gives a spin its sense of building
-	// toward the last reel.
+	// Every reel has its own stop now (reel_stop .. reel_stop_e): a tray set down
+	// on the counter whose thud and ring climb E-G-A-B-D and gain weight toward
+	// reel 5. They used to share three files and a playbackRate — which an
+	// <audio> element time-stretches with pitch preserved, so the "rise" was
+	// never heard. On Web Audio a rate IS a pitch, which is why the climb is
+	// baked into the files and the rates below are 1.
 	const SPRITE_TO_CN: Record<
 		SoundEffectName,
 		{ name: CnSfxName; volume?: number; rate?: number } | null
 	> = {
-		sfx_btn_general: { name: 'btn', volume: 0.7 },
-		sfx_btn_spin: { name: 'spin', volume: 0.9 },
-		// three different trays, rotated, and still rising a little reel by reel
-		sfx_reel_stop_1: { name: 'reel_stop', rate: 0.96 },
-		sfx_reel_stop_2: { name: 'reel_stop_b', rate: 1.0 },
-		sfx_reel_stop_3: { name: 'reel_stop_c', rate: 1.04 },
-		sfx_reel_stop_4: { name: 'reel_stop', rate: 1.09 },
-		sfx_reel_stop_5: { name: 'reel_stop_b', rate: 1.14 },
+		sfx_btn_general: { name: 'btn' },
+		sfx_btn_spin: { name: 'spin' },
+		sfx_reel_stop_1: { name: 'reel_stop' },
+		sfx_reel_stop_2: { name: 'reel_stop_b' },
+		sfx_reel_stop_3: { name: 'reel_stop_c' },
+		sfx_reel_stop_4: { name: 'reel_stop_d' },
+		sfx_reel_stop_5: { name: 'reel_stop_e' },
 		sfx_scatter_stop_1: { name: 'scatter_1' },
 		sfx_scatter_stop_2: { name: 'scatter_2' },
 		sfx_scatter_stop_3: { name: 'scatter_3' },
 		sfx_scatter_stop_4: { name: 'scatter_4' },
 		sfx_scatter_stop_5: { name: 'scatter_5' },
-		// a Cook landing on the reels
-		sfx_multiplier_landing: { name: 'bandit_land', volume: 0.8 },
+		// a Cook landing on the reels (and springing into the collect)
+		sfx_multiplier_landing: { name: 'bandit_land' },
 		sfx_wild_explode: { name: 'bandit_land' },
 		sfx_winlevel_small: { name: 'win_small' },
-		sfx_winlevel_nice: { name: 'win_small' },
-		sfx_winlevel_standard: { name: 'win_mid', volume: 0.8 },
+		sfx_winlevel_nice: { name: 'win_mid' },
+		sfx_winlevel_standard: { name: 'win_small' },
 		sfx_winlevel_substantial: { name: 'win_mid' },
 		sfx_scatter_win: { name: 'win_mid' },
 		// the scatter count that sets the alarm off
 		sfx_scatter_win_v2: { name: 'alarm_trip' },
-		// the transition opening: the sack thrown at the shutter
-		sfx_superfreespin: { name: 'sack_throw', volume: 0.8 },
+		sfx_superfreespin: { name: 'sack_throw' },
 		sfx_youwon_panel: { name: 'cash_register' },
 		sfx_winlevel_end: { name: 'win_cap' },
 		jng_intro_fs: { name: 'fs_intro' },
 		sfx_multiplier_update: { name: 'dial_tick' },
-		sfx_anticipation_start: { name: 'dial_tick', volume: 0.5 },
+		sfx_anticipation_start: { name: 'dial_tick', volume: 0.6 },
 		sfx_symbols_landing: { name: 'reel_stop_c', volume: 0.6 },
 		sfx_royals_landing: { name: 'reel_stop_c', volume: 0.5 },
 		// template names this game never raises — mapped anyway so nothing can
@@ -276,7 +293,7 @@
 		sfx_multiplier_explosion_a: { name: 'collect_stamp' },
 		sfx_multiplier_explosion_b: { name: 'collect_stamp' },
 		sfx_multiplier_explosion_c: { name: 'collect_stamp' },
-		sfx_multiplier_reset: { name: 'dial_tick', volume: 0.5 },
+		sfx_multiplier_reset: { name: 'dial_tick', volume: 0.6 },
 		sfx_multiplier_up: { name: 'tumbler_up' },
 		sfx_multiplier_win: { name: 'win_mid' },
 		sfx_fs_respins: { name: 'tumbler_up' },
@@ -289,8 +306,245 @@
 		sfx_anticipation: null,
 		sfx_bigwin_coinloop: null,
 	};
+	const REEL_STOPS = new Set<SoundEffectName>(['sfx_reel_stop_1', 'sfx_reel_stop_2', 'sfx_reel_stop_3', 'sfx_reel_stop_4', 'sfx_reel_stop_5']);
 
+	// Semitone steps above each tuned cue's root, all inside G A B C D E.
+	// win_tick is tuned to E6: the wake climbs E G A B D across the reels.
+	const WAKE_STEPS = [0, 3, 5, 7, 10];
+	// coin_in is tuned to A5: a long collect climbs A B C D E A B C D E.
+	const COIN_STEPS = [0, 2, 3, 5, 7, 12, 14, 15, 17, 19];
+	// tumbler_up is tuned to A: the Cook meter's rungs ring A, D, E.
+	const RUNG_STEPS = [0, 5, 7];
+	const semis = (n: number) => Math.pow(2, n / 12);
+
+	// ─── Web Audio: one context, one limiter, two buses ───
+	//
+	// One-shots used to be one <audio> element per file (~70 created at mount).
+	// That is late to start, can only restart itself (a second hit cut the first
+	// one off), its .volume is read-only on iOS — the effects slider and mute did
+	// nothing on an iPhone — and seventy parallel media loads at boot ended in
+	// net::ERR_ABORTED in headless Chrome. Every file is now decoded once into an
+	// AudioBuffer and played through a GainNode on the effects bus, whose gain IS
+	// the effects setting, live. The <audio> element survives only as a fallback
+	// for a file that failed to decode, created when it is first needed.
+	//
+	//   one-shots ─┐
+	//   loops ─────┴─ sfxBus (effects volume) ─┐
+	//   stems ─ musicBus (music volume) ─ duck ─┴─ limiter ─ speakers
+	//
+	// The limiter is a safety net, not a sound: only the rare pile-up (the
+	// free-game total, its tier fanfare, the count bed and the register over the
+	// score) ever reaches its threshold.
+	let audioCtx: AudioContext | null = null;
+	let outLimiter: DynamicsCompressorNode | null = null;
+	let sfxBus: GainNode | null = null;
+
+	const getAudioCtx = () => {
+		if (typeof window === 'undefined') return null;
+		if (!audioCtx) {
+			const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+			if (!Ctor) return null;
+			audioCtx = new Ctor();
+		}
+		// The context starts suspended until a gesture; unlockAudio below resumes
+		// it on the first one, and every play asks again.
+		if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+		return audioCtx;
+	};
+
+	const ensureOut = (ctx: AudioContext) => {
+		if (!outLimiter) {
+			outLimiter = ctx.createDynamicsCompressor();
+			outLimiter.threshold.value = -1;
+			outLimiter.knee.value = 1;
+			outLimiter.ratio.value = 20;
+			outLimiter.attack.value = 0.003;
+			outLimiter.release.value = 0.12;
+			outLimiter.connect(ctx.destination);
+		}
+		return outLimiter;
+	};
+
+	const ensureSfxBus = (ctx: AudioContext) => {
+		if (!sfxBus) {
+			sfxBus = ctx.createGain();
+			sfxBus.gain.value = stateSoundDerived.volumeSoundEffect();
+			sfxBus.connect(ensureOut(ctx));
+		}
+		return sfxBus;
+	};
+
+	// iOS resumes a context only inside a gesture, and wants a buffer started in
+	// the same one. Listen on the window in the capture phase so this runs before
+	// any game handler, and stop listening once the context is running.
+	const UNLOCK_EVENTS = ['pointerdown', 'touchend', 'keydown', 'click'] as const;
+	const unlockAudio = () => {
+		const ctx = getAudioCtx();
+		if (!ctx) return;
+		if (ctx.state === 'running') {
+			stopUnlock();
+			return;
+		}
+		ctx.resume().then(() => { if (ctx.state === 'running') stopUnlock(); }).catch(() => {});
+		const blank = ctx.createBufferSource();
+		blank.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+		blank.connect(ctx.destination);
+		blank.start(0);
+	};
+	const stopUnlock = () => {
+		for (const name of UNLOCK_EVENTS) window.removeEventListener(name, unlockAudio, true);
+	};
+
+	// ─── one-shots ───
+	const sfxBuffers: Partial<Record<CnSfxName, AudioBuffer>> = {};
+	const sfxLoads: Partial<Record<CnSfxName, Promise<AudioBuffer | null>>> = {};
+	const sfxFailed = new Set<CnSfxName>();
+
+	// Older Safari only has the callback form of decodeAudioData; newer browsers
+	// call the callbacks AND settle the promise, and settling twice is harmless.
+	const decode = (ctx: AudioContext, data: ArrayBuffer) =>
+		new Promise<AudioBuffer>((resolve, reject) => {
+			const p = ctx.decodeAudioData(data, resolve, reject) as Promise<AudioBuffer> | undefined;
+			if (p && typeof p.then === 'function') p.then(resolve, reject);
+		});
+
+	function loadSfx(name: CnSfxName): Promise<AudioBuffer | null> {
+		const have = sfxBuffers[name];
+		if (have) return Promise.resolve(have);
+		if (sfxFailed.has(name)) return Promise.resolve(null);
+		const pending = sfxLoads[name];
+		if (pending) return pending;
+		const ctx = getAudioCtx();
+		if (!ctx) return Promise.resolve(null);
+		const load = fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}`)
+			.then((res) => {
+				if (!res.ok) throw new Error(`${res.status}`);
+				return res.arrayBuffer();
+			})
+			.then((data) => decode(ctx, data))
+			.then((buffer) => {
+				sfxBuffers[name] = buffer;
+				return buffer;
+			})
+			.catch(() => {
+				sfxFailed.add(name);
+				return null;
+			})
+			.finally(() => {
+				delete sfxLoads[name];
+			});
+		sfxLoads[name] = load;
+		return load;
+	}
+
+	// Four at a time, the first spin's sounds first: seventy parallel fetches at
+	// boot are what used to end in net::ERR_ABORTED.
+	async function preloadSfx() {
+		const order = [...SFX_FIRST, ...(Object.keys(CN_SFX_FILES) as CnSfxName[]).filter((n) => !SFX_FIRST.includes(n))];
+		let next = 0;
+		const worker = async () => {
+			while (next < order.length) await loadSfx(order[next++]);
+		};
+		await Promise.all([worker(), worker(), worker(), worker()]);
+	}
+
+	type SfxVoice = { name: CnSfxName; src: AudioBufferSourceNode; gain: GainNode; at: number };
+	const voices = new Set<SfxVoice>();
+
+	// A sound asked for more than this long ago is dropped rather than played
+	// late: a reel stop that arrives after the reel has stopped is worse than none.
+	const LATE_MS = 250;
+
+	function startVoice(ctx: AudioContext, name: CnSfxName, buffer: AudioBuffer, volumeScale: number, rate: number, delay: number) {
+		const at = ctx.currentTime + Math.max(0, delay);
+		const src = ctx.createBufferSource();
+		src.buffer = buffer;
+		src.playbackRate.value = rate;
+		const gain = ctx.createGain();
+		gain.gain.value = volumeScale;
+		src.connect(gain).connect(ensureSfxBus(ctx));
+		const voice: SfxVoice = { name, src, gain, at };
+		voices.add(voice);
+		src.onended = () => {
+			voices.delete(voice);
+			gain.disconnect();
+		};
+		src.start(at);
+	}
+
+	function fadeVoice(ctx: AudioContext, voice: SfxVoice, seconds: number) {
+		const now = ctx.currentTime;
+		voices.delete(voice);
+		voice.gain.gain.cancelScheduledValues(now);
+		voice.gain.gain.setValueAtTime(voice.gain.gain.value, now);
+		voice.gain.gain.linearRampToValueAtTime(0, now + seconds);
+		try {
+			voice.src.stop(Math.max(now, voice.at) + seconds + 0.01);
+		} catch {
+			// already stopped
+		}
+	}
+
+	// retrigger: a new hit of a file fades out that same file's hit if it is
+	// already sounding — what the old <audio> element did by restarting, minus
+	// the click. Scheduled (delayed) hits are left alone, so a wake of ticks
+	// queued in one go is not cut by itself.
+	function playFile(file: CnSfxName, volumeScale: number, rate: number, delay: number, retrigger: boolean) {
+		const ctx = getAudioCtx();
+		if (!ctx || sfxFailed.has(file)) {
+			playElement(file, volumeScale, rate);
+			return;
+		}
+		const asked = performance.now();
+		const go = () => {
+			const buffer = sfxBuffers[file];
+			if (!buffer) return;
+			if (retrigger && delay <= 0) {
+				for (const voice of [...voices]) if (voice.name === file && voice.at < ctx.currentTime - 0.005) fadeVoice(ctx, voice, 0.015);
+			}
+			startVoice(ctx, file, buffer, volumeScale, rate, delay);
+		};
+		const whenRunning = () => {
+			if (ctx.state === 'running') {
+				go();
+				return;
+			}
+			// Never queue on a suspended context: when it resumed, every sound
+			// asked for in the meantime would come out in one burst.
+			ctx.resume()
+				.then(() => {
+					if (ctx.state === 'running' && performance.now() - asked < LATE_MS) go();
+				})
+				.catch(() => {});
+		};
+		if (sfxBuffers[file]) {
+			whenRunning();
+			return;
+		}
+		loadSfx(file).then((buffer) => {
+			if (!buffer) playElement(file, volumeScale, rate);
+			else if (performance.now() - asked < LATE_MS) whenRunning();
+		});
+	}
+
+	const repeatedFamilies=new Set<string>(['spin','sack_land','collect_grab','coin_in','collect_stamp','dial_tick','btn','hover']);
+	const takeCounter:Record<string,number>={};
+	function nextTake(name:CnSfxName):CnSfxName {if(!repeatedFamilies.has(name))return name;const i=takeCounter[name]??0;takeCounter[name]=i+1;return (name+['','_b','_c'][i%3]) as CnSfxName;}
+
+	// delay: seconds from now (Web Audio schedules it sample-accurately)
+	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1, delay = 0) {
+		playFile(nextTake(name), volumeScale, rate, delay, true);
+	}
+
+	// Overlapping copies of one clip: the jars in a collect arrive faster than
+	// coin_in finishes, and must not cut each other off.
+	function playCnSfxLayered(name: CnSfxName, volumeScale = 1, rate = 1) {
+		playFile(nextTake(name), volumeScale, rate, 0, false);
+	}
+
+	// ─── <audio> fallback (no Web Audio, or a file that would not decode) ───
 	const cnSfxAudio: Partial<Record<CnSfxName, HTMLAudioElement>> = {};
+	const elementScale: Partial<Record<CnSfxName, number>> = {};
 
 	function getCnSfx(name: CnSfxName) {
 		let audio = cnSfxAudio[name];
@@ -302,135 +556,64 @@
 		return audio;
 	}
 
-	const repeatedFamilies=new Set<string>(['spin','sack_land','collect_grab','coin_in','collect_stamp','dial_tick','btn','hover']);
-	const takeCounter:Record<string,number>={};
-	function nextTake(name:CnSfxName):CnSfxName {if(!repeatedFamilies.has(name))return name;const i=takeCounter[name]??0;takeCounter[name]=i+1;return (name+['','_b','_c'][i%3]) as CnSfxName;}
-	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfx(nextTake(name));
-		audio.loop = false;
+	function playElement(name: CnSfxName, volumeScale: number, rate: number, loop = false) {
+		const audio = getCnSfx(name);
+		audio.loop = loop;
+		elementScale[name] = volumeScale;
 		audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
-		// Always assign, never skip when rate is 1: getCnSfx caches one element per
-		// file, so a rate left over from the previous caller would carry into every
-		// later play of the same sample. reel_stop is shared with symbol/royal
-		// landings, which would otherwise inherit the fifth reel's pitch.
 		audio.playbackRate = rate;
+		if (loop && !audio.paused && !audio.ended) return;
 		audio.currentTime = 0;
 		audio.play().catch(() => {});
 	}
 
-	// Overlapping copies of one clip: the sacks in a collect arrive faster than
-	// coin_in finishes, and the single cached element would cut each one off.
-	function playCnSfxLayered(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfx(nextTake(name)).cloneNode(true) as HTMLAudioElement;
-		audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
-		audio.playbackRate = rate;
-		audio.play().catch(() => {});
-	}
-
-	// ─── looping sfx: Web Audio, not <audio loop> ───
+	// ─── looping sfx ───
 	//
-	// An HTMLAudioElement with loop = true is NOT gapless. The browser tears down
-	// and restarts playback at the wrap, and the silence either side of that is
-	// plainly audible — on coin_shimmer, a 2.4s clip with a recognisable attack,
-	// it lands as the clip visibly stopping and starting again roughly every two
-	// seconds. On the hold-and-spin result plaque, which stays up until the player
-	// presses, that repeats for as long as they look at it.
-	//
-	// Guarding against re-triggering (the previous attempt) removed one cause of
-	// choppiness — winLevelSoundsPlay fires up to three times in a hold-and-spin round
-	// and each call was resetting currentTime — but not this one, because this one
-	// happens without anyone asking. An AudioBufferSourceNode with loop = true
-	// loops inside the audio thread and has no seam at all.
-	//
-	// Gain is ramped rather than switched, so the loop also fades in and out
-	// instead of appearing and vanishing.
+	// An AudioBufferSourceNode with loop = true loops inside the audio thread and
+	// has no seam; an <audio loop> tears down and restarts at the wrap. Gain is
+	// ramped, so a loop fades in and out instead of appearing and vanishing.
 	const LOOP_FADE_IN = 0.12;
 	const LOOP_FADE_OUT = 0.25;
-
-	let audioCtx: AudioContext | null = null;
-	const loopBuffers: Partial<Record<CnSfxName, AudioBuffer>> = {};
 	const loopNodes: Partial<Record<CnSfxName, { src: AudioBufferSourceNode; gain: GainNode; scale: number }>> = {};
-	// the element fallback's own scale, for the same reason
-	const loopElementScale: Partial<Record<CnSfxName, number>> = {};
-
-	const getAudioCtx = () => {
-		if (typeof window === 'undefined') return null;
-		if (!audioCtx) {
-			const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-			if (!Ctor) return null;
-			audioCtx = new Ctor();
-		}
-		// The context starts suspended until a gesture; the game always has one by
-		// the time anything loops (the loading screen is dismissed by a press).
-		if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-		return audioCtx;
-	};
+	// loops asked to start whose buffer is still decoding; a stop removes the
+	// name, and the start then does not happen
+	const loopPending = new Set<CnSfxName>();
 
 	async function playCnLoop(name: CnSfxName, volumeScale = 1) {
 		const ctx = getAudioCtx();
 		// No Web Audio (very old browser): fall back to the element, seam and all —
 		// a slightly choppy loop beats silence.
 		if (!ctx) {
-			const audio = getCnSfx(nextTake(name));
-			audio.loop = true;
-			loopElementScale[name] = volumeScale;
-			audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
-			if (!audio.paused && !audio.ended) return;
-			audio.currentTime = 0;
-			audio.play().catch(() => {});
+			playElement(name, volumeScale, 1, true);
 			return;
 		}
-
-		if (loopNodes[name]) return; // already running — never restart it
-
-		let buffer = loopBuffers[name];
+		if (loopNodes[name] || loopPending.has(name)) return; // already running — never restart it
+		loopPending.add(name);
+		const buffer = await loadSfx(name);
+		// Awaiting the decode means a stop could have arrived in the meantime.
+		if (!loopPending.delete(name)) return;
 		if (!buffer) {
-			try {
-				const res = await fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}`);
-				buffer = await ctx.decodeAudioData(await res.arrayBuffer());
-				loopBuffers[name] = buffer;
-			} catch {
-				return;
-			}
+			playElement(name, volumeScale, 1, true);
+			return;
 		}
-		// Awaiting the decode above means a stop() could have arrived in the
-		// meantime, and a second play() could have won the race.
-		if (loopNodes[name]) return;
-
-		const target = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
 		const gain = ctx.createGain();
 		gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-		gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, target), ctx.currentTime + LOOP_FADE_IN);
+		gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volumeScale), ctx.currentTime + LOOP_FADE_IN);
 		const src = ctx.createBufferSource();
 		src.buffer = buffer;
 		src.loop = true;
-		src.connect(gain).connect(ctx.destination);
+		src.connect(gain).connect(ensureSfxBus(ctx));
 		src.start();
 		loopNodes[name] = { src, gain, scale: volumeScale };
 	}
 
-	// A loop's gain was set once, when it started. Muting (or turning effects
-	// down) during a big win left coin_shimmer and friends playing at the old
-	// level until the plaque closed — Engine guideline 107 wants every sound to
-	// follow the setting immediately. Follow it here, without a ramp: a mute
-	// should be a mute.
-	$effect(() => {
-		const vol = stateSoundDerived.volumeSoundEffect();
-		const ctx = audioCtx;
-		for (const node of Object.values(loopNodes)) {
-			if (!node || !ctx) continue;
-			node.gain.gain.cancelScheduledValues(ctx.currentTime);
-			node.gain.gain.setValueAtTime(Math.min(1, vol * node.scale), ctx.currentTime);
-		}
-		for (const [name, scale] of Object.entries(loopElementScale)) {
-			const audio = cnSfxAudio[name as CnSfxName];
-			if (audio?.loop) audio.volume = Math.min(1, vol * (scale ?? 1));
-		}
-	});
-
 	function stopCnLoop(name: CnSfxName) {
 		const node = loopNodes[name];
-		if (!node) return;
+		if (!node) {
+			// a stop that beats the decode must still win
+			loopPending.delete(name);
+			return;
+		}
 		delete loopNodes[name];
 		const ctx = audioCtx;
 		if (!ctx) {
@@ -444,34 +627,61 @@
 		node.src.stop(end);
 	}
 
+	const FANFARES = new Set<string>(['win_big', 'win_super', 'win_mega', 'win_epic', 'win_max']);
+	function fadeFanfares() {
+		const ctx = audioCtx;
+		if (ctx) for (const voice of [...voices]) if (FANFARES.has(voice.name)) fadeVoice(ctx, voice, 0.8);
+	}
+
+	// Stops a cue and its alternate takes, wherever it is playing.
 	function stopCnSfx(name: CnSfxName) {
-		const audio = cnSfxAudio[name];
-		if (audio) {
-			audio.pause();
-			audio.currentTime = 0;
+		const family = new Set<string>([name, `${name}_b`, `${name}_c`]);
+		const ctx = audioCtx;
+		if (ctx) for (const voice of [...voices]) if (family.has(voice.name)) fadeVoice(ctx, voice, 0.06);
+		for (const key of family) {
+			const audio = cnSfxAudio[key as CnSfxName];
+			if (audio) {
+				audio.pause();
+				audio.currentTime = 0;
+			}
 		}
 	}
+
+	// The effects setting, live, on everything that is sounding (Engine
+	// guideline 107). Without a ramp: a mute should be a mute.
+	$effect(() => {
+		const vol = stateSoundDerived.volumeSoundEffect();
+		const ctx = audioCtx;
+		if (sfxBus && ctx) {
+			sfxBus.gain.cancelScheduledValues(ctx.currentTime);
+			sfxBus.gain.setValueAtTime(vol, ctx.currentTime);
+		}
+		for (const [name, scale] of Object.entries(elementScale)) {
+			const audio = cnSfxAudio[name as CnSfxName];
+			if (audio) audio.volume = Math.min(1, vol * (scale ?? 1));
+		}
+	});
 
 	// ─── BGM: layered stems on Web Audio ───
 	//
 	// Each score is a set of stems of identical length that start on the same
-	// AudioContext instant and loop sample-locked (design/generate_pickle_music.py).
+	// AudioContext instant and loop sample-locked (design/generate_pickle_music_v3.py).
 	// Every file carries MUSIC_PAD seconds of its own wrap on both sides, and the
 	// loop runs [MUSIC_PAD, MUSIC_PAD + loop]; whatever priming the AAC decoder
 	// leaves in, the audio either side of the seam is the same music, so there is
-	// no gap and no click.
+	// no gap and no click. `loop` MUST equal the generator's loop length exactly.
 	//
 	// The arrangement answers the game instead of looping one mix:
-	//   base  bed always; lead (guitar riffs, theremin) while the player is
-	//         spinning, easing out after LEAD_IDLE_MS without a spin
+	//   base  bed always; lead (guitar, theremin) while the player is spinning,
+	//         easing out after LEAD_IDLE_MS without a spin
 	//   free  bed + l2 from the start; l3 joins at the first Cook rung and is at
 	//         full strength from the second
 	// and the whole score ducks under a big-win fanfare.
 	const MUSIC_PAD = 0.5;
 	const MUSIC = {
-		base: { loop: 60.952381, stems: { bed: 'pickle/bgm_main_bed.m4a', percussion: 'pickle/bgm_main_percussion.m4a', lead: 'pickle/bgm_main_lead.m4a' } },
+		base: { loop: 64.8, stems: { bed: 'pickle/bgm_main_bed.m4a', percussion: 'pickle/bgm_main_percussion.m4a', lead: 'pickle/bgm_main_lead.m4a' } },
 		freespin: {
-			loop: 64,
+			loop: 66,
 			stems: { bed: 'pickle/bgm_fs_bed.m4a', l2: 'pickle/bgm_fs_l2.m4a', l3: 'pickle/bgm_fs_l3.m4a' },
 		},
 	} as const;
@@ -491,7 +701,7 @@
 		if (!musicBus) {
 			musicBus = ctx.createGain();
 			duckGain = ctx.createGain();
-			musicBus.connect(duckGain).connect(ctx.destination);
+			musicBus.connect(duckGain).connect(ensureOut(ctx));
 		}
 		musicBus.gain.setValueAtTime(stateSoundDerived.volumeMusic(), ctx.currentTime);
 		return musicBus;
@@ -503,7 +713,7 @@
 		const decoded = await Promise.all(
 			entries.map(async ([key, file]) => {
 				const res = await fetch(`${base}/assets/audio/${file}`);
-				return [key, await ctx.decodeAudioData(await res.arrayBuffer())] as const;
+				return [key, await decode(ctx, await res.arrayBuffer())] as const;
 			}),
 		);
 		// One score in memory at a time: a minute of decoded stereo is ~23 MB per
@@ -628,22 +838,37 @@
 		if (currentBgm === 'freespin') applyStemLevels(1.6);
 	});
 
+	// ─── win bookkeeping ───
+	// Each tier's fanfare is written to its count-up (winLevelMap presentDuration:
+	// big 1.8 s, super/mega 3.6 s, epic 7 s, max 9 s) and the score ducks under it
+	// for the fanfare's full length.
+	const TIER_COUNT_S: Record<string, number> = { big: 1.8, superwin: 3.6, mega: 3.6, epic: 7, max: 9 };
+	const TIER_DUCK_S: Record<string, number> = { big: 2.4, superwin: 4.2, mega: 4.4, epic: 7.8, max: 10 };
+	let lastTier = 'big';
+	let lastTierAt = -Infinity;
+	let countBedTimer: ReturnType<typeof setTimeout> | null = null;
+	// winInfo raises sfx_winlevel_small and then, synchronously, winLinesShow;
+	// the idle replay of the last win raises winLinesShow alone. So the wake ticks
+	// play only when the small win armed them a moment before.
+	let wakeArmedAt = -Infinity;
+	let lastReelStopAt = -Infinity;
+
 	context.eventEmitter.subscribeOnMount({
 		// ui
 		soundBetMode: async ({ betModeKey }) => {
 			void betModeKey;
 			playBgm('base');
 		},
-		// PRESSING BUY BONUS SETS OFF A SMALL CHARGE; every other button clicks.
+		// PRESSING BUY BONUS OPENS THE HATCH; confirming a purchase rings the
+		// order up; every other button clicks.
 		//
-		// The shared ButtonBuyBonus raises the same generic soundPressGeneral as
-		// every other control, so the press itself carries nothing to tell them
-		// apart — and per-game behaviour does not belong in wp/packages, where a
-		// key would also affect every other game and has twice gone missing under
-		// another session's edits.
+		// The shared buttons raise the same generic soundPressGeneral as every
+		// other control, so the press itself carries nothing to tell them apart —
+		// and per-game behaviour does not belong in wp/packages, where a key would
+		// also affect every other game.
 		//
-		// It is identifiable from here anyway: that button's handler broadcasts
-		// this event and THEN opens the buy menu, both synchronously. So the
+		// It is identifiable from here anyway: those handlers broadcast this event
+		// and change stateModal in the same synchronous click handler. So the
 		// decision is deferred by one microtask — which runs after the whole click
 		// handler, still inside the same task and the same user gesture, so audio
 		// is not blocked — and by then stateModal says which button it was. Any
@@ -652,26 +877,23 @@
 		soundPressGeneral: () => {
 			const before = stateModal.modal?.name;
 			queueMicrotask(() => {
-				// Two literal calls, not one with a ternary: design/check_audio.mjs
-				// reads cue names straight out of playCnSfx(...) and a name hidden
-				// inside an expression stops being checked - it counted one cue
-				// fewer the moment this was written the short way.
-				if (stateModal.modal?.name === 'buyBonus' && before !== 'buyBonus') {
-					// 0.7 puts the press at 64% of the reel blast's punch (loudest
-					// 50ms window, both at the volume they actually play): the brief
-					// was 60-70%. Measured rather than judged by ear, because the
-					// first version sounded weak for a reason a volume knob does not
-					// fix - almost all of it was 48-138Hz body, 13dB down above
-					// 300Hz, which is the part a laptop speaker reproduces. The
-					// bolt and door carry it now; see design/generate_audio_heist.py.
-					playCnSfx('safe_open', 0.8);
+				// Literal calls, not one with a ternary: design/check_audio.mjs reads
+				// cue names straight out of playCnSfx(...) and a name hidden inside
+				// an expression stops being checked.
+				const after = stateModal.modal?.name;
+				if (after === 'buyBonus' && before !== 'buyBonus') {
+					playCnSfx('safe_open');
+				} else if (before === 'buyBonusConfirm' && !after) {
+					playCnSfx('buy_confirm');
 				} else {
-					playCnSfx('btn', 0.7);
+					playCnSfx('btn');
 				}
 			});
 		},
+		// a tier picked in the buy menu (it opens the confirm ticket)
+		buyBonusConfirm: () => playCnSfx('buy_pick'),
 		soundPressBet: () => {
-			playCnSfx('spin', 0.9);
+			playCnSfx('spin');
 			markPlaying();
 		},
 		// scatterCounter
@@ -690,90 +912,125 @@
 		},
 		soundLoop: ({ name }) => {
 			if (name === 'sfx_bigwin_coinloop') {
-				// Deliberately a ONE-SHOT despite the event name, the same way
-				// sfx_anticipation is deliberately a no-op here: this is where a logical
-				// sound name is turned into what actually happens, and the caller should
-				// not have to know which clips can bear repeating.
-				//
-				// coin_shimmer is a 2.4s chime with a clear attack. Looping it under a
-				// win count-up — on a plaque that stays up until the player presses —
-				// rang that chime over and over, which is what came back as "a bell
-				// repeating while the score counts". Making the loop gapless (playCnLoop,
-				// now Web Audio) fixed the seam but not the repetition, and repetition
-				// was the complaint. One pass accents the start of the count-up and then
-				// leaves it alone. A continuous bed needs a longer, flatter clip, not
-				// this one on repeat.
-				playCnSfx('bill_counter', 0.7);
+				// The count-up bed: a 12 s circular loop of till keys, jar clinks and
+				// brine with no attack in it (design/generate_pickle_audio_v3.py), so
+				// it never repeats audibly inside the longest count-up (MAX, 9 s). It
+				// was a 2.4 s chime on repeat once, and that is what came back as "a
+				// bell repeating while the score counts". It ends with the count —
+				// soundStop below, or by itself when the tier's count is done.
+				playCnLoop('bill_counter', 1);
+				if (countBedTimer) clearTimeout(countBedTimer);
+				const count = TIER_COUNT_S[lastTier] ?? 1.8;
+				countBedTimer = setTimeout(() => stopCnLoop('bill_counter'), (count + 0.15) * SECOND);
 			} else if (name === 'sfx_anticipation') {
-				// covered by the reel_tension tremolo loop (soundReelTensionStart)
+				// covered by the reel_tension loop (soundReelTensionStart)
 			}
 		},
 		soundOnce: ({ name, forcePlay }) => {
-			void forcePlay;
+			if (REEL_STOPS.has(name)) {
+				// autoplay never presses the button, but its reels still land
+				if (name === 'sfx_reel_stop_1') markPlaying();
+				// forcePlay === false is the base game in turbo, where all five reels
+				// land on one frame: one tray down, not five stacked on top of each
+				// other (the template's rule for an unforced sound already playing).
+				const now = performance.now();
+				if (forcePlay === false && now - lastReelStopAt < 60) return;
+				lastReelStopAt = now;
+			}
+			if (name === 'sfx_winlevel_small') wakeArmedAt = performance.now();
+			if (name === 'jng_intro_fs') duckMusic(2.6, 0.35);
 			const mapped = SPRITE_TO_CN[name];
 			if (mapped) playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
-			// autoplay never presses the button, but its reels still land
-			if (name === 'sfx_reel_stop_1') markPlaying();
+		},
+		// The ways reveal (WinWays) lights the win reel by reel, 90 ms apart (40 in
+		// the free game and turbo): a soft jar tick climbs with it, E G A B D, a
+		// little fuller when a premium symbol pays. Scheduled on the audio clock in
+		// one go, so the ticks stay even whatever the frame rate does.
+		winLinesShow: ({ wins, fast }) => {
+			if (performance.now() - wakeArmedAt > 60) return; // the idle replay: silent
+			wakeArmedAt = -Infinity;
+			const reels = wins.flatMap((w) => w.positions.map((p) => p.reel));
+			if (!reels.length) return;
+			const last = Math.min(WAKE_STEPS.length - 1, Math.max(...reels));
+			const stagger = (fast || stateBet.isTurbo ? 40 : 90) / 1000;
+			const premium = wins.some((w) => w.symbol.startsWith('H') || w.symbol === 'W');
+			for (let reel = 0; reel <= last; reel++) {
+				playCnSfx('win_tick', premium ? 1 : 0.75, semis(WAKE_STEPS[reel]), reel * stagger);
+			}
+		},
+		// The plaque closing ends its fanfare. Each fanfare is written to land
+		// on the end of its count, but a player who skips the count would
+		// otherwise hear up to seven more seconds of it under the next spin.
+		winHide: () => fadeFanfares(),
+		freeSpinOutroHide: () => fadeFanfares(),
+		// Medium wins (nice / substantial) count up on the board without a plaque
+		// and had no sound of their own: winLevelMap gives them no sfx. The register
+		// rings them up.
+		winUpdate: ({ winLevelData }) => {
+			if (winLevelData?.type === 'medium') playCnSfx('win_mid');
 		},
 		soundFreeGameBell: () => {
 			playCnSfx('alarm_bell');
 			duckMusic(2.0, 0.45);
 		},
+		// The plaque landing: one shared impact under every tier. The tier's own
+		// fanfare (soundWinTier, same frame) carries the escalation.
 		soundBigWinBlast: () => playCnSfx('bigwin_slam'),
-		// FIVE TIERS THAT USED TO SOUND IDENTICAL. Big and max both got the bed,
-		// one blast and the coin shimmer. Each tier now adds its own fanfare, built
-		// to escalate on length, voice count, register and percussion density
-		// (design/generate_audio_heist.py). Literal calls per case, not a lookup:
-		// design/check_audio.mjs reads cue names out of playCnSfx(...) and a name
-		// held in a variable is not checked.
-		// Louder on each rung, so the climb is heard as well as seen: 0.5 at the
-		// first step up to 0.85 at the top.
-		// the shutter hitting the floor and the free-spin count stamped onto the
-		// plan: one rubber-stamp slam, reused (the file kept its gen-4 name)
-		soundCookSlice: () => playCnSfx('sack_throw', 0.9, 1.25),
-		soundCookChop: () => { playCnSfx('shutter_slam', 0.9); playCnSfxLayered('collect_stamp', 0.6, 1.1); },
-		soundStamp: () => playCnSfx('shutter_slam', 0.9),
+		// the cleaver raised (250 ms before the chop) and the chop itself
+		soundCookSlice: () => playCnSfx('sack_throw'),
+		soundCookChop: () => playCnSfx('cook_chop'),
+		// the free-spin count stamped onto the order
+		soundStamp: () => playCnSfx('shutter_slam'),
+		// each Cook rung rings a step higher: A, D, E
 		soundLadderUp: ({ level }) =>
-			playCnSfx('tumbler_up', Math.min(0.85, 0.35 + 0.13 * level), 1 + 0.06 * Math.max(0, level - 1)),
-		soundSackLand: () => playCnSfx('sack_land', 0.55),
-		soundCollectGrab: () => playCnSfx('collect_grab', 0.8),
-		// each sack into the bag a little higher than the last, so a long
+			playCnSfx('tumbler_up', 1, semis(RUNG_STEPS[Math.max(0, Math.min(RUNG_STEPS.length - 1, level - 1))])),
+		soundSackLand: () => playCnSfx('sack_land'),
+		soundCollectGrab: () => playCnSfx('collect_grab'),
+		// each jar into the till a scale step higher than the last, so a long
 		// collect climbs instead of repeating
-		soundCoinIn: ({ index }) => playCnSfxLayered('coin_in', 0.7, Math.min(1.6, 1 + 0.07 * index)),
-		soundCollectStamp: () => playCnSfx('collect_stamp', 0.9),
-		soundShutterDown: () => playCnSfx('shutter_down', 0.85),
-		soundDoorSlide: () => playCnSfx('door_slide', 0.8),
-		soundDoorClack: () => playCnSfx('door_clack', 1),
-		soundDoorOpen: () => playCnSfx('door_open', 0.7),
-		soundDoorWheel: () => playCnSfx('safe_open', .7),
-		soundDoorSteam: () => playCnSfx('door_steam', .7),
-		soundUiHover: () => playCnSfx('hover', .5),
-		soundFsOutro: () => playCnSfx('fs_outro', .9),
-		// Each fanfare is written to its tier's presentation length (big 1.8 s,
-		// super/mega 3.6 s, epic 7 s, max 9 s) and the score ducks under it.
+		soundCoinIn: ({ index }) => playCnSfxLayered('coin_in', 1, semis(COIN_STEPS[Math.min(COIN_STEPS.length - 1, Math.max(0, index))])),
+		soundCollectStamp: () => playCnSfx('collect_stamp'),
+		soundShutterDown: () => playCnSfx('shutter_down'),
+		soundDoorSlide: () => playCnSfx('door_slide'),
+		soundDoorClack: () => playCnSfx('door_clack'),
+		soundDoorOpen: () => playCnSfx('door_open'),
+		soundDoorWheel: () => playCnSfx('door_lock'),
+		soundDoorSteam: () => playCnSfx('door_steam'),
+		soundUiHover: () => playCnSfx('hover'),
+		// The free-game total: the register (sfx_youwon_panel) rings as the panel
+		// opens, and this cadence plays under the count — unless the total made a
+		// tier, whose fanfare (raised a moment earlier, same frame) IS the music
+		// for that count. Both at once was a pile-up of two endings.
+		soundFsOutro: () => {
+			if (performance.now() - lastTierAt < 250) return;
+			playCnSfx('fs_outro');
+		},
+		// Literal calls per case, not a lookup: design/check_audio.mjs reads cue
+		// names out of playCnSfx(...) and a name held in a variable is not checked.
+		// The climb is in the files: each tier is longer, higher, denser and louder
+		// than the one below (measured: design/audio_measure_2026-11-18.md).
 		soundWinTier: ({ tier }) => {
-			if (tier === 'big') playCnSfx('win_big', 0.8);
-			else if (tier === 'superwin') playCnSfx('win_super', 0.8);
-			else if (tier === 'mega') playCnSfx('win_mega', 0.82);
-			else if (tier === 'epic') playCnSfx('win_epic', 0.85);
-			else if (tier === 'max') playCnSfx('win_max', 0.88);
-			const length: Record<string, number> = { big: 2.2, superwin: 4.2, mega: 4.2, epic: 7.8, max: 10 };
-			duckMusic(length[tier] ?? 2.5);
+			lastTier = tier;
+			lastTierAt = performance.now();
+			if (tier === 'big') playCnSfx('win_big');
+			else if (tier === 'superwin') playCnSfx('win_super');
+			else if (tier === 'mega') playCnSfx('win_mega');
+			else if (tier === 'epic') playCnSfx('win_epic');
+			else if (tier === 'max') playCnSfx('win_max');
+			duckMusic(TIER_DUCK_S[tier] ?? 2.5);
 		},
 		soundMonkeyExpand: () => playCnSfx('bandit_land'),
-		// Deliberately NOT forced through the turbo gate that silences ordinary
-		// one-shots: these are tied to animations that play at their own length
-		// whatever the spin speed, so a dropped one is a character opening his
-		// mouth in silence.
+		// Deliberately not gated by anything: these are tied to animations that
+		// play at their own length whatever the spin speed, so a dropped one is a
+		// character opening his mouth in silence.
 		soundMascotVoice: ({ name }) => {
 			const family=MASCOT_VOICE_FILE[context.stateGame.gameType === 'freegame' ? 'freegame' : 'basegame'][name];
 			const i=voiceTake[family]??0;voiceTake[family]=i+1;
 			const suffix=['','_b','_c'][i%3];
 			playCnSfx(`${family}${suffix}` as CnSfxName,MASCOT_VOICE_GAIN[name]);
 		},
-		soundReelTensionStart: () => playCnLoop('reel_tension', 0.8),
-		// stopCnLoop, not stopCnSfx: playCnLoop moved this to Web Audio, and the
-		// element-based stopper would leave the buffer source looping forever.
+		soundReelTensionStart: () => playCnLoop('reel_tension', 1),
+		// stopCnLoop for the Web Audio loop, stopCnSfx for the element fallback
 		soundReelTensionStop: () => {
 			stopCnLoop('reel_tension');
 			stopCnSfx('reel_tension');
@@ -782,7 +1039,8 @@
 			if (name === 'bgm_main' || name === 'bgm_freespin') {
 				stopBgm();
 			} else if (name === 'sfx_bigwin_coinloop') {
-				// both, because the fallback path above may have used the element
+				if (countBedTimer) clearTimeout(countBedTimer);
+				countBedTimer = null;
 				stopCnLoop('bill_counter');
 				stopCnSfx('bill_counter');
 			} else if (name === 'sfx_anticipation') {
@@ -797,15 +1055,29 @@
 	});
 
 	onMount(() => {
-		// Fetch the one-shot sfx up front so the first play is in sync
-		// (an Audio element created lazily would stall on its first fetch).
-		(Object.keys(CN_SFX_FILES) as CnSfxName[]).forEach(getCnSfx);
+		for (const name of UNLOCK_EVENTS) window.addEventListener(name, unlockAudio, true);
+
+		// Decode every one-shot up front (the context exists, suspended, from
+		// here on), so the first play of each is on time.
+		const ctx = getAudioCtx();
+		if (ctx) ensureSfxBus(ctx);
+		preloadSfx();
 
 		playBgm('base');
 
 		return () => {
+			stopUnlock();
 			stopBgm();
 			if (leadIdleTimer) clearTimeout(leadIdleTimer);
+			if (countBedTimer) clearTimeout(countBedTimer);
+			for (const voice of voices) {
+				try {
+					voice.src.stop();
+				} catch {
+					// already stopped
+				}
+			}
+			voices.clear();
 			for (const name of Object.keys(cnSfxAudio) as CnSfxName[]) {
 				const audio = cnSfxAudio[name];
 				if (audio) {
@@ -818,6 +1090,8 @@
 			for (const name of Object.keys(loopNodes) as CnSfxName[]) stopCnLoop(name);
 			audioCtx?.close().catch(() => {});
 			audioCtx = null;
+			outLimiter = null;
+			sfxBus = null;
 			musicBus = null;
 			duckGain = null;
 		};

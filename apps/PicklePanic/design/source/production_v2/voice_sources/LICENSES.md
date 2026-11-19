@@ -12,3 +12,9 @@ The chef is a processed character voice, not a claim of a female performer.
 No AI voice synthesis, cloning, impersonation or identity modelling is used.
 
 Reproduce with design/ingest_human_voices.py after the procedural audio build.
+
+2026-11-18: the shipped voice files are now re-mastered (level, EQ, booth) by
+design/generate_pickle_audio_v3.py from the processed takes in `v2_takes/`
+(the 12 files ingest_human_voices.py produced from the recordings above).
+ingest_human_voices.py is retired and refuses to run without --force-retired;
+the performances, excerpts and provenance are unchanged.
