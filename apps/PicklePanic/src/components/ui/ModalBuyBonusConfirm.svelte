@@ -51,6 +51,7 @@
 		<div class="ticket" style:--accent={accent}>
 			<h2 style={`color: ${accent} !important`}>{mode.text.title}</h2>
 			<p>{mode.text.dialog}</p>
+			<div class="foot">
 			<div class="price">
 				{mode.costMultiplier}<small>×</small>
 				<span>{numberToCurrencyString(cost)}</span>
@@ -71,6 +72,7 @@
 			>
 				{i18nDerived.confirm()}
 			</button>
+			</div>
 		</div>
 	</Popup>
 {/if}
@@ -143,5 +145,25 @@
 		p { font-size: 12px; padding: 8px 0; margin-bottom: 8px; }
 		.price { font-size: 30px; }
 		.ok { margin-top: 8px; padding: 9px 6px; }
+	}
+	/* Pop-out S (400×225) and other short frames, self-check 2026-11-19 [195]:
+	   the cost and CONFIRM fell below the window and only appeared after
+	   scrolling inside the ticket. Here the ticket goes wide, the copy tightens,
+	   and price + CONFIRM share one row at the foot so both are always in view. */
+	@media (max-height: 360px) {
+		.ticket {
+			width: min(600px, calc(100vw - 16px));
+			max-height: calc(100vh - 12px);
+			padding: 8px 14px 10px;
+			border-width: 4px;
+			box-shadow: 6px 6px 0 var(--ink);
+		}
+		h2 { font-size: 16px; margin-bottom: 4px; letter-spacing: 1px; }
+		p { font-size: 10.5px; line-height: 1.3; padding: 4px 0; margin-bottom: 6px; }
+		.foot { display: flex; align-items: center; gap: 12px; }
+		.price { font-size: 24px; flex: 0 0 auto; text-align: left; }
+		.price small { font-size: 15px; }
+		.price span { font-size: 12px; margin-top: 2px; }
+		.ok { margin-top: 0; padding: 8px 6px; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
 	}
 </style>

@@ -236,6 +236,10 @@
 	.buy span { display: block; margin-top: 2px; font: 700 12px var(--gb-body-font, sans-serif); }
 	.foot { margin-top: 12px; color: var(--green); font: 600 12px var(--gb-body-font, sans-serif); }
 	@media (max-height: 700px) { .menu { padding: 12px; } .cards { margin-top: 8px; } .scene { height: 95px; } ul { display: none; } .cost { font-size: 28px; } .foot { display: none; } }
+	/* Landscape phones (844x390 and the like), self-check 2026-11-19: at the
+	   700px tier the BUY buttons sat cut off on the bottom edge. A shorter scene
+	   strip keeps the art and brings the whole button into view. */
+	@media (max-height: 440px) { .scene { height: 58px; } .cards { margin-top: 6px; } }
 	/* Popout S (400x225): the buy buttons must show without scrolling, so the
 	   scene art and pips give way to name, difference, cost and button. */
 	@media (max-height: 360px) { .menu { padding: 6px 8px; border-width: 4px; overflow: hidden; box-shadow: 5px 5px 0 var(--ink); } .head { gap: 6px; } h2 { font-size: 22px; } .cards { margin-top: 4px; gap: 10px; padding: 0 4px 4px 0; } .card { border-width: 3px; box-shadow: 3px 3px 0 var(--ink); transform: none; } .scene, .meter { display: none; } .body { padding: 5px 6px; } h3 { margin-bottom: 2px; } .meterlabel { margin-bottom: 2px; } .cost { font-size: 22px; text-shadow: 2px 2px 0 var(--ink); } .cost small { font-size: 14px; } .buy { margin: 4px 3px 3px 0; padding: 5px 4px; border-width: 3px; box-shadow: 3px 3px 0 var(--ink); } }

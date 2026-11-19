@@ -931,4 +931,182 @@
 		text-shadow: none !important;
 	}
 
+	/* ══════════════════════════════════════════════════════
+	   PICKLE PAPER for the SHARED panels (2026-11-19 self-check).
+
+	   Settings, the insufficient-balance notice, the autoplay-stopped notice and
+	   the error card are the shared components, and they were still the
+	   platform's charcoal panel, white text and blue system sliders - the only
+	   screens left that did not look like this game. They now wear the buy
+	   confirmation's paper ticket: cream stock, ink edge, ink offset shadow,
+	   dashed olive rules, red only on what you drag or press.
+
+	   Scoped to .ui-popup-standard-content-wrap (BaseContent): in this game only
+	   the shared modals use it, so the game's own paper screens (buy menu and
+	   confirm, rules, pay table, bet list, replay card) are untouched. Comes last
+	   so it wins over the platform block above at equal specificity.
+	   ═════════════════════════════════════════════════════ */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap) {
+		--paper: #fff0cf;
+		--paper-2: #e8d4a2;
+		--ink: #20231d;
+		--olive: #31572c;
+		--red: #c45240;
+		background: var(--paper) !important;
+		border: 6px solid var(--ink) !important;
+		border-radius: 10px 14px 9px 16px !important;
+		box-shadow: 10px 10px 0 var(--ink) !important;
+		color: var(--ink) !important;
+		padding: 18px 22px 20px !important;
+		transform: rotate(-0.5deg);
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap *) {
+		color: var(--ink);
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .ui-modal-title-wrap) {
+		color: var(--olive) !important;
+		font: 400 24px var(--gb-display-font, sans-serif) !important;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		padding-bottom: 10px;
+		margin-bottom: 12px;
+		border-bottom: 2px dashed var(--olive);
+	}
+
+	/* the message box inside the notice: a dashed slip, not a white hairline */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .info-text) {
+		border: 2px dashed var(--olive) !important;
+		border-radius: 6px !important;
+		background: rgba(232, 212, 162, 0.45);
+		font: 700 15px/1.45 var(--gb-body-font, sans-serif) !important;
+		/* 1px more on top: capitals sit high in the line box (centring audit) */
+		padding: 17px 16px 15px !important;
+		color: var(--ink) !important;
+	}
+
+	/* settings rows: Bungee caption, ink figures */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .col > span) {
+		font: 400 14px var(--gb-display-font, sans-serif);
+		letter-spacing: 1px;
+		margin-bottom: 4px;
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .value span) {
+		font: 400 20px 'Anton', 'OswaldCyr', sans-serif;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* the ON / OFF chips: paper slips like the bet list's amounts */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .rectangle) {
+		background: var(--paper-2) !important;
+		border: 2px solid var(--ink) !important;
+		border-radius: 8px !important;
+		box-shadow: 3px 3px 0 var(--ink) !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button:hover .rectangle) {
+		background: #f0b838 !important;
+		border-color: var(--ink) !important;
+		box-shadow: 3px 3px 0 var(--ink) !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .base-button-content span) {
+		color: var(--ink) !important;
+		font: 400 15px var(--gb-display-font, sans-serif);
+	}
+
+	/* the primary button at the foot of a shared dialog (error retry, autoplay
+	   message OK): the confirm ticket's olive slab */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .ui-modal-button-wrap .rectangle) {
+		background: var(--olive) !important;
+		border: 4px solid var(--ink) !important;
+		box-shadow: 5px 5px 0 var(--ink) !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .ui-modal-button-wrap .base-button-content span) {
+		color: var(--paper) !important;
+	}
+
+	/* volume sliders: an ink-ruled paper groove, a red knob with an ink rim */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap input[type='range']) {
+		-webkit-appearance: none;
+		appearance: none;
+		height: 12px;
+		margin: auto 0;
+		background: var(--paper-2) !important;
+		border: 2px solid var(--ink) !important;
+		border-radius: 8px !important;
+		box-shadow: none !important;
+		cursor: pointer;
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap input[type='range']::-webkit-slider-thumb) {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: var(--red);
+		border: 3px solid var(--ink);
+		box-shadow: 2px 2px 0 var(--ink);
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap input[type='range']::-moz-range-thumb) {
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		background: var(--red);
+		border: 3px solid var(--ink);
+	}
+
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap input[type='range']:focus-visible) {
+		outline: 2px solid var(--red);
+		outline-offset: 3px;
+	}
+
+	@media (max-height: 360px), (max-width: 420px) {
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap) {
+			padding: 10px 14px 12px !important;
+			border-width: 4px !important;
+			box-shadow: 6px 6px 0 var(--ink) !important;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .ui-modal-title-wrap) {
+			font-size: 17px !important;
+			padding-bottom: 6px;
+			margin-bottom: 6px;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .info-text) {
+			font-size: 12px !important;
+			padding: 9px 8px 8px !important;
+		}
+	}
+
+	/* Pop-out S: the three volume rows must all show (the third was cut off) */
+	@media (max-height: 360px) {
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .wrap) {
+			gap: 4px !important;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .col > span) {
+			font-size: 10px;
+			margin-bottom: 1px;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button-wrap .rectangle) {
+			width: 30px !important;
+			height: 26px !important;
+			box-shadow: 2px 2px 0 var(--ink) !important;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .base-button-content span) {
+			font-size: 11px;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .value span) {
+			font-size: 15px;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap input[type='range']::-webkit-slider-thumb) {
+			width: 18px;
+			height: 18px;
+			border-width: 2px;
+		}
+	}
 </style>

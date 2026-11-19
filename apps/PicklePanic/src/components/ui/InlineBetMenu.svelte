@@ -265,4 +265,64 @@
 		min-height: 44px;
 		cursor: pointer;
 	}
+	/* Pop-out S (400×225) and other short frames, self-check 2026-11-19 [195]:
+	   the panel gets ~200 px and the full layout needs ~260, so DONE was cut off
+	   below the list and only two amounts showed at a time. Here the list is the
+	   part that gives (flex, no floor), the chrome tightens, four amounts share a
+	   row, and the footer always stays in view. */
+	@media (max-height: 360px) {
+		.bet-panel {
+			padding: 8px 10px;
+			border-width: 2px;
+			box-shadow: 4px 4px 0 rgba(23, 28, 26, 0.45);
+		}
+		h2 {
+			font-size: 15px;
+		}
+		.bet-close {
+			min-width: 28px;
+			min-height: 28px;
+		}
+		.bet-close svg {
+			width: 16px;
+			height: 16px;
+		}
+		.bet-current {
+			margin: 2px 0 6px;
+			font-size: 10px;
+		}
+		.bet-current strong {
+			font-size: 17px;
+		}
+		.bet-total {
+			font-size: 10px;
+			margin: -2px 0 4px;
+		}
+		.bet-amount-grid {
+			flex: 1 1 auto;
+			min-height: 0;
+			/* four across at pop-out S; fewer if the panel is narrower, so a
+			   million-level amount never wraps */
+			grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+			gap: 5px;
+		}
+		.bet-amount-grid button {
+			min-height: 32px;
+			padding: 4px 2px;
+			font-size: 14px;
+			border-radius: 6px;
+		}
+		footer {
+			padding-top: 6px;
+			gap: 8px;
+		}
+		footer span {
+			font-size: 9px;
+		}
+		.bet-done {
+			min-height: 30px;
+			padding: 4px 16px;
+			font-size: 13px;
+		}
+	}
 </style>
