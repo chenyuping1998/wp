@@ -8,6 +8,9 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { winMoveOf, WIN_MOVE_MS } from '../game/winMoves';
 	import { GAME_FONT } from '../game/fonts';
+	import WinCellFrame from './WinCellFrame.svelte';
+	import { getContext } from '../game/context';
+	import type { FrameCanvas } from '../game/symbolFrameAct';
 
 	type Props = {
 		x?: number;
@@ -17,6 +20,12 @@
 		symbolName: string;
 		letter?: string;
 		oncomplete?: () => void;
+		// Hand-drawn frame act (game/symbolFrameAct.ts, started by Symbol.svelte as the win begins): the drawing to
+		// show INSTEAD of the resting art inside this win move, its canvas, any drawing of the act, the act's pop
+		actKey?: string | null;
+		actCanvas?: FrameCanvas;
+		actFirst?: string;
+		actPop?: number;
 	};
 
 	const props: Props = $props();
@@ -46,7 +55,6 @@
 	// with setInterval and Date.now, not requestAnimationFrame: rAF stops in a
 	// hidden tab, and the round would wait on a completion that never came.
 	const TICK_MS = 16;
-	const FRAME = 0xefeadc;
 
 	const move = $derived(winMoveOf(props.symbolName));
 	let t = $state(0);
@@ -55,7 +63,11 @@
 	// frame-locked instead of stepping on a 16ms interval that drifts against the
 	// screen (the stutter Stake's "Poor animations" tag describes). Completion is
 	// a separate timeout, which still fires in a hidden tab where rAF stops.
+	const context = getContext();
 	onMount(() => {
+		// Sound.svelte dedupes cards popping on the same frame and climbs the
+		// pitch across a reel-by-reel wake; idle replays stay silent there
+		context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_win_pop' });
 		const start = Date.now();
 		let done = false;
 		const finish = () => {
@@ -89,18 +101,27 @@
 		}
 		return keys[keys.length - 1].slice(1) as K;
 	};
-	const rotation = $derived((sample(move.rotate, t, [0])[0] * Math.PI) / 180);
+	// GB100's swells run to 1.45-1.55x and its translates and turns throw the
+	// tile half a cell. Filmed 11-19, a 14-cell win was a heap of tilted tiles
+	// and frames piled over each other. The frame now stays on its cell (drawn
+	// over the tile, WinCellFrame), and the move plays INSIDE it at 30% of the
+	// swell and drift and half the turn: the symbols' art fills 0.85-0.93 of a
+	// cell, so at the peak the tile meets the ring rather than its neighbour.
+	const SWELL = 0.3;
+	const DRIFT = 0.3;
+	const TURN = 0.5;
+	const rotation = $derived((sample(move.rotate, t, [0])[0] * TURN * Math.PI) / 180);
 	const scale = $derived.by(() => {
 		const [x, y] = sample(move.scale, t, [1, 1]);
-		return { x, y };
+		return { x: 1 + (x - 1) * SWELL, y: 1 + (y - 1) * SWELL };
 	});
+	// a paper flash as the tile first lands its pop (Pickle 11-18 card flash)
+	const flash = $derived(t >= 0.1 && t < 0.36 ? 0.35 * (1 - (t - 0.1) / 0.26) : 0);
 	const offset = $derived.by(() => {
 		const [x, y] = sample(move.translate, t, [0, 0]);
-		return { x: x * SYMBOL_SIZE, y: y * SYMBOL_SIZE };
+		return { x: x * DRIFT * SYMBOL_SIZE, y: y * DRIFT * SYMBOL_SIZE };
 	});
 	const tint = 0xffffff;
-	// the frame is brightest while the tile is furthest out
-	const lift = $derived(Math.min(1, Math.max(0, (Math.max(scale.x, scale.y) - 1) / 0.35)));
 
 	// SALT THROW. A rikishi throws salt before the bout, so a winning tile
 	// throws it too: an ink impact ring and a handful of salt grains that burst
@@ -132,31 +153,59 @@
 	const w = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const h = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
 
-	const drawFrame = (g: PixiGraphics) => {
-		g.clear();
-		const inset = SYMBOL_SIZE * 0.02;
-		g.roundRect(-w / 2 + inset + 2, -h / 2 + inset + 2, w - inset * 2, h - inset * 2, SYMBOL_SIZE * 0.05).stroke({
-			width: 2,
-			color: 0xc47d60,
-			alpha: 0.7 + 0.3 * lift,
-		});
-		g.roundRect(-w / 2 + inset, -h / 2 + inset, w - inset * 2, h - inset * 2, SYMBOL_SIZE * 0.05).stroke({
-			width: 2,
-			color: FRAME,
-			alpha: 0.7 + 0.3 * lift,
-		});
-	};
+	// The frame hugs the CELL, not the sprite: the royals' hanging tags and the
+	// premiums are drawn at different ratios, and a frame sized off each would
+	// put some frames over their neighbours (Pickle 11-18).
+	const FRAME_SIZE = SYMBOL_SIZE * 0.92;
 </script>
 
 <!--
 	Win state for sprite symbols. Rendered at local 0,0 inside whatever container
 	Symbol.svelte places.
 -->
-<Container x={(props.x ?? 0) + offset.x} y={(props.y ?? 0) + offset.y} {scale} {rotation}>
-	<Sprite anchor={0.5} key={props.symbolInfo.assetKey} width={w} height={h} {tint} />
+<Container
+	x={(props.x ?? 0) + offset.x}
+	y={(props.y ?? 0) + offset.y}
+	scale={{ x: scale.x * (1 + (props.actPop ?? 0)), y: scale.y * (1 + (props.actPop ?? 0)) }}
+	{rotation}
+>
+	<!-- the resting art or a frame-act drawing, never both (see SymbolSprite); the paper flash below lights whichever
+	     is shown: a flash of the resting art over a drawing would paint the old outline on it -->
+	<!-- the Scatter's star plate / ribbon (house-rules C6), around the art in the same order as SymbolSprite -->
+	<Sprite anchor={0.5} key="smSPlate" width={w} height={h} {tint} visible={props.symbolInfo.assetKey === 'gbS'} />
+	<Container>
+		<Sprite anchor={0.5} key={props.symbolInfo.assetKey} width={w} height={h} {tint} visible={!props.actKey} />
+		{#if props.actCanvas && props.actFirst}
+			<Sprite
+				key={props.actKey ?? props.actFirst}
+				anchor={{ x: props.actCanvas.ax, y: props.actCanvas.ay }}
+				width={w * props.actCanvas.w}
+				height={h * props.actCanvas.h}
+				{tint}
+				visible={!!props.actKey}
+			/>
+		{/if}
+	</Container>
+	<Sprite anchor={0.5} key="smSRibbon" width={w} height={h} {tint} visible={props.symbolInfo.assetKey === 'gbS'} />
+	<!-- always mounted: a conditionally mounted child is appended last by
+	     pixi-svelte and would wash over the letter and the frame -->
+	<Sprite anchor={0.5} key={props.symbolInfo.assetKey} width={w} height={h} alpha={flash} visible={flash > 0 && !props.actKey} blendMode="add" />
+	{#if props.actCanvas && props.actFirst}
+		<Sprite
+			key={props.actKey ?? props.actFirst}
+			anchor={{ x: props.actCanvas.ax, y: props.actCanvas.ay }}
+			width={w * props.actCanvas.w}
+			height={h * props.actCanvas.h}
+			alpha={flash}
+			visible={flash > 0 && !!props.actKey}
+			blendMode="add"
+		/>
+	{/if}
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x282828 }} />
 	{/if}
-	<Graphics draw={drawFrame} />
+</Container>
+<Container x={props.x ?? 0} y={props.y ?? 0}>
+	<WinCellFrame width={FRAME_SIZE} height={FRAME_SIZE} />
 </Container>
 <Graphics x={props.x ?? 0} y={props.y ?? 0} draw={drawSalt} />

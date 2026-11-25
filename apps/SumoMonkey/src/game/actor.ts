@@ -11,6 +11,8 @@ import { playBet, convertTorResumableBet, stopWinLineReplay, lastRevealBoard } f
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
+import { waitForTimeout } from 'utils-shared/wait';
+import { actsRemainingMs } from './symbolFrameAct';
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -19,6 +21,14 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (board) stateGameDerived.enhancedBoard.settle(board);
 	},
 	onNewGameStart: async () => {
+		// Autoplay and Space-hold start the next round the moment the last one ends, which on a spin that paid
+		// nothing is a few tenths of a second after the reels stop: the cancel below then dropped a torii, Rikishi or
+		// Medallion still in its drawn landing act, or a win act (symbolFrameAct.ts actsRemainingMs). Let it show its
+		// last drawing first. A round the player starts with a press is never held back; idle acts do not count.
+		if (stateXstateDerived.isAutoBetting() || stateBet.isSpaceHold) {
+			const landing = actsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
 		stateBet.winBookEventAmount = 0;
 		// Cancel any win-symbol animation still resolving from the previous round.
 		// Those promises run for up to 2.6s and end by writing symbolState, so

@@ -1,0 +1,11 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/mg_pump",
+ "pairs": {
+  "mgpurqe_r_q_r__m_r_r1": {
+   "a": "r",
+   "b": "q_r__m_r_r1",
+   "layout": "cols",
+   "mid": "e_r__q"
+  }
+ }
+}

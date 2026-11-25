@@ -1,0 +1,76 @@
+{
+ "game": "Sumo Monkey",
+ "folder": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/圖騰逐格_20261120",
+ "items": [
+  {
+   "name": "h1-trophy-pop-1to4",
+   "ref": "ref-h1.png",
+   "second": false
+  },
+  {
+   "name": "h1-trophy-pop-5to8",
+   "ref": "ref-h1.png",
+   "second": true
+  },
+  {
+   "name": "h2-belt-unroll-1to4",
+   "ref": "ref-h2.png",
+   "second": false
+  },
+  {
+   "name": "h2-belt-unroll-5to8",
+   "ref": "ref-h2.png",
+   "second": true
+  },
+  {
+   "name": "h3-fan-turn-1to4",
+   "ref": "ref-h3.png",
+   "second": false
+  },
+  {
+   "name": "h3-fan-turn-5to8",
+   "ref": "ref-h3.png",
+   "second": true
+  },
+  {
+   "name": "h4-zori-stamp-1to4",
+   "ref": "ref-h4.png",
+   "second": false
+  },
+  {
+   "name": "h4-zori-stamp-5to8",
+   "ref": "ref-h4.png",
+   "second": true
+  },
+  {
+   "name": "w-wild-kiai-1to4",
+   "ref": "ref-w.png",
+   "second": false
+  },
+  {
+   "name": "w-wild-kiai-5to8",
+   "ref": "ref-w.png",
+   "second": true
+  },
+  {
+   "name": "s-torii-scroll-1to4",
+   "ref": "ref-s.png",
+   "second": false
+  },
+  {
+   "name": "s-torii-scroll-5to8",
+   "ref": "ref-s.png",
+   "second": true
+  },
+  {
+   "name": "p-plate-wobble-1to4",
+   "ref": "ref-p.png",
+   "second": false
+  },
+  {
+   "name": "p-plate-wobble-5to8",
+   "ref": "ref-p.png",
+   "second": true
+  }
+ ]
+}

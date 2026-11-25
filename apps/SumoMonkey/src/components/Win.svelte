@@ -10,9 +10,9 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
 	import { onDestroy } from 'svelte';
-	import { Container, Sprite, Text } from 'pixi-svelte';
-	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
+	import { Container, Graphics, Sprite } from 'pixi-svelte';
 	import InkNumber from './InkNumber.svelte';
+	import v9Layout from '../game/sumoV9Layout.json';
 	import BannerMesh from './BannerMesh.svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
 	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
@@ -23,32 +23,37 @@
 	import WinCoins from './WinCoins.svelte';
 	import BigWinFx from './BigWinFx.svelte';
 	import FxBurst from './FxBurst.svelte';
-	import GoldText from './GoldText.svelte';
 	import PressToContinue from './PressToContinue.svelte';
+	import PromptTag from './PromptTag.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
 
 	const context = getContext();
 
-	// screenprint tier plaques (design/build_screenprint_ui.py) — 1000×560: a
-	// coloured title band (the tier NAME is runtime type, below) over a paper
-	// well the amount rolls in
+	// PAINTED TIER PLAQUES (review 2026-11-19, "Low quality assets"): five hanging
+	// boards, each grander than the last (plain board -> gunbai -> rope frame ->
+	// roof with tassels -> trophy and kesho-mawashi), the tier name brushed into
+	// the art. The amount rolls in the blank ivory well measured by
+	// design/build_review1119_assets.py (game/sumoV9Layout.json).
 	const BANNER_KEY: Record<string, string> = {
-		big: 'v8WinBig',
-		superwin: 'v8WinSuper',
-		mega: 'v8WinMega',
-		epic: 'v8WinEpic',
-		max: 'v8WinMax',
+		big: 'v9WinBig',
+		superwin: 'v9WinSuper',
+		mega: 'v9WinMega',
+		epic: 'v9WinEpic',
+		max: 'v9WinMax',
 	};
-	const BANNER_RATIO = 560 / 1000;
-	// the tier names, set in the display face on the plaque's title band (never
-	// baked into the art); the yellow MAX band takes ink, the others paper
-	const TIER_TITLE: Record<string, string> = {
-		big: 'BIG WIN',
-		superwin: 'SUPER WIN',
-		mega: 'MEGA WIN',
-		epic: 'EPIC WIN',
-		max: 'MAX WIN',
+	const BANNER_FILE: Record<string, keyof typeof v9Layout> = {
+		big: 'win_big',
+		superwin: 'win_super',
+		mega: 'win_mega',
+		epic: 'win_epic',
+		max: 'win_max',
+	};
+	const BANNER_RATIO = 900 / 1600;
+	const wellOf = (alias: string) => {
+		const L = v9Layout[BANNER_FILE[alias] ?? 'win_big'] as { size: number[]; well: number[] };
+		const [x0, y0, x1, y1] = L.well;
+		return { cx: (x0 + x1) / 2 / L.size[0] - 0.5, cy: (y0 + y1) / 2 / L.size[1] - 0.5, w: (x1 - x0) / L.size[0], h: (y1 - y0) / L.size[1] };
 	};
 	// presentation intensity scales with the tier
 	const TIER_FX: Record<string, { mult: number; glowTint: number }> = {
@@ -60,7 +65,6 @@
 	};
 
 	let show = $state(false);
-	let amountWidth = $state(0);
 	let amount = $state(0);
 	let winLevelData = $state<WinLevelData>();
 	let oncomplete = $state(() => {});
@@ -167,6 +171,24 @@
 		};
 	});
 
+	// small wins (review 2026-11-19): the amount stamps onto its paper tag —
+	// in from 0.4 with an overshoot and a little rotation that settles
+	let pop = $state({ scale: 1, rotation: 0 });
+	const startPop = () => {
+		const start = Date.now();
+		const id = everyFrame(() => {
+			const t = (Date.now() - start) / 1000;
+			if (t >= 0.42) {
+				pop = { scale: 1, rotation: 0 };
+				id();
+				return;
+			}
+			const p = t / 0.42;
+			const k = 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
+			pop = { scale: 0.4 + 0.6 * k, rotation: -0.08 * (1 - p) ** 2 };
+		});
+	};
+
 	context.eventEmitter.subscribeOnMount({
 		winShow: () => (show = true),
 		winHide: () => {
@@ -180,20 +202,40 @@
 				startShake();
 				startImpact();
 				startBannerFx();
+			} else {
+				startPop();
 			}
 			await waitForResolve((resolve) => (oncomplete = resolve));
 		},
 	});
 </script>
 
-<FadeContainer {show} duration={500}>
+<!-- A small win's whole display is shorter than a 500 ms fade: filmed 11-19
+     the amount peaked as a grey see-through "50.80" over the symbols and faded
+     out again without ever reading solid. Small wins snap in; the plaques keep
+     the slow fade (Pickle 10-17). -->
+<FadeContainer {show} duration={winLevelData?.type === 'big' ? 500 : 140}>
 	{#if winLevelData}
 		{@const isBigWin = winLevelData.type === 'big'}
 		{@const duration = winLevelData.presentDuration}
 		<WinCountUpProvider {amount} {duration} oncomplete={() => onCountUpComplete()}>
 			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
 				{#if isBigWin}
-					<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
+					<!-- The scrim dims the BOARD only (review 2026-11-19): drawn over
+					     the whole canvas it also darkened the rikishi, so his big-win
+					     celebration happened in the shadows (Pickle 11-18). -->
+					{@const bl = context.stateGameDerived.boardLayout()}
+					<MainContainer>
+						<Graphics draw={(g) => {
+							g.clear();
+							const sc = bl.scale ?? 1;
+							const pad = SYMBOL_SIZE * 0.35 * sc;
+							const scrimW = bl.width * sc;
+							const scrimH = bl.height * sc;
+							g.roundRect(bl.x - scrimW / 2 - pad, bl.y - scrimH / 2 - pad, scrimW + pad * 2, scrimH + pad * 2, SYMBOL_SIZE * 0.2 * sc);
+							g.fill({ color: 0x282828, alpha: 0.55 });
+						}} />
+					</MainContainer>
 				{/if}
 
 				<OnMount
@@ -232,39 +274,41 @@
 							{@const alias = winLevelData.alias}
 							{@const fx = TIER_FX[alias] ?? TIER_FX.big}
 							{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
-							{@const bw = SYMBOL_SIZE * 5.2}
+							{@const bw = SYMBOL_SIZE * 5.6}
 							{@const bh = bw * BANNER_RATIO}
-							<Container scale={bannerPose.scale}>
-								<Sprite key={bannerKey} anchor={.5} width={bw} height={bh} rotation={.014*Math.sin(fxNow*Math.PI)}/>
-								<Sprite key={`${bannerKey}Decor`} anchor={.5} width={bw} height={bh} rotation={.014*Math.sin(fxNow*Math.PI)} />
-								<Text
-									anchor={0.5}
-									y={bh * (alias==='max'?-.09:alias==='epic'?-.055:183/560-.5)}
-									text={TIER_TITLE[alias] ?? 'BIG WIN'}
-									style={{
-										fontFamily: GAME_FONT,
-										fontSize: bh * (alias==='max'?.13:alias==='epic'?.145:.17),
-										fontWeight: GAME_FONT_WEIGHT,
-										letterSpacing: 4,
-										fill: 0x282828,
-									}}
-								/>
-								<!-- amount rolls inside the plaque's paper well, in ink -->
-								<Container y={bh * (alias==='max'?.105:alias==='epic'?.13:395/560-.5)} scale={Math.min(1, (bw * 0.6) / Math.max(1, amountWidth))}>
-									<InkNumber text={bookEventAmountToCountUpString(countUpAmount,amount)} fontSize={bh*(alias==='max'?.16:alias==='epic'?.21:.24)} maxWidth={bw*.62}/>
+							{@const well = wellOf(alias)}
+							<!-- a waiting plaque keeps moving (Pickle 11-18): it sways from its
+							     hanging point and bobs while the amount rolls -->
+							<Container scale={bannerPose.scale} y={fxNow > 0.9 ? bh * 0.012 * Math.sin((fxNow - 0.9) * 3.4) : 0}
+								rotation={fxNow > 0.9 ? 0.022 * Math.sin((fxNow - 0.9) * 2.1) : 0.014 * Math.sin(fxNow * Math.PI)}>
+								<Sprite key={bannerKey} anchor={.5} width={bw} height={bh} />
+								<!-- the amount rolls inside the plaque's ivory well, in ink -->
+								<Container x={bw * well.cx} y={bh * well.cy}>
+									<InkNumber text={bookEventAmountToCountUpString(countUpAmount,amount)} fontSize={bh * well.h * 0.72} maxWidth={bw * well.w * 0.9}/>
 								</Container>
 							</Container>
+							<!-- the prompt hangs under the plaque on its own paper tag (2026-11-23): at the screen
+							     bottom it ran through the bet bar's labels -->
+							<PromptTag y={bh * 0.5 * bannerPose.scale + SYMBOL_SIZE * 0.3} />
 							{#if burstShown}
 								
 							{/if}
 						{:else}
-							<!-- small wins: just the rolling amount over the board -->
-							<GoldText
-								maxWidth={context.stateLayoutDerived.canvasSizes().width /
-									context.stateLayoutDerived.mainLayout().scale}
-								text={bookEventAmountToCountUpString(countUpAmount, amount)}
-								fontSize={SYMBOL_SIZE}
-							/>
+							<!-- small wins (review 2026-11-19): the amount used to be loose
+							     ink stamped straight over the symbols, and the 500 ms fade
+							     left it a grey ghost. It now rides on the game's own paper
+							     tag — clean paper, ink figures, an offset ink shadow — so the
+							     number never sits on artwork (house rule: numbers never on art). -->
+							{@const tag = v9Layout.win_tag}
+							{@const tw = SYMBOL_SIZE * 3.1}
+							{@const th = (tw * tag.size[1]) / tag.size[0]}
+							{@const wcx = ((tag.well[0] + tag.well[2]) / 2 / tag.size[0] - 0.5) * tw}
+							{@const wcy = ((tag.well[1] + tag.well[3]) / 2 / tag.size[1] - 0.5) * th}
+							<Container scale={pop.scale} rotation={pop.rotation - 0.03}>
+								<Sprite key="v9WinTag" anchor={0.5} x={SYMBOL_SIZE * 0.05} y={SYMBOL_SIZE * 0.06} width={tw} height={th} tint={0x282828} alpha={0.5} />
+								<Sprite key="v9WinTag" anchor={0.5} width={tw} height={th} />
+								<InkNumber x={wcx} y={wcy} text={bookEventAmountToCountUpString(countUpAmount, amount)} fontSize={th * 0.56} maxWidth={((tag.well[2] - tag.well[0]) / tag.size[0]) * tw * 0.9} />
+							</Container>
 						{/if}
 					</Container>
 				</MainContainer>
@@ -277,7 +321,7 @@
 				     it, but the prompt only shows on the plaques that wait -->
 				<PressToContinue
 					position="betweenBoardAndBottom"
-					showLabel={isBigWin}
+					showLabel={false}
 					onpress={() => (countUpCompleted ? oncomplete() : finishCountUp())}
 				/>
 			{/snippet}

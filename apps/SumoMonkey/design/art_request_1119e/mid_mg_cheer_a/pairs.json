@@ -1,0 +1,17 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/mg_cheer",
+ "pairs": {
+  "mgcham_r_c1": {
+   "a": "r",
+   "b": "c1",
+   "layout": "cols",
+   "mid": "m_r_c1"
+  },
+  "mgcham_c1_c2": {
+   "a": "c1",
+   "b": "c2",
+   "layout": "cols",
+   "mid": "m_c1_c2"
+  }
+ }
+}

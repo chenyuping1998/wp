@@ -1,0 +1,1627 @@
+{
+  "schema_version": 1,
+  "tool": "built-in image_gen.imagegen",
+  "delivery": "raw candidates only",
+  "items": [
+    {
+      "id": "b1-mg-clean-plate",
+      "variant": "a",
+      "file": "raw/b1-mg-clean-plate-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-862efe71-6c07-4e93-9644-8f48608bc510.png",
+      "prompt_file": "prompts/b1-mg-clean-plate.txt",
+      "canvas_metadata": "畫布 1920x1080",
+      "submitted_prompt": "畫布 1920x1080\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Edit the reference image. Remove ONLY: (1) the two big hanging tassels at the left and right roof corners (keep the rope knots they hang from), (2) every hanging paper lantern on both balconies. Paint the wooden beams, curtains and balcony behind them as they naturally continue. Keep everything else exactly the same: composition, camera, perspective, line work, the crowd, the trees, the dohyo ring and the large clean paper wall in the middle. Do not add any new object. Full-bleed scene, no magenta.",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "f43d5b73d2dfe126f09a4a0ef603c7dc69778634ed9309df168692d0ea851bcc",
+      "bytes": 3142385,
+      "prompt_file_sha256": "cc644279d6da55edeccef098119b8af7939a5268b5299f5cbdb9f92801ec34d0",
+      "submitted_prompt_sha256": "e1ee95d8da13084275bcdd97976fb5af03c7ac9ecd4e2cf2dbd7b05b7e4904e8",
+      "references": [
+        {
+          "path": "inputs/plate_mg_1920.png",
+          "sha256": "c4a3610e53d479828843708630da35f68efdf060f565357c5c709186cedb3e0c"
+        }
+      ]
+    },
+    {
+      "id": "b1-mg-clean-plate",
+      "variant": "b",
+      "file": "raw/b1-mg-clean-plate-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-cc696425-9a17-4db8-8546-9b0fd6c7d836.png",
+      "prompt_file": "prompts/b1-mg-clean-plate.txt",
+      "canvas_metadata": "畫布 1920x1080",
+      "submitted_prompt": "畫布 1920x1080\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Edit the reference image. Remove ONLY: (1) the two big hanging tassels at the left and right roof corners (keep the rope knots they hang from), (2) every hanging paper lantern on both balconies. Paint the wooden beams, curtains and balcony behind them as they naturally continue. Keep everything else exactly the same: composition, camera, perspective, line work, the crowd, the trees, the dohyo ring and the large clean paper wall in the middle. Do not add any new object. Full-bleed scene, no magenta.",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "481b59662d05d428ecf6394429e569f930553ae79b4cf49e35dd1b76a6acc5b9",
+      "bytes": 3138131,
+      "prompt_file_sha256": "cc644279d6da55edeccef098119b8af7939a5268b5299f5cbdb9f92801ec34d0",
+      "submitted_prompt_sha256": "e1ee95d8da13084275bcdd97976fb5af03c7ac9ecd4e2cf2dbd7b05b7e4904e8",
+      "references": [
+        {
+          "path": "inputs/plate_mg_1920.png",
+          "sha256": "c4a3610e53d479828843708630da35f68efdf060f565357c5c709186cedb3e0c"
+        }
+      ]
+    },
+    {
+      "id": "b10-fg-portrait-plate",
+      "variant": "a",
+      "file": "raw/b10-fg-portrait-plate-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-20f32172-cb59-4987-821b-998ae01693c9.png",
+      "prompt_file": "prompts/b10-fg-portrait-plate.txt",
+      "canvas_metadata": "畫布 1080x1920",
+      "submitted_prompt": "畫布 1080x1920\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Redraw this sumo arena as a tall vertical scene for a phone screen, same style, same materials and same occasion as the reference plate. Use inputs/guide_portrait.png as the layout: everything magenta in the guide must be plain, calm ivory paper wall or plain dohyo clay floor with no objects and no strong lines (the game covers those areas). Top: the hanging roof with beams and rope knots across the full width (no tassels and no lanterns, they are added separately). Left and right edges between the roof and the floor: the spectator balconies with crowds, seen in steep perspective. Bottom: the dohyo clay floor and the straw-bale ring. The top 90 px stays calm (a clock and a logo sit there). Full-bleed scene, no magenta. This is the championship-final version: the salmon roof curtain with ivory crest discs and the striped balcony bunting of b2.",
+      "width": 916,
+      "height": 1717,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "f24b3eae3fc9d2d41fbc513b568d9eaa413ff0f949d77c216dceaa092e873a42",
+      "bytes": 3240493,
+      "prompt_file_sha256": "199b5321f58031286a231deaf2092d8542e03f560e875cd687839720201ac4cd",
+      "submitted_prompt_sha256": "e49bd01d749fc0bac27cce88f7f86d1f3dc33b52996abceca47344a9e360e64f",
+      "references": [
+        {
+          "path": "inputs/plate_fg_1920.png",
+          "sha256": "ad1bf19b827296876dfc7eaa0bd913935b9b5549576194870bf25ffb8ee03ade"
+        },
+        {
+          "path": "inputs/guide_portrait.png",
+          "sha256": "ed6cc00f3d0db8cd91f89ff9b22430510da3fb084562640f88819ca57fc7fb1c"
+        },
+        {
+          "path": "raw/b2-fg-plate-a.png",
+          "sha256": "bf1afc72c2687332a3681efc28ef8340fb44673ef4521580d5724882e8cce87f"
+        }
+      ]
+    },
+    {
+      "id": "b10-fg-portrait-plate",
+      "variant": "b",
+      "file": "raw/b10-fg-portrait-plate-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-5b6be426-646b-4f6c-a2c4-588d839da577.png",
+      "prompt_file": "prompts/b10-fg-portrait-plate.txt",
+      "canvas_metadata": "畫布 1080x1920",
+      "submitted_prompt": "畫布 1080x1920\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Redraw this sumo arena as a tall vertical scene for a phone screen, same style, same materials and same occasion as the reference plate. Use inputs/guide_portrait.png as the layout: everything magenta in the guide must be plain, calm ivory paper wall or plain dohyo clay floor with no objects and no strong lines (the game covers those areas). Top: the hanging roof with beams and rope knots across the full width (no tassels and no lanterns, they are added separately). Left and right edges between the roof and the floor: the spectator balconies with crowds, seen in steep perspective. Bottom: the dohyo clay floor and the straw-bale ring. The top 90 px stays calm (a clock and a logo sit there). Full-bleed scene, no magenta. This is the championship-final version: the salmon roof curtain with ivory crest discs and the striped balcony bunting of b2.",
+      "width": 916,
+      "height": 1717,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "476e8fa347d92016f27f4fb9232915944ed3796bddab99e656dbd8f8e19e12ab",
+      "bytes": 3257172,
+      "prompt_file_sha256": "199b5321f58031286a231deaf2092d8542e03f560e875cd687839720201ac4cd",
+      "submitted_prompt_sha256": "e49bd01d749fc0bac27cce88f7f86d1f3dc33b52996abceca47344a9e360e64f",
+      "references": [
+        {
+          "path": "inputs/plate_fg_1920.png",
+          "sha256": "ad1bf19b827296876dfc7eaa0bd913935b9b5549576194870bf25ffb8ee03ade"
+        },
+        {
+          "path": "inputs/guide_portrait.png",
+          "sha256": "ed6cc00f3d0db8cd91f89ff9b22430510da3fb084562640f88819ca57fc7fb1c"
+        },
+        {
+          "path": "raw/b2-fg-plate-b.png",
+          "sha256": "0c919022e7a85599291aab3310c9e3c2fded69cbdf7b53ff7480782822bbf3ec"
+        }
+      ]
+    },
+    {
+      "id": "b2-fg-plate",
+      "variant": "a",
+      "file": "raw/b2-fg-plate-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-f60ab7c4-ee90-409d-b056-206cfe4d0649.png",
+      "prompt_file": "prompts/b2-fg-plate.txt",
+      "canvas_metadata": "畫布 1920x1080",
+      "submitted_prompt": "畫布 1920x1080\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The same sumo arena, same camera, composition and perspective as the reference, decorated for the championship final so it is clearly a different occasion: a deep salmon #C47D60 curtain (mizuhiki-maku) hangs along the main roof beam at the top with flat ivory crest discs (plain circles, no symbols); both balcony rails are wrapped in vertical salmon-and-ivory striped bunting; the spectators are standing. NO roof-corner tassels and NO paper lanterns (they are added separately). The large clean ivory paper wall in the middle stays empty and plain. The right third of the image (where a wrestler stands in front) stays light and calm: no large dark shapes there. Full-bleed scene, no magenta.",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "bf1afc72c2687332a3681efc28ef8340fb44673ef4521580d5724882e8cce87f",
+      "bytes": 3257611,
+      "prompt_file_sha256": "5932173577eb272743ac7f9d1f9c1ec95a5c14c413b29e6113af956dda7d592e",
+      "submitted_prompt_sha256": "972dd5f77b15bd9b7e853b85c8393e07142f02505d653eb92a4953d08d4f388b",
+      "references": [
+        {
+          "path": "inputs/plate_fg_1920.png",
+          "sha256": "ad1bf19b827296876dfc7eaa0bd913935b9b5549576194870bf25ffb8ee03ade"
+        },
+        {
+          "path": "raw/b1-mg-clean-plate-a.png",
+          "sha256": "f43d5b73d2dfe126f09a4a0ef603c7dc69778634ed9309df168692d0ea851bcc"
+        }
+      ]
+    },
+    {
+      "id": "b2-fg-plate",
+      "variant": "b",
+      "file": "raw/b2-fg-plate-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-d6536e4d-c6fc-44bc-8376-5c61a66e9a89.png",
+      "prompt_file": "prompts/b2-fg-plate.txt",
+      "canvas_metadata": "畫布 1920x1080",
+      "submitted_prompt": "畫布 1920x1080\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The same sumo arena, same camera, composition and perspective as the reference, decorated for the championship final so it is clearly a different occasion: a deep salmon #C47D60 curtain (mizuhiki-maku) hangs along the main roof beam at the top with flat ivory crest discs (plain circles, no symbols); both balcony rails are wrapped in vertical salmon-and-ivory striped bunting; the spectators are standing. NO roof-corner tassels and NO paper lanterns (they are added separately). The large clean ivory paper wall in the middle stays empty and plain. The right third of the image (where a wrestler stands in front) stays light and calm: no large dark shapes there. Full-bleed scene, no magenta.",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "0c919022e7a85599291aab3310c9e3c2fded69cbdf7b53ff7480782822bbf3ec",
+      "bytes": 3318974,
+      "prompt_file_sha256": "5932173577eb272743ac7f9d1f9c1ec95a5c14c413b29e6113af956dda7d592e",
+      "submitted_prompt_sha256": "972dd5f77b15bd9b7e853b85c8393e07142f02505d653eb92a4953d08d4f388b",
+      "references": [
+        {
+          "path": "inputs/plate_fg_1920.png",
+          "sha256": "ad1bf19b827296876dfc7eaa0bd913935b9b5549576194870bf25ffb8ee03ade"
+        },
+        {
+          "path": "raw/b1-mg-clean-plate-b.png",
+          "sha256": "481b59662d05d428ecf6394429e569f930553ae79b4cf49e35dd1b76a6acc5b9"
+        }
+      ]
+    },
+    {
+      "id": "b3-tassels",
+      "variant": "a",
+      "file": "raw/b3-tassels-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-cd1299f1-0885-4867-8212-0f10a0130bd5.png",
+      "prompt_file": "prompts/b3-tassels.txt",
+      "canvas_metadata": "畫布 1024x1024",
+      "submitted_prompt": "畫布 1024x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two separate big ceremonial roof-corner tassels (fusa) of a sumo arena roof, like the one inside the magenta box of the reference, side by side: LEFT tassel ivory with ink hatching exactly like the reference, RIGHT tassel salmon #C47D60 with ink hatching. Each hangs straight down from a short twisted rope end with a knot at the top (the hanging point), thick bundled cord head, long fringe of strands ending in a dark band. Each tassel about 75% of the canvas height. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "eaa42006bf8ed9624dadf731c457b701bf929368ef21ab650bea3ed1cf91d5cd",
+      "bytes": 1776642,
+      "prompt_file_sha256": "5f88b59a57722ef581e02f0e0356fef2096e4e4f20714852e2b4d98eac624b1d",
+      "submitted_prompt_sha256": "0c2b900be86c4f7f296201b47dc82a787864bd1799e1f9dd2bee5cbdf8642ea6",
+      "references": [
+        {
+          "path": "inputs/ctx_tassel.png",
+          "sha256": "def4cbeafd8beba07576902230fc69dd82bd18bbcf0f48963cd27ce60b8cfa8a"
+        }
+      ]
+    },
+    {
+      "id": "b3-tassels",
+      "variant": "b",
+      "file": "raw/b3-tassels-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-97fb5ba3-d3a2-46ef-b285-7dc238914ba6.png",
+      "prompt_file": "prompts/b3-tassels.txt",
+      "canvas_metadata": "畫布 1024x1024",
+      "submitted_prompt": "畫布 1024x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two separate big ceremonial roof-corner tassels (fusa) of a sumo arena roof, like the one inside the magenta box of the reference, side by side: LEFT tassel ivory with ink hatching exactly like the reference, RIGHT tassel salmon #C47D60 with ink hatching. Each hangs straight down from a short twisted rope end with a knot at the top (the hanging point), thick bundled cord head, long fringe of strands ending in a dark band. Each tassel about 75% of the canvas height. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "ad6f3f62e0def5d3a5c70324f32f5c8f946db32bc658ebdef2b577f5f8e10a13",
+      "bytes": 1783033,
+      "prompt_file_sha256": "5f88b59a57722ef581e02f0e0356fef2096e4e4f20714852e2b4d98eac624b1d",
+      "submitted_prompt_sha256": "0c2b900be86c4f7f296201b47dc82a787864bd1799e1f9dd2bee5cbdf8642ea6",
+      "references": [
+        {
+          "path": "inputs/ctx_tassel.png",
+          "sha256": "def4cbeafd8beba07576902230fc69dd82bd18bbcf0f48963cd27ce60b8cfa8a"
+        }
+      ]
+    },
+    {
+      "id": "b4-lanterns",
+      "variant": "a",
+      "file": "raw/b4-lanterns-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-51c29299-5366-4aa9-803e-48594e763fb1.png",
+      "prompt_file": "prompts/b4-lanterns.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Seven separate paper lanterns (chochin) like the ones in the magenta box of the reference, in one row with clear gaps, sizes decreasing slightly from left to right (perspective): salmon #C47D60 paper with ink rib lines and light hatching, black lacquer top and bottom caps, a short cord and hook at the top of each (the hanging point). Hanging straight, no glow. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5faa67c2f7d5905094ea863daeb3448e9f60db3f04f8fdb81a7c240c540be397",
+      "bytes": 1567611,
+      "prompt_file_sha256": "0b4124112771942f1e692521b0ffbade220ff06bf3e188e28bb43fa15aefb91a",
+      "submitted_prompt_sha256": "439693fd37b8f59860dcd4e4d5317b29488f3c861547699a98103051f2107a93",
+      "references": [
+        {
+          "path": "inputs/ctx_lanterns.png",
+          "sha256": "251f00f1f84da06147cd32506b5aa9a0eafbb9adb2b6f4deb042d52a1c0c2b86"
+        }
+      ]
+    },
+    {
+      "id": "b4-lanterns",
+      "variant": "b",
+      "file": "raw/b4-lanterns-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-02d1c1ec-4892-4262-aaa0-45e373184728.png",
+      "prompt_file": "prompts/b4-lanterns.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Seven separate paper lanterns (chochin) like the ones in the magenta box of the reference, in one row with clear gaps, sizes decreasing slightly from left to right (perspective): salmon #C47D60 paper with ink rib lines and light hatching, black lacquer top and bottom caps, a short cord and hook at the top of each (the hanging point). Hanging straight, no glow. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "e240e317d98d065a1016304b0b064ec7134213bf5e5966fe0498ee122c1dadf6",
+      "bytes": 1585337,
+      "prompt_file_sha256": "0b4124112771942f1e692521b0ffbade220ff06bf3e188e28bb43fa15aefb91a",
+      "submitted_prompt_sha256": "439693fd37b8f59860dcd4e4d5317b29488f3c861547699a98103051f2107a93",
+      "references": [
+        {
+          "path": "inputs/ctx_lanterns.png",
+          "sha256": "251f00f1f84da06147cd32506b5aa9a0eafbb9adb2b6f4deb042d52a1c0c2b86"
+        }
+      ]
+    },
+    {
+      "id": "b5-crowd",
+      "variant": "a",
+      "file": "raw/b5-crowd-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-1676bfd6-a85b-4245-b416-5c818dbce141.png",
+      "prompt_file": "prompts/b5-crowd.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A sheet of 12 separate small spectators seen waist-up, drawn exactly like the crowd in the magenta box of the reference (same tiny scale feel, ink silhouettes with a few ivory highlights, light hatching), arranged in 3 rows of 4 with clear gaps: row 1 = four spectators each raising a round uchiwa paper fan (ivory fan with a salmon disc); row 2 = four spectators each waving a small ivory towel overhead; row 3 = four spectators cheering with both arms raised. All adults, facing toward the right, each figure cut off flat at the waist. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5840442545e1ea01bebb709317b660aa73ad0223da8393f04a1d5bebd7b2fdfd",
+      "bytes": 1967286,
+      "prompt_file_sha256": "16c082e0dc3105fd5fc7ae3f5deba7d032289c8b2110f2c8bfd97181a0808866",
+      "submitted_prompt_sha256": "440e04b574bcdbed8ec2772e457994701a8db198733b9deeb38a5f44a3c4382a",
+      "references": [
+        {
+          "path": "inputs/ctx_crowd.png",
+          "sha256": "1b2eb0c198d3910be0ada96261df900596c46076029bdc00f57c16ede80364d2"
+        }
+      ]
+    },
+    {
+      "id": "b5-crowd",
+      "variant": "b",
+      "file": "raw/b5-crowd-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-3adf3f2c-5536-4619-ba56-7aff8c6c78cd.png",
+      "prompt_file": "prompts/b5-crowd.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A sheet of 12 separate small spectators seen waist-up, drawn exactly like the crowd in the magenta box of the reference (same tiny scale feel, ink silhouettes with a few ivory highlights, light hatching), arranged in 3 rows of 4 with clear gaps: row 1 = four spectators each raising a round uchiwa paper fan (ivory fan with a salmon disc); row 2 = four spectators each waving a small ivory towel overhead; row 3 = four spectators cheering with both arms raised. All adults, facing toward the right, each figure cut off flat at the waist. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "6cc60b16237490e2d6ec89af32227c38deec4a965277648ebf396606b3783950",
+      "bytes": 1902880,
+      "prompt_file_sha256": "16c082e0dc3105fd5fc7ae3f5deba7d032289c8b2110f2c8bfd97181a0808866",
+      "submitted_prompt_sha256": "440e04b574bcdbed8ec2772e457994701a8db198733b9deeb38a5f44a3c4382a",
+      "references": [
+        {
+          "path": "inputs/ctx_crowd.png",
+          "sha256": "1b2eb0c198d3910be0ada96261df900596c46076029bdc00f57c16ede80364d2"
+        }
+      ]
+    },
+    {
+      "id": "b6-nobori",
+      "variant": "a",
+      "file": "raw/b6-nobori-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-26d42d1f-2a32-4faa-b0ef-36cbf69eb3bb.png",
+      "prompt_file": "prompts/b6-nobori.txt",
+      "canvas_metadata": "畫布 1024x1536",
+      "submitted_prompt": "畫布 1024x1536\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two separate tall nobori banners side by side, each on its own vertical bamboo pole with a short crossbar at the top; the cloth hangs straight down from the crossbar along the pole, about 1/5 of the canvas width and 85% of the canvas height. LEFT banner salmon #C47D60 cloth with one plain ivory circle crest near the top; RIGHT banner ivory cloth with a salmon border and one plain ink circle crest. NO writing or characters on the cloth at all. Cloth hangs still and flat (no wind folds). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5aa08f45b567fce9d8ba0c62128b5b90ac48c2379d19ab5fcfc008e40266e388",
+      "bytes": 1878141,
+      "prompt_file_sha256": "8b83cb31d011887cb399c980b4a96f5c7a98e4e0c50358c7583c5181b66d3e40",
+      "submitted_prompt_sha256": "aa9a3cf94cc84327ba79373a89954cad82469f8323e3f3c7a35703c5072702f1",
+      "references": [
+        {
+          "path": "inputs/ctx_nobori.png",
+          "sha256": "0ca199f4c29ae4c2335e1a441a17c2fe5c8c57fdcae4c25d28f99357fac0b872"
+        }
+      ]
+    },
+    {
+      "id": "b6-nobori",
+      "variant": "b",
+      "file": "raw/b6-nobori-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-085a54f1-49a2-4752-9aec-fde19b8ffe0d.png",
+      "prompt_file": "prompts/b6-nobori.txt",
+      "canvas_metadata": "畫布 1024x1536",
+      "submitted_prompt": "畫布 1024x1536\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two separate tall nobori banners side by side, each on its own vertical bamboo pole with a short crossbar at the top; the cloth hangs straight down from the crossbar along the pole, about 1/5 of the canvas width and 85% of the canvas height. LEFT banner salmon #C47D60 cloth with one plain ivory circle crest near the top; RIGHT banner ivory cloth with a salmon border and one plain ink circle crest. NO writing or characters on the cloth at all. Cloth hangs still and flat (no wind folds). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "b10c3a5eb280844caf98229416a59f6d16bb501a6bcb47427f0788d5d737efdc",
+      "bytes": 1955088,
+      "prompt_file_sha256": "8b83cb31d011887cb399c980b4a96f5c7a98e4e0c50358c7583c5181b66d3e40",
+      "submitted_prompt_sha256": "aa9a3cf94cc84327ba79373a89954cad82469f8323e3f3c7a35703c5072702f1",
+      "references": [
+        {
+          "path": "inputs/ctx_nobori.png",
+          "sha256": "0ca199f4c29ae4c2335e1a441a17c2fe5c8c57fdcae4c25d28f99357fac0b872"
+        }
+      ]
+    },
+    {
+      "id": "b7-shide",
+      "variant": "a",
+      "file": "raw/b7-shide-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-32e0acf1-9669-4380-ae71-94258ce2e2bf.png",
+      "prompt_file": "prompts/b7-shide.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Separate parts of a sacred rope garland, like the top of the reference: across the upper third, one horizontal twisted straw rope (shimenawa) about 1300 px long, slightly sagging; below it, NOT attached, six separate white zigzag paper streamers (shide), each about 150 px tall, in one row with gaps, each with a small tab at its top (the hanging point). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "041caabb24bc8db5daa777c8ac3d3d3eea483bb40495b64624322153653c5736",
+      "bytes": 1612163,
+      "prompt_file_sha256": "45e3e8a6e582cf0d3b34eb0202a7b568a029fd2d7a5d3a17a53077dce3ff8c39",
+      "submitted_prompt_sha256": "e2ced020a81480093abd400d188f76d807451a2f541a306b5c72cfbd602f9076",
+      "references": [
+        {
+          "path": "inputs/ctx_shide.png",
+          "sha256": "bd59fc9e767e87c5a72e0971612af12553925a726dd6920ba4c2cc93e2cacc58"
+        }
+      ]
+    },
+    {
+      "id": "b7-shide",
+      "variant": "b",
+      "file": "raw/b7-shide-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-d84960a3-104e-4d6a-9832-49ab808cea80.png",
+      "prompt_file": "prompts/b7-shide.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Separate parts of a sacred rope garland, like the top of the reference: across the upper third, one horizontal twisted straw rope (shimenawa) about 1300 px long, slightly sagging; below it, NOT attached, six separate white zigzag paper streamers (shide), each about 150 px tall, in one row with gaps, each with a small tab at its top (the hanging point). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "2f9039c4fedd0b84cc8a118bbc16ad9c47b7ee6abddeb6ba702482cf74b439c4",
+      "bytes": 1686782,
+      "prompt_file_sha256": "45e3e8a6e582cf0d3b34eb0202a7b568a029fd2d7a5d3a17a53077dce3ff8c39",
+      "submitted_prompt_sha256": "e2ced020a81480093abd400d188f76d807451a2f541a306b5c72cfbd602f9076",
+      "references": [
+        {
+          "path": "inputs/ctx_shide.png",
+          "sha256": "bd59fc9e767e87c5a72e0971612af12553925a726dd6920ba4c2cc93e2cacc58"
+        }
+      ]
+    },
+    {
+      "id": "b8-sparrows",
+      "variant": "a",
+      "file": "raw/b8-sparrows-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-dba4312e-e0a7-4049-a266-466e645cffd5.png",
+      "prompt_file": "prompts/b8-sparrows.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Six separate poses of the SAME small sparrow, drawn in ink with ivory belly and light hatching, side view facing right, each about 160 px long, in 2 rows of 3 with gaps: 1 perched still, 2 crouched about to hop, 3 pecking with head down, 4 taking off with wings raised high, 5 flying with wings swept down, 6 gliding with wings spread flat. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "7f9876f6931d3ecd216f2bacda608ea7e7eb0acfb5d27538b87ceec22f4a9138",
+      "bytes": 1827806,
+      "prompt_file_sha256": "525abff5dc2f81446f94395e810cb9f6d1824b4392fe8aeb0fedfb4fca8ad9be",
+      "submitted_prompt_sha256": "da04b3d9663c330df56d2bd9b9f7ff31f5375b78252c6550142b49f5411d4e92",
+      "references": [
+        {
+          "path": "inputs/ctx_roofbeam.png",
+          "sha256": "0483e33df88dbba41557da38a7660bc251316e0e83d0ff98e78113783593727a"
+        }
+      ]
+    },
+    {
+      "id": "b8-sparrows",
+      "variant": "b",
+      "file": "raw/b8-sparrows-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-3e13ce80-c7bc-4899-b9b9-618e1809e34c.png",
+      "prompt_file": "prompts/b8-sparrows.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Six separate poses of the SAME small sparrow, drawn in ink with ivory belly and light hatching, side view facing right, each about 160 px long, in 2 rows of 3 with gaps: 1 perched still, 2 crouched about to hop, 3 pecking with head down, 4 taking off with wings raised high, 5 flying with wings swept down, 6 gliding with wings spread flat. Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "6c19b540d46f1bb91f06cd13e9dff3c85480d2368c4b2e4a530fc64b0c2a71c8",
+      "bytes": 1908256,
+      "prompt_file_sha256": "525abff5dc2f81446f94395e810cb9f6d1824b4392fe8aeb0fedfb4fca8ad9be",
+      "submitted_prompt_sha256": "da04b3d9663c330df56d2bd9b9f7ff31f5375b78252c6550142b49f5411d4e92",
+      "references": [
+        {
+          "path": "inputs/ctx_roofbeam.png",
+          "sha256": "0483e33df88dbba41557da38a7660bc251316e0e83d0ff98e78113783593727a"
+        }
+      ]
+    },
+    {
+      "id": "b9-mg-portrait-plate",
+      "variant": "a",
+      "file": "raw/b9-mg-portrait-plate-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-db988a3b-63dc-434a-a0a3-de35a74d7485.png",
+      "prompt_file": "prompts/b9-mg-portrait-plate.txt",
+      "canvas_metadata": "畫布 1080x1920",
+      "submitted_prompt": "畫布 1080x1920\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Redraw this sumo arena as a tall vertical scene for a phone screen, same style, same materials and same occasion as the reference plate. Use inputs/guide_portrait.png as the layout: everything magenta in the guide must be plain, calm ivory paper wall or plain dohyo clay floor with no objects and no strong lines (the game covers those areas). Top: the hanging roof with beams and rope knots across the full width (no tassels and no lanterns, they are added separately). Left and right edges between the roof and the floor: the spectator balconies with crowds, seen in steep perspective. Bottom: the dohyo clay floor and the straw-bale ring. The top 90 px stays calm (a clock and a logo sit there). Full-bleed scene, no magenta.",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "af4d44a278b6e9367b97daa0b8f79d0cc0d2cb2fdb526f100eb102eab8e31933",
+      "bytes": 3142297,
+      "prompt_file_sha256": "df7e5da5a64b11e980cb08dd0367df7ab23afe0e7444874f983d549c431f62e7",
+      "submitted_prompt_sha256": "bdb6edeb63189b5baef37c17cc4564d84f23a531003634eed4a3116546a11711",
+      "references": [
+        {
+          "path": "inputs/plate_mg_1920.png",
+          "sha256": "c4a3610e53d479828843708630da35f68efdf060f565357c5c709186cedb3e0c"
+        },
+        {
+          "path": "inputs/guide_portrait.png",
+          "sha256": "ed6cc00f3d0db8cd91f89ff9b22430510da3fb084562640f88819ca57fc7fb1c"
+        },
+        {
+          "path": "raw/b1-mg-clean-plate-a.png",
+          "sha256": "f43d5b73d2dfe126f09a4a0ef603c7dc69778634ed9309df168692d0ea851bcc"
+        }
+      ]
+    },
+    {
+      "id": "b9-mg-portrait-plate",
+      "variant": "b",
+      "file": "raw/b9-mg-portrait-plate-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-1bcb0289-35ad-4723-b626-b3c228ba4b1d.png",
+      "prompt_file": "prompts/b9-mg-portrait-plate.txt",
+      "canvas_metadata": "畫布 1080x1920",
+      "submitted_prompt": "畫布 1080x1920\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Redraw this sumo arena as a tall vertical scene for a phone screen, same style, same materials and same occasion as the reference plate. Use inputs/guide_portrait.png as the layout: everything magenta in the guide must be plain, calm ivory paper wall or plain dohyo clay floor with no objects and no strong lines (the game covers those areas). Top: the hanging roof with beams and rope knots across the full width (no tassels and no lanterns, they are added separately). Left and right edges between the roof and the floor: the spectator balconies with crowds, seen in steep perspective. Bottom: the dohyo clay floor and the straw-bale ring. The top 90 px stays calm (a clock and a logo sit there). Full-bleed scene, no magenta.",
+      "width": 916,
+      "height": 1717,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "62ff32364e2640c14bcadf59c652d0eca40f4bea5df441361d144d90e7a7d688",
+      "bytes": 3037654,
+      "prompt_file_sha256": "df7e5da5a64b11e980cb08dd0367df7ab23afe0e7444874f983d549c431f62e7",
+      "submitted_prompt_sha256": "bdb6edeb63189b5baef37c17cc4564d84f23a531003634eed4a3116546a11711",
+      "references": [
+        {
+          "path": "inputs/plate_mg_1920.png",
+          "sha256": "c4a3610e53d479828843708630da35f68efdf060f565357c5c709186cedb3e0c"
+        },
+        {
+          "path": "inputs/guide_portrait.png",
+          "sha256": "ed6cc00f3d0db8cd91f89ff9b22430510da3fb084562640f88819ca57fc7fb1c"
+        },
+        {
+          "path": "raw/b1-mg-clean-plate-b.png",
+          "sha256": "481b59662d05d428ecf6394429e569f930553ae79b4cf49e35dd1b76a6acc5b9"
+        }
+      ]
+    },
+    {
+      "id": "c1-fg-intro",
+      "variant": "a",
+      "file": "raw/c1-fg-intro-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-b5a98f5a-ad99-43b2-9d16-2ad4130517fd.png",
+      "prompt_file": "prompts/c1-fg-intro.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: a wide wooden tournament board (banzuke style) hanging from two straw ropes, paper streamers at its top corners. Words: \"FREE SPINS\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "438bedf9d4bbc1456ca9aa8190642b763d8c0989ebd810c76f26600bfb9c0f81",
+      "bytes": 2148537,
+      "prompt_file_sha256": "beeaa31ebe6ef416175a193cf8d327e946514f43e4c358a7f4abf83a0ab0bfa8",
+      "submitted_prompt_sha256": "c9307b07ee8cb4bacb134ae80851ab6b8c0b1740a52d0192821a69627f709d85",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        }
+      ]
+    },
+    {
+      "id": "c1-fg-intro",
+      "variant": "b",
+      "file": "raw/c1-fg-intro-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-49e1f499-02c2-4718-8f95-e6b1761c386e.png",
+      "prompt_file": "prompts/c1-fg-intro.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: a wide wooden tournament board (banzuke style) hanging from two straw ropes, paper streamers at its top corners. Words: \"FREE SPINS\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "1c39d5d0741e75f61ba62aeca1720ce761c93f39b4acacc5fabf5386d93c5be6",
+      "bytes": 2134512,
+      "prompt_file_sha256": "beeaa31ebe6ef416175a193cf8d327e946514f43e4c358a7f4abf83a0ab0bfa8",
+      "submitted_prompt_sha256": "c9307b07ee8cb4bacb134ae80851ab6b8c0b1740a52d0192821a69627f709d85",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        }
+      ]
+    },
+    {
+      "id": "c2-fg-total",
+      "variant": "a",
+      "file": "raw/c2-fg-total-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-147950be-ba95-4476-9ac6-182ae6282042.png",
+      "prompt_file": "prompts/c2-fg-total.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: the same board family as c1, with crossed gunbai fans behind its top corners. Words: \"TOTAL WIN\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "e68b09e85c10b31e87d88b196eb186e3be1702fa82bddb1e86598495a6c7fbbd",
+      "bytes": 2312200,
+      "prompt_file_sha256": "c8a713edc4aad484915536258d96070127df3195301ba9be1f8f8fb00043f9fa",
+      "submitted_prompt_sha256": "cfa4a77022ff620ac746de35e2c8ab8b3586ade0805e0f1fc79c76738c2c6ba9",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "raw/c1-fg-intro-a.png",
+          "sha256": "438bedf9d4bbc1456ca9aa8190642b763d8c0989ebd810c76f26600bfb9c0f81"
+        }
+      ]
+    },
+    {
+      "id": "c2-fg-total",
+      "variant": "b",
+      "file": "raw/c2-fg-total-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-968c9e0b-1508-4efb-851b-dedd0aeb4ae2.png",
+      "prompt_file": "prompts/c2-fg-total.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: the same board family as c1, with crossed gunbai fans behind its top corners. Words: \"TOTAL WIN\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "f18f5c8b4b807ccf3ee441b69367feee3894c0584d37bc7db1240de7368b7bd9",
+      "bytes": 2206734,
+      "prompt_file_sha256": "c8a713edc4aad484915536258d96070127df3195301ba9be1f8f8fb00043f9fa",
+      "submitted_prompt_sha256": "cfa4a77022ff620ac746de35e2c8ab8b3586ade0805e0f1fc79c76738c2c6ba9",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "raw/c1-fg-intro-b.png",
+          "sha256": "1c39d5d0741e75f61ba62aeca1720ce761c93f39b4acacc5fabf5386d93c5be6"
+        }
+      ]
+    },
+    {
+      "id": "c3-dosukoi",
+      "variant": "a",
+      "file": "raw/c3-dosukoi-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-645b3a2e-1aba-41e7-9e83-ada2b8ee4a19.png",
+      "prompt_file": "prompts/c3-dosukoi.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: a big ivory paper banner card with a salmon border, flat ivory salt-splash shapes bursting from behind it, the words brushed large and energetic. Words: \"DOSUKOI!\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5f8b1919605a3d9bf4f1a03370719fab631c4648996742ea65e62f2b666a3dee",
+      "bytes": 2220918,
+      "prompt_file_sha256": "e753ab14f39ee294bccc7e56e9223b5d9d75874b6cc83c7119bbd11dc757615b",
+      "submitted_prompt_sha256": "3fdbe4207159332bc668391a5a50a450aa356228b5b43055855e5842a98951ab",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "raw/c1-fg-intro-a.png",
+          "sha256": "438bedf9d4bbc1456ca9aa8190642b763d8c0989ebd810c76f26600bfb9c0f81"
+        }
+      ]
+    },
+    {
+      "id": "c3-dosukoi",
+      "variant": "b",
+      "file": "raw/c3-dosukoi-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-b27fbf31-4595-4a8d-bd48-db874df4c906.png",
+      "prompt_file": "prompts/c3-dosukoi.txt",
+      "canvas_metadata": "畫布 1600x1000",
+      "submitted_prompt": "畫布 1600x1000\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A feature announcement card for a sumo slot game on a 1600x1000 canvas, the object about 90% of the canvas width. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit along the top of the card, spelled exactly as given, nothing else written anywhere. Below the words, one completely clean flat ivory #EFEADC well with a thin ink border, about 800 x 300 px, centred, nothing inside it (the game writes numbers and lines of text there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: a big ivory paper banner card with a salmon border, flat ivory salt-splash shapes bursting from behind it, the words brushed large and energetic. Words: \"DOSUKOI!\".",
+      "width": 1568,
+      "height": 1003,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "6c5b07a6eec931e51653934b1b63716fed8cfdbeb0c2a920825dd15dd39d6990",
+      "bytes": 2072755,
+      "prompt_file_sha256": "e753ab14f39ee294bccc7e56e9223b5d9d75874b6cc83c7119bbd11dc757615b",
+      "submitted_prompt_sha256": "3fdbe4207159332bc668391a5a50a450aa356228b5b43055855e5842a98951ab",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "raw/c1-fg-intro-b.png",
+          "sha256": "1c39d5d0741e75f61ba62aeca1720ce761c93f39b4acacc5fabf5386d93c5be6"
+        }
+      ]
+    },
+    {
+      "id": "c4-win-tag",
+      "variant": "a",
+      "file": "raw/c4-win-tag-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-5f32966e-4bfb-4aa1-a39f-e5cc3dc3815a.png",
+      "prompt_file": "prompts/c4-win-tag.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "Input image role: style and material reference only; create a new standalone asset described below.\n畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A small horizontal hinoki wooden name tag (nafuda), about 1200 x 400 px, centred: a rope hole at the left end with a short salmon cord, ink wood grain only along its border, the face of the tag a clean flat light-wood/ivory area with nothing written on it (the game writes the win amount there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "16c368f8d7189796156144fede724be41dc53b3535f4ea34aa4e77784bfdd04e",
+      "bytes": 1388149,
+      "prompt_file_sha256": "d23fe15f31fdb49f207f037620d32eaa8d59fa0bdf6f3812bf7a79d0e1449622",
+      "submitted_prompt_sha256": "df44d6e600c1d3e8f691c55a997b2468d1a026f03417befec080f2809d782b7e",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        }
+      ]
+    },
+    {
+      "id": "c4-win-tag",
+      "variant": "b",
+      "file": "raw/c4-win-tag-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-a220c1a8-60f0-4c5f-b2f9-1a5ae04c7f8d.png",
+      "prompt_file": "prompts/c4-win-tag.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "Input image role: style and material reference only; create a new standalone asset described below.\n畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A small horizontal hinoki wooden name tag (nafuda), about 1200 x 400 px, centred: a rope hole at the left end with a short salmon cord, ink wood grain only along its border, the face of the tag a clean flat light-wood/ivory area with nothing written on it (the game writes the win amount there). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "02da692be8a53baea14ed3a01f033399fd5f9c180ed6a654c5dc93a23bc3da95",
+      "bytes": 1343628,
+      "prompt_file_sha256": "d23fe15f31fdb49f207f037620d32eaa8d59fa0bdf6f3812bf7a79d0e1449622",
+      "submitted_prompt_sha256": "df44d6e600c1d3e8f691c55a997b2468d1a026f03417befec080f2809d782b7e",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        }
+      ]
+    },
+    {
+      "id": "k01-mg-shiko-23",
+      "variant": "a",
+      "file": "raw/k01-mg-shiko-23-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-64cc67ed-1a32-4d3f-b957-3e6076a1d0d5.png",
+      "prompt_file": "prompts/k01-mg-shiko-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: sinking lower: knees bend more, both gloves move down to rest on top of the thighs, body leans slightly forward. Key 3: weight shifts onto the foot on the LEFT of the image (it stays planted the whole time), the foot on the right of the image is about to lift, torso tilting toward the left leg, gloves still on the thighs. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "4c953e9891d4742faa9935babb72ad49127fae44430c414245d09f8d63332c22",
+      "bytes": 2569243,
+      "prompt_file_sha256": "69176fd1de1683e3b837803c7b165a0e5fd64a91f3a23c3a2854648cb3a6dc69",
+      "submitted_prompt_sha256": "dedfd97a24e43183e72ca8435567e95a125703ba8f7e79e85f742148dc36ba37",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        }
+      ]
+    },
+    {
+      "id": "k01-mg-shiko-23",
+      "variant": "b",
+      "file": "raw/k01-mg-shiko-23-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-fb97107f-7661-41f9-9966-a7af5f1181d7.png",
+      "prompt_file": "prompts/k01-mg-shiko-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: sinking lower: knees bend more, both gloves move down to rest on top of the thighs, body leans slightly forward. Key 3: weight shifts onto the foot on the LEFT of the image (it stays planted the whole time), the foot on the right of the image is about to lift, torso tilting toward the left leg, gloves still on the thighs. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "e454a267e509f3ef067803fa8856a4870e61b203e71a550875b790764e27ba9c",
+      "bytes": 2475067,
+      "prompt_file_sha256": "69176fd1de1683e3b837803c7b165a0e5fd64a91f3a23c3a2854648cb3a6dc69",
+      "submitted_prompt_sha256": "dedfd97a24e43183e72ca8435567e95a125703ba8f7e79e85f742148dc36ba37",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        }
+      ]
+    },
+    {
+      "id": "k02-mg-shiko-45",
+      "variant": "a",
+      "file": "raw/k02-mg-shiko-45-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-58f1a07d-b449-474f-82ee-252598444319.png",
+      "prompt_file": "prompts/k02-mg-shiko-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: the leg on the right of the image lifts out to the side, knee bent, its foot at the height of the other knee, torso leaning over the planted left leg. Key 5: peak: the right-side leg raised high out to the side, nearly straight, foot above hip height, torso leaning hard over the planted leg, fierce face. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "c05eaf7a078a88178cd36c34c6a5a529bc858d488c553fb02f2eb9be627f45a5",
+      "bytes": 2340731,
+      "prompt_file_sha256": "c0471d125bdcbd5bd97c25852be52f9a20daf895ddf9b90ad784d0e8f1ac0bfe",
+      "submitted_prompt_sha256": "0f829e28f3a8712cedde44e613f33336c5f3c7b4a4760c6582e67098a13fcc3b",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k01-mg-shiko-23-a.png",
+          "sha256": "4c953e9891d4742faa9935babb72ad49127fae44430c414245d09f8d63332c22"
+        }
+      ]
+    },
+    {
+      "id": "k02-mg-shiko-45",
+      "variant": "b",
+      "file": "raw/k02-mg-shiko-45-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-dd7dcc18-93c7-4449-9733-7f7314ed3024.png",
+      "prompt_file": "prompts/k02-mg-shiko-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: the leg on the right of the image lifts out to the side, knee bent, its foot at the height of the other knee, torso leaning over the planted left leg. Key 5: peak: the right-side leg raised high out to the side, nearly straight, foot above hip height, torso leaning hard over the planted leg, fierce face. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "cdfcac5c8825ea6628ec0b64b2c9de660697e36721ccebdf6e52b720054014d8",
+      "bytes": 2278448,
+      "prompt_file_sha256": "c0471d125bdcbd5bd97c25852be52f9a20daf895ddf9b90ad784d0e8f1ac0bfe",
+      "submitted_prompt_sha256": "0f829e28f3a8712cedde44e613f33336c5f3c7b4a4760c6582e67098a13fcc3b",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k01-mg-shiko-23-b.png",
+          "sha256": "e454a267e509f3ef067803fa8856a4870e61b203e71a550875b790764e27ba9c"
+        }
+      ]
+    },
+    {
+      "id": "k03-mg-shiko-67",
+      "variant": "a",
+      "file": "raw/k03-mg-shiko-67-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-b65712ae-2717-41c4-bc1c-cdf5e934abc7.png",
+      "prompt_file": "prompts/k03-mg-shiko-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: impact: the raised foot slammed back down flat on the ground at its original place, both knees deeply bent in a wide squat, torso upright, gloves pressing on the knees, mouth open shouting. Key 7: holding low after the stomp: deep wide squat, chin up, glaring forward to the right, gloves on the knees. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "b0b15e54aeeccfdc12749ae10f122ad3178e2203fae1ef07a96884e7bcaa7fb9",
+      "bytes": 2512886,
+      "prompt_file_sha256": "36a82439d135635590a2295324f2380d21f7a216ddc4f4af20561f0c87862946",
+      "submitted_prompt_sha256": "07a7f6df651ef251dcd4c3996e726875dafff5c6f868f85dce4d38874fbd9aa4",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k02-mg-shiko-45-a.png",
+          "sha256": "c05eaf7a078a88178cd36c34c6a5a529bc858d488c553fb02f2eb9be627f45a5"
+        }
+      ]
+    },
+    {
+      "id": "k03-mg-shiko-67",
+      "variant": "b",
+      "file": "raw/k03-mg-shiko-67-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-fbc3411f-4e4e-4365-80fa-f569f4eebde1.png",
+      "prompt_file": "prompts/k03-mg-shiko-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: impact: the raised foot slammed back down flat on the ground at its original place, both knees deeply bent in a wide squat, torso upright, gloves pressing on the knees, mouth open shouting. Key 7: holding low after the stomp: deep wide squat, chin up, glaring forward to the right, gloves on the knees. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "009bc91ad1db182e1f1495dc9de0f3c4d4669936d0f4188af647a52550b1e720",
+      "bytes": 2389006,
+      "prompt_file_sha256": "36a82439d135635590a2295324f2380d21f7a216ddc4f4af20561f0c87862946",
+      "submitted_prompt_sha256": "07a7f6df651ef251dcd4c3996e726875dafff5c6f868f85dce4d38874fbd9aa4",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k02-mg-shiko-45-b.png",
+          "sha256": "cdfcac5c8825ea6628ec0b64b2c9de660697e36721ccebdf6e52b720054014d8"
+        }
+      ]
+    },
+    {
+      "id": "k04-mg-salt-23",
+      "variant": "a",
+      "file": "raw/k04-mg-salt-23-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-802a2ab4-5bc1-4759-a2aa-439e03041396.png",
+      "prompt_file": "prompts/k04-mg-salt-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: turning slightly back to the left, the rear glove (the one on the left of the image) dips down to the hip as if scooping, front glove still up in guard. Key 3: the rear glove comes up cupped in front of the belly, body coiling back, eyes on the glove. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "b14e452a276844c28a2fe2ed6098d466736a4404773efc6399f5d24197286dbb",
+      "bytes": 2503991,
+      "prompt_file_sha256": "9c988c5fa740fbb487f267b9ca842362c92e4900d25ddebd218172d4e4eeaa46",
+      "submitted_prompt_sha256": "3531b66e918d1558a9290d6db3d0455d9235b1a27e55ecdc9ad6a71120fdabce",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        }
+      ]
+    },
+    {
+      "id": "k04-mg-salt-23",
+      "variant": "b",
+      "file": "raw/k04-mg-salt-23-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-881399b3-df4c-4865-a0a2-ca00480972c3.png",
+      "prompt_file": "prompts/k04-mg-salt-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: turning slightly back to the left, the rear glove (the one on the left of the image) dips down to the hip as if scooping, front glove still up in guard. Key 3: the rear glove comes up cupped in front of the belly, body coiling back, eyes on the glove. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "81fa44e208ac563b3d10a2a7ea8c4f62dd1dfd285888299709ce7a8ee5fb22d0",
+      "bytes": 2560764,
+      "prompt_file_sha256": "9c988c5fa740fbb487f267b9ca842362c92e4900d25ddebd218172d4e4eeaa46",
+      "submitted_prompt_sha256": "3531b66e918d1558a9290d6db3d0455d9235b1a27e55ecdc9ad6a71120fdabce",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        }
+      ]
+    },
+    {
+      "id": "k05-mg-salt-45",
+      "variant": "a",
+      "file": "raw/k05-mg-salt-45-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-4b1f2166-ea87-423b-8871-76f809429937.png",
+      "prompt_file": "prompts/k05-mg-salt-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: wind-up: the rear arm swings back and up behind the shoulder, chest opening, weight on the back foot. Key 5: the throw: the arm sweeps forward and up toward the right, glove opening upward, body rotating into it. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "f627bc17488c7ff90d9cc1d8ab95bf6c48056d1e7cfdd93ff4c348b478fa5a7a",
+      "bytes": 2477132,
+      "prompt_file_sha256": "029d08b5aa2d7cc032472574b369da6279ae67ef38f5614d66c016f5f12c0736",
+      "submitted_prompt_sha256": "a965fa8f3bfe5261ed60f972a548faae14d17231a704af688d9c79307869a5d6",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k04-mg-salt-23-a.png",
+          "sha256": "b14e452a276844c28a2fe2ed6098d466736a4404773efc6399f5d24197286dbb"
+        }
+      ]
+    },
+    {
+      "id": "k05-mg-salt-45",
+      "variant": "b",
+      "file": "raw/k05-mg-salt-45-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-978b1f90-2692-4397-a560-baa5875869a0.png",
+      "prompt_file": "prompts/k05-mg-salt-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: wind-up: the rear arm swings back and up behind the shoulder, chest opening, weight on the back foot. Key 5: the throw: the arm sweeps forward and up toward the right, glove opening upward, body rotating into it. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "c4433ea3f7da904ec565418308aeb61a3869630f203711e11184741f32e3a930",
+      "bytes": 2536998,
+      "prompt_file_sha256": "029d08b5aa2d7cc032472574b369da6279ae67ef38f5614d66c016f5f12c0736",
+      "submitted_prompt_sha256": "a965fa8f3bfe5261ed60f972a548faae14d17231a704af688d9c79307869a5d6",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k04-mg-salt-23-b.png",
+          "sha256": "81fa44e208ac563b3d10a2a7ea8c4f62dd1dfd285888299709ce7a8ee5fb22d0"
+        }
+      ]
+    },
+    {
+      "id": "k06-mg-salt-67",
+      "variant": "a",
+      "file": "raw/k06-mg-salt-67-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-6e27bd19-da4a-4c01-9d71-c60c7e3c68f4.png",
+      "prompt_file": "prompts/k06-mg-salt-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: follow-through: the throwing arm extended high and forward to the right above head height, other glove in guard, proud face. Key 7: settling: the arm coming back down to shoulder height, chin up, satisfied grin, both feet planted. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5ce6e67edac44f5363388632bce2615afa5c29ab5927ce5c4c3b3577b2ccfdba",
+      "bytes": 2409038,
+      "prompt_file_sha256": "ec30b2e8018bb223dd4ae3542a1a81c36dc3241904b8950020c1a30d0de6c90c",
+      "submitted_prompt_sha256": "e50f2e6ec18e620ff18a30dafbbaa5f69e9c4923f112f23fe11e0d79cfa80661",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k05-mg-salt-45-a.png",
+          "sha256": "f627bc17488c7ff90d9cc1d8ab95bf6c48056d1e7cfdd93ff4c348b478fa5a7a"
+        }
+      ]
+    },
+    {
+      "id": "k06-mg-salt-67",
+      "variant": "b",
+      "file": "raw/k06-mg-salt-67-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-1707bb23-7507-494d-bd4c-5d565cfc5d4d.png",
+      "prompt_file": "prompts/k06-mg-salt-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: follow-through: the throwing arm extended high and forward to the right above head height, other glove in guard, proud face. Key 7: settling: the arm coming back down to shoulder height, chin up, satisfied grin, both feet planted. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "a6bf6b2344936e9eb1f84913e3a36444397dea02e14752299ceee4a07d3faa26",
+      "bytes": 2424249,
+      "prompt_file_sha256": "ec30b2e8018bb223dd4ae3542a1a81c36dc3241904b8950020c1a30d0de6c90c",
+      "submitted_prompt_sha256": "e50f2e6ec18e620ff18a30dafbbaa5f69e9c4923f112f23fe11e0d79cfa80661",
+      "references": [
+        {
+          "path": "inputs/cast_mg.png",
+          "sha256": "a57a94cd6f4d6a54baf9970b41e6ae1e4b665484923555759d83f3f402b185be"
+        },
+        {
+          "path": "raw/k05-mg-salt-45-b.png",
+          "sha256": "c4433ea3f7da904ec565418308aeb61a3869630f203711e11184741f32e3a930"
+        }
+      ]
+    },
+    {
+      "id": "k07-fg-shiko-23",
+      "variant": "a",
+      "file": "raw/k07-fg-shiko-23-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-2c482d24-95a8-4aa0-be10-09330995430b.png",
+      "prompt_file": "prompts/k07-fg-shiko-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: sinking lower: knees bend more, both gloves move down to rest on top of the thighs, body leans slightly forward. Key 3: weight shifts onto the foot on the LEFT of the image (it stays planted the whole time), the foot on the right of the image is about to lift, torso tilting toward the left leg, gloves still on the thighs. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5cc2313a01a81d7257a9a9a1f5a068c1144dcaffbe2956ea3d6cdacf5430ec4b",
+      "bytes": 2594690,
+      "prompt_file_sha256": "81dec35532d2a70817d61336e4f16c3d73e450c7bf2837ff58ec4b9e4aedb081",
+      "submitted_prompt_sha256": "9cce8536abfb9cc542e7e817ba84b458cc86ebfc27137bf6ae7a8e4b3abb8593",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        }
+      ]
+    },
+    {
+      "id": "k07-fg-shiko-23",
+      "variant": "b",
+      "file": "raw/k07-fg-shiko-23-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-8bf6ee3a-0281-4755-b59e-6c3ec9da5e8a.png",
+      "prompt_file": "prompts/k07-fg-shiko-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: sinking lower: knees bend more, both gloves move down to rest on top of the thighs, body leans slightly forward. Key 3: weight shifts onto the foot on the LEFT of the image (it stays planted the whole time), the foot on the right of the image is about to lift, torso tilting toward the left leg, gloves still on the thighs. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "9459eee586b358e53a0434463098a12e4a81495f626042cc82668772b7c18179",
+      "bytes": 2583172,
+      "prompt_file_sha256": "81dec35532d2a70817d61336e4f16c3d73e450c7bf2837ff58ec4b9e4aedb081",
+      "submitted_prompt_sha256": "9cce8536abfb9cc542e7e817ba84b458cc86ebfc27137bf6ae7a8e4b3abb8593",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        }
+      ]
+    },
+    {
+      "id": "k08-fg-shiko-45",
+      "variant": "a",
+      "file": "raw/k08-fg-shiko-45-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-330b0188-086e-4216-95d7-0418b4e28c1b.png",
+      "prompt_file": "prompts/k08-fg-shiko-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: the leg on the right of the image lifts out to the side, knee bent, its foot at the height of the other knee, torso leaning over the planted left leg. Key 5: peak: the right-side leg raised high out to the side, nearly straight, foot above hip height, torso leaning hard over the planted leg, fierce face. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "922dbe154e3ff01c88f67f5689c006f54e8272768628f6508a406633e42cffad",
+      "bytes": 2415245,
+      "prompt_file_sha256": "51af65ead9772dc2b6b81fadad2817f12bcfa495c1946574afb6578fa23db0a0",
+      "submitted_prompt_sha256": "3308bd9d19b7bbc71b1447cb4cda16c090987c2c18ccfeeb8dd182969be5bd0d",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k07-fg-shiko-23-a.png",
+          "sha256": "5cc2313a01a81d7257a9a9a1f5a068c1144dcaffbe2956ea3d6cdacf5430ec4b"
+        }
+      ]
+    },
+    {
+      "id": "k08-fg-shiko-45",
+      "variant": "b",
+      "file": "raw/k08-fg-shiko-45-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-4464e304-d6d6-4bed-9bb7-08c068516f0a.png",
+      "prompt_file": "prompts/k08-fg-shiko-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: the leg on the right of the image lifts out to the side, knee bent, its foot at the height of the other knee, torso leaning over the planted left leg. Key 5: peak: the right-side leg raised high out to the side, nearly straight, foot above hip height, torso leaning hard over the planted leg, fierce face. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "22c3e54e7a5bbc242f53d15c4aa0de82dc176764be6c3c4c1ea8552ef9329eaa",
+      "bytes": 2381863,
+      "prompt_file_sha256": "51af65ead9772dc2b6b81fadad2817f12bcfa495c1946574afb6578fa23db0a0",
+      "submitted_prompt_sha256": "3308bd9d19b7bbc71b1447cb4cda16c090987c2c18ccfeeb8dd182969be5bd0d",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k07-fg-shiko-23-b.png",
+          "sha256": "9459eee586b358e53a0434463098a12e4a81495f626042cc82668772b7c18179"
+        }
+      ]
+    },
+    {
+      "id": "k09-fg-shiko-67",
+      "variant": "a",
+      "file": "raw/k09-fg-shiko-67-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-445e1a66-a58a-4b64-baad-d1354e8a92c2.png",
+      "prompt_file": "prompts/k09-fg-shiko-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: impact: the raised foot slammed back down flat on the ground at its original place, both knees deeply bent in a wide squat, torso upright, gloves pressing on the knees, mouth open shouting. Key 7: holding low after the stomp: deep wide squat, chin up, glaring forward to the right, gloves on the knees. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "c68f666dbe18e597b158487f03ef73eb080407c73c304eebd5d10d963ebbc7ed",
+      "bytes": 2672131,
+      "prompt_file_sha256": "8f855564989c9f34a253ca3f838d1e3b10b3e11f6e96f8d17f8941e0567c2dea",
+      "submitted_prompt_sha256": "e1fbbce9c534fe22e56d36b940006c0e1cd23e67b93f3405efd5956a379bfd1c",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k08-fg-shiko-45-a.png",
+          "sha256": "922dbe154e3ff01c88f67f5689c006f54e8272768628f6508a406633e42cffad"
+        }
+      ]
+    },
+    {
+      "id": "k09-fg-shiko-67",
+      "variant": "b",
+      "file": "raw/k09-fg-shiko-67-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-d9cf33bd-c305-4550-8bdf-ddb46f164bf7.png",
+      "prompt_file": "prompts/k09-fg-shiko-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko (the sumo leg-raise and stomp). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: impact: the raised foot slammed back down flat on the ground at its original place, both knees deeply bent in a wide squat, torso upright, gloves pressing on the knees, mouth open shouting. Key 7: holding low after the stomp: deep wide squat, chin up, glaring forward to the right, gloves on the knees. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "39290d335191c5831435dcb676cc9fcd73764b6fdc1e82a08c61c305941f813c",
+      "bytes": 2498750,
+      "prompt_file_sha256": "8f855564989c9f34a253ca3f838d1e3b10b3e11f6e96f8d17f8941e0567c2dea",
+      "submitted_prompt_sha256": "e1fbbce9c534fe22e56d36b940006c0e1cd23e67b93f3405efd5956a379bfd1c",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k08-fg-shiko-45-b.png",
+          "sha256": "22c3e54e7a5bbc242f53d15c4aa0de82dc176764be6c3c4c1ea8552ef9329eaa"
+        }
+      ]
+    },
+    {
+      "id": "k10-fg-salt-23",
+      "variant": "a",
+      "file": "raw/k10-fg-salt-23-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-3e1a13a4-6974-4c23-a1e3-a3805ce188e2.png",
+      "prompt_file": "prompts/k10-fg-salt-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: turning slightly back to the left, the rear glove (the one on the left of the image) dips down to the hip as if scooping, front glove still up in guard. Key 3: the rear glove comes up cupped in front of the belly, body coiling back, eyes on the glove. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "9f1f4d5998f0a167bac79e2002771bc230a37b5c1aacd45dfd7b1bb891e3b421",
+      "bytes": 2503229,
+      "prompt_file_sha256": "80aa310127af869841579758ebffb48ecc00a9e30c75e0c00e792c4a34449df6",
+      "submitted_prompt_sha256": "f1011c7275f6771d62eeb17294f165e9b42f83980882dbb856be9658f849f49c",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        }
+      ]
+    },
+    {
+      "id": "k10-fg-salt-23",
+      "variant": "b",
+      "file": "raw/k10-fg-salt-23-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-20b4d416-0fdc-40ff-8291-82a9307a0e7c.png",
+      "prompt_file": "prompts/k10-fg-salt-23.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 2 (left column) and key 3 (right column). Key 2: turning slightly back to the left, the rear glove (the one on the left of the image) dips down to the hip as if scooping, front glove still up in guard. Key 3: the rear glove comes up cupped in front of the belly, body coiling back, eyes on the glove. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "68f8b7a48339c832f2e09c226bd166b1a68f0e5e5dc38f9ed875e90eae8a133c",
+      "bytes": 2493736,
+      "prompt_file_sha256": "80aa310127af869841579758ebffb48ecc00a9e30c75e0c00e792c4a34449df6",
+      "submitted_prompt_sha256": "f1011c7275f6771d62eeb17294f165e9b42f83980882dbb856be9658f849f49c",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        }
+      ]
+    },
+    {
+      "id": "k11-fg-salt-45",
+      "variant": "a",
+      "file": "raw/k11-fg-salt-45-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-a3555512-5510-4334-8832-966213e67786.png",
+      "prompt_file": "prompts/k11-fg-salt-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: wind-up: the rear arm swings back and up behind the shoulder, chest opening, weight on the back foot. Key 5: the throw: the arm sweeps forward and up toward the right, glove opening upward, body rotating into it. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "c056c7f1c3dcbb0b951fad6e8621acbc74dc81b49000019b6b97272d3c418660",
+      "bytes": 2504883,
+      "prompt_file_sha256": "98c590c7be392863965b13a0f6e315029c55c54a7f1993dc34c9af62883bfd59",
+      "submitted_prompt_sha256": "9cca97c7b3d39fc1e39fa42ae955df8b081d35ef286c8a8cb192550a27dd1ecc",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k10-fg-salt-23-a.png",
+          "sha256": "9f1f4d5998f0a167bac79e2002771bc230a37b5c1aacd45dfd7b1bb891e3b421"
+        }
+      ]
+    },
+    {
+      "id": "k11-fg-salt-45",
+      "variant": "b",
+      "file": "raw/k11-fg-salt-45-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-1c0b57b6-f087-4935-8ceb-b067f3b64b98.png",
+      "prompt_file": "prompts/k11-fg-salt-45.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 4 (left column) and key 5 (right column). Key 4: wind-up: the rear arm swings back and up behind the shoulder, chest opening, weight on the back foot. Key 5: the throw: the arm sweeps forward and up toward the right, glove opening upward, body rotating into it. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "a0ccf244f62ba59a6b3b737f4a6f739dc42282914dd7d7c77ba8edd7f2547279",
+      "bytes": 2479573,
+      "prompt_file_sha256": "98c590c7be392863965b13a0f6e315029c55c54a7f1993dc34c9af62883bfd59",
+      "submitted_prompt_sha256": "9cca97c7b3d39fc1e39fa42ae955df8b081d35ef286c8a8cb192550a27dd1ecc",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k10-fg-salt-23-b.png",
+          "sha256": "68f8b7a48339c832f2e09c226bd166b1a68f0e5e5dc38f9ed875e90eae8a133c"
+        }
+      ]
+    },
+    {
+      "id": "k12-fg-salt-67",
+      "variant": "a",
+      "file": "raw/k12-fg-salt-67-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-383d8c79-3a58-47cc-a53e-13ac8f60103f.png",
+      "prompt_file": "prompts/k12-fg-salt-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: follow-through: the throwing arm extended high and forward to the right above head height, other glove in guard, proud face. Key 7: settling: the arm coming back down to shoulder height, chin up, satisfied grin, both feet planted. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "77b5e4d0e911f42f78d5cdc8638ab7fdd52aaf3e1244d00a2d189f2b60ea435e",
+      "bytes": 2443486,
+      "prompt_file_sha256": "f1d81ad2d13cefebf14b31f53741d9f4ed9b42a5186250526478267855d0e21f",
+      "submitted_prompt_sha256": "3988751cbc5f4fe0c52bb51043c4dec9633355d149196a2ecf3bf423dc2f963b",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k11-fg-salt-45-a.png",
+          "sha256": "c056c7f1c3dcbb0b951fad6e8621acbc74dc81b49000019b6b97272d3c418660"
+        }
+      ]
+    },
+    {
+      "id": "k12-fg-salt-67",
+      "variant": "b",
+      "file": "raw/k12-fg-salt-67-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-9d41205f-1f29-4264-a42a-47ef7887875c.png",
+      "prompt_file": "prompts/k12-fg-salt-67.txt",
+      "canvas_metadata": "畫布 1536x1024",
+      "submitted_prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing salt throw (the pre-bout purification toss, done with a boxing glove). The animation starts and ends in exactly the reference pose (key 1 and key 8). Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key 6 (left column) and key 7 (right column). Key 6: follow-through: the throwing arm extended high and forward to the right above head height, other glove in guard, proud face. Key 7: settling: the arm coming back down to shoulder height, chin up, satisfied grin, both feet planted. Both feet stay planted on the ground line except where stated; the foot on the LEFT of the image never moves.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "3bac00e78ae0835ead5bfb87d3d5ace90f44ca1d6b293b34ab2470621511605b",
+      "bytes": 2408814,
+      "prompt_file_sha256": "f1d81ad2d13cefebf14b31f53741d9f4ed9b42a5186250526478267855d0e21f",
+      "submitted_prompt_sha256": "3988751cbc5f4fe0c52bb51043c4dec9633355d149196a2ecf3bf423dc2f963b",
+      "references": [
+        {
+          "path": "inputs/cast_fg.png",
+          "sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3"
+        },
+        {
+          "path": "raw/k11-fg-salt-45-b.png",
+          "sha256": "a0ccf244f62ba59a6b3b737f4a6f739dc42282914dd7d7c77ba8edd7f2547279"
+        }
+      ]
+    },
+    {
+      "id": "w1-win-big",
+      "variant": "a",
+      "file": "raw/w1-win-big-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-e6f52f00-809a-4bf5-a933-8b234e6f8740.png",
+      "prompt_file": "prompts/w1-win-big.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A hinoki wood signboard hung by two salmon cords from a short wooden beam. Words: \"BIG WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "f8adf990c5fce65aa3275b7619f31ffc48ae17c5d2169d003217d50a6f55d975",
+      "bytes": 1988885,
+      "prompt_file_sha256": "ce2ff47ae45870aecee23ab9771f965f270797548a6a37cd881a2ba570420987",
+      "submitted_prompt_sha256": "601f4456ffe12e4c89b308614c66881f2dc32073693ecb55748ea466e01d357a",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w1-win-big",
+      "variant": "b",
+      "file": "raw/w1-win-big-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-a7faede1-fc27-4a67-9c77-6fc5bec7c712.png",
+      "prompt_file": "prompts/w1-win-big.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A hinoki wood signboard hung by two salmon cords from a short wooden beam. Words: \"BIG WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "6ba7900d455d144da53a1bd89d4bdb9090ac6e063ddf2a637c0a7e893e28eb89",
+      "bytes": 1865084,
+      "prompt_file_sha256": "ce2ff47ae45870aecee23ab9771f965f270797548a6a37cd881a2ba570420987",
+      "submitted_prompt_sha256": "601f4456ffe12e4c89b308614c66881f2dc32073693ecb55748ea466e01d357a",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w2-win-super",
+      "variant": "a",
+      "file": "raw/w2-win-super-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-9882e438-9344-4ac6-b596-c3ac815c15d5.png",
+      "prompt_file": "prompts/w2-win-super.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: The same hinoki signboard, now with two crossed gunbai referee fans behind it and white zigzag paper streamers hanging from its top corners. Words: \"SUPER WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "92591534a1e31413dcc8887ec825165e1fdc3fcfbcdebfa392862404b05ca36e",
+      "bytes": 2188848,
+      "prompt_file_sha256": "e4de6a81f9f1f9c4045671886f2922d0387049ff023ca5bf3e620bc87787f786",
+      "submitted_prompt_sha256": "887f9c480f256dce3f710579e16f656e7f3b4f87e6de9a219110d1e9a4591140",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w2-win-super",
+      "variant": "b",
+      "file": "raw/w2-win-super-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-5acfd0cb-1753-47dd-8100-2b74b1c5a59a.png",
+      "prompt_file": "prompts/w2-win-super.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: The same hinoki signboard, now with two crossed gunbai referee fans behind it and white zigzag paper streamers hanging from its top corners. Words: \"SUPER WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "02bbd0a606517a6222bdaec8c0eb619fb3f0d1a4b684040c0d212f3ecaf557f0",
+      "bytes": 2084800,
+      "prompt_file_sha256": "e4de6a81f9f1f9c4045671886f2922d0387049ff023ca5bf3e620bc87787f786",
+      "submitted_prompt_sha256": "887f9c480f256dce3f710579e16f656e7f3b4f87e6de9a219110d1e9a4591140",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w3-win-mega",
+      "variant": "a",
+      "file": "raw/w3-win-mega-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-4a26b43a-7763-4296-a2d1-6adf0b2d9513.png",
+      "prompt_file": "prompts/w3-win-mega.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A larger signboard framed by a ring of twisted straw-bale rope like the dohyo ring, a shimenawa rope with paper streamers along its top, salmon tassels hanging at both sides. Words: \"MEGA WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "04dcc0a4908257b6785645023715d8fd7aca7faccb9db1c477038db35e4e4988",
+      "bytes": 2347422,
+      "prompt_file_sha256": "41a99ac60b42f51f53bb50eca513285e2f68676a97a1b0544d143626555772a0",
+      "submitted_prompt_sha256": "0d95090c4e35ae4aa73e4c0567ee62141b0ee92c6fb6048cd54744779c664bca",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w3-win-mega",
+      "variant": "b",
+      "file": "raw/w3-win-mega-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-0d9e21ef-d51a-47e5-a7a3-743222e93b80.png",
+      "prompt_file": "prompts/w3-win-mega.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A larger signboard framed by a ring of twisted straw-bale rope like the dohyo ring, a shimenawa rope with paper streamers along its top, salmon tassels hanging at both sides. Words: \"MEGA WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "1ae0b00dcaa79e516d999a293537fadeeebeeb36d4afaba4eb9238c596d3b608",
+      "bytes": 2446587,
+      "prompt_file_sha256": "41a99ac60b42f51f53bb50eca513285e2f68676a97a1b0544d143626555772a0",
+      "submitted_prompt_sha256": "0d95090c4e35ae4aa73e4c0567ee62141b0ee92c6fb6048cd54744779c664bca",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w4-win-epic",
+      "variant": "a",
+      "file": "raw/w4-win-epic-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-75b377c2-c39d-43de-85b0-83e2072b3384.png",
+      "prompt_file": "prompts/w4-win-epic.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A grand ceremonial signboard under a small hanging tsuri-yane shrine roof with four hanging tassels (two ivory, two salmon), flat ivory salt-splash shapes bursting out behind it. Words: \"EPIC WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5594a92cfdb737ffaef14f092e8b2e3712b3a26d547df3f5310ffd579af00dfb",
+      "bytes": 2432144,
+      "prompt_file_sha256": "dc600888da4ddcd8c544211cf8492ba569944a4e871546007ded9c2d5a811909",
+      "submitted_prompt_sha256": "51f97ac579dea160dd08300a8cd96a528bae5543fca7455811ca48f17e98bfb0",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w4-win-epic",
+      "variant": "b",
+      "file": "raw/w4-win-epic-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-d7d8cb56-86c6-4ca7-b7e7-2f0cb3ca9e8c.png",
+      "prompt_file": "prompts/w4-win-epic.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: A grand ceremonial signboard under a small hanging tsuri-yane shrine roof with four hanging tassels (two ivory, two salmon), flat ivory salt-splash shapes bursting out behind it. Words: \"EPIC WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "74d49e33da7a368c53868d1be8cbe385e32268d75c5d212194a4a7011f633539",
+      "bytes": 2247771,
+      "prompt_file_sha256": "dc600888da4ddcd8c544211cf8492ba569944a4e871546007ded9c2d5a811909",
+      "submitted_prompt_sha256": "51f97ac579dea160dd08300a8cd96a528bae5543fca7455811ca48f17e98bfb0",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w5-win-max",
+      "variant": "a",
+      "file": "raw/w5-win-max-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-7c26e16d-3e66-43fe-ac8a-a915b57360a0.png",
+      "prompt_file": "prompts/w5-win-max.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: The most ornate: the champion's tall trophy cup (like the trophy symbol in ref_style.png) rising above the signboard, crossed gunbai fans, straw rope and salmon tassels, and a salmon ceremonial apron (kesho-mawashi) draped down both sides. Words: \"MAX WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "e8e3d4b5514bdf80c963e9fa8a60da5b4cbf2b02ac1807071e34568115dd8bb5",
+      "bytes": 2373206,
+      "prompt_file_sha256": "73d30acf60e214553da2e444c9bea1a53426daf0ad4db1707d617872bf626f49",
+      "submitted_prompt_sha256": "41138585e7c432aa96dcfa02e9729c600382cb9d09c6218c6d302640433516b9",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    },
+    {
+      "id": "w5-win-max",
+      "variant": "b",
+      "file": "raw/w5-win-max-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-2a700925-6117-4bee-90d8-8c9168e418b6.png",
+      "prompt_file": "prompts/w5-win-max.txt",
+      "canvas_metadata": "畫布 1600x900",
+      "submitted_prompt": "畫布 1600x900\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. A big-win celebration plaque for a sumo slot game, centred on a 1600x900 canvas, the whole object about 90% of the canvas width. Use inputs/ref_plaque_size.png as the layout: the ivory rectangle in the guide (x 330-1270, y 470-700) must be one completely clean flat ivory #EFEADC well with a thin ink border, nothing inside it (the game writes the win amount there). The words, in bold hand-brushed capital letters (ink #282828 with a thin ivory edge), sit on the board ABOVE the well, spelled exactly as given, nothing else written anywhere. Match the materials of inputs/ref_style.png (hinoki wood with ink grain, twisted straw rope, salmon cord). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. Object: The most ornate: the champion's tall trophy cup (like the trophy symbol in ref_style.png) rising above the signboard, crossed gunbai fans, straw rope and salmon tassels, and a salmon ceremonial apron (kesho-mawashi) draped down both sides. Words: \"MAX WIN\".",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "1719e6e514618757f717ca9ce9500deafca1bd591d6f07ea24cf7f281b7c2993",
+      "bytes": 2360665,
+      "prompt_file_sha256": "73d30acf60e214553da2e444c9bea1a53426daf0ad4db1707d617872bf626f49",
+      "submitted_prompt_sha256": "41138585e7c432aa96dcfa02e9729c600382cb9d09c6218c6d302640433516b9",
+      "references": [
+        {
+          "path": "inputs/ref_style.png",
+          "sha256": "9010e1dd1058613db3de6e382af01e93cbd029769b9614b9817fed0df7d15bb8"
+        },
+        {
+          "path": "inputs/ref_plaque_size.png",
+          "sha256": "9d37b2610193e49a18dfcfd6f5865c5afd42d8662d6db55bce4ce3bcc99f1507"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "items": 31,
+    "candidates": 62,
+    "unique_image_sha256": 62,
+    "all_raw_bytes_equal_generator_output": true,
+    "all_original_prompt_bodies_preserved": true,
+    "png_decode_failures": 0,
+    "total_bytes": 144605712,
+    "dimensions": {
+      "1672x941": 14,
+      "916x1717": 3,
+      "1254x1254": 2,
+      "1536x1024": 34,
+      "1024x1536": 2,
+      "941x1672": 1,
+      "1568x1003": 6
+    }
+  },
+  "rejected": [
+    {
+      "file": "rejected/c4-reference-sheet-first-pass/c4-win-tag-a.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-428c7332-202c-4e3f-8435-cd9ed9fd59b9.png",
+      "reason": "The output reproduced the reference material sheet instead of one standalone horizontal wooden tag.",
+      "sha256": "e24401756c775e061e53a81e3a442876261f4bcbc7fef5874c9bf2914387d0d3"
+    },
+    {
+      "file": "rejected/c4-reference-sheet-first-pass/c4-win-tag-b.png",
+      "generated_source": "/Users/stone/.codex/generated_images/01a1f1c8-d371-7ed2-bf5c-f55c7c7b070f/exec-763df2f2-3584-400b-8991-476eb5f701f7.png",
+      "reason": "The output reproduced the reference material sheet instead of one standalone horizontal wooden tag.",
+      "sha256": "1e048e3035aaa7a678d6b246664ed11ed4e74bde23b7afe090032cc3b57f5c16"
+    }
+  ],
+  "platform_actions_this_task": [],
+  "postprocessing_this_task": []
+}

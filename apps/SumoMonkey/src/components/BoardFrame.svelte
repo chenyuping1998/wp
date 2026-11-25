@@ -8,12 +8,14 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Graphics, Sprite, Text } from 'pixi-svelte';
+	import { Container, Graphics, Rectangle, Sprite, Text } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
 	import { GAME_FONT } from '../game/fonts';
+	import { SYMBOL_SIZE } from '../game/constants';
+	import { gameText } from '../game/i18nText';
 
 	const context = getContext();
 	// frame art is 1280×1280 with the board occupying the centered 1000×1000
@@ -88,18 +90,58 @@
 	context.eventEmitter.subscribeOnMount({
 		boardFrameImpact: ({ strength }) => runImpact(strength ?? 1),
 	});
+
+	// ── board backing (11-24, review 5.7 "Low quality assets": the cells stood on one flat cream square) ──────────
+	// Stained planks with a paper well under every cell, in the board's own coordinates (the same transform as
+	// BoardContainer) and masked to the visible rows exactly as BoardMask masks the symbols. Cells sit on multiples
+	// of SYMBOL_SIZE whatever the row count or the dohyo-rise progress, so the wells follow the symbol grid and
+	// a partly risen top row is clipped like its symbols. Drawn here, under gbFrameEdge, so the frame posts, rope
+	// and shide stay in front of the backing; the symbols (Board) are drawn above all of it.
+	const PLANKS_H = SYMBOL_SIZE * 12;
+	const WELLS = ['smCellWell1', 'smCellWell2', 'smCellWell3'];
+	const wellRows = $derived.by(() => {
+		const L = context.stateGameDerived.boardLayout();
+		const top = -L.contentOffset;
+		const bottom = L.height - L.contentOffset;
+		const rows: number[] = [];
+		for (let k = Math.floor(top / SYMBOL_SIZE + 1e-6); k * SYMBOL_SIZE < bottom - 1e-6; k++) rows.push(k);
+		return rows;
+	});
+	const reels = Array.from({ length: 5 }, (_, i) => i);
 </script>
 
 <Graphics zIndex={-2} draw={drawAmbience} />
 
-<Sprite
-	key="gbFrameBg"
-	anchor={0.5}
-	x={context.stateGameDerived.boardLayout().x + impact.x}
-	y={context.stateGameDerived.boardLayout().y + impact.y}
-	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
-	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
-/>
+<Container
+	x={context.stateGameDerived.boardLayout().x}
+	y={context.stateGameDerived.boardLayout().y + context.stateGameDerived.boardLayout().contentOffset * context.stateGameDerived.boardLayout().scale}
+	scale={context.stateGameDerived.boardLayout().scale}
+	pivot={context.stateGameDerived.boardLayout().pivot}
+>
+	<Rectangle
+		isMask
+		y={-context.stateGameDerived.boardLayout().contentOffset}
+		width={context.stateGameDerived.boardLayout().width}
+		height={context.stateGameDerived.boardLayout().height}
+	/>
+	<Sprite
+		key="smBoardPlanks"
+		y={context.stateGameDerived.boardLayout().height - context.stateGameDerived.boardLayout().contentOffset - PLANKS_H}
+		width={context.stateGameDerived.boardLayout().width}
+		height={PLANKS_H}
+	/>
+	{#each wellRows as k (k)}
+		{#each reels as c (c)}
+			<Sprite
+				key={WELLS[(((c * 7 + k * 3) % 3) + 3) % 3]}
+				x={c * SYMBOL_SIZE}
+				y={k * SYMBOL_SIZE}
+				width={SYMBOL_SIZE}
+				height={SYMBOL_SIZE}
+			/>
+		{/each}
+	{/each}
+</Container>
 
 <Sprite
 	key="gbFrameEdge"
@@ -111,7 +153,7 @@
 />
 
 {#if context.stateGame.boardExpansion.active}
-	<Text text={`DOHYO RISE · ${context.stateGame.boardExpansion.rows} ROWS`} anchor={.5}
+	<Text text={gameText('dohyoRise', { n: context.stateGame.boardExpansion.rows })} anchor={.5}
 		x={context.stateGameDerived.boardLayout().x}
 		y={context.stateGameDerived.boardLayout().y - context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale / 2 - 35}
 		style={{fontFamily: GAME_FONT, fontSize: 32, fill: 0xefeadc, stroke: {color: 0xc47d60, width: 6}}} />

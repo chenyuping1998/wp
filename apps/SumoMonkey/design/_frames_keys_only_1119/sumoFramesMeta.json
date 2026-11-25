@@ -1,0 +1,97 @@
+{
+ "mg_shiko": {
+  "key": "v9FramesMgShiko",
+  "drawings": 8,
+  "order": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "cue": 5,
+  "originFromPin": [
+   496.77,
+   -41.94
+  ],
+  "pxPerRig": 0.372,
+  "cuePoint": [
+   393.5,
+   0
+  ]
+ },
+ "mg_salt": {
+  "key": "v9FramesMgSalt",
+  "drawings": 8,
+  "order": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "cue": 4,
+  "originFromPin": [
+   496.77,
+   -41.94
+  ],
+  "pxPerRig": 0.372,
+  "cuePoint": [
+   462.9,
+   -1222.6
+  ]
+ },
+ "fg_shiko": {
+  "key": "v9FramesFgShiko",
+  "drawings": 8,
+  "order": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "cue": 5,
+  "originFromPin": [
+   429.03,
+   -54.84
+  ],
+  "pxPerRig": 0.372,
+  "cuePoint": [
+   546.8,
+   0
+  ]
+ },
+ "fg_salt": {
+  "key": "v9FramesFgSalt",
+  "drawings": 7,
+  "order": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f7",
+   "f8"
+  ],
+  "cue": 4,
+  "originFromPin": [
+   429.03,
+   -54.84
+  ],
+  "pxPerRig": 0.372,
+  "cuePoint": [
+   516.1,
+   -1216.1
+  ]
+ }
+}

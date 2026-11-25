@@ -11,7 +11,7 @@
 		"check:refs": "node design/check_undefined_refs.mjs",
 		"check:social": "node design/check_social_words.mjs",
 		"replay:harness": "node design/make_replay_harness.mjs",
-		"build": "node design/sync_math_config.mjs && node design/check_assets.mjs && node design/check_sprite_keys.mjs && node design/check_audio.mjs && node design/check_undefined_refs.mjs && node design/check_social_words.mjs && node design/check_types.mjs && node design/check_mesh_wins.mjs && node design/check_reel_motion.mjs && node design/check_symbol_idle.mjs && vite build",
+		"build": "node design/check_sumo_motion.mjs && /Applications/anaconda3/bin/python3 design/check_sumo_shoulders.py && node design/sync_math_config.mjs && node design/check_assets.mjs && node design/check_sprite_keys.mjs && /Applications/anaconda3/bin/python3 design/check_bar_buttons.py && node design/check_audio.mjs && node design/check_undefined_refs.mjs && node design/check_social_words.mjs && node design/check_types.mjs && node design/check_mesh_wins.mjs && node design/check_reel_motion.mjs && node design/check_symbol_idle.mjs && node design/check_symbol_frames.mjs && node design/check_frame_warp.mjs && vite build",
 		"check:meshwins": "node design/check_mesh_wins.mjs",
 		"preview": "vite preview",
 		"check:types": "node design/check_types.mjs",

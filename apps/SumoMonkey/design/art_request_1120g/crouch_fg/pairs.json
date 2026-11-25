@@ -1,0 +1,11 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/fg_cheer",
+ "pairs": {
+  "fgchrc1q_m_r_c1_c1": {
+   "a": "m_r_c1",
+   "b": "c1",
+   "layout": "cols",
+   "mid": "q_m_r_c1__c1"
+  }
+ }
+}

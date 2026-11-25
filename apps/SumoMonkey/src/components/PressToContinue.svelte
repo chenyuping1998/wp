@@ -1,13 +1,10 @@
 <script lang="ts">
-	import { everyFrame } from '../game/frameLoop';
-	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
-	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
-	import { Text } from 'pixi-svelte';
+	import PromptTag from './PromptTag.svelte';
+	import { SYMBOL_SIZE } from '../game/constants';
 
 	import { getContext } from '../game/context';
-	import { gameText } from '../game/i18nText';
 
 	type Props = {
 		onpress: () => void;
@@ -20,16 +17,6 @@
 	const props: Props = $props();
 	const context = getContext();
 
-	const label = gameText('pressToContinue');
-
-	// soft breathing pulse so the prompt reads as interactive
-	let pulse = $state(1);
-	onMount(() => {
-		const id = everyFrame(() => {
-			pulse = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(Date.now() / 480));
-		});
-		return () => id();
-	});
 
 	const yPosition = $derived.by(() => {
 		if (props.position !== 'betweenBoardAndBottom') {
@@ -44,24 +31,9 @@
 </script>
 
 {#if props.showLabel !== false}
+<!-- on the painted tag, in ink (2026-11-23): cream letters with a hairline edge read hollow -->
 <MainContainer alignVertical="bottom">
-	<Text
-		text={label}
-		anchor={{ x: 0.5, y: 1 }}
-		x={context.stateLayoutDerived.mainLayout().width * 0.5}
-		y={yPosition}
-		alpha={pulse}
-		style={{
-			fontFamily: GAME_FONT,
-			fontSize: 28,
-			fontWeight: GAME_FONT_WEIGHT,
-			letterSpacing: 4,
-			fill: 0xefeadc,
-			stroke: 0x282828,
-			strokeThickness: 4,
-			dropShadow: false,
-		}}
-	/>
+	<PromptTag x={context.stateLayoutDerived.mainLayout().width * 0.5} y={yPosition - SYMBOL_SIZE * 0.5} />
 </MainContainer>
 {/if}
 <OnHotkey hotkey="Space" onpress={() => props.onpress()} />

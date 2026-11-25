@@ -11,7 +11,6 @@
 
 <script lang="ts">
 	import InkNumber from './InkNumber.svelte';
-	import SumoFigure from './SumoFigure.svelte';
 	import { onDestroy } from 'svelte';
 	import { MainContainer } from 'components-layout';
 	import { Container, Graphics, Rectangle, Sprite, Text } from 'pixi-svelte';
@@ -20,6 +19,8 @@
 	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
 	import { removedLabelAtLevel, removedLabelsAtLevel } from '../game/chefMeter';
+	import BoardScrim from './BoardScrim.svelte';
+	import v9Layout from '../game/sumoV9Layout.json';
 
 	const context = getContext();
 	const PAPER = 0xefeadc, INK = 0x282828, PINK = 0xc47d60, ORANGE = 0xc47d60;
@@ -33,8 +34,25 @@
 	const back = (p: number) => 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2;
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 	const W = $derived(Math.min(layout.width * .92, 870));
-	const H = $derived(Math.min(layout.height * .66, W * .77));
-	const card = $derived(W * .34);
+	// THE PAINTED DOSUKOI! BOARD (review 2026-11-23, "Low quality assets"; Stone picked option A): the cut-in was a
+	// code-drawn white quadrilateral over a full-canvas dim while the painted board (sumoV9/dosukoi.png, title brushed
+	// into the art) sat unused since 11-19. Everything the cut-in says now goes into the board's paper well; only the
+	// reels are dimmed (BoardScrim), so the side rikishi stays lit and throws the punch himself (Mascot: banditLevelUp
+	// -> punch) — the cut-in's own copy of him would stand next to him, two of the same figure.
+	const DK = v9Layout.dosukoi;
+	const BODY_CY = (DK.body[1] + DK.body[3]) / 2;
+	const cardW = $derived(Math.min(layout.width * .96, W * 1.1));
+	const KK = $derived(cardW / DK.size[0]);
+	const cardH = $derived(DK.size[1] * KK);
+	const wl = $derived({ x0: (DK.well[0] - DK.size[0] / 2) * KK, x1: (DK.well[2] - DK.size[0] / 2) * KK, y0: (DK.well[1] - BODY_CY) * KK, y1: (DK.well[3] - BODY_CY) * KK });
+	const wellW = $derived(wl.x1 - wl.x0);
+	const wellH = $derived(wl.y1 - wl.y0);
+	const wcx = $derived((wl.x0 + wl.x1) / 2);
+	const wcy = $derived((wl.y0 + wl.y1) / 2);
+	// the card being cut, at the left of the well
+	const card = $derived(wellH * .74);
+	const cutX = $derived(wl.x0 + wellW * .13);
+	const textLeft = $derived(cutX + card * .62);
 	const index = $derived(Math.min(steps.length - 1, Math.max(0, Math.floor((elapsed - LEAD) / STEP))));
 	const phase = $derived(Math.max(0, elapsed - LEAD - index * STEP));
 	const split = $derived(clamp((phase - CUT) / 560));
@@ -46,36 +64,32 @@
 	const shake = $derived(phase >= CUT && phase < CUT + 180 ? Math.sin((phase - CUT) * .16) * 11 * (1 - (phase - CUT) / 180) : 0);
 	const result = $derived(elapsed >= resultAt);
 	const replacementLabel = $derived(`${removedLabelsAtLevel(level)} →`);
-	const replacementStyle = $derived(new TextStyle({fontFamily:NUMBER_FONT,fontSize:W*.059,fill:PINK}));
+	const replacementStyle = $derived(new TextStyle({fontFamily:NUMBER_FONT,fontSize:wellH*.26,fill:PINK}));
 	const replacementTextWidth = $derived(CanvasTextMetrics.measureText(replacementLabel,replacementStyle).width);
-	const replacementRowWidth = $derived(replacementTextWidth + W*.025 + W*.11);
-	const rowReward = $derived(`${Math.max(4, level + 4 - steps.length)} → ${Math.min(7, level + 4)} ROWS`);
+	const replacementRowWidth = $derived(replacementTextWidth + wellH*.08 + wellH*.4);
+	// 11-24: the well's words are translated now and some run longer than the English (KIERROSTA, ВРАЩЕНИЙ,
+	// WIĘCEJ MEDALIONÓW Z NAGRODĄ): shrink a line to its room instead of letting it cross the badge or the well
+	const fitWidth = (text: string, size: number, room: number) =>
+		Math.min(1, room / Math.max(1, CanvasTextMetrics.measureText(text, new TextStyle({ fontFamily: GAME_FONT, fontSize: size })).width));
+	const rowReward = $derived(gameText('rowsChange', { from: Math.max(4, level + 4 - steps.length), to: Math.min(7, level + 4) }));
 	const resultHeadline = $derived(opening ? gameText('plateUpgrade') : `+${spins} ${gameText('extraSpins')}`);
 	const resultStatus = $derived(resultHeadline + (opening ? '' : ' · ' + rowReward));
 
-	const rays = (g: PixiGraphics) => {
-		g.clear();
-		for (let i = 0; i < 22; i++) {
-			const a = i * Math.PI * 2 / 22 + .05;
-			const r = W * (.29 + (i % 3) * .025), outer = W * .75;
-			g.poly([Math.cos(a-.014)*r,Math.sin(a-.014)*r,Math.cos(a)*outer,Math.sin(a)*outer,Math.cos(a+.014)*r,Math.sin(a+.014)*r]).fill({color:i%4===0?PINK:INK,alpha:.6});
-		}
-	};
 	const drawCut = (g: PixiGraphics) => {
 		g.clear();
 		const p = clamp((phase - CUT + 130) / 240);
 		if (phase < CUT - 130 || phase > CUT + 260) return;
-		const x1 = -W*.47, y1 = H*.31, x2 = x1 + W*1.08*p, y2 = y1-H*.67*p;
-		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:W*.065,color:INK});
-		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:W*.045,color:PINK});
-		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:W*.012,color:PAPER});
+		const x1 = cutX - card*.95, y1 = wcy + card*.62, x2 = x1 + card*1.9*p, y2 = y1 - card*1.24*p;
+		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:card*.17,color:INK});
+		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:card*.115,color:PINK});
+		g.moveTo(x1,y1).lineTo(x2,y2).stroke({width:card*.03,color:PAPER});
 	};
 	const drawDebris = (g: PixiGraphics) => {
 		g.clear();
 		if (split <= 0 || split >= 1) return;
 		for (let i = 0; i < 26; i++) {
-			const a=i*2.399, r=split*W*(.18+(i%5)*.035);
-			const x=-W*.16+Math.cos(a)*r, y=Math.sin(a)*r + split*split*H*.3;
+			const a=i*2.399, r=split*card*(.53+(i%5)*.1);
+			const x=cutX+Math.cos(a)*r, y=wcy+Math.sin(a)*r + split*split*card*.9;
 			const s=(3+i%4)*Math.min(1,(1-split)*3);
 			g.poly([x-s,y-s,x+s,y-s*.4,x+s*.5,y+s,x-s*.7,y+s*.4]).fill(i%3===0?PINK:PAPER).stroke({color:INK,width:1.5});
 		}
@@ -110,15 +124,11 @@
 </script>
 
 {#if active}
+	<BoardScrim alpha={.6*alpha}/>
 	<MainContainer>
-		<Rectangle width={layout.width} height={layout.height} backgroundColor={INK} alpha={.65*alpha}/>
 		<Container x={layout.width/2+shake} y={layout.height*.45} {alpha}>
-			<Graphics draw={rays}/>
-			<Graphics draw={(g)=>{g.clear();g.poly([-W*.48,-H*.48,W*.48,-H*.43,W*.47,H*.47,-W*.47,H*.43]).fill(PAPER).stroke({color:INK,width:5});}}/>
-			<Container x={W*.24+W*.2*(1-clamp(phase/400))-W*.16*Math.sin(Math.PI*clamp((phase-CUT)/400))} y={-H*.05} rotation={.05-.3*Math.sin(Math.PI*clamp((phase-CUT)/400))} visible={!result}>
-				<SumoFigure x={0} y={W*.16} height={W*.38} cast="fg" animation="punch" mirror loop={false} animationTime={Math.max(0,(phase-CUT+300)/1000)}/>
-			</Container>
-			<Container x={-W*.16} y={0} scale={.55+.45*back(clamp(phase/450))}>
+			<Sprite key="v9Dosukoi" anchor={{x:.5,y:BODY_CY/DK.size[1]}} width={cardW} height={cardH}/>
+			<Container x={cutX} y={wcy} scale={.55+.45*back(clamp(phase/450))} visible={!result}>
 				{#each [-1,1] as side (side)}
 					<Container x={side*split*card*.7} y={side*split*card*.36} rotation={side*split*.6} alpha={1-split}>
 						<Graphics isMask draw={(g)=>{g.clear();const s=card*.6;g.poly(side===-1?[-s,-s,s,-s,-s,s]:[s,-s,s,s,-s,s]).fill(0xffffff);}}/>
@@ -127,39 +137,33 @@
 					</Container>
 				{/each}
 				{#if plate>0}
-					<Container y={-H*.065} scale={back(plate)*.86}>
-						<Graphics draw={(g)=>{g.clear();g.circle(0,0,card*.46).stroke({width:5,color:PINK});}}/>
+					<Container scale={back(plate)*.9}>
 						<Sprite key="gbP" anchor={.5} width={card*1.08} height={card*1.08}/>
 					</Container>
 				{/if}
 			</Container>
 			<Graphics draw={drawDebris}/>
 			<Graphics draw={drawCut}/>
-			{#if phase>=CUT && phase<CUT+450}
-				<Text text="どすこい!" anchor={.5} x={-W*.05} y={-H*.21} rotation={-.14} scale={1+.2*(1-split)} style={{fontFamily:GAME_FONT,fontSize:W*.095,fontWeight:'900',fill:PINK,stroke:{color:INK,width:3}}}/>
-			{/if}
-			<Text visible={!result || opening} text={result?resultHeadline:gameText('chefSlice')} anchor={.5} y={-H*.35} scale={result?1+.14*(1-clamp((elapsed-resultAt)/240)):1} style={{fontFamily:GAME_FONT,fontSize:W*.066,fontWeight:GAME_FONT_WEIGHT,fill:result?ORANGE:INK,stroke:{color:PAPER,width:4},letterSpacing:1}}/>
-			{#if result && !opening}
-				<Container x={W*.29} y={-H*.04} rotation={-.07}>
-					<Graphics draw={(g)=>{g.clear();g.circle(0,0,W*.16).fill(PINK).stroke({width:4,color:INK});}}/>
-					<InkNumber text={`+${spins}`} fontSize={W*.095} role="count" y={-W*.025}/>
-					<Text text="SPINS" anchor={.5} y={W*.055} style={{fontFamily:GAME_FONT,fontSize:W*.045,fill:INK}}/>
-				</Container>
+			{#if !result && plate>0}
+				<Text text={`${cutLabel} → ${gameText('plateUpgrade')}`} anchor={{x:0,y:.5}} x={textLeft} y={wcy-wellH*.06} scale={Math.min(1,(wl.x1-wellW*.05-textLeft)/Math.max(1,CanvasTextMetrics.measureText(`${cutLabel} → ${gameText('plateUpgrade')}`,new TextStyle({fontFamily:GAME_FONT,fontSize:wellH*.2})).width))} style={{fontFamily:GAME_FONT,fontSize:wellH*.2,fontWeight:GAME_FONT_WEIGHT,fill:PINK}}/>
 			{/if}
 			{#if result}
-				<Text text={replacementLabel} anchor={{x:0,y:.5}} x={-replacementRowWidth/2} y={H*.22} style={replacementStyle}/>
-				<Sprite key="gbP" anchor={.5} x={replacementRowWidth/2-W*.055} y={H*.22} width={W*.11} height={W*.11}/>
-			{:else if plate>0}
-				<Text text={`${cutLabel} → ${gameText('plateUpgrade')}`} anchor={.5} y={H*.28} style={{fontFamily:GAME_FONT,fontSize:W*.039,fontWeight:GAME_FONT_WEIGHT,fill:PINK}}/>
+				<!-- the outcome in the well: rows gained (or, opening, the upgrade) above, what turned into Medallions below -->
+				<Text text={opening ? resultHeadline : rowReward} anchor={.5} x={wcx-wellW*(opening?0:.1)} y={wl.y0+wellH*.27} scale={(1+.14*(1-clamp((elapsed-resultAt)/240)))*fitWidth(opening ? resultHeadline : rowReward, wellH*.2, wellW*(opening?.86:.6))} style={{fontFamily:GAME_FONT,fontSize:wellH*.2,fontWeight:GAME_FONT_WEIGHT,fill:INK}}/>
+				<Text text={replacementLabel} anchor={{x:0,y:.5}} x={wcx-wellW*(opening?0:.1)-replacementRowWidth/2} y={wl.y0+wellH*.62} style={replacementStyle}/>
+				<Sprite key="gbP" anchor={.5} x={wcx-wellW*(opening?0:.1)+replacementRowWidth/2-wellH*.2} y={wl.y0+wellH*.62} width={wellH*.4} height={wellH*.4}/>
 			{/if}
 			{#if result && !opening}
-				<Text text={rowReward} anchor={.5} y={-H*.34} style={{fontFamily:GAME_FONT,fontSize:W*.067,fontWeight:GAME_FONT_WEIGHT,fill:INK}}/>
+				<Container x={wl.x1-wellW*.13} y={wcy-wellH*.04} rotation={-.07}>
+					<Graphics draw={(g)=>{g.clear();g.circle(0,0,wellH*.46).fill(PINK).stroke({width:4,color:INK});}}/>
+					<InkNumber text={`+${spins}`} fontSize={wellH*.32} role="count" y={-wellH*.08}/>
+					<Text text={gameText('spinsBadge')} anchor={.5} y={wellH*.2} scale={fitWidth(gameText('spinsBadge'), wellH*.14, wellH*.72)} style={{fontFamily:GAME_FONT,fontSize:wellH*.14,fill:INK}}/>
+				</Container>
 			{/if}
-			<Text text={gameText(opening ? 'firstSpin' : 'nextSpins')} anchor={.5} y={H*.39} style={{fontFamily:GAME_FONT,fontSize:W*.029,fontWeight:GAME_FONT_WEIGHT,fill:INK}}/>
+			<Text text={gameText(opening ? 'firstSpin' : 'nextSpins')} scale={fitWidth(gameText(opening ? 'firstSpin' : 'nextSpins'), wellH*.1, wellW*(result&&!opening?.6:.86))} anchor={.5} x={wcx-(result&&!opening?wellW*.1:0)} y={wl.y1-wellH*.12} style={{fontFamily:GAME_FONT,fontSize:wellH*.1,fontWeight:GAME_FONT_WEIGHT,fill:INK}}/>
 		</Container>
 		{#if phase>=CUT && phase<CUT+75}<Rectangle width={layout.width} height={layout.height} backgroundColor={PAPER} alpha={.8*(1-(phase-CUT)/75)}/>{/if}
 	</MainContainer>
 {/if}
-
 <div class="slice-status" role="status" aria-live="polite">{active ? (result ? resultStatus : phase < CUT ? `${gameText('chefSlice')} ${cutLabel}` : `${cutLabel} → ${gameText('plateUpgrade')}`) : ''}</div>
 <style>.slice-status {position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}</style>

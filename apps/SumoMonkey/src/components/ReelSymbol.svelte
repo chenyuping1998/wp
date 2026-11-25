@@ -4,6 +4,8 @@
 	import { getSymbolInfo, getSymbolX } from '../game/utils';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import type { SymbolState } from '../game/types';
+	import { liveActCells } from '../game/frameActLive.svelte';
+	import { OVERFLOW_ACTS } from '../game/symbolFrameAct';
 
 	type Props = {
 		reelIndex: number;
@@ -48,6 +50,21 @@
 	// symbolState changes, so the guard was comparing the state with itself and
 	// never rejected anything. SymbolSprite now cancels at the source as well;
 	// this stays as the second line of defence.
+	// In the window, not a padding tile: visible rows are 1..rows (0 and rows + 1 are the padding pair). Only these
+	// play a drawn frame act (game/symbolFrameAct.ts).
+	const inView = $derived(props.rowIndex !== undefined && props.rowIndex >= 1 && props.rowIndex <= stateGame.rows);
+	// A frame act that leaves the sprite square (H1's lid, game/frameActLive.svelte.ts) is drawn in the unmasked layer
+	// wins use, only while the reel is at rest; the act clock is keyed to this cell, so the swap of component instance
+	// between the layers does not restart or cut it. Not during 'land': that would remount SymbolSprite mid-squash and
+	// replay it (its completion is what moves the cell on to 'static'). Copied from Pickle Panic.
+	const liftForAct = $derived(
+		inView &&
+			liveActCells.has(props.reelSymbol) &&
+			OVERFLOW_ACTS.has(props.reelSymbol.rawSymbol.name) &&
+			reelMotion === 'stopped' &&
+			['static', 'postWinStatic'].includes(props.reelSymbol.symbolState),
+	);
+
 	const makeOnComplete = (forState: SymbolState) => () => {
 		// a completion from a presentation the symbol has already left
 		if (props.reelSymbol.symbolState !== forState) return;
@@ -64,11 +81,13 @@
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.reelSymbol.symbolY()}
-		animating={props.reelSymbol.symbolState === 'win'}
+		animating={props.reelSymbol.symbolState === 'win' || liftForAct}
 	>
 		<Symbol
 			reelIndex={props.reelIndex}
 			rowIndex={props.rowIndex}
+			reelCell={props.reelSymbol}
+			{inView}
 			state={props.reelSymbol.symbolState}
 			rawSymbol={props.reelSymbol.rawSymbol}
 			{blur}

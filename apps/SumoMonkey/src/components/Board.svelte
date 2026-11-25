@@ -21,6 +21,7 @@
 	import WinScrim from './WinScrim.svelte';
 	import BoardMask from './BoardMask.svelte';
 	import BoardBase from './BoardBase.svelte';
+	import BoardExpansionPreview from './BoardExpansionPreview.svelte';
 
 	const context = getContext();
 
@@ -120,6 +121,7 @@
 	<BoardContext animate={false}>
 		<BoardContainer>
 			<BoardMask />
+			<BoardExpansionPreview />
 			<BoardBase />
 		</BoardContainer>
 	</BoardContext>

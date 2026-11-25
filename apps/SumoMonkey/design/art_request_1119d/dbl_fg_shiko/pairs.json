@@ -1,0 +1,89 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/fg_shiko",
+ "pairs": {
+  "fgshq_f1_m_f1_f2": {
+   "a": "f1",
+   "b": "m_f1_f2",
+   "layout": "cols",
+   "mid": "q_f1__m_f1_f2"
+  },
+  "fgshq_m_f1_f2_f2": {
+   "a": "m_f1_f2",
+   "b": "f2",
+   "layout": "cols",
+   "mid": "q_m_f1_f2__f2"
+  },
+  "fgshq_f2_m_f2_f3": {
+   "a": "f2",
+   "b": "m_f2_f3",
+   "layout": "cols",
+   "mid": "q_f2__m_f2_f3"
+  },
+  "fgshq_m_f2_f3_f3": {
+   "a": "m_f2_f3",
+   "b": "f3",
+   "layout": "cols",
+   "mid": "q_m_f2_f3__f3"
+  },
+  "fgshq_f3_m_f3_f4": {
+   "a": "f3",
+   "b": "m_f3_f4",
+   "layout": "cols",
+   "mid": "q_f3__m_f3_f4"
+  },
+  "fgshq_m_f3_f4_f4": {
+   "a": "m_f3_f4",
+   "b": "f4",
+   "layout": "cols",
+   "mid": "q_m_f3_f4__f4"
+  },
+  "fgshq_f4_m_f4_f5": {
+   "a": "f4",
+   "b": "m_f4_f5",
+   "layout": "cols",
+   "mid": "q_f4__m_f4_f5"
+  },
+  "fgshq_m_f4_f5_f5": {
+   "a": "m_f4_f5",
+   "b": "f5",
+   "layout": "cols",
+   "mid": "q_m_f4_f5__f5"
+  },
+  "fgshq_f5_m_f5_f6": {
+   "a": "f5",
+   "b": "m_f5_f6",
+   "layout": "cols",
+   "mid": "q_f5__m_f5_f6"
+  },
+  "fgshq_m_f5_f6_f6": {
+   "a": "m_f5_f6",
+   "b": "f6",
+   "layout": "cols",
+   "mid": "q_m_f5_f6__f6"
+  },
+  "fgshq_f6_m_f6_f7": {
+   "a": "f6",
+   "b": "m_f6_f7",
+   "layout": "cols",
+   "mid": "q_f6__m_f6_f7"
+  },
+  "fgshq_m_f6_f7_f7": {
+   "a": "m_f6_f7",
+   "b": "f7",
+   "layout": "cols",
+   "mid": "q_m_f6_f7__f7"
+  },
+  "fgshq_f7_m_f7_f8": {
+   "a": "f7",
+   "b": "m_f7_f8",
+   "layout": "cols",
+   "mid": "q_f7__m_f7_f8"
+  },
+  "fgshq_m_f7_f8_f8": {
+   "a": "m_f7_f8",
+   "b": "f8",
+   "layout": "cols",
+   "mid": "q_m_f7_f8__f8"
+  }
+ }
+}

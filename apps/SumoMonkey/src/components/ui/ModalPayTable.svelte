@@ -25,15 +25,17 @@
 		L4: 'gbL4',
 		L5: 'gbL5',
 		W: 'gbW',
-		S: 'gbS',
+		S: 'smSIcon',
 		P: 'gbP',
 	};
 
 	const SYMBOL_LABEL: Record<string, string> = {
+		// names follow the art (ART_BRIEF: H2 mawashi, H3 gunbai, H4 zori); until 2026-11-23 H2-H4 were
+		// rotated one place, so the fan's name sat beside the belts
 		H1: 'Champion Trophy',
-		H2: 'Champion Fan',
-		H3: 'Sumo Sandals',
-		H4: 'Mawashi Belts',
+		H2: 'Mawashi Belts',
+		H3: 'Gunbai Fan',
+		H4: 'Zori Sandals',
 		L1: 'A',
 		L2: 'K',
 		L3: 'Q',
@@ -241,8 +243,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.85rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
+		width: min(40rem, 94vw);
+		max-width: 40rem;
 		max-height: 80vh;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
@@ -579,5 +581,40 @@
 		color: #c47d60;
 		font-weight: 700;
 		text-shadow: none;
+	}
+
+	/* 11-24 painted panel (Modals.svelte has the frame): each row is a paper slip, each pay a small slip on it,
+	   the Medallion's value the same slip it lands with on the reels */
+	.wp-row, .wp-row:hover, .wp-ways-example {
+		border: 10px solid transparent;
+		border-image: var(--sm-slip) 40 fill / 10px / 0 round;
+		border-radius: 0;
+		background: none;
+		padding: 0.35rem 0.6rem;
+	}
+	.wp-pay-chip, .wp-row:hover .wp-pay-chip {
+		border: 5px solid transparent;
+		border-image: var(--sm-slip) 40 fill / 5px / 0 round;
+		border-radius: 0;
+		background: none;
+		padding: 0.05rem 0.35rem;
+	}
+	.wp-pay-chip em { color: #a85a3e; }
+	.wp-plate-chit {
+		border: 4px solid transparent;
+		border-image: var(--sm-slip) 40 fill / 4px / 0 round;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		color: #282828;
+	}
+	.wp-cell { border: 1px solid #282828; }
+	/* phones: the frame takes 30px a side, so the rows give back their own padding to keep the pays on one line */
+	@media (max-width: 520px) {
+		.wp-paytable { padding: 0.6rem 0.4rem; }
+		.wp-row, .wp-row:hover { border-width: 6px; border-image-width: 6px; padding: 0.2rem 0.3rem; gap: 0.4rem; }
+		.wp-symbol { min-width: 6.8rem; gap: 0.35rem; flex: 0 0 auto; }
+		.wp-pays { gap: 0.2rem; flex: 1 1 0; min-width: 0; }
+		.wp-pay-chip, .wp-row:hover .wp-pay-chip { border-width: 3px; border-image-width: 3px; padding: 0 0.2rem; }
 	}
 </style>

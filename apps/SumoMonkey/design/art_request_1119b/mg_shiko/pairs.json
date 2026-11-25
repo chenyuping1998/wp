@@ -1,0 +1,47 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/mg_shiko",
+ "pairs": {
+  "mgsh_f1_f2": {
+   "a": "f1",
+   "b": "f2",
+   "layout": "cols",
+   "mid": "m_f1_f2"
+  },
+  "mgsh_f2_f3": {
+   "a": "f2",
+   "b": "f3",
+   "layout": "rows",
+   "mid": "m_f2_f3"
+  },
+  "mgsh_f3_f4": {
+   "a": "f3",
+   "b": "f4",
+   "layout": "rows",
+   "mid": "m_f3_f4"
+  },
+  "mgsh_f4_f5": {
+   "a": "f4",
+   "b": "f5",
+   "layout": "rows",
+   "mid": "m_f4_f5"
+  },
+  "mgsh_f5_f6": {
+   "a": "f5",
+   "b": "f6",
+   "layout": "rows",
+   "mid": "m_f5_f6"
+  },
+  "mgsh_f6_f7": {
+   "a": "f6",
+   "b": "f7",
+   "layout": "rows",
+   "mid": "m_f6_f7"
+  },
+  "mgsh_f7_f8": {
+   "a": "f7",
+   "b": "f8",
+   "layout": "cols",
+   "mid": "m_f7_f8"
+  }
+ }
+}

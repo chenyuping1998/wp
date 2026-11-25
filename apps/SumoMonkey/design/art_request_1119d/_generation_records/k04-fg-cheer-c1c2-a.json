@@ -1,0 +1,20 @@
+{
+  "id": "k04-fg-cheer-c1c2-a",
+  "kind": "key",
+  "prompt": "畫布 1536x1024\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. Two key poses of a hand-drawn animation of the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win (it loops while the win is shown). The animation starts and ends in exactly the reference pose. Layout: the canvas is split into 2 equal vertical columns; one full figure per column, centred, the two figures never touching each other or the canvas edge. Both figures at exactly the same scale and the same fixed camera, head to toe; feet on the same ground line at 92% of the canvas height; at rest the figure would stand about 70% of the canvas height. Same face, same body proportions, same gloves, belt and topknot as the reference, facing three-quarter to the right exactly like the reference. Only the pose changes. No frame numbers, labels, borders, divider lines, motion lines, speed lines, dust, salt or effects (the game adds them). Background: ONE flat pure magenta #FF00FF everywhere outside the objects (no shadow, no floor, no texture, no gradient on the magenta). Keep at least 40 px of magenta around every object; objects never touch each other or the canvas edge. Do not draw cast shadows. This sheet is key c1 (left column) and key c2 (right column). Key c1: anticipation: knees bend into a slight crouch, both gloves pulled down beside the hips, head lowered, eager grin. Key c2: triumph: both gloves thrust straight up above the head in a V, chest out, head tilted back, mouth wide open roaring with joy. ROOM: both feet stay planted on the ground line exactly where they are in the reference (the foot on the LEFT of the image never moves); the gloves and elbows stay within the width of the reference standing pose plus at most half a head on either side; raised gloves go no higher than about one head-height above the top of the topknot.\n",
+  "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119d/keys/k04-fg-cheer-c1c2.txt",
+  "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119/inputs/cast_fg.png",
+  "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119d/keys/k04-fg-cheer-c1c2-a.png",
+  "prompt_sha256": "610a6948a02bccfe019efd53f90d513e7c142dff9003c0ecc56cfaebd6b5d4c9",
+  "reference_sha256": "853e91d37fafb07ceb456e5f80251b58f6d7f53a121c8ea0721dc38cfe8b9ec3",
+  "tool": "image_gen.imagegen",
+  "source": "/Users/stone/.codex/generated_images/01a1f344-7566-72d2-9d46-6ad8bf7750aa/exec-ed9dfeae-e771-4c06-89ad-26dde0d5ee30.png",
+  "sha256": "a50ea0eafb2ce4e165e0df7370de61340fb43a04a9e2ee4f7121275cd82eb5a1",
+  "bytes": 2420396,
+  "native_size": [
+    1536,
+    1024
+  ],
+  "saved_at": "2026-11-19T10:11:39.784085+00:00",
+  "postprocessing": "none"
+}

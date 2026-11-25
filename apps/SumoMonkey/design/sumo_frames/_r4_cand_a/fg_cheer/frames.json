@@ -1,0 +1,9 @@
+{
+ "canvas": [
+  1500,
+  1150
+ ],
+ "ground": 1110,
+ "ax": 330,
+ "anchor": "back_left"
+}

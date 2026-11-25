@@ -1,0 +1,635 @@
+{
+  "tool": "image_gen.imagegen",
+  "request": "MESSAGE_to_codex.txt",
+  "count": 33,
+  "postprocessing": "none",
+  "records": [
+    {
+      "id": "fgchc1c2q_c1_m_c1_c2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_c1_m_c1_c2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_c1_m_c1_c2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_c1_m_c1_c2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "f949108ab249e4e3336936847540953f31316028ba2227d4c7eb4dc2a1e9220b",
+      "reference_sha256": "5da7b769538b8f8be3e585152e84f802346ab3b9517268bc33f099d694a54294",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-657ecb2d-c21f-4eb4-a27d-62accda403b3.png",
+      "sha256": "053affa9cbda662169f243d8b0c8b880d1d5b47bfe3eb4c7fe0fa506bd2b3f99",
+      "bytes": 2373496,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:12:21.578100+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchc1c2q_m_c1_c2_c2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_m_c1_c2_c2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_m_c1_c2_c2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c1c2/fgchc1c2q_m_c1_c2_c2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "b6c5b75100706426a6dc379b3c23969767eb41ee5d56074cc1b13c5542f623c0",
+      "reference_sha256": "753296802df9892c860222ba674f5ca5698df573490c53206116e136bc58f634",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-5bfc317f-ba80-406f-a0f1-5091e5144cf1.png",
+      "sha256": "c55daad752b062d884cf00114cf345293ce2aa37cb638253fd711c95fea5df12",
+      "bytes": 2322476,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:11:57.536619+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchc3c4q_c3_m_c3_c4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_c3_m_c3_c4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_c3_m_c3_c4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_c3_m_c3_c4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "7dd779e745b6e9b88fb849e0f81157371e300bf87a3fc97568e625079f751ee9",
+      "reference_sha256": "0c8f304d4a43d04c77c9ac12e15b5c59c9bc35b735862184766b31eead926139",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-a604eb2f-3262-4164-b4be-cec41fe68f79.png",
+      "sha256": "0e02b59db5fdf51d344f532e357d4e3a2c381eb22a1959719baf5c2bedbd7f6b",
+      "bytes": 2488881,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:13:59.757058+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchc3c4q_m_c3_c4_c4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_m_c3_c4_c4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_m_c3_c4_c4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_c3c4/fgchc3c4q_m_c3_c4_c4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "875f70c9d68dc08891eed7e8890f8679a8f41a501794eace774045fb655eee60",
+      "reference_sha256": "8a2edf1d3f9f1dc75b3742546266639b8ea979fdb2e06caa380ac1dee1ee172a",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-188e6476-4e9a-453f-bf21-ef401cd8b048.png",
+      "sha256": "40d2829bdd35a3fc9dce53b91b9f9a77e61cd34225acbb435a49cc991ce513dd",
+      "bytes": 2553837,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:13:59.736448+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchrc1q_m_r_c1_c1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_m_r_c1_c1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_m_r_c1_c1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_m_r_c1_c1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "9eaab34a7c6654def224faef9e65e5e49b72ddfc15d56b11c8ecdd14e3445092",
+      "reference_sha256": "14b49df468cb6d2c50ddf49ea3b835393ade7e7a9629062db5c15f5589fe45bd",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-f9d01c6e-a528-45ba-85be-7a1d01bbfddf.png",
+      "sha256": "a31ebf2c1cae7ae9560e09e0329f2eff8021c899e5b4c209779e707826b85ffd",
+      "bytes": 2310648,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:15:33.129989+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchrc1q_r_m_r_c1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_r_m_r_c1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_r_m_r_c1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc1/fgchrc1q_r_m_r_c1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "5da91267e804a8e5b1e3bbf9b0f3ec82d9b3aa2fb09f18dcbde2d6099322f9d2",
+      "reference_sha256": "c2ad25017178eb949e9bc1f7c3acb772f225e09016181f91a27fc1ba2e32f7d6",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-57324e3f-cb75-48de-b8d9-fde30cf136d4.png",
+      "sha256": "5f63552b2e34717586955dc5467b7837fae1766b1b68bd7d1027bfdc2c3e6c4f",
+      "bytes": 2420845,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:16:28.439999+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchrc3q_m_r_c3_c3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_m_r_c3_c3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_m_r_c3_c3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_m_r_c3_c3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "e9a72bf0fd6dacc7583ee61fdc6d80fdafdee9d2820e55e53f1328b631c90eee",
+      "reference_sha256": "4ef994202d987f149a56caa6d7f75bda93cefec9742940ed6bd58eaac464beff",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-a007c288-5aed-4032-928f-c46b1ffa5aa1.png",
+      "sha256": "49e0ab9933dfe3a3d8d0671b9df7cc11bf428c0cdc25e2d326a1fee1398a88ab",
+      "bytes": 2475159,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:16:00.741815+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgchrc3q_r_m_r_c3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_r_m_r_c3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_r_m_r_c3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_cheer_rc3/fgchrc3q_r_m_r_c3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "8938ff0facb0b9f066a808d9a3a86537f577f008065b7159e5fd3dab5e113698",
+      "reference_sha256": "f82ab85f93f5b4fef21970744e13a2ddfaa31e333934cf11c6855192f5882ad4",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-8dde36cd-0985-48bb-895e-ce99a3ca2682.png",
+      "sha256": "7d3a4e8cb373c6f47acb8b3beb4d820ffa388f2edc41038241e286c5b1c52b0c",
+      "bytes": 2363742,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:16:28.440728+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgpur1r2q_m_r1_r2_r2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_m_r1_r2_r2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_m_r1_r2_r2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_m_r1_r2_r2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "050548c49cf973a648f86e136f786b35f51ad9c58d26040f305eaf1789cefbd4",
+      "reference_sha256": "76bb79f149ee0a31015d0b15aea5b1ffa82aec9ed1fb55bac8aa2efc640d1bb6",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-5e1f1fdf-3fe7-4fbe-a95d-6ac4b86fa24a.png",
+      "sha256": "cb0d79c5b893ca4bdefd59f35b8e15922abe2ae245cbe5bb39816cb9fee7dbc7",
+      "bytes": 2512697,
+      "native_size": [
+        1660,
+        948
+      ],
+      "saved_at": "2026-11-19T14:18:14.513848+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgpur1r2q_r1_m_r1_r2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_r1_m_r1_r2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_r1_m_r1_r2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_r1r2/fgpur1r2q_r1_m_r1_r2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "551d6e6a7c188eaffd29a75f171734b91694467076db040c5769723d46282138",
+      "reference_sha256": "367748424db7b2b78b253b66fe36d667f96c87335a7f5bac00c356b3b60df147",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-fab05c38-d793-44f6-99f0-6f171120bf73.png",
+      "sha256": "f824c80eb6358ec91b7d7f09b72d1ae95c0f8fec41380cce6dc7762e8b43e37e",
+      "bytes": 2484163,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:18:52.683854+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgpurr1q_m_r_r1_r1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_m_r_r1_r1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_m_r_r1_r1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_m_r_r1_r1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "e73b6587c565a79fb917854cedc7c6d2fa7579e5b4fdca6b21698f369d918433",
+      "reference_sha256": "335dbedbed512851d543bf551678ead2e2d14c1e86e1b9d4d8c0dcfcbeeac80c",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-5296a66f-2d1a-4ce0-8255-5c0c3afb81b7.png",
+      "sha256": "cd0e0ad8578f1d50576e0895cfa621e3a6b352c5283911ffae64d0c6dd2baa39",
+      "bytes": 2416215,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:17:43.715621+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgpurr1q_r_m_r_r1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_r_m_r_r1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_r_m_r_r1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_fg_pump_rr1/fgpurr1q_r_m_r_r1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "54d75b7ddcdead03e1a7bfdb81b368c557c58532b8bbfcd423238101dbed4926",
+      "reference_sha256": "1a9a7cd1950debec24f20bce69b8f8d4448b782d8777ed351f93e00b6d26547c",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-4809597a-2aac-4206-9b22-43363b52ce00.png",
+      "sha256": "faa25d5720879272d4f8f455a31da487ed2832672e4d62f335aeaf3c195600e1",
+      "bytes": 2360383,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:18:52.683224+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchc1c2q_c1_m_c1_c2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_c1_m_c1_c2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_c1_m_c1_c2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_c1_m_c1_c2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "cd99b203c0b2eea995dec7e49903dcb5b164393820a183a0d2badfb7f43e0637",
+      "reference_sha256": "0e232a9734e045d3d9d8384ede41fbaa04dcdfeda9f3c8ea0c9f6b5f3acfcd6e",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-532f0a62-abfb-4fac-8e53-07ebd39cfc66.png",
+      "sha256": "67d7fda8819c9dddf024a72180fe317c7d25f1ac2c8ca18e01428426665ac294",
+      "bytes": 2410218,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:20:31.308574+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchc1c2q_m_c1_c2_c2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_m_c1_c2_c2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_m_c1_c2_c2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c1c2/mgchc1c2q_m_c1_c2_c2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "c06cc5fd87a475250663b525829d486366520443ed46e05f0960b20aa954d3ae",
+      "reference_sha256": "460e4540d8a7154d97136d4412494f75816136d15adeb306c839636bd2f35dd4",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-f6601c38-96c7-4c14-8d9b-ef02ffdb9905.png",
+      "sha256": "6879c77286a8a26ca56b7d7c0e51758741504d06914adf603995478486086ac9",
+      "bytes": 2476846,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:20:08.669353+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchc3c4q_c3_m_c3_c4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_c3_m_c3_c4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_c3_m_c3_c4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_c3_m_c3_c4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "5068a4b195b898cffba952eace9a4d1c8365493b9fcbf86c5eb5294d14ddef9c",
+      "reference_sha256": "385ee4eafdbf29645351a33eca3443cc2648d15ce950af2807be5836167dee67",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-d228aa2d-b8e2-4407-923e-fe5ac59c9140.png",
+      "sha256": "c7f2a30b8a51f781c4ddbf61c6b33a11f3a5abf957cca45aed300b5426bcf7b4",
+      "bytes": 2481106,
+      "native_size": [
+        1660,
+        948
+      ],
+      "saved_at": "2026-11-19T14:20:52.952691+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchc3c4q_m_c3_c4_c4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_m_c3_c4_c4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_m_c3_c4_c4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_c3c4/mgchc3c4q_m_c3_c4_c4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "08c514c3937099fc3366107d402fc3b6b32931617c043a1f3c4cfec4a2743882",
+      "reference_sha256": "6874e64572d265ec846a3601fe1ecce50b233030e20e004961197de9c48c9191",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-b71a34cb-69d9-49aa-a236-9941c1e2caa0.png",
+      "sha256": "6984d84fb7c8b1bf32ef231ebe1b351f67e3c4dd6f50f25b12d9bba856488512",
+      "bytes": 2450446,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:20:53.070091+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchrc1q_m_r_c1_c1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_m_r_c1_c1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_m_r_c1_c1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_m_r_c1_c1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "8b65c409ceed8d9c238869d67904ceee3c56049fe34bcda22f4f459eabeaeec9",
+      "reference_sha256": "b339e643f1656b0c613c21753e11cf2a449488f55a15b9f64991ab83552278e3",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-14d7ff70-a910-4e39-b925-126e5ae3c452.png",
+      "sha256": "3c155483ba42f24a4bb9a93b07f1f90668bc5afe1dc50eaf2828d0df295a3a33",
+      "bytes": 2423799,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:22:25.692227+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchrc1q_r_m_r_c1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_r_m_r_c1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_r_m_r_c1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc1/mgchrc1q_r_m_r_c1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "22f07a2535f5db895c8b05a9142a1ef1626bfd779c4af7eb83f7ae7b75fe8d1b",
+      "reference_sha256": "e411daaa2a52ac4e5d2bc6e77027f6126f5f6316cc528a2966bbb5ca9ceedcf9",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-b2ea376b-c837-4163-8b97-d8940e460b48.png",
+      "sha256": "5e6e74cd36e56126a7e9df12c80f079e97336e49c3be02087cd599524ed9f1d5",
+      "bytes": 2371357,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:23:19.268143+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchrc3q_m_r_c3_c3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_m_r_c3_c3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_m_r_c3_c3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_m_r_c3_c3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "6ee1cf63f6a22c7e17a0d3e060ca6bd0e7a0941b5b0288703d9c2df2171cf70f",
+      "reference_sha256": "412b2fcb41a7a6f5d47efe62ebc2ced532226f5c02a06b0d91d9ac66a4fbf0e1",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-a60abcf3-e71f-420b-94fb-11f1e715ee7b.png",
+      "sha256": "72565f8cb29d3e0500162741733b98905f05abe39e125bd0b01f674fdceb0b4f",
+      "bytes": 2493269,
+      "native_size": [
+        1660,
+        948
+      ],
+      "saved_at": "2026-11-19T14:22:53.946546+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgchrc3q_r_m_r_c3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_r_m_r_c3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_r_m_r_c3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_cheer_rc3/mgchrc3q_r_m_r_c3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a sumo victory celebration after a huge win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "4683a985a8e00d942efbfd7d77d36bc98224701a6bd8781b23d03479b2297727",
+      "reference_sha256": "8870c906bab8ebd8c90e78d8938cbc5cdd0ea831f511594f0f2018382d988697",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-b558e06a-5b12-438d-affe-51bfbe40014b.png",
+      "sha256": "4b9bc57e9fdd260227a109ef18b0ef30657eb9cda2eb0d60fbefe607d6a8cb0d",
+      "bytes": 2371993,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:23:19.341734+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgpur1r2q_m_r1_r2_r2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_m_r1_r2_r2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_m_r1_r2_r2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_m_r1_r2_r2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "d9d13a50daf19a2032d58b0e38a570a63d19d3f8735b62f05b4cb05f83e1af21",
+      "reference_sha256": "3ab5e5cfff19bd486d93677e6488056ea9239c89471e652eb1635f0d8f43d1a9",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-79d4eca6-69b1-45bb-9e78-59527e4d9d63.png",
+      "sha256": "158e20943fa0e54e9c8e03c9831a5a351f5f321f70179ef88f4426ef7e12862f",
+      "bytes": 2445841,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:25:13.140200+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgpur1r2q_r1_m_r1_r2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_r1_m_r1_r2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_r1_m_r1_r2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_r1r2/mgpur1r2q_r1_m_r1_r2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "913b556e9ddbff0b12feb5db5cf52e03670e141e8bed22e99d908f193d8282a0",
+      "reference_sha256": "78bd71d092a65949ddaca9e1e12f13633e646916ab44d63732b2031ccad45899",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-7183220f-14d8-49dc-8581-19adde014c30.png",
+      "sha256": "10418b6f6498c18fd24de1d63895979f7f340ef193a6f7547cbecfef64311d60",
+      "bytes": 2416954,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:25:38.758512+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgpurr1q_m_r_r1_r1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_m_r_r1_r1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_m_r_r1_r1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_m_r_r1_r1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "5cf2b6eb187eca2a10b511ac8cb264a413ccbcd404feae7e774ad92dc6738e16",
+      "reference_sha256": "c6bce204c7c522ad83feb62e0452803767d11764098e835d46156a32b0617502",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-6ca57213-a8e8-4734-b25f-17f90eb5e35f.png",
+      "sha256": "a5fc1d63c2a66481734eba03428f05bf566122b5641e899a64983c4f962dd86b",
+      "bytes": 2435509,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:24:49.296320+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgpurr1q_r_m_r_r1",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_r_m_r_r1.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_r_m_r_r1-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/q_mg_pump_rr1/mgpurr1q_r_m_r_r1-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing a quick 'yosh!' fist pump after a good win. This sheet shows two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each; limbs travel along smooth arcs and both feet stay planted exactly where they are.\n",
+      "prompt_sha256": "c30523439f7b896b6f29ea0080406b4de04f06260134dd565be25ff5dfd31cc9",
+      "reference_sha256": "8c0cb8ab20a5ecd118e2fe9f649e73fb274db4c18e050cc89871354dca44346e",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-573c9dd3-1228-4f0a-bf9b-5069f8724128.png",
+      "sha256": "6abbeb9cd872d33f02a80652c67844eeb37e568fcfed80335ca2b23f3ae875f3",
+      "bytes": 2350575,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:25:38.750929+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgsaq_m_f1_f2_f2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f1_f2_f2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f1_f2_f2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f1_f2_f2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing the sumo ritual salt throw before a bout, drawn as 13 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 2 and 3, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "29803150ec1e4aa64a8ee84b171b1db81e52d6743e8a045c56dcf6d4769e42dd",
+      "reference_sha256": "40b8aacc351533c6381e41f5cd4ab9ecccdab02c43fd8f7669dda3f063bd062d",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-79c17a44-acd1-4a83-9614-d75c3b0d67bd.png",
+      "sha256": "8b2e7dffe64d7bb3e2b04f653dabdd3a3ea1ad35f86fec1aa9207ffd3fd3f6ad",
+      "bytes": 2468499,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:28:29.293055+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgsaq_m_f2_f3_f3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f2_f3_f3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f2_f3_f3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_salt/fgsaq_m_f2_f3_f3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing the sumo ritual salt throw before a bout, drawn as 13 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 4 and 5, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "13ba92af35f6879a2da6def7ea6f5fa6d67a2123a2b0334afb0fc6684cf49479",
+      "reference_sha256": "d293eb5a1ff8f927f9e8123b5d48549280aa16fbc455c35b8d1c988bbdbec35a",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-af88df3b-d469-452e-a260-c596d5c4e0c5.png",
+      "sha256": "3d62cf23e14cd9af581d04fc99f0e266aad4e064cee183860c139fa61a8e6122",
+      "bytes": 2478188,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:27:40.357213+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgshq_f3_m_f3_f4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_f3_m_f3_f4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_f3_m_f3_f4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_f3_m_f3_f4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko, the sumo ritual leg-raise and stomp, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 5 and 6, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the RIGHT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "c8e9531617789a9de0b10c844da35ed14470783aee798994d1ede292672b78ca",
+      "reference_sha256": "42411cdf0be0d0e4b761d11215f7da4d5a78b703fe8bb286793970d3f1daaec6",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-2915983c-ae2e-44c0-aeb1-64ad79cc0f80.png",
+      "sha256": "3811f71a4bfc950edc17342f44eeae6e476c58b05acf5dbc6d734a759936bd53",
+      "bytes": 2341166,
+      "native_size": [
+        1660,
+        948
+      ],
+      "saved_at": "2026-11-19T14:27:10.768172+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "fgshq_m_f1_f2_f2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_m_f1_f2_f2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_m_f1_f2_f2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_fg_shiko/fgshq_m_f1_f2_f2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular, performing shiko, the sumo ritual leg-raise and stomp, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 2 and 3, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "6937bb08191d6a66a13848046552e04921dcbc54d670d40d197bce449068be82",
+      "reference_sha256": "75cd11d365c5d43801b220c8fa77acebe80f51f69341da0111f75d516196075a",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-feaa3107-87e7-486d-bdbe-71e9aa40c6ce.png",
+      "sha256": "cd94549fcec51e4a1559fc7ca4f4d3c88b74a6eebbe634b0d05a5e65f05699d8",
+      "bytes": 2449933,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:28:04.022557+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgsaq_f3_m_f3_f4",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f3_m_f3_f4.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f3_m_f3_f4-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f3_m_f3_f4-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing the sumo ritual salt throw before a bout, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 5 and 6, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "ae75936dfed72b337fc4419ecf013d23d483adfb83cb20de31922bab6ac1f429",
+      "reference_sha256": "5535d152e15ebc6d66eab59edc6b12e5ba90954eec1978ccd00ed1022d56c70d",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-11ecb71b-6d55-4ed6-8519-21e36f0f71cc.png",
+      "sha256": "59616f75664999b4ff518646b8045f7e76750d7d013595b4505a3278eea2ad79",
+      "bytes": 2345551,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:28:29.293908+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgsaq_f7_m_f7_f8",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f7_m_f7_f8.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f7_m_f7_f8-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_f7_m_f7_f8-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing the sumo ritual salt throw before a bout, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 13 and 14, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the RIGHT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "e51cd10ed67d1708ec41ce524b55259b33e2cbc4713d60b99a75d2ea7999e59d",
+      "reference_sha256": "3d6095facd26665fb8944a8ae733a4c62242896c5f3807f2b40b8afbd7abd47e",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-5ad5e3ba-78e9-48d4-9446-bb2c305b3b38.png",
+      "sha256": "d8dad393f204fb1c6b39b0776020130daee36cb5555bf6cc835b6d307433e64c",
+      "bytes": 2170897,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:31:17.438484+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgsaq_m_f4_f5_f5",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_m_f4_f5_f5.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_m_f4_f5_f5-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_salt/mgsaq_m_f4_f5_f5-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing the sumo ritual salt throw before a bout, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 8 and 9, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "47e803205f7fa2ca9154cb6482247a132cb5d3c54aed885a8cbe08727a9b8d54",
+      "reference_sha256": "a6cd89b59fa58a810db822d0a6fe6508d2832f0abf8f7eae8de3dc3f8f42f7d2",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-243c6dd3-a2b9-4c18-a087-8b8b91a13193.png",
+      "sha256": "d5df5a4fbe46b36c9823f78cfc5d64cb0565eb9759dd137b710c426a554a5afa",
+      "bytes": 2328515,
+      "native_size": [
+        1660,
+        948
+      ],
+      "saved_at": "2026-11-19T14:30:21.631893+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgshq_m_f1_f2_f2",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f1_f2_f2.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f1_f2_f2-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f1_f2_f2-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the LEFT one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko, the sumo ritual leg-raise and stomp, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 2 and 3, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the LEFT drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "8d4c3d3cf4330d29cc24996171da490eed309207e3332e1dcc869a2be4ae98f6",
+      "reference_sha256": "54e2ce84f1f9c13f9307e18bbc828bfd011322988aae42f0a62b350086eaa4bf",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-89eb87e6-9de7-401e-9911-f4ed432bb1cc.png",
+      "sha256": "7793b58c4638d2ca267f0000359300e7ce83772284050f713518acf142d8834f",
+      "bytes": 2451025,
+      "native_size": [
+        1659,
+        948
+      ],
+      "saved_at": "2026-11-19T14:31:17.451564+00:00",
+      "postprocessing": "none"
+    },
+    {
+      "id": "mgshq_m_f2_f3_f3",
+      "prompt_path": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f2_f3_f3.txt",
+      "reference": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f2_f3_f3-input.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/redo_mg_shiko/mgshq_m_f2_f3_f3-a.png",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal rows on flat magenta. The top and bottom rows each already contain one drawing of the same character; the MIDDLE row is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the TOP one comes first). TASK: draw ONE new figure in the empty MIDDLE row: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both gloves and their salmon cuffs, the topknot and the mawashi belt must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no salt, no dust, no trails, no blur, no effects.\n\nTHE ACTION: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful, performing shiko, the sumo ritual leg-raise and stomp, drawn as 15 drawings that start and end in the same boxing-guard pose. This sheet shows drawings 4 and 5, two NEIGHBOURING drawings that are already close to each other: the new one sits exactly halfway, a small step from each.\n\nIMPORTANT: an earlier attempt came back almost identical to the TOP drawing, so the motion still jumps. The new figure must sit visibly between the two: every part that moves (legs, knees, gloves, elbows, head, belly) placed at the MIDPOINT of its travel from one drawing to the other, clearly different from both.\n",
+      "prompt_sha256": "55b22281f7081ea9a937413965bf6e0c43d8f595e18c0ac13755ab4424eb84eb",
+      "reference_sha256": "4d872fba9556d157ac06baf487590c5a77ea4a92fe8172b50f6853bf08299bb8",
+      "tool": "image_gen.imagegen",
+      "source": "/Users/stone/.codex/generated_images/01a1f40e-6db4-72b3-be64-ccaff0e90d62/exec-5c0096ab-2bf1-49b6-ac14-1d9ba99b6287.png",
+      "sha256": "0cac48ffbafe425d295d2d9f3527d1726d51b42862ffdf3e49ad0e363d9dca3f",
+      "bytes": 1946986,
+      "native_size": [
+        948,
+        1660
+      ],
+      "saved_at": "2026-11-19T14:29:56.981614+00:00",
+      "postprocessing": "none"
+    }
+  ]
+}

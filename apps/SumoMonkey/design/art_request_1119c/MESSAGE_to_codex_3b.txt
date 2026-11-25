@@ -1,0 +1,12 @@
+相撲猴（Sumo Monkey）第三輪生圖（3b）：四股踩地新抬腿格前後的中間格，共 4 項、每項 2 張候選
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/
+子資料夾：3b_mg_shiko（mgsh_r3_f4_f5_r3、mgsh_r3_f5_r3_f6）、3b_fg_shiko（fgsh_r3_f4_f5_r3、fgsh_r3_f5_r3_f6）
+
+每一項：
+- 用 <名稱>-input.png 當輸入圖做「圖片編輯」（不是重新生圖）。
+- 提示詞在同名 .txt，第 1 行之後整份貼上，不要改寫。
+- 每項生 2 張，存成 <名稱>-a.png、<名稱>-b.png，放回同一個子資料夾。
+
+做法和第二輪中間格一樣：輸入圖的左右（或上下）兩格是既有的圖，只畫中間那一格；兩邊的圖不要改。
+交原始輸出：不去背、不裁切、不縮放、不拆圖。各項互不相依，順序隨意。

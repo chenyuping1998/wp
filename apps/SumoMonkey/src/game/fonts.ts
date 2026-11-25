@@ -19,9 +19,11 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof document !== 'undefined') {
- const receiptFace=new FontFace('SushiReceipt', 'url(/fonts/sushi/SushiReceipt.ttf)');
+ // 11-24: resolved against the page, not the host root — '/fonts/...' 404s whenever the game is served from a
+ // sub-path (the platform's /<game>/<version>/), and the bar then fell back to another face
+ const receiptFace=new FontFace('SumoReceipt', `url(${new URL('fonts/sumo/SumoReceipt.ttf', document.baseURI).href})`);
  document.fonts.add(receiptFace);
  receiptFace.load().catch(()=>{});
 }
 setFontKit(null);
-setLocalFonts(['400 16px "SushiReceipt"','400 16px "Bungee"', '400 16px "Anton"', '400 16px "Archivo"', '400 16px "OswaldCyr"']);
+setLocalFonts(['400 16px "SumoReceipt"','400 16px "Bungee"', '400 16px "Anton"', '400 16px "Archivo"', '400 16px "OswaldCyr"']);

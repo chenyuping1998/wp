@@ -285,14 +285,14 @@
 		{#if tag.shown > 0}
 			{@const s = tagPop(tag)}
 			<Container x={tag.x} y={tag.y} scale={s}>
-				<Graphics
-					draw={(g) => {
-						g.clear();
-						const w = SYMBOL_SIZE * 0.92;
-						const h = SYMBOL_SIZE * 0.34;
-						g.roundRect(-w / 2 + 4, -h / 2 + 4, w, h, 8).fill(RED);
-						g.roundRect(-w / 2, -h / 2, w, h, 8).fill(PAPER).stroke({ width: 3, color: INK });
-					}}
+				<!-- 11-24: the painted paper slip (p_slip_wide.png, build_board_wells_1124.py) instead of a code-drawn
+				     rounded rectangle; 434 x 179 art incl. a 14 px shadow pad, plaque centred on the tag -->
+				<Sprite
+					key="smSlipWide"
+					x={-(SYMBOL_SIZE * 0.96 * 420) / 434 / 2}
+					y={-(SYMBOL_SIZE * 0.96 * 179 / 434 * 165) / 179 / 2}
+					width={SYMBOL_SIZE * 0.96}
+					height={(SYMBOL_SIZE * 0.96 * 179) / 434}
 				/>
 				{@render ink(bookEventAmountToCurrencyString(tag.shown), 30, isBigPrize(tag.shown) ? RED : INK)}
 			</Container>

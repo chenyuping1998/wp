@@ -7,6 +7,12 @@
  * performs it every SLOT_MS, in a scattered order so it never reads as a reel
  * sweep. Between acts every symbol holds its source pose exactly.
  * Gate: design/check_symbol_idle.mjs (part of `pnpm build`).
+ *
+ * 2026-11-20 (house rule C1b): the seven premium / feature symbols (FRAME_ACT_SYMBOLS) now play a HAND-DRAWN act in
+ * their slot instead (symbolFrameAct.ts, started by Symbol.svelte with idleSlotElapsed below, only while the machine
+ * is idle). symbolIdleFrame returns their source pose, so the code act and the drawings never play together. Their
+ * IDLE_SPECS entries stay: check_symbol_idle.mjs still measures every symbol's slot act against the others, and
+ * they describe the same gesture the drawings now make. L1-L5 keep their code acts.
  */
 
 export type IdleFrame = {
@@ -183,10 +189,20 @@ export const IDLE_CYCLE_MS = SLOT_MS * SLOTS;
  */
 export const idleSlot = (reel: number, row: number) => (((row * 5 + reel) * 7) % SLOTS + SLOTS) % SLOTS;
 
-/** `t` = idle clock (ms). */
+/** symbols whose settled-board act is drawn (symbolFrameAct.ts FRAME_ACTS; the gate checks the two lists agree) */
+export const FRAME_ACT_SYMBOLS: ReadonlySet<string> = new Set(['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P']);
+
+/** ms into this cell's slot at idle clock `t`, or -1 when it is another cell's turn */
+export const idleSlotElapsed = (t: number, reel: number, row: number) => {
+	const c = ((t % IDLE_CYCLE_MS) + IDLE_CYCLE_MS) % IDLE_CYCLE_MS;
+	const elapsed = c - idleSlot(reel, row) * SLOT_MS;
+	return elapsed >= 0 && elapsed < SLOT_MS ? elapsed : -1;
+};
+
+/** `t` = idle clock (ms). The drawn-act symbols hold their source pose here (their act is the drawings). */
 export const symbolIdleFrame = (name: string, t: number, reel: number, row: number): IdleFrame => {
 	const spec = IDLE_SPECS[name];
-	if (!spec) return REST;
+	if (!spec || FRAME_ACT_SYMBOLS.has(name)) return REST;
 	const c = ((t % IDLE_CYCLE_MS) + IDLE_CYCLE_MS) % IDLE_CYCLE_MS;
 	const elapsed = c - idleSlot(reel, row) * SLOT_MS;
 	if (elapsed < 0 || elapsed >= spec.actMs) return REST;

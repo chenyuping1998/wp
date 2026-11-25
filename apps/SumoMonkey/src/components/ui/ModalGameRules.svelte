@@ -391,8 +391,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
+		width: min(40rem, 94vw);
+		max-width: 40rem;
 		max-height: 80vh;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
@@ -656,6 +656,8 @@
 	.wp-rules h2 { background: none; -webkit-text-fill-color: #282828; color: #282828; animation: none; filter: none; }
 	.wp-rules::-webkit-scrollbar-thumb { background: #282828; }
 	.wp-card, .wp-card:hover { background: #efeadc; border: 2px solid #282828; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+	/* 11-24 painted panel (frame in Modals.svelte): every section a paper slip */
+	.wp-card, .wp-card:hover { border: 12px solid transparent; border-image: var(--sm-slip) 40 fill / 12px / 0 round; border-radius: 0; background: none; }
 	.wp-card h3, .wp-modes thead th { color: #c47d60; }
 	.wp-accent-bar, .wp-divider { background: #c47d60; animation: none; box-shadow: none; }
 	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td { color: #282828; }

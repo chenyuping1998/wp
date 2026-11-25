@@ -1,0 +1,122 @@
+{
+  "request": "Sumo Monkey 2026-11-19 round 3a: shiko peak frame",
+  "started_at": "2026-11-19T07:10:56.662Z",
+  "recorded_at": "2026-11-19T07:16:58.600Z",
+  "status": "raw_candidates_generated_not_art_or_animation_acceptance",
+  "outputs": [
+    {
+      "name": "mgsh_peak_f4_f6",
+      "directory": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko",
+      "prompt_file": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6.txt",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. They are drawing 4 (LEFT) and drawing 6 (RIGHT) of one hand-drawn animation of shiko, the sumo ritual leg-raise and stomp. TASK: draw ONE new figure in the empty MIDDLE column: drawing 5, the PEAK of the leg raise, which comes between them in time. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted flat on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no dust, no trails, no blur, no effects.\n\nTHE CHARACTER: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful. THE PEAK POSE: the leg on the RIGHT of the image lifted HIGH, its knee raised to belly height and bent, the foot higher than the hip with the sole turned outward and the toes up. The weight is over the planted left foot but the TORSO STAYS UPRIGHT: the head stays straight above the planted foot, the shoulders level; he does NOT lean back to the left. Both gloves rest on the thighs as in the left drawing, elbows close to the body. ROOM LIMITS, strictly: no part of the new figure (shoulder, elbow, glove, back) may reach further LEFT than the left-most point of the LEFT drawing, and the raised foot may reach no further RIGHT than the right-most point of the RIGHT drawing. The leg goes UP, not out.\n",
+      "prompt_sha256": "7678cca1bf8ec6a7da33d3c02dda96f8215c791c544b5e930e4d4870c86bfd99",
+      "input": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6-input.png",
+      "input_sha256": "253245b805eb121e8ab0c3b9081068e84930e320b89662a5ee324a34b766c809",
+      "candidate": "a",
+      "source": "/Users/stone/.codex/generated_images/01a1f2a3-91de-7b13-a194-1d113aa54407/exec-e408a20b-7786-4290-97ea-bca4edbef77b.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6-a.png",
+      "tool": "image_gen.imagegen",
+      "transparent_background": false,
+      "dimensions": [
+        1659,
+        948
+      ],
+      "format": "PNG",
+      "sha256": "cf1cccc02c42839f48c87986c2a47c35842bb5c7a748f50745a8fefe5ff66378",
+      "bytes": 2177049
+    },
+    {
+      "name": "mgsh_peak_f4_f6",
+      "directory": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko",
+      "prompt_file": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6.txt",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. They are drawing 4 (LEFT) and drawing 6 (RIGHT) of one hand-drawn animation of shiko, the sumo ritual leg-raise and stomp. TASK: draw ONE new figure in the empty MIDDLE column: drawing 5, the PEAK of the leg raise, which comes between them in time. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted flat on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no dust, no trails, no blur, no effects.\n\nTHE CHARACTER: the bulky smirking veteran monkey sumo wrestler of reference cast_mg.png: black hatched fur, ivory face, chest and big round belly, small dark topknot with a salmon tie, salmon mawashi belt, two ivory boxing gloves with salmon cuffs, barefoot with ivory feet; adult, heavy and powerful. THE PEAK POSE: the leg on the RIGHT of the image lifted HIGH, its knee raised to belly height and bent, the foot higher than the hip with the sole turned outward and the toes up. The weight is over the planted left foot but the TORSO STAYS UPRIGHT: the head stays straight above the planted foot, the shoulders level; he does NOT lean back to the left. Both gloves rest on the thighs as in the left drawing, elbows close to the body. ROOM LIMITS, strictly: no part of the new figure (shoulder, elbow, glove, back) may reach further LEFT than the left-most point of the LEFT drawing, and the raised foot may reach no further RIGHT than the right-most point of the RIGHT drawing. The leg goes UP, not out.\n",
+      "prompt_sha256": "7678cca1bf8ec6a7da33d3c02dda96f8215c791c544b5e930e4d4870c86bfd99",
+      "input": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6-input.png",
+      "input_sha256": "253245b805eb121e8ab0c3b9081068e84930e320b89662a5ee324a34b766c809",
+      "candidate": "b",
+      "source": "/Users/stone/.codex/generated_images/01a1f2a3-91de-7b13-a194-1d113aa54407/exec-4cda1ef3-1ba0-4fd9-afeb-f0156ed53bd6.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/mg_shiko/mgsh_peak_f4_f6-b.png",
+      "tool": "image_gen.imagegen",
+      "transparent_background": false,
+      "dimensions": [
+        1659,
+        948
+      ],
+      "format": "PNG",
+      "sha256": "66892d7b6d370de4ed649e3dfd2a2e66f44ab8754f3cbf908ae555dbe0e20757",
+      "bytes": 2193995
+    },
+    {
+      "name": "fgsh_peak_f4_f6",
+      "directory": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko",
+      "prompt_file": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6.txt",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. They are drawing 4 (LEFT) and drawing 6 (RIGHT) of one hand-drawn animation of shiko, the sumo ritual leg-raise and stomp. TASK: draw ONE new figure in the empty MIDDLE column: drawing 5, the PEAK of the leg raise, which comes between them in time. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted flat on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no dust, no trails, no blur, no effects.\n\nTHE CHARACTER: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular. THE PEAK POSE: the leg on the RIGHT of the image lifted HIGH, the knee raised to chest height and bent, the shin close to vertical, the foot above the hip with the toes up. He does NOT kick the leg straight out sideways: the foot stays above the knee. Torso upright over the planted left foot, both gloves on the thighs as in the left drawing. ROOM LIMITS, strictly: no part of the new figure may reach further RIGHT than the right-most point of the LEFT drawing (its lifted knee), and no part may reach further LEFT than the left-most point of the LEFT drawing. The leg goes UP, not out.\n",
+      "prompt_sha256": "98f1ab604c742b45c3a64958fad22cd10aac072ff2b82286f1ec603d116c706d",
+      "input": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6-input.png",
+      "input_sha256": "b1d32f296c87016740fdd5a8e0527605e6fcfe23976c39fa62ca3c9316e7011a",
+      "candidate": "a",
+      "source": "/Users/stone/.codex/generated_images/01a1f2a3-91de-7b13-a194-1d113aa54407/exec-ed074313-e9b4-4c77-bd3c-4a857d4587c0.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6-a.png",
+      "tool": "image_gen.imagegen",
+      "transparent_background": false,
+      "dimensions": [
+        1659,
+        948
+      ],
+      "format": "PNG",
+      "sha256": "8a272267161cbb63fba92d9638b094235f4a3fee3b12dd60de78f7dfb562adf7",
+      "bytes": 2234044
+    },
+    {
+      "name": "fgsh_peak_f4_f6",
+      "directory": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko",
+      "prompt_file": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6.txt",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. They are drawing 4 (LEFT) and drawing 6 (RIGHT) of one hand-drawn animation of shiko, the sumo ritual leg-raise and stomp. TASK: draw ONE new figure in the empty MIDDLE column: drawing 5, the PEAK of the leg raise, which comes between them in time. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted flat on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no dust, no trails, no blur, no effects.\n\nTHE CHARACTER: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular. THE PEAK POSE: the leg on the RIGHT of the image lifted HIGH, the knee raised to chest height and bent, the shin close to vertical, the foot above the hip with the toes up. He does NOT kick the leg straight out sideways: the foot stays above the knee. Torso upright over the planted left foot, both gloves on the thighs as in the left drawing. ROOM LIMITS, strictly: no part of the new figure may reach further RIGHT than the right-most point of the LEFT drawing (its lifted knee), and no part may reach further LEFT than the left-most point of the LEFT drawing. The leg goes UP, not out.\n",
+      "prompt_sha256": "98f1ab604c742b45c3a64958fad22cd10aac072ff2b82286f1ec603d116c706d",
+      "input": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6-input.png",
+      "input_sha256": "b1d32f296c87016740fdd5a8e0527605e6fcfe23976c39fa62ca3c9316e7011a",
+      "candidate": "b",
+      "source": "/Users/stone/.codex/generated_images/01a1f2a3-91de-7b13-a194-1d113aa54407/exec-563e3fee-d711-4d3a-9495-a3c5325afc25.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6-b.png",
+      "tool": "image_gen.imagegen",
+      "transparent_background": false,
+      "dimensions": [
+        1659,
+        948
+      ],
+      "format": "PNG",
+      "sha256": "a6808eaa79949cf8c0e641ceb4d5d0f07b7ffba540555968db72727d79a09bd4",
+      "bytes": 2234990
+    }
+  ],
+  "rejected": [
+    {
+      "name": "fgsh_peak_f4_f6",
+      "directory": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko",
+      "prompt_file": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6.txt",
+      "prompt": "Output: the same canvas size and layout as the input image.\n\nOriginal Japanese manga ink illustration on ivory paper, exactly matching the medium of the reference images: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere unless this prompt explicitly asks for specific words. Every person and character is an adult. The input image is a sheet with THREE equal columns on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. They are drawing 4 (LEFT) and drawing 6 (RIGHT) of one hand-drawn animation of shiko, the sumo ritual leg-raise and stomp. TASK: draw ONE new figure in the empty MIDDLE column: drawing 5, the PEAK of the leg raise, which comes between them in time. Same character, same face, same fur, same line weight, same scale, same camera, and the same position inside its cell: the foot on the LEFT of the figure stays planted flat on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #FF00FF. Salmon #C47D60 only on the glove cuffs, the topknot tie and the belt as in the two drawings. No labels, no numbers, no borders, no dividing lines, no motion lines, no dust, no trails, no blur, no effects.\n\nTHE CHARACTER: the leaner toothy rising-champion monkey sumo wrestler (a grown adult in his late twenties) of reference cast_fg.png: black hatched fur, light skin-tone face and chest with defined muscles, tall spiky topknot with a salmon tie, ivory mawashi belt with a short salmon knot at the front, two ivory boxing gloves with salmon cuffs, barefoot; adult, muscular. THE PEAK POSE: the leg on the RIGHT of the image lifted HIGH, the knee raised to chest height and bent, the shin close to vertical, the foot above the hip with the toes up. He does NOT kick the leg straight out sideways: the foot stays above the knee. Torso upright over the planted left foot, both gloves on the thighs as in the left drawing. ROOM LIMITS, strictly: no part of the new figure may reach further RIGHT than the right-most point of the LEFT drawing (its lifted knee), and no part may reach further LEFT than the left-most point of the LEFT drawing. The leg goes UP, not out.\n",
+      "prompt_sha256": "98f1ab604c742b45c3a64958fad22cd10aac072ff2b82286f1ec603d116c706d",
+      "input": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/fg_shiko/fgsh_peak_f4_f6-input.png",
+      "input_sha256": "b1d32f296c87016740fdd5a8e0527605e6fcfe23976c39fa62ca3c9316e7011a",
+      "candidate": "a-first-pass",
+      "source": "/Users/stone/.codex/generated_images/01a1f2a3-91de-7b13-a194-1d113aa54407/exec-7261a6b2-9af7-415c-8faf-09abac634f92.png",
+      "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119c/rejected/fg-peak-first-pass/fgsh_peak_f4_f6-a.png",
+      "reason": "Raised foot remained below the requested hip/knee height; retried once with identical input and unchanged prompt.",
+      "dimensions": [
+        1659,
+        948
+      ],
+      "format": "PNG",
+      "sha256": "3147436222f43cc379c1e479bb752e232a428843018b1c5a1519c150cb9e24bc",
+      "bytes": 2239743
+    }
+  ],
+  "observations": [
+    "Raw candidates only. No keying, cropping, resizing, layer splitting, repainting or color edits.",
+    "FG retry still does not clearly satisfy foot-above-hip and foot-above-knee wording; independent intake acceptance required.",
+    "Generated output canvas may differ from input size, and existing left/right drawings must not be assumed pixel-identical.",
+    "No game integration, packaging, store thumbnail/cover update, platform upload or publication performed."
+  ],
+  "raw_output_integrity_verified": true,
+  "total_deliverable_bytes": 8840078
+}

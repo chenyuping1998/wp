@@ -9,10 +9,10 @@
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { NUMBER_FONT } from '../game/fonts';
 	import { Container } from 'pixi-svelte';
-	import { CanvasSizeRectangle } from 'components-layout';
+	import BoardScrim from './BoardScrim.svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { waitForResolve } from 'utils-shared/wait';
-	import { Sprite, Text } from 'pixi-svelte';
+	import { Text } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 	import { gameText } from '../game/i18nText';
@@ -26,7 +26,6 @@
 	let freeSpinsFromEvent = $state(0);
 	let oncomplete = $state(() => {});
 
-	const title = gameText('freeSpins');
 	const subtitle = gameText('spinsAwarded');
 
 	// The count slams onto the plan poster like a rubber stamp once the sign has
@@ -80,28 +79,25 @@
 </script>
 
 <FadeContainer {show}>
-	<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
+	<BoardScrim />
 
-	<FreeSpinAnimation>
+	<FreeSpinAnimation prompt>
 		{#snippet children({ sizes })}
-			<!-- title slot = top 30% of the paper, sized by title_free.png's INK
-			     (214..1385 x 177..322 of 1600x500) so it can never reach the frame -->
-			{@const ts = Math.min((sizes.width * 0.9) / 1171, (sizes.height * 0.3 * 0.9) / 145)}
-			<Container y={-sizes.height * 0.35 + 0.5 * ts + titlePose.y} alpha={titlePose.alpha}>
-				<Sprite key="v8TitleFree" anchor={.5} width={1600 * ts} height={500 * ts}/>
-			</Container>
+			<!-- the board's title is painted (FREE SPINS); the well holds the count,
+			     stamped in, and the localized "awarded" line under it -->
 			{#if stampScale > 0}
-				<Container y={sizes.height * 0.025} scale={stampScale} rotation={-0.06}>
-					<InkNumber text={freeSpinsFromEvent} fontSize={Math.min(sizes.width * 0.22, sizes.height * 0.42)} role="fs"/>
+				<Container y={-sizes.height * 0.1} scale={stampScale} rotation={-0.06}>
+					<InkNumber text={freeSpinsFromEvent} fontSize={sizes.height * 0.62} role="fs"/>
 				</Container>
 			{/if}
 			<Text
 				anchor={0.5}
-				y={sizes.height * 0.375}
+				y={sizes.height * 0.33}
+				alpha={titlePose.alpha}
 				text={subtitle}
 				style={{
 					fontFamily: GAME_FONT,
-					fontSize: Math.min(sizes.width * 0.05, sizes.height * 0.14, (sizes.width * 1.1) / subtitle.length),
+					fontSize: Math.min(sizes.width * 0.06, sizes.height * 0.2, (sizes.width * 1.2) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 4,
 					fill: 0x282828,
@@ -110,5 +106,5 @@
 		{/snippet}
 	</FreeSpinAnimation>
 
-	<PressToContinue onpress={() => oncomplete()} />
+	<PressToContinue showLabel={false} onpress={() => oncomplete()} />
 </FadeContainer>

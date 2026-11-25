@@ -61,7 +61,8 @@ def main():
                   'total_upload_size': plan.get('total_upload_size'), 'deleted': [d.get('path') for d in plan.get('delete') or []]}
         log['plan'] = counts
         print('plan:', counts)
-        if de > 5 or up > 80:
+        MAXU, MAXD = int(__import__('os').environ.get('SUMO_MAX_UP', 80)), int(__import__('os').environ.get('SUMO_MAX_DEL', 5))
+        if de > MAXD or up > MAXU:
             raise SystemExit(f'plan looks wrong for a cast-only change (upload {up}, delete {de}); not executing')
         if not plan_id:
             raise SystemExit('no plan_id: ' + json.dumps(plan)[:800])

@@ -1,0 +1,8 @@
+{
+  "grid": 18,
+  "start": -110,
+  "end": 100,
+  "coverageBlur": 65,
+  "strength": 0,
+  "note": "2026-11-18 Stone「上臂接胸口有分離感」: shoulderF moved to the centre of the drawn deltoid cap, so the cap turns in place and the whole upper arm follows its own bone (strength 0 = rigid). The old chest share (strength 0.75) pinned part of the visible cap to the chest: with the low pivot the cap still slid onto the pec, and the pinned part folded against the rest of the arm."
+}

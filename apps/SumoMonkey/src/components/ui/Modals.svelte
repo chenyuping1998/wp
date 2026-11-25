@@ -25,6 +25,32 @@
 	};
 
 	const props: Props = $props();
+
+	// 11-24 painted panel skin (review 5.7 "Low quality assets": the menus read as web forms). The art is the
+	// game's own: the reel housing as the panel frame, the board's paper as the ground, the Prize Medallion slips
+	// as buttons and rows (design/build_menu_skin_1124.py, build_board_wells_1124.py). Handed to the CSS below as
+	// custom properties so the URLs go through the app's base path like every other HTML image here.
+	import { base } from '$app/paths';
+	// Absolute URLs: a relative url() inside a custom property can be resolved against the stylesheet that uses it
+	// (an external css under _app/) instead of the page, which would 404 on the platform's sub-path. Each image is
+	// also fetched at start, so a panel opened in the first seconds is not drawn without its frame.
+	const abs = (file: string) =>
+		typeof document === 'undefined' ? `${base}/assets/sprites/${file}` : new URL(`${base}/assets/sprites/${file}`, document.baseURI).href;
+	const skin = (file: string) => {
+		if (typeof Image !== 'undefined') new Image().src = abs(file);
+		return `url('${abs(file)}')`;
+	};
+	if (typeof document !== 'undefined') {
+		const root = document.documentElement.style;
+		root.setProperty('--sm-frame', skin('sumoUi/panel_frame.png'));
+		root.setProperty('--sm-card-frame', skin('sumoUi/card_frame.png'));
+		root.setProperty('--sm-paper', skin('sumoUi/panel_paper.jpg'));
+		// the CSS slips have a plain middle (build_menu_skin_1124.py), so a tall box does not smear the grain strokes
+		root.setProperty('--sm-slip', skin('sumoUi/slip_css.png'));
+		root.setProperty('--sm-slip-copper', skin('sumoUi/slip_css_copper.png'));
+		root.setProperty('--sm-slip-red', skin('sumoSymbols/p_slip_red.png'));
+		root.setProperty('--sm-slip-wide', skin('sumoSymbols/p_slip_wide.png'));
+	}
 </script>
 
 <ModalError />
@@ -1044,5 +1070,115 @@
 			/* Six limits on one phone row squeezed 100× into a tiny chip. */
 			grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 		}
+	}
+
+	/* ══ 11-24 PAINTED PANELS ════════════════════════════════════════════════════
+	   Review 5.7 (v28) "Low quality assets": the buy menu, pay table and settings were flat cream boxes with a
+	   hairline ink rule and flat buttons — web forms. Every panel now hangs in the reel housing (wood posts, iron
+	   corners, shimenawa + shide on top, rope at the foot) on the board's paper; buttons, chips and rows are the
+	   Prize Medallion's paper slip (copper when chosen or primary). Art: see the script block. The frame's slice
+	   (84 of 584) holds the iron corners whole; the edges repeat (round), so a long pay table gets more shide and
+	   more plank joints rather than stretched ones. 52px wide (30 on small screens) draws the posts about as thick
+	   as the reel housing's on screen. The paper is inset under the posts so none shows outside the wood. Shapes and sizes of the shared components are untouched; only their skin. */
+	:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap),
+	:global(html .pop-up-wrap .wp-paytable),
+	:global(html .pop-up-wrap .wp-rules),
+	:global(html .pop-up-wrap .menu) {
+		box-sizing: border-box !important;
+		border: 52px solid transparent !important;
+		border-image: var(--sm-frame) 84 / 52px / 0 round !important;
+		border-radius: 0 !important;
+		/* paper, over a plain paper colour with the same inset in case the image is late */
+		background:
+			var(--sm-paper) center / calc(100% - 28px) calc(100% - 28px) no-repeat,
+			linear-gradient(#efeadc, #efeadc) center / calc(100% - 28px) calc(100% - 28px) no-repeat !important;
+		background-origin: border-box !important;
+		background-clip: border-box !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 10px 16px rgba(20, 18, 16, 0.5));
+	}
+	@media (max-width: 520px), (max-height: 520px) {
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html .pop-up-wrap .wp-paytable),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .pop-up-wrap .menu) {
+			border-width: 30px !important;
+			border-image-width: 30px !important;
+			background-size: calc(100% - 16px) calc(100% - 16px), calc(100% - 16px) calc(100% - 16px) !important;
+		}
+	}
+
+	/* short screens (pop-out S, landscape phones): the panels are height-bound there, so the frame shrinks to a 3px
+	   rim, the width of the old ink rule, and the content lays out exactly as before — at 30px the bet / auto-spin
+	   chips were clipped and the buy buttons pushed out of view */
+	@media (max-height: 420px) {
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html .pop-up-wrap .wp-paytable),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .pop-up-wrap .menu) {
+			border-width: 3px !important;
+			border-image-width: 3px !important;
+			background-size: 100% 100%, 100% 100% !important;
+		}
+	}
+
+	/* every button plate and chip: a paper slip; chosen / primary: the copper slip */
+	:global(html .pop-up-wrap .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .button:hover .rectangle) {
+		border: 6px solid transparent !important;
+		border-image: var(--sm-slip) 40 fill / 6px / 0 round !important;
+		border-radius: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+	}
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .button:has(.selected) .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .button:has(.rectangle[style*='2px white solid']) .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-modal-button-wrap .rectangle),
+	/* and under the cursor: :hover outranks the plain selectors above, which turned a copper button paper */
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .button:hover:has(.selected) .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .button:hover:has(.rectangle[style*='2px white solid']) .rectangle),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-modal-button-wrap .button:hover .rectangle) {
+		border: 6px solid transparent !important;
+		border-image: var(--sm-slip-copper) 40 fill / 6px / 0 round !important;
+		background: none !important;
+	}
+	/* hover lights the slip itself (house rule D4: never a grey box) */
+	:global(html .pop-up-wrap .button:hover .rectangle) {
+		filter: brightness(1.08) drop-shadow(0 0 5px rgba(196, 125, 96, 0.75)) !important;
+	}
+	:global(html .pop-up-wrap .close-button),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .close-button),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .close-button:hover) {
+		border: 6px solid transparent !important;
+		border-image: var(--sm-slip) 40 fill / 6px / 0 round !important;
+		background: none !important;
+		border-radius: 0 !important;
+	}
+	:global(html .pop-up-wrap .close-button:hover) {
+		filter: brightness(1.08) drop-shadow(0 0 5px rgba(196, 125, 96, 0.75));
+	}
+	/* short screens, after the slip rules above so it wins: */
+	@media (max-height: 420px) {
+		/* the shared chips size their box from the content: a 6px slip edge made every row 8px taller than the 2px
+		   rule did, and the bet amounts dropped out of the panel */
+		:global(html .pop-up-wrap .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .button:hover .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .button:has(.selected) .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .button:has(.rectangle[style*='2px white solid']) .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-modal-button-wrap .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .button:hover:has(.selected) .rectangle),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-modal-button-wrap .button:hover .rectangle) {
+			border-width: 2px !important;
+			border-image-width: 2px !important;
+		}
+	}
+	/* the volume sliders were the browser's default blue */
+	:global(html .pop-up-wrap input[type='range']) {
+		accent-color: #c47d60;
 	}
 </style>

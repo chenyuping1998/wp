@@ -50,6 +50,12 @@ export type SoundEffectName =
 	| 'sfx_winlevel_standard'
 	| 'sfx_winlevel_substantial'
 	| 'sfx_youwon_panel'
+	// Sumo Monkey's own (2026-11-19): fire with soundOnce, e.g.
+	// eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_shiko_stomp' })
+	| 'sfx_shiko_stomp' // the cast's foot stomp on the clay
+	| 'sfx_salt_throw' // salt thrown across the ring
+	| 'sfx_crowd_cheer' // a short arena swell
+	| 'sfx_win_pop' // a winning symbol card popping
 	| 'tumble_win_1'
 	| 'tumble_win_2'
 	| 'tumble_win_3'

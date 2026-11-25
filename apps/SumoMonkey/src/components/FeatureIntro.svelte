@@ -8,16 +8,16 @@
  import config from '../game/config';
  import { gameText } from '../game/i18nText';
  import InkNumber from './InkNumber.svelte';
- import { getSocialTerms } from '../game/socialTerms';
  const context=getContext();
  const layout=$derived(context.stateLayoutDerived.mainLayout());
  const stacked=$derived(layout.width/layout.height<1.2);
  const cardW=$derived(stacked?layout.width*.87:layout.width*.25);
  const cardH=$derived(stacked?layout.height*.205:Math.min(layout.height*.57,cardW*1.38));
+ // 11-24: from the translation table (they were English in every language)
  const panels=[
-  {key:'v8IntroCollect',title:'THE RIKISHI',body:'Every Rikishi collects every Prize Medallion at ×1.'},
-  {key:'v8IntroSlice',title:'FREE SPINS',body:`${config.banditMeter.thresholds.join(' / ')} Rikishi: +${config.banditMeter.spinsAdded} spins. Each completed tier raises the dohyo by one row.`},
-  {key:'v8IntroReceipt',title:'MAX WIN',body:`The total win is capped at ${config.betModes.base.max_win.toLocaleString()}× your ${getSocialTerms().bet}.`}
+  {key:'v8IntroCollect',title:gameText('introBanditTitle'),body:gameText('introCollectBody')},
+  {key:'v8IntroSlice',title:gameText('freeSpins'),body:gameText('introTierBody',{list:config.banditMeter.thresholds.join(' / '),add:config.banditMeter.spinsAdded})},
+  {key:'v8IntroReceipt',title:gameText('introMaxWinTitle'),body:gameText('introCapBody',{max:config.betModes.base.max_win.toLocaleString()})}
  ];
  const tagSize=$derived(Math.max(14,Math.min(layout.width*.026,21)));
  const tagY=$derived(stacked?Math.min(layout.width*.67,680)*.16:92);
@@ -43,7 +43,7 @@
        now ink on a paper slip (same ink edge + salmon offset as the cards), never below 14px. -->
   <Container y={tagY}>
    <Graphics draw={drawTagSlip}/>
-   <Text text="5 × 4 · 1,024 WAYS" anchor={.5} onresize={(s)=>tagW=s.width} style={{fontFamily:GAME_FONT,fontSize:tagSize,letterSpacing:2,fill:0x282828}}/>
+   <Text text={gameText('waysTag')} anchor={.5} onresize={(s)=>tagW=s.width} style={{fontFamily:GAME_FONT,fontSize:tagSize,letterSpacing:2,fill:0x282828}}/>
   </Container>
  </Container>
  {#each panels as panel,i}

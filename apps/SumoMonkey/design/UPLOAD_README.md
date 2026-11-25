@@ -1,3 +1,5 @@
+**PUBLISHED 2026-11-19: front v24 (math v1 unchanged; not submitted)** — reel-start fix (Pickle Panic review 2026-11-18): SymbolWrap now culls on the tile's edges in the masked layer (a padding tile parked in its resting slot stays unmounted, the unmasked win layer keeps the centre test), so no half-cell hole runs down the reels as a spin starts. Upload: 3 files + 1 obsolete bundle delete, re-plan 0, scratch 433 = local 433. No approval open, so none moved; Studio store art not touched. Only the bottom edge changed (the top already kept a partly exposed tile for the rising FG board). preflight 1 FAIL (B10: the 39 sound files are still Sushi Monkey's — older, accepted before; not part of this upload) / 4 WARN.
+
 # Store art — thumbnail + cover re-composed with the thick-limb cast (2026-11-10, local files only)
 
 thumbnail/SumoMonkey-Thumbnail-{BG,FG}.png (1024²) and cover/SumoMonkey-Cover-{BG,FG}.png (1920×1080) now use the

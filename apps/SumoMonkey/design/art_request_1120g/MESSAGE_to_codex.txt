@@ -1,0 +1,11 @@
+相撲猴（Sumo Monkey）第七輪生圖：慶祝「站→蹲」的半蹲中間格 2 項，每項 2 張候選（共 4 張）
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1120g/
+- crouch_fg/fgchrc1q_m_r_c1_c1
+- crouch_mg/mgchrc1q_m_r_c1_c1
+
+- 用 <名稱>-input.png 當輸入圖做「圖片編輯」；提示詞在同名 .txt，第 1 行之後整份貼上，不要改寫。
+- 每項生 2 次，存成 <名稱>-a.png、<名稱>-b.png，放回同一個子資料夾。
+- 輸入圖左右兩格是既有的圖，只畫中間那一格；左右的圖不要改。兩項互不相依。
+
+交原始輸出：不去背、不裁切、不縮放、不拆圖。

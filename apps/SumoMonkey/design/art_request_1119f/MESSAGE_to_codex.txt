@@ -1,0 +1,11 @@
+相撲猴（Sumo Monkey）第六輪生圖：慶祝／中獎反應的四分點 24 張＋補格重畫 9 張（共 33 張，最後一輪）
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119f/
+A. q_mg_cheer_*、q_mg_pump_*、q_fg_cheer_*、q_fg_pump_*（12 個子資料夾，各 2 項，共 24 項）
+B. redo_mg_shiko、redo_mg_salt、redo_fg_shiko、redo_fg_salt（共 9 項；上次畫得幾乎和旁邊某一張一樣，這次要正好在中間）
+
+- 用 <名稱>-input.png 當輸入圖做「圖片編輯」；提示詞在同名 .txt，第 1 行之後整份貼上，不要改寫。
+- 每項 1 張，存成 <名稱>-a.png，放回同一個子資料夾。
+- 輸入圖兩邊（左右或上下）兩格是既有的圖，只畫中間那一格；兩邊的圖不要改。各項互不相依。
+
+交原始輸出：不去背、不裁切、不縮放、不拆圖。

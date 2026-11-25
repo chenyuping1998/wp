@@ -218,6 +218,18 @@
 	.buy:disabled, .card:not(.hot) .buy:disabled { background: #8b8578; color: #e6dcc4; cursor: not-allowed; outline: none; transform: none; }
 	.buy span { display: block; margin-top: 2px; font: 700 12px var(--gb-body-font, sans-serif); }
 	.foot { margin-top: 12px; color: var(--green); font-size: 12px; font-weight: 700; }
+	/* 11-24 painted (review 5.7 "Low quality assets": the menu read as a web form). The panel's frame and paper are
+	   in Modals.svelte; here each card hangs in a small wood frame with iron corners on the same paper, and every
+	   button / tag is the Prize Medallion's paper slip — copper for the SUPER card, the costlier buy. */
+	.card, .card.hot { border: 14px solid transparent; border-image: var(--sm-card-frame) 50 / 14px / 0 round; border-radius: 0; background: var(--sm-paper) center / cover, #efeadc; }
+	.scene { border-bottom: 3px solid var(--ink); }
+	.body { background: none; }
+	.tag { padding: 2px 8px; border: 5px solid transparent; border-image: var(--sm-slip) 40 fill / 5px / 0 round; background: none; }
+	.buy, .card:not(.hot) .buy { border: 9px solid transparent; border-image: var(--sm-slip) 40 fill / 9px / 0 round; background: none; color: var(--ink); padding: 4px 6px; }
+	.card.hot .buy { border-image-source: var(--sm-slip-copper); }
+	.buy:hover, .buy:focus-visible { outline: none; filter: brightness(1.08) drop-shadow(0 0 5px rgba(196, 125, 96, 0.8)); }
+	.buy:disabled, .card:not(.hot) .buy:disabled { background: none; color: #5a5650; filter: grayscale(1) opacity(0.65); }
+	@media (max-height: 420px) { .card, .card.hot { border-width: 5px; border-image-width: 5px; } .buy, .card:not(.hot) .buy { border-width: 5px; border-image-width: 5px; } }
 	@media (max-height: 700px) { .menu { padding: 12px; } .cards { margin-top: 8px; } .scene { height: 95px; } ul { display: none; } .cost { font-size: 28px; } .foot { display: none; } }
 	@media (max-width: 520px) { .menu { padding: 10px; } h2 { font-size: 22px; } .sub { display: none; } .cards { gap: 8px; } .scene { height: 85px; } .body { padding: 6px; } h3 { font-size: 14px; } .meterlabel { font-size: 9px; } .buy { padding: 7px 4px; font-size: 12px; } }
 </style>

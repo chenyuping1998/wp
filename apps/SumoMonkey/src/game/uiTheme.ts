@@ -8,7 +8,7 @@ import { stateConfig } from 'state-shared';
 // otherwise keeps its defaults for other games in the workspace.
 setUiTheme({
 	fontFamily: GAME_FONT,
-	valueFontFamily: '"SushiReceipt", "Bungee", sans-serif',
+	valueFontFamily: '"SumoReceipt", "Bungee", sans-serif',
 	// Titan One is single-weight; 700 would only get a synthesised bold
 	fontWeight: GAME_FONT_WEIGHT,
 
@@ -488,6 +488,8 @@ if (skin === 'print') {
 			soundOff: 'gbIconSoundOff',
 			autoSpin: 'gbIconAutoSpin',
 			replay: 'gbIconReplay',
+			// 11-25: the drawn filled bolt (sized in the block at the end), not the hairline outline
+			turbo: 'smIconTurbo',
 		},
 
 		// spin: the one solid red thing on the strip, edged in ink like the cards
@@ -498,6 +500,61 @@ if (skin === 'print') {
 		autoSpinsCounterBorder: 0xc47d60,
 		autoSpinsCounterLabel: 0x282828,
 		autoSpinsCounterLabelStroke: 0xefeadc,
+	});
+
+	// ── 11-24 the bar re-made from the game's own painted parts ──────────────
+	// Review 5.7 (v28) "Low quality assets", diagnosis item 1: a flat cream strip
+	// with a black rule, generic icons and dot-matrix digits. Stone picked the
+	// mock 選項_下注列_1124.jpg (「照示意換」): the reel frame's wood as a two-plank
+	// beam with its iron corners, every readout on the Prize Medallion's paper
+	// slip (shared opt-in barCellPlates, so the section rules go), every round
+	// control on the medallion plate (copper centre when ON), Spin on the plate
+	// with a copper centre, and the readout figures in the game's heading face.
+	// Art: design/build_bar_beam_1124.py.
+	setUiTheme({
+		sprites: {
+			bar: 'smBarBeam',
+			barCell: 'smBarCell',
+			base_ticker: 'smBarCell',
+			button: 'smBtnDisc',
+			buttonActive: 'smBtnDiscOn',
+			bet: 'smSpinDisc',
+			buyBonus: 'gbUiBuyBonusStone',
+			buyBonusGlyph: 'gbUiBuyBonusStoneLit',
+		},
+		barSpriteSlice: 150,
+		barCellPlates: true,
+		barCellInset: 7,
+		valueFontFamily: GAME_FONT,
+	});
+
+	// ── 11-25 the controls must read at their real size ──────────────────────
+	// Stone, screenshot of the v38 bar: 「UI Bar這樣讓按鈕都看不到了」. The whole medallion plate left a paper face of only
+	// 0.45 of the button, and the icons (0.62-0.82 of it, in the plate's own ink) landed on its black floral ring: the
+	// autoplay arc read as part of the ring, the turbo bolt as an outline lost in the flowers, Spin's white arrows ran
+	// onto the ivory flowers. Now (design/build_bar_buttons_1125.py) the small controls are the medallion's rings
+	// without the flowers, face 0.69; Spin keeps the flowers, its copper face 0.27; and every icon is sized so its ink
+	// stays inside the face with a margin (ink radius <= 0.30 of the button; sprite ink radii measured 11-25, design/
+	// qa/review_1125). The turbo bolt is the drawn filled icon, not the hairline outline. A disabled control (every
+	// spin) keeps a readable icon: the plate is dimmed less and the icon faded, instead of a dark plate under dark ink.
+	setUiTheme({
+		// (the plates are set in the block above and the turbo icon in the print block's `icons`: setUiTheme is a
+		// SHALLOW assign, so a `sprites` / `icons` given here would replace the whole map)
+		betIconScale: 0.18,
+		iconScales: {
+			autoSpin: 0.69,
+			replay: 0.69,
+			menu: 0.8,
+			menuExit: 0.85,
+			settings: 0.84,
+			info: 0.86,
+			payTable: 0.75,
+			soundOn: 0.79,
+			soundOff: 0.79,
+			turbo: 0.84,
+		},
+		buttonPlateDisabledTint: 0xb4aea2,
+		buttonIconDisabledAlpha: 0.5,
 	});
 }
 

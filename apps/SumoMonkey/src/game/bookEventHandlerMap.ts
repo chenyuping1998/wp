@@ -13,6 +13,7 @@ import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEv
 import type { Position, RawSymbol } from './types';
 import { BOARD_DIMENSIONS } from './constants';
 import config from './config';
+import { actsRemainingMs } from './symbolFrameAct';
 
 // Scatters needed for the feature (game_config freespin_triggers: 3/4/5).
 const SCATTERS_TO_TRIGGER = 3;
@@ -122,10 +123,23 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
+// A Rikishi, torii or Prize Medallion that landed on the last reel is still in its drawn landing act (or a winning
+// symbol in its win act; symbolFrameAct.ts) a few tenths of a second after the reels stop. Each presentation below that
+// clears the board, lifts copies off it or covers it waits for that first: never more than one act (about 0.6 s),
+// nothing when none is running. Idle acts do not count.
+const letLandingActsFinish = async () => {
+	const ms = actsRemainingMs();
+	if (ms > 0) await waitForTimeout(ms + 17);
+};
+
 const expandBoard = async (bookEvent: BookEventOfType<'boardExpand'>) => {
 	if (bookEvent.rows <= stateGame.rows) return;
+	// the dohyo rising slides every row: a landing act still running is let finish first (both callers: the
+	// boardExpand event and banditMeter)
+	await letLandingActsFinish();
 		stateGame.boardExpansion = { active: true, fromRows: bookEvent.fromRows, rows: bookEvent.rows, progress: 0 };
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
+		// the dohyo rises after a DOSUKOI: the rikishi purifies the new ring with salt (frame-by-frame)
+		eventEmitter.broadcast({ type: 'mascotSaltThrow' });
 		await waitForTimeout(450);
 		stateGame.rows = bookEvent.rows;
 		await new Promise<void>((resolve) => {
@@ -145,6 +159,10 @@ const expandBoard = async (bookEvent: BookEventOfType<'boardExpand'>) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		// the previous free spin paid nothing: its landing acts would be cleared by the next reveal a moment after
+		// the stop. Free spins only: a base-game round is started by the player and is never held back. First thing
+		// in the handler, so the stop button is not live on a board at rest.
+		if (bookEvent.gameType === 'freegame') await letLandingActsFinish();
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -177,6 +195,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
+		eventEmitter.broadcast({ type: 'mascotAcknowledge' });
 
 		// One entry per winning SYMBOL, not per line — a ways game has no lines to
 		// enumerate. `positions` already lists every cell that took part, which is
@@ -237,8 +256,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// most players reach it.
 		//
 		// It runs during the 3s bell hold, which is the only stretch of the trigger
-		// long enough to watch him do it; the animation is 2.68s and fits.
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
+		// long enough to watch him do it. Since 2026-11-19 it is the hand-drawn
+		// salt throw (frame-by-frame, ~1.3 s) rather than a skeleton beat.
+		eventEmitter.broadcast({ type: 'mascotSaltThrow' });
 		await waitForTimeout(3000);
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
 		// Three passes of the scatter shake — extended trigger celebration
@@ -304,8 +324,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// shown; this is the second beat of the same spin, and the setWin after it
 	// carries the spin's total.
 	collect: async (bookEvent: BookEventOfType<'collect'>) => {
+		// Base game: the collection draws a copy of every Medallion over its cell and tags over the Rikishi, so a
+		// plate or Rikishi that landed on the last reel finishes its landing act first. Not in the free game: plates
+		// play no landing act there (Symbol.svelte landsWithAct; the collection is the beat), and a Rikishi's act is
+		// over before its tag appears (about 0.9 s into the collection).
+		if (stateGame.gameType !== 'freegame') await letLandingActsFinish();
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
+		eventEmitter.broadcast({ type: 'mascotAcknowledge' });
 		await eventEmitter.broadcastAsync({
 			type: 'banditCollect',
 			// reveal positions carry a padding row on top; the math's do not
@@ -325,6 +350,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// Free spins: a rung adds spins and replaces one low type in later reel draws.
 	// Current-spin Ways and collection were already evaluated from its reveal.
 	banditMeter: async (bookEvent: BookEventOfType<'banditMeter'>, { bookEvents }: BookEventContext) => {
+		// a rung (full-screen ink cut-in) or the dohyo rising (rows slide) can follow a no-win Rikishi landing directly
+		if (bookEvent.levelUp > 0 || (bookEvent.rows && bookEvent.rows > stateGame.rows)) await letLandingActsFinish();
 		stateGame.banditMeter = {
 			count: bookEvent.count,
 			level: bookEvent.level,
@@ -363,6 +390,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateUi.freeSpinCounterTotal = bookEvent.total;
 	},
 	freeSpinEnd: async (bookEvent: BookEventOfType<'freeSpinEnd'>) => {
+		// the outro plaque may follow the last free spin's stop directly
+		await letLandingActsFinish();
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
 
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
@@ -399,9 +428,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
+		// a big win's scrim dims the whole board (Win.svelte)
+		if (winLevelData?.type === 'big') await letLandingActsFinish();
 
 		eventEmitter.broadcast({ type: 'winShow' });
 		winLevelSoundsPlay({ winLevelData });
+		// the arena answers every win from 2x up (review 2026-11-19); the rikishi
+		// answers the same levels in Mascot.svelte
+		if (winLevelData.level >= 4) eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_crowd_cheer' });
 		await eventEmitter.broadcastAsync({
 			type: 'winUpdate',
 			amount: bookEvent.amount,

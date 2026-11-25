@@ -1,3 +1,236 @@
+# Current package — bar controls that read at their real size, PUBLISHED front v39 / math v1 (2026-11-25)
+Stone (crop of the v38 bar): 「UI Bar這樣讓按鈕都看不到了」. The whole Prize Medallion plate as every round control left a
+paper face of 0.45 of the button; icons at 0.62-0.82 in the plate's ink sat on its black floral ring (autoplay arc =
+part of the ring, turbo = hairline outline, Spin's white arrows on the ivory flowers); disabled = dark plate under dark
+ink; the beam's 132/200 iron brackets covered both ends, so menu and turbo sat on iron (D7).
+design/build_bar_buttons_1125.py → sumoUi/button_disc(_on).png (the medallion's rings, lathe-clean radial median, no
+flowers; face .345 radius, art .47) and spin_disc.png (whole medallion x1.16 isotropic, copper face .27).
+uiTheme.ts end block: betIconScale .18, iconScales per icon (ink radius <= .30), buttonPlateDisabledTint 0xb4aea2,
+buttonIconDisabledAlpha .5; print block icons.turbo = smIconTurbo (sumoIcons/turbo.png, filled bolt).
+SHARED components-ui-pixi: theme buttonPlateDisabledTint (0x6b6b6b) / buttonIconDisabledAlpha (1) — defaults = old
+behaviour; UiButton reads them (icon alpha always passed). setUiTheme is a SHALLOW assign: never pass a partial
+`sprites` / `icons` map in a later block.
+build_bar_beam_1124.py: brackets S 76, iron() opened at source size (no hanging post outlines), beam ends inked; the old
+medallion plates now go to design/_unused_static_1125. Gate design/check_bar_buttons.py (build chain, reverse-tested).
+Evidence design/qa/review_1125/bar (cmp_1440.png, cmp_p390.png, v39_states.png, v39_drawer.png, v39_auto_bar.png,
+v39_sizes.png). Stage design/stage_v39_20261125.py, log design/qa/review_1125/upload_v39.log.
+
+# Previous package — warp in-betweening kept only where it beats v36, PUBLISHED front v38 / math v1 (2026-11-24)
+v37 measured against what v36 really showed (hard swap PLUS its lean-in): summed swap jump 54-72 % of v36 per move,
+but 9 swaps were worse. design/sumo_frames/warp_table.py drop_worse() now replays every swap as the game plays it
+(tracks.mjs runs sumoFrameTimeline in node → _tracks.json) and drops a pair (both ways) whose warped swap jumps more
+than 1.05x the v36 lean swap; it keeps its lean. 8 pairs dropped, 290 warps kept (`dropped` list in the json;
+check_frame_warp.mjs accepts it). 3 swaps still 7-28 % above v36, all small (3.5-5.2 k px vs 35 k max), 1-frame holds.
+CastFrames: a cheer release caught mid-push eases the push out over WARP_EDGE frames (residual) instead of snapping.
+B3 preflight WARN on this upload is mtime only (export_frames rewrote identical meta/warp json after the build).
+Stage design/stage_v38_20261124.py, log design/qa/review_1124c/upload_v38.log. Not resubmitted (Stone's call, 11-26 02:56).
+Limits unchanged: stand<->crouch and arm swaps only drop to 75-90 %; stomp landing and salt throw stay a snap by design.
+
+# Previous package — warp in-betweening of the drawn moves, PUBLISHED front v37 / math v1 (2026-11-24)
+CastFrames draws the drawing as a Mesh (21x29) instead of a Sprite; sumoFrameTimeline.warpAt gives, per frame, how far
+to push it toward the next drawing (last min(3, hold/2) frames) or pull it back toward the previous (first frames);
+sumoFrameWarp.ts samples the displacement grid (sumoFrameWarp.json, 28x40 per pair, int8 x 0.5 px, base64) built by
+design/sumo_frames/warp_table.py (DIS optical flow on the shipped atlases, median per cell, blur, scaled until no cell
+squashes below 0.4); export_frames.py runs it; design/check_frame_warp.mjs (in the build chain) fails a stale table.
+No pair for the swap into the shiko / salt cue drawing (snap kept). Lean only where no warp. Anchor read every frame
+(a swap-only read left the first drawing half a body off its foot — caught in game before publish).
+Evidence design/qa/review_1124c: morph_eval.py (offline, real holds), 相撲猴_程式補格對照.mp4, game_v37*/ films + chk_*.jpg.
+Limits: swaps between very different drawings (stand<->crouch, arm swaps) only drop to 75-90 % of the hard swap.
+
+# Current package — MG pump round 8, PUBLISHED front v36 / math v1 (2026-11-24)
+One drawing e_r__q (design/art_request_1124h, pick b, finalize_round8.py) between the MG pump's rest pose and its first
+in-between; export_frames.path() inserts e_<a>__q when present. Steps r->e 0.125, e->q 0.131 (later 0.086-0.134);
+in-game entry swap 30.8 -> 23.4, exit 25.3 -> 19.8 (castfilm/energy, review_1124b/film_c). Only sumo_mg_pump changed.
+
+# Current package — smoother everyday cast hand-overs, PUBLISHED front v35 / math v1 (2026-11-24)
+Stone 「右邊角色平常動作銜接再順一點」. Measured, not guessed: design/qa/review_1124b/tools/probe.mjs logs per frame the
+skeleton clip (SumoFigure root label now carries it), the cast's own part motion and the drawing on show;
+castfilm.mjs + energy.py record the cast region at 60 fps. Changes: sumoMotionScene idle<->idle_weave mixes .32/.4
+(per pair; defaultMix .12 kept for the cued punch); director: acknowledge 1.0 s, a sway within ACK_GAP_MS 1200 of one
+ending is dropped (check_sumo_motion.mjs tests it); Mascot restMixFor: pump .3 / others .15, CastFrames REST_MS
+316 / 160 to match; sumoFrameTimeline.retime borrows only when the lean is non-flat (only mg_pump r>q affected).
+Left: the MG pump's first in-between (q_r__m_r_r1) is ~2x the later steps (rear glove ~50 px vs 10-25) — needs one more
+drawing between r and q (art, offered to Stone); the drawn moves stay ~14-20 drawings/s by design.
+
+# Current package — the bet bar from painted parts, PUBLISHED front v34 / math v1 (2026-11-24)
+Stone picked 選項_下注列_1124.jpg (「照示意換」). design/build_bar_beam_1124.py → sumoUi/bar_beam.png (two planks from the
+frame posts + iron corners, barSpriteSlice 150), bar_cell.png (slip 3.2:1), button_medallion(_on).png, spin_medallion.png.
+uiTheme.ts 'print' block end: sprites bar / barCell / base_ticker (portrait readouts) / button / buttonActive / bet,
+barCellPlates true, barCellInset 7, valueFontFamily GAME_FONT (dot-matrix receipt font no longer used by the bar).
+SHARED (wp-banandit packages/components-ui-pixi): theme `barCellPlates` (default undefined = off), `barCellInset` 14,
+sprites union + 'barCell'; LayoutBottomBar draws four always-mounted plate slots (a growing {#each} re-created its
+items and pixi-svelte appended them LAST, covering the Bet readout) and drops the rules/breather when on; the bar
+message scales to the plate height only when plates are on. Other games: no change (flag off).
+i18n: collectTip shortened to two lines; heistOn / yokozunaOn / freeSpinsOn / introBanditTitle / introBanditBody and
+new introCollectBody / introTierBody / introCapBody / waysTag in 16 languages; FeatureIntro reads them.
+Checked: bar 1440 / 1024x768 / 800x450 en, 1440 de, 390x844 portrait, hover on every control (copper rim, no grey),
+intro de + en at 1440 and 390. Stage design/stage_v34_20261124.py, log design/qa/review_1124/upload/upload_v34.log.
+
+# Current package — v32 + skin robustness, PUBLISHED front v33 / math v1 (2026-11-24)
+- Skin URLs absolute (new URL(base…, document.baseURI)) + preloaded; paper-colour gradient under the panel paper.
+  Checked served from a sub-path (dist root on :4232, game at /sumomonkey-v33a/) and with the skin images blocked.
+- Short screens (max-height 420): panel rim 3px, chip slips 2px (a later @media block so it beats the slip rules) —
+  the layout at 400x225 now equals v29 (v29 already cut the bet-amount row there: pre-existing).
+- Copper slips keep copper on :hover (hover selectors outranked the copper ones).
+- fonts.ts: SumoReceipt loaded from new URL('fonts/sumo/…', document.baseURI) — '/fonts/…' 404'd under a sub-path, so
+  on the platform the bar had been in a fallback face. Same bug in live Sushi Monkey (hands-off).
+- i18n: firstSpin / nextSpins / plateUpgrade / chefMeter now 16 languages; FS ticket rowsCount / maxLevel / meterReward;
+  each cut-in line and the ticket line shrink to their room (fitWidth / progressFit).
+- Captured on the packaged build: menus 1440 (+ hover rest/hover), 390x844 pay table / settings / buy, 400x225 buy /
+  bet / auto (vs v29), cut-in de/fr/ru/fi/pl/hi/ja, FS ticket de portrait, 7 rows 1440 + 390. Not captured: the
+  insufficient-balance notice and the error dialog (MAX bet was affordable), 320x568, rules at 400x225.
+  Stage design/stage_v33_20261124.py, log design/qa/review_1124/upload/upload_v33.log.
+
+# Previous — board backing + painted panels, PUBLISHED front v32 / math v1 (2026-11-24)
+After review 5.7 "Low quality assets" on v28 (v29–v31 not yet reviewed; resubmission unlocks 11-26 02:56, Stone's).
+Stone 11-24 「照你的繼續做」. Only the game's own painted parts; no new generated art.
+- Board (BoardFrame.svelte): gbFrameBg (flat cream square) replaced by smBoardPlanks (charcoal-stained planks from the
+  frame posts) + smCellWell1-3 (one paper well per cell), in the board's own coordinates (same transform as
+  BoardContainer) and masked like BoardMask, so wells follow the 140 grid at 4-7 rows and through the dohyo rise.
+  Drawn under gbFrameEdge. frame_bg.png moved to design/_unused_static_1124 (the builders read it).
+- Medallion value (SackBadge.svelte) and the Rikishi's collected-value tag (BanditCollect.svelte): painted paper slips
+  (l2_k plaque with the K painted out): smSlipPaper / Copper (>=10x) / Red (>=100x), smSlipWide. Ink count digits.
+  Builder design/build_board_wells_1124.py.
+- Panels (Modals.svelte block "11-24 PAINTED PANELS" + ModalPayTable / ModalGameRules / ModalBuyBonus /
+  ModalBuyBonusConfirm): reel housing frame as CSS border-image (sumoUi/panel_frame.png, slice 84, 52px / 30px on
+  small screens, round), board paper ground (panel_paper.jpg), slips as border-images for buttons / rows / chips
+  (sumoUi/slip_css*.png: the slip with a plain middle), buy cards in card_frame.png. URLs handed in as CSS custom
+  properties (--sm-*) through $app/paths base. Builder design/build_menu_skin_1124.py.
+- i18n: rowsChange / spinsBadge / dohyoRise keys (16 languages) for the cut-in and the rise caption.
+- Checked on the packaged build (dist/sumomonkey-v32a, served by a ThreadingHTTPServer with a 256 queue: the plain
+  http.server dropped connections and showed fake load failures): 1440 base + medallion round + FG to 7 rows, small win,
+  JA cut-in, idle at 1024x768 / 800x450 / 400x225, 390x844 FG; menus at 1440 (all) and 390 (pay table, settings, buy). Frame-act webps are alpha-cut.
+  Evidence design/qa/review_1124/ (mock_board.jpg, mock_medal.jpg, shots/). Stage design/stage_v32_20261124.py,
+  upload log design/qa/review_1124/upload/upload_v32.log; v31 backup _upload_backups/SumoMonkey-before-v32-20261124-172718.
+- Left: the bet bar (Stone 先不動; mock offered 11-24), store thumbnail / cover still the 11-10 art.
+
+# Current package — v30 + painted transition doors, PUBLISHED front v31 / math v1 (2026-11-23)
+FG transition (TransitionAnimation.svelte, keys smDoor / smNoren unchanged): door.png and noren.png rebuilt by
+design/build_door_1123.py from sumoFrame/frame_edge.png (posts → planks, frame nine-sliced), sumoSymbols/p.png (half
+crest on the meeting stile) and sumoV9/nobori_* + shide_rope (noren). Originals in design/_backup_door_1123. Checked in
+the packaged build at 1440 and 390 (design/qa/review_1123/doors_*). gbShutter / gbFsSign (flat) are still in
+assets.ts but never drawn.
+
+# Previous — v29 + look options A/B/C, PUBLISHED front v30 / math v1 (2026-11-23)
+Stone picked all three mocked options: A DOSUKOI cut-in (BanditMeter.svelte) on the painted board v9Dosukoi, content
+laid into its well (wl/cutX/textLeft in the script), BoardScrim, no own SumoFigure (the side cast punches on
+banditLevelUp), no extra どすこい! text; B Scatter layers smSPlate / smSRibbon in SymbolSprite + SymbolWinAnim (always
+mounted; art + act in their own Container so the ribbon stays on top), paytable smSIcon
+(design/build_scatter_badge_1123.py); C wells textured by design/texture_wells_1123.py (re-runs from
+design/_backup_wells_1123). Checked: cut-in phases 1440 en + 390 ja (cutin_*), board/win/FG card (sweep30).
+Left (doors done in v31): Medallion value pill, flat board backing, the bar;
+cut-in "ROWS"/"SPINS" words are English in every language (pre-existing).
+
+# Previous — review 5.7 code-only round, PUBLISHED front v29 / math v1 (2026-11-23)
+Review on v28: 5.7/9, only "Low quality assets", no comments (animation tag gone). Bounty Blade passed 2★ after the
+same 5.7 (its fix list = template). Diagnosis design/qa/review_1123/診斷_1123.jpg. Stone chose: code fixes + make the
+drawn cast smoother in code; bet bar 先不動 (its dot-matrix digits too); no new art this round.
+- Drawn moves (CastFrames.svelte, sumoFrameTimeline.ts leanAt/retime, sumoFramesMeta `lean`): over the last 4 frames
+  of a hold the drawing squashes about the foot line / shears (feet fixed) toward the next drawing (65 % of the gap,
+  pixel-clamped inside the move's union bounds offline by design/sumo_frames/lean_table.py — export_frames.py runs it);
+  a 2-frame hold before a big step takes a frame from the next drawing. Stomp landing stays a snap. Never blends two
+  drawings (double exposure). Offline prototype + mp4s: design/qa/review_1123/tools/proto_tween.py, tween/.
+- Hand-over: the skeleton eases to the idle's first frame (= rest drawing; SumoFigure rest/restMix/restFreeze →
+  sumoMotionScene.toRest) for 160 ms, the drawing fades in 90 ms, the move's clock starts after; at the end the
+  skeleton is snapped to idle 0 under the drawing and the drawing fades out. shiko → cheer: no fades
+  (director.nextDrawn). A plain crossfade at an arbitrary idle phase showed doubled gloves — don't go back to it.
+- First drawing is placed synchronously at init (it used to render one frame at the parent origin).
+- PromptTag.svelte (painted win_tag + ink text, measured fit, bigger in portrait) under the big-win plaque, the FG
+  intro / total cards and on the intro screen; BoardScrim.svelte replaces the full-canvas 50 % black on FG cards.
+- Paytable H2–H4 names; fonts/sushi → fonts/sumo (SumoReceipt; OFL files kept); Sushi sprites/spines moved to
+  design/_unused_static_1123 (not shipped). Upload 3 + 179 deletes + 9 moved, re-plan 0; preflight 0 FAIL / 2 WARN.
+- Checked on the packaged build: every frame MG big win 1440 (entry/exit sheets f29_entry/exit.jpg), turbo, FG moves,
+  intro / big win / FG intro card at 1440, 1024×768, 800×450, 400×225, 425×812, 390×844, de + ja; menus no network
+  errors. Pixel bounds of every lean ≤ union bounds (0 px).
+- Open (need Stone): look options mocked in design/qa/review_1123/選項_外觀_1123.jpg — A DOSUKOI cut-in on the
+  painted card (sumoV9/dosukoi.png, unused since 11-19; the cut-in is a code-drawn white quad + full-canvas dim),
+  B Scatter star plate + SCATTER ribbon (C6), C paper texture in the flat plaque wells; also flat FG transition doors
+  (sumoScene door/noren/shutter), Medallion value pill, flat board backing, the bar. The receipt font loads from an
+  absolute /fonts/sumo/… path — not verified on the platform.
+
+# Current package — FG opening row filled, PUBLISHED front v22 / math v1 (2026-11-16)
+
+The expanded FG opening now renders its existing top-padding symbols instead of leaving the first row empty.
+Rises by 2–3 rows also receive ordinary inter-spin preview symbols above that native padding. Masks reveal the
+cells smoothly; the next authoritative reveal removes the extra preview. No paying board, book coordinate,
+collection value, math, symbol art or character motion was changed.
+
+Verified on desktop 1440×900 and portrait 390×844: complete 4/5/6/7-row layouts, real SUPERBONUS opening (5 rows,
+4 source rows), then the first real FG reveal. All first-reveal symbols/prizes match the book, offset returns to 0,
+and no preview cells remain. Console/HTTP errors: 0. Full build and partial-expansion coverage check passed.
+Staged frontend: 433 files, 3 changes + 1 obsolete bundle removed; hashes match the tested build without the QA stub.
+Math v1, audio and platform thumbnail/cover remain unchanged. Existing audio B10 remains explicitly authorized.
+Platform frontend UPDATED: v22, confirmed by publish receipt and get_game. Math remains v1. No approval is open; no submission requested.
+Evidence/source: art-source/fg-row-20261116/; screenshots: preview-fg-opening-desktop.jpg and preview-fg-opening-mobile.jpg.
+Backup: /Users/stone/stake-engine/_upload_backups/SumoMonkey-before-fg-row-20261116-232429/
+
+---
+
+# Current handoff — Dragon Tide-inspired character playback, PUBLISHED front v21 / math v1 (2026-11-16)
+
+Sumo Monkey now evaluates its existing official Spine 4.3 rig live, with bone/IK mixing, a 0.30s celebration entry,
+0.12s action entry and 0.24s return. Punches finish, repeated rewards coalesce, small wins/collections use a short
+planted-foot stance reaction, and line replays no longer trigger hit/recoil. Idle phase continues across actions.
+The approved v20 source art, six authored clips, weighted shoulders, placement and punch reach are unchanged.
+App-local official 4.3.13 runtime is isolated; shared 4.2 packages and Dragon Tide are untouched.
+
+Verified: full build, director cases, all six native clips, 465 transition frames/cast, all shoulder geometry guards,
+78 authored and 73 transition render samples/cast, grouped silhouette review, desktop MG/FG and portrait DOSUKOI,
+and 16 actual game-renderer native captures with no errors or visible new fringe/gap.
+Staged frontend: 433 files, 3 changes + 1 obsolete bundle removed; hashes match the tested build, without local QA stub.
+Audio B10 is the existing explicitly accepted reuse; math v1 and thumbnail/cover remain unchanged.
+Platform thumbnail/cover are not updated. Platform frontend UPDATED: v21, confirmed by publish receipt and get_game; math stays v1. No approval is open.
+Current evidence/source: art-source/motion-dragon-20261116/; current playback preview: sumo-current-motion.gif.
+Raw Spine clips remain in spine43/{mg,fg}; the extra 播放銜接.gif documents game mixing.
+Backup: /Users/stone/stake-engine/_upload_backups/SumoMonkey-before-dragon-motion-20261116-224222/
+
+---
+
+# Sumo Monkey — shoulder connection repair, 2026-11-16 (PUBLISHED front v20 / math v1)
+
+Stone: 出拳的手跟肩膀連接處非常分離感；完成後上傳發布。
+The front upper-arm region was one rigid piece rotating over the chest. Its shoulder root now shares weights with
+the chest only around their painted overlap, with a smooth spatial falloff; the distal upper arm, elbow, fist,
+all original bones/constraints/animations/draw order, source pixels and character placement remain unchanged.
+Both MG and FG are repaired. No new shoulder overlay and no reduction in the punch's reach.
+
+Rebuild: `node design/sumo_generate_motion.ts --no-gif` → `node design/sumo_export_motion.ts` →
+`/Applications/anaconda3/bin/python3 design/check_sumo_shoulders.py --prove-guard` →
+`/Applications/anaconda3/bin/python3 design/sumo_preview_motion.py` → `pnpm build`.
+The official spine-motion CLI still builds the existing rig; `sumo_skin_shoulders.ts` adds the source-configured
+weighted mesh. The 4.3 runtime evaluates its actual vertices; SumoFigure draws and blends that bake as a Pixi mesh.
+The kit report covers retained bones/motions; `geometry-check.json` covers the final weighted mesh.
+
+Validation: 1,225 sampled poses and transitions per cast, no folded ink triangles; normalized triangle area
+MG 0.504–1.190, FG 0.476–1.266. A deliberately damaged ink triangle was rejected. All 14 source PNGs per cast,
+original motion and placement match v19; the other 13 layers retain their original affine bakes exactly.
+78 rendered samples per cast cover all six clips at 0.12 s intervals and endpoints. Desktop 1440×900 MG/FG
+punch/celebrate and portrait 390×844 DOSUKOI cut-in passed with zero runtime/HTTP errors.
+Evidence: `design/qa/shoulder_20261115/` (task began 11-15); compiled QA shell `dist/sumomonkey-shoulder1116`.
+
+Full build passed; 13 existing type diagnostics remain below baseline. The older symbol-mesh guard skips on the
+missing Windows pngjs path; the new shoulder guard runs on this Mac and is part of the build chain.
+Preflight retains the existing B10 (39/39 audio files equal SushiMonkey), explicitly accepted by Stone for this
+release (「本次沿用既有音效並發布」). Existing audio is unchanged. The platform was read back as front v20 / math v1,
+no approval open. Staging script:
+`design/stage_shoulders_20261116.py`; frontend delta was 3 uploads + 1 obsolete bundle deletion, with 430 files reused.
+Thumbnail/cover source drawing is unchanged; platform store images have not been updated.
+Rollback source: `_upload_backups/SumoMonkey-before-shoulder-20261115-235625/`.
+
+
+Release confirmed: uploaded 9,903,774 bytes; scratch 433 files; replan 0 uploads / 0 deletes. Publish returned
+front v20 and get_game confirmed v20 / math v1. No approval was open, so no approval version was changed.
+Receipts: design/qa/shoulder_20261115/{publish-log.jsonl,release-result.json}; packaged copies are in
+upload/SumoMonkey/art-source/shoulder-20261116/.
+
+
+2026-11-16 follow-up, Stone「有怪怪的毛邊嗎 有的話修一下」: audited both casts' source edges on light/dark
+backgrounds, all six motion samples and 14 native Pixi extracts. No confirmed abnormal fringe, detached fragment
+or joint exposure in the reviewed actual renders; normal short-fur ink/highlights retained. No art/code changes
+and no new publication. Platform read back front v20 / math v1. Evidence: design/qa/fringe_20261116/.
+
+---
+
 2026-10-26 發布已驗證：frontend v5 / math v1；平台縮圖／封面未更新。
 
 # Sumo Monkey — 手臂修正，2026-10-26
@@ -662,3 +895,116 @@ SKILL.md, AGENTS.md. Staged with design/stage_elbow_20261111.py (4 changed + 1 b
 Preflight: pre-existing B10 audio FAIL only. Waiting for Stone's upload go-ahead. Backups: _upload_backups/SumoMonkey-before-elbow-20261111/.
 Stone 「上傳發佈」: upload_publish_front.py (log _upload_backups/SumoMonkey-before-elbow-20261111/upload_log.json) —
 4 up + 1 delete (429 unchanged), scratch 433, replan 0/0, **published front v18**; math v1, approval not open, nothing submitted.
+
+
+## 2026-11-11 night → 11-12 — arm joints rebuilt, MG + FG (PUBLISHED front v19, math v1)
+
+Stone (in-game screenshot, MG celebrate frame 7): 「相撲猴手還是有怪怪的邊啊 尤其是連接處 整個修好打包上傳發布」.
+Cause: rigid arm parts not shaped for the angles they really turn through. MG: forearm's inked proximal end = seam + step
+under the elbow (celebrate), forearm inner bulb swung out at −36 (punch wind-up), upper arm lateral side (under the glove at
+rest) had a step at y 520 + a straight x=900 cut, shoulder cap = the 11-09 straight move/ink line (flat top + vertical wall in
+punch), slits between glove outline and cuff = white chips, wrist tuft between thumb and cuff = spike on the punch's top
+line. FG: upper arm stopped short of the elbow pivot (tail at −36, straight wedge at +46), lateral notch, straight x=600
+edge + jags at the shoulder/pec, thumb rim with no ink.
+New tooling in 角色生圖_相撲猴/四肢加粗_20261107/拆層/joint_1111/: canvas_motion.py (game motion in canvas space; T = baked
+matrix × translate(−crop) is crop-independent, so edited full-canvas layers preview exactly as the game will show them),
+sweep.py / sweepcmp.py (child rotated about the pivot through the real angle range), exposure.py / visany.py (edges or
+pixels hidden at rest that show in motion), compare.py / gamecmp.py / zoomcmp.py / semi.py (layer of semi-transparent
+pixels per frame), render_frames.py + ../motion/silhouette_diff.py, try.sh (apply ops_<C>.json to a base copy).
+New fix_layers.py ops (appended to fixes_MG/FG.json; FIX_LAYERS_DIR/FIX_CFG env for trial runs): ball_joint (parent owns
+disc R round the pivot, hidden end trimmed/rounded; child keeps its side ∪ disc, inner side cut along a drawn inner_line;
+cut pixels go into the parent where backed with the old overlap line re-furred; cut edge feathered where the parent covers it
+at every angle of `range`, inked where it does not; islands merged), drop_islands, fill_gaps, light_specks, edge_ink,
+ink_holes, rim_ink, retexture (MG throat: one continuous fur texture on neck + torso hidden fills), side_outline
+near_line_only. R: MG 58 (52 made a two-ball elbow at rest), FG 50. Shoulder cap MG: arc round shoulderF R 105.
+Rebuild reproduces the trial byte-for-byte; only arm_front_upper/lower, fist_front (both), MG neck/torso/fist_back changed.
+Pipeline: install 14 layers → trim → generate (kit 可以用 both) → export (canvas transforms = v18 within 0.01 px) →
+placement (unchanged) → pnpm build OK. Playtest shell dist/sumomonkey-joints1111 (launch config, port 4196); headless
+capture design/qa/joints_20261111/sumo_cast_cdp.mjs (--port, --cutin forces BASE.levelUp and clicks through the FS intro).
+QA evidence design/qa/joints_20261111/ (00–14). Left as is: MG elbow tip shows as a small rounded point at +54 (anatomical,
+outline continuous); MG throat rest-visible drawn patches (visible at rest, not part of this fix).
+Staged with design/stage_joints_20261111.py (12 changed + 1 bundle removed; math/thumbnail/cover unchanged; backup
+_upload_backups/SumoMonkey-before-joints-20261111/). Preflight: pre-existing B10 FAIL only (audio = SushiMonkey) + old WARNs
+A5/A8/B9. Uploaded 12 + 1 delete (421 unchanged), scratch 433, replan 0/0, **published front v19**; math v1, approval not
+open, nothing submitted.
+
+## 2026-11-19 — Review 5.3/9 rework (static background, symbol wins, character animation): PUBLISHED front v25 / math v1
+Review (on v23/v24): Low quality assets ×2, Poor animations ×2 — "background too static, symbol win animations could be
+improved, character animations could be improved". Stone: code + Codex art together, frame-by-frame big moves, cast not
+dimmed, sumo audio, upload + publish without asking (front only).
+- Background: new MG/FG plates + portrait plates (v9*), moving objects in plate pixels (SumoArenaObjects.svelte: tassels,
+  lanterns, crowd over the rail that cheers on 2x+, two rippling nobori meshes NoboriMesh.svelte, shide, sparrow).
+- Wins: WinCellFrame (ink/salmon frame with running beads, symbol snaps inside it), small-win wooden tag, painted plaques
+  BIG…MAX and FG intro/total cards (amounts in the painted wells), big-win scrim on the board only (cast keeps celebrating).
+- Cast: director actions jab (2–15x), hold (celebrate while the plaque is up), shiko (big win) and salt (FS trigger, dohyo
+  rise) as hand-drawn frames (CastFrames.svelte, sumoFrameTimeline.ts, sumoFramesMeta.json; design/sumo_frames). Portrait
+  now shows the cast waist-up behind the board.
+- Frames: keys round 1 (art_request_1119), 27 in-betweens round 2 (art_request_1119b; specks dropped, tone-matched to keys,
+  _raw_m backups), shiko peak + its in-betweens redrawn round 3 (art_request_1119c) because MG's back left the screen and FG's
+  foot went behind the big-win plaque. Measured on screen: MG within 1–2 px of the right edge at 1440/1280/1024, FG foot clear
+  of the plaque.
+- Audio: sumo set in static/assets/audio/sumo (Sushi audio removed; preflight B10 now PASS).
+- Evidence: design/qa/review_1119/film_v25final (5 sizes, all beats, 0 console problems) + final_sheets/, 決策_踩地超出範圍.jpg.
+- Staged design/stage_review_20261119.py (backup _upload_backups/SumoMonkey-before-review1119-20261119-155911; 134 changed,
+  42 removed; math/thumbnail/cover unchanged). Preflight 0 FAIL; WARN A5 (old flat transition art door/fs_plate/noren/
+  shutter) and A9 (Sushi in font paths/comments) are pre-existing. Uploaded 521 files, **published front v25**; nothing
+  resubmitted. Not done: DOSUKOI card c3 unused (cut-in layout differs), painted titles are English-only like before.
+
+## 2026-11-19 evening — after v25: 「有點卡」+「慶祝還是原本的動作」 → round 4–6 (IN PROGRESS, not uploaded)
+Measured: the game holds 60 fps; the drawn moves changed drawing only every 67–167 ms (~10/s). Stone chose (both
+recommended): double the in-betweens + code micro-motion on holds; drawn sumo cheer for the big-win plaque and a drawn win
+pump for 2–15x (idle stays on the skeleton).
+- Code: sumoFrameTimeline (holdsFor picks the table by the non-q count, q_ in-betweens split the previous slot; holdBreath
+  moving holds about the pinned foot; cheerTrack/pumpTrack from key-to-key segments), CastFrames (track mode, release exit =
+  the current cycle walked back with loops erased, falls back to the skeleton when an atlas did not load), director
+  (DRAWN/RANK, queue so shiko→cheer both survive, release drops a stale shiko+cheer, punch cuts a pump or a releasing cheer
+  because the medallion leaves on the transition clock; check_sumo_motion updated: celebrate = drawn pump), Mascot (landscape
+  placement = v25; a drawn move may only use the 6-px margin, step-in beyond it), assets.ts v9Frames{Mg,Fg}{Cheer,Pump}.
+- Art: round 4 (art_request_1119d) keys picked mg c1c2=b,c3c4=b,pump=a; fg c1c2=a@0.87 (head drawn 5% big, matched on the
+  body), c3c4=b, pump=b (sumo_frames/finalize_cheer_keys.py), tone-matched to the rest render (tone_keys.py, _pre_tone/).
+  54 doubling in-betweens cut (finalize_dbl.py, _raw_q/). Size: the generator draws the middle figure 1–5% small →
+  fit_scale.py (head SIFT when both neighbours agree, else silhouette) refitted the round-2 mids (_pre_fit_m/) and all q_.
+- Round 5 (art_request_1119e, 12 mids of the cheer/pump segments) sent to Codex; finalize with
+  `art_request_1119e/finalize_round.py art_request_1119e`. Round 6 (art_request_1119f): build_round6.py (24 quarters, needs
+  round-5 mids) + build_redo.py (9 doubling in-betweens that came back lopsided, already built in redo_*/); finalize with
+  `finalize_round.py art_request_1119f`. Then export_frames.py, build, film 5 sizes, stage (new stage script after
+  stage_review_20261119.py), preflight, upload + publish front (v26).
+- QA so far (keys-only cheer): placement identical to v25 at 5 sizes (probe_cast_fit vs a v25 stub on :4201); MG shiko
+  right edge 1439.98 at 1440; portrait/FG moves on screen and under the FS ticket; exit ends on r then skeleton. Note: the
+  cast atlases decode to ~118 MB (was ~52 MB), ~145 MB after round 6; not tried on a real phone yet.
+
+## 2026-11-20 — rounds 5–6 cut in + symbol frame acts: PUBLISHED front v26 / math v1
+- Rounds 5 (12 mids) and 6 (24 quarters + 9 redrawn doubling in-betweens) cut with the costume key
+  (`art_request_1119f/finalize_v26.py`, FRAME_ANIM_KEY=costume: the 11-19 round-5 cut had left 3–110 magenta px per drawing
+  in hair gaps); then `depink_v26.py --all` recoloured the few magenta pixels trapped inside figures (crotch / cuff pockets;
+  keys had alpha-1 residue too). Previous drawings kept in `sumo_frames/<action>/_pre_v26/`; backup of all frames + meta +
+  atlases: `_upload_backups/SumoMonkey-before-v26-frames-20261120/`.
+- Spacing (silhouette t, as build_redo.py): every redo is closer to the middle than the round-4 drawing it replaces (kept all
+  9). One quarter dropped: `fg_cheer/q_m_r_c1__c1` (t=0.17, near-copy of m_r_c1; the FG crouch r→c1 still drops in the last
+  step because the generator kept every in-between standing) → `fg_cheer/_dropped_v26/`. Sizes checked by foot width (constant).
+- export_frames.py: cheer 17/16 drawings, pump 9/9; bounds unchanged except cheer (inside the shiko's) → placement identical to
+  v25 at 1440/1280/1024/390/425 (probe_cast_fit vs v25pub). Atlases ≤ 2048×3232; cast drawings ~148 MB GPU in all.
+- Packaged build (dist/sumomonkey-v26): pump changes drawing every 33–50 ms (top hold 266 ms), cheer every 50 ms (roar hold
+  433 ms by design), no long frames; film_v26 at 5 sizes 0 console problems; FG shiko/cheer in free games stays right of the
+  reels (min x 1057 vs reel right 1039 at 1440). Symbol frame acts on the packaged build (`design/qa/1120-symbol-frames/
+  packaged_v26`, actlog.mjs + analyze.py): FG 22/22 ×2 sizes, hold 94/94 and 39/39, win + settled 19/19 (+1 open at log end);
+  Buy Bonus path (`review_1119/tools/probe_buy.mjs`) played through, drawings 2–7 seen. Comparison:
+  design/qa/review_1119/v26_對照_慶祝與舉拳.jpg.
+- Staged `design/stage_v26_20261120.py` (61 changed + 1 removed), preflight 0 FAIL / 2 WARN (A5, A9 pre-existing), uploaded
+  via `design/upload_publish_front.py` (now takes SUMO_MAX_UP / SUMO_MAX_DEL), re-plan 0, **published front v26**. Not
+  resubmitted. Not verified: real phone memory, turbo at 390 on the packaged build.
+- **v27 (same day, PUBLISHED front v27 / math v1)**: five MG drawings back to their cut size (`art_request_1119f/unfit_v26.py`:
+  mg_cheer q_m_c1_c2__c2 and q_r__m_r_c3, mg_pump m_r1_r2 + its two quarters). fit_scale's head read fails when the head is
+  thrown back roaring or an arm crosses it; the stance of the planted feet showed the raw cut was right (pump r1–r2 path
+  549,568,561,565,556 fitted → 549,558,551,556,556). Lesson: check fit results against a second measure (stance / foot width)
+  before accepting. FG pump seen in free games on the packaged build (book 25757: x 1103–1416, reels end 1039). Previews in
+  upload/ refreshed from film_v27; comparison design/qa/review_1119/v27_對照_慶祝與舉拳.jpg; crouch question picture
+  design/qa/review_1119/v26_蹲下一步到底.jpg (FG r→c1 / MG r→c1 still drop in the last step — round 7 or accept: Stone).
+- **Round 7 requested (Stone 11-20 「補第 7 輪」)**: `design/art_request_1120g/` — half-crouch redraw of q_m_r_c1__c1 for FG and MG,
+  2 candidates each; message in MESSAGE_to_codex.txt (copied to Stone's clipboard). On delivery: pick per cast (head top
+  nearest FG ~820 / MG ~822, stance within 2 %), `finalize_round7.py <fg> <mg>`, export, build, packaged checks, stage v28
+  (copy stage_v27_20261120.py), preflight, upload + publish without asking.
+- **v28 (11-20 evening, PUBLISHED front v28 / math v1)**: round 7 delivered (a/b per cast), picked b/b — FG q_m_r_c1__c1 head
+  top 835 (t 0.48), MG 846 (t 0.42, stance 593 vs 611/596); `finalize_round7.py b b` (costume key, clean_match, no head fit,
+  depink). FG cheer has 17 drawings again. Placement = v25 (1440, 390), cheer gaps 33–100 ms, FG cheer in free games right of
+  the reels. Staged stage_v28_20261120.py (7 + 1 delete), preflight 0 FAIL, published v28. Evidence v28_蹲下段落.jpg.

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "mgsa_f4_f5",
+    "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119b/mg_salt/mgsa_f4_f5-a.png",
+    "source": "/Users/stone/.codex/generated_images/01a1f239-4bc8-7933-bdac-112dbd2daa06/exec-e16ace6d-7ac8-4de5-94f3-c9732bbbdb7b.png",
+    "reason": "中間姿勢太靠近相鄰關鍵格；依同一提示詞重生",
+    "rejected_output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119b/rejected/salt-45-first-pass/mgsa_f4_f5-a.png"
+  },
+  {
+    "id": "fgsa_f4_f5",
+    "output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119b/fg_salt/fgsa_f4_f5-a.png",
+    "source": "/Users/stone/.codex/generated_images/01a1f239-4bc8-7933-bdac-112dbd2daa06/exec-325d0bcc-fe8c-4dd6-a42e-37334fe73426.png",
+    "reason": "中間姿勢太靠近相鄰關鍵格；依同一提示詞重生",
+    "rejected_output": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1119b/rejected/salt-45-first-pass/fgsa_f4_f5-a.png"
+  }
+]

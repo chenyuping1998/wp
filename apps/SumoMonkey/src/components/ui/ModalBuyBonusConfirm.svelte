@@ -135,6 +135,28 @@
 	.inked .ok { color: var(--paper); }
 	.ok:hover, .ok:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 	.ok:active { transform: translate(2px, 2px); }
+	/* 11-24 painted (review 5.7 "Low quality assets"): the reel housing frame on the board's paper, like every
+	   panel (Modals.svelte), and the confirm button the Prize Medallion slip — copper for the SUPER buy */
+	.ticket {
+		border: 52px solid transparent;
+		border-image: var(--sm-frame) 84 / 52px / 0 round;
+		background:
+			var(--sm-paper) center / calc(100% - 28px) calc(100% - 28px) no-repeat,
+			linear-gradient(#efeadc, #efeadc) center / calc(100% - 28px) calc(100% - 28px) no-repeat;
+		background-origin: border-box;
+		box-shadow: none;
+		padding: 6px 10px 4px;
+		filter: drop-shadow(0 10px 16px rgba(20, 18, 16, 0.5));
+	}
+	.ok, .inked .ok { border: 9px solid transparent; border-image: var(--sm-slip) 40 fill / 9px / 0 round; background: none; color: var(--ink); }
+	.ticket:not(.inked) .ok { border-image-source: var(--sm-slip-copper); }
+	.ok:hover, .ok:focus-visible { outline: none; filter: brightness(1.08) drop-shadow(0 0 5px rgba(196, 125, 96, 0.8)); }
+	@media (max-width: 520px), (max-height: 520px) {
+		.ticket { border-width: 30px; border-image-width: 30px; background-size: calc(100% - 16px) calc(100% - 16px), calc(100% - 16px) calc(100% - 16px); padding: 4px 6px 2px; }
+	}
+	@media (max-height: 420px) {
+		.ticket { border-width: 6px; border-image-width: 6px; background-size: 100% 100%, 100% 100%; }
+	}
 	@media (max-width: 520px), (max-height: 520px) {
 		.ticket { padding: 14px 14px 12px; }
 		h2 { font-size: 20px; margin-bottom: 8px; }

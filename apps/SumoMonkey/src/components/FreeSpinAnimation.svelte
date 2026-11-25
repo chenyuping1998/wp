@@ -9,40 +9,49 @@
 
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
-	import { SIGN } from '../game/meshWin';
-	import { SIGN_CANVAS, signTextOffset, type SignEnv } from '../game/meshWin/fsSign';
-	import type { Pose, Rig } from '../game/meshWin/meshRig';
-	import PropMesh from './PropMesh.svelte';
+	import v9Layout from '../game/sumoV9Layout.json';
+	import PromptTag from './PromptTag.svelte';
 
 	// Jungle-military plank sign (gbFsSign, 920×720) that drops in from the top
 	// and settles with a swing. Children render at the sign's text area center.
 	type Props = {
 		children: Snippet<[{ sizes: Sizes }]>;
 		settlement?: boolean;
+		/** the DOSUKOI board instead of the free-spins ones */
+		dosukoi?: boolean;
+		/** hang the "press anywhere" tag under the card (2026-11-23) */
+		prompt?: boolean;
 	};
 
 	const props: Props = $props();
 
 	const context = getContext();
-	const SIGN_RATIO = 1600 / 1000;
-	const SIGN_WIDTH = SYMBOL_SIZE * BOARD_DIMENSIONS.x * 0.98;
-	const SIGN_SIZES = { width: SIGN_WIDTH, height: SIGN_WIDTH / SIGN_RATIO };
-	// THE PAPER, MEASURED ON EACH BOARD (1600x1000 source px, 2026-10-06).
-	// This used to be the old jungle sign's plank ratios (920x720 canvas,
-	// 100..820 x 130..670, nudged down 6%), which put "TOTAL WIN" up on the new
-	// board's top beam. Inset past the pins / the clip-on receipt / the cloth.
-	// Re-measure whenever the board art changes.
-	const PAPER = props.settlement
-		? { x0: 260, y0: 300, x1: 1350, y1: 860 }
-		: { x0: 140, y0: 300, x1: 1400, y1: 870 };
+	// PAINTED CARDS (review 2026-11-19, "Low quality assets"): FREE SPINS, TOTAL
+	// WIN and DOSUKOI! boards hanging from two ropes, title brushed into the art;
+	// the count / amount goes in each board's blank ivory well, measured by
+	// design/build_review1119_assets.py (game/sumoV9Layout.json). The board's
+	// own body (below the ropes) is what centres on the reels.
+	const CARD = props.dosukoi ? v9Layout.dosukoi : props.settlement ? v9Layout.fg_total : v9Layout.fg_intro;
+	const CARD_KEY = props.dosukoi ? 'v9Dosukoi' : props.settlement ? 'v9FgTotal' : 'v9FgIntro';
+	const [CW, CH] = CARD.size;
+	const SIGN_WIDTH = SYMBOL_SIZE * BOARD_DIMENSIONS.x * 1.02;
+	const K = SIGN_WIDTH / CW;
+	const SIGN_SIZES = { width: SIGN_WIDTH, height: CH * K };
+	const BODY_CY = (CARD.body[1] + CARD.body[3]) / 2;
+	const ANCHOR = { x: 0.5, y: BODY_CY / CH };
 	const TEXT_AREA = {
-		width: SIGN_SIZES.width * ((PAPER.x1 - PAPER.x0) / 1600),
-		height: SIGN_SIZES.height * ((PAPER.y1 - PAPER.y0) / 1000),
+		width: (CARD.well[2] - CARD.well[0]) * K,
+		height: (CARD.well[3] - CARD.well[1]) * K,
 	};
 	const AREA_CENTER = {
-		x: SIGN_SIZES.width * ((PAPER.x0 + PAPER.x1) / 2 / 1600 - 0.5),
-		y: SIGN_SIZES.height * ((PAPER.y0 + PAPER.y1) / 2 / 1000 - 0.5),
+		x: ((CARD.well[0] + CARD.well[2]) / 2 - CW / 2) * K,
+		y: ((CARD.well[1] + CARD.well[3]) / 2 - BODY_CY) * K,
 	};
+	// the ropes run up off the top of the screen: 90 px rope tiles stacked above the board's top edge
+	const ROPE_TILE = 90 * K;
+	const ROPE_TILES = 14;
+	const TILE_YS = Array.from({ length: ROPE_TILES }, (_, k) => -BODY_CY * K + ROPE_TILE * (1 - k));
+	const ROPES = CARD.ropes.map(([x0, x1]) => ({ x: ((x0 + x1) / 2 - CW / 2) * K, w: (x1 - x0 + 13) * K }));
 
 	const dropY = new Tween(-SIGN_SIZES.height * 1.2);
 	const swing = new Tween(0);
@@ -51,14 +60,8 @@
 	// the planks rattle top to bottom — then breathes. Its clock starts with
 	// the drop, which fsSign.SIGN_LAND_MS is timed against. Driven by rAF (the
 	// review checker flags interval-stepped animation).
-	let signEnv = $state<SignEnv>({ t: 0 });
-	// the text rides the middle plank
-	let textOffset = $state({ x: 0, y: 0 });
-	const UNIT = SIGN_SIZES.width / SIGN_CANVAS[0];
-	const onpose = (rig: Rig, pose: Pose) => {
-		const [x, y] = signTextOffset(rig, pose);
-		textOffset = { x: x * UNIT, y: y * UNIT };
-	};
+	let signEnv = $state({ t: 0 });
+	const textOffset = { x: 0, y: 0 };
 
 	onMount(() => {
 		const started = performance.now();
@@ -82,16 +85,22 @@
 <MainContainer>
 	<Container
 		x={context.stateGameDerived.boardLayout().x}
-		y={context.stateGameDerived.boardLayout().y + dropY.current}
-		rotation={swing.current}
+		y={context.stateGameDerived.boardLayout().y + dropY.current + (signEnv.t > 1850 ? SIGN_SIZES.height * 0.008 * Math.sin(((signEnv.t - 1850) / 1800) * Math.PI * 2) : 0)}
+		rotation={swing.current + (signEnv.t > 1850 ? 0.014 * Math.sin(((signEnv.t - 1850) / 2600) * Math.PI * 2) : 0)}
 	>
-		<!-- drawn through its mesh (game/meshWin/fsSign.ts), same box -->
-		<Sprite key={props.settlement ? "v8FgTotal" : "v8FgIntro"} anchor={.5} {...SIGN_SIZES} rotation={Math.sin(signEnv.t/2000*Math.PI*2)*.012}/>
-		<Sprite key={props.settlement ? "v8FgTotalDecor" : "v8FgIntroDecor"} anchor={.5} {...SIGN_SIZES} rotation={Math.sin(signEnv.t/2000*Math.PI*2)*.012}/>
+		{#each ROPES as rope, r (r)}
+			{#each TILE_YS as ty (ty)}
+				<Sprite key="v9CardRope" anchor={{ x: 0.5, y: 1 }} x={rope.x} y={ty} width={rope.w} height={ROPE_TILE + 1} />
+			{/each}
+		{/each}
+		<Sprite key={CARD_KEY} anchor={ANCHOR} {...SIGN_SIZES} />
 		<!-- children sit centered on the plank area (slightly below the emblem),
 		     riding the middle plank as it rattles -->
 		<Container x={AREA_CENTER.x + textOffset.x} y={AREA_CENTER.y + textOffset.y}>
 			{@render props.children({ sizes: TEXT_AREA })}
 		</Container>
+		{#if props.prompt}
+			<PromptTag y={(CH - BODY_CY) * K + SYMBOL_SIZE * 0.42} />
+		{/if}
 	</Container>
 </MainContainer>

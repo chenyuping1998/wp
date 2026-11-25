@@ -1,0 +1,17 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/fg_shiko",
+ "pairs": {
+  "fgsh_r3_f4_f5_r3": {
+   "a": "f4",
+   "b": "f5_r3",
+   "layout": "cols",
+   "mid": "m_f4_f5_r3"
+  },
+  "fgsh_r3_f5_r3_f6": {
+   "a": "f5_r3",
+   "b": "f6",
+   "layout": "cols",
+   "mid": "m_f5_r3_f6"
+  }
+ }
+}

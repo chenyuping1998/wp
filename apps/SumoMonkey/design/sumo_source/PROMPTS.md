@@ -56,7 +56,7 @@ muted salmon orange accent. Keep silhouettes/poses/cell positions/part counts
 exactly to preserve animation joints. No blue/gold/brightred, glossy rendering,
 airbrushing, gradients or3D. Genuine transparent alpha for the three atlases.
 
-MG: mature sumo monkey, round belly, salmon mawashi. FG: separate young champion,
+MG: mature sumo monkey, round belly, salmon mawashi. FG: separate rising-champion adult (late twenties),
 talltopknot and grin, ivory/charcoal mawashi with salmon knot. Preserve complete
 armless torso and rounded limb ends, no anatomicaljoin ovals.
 

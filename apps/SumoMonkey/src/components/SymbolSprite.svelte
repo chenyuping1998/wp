@@ -9,6 +9,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
 	import { symbolIdleFrame } from '../game/symbolIdleMotion';
+	import type { FrameCanvas } from '../game/symbolFrameAct';
 
 	type Props = {
 		x?: number;
@@ -28,6 +29,13 @@
 		cell?: { reel: number; row: number };
 		idle?: boolean;
 		oncomplete?: () => void;
+		// Hand-drawn frame act (game/symbolFrameAct.ts): the drawing to show INSTEAD of the resting art, its canvas
+		// on the resting sprite, any drawing of the act (what the hidden drawing sprite holds between acts; all six
+		// share one size), and the act's extra whole-sprite scale. null / omitted = the resting art.
+		actKey?: string | null;
+		actCanvas?: FrameCanvas;
+		actFirst?: string;
+		actPop?: number;
 	};
 
 	const props: Props = $props();
@@ -43,6 +51,9 @@
 		idling && props.cell ? symbolIdleFrame(props.symbolName ?? '', idleClock.t, props.cell.reel, props.cell.row) : null,
 	);
 
+	// the Scatter sits on its star plate and carries the SCATTER ribbon (house-rules C6, 2026-11-23): two layers
+	// around the torii, so its drawn act (the scroll) plays between them untouched
+	const isScatter = $derived(props.symbolInfo.assetKey === 'gbS');
 	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
 
@@ -114,10 +125,31 @@
 	x={(props.x ?? 0) + (idleFrame ? idleFrame.dx * SYMBOL_SIZE : 0)}
 	y={(props.y ?? 0) + (idleFrame ? idleFrame.dy * SYMBOL_SIZE : 0)}
 	rotation={idleFrame?.rotation ?? 0}
-	scale={{ x: sx.current * (idleFrame?.scaleX ?? 1), y: sy.current * (idleFrame?.scaleY ?? 1) }}
+	scale={{
+		x: sx.current * (idleFrame?.scaleX ?? 1) * (1 + (props.actPop ?? 0)),
+		y: sy.current * (idleFrame?.scaleY ?? 1) * (1 + (props.actPop ?? 0)),
+	}}
 	alpha={idleFrame?.alpha ?? 1}
 >
-	<Sprite anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} />
+	<!-- Either the resting art or a frame-act drawing, never both: two sprites, exactly one visible. Two rather than
+	     one sprite with a swapped key because pixi-svelte applies width before texture, so a swap between the 512
+	     resting texture and a taller drawing would be drawn at the wrong scale for a frame (Pickle Panic). -->
+	<!-- always mounted (a conditionally mounted child is appended last); the art and its act sit in their own
+	     container so the ribbon after it stays on top whenever the act sprite mounts -->
+	<Sprite anchor={0.5} key="smSPlate" {width} {height} visible={isScatter} />
+	<Container>
+		<Sprite anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} visible={!props.actKey} />
+		{#if props.actCanvas && props.actFirst}
+			<Sprite
+				key={props.actKey ?? props.actFirst}
+				anchor={{ x: props.actCanvas.ax, y: props.actCanvas.ay }}
+				width={width * props.actCanvas.w}
+				height={height * props.actCanvas.h}
+				visible={!!props.actKey}
+			/>
+		{/if}
+	</Container>
+	<Sprite anchor={0.5} key="smSRibbon" {width} {height} visible={isScatter} />
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x282828 }} />
 	{/if}

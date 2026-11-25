@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 	// The free-spin ticket: spins used of total, the Rikishi meter towards the next
 	// rung, and the multiplier every collection is getting right now.
 	//
@@ -95,8 +96,12 @@
 	const rungFilled = $derived(meter.nextAt === null ? rungSize : Math.max(0, meter.count - rungFloor));
 
 	const progressLabel = $derived(isPortrait
-		? `${stateGame.rows} ROWS · ` + (meter.nextAt === null ? 'MAX LEVEL' : `${rungFilled}/${rungSize} → +5 SPINS / +1 ROW`)
-		: `${stateGame.rows} ROWS · ` + (meter.level ? removedLabelsAtLevel(meter.level) + ' → P' : gameText('chefMeter')));
+		? `${gameText('rowsCount', { n: stateGame.rows })} · ` + (meter.nextAt === null ? gameText('maxLevel') : `${rungFilled}/${rungSize} → ${gameText('meterReward', { s: config.banditMeter.spinsAdded })}`)
+		: `${gameText('rowsCount', { n: stateGame.rows })} · ` + (meter.level ? removedLabelsAtLevel(meter.level) + ' → P' : gameText('chefMeter')));
+
+	// 11-24: translated, the line can run longer than the ticket (REIHEN … REIHE, ВРАЩЕНИЙ): shrink it to 92% of W
+	const progressFit = $derived(Math.min(1, (W * 0.92) / Math.max(1, CanvasTextMetrics.measureText(progressLabel,
+		new TextStyle({ fontFamily: GAME_FONT, fontSize: W * (isPortrait ? .042 : .065), letterSpacing: 1 })).width)));
 
 	// a lit pip pops when it fills — driven by rAF, only while a pop is running
 	let popIndex = $state(-1);
@@ -166,7 +171,7 @@
 		<InkNumber text={`${Math.min(current,total)} / ${total}`} role="fs" x={W*(isPortrait ? .25 : .5)} y={H*(isPortrait ? .54 : .44)} fontSize={W*(isPortrait ? (H < 150 ? .085 : .105) : .19)}/>
 		<Graphics draw={drawPips} />
 		<!-- the multiplier every collection is getting now -->
-		<Container x={W * 0.5} y={H * (isPortrait ? .84 : .9)}>
+		<Container x={W * 0.5} y={H * (isPortrait ? .84 : .9)} scale={progressFit}>
 			<Text
 				anchor={0.5}
 				text={progressLabel}

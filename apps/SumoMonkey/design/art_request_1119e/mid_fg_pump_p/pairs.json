@@ -1,0 +1,17 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/fg_pump",
+ "pairs": {
+  "fgpupm_r_r1": {
+   "a": "r",
+   "b": "r1",
+   "layout": "cols",
+   "mid": "m_r_r1"
+  },
+  "fgpupm_r1_r2": {
+   "a": "r1",
+   "b": "r2",
+   "layout": "cols",
+   "mid": "m_r1_r2"
+  }
+ }
+}

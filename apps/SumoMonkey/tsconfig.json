@@ -12,5 +12,5 @@
 	//                     minified bundle in there
 	//
 	// Excluding them is what makes `check:types` a usable gate on src/.
-	"exclude": ["dist", "build", "build-replaytest", "node_modules", "design", "static"]
+	"exclude": ["dist", "build", "build-replaytest", "node_modules", "design", "static", "src/vendor"]
 }

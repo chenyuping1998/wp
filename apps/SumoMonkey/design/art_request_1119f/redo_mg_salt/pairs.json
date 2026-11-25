@@ -1,0 +1,23 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/sumo_frames/mg_salt",
+ "pairs": {
+  "mgsaq_f3_m_f3_f4": {
+   "a": "f3",
+   "b": "m_f3_f4",
+   "layout": "cols",
+   "mid": "q_f3__m_f3_f4"
+  },
+  "mgsaq_m_f4_f5_f5": {
+   "a": "m_f4_f5",
+   "b": "f5",
+   "layout": "cols",
+   "mid": "q_m_f4_f5__f5"
+  },
+  "mgsaq_f7_m_f7_f8": {
+   "a": "f7",
+   "b": "m_f7_f8",
+   "layout": "cols",
+   "mid": "q_f7__m_f7_f8"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+相撲猴（Sumo Monkey）第八輪生圖：主遊戲角色舉拳動作的起手中間格 1 項，生 2 張候選
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1124h/pump_mg/
+- mgpurqe_r_q_r__m_r_r1
+
+- 用 mgpurqe_r_q_r__m_r_r1-input.png 當輸入圖做「圖片編輯」；提示詞在同名 .txt，第 1 行之後整份貼上，不要改寫。角色參考圖 cast_mg.png 在同一個資料夾。
+- 生 2 次，存成 mgpurqe_r_q_r__m_r_r1-a.png、mgpurqe_r_q_r__m_r_r1-b.png，放回同一個資料夾。
+- 輸入圖左右兩格是既有的圖，只畫中間那一格；左右的圖不要改。
+
+交原始輸出：不去背、不裁切、不縮放、不拆圖。

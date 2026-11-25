@@ -40,7 +40,7 @@ then separated and registered back to the same source canvas. Adult 4.5–5 head
 proportions, visibly shaped knees and long thighs/calves, outward bent sumo
 stance, and two ivory boxing gloves with salmon cuffs replace the short-legged
 push-palm design. MG is the bulky smirking veteran in salmon mawashi; FG is a
-leaner toothy young champion in ivory mawashi with a short salmon knot.
+leaner toothy rising-champion adult (late twenties) in ivory mawashi with a short salmon knot.
 The exact request and pose references live at root `角色生圖_相撲猴/`.
 
 MG and FG are separate sumo monkey cast deliveries. They use fourteen articulated
