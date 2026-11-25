@@ -1,0 +1,1423 @@
+{
+ "symbols/H2.png": [
+  384,
+  384
+ ],
+ "symbols/H3.png": [
+  384,
+  384
+ ],
+ "symbols/H5.png": [
+  384,
+  384
+ ],
+ "symbols/KILL.png": [
+  384,
+  384
+ ],
+ "people/kunoichi.png": [
+  601,
+  1400
+ ],
+ "people/ronin.png": [
+  776,
+  1400
+ ],
+ "people/boss.png": [
+  738,
+  1400
+ ],
+ "people/butcher.png": [
+  769,
+  1400
+ ],
+ "people/fox.png": [
+  558,
+  1400
+ ],
+ "people/poster_boss.png": [
+  710,
+  900
+ ],
+ "people/poster_butcher.png": [
+  664,
+  900
+ ],
+ "people/poster_fox.png": [
+  682,
+  900
+ ],
+ "hud/board_frame.png": {
+  "size": [
+   1546,
+   811
+  ],
+  "opening": [
+   77,
+   73,
+   1468,
+   736
+  ],
+  "opening_bbox": [
+   77,
+   73,
+   1469,
+   736
+  ],
+  "opening_ratio": 2.098
+ },
+ "hud/logo.png": [
+  1368,
+  885
+ ],
+ "hud/bar_plate.png": [
+  1540,
+  263
+ ],
+ "hud/spin_plate.png": [
+  453,
+  458
+ ],
+ "hud/button_disc.png": [
+  303,
+  313
+ ],
+ "hud/tag_plate.png": [
+  690,
+  301
+ ],
+ "hud/buy_plate.png": [
+  789,
+  862
+ ],
+ "hud/buy_plate_lit.png": [
+  814,
+  888
+ ],
+ "hud/panel.png": [
+  1318,
+  607
+ ],
+ "hud/win_title_plate.png": [
+  910,
+  280
+ ],
+ "hud/fs_counter.png": [
+  595,
+  183
+ ],
+ "hud/meter_holder.png": [
+  923,
+  198
+ ],
+ "hud/scroll_panel.png": [
+  571,
+  900
+ ],
+ "hud/meter_pip_lit.png": [
+  268,
+  540
+ ],
+ "hud/meter_pip_unlit.png": [
+  261,
+  540
+ ],
+ "hud/icon_autoSpin.png": [
+  256,
+  256
+ ],
+ "hud/icon_turbo.png": [
+  256,
+  256
+ ],
+ "hud/icon_increase.png": [
+  256,
+  256
+ ],
+ "hud/icon_decrease.png": [
+  256,
+  256
+ ],
+ "hud/icon_menu.png": [
+  256,
+  256
+ ],
+ "hud/icon_menuExit.png": [
+  256,
+  256
+ ],
+ "hud/icon_info.png": [
+  256,
+  256
+ ],
+ "hud/icon_payTable.png": [
+  256,
+  256
+ ],
+ "hud/icon_settings.png": [
+  256,
+  256
+ ],
+ "hud/icon_soundOn.png": [
+  256,
+  256
+ ],
+ "hud/icon_soundOff.png": [
+  256,
+  256
+ ],
+ "hud/icon_kunai.png": [
+  256,
+  256
+ ],
+ "hud/buy_icon_fg.png": [
+  384,
+  384
+ ],
+ "hud/buy_icon_sfg.png": [
+  384,
+  384
+ ],
+ "scene/mg/cloth_00.png": {
+  "size": [
+   230,
+   549
+  ],
+  "sheet_xy": [
+   127,
+   21
+  ]
+ },
+ "scene/mg/cloth_01.png": {
+  "size": [
+   230,
+   549
+  ],
+  "sheet_xy": [
+   474,
+   21
+  ]
+ },
+ "scene/mg/cloth_02.png": {
+  "size": [
+   229,
+   549
+  ],
+  "sheet_xy": [
+   821,
+   21
+  ]
+ },
+ "scene/mg/cloth_03.png": {
+  "size": [
+   476,
+   469
+  ],
+  "sheet_xy": [
+   1120,
+   87
+  ]
+ },
+ "scene/mg/cloth_04.png": {
+  "size": [
+   473,
+   272
+  ],
+  "sheet_xy": [
+   276,
+   622
+  ]
+ },
+ "scene/mg/cloth_05.png": {
+  "size": [
+   473,
+   272
+  ],
+  "sheet_xy": [
+   865,
+   622
+  ]
+ },
+ "scene/mg/lights_00.png": {
+  "size": [
+   340,
+   509
+  ],
+  "sheet_xy": [
+   116,
+   30
+  ]
+ },
+ "scene/mg/lights_01.png": {
+  "size": [
+   267,
+   392
+  ],
+  "sheet_xy": [
+   588,
+   126
+  ]
+ },
+ "scene/mg/lights_02.png": {
+  "size": [
+   193,
+   269
+  ],
+  "sheet_xy": [
+   983,
+   217
+  ]
+ },
+ "scene/mg/lights_03.png": {
+  "size": [
+   161,
+   476
+  ],
+  "sheet_xy": [
+   1309,
+   49
+  ]
+ },
+ "scene/mg/lights_04.png": {
+  "size": [
+   626,
+   145
+  ],
+  "sheet_xy": [
+   79,
+   567
+  ]
+ },
+ "scene/mg/lights_05.png": {
+  "size": [
+   782,
+   121
+  ],
+  "sheet_xy": [
+   786,
+   587
+  ]
+ },
+ "scene/mg/lights_06.png": {
+  "size": [
+   969,
+   176
+  ],
+  "sheet_xy": [
+   46,
+   738
+  ]
+ },
+ "scene/mg/lights_07.png": {
+  "size": [
+   529,
+   95
+  ],
+  "sheet_xy": [
+   1078,
+   778
+  ]
+ },
+ "scene/mg/leaves_00.png": {
+  "size": [
+   332,
+   199
+  ],
+  "sheet_xy": [
+   709,
+   91
+  ]
+ },
+ "scene/mg/leaves_01.png": {
+  "size": [
+   175,
+   166
+  ],
+  "sheet_xy": [
+   1301,
+   52
+  ]
+ },
+ "scene/mg/leaves_02.png": {
+  "size": [
+   167,
+   169
+  ],
+  "sheet_xy": [
+   1102,
+   208
+  ]
+ },
+ "scene/mg/leaves_03.png": {
+  "size": [
+   204,
+   144
+  ],
+  "sheet_xy": [
+   1377,
+   293
+  ]
+ },
+ "scene/mg/leaves_04.png": {
+  "size": [
+   368,
+   904
+  ],
+  "sheet_xy": [
+   47,
+   22
+  ]
+ },
+ "scene/mg/leaves_05.png": {
+  "size": [
+   438,
+   890
+  ],
+  "sheet_xy": [
+   261,
+   35
+  ]
+ },
+ "scene/mg/leaves_06.png": {
+  "size": [
+   264,
+   220
+  ],
+  "sheet_xy": [
+   633,
+   351
+  ]
+ },
+ "scene/mg/leaves_07.png": {
+  "size": [
+   121,
+   120
+  ],
+  "sheet_xy": [
+   950,
+   546
+  ]
+ },
+ "scene/mg/leaves_08.png": {
+  "size": [
+   37,
+   140
+  ],
+  "sheet_xy": [
+   1093,
+   544
+  ]
+ },
+ "scene/mg/leaves_09.png": {
+  "size": [
+   147,
+   39
+  ],
+  "sheet_xy": [
+   1166,
+   595
+  ]
+ },
+ "scene/mg/leaves_10.png": {
+  "size": [
+   67,
+   151
+  ],
+  "sheet_xy": [
+   1344,
+   520
+  ]
+ },
+ "scene/mg/leaves_11.png": {
+  "size": [
+   155,
+   53
+  ],
+  "sheet_xy": [
+   1427,
+   581
+  ]
+ },
+ "scene/mg/leaves_12.png": {
+  "size": [
+   336,
+   225
+  ],
+  "sheet_xy": [
+   498,
+   616
+  ]
+ },
+ "scene/mg/leaves_13.png": {
+  "size": [
+   121,
+   104
+  ],
+  "sheet_xy": [
+   917,
+   737
+  ]
+ },
+ "scene/mg/leaves_14.png": {
+  "size": [
+   104,
+   119
+  ],
+  "sheet_xy": [
+   1065,
+   721
+  ]
+ },
+ "scene/mg/leaves_15.png": {
+  "size": [
+   149,
+   61
+  ],
+  "sheet_xy": [
+   1182,
+   746
+  ]
+ },
+ "scene/mg/leaves_16.png": {
+  "size": [
+   52,
+   150
+  ],
+  "sheet_xy": [
+   1363,
+   694
+  ]
+ },
+ "scene/mg/leaves_17.png": {
+  "size": [
+   147,
+   70
+  ],
+  "sheet_xy": [
+   1448,
+   733
+  ]
+ },
+ "scene/fg/sky_00.png": {
+  "size": [
+   19,
+   20
+  ],
+  "sheet_xy": [
+   590,
+   120
+  ]
+ },
+ "scene/fg/sky_01.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   183,
+   135
+  ]
+ },
+ "scene/fg/sky_02.png": {
+  "size": [
+   19,
+   20
+  ],
+  "sheet_xy": [
+   941,
+   161
+  ]
+ },
+ "scene/fg/sky_03.png": {
+  "size": [
+   545,
+   82
+  ],
+  "sheet_xy": [
+   94,
+   186
+  ]
+ },
+ "scene/fg/sky_04.png": {
+  "size": [
+   448,
+   454
+  ],
+  "sheet_xy": [
+   1124,
+   37
+  ]
+ },
+ "scene/fg/sky_05.png": {
+  "size": [
+   1078,
+   129
+  ],
+  "sheet_xy": [
+   38,
+   341
+  ]
+ },
+ "scene/fg/sky_06.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   998,
+   531
+  ]
+ },
+ "scene/fg/sky_07.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   143,
+   542
+  ]
+ },
+ "scene/fg/sky_08.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   482,
+   540
+  ]
+ },
+ "scene/fg/sky_09.png": {
+  "size": [
+   905,
+   104
+  ],
+  "sheet_xy": [
+   502,
+   587
+  ]
+ },
+ "scene/fg/sky_10.png": {
+  "size": [
+   19,
+   20
+  ],
+  "sheet_xy": [
+   1501,
+   586
+  ]
+ },
+ "scene/fg/sky_11.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   97,
+   757
+  ]
+ },
+ "scene/fg/sky_12.png": {
+  "size": [
+   19,
+   20
+  ],
+  "sheet_xy": [
+   721,
+   756
+  ]
+ },
+ "scene/fg/sky_13.png": {
+  "size": [
+   610,
+   89
+  ],
+  "sheet_xy": [
+   115,
+   776
+  ]
+ },
+ "scene/fg/sky_14.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   1170,
+   800
+  ]
+ },
+ "scene/fg/sky_15.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   893,
+   839
+  ]
+ },
+ "scene/fg/sky_16.png": {
+  "size": [
+   19,
+   19
+  ],
+  "sheet_xy": [
+   1465,
+   831
+  ]
+ },
+ "scene/fg/grove_00.png": {
+  "size": [
+   344,
+   164
+  ],
+  "sheet_xy": [
+   932,
+   35
+  ]
+ },
+ "scene/fg/grove_01.png": {
+  "size": [
+   292,
+   163
+  ],
+  "sheet_xy": [
+   1329,
+   36
+  ]
+ },
+ "scene/fg/grove_02.png": {
+  "size": [
+   325,
+   898
+  ],
+  "sheet_xy": [
+   20,
+   24
+  ]
+ },
+ "scene/fg/grove_03.png": {
+  "size": [
+   378,
+   894
+  ],
+  "sheet_xy": [
+   269,
+   28
+  ]
+ },
+ "scene/fg/grove_04.png": {
+  "size": [
+   388,
+   813
+  ],
+  "sheet_xy": [
+   508,
+   109
+  ]
+ },
+ "scene/fg/grove_05.png": {
+  "size": [
+   319,
+   179
+  ],
+  "sheet_xy": [
+   928,
+   218
+  ]
+ },
+ "scene/fg/grove_06.png": {
+  "size": [
+   281,
+   146
+  ],
+  "sheet_xy": [
+   1331,
+   227
+  ]
+ },
+ "scene/fg/grove_07.png": {
+  "size": [
+   232,
+   390
+  ],
+  "sheet_xy": [
+   666,
+   514
+  ]
+ },
+ "scene/fg/grove_08.png": {
+  "size": [
+   715,
+   315
+  ],
+  "sheet_xy": [
+   891,
+   378
+  ]
+ },
+ "scene/fg/grove_09.png": {
+  "size": [
+   113,
+   93
+  ],
+  "sheet_xy": [
+   943,
+   703
+  ]
+ },
+ "scene/fg/grove_10.png": {
+  "size": [
+   143,
+   62
+  ],
+  "sheet_xy": [
+   1084,
+   719
+  ]
+ },
+ "scene/fg/grove_11.png": {
+  "size": [
+   104,
+   69
+  ],
+  "sheet_xy": [
+   1256,
+   719
+  ]
+ },
+ "scene/fg/grove_12.png": {
+  "size": [
+   58,
+   99
+  ],
+  "sheet_xy": [
+   1396,
+   698
+  ]
+ },
+ "scene/fg/grove_13.png": {
+  "size": [
+   111,
+   71
+  ],
+  "sheet_xy": [
+   1490,
+   709
+  ]
+ },
+ "scene/fg/grove_14.png": {
+  "size": [
+   136,
+   85
+  ],
+  "sheet_xy": [
+   930,
+   825
+  ]
+ },
+ "scene/fg/grove_15.png": {
+  "size": [
+   127,
+   63
+  ],
+  "sheet_xy": [
+   1097,
+   832
+  ]
+ },
+ "scene/fg/grove_16.png": {
+  "size": [
+   65,
+   107
+  ],
+  "sheet_xy": [
+   1252,
+   806
+  ]
+ },
+ "scene/fg/grove_17.png": {
+  "size": [
+   104,
+   87
+  ],
+  "sheet_xy": [
+   1360,
+   815
+  ]
+ },
+ "scene/fg/grove_18.png": {
+  "size": [
+   99,
+   89
+  ],
+  "sheet_xy": [
+   1504,
+   820
+  ]
+ },
+ "scene/sfg/cloth_00.png": {
+  "size": [
+   293,
+   856
+  ],
+  "sheet_xy": [
+   66,
+   44
+  ]
+ },
+ "scene/sfg/cloth_01.png": {
+  "size": [
+   287,
+   856
+  ],
+  "sheet_xy": [
+   400,
+   44
+  ]
+ },
+ "scene/sfg/cloth_02.png": {
+  "size": [
+   845,
+   380
+  ],
+  "sheet_xy": [
+   755,
+   101
+  ]
+ },
+ "scene/sfg/cloth_03.png": {
+  "size": [
+   204,
+   342
+  ],
+  "sheet_xy": [
+   715,
+   539
+  ]
+ },
+ "scene/sfg/cloth_04.png": {
+  "size": [
+   203,
+   342
+  ],
+  "sheet_xy": [
+   948,
+   539
+  ]
+ },
+ "scene/sfg/cloth_05.png": {
+  "size": [
+   203,
+   342
+  ],
+  "sheet_xy": [
+   1176,
+   539
+  ]
+ },
+ "scene/sfg/cloth_06.png": {
+  "size": [
+   202,
+   342
+  ],
+  "sheet_xy": [
+   1409,
+   539
+  ]
+ },
+ "scene/sfg/air_00.png": {
+  "size": [
+   381,
+   131
+  ],
+  "sheet_xy": [
+   777,
+   89
+  ]
+ },
+ "scene/sfg/air_01.png": {
+  "size": [
+   335,
+   278
+  ],
+  "sheet_xy": [
+   1250,
+   27
+  ]
+ },
+ "scene/sfg/air_02.png": {
+  "size": [
+   282,
+   589
+  ],
+  "sheet_xy": [
+   50,
+   26
+  ]
+ },
+ "scene/sfg/air_03.png": {
+  "size": [
+   277,
+   584
+  ],
+  "sheet_xy": [
+   431,
+   27
+  ]
+ },
+ "scene/sfg/air_04.png": {
+  "size": [
+   333,
+   83
+  ],
+  "sheet_xy": [
+   792,
+   264
+  ]
+ },
+ "scene/sfg/air_05.png": {
+  "size": [
+   348,
+   96
+  ],
+  "sheet_xy": [
+   741,
+   395
+  ]
+ },
+ "scene/sfg/air_06.png": {
+  "size": [
+   278,
+   226
+  ],
+  "sheet_xy": [
+   1160,
+   327
+  ]
+ },
+ "scene/sfg/air_07.png": {
+  "size": [
+   169,
+   124
+  ],
+  "sheet_xy": [
+   91,
+   622
+  ]
+ },
+ "scene/sfg/air_08.png": {
+  "size": [
+   154,
+   149
+  ],
+  "sheet_xy": [
+   364,
+   626
+  ]
+ },
+ "scene/sfg/air_09.png": {
+  "size": [
+   155,
+   121
+  ],
+  "sheet_xy": [
+   617,
+   630
+  ]
+ },
+ "scene/sfg/air_10.png": {
+  "size": [
+   157,
+   139
+  ],
+  "sheet_xy": [
+   859,
+   609
+  ]
+ },
+ "scene/sfg/air_11.png": {
+  "size": [
+   161,
+   127
+  ],
+  "sheet_xy": [
+   1102,
+   617
+  ]
+ },
+ "scene/sfg/air_12.png": {
+  "size": [
+   248,
+   252
+  ],
+  "sheet_xy": [
+   1363,
+   502
+  ]
+ },
+ "scene/sfg/air_13.png": {
+  "size": [
+   164,
+   139
+  ],
+  "sheet_xy": [
+   169,
+   768
+  ]
+ },
+ "scene/sfg/air_14.png": {
+  "size": [
+   167,
+   144
+  ],
+  "sheet_xy": [
+   445,
+   765
+  ]
+ },
+ "scene/sfg/air_15.png": {
+  "size": [
+   156,
+   141
+  ],
+  "sheet_xy": [
+   695,
+   765
+  ]
+ },
+ "scene/sfg/air_16.png": {
+  "size": [
+   159,
+   140
+  ],
+  "sheet_xy": [
+   950,
+   766
+  ]
+ },
+ "scene/sfg/air_17.png": {
+  "size": [
+   161,
+   133
+  ],
+  "sheet_xy": [
+   1219,
+   770
+  ]
+ },
+ "fx/flame_0.png": [
+  200,
+  300
+ ],
+ "fx/flame_1.png": [
+  200,
+  300
+ ],
+ "fx/flame_2.png": [
+  200,
+  300
+ ],
+ "fx/flame_3.png": [
+  200,
+  300
+ ],
+ "fx/flame_4.png": [
+  200,
+  300
+ ],
+ "fx/flame_5.png": [
+  200,
+  300
+ ],
+ "fx/flame_6.png": [
+  200,
+  300
+ ],
+ "fx/flame_7.png": [
+  200,
+  300
+ ],
+ "slash/door_left.png": [
+  447,
+  1504
+ ],
+ "slash/door_right.png": [
+  447,
+  1504
+ ],
+ "slash/ronin_back_wait.png": [
+  500,
+  875
+ ],
+ "slash/ronin_back_cut.png": [
+  1074,
+  790
+ ],
+ "slash/boss_calm.png": {
+  "size": [
+   528,
+   701
+  ],
+  "sheet_xy": [
+   14,
+   138
+  ]
+ },
+ "slash/boss_startled.png": {
+  "size": [
+   530,
+   706
+  ],
+  "sheet_xy": [
+   558,
+   133
+  ]
+ },
+ "slash/boss_beaten.png": {
+  "size": [
+   546,
+   629
+  ],
+  "sheet_xy": [
+   1101,
+   273
+  ]
+ },
+ "hud/board_frame_1120x735.png": {
+  "size": [
+   1835,
+   1250
+  ],
+  "opening": [
+   77,
+   73,
+   1757,
+   1175
+  ],
+  "scale": 1.5,
+  "note": "draw at 1/1.5; opening = board 1120x735"
+ },
+ "fx/kunai_side.png": {
+  "size": [
+   920,
+   213
+  ],
+  "sheet_xy": [
+   34,
+   56
+  ]
+ },
+ "fx/kunai_big.png": {
+  "size": [
+   329,
+   344
+  ],
+  "sheet_xy": [
+   1024,
+   20
+  ]
+ },
+ "fx/splinter_0.png": {
+  "size": [
+   461,
+   220
+  ],
+  "sheet_xy": [
+   45,
+   268
+  ]
+ },
+ "fx/splinter_1.png": {
+  "size": [
+   329,
+   151
+  ],
+  "sheet_xy": [
+   495,
+   283
+  ]
+ },
+ "fx/splinter_2.png": {
+  "size": [
+   245,
+   121
+  ],
+  "sheet_xy": [
+   848,
+   299
+  ]
+ },
+ "fx/impact_star.png": {
+  "size": [
+   365,
+   372
+  ],
+  "sheet_xy": [
+   1285,
+   234
+  ]
+ },
+ "fx/splinter_3.png": {
+  "size": [
+   225,
+   103
+  ],
+  "sheet_xy": [
+   267,
+   450
+  ]
+ },
+ "fx/splinter_4.png": {
+  "size": [
+   159,
+   63
+  ],
+  "sheet_xy": [
+   590,
+   464
+  ]
+ },
+ "fx/splinter_5.png": {
+  "size": [
+   101,
+   46
+  ],
+  "sheet_xy": [
+   800,
+   476
+  ]
+ },
+ "fx/paper_tear_0.png": {
+  "size": [
+   787,
+   100
+  ],
+  "sheet_xy": [
+   37,
+   578
+  ]
+ },
+ "fx/petal_0.png": {
+  "size": [
+   108,
+   91
+  ],
+  "sheet_xy": [
+   883,
+   588
+  ]
+ },
+ "fx/petal_1.png": {
+  "size": [
+   90,
+   101
+  ],
+  "sheet_xy": [
+   1091,
+   601
+  ]
+ },
+ "fx/leaf_0.png": {
+  "size": [
+   223,
+   129
+  ],
+  "sheet_xy": [
+   1199,
+   608
+  ]
+ },
+ "fx/leaf_1.png": {
+  "size": [
+   200,
+   146
+  ],
+  "sheet_xy": [
+   1415,
+   619
+  ]
+ },
+ "fx/paper_tear_1.png": {
+  "size": [
+   779,
+   91
+  ],
+  "sheet_xy": [
+   40,
+   708
+  ]
+ },
+ "fx/petal_2.png": {
+  "size": [
+   95,
+   116
+  ],
+  "sheet_xy": [
+   970,
+   661
+  ]
+ },
+ "fx/leaf_2.png": {
+  "size": [
+   120,
+   86
+  ],
+  "sheet_xy": [
+   1284,
+   705
+  ]
+ },
+ "fx/petal_3.png": {
+  "size": [
+   118,
+   84
+  ],
+  "sheet_xy": [
+   868,
+   773
+  ]
+ },
+ "fx/petal_4.png": {
+  "size": [
+   108,
+   112
+  ],
+  "sheet_xy": [
+   1028,
+   775
+  ]
+ },
+ "fx/leaf_3.png": {
+  "size": [
+   216,
+   132
+  ],
+  "sheet_xy": [
+   1190,
+   789
+  ]
+ },
+ "fx/leaf_4.png": {
+  "size": [
+   174,
+   163
+  ],
+  "sheet_xy": [
+   1396,
+   747
+  ]
+ },
+ "fx/paper_tear_2.png": {
+  "size": [
+   794,
+   99
+  ],
+  "sheet_xy": [
+   40,
+   825
+  ]
+ }
+}

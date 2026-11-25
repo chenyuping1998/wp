@@ -1,0 +1,554 @@
+{
+ "frames": {
+  "bb43mg_hair_back_1": {
+   "frame": {
+    "x": 910,
+    "y": 1172,
+    "w": 69,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 69,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 69,
+    "h": 83
+   }
+  },
+  "bb43mg_arm_l_upper": {
+   "frame": {
+    "x": 1566,
+    "y": 0,
+    "w": 192,
+    "h": 401
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 401
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 401
+   }
+  },
+  "bb43mg_arm_l_lower": {
+   "frame": {
+    "x": 986,
+    "y": 776,
+    "w": 125,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 125,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 125,
+    "h": 204
+   }
+  },
+  "bb43mg_sleeve_l": {
+   "frame": {
+    "x": 918,
+    "y": 0,
+    "w": 307,
+    "h": 441
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 307,
+    "h": 441
+   },
+   "sourceSize": {
+    "w": 307,
+    "h": 441
+   }
+  },
+  "bb43mg_hand_l_open": {
+   "frame": {
+    "x": 1256,
+    "y": 776,
+    "w": 88,
+    "h": 165
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 165
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 165
+   }
+  },
+  "bb43mg_leg_l_upper": {
+   "frame": {
+    "x": 1760,
+    "y": 0,
+    "w": 198,
+    "h": 394
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 198,
+    "h": 394
+   },
+   "sourceSize": {
+    "w": 198,
+    "h": 394
+   }
+  },
+  "bb43mg_leg_l_lower": {
+   "frame": {
+    "x": 687,
+    "y": 776,
+    "w": 86,
+    "h": 298
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 298
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 298
+   }
+  },
+  "bb43mg_foot_l": {
+   "frame": {
+    "x": 1346,
+    "y": 776,
+    "w": 154,
+    "h": 159
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 159
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 159
+   }
+  },
+  "bb43mg_leg_r_upper": {
+   "frame": {
+    "x": 0,
+    "y": 776,
+    "w": 164,
+    "h": 394
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 394
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 394
+   }
+  },
+  "bb43mg_leg_r_lower": {
+   "frame": {
+    "x": 775,
+    "y": 776,
+    "w": 67,
+    "h": 296
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 67,
+    "h": 296
+   },
+   "sourceSize": {
+    "w": 67,
+    "h": 296
+   }
+  },
+  "bb43mg_foot_r": {
+   "frame": {
+    "x": 1502,
+    "y": 776,
+    "w": 148,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 155
+   }
+  },
+  "bb43mg_robe_l": {
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 351,
+    "h": 760
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 351,
+    "h": 760
+   },
+   "sourceSize": {
+    "w": 351,
+    "h": 760
+   }
+  },
+  "bb43mg_robe_r": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 358,
+    "h": 774
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 358,
+    "h": 774
+   },
+   "sourceSize": {
+    "w": 358,
+    "h": 774
+   }
+  },
+  "bb43mg_coat_tail_l": {
+   "frame": {
+    "x": 844,
+    "y": 776,
+    "w": 85,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 244
+   }
+  },
+  "bb43mg_coat_tail_r": {
+   "frame": {
+    "x": 931,
+    "y": 776,
+    "w": 53,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 53,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 53,
+    "h": 215
+   }
+  },
+  "bb43mg_pelvis": {
+   "frame": {
+    "x": 640,
+    "y": 1172,
+    "w": 268,
+    "h": 106
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 268,
+    "h": 106
+   },
+   "sourceSize": {
+    "w": 268,
+    "h": 106
+   }
+  },
+  "bb43mg_neck": {
+   "frame": {
+    "x": 1113,
+    "y": 776,
+    "w": 141,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 141,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 141,
+    "h": 185
+   }
+  },
+  "bb43mg_torso": {
+   "frame": {
+    "x": 1227,
+    "y": 0,
+    "w": 337,
+    "h": 412
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 337,
+    "h": 412
+   },
+   "sourceSize": {
+    "w": 337,
+    "h": 412
+   }
+  },
+  "bb43mg_head_idle": {
+   "frame": {
+    "x": 189,
+    "y": 1172,
+    "w": 187,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 187,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 187,
+    "h": 121
+   }
+  },
+  "bb43mg_head_blink": {
+   "frame": {
+    "x": 0,
+    "y": 1172,
+    "w": 187,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 187,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 187,
+    "h": 121
+   }
+  },
+  "bb43mg_tassel_1": {
+   "frame": {
+    "x": 981,
+    "y": 1172,
+    "w": 61,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 61,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 61,
+    "h": 64
+   }
+  },
+  "bb43mg_hat": {
+   "frame": {
+    "x": 1652,
+    "y": 776,
+    "w": 355,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 355,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 355,
+    "h": 154
+   }
+  },
+  "bb43mg_arm_r_upper": {
+   "frame": {
+    "x": 166,
+    "y": 776,
+    "w": 154,
+    "h": 347
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 347
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 347
+   }
+  },
+  "bb43mg_arm_r_lower": {
+   "frame": {
+    "x": 378,
+    "y": 1172,
+    "w": 139,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 119
+   }
+  },
+  "bb43mg_sleeve_r": {
+   "frame": {
+    "x": 713,
+    "y": 0,
+    "w": 203,
+    "h": 447
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 203,
+    "h": 447
+   },
+   "sourceSize": {
+    "w": 203,
+    "h": 447
+   }
+  },
+  "bb43mg_prop": {
+   "frame": {
+    "x": 322,
+    "y": 776,
+    "w": 363,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 363,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 363,
+    "h": 320
+   }
+  },
+  "bb43mg_hand_r_grip": {
+   "frame": {
+    "x": 519,
+    "y": 1172,
+    "w": 119,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 119,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 119,
+    "h": 119
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "1"
+ }
+}

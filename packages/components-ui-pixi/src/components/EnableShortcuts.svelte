@@ -114,11 +114,14 @@
 				// deliberate press (Stake review, 2026-10-04 — same rule as the
 				// on-screen steppers).
 				if (event.repeat) break;
-				if (isIdle) stepBet(1);
+				// never under an open dialog: a buy confirm shows its total from the
+				// live stake, so stepping it there changed what CONFIRM would buy
+				// (Engine [222], Wild Alchemy self-check 2026-11-12)
+				if (isIdle && stateModal.modal === null) stepBet(1);
 				break;
 			case 'arrowdown':
 				if (event.repeat) break;
-				if (isIdle) stepBet(-1);
+				if (isIdle && stateModal.modal === null) stepBet(-1);
 				break;
 			default:
 				handled = false;

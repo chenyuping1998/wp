@@ -1,0 +1,95 @@
+/**
+ * DUEL reel presentation: one timeline for both endings.
+ *
+ * Seconds are measured from the moment the VS symbol starts to expand. The
+ * shape follows the reference game's timing (expand, multipliers at +0.4 s,
+ * white flash at +1.2 s, winner portrait near +2.9 s); the drawings are our
+ * own: four 15-drawing actions exported by
+ * new-games/bounty-blade/art/2026-11-13-duel-frames/review/export_duel_assets.py
+ * into static/assets/sprites/bountyBlade/duel (2x game size, every frame anchored
+ * on the planted foot / base point of the figure).
+ *
+ * Verified against the offline render (review/build_duel.py) that Stone
+ * approved on 2026-11-14; change both together.
+ */
+
+export const DUEL_FPS = 60;
+
+/** One reel at 1x: five 3:2 cells. The stage art is 2x. */
+export const DUEL_REEL = { width: 224, height: 735, artScale: 0.5 } as const;
+
+export const DUEL_TIME = {
+	/** the cell grows into the whole reel */
+	expand: 0.22,
+	/** both multipliers slam in (the lower one 0.08 s later) */
+	multipliers: 0.4,
+	multiplierStagger: 0.08,
+	multiplierPunch: 0.22,
+	/** reel-wide white flash: hides the cut from the close-ups to the full figures */
+	flash: 1.2,
+	flashIn: 0.03,
+	flashOut: 0.12,
+	/** the winner's strike starts (the loser stands on drawing 1 until the cut) */
+	strike: 1.25,
+	/** the loser's multiplier fades from the cut */
+	loserMultiplierFade: 0.25,
+	/** after the fall the loser sinks out of his half */
+	loserSink: 0.3,
+	/** frames between the end of the fall and the winner portrait */
+	portraitDelayFrames: 20,
+	/** the winner portrait slides up over the whole reel */
+	portraitIn: 0.18,
+	portraitMultiplierDelay: 0.05,
+	portraitMultiplierPunch: 0.3,
+	/** how long the portrait holds before lines are drawn */
+	portraitHold: 1.9,
+	/** second flash and shake on the cut */
+	cutFlash: 0.05,
+	cutShake: 0.25,
+	/** slash arc and cut line, in frames */
+	slashFrames: 16,
+} as const;
+
+/** Frames (at DUEL_FPS) each drawing is held; the 15th drawing holds until the action ends. */
+export const DUEL_STRIKE_HOLD = [5, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 16, 5] as const;
+export const DUEL_FALL_HOLD = [9, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6] as const;
+
+/** Frames after the strike starts when the blade is free (drawing index 8): the cut. */
+export const DUEL_CUT_FRAME = DUEL_STRIKE_HOLD.slice(0, 8).reduce((a, b) => a + b, 0);
+
+/** The camera follows this share of the lunge, so only the blade breaks the reel frame. */
+export const DUEL_TRACK = 0.75;
+
+/** Where the figures stand inside their half of the reel (fractions of the half). */
+export const DUEL_STAGE = {
+	groundY: 0.95,
+	/** overshoot of the landing drawing (drawing index 12): px at 2x, decay frames, frequency */
+	overshoot: { px: 10, decay: 3.0, omega: 0.9 },
+	/** stand-off close-ups: shear amplitude, shear period (s), breathing amplitude, period (s) */
+	sway: { shear: 0.01, shearPeriod: 2.0, breathe: 0.004, breathePeriod: 2.6 },
+} as const;
+
+/** Index of the drawing shown `frame` frames after an action started. */
+export const duelDrawingAt = (holds: readonly number[], frame: number): number => {
+	let acc = 0;
+	for (let i = 0; i < holds.length; i++) {
+		acc += holds[i];
+		if (frame < acc) return i;
+	}
+	return holds.length;
+};
+
+export type DuelWinner = 'top' | 'bottom';
+
+/** top = the ronin wins (he strikes, the rival falls); bottom = the rival wins. */
+export const DUEL_ACTIONS: Record<DuelWinner, { strike: string; fall: string; portrait: string }> = {
+	top: { strike: 'ronin_strike', fall: 'rival_falls', portrait: 'victory_ronin' },
+	bottom: { strike: 'rival_strike', fall: 'ronin_falls', portrait: 'victory_rival' },
+};
+
+/** Total length of the presentation in seconds, for the event handler to await. */
+export const duelDuration = (): number => {
+	const fall = DUEL_FALL_HOLD.reduce((a, b) => a + b, 0);
+	const cut = DUEL_TIME.strike + DUEL_CUT_FRAME / DUEL_FPS;
+	return cut + (fall + DUEL_TIME.portraitDelayFrames) / DUEL_FPS + DUEL_TIME.portraitHold;
+};

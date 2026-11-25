@@ -1,0 +1,108 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { MainContainer } from 'components-layout';
+
+	import { getContext } from '../game/context';
+	import { hudLayout } from '../game/hudLayout';
+	import { barFootprint } from '../game/barFootprint.svelte';
+	import { stateGame, housingInkRight, housingInkBottom } from '../game/stateGame.svelte';
+	import { loadCast } from '../game/castRig43';
+	import CastSpine from './CastSpine.svelte';
+
+	/**
+	 * Side character: the ronin in the base game, the kunoichi in both free
+	 * games, as Spine 4.3 rigs (CastSpine.svelte; both mirrored so they face the
+	 * board). They stand in the band RIGHT of the board's frame: clear of the
+	 * frame's ink edge (and of the bet bar's right end) by GAP_SHARE, the figure over all
+	 * its clips at most BAND_FILL of the band wide (CastSpine) and MAX_HEIGHT of
+	 * the screen tall (and never above the screen's top), feet level with the
+	 * bottom of the board's frame (Stone 2026-11-15). When the band is
+	 * narrower than MIN_BAND canvas px, and in portrait, nothing is drawn. In the
+	 * free games the counter (and the SLASH SPIN meter) may stand at the top of
+	 * the band: the figure stays under them.
+	 */
+	const context = getContext();
+
+	const MIN_BAND = 130;
+	const MAX_HEIGHT = 0.6; // 2026-11-15: with the band now running to the screen edge, wide screens grew the figure to ~70 % of the height; the sibling stands ~0.52
+	/** clear space between the frame's ink and the figure, share of the box width (Stone 2026-11-15: "too close to the board"; the sibling keeps ~3 %) */
+	const GAP_SHARE = 0.03;
+	/** clear space kept under the free-game counter / meter */
+	const HUD_GAP = 12;
+	/** screen-width share kept free at the right edge */
+	const EDGE_MARGIN = 0.01;
+
+	const who = $derived(stateGame.gameType === 'freegame' ? ('kunoichi' as const) : ('ronin' as const));
+	const place = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout();
+		const canvas = context.stateLayoutDerived.canvasSizes();
+		// clear of the frame AND of the bet bar's right end (the hakama used to
+		// cover the auto / turbo buttons at 1920x1080)
+		// (only while the bar reaches up beside the feet: with the board centred the figure stands above it)
+		const footCanvas = main.y + (housingInkBottom() - main.height * main.anchor) * main.scale;
+		const barBeside = barFootprint.right > 0 && barFootprint.top < footCanvas;
+		const barRight = barBeside ? (barFootprint.right - main.x) / main.scale + main.width * main.anchor : 0;
+		const inkRight = housingInkRight();
+		const left = Math.max(inkRight, barRight) + main.width * GAP_SHARE;
+		// the band runs to the SCREEN's right edge, not the game box's (2026-11-15: on screens wider
+		// than 16:9 the box stops short of the edge and the figure came out ~38 % of the height, Stone:
+		// "the figure on the right is still small"); a small margin keeps the sleeves off the edge
+		const right = (canvas.width * (1 - EDGE_MARGIN) - main.x) / main.scale + main.width * main.anchor;
+		const band = right - left;
+		const bandPx = band * main.scale;
+		const portrait = canvas.height > canvas.width;
+		const foot = housingInkBottom();
+		const hud = hudLayout(context);
+		// the counter (and in SFG the meter under it) stands over the band whenever it reaches into it
+		// horizontally (2026-11-15: at 1280x720 the counter starts left of the band and the old
+		// "counter.x > left" test let the kunoichi's head go behind the SLASH SPIN meter)
+		const hudBox = stateGame.bonusType === 'SFG' ? hud.meter : hud.counter;
+		// …and stands above the feet (at 4:3 the HUD goes down to the bar's row, beside the feet: no limit then)
+		const overBand = Math.max(hud.counter.x + hud.counter.width, hudBox.x + hudBox.width) > left && hudBox.y + hudBox.height < foot;
+		const topLimit = stateGame.gameType === 'freegame' && overBand ? hudBox.y + hudBox.height + HUD_GAP : 0;
+		if (portrait) {
+			// Review 2026-11-18 (Stone: portrait had an empty street under the board
+			// and nothing moving): in portrait the figure stands in the gap between
+			// the board's frame and the spin dial, centred, as tall as that gap.
+			const boardBottom = housingInkBottom();
+			const dialTop = barFootprint.top > 0 ? (barFootprint.top - main.y) / main.scale + main.height * main.anchor : 0;
+			const pFoot = dialTop - main.height * 0.004;
+			const room = pFoot - boardBottom - main.height * 0.012;
+			const pLeft = main.width * 0.12;
+			const pRight = main.width * 0.88;
+			return {
+				show: dialTop > 0 && room * main.scale >= 100,
+				left: pLeft,
+				right: pRight,
+				inkRight: pLeft,
+				inkBottom: boardBottom,
+				foot: pFoot,
+				maxHeight: room,
+				topLimit: 0,
+			};
+		}
+		return { show: bandPx >= MIN_BAND, left, right, inkRight, inkBottom: housingInkBottom(), foot, maxHeight: Math.min(main.height * MAX_HEIGHT, foot - main.height * 0.03), topLimit };
+	});
+
+	// both rigs parsed and measured up front: the free-game figure is ready when the cover lifts
+	onMount(() => {
+		void loadCast('ronin');
+		void loadCast('kunoichi');
+	});
+</script>
+
+<MainContainer>
+	{#key who}
+		<CastSpine
+			{who}
+			left={place.left}
+			right={place.right}
+			inkRight={place.inkRight}
+			inkBottom={place.inkBottom}
+			foot={place.foot}
+			maxHeight={place.maxHeight}
+			topLimit={place.topLimit}
+			visible={place.show && !stateGame.featureSplashShow}
+		/>
+	{/key}
+</MainContainer>
