@@ -50,6 +50,12 @@ export const uiTheme = $state({
 	buttonFill: 0x1d0b28,
 	buttonFillLight: 0x8fe6ff,
 	buttonFillDisabled: 0x5a5a5a,
+	// A disabled control drawn from plate art (sprites.button): the plate's tint, and the icon's alpha. The defaults
+	// are what UiButton has always done (plate x 0x6b6b6b, icon untouched). On a pale plate with ink icons that turns
+	// the face nearly as dark as the icon, so the control vanishes for every spin (Sumo Monkey 2026-11-25): such a game
+	// tints the plate lighter and fades the icon instead.
+	buttonPlateDisabledTint: 0x6b6b6b,
+	buttonIconDisabledAlpha: 1,
 	// Fill for a toggle button that is currently ON (turbo, autoplay). null keeps
 	// the previous behaviour, where an active button was signalled only by a
 	// thicker border — too subtle to read as a state.
@@ -107,7 +113,8 @@ export const uiTheme = $state({
 			| 'base_mobile_drawer'
 			| 'button'
 			| 'buttonActive'
-			| 'bar',
+			| 'bar'
+			| 'barCell',
 			string
 		>
 	>,
@@ -688,6 +695,13 @@ export const uiTheme = $state({
 	// a game whose bar art already draws an inked edge where the menu cap meets
 	// the strip, so the rule doubles it as a stray line (Pickle Panic 11-07).
 	barHideCapRule: undefined as boolean | undefined,
+	// compactBottom only — sit each readout (Balance, Win, the message, Bet) on its
+	// own plate, sprites.barCell, inside the strip instead of dividing them with
+	// section rules (Sumo Monkey 11-24: paper slips on a wooden beam). Off unless a
+	// game sets it AND supplies sprites.barCell; replay keeps its rules.
+	barCellPlates: undefined as boolean | undefined,
+	// how far each plate stays in from the strip's top and bottom, layout units
+	barCellInset: 14,
 
 	// compactBottom only — geometry, in standard-layout units (a 1920x1080 box on
 	// wide screens). All three were constants inside LayoutBottomBar; the defaults

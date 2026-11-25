@@ -9,6 +9,7 @@
 	import LabelReplayMultiplier from './LabelReplayMultiplier.svelte';
 	import UiBarStrip from './UiBarStrip.svelte';
 	import UiLabel from './UiLabel.svelte';
+	import UiSprite from './UiSprite.svelte';
 	import { getContext } from '../context';
 	import { uiTheme } from '../theme.svelte';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
@@ -199,7 +200,7 @@
 			: (flank
 					? [DIV_1, DIV_2, DIV_3]
 					: [DIV_1, DIV_2, DIV_3, dividerBeforeBet]
-				).filter((x) => !(uiTheme.barHideCapRule && x === DIV_1)),
+				).filter((x) => !(uiTheme.barHideCapRule && x === DIV_1) && !cellPlatesOn),
 	);
 
 	const replayCaptionStyle = $derived({
@@ -255,6 +256,22 @@
 	// Drawn strip artwork, if the game supplies any. Undefined for every game, so
 	// the vector casing below is unchanged unless one opts in.
 	const barSpriteKey = $derived(uiTheme.sprites.bar);
+	// opt-in readout plates (uiTheme.barCellPlates): one per cell, the same cells
+	// the section rules bound, so they move with the layout exactly as the rules do
+	const cellPlatesOn = $derived(!!uiTheme.barCellPlates && !!uiTheme.sprites.barCell && !hasReplaySummary);
+	const CELL_PAD = 8;
+	let messageH = $state(0);
+	// four fixed slots (Balance, Win, message, Bet), each always mounted and shown or
+	// hidden: a list that grows when the message appears re-creates its items, and
+	// pixi-svelte appends a late child LAST, so the Bet plate landed over the Bet readout
+	const cellPlates = $derived([
+		{ on: cellPlatesOn, x0: DIV_1 + CELL_PAD, x1: DIV_2 - CELL_PAD },
+		{ on: cellPlatesOn, x0: DIV_2 + CELL_PAD, x1: DIV_3 - CELL_PAD },
+		{ on: cellPlatesOn && flank && !!uiTheme.barMessage && messageWidth > 60, x0: DIV_3 + CELL_PAD, x1: MINUS_X - STEP_R - 14 },
+		flank
+			? { on: cellPlatesOn, x0: MINUS_X + STEP_R + CELL_PAD, x1: PLUS_X - STEP_R - CELL_PAD }
+			: { on: cellPlatesOn, x0: dividerBeforeBet + CELL_PAD, x1: STEP_X - 24 },
+	]);
 </script>
 
 <Container x={20}>
@@ -297,6 +314,17 @@
 			slice={uiTheme.barSpriteSlice}
 		/>
 	{/if}
+	{#each [0, 1, 2, 3] as i (i)}
+		<Container visible={cellPlates[i].on && cellPlates[i].x1 - cellPlates[i].x0 > 40}>
+			<UiSprite
+				key="barCell"
+				x={cellPlates[i].x0}
+				y={barTop + uiTheme.barCellInset}
+				width={Math.max(1, cellPlates[i].x1 - cellPlates[i].x0)}
+				height={frameH - uiTheme.barCellInset * 2}
+			/>
+		</Container>
+	{/each}
 
 	<Graphics
 		draw={(g: PixiGraphics) => {
@@ -369,7 +397,7 @@
 			// to sit around so it reads as designed space rather than a gap. Not a
 			// section rule: it separates nothing, it just breathes.
 			// flank fills that span, so there is no emptiness to give a centre to
-			if (!flank && !hasReplaySummary) {
+			if (!flank && !hasReplaySummary && !cellPlatesOn) {
 				const midY = barTop + h * 0.5;
 				const half = (h - DIV_INSET * 2) * 0.28;
 				g.moveTo(GAP_CENTER, midY - half);
@@ -475,7 +503,11 @@
 		</Container>
 	{:else}
 		{#if flank && uiTheme.barMessage && messageWidth > 60}
-			<Text anchor={0.5} x={messageX} y={barMid} text={uiTheme.barMessage} style={messageStyle} />
+			<!-- on a plate (barCellPlates) the message has the plate's height, not the strip's: a third line used to
+			     cross the plate's edge, so it shrinks to fit there (the Text reports its unscaled size) -->
+			<Container x={messageX} y={barMid} scale={cellPlatesOn ? Math.min(1, (frameH - uiTheme.barCellInset * 2 - 12) / Math.max(1, messageH)) : 1}>
+				<Text anchor={0.5} text={uiTheme.barMessage} style={messageStyle} onresize={({ height }) => (messageH = height)} />
+			</Container>
 		{/if}
 		{#if flank}
 			<Container x={MINUS_X} y={barMid} scale={STEP_SCALE}>

@@ -109,6 +109,8 @@
 	const iconFill = $derived(uiTheme.buttonIconFill);
 	const iconStroke = $derived(uiTheme.buttonIconStroke);
 	// turbo bolt: outlined when idle, filled when active
+	// always passed (1 when enabled): a prop that drops out is not reset
+	const iconAlpha = $derived(buttonProps.disabled ? uiTheme.buttonIconDisabledAlpha : 1);
 	const boltColor = $derived(buttonProps.disabled ? 0xbdbdbd : uiTheme.buttonIconFill);
 </script>
 
@@ -144,7 +146,7 @@
 						// drops out of the spread is not reset, so a control disabled on
 						// the first frame (every stepper while the game loads) kept the
 						// grey for the whole session.
-						tint: buttonProps.disabled ? 0x6b6b6b : 0xffffff,
+						tint: buttonProps.disabled ? uiTheme.buttonPlateDisabledTint : 0xffffff,
 					}
 				: {}}
 			{...held
@@ -281,6 +283,7 @@
 			<Sprite
 				{...center}
 				anchor={0.5}
+				alpha={iconAlpha}
 				key={uiTheme.icons[icon]}
 				width={buttonProps.sizes.width * iconScale}
 				height={buttonProps.sizes.width * iconScale}
@@ -291,6 +294,7 @@
 			<Graphics
 				x={center.x}
 				y={center.y}
+				alpha={iconAlpha}
 				draw={(g) => {
 					// 0.72: bolt body fills most of the circle so the hollow
 					// interior reads clearly at UI size; x widened 1.4x so the
@@ -308,6 +312,7 @@
 				x={center.x + buttonProps.sizes.width * (iconOffsetXMap[icon] ?? 0)}
 				y={center.y - stepperInkOffset}
 				anchor={0.5}
+				alpha={iconAlpha}
 				text={iconText}
 				style={{
 					align: 'center',
