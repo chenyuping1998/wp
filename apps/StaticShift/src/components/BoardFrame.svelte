@@ -71,14 +71,14 @@
  };
 
  const waysText=gameText('ssWaysBoard',{ways:(1024).toLocaleString('en-US')});
- const cells=Array.from({length:20},(_,i)=>({x:Math.floor(i/4),y:i%4}));
 </script>
 
-<!-- one paper card per cell, under the symbols -->
+<!-- Review 2026-11-13: the symbols are framed cards now (0.94 of the cell), so
+     the board under them is one dark field: the thin seams between the cards
+     read as ink, as on the approved board mock. The lavender per-cell card is
+     gone (it fought the card frames). -->
 <Container x={b.x-b.width*b.scale/2} y={b.y-b.height*b.scale/2} scale={b.scale}>
- {#each cells as cell (cell.x*4+cell.y)}
-  <Sprite key="ssCellCard" x={cell.x*SYMBOL_SIZE} y={cell.y*SYMBOL_SIZE} width={SYMBOL_SIZE} height={SYMBOL_SIZE}/>
- {/each}
+ <Graphics draw={(g)=>{g.clear();g.rect(0,0,SYMBOL_SIZE*5,SYMBOL_SIZE*4).fill(0x1b1d25);}}/>
 </Container>
 
 <Container x={fx} y={fy} scale={k}>

@@ -1,0 +1,47 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/\u4eba\u7269\u9010\u683c_20261119/frames/dj",
+ "pairs": {
+  "di_rest_f2": {
+   "a": "rest",
+   "b": "f2",
+   "layout": "cols",
+   "mid": "m_rest_f2"
+  },
+  "di_f2_f3": {
+   "a": "f2",
+   "b": "f3",
+   "layout": "cols",
+   "mid": "m_f2_f3"
+  },
+  "di_f3_f4": {
+   "a": "f3",
+   "b": "f4",
+   "layout": "cols",
+   "mid": "m_f3_f4"
+  },
+  "di_f4_f5": {
+   "a": "f4",
+   "b": "f5",
+   "layout": "cols",
+   "mid": "m_f4_f5"
+  },
+  "di_f5_f6": {
+   "a": "f5",
+   "b": "f6",
+   "layout": "cols",
+   "mid": "m_f5_f6"
+  },
+  "di_f6_f7": {
+   "a": "f6",
+   "b": "f7",
+   "layout": "cols",
+   "mid": "m_f6_f7"
+  },
+  "di_f7_rest": {
+   "a": "f7",
+   "b": "rest",
+   "layout": "cols",
+   "mid": "m_f7_rest"
+  }
+ }
+}

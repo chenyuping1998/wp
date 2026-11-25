@@ -1,0 +1,212 @@
+{
+ "H4": {
+  "pick": "a",
+  "margin": 64,
+  "canvas": 1024,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.5838,
+   "2": 1.5838,
+   "3": 1.5838,
+   "4": 1.5838,
+   "5": 1.6015,
+   "6": 1.6015,
+   "7": 1.6015,
+   "8": 1.6015
+  },
+  "keying": {
+   "ref-h4.png": {
+    "pocket_px": 203,
+    "tinted_px": 439
+   },
+   "h4-spears-fan-1to4-a.png": {
+    "pocket_px": 155,
+    "tinted_px": 148
+   },
+   "h4-spears-fan-5to8-a.png": {
+    "pocket_px": 172,
+    "tinted_px": 152
+   }
+  }
+ },
+ "H1": {
+  "pick": "a",
+  "margin": 192,
+  "canvas": 1536,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.5789,
+   "2": 1.5789,
+   "3": 1.5789,
+   "4": 1.5789,
+   "5": 1.4981,
+   "6": 1.4981,
+   "7": 1.4981,
+   "8": 1.4981
+  },
+  "keying": {
+   "ref-h1.png": {
+    "pocket_px": 80,
+    "tinted_px": 204
+   },
+   "h1-burger-pop-1to4-a.png": {
+    "pocket_px": 95,
+    "tinted_px": 176
+   },
+   "h1-burger-pop-5to8-a.png": {
+    "pocket_px": 59,
+    "tinted_px": 101
+   }
+  }
+ },
+ "H2": {
+  "pick": "b",
+  "margin": 64,
+  "canvas": 1024,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.67,
+   "2": 1.67,
+   "3": 1.67,
+   "4": 1.67,
+   "5": 1.7142,
+   "6": 1.7142,
+   "7": 1.7142,
+   "8": 1.7142
+  },
+  "keying": {
+   "ref-h2.png": {
+    "pocket_px": 0,
+    "tinted_px": 0
+   },
+   "h2-hotdog-squeeze-1to4-b.png": {
+    "pocket_px": 0,
+    "tinted_px": 11
+   },
+   "h2-hotdog-squeeze-5to8-b.png": {
+    "pocket_px": 0,
+    "tinted_px": 8
+   }
+  }
+ },
+ "W": {
+  "pick": "a",
+  "margin": 64,
+  "canvas": 1024,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.5406,
+   "2": 1.5406,
+   "3": 1.5406,
+   "4": 1.5406,
+   "5": 1.5476,
+   "6": 1.5476,
+   "7": 1.5476,
+   "8": 1.5476
+  },
+  "keying": {
+   "ref-w.png": {
+    "pocket_px": 0,
+    "tinted_px": 31
+   },
+   "w-wild-chomp-1to4-a.png": {
+    "pocket_px": 83,
+    "tinted_px": 74
+   },
+   "w-wild-chomp-5to8-a.png": {
+    "pocket_px": 0,
+    "tinted_px": 7
+   }
+  }
+ },
+ "S": {
+  "pick": "b",
+  "margin": 64,
+  "canvas": 1024,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.2753,
+   "2": 1.2753,
+   "3": 1.2753,
+   "4": 1.2753,
+   "5": 1.3694,
+   "6": 1.3694,
+   "7": 1.3694,
+   "8": 1.3694
+  },
+  "keying": {
+   "ref-s.png": {
+    "pocket_px": 0,
+    "tinted_px": 46
+   },
+   "s-bell-ding-1to4-b.png": {
+    "pocket_px": 58,
+    "tinted_px": 31
+   },
+   "s-bell-ding-5to8-b.png": {
+    "pocket_px": 19,
+    "tinted_px": 30
+   }
+  }
+ },
+ "P": {
+  "pick": "b",
+  "margin": 64,
+  "canvas": 1024,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.4355,
+   "2": 1.4355,
+   "3": 1.4355,
+   "4": 1.4355,
+   "5": 1.4288,
+   "6": 1.4288,
+   "7": 1.4288,
+   "8": 1.4288
+  },
+  "keying": {
+   "ref-p.png": {
+    "pocket_px": 0,
+    "tinted_px": 0
+   },
+   "p-jar-pop-1to4-b.png": {
+    "pocket_px": 36,
+    "tinted_px": 8
+   },
+   "p-jar-pop-5to8-b.png": {
+    "pocket_px": 100,
+    "tinted_px": 35
+   }
+  }
+ },
+ "H3": {
+  "pick": "a",
+  "margin": 192,
+  "canvas": 1536,
+  "touches_canvas_edge": false,
+  "scales": {
+   "1": 1.6408,
+   "2": 1.6408,
+   "3": 1.6408,
+   "4": 1.6408,
+   "5": 1.6571,
+   "6": 1.6571,
+   "7": 1.6571,
+   "8": 1.6571
+  },
+  "keying": {
+   "ref-h3.png": {
+    "pocket_px": 19,
+    "tinted_px": 2
+   },
+   "h3-rings-toss-1to4-a.png": {
+    "pocket_px": 245,
+    "tinted_px": 89
+   },
+   "h3-rings-toss-5to8-a.png": {
+    "pocket_px": 154,
+    "tinted_px": 63
+   }
+  }
+ }
+}

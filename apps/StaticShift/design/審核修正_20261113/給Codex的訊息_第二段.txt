@@ -1,0 +1,92 @@
+Static Shift 審核修正第二段（量產）：請幫忙生圖（第一段選定的圖已放在 選定/；免費遊戲選了 A 屋頂，所以只有屋頂的物件）。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/審核修正_20261113/
+
+每一項＝輸入圖＋一份提示詞（prompts/ 裡的 txt，整份照貼），生指定張數的候選，交回原始生成圖就好；不用去背、裁切、對位、修圖、檢查或寫報告。
+
+1. B_H2（2 張）
+   輸入圖：inputs/空白卡_H2_訊號綠底.png、選定/H1.png、inputs/現況_H2.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_H2.txt
+   輸出：生圖/B/B_H2_候選1.png、生圖/B/B_H2_候選2.png
+
+2. B_H3（2 張）
+   輸入圖：inputs/空白卡_H3_灰藍底.png、選定/H1.png、inputs/現況_H3.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_H3.txt
+   輸出：生圖/B/B_H3_候選1.png、生圖/B/B_H3_候選2.png
+
+3. B_H4（2 張）
+   輸入圖：inputs/空白卡_H4_青綠底.png、選定/H1.png、inputs/現況_H4.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_H4.txt
+   輸出：生圖/B/B_H4_候選1.png、生圖/B/B_H4_候選2.png
+
+4. B_L1（2 張）
+   輸入圖：inputs/空白卡_小圖_深靛底.png、選定/L3.png、inputs/現況_L1.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_L1.txt
+   輸出：生圖/B/B_L1_候選1.png、生圖/B/B_L1_候選2.png
+
+5. B_L2（2 張）
+   輸入圖：inputs/空白卡_小圖_深靛底.png、選定/L3.png、inputs/現況_L2.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_L2.txt
+   輸出：生圖/B/B_L2_候選1.png、生圖/B/B_L2_候選2.png
+
+6. B_L4（2 張）
+   輸入圖：inputs/空白卡_小圖_深靛底.png、選定/L3.png、inputs/現況_L4.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_L4.txt
+   輸出：生圖/B/B_L4_候選1.png、生圖/B/B_L4_候選2.png
+
+7. B_L5（2 張）
+   輸入圖：inputs/空白卡_小圖_深靛底.png、選定/L3.png、inputs/現況_L5.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_L5.txt
+   輸出：生圖/B/B_L5_候選1.png、生圖/B/B_L5_候選2.png
+
+8. B_P（2 張）
+   輸入圖：inputs/空白卡_P_紫底.png、選定/H1.png、inputs/現況_P.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_P.txt
+   輸出：生圖/B/B_P_候選1.png、生圖/B/B_P_候選2.png
+
+9. B_MG_lamps（1 張）
+   輸入圖：選定/MG底圖.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_MG_lamps.txt
+   輸出：生圖/B/B_MG_吊燈.png
+
+10. B_MG_deck（1 張）
+   輸入圖：選定/MG底圖.png、選定/S.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_MG_deck.txt
+   輸出：生圖/B/B_MG_盤帶機與唱片.png
+
+11. B_MG_plants（1 張）
+   輸入圖：選定/MG底圖.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_MG_plants.txt
+   輸出：生圖/B/B_MG_盆栽.png
+
+12. B_MG_sign（1 張）
+   輸入圖：選定/MG底圖.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_MG_sign.txt
+   輸出：生圖/B/B_MG_招牌燈箱.png
+
+13. B_shared_pigeon_steam（1 張）
+   輸入圖：inputs/現況_背景_MG.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_shared_pigeon_steam.txt
+   輸出：生圖/B/B_共用_鴿子與蒸氣.png
+
+14. B_MG_base_portrait（1 張）
+   輸入圖：選定/MG底圖.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/B_MG_base_portrait.txt
+   輸出：生圖/B/B_MG底圖_直式.png
+
+15. B_FGA_beacons_neon（1 張）
+   輸入圖：選定/FG底圖.png、inputs/角色_主持人_定案.png
+   提示詞：prompts/B_FGA_beacons_neon.txt
+   輸出：生圖/B/B_FG屋頂_信號燈與霓虹.png
+
+16. B_FGA_clouds_dish_bulbs（1 張）
+   輸入圖：選定/FG底圖.png、inputs/角色_主持人_定案.png
+   提示詞：prompts/B_FGA_clouds_dish_bulbs.txt
+   輸出：生圖/B/B_FG屋頂_雲衛星碟燈泡.png
+
+17. B_FG_base_portrait（1 張）
+   輸入圖：選定/FG底圖.png、inputs/角色_主持人_定案.png
+   提示詞：prompts/B_FG_base_portrait.txt
+   輸出：生圖/B/B_FG底圖_直式.png
+
+重點同第一段：空白卡框與底色照原樣、底色均勻、無任何文字、物件圖純品紅底；背景和物件圖裡不要畫人。

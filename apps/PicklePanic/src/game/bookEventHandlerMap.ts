@@ -12,6 +12,7 @@ import { stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position } from './types';
 import { BOARD_DIMENSIONS } from './constants';
+import { actsRemainingMs } from './symbolFrameAct';
 import config from './config';
 
 // Scatters needed for the feature (game_config freespin_triggers: 3/4/5).
@@ -124,6 +125,15 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		// A Wild or Scatter that landed on the free spin before this one is still in its drawn landing act when that
+		// spin paid nothing (symbolFrameAct.ts actsRemainingMs): let it finish (about 0.3 s, never more than the
+		// act itself) before the clear below drops it. Free spins only: a base-game round is started by the player
+		// and is never held back. First thing in the handler, so the stop button is not live on a board at rest.
+		if (bookEvent.gameType === 'freegame') {
+			const landing = actsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
+
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -275,6 +285,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// shown; this is the second beat of the same spin, and the setWin after it
 	// carries the spin's total.
 	collect: async (bookEvent: BookEventOfType<'collect'>) => {
+		// Base game: a jar (or the Cook) that landed on the last reel is still in its drawn landing act when the
+		// collection starts, and the collection lifts a copy of every jar off the board, which ends the jar's act
+		// (Symbol.svelte banditCollect). Let the lid drop back first. Not in the free game: jars play no landing act
+		// there (the collection is the beat), and the Cook's act carries on under its tag.
+		if (stateGame.gameType !== 'freegame') {
+			const acting = actsRemainingMs();
+			if (acting > 0) await waitForTimeout(acting + 17);
+		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
 		eventEmitter.broadcast({ type: 'mascotChestBeat' });
 		await eventEmitter.broadcastAsync({

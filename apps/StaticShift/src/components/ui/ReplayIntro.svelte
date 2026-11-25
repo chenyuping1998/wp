@@ -227,7 +227,7 @@
 	}
 
 	.accent {
-		color: #e7aa53;
+		color: #8a5a14;
 	}
 	.win {
 		color: #535e88;
@@ -244,7 +244,7 @@
 		border: none;
 		border-radius: 10px;
 		background: #e7aa53;
-		color: #e5e2d6;
+		color: #15191f;
 		border: 3px solid #15191f;
 		box-shadow: 4px 4px 0 #15191f;
 		font-family: var(--gb-display-font, sans-serif);

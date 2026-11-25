@@ -525,7 +525,7 @@
 				<!-- the amber-framed green plate (button_print.png fills its canvas),
 				     pressed 3 down; the recorder is the Scatter: it opens the bonus -->
 				<Sprite key="gbUiButtonPrint" anchor={0.5} y={pressed === 'buy' ? 3 : 0} width={BUY.w * 1.04} height={BUY.h * 1.04} tint={hover === 'buy' && !buyDisabled ? 0xfff0c8 : 0xffffff} />
-				<Sprite key="gbS" anchor={0.5} y={(pressed === 'buy' ? 3 : 0) - 4} width={BUY.h * 0.74} height={BUY.h * 0.74} />
+				<Sprite key="ssSymSIcon" anchor={0.5} y={(pressed === 'buy' ? 3 : 0) - 4} width={BUY.h * 0.74} height={BUY.h * 0.74} />
 				{#if activation}
 					<Container y={BUY.h / 2 - 22}>
 						<Graphics

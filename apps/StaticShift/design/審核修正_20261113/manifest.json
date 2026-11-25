@@ -1,0 +1,341 @@
+{
+ "order": "審核修正_20261113",
+ "review": [
+  "The background is too static.",
+  "The symbols are not of satisfactory quality."
+ ],
+ "items": [
+  {
+   "stage": "A",
+   "code": "A1_H1",
+   "out": "生圖/A/A1_H1_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_H1_鏽紅底.png",
+    "inputs/現況_H1.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/A1_H1.txt",
+   "claude_note": "Premium frame/treatment anchor. Measure: ground std < 3 (uniform), band width = 51 px ±3 on all four sides, head top 10-12% of field, face width ≥ 38% of field, mean L 95-130. 66 px: face + headphones read. Its frame band becomes the master frame overlaid on every card (C3)."
+  },
+  {
+   "stage": "A",
+   "code": "A2_L3",
+   "out": "生圖/A/A2_L3_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_小圖_深靛底.png",
+    "inputs/現況_L3.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/A2_L3.txt",
+   "claude_note": "Low-pay treatment anchor. Measure: subject bbox height 78-85% of field, mean L ≤ 80 overall (dark card), object clearly brighter than ground; 9 grille slots; hinge bolts round. Pivot for radioSymbolMotion L3 re-measured."
+  },
+  {
+   "stage": "A",
+   "code": "A3_W",
+   "out": "生圖/A/A3_W_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_W_黃底.png",
+    "inputs/現況_W.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/A3_W.txt",
+   "claude_note": "WILD = top of the brightness ladder: mean L ≥ 150. Bottom 20% simple for the WILD ribbon (Claude sets it in the title font, like the SCATTER ribbon). Tower covers ≥ 60% of field width. Mast flex + beacon blink + arcs pulse need the beacon centre and arc centres measured."
+  },
+  {
+   "stage": "A",
+   "code": "A4_S",
+   "out": "生圖/A/A4_S_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/現況_S.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/A4_S.txt",
+   "claude_note": "Claude wraps it: radial star plate + red SCATTER ribbon (C6, DragonTide build_scatter_badge.py). Reels must be true circles: measure centres/radii for TAPE_REELS spin. Also becomes the Buy Bonus icon (gbUiBuyBonus)."
+  },
+  {
+   "stage": "A",
+   "code": "A5_MG_base",
+   "out": "生圖/A/A5_MG底圖_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/現況_背景_MG.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/A5_MG_base.txt",
+   "claude_note": "Check every REMOVE item is gone and its place is plain (no ghost). Measure monitor screen rect, console meter windows, door window, shelf top line: these are where code-drawn waveform/needles/light sweep and the deck go. Upscale to 1920x1080 at 2x quantise per art-direction if delivered smaller. Cast band washed toward paper in code."
+  },
+  {
+   "stage": "A",
+   "code": "A6_FG_base_roof",
+   "out": "生圖/A/A6_FG底圖_屋頂_候選{n}.png",
+   "candidates": 1,
+   "inputs": [
+    "inputs/現況_背景_MG.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/A6_FG_base_roof.txt",
+   "claude_note": "Concept A for Stone to pick (vs A7). Moving parts planned: beacons, signal rings, clouds, neon, searchlights, string bulbs, dish, pigeons, vent steam."
+  },
+  {
+   "stage": "A",
+   "code": "A7_FG_base_booth",
+   "out": "生圖/A/A7_FG底圖_直播間_候選{n}.png",
+   "candidates": 1,
+   "inputs": [
+    "inputs/現況_背景_MG.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/A7_FG_base_booth.txt",
+   "claude_note": "Concept B for Stone to pick (vs A6). Moving parts planned: ON AIR box pulse, rain on window, neon outside, record spin, desk meters."
+  },
+  {
+   "stage": "B",
+   "code": "B_H2",
+   "out": "生圖/B/B_H2_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_H2_訊號綠底.png",
+    "選定/H1.png",
+    "inputs/現況_H2.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_H2.txt",
+   "claude_note": "Same measures as A1. idle: head tilt + hair swing after; act: lowers the sunglasses (head nod). Pivot: neck."
+  },
+  {
+   "stage": "B",
+   "code": "B_H3",
+   "out": "生圖/B/B_H3_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_H3_灰藍底.png",
+    "選定/H1.png",
+    "inputs/現況_H3.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_H3.txt",
+   "claude_note": "Same measures as A1. idle: grin bob + spikes flex; act: head jerk forward (shout). Pivot: neck; spike tips free."
+  },
+  {
+   "stage": "B",
+   "code": "B_H4",
+   "out": "生圖/B/B_H4_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_H4_青綠底.png",
+    "選定/H1.png",
+    "inputs/現況_H4.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_H4.txt",
+   "claude_note": "Same measures as A1. idle: slow head shake; act: peers over the glasses (head dips, brows up). Pivot: neck."
+  },
+  {
+   "stage": "B",
+   "code": "B_L1",
+   "out": "生圖/B/B_L1_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_小圖_深靛底.png",
+    "選定/L3.png",
+    "inputs/現況_L1.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_L1.txt",
+   "claude_note": "Same measures as A2; colours must differ across L1-L5 at 66 px greyscale too. idle: steam curls drift; act: mug hops. Steam must sit over plain ground (mesh-warped)."
+  },
+  {
+   "stage": "B",
+   "code": "B_L2",
+   "out": "生圖/B/B_L2_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_小圖_深靛底.png",
+    "選定/L3.png",
+    "inputs/現況_L2.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_L2.txt",
+   "claude_note": "Same measures as A2; colours must differ across L1-L5 at 66 px greyscale too. idle: cups flex from the crown; act: thump (bass hit). Pivot: headband crown."
+  },
+  {
+   "stage": "B",
+   "code": "B_L4",
+   "out": "生圖/B/B_L4_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_小圖_深靛底.png",
+    "選定/L3.png",
+    "inputs/現況_L4.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_L4.txt",
+   "claude_note": "Same measures as A2; colours must differ across L1-L5 at 66 px greyscale too. idle: hubs turn; act: tilt bounce. Hub centres measured for spin."
+  },
+  {
+   "stage": "B",
+   "code": "B_L5",
+   "out": "生圖/B/B_L5_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_小圖_深靛底.png",
+    "選定/L3.png",
+    "inputs/現況_L5.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_L5.txt",
+   "claude_note": "Same measures as A2; colours must differ across L1-L5 at 66 px greyscale too. idle: lace ends swing; act: toe tap. Sole planted."
+  },
+  {
+   "stage": "B",
+   "code": "B_P",
+   "out": "生圖/B/B_P_候選{n}.png",
+   "candidates": 2,
+   "inputs": [
+    "inputs/空白卡_P_紫底.png",
+    "選定/H1.png",
+    "inputs/現況_P.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_P.txt",
+   "claude_note": "Value badge (SackBadge, r = 0.25 cell at y = -0.1 cell) must sit on the blank plate: measure plate centre. Brightness between premiums and W. idle: cable flex + antenna wobble; act: hop."
+  },
+  {
+   "stage": "B",
+   "code": "B_MG_lamps",
+   "out": "生圖/B/B_MG_吊燈.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/MG底圖.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_MG_lamps.txt",
+   "claude_note": "Pivot = top hook ring. Swing ±2.5°, 3.2-4.1 s, phase-offset; light wedge drawn in code under each, flickers."
+  },
+  {
+   "stage": "B",
+   "code": "B_MG_deck",
+   "out": "生圖/B/B_MG_盤帶機與唱片.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/MG底圖.png",
+    "選定/S.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_MG_deck.txt",
+   "claude_note": "Reel disc reused x2 on the deck spindles (rotate; one slow, one fast, rewind bursts). Record spun and squashed into the turntable ellipse on the desk."
+  },
+  {
+   "stage": "B",
+   "code": "B_MG_plants",
+   "out": "生圖/B/B_MG_盆栽.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/MG底圖.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_MG_plants.txt",
+   "claude_note": "Pivot = pot rim. Sway 2.4-3.0 s, top leaves lag. Trailing vines swing separately (Claude cuts them)."
+  },
+  {
+   "stage": "B",
+   "code": "B_MG_sign",
+   "out": "生圖/B/B_MG_招牌燈箱.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/MG底圖.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_MG_sign.txt",
+   "claude_note": "Replaces the code-drawn black box in StudioLife; the game writes the words. Unlit/lit swap = flicker on mode light."
+  },
+  {
+   "stage": "B",
+   "code": "B_shared_pigeon_steam",
+   "out": "生圖/B/B_共用_鴿子與蒸氣.png",
+   "candidates": 1,
+   "inputs": [
+    "inputs/現況_背景_MG.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_shared_pigeon_steam.txt",
+   "claude_note": "Pigeon pose frames on the existing 16.2 s walk path (both modes). Steam reused for mug (MG) and roof vent (FG-A)."
+  },
+  {
+   "stage": "B",
+   "code": "B_MG_base_portrait",
+   "out": "生圖/B/B_MG底圖_直式.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/MG底圖.png",
+    "inputs/角色_DJ_定案.png"
+   ],
+   "prompt": "prompts/B_MG_base_portrait.txt",
+   "claude_note": "Portrait plate so phones are not a 2.4x blow-up of the landscape wall. Placement of moving objects per orient."
+  },
+  {
+   "stage": "B",
+   "code": "B_FGA_beacons_neon",
+   "out": "生圖/B/B_FG屋頂_信號燈與霓虹.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/FG底圖.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/B_FGA_beacons_neon.txt",
+   "claude_note": "Only if Stone picks concept A. Beacon blink 1.2 s alternating; neon flicker (lit/unlit swap with stutter)."
+  },
+  {
+   "stage": "B",
+   "code": "B_FGA_clouds_dish_bulbs",
+   "out": "生圖/B/B_FG屋頂_雲衛星碟燈泡.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/FG底圖.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/B_FGA_clouds_dish_bulbs.txt",
+   "claude_note": "Only if Stone picks concept A. Clouds drift 40-70 s; dish swivels ±8° on its mount; bulbs strung in code along the parapet, twinkle."
+  },
+  {
+   "stage": "B",
+   "code": "B_FGB_onair_neon",
+   "out": "生圖/B/B_FG直播間_燈箱與霓虹.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/FG底圖.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/B_FGB_onair_neon.txt",
+   "claude_note": "Only if Stone picks concept B. ON AIR box pulse on the mode light; neon flicker outside the window."
+  },
+  {
+   "stage": "B",
+   "code": "B_FGB_rain_record",
+   "out": "生圖/B/B_FG直播間_雨與唱片.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/FG底圖.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/B_FGB_rain_record.txt",
+   "claude_note": "Only if Stone picks concept B. Rain streaks slide down the window (masked to the window rect); record spins on the desk."
+  },
+  {
+   "stage": "B",
+   "code": "B_FG_base_portrait",
+   "out": "生圖/B/B_FG底圖_直式.png",
+   "candidates": 1,
+   "inputs": [
+    "選定/FG底圖.png",
+    "inputs/角色_主持人_定案.png"
+   ],
+   "prompt": "prompts/B_FG_base_portrait.txt",
+   "claude_note": "Portrait plate for FG."
+  }
+ ]
+}

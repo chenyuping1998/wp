@@ -77,7 +77,10 @@ const RESTRICTED = {
 
 // longest first so "total bet" is reported rather than the bare "bet" inside it
 const terms = Object.keys(RESTRICTED).sort((a, b) => b.length - a.length);
-const pattern = new RegExp(`(?<![\\w-])(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
+// A hyphen is a word boundary here (Stake review 2026-11-18, Dragon Tide;
+// house-rules E5): the old `(?<![\\w-])…(?![\\w-])` skipped hyphenated
+// compounds, so the rules' "pay-anywhere" passed this guard.
+const pattern = new RegExp(`(?<!\\w)(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
 
 // NOTHING is exempt any more. This used to drop "Stake Engine" before scanning,
 // on the reasoning that the platform's own name is not a wagering term — and

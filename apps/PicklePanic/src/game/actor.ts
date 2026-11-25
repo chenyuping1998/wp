@@ -2,6 +2,7 @@ import _ from 'lodash';
 
 import { stateBet } from 'state-shared';
 import { checkIsMultipleRevealEvents } from 'utils-book';
+import { waitForTimeout } from 'utils-shared/wait';
 import { createPrimaryMachines, createIntermediateMachines, createGameActor } from 'utils-xstate';
 
 import type { Bet } from './typesBookEvent';
@@ -10,6 +11,7 @@ import { playBet, convertTorResumableBet, stopWinLineReplay, lastRevealBoard } f
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
+import { actsRemainingMs } from './symbolFrameAct';
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -18,6 +20,14 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (board) stateGameDerived.enhancedBoard.settle(board);
 	},
 	onNewGameStart: async () => {
+		// Autoplay and Space-hold start the next round the moment the last one ends, which on a spin that paid
+		// nothing is a few tenths of a second after the reels stop: the cancel below then dropped a Scatter, Wild or
+		// jar still in its drawn landing act, or a win act under Space-hold (symbolFrameAct.ts actsRemainingMs). Let it
+		// show its last drawing first. A round the player starts with a press is never held back.
+		if (stateXstateDerived.isAutoBetting() || stateBet.isSpaceHold) {
+			const landing = actsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
 		stateBet.winBookEventAmount = 0;
 		// Cancel any win-symbol animation still resolving from the previous round.
 		// Those promises run for up to 2.6s and end by writing symbolState, so

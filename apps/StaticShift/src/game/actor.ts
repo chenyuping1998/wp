@@ -3,6 +3,7 @@ import _ from 'lodash';
 
 import { stateBet } from 'state-shared';
 import { checkIsMultipleRevealEvents } from 'utils-book';
+import { waitForTimeout } from 'utils-shared/wait';
 import { createPrimaryMachines, createIntermediateMachines, createGameActor } from 'utils-xstate';
 
 import type { Bet } from './typesBookEvent';
@@ -11,6 +12,7 @@ import { playBet, convertTorResumableBet, stopWinLineReplay, lastRevealBoard } f
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
+import { landActsRemainingMs } from './symbolFrameAct';
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -19,6 +21,12 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (board) stateGameDerived.enhancedBoard.settle(board);
 	},
 	onNewGameStart: async () => {
+		// Autoplay and Space-hold start the next round the moment the last one ends: let a Wild, Scatter or Pack still
+		// in its drawn landing act show its last drawing first (symbolFrameAct.ts). A pressed round is never held back.
+		if (stateXstateDerived.isAutoBetting() || stateBet.isSpaceHold) {
+			const landing = landActsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
  performance.clearMarks(); performance.mark('staticshift:spin-pressed');
 		stateBet.winBookEventAmount = 0;
 		// Cancel any win-symbol animation still resolving from the previous round.

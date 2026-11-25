@@ -14,6 +14,7 @@ import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEv
 import type { Position } from './types';
 import { BOARD_DIMENSIONS } from './constants';
 import config from './config';
+import { landActsRemainingMs } from './symbolFrameAct';
 
 // Scatters needed for the feature (game_config freespin_triggers: 3/4/5).
 const SCATTERS_TO_TRIGGER = 3;
@@ -125,6 +126,14 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		// A Wild or Scatter that landed on the free spin before this one may still be in its drawn landing act when that
+		// spin paid nothing (symbolFrameAct.ts landActsRemainingMs): let it finish before the reels are released. Free
+		// spins only: a base-game round is started by the player and is never held back.
+		if (bookEvent.gameType === 'freegame') {
+			const landing = landActsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
+
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -157,6 +166,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			eventEmitter.broadcast({ type: 'mascotDud' });
 	},
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
+		// a win plays the symbol's drawn act from its first drawing: let a landing act still running finish first,
+		// or the Wild that just landed starts its chomp, snaps back and starts it again
+		{
+			const landing = landActsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
 
 		// One entry per winning SYMBOL, not per line — a ways game has no lines to
@@ -192,6 +207,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
+		// the Scatters celebrate with their drawn act from its first drawing: let the one that just landed finish first
+		{
+			const landing = landActsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
 		// The base spin that triggered this may itself have paid, recording its win
 		// lines for the idle replay. But the board is about to become a free game
 		// and then be torn down to base idle, so those lines must not survive to be
@@ -269,6 +289,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// shown; this is the second beat of the same spin, and the setWin after it
 	// carries the spin's total.
 	collect: async (bookEvent: BookEventOfType<'collect'>) => {
+		// base game: a Pack (or the Wild) that landed on the last reel is still in its landing act when the
+		// collection starts and lifts the Packs off the board. Not in the free game: Packs play no landing act there.
+		if (stateGame.gameType !== 'freegame') {
+			const landing = landActsRemainingMs();
+			if (landing > 0) await waitForTimeout(landing + 17);
+		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
 		eventEmitter.broadcast({ type: 'mascotChestBeat' });
 		await eventEmitter.broadcastAsync({

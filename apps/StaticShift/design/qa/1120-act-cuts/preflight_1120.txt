@@ -1,0 +1,63 @@
+製程閘門 preflight：StaticShift  ＋ upload/StaticShift
+  2 WARN · 1 INFO · 30 PASS
+
+  WARN [A5] check_review_tags.py：1 WARN（要逐條決定）
+         WARN src/game/uiTheme.ts  portrait spin row at template sizes (menu 1.0 > autospin 0.7 > ± 0.5) — check the hierarchy, portraitMenuScale/portraitStepScale
+  WARN [A9] src 還有來源遊戲名稱（6 檔）
+         內部識別字可留，玩家看得到的字不行；逐檔確認：src/game/bookEventHandlerMap.ts, src/game/meshWin/index.ts, src/components/LoadingScreen.svelte, src/components/FxBurst.svelte, src/components/ui/Modals.svelte, src/vendor/spine-core-4.3.13/README.md
+  INFO [C1] 共用 packages 與主 wp 有 31 處不同
+         審核修正常只做在某一棵樹（Deadwood→Banandit 10-05）。送審前對照 review-log 最新一輪逐條確認這棵樹有：diff -rq /Users/stone/stake-engine/wp/packages /Users/stone/stake-engine/wp-banandit/packages -x node_modules -x dist
+  PASS [A1] build 鏈含 check_undefined_refs
+  PASS [A1] build 鏈含 check_social_words
+  PASS [A1] build 鏈含 check_assets
+  PASS [A1] build 鏈含 check_symbol_idle
+  PASS [A1] build 鏈含 sync_math_config
+  PASS [A12] 沒有 K／M 金額縮寫寫法
+  PASS [A13] check_social_words.mjs 把連字號當斷字
+  PASS [A14] 圖騰有逐格招牌動作
+         symbolFrameAct.ts；symbolIdleMotion 有 2 個 frames 規格
+  PASS [A2] ship.sh 不預設壓 zip
+  PASS [A3] 沒有 hover/lit 鍵與靜止鍵共用同一張圖
+  PASS [A4] hover 有設定自己的亮法（hoverPlateLight／hoverRimOnly／自訂下注列）
+  PASS [A6] 背景有會動的元件
+         SceneLife.svelte, StudioLife.svelte
+  PASS [A8] 需求單／提示詞沒有未成年用字（掃了 44 檔）
+  PASS [A9] staged frontend 沒有來源遊戲名稱
+  PASS [B1] upload 有 frontend/index.html
+  PASS [B1] upload 有 math/index.json
+  PASS [B1] upload 有 README.md
+  PASS [B1] upload/thumbnail 有 BG＋FG
+  PASS [B1] upload/cover 有 BG＋FG
+  PASS [B10] 音檔沒有和其他遊戲相同的（39 檔）
+  PASS [B2] staged frontend 沒有 playtest／stub／localhost
+  PASS [B3] staged frontend ＝ 目前 build
+  PASS [B4] stakecli compliance 0 FAIL
+  PASS [B4] 每個模式 RTP 都在 96.00–96.10
+         base 96.05%（1×）、bonus 96.07%（100×）、superbonus 96.09%（150×）
+  PASS [B4] RTP 依模式價格遞增（主遊戲最低）
+  PASS [B5] 前端含每個模式的 RTP 數字（規則頁與 math 同步）
+  PASS [B6] 商店縮圖＋封面亮度（check_thumbnail.py）
+  PASS [B7] provider logo 和其他遊戲是同一個檔
+  PASS [B8] README 有寫平台版本／上傳狀態
+  PASS [B9] 音檔沒有重複內容（39 檔）
+
+只能人工看的閘門（每條都退過件；逐條回報「看了哪一格、結果」）：
+  □ 實機：桌機 1440×900、16:10、4:3、直式 390×844、320×568、pop-out S；MG、FG、購買、重播各走一次
+  □ 角色零缺陷：每層亮／暗底、全部動作每 0.12 s 逐格、遊戲內桌機＋直式（AGENTS.md）
+  □ 角色面向盤面、身體與所有表演都不壓盤面（16:10、4:3 最窄）
+  □ 角色不被背景吃掉（MG、FG 背景各看一次）
+  □ 每個符號在停輪盤面上有自己的待機表演；背景有東西自己在動
+  □ 數字都在乾淨底上、不壓插圖；最暗那階也讀得清楚（不是墨字加墨邊）
+  □ hover：每顆按鈕與 Buy Bonus 用真滑鼠移上去，會亮、不反灰、圖示不消失
+  □ 套了範本／新下注列：不歪、不壓道具或人物、沒有 emoji、面板不透影、FG／重播時不留孤兒按鈕
+  □ runtime 稽核：social_text_audit.js（?social=true&currency=GC 每個畫面，含 FS 結算、下注選單、餘額不足、重播卡；先塞「a pay-anywhere slot」反向測試要 FAIL）、ui_center_audit.js
+  □ 遊戲名稱：全名＋每個字在 Stake（site:stake.com）和 slotcatalog 查過同題材撞字（house-rules G7）
+  □ 帶數值的符號每一階都讀得到；說明頁列出每個數值
+  □ 文案對 books 驗（不是對規格）；送審描述 150–190 字
+  □ 商店圖：BG＋FG 合成後 200 px 看得出主題；封面右上、左下留空
+  □ 音效：新音效 Stone 試聽過；BGM 是真的音樂；大獎音效每級更長；沒有和姊妹作相同的檔
+  □ 16 個語言：新字串都有；最長語言（德文）沒有溢出
+  □ 這次修的問題：另一隻角色、其他尺寸、未上線的姊妹作、每棵 worktree 都查過
+  □ 官方 self-check（engine-self-check.md）跑過，FAIL 修完或 Stone 明確接受
+  □ 來源層／合成圖／Spine images／runtime 裁圖／烘焙／預覽／upload 是同一最終版本
+

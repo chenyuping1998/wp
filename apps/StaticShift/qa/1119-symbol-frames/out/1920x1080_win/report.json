@@ -1,0 +1,130 @@
+{
+ "size": "1920x1080",
+ "mode": "win",
+ "book": "701",
+ "strips": {
+  "win_H3": {
+   "name": "H3",
+   "done": true,
+   "n": 7,
+   "runs": "f2x6 f3x4 f4x5 f5x12 f6x6 f7x6 restx3  (x = rendered frames held)",
+   "spanMs": 647
+  }
+ },
+ "actsAfterSpin": {
+  "H3#117": {
+   "born": 3023,
+   "first": 3023,
+   "last": 3571,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H1#102": {
+   "born": 2756,
+   "first": 3088,
+   "last": 3621,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "P#122": {
+   "born": 3120,
+   "first": 3120,
+   "last": 3672,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#124": {
+   "born": 3120,
+   "first": 3120,
+   "last": 3672,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#127": {
+   "born": 3220,
+   "first": 3220,
+   "last": 3773,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#134": {
+   "born": 4538,
+   "first": 4654,
+   "last": 5188,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H4#112": {
+   "born": 2922,
+   "first": 5354,
+   "last": 5887,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H1#113": {
+   "born": 3023,
+   "first": 5421,
+   "last": 5954,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H1#101": {
+   "born": 2756,
+   "first": 6471,
+   "last": 7005,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#142": {
+   "born": 6505,
+   "first": 6505,
+   "last": 7055,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#143": {
+   "born": 6555,
+   "first": 6555,
+   "last": 7105,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H3#144": {
+   "born": 6604,
+   "first": 6604,
+   "last": 7138,
+   "changes": 6,
+   "seq": "234567"
+  },
+  "H1#114": {
+   "born": 3023,
+   "first": 7255,
+   "last": 7786,
+   "changes": 6,
+   "seq": "234567"
+  }
+ },
+ "problems": [
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:261:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:262:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:263:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:376:12)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgpu) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#beginFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:261:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRect has been renamed to Graphics#rect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:262:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#endFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:263:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRoundedRect has been renamed to Graphics#roundRect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:376:12)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=009b1ad5:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps",
+  "endGroup console.groupEnd"
+ ]
+}

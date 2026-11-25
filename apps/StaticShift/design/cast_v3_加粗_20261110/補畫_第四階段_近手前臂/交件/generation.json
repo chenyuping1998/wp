@@ -1,0 +1,25 @@
+{
+  "created_date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "request": "../補畫單.md",
+  "status": "原始生成候選，待 Claude 對位、量測、拆層及套動作驗收；未更新遊戲、upload 或平台。",
+  "processing": "直接複製生成器原始 PNG，未去背、裁切、縮放、對位、合成或修改像素。",
+  "candidates": [
+    {
+      "file": "dj_候選1.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-7cf5430d-31ed-4404-ba1c-5b42c474c1ab.png"
+    },
+    {
+      "file": "dj_候選2.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-75cf50e3-07b7-445f-b640-fff728761694.png"
+    },
+    {
+      "file": "host_候選1.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-35ec584a-0efc-49f4-af06-5cfb964908c5.png"
+    },
+    {
+      "file": "host_候選2.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-14cd4d72-e172-476b-814f-60be72f244ee.png"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Original underground pirate radio booth, independent American graphic novel. Varied black brush ink, two or three flat shadow steps, crosshatching, paper texture. Indigo #363741 / #535e88 / #8294b6, paper #e5e2d6, signal green #b8d080, warm amber #e7aa53. Warm skin only on cast and portraits. No glossy rendering.
+
+QUALITY: the style line's paper texture and crosshatching are applied by the game in code, so draw clean flat colour here. This is final production art for a commercial slot game and must look hand-drawn by a professional comic inker, matching INPUT 'approved cast' line language: confident clean brush contours (outer contour thicker than inner lines), correct anatomy, two matching eyes, clean hands with the right number of fingers, crisp flat colour shapes with two or three hard-edged shadow steps, sparse deliberate hatching only inside shadows. Detail lives on the focal third (face, the object's working part); everything else is big quiet shapes. NO AI artefacts: no smudges, no melted or garbled details, no random specks, no noisy texture, no airbrush, no soft gradients, no paper grain or halftone (the game adds print texture itself), no glow, no bloom, no rim light, no lens flare, no metallic sheen, no 3D bevel, no depth of field.
+
+LAYOUT: object sheet. Every empty pixel is pure flat #ff00ff MAGENTA, including holes and gaps inside objects. No floor, no wall, no cast shadow, no glow, no aura outside the ink silhouette. Every object complete, with at least 8% clear magenta margin to the canvas edge and wide magenta gaps between objects so they can be cut apart. Each object is outlined all round with the black ink contour.
+
+INPUTS: (1) APPROVED main-game base plate. (2) approved cast = line language.
+
+Landscape 1672x941 sheet with TWO separate potted plants: (a) a tall leafy rubber-plant style plant in a plain terracotta pot, about 75% of the sheet height, big simple leaves; (b) a small trailing pothos in a plain indigo pot, vines hanging down over the pot edge, about 40% of the sheet height. Leaves flat indigo-green (#4f6d5a) with one darker hard shadow step, kept quiet (background object).
+
+FORBIDDEN: any text, letters, numbers, logos or pseudo-writing anywhere (the game prints all words). No real-brand look-alikes (no three stripes, no round ankle patch, no logo shapes on headphones or devices). All people are adults. Nothing outside the brief.
+
+REFERENCE ROLE CLARIFICATION: the approved cast image is a STYLE REFERENCE ONLY, solely for brush contours and flat-colour handling. Do NOT draw, copy, place or include that person. No people, no characters, no human silhouettes, no portraits anywhere in this image.

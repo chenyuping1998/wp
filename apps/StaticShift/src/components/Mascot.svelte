@@ -13,8 +13,10 @@
  //   react_small   nod and smile (a small win, a free-spin collect)
  //   gaze          lunges at the board and points (a tease, the trigger, a rung)
  //   gaze_dud      shrug (the tease came to nothing)
- //   win_big → win_big_loop → win_big_end   the big win: headphones / mic raised,
- //                 kept up while the counter runs, put back when it closes
+ //   win_big → win_big_loop → win_big_end   the big win, HAND-DRAWN since 2026-11-19
+ //                 (game/castBigWin.ts, played by CastSpine43 under the same names): the DJ's
+ //                 YES! fist pump / the host's shout with her fist up, pumping on the beat while
+ //                 the counter runs, back to rest when it closes
  // Every clip starts and ends on the idle drawings, so any of them can follow
  // any other. The figure faces the board (it stands right of it).
  import { Container, Graphics, Text } from 'pixi-svelte';
@@ -22,7 +24,8 @@
  import { getContext } from '../game/context';
  import { GAME_FONT } from '../game/fonts';
  import type { CastSpine43 } from '../game/castSpine43';
- import CastFigure43, { loadCast, type CastMeasure, type CastWho } from './CastFigure43.svelte';
+ import CastFigure43, { castBigFrames, castBigReach, loadCast, type CastMeasure, type CastWho } from './CastFigure43.svelte';
+ import { getContextApp } from 'pixi-svelte';
  import { Tween } from 'svelte/motion';
  import { cubicOut } from 'svelte/easing';
  import { FRAME, PORTRAIT_CAST_SHARE, stageFrame } from '../game/stageLayout';
@@ -34,7 +37,16 @@
  // re-rig can never leave stale numbers here.
  let measures=$state<Partial<Record<CastWho,CastMeasure>>>({});
  for(const w of ['dj','host'] as const) void loadCast(w).then(({measure})=>{measures={...measures,[w]:measure};});
- const cast=$derived(measures[who]??null);
+ // the hand-drawn big win (game/castBigWin.ts) replaces the rig's win_big clips: its reach counts
+ // like any clip's (it fits inside them, 2026-11-19, but a redraw must never push him onto the board)
+ const app=getContextApp();
+ const cast=$derived.by(()=>{
+  const m=measures[who];if(!m)return null;
+  const frames=castBigFrames(app.stateApp.loadedAssets as Record<string,unknown>|undefined,who);
+  if(!frames)return m;
+  const r=castBigReach(frames,who);
+  return {...m,left:Math.max(m.left,r.left),right:Math.max(m.right,r.right),jump:Math.max(m.jump,r.top),bodyLeft:Math.max(m.bodyLeft,r.left),bodyRight:Math.max(m.bodyRight,r.right)};
+ });
 
  // WHERE HE STANDS (2026-11-10, Stone 「人物太小隻」, with bar v3).
  // Until now the figure was shrunk until its WIDEST clip fitted between the
@@ -128,7 +140,9 @@
    // the long tiers keep the arm up while the counter runs (until winHide)
    if(a==='mega'||a==='epic'||a==='max')figure.play('win_big',['win_big_loop']);
    else figure.play('win_big',['win_big_end','idle']);
-   pop();
+   // the drawn big win shouts with its own mouth under the big-win plaque; the label over his head would sit on
+   // the raised fists (DJ) or under the logo (host) (2026-11-19)
+   if(!castBigFrames(app.stateApp.loadedAssets as Record<string,unknown>|undefined,who))pop();
   },
   winHide:()=>{
    const now=figure?.current();

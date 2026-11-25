@@ -7,6 +7,8 @@
  import {GAME_FONT,BODY_FONT,NUMBER_FONT} from '../game/fonts';
  import {gameText} from '../game/i18nText';
  import config from '../game/config';
+ import SackBadge from './SackBadge.svelte';
+ import {SYMBOL_SIZE} from '../game/constants';
  const c=getContext();
  // crown height of each figure at rest, from its rig (CastFigure43)
  let heights=$state<{dj?:number;host?:number}>({});
@@ -48,7 +50,10 @@
    {:else}
     <Container x={b.w*PAPER_X} y={b.h*.19}>
      {#if card.cast}{@render figure(card.cast,b.h*.70)}
-     {:else}<Sprite key="gbW" anchor={.5} width={b.w*.58} height={b.w*.58}/><Sprite key="gbP" x={b.w*.23} y={b.h*.16} anchor={.5} width={b.w*.30} height={b.w*.30}/>{/if}
+     {:else}{@const pk=b.w*.25/(SYMBOL_SIZE*.94)}<Sprite key="gbW" anchor={.5} width={b.w*.58} height={b.w*.58}/>
+      <!-- self-check 2026-11-14: the Pack sat on the new Wild card's ribbon ("WIL");
+           it is pinned on the card's upper right now, wearing its reel value stamp -->
+      <Container x={b.w*.27} y={-b.w*.15} rotation={.1}><Sprite key="gbP" anchor={.5} width={b.w*.25} height={b.w*.25}/><SackBadge prize={10} y={-SYMBOL_SIZE*.1*pk} scale={pk}/></Container>{/if}
     </Container>
     <Text anchor={.5} x={b.w*PAPER_X} y={b.h*.565} text={card.title} style={{fontFamily:GAME_FONT,fontSize:fit(card.title,b.w*.064,b.w*.64),fill:0x15191f}}/>
     <Text anchor={.5} x={b.w*PAPER_X} y={b.h*.67} text={card.tag} style={{fontFamily:NUMBER_FONT,fontSize:fit(card.tag,b.w*.11,b.w*.62),fill:0x535e88}}/>

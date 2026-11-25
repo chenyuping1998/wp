@@ -1,0 +1,342 @@
+{
+ "size": "1920x1080",
+ "book": "15855",
+ "who": "dj",
+ "rows": [
+  {
+   "t": 9,
+   "cur": "idle",
+   "d": null,
+   "ms": 4316
+  },
+  {
+   "t": 4324.5,
+   "cur": "gaze",
+   "d": null,
+   "ms": 1002
+  },
+  {
+   "t": 5326.3,
+   "cur": "win_big",
+   "d": null,
+   "ms": 211
+  },
+  {
+   "t": 5537.2,
+   "cur": "win_big",
+   "d": 0,
+   "ms": 62
+  },
+  {
+   "t": 5599.4,
+   "cur": "win_big",
+   "d": 1,
+   "ms": 75
+  },
+  {
+   "t": 5674.4,
+   "cur": "win_big",
+   "d": 2,
+   "ms": 134
+  },
+  {
+   "t": 5808,
+   "cur": "win_big",
+   "d": 3,
+   "ms": 50
+  },
+  {
+   "t": 5857.6,
+   "cur": "win_big",
+   "d": 4,
+   "ms": 51
+  },
+  {
+   "t": 5909,
+   "cur": "win_big",
+   "d": 5,
+   "ms": 32
+  },
+  {
+   "t": 5941.3,
+   "cur": "win_big",
+   "d": 6,
+   "ms": 166
+  },
+  {
+   "t": 6107.4,
+   "cur": "win_big",
+   "d": 7,
+   "ms": 83
+  },
+  {
+   "t": 6190.8,
+   "cur": "win_big",
+   "d": 8,
+   "ms": 267
+  },
+  {
+   "t": 6457.7,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 68
+  },
+  {
+   "t": 6525.8,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 131
+  },
+  {
+   "t": 6657.2,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 67
+  },
+  {
+   "t": 6724.5,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 201
+  },
+  {
+   "t": 6925.3,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 67
+  },
+  {
+   "t": 6991.9,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 134
+  },
+  {
+   "t": 7125.9,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 83
+  },
+  {
+   "t": 7208.6,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 183
+  },
+  {
+   "t": 7392,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 82
+  },
+  {
+   "t": 7473.7,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 118
+  },
+  {
+   "t": 7591.9,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 82
+  },
+  {
+   "t": 7673.9,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 186
+  },
+  {
+   "t": 7859.8,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 81
+  },
+  {
+   "t": 7940.3,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 134
+  },
+  {
+   "t": 8073.8,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 69
+  },
+  {
+   "t": 8142.4,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 198
+  },
+  {
+   "t": 8340.8,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 85
+  },
+  {
+   "t": 8425.5,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 134
+  },
+  {
+   "t": 8559,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 66
+  },
+  {
+   "t": 8625,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 199
+  },
+  {
+   "t": 8824.1,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 68
+  },
+  {
+   "t": 8891.9,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 149
+  },
+  {
+   "t": 9041.1,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 66
+  },
+  {
+   "t": 9107.2,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 183
+  },
+  {
+   "t": 9290.5,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 83
+  },
+  {
+   "t": 9373.5,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 118
+  },
+  {
+   "t": 9491.6,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 84
+  },
+  {
+   "t": 9575.2,
+   "cur": "win_big_loop",
+   "d": 8,
+   "ms": 182
+  },
+  {
+   "t": 9757.5,
+   "cur": "win_big_loop",
+   "d": 9,
+   "ms": 84
+  },
+  {
+   "t": 9841.5,
+   "cur": "win_big_loop",
+   "d": 10,
+   "ms": 32
+  },
+  {
+   "t": 9873.3,
+   "cur": "win_big_end",
+   "d": 10,
+   "ms": 102
+  },
+  {
+   "t": 9975.2,
+   "cur": "win_big_end",
+   "d": 11,
+   "ms": 66
+  },
+  {
+   "t": 10041,
+   "cur": "win_big_end",
+   "d": 12,
+   "ms": 116
+  },
+  {
+   "t": 10157.4,
+   "cur": "win_big_end",
+   "d": 13,
+   "ms": 85
+  },
+  {
+   "t": 10242,
+   "cur": "idle",
+   "d": null,
+   "ms": 8366
+  },
+  {
+   "t": 18607.7,
+   "cur": "idle_fidget",
+   "d": null,
+   "ms": 1850
+  },
+  {
+   "t": 20457.9,
+   "cur": "idle",
+   "d": null,
+   "ms": 10432
+  },
+  {
+   "t": 30890.3,
+   "cur": "idle_fidget",
+   "d": null,
+   "ms": 1850
+  },
+  {
+   "t": 32740,
+   "cur": "idle",
+   "d": null,
+   "ms": 8149
+  },
+  {
+   "t": 40888.6,
+   "cur": "idle_fidget",
+   "d": null,
+   "ms": 0
+  }
+ ],
+ "problems": [
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:261:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:262:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:263:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "WARNING     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:376:12)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgpu) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#beginFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:261:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRect has been renamed to Graphics#rect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:262:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#endFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:263:8)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRoundedRect has been renamed to Graphics#roundRect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://localhost:3038/src/components/LoadingScreen.svelte:376:12)\n    at $effect (http://localhost:3038/@fs/Users/stone/stake-engine/wp-banandit/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://localhost:3038/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=9dc99e09:1798:23)\n    at update_effect (http://localhost:3038/node_modules/.vite/deps",
+  "endGroup console.groupEnd"
+ ]
+}

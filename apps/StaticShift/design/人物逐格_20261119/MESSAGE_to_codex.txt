@@ -1,0 +1,19 @@
+摳爹：Static Shift 側邊兩位角色的大獎反應改成逐格，請生關鍵格，共 8 項。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/人物逐格_20261119/
+每一項的提示詞在同名 .txt，整份貼上，不要改寫。
+每項出 2 張（-a、-b），放回同一個資料夾。
+參考圖 1 照 txt 附上；同一個角色從第二項起，再附這一單第一項的結果當參考圖 2（a 配 a、b 配 b）。
+交原始輸出：不要去背、不要裁切、不要縮放、不要拆層。
+
+DJ（參考 ref-dj.png）
+1. k1-dj-bigwin-1to2 → k1-dj-bigwin-1to2-a.png、-b.png
+2. k2-dj-bigwin-3to4 → k2-dj-bigwin-3to4-a.png、-b.png
+3. k3-dj-bigwin-5to6 → k3-dj-bigwin-5to6-a.png、-b.png
+4. k4-dj-bigwin-7to8 → k4-dj-bigwin-7to8-a.png、-b.png
+
+主持人（參考 ref-host.png）
+5. k5-host-bigwin-1to2 → k5-host-bigwin-1to2-a.png、-b.png
+6. k6-host-bigwin-3to4 → k6-host-bigwin-3to4-a.png、-b.png
+7. k7-host-bigwin-5to6 → k7-host-bigwin-5to6-a.png、-b.png
+8. k8-host-bigwin-7to8 → k8-host-bigwin-7to8-a.png、-b.png

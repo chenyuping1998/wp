@@ -9,7 +9,9 @@ import {
 	TextureRegion,
 	type AttachmentLoader,
 } from '../vendor/spine-core-4.3.13/index.js';
-import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
+import { Container, Mesh, MeshGeometry, Sprite, Texture } from 'pixi.js';
+import type { CastWho } from '../components/CastFigure43.svelte';
+import { BIG_ANCHOR, BIG_DRAWINGS, BIG_FPS, BIG_IN, BIG_LOOP, BIG_OUT, BIG_OUT_SHARED, BIG_UNITS_PER_PX, drawingAt, stepsFrames } from './castBigWin';
 
 /**
  * The cast as spine-motion-kit Spine 4.3 rigs (2026-11-09).
@@ -57,6 +59,19 @@ const loader: AttachmentLoader = {
 };
 
 type Part = { attachment: RegionAttachment; mesh: Mesh; positions: Float32Array };
+/** the hand-drawn big win (castBigWin.ts) while it plays */
+type BigRun = {
+	phase: 'settle' | 'in' | 'loop' | 'out';
+	frame: number;
+	then: string[];
+	endAfterCycle: boolean;
+	settle: number;
+	/** a win_big asked for while the way out plays: it starts again from rest once the way out lands there */
+	again: string[] | null;
+};
+/** seconds the rig takes to mix home to idle before the drawings take over (from a point, a shrug, a nod) */
+const BIG_SETTLE_S = 0.2;
+const BIG_CLIPS = ['win_big', 'win_big_loop', 'win_big_end'];
 
 export const readCastData = (json: CastRig) => {
 	if (!json.skeleton.spine.startsWith('4.3.')) throw new Error('Static Shift cast needs a Spine 4.3 rig');
@@ -84,6 +99,9 @@ export const measureClip = (data: SkeletonData, animation: string): CastBox => {
 			const pose = slot.getAppliedPose();
 			const attachment = pose.attachment;
 			if (!(attachment instanceof RegionAttachment)) continue;
+			// the raised forearm is drawn diagonally and stretched while the arm is up: its crop box is mostly empty and
+			// would shrink the whole figure; the upper arm and the hand around it already bound it (2026-11-12)
+			if (attachment.name === 'arm_r_lower_up') continue;
 			attachment.computeWorldVertices(slot, attachment.getOffsets(pose), corners, 0, 2);
 			for (let k = 0; k < 8; k += 2) {
 				box.minX = Math.min(box.minX, corners[k]);
@@ -118,6 +136,11 @@ export class CastSpine43 {
 	private readonly shown: (Part | null)[];
 	private readonly slotLayers: Container[] = [];
 	private lastMs: number | null = null;
+	/** the hand-drawn big win (useBigWin), shown instead of the rig's own win_big clips */
+	private bigFrames: Texture[] | null = null;
+	private bigSprite: Sprite | null = null;
+	private big: BigRun | null = null;
+	private bigClock = 0;
 
 	constructor(json: CastRig, data: SkeletonData, texture: (name: string) => Texture | undefined, label: string) {
 		this.view.label = label;
@@ -164,11 +187,30 @@ export class CastSpine43 {
 		this.state.setAnimation(0, 'idle', true);
 		this.update(0);
 		this.lastMs = null;
+		// QA (dev only): headless filming reaches the live figures here
+		if (import.meta.env.DEV) ((globalThis as unknown as { __ssCast?: Record<string, CastSpine43> }).__ssCast ??= {})[label] = this;
+	}
+
+	/** QA: which drawing of the hand-drawn big win shows, or null when the rig shows */
+	bigDrawing() {
+		return this.big && this.big.phase !== 'settle' && this.bigFrames && this.bigSprite ? this.bigFrames.indexOf(this.bigSprite.texture) : null;
 	}
 
 	update(timeMs: number) {
 		const delta = this.lastMs === null ? 0 : Math.max(0, Math.min(0.1, (timeMs - this.lastMs) / 1000));
 		this.lastMs = timeMs;
+		if (this.big?.phase === 'settle') {
+			// the rig mixes home to idle first, then hands over to drawing 0 (its own rest drawing)
+			this.big.settle -= delta;
+			if (this.big.settle <= 0) {
+				this.swapToDrawings();
+				return;
+			}
+		} else if (this.big) {
+			// the rig waits hidden on idle t = 0 (= drawing 0) and comes back on it
+			this.stepBig(delta);
+			if (this.big) return;
+		}
 		this.state.update(delta);
 		this.state.apply(this.skeleton);
 		this.skeleton.update(delta);
@@ -193,27 +235,188 @@ export class CastSpine43 {
 		}
 	}
 
-	/** The clip on the base track, or null between clips. */
+	/** The clip on the base track, or null between clips (the drawn big win reports the rig clip it stands in for). */
 	current() {
+		if (this.big) return this.big.phase === 'in' || this.big.phase === 'settle' ? 'win_big' : this.big.phase === 'loop' ? 'win_big_loop' : 'win_big_end';
 		return this.state.getTrack(0)?.animation?.name ?? null;
 	}
 
 	/** Seconds into the clip on the base track (animation time, which lags the wall clock when frames drop). */
 	clipTime() {
+		if (this.big) return this.big.frame / BIG_FPS;
 		return this.state.getTrack(0)?.trackTime ?? 0;
 	}
 
 	/** Play `name` once (or looping) now, then each of `then` in turn; the last one loops. */
 	play(name: string, then: string[] = ['idle'], loop = false) {
+		if (this.bigFrames && BIG_CLIPS.includes(name)) {
+			this.playBig(name, then);
+			return;
+		}
+		if (this.big) this.stopBig();
 		this.state.setAnimation(0, name, loop);
 		then.forEach((next, i) => this.state.addAnimation(0, next, i === then.length - 1, 0));
 	}
 
 	/** Replace whatever is queued after the current clip. */
 	queue(names: string[]) {
+		if (this.big) {
+			this.big.then = [...names];
+			if (this.big.phase === 'loop' && names[0] === 'win_big_end') this.endLoop();
+			return;
+		}
 		const current = this.state.getTrack(0);
 		if (current) this.state.clearNext(current);
 		names.forEach((next, i) => this.state.addAnimation(0, next, i === names.length - 1, 0));
+	}
+
+	/**
+	 * Play the hand-drawn big win (castBigWin.ts) instead of the rig's win_big clips. `frames` is the
+	 * figure's sheet in atlas order; a sheet of another length is ignored (the rig keeps its own clips).
+	 */
+	useBigWin(frames: Texture[] | null, who: CastWho) {
+		if (!frames || frames.length !== BIG_DRAWINGS || this.bigFrames) return;
+		this.bigFrames = frames;
+		const sprite = new Sprite(frames[0]);
+		sprite.label = `ss-cast-big-${who}`;
+		sprite.visible = false;
+		const k = BIG_UNITS_PER_PX[who];
+		sprite.scale.set(k);
+		// view space is y down, the anchor sits on the rest drawing's feet
+		sprite.position.set(BIG_ANCHOR[who].x, -BIG_ANCHOR[who].y);
+		this.bigSprite = sprite;
+		this.view.addChild(sprite);
+	}
+
+	/** win_big starts the drawings; win_big_loop / win_big_end steer a run that is already playing */
+	private playBig(name: string, then: string[]) {
+		const big = this.big;
+		if (name === 'win_big') {
+			// a higher tier while it plays only changes what follows; anything else starts it from rest
+			if (big && (big.phase === 'settle' || big.phase === 'in' || big.phase === 'loop')) {
+				big.then = [...then];
+				if (big.phase === 'loop' && then[0] !== 'win_big_loop') this.endLoop();
+				return;
+			}
+			if (big?.phase === 'out') {
+				// the way out ends on the rest drawing, where a new run starts: no cut mid-move (a big win closing
+				// straight into the broadcast wipe's mascotThrow)
+				big.again = [...then];
+				return;
+			}
+			this.startBig(then);
+			return;
+		}
+		if (!big) {
+			// asked for the middle or the end with nothing playing: the rig is at rest already
+			if (name === 'win_big_loop') this.startBig(['win_big_loop']);
+			return;
+		}
+		if (name === 'win_big_end') {
+			big.then = [...then];
+			if (big.phase === 'loop') this.endLoop();
+			else if (big.phase === 'in' || big.phase === 'settle') big.then = ['win_big_end', ...then];
+		} else if (big.phase === 'in' || big.phase === 'settle') {
+			big.then = ['win_big_loop'];
+		}
+	}
+
+	private startBig(then: string[]) {
+		if (!this.bigSprite) return;
+		// always mixed home first, even from idle: its breath (or a nod, a point) eases onto idle t = 0,
+		// the pose drawing 0 is drawn on, instead of snapping to it
+		this.big = { phase: 'settle', frame: 0, then: [...then], endAfterCycle: false, settle: BIG_SETTLE_S, again: null };
+		const entry = this.state.setAnimation(0, 'idle', true);
+		entry.mixDuration = BIG_SETTLE_S;
+	}
+
+	private swapToDrawings() {
+		if (!this.big || !this.bigSprite) return;
+		// the rig parks hidden on idle t = 0, the rest drawing the sheet starts and ends on
+		const entry = this.state.setAnimation(0, 'idle', true);
+		entry.mixDuration = 0;
+		this.state.update(0);
+		this.state.apply(this.skeleton);
+		this.big.phase = 'in';
+		this.big.frame = 0;
+		this.bigClock = 0;
+		for (const layer of this.slotLayers) layer.visible = false;
+		this.bigSprite.visible = true;
+		this.poseBig();
+	}
+
+	/** out of the loop: straight on when the loop is in its first half (the same drawings), else after this cycle */
+	private endLoop() {
+		const big = this.big;
+		if (!big || big.phase !== 'loop') return;
+		const pos = big.frame % stepsFrames(BIG_LOOP);
+		if (pos < BIG_OUT_SHARED) {
+			big.phase = 'out';
+			big.frame = pos;
+			this.bigClock = pos / BIG_FPS;
+		} else {
+			big.endAfterCycle = true;
+		}
+	}
+
+	private stepBig(delta: number) {
+		const big = this.big;
+		if (!big) return;
+		this.bigClock += delta;
+		big.frame = Math.floor(this.bigClock * BIG_FPS + 1e-6);
+		if (big.phase === 'in' && big.frame >= stepsFrames(BIG_IN)) {
+			const next = big.then.shift();
+			big.phase = next === 'win_big_loop' ? 'loop' : 'out';
+			big.frame = 0;
+			this.bigClock = 0;
+		} else if (big.phase === 'loop') {
+			const cycle = stepsFrames(BIG_LOOP);
+			if (big.endAfterCycle && big.frame >= cycle) {
+				big.phase = 'out';
+				big.frame = 0;
+				this.bigClock = 0;
+				big.endAfterCycle = false;
+			} else if (big.frame >= cycle) {
+				big.frame %= cycle;
+				this.bigClock = big.frame / BIG_FPS;
+			}
+		} else if (big.phase === 'out' && big.frame >= stepsFrames(BIG_OUT)) {
+			if (big.again) {
+				big.phase = 'in';
+				big.then = big.again;
+				big.again = null;
+				big.frame = 0;
+				this.bigClock = 0;
+			} else {
+				this.stopBig();
+				return;
+			}
+		}
+		this.poseBig();
+	}
+
+	private poseBig() {
+		const big = this.big;
+		if (!big || !this.bigSprite || !this.bigFrames) return;
+		const steps = big.phase === 'in' ? BIG_IN : big.phase === 'loop' ? BIG_LOOP : BIG_OUT;
+		const drawing = drawingAt(steps, big.frame) ?? steps[steps.length - 1][0];
+		const texture = this.bigFrames[drawing];
+		if (this.bigSprite.texture !== texture) {
+			this.bigSprite.texture = texture;
+			this.bigSprite.anchor.copyFrom(texture.defaultAnchor ?? { x: 0.5, y: 1 });
+		}
+	}
+
+	/** back to the rig on idle t = 0 (the rest drawing), with whatever else was queued after the big win */
+	private stopBig() {
+		const after = (this.big?.then ?? []).filter((name) => !BIG_CLIPS.includes(name) && name !== 'idle');
+		this.big = null;
+		if (this.bigSprite) this.bigSprite.visible = false;
+		for (const layer of this.slotLayers) layer.visible = true;
+		const entry = this.state.setAnimation(0, 'idle', true);
+		entry.mixDuration = 0;
+		if (after.length) this.play(after[0], after.slice(1).length ? after.slice(1) : ['idle']);
+		this.lastMs = null;
 	}
 
 	destroy() {

@@ -40,9 +40,29 @@
     "h": 211
    }
   },
+  "ss43dj_arm_l_lower_open": {
+   "frame": {
+    "x": 1530,
+    "y": 502,
+    "w": 153,
+    "h": 206
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 153,
+    "h": 206
+   },
+   "sourceSize": {
+    "w": 153,
+    "h": 206
+   }
+  },
   "ss43dj_hand_l_hip": {
    "frame": {
-    "x": 1682,
+    "x": 1814,
     "y": 793,
     "w": 127,
     "h": 98
@@ -62,42 +82,42 @@
   },
   "ss43dj_hand_l_point": {
    "frame": {
-    "x": 900,
+    "x": 431,
     "y": 793,
-    "w": 85,
-    "h": 121
+    "w": 83,
+    "h": 140
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 85,
-    "h": 121
+    "w": 83,
+    "h": 140
    },
    "sourceSize": {
-    "w": 85,
-    "h": 121
+    "w": 83,
+    "h": 140
    }
   },
   "ss43dj_hand_l_open": {
    "frame": {
-    "x": 792,
+    "x": 516,
     "y": 793,
-    "w": 106,
-    "h": 121
+    "w": 119,
+    "h": 131
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 106,
-    "h": 121
+    "w": 119,
+    "h": 131
    },
    "sourceSize": {
-    "w": 106,
-    "h": 121
+    "w": 119,
+    "h": 131
    }
   },
   "ss43dj_leg_l_upper": {
@@ -142,7 +162,7 @@
   },
   "ss43dj_foot_l": {
    "frame": {
-    "x": 1368,
+    "x": 1500,
     "y": 793,
     "w": 195,
     "h": 115
@@ -222,7 +242,7 @@
   },
   "ss43dj_foot_r": {
    "frame": {
-    "x": 987,
+    "x": 998,
     "y": 793,
     "w": 248,
     "h": 120
@@ -242,7 +262,7 @@
   },
   "ss43dj_neck": {
    "frame": {
-    "x": 536,
+    "x": 742,
     "y": 793,
     "w": 135,
     "h": 124
@@ -382,7 +402,7 @@
   },
   "ss43dj_hat": {
    "frame": {
-    "x": 1530,
+    "x": 1685,
     "y": 502,
     "w": 250,
     "h": 204
@@ -422,7 +442,7 @@
   },
   "ss43dj_arm_r_lower": {
    "frame": {
-    "x": 1237,
+    "x": 1369,
     "y": 793,
     "w": 129,
     "h": 117
@@ -440,9 +460,29 @@
     "h": 117
    }
   },
+  "ss43dj_arm_r_lower_up": {
+   "frame": {
+    "x": 1248,
+    "y": 793,
+    "w": 119,
+    "h": 118
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 119,
+    "h": 118
+   },
+   "sourceSize": {
+    "w": 119,
+    "h": 118
+   }
+  },
   "ss43dj_hand_r_pinch": {
    "frame": {
-    "x": 1565,
+    "x": 1697,
     "y": 793,
     "w": 115,
     "h": 100
@@ -462,7 +502,7 @@
   },
   "ss43dj_hand_r_open": {
    "frame": {
-    "x": 431,
+    "x": 637,
     "y": 793,
     "w": 103,
     "h": 125
@@ -482,7 +522,7 @@
   },
   "ss43dj_hand_r_grip": {
    "frame": {
-    "x": 673,
+    "x": 879,
     "y": 793,
     "w": 117,
     "h": 123

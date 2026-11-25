@@ -12,7 +12,9 @@
   "reach": 1.04,
   "pointUp": 6,
   "swing": 1,
-  "handTilt": 0
+  "handTilt": 0,
+  "pointWithin": 35,
+  "transitHand": 1
  },
  "react_small": {
   "gripRest": 1,
@@ -23,14 +25,23 @@
  },
  "win_big": {
   "gripRest": 1,
-  "farHip": 1
+  "farHip": 1,
+  "raiseForearm": 1.933,
+  "raiseReach": 0.2,
+  "raiseOut": 0.3
  },
  "win_big_loop": {
   "gripRest": 1,
-  "farHip": 1
+  "farHip": 1,
+  "raiseForearm": 1.933,
+  "raiseReach": 0.2,
+  "raiseOut": 0.3
  },
  "win_big_end": {
   "gripRest": 1,
-  "farHip": 1
+  "farHip": 1,
+  "raiseForearm": 1.933,
+  "raiseReach": 0.2,
+  "raiseOut": 0.3
  }
 }

@@ -4,7 +4,12 @@
  import {SYMBOL_LAYERS} from '../game/symbolLayers';
  import {SYMBOL_SIZE} from '../game/constants';
  import {getSymbolInfo} from '../game/utils';
- const props:{symbolName:string;symbolInfo:ReturnType<typeof getSymbolInfo>;mode:'win'|'land'|'idle';impact?:number;oncomplete?:()=>void}=$props();
+ import {FRAME_ACTS} from '../game/symbolFrameAct';
+ // flat: the symbol has a hand-drawn frame act (game/symbolFrameAct.ts) and its win IS that act: one sprite (the
+ // resting art, or the drawing Symbol.svelte passes as actKey) under the root pop, never the part layers. The part
+ // performance would be mid-pose (top bun 80-900 ms, the W mouth overlay 380-970 ms) when the ~0.65 s act ends.
+ const props:{symbolName:string;symbolInfo:ReturnType<typeof getSymbolInfo>;mode:'win'|'land'|'idle';impact?:number;oncomplete?:()=>void;flat?:boolean;actKey?:string|null;actPop?:number}=$props();
+ const act=$derived(props.flat?FRAME_ACTS[props.symbolName]:undefined);
  type Layer={name:string;key:string;pivot:readonly number[];box:readonly number[];polygon?:readonly(readonly number[])[]};
  const nameMap:Record<string,keyof typeof SYMBOL_LAYERS>={H1:'h1',H2:'h2',H3:'h3',H4:'h4',W:'w',S:'s',P:'p',L1:'l1_a',L2:'l2_k',L3:'l3_q',L4:'l4_j',L5:'l5_10'};
  const name=$derived(nameMap[props.symbolName]),spec=$derived(SYMBOL_LAYERS[name]);
@@ -46,8 +51,12 @@
  const root=$derived.by(()=>{if(props.mode!=='win'||t>=1200)return{y:0,x:1,yScale:1};const anticip=t<80?t/80:t<160?1-(t-80)/80:0;const squash=name==='p'?.07*pulse(1000,1200):0;const k=winScale(t);return{y:h*.04*anticip,x:(1+squash)*k,yScale:(1-squash)*k};});
  onMount(()=>{let raf=0,prev=performance.now(),done=false;const finish=()=>{if(done)return;done=true;t=duration;props.oncomplete?.();};const tick=(now:number)=>{t=Math.min(duration,t+Math.min(60,now-prev));prev=now;if(t>=duration){finish();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);const timeout=setTimeout(finish,duration+500);return()=>{cancelAnimationFrame(raf);clearTimeout(timeout);};});
 </script>
-<Container y={root.y} scale={{x:root.x,y:root.yScale}}>
- {#if t<=0||t>=duration}
+<Container y={root.y} scale={{x:root.x*(1+(props.actPop??0)),y:root.yScale*(1+(props.actPop??0))}}>
+ {#if act}
+  <!-- two sprites, exactly one visible (see SymbolSprite for why not one sprite with a swapped key) -->
+  <Sprite key={props.symbolInfo.assetKey} anchor={.5} width={w} height={h} visible={!props.actKey}/>
+  <Sprite key={props.actKey??act.keys[0]} anchor={{x:act.canvas.ax,y:act.canvas.ay}} width={w*act.canvas.w} height={h*act.canvas.h} visible={!!props.actKey}/>
+ {:else if t<=0||t>=duration}
   <Sprite key={props.symbolInfo.assetKey} anchor={.5} width={w} height={h}/>
  {:else}
   {#if spec.underpaint}

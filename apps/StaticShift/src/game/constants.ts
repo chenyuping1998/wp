@@ -85,12 +85,14 @@ export const INITIAL_SYMBOL_STATE: SymbolState = 'static';
 // symbols, the Wild and the Scatter have had their frames cropped away, so at 1
 // their artwork runs edge to edge and touches the neighbouring tile with nothing
 // between them. 0.88 gives them their own air without breaking the royals' wall.
-const HIGH_SYMBOL_SIZE = 0.90;
-const LOW_SYMBOL_SIZE = 0.79;
-const SPECIAL_SYMBOL_SIZE = 0.86;
-// The Relay is a tall mast: at 0.86 it covered less of its cell than the low
-// pays (ink3 redraw, 40% opaque). The collector should be the heaviest prop.
-const WILD_SYMBOL_SIZE = 1.0;
+// Review 2026-11-13: every symbol is now a framed card of the same frame family
+// (house rule C3), so they all take the same share of the cell and the board
+// reads as a grid of cards with a thin dark seam between them (BoardFrame). The
+// Scatter is a star badge, not a card (C6); its art already leaves its own air.
+const HIGH_SYMBOL_SIZE = 0.94;
+const LOW_SYMBOL_SIZE = 0.94;
+const SPECIAL_SYMBOL_SIZE = 1.0;
+const WILD_SYMBOL_SIZE = 0.94;
 
 const SPIN_OPTIONS_SHARED = {
  landOnImpact: true,
@@ -245,7 +247,7 @@ export const SYMBOL_INFO_MAP = {
 	L5: mixedSymbol('gbL5', LOW_RATIOS),
 	W: mixedSymbol('gbW', WILD_RATIOS),
 	S: mixedSymbol('gbS', SPECIAL_RATIOS),
-	P: mixedSymbol('gbP', SPECIAL_RATIOS),
+	P: mixedSymbol('gbP', HIGH_RATIOS),
 
 } as const;
 

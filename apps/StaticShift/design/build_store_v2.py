@@ -2,13 +2,18 @@
 from pathlib import Path
 from PIL import Image,ImageOps
 import shutil
-APP=Path(__file__).resolve().parents[1];D=APP/'design';SP=APP/'static/assets/sprites';src=D/'source-v2/store-background.png'
-bg=Image.open(src).convert('RGBA')
+APP=Path(__file__).resolve().parents[1];D=APP/'design';SP=APP/'static/assets/sprites'
+# 2026-11-14: the review-fix studio plate the game now uses (審核修正_20261113/選定/MG底圖),
+# lifted toward the light (store art must not be dark: the platform auto-lightens a
+# dark BG; house rule G2). A gamma curve keeps the ink black and opens the mid-tones.
+src=D/'審核修正_20261113/選定/MG底圖.png'
+bg=Image.open(src).convert('RGB').point(lambda v:round(255*(v/255)**0.52)).convert('RGBA')
 # 2026-11-09: the stand34 cast the game now draws (design/cast_v2/交件, art r7/r7.1),
 # not the retired source/{mg,fg} cut — store art and game show the same people
 CAST={'mg':'dj','fg':'host'}
 def assembled(cast):
- im=Image.open(D/'cast_v2'/'交件'/CAST[cast]/'assembled.png').convert('RGBA')
+ # 2026-11-12: cast v3 加粗 (design/cast_v3_加粗_20261110/拆層), same layers the game rig uses
+ im=Image.open(D/'cast_v3_加粗_20261110'/'拆層'/CAST[cast]/'assembled.png').convert('RGBA')
  return im.crop(im.getbbox())
 mg=assembled('mg');fg=assembled('fg')
 def scaled(im,h):return im.resize((round(im.width*h/im.height),h),Image.Resampling.LANCZOS)

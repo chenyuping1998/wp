@@ -15,6 +15,11 @@
 	import { SYMBOL_SIZE, PLATE_SCALE, JAR_LABEL_Y } from '../game/constants';
 	import { idleLife, registerIdle, fidgetDone, FIDGET_NAMES } from '../game/idleLife.svelte';
 	import { everyFrame } from '../game/frameLoop';
+	import { stateBet } from 'state-shared';
+	import { untrack } from 'svelte';
+	import { FRAME_ACTS, LAND_ACTS, actOf, startAct, clearAct as clearActClock, frameActAt, frameActPop } from '../game/symbolFrameAct';
+	import { liveActCells } from '../game/frameActLive.svelte';
+	import { stateXstateDerived } from '../game/stateXstate';
 
 	type Props = {
 		x?: number;
@@ -31,6 +36,9 @@
 		// false for the padding tiles just outside the window: SymbolWrap draws them
 		// (so a half-entered tile is not a hole) but they must not take an idle fidget
 		inView?: boolean;
+		// the board cell (ReelSymbol's reelSymbol): the frame act's clock is keyed to it, so it survives the
+		// component swap between the board layer and the win layer (game/symbolFrameAct.ts)
+		cell?: object;
 	};
 
 	const props: Props = $props();
@@ -92,6 +100,94 @@
 		const flash = t >= 150 && t < 400 ? 0.32 * (1 - (t - 150) / 250) : 0;
 		return { s, r: rock, flash };
 	});
+	// HAND-DRAWN FRAME ACT (house rule C1b, game/symbolFrameAct.ts). Started by: the settled-board fidget (the
+	// idleLife scheduler picks one cell at a time, as before, and the act replaces the part-layer fidget), a win
+	// (unless an act is already running on the cell: a Scatter that landed and wins at once is not restarted), and
+	// S / W / P landing in view. The clock lives outside this instance, keyed to the cell; it is dropped when the
+	// reel spins again. While it runs, SymbolSprite / LayeredSymbol draw the drawing INSTEAD of the resting art.
+	const ownCell = {};
+	const cell = $derived(props.cell ?? ownCell);
+	const hasAct = $derived(isSprite && props.rawSymbol.name in FRAME_ACTS);
+	// S / W / P play the act as they land. Not P in the free game: there the Cooks collect the jars right after the
+	// reels stop, the collection lifts a copy of each jar off the board (banditCollect, below) and 46 of 133 jar
+	// landing acts filmed in a bonus on 11-19 were cut mid-lid by it. Those jars keep the part-layer landing squash.
+	const landsWithAct = $derived(
+		hasAct && LAND_ACTS.has(props.rawSymbol.name) && !(props.rawSymbol.name === 'P' && stateGame.gameType === 'freegame'),
+	);
+	let actNow = $state(performance.now());
+	let actTick: (() => void) | undefined;
+	const clearAct = (c: object) => {
+		clearActClock(c);
+		liveActCells.delete(c);
+	};
+	const tickAct = () => {
+		if (actTick) return;
+		actTick = everyFrame(() => {
+			actNow = performance.now();
+			if (!actOf(cell, props.rawSymbol, actNow)) {
+				liveActCells.delete(cell);
+				actTick?.();
+				actTick = undefined;
+			}
+		});
+	};
+	$effect(() => () => actTick?.());
+	// untracked: only the state change that calls it may start an act (a turbo toggle mid-win must not)
+	const begin = (kind: 'idle' | 'land' | 'win') =>
+		untrack(() => {
+			const now = performance.now();
+			if (startAct(cell, props.rawSymbol, props.rawSymbol.name, kind, stateBet.isTurbo, now)) actNow = now;
+			if (actOf(cell, props.rawSymbol, now)) liveActCells.add(cell);
+			tickAct();
+		});
+	$effect(() => {
+		const state = props.state;
+		if (state === 'spin') {
+			clearAct(cell);
+			return;
+		}
+		if (!hasAct) return;
+		if (state === 'land' && landsWithAct && (props.inView ?? true)) begin('land');
+		else if (state === 'win') begin('win');
+		else if (actOf(cell, props.rawSymbol, performance.now())) tickAct(); // remounted mid-act (win layer -> board layer)
+	});
+	// the fidget: play the act once, then hand the turn back to the scheduler
+	$effect(() => {
+		if (!(fidgeting && hasAct)) return;
+		// only on a board at rest between rounds: the scheduler can pick a cell in the moment after Spin is pressed,
+		// while the reel winds up with its symbols still 'static' (filmed 11-19: drawing 2 cut by the spin)
+		if (!stateXstateDerived.isIdle()) {
+			fidgetDone(idleId);
+			return;
+		}
+		begin('idle');
+		const stop = everyFrame(() => {
+			if (!actOf(cell, props.rawSymbol, performance.now())) {
+				stop();
+				fidgetDone(idleId);
+			}
+		});
+		return stop;
+	});
+	// The Cook's collection (BanditCollect) lifts a COPY of every jar off the board, drawn as the resting jar right
+	// over this cell: a jar still mid-landing-act under it would show two jars for a frame (filmed 11-19, book
+	// 36007). The copy covers the cell, so the act simply ends there.
+	context.eventEmitter?.subscribeOnMount({
+		banditCollect: () => {
+			if (props.rawSymbol.name === 'P') clearAct(cell);
+		},
+		// a new round: drop the act before the reel's wind-up slide, so a cell lifted out of the mask for its act
+		// (ReelSymbol) is back in the masked layer before it moves (Board does the same for 'win' cells)
+		boardWinAnimCancel: () => clearAct(cell),
+		// every reveal, one line before the reels are released (bookEventHandlerMap reveal): free spins never fire
+		// boardWinAnimCancel, and a cell still lifted for its act would slide down with the strip outside the mask
+		banditCollectClear: () => clearAct(cell),
+	});
+	const actState = $derived(hasAct ? actOf(cell, props.rawSymbol, actNow) : null);
+	const actKey = $derived(actState ? frameActAt(actState.run.name, actState.ms, actState.run.turbo) : null);
+	const actPop = $derived(actState ? frameActPop(actState.run.name, actState.ms, actState.run.turbo) : 0);
+	const actSpec = $derived(hasAct ? FRAME_ACTS[props.rawSymbol.name] : undefined);
+
 	const cardKey = $derived(props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper');
 
 </script>
@@ -119,10 +215,10 @@
 		/>
 	{:else if isSprite && isWin}
 		<!-- Win state for sprite symbols: GB100's per-symbol win move -->
-		<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="win" {oncomplete}/>
-	{:else if isSprite && props.state === 'land'}
+		<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="win" {oncomplete} flat={hasAct} {actKey} {actPop}/>
+	{:else if isSprite && props.state === 'land' && !landsWithAct}
 		<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="land" impact={props.impact} {oncomplete}/>
-	{:else if fidgeting}
+	{:else if fidgeting && !hasAct}
 		{#key idleId}
 			<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="idle" oncomplete={() => fidgetDone(idleId)} />
 		{/key}
@@ -135,6 +231,10 @@
 			landing={props.state === 'land'}
 			impact={props.impact}
 			{oncomplete}
+			{actKey}
+			actCanvas={actSpec?.canvas}
+			actFirst={actSpec?.keys[0]}
+			{actPop}
 		/>
 	{:else}
 		<SymbolSpine

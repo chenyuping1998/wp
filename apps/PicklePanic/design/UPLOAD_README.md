@@ -1,3 +1,15 @@
+# Pickle Panic — PUBLISHED 2026-11-20 00:36: front v21 (math v2 unchanged)
+
+Hand-drawn frame acts (house rule C1b) for the seven premium / feature symbols: H1 burger pops apart, H2 hot dog squeezes, H3 rings tossed, H4 spears fan, W chomps, S bell dings, P lid flips. 8 drawings each (1 and 8 = the resting art), 42 files in frontend/assets/pickle/frames/ (4.4 MB; H2 H3 H4 W lossless, H1 S P q92). Played on a settled board (one cell at a time), at the start of a win, and as S / W / P land (P not in the free game: the collection is the beat there). Spec src/game/symbolFrameAct.ts, gate design/check_symbol_frames.mjs (in the build chain).
+
+Pacing changes that come with it (all bounded by one act, about 0.5 s): the next free spin, the next autoplay / Space-hold round and the base-game collection wait until running landing / win acts have shown their last drawing. A round started by a press is never held back.
+
+Verified on this staged build (isolated headless Chrome, design/qa/1119-symbol-frames/out/*_final, *_built3, *_passive3; scripts film.mjs + analyze.py): 390x844 whole bonus 34/34 acts 2..7; 1920x1080 whole bonus 34/34, win 13/13 (passive log), idle 25/25, Space-hold 20/20 over 4 rounds (turbo holds 0.7x); 0 ghost frames, every round reached end-round, no console errors. ship.sh all clean; preflight 1 FAIL (A3, the documented false positive on the sound-on icon) / 4 WARN (A1 no check_symbol_idle in the build chain; A5 steam and button art read as flat fill, by design; A9 internal identifiers named after the source game, none in the bundle; B6 cover background p10 = 23). Upload 45 files / 7.6 MB + 1 old bundle deleted, re-plan 0; math plan 7 unchanged.
+
+Not verified: autoplay itself (the same code path as Space-hold, which was filmed), a real phone (GPU memory +36 MB of textures), turbo outside the Space-hold run. Open for Stone: acts from a top-row cell rise over the board frame (in portrait the rings reach the Cook's apron); in a win the rings cross the winning card above. Not submitted for review; Studio store art untouched. Backup of v20: _upload_backups/PicklePanic-frontend-v20-20261119. PLATFORM_RELEASE.json is the 11-02 record and was not regenerated.
+
+---
+
 # Pickle Panic — ankle correction candidate
 
 The v13 ankle acceptance below is withdrawn. Current correction uses newly painted continuous thigh-to-shoe source and one weighted mesh per leg, on both characters. Bones, animation curves, physics and motion amplitude are unchanged; leg weights were rebuilt. Current evidence: design/qa/review_1101_ankles/. Platform store art updated: tile106674 / cover106675. Frontend correction published as v14 on 2026-11-02; math remains v2. Desktop1280×720 and portrait425×812 completed book74, payout330.4 and balance1329.4, no pageerrors. Source/build/stage hashes match; scratch replan0.

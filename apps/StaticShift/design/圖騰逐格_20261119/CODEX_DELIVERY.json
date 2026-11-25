@@ -1,0 +1,601 @@
+{
+  "game": "Static Shift",
+  "status": "raw_candidates_delivered",
+  "tool": "built-in image_gen",
+  "expected": [
+    "h1-engineer-laugh-2to4-a.png",
+    "h1-engineer-laugh-2to4-b.png",
+    "h1-engineer-laugh-5to7-a.png",
+    "h1-engineer-laugh-5to7-b.png",
+    "h2-selector-glance-2to4-a.png",
+    "h2-selector-glance-2to4-b.png",
+    "h2-selector-glance-5to7-a.png",
+    "h2-selector-glance-5to7-b.png",
+    "h3-caller-shout-2to4-a.png",
+    "h3-caller-shout-2to4-b.png",
+    "h3-caller-shout-5to7-a.png",
+    "h3-caller-shout-5to7-b.png",
+    "h4-matriarch-hmph-2to4-a.png",
+    "h4-matriarch-hmph-2to4-b.png",
+    "h4-matriarch-hmph-5to7-a.png",
+    "h4-matriarch-hmph-5to7-b.png",
+    "w-relay-beacon-2to4-a.png",
+    "w-relay-beacon-2to4-b.png",
+    "w-relay-beacon-5to7-a.png",
+    "w-relay-beacon-5to7-b.png",
+    "s-deck-play-2to4-a.png",
+    "s-deck-play-2to4-b.png",
+    "s-deck-play-5to7-a.png",
+    "s-deck-play-5to7-b.png",
+    "p-pack-signal-2to4-a.png",
+    "p-pack-signal-2to4-b.png",
+    "p-pack-signal-5to7-a.png",
+    "p-pack-signal-5to7-b.png"
+  ],
+  "files": [
+    {
+      "time": "2026-11-19T09:42:27.861346+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-5b6666af-c055-42d7-b644-074bbbfd2e87.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4-a.png",
+      "sha256": "37edf02b5ad439b4f3aa674cd2414647b9f4f3d50853e13a9d355a16c61c7f07",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4.txt",
+      "prompt_sha256": "77f6bc9a317d33407a8b261901aaf0d0ecb028835f827810f1048fcd7dc7f68e",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H1.png",
+          "sha256": "320efa6a344f22f1e348b478a8a8e52e122960aaba19aec475fd0e06595c2269"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:42:27.961234+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-628abfb2-a7fe-4655-8c74-845059f473f9.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4-b.png",
+      "sha256": "fb376270e96f269ad63f47798fe174e47fec32308b2bcd02ede0a867448b6988",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4.txt",
+      "prompt_sha256": "77f6bc9a317d33407a8b261901aaf0d0ecb028835f827810f1048fcd7dc7f68e",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H1.png",
+          "sha256": "320efa6a344f22f1e348b478a8a8e52e122960aaba19aec475fd0e06595c2269"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:44:27.443590+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-24188ace-f821-4bf7-8bdb-c0424a7dc286.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-5to7-a.png",
+      "sha256": "94656bd538c208079cb5630692956918af9fcfe867ad69e87e4a257c9fca6d79",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-5to7.txt",
+      "prompt_sha256": "e1f9766d99de076421bc3814708182b35c57e0f67348d09c00590ba3fe21d0cc",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H1.png",
+          "sha256": "320efa6a344f22f1e348b478a8a8e52e122960aaba19aec475fd0e06595c2269"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4-a.png",
+          "sha256": "37edf02b5ad439b4f3aa674cd2414647b9f4f3d50853e13a9d355a16c61c7f07"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:44:27.530540+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-4777f8fa-bbfc-41e8-a4b4-3c00d3e0a6c1.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-5to7-b.png",
+      "sha256": "a540e4239768d3dd545cebb97d984ff32d1b61a897cceb8b1e1459fa957da835",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-5to7.txt",
+      "prompt_sha256": "e1f9766d99de076421bc3814708182b35c57e0f67348d09c00590ba3fe21d0cc",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H1.png",
+          "sha256": "320efa6a344f22f1e348b478a8a8e52e122960aaba19aec475fd0e06595c2269"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h1-engineer-laugh-2to4-b.png",
+          "sha256": "fb376270e96f269ad63f47798fe174e47fec32308b2bcd02ede0a867448b6988"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:42:28.058137+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-ca6e5c87-ce2b-475d-90cc-1ed84f52ea14.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4-a.png",
+      "sha256": "22b6d72dbf167b64ab3e691d6ca71888e60407671745de22602925d47a8603d8",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4.txt",
+      "prompt_sha256": "05cec31ed5dd3e094a2f4148c08775059216a6bea96b31cfd09641ebf782f52d",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H2.png",
+          "sha256": "7f9cc1ef199835818f961884c5d4cb521dff01b091a475657241180818677b0e"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:42:28.155662+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-e8daac55-1948-462c-8593-dcdd2555353e.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4-b.png",
+      "sha256": "5a8adf8a0f21d657d5d3776de1411d01ad5debf9f1402ed26ee4384de555ef0b",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4.txt",
+      "prompt_sha256": "05cec31ed5dd3e094a2f4148c08775059216a6bea96b31cfd09641ebf782f52d",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H2.png",
+          "sha256": "7f9cc1ef199835818f961884c5d4cb521dff01b091a475657241180818677b0e"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:44:27.634487+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-b008f0ad-8441-4f2f-8580-d285f290733a.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-5to7-a.png",
+      "sha256": "04c68f1cb0c11eb5b6de75fe938edd3030bf192a21f66f7db7e55e845e77c6e3",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-5to7.txt",
+      "prompt_sha256": "5f3125c63c08cf097802cf5af42a065c166bfe7297b5d7619290d27a7805f49a",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H2.png",
+          "sha256": "7f9cc1ef199835818f961884c5d4cb521dff01b091a475657241180818677b0e"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4-a.png",
+          "sha256": "22b6d72dbf167b64ab3e691d6ca71888e60407671745de22602925d47a8603d8"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:44:27.738239+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-f373e758-9cea-4950-94b7-5ed3ead2e818.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-5to7-b.png",
+      "sha256": "e757036f9c7d03280af79b6fb6e7e615d8e93527ee4f1ceb73342a47ccd8bb36",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-5to7.txt",
+      "prompt_sha256": "5f3125c63c08cf097802cf5af42a065c166bfe7297b5d7619290d27a7805f49a",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H2.png",
+          "sha256": "7f9cc1ef199835818f961884c5d4cb521dff01b091a475657241180818677b0e"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h2-selector-glance-2to4-b.png",
+          "sha256": "5a8adf8a0f21d657d5d3776de1411d01ad5debf9f1402ed26ee4384de555ef0b"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:46:52.068620+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-8cf79eb0-bbce-469e-90c3-b832c6df5320.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4-a.png",
+      "sha256": "ac7093dccb6137baae2fab15d661e3ab4e7fe496617d11d72e413b3438d5a4d1",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4.txt",
+      "prompt_sha256": "25d158dc1d63593160dbf1c7e058f241826b0d81acde22876d03d5078ef97c78",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H3.png",
+          "sha256": "b9dd7b8fc8757cffb7a3551039074eac8f68b1e90a39b8197b1dc07f8bdb8b77"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:46:52.169815+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-7b59da11-609e-4b65-8dea-c61d4c024d14.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4-b.png",
+      "sha256": "73de8bf4bd26bff28565fbec1e5acf4f376553f17acb624d3cbc8c75cdccb642",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4.txt",
+      "prompt_sha256": "25d158dc1d63593160dbf1c7e058f241826b0d81acde22876d03d5078ef97c78",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H3.png",
+          "sha256": "b9dd7b8fc8757cffb7a3551039074eac8f68b1e90a39b8197b1dc07f8bdb8b77"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:49:47.367312+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-f58f5f60-72f1-4790-aa56-1b2cb52cbeac.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-5to7-a.png",
+      "sha256": "73672876692413dcb1371b5ca6f0f373f2bfc3187e7902d040d7f2cb78fa5322",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-5to7.txt",
+      "prompt_sha256": "43e8935b1a5f45fa8aa512edfbe0eb89bbb72d5debd9bb0c67d8c96349dff2ca",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H3.png",
+          "sha256": "b9dd7b8fc8757cffb7a3551039074eac8f68b1e90a39b8197b1dc07f8bdb8b77"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4-a.png",
+          "sha256": "ac7093dccb6137baae2fab15d661e3ab4e7fe496617d11d72e413b3438d5a4d1"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:49:47.459170+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-5bb3b658-faba-4c8c-9f63-f06458c7355b.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-5to7-b.png",
+      "sha256": "6f31a33bd6f9278498a2406efbaac02993e2ff2acda52ea875a8f9d0d3a205f5",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-5to7.txt",
+      "prompt_sha256": "43e8935b1a5f45fa8aa512edfbe0eb89bbb72d5debd9bb0c67d8c96349dff2ca",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H3.png",
+          "sha256": "b9dd7b8fc8757cffb7a3551039074eac8f68b1e90a39b8197b1dc07f8bdb8b77"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h3-caller-shout-2to4-b.png",
+          "sha256": "73de8bf4bd26bff28565fbec1e5acf4f376553f17acb624d3cbc8c75cdccb642"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:46:52.266254+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-a13cf7dc-5a20-41f0-b4b8-7d86e7aa212b.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4-a.png",
+      "sha256": "4a2fe1bc81e075e94bb48921ebb40d033a175671496547c17cb7cfd74b421b8c",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4.txt",
+      "prompt_sha256": "fae6055d89d82c722229e98e776d86c609cd8e8a543d6ecfadf8dbbd26c54a47",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H4.png",
+          "sha256": "b84b47671b18a11ac1f7c3bb00f148861813bcef74dc46ce1da5bd4a5c9ef9b9"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:46:52.367959+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-83b7c600-621d-4e83-b728-990e842982f7.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4-b.png",
+      "sha256": "88db2eb53687a1382095303ff7b0c675f95355a795bcf422ff499193da859c0d",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4.txt",
+      "prompt_sha256": "fae6055d89d82c722229e98e776d86c609cd8e8a543d6ecfadf8dbbd26c54a47",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H4.png",
+          "sha256": "b84b47671b18a11ac1f7c3bb00f148861813bcef74dc46ce1da5bd4a5c9ef9b9"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:49:47.564481+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-6029f377-46c4-41ac-bfd1-4169861c529f.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-5to7-a.png",
+      "sha256": "e3c7d22249f6ae16b6c68fb8e206c8a6483e55c05f3a09e485bf97873a7f7e27",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-5to7.txt",
+      "prompt_sha256": "b1eb0054bfc3e4479621ab169ff916e4c0b772c01a9309091485812be52d1b88",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H4.png",
+          "sha256": "b84b47671b18a11ac1f7c3bb00f148861813bcef74dc46ce1da5bd4a5c9ef9b9"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4-a.png",
+          "sha256": "4a2fe1bc81e075e94bb48921ebb40d033a175671496547c17cb7cfd74b421b8c"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:49:47.675159+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-36e03996-24c6-4163-aa1e-471ee9656c63.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-5to7-b.png",
+      "sha256": "1ac292caa96c0ebdd42492b6d33c1d3848d8e16ca68fb230054c46984d9ed1f0",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-5to7.txt",
+      "prompt_sha256": "b1eb0054bfc3e4479621ab169ff916e4c0b772c01a9309091485812be52d1b88",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-H4.png",
+          "sha256": "b84b47671b18a11ac1f7c3bb00f148861813bcef74dc46ce1da5bd4a5c9ef9b9"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/h4-matriarch-hmph-2to4-b.png",
+          "sha256": "88db2eb53687a1382095303ff7b0c675f95355a795bcf422ff499193da859c0d"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:51:52.558133+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-88909d12-ed28-453d-8760-ac3a2fbeaa57.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4-a.png",
+      "sha256": "366e0a1300ca5b8a538277b9fed27db240e55255cf81b82b4ae22020873d03fb",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4.txt",
+      "prompt_sha256": "29e245ae45f4951879690a66669390ca08cddecc5048402eef78a023c6d271c9",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-W.png",
+          "sha256": "84e36d25408d2d5ce6d609093e64e09971b2b5478d5a943224eac75f9dbf0671"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:51:52.638578+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-377252f5-b49b-4afb-930b-895b01e79540.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4-b.png",
+      "sha256": "20a4ec4ab089dc6dea7a3d2c532d207123ada7d8050dd2dce0f5b2abf8b11bd8",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4.txt",
+      "prompt_sha256": "29e245ae45f4951879690a66669390ca08cddecc5048402eef78a023c6d271c9",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-W.png",
+          "sha256": "84e36d25408d2d5ce6d609093e64e09971b2b5478d5a943224eac75f9dbf0671"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:54:06.836535+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-bae8d734-6b7a-42aa-a3ff-3b0e88085548.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-5to7-a.png",
+      "sha256": "da377b8043b51e1537f6815571b16dc187179585a0472951424b5bd7c7b2b3c4",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-5to7.txt",
+      "prompt_sha256": "a9f31a233a673894d95f18433fccd4a24bf375b0b55649ca63fe7ac6d4ecde35",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-W.png",
+          "sha256": "84e36d25408d2d5ce6d609093e64e09971b2b5478d5a943224eac75f9dbf0671"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4-a.png",
+          "sha256": "366e0a1300ca5b8a538277b9fed27db240e55255cf81b82b4ae22020873d03fb"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:54:06.945533+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-6944b16f-47c3-45c1-a3dc-0994d71aa1cf.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-5to7-b.png",
+      "sha256": "d99621b79cdb4c922c35f3e914fb056cf8934dd64213550744f3f567a992fc8b",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-5to7.txt",
+      "prompt_sha256": "a9f31a233a673894d95f18433fccd4a24bf375b0b55649ca63fe7ac6d4ecde35",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-W.png",
+          "sha256": "84e36d25408d2d5ce6d609093e64e09971b2b5478d5a943224eac75f9dbf0671"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/w-relay-beacon-2to4-b.png",
+          "sha256": "20a4ec4ab089dc6dea7a3d2c532d207123ada7d8050dd2dce0f5b2abf8b11bd8"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:51:52.737949+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-ddea833b-a243-405b-861c-41744b7ddea2.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4-a.png",
+      "sha256": "86ae22de9895df8f40aeafb0ee2104d8a6029c785831c08e742fa02830a43960",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4.txt",
+      "prompt_sha256": "1e0ae81f4b257f099468515a03abfafab9804324cb86dba949e95df045396194",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-S.png",
+          "sha256": "a37ecb5a5f9b08de48531848db2f4da0afe2a0d3b4a3ab43141d8a9a337ddcc7"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:51:52.862406+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-bbafe412-f647-4b66-a167-cd8fa954d344.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4-b.png",
+      "sha256": "b78e68ac6f7cb2945402147e36c9309d463ab5e48933a6227acee8b867cd80c4",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4.txt",
+      "prompt_sha256": "1e0ae81f4b257f099468515a03abfafab9804324cb86dba949e95df045396194",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-S.png",
+          "sha256": "a37ecb5a5f9b08de48531848db2f4da0afe2a0d3b4a3ab43141d8a9a337ddcc7"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:54:07.048112+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-d42d4b19-0ac1-49be-834e-aea9c4b1f9c9.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-5to7-a.png",
+      "sha256": "07f728578203461d25ec9c2f796c953c5d0c31b69d792f6b2d7972b88f00666a",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-5to7.txt",
+      "prompt_sha256": "dc25d4d50273908b45d7f4cd7f587f95febc0a0d4d74b5b378f61ef7208f9fd5",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-S.png",
+          "sha256": "a37ecb5a5f9b08de48531848db2f4da0afe2a0d3b4a3ab43141d8a9a337ddcc7"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4-a.png",
+          "sha256": "86ae22de9895df8f40aeafb0ee2104d8a6029c785831c08e742fa02830a43960"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:54:07.149418+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-0bf19470-6d16-4ab0-9928-ad2e4c019068.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-5to7-b.png",
+      "sha256": "8202c230a178ce3a9a42f3f5b3295b6c2cec0561c9b3936b14eeb4e19ec4b8aa",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-5to7.txt",
+      "prompt_sha256": "dc25d4d50273908b45d7f4cd7f587f95febc0a0d4d74b5b378f61ef7208f9fd5",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-S.png",
+          "sha256": "a37ecb5a5f9b08de48531848db2f4da0afe2a0d3b4a3ab43141d8a9a337ddcc7"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/s-deck-play-2to4-b.png",
+          "sha256": "b78e68ac6f7cb2945402147e36c9309d463ab5e48933a6227acee8b867cd80c4"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:55:25.366691+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-42b4f9e3-a21f-474c-b347-9a4e045e3f8f.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4-a.png",
+      "sha256": "d50922b08bda64f649cbc258c7b089b59b99de828a40e1cc9a0dfe4605700be2",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4.txt",
+      "prompt_sha256": "3a136a6137711f0f0a2804b32d8974c3ea7e2e70ea98102352eba23286a97891",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-P.png",
+          "sha256": "7907e9e427f19a902d08fb0985f496335d56e0b8070b5a53db5197bd9c66572a"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:55:25.464265+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-0673c430-4f39-450c-87a7-7562955f7e5c.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4-b.png",
+      "sha256": "e96f41676541099c88a902637d21fa2ad3243f5e5f32fbefd7e5dc4dab39747c",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4.txt",
+      "prompt_sha256": "3a136a6137711f0f0a2804b32d8974c3ea7e2e70ea98102352eba23286a97891",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-P.png",
+          "sha256": "7907e9e427f19a902d08fb0985f496335d56e0b8070b5a53db5197bd9c66572a"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:56:16.893949+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-a7077c92-5b13-4b3e-9879-9f82400717fc.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-5to7-a.png",
+      "sha256": "4bca5b6cd3ba1d93845447fbc247772d29eb5f0c50cb2040e34c9b131adb58c9",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-5to7.txt",
+      "prompt_sha256": "9d1609f5f277b122990e2977d8877f9651951ebe627d90ae689ad3f264dcaa96",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-P.png",
+          "sha256": "7907e9e427f19a902d08fb0985f496335d56e0b8070b5a53db5197bd9c66572a"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4-a.png",
+          "sha256": "d50922b08bda64f649cbc258c7b089b59b99de828a40e1cc9a0dfe4605700be2"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    },
+    {
+      "time": "2026-11-19T09:56:17.010723+00:00",
+      "source": "/Users/stone/.codex/generated_images/01a1f329-02c0-7fb1-942f-ba474dfcfaf8/exec-a593c3d0-1ce7-42b1-846e-93326aeed9ba.png",
+      "target": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-5to7-b.png",
+      "sha256": "7e4504b84f4fc4e9048e0b9f6b055475b4c9a55d04af313e59fb591497723291",
+      "width": 1659,
+      "height": 948,
+      "prompt": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-5to7.txt",
+      "prompt_sha256": "9d1609f5f277b122990e2977d8877f9651951ebe627d90ae689ad3f264dcaa96",
+      "references": [
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/ref-P.png",
+          "sha256": "7907e9e427f19a902d08fb0985f496335d56e0b8070b5a53db5197bd9c66572a"
+        },
+        {
+          "path": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/p-pack-signal-2to4-b.png",
+          "sha256": "e96f41676541099c88a902637d21fa2ad3243f5e5f32fbefd7e5dc4dab39747c"
+        }
+      ],
+      "mode": "built-in image_gen",
+      "postprocessing": "none"
+    }
+  ],
+  "delivered_at": "2026-11-19T10:13:03.336519+00:00",
+  "processing": "original PNG bytes; no background removal, crop, resize or layer splitting",
+  "handoff": "Claude selects candidates, splits, aligns and accepts the animation frames",
+  "platform_updated": false
+}

@@ -7,6 +7,7 @@ import { waitForTimeout } from 'utils-shared/wait';
 
 import { SYMBOL_SIZE, REEL_PADDING, SYMBOL_INFO_MAP, BOARD_DIMENSIONS } from './constants';
 import { eventEmitter } from './eventEmitter';
+import { winReplay } from './winReplayClock';
 import type { Bet, BookEventOfType } from './typesBookEvent';
 import { bookEventHandlerMap, getLastWinLines, clearLastWinLines } from './bookEventHandlerMap';
 import type { RawSymbol, SymbolState } from './types';
@@ -49,6 +50,7 @@ let replayToken = 0;
 // the lines again. The loop has to be cancelled where the round begins.
 export const stopWinLineReplay = () => {
 	replayToken += 1;
+	winReplay.nextShowAt = Infinity;
 	eventEmitter.broadcast({ type: 'winLinesHide' });
 };
 
@@ -58,6 +60,7 @@ const runWinLineReplay = async () => {
 	const token = replayToken;
 	// eslint-disable-next-line no-constant-condition
 	while (true) {
+		winReplay.nextShowAt = performance.now() + REPLAY_GAP_MS;
 		await waitForTimeout(REPLAY_GAP_MS);
 		if (token !== replayToken) return;
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins, fast: true });

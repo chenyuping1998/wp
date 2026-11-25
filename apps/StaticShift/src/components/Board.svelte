@@ -66,6 +66,15 @@
 		boardHide: () => (show = false),
 		boardWinAnimCancel: () => {
 			animCancelToken += 1;
+			// Put every symbol still lit back NOW (reel-start check 2026-11-19).
+			// The coroutines below only do it when their animation resolves, and the
+			// reel does not switch the strip to 'spin' until its first slide ends:
+			// a Spin pressed during the idle replay sent the lit tiles down with the
+			// strip for ~0.35 s in the UNMASKED win layer, drawn over the fader
+			// panel below the window and then dropped half-way out (a hole).
+			for (const reel of context.stateGame.board)
+				for (const reelSymbol of reel.reelState.symbols)
+					if (reelSymbol.symbolState === 'win') reelSymbol.symbolState = 'postWinStatic';
 		},
 		boardWithAnimateSymbols: async ({ symbolPositions }) => {
 			const mine = animCancelToken;

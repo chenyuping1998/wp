@@ -1,0 +1,1241 @@
+{
+ "H1": {
+  "margin": 192,
+  "rect_art_px": [
+   32,
+   -112,
+   476,
+   462
+  ],
+  "size": [
+   444,
+   574
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 2.979,
+   "p99": 16.0,
+   "max": 37.7,
+   "centroid_shift_px": [
+    0.003,
+    0.001
+   ],
+   "opaque_extent": {
+    "export": [
+     420,
+     390
+    ],
+    "shipped": [
+     420,
+     390
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px_before_detint": {
+   "2": 8,
+   "3": 13,
+   "4": 30,
+   "5": 26,
+   "6": 30,
+   "7": 11
+  },
+  "detinted_px": {
+   "2": 8,
+   "3": 13,
+   "4": 30,
+   "5": 26,
+   "6": 30,
+   "7": 11
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.023,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    1.17,
+    3.0,
+    5.0
+   ],
+   "3": [
+    1.16,
+    3.0,
+    3.0
+   ],
+   "4": [
+    1.2,
+    3.0,
+    4.0
+   ],
+   "5": [
+    1.11,
+    3.0,
+    3.0
+   ],
+   "6": [
+    1.13,
+    2.7,
+    3.0
+   ],
+   "7": [
+    1.12,
+    3.0,
+    4.0
+   ]
+  },
+  "format": "lossy q92",
+  "webp": [
+   {
+    "file": "h1_f2.webp",
+    "bytes": 42672,
+    "all": 5.061,
+    "static_shift_at_reel_size": [
+     1.17,
+     3.0,
+     5.0
+    ],
+    "back_magenta": 1
+   },
+   {
+    "file": "h1_f3.webp",
+    "bytes": 52118,
+    "all": 5.095,
+    "static_shift_at_reel_size": [
+     1.16,
+     3.0,
+     3.0
+    ],
+    "back_magenta": 9
+   },
+   {
+    "file": "h1_f4.webp",
+    "bytes": 57490,
+    "all": 5.147,
+    "static_shift_at_reel_size": [
+     1.2,
+     3.0,
+     4.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h1_f5.webp",
+    "bytes": 57526,
+    "all": 5.092,
+    "static_shift_at_reel_size": [
+     1.11,
+     3.0,
+     3.0
+    ],
+    "back_magenta": 2
+   },
+   {
+    "file": "h1_f6.webp",
+    "bytes": 53808,
+    "all": 5.093,
+    "static_shift_at_reel_size": [
+     1.13,
+     2.7,
+     3.0
+    ],
+    "back_magenta": 1
+   },
+   {
+    "file": "h1_f7.webp",
+    "bytes": 48838,
+    "all": 5.02,
+    "static_shift_at_reel_size": [
+     1.12,
+     3.0,
+     4.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "H2": {
+  "margin": 64,
+  "rect_art_px": [
+   34,
+   98,
+   496,
+   386
+  ],
+  "size": [
+   462,
+   288
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 3.607,
+   "p99": 18.0,
+   "max": 38.7,
+   "centroid_shift_px": [
+    -0.002,
+    0.0
+   ],
+   "opaque_extent": {
+    "export": [
+     419,
+     238
+    ],
+    "shipped": [
+     419,
+     238
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 6,
+   "3": 5,
+   "4": 5,
+   "5": 5,
+   "6": 5,
+   "7": 5
+  },
+  "magenta_px_before_detint": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "detinted_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.06,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    2.17,
+    15.9,
+    28.9
+   ],
+   "3": [
+    2.13,
+    15.9,
+    29.9
+   ],
+   "4": [
+    2.14,
+    16.1,
+    30.9
+   ],
+   "5": [
+    2.06,
+    15.3,
+    28.9
+   ],
+   "6": [
+    2.14,
+    15.9,
+    29.9
+   ],
+   "7": [
+    2.16,
+    14.9,
+    24.9
+   ]
+  },
+  "format": "lossless",
+  "webp": [
+   {
+    "file": "h2_f2.webp",
+    "bytes": 101346,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h2_f3.webp",
+    "bytes": 103786,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h2_f4.webp",
+    "bytes": 104440,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h2_f5.webp",
+    "bytes": 118590,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h2_f6.webp",
+    "bytes": 107614,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h2_f7.webp",
+    "bytes": 105790,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "H3": {
+  "margin": 192,
+  "rect_art_px": [
+   34,
+   -224,
+   490,
+   448
+  ],
+  "size": [
+   456,
+   672
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 4.351,
+   "p99": 19.8,
+   "max": 41.5,
+   "centroid_shift_px": [
+    0.001,
+    -0.003
+   ],
+   "opaque_extent": {
+    "export": [
+     420,
+     363
+    ],
+    "shipped": [
+     420,
+     363
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px_before_detint": {
+   "2": 25,
+   "3": 21,
+   "4": 40,
+   "5": 42,
+   "6": 33,
+   "7": 18
+  },
+  "detinted_px": {
+   "2": 25,
+   "3": 21,
+   "4": 40,
+   "5": 42,
+   "6": 33,
+   "7": 18
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.005,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    2.2,
+    9.1,
+    10.9
+   ],
+   "3": [
+    2.33,
+    8.0,
+    8.9
+   ],
+   "4": [
+    2.6,
+    6.6,
+    6.9
+   ],
+   "5": [
+    2.45,
+    8.0,
+    8.9
+   ],
+   "6": [
+    2.82,
+    9.4,
+    10.9
+   ],
+   "7": [
+    2.7,
+    7.3,
+    7.9
+   ]
+  },
+  "format": "lossless",
+  "webp": [
+   {
+    "file": "h3_f2.webp",
+    "bytes": 151586,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h3_f3.webp",
+    "bytes": 192526,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h3_f4.webp",
+    "bytes": 239988,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h3_f5.webp",
+    "bytes": 250410,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h3_f6.webp",
+    "bytes": 209498,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h3_f7.webp",
+    "bytes": 149596,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "H4": {
+  "margin": 64,
+  "rect_art_px": [
+   42,
+   40,
+   470,
+   438
+  ],
+  "size": [
+   428,
+   398
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 3.527,
+   "p99": 15.0,
+   "max": 32.7,
+   "centroid_shift_px": [
+    0.001,
+    -0.001
+   ],
+   "opaque_extent": {
+    "export": [
+     411,
+     308
+    ],
+    "shipped": [
+     411,
+     308
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 30,
+   "3": 30,
+   "4": 29,
+   "5": 27,
+   "6": 27,
+   "7": 27
+  },
+  "magenta_px_before_detint": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "detinted_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.091,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    3.83,
+    17.1,
+    25.8
+   ],
+   "3": [
+    3.77,
+    17.4,
+    27.8
+   ],
+   "4": [
+    3.78,
+    17.9,
+    24.8
+   ],
+   "5": [
+    3.79,
+    18.1,
+    27.8
+   ],
+   "6": [
+    3.87,
+    17.9,
+    28.8
+   ],
+   "7": [
+    3.83,
+    18.1,
+    26.8
+   ]
+  },
+  "format": "lossless",
+  "webp": [
+   {
+    "file": "h4_f2.webp",
+    "bytes": 102632,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h4_f3.webp",
+    "bytes": 104878,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h4_f4.webp",
+    "bytes": 113320,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h4_f5.webp",
+    "bytes": 140628,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h4_f6.webp",
+    "bytes": 123722,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "h4_f7.webp",
+    "bytes": 110056,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "W": {
+  "margin": 64,
+  "rect_art_px": [
+   38,
+   -8,
+   472,
+   472
+  ],
+  "size": [
+   434,
+   480
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 3.182,
+   "p99": 17.9,
+   "max": 39.7,
+   "centroid_shift_px": [
+    0.0,
+    -0.001
+   ],
+   "opaque_extent": {
+    "export": [
+     420,
+     407
+    ],
+    "shipped": [
+     420,
+     407
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 6,
+   "3": 6,
+   "4": 8,
+   "5": 8,
+   "6": 8,
+   "7": 7
+  },
+  "magenta_px_before_detint": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "detinted_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.039,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    1.85,
+    7.9,
+    17.9
+   ],
+   "3": [
+    1.79,
+    7.9,
+    17.9
+   ],
+   "4": [
+    1.89,
+    8.1,
+    17.9
+   ],
+   "5": [
+    1.86,
+    8.9,
+    19.8
+   ],
+   "6": [
+    1.96,
+    7.9,
+    17.9
+   ],
+   "7": [
+    1.87,
+    7.9,
+    17.9
+   ]
+  },
+  "format": "lossless",
+  "webp": [
+   {
+    "file": "w_f2.webp",
+    "bytes": 167522,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "w_f3.webp",
+    "bytes": 169212,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "w_f4.webp",
+    "bytes": 175282,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "w_f5.webp",
+    "bytes": 175186,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "w_f6.webp",
+    "bytes": 169800,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "w_f7.webp",
+    "bytes": 168990,
+    "all": 0.0,
+    "static_shift_at_reel_size": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "S": {
+  "margin": 64,
+  "rect_art_px": [
+   36,
+   -6,
+   458,
+   486
+  ],
+  "size": [
+   422,
+   492
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 3.45,
+   "p99": 17.9,
+   "max": 40.7,
+   "centroid_shift_px": [
+    -0.003,
+    -0.004
+   ],
+   "opaque_extent": {
+    "export": [
+     382,
+     420
+    ],
+    "shipped": [
+     382,
+     420
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px_before_detint": {
+   "2": 26,
+   "3": 25,
+   "4": 21,
+   "5": 27,
+   "6": 27,
+   "7": 18
+  },
+  "detinted_px": {
+   "2": 26,
+   "3": 24,
+   "4": 21,
+   "5": 27,
+   "6": 27,
+   "7": 18
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 1,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.085,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    1.29,
+    4.0,
+    14.9
+   ],
+   "3": [
+    1.26,
+    3.4,
+    13.9
+   ],
+   "4": [
+    1.25,
+    3.4,
+    13.9
+   ],
+   "5": [
+    1.26,
+    4.0,
+    14.9
+   ],
+   "6": [
+    1.3,
+    4.0,
+    14.9
+   ],
+   "7": [
+    1.26,
+    4.0,
+    15.9
+   ]
+  },
+  "format": "lossy q92",
+  "webp": [
+   {
+    "file": "s_f2.webp",
+    "bytes": 39822,
+    "all": 5.7,
+    "static_shift_at_reel_size": [
+     1.29,
+     4.0,
+     14.9
+    ],
+    "back_magenta": 3
+   },
+   {
+    "file": "s_f3.webp",
+    "bytes": 36578,
+    "all": 5.551,
+    "static_shift_at_reel_size": [
+     1.26,
+     3.4,
+     13.9
+    ],
+    "back_magenta": 1
+   },
+   {
+    "file": "s_f4.webp",
+    "bytes": 41290,
+    "all": 5.624,
+    "static_shift_at_reel_size": [
+     1.25,
+     3.4,
+     13.9
+    ],
+    "back_magenta": 5
+   },
+   {
+    "file": "s_f5.webp",
+    "bytes": 42434,
+    "all": 5.652,
+    "static_shift_at_reel_size": [
+     1.26,
+     4.0,
+     14.9
+    ],
+    "back_magenta": 5
+   },
+   {
+    "file": "s_f6.webp",
+    "bytes": 41018,
+    "all": 5.578,
+    "static_shift_at_reel_size": [
+     1.3,
+     4.0,
+     14.9
+    ],
+    "back_magenta": 4
+   },
+   {
+    "file": "s_f7.webp",
+    "bytes": 37170,
+    "all": 5.637,
+    "static_shift_at_reel_size": [
+     1.26,
+     4.0,
+     15.9
+    ],
+    "back_magenta": 1
+   }
+  ]
+ },
+ "P": {
+  "margin": 64,
+  "rect_art_px": [
+   46,
+   -58,
+   468,
+   472
+  ],
+  "size": [
+   422,
+   530
+  ],
+  "export_of_rest_vs_shipped": {
+   "mean": 3.669,
+   "p99": 17.9,
+   "max": 40.7,
+   "centroid_shift_px": [
+    0.0,
+    -0.001
+   ],
+   "opaque_extent": {
+    "export": [
+     403,
+     420
+    ],
+    "shipped": [
+     403,
+     420
+    ]
+   }
+  },
+  "working_canvas_edge_alpha": 0,
+  "rest_residue_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px_before_detint": {
+   "2": 15,
+   "3": 20,
+   "4": 21,
+   "5": 35,
+   "6": 12,
+   "7": 11
+  },
+  "detinted_px": {
+   "2": 15,
+   "3": 20,
+   "4": 21,
+   "5": 35,
+   "6": 12,
+   "7": 11
+  },
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "magenta_px": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "static_share_of_rest": 0.146,
+  "lossy_static_shift_at_reel_size": {
+   "2": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "3": [
+    1.02,
+    2.0,
+    3.0
+   ],
+   "4": [
+    1.01,
+    2.0,
+    3.0
+   ],
+   "5": [
+    1.03,
+    2.0,
+    3.0
+   ],
+   "6": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "7": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "format": "lossy q92",
+  "webp": [
+   {
+    "file": "p_f2.webp",
+    "bytes": 48146,
+    "all": 4.974,
+    "static_shift_at_reel_size": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "p_f3.webp",
+    "bytes": 52152,
+    "all": 4.958,
+    "static_shift_at_reel_size": [
+     1.02,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "p_f4.webp",
+    "bytes": 57586,
+    "all": 5.087,
+    "static_shift_at_reel_size": [
+     1.01,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "p_f5.webp",
+    "bytes": 60852,
+    "all": 5.407,
+    "static_shift_at_reel_size": [
+     1.03,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 2
+   },
+   {
+    "file": "p_f6.webp",
+    "bytes": 55566,
+    "all": 5.195,
+    "static_shift_at_reel_size": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 0
+   },
+   {
+    "file": "p_f7.webp",
+    "bytes": 50460,
+    "all": 4.99,
+    "static_shift_at_reel_size": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "back_magenta": 0
+   }
+  ]
+ },
+ "_totals": {
+  "files": 42,
+  "download_bytes": 4431924,
+  "gpu_bytes": 36103008,
+  "format": {
+   "H1": "lossy q92",
+   "H2": "lossless",
+   "H3": "lossless",
+   "H4": "lossless",
+   "W": "lossless",
+   "S": "lossy q92",
+   "P": "lossy q92"
+  }
+ }
+}

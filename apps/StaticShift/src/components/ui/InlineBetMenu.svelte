@@ -28,6 +28,14 @@
 	let grid = $state<HTMLDivElement>();
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
 	const close = () => (stateModal.modal = null);
+	// Self-check 2026-11-14 [194]: the list opens on the bar's pointerup, and on a
+	// touch screen the same tap's compatibility click lands ~80 ms later on this
+	// backdrop and closed the list at once. A backdrop click that soon is ignored.
+	let openedAt = 0;
+	const closeFromBackdrop = () => {
+		if (performance.now() - openedAt < 450) return;
+		close();
+	};
 	const measure = () => {
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
@@ -40,6 +48,7 @@
 	};
 	$effect(() => {
 		if (!open) return;
+		openedAt = performance.now();
 		measure();
 		void tick().then(() => {
 			const selected = grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
@@ -75,7 +84,7 @@
 <svelte:window onresize={() => requestAnimationFrame(measure)} onkeydown={keys} />
 {#if open}
 	<div class="bet-layer" style:z-index={zIndex.modal}>
-		<button class="bet-backdrop" aria-label="Close amount menu" onclick={close}></button>
+		<button class="bet-backdrop" aria-label="Close amount menu" onclick={closeFromBackdrop}></button>
 		<div
 			class="bet-panel"
 			bind:this={panel}
@@ -160,6 +169,7 @@
 		cursor: pointer;
 		min-width: 36px;
 		min-height: 36px;
+		padding: 0 0 2px;
 	}
 	.bet-close:hover {
 		color: #535e88;

@@ -2,6 +2,7 @@
 	import type { Texture } from 'pixi.js';
 	import type { SkeletonData } from '../vendor/spine-core-4.3.13/index.js';
 	import { CastSpine43, measureClip, readCastData, type CastRig } from '../game/castSpine43';
+	import { BIG_ANCHOR, BIG_DRAWINGS, BIG_UNITS_PER_PX } from '../game/castBigWin';
 
 	export type CastWho = 'dj' | 'host';
 	/** Skeleton-unit extents a placement needs (y UP, feet on 0, board on the left). */
@@ -26,6 +27,25 @@
 		host: new URL('../../assets/castSpine43/host/cast.json', import.meta.url).href,
 	};
 	export const CAST_PREFIX: Record<CastWho, string> = { dj: 'ss43dj_', host: 'ss43host_' };
+	/** the hand-drawn big win sheet of each figure (game/castBigWin.ts) */
+	export const CAST_BIG_SHEET: Record<CastWho, string> = { dj: 'ssCastBigDJ', host: 'ssCastBigHost' };
+	/** the sheet's drawings, or null until it is loaded */
+	export const castBigFrames = (assets: Record<string, unknown> | undefined, who: CastWho) => {
+		const frames = assets?.[CAST_BIG_SHEET[who]];
+		return Array.isArray(frames) && frames.length === BIG_DRAWINGS ? (frames as Texture[]) : null;
+	};
+	/** the drawings' reach in skeleton units (y up, board on the left), to merge into CastMeasure */
+	export const castBigReach = (frames: Texture[], who: CastWho) => {
+		const k = BIG_UNITS_PER_PX[who], a = BIG_ANCHOR[who];
+		let left = 0, right = 0, top = 0;
+		for (const frame of frames) {
+			const anchor = frame.defaultAnchor ?? { x: 0.5, y: 1 };
+			left = Math.max(left, frame.frame.width * anchor.x * k - a.x);
+			right = Math.max(right, frame.frame.width * (1 - anchor.x) * k + a.x);
+			top = Math.max(top, frame.frame.height * anchor.y * k + a.y);
+		}
+		return { left, right, top };
+	};
 	export const CAST_CLIPS = ['idle', 'idle_fidget', 'gaze', 'react_small', 'gaze_dud', 'win_big', 'win_big_loop', 'win_big_end'];
 
 	const loads = new Map<CastWho, Promise<CastLoaded>>();
@@ -109,6 +129,12 @@
 			mounted?.destroy();
 			figure = null;
 		};
+	});
+
+	// the hand-drawn big win, as soon as both the figure and its sheet are in
+	const bigFrames = $derived(castBigFrames(app.stateApp.loadedAssets as Record<string, unknown> | undefined, props.who));
+	$effect(() => {
+		if (figure && bigFrames) figure.useBigWin(bigFrames, props.who);
 	});
 
 	$effect(() => {

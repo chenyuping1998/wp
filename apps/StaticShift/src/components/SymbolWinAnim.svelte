@@ -86,7 +86,7 @@
  const drawFrame = (g: PixiGraphics) => {
   g.clear();
   const envelope=Math.sin(Math.PI*Math.min(1,t/1.4))**2;
-  const half=SYMBOL_SIZE*.455, arm=SYMBOL_SIZE*.11;
+  const half=SYMBOL_SIZE*.49, arm=SYMBOL_SIZE*.11; // in the seam, outside the 0.94 card (2026-11-13)
   for(const sx of [-1,1])for(const sy of [-1,1]) {
    g.moveTo(sx*(half-arm),sy*half).lineTo(sx*half,sy*half).lineTo(sx*half,sy*(half-arm))
     .stroke({width:2.5,color:FRAME,alpha:.35+.65*envelope});

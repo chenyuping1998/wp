@@ -110,3 +110,27 @@ Stone：「人物太小隻、太瘦，動作很奇怪，伸出的手有很不自
 - 試玩版：`dist/staticshift-ui1110`（launch `staticshift-ui1110` :4243）。證據 `design/qa/ui-cast-20261110/`。
 - **沒做**：沒打包、沒上傳（平台仍是 front v12）。沒重跑官方 self-check、preflight。購買選單、規則頁、大獎牌、重播、餘額不足在新版面下還沒逐一截圖。「太瘦」是圖本身的體型，要重生圖（house-rules B14），還沒開單。4:3 人物仍偏小（側欄只有 24% 寬）。
 - 11-10 晚：「太瘦」的生圖單開好了：`design/cast_v3_加粗_20261110/`（需求單.md、兩份提示詞、輸入圖、給Codex的訊息.txt）。第一階段只要兩位的全身定稿圖各 3 張候選；Stone 點頭後 Claude 才拆層。量到的問題：兩位前臂太細（DJ 55–63 px、主持人 47–54 px，身高 1365），主持人腰 145 px；腿和 DJ 軀幹不動。另修了押注清單關閉鈕用 Arial 的 preflight FAIL。
+
+## 2026-11-19 — frontend-presentation（圖騰逐格接進遊戲，只到開發版）
+**Did:** H1–H4、W、P、S 七個圖騰的手繪逐格（第 2–7 張）接進遊戲：停盤招牌動作、中獎開頭、W／S／P 落地各播一次（約 0.63 s，節奏 [5,4,5,12,6,6]，第 5 張小放大）。
+**Found:**
+- 換圖只換「人物層」(sub)：`src/game/symbolFrameAct.ts`（新）、`src/components/RadioSymbolArt.svelte`（逐格時換貼圖、網格扭曲停在原位、S 的轉盤蓋片藏起來；中獎時這七個不再做扭曲，S 中獎加轉從逐格結束才開始）、`src/components/Symbol.svelte`（落地一次性時鐘，轉輪一動就停）、`src/game/symbolIdleMotion.ts`（七個改 `frames: true`，保留原本的環境循環，舊的整片動作拿掉）。advisory。
+- 圖：`design/圖騰逐格_20261119/export_game_frames.py` → `static/assets/sprites/staticShiftSymbols1113/frames/*_f{2..7}_sub.webp`（42 檔 2.33 MB，GPU 約 44 MB），`src/game/assets.ts` 登記且 preload。幾何證明：照抄的 build_game_B 流程對 1254 原圖重跑＝出貨 _sub 完全相同（差 0）；用 npz 的 768 靜止圖重跑對出貨 _sub 平均差 0.15–0.63/255、最佳位移 (0,0)、重心差 ≤0.4 px，差異只在去背邊緣（報告 `design/圖騰逐格_20261119/work/export/export_report.json`）。advisory。
+- **blocking：H2、H4 的逐格圖本身畫大了**。第 2、7 張頭部寬度是靜止圖的 1.07（H2）／1.09（H4）倍、頭頂高 6–13 px（512 畫布），開始和結束那一下會看到人物「跳大／跳小」。H1 吻合（<1%）、P、S 吻合；H3 的第 7 張可能也大（1.12，但莫霍克髮型本來就會變，待確認）；W 每張多約 9% 面積，而且緞帶下面多一條細黑線。對照圖 `design/圖騰逐格_20261119/work/export/zoom_edges.png`、`f2_f7_vs_rest_alpha.png`，數字在 `landmarks.json`。匯出流程本身沒問題（照抄的流程對原圖重跑差 0），差在 npz 的圖：process.py 用卡框對位，但生圖端把框裡的人物畫大了。要在美術端重新對位（以肩膀等不動部位縮放），或請 Stone 決定先只上 H1、P、S。
+- 起轉或中獎結束時，格子在動作中途重新掛上原本會直接切到中間某一張：已修（`RadioSymbolArt` 只播自己看到開頭的動作），重拍後每個動作都從第 2 張開始。
+- 開發版主控台只有 LoadingScreen.svelte 261–263、376 行的 PixiJS v8 舊 API 警告（不是這次改的）。advisory。
+**Verified:** 閘門 check_assets／audio／undefined_refs／social_words／types（7 個舊錯、都在基準）／comic_motion／cast_spine／mesh_wins／symbol_idle（含反向測試）／radio_symbols 全過。開發版 + 無頭 Chrome（`design/圖騰逐格_20261119/qa_film/film.mjs`，載入 stub RGS；證據在 `qa/1119-symbol-frames/out/`）：1920×1080 七個圖騰停盤動作逐張 strip（每張停的畫格數正好 5/4/5/12/6/6，之後回原圖）、H3 中獎、P 落地（S、W 落地也在紀錄裡從第一個停穩畫格開始）、390×844 直式 H2 動作；全程 0 錯誤。
+**Unverified:** 打包版（沒 build）、turbo、免費遊戲裡的落地／中獎、S 三張觸發、直式七個全部、真機效能（42 張貼圖 44 MB GPU）。沒打包、沒上傳。
+**Next:** 先處理 H2／H4（可能還有 H3、W）的比例和 W 的細黑線，再打包；之後用 dist 看停盤動作、turbo、免費遊戲。
+
+
+## 2026-11-19 深夜 側邊人物大獎改逐格 → PUBLISHED front v17（math v1 不變，未送審）
+
+**Did:** Stone「Static的右邊人物也改成逐格影片」→ 問答選只改大獎反應（骨架留待機、點頭、指盤面、聳肩）；「原本舉手有點不合理角度 … 用你自己的動作」→ DJ 雙拳 V「Yes!」、主持人對麥克風大喊＋空手舉拳。兩輪生圖（8 關鍵格 a 組＋7 中間格），影片給 Stone 看過說「接進遊戲 上傳發布」。全部紀錄在 `design/人物逐格_20261119/README.md`。
+**程式：** `src/game/castBigWin.ts`（新）、`castSpine43.ts`（`useBigWin`，用原本的 win_big／win_big_loop／win_big_end 名字播逐格，`Mascot.svelte` 呼叫不用改；先骨架 0.2 s 混回 idle 再換第 0 張；mega 以上 5↔6 跟節拍循環，在循環前半段被叫停直接接收尾）、`CastFigure43.svelte`（圖集到了交給角色；`castBigReach`）、`Mascot.svelte`（範圍合併逐格圖）。開發版才有的 `window.__ssCast` 掛鉤給錄影用（正式版已確認沒有）。
+**順手修的共用工具：** `wp/.claude/skills/game-reskin/scripts/frame_anim.py` 的去背會吃紫紅色衣服、會留下髮縫的亮洋紅（frame-animation.md 坑 12–14）。
+**Verified:** build 閘門全過、對位（fit_check：最佳位移 0,0）、開發版錄影 1920×1080 big／mega、390×844 mega、免費遊戲主持人 big＋mega，打包版 mega。逐格圖都在骨架原本範圍內，角色大小不變。preflight 0 FAIL／2 WARN（舊的）。上傳 4.6 MB、scratch 206、front v17。
+**Unverified:** turbo 時的大獎（節奏沒依 turbo 加速，大獎屬於 A7 要保留的期待點）、16:10／4:3 實際畫面、真機效能（多 27 MB GPU）、官方 self-check 沒重跑。
+
+**v18（11-20 00:3x，math v1 不變）**：複查找到兩件事修掉再發布——(1) 逐格大獎時頭上的 SIGNAL!／ON AIR! 拿掉（壓在 DJ 左拳上；主持人那句本來就被右上標誌蓋住），指盤面照舊有；(2) 收尾途中又叫 win_big（大獎關掉緊接轉場的 mascotThrow）會先播完收尾回到靜止圖再重來，不再卡 0.2 s。重錄：DJ mega、主持人免費遊戲（1920×1080 與 390×844，一路點擊：一般、mega 提前收尾、出場轉場）、`qa/again_check.mjs`。preflight 0 FAIL／2 WARN；re-plan 0。
+**frame_anim.py**：這次的兩條新去背規則改成 `FRAME_ANIM_KEY=costume` 才啟用（預設＝原本行為，Bounty／相撲猴的圖會差 0.1–0.5% 像素，相撲猴正在用）；本款重切要加這個旗標（加旗標重切＝已出貨的圖，0 差）。

@@ -145,7 +145,7 @@
 			<h2>STATIC SHIFT — GAME RULES</h2>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>How to play</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>How to play</h3>
 				<p>
 					<!-- Written rows-first ("4x5"), which is how this board is referred
 					     to in the project. config stores it the other way round, as
@@ -166,7 +166,7 @@
 			     information. Kept as a definition list of the actual on-screen
 			     controls, in the order they sit on the bar. -->
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Controls</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Controls</h3>
 				<ul class="wp-controls">
 					{#each controls as control (control.name)}
 						<li class:no-icon={control.icons.length === 0}>
@@ -176,7 +176,7 @@
 										{#if name === 'chevUp' || name === 'chevDown'}
 											<svg class="wp-chev" viewBox="0 0 48 48" aria-hidden="true"><path d={name === 'chevUp' ? 'M8 32 L24 14 L40 32' : 'M8 16 L24 34 L40 16'} fill="none" stroke="#15191f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d={name === 'chevUp' ? 'M8 32 L24 14 L40 32' : 'M8 16 L24 34 L40 16'} fill="none" stroke="#b8d080" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
 										{:else if name === 'buyTile'}
-											<img class="wp-buy-tile" src={`${base}/assets/sprites/staticShiftSymbolsInk/s.png`} alt="" aria-hidden="true" />
+											<img class="wp-buy-tile" src={`${base}/assets/sprites/staticShiftSymbols1113/s_icon.png`} alt="" aria-hidden="true" />
 										{:else}
 										<img src={`${ICONS}/${name}.png`} alt="" aria-hidden="true" />
 										{/if}
@@ -196,7 +196,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
 				<!--
 					Scroll wrapper, and the unit lifted out of every row into the header.
 
@@ -244,7 +244,7 @@
 			     because it is the thing the game is built around and the only rule
 			     a player of other ways games will not already know. -->
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Signal Packs &amp; the Relay</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Signal Packs &amp; the Relay</h3>
 				<p>
 					<strong>Signal Packs</strong> land carrying a value, stamped on the round badge on the pack
 					as a multiple of the {T.bet}. A Pack does not form combinations and does not {T.pay} on
@@ -273,7 +273,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>The Relay meter &mdash; Free Spins</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>The Relay meter &mdash; Free Spins</h3>
 				<p>
 					In Free Spins every Relay that lands is counted, whether or not there is a Pack to
 					collect. Each time the count reaches the next mark, <strong>{meter.spinsAdded} extra Free
@@ -292,7 +292,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Wild</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Wild</h3>
 				<p>
 					The Relay Wild substitutes for every symbol except the Scatter and the Signal Pack. It
 					does not {T.pay} as a symbol of its own.
@@ -300,7 +300,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Scatter</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Scatter</h3>
 				<p>
 					The Tape Deck Scatter appears on all five reels in the base game. It does not {T.pay} on its
 					own and does not need to form a combination &mdash; its only job is to open the feature.
@@ -310,7 +310,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Retriggers</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Retriggers</h3>
 				<p>
 					<strong>Scatters cannot retrigger Free Spins.</strong> Scatters do not appear on the
 					reels during the feature. Extra spins come only from the Relay meter, as described
@@ -328,7 +328,7 @@
 
 			{#if buyTiers.length}
 				<section class="wp-card">
-					<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
+					<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 					<p>
 						Instead of waiting for Scatters, you can {T.buy} direct entry into Free Spins. Two
 						rounds are available, both with the same number of spins:
@@ -353,7 +353,7 @@
 			{/if}
 
 			<section class="wp-card">
-				<h3 style="color: #e7aa53 !important"><span class="wp-accent-bar"></span>Max Win</h3>
+				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Max Win</h3>
 				<p>
 					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet}
 					in every mode. Once the cap is reached the round ends immediately and the maximum win
@@ -667,7 +667,7 @@
 	.wp-rules h2 { background: none; -webkit-text-fill-color: #535e88; color: #535e88; animation: none; filter: none; }
 	.wp-rules::-webkit-scrollbar-thumb { background: #535e88; }
 	.wp-card, .wp-card:hover { background: #e5e2d6; border: 2px solid #535e88; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-	.wp-card h3, .wp-modes thead th { color: #e7aa53; }
+	.wp-card h3, .wp-modes thead th { color: #8a5a14; }
 	.wp-accent-bar, .wp-divider { background: #e7aa53; animation: none; box-shadow: none; }
 	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td:nth-child(3), .wp-modes tbody td:nth-child(4) { color: #15191f; }
 	.wp-modes th, .wp-modes td { border-bottom-color: #535e88; }

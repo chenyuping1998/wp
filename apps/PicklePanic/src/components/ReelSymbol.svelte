@@ -5,6 +5,7 @@
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import type { SymbolState } from '../game/types';
+	import { liveActCells } from '../game/frameActLive.svelte';
 
 	type Props = {
 		reelIndex: number;
@@ -48,6 +49,18 @@
 	// symbolState changes, so the guard was comparing the state with itself and
 	// never rejected anything. SymbolSprite now cancels at the source as well;
 	// this stays as the second line of defence.
+	// A frame act that leaves the art square (game/frameActLive.svelte.ts) is drawn in the unmasked layer wins use,
+	// only while the reel is at rest and the cell in the window; the act clock is keyed to this cell, so the swap of
+	// component instance between the layers does not restart or cut it. Not during 'land': that would remount
+	// SymbolSprite mid-squash and replay it (its completion is what moves the cell on to 'static').
+	const liftForAct = $derived(
+		liveActCells.has(props.reelSymbol) &&
+			reelMotion === 'stopped' &&
+			['static', 'postWinStatic'].includes(props.reelSymbol.symbolState) &&
+			props.reelSymbol.symbolY() >= 0 &&
+			props.reelSymbol.symbolY() <= SYMBOL_SIZE * BOARD_DIMENSIONS.y,
+	);
+
 	const makeOnComplete = (forState: SymbolState) => () => {
 		// a completion from a presentation the symbol has already left
 		if (props.reelSymbol.symbolState !== forState) return;
@@ -64,7 +77,7 @@
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.reelSymbol.symbolY()}
-		animating={props.reelSymbol.symbolState === 'win'}
+		animating={props.reelSymbol.symbolState === 'win' || liftForAct}
 	>
 		<Symbol
 			reelIndex={props.reelIndex}
@@ -74,6 +87,7 @@
 			{blur}
 			impact={landingImpact}
 			{oncomplete}
+			cell={props.reelSymbol}
 		/>
 	</SymbolWrap>
 {/if}

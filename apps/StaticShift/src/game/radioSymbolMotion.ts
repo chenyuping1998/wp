@@ -24,11 +24,12 @@ export function radioPoint(
   if (name.startsWith("H")) {
     const i = Number(name.slice(1));
     // Neck is a broad transition, while the face itself turns as a rigid region.
-    const head = 1 - ease((v - 0.49) / 0.37);
-    const angles = [0, 0.045, -0.065, 0.075, -0.04];
+    // 2026-11-13 busts: chins sit at ~0.56-0.62 of the card, shoulders from 0.84.
+    const head = 1 - ease((v - 0.56) / 0.28);
+    const angles = [0, 0.045, -0.085, 0.075, -0.04];
     const angle = (angles[i] * a + (i === 1 ? beat * 0.025 : 0)) * head;
     const x = u - 0.5,
-      y = v - 0.73,
+      y = v - 0.8,
       c = Math.cos(angle),
       s = Math.sin(angle);
     let dx = x * c - y * s - x,
@@ -66,14 +67,15 @@ export function radioPoint(
     return [u + side * cup * 0.026 * beat, v + cup * 0.01 * beat];
   }
   if (name === "L3") {
-    // capsule rocks on its real hinge; handle stays planted
-    const head = 1 - ease((v - 0.57) / 0.25),
+    // capsule rocks on the yoke's side knobs (2026-11-13 mic: hinge at 0.45);
+    // yoke, stem and base stay planted
+    const head = 1 - ease((v - 0.5) / 0.15),
       angle = 0.065 * beat * head;
-    const x = u - 0.58,
-      y = v - 0.72;
+    const x = u - 0.5,
+      y = v - 0.45;
     return [
-      0.58 + x * Math.cos(angle) - y * Math.sin(angle),
-      0.72 + x * Math.sin(angle) + y * Math.cos(angle),
+      0.5 + x * Math.cos(angle) - y * Math.sin(angle),
+      0.45 + x * Math.sin(angle) + y * Math.cos(angle),
     ];
   }
   if (name === "L5") {
@@ -94,14 +96,14 @@ export function radioPoint(
   return [u, v];
 }
 
-/** Reel centres/radii measured on these 500px source drawings, inside the rims. */
+/** Reel centres/radii on the 2026-11-13 subject layers (gbSSub, gbL4Sub), inside the rims. */
 export const TAPE_REELS: Record<string, [number, number, number][]> = {
   S: [
-    [0.356, 0.302, 0.188],
-    [0.79, 0.314, 0.183],
+    [0.381, 0.331, 0.104],
+    [0.616, 0.331, 0.104],
   ],
   L4: [
-    [0.329, 0.477, 0.061],
-    [0.688, 0.353, 0.061],
+    [0.34, 0.491, 0.042],
+    [0.669, 0.412, 0.04],
   ],
 };

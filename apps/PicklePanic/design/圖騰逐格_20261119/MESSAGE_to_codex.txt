@@ -1,0 +1,21 @@
+摳爹：Pickle Panic 圖騰逐格關鍵格，共 14 項（七個圖騰各 2 張）。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/圖騰逐格_20261119/
+每一項的提示詞在同名 .txt，整份貼上，不要改寫。
+交原始輸出：不要去背、不要裁切、不要縮放、不要拆層；檔名照下面，放回同一個資料夾。
+
+新圖；參考圖 1 照 txt 附上；同一個圖騰的第二張（5to8）再附同一組第一張（1to4）的結果當參考圖 2（a 配 a、b 配 b）；各出 2 張。
+1. h1-burger-pop-1to4：參考 ref-h1.png → 存 h1-burger-pop-1to4-a.png、h1-burger-pop-1to4-b.png
+2. h1-burger-pop-5to8：參考 ref-h1.png → 存 h1-burger-pop-5to8-a.png、h1-burger-pop-5to8-b.png
+3. h2-hotdog-squeeze-1to4：參考 ref-h2.png → 存 h2-hotdog-squeeze-1to4-a.png、h2-hotdog-squeeze-1to4-b.png
+4. h2-hotdog-squeeze-5to8：參考 ref-h2.png → 存 h2-hotdog-squeeze-5to8-a.png、h2-hotdog-squeeze-5to8-b.png
+5. h3-rings-toss-1to4：參考 ref-h3.png → 存 h3-rings-toss-1to4-a.png、h3-rings-toss-1to4-b.png
+6. h3-rings-toss-5to8：參考 ref-h3.png → 存 h3-rings-toss-5to8-a.png、h3-rings-toss-5to8-b.png
+7. h4-spears-fan-1to4：參考 ref-h4.png → 存 h4-spears-fan-1to4-a.png、h4-spears-fan-1to4-b.png
+8. h4-spears-fan-5to8：參考 ref-h4.png → 存 h4-spears-fan-5to8-a.png、h4-spears-fan-5to8-b.png
+9. w-wild-chomp-1to4：參考 ref-w.png → 存 w-wild-chomp-1to4-a.png、w-wild-chomp-1to4-b.png
+10. w-wild-chomp-5to8：參考 ref-w.png → 存 w-wild-chomp-5to8-a.png、w-wild-chomp-5to8-b.png
+11. s-bell-ding-1to4：參考 ref-s.png → 存 s-bell-ding-1to4-a.png、s-bell-ding-1to4-b.png
+12. s-bell-ding-5to8：參考 ref-s.png → 存 s-bell-ding-5to8-a.png、s-bell-ding-5to8-b.png
+13. p-jar-pop-1to4：參考 ref-p.png → 存 p-jar-pop-1to4-a.png、p-jar-pop-1to4-b.png
+14. p-jar-pop-5to8：參考 ref-p.png → 存 p-jar-pop-5to8-a.png、p-jar-pop-5to8-b.png

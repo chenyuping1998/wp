@@ -1,0 +1,21 @@
+摳爹：Static Shift 側邊兩位角色大獎反應的「中間格」，共 14 張（DJ 7、主持人 7）。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/人物逐格_20261119/inb/
+每一項都是「圖片編輯」：拿 <名稱>-input.png 做編輯，提示詞是同名 .txt，整份貼上，不要改寫。
+每項出 1 張，存成 <名稱>-a.png 放回同一個資料夾。
+交原始輸出：不要去背、不要裁切、不要縮放。
+
+1. di_rest_f2：輸入 di_rest_f2-input.png → 存 di_rest_f2-a.png
+2. di_f2_f3：輸入 di_f2_f3-input.png → 存 di_f2_f3-a.png
+3. di_f3_f4：輸入 di_f3_f4-input.png → 存 di_f3_f4-a.png
+4. di_f4_f5：輸入 di_f4_f5-input.png → 存 di_f4_f5-a.png
+5. di_f5_f6：輸入 di_f5_f6-input.png → 存 di_f5_f6-a.png
+6. di_f6_f7：輸入 di_f6_f7-input.png → 存 di_f6_f7-a.png
+7. di_f7_rest：輸入 di_f7_rest-input.png → 存 di_f7_rest-a.png
+8. hi_rest_f2：輸入 hi_rest_f2-input.png → 存 hi_rest_f2-a.png
+9. hi_f2_f3：輸入 hi_f2_f3-input.png → 存 hi_f2_f3-a.png
+10. hi_f3_f4：輸入 hi_f3_f4-input.png → 存 hi_f3_f4-a.png
+11. hi_f4_f5：輸入 hi_f4_f5-input.png → 存 hi_f4_f5-a.png
+12. hi_f5_f6：輸入 hi_f5_f6-input.png → 存 hi_f5_f6-a.png
+13. hi_f6_f7：輸入 hi_f6_f7-input.png → 存 hi_f6_f7-a.png
+14. hi_f7_rest：輸入 hi_f7_rest-input.png → 存 hi_f7_rest-a.png

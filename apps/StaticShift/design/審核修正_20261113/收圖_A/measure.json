@@ -1,0 +1,158 @@
+{
+ "A1_H1_候選1": {
+  "size": 1254,
+  "band_px": {
+   "top": 66,
+   "bottom": 66,
+   "left": 65,
+   "right": 65
+  },
+  "band_pct": 5.22,
+  "ground_rgb": [
+   180,
+   70,
+   56
+  ],
+  "ground_std": 1.23,
+  "ground_share": 0.273,
+  "subject_box_pct": [
+   0,
+   0,
+   100,
+   100
+  ],
+  "subject_h_pct": 100,
+  "subject_w_pct": 100,
+  "mean_L": 107.7
+ },
+ "A1_H1_候選2": {
+  "size": 1254,
+  "band_px": {
+   "top": 67,
+   "bottom": 67,
+   "left": 65,
+   "right": 65
+  },
+  "band_pct": 5.26,
+  "ground_rgb": [
+   179,
+   65,
+   51
+  ],
+  "ground_std": 1.17,
+  "ground_share": 0.285,
+  "subject_box_pct": [
+   0,
+   1,
+   100,
+   100
+  ],
+  "subject_h_pct": 98,
+  "subject_w_pct": 100,
+  "mean_L": 109.3
+ },
+ "A2_L3_候選1": {
+  "size": 1254,
+  "band_px": {
+   "top": 67,
+   "bottom": 67,
+   "left": 67,
+   "right": 67
+  },
+  "band_pct": 5.34,
+  "ground_rgb": [
+   38,
+   41,
+   56
+  ],
+  "ground_std": 1.67,
+  "ground_share": 0.576,
+  "subject_box_pct": [
+   18,
+   0,
+   81,
+   100
+  ],
+  "subject_h_pct": 100,
+  "subject_w_pct": 63,
+  "mean_L": 68.9
+ },
+ "A2_L3_候選2": {
+  "size": 1254,
+  "band_px": {
+   "top": 67,
+   "bottom": 68,
+   "left": 67,
+   "right": 67
+  },
+  "band_pct": 5.36,
+  "ground_rgb": [
+   40,
+   42,
+   56
+  ],
+  "ground_std": 1.47,
+  "ground_share": 0.608,
+  "subject_box_pct": [
+   20,
+   0,
+   80,
+   100
+  ],
+  "subject_h_pct": 100,
+  "subject_w_pct": 61,
+  "mean_L": 66.7
+ },
+ "A3_W_候選1": {
+  "size": 1254,
+  "band_px": {
+   "top": 66,
+   "bottom": 65,
+   "left": 66,
+   "right": 66
+  },
+  "band_pct": 5.24,
+  "ground_rgb": [
+   244,
+   179,
+   48
+  ],
+  "ground_std": 1.87,
+  "ground_share": 0.519,
+  "subject_box_pct": [
+   2,
+   0,
+   96,
+   100
+  ],
+  "subject_h_pct": 100,
+  "subject_w_pct": 94,
+  "mean_L": 152.1
+ },
+ "A3_W_候選2": {
+  "size": 1254,
+  "band_px": {
+   "top": 65,
+   "bottom": 65,
+   "left": 66,
+   "right": 66
+  },
+  "band_pct": 5.22,
+  "ground_rgb": [
+   245,
+   177,
+   45
+  ],
+  "ground_std": 1.91,
+  "ground_share": 0.504,
+  "subject_box_pct": [
+   2,
+   0,
+   98,
+   100
+  ],
+  "subject_h_pct": 100,
+  "subject_w_pct": 96,
+  "mean_L": 149.7
+ }
+}

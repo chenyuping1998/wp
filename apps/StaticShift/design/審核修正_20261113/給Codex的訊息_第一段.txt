@@ -1,0 +1,46 @@
+Static Shift 審核修正第一段（定調）：請幫忙生 12 張圖。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/審核修正_20261113/
+
+每一項＝輸入圖＋一份提示詞（prompts/ 裡的 txt，整份照貼），生指定張數的候選，交回原始生成圖就好；不用去背、裁切、對位、修圖、檢查或寫報告。
+
+1. A1_H1（2 張）
+   輸入圖：inputs/空白卡_H1_鏽紅底.png、inputs/現況_H1.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/A1_H1.txt
+   輸出：生圖/A/A1_H1_候選1.png、生圖/A/A1_H1_候選2.png
+
+2. A2_L3（2 張）
+   輸入圖：inputs/空白卡_小圖_深靛底.png、inputs/現況_L3.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/A2_L3.txt
+   輸出：生圖/A/A2_L3_候選1.png、生圖/A/A2_L3_候選2.png
+
+3. A3_W（2 張）
+   輸入圖：inputs/空白卡_W_黃底.png、inputs/現況_W.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/A3_W.txt
+   輸出：生圖/A/A3_W_候選1.png、生圖/A/A3_W_候選2.png
+
+4. A4_S（2 張）
+   輸入圖：inputs/現況_S.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/A4_S.txt
+   輸出：生圖/A/A4_S_候選1.png、生圖/A/A4_S_候選2.png
+
+5. A5_MG_base（2 張）
+   輸入圖：inputs/現況_背景_MG.png、inputs/角色_DJ_定案.png
+   提示詞：prompts/A5_MG_base.txt
+   輸出：生圖/A/A5_MG底圖_候選1.png、生圖/A/A5_MG底圖_候選2.png
+
+6. A6_FG_base_roof（1 張）
+   輸入圖：inputs/現況_背景_MG.png、inputs/角色_主持人_定案.png
+   提示詞：prompts/A6_FG_base_roof.txt
+   輸出：生圖/A/A6_FG底圖_屋頂_候選1.png
+
+7. A7_FG_base_booth（1 張）
+   輸入圖：inputs/現況_背景_MG.png、inputs/角色_主持人_定案.png
+   提示詞：prompts/A7_FG_base_booth.txt
+   輸出：生圖/A/A7_FG底圖_直播間_候選1.png
+
+重點：
+- 圖騰是整張方卡：輸入的空白卡＝框和底色，照原樣保留，只在中間畫；底色要完全均勻（不加紋理）。
+- 任何地方都不要有文字、字母、數字或商標（遊戲自己排字）。
+- A4 盤帶機和所有物件圖是純品紅 #ff00ff 底；A5–A7 背景是滿版不透明。
+- 背景照提示詞拿掉指定的東西（之後另外分層畫）。

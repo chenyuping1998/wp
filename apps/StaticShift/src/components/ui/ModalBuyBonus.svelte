@@ -31,7 +31,11 @@
 	const art = (file: string) => `${base}/assets/sprites/${file}`;
 	import config from '../../game/config';
 
-	type Hero = { src: string; w: number; x: number; y: number; r?: number };
+	// Self-check 2026-11-14: the hero is now the framed reel card, so it is sized by
+	// the strip's HEIGHT (h, % of the strip) and shown whole, never cut through its
+	// frame; x is the centre's offset from the middle (% of the strip width). The
+	// Pack wears its value stamp as on the reels (SackBadge colours), not a blank plate.
+	type Hero = { src: string; h: number; x: number; y: number; r?: number; badge?: number };
 	type Card = {
 		/** the meta's titles say BUY (FREE SPINS...), which the button already
 		 *  says; the card is named by what it is */
@@ -51,15 +55,15 @@
 	const meter = config.banditMeter as { thresholds: number[]; spinsAdded: number; mults: number[] };
 	const firstRung = meter.thresholds[0];
 	const spins = (key: 'bonus' | 'superbonus') => (config.betModes[key] as { spins?: number }).spins;
-	const PACK = art('staticShiftSymbolsInk/p.png');
+	const PACK = art('staticShiftSymbols1113/p.png');
 	const CARDS: Record<string, Card> = {
 		BONUS: {
 			title: 'FREE SPINS',
 			accent: '#535e88',
 			tag: 'FREE SPINS',
-			scene: art('staticShiftBackgroundInk/bg_base.png'),
+			scene: art('staticShiftScene1113/mg_land.jpg'),
 			focus: '60% 70%',
-			heroes: [{ src: PACK, w: 56, x: -28, y: 14 }],
+			heroes: [{ src: PACK, h: 84, x: 0, y: 8, r: -3, badge: 10 }],
 			meter: { on: 0, of: firstRung, label: 'RELAY METER STARTS EMPTY' },
 			points: [`${spins('bonus')} free spins`, `${meter.thresholds.join(' / ')} Relays: +${meter.spinsAdded} spins, bigger collections`],
 		},
@@ -67,11 +71,11 @@
 			title: 'SUPER FREE SPINS',
 			accent: '#e7aa53',
 			tag: 'SUPER',
-			scene: art('staticShiftBackgroundInk/bg_feature.png'),
+			scene: art('staticShiftScene1113/fg_land.jpg'),
 			focus: '50% 60%',
 			heroes: [
-				{ src: PACK, w: 50, x: -47, y: 20, r: -12 },
-				{ src: PACK, w: 50, x: -3, y: 16, r: 10 },
+				{ src: PACK, h: 78, x: -16, y: 12, r: -8, badge: 10 },
+				{ src: PACK, h: 78, x: 16, y: 9, r: 7, badge: 25 },
 			],
 			meter: { on: firstRung, of: firstRung, label: `COLLECTIONS START AT ×${meter.mults[1]}` },
 			points: [`${spins('superbonus')} free spins`, `Relay meter opens at ${firstRung}`],
@@ -126,14 +130,16 @@
 								<div class="light"></div>
 								<div class="heroes">
 									{#each card.heroes as h, i (i)}
-										<img
-											src={h.src}
-											alt=""
-											style:--w={`${h.w}%`}
+										<div
+											class="hero"
+											style:--h={`${h.h}%`}
 											style:--x={`${h.x}%`}
 											style:--y={`${h.y}%`}
 											style:--r={`${h.r ?? 0}deg`}
-										/>
+										>
+											<img src={h.src} alt="" />
+											{#if h.badge}<b class:big={h.badge >= 10}>{h.badge}×</b>{/if}
+										</div>
 									{/each}
 								</div>
 								<span class="tag">{card.tag}</span>
@@ -193,7 +199,10 @@
 	.scene { position: relative; height: 160px; overflow: hidden; background-size: cover; background-position: center; border-bottom: 4px solid var(--accent); }
 	.light { display: none; }
 	.heroes { position: absolute; inset: 0; }
-	.heroes img { position: absolute; width: var(--w); left: calc(50% + var(--x)); top: var(--y); transform: rotate(var(--r)); pointer-events: none; }
+	.hero { position: absolute; height: var(--h); aspect-ratio: 1; left: calc(50% + var(--x)); top: var(--y); transform: translateX(-50%) rotate(var(--r)); container-type: size; pointer-events: none; filter: drop-shadow(3px 3px 0 #15191f); }
+	.hero img { display: block; width: 100%; height: 100%; }
+	.hero b { position: absolute; left: 50%; top: 44%; width: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; box-sizing: border-box; border: 2px solid #15191f; border-radius: 50%; background: #f4c21b; box-shadow: 2px 2px 0 #15191f; color: #15191f; font: 400 20px/1 'Anton', 'OswaldCyr', sans-serif; font-size: 21cqh; }
+	.hero b.big { background: #e7aa53; }
 	.tag { position: absolute; top: 10px; left: 10px; padding: 4px 9px; background: var(--paper); color: var(--ink); font: 400 11px var(--gb-display-font, sans-serif); letter-spacing: 1px; }
 	.body { display: flex; flex: 1; flex-direction: column; padding: 12px; background: var(--paper); }
 	.menu h3 { color: var(--accent) !important; }

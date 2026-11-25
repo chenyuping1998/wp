@@ -1,0 +1,40 @@
+{
+  "created_date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "request": "../補畫單.md",
+  "status": "原始生成候選，待 Claude 收圖驗收；未對位、去背、縮放、拆層或套動作。未更新遊戲、upload 或平台。",
+  "requested_canvas": [
+    1024,
+    1024
+  ],
+  "actual_canvas": [
+    1254,
+    1254
+  ],
+  "deviations": [
+    "工具未遵照要求的1024×1024畫布，實際回傳1254×1254，原始PNG直接保留。",
+    "素材大小、長寬及位置也偏離目標示意；不能以畫布等比縮小即視為符合尺寸，仍須Claude量測並對位驗收。"
+  ],
+  "candidates": [
+    {
+      "file": "dj_候選1.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-e5dc08ca-bfac-44ae-a144-c5c110b35a13.png",
+      "prompt": "提示詞/dj_候選1.txt"
+    },
+    {
+      "file": "dj_候選2.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-9731361a-1fd6-4fd1-bc10-6bd6b362c6de.png",
+      "prompt": "提示詞/dj_候選2.txt"
+    },
+    {
+      "file": "host_候選1.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-4b21659f-cb6b-4207-bc6f-4c6c16db5371.png",
+      "prompt": "提示詞/host_候選1.txt"
+    },
+    {
+      "file": "host_候選2.png",
+      "source": "/Users/stone/.codex/generated_images/01a1cd5f-a63c-7213-a9ca-cef7599645eb/exec-fb3b7db6-46ba-4f28-b3de-454583088644.png",
+      "prompt": "提示詞/host_候選2.txt"
+    }
+  ]
+}

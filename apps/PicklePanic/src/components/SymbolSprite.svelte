@@ -7,6 +7,7 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { idleLife, IDLE_PERIOD } from '../game/idleLife.svelte';
+	import type { FrameCanvas } from '../game/symbolFrameAct';
 
 	type Props = {
 		x?: number;
@@ -23,6 +24,13 @@
 		impact?: number;
 		letter?: string;
 		oncomplete?: () => void;
+		// Hand-drawn frame act (game/symbolFrameAct.ts): the drawing to show INSTEAD of the resting art, its canvas
+		// on the resting sprite, and the act's extra whole-sprite scale. null / omitted = the resting art.
+		actKey?: string | null;
+		actCanvas?: FrameCanvas;
+		// any drawing of the same act: what the hidden drawing sprite holds between acts (all six share one size)
+		actFirst?: string;
+		actPop?: number;
 	};
 
 	const props: Props = $props();
@@ -104,9 +112,21 @@
 <Container
 	x={props.x ?? 0}
 	y={props.y ?? 0}
-	scale={{ x: sx.current * (1 - 0.004 * breath), y: sy.current * (1 + 0.011 * breath) }}
+	scale={{ x: sx.current * (1 - 0.004 * breath) * (1 + (props.actPop ?? 0)), y: sy.current * (1 + 0.011 * breath) * (1 + (props.actPop ?? 0)) }}
 >
-	<Sprite anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} />
+	<!-- Either the resting art or a frame-act drawing, never both: two sprites, exactly one visible. Two rather than
+	     one sprite with a swapped key because pixi-svelte applies width before texture, so a swap between the 512
+	     resting texture and a taller drawing would be drawn at the wrong scale for a frame. -->
+	<Sprite anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} visible={!props.actKey} />
+	{#if props.actCanvas && props.actFirst}
+		<Sprite
+			key={props.actKey ?? props.actFirst}
+			anchor={{ x: props.actCanvas.ax, y: props.actCanvas.ay }}
+			width={width * props.actCanvas.w}
+			height={height * props.actCanvas.h}
+			visible={!!props.actKey}
+		/>
+	{/if}
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x171c1a }} />
 	{/if}

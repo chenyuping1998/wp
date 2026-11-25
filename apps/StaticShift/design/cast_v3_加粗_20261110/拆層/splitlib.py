@@ -8,7 +8,9 @@ HERE=Path(__file__).resolve().parent; V3=HERE.parent; V2=V3.parent/'cast_v2'/'�
 W,H=1024,1536
 KIT_ORDER=['arm_l_upper','arm_l_lower','hand_l_hip','leg_l_upper','leg_l_lower','foot_l','pelvis','leg_r_upper','leg_r_lower','foot_r','neck','torso','head_idle','hat','glasses','arm_r_upper','arm_r_lower','hand_r_grip']
 def load(who,order=None):
-    new=np.asarray(Image.open(V3/'生圖'/who/f'{who}_全身_候選2.png').convert('RGB')).astype(np.int32)
+    import os
+    src=os.environ.get(f'MASTER_{who.upper()}') or str(V3/'生圖'/who/f'{who}_全身_候選2.png')   # 換前臂試算用（2026-11-12）
+    new=np.asarray(Image.open(src).convert('RGB')).astype(np.int32)
     r,g,b=new[...,0],new[...,1],new[...,2]
     mag=(r>170)&(b>170)&(g<110)&(abs(r-b)<70)
     # 品紅溢色邊：往內收 1px

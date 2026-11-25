@@ -1,0 +1,21 @@
+摳爹：Static Shift 圖騰逐格關鍵格，共 14 項（七個圖騰各 2 張）。
+
+資料夾：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/
+每一項的提示詞在同名 .txt，整份貼上，不要改寫。
+交原始輸出：不要去背、不要裁切、不要縮放、不要拆層；檔名照下面，放回同一個資料夾。
+
+新圖；參考圖 1 照 txt 附上（就是定稿的那張卡）；每個圖騰的第二張（5to7）再附同一組第一張（2to4）的結果當參考圖 2（a 配 a、b 配 b）；各出 2 張。
+1. h1-engineer-laugh-2to4：參考 ref-H1.png → 存 h1-engineer-laugh-2to4-a.png、h1-engineer-laugh-2to4-b.png
+2. h1-engineer-laugh-5to7：參考 ref-H1.png＋第一張結果 → 存 h1-engineer-laugh-5to7-a.png、h1-engineer-laugh-5to7-b.png
+3. h2-selector-glance-2to4：參考 ref-H2.png → 存 h2-selector-glance-2to4-a.png、h2-selector-glance-2to4-b.png
+4. h2-selector-glance-5to7：參考 ref-H2.png＋第一張結果 → 存 h2-selector-glance-5to7-a.png、h2-selector-glance-5to7-b.png
+5. h3-caller-shout-2to4：參考 ref-H3.png → 存 h3-caller-shout-2to4-a.png、h3-caller-shout-2to4-b.png
+6. h3-caller-shout-5to7：參考 ref-H3.png＋第一張結果 → 存 h3-caller-shout-5to7-a.png、h3-caller-shout-5to7-b.png
+7. h4-matriarch-hmph-2to4：參考 ref-H4.png → 存 h4-matriarch-hmph-2to4-a.png、h4-matriarch-hmph-2to4-b.png
+8. h4-matriarch-hmph-5to7：參考 ref-H4.png＋第一張結果 → 存 h4-matriarch-hmph-5to7-a.png、h4-matriarch-hmph-5to7-b.png
+9. w-relay-beacon-2to4：參考 ref-W.png → 存 w-relay-beacon-2to4-a.png、w-relay-beacon-2to4-b.png
+10. w-relay-beacon-5to7：參考 ref-W.png＋第一張結果 → 存 w-relay-beacon-5to7-a.png、w-relay-beacon-5to7-b.png
+11. s-deck-play-2to4：參考 ref-S.png → 存 s-deck-play-2to4-a.png、s-deck-play-2to4-b.png
+12. s-deck-play-5to7：參考 ref-S.png＋第一張結果 → 存 s-deck-play-5to7-a.png、s-deck-play-5to7-b.png
+13. p-pack-signal-2to4：參考 ref-P.png → 存 p-pack-signal-2to4-a.png、p-pack-signal-2to4-b.png
+14. p-pack-signal-5to7：參考 ref-P.png＋第一張結果 → 存 p-pack-signal-5to7-a.png、p-pack-signal-5to7-b.png

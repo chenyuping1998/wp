@@ -9,6 +9,11 @@
 //   in its cell scale ≤ 1.12, offset ≤ 0.10 cell
 //   wrap-safe   every loop/cycle divides IDLE_WRAP_MS
 //   spread      on a 5×4 board at most 6 cells are mid-act at any instant
+//   drawn acts  a `frames: true` spec (house rule C1b, game/symbolFrameAct.ts) must have six drawings, each
+//               registered in assets.ts with its webp on disk, the act no longer than the idle act, and
+//               RadioSymbolArt / Symbol / SymbolWinAnim must still play it. Such a spec counts as visible (the
+//               drawings are the act; the transform only adds a pop), and two drawn acts are not compared
+//               for likeness — they differ in their drawings, not in that pop.
 // Usage: node design/check_symbol_idle.mjs [--report]
 import path from "path";
 import { fileURLToPath } from "url";
@@ -23,6 +28,11 @@ const { IDLE_SPECS, symbolIdleFrame, IDLE_WRAP_MS, idlePhase } = await import(
 const { radioPoint, TAPE_REELS } = await import(
   path.join(appRoot, "src/game/radioSymbolMotion.ts")
 );
+const { FRAME_ACTS, frameActMs, frameActAt } = await import(
+  path.join(appRoot, "src/game/symbolFrameAct.ts")
+);
+const fs = await import("node:fs");
+const assetsSrc = fs.readFileSync(path.join(appRoot, "src/game/assets.ts"), "utf8");
 const REPORT = process.argv.includes("--report");
 const SYMBOLS = [
   "H1",
@@ -40,11 +50,45 @@ const SYMBOLS = [
 ];
 const problems = [];
 const curves = {};
+const read = (f) => fs.readFileSync(path.join(appRoot, f), "utf8");
+if (!/frameActAt\(/.test(read("src/components/RadioSymbolArt.svelte")))
+  problems.push("RadioSymbolArt no longer swaps in the frame-act drawings");
+if (!/\{actT\}/.test(read("src/components/Symbol.svelte")) || !/LAND_FRAME_ACT/.test(read("src/components/Symbol.svelte")))
+  problems.push("Symbol.svelte no longer passes the idle/landing frame act to RadioSymbolArt");
+if (!/win=\{true\}/.test(read("src/components/SymbolWinAnim.svelte")))
+  problems.push("SymbolWinAnim no longer draws RadioSymbolArt in win mode (the win frame act rides on it)");
+let drawnCount = 0;
 for (const s of SYMBOLS) {
   const spec = IDLE_SPECS[s];
   if (!spec) {
     problems.push(`${s}: no idle spec`);
     continue;
+  }
+  if (spec.frames) {
+    drawnCount++;
+    const fa = FRAME_ACTS[s];
+    if (!fa || fa.keys.length !== 6 || fa.holds.length !== 6)
+      problems.push(`${s}: frames act without six drawings`);
+    else {
+      for (const k of fa.keys) {
+        const m = assetsSrc.match(
+          new RegExp(`\\t${k}: \\{[^\\n]*new URL\\('\\.\\./\\.\\./([^']+)'`),
+        );
+        if (!m) problems.push(`${s}: drawing ${k} is not in assets.ts`);
+        else if (!fs.existsSync(path.join(appRoot, "static", m[1])))
+          problems.push(`${s}: drawing ${k} file static/${m[1]} is missing`);
+        else if (!/preload: true/.test(assetsSrc.split(`\t${k}: {`)[1].split("\n")[0]))
+          problems.push(`${s}: drawing ${k} is not preloaded`);
+      }
+      if (frameActMs(s) > spec.actMs + 1)
+        problems.push(`${s}: frame act ${frameActMs(s).toFixed(0)}ms is longer than its ${spec.actMs}ms idle act`);
+      const seen = new Set();
+      for (let i = 0; i < fa.holds.reduce((x, y) => x + y, 0); i++) seen.add(frameActAt(s, (i * 1000) / 60));
+      if (seen.size !== 6 || seen.has(null))
+        problems.push(`${s}: frame act does not show all six drawings`);
+      if (frameActAt(s, frameActMs(s) + 1) !== null || frameActAt(s, -1) !== null)
+        problems.push(`${s}: frame act does not return to the resting subject`);
+    }
   }
   for (const k of ["loopMs", "cycleMs"])
     if (IDLE_WRAP_MS % spec[k])
@@ -111,6 +155,7 @@ for (const s of SYMBOLS) {
     );
   }
   const visible =
+    spec.frames ||
     internal >= 0.015 ||
     !!TAPE_REELS[s] ||
     sc >= 0.04 ||
@@ -146,6 +191,7 @@ for (let a = 0; a < names.length; a++)
     const mag =
       A.flat().reduce((x, y) => x + Math.abs(y), 0) / n +
       B.flat().reduce((x, y) => x + Math.abs(y), 0) / n;
+    if (IDLE_SPECS[names[a]].frames && IDLE_SPECS[names[b]].frames) continue;
     if (d / n < 0.35 * mag)
       problems.push(`${names[a]} and ${names[b]}: idle acts too alike`);
   }
@@ -168,5 +214,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `check_symbol_idle OK — ${SYMBOLS.length} symbols, each its own idle act`,
+  `check_symbol_idle OK — ${SYMBOLS.length} symbols, each its own idle act (${drawnCount} hand-drawn, 6 drawings each)`,
 );
