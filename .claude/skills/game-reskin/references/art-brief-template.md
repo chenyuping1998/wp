@@ -132,6 +132,12 @@ games already share.
 
 ## 3. Frames / win-indicator housing
 
+- **Drawn act per premium and feature symbol (required, 2026-11-19, house-rules
+  C1b).** For each H symbol and each feature symbol write an 8-drawing act
+  (what the object itself does: opens, pours, lifts, turns its head), the parts
+  that never move, the parts code will swing, and what the game overlays on the
+  art. Drawings 2–7 are ordered in the first batch, after the resting art is
+  approved. See `frame-animation.md` 「圖騰也可以用」.
 - Every SIZE variant the mechanic uses (a reskin that adds e.g. multi-cell
   frames needs each size, not just the 1x1 the source game had).
 - **Opacity/coverage target stated as a number**, not "make it subtle" — a

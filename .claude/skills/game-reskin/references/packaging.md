@@ -194,6 +194,47 @@ bright backdrop here — lift the plate (gamma + pale haze, strongest behind the
 cast) instead of darkening it; a lit backdrop also separates a dark figure
 better than a black one.
 
+## 6c. Ship weight — slim the package before its first upload
+
+The Engine docs (read 2026-11-25, `stake-engine-slot/references/review-log.md` "Engine docs 2026-11-25") list an
+optimised bundle size among what makes a great game, because long loads make a poor experience. Sumo Monkey v39
+downloaded 79 MB before its intro card and 103 MB before the first spin; after one pass (front v40, 2026-11-26) it
+downloaded 40 MB and 48 MB, with no visible or audible difference. preflight B11 flags a staged frontend over 60 MB,
+any image over 3 MB, and more than 1 MB of files no html/js/json names (B11's thresholds are ours, not Engine's).
+
+**Measure first, with a server-side request log.** pixi 8 fetches images in a worker, so the page's resource timing
+misses them; Sumo's page-side count said 28 MB where the server saw 103 MB. See `tooling-pitfalls.md` 量開場下載量
+and Sumo's `design/qa/review_1126/tools/load_probe.mjs`.
+
+**The pass** (template: `wp-banandit/apps/SumoMonkey/design/slim_assets.py`; copy it and adjust the audio folder and
+the sound-map name):
+
+- Every static sprite PNG over 1 MB becomes webp at quality 90, method 6. The 1920 backgrounds fell from 3.7 MB to
+  about 0.55 MB each and the alpha plaques from 2–2.5 MB to about 0.4 MB. Side by side at 1:1 there is no visible
+  difference (`SumoMonkey/design/qa/review_1126/畫質對照_webp_1126.png`, `對照_v39_v40.jpg`). pixi loads webp through
+  the same loader, so only the URL changes.
+- Every WAV of 100 KB or more becomes AAC m4a at 160 kbps (`afconvert -f m4af -d aac -b 160000`). Decoded in headless
+  Chrome, onset and length match the WAV within 0–14 ms, which is threshold noise, because Chrome honours the
+  encoder-delay edit list. Very short clicks and ticks stay WAV; they weigh nothing. The music was already m4a.
+- References are patched everywhere a path is written out: `assets.ts`, CSS URLs built in components (Sumo's Buy
+  Bonus cards use `art('sumoBackground/bg_base.png')`), the `"image"` of a spritesheet json beside the PNG, and the
+  sound map in `Sound.svelte`.
+- The originals move to `design/_png_sources/<same path>` and `design/_wav_sources/`, out of `static/` so they do not
+  ship. **A builder that writes one of these PNGs into static again must be followed by a rerun of the pass.** A
+  builder that reads one must read it from `_png_sources`.
+- Put `slim_assets.py --check` in the build chain. It fails when a heavy PNG or WAV is back in static, or when a
+  literal sprite path in src names a file that does not exist.
+- Drop preloads nothing uses. Sumo's `gbBgFeature` pulled 3.9 MB into pixi, but only a CSS card showed that file,
+  and CSS loads it when the menu opens.
+
+**Not dead, although the probe never saw a request:** `_app/immutable/bundle.*.js` (index.html inlines the code and
+keeps that URL as the base for dynamic imports; every game has it), and files whose names are built at runtime
+(Sumo's `card_${name}.png`). B11's "not named literally" list includes these; check each one before deleting it.
+
+Each change of format shows up in stakecli as one delete plus one upload per file (Sumo v40: 66 up, 63 delete). Raise
+the upload script's delete guard for that one run, and check the planned delete list is only the old PNGs, WAVs and
+bundle before executing.
+
 ## 7. Sanity checks on the staged package — these are the actual gate
 
 ```bash

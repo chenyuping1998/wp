@@ -5,6 +5,12 @@ Stake's approval page has four tabs: **Conversation**, **Rating**, **Guidelines*
 separate 51-item checklist a reviewer works through afterwards**, ticking each
 line; anything that fails comes back as a change request.
 
+The Engine docs read on 2026-11-25 say the studio sees only pass or fail, not
+the score. That conflicts with the scores and tags we saw on 11-23 and 11-24, so
+it is unconfirmed. The docs also say a game under 6/9 is locked for 3 days
+before it can be resubmitted. See
+[review-log.md](review-log.md#engine-docs-2026-11-25--how-games-are-reviewed-and-promote-your-game).
+
 Passing the rating does not mean the guidelines have been checked. Wild Party was
 published at 4.7/9 with the guidelines tab still reading `0 / 51`.
 

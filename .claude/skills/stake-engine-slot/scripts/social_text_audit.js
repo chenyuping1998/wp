@@ -30,8 +30,16 @@
 		'buy bonus', 'bonus buy', 'total bet', 'stake', 'betting', 'bet', 'bets', 'rebet', 'cash', 'payer',
 		'pay', 'pays', 'paid', 'money', 'buy', 'bought', 'purchase', 'credit', 'gamble', 'wager', 'deposit',
 		'withdraw', 'currency', 'fund', 'funds', 'cost', 'payout', 'payline', 'paylines', 'paytable',
+		// inflections: the match is whole-word, so "buys" or "costs" never hit "buy"/"cost"
+		// (same list as each game's design/check_social_words.mjs)
+		'buys', 'buying', 'purchases', 'purchased', 'purchasing', 'costs', 'costing', 'paying', 'payouts',
+		'bettor', 'stakes', 'staked', 'wagers', 'wagered', 'wagering', 'gambling', 'deposits', 'withdrawal',
+		'credits',
 	].sort((a, b) => b.length - a.length);
-	const wordRe = new RegExp(`(?<![\\w-])(${RESTRICTED.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
+	// A hyphen is a word boundary (Stake review 2026-11-18, Dragon Tide): the old
+	// `(?<![\\w-])…(?![\\w-])` skipped hyphenated compounds, so the rules'
+	// "pay-anywhere" scanned clean and the reviewer underlined its "pay".
+	const wordRe = new RegExp(`(?<!\\w)(${RESTRICTED.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
 	// 1.00K, 12K, 3.5M, 2B — an amount shortened with a magnitude letter
 	const abbrRe = /(?<![\w.])\d[\d,]*(\.\d+)?\s?[KMB](?![\w])/g;
 

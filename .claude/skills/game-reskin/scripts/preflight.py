@@ -187,6 +187,23 @@ def check_background_life(app: Path) -> None:
         add("WARN", "A6", "找不到背景動態元件", "MG、FG 背景都要有自己會動的東西，不只平移（Stone 10-20）")
 
 
+def check_symbol_frames(app: Path) -> None:
+    # house-rules C1b（11-19）：大圖騰與 feature 圖騰的招牌動作用逐格畫。
+    found = sorted({p.name for p in walk(app / "src", {".svelte", ".ts"}) if re.search(r"symbolFrame", p.name)})
+    idle = read(app / "src/game/symbolIdleMotion.ts")
+    # 分層零件做圖騰的遊戲（Pickle Panic）沒有 symbolIdleMotion.ts：規格表在 symbolFrameAct.ts 的 FRAME_ACTS，
+    # 由 build 鏈的 check_symbol_frames 把關。
+    spec = read(app / "src/game/symbolFrameAct.ts")
+    gated = "check_symbol_frames" in read(app / "package.json")
+    if found and "frames: true" in idle:
+        add("PASS", "A14", "圖騰有逐格招牌動作", f"{', '.join(found[:3])}；symbolIdleMotion 有 {idle.count('frames: true')} 個 frames 規格")
+    elif found and "FRAME_ACTS" in spec and gated:
+        add("PASS", "A14", "圖騰有逐格招牌動作", f"{', '.join(found[:3])}；FRAME_ACTS 規格表＋build 鏈 check_symbol_frames")
+    else:
+        add("WARN", "A14", "圖騰沒有逐格招牌動作",
+            "大圖騰與 feature 圖騰每個都要一個 8 張的逐格動作（house-rules C1b，Stone 11-19）；做法 references/frame-animation.md「圖騰也可以用」")
+
+
 def check_interim(app: Path) -> None:
     f = app / "design" / "INTERIM.md"
     if not f.exists():
@@ -256,6 +273,20 @@ def check_source_names(app: Path, upload: Path | None, names: list[str]) -> None
             add("INFO", "A9", f"staged frontend 有來源名稱的內部識別字（{internal} 檔）", "標題／meta 乾淨；畫面上的字用 social_text_audit.js 的 __textAudit.all() 再確認一次")
         else:
             add("PASS", "A9", "staged frontend 沒有來源遊戲名稱")
+
+
+def check_social_guard(app: Path) -> None:
+    """龍潮 11-18：規則「pay-anywhere」在社交版被退，因為 check_social_words.mjs 的
+    (?<![\\w-])…(?![\\w-]) 把連字號當成字的一部分，複合字裡的 pay 永遠抓不到。"""
+    f = app / "design" / "check_social_words.mjs"
+    if not f.exists():
+        return   # build 鏈的 A1 已經會報缺 check_social_words
+    code = "\n".join(l for l in read(f).splitlines() if not l.lstrip().startswith(("//", "*", "/*")))
+    if "(?<![\\\\w-])" in code or "(?![\\\\w-])" in code:
+        add("FAIL", "A13", "check_social_words.mjs 跳過連字號複合字（pay-anywhere、buy-in 抓不到）",
+            "換成 wp-dragon/apps/DragonTide/design/check_social_words.mjs 的 (?<!\\w)…(?!\\w)（house-rules E5）")
+    else:
+        add("PASS", "A13", "check_social_words.mjs 把連字號當斷字")
 
 
 def check_km(app: Path) -> None:
@@ -498,6 +529,53 @@ def check_audio_siblings(upload: Path) -> None:
         add("PASS", "B10", f"音檔沒有和其他遊戲相同的（{len(mine)} 檔）")
 
 
+BUNDLE_WARN_MB = 60    # our pick (the docs give no number): staged packages of passed games top out ~58 MB (2026-11-25)
+BIG_IMAGE_MB = 3.0     # one 1920 background as PNG is ~3.5 MB; the same plate as webp is a fraction
+ASSET_EXT = {".png", ".webp", ".jpg", ".jpeg", ".wav", ".m4a", ".mp3", ".ogg", ".webm", ".mp4",
+             ".json", ".atlas", ".ttf", ".otf", ".woff", ".woff2"}
+
+
+def _frontend_bytes(fe: Path) -> int:
+    return sum(p.stat().st_size for p in fe.rglob("*") if p.is_file())
+
+
+def check_bundle_size(upload: Path) -> None:
+    """Staged frontend weight（Engine「How games are reviewed」2026-11-25：包要小，載入太久＝體驗差）。
+
+    量的是 upload/<Game>/frontend 在硬碟上的總量，不是首次載入量：大檔是不是開場就載，
+    要在瀏覽器 network 面板看。沒被 html/js/json/css/atlas 提到的檔不會被載入，但會進包。
+    """
+    fe = upload / "frontend"
+    if not fe.is_dir():
+        return
+    files = [p for p in fe.rglob("*") if p.is_file()]
+    total = sum(p.stat().st_size for p in files)
+    refs = "".join(read(p) for p in files if p.suffix.lower() in {".html", ".js", ".json", ".css", ".atlas"})
+    unref = [p for p in files if p.suffix.lower() in ASSET_EXT and p.name not in refs and p.stem not in refs]
+    unref_b = sum(p.stat().st_size for p in unref)
+    big = sorted((p for p in files if p.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}
+                  and p.stat().st_size > BIG_IMAGE_MB * 1e6), key=lambda p: -p.stat().st_size)
+    others = sorted(_frontend_bytes(o / "frontend") for o in upload.parent.iterdir()
+                    if o != upload and not o.name.startswith("_") and (o / "frontend").is_dir())
+    median = others[len(others) // 2] / 1e6 if others else 0.0
+    mb = total / 1e6
+    scale = f"{mb:.0f} MB（其他 {len(others)} 款中位數 {median:.0f} MB；門檻 {BUNDLE_WARN_MB} MB 是自訂的）"
+    problems = []
+    if mb > BUNDLE_WARN_MB:
+        problems.append(f"整包 {scale}")
+    if big:
+        problems.append(f"{len(big)} 張圖超過 {BIG_IMAGE_MB:.0f} MB：" + "、".join(
+            f"{p.relative_to(fe)} {p.stat().st_size / 1e6:.1f}" for p in big[:5]) + "（png 改 webp 或降尺寸，先並排比對畫質）")
+    if unref_b > 1e6:
+        problems.append(f"{len(unref)} 個檔沒被任何 html/js/json 提到（{unref_b / 1e6:.1f} MB）：" + "、".join(
+            str(p.relative_to(fe)) for p in unref[:5]))
+    if problems:
+        add("WARN", "B11", "上傳包偏大", " ｜ ".join(problems) +
+            " ｜ Engine 審核文件把包大小列為好遊戲條件（review-log.md「Engine docs 2026-11-25」）；只修未上線的")
+    else:
+        add("PASS", "B11", f"上傳包 {scale}")
+
+
 def check_readme(upload: Path) -> None:
     t = read(upload / "README.md")
     if not t:
@@ -513,6 +591,7 @@ def check_readme(upload: Path) -> None:
 MANUAL = """\
 只能人工看的閘門（每條都退過件；逐條回報「看了哪一格、結果」）：
   □ 實機：桌機 1440×900、16:10、4:3、直式 390×844、320×568、pop-out S；MG、FG、購買、重播各走一次
+  □ 首次載入：清快取、Chrome 網路節流 Fast 4G 開一次，記下載入畫面幾秒、開場載了幾 MB（Engine 審核文件 11-25：載入久＝體驗差）
   □ 角色零缺陷：每層亮／暗底、全部動作每 0.12 s 逐格、遊戲內桌機＋直式（AGENTS.md）
   □ 角色面向盤面、身體與所有表演都不壓盤面（16:10、4:3 最窄）
   □ 角色不被背景吃掉（MG、FG 背景各看一次）
@@ -520,7 +599,8 @@ MANUAL = """\
   □ 數字都在乾淨底上、不壓插圖；最暗那階也讀得清楚（不是墨字加墨邊）
   □ hover：每顆按鈕與 Buy Bonus 用真滑鼠移上去，會亮、不反灰、圖示不消失
   □ 套了範本／新下注列：不歪、不壓道具或人物、沒有 emoji、面板不透影、FG／重播時不留孤兒按鈕
-  □ runtime 稽核：social_text_audit.js（?social=true&currency=GC 每個畫面）、ui_center_audit.js
+  □ runtime 稽核：social_text_audit.js（?social=true&currency=GC 每個畫面，含 FS 結算、下注選單、餘額不足、重播卡；先塞「a pay-anywhere slot」反向測試要 FAIL）、ui_center_audit.js
+  □ 遊戲名稱：全名＋每個字在 Stake（site:stake.com）和 slotcatalog 查過同題材撞字（house-rules G7）
   □ 帶數值的符號每一階都讀得到；說明頁列出每個數值
   □ 文案對 books 驗（不是對規格）；送審描述 150–190 字
   □ 商店圖：BG＋FG 合成後 200 px 看得出主題；封面右上、左下留空
@@ -530,6 +610,41 @@ MANUAL = """\
   □ 官方 self-check（engine-self-check.md）跑過，FAIL 修完或 Stone 明確接受
   □ 來源層／合成圖／Spine images／runtime 裁圖／烘焙／預覽／upload 是同一最終版本
 """
+
+
+def _local_day(iso: str) -> str:
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().strftime("%m-%d %H:%M")
+    except ValueError:
+        return iso[:10]
+
+
+def check_cast_pending(app: Path) -> None:
+    """角色入口「存到遊戲」或「還原」改過人物骨架、還沒跑角色驗收 → 擋打包（Stone 11-22）。"""
+    import json
+    import os
+    hub_dir = Path(os.environ["SPINE_QC_HUB"]).parent if os.environ.get("SPINE_QC_HUB") else Path.home() / "stake-engine" / "qc-hub"
+    pend = hub_dir / "pending-acceptance.json"
+    if not pend.exists():
+        add("PASS", "A15", "角色入口沒有待驗收的修改", str(pend))
+        return
+    try:
+        items = json.loads(pend.read_text(encoding="utf-8")).get("items", {})
+    except Exception as e:  # noqa: BLE001
+        add("FAIL", "A15", "角色入口的待驗收清單讀不懂", f"{pend}：{e}")
+        return
+    mine = {k: v for k, v in items.items() if Path(v.get("appDir", "")).resolve() == app}
+    if not mine:
+        add("PASS", "A15", "角色入口沒有這款的待驗收修改", f"{len(items)} 筆別款的待驗收" if items else "")
+        return
+    for key, it in mine.items():
+        skel = Path(it["appDir"]) / it["skeleton"]
+        base = skel.parent / "rig-backup" / it["base"] if it.get("base") else None
+        add("FAIL", "A15", f"角色入口改過「{it.get('characterName', key)}」的動作，還沒驗收",
+            f"{_local_day(it.get('since', ''))} 起存了 {it.get('saves', '?')} 次，改到：{'、'.join(it.get('animations', [])) or '（沒列出）'}；"
+            f"跑角色驗收（全部動作逐格、關節與最大彎曲、check_limb_pose、silhouette_diff 對 {base or '上一版'}、遊戲裡桌機＋直式手機）"
+            f"沒問題後：node ~/tools/spine-generator-rig/bin/spine-motion.js hub-accept {key} --note \"證據在哪\"")
 
 
 def main() -> int:
@@ -554,11 +669,14 @@ def main() -> int:
     check_hover(app)
     check_review_tags(app, a.palette)
     check_background_life(app)
+    check_symbol_frames(app)
     check_interim(app)
     check_minor_words(app, [d.resolve() for d in a.docs])
     check_source_names(app, a.upload.resolve() if a.upload else None, names)
+    check_social_guard(app)
     check_km(app)
     check_shared_drift(app)
+    check_cast_pending(app)
 
     if a.upload:
         up = a.upload.resolve()
@@ -574,6 +692,7 @@ def main() -> int:
             check_provider_logo(up)
             check_audio_dupes(up)
             check_audio_siblings(up)
+            check_bundle_size(up)
             check_readme(up)
     else:
         add("SKIP", "B", "沒給 --upload，略過上傳包檢查", "打包後再跑一次並加 --upload upload/<Game>")

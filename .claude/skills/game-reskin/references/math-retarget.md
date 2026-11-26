@@ -290,6 +290,29 @@ Things that are not obvious until measured:
   deliberately isn't (or vice versa), which reads as backwards regardless of
   which direction it points.
 
+## Historical variance case: Go Boomana
+
+Preserved from the `wp-skills` copy during the 2026-11-15 skill reconciliation.
+These are that game's recorded measurements, not targets or timing estimates
+for the current machine or optimizer revision:
+
+- Four runs of an unchanged config recorded bonus200 break-even shares of
+  14.9–29.1% and "lost more than half the stake" shares of 42–60%, while each
+  run's RTP was 0.9600. This supports the pre-run noise check above; one
+  before/after pair cannot establish the effect of a small scaling change.
+- The historical best-of script scored each mode separately; scoring a sum
+  across tiers let one good tier hide another tier's poor result. Any selected
+  combination still needs the current RTP, target-metric and book/LUT checks.
+- Increasing bought-tier simulation supply to 100,000 raised bonus100's
+  break-even pool from 178 to 1,708 books and reduced the most common book
+  from 1-in-492 to 1-in-1,666. Inspect book supply and weight concentration
+  before asking a small pool to carry more probability.
+
+The referenced `games/GoBoomana/optimise_best_of.py` is not present in this
+checkout. The old note's optimizer correction constants and eight-core run
+times are implementation-specific; inspect the current optimizer and follow
+the house rule on permission and memory before planning repeated runs.
+
 ## The iteration loop in practice
 
 1. Edit `game_optimization.py`.
@@ -307,3 +330,10 @@ Things that are not obvious until measured:
    target, not just the newest one.
 7. Only once satisfied: sync the frontend config, rebuild the playtest stub,
    and repackage — see `references/packaging.md`.
+
+## 起伏加大的上限：Stake 2 星的 ETL 40x（Plumed Altar 2026-11-24）
+
+- `stakecli check_math_compliance` 的 2 星上限：ETL 40x ≤ 0.8、ETL 10,000x ≤ 0.6、ETL sum ≤ 1.3、base 標準差 ≤ 50、CVaR ≤ 700（3 星分別 0.9／0.8／1.5／60／800）。我們每款都要 2 星＋3 星都過（preflight B4）。
+- ETL 40x 大約等於「40 倍以上的贏分佔的 RTP」。把 RTP 從主遊戲小獎搬進 FS（FS 平均變大）會直接把它推過 0.8：Plumed Altar base 標準差 34.6 那版 ETL40 0.887，只剩 3 星。
+- 做法：FS 的 RTP 比例維持原本附近，改 FS 內的分佈形狀——FS 的小結算（<40x，不算進 ETL 40x）權重加大、1000x+ 權重大幅加大，主遊戲中獎率略降。同樣 base 標準差 33.5 時 ETL40 0.693。調法與表在 `math-sdk/games/obsidian_sun/game_optimization.py` 的 `BASE_V3`。
+- 只重排權重、不重跑模擬時，最佳化器要 `library/lookup_tables/lookUpTable_<mode>.csv`＋`Segmented`＋`library/forces/force_record_<mode>.json`；複製來的遊戲若只帶 publish 檔，要從來源遊戲的 library 複製（先逐筆比對贏分相同）。SDK 的 `execute_all_tests` 對購買模式的 etl 警告沒按價格換算，以 stakecli 為準。

@@ -199,4 +199,3 @@ Panic 2026-10-16, where the user found five such issues the screenshots hid):
 - **A probe must prove it can see its target**: plant a known offender first
   (a test button with extra top padding; set a Text to '∞' for a moment) and
   watch the check report it, then remove it.
-

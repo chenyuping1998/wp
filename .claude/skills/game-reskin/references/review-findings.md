@@ -107,6 +107,70 @@ If you find that name anywhere, it is stale.
 shows every amount to two decimals with thousands separators. Check the
 worktree you are in has that version; do not rebuild the old branches.
 
+**Superseded again 2026-11-17 (Wild Alchemy review, EGP shown as "ج.م"):**
+the docs table moved to `studio.engine.io/docs/rgs#supported-currencies` and
+now lists EGP as `EGP` after the amount, DKK as `kr`, plus AUD, BWP, GEL, HNL,
+JMD, KGS, MZN, PGK, TMT, TTD, UAH, XCD, 22 crypto codes, XRC and WRW. The page
+is rendered by JavaScript (a plain fetch returns an empty shell) — read it in
+the browser pane and replace `CURRENCY_META` whole, never row by row from
+memory. Crypto rows keep their own precision (`crypto: true`). Fixed in
+`wp-alchemy/packages/utils-shared/amount.ts`; every other tree still has the old
+table — port it before that game is submitted.
+
+### 3b. Title already taken / "substantially similar"
+
+> "There is already an existing game with the exact same game title … must
+> not create the impression that they are associated with another publisher."
+
+Wild Alchemy (2026-11-17) collided with an existing title and sat next to
+Pulse Gaming's *Wild Alchemist* on Stake (alchemist + WILD). Search the name
+(and near variants) on stake.com and slotcatalog **before** a name is fixed;
+avoid the obvious theme+WILD pairing. Renaming means: logo art (the lettering is
+baked in — rebuild only the text band), `<title>`, rules heading/body var,
+intro-card alt, clock nameplate, submission text; the Studio title is changed by
+Stone in the dashboard.
+
+Dragon Tide (2026-11-18) got the broader wording — "contains restricted
+terminology or appears to reference an existing game, publisher, or established
+game series" — with no exact namesake anywhere. The reviewer named no game; our
+unconfirmed guess is the shared word with sea-god *Poseidon's Tide* and
+*Atlantis Tides* (a Stake Engine game) already on Stake. Search the
+**keyword on Stake** too (`site:stake.com "<word>"`), not only the full title, and
+prefer a name that shares no word with a same-theme Stake title. Renamed Pearl
+Storm. Its logo had the lettering woven into the art (letters on a ribbon, a
+dragon behind them): `wp-dragon/apps/DragonTide/design/logo_pearlstorm/build_logo_pearlstorm.py`
+clears only the letters by colour cluster + component (faces, gold bevel, ink,
+attached jade shadow), protects the ribbon/scrolls, smooths and re-inks every cut
+edge, and sets the new word in the same treatment — reusable for any painted
+wordmark. Also check names that echo the old title (a buy-panel tag "THE DRAGON
+TIDE") and add the old title to ship.sh's sanity terms.
+
+### 3b-2. Social: a hyphen does not hide a restricted word
+
+Same review: the rules called the game a "pay-anywhere" slot in social mode and
+the reviewer underlined the "pay". Both guards had `(?<![\w-])…(?![\w-])` around
+the term list, so any hyphenated compound (pay-anywhere, buy-in, pay-out) was
+invisible to them and self-check reported 0 hits. Fixed in
+`stake-engine-slot/scripts/social_text_audit.js` (hyphen is a boundary, plus the
+inflections) and in each game's `design/check_social_words.mjs` — copy that
+regex into older trees before their next submission. Stake's list maps
+pay → win, so the social variant is "win-anywhere". Prove the guard with a
+negative control (inject "a pay-anywhere slot" and expect FAIL) before trusting
+a PASS.
+
+### 3c. Replay in Popout S (400×225)
+
+> "The game does not correctly support replays in Popout S view, including
+> loading and playing the requested event."
+
+The replay card scrolled internally and its Start button sat below the fold;
+the bar's six replay rows were squeezed into one row at 1.35× type and ran
+together. Fix (Wild Alchemy `ReplayIntro.svelte`, `MummyBar.svelte`): card is a
+flex column where only the rows block may shrink, `@media (max-height: 420px)`
+puts the rows in a 3×2 grid; the bar uses 3×2 on tiny landscape as in portrait.
+Always run the replay link at 400×225 before submitting
+(`new-games/wild-alchemy/qa/qa1117_replay.mjs --size 400x225`).
+
 ### 4. The store tile: one character, and mind what goes on top
 
 > "The game thumbnail should contain only one main character."
@@ -375,6 +439,181 @@ make it read as designed space". Reviewers read it as unfinished. Theme keys
   for those.
 
 ---
+
+## Dragon Tide, 2026-11-12: "Poor animations" x2 on a game that passed self-check
+
+Self-check was 38 PASS / 0 FAIL; the review scored 6.0 and two reviewers tagged
+Poor animations. Filming the staged build at 100-150 ms a frame (headless Chrome
++ CDP, `new-games/sea-dragon/qa-1112/drive.mjs` `film:` step, contact sheets)
+found five weak beats, all inherited from the template it was copied from:
+
+| beat | what it was | fix |
+| :-- | :-- | :-- |
+| win mark (every link) | Medusa's petrify reskinned: 2-5 % wobble for 0.76 s, then a pale wash and a teal spiral; the gold frame drawn at 20-35 % alpha | winner pops to 1.22x, rocks, shines, glows for the whole mark; solid frame with entrance flash and a running bead |
+| light ball before the burst | opaque flat white discs | additive glow (`fxGlow`) round a bright core |
+| pearl readout | code-drawn plaque that only faded | springs in, halo flares per pearl, sheen on every number change |
+| FG plaques | clock stopped at 2 s, then dead still until the press | breathe, sway, glow, motes, sheen; count beats |
+| FG gate | template hypnosis spiral recoloured (six flat stripes) | the delivered painted ring turning in on itself |
+
+Lessons:
+- **A copied sibling's animations are inherited debt.** Before submitting a
+  game forked from another, list every beat that came from the source and
+  film it; a reskin of Medusa's petrify is still petrify.
+- **Check the art delivery for pieces never wired.** `win-frame.png` was
+  delivered on 11-09 and sat unused for three days while the frame was a
+  faint code stroke.
+- **Every looping screen keeps moving while it waits.** A rAF clock that stops
+  ("if (ms < 2000)") leaves a plaque frozen for seconds.
+- **Self-check does not cover this.** Its "still characters at feature beats"
+  line only asks about the cast. Film the win mark, the burst, every plaque
+  and every transition at 100-150 ms and look before submitting.
+- Respect decisions already taken: the win amount stays "one number, no pop,
+  no lift" (Stone 11-04) — the fix was the symbols and the frame, not the number.
+
+## Static Shift, 2026-11-13: "background too static", "symbols not of satisfactory quality"
+
+The game already had a "moving background" by our own rule: a pigeon walking and
+a code-drawn sign changing colour. The review still called it static. What the
+reviewer saw (`wp-banandit/apps/StaticShift/design/審核修正_20261113/診斷_*.png`):
+
+| | what it was |
+| :-- | :-- |
+| plate | one flat 1672x941 image, **the same file for MG and FG** (md5 equal), `OVERSCAN = 1.00` so not even a drift |
+| life | two things, both in the left strip; `StudioLife` switched off at aspect ≤ 1.3, so **portrait had nothing moving** and showed the wall blown up 2.4x |
+| symbols | frameless AI "stickers" on pale lavender cards: purple props on purple cards, premiums / lows / specials one shape, busts cut with ragged edges, 79-90 % fill, Wild and Scatter with no plate or word, a branded-looking sneaker |
+
+Lessons:
+- **Count the moving things per layout, not per game.** Desktop, 16:10, 4:3
+  and portrait each need several (≥ 3) visible moving objects in MG and in FG.
+  A crop that hides the side strip hides the life.
+- **MG and FG never share a plate.** Check md5 of the two background assets.
+- **"Quality" on symbols means set design, not resolution:** one frame for the
+  whole set, a flat ground per tier, a brightness ladder, specials with their
+  own outline and word plate. Wild Alchemy (approved 11-13) is the reference
+  board; Static Shift's sticker set was the counter-example.
+- Fix: full symbol redraw as framed cards + layered MG/FG backgrounds with
+  portrait plates (order `審核修正_20261113/需求單.md`).
+
+## Bounty Blade, 2026-11-18: 5.7/9 "Low quality assets" + "Poor animations" on a game that passed self-check
+
+Filmed the staged v9 at 110 ms a frame (`new-games/bounty-blade/qa/review-1117/tools/film.mjs`, CDP screencast; `devfilm.mjs` emits events on the dev server) at 1920 and 390x844. Diagnosis picture `qa/review-1117/診斷_1117.jpg`.
+
+| what the reviewer saw | fix (front v10) |
+| :-- | :-- |
+| A K Q J = an italic system-looking font on navy rounded squares (Claude had code-drawn the lows on purpose: "low symbols recede") | painted brush letters (Codex r3–r6) on framed cards |
+| premiums = frameless stickers floating on a flat navy fill | every symbol on a card: one gold frame (Codex r1) + own ground + faint seigaiha, lows on a steel frame, features on sunburst cards, WILD brightest. Card is a SEPARATE static layer (`SymbolCard.svelte`) so the object's idle act moves the object, not the card |
+| flat navy board backing | painted indigo seigaiha cloth (r7) |
+| win mark: square corner brackets narrower than the 3:2 cell, pale hairlines, tiny dark pill amounts | cell-shaped gold frame with running beads, objects pop 1.3x, ink-outlined coloured lines, amounts on the painted tag |
+| FG intro/outro: cream card, small text, **dead still for 6 s**; the slam played under the transition | card clock waits for `sceneCovered` to clear, drops on ropes and swings, light sweep, number slam + shake, wanted posters thrown in and pinned, petals; outro cuts the target's poster with an ink stroke when the total lands |
+| big win: flat wooden plate + font, hard cut between tiers, figure static | painted wordmarks (r8–r11), per-level flash + shake + figure slide-in + turning rays + petals |
+| portrait: empty street under the board, almost nothing moving | the side figure stands between the board and the spin dial |
+
+Lessons:
+- **"Low quality assets" counts the LOW symbols too.** A code-drawn font tile is exactly the "standard fonts" in the tag's definition, however deliberate the receding was.
+- **A board of frameless stickers reads as unfinished.** Wild Alchemy (framed cards) passed; Static Shift and Bounty Blade (stickers) were tagged.
+- **A waiting card must move.** Any screen that waits for START/BACK needs continuous motion (sway, sweep, heartbeat, particles), and its entrance must start when the cover clears, not when the event fires.
+- **Generated sunbursts: check for the rising-sun flag.** A vermilion disc with radiating rays was recoloured (indigo disc) before shipping.
+- **Self-check passing says nothing about these tags.** Film every beat at ~110 ms and look, desktop AND portrait, before submitting.
+
+## Pickle Panic, 2026-11-18: 4.3/9 "Low quality assets" x3, "Poor animations" x3, "Bad sound design" x2
+
+Comments: "background too static, character animations could be improved", "Game Info could be more polished, symbol win animations could be improved". Filmed live v17 at 110 ms (`wp-banandit/apps/PicklePanic/design/qa/review_1118/tools/film.mjs`, diagnosis `診斷_1118.jpg`); fixed and published as front v18 the same night.
+
+| what the reviewer saw | fix |
+| :-- | :-- |
+| win = mustard ring + grey on the losers; the paper card never moved, royals barely grew | the whole card pops (dip, 1.2 overshoot, rock, settle) with a paper flash, running beads on the frame, ink-edged shards; amount on the game's painted order ticket, not loose type on the art |
+| cook dimmed under a full-canvas big-win scrim, standing still; a nod on base wins, nothing in FG | scrim covers the board only; cheer on wins >= 2x (FG too, throttled), keeps alternating cheers through the plaque |
+| plaques and intro/FG cards froze once their entrance ended | sway, bob, light sweep; FG card clock runs while it waits; intro cards drop in and hang |
+| background: only tank bubbles; right wall flat; portrait = 2.4x blow-up of a purple wall | Codex-drawn objects (lamp, clock with ticking hands, saucer masked to the windows, fan, steam and drip sheets) + 9:16 portrait plates (`design/art_request_1118/`) |
+| Game Info: a narrow list, 40 px icons, a second black letter printed on the royals | feature cards for specials, symbols on their paper cards, big pay figures, art in the rules |
+| sound: synthesized set whose win ladder clipped and did not climb, `<audio>` playbackRate "pitch" steps that never changed pitch, medium wins silent | v3 set in one key family, ladder climbs at <= -1.5 dBTP, one-shots on Web Audio (mute works on iOS); proved in-browser with an analyser tap (`audio_probe.mjs`) |
+| black cell at the start of every spin | see below |
+
+Lessons:
+- **SymbolWrap culls on the symbol's CENTRE** (`props.y >= 0 && props.y <= rows*SIZE`) in every app of this codebase. A tile half inside the window is not drawn, so a one-cell black hole runs down each reel at spin start. Give it one cell of slack each way (BoardMask clips the overhang); the engine's `backIn` wind-up is then covered by the bottom padding tile, so the lift can stay. The padding rows are now mounted at rest, so gate anything that picks among resting symbols (the idle fidget) to the visible rows. Film the spin start at 30 ms to see it.
+- **pixi-svelte appends a conditionally mounted child LAST.** An `{#if}`-mounted flash sprite or light sweep lands above the content it was meant to sit under (it washed out the royal letter and the win amount). Mount it always and toggle `visible`/`alpha`.
+- **A board-only scrim un-darkens the bar:** pale "PRESS ANYWHERE" text then runs across a cream bar. Give the prompt its own ink tag. Pixi v8 ignores `strokeThickness`; use `stroke: { color, width }`.
+- **A light cone under a hanging lamp is the "pale slab behind the figure" rejected in October** — keep light effects off the wall behind the cast.
+
+## Plumed Altar, 2026-11-19: 4.0/9 on the SAME code as an approved game (fixes not yet re-reviewed)
+
+Tags: Poor animations x3, Low quality assets x2, Bad sound design, Poor bet UI bar. Comments: "background too static", "character animations could be improved" (x2), "symbol win animations could be improved", "board/symbol animations", "AI generated sound effects". The game is Pearl Storm's machine and code (including Pearl's own post-review animation fixes, 903f2371) with new art, cast and audio; Pearl Storm is live. Filmed both staged builds with the same books (`new-games/obsidian-sun/qa-1119-review/tools/film.mjs`, `motion_map.py`; diagnosis `診斷_1119.jpg`).
+
+| what the reviewer saw | fix (front v10–v11) |
+| :-- | :-- |
+| subjects ~half the tile inside a thick carved frame, 30 times; lows = carvings the colour of their stone on dark basalt windows: the board read as a field of brown boxes | `design/art1112/tiles_1119.py`: frame shrunk to 0.58 of its border and nine-sliced back, subject 0.92 of the window, lows on a warm sandstone plate with CLAHE on the carving; frame acts re-exported with the new geometry (`export_game_frames.py` imports `high_layout()`); Codex redraw of the lows ordered |
+| winners: pop + glow only (the drawn acts on the highs went up in v9, after the reviewed v8) | a ring of gold/turquoise sparks off every winner at the pop |
+| figure only breathed through every win (Pearl's did too and passed: luck, not a bar) | cheer at 2x the bet / gem collect, not at the FG trigger (the ready wind-up follows within a second and would cut it); priest win_big → win_big_end at 1.8x/1.6x (~1.4 s), a cast/ready/transform arriving mid-cheer blends over 0.22 s; priestess cast_empty (her win_big_end has known sleeve fragments); drawn cheer key frames ordered |
+| background: every mover in the left quarter; clouds ±20 px over two minutes | sun shafts, motes, embers off every fire, a flock crossing every 11 s, the volcano plume delivered on 11-12 and never wired, clouds ±2.4x; hall: skylight shafts with dust; bg object order to Codex |
+| FG intro card: 0.6° sway, 1.4 % breathe = reads still in any two frames | 1.4° / 2.6 %, a turning sunburst behind the plaque |
+| bar: flat charcoal round-rect + white stock disc; the painted console (`bar_strip.png`) and stone buttons were loaded and never drawn | `ui/BarConsoleArt.svelte` nine-slices the painted console in the bar's draw order; painted disc under SPIN |
+| audio: script-synthesized set with formant "chant" voices | (Stone's call: recorded CC0/royalty-free sources) |
+
+Lessons:
+- **An approved sibling is not a bar.** Pearl Storm passed with a breathing figure and its own "static" moments; the same code with a darker, busier board and more synthetic audio scored 4.0. Reviewers vary; aim above the approved sibling on every tag, never "same as".
+- **Grep the delivery for art that was loaded but never drawn.** Here: the painted bar console, the stone spin disc and the volcano plume — three fixes needing no new art.
+- **Measure what the subject fills, not the tile.** A framed tile can fill 95 % of the cell while its subject fills 45 %. Board mock at real cell size, old vs new, before shipping (`tiles_1119.py --preview`).
+- **Count motion per region** (`motion_map.py`: per-pixel range over 12 s of idle). "Moves somewhere" is not "the background moves"; a 125 s cloud period is invisible.
+- **A known defect in a clip limits where that clip may be reused.** Before giving a clip a new trigger, read the notes on it (the priestess's win_big_end).
+- **Sound:** two script-synthesized sets (Pickle, Plumed) drew "Bad sound design / AI generated". Freesound allows GenAI uploads if tagged and Pixabay allows AI uploads with no warranty — "free library" is not "recorded". Log each file's URL, author, date and the absence of a GenAI tag.
+
+## Sumo Monkey, 2026-11-23: 5.7/9, "Low quality assets" only (front v28; the animation tag of 11-19 is gone)
+
+No comments. Same score and tag as Bounty Blade's 11-18 rejection, which then passed at 2 stars on its v16 with framed cards for every symbol, a painted bar console, painted board cloth and painted wordmarks — use it as the comparison picture. Diagnosis `wp-banandit/apps/SumoMonkey/design/qa/review_1123/診斷_1123.jpg` (v28 beside Bounty Blade, same surfaces).
+
+| what the reviewer saw on v28 | this round (Stone: code only, bar untouched, no new art) |
+| :-- | :-- |
+| bet bar: flat cream strip, black rule, stock glyph icons, dot-matrix "receipt" digits (all Sushi Monkey's) | not touched (Stone 「下注列先不動」) |
+| lows / Scatter / Medallion bare on a flat grey board; Scatter = torii with "FS" on a scroll (C6 not met); Medallion value on a white code pill | Scatter: star plate + SCATTER ribbon as two layers around the torii, so its drawn act plays between them (front v30); lows, Medallion, board backing still open |
+| big-win and FG plaques: painted, but the amount sits in a flat cream rectangle baked into the art | paper fibre + inset shadow, multiplicative so the paper keeps its warm hue (`texture_wells_1123.py`, v30) |
+| DOSUKOI cut-in: a code-drawn white quadrilateral + full-canvas dim, while a painted DOSUKOI board (`sumoV9/dosukoi.png`) sat unused since 11-19 | the painted board, content laid into its well, board-only dim (v30) |
+| "PRESS ANYWHERE TO CONTINUE" ran through the bar's labels, hollow-looking | on the painted wooden tag in ink, hung under the plaque / card (`PromptTag.svelte`); published front v29 |
+| FG intro / total cards dimmed the whole canvas (cast and arena grey) | board-only scrim (`BoardScrim.svelte`) |
+| paytable H2–H4 names rotated one place (the fan's name beside the belts) | names follow ART_BRIEF |
+| upload shipped Sushi Monkey's sprite folders, two Sushi Spine rigs and `fonts/sushi` | moved out of `static/`; grep the build for the old name |
+
+Lessons:
+- **Triage the checker's flat-fill list by what is drawn, not by the file list.** 204 WARNs here, most of them dead copies. Walk the pixi tree (`texture.source.label`, `getBounds()` on screen) in each state — base, plaque up, FG card, cut-in — and the live remainder is the list. A walk taken at the wrong moment misses the plaques; check the state is actually on screen.
+- **A painted asset delivered and never wired is the cheapest fix there is** (Plumed Altar had the same): grep the delivery for names no component loads.
+- **Undimming the cast can create a twin.** A cut-in that draws its own copy of the side character was hidden by the full-canvas dim; with a board-only scrim the lit side figure and the cut-in's copy stood side by side. When a scrim shrinks, look for anything the old dim was hiding.
+- **pixi v8 ignores `strokeThickness`**: a light label with that "outline" renders as hollow-looking hairline text. Use `stroke: { color, width }` or put the label on paper.
+- **A sprite created at component init is rendered once at its parent's origin** before the first rAF positions it: a one-frame flash in the screen's top-left corner at the start of every drawn move. Position it synchronously at init.
+- **Smoothing a drawn move without blending:** over the last 4 frames of a drawing's hold, squash about the foot line toward the next drawing's head height and shear (feet fixed) toward its upper body, closing ~65 % of the gap; give a 2-frame hold before a big step one frame from the next drawing. Values are computed offline per swap and clamped inside the move's union bounds (`SumoMonkey/design/sumo_frames/lean_table.py`), the player only interpolates (`sumoFrameTimeline.leanAt`). Keep the cue drawing (stomp landing) a snap.
+- **Hand-over skeleton ↔ drawings: never crossfade at an arbitrary idle phase.** The rest drawing is the idle's FIRST frame, but the idle keeps swaying, so a plain 90 ms fade showed two pairs of gloves. What works: the skeleton eases to idle frame 0 and holds there (160 ms), then the drawing (still on its first, rest drawing) fades in, and only then the move's clock starts; at the end the skeleton is snapped to idle 0 under the opaque drawing before it fades out. Two drawn moves in a row (shiko → cheer) swap straight across. Check it on rendered frames, every frame, not on alpha logs.
+
+## Sumo Monkey, 2026-11-26: "border effects" and ship weight (Engine docs; front v40–v43, not yet reviewed)
+
+No review this round: the Engine docs (read 2026-11-25) name "border effects" next to standard fonts, gradients and emoji
+as generic AI assets, and name bundle size and load time. `check_review_tags.py` (code-drawn frame) and preflight B11
+were added for them the same day. Evidence: `wp-banandit/apps/SumoMonkey/design/qa/review_1126/`.
+
+| what was on screen in v39 | fix |
+| :-- | :-- |
+| 103 MB before the first spin (18 PNGs over 1 MB, 56 WAVs) | webp q90 + m4a, unused preload dropped → 48 MB (v40; `packaging.md` §6c) |
+| FS ticket: code-drawn rounded rect, ink stroke, black title band, drawn circle pips, copper outline at the top rung | the Buy Bonus card's wood frame nine-sliced round menu paper, one image per ticket shape + a copper-washed twin for the top rung; pips = the bar's medallion discs (v41–v42, `design/build_fs_ticket_1126.py`; Stone picked A of two mocks) |
+| win ring: three stroked rounded rects, corner ticks, two drawn beads | the painted rope (`card_rope.png`) round the cell, copper disc on each corner; copper discs chase round it (v43, `design/build_rope_frames_1126.py`) |
+| anticipation: drawn wash, three nested strokes, cell ticks, chevrons — barely visible | rope round the reel, pulsing copper-washed paper, three shide papers swaying from the top rope, copper discs bobbing where the chevrons were (v43) |
+
+Lessons:
+- **Replace drawn chrome with the game's own painted parts, composited by a builder.** Nine-slice a painted frame
+  (`card_frame.png`) around painted paper, tile a painted rope, reuse the bar's discs. Pre-render one image per shape
+  the component can take (ticket landscape / portrait-164 / portrait-124; anticipation 4–7 rows), because pixi-svelte
+  has no nine-slice or tiling sprite. Mirror the builder's geometry constants in the component and name both places.
+- **Mock it on a real frame at 1:1 first.** Paste a clean patch of background over the old element, taken from a frame
+  just before it appears (the FS ticket fades in at about 14.4 s), then lay the options over that. Show the
+  current version beside them.
+- **Small sprites from big art alias** (no mipmaps). 256 px discs drawn at about 33 px shimmered at the rings, and a 2x
+  rope halved on screen shimmered at the twists. Pre-scale with Lanczos to 1–2x the on-screen size (pips 64 px, rope
+  at 1.25x game units), then zoom a 1:1 frame to check.
+- **Text that moves inside a frame needs a fit.** In v41 the Russian БЕСПЛАТНЫЕ ВРАЩЕНИЯ ran up to the posts. Scale the
+  title to fit the inner width and film de and ru as well as en.
+- **A state shown by a drawn outline needs a painted state.** The top rung's copper outline became a copper-washed
+  twin of the ticket image.
+- **Refresh every root preview that shows what changed.** v39–v41 kept FG previews that still showed the old ticket.
+- `check_review_tags` flat-fill also fires on thin, mostly transparent painted strokes (the rope frames) and on this
+  game's flat screenprint copper (its own painted copper slip has 27 colours). Explain those WARNs rather than
+  loosening the rule: a colours-per-opaque-pixel cut-off that clears the rope also clears Hard Time's genuinely flat
+  low-pay suits.
 
 ## When the game and the Game Info disagree, check WHICH ONE is wrong
 

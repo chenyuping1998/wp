@@ -17,6 +17,7 @@ an entry when you want to know what a reviewer's one-line comment really meant.
 - [Round 5 — config, maths, restricted words](#round-5--config-maths-restricted-words)
 - [Round 6 — cover art](#round-6--cover-art)
 - [The rating round](#the-rating-round)
+- [Engine docs 2026-11-25 — "How games are reviewed" and "Promote your game"](#engine-docs-2026-11-25--how-games-are-reviewed-and-promote-your-game)
 - [Wild Party round 1 — the same two phrases, a different cause](#wild-party-round-1--the-same-two-phrases-a-different-cause)
 - [Wild Party guidelines pass — ten issues, all resolved](#wild-party-guidelines-pass--ten-issues-all-resolved)
 - [A clean replacement can still be the wrong one](#a-clean-replacement-can-still-be-the-wrong-one)
@@ -392,6 +393,90 @@ works, from Wild Party's review page:
 The gap between 4.5 and 6 is not a polish gap. 4.7 is what a build scores when
 its compliance, layout, colour and copy are all sound and its art and animation
 are not.
+
+## Engine docs 2026-11-25 — "How games are reviewed" and "Promote your game"
+
+Read on 2026-11-25 from
+`https://studio.engine.io/docs/approval-guidelines/game-quality-rankings` (page
+title "How games are reviewed") and `https://studio.engine.io/docs/promote`.
+Neither page carries a date. The pages render client-side, so a plain fetch
+returns an empty shell; read them in a browser. This is an addendum: the
+first-hand account above stays as it was observed.
+
+**What the page confirms.** Three reviewers; their scores add up to a total out
+of 9; **6 or more publishes**.
+
+**What is new to us.**
+
+- **A game under 6 has its approval thread locked for 3 days**, then it can be
+  resubmitted, and **different reviewers** score it. Each rejection costs at
+  least three days, and the next panel has not seen the last one. So never
+  resubmit a half-fixed build to "see what they say". Fix everything the last
+  round could have meant, on every tag, and aim above the approved sibling
+  (Plumed Altar 2026-11-19 in `game-reskin/references/review-findings.md`).
+- **The page says scores are private** (the studio sees pass or fail, not the
+  score) and **reviewers give no feedback** (it points creators to the Discord
+  community instead). **This conflicts with what we still saw:** Sumo Monkey on
+  2026-11-23 showed 5.7/9 with the tag "Low quality assets", and Obsidian Sun on
+  2026-11-24 showed a score. Which is current is unconfirmed. If the next review
+  shows only pass or fail, there are no tags left to diagnose from. Then the only
+  diagnosis is `review-findings.md`'s history, `preflight.py`,
+  `check_review_tags.py`, the official self-check and a real playthrough. Record
+  what the next review page actually shows here.
+- **Placement is weekly and team-level.** It is arranged every Friday
+  (Australian time). Every published game goes into New Releases and into Slots
+  or Burst Games. Within New Releases, games are ordered by **the team's**
+  Engine Insights ranking over the past 30 days at the time of arranging. Our
+  live games' performance therefore decides where the next release sits. The
+  page says nothing about a per-game star tier deciding placement.
+- Games released on the **Engine network** go toward the bottom of New Releases
+  and are **not eligible for Stake promotional opportunities**.
+
+**The page's most common reasons for not passing**, mapped to what we already
+check:
+
+| reason on the page | our cover |
+| :-- | :-- |
+| shallow gameplay: players place only 1–2 bets, then lose interest | house-rules A6 (期待點 emphasised and frequent) |
+| generic AI-generated assets: standard fonts, gradients, emoji icons, **border effects** | `check_review_tags.py`: system fonts, gradient SVG plates, emoji, flat-fill PNGs, and since 2026-11-25 **code-drawn frames** (stroked rects or glow borders in a component with no painted art) |
+| inconsistent or low-quality visuals: mismatched styles, poor animation | restyle means everything; frame-by-frame symbol acts (house-rules C1b); character acceptance (AGENTS.md) |
+| missing engaging features: bonus modes and extra mechanics are expected | every game ships FG + buy modes |
+
+**What the page says makes a great game:** tested on a range of devices and
+screen sizes, with no laggy or low-quality sounds; an **optimised bundle size**
+(large assets and long loads make a poor experience; see "Ship-weight is a
+quality signal" above, and `preflight.py` B11 since 2026-11-25); clean, cohesive,
+polished animation and art; and, for Burst games, a concept with depth (not
+relevant to our slots).
+
+Staged frontend sizes on 2026-11-25, for scale. These are the on-disk
+`upload/<Game>/frontend` totals, not the first-load weight, and a staged folder
+is not necessarily the revision that passed. Games that have passed sit at
+24–58 MB (Capo Nostra 24, Wild Party 58). Obsidian Sun is 63 MB, Pickle Panic
+76 MB and **Sumo Monkey 113 MB**: seven images over 3 MB, and two background
+sets (`sumoBackground/` and `sumoV9/`) that the bundle both references. Whether
+both sets load at start-up was not checked. The docs give no size limit; B11's
+60 MB is our own pick.
+
+**Result, same day (Sumo Monkey front v40, 2026-11-26).** `design/slim_assets.py` turned the 18 PNGs over 1 MB
+into webp q90 (46.2 MB down to 7.4 MB; no visible difference side by side at 1:1) and the 44 wavs of 100 KB or more
+into AAC m4a (18.0 MB down to 1.6 MB). Decoded in Chrome, the m4a onset and length match the wav. The unused
+background preload is gone. Before the intro card the game now downloads 40.0 MB instead of 79.4 MB, and 47.6 MB
+before the first spin instead of 103.3 MB. The staged frontend went from 113 MB to 58 MB. Measure first-load with a
+server-side request log: pixi fetches images in a worker, so the page's resource timing misses them (see
+`game-reskin/references/tooling-pitfalls.md`). v41 and v42 replaced the code-drawn free-spin ticket with the game's
+painted parts.
+
+**Promotion (the "Promote your game" page).** Passing gets a game listed, not
+found. The page suggests these routes:
+
+- X and other social media, plus followers on Stake (launch emails to followers
+  see about a 30% open rate);
+- giveaways and competitions (for example through Paperclip Gaming);
+- Stake Challenges (ask through a Studio support ticket);
+- streamer and creator partnerships with a revenue share, and Kick streamers
+  through Watchtowr;
+- paid promotion on Stake through promoteonstake.com.
 
 ## Wild Party round 1 — the same two phrases, a different cause
 

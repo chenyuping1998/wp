@@ -13,6 +13,9 @@
 - [排程與無人值守](#排程與無人值守)
 - [stakecli](#stakecli)
 - [Python 與 Node](#python-與-node)
+- [直接叫 Codex 生圖](#直接叫-codex-生圖2026-11-25)
+- [量開場下載量](#量開場下載量2026-11-26)
+- [拍片與找局的小陷阱](#拍片與找局的小陷阱2026-11-26)
 
 ## 工作樹與 git
 
@@ -86,7 +89,7 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - **吃記憶體的工作先講再做，而且一次只跑一個**（Stone 10-03：三個 stub 產生器＋平行 build 把 swap 推到 19.7/20 GB，卡了一小時）。吃重的有：`build_playtest_stub_data.py`（整包 books 讀進記憶體，單次到 13 GB）、數學模擬與最佳化、同時 build 多個 app、headless Chrome 批次、角色網格工具（tri_scan、多程序渲染）。
 - 開始前 `sysctl vm.swapusage`；swap 已高就先回報，不要硬疊。
 - 省記憶體的路：數學沒變就 `SKIP_STUB=1 ./design/ship.sh`；stub 用串流寫法（只留抽樣到的 book id），不要整包載入；渲染工具單程序、貼圖先縮到輸出大小、只保留極值。
-- **數學模擬每個 worker 會把整批 books 留在記憶體到最後**（Dragon Tide 11-10：FG 購買 3 worker × 16,666 局，swap 18/18.4 GB，寫完檔後卡在 `write_library_events` 40 分鐘）。FG 重的模式用小批：`create_books(..., batch_size=1250, threads=4)`（50,000 局分 10 批），並設 `config.write_event_list = False`；這樣 50,000 局約 15 分鐘。卡住時先確認 `library/temp_multi_threaded_files/` 每個 worker 的 books／payouts／LUT 行數一致再停，可以接著合併（`output_lookup_and_force_files`），不用重跑；範例 `math-sdk/games/dragon_tide/resume_v2.py`。只重跑最佳化器前要先 `generate_configs`，不然 `math_config.json` 是空的、Rust 會 panic `betmode index not found`。
+- **數學模擬每個 worker 會把整批 books 留在記憶體到最後**（Dragon Tide 11-10：FG 購買 3 worker × 16,666 局，swap 18/18.4 GB，寫完檔後卡在 `write_library_events` 40 分鐘；那次實際 97 分鐘裡 CPU 只算了 14 分鐘，其餘都在換頁）。一局免費遊戲的 book 在 Python 裡約 **270 KB**（11-12 量 Dragon Tide、Wild Alchemy），所以 **worker 數 × batching_size × 270 KB ≤ 約 1.5 GB**：4 個 worker 配 `batching_size = 1250`，並選能整除「局數 ÷ worker」的批次（除不盡時 SDK 會少跑幾局，例如 99,999、49,998；11-12 起 `run_sims.py` 會警告）。worker 不要超過 8（這台 8 核）。11-12 已改：dragon_tide、wild_alchemy、hypno_monkey、StaticShift、SumoMonkey、hard_time、turf_war；已上線的（capo_nostra、deadwood_express、GoBanandit、SushiMonkey、PicklePanic）和其他舊遊戲的 `run.py` 還是 10 worker × 5,000／50,000，真的要重跑前照這條改。批次大小不影響 books 內容（每局種子只看局號）。卡住時先確認 `library/temp_multi_threaded_files/` 每個 worker 的 books／payouts／LUT 行數一致再停，可以接著合併（`output_lookup_and_force_files`），不用重跑；範例 `math-sdk/games/dragon_tide/resume_v2.py`。只重跑最佳化器前要先 `generate_configs`，不然 `math_config.json` 是空的、Rust 會 panic `betmode index not found`。
 
 ## 等待長時間工作
 
@@ -116,3 +119,42 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - 閘門與美術腳本用 `/Applications/anaconda3/bin/python3`（有 Pillow、numpy、OpenCV）；數學用 `/Applications/anaconda3/envs/math-sdk/bin/python`。系統 python 少套件，`No module named PIL` 就是跑錯直譯器。
 - 讀不可信的下載檔時 python 加 `-I`；抄錄工具照 `xinstar-spec` 寫的 `python -I -X utf8`。
 - Node 24、`pnpm` 在 PATH。spine-motion-kit 要 Node 22.18 以上。
+
+- **pixi-svelte 條件掛載的子物件會加在最上層。** `{#if}` 裡的閃光／掃光晚掛上去，會蓋在本來要在它上面的字與圖上（酸黃瓜 11-18 中獎卡閃白蓋掉字母、大獎掃光蓋掉金額）。要在下層的效果一律常駐，用 `visible`／`alpha` 開關。
+- **音效能不能播，用分析器量，不要用耳朵猜。** headless Chrome 拿掉 `--mute-audio`，攔 `AudioNode.connect` 到 destination 的節點接一個 AnalyserNode，每 50 ms 記 RMS（`wp-banandit/apps/PicklePanic/design/qa/review_1118/tools/audio_probe.mjs`，含靜音滑桿拉到底＝0 的檢查）。
+
+## 審核分數讀得到（2026-11-24）
+
+stakecli MCP `get_conversation`（team、game）回傳的 `thread.conversation.ratingProgress.averageRating` 是 3 位審核員的平均分（我們過審的多在 2.0–2.2，退件 1.44–1.89）；`get_game` 的 `rating` 只有 30／60 粗分級。標籤與評語 API 讀不到，要 Stone 從 Studio 貼。
+
+## 直接叫 Codex 生圖（2026-11-25）
+
+Stone 11-25 定：生圖單不再請他貼，Claude 用 `scripts/codex_imagegen.py` 直接叫（house-rules F1）。走法與坑：
+
+- **沒有 MCP 這條路**：Claude 這邊沒接 MCP 伺服器；ChatGPT 附的 Codex（`/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`，PATH 上沒有 `codex`）也沒有 MCP 伺服器模式。直接呼叫 OpenAI 生圖服務要另外計費的金鑰，只能 Stone 自己建、自己填。所以用 `codex exec` 非互動執行，走 Stone 的 ChatGPT 登入，內建生圖工具不用金鑰。
+- **`-i` 會吃掉後面所有參數**：`codex exec -i ref.png "提示詞"` 會把提示詞也當成圖檔，接著等 stdin、結束碼 1。提示詞前面一定要加 `--`。
+- **不要在專案資料夾裡跑**：`stake-engine/AGENTS.md` 會叫 Codex 先同步 skills。腳本用暫存資料夾當工作目錄、`-s read-only`、`approval_policy=never`。**不要加 `--ephemeral`**：沒有對話紀錄就沒辦法核對（下一條）。
+- **每張圖都對 Codex 自己的生圖紀錄核對**（Stone 11-25：正確比較重要）。`--json` 的輸出看不到生圖那一步，要看對話紀錄 `~/.codex/sessions/<日期>/rollout-*-<對話編號>.jsonl`：每張圖一筆 `kind: image_gen.generation`，寫著生圖模型實際收到的提示詞（`revisedPrompt`）、實際收到的參考圖（`inputImages`，路徑＋sha256）、透明底、狀態與存檔位置（`savedPath` = `~/.codex/generated_images/<對話編號>/exec-*.png`）。腳本只收「提示詞與檔案一字不差、參考圖路徑與指紋與順序都對、狀態完成、檔案在本次對話資料夾」的圖；其他放 `_rejected/` 附原因，該項標未完成。找不到紀錄＝一張都不收（Codex 改版換格式時會直接擋下，不會默默收圖）。
+- **參考圖要用 `referenced_image_paths` 交給生圖工具才算數**：只用 `-i` 附在對話裡，Codex 看得到，生圖模型不一定看得到。手動貼的 FG 候選單（11-25）8 次生圖只有 4 次交了參考圖。腳本在指示裡逐字給路徑，並用上一條核對。實測：提示詞只寫「照參考圖畫」，參考圖是紫三角橘邊綠點，畫出來形狀與顏色都對。
+- **生圖工具只收四個參數**：提示詞、參考圖路徑、帶入幾張對話圖、要不要透明底。**沒有尺寸參數**，尺寸由模型自己看提示詞決定（見下面「尺寸不聽單子」）。
+- **一項叫一次，不要把好幾項併成一次叫**（Stone 11-25：正確比較重要）。併起來省額度，但 Codex 比較容易把提示詞或檔名對錯。
+- **費用與速度**：每叫一次都先讀約 12 萬 token 的技能檔（算在 Stone 的 ChatGPT 方案），同一項的候選放在同一次叫（同一張提示詞，不會對錯）；單張約 1.5 分鐘，同一次叫兩張實測 54 秒全部回來。一次只跑一批，不要平行。
+- **尺寸不聽單子**（對台夫特第 1 批 91 張）：只有 1024×1536、1536×1024 照給；正方形一律回 1254×1254；長條最多到約 3:1（1920×300、2048×370、652×146 都回 2172×724）；1920×1080 回 1672×941；**接近正方形的會轉錯方向**（要 1024×924 橫的，回來多數是 1180×1330 直的）。所以提示詞要把構圖寫成在回來的比例裡也成立，收圖後由 Claude 縮放或裁切；`manifest.json` 的 `requested_size_match` 會標出來。
+- **輸入圖跑到一半被改＝畫出過時的圖**（11-25 補畫單：15:36 開跑，15:53 另一邊重做了 3 張輸入圖，8 張照舊版畫，收圖對照表還拿新版去比）。腳本在 `manifest.json` 記每張用的提示詞與輸入圖 sha256，重跑時不符就判過時、移到 `_superseded/` 重畫（`--keep-stale` 只警告）；比對、驗收前先確認比的是 manifest 記的那一版。
+- **畫完會跳 Mac 通知**（osascript，標題「Codex 生圖完成／未完成」、張數、退回數；`CODEX_IMAGEGEN_NO_NOTIFY=1` 關掉）。Claude 那邊靠背景工作的完成通知接手，接著做不等提醒（house-rules F1）。
+- **透明底會保留**（實測 alpha 邊緣乾淨）；我們的單子仍照慣例用品紅底，由 Claude 去背。
+
+## 量開場下載量（2026-11-26）
+
+- **圖片不會出現在頁面的 resource timing**：pixi 8 在 worker 裡抓圖（`createImageBitmap`），`performance.getEntriesByType('resource')` 只看得到 html、字型、音效。相撲猴 v39 用它量只有 28 MB，用伺服器端記錄量到第一次轉前其實要 103 MB。
+- 做法：試玩版用會記下每個 GET 的靜態伺服器開（ThreadingHTTPServer、`request_queue_size` 256，`do_GET` 先寫「時間、檔案大小、路徑」再交給父類別；範例在相撲猴 `design/qa/review_1126/報告.md`），探測腳本在「開場卡出現」「按開始後」各記一個時間點（`design/qa/review_1126/tools/load_probe.mjs`），再用時間點切開伺服器記錄。`stub*.js` 是試玩用的，不算。
+- 本機秒數不是載入時間（探測腳本自己會等網路靜下來）；要秒數就用 MB 換算網速，或開 Chrome 網路節流實測。
+- 包大小的固定檢查是 preflight B11；遊戲自己的 build 閘門可以用相撲猴的 `design/slim_assets.py --check`（大 PNG、大 WAV 回到 static 就擋）。
+
+## 拍片與找局的小陷阱（2026-11-26）
+
+- **大圖縮很小會鋸齒**：pixi 沒有 mipmap。256 px 的獎牌圈畫成約 33 px、2 倍解析度的繩子在畫面上被縮成一半，邊緣都會閃、會糊成條紋。產圖時先用 Lanczos 縮到畫面大小的 1–2 倍（相撲猴計數圈 64 px、繩框 1.25 倍遊戲單位），再放大一格 1:1 的截圖檢查。
+- **`film.mjs` 把語言寫死成 `lang=en`**；在 `params` 後面再加一個 `lang=de` 沒有用，因為讀網址參數時取的是第一個。要拍德文、俄文等長語言，用相撲猴 `design/qa/review_1126/tools/film_lang.mjs`（加了 `--lang=xx`）。字放在框裡的元件，至少要拍 en、de、ru。
+- **指定局號**：試玩版的 `stub-data.js` 最後有 `window.__STUB_CATALOGUE__`，依模式列出有名字的書（例：`BASE.level3` 是會打到 FG 滿級的那局，`BASE.scatter3` 是 3 個 Scatter）。要找有預中的局，在 `stub-data.js` 搜尋 `"anticipation":[0,0,1,2,3]`，往前找它所在的 `"books":{"<id>":` 就是局號，用 `window.__stub.force(<id>)` 指定。
+- **蓋掉舊元件做示意圖**：從它出現之前那一格裁一塊乾淨的背景貼上（相撲猴 FS 計數牌約 14.4 s 才淡入），再把新版疊上去，背景就不會透出舊的東西。
+

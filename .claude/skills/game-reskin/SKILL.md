@@ -33,11 +33,12 @@ description: >-
 | # | 要問定的事 | 沒先問的代價 |
 |---|---|---|
 | 1 | 來源遊戲、在哪棵 worktree、來源上線了沒 | 催眠猴：來源的 math 不在本機，整套重建 |
-| 2 | 題材與名稱（名稱和機制名當下就過禁用字）、平台 slug | Wild Alchemy 打包完等 slug 卡半天 |
+| 2 | 題材與名稱（名稱和機制名當下就過禁用字；全名＋每個字都在 Stake 查同題材撞字，house-rules G7）、平台 slug | Wild Alchemy 打包完等 slug 卡半天；Wild Alchemy、龍潮送審後才因名字被退、改名重做 logo |
 | 3 | 盤面：幾列 × 幾行，複述成「B 輪、每輪 A 格」並附格子圖 | 催眠猴「5×6」讀反，數學重建兩次 |
 | 4 | 規格差異表；規格與節奏只跟哪一款參考（唯一來源） | 催眠猴節奏換三套參考、發布三次 |
 | 5 | 最高贏分、購買檔位與價格、要不要 ante、最高檔的定義（自訂的機制先跑小量模擬再定） | Dragon Tide、Wild Alchemy 都做到一半才定 |
 | 6 | 招牌機制的數字：多常出、出現時有派彩的比例、中位倍數；倍數物件每盤上限（中獎手／沒中手）、相加或相乘、是不是佔盤面格子 | Turf 整盤大框頻率改 5 輪；催眠猴倍數球數學改 4 次、定位改 4 次 |
+| 6b | **期待點**（house-rules A6；換皮沿用已有機台、機制沒變的免）：玩家在等哪一兩拍（例：龍潮丟高倍數珠、Wild Alchemy 大格圖騰與施法變牌）、多常看得到、表演怎麼放大、分幾級 | 龍潮 x100 珠的震動與停頓改了三版、數學改 v2 才常看得到；Wild Alchemy 施法改成一格一格揭曉、施法次數加倍，都在發布之後 |
 | 7 | 每個數學目標的來源：Stake 規定，還是 Stone 的偏好 | Capo 把偏好當規定守了兩輪 |
 | 8 | 參考遊戲裡 Stake 做不到的機制：拿掉後畫面空位放什麼 | Wild Alchemy 的 MG 左側要放什麼，發布時還沒定 |
 | 9 | 畫風（評分候選＋ style frame）；WILD 要多顯眼 | Capo 整款重畫；Dragon Tide 第一批全部重生 |
@@ -53,22 +54,22 @@ description: >-
 
 | 階段 | 做什麼 | 過關條件 |
 |---|---|---|
-| 0 開工 | 問卷 → SPEC（差異表、做不到清單、機制數字、動作表） | Stone 對 SPEC 回「對」 |
+| 0 開工 | 問卷 → SPEC（差異表、做不到清單、機制數字、**期待點**、動作表） | Stone 對 SPEC 回「對」，期待點那一節也點過頭 |
 | 1 Scaffold（step 1） | 複製 app 與 math、改名、開得起來；列**繼承清單** | 清單逐項標「換／留／刪」：動作表、音效、字型、loader、favicon、rig、符號顯示比例常數、色票、文案、`ship.sh`、每一支 `design/check_*`（讀的是誰的資料）。`ship.sh` 與閘門已改成這款的 |
 | 2 數學（step 2） | 預檢 → 模擬 → 最佳化 → 驗 | 跑之前：`math-retarget.md`「跑之前的預檢」。跑之後：RTP 在帶內且遞增、每個模式到得了最高贏分、自己的機制對 books 斷言、事件對帳、`stakecli compliance` 0 FAIL |
 | 3 畫風與需求單（step 3） | style frame → §0 → 需求單 | Stone 點頭的 style frame；需求單過 `art-request-rules.md` §2–§4；全身定稿圖點頭後才拆層 |
 | 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 | `art-request-rules.md` §5 的順序走完；零可見缺陷；全部動作逐格看過 |
-| 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
+| 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；每個期待點的表演做完且分級，比一般中獎明顯一級（house-rules A6）；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
 | 6 整合驗收（step 6） | 實機逐尺寸逐狀態 | 下面的驗收矩陣；官方 self-check；文案對 books。**第一次 publish 之前就要跑過**（相撲猴發了 11 版才第一次跑，當天被打 5.3） |
 | 7 商店圖（step 7、7b） | 縮圖三個檔＋封面兩層 | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖 FG 只有一個角色**（封面可以兩隻） |
-| 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明；README 寫平台狀態 |
+| 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明（含 B11 包大小）；README 寫平台狀態。退件會鎖 3 天、下一輪換評審（house-rules G6a），不送半修的版本 |
 | 9 上傳與發布 | stakecli（`stake-engine-slot`） | 每一步都有 Stone 當下的同意；回報版本、商店圖換了沒、審核單開著沒 |
 | 10 收尾 | HANDOFF、memory、關掉自己開的 server | 這款學到的通則已寫回 skill |
 
 ### 驗收矩陣（step 6 用；套範本、換框、換角色、換下注列之後也要重跑）
 
 - **尺寸**：1440×900、16:10（1280×800）、4:3（1024×768）、直式 390×844 與 425×812、320×568、pop-out S（400×225）與 L（800×450）。
-- **狀態**：loading、開場卡、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
+- **狀態**：loading、開場卡、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、每個期待點的每一級（真 book，和一般中獎並排錄）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
 - **每格看什麼**：角色面向盤面、不壓盤面與框、不被背景吃掉；數字在乾淨底上且每一階讀得到；字在底板裡置中；控制項沒壓到道具或角色；沒有來源遊戲的字、圖、顏色；hover 會亮不反灰；文字（不只數字）不橫跨角色；直式角色不裁在膝蓋。
 - **怎麼看**：隱藏的窗格量到的時間不能用；用獨立 headless Chrome（`tooling-pitfalls.md`）。AA 等級的細線以遊戲裡的畫面為準，不以離線預覽為準。
 
@@ -100,6 +101,8 @@ description: >-
 - Stone 補充（2026-10-29，催眠猴助手舉手）：**任何動作都不能出現不合理的關節角度**——手腕往後折、手掌接在前臂中段而不是袖口、手肘反折、換手圖後手腕對不上袖口。用正式 rig 每 0.12 秒渲染全部動作排成表逐張看，數字和檢查器不能代替；修法優先改 IK 目標讓前臂帶方向（手腕偏移 ≤20°），舉手過頭的動作改用直接 key 上臂／前臂，不靠兩節 IK（手肘會翻一圈）。
 - Stone 補充（2026-10-30，相撲猴腿「有東西被切掉」「腳還是亂切一通」）：**修關節形狀（例如膝蓋兩顆球）不得用直線、多邊形或弦切削掉輪廓。**被削的肢體會變直筒，留下直角、階梯與缺口，小腿肚、大腿下緣等肌肉一起消失（補畫 v5 的 MG／FG 大小腿就是這樣）。要修就重畫連續、自然收窄的有機輪廓：關節處收進相鄰部件下，離開關節後平滑接回原稿的肌肉線條。每次改輪廓後：(1) 每層 alpha 和修前原稿相減，逐塊看被移除的區域是不是該移除；(2) 合成圖與每個動作的最大彎曲格上不得有直線邊、尖角或缺口。**一隻角色被點出某部位有問題，同一部位在所有角色（MG 與 FG）都要一起查、一起修**，不能只修被點名的那隻。
 - Stone 補充（2026-11-07，Turf War 打手＋老大「手肩膀這邊還是有黑線分離感」）：**身體層上畫了袖肩（外套鼓包、襯衫肩頭）時，壓在手臂層上的那段外框墨線就是「重疊處描邊」**——出拳伸直時橫在袖子上變一條黑線。查法：身體層描邊染紅、手臂層描邊染藍，逐格看紅線是否夾在兩塊同色布料中間。修法：(1) 只把「靜止時底下就是手臂」的那段墨線＋邊緣陰影補成相鄰布料色，alpha 不動（對背景的外輪廓保留墨線，不可切）；補色用附近淺色布料的正規化模糊，邊緣羽化，不可用 inpaint 抹出灰斑；(2) 網格角色在重疊區讓身體層**直接用手臂層同一點的最終權重**（兩層同一變形），否則藏在肩包下的袖子轉得比肩包多、舉手時從邊緣滑出。同步範圍只到上臂的肩膀半段、前臂份額不要抄（會拉腋下外套、壓扁肩包頂），每次改權重都跑三角形面積閘門並和上一版比最大拉伸。改了圖層要重寫 full.png、重出商店圖。範例：`wp/apps/TurfWar/design/rebuild_20261023/fix_shoulder_ink.py`＋`build_mesh_cast.py` overlap sync，證據 `design/qa/shoulder_20261107/`。
+- Stone 補充（2026-11-11，相撲猴「變成手有缺角」）：**修一個部件，會被它露出來的鄰居也要查。**拿掉軀幹腋下的尖片後，原本被擋住的上臂手肘凹口在出拳時露出來。隱藏區被露出的邊也算輪廓，用一條樣條曲線重畫，不可直線切。交件／上傳前，用上一個發布版和新版的逐格渲染跑 `game-reskin/scripts/silhouette_diff.py`（每一塊身體變背景／背景變身體都裁成前後並排），按部位分群後每一群都要看過、確認是有意的改動。
+- Stone 補充（2026-11-20，Static Shift「手平舉的手好像有點怪怪的 主遊戲跟免費遊戲都是 要驗出這種不合理的樣子或角度」）：**怪的角度常常在「畫」裡，不在骨頭裡**：指盤面那段手腕骨 0°、手肘 5°，骨頭規則全過，0.12 秒表也有那兩格卻被放過。實際缺陷是：甩手途中就換上「指」的手圖（手指指地板）、手圖本身的食指比前臂低 20°（下垂手腕）、扠腰用的前臂末端比指的手寬一圈（手腕台階）。所以 Spine 4.3 角色交件、改動作或改手圖後，一律跑 `scripts/limb_pose_dump.mjs <cast.json> <dump.json> --fps 60`＋`scripts/check_limb_pose.py <dump.json> --atlas/--texture（或 --images）--board left|right --out <dir>`：每 1/60 秒量**畫出來的**手（指的手的食指軸對前臂 ≤12°、指向仰角與方向、手腕後手掌寬對前臂寬、手腕後沒被手蓋住的前臂面積、手肘穿過伸直；遊戲不播的動作用 `--skip` 排除），有旗標就 FAIL，逐張看 `<name>_limb_flags.jpg`。修法：換手圖只在手臂到位時出現（kit `pointWithin`、途中用攤開手 `transitHand`；目前只在 `~/tools/spine-generator-ss` 分支）；手圖方向不對就把角度畫進圖層，不用 handTilt 硬轉（Static Shift 主持人的 +10 轉錯方向）；手比前臂細就做一張「手腕收窄的前臂」跟手圖一起換，靜止扠腰的那張不動（`wp-banandit/apps/StaticShift/design/cast_v3_加粗_20261110/拆層/slim_far_wrist.py`）。檢查本身要用上一發布版做對照：舊版必須在被點名的那幾格 FAIL，新版 PASS。修手腕接縫的程式也會出錯（v20 主持人手腕留了一條斜虛線：前臂剛好 45° 時 V=0 那排像素兩側都沒算到），所以重畫過的接點要在亮底、暗底各放大 8 倍看，並掃「輪廓上沒描線的淺色像素」與「輪廓內透明像素」。
 - 逐一檢查**所有交付動作**（spine-motion 預設六動作也須全看），包含起終格、過渡／中間格、最大彎曲與伸展。重點看肩、肘、頸、髖、膝、腕；靜態疊圖、檢查器 PASS 或流暢度 100 都不能代替實際渲染。檢查器不支援此 rig 格式時不得當作通過。
 - 先修造成缺陷的來源拆層、遮擋區補繪、權重或 rig。不得靠縮小動作／角色、加遮擋或挑好看的靜態格掩蓋；修正後重看受影響動作。合理動作預算仍須通過完整表演驗收。
 - 已整合遊戲須在桌機與直式手機實際試玩，包含 MG／FG、角色反應、轉場與 feature cut-in，檢查破口、殘影、裁切與接縫；保留實際截圖、動作預覽及新舊對照。
@@ -109,6 +112,8 @@ description: >-
 
 - 新的角色動作、Spine 動畫、圖層套動作，預設使用 `spine-character`／`spine-motion-kit`。先讀 `/Users/stone/tools/spine-generator/skills/spine-character/SKILL.md`；有圖層用 `spine-motion character`，已有 Spine4.3 骨架則用 `init`／`generate`。
 - 需求單、姿勢、畫風或交件已由使用者決定時直接沿用，不重走原型選擇或重新索取同一確認。`character` 的自動骨架僅適用其支援的拳擊架式；不得硬套不相容姿勢或自行換姿勢。
+- **逐格動畫**（生圖畫 8 張關鍵格、圖片編輯補 7 張中間格、15 張＋程式節奏特效）：整輪人物演出、大幅度的一次性動作（拔刀、倒地、擲出）用這個，待機與要混接的小反應仍用骨架。做法、提示詞結構、節奏表、坑：`references/frame-animation.md`；工具 `scripts/frame_anim.py`。Bounty Blade 2026-11-13 Stone「我要很順」後定案。
+- **圖騰的逐格招牌動作（每款都要，house-rules C1b，2026-11-19）**：大圖騰和 feature 圖騰各一個 8 張的逐格動作（不補中間格），用在停盤招牌動作、中獎、feature 落地。同一份 `references/frame-animation.md` 的「圖騰也可以用」。
 - 下文 `archetype/`、#7、自製動作表與單圖網格路線僅用於維護採用該架構的既有遊戲，或使用者明確選用的路線。不要無故重寫可用 rig，也不要讓這些歷史流程蓋過新工具的預設。
 
 A reskin is not a copy with new colours. It is a new game that happens to start
@@ -568,6 +573,17 @@ are easiest to leave in by accident. Match the NEW theme in:
   per symbol), applied in `SymbolSprite.svelte`'s resting branch, overlays in
   `SymbolArt.svelte` (mode `idle`), gate `design/check_symbol_idle.mjs` in the
   build.
+  - **The ACT of every premium and feature symbol is DRAWN, frame by frame — every game
+    (user rule, 2026-11-19, house-rules C1b).** Stone: 「跟競品比起來我們圖騰都太靜態」.
+    Moving a symbol as one picture cannot open a mouth, pour a bottle or curl a
+    sheet of paper. Each H symbol and each feature symbol (Wild, Scatter,
+    collector) gets one 8-drawing act: drawings 1 and 8 are the resting art, 2–7
+    are generated; 8 is enough, no in-betweens. It plays as the settled-board
+    act, during a win, and when a feature symbol lands; the ambient loop stays
+    procedural. Low symbols keep procedural acts. Order the drawings in the FIRST
+    art batch. How: `references/frame-animation.md` 「圖騰也可以用」; reference
+    implementation Bounty Blade `src/game/symbolFrameAct.ts` + `SymbolArt.svelte`
+    (front v12); `check_symbol_idle.mjs` accepts `frames: true`.
   - **Two layers per symbol:** an AMBIENT loop that is always on and in the
     object's own physics (chain swings from its top, lowrider engine idles,
     bottle fizzes), plus an ACT — its signature move every 3–6 s for 0.5–1.6 s
@@ -632,7 +648,9 @@ are easiest to leave in by accident. Match the NEW theme in:
   **When the spec or rhythm copies a 星城 title** (天使奧丁 6×5 tumble with
   multiplier orbs, 東海龍王 push-board respin with thrown multipliers and a
   wheel, 血月伯爵 6×6 merged giant symbols with character-to-wild and an FG
-  points ladder), load the user-level `xinstar-spec` skill first and follow
+  points ladder, 周處除三害 5×5 19 lines with full-reel expanding multiplier
+  symbols that shoot wilds or duel, line multipliers added), load the
+  user-level `xinstar-spec` skill first and follow
   its flow: SPEC template, math rules, verbatim timing constants, cast motion
   table, Stake event format and the replay-the-captured-books acceptance. Its
   timings carry over; its extracted art and audio never ship.
@@ -773,7 +791,7 @@ step 4 的長段落講「怎麼做」；這張表是做完前端時逐條打勾�
 - **UI 版面照最近一款已過審的姊妹作，不自製下注列**（`house-rules.md` D1、D2）。Turf War 10-23 被打「Poor bet UI bar」，查出來是自製的 `TurfConsole.svelte`，10-25 換回過審款的共用下注列。下注列版本（v1–v4）每款都問；套範本後照 D3 逐尺寸逐狀態看圖，範本的已知 bug 照 D2 的清單一次修掉。
 - **盤面夠大**：換下注列或開新遊戲後，量各比例下盤面佔可用高度幾成，先給 Stone 看對照（催眠猴、Dragon Tide 都被說「盤面有點小」，各放大 17–42%）。改了盤面縮放就 grep 所有讀盤面座標的元件（開場蓋板、轉場、讀數、角色夾限），含開場第一幀截圖。
 - **角色面向盤面、身體與表演都不壓盤面與框**（`house-rules.md` B5、B6）。朝向只在遊戲截圖裡看臉判斷。
-- **音效是一條獨立的工作**，不是沿用來源：列「每個 book 事件與 UI 動作 → 音效」的表，來源沒有的機制要新做；音檔與 sprite 不可和任何姊妹作位元組相同（`check_capo_win_audio.py` 的 SIBLINGS 檢查複製進新遊戲的 build）；BGM 是真的音樂（Static Shift 兩條 BGM 是 0.65 秒的四音循環，出貨了 7 版才發現）、每個 cue 不是同一個音移調；大獎音效每級更長（用變調做高一級會變短）；音樂用 m4a 不用 WAV。Stone 說「停輪音效」是指停輪瞬間的所有聲音。新音效要給 Stone 試聽檔，沒聽過不算驗收。
+- **音效是一條獨立的工作**，不是沿用來源：列「每個 book 事件與 UI 動作 → 音效」的表，來源沒有的機制要新做；音檔與 sprite 不可和任何姊妹作位元組相同（`check_capo_win_audio.py` 的 SIBLINGS 檢查複製進新遊戲的 build）；BGM 是真的音樂（Static Shift 兩條 BGM 是 0.65 秒的四音循環，出貨了 7 版才發現）、每個 cue 不是同一個音移調；大獎音效每級更長（用變調做高一級會變短）；音樂和 100 KB 以上的音效都用 m4a，不用 WAV（相撲猴 11-26：56 個 WAV 共 19 MB，第一次轉之前就全部下載；改成 m4a 後只剩 1.6 MB，起音也一樣），只有很短的點擊聲留 WAV（`references/packaging.md` §6c）。Stone 說「停輪音效」是指停輪瞬間的所有聲音。新音效要給 Stone 試聽檔，沒聽過不算驗收。
 - **規則頁和 pay table 也是美術範圍**：主題卡片版型、實際符號圖、主題字型、每個機制配圖。純文字會被標「poor info tab」（Deadwood 09-26）。操作說明用實際的按鈕圖。
 - **新增任何玩家看得到的字，16 個語言同時補**；pixi 文字的中日韓要 `breakWords: true`；用最長的語言（德文）截選單、按鈕、規則頁看有沒有溢出；字型查有沒有那些字（缺的符號如 ∞ 直接畫向量，不用位移補）。Static Shift 的 intro、下注列、轉場字只有英文，補了三輪。
 - **重寫符號動作不可比原本小**：重寫前後列每個符號的峰值角度、位移、縮放對照（Deadwood 把中獎彈跳 1.45 改成 1.16，Poor animations ×1 變 ×2）。抄姊妹作的動畫數值前先看那個版本的審核結果，被打過 Poor animations 的版本不能當範本。
@@ -908,6 +926,9 @@ Two passes, and they check different things:
   must move on its own, not just pan (step 4, "The background lives").
   Watch a settled board for 10 s: every symbol must perform its own idle act
   (step 4, "The symbols live too"); `check_symbol_idle.mjs` must be in the build.
+  Every premium and feature symbol's act must change the DRAWING (a mouth opens,
+  a bottle pours), not only move the picture (house-rules C1b); watch one in a
+  win and a feature symbol landing, and once in turbo.
   Read every figure on the intro/loading cards, buy cards and paytable at
   1440×900 and 390×844: none may sit on top of artwork (step 5, item 7 —
   `10,000×` on the trophy).

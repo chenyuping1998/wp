@@ -2,7 +2,8 @@
 """Static audit of one app against the three presentation tags Stake review uses.
 
     Low quality assets   "generic or AI art, standard fonts, emoji icons or
-                          gradient fills"
+                          gradient fills"; the Engine docs (read 2026-11-25,
+                          "How games are reviewed") add "border effects"
     Poor animations      "janky, missing in key moments, short of polish"
     Poor bet UI bar      "unclear, hard to use, not the expected UX"
 
@@ -136,6 +137,41 @@ def scan_code(path: Path, rel: str, palette: list[str]) -> None:
                 f"free-game intro has {art} art element(s) and {motion} animation driver(s) — the feature trigger is THE key moment; a scrim with text on it is what 'missing in key moments' means")
 
 
+FRAME_SHAPE = re.compile(r"\.(?:roundRect|rect|drawRoundedRect|drawRect)\(")
+FRAME_STROKE = re.compile(r"\.stroke\(|\blineStyle\(")
+CSS_BORDER = re.compile(r"\bborder(?:-(?:top|bottom|left|right))?\s*:\s*\d*\.?\d+px\s+(?:solid|double|dashed|groove|ridge)", re.I)
+CSS_GLOW = re.compile(r"box-shadow\s*:[^;}]*?(?<![\d.-])0(?:px)?\s+0(?:px)?\s+[1-9]\d*px", re.I)
+PAINTED = re.compile(r"<Sprite\b|Texture|texture|Assets\.get|\.png|\.webp|<img\b|url\(")
+# Rules, paytable, bet menu and replay screens draw plain boxes in every game, live ones included.
+FRAME_SKIP = re.compile(r"^(Modal|ReplayIntro|InlineBetMenu)", re.I)
+
+
+def scan_frames(path: Path, rel: str, text: str) -> None:
+    """'Border effects': chrome that is only a code-drawn outline.
+
+    The Engine docs (read 2026-11-25) list border effects next to standard
+    fonts, gradients and emoji icons as generic AI assets. A stroked rect on
+    top of painted art is decoration. A component that draws stroked rects or
+    CSS glow borders and loads no art at all is the frame itself. Sumo Monkey's
+    win-cell ring (three stroked roundRects) and free-spin ticket were exactly
+    that, and Pickle Panic had the same. `text` is comment-free.
+    """
+    if FRAME_SKIP.match(path.name) or PAINTED.search(text):
+        return
+    lines = text.splitlines()
+    strokes = [n for n, line in enumerate(lines, 1)
+               if FRAME_STROKE.search(line) and any(FRAME_SHAPE.search(x) for x in lines[max(0, n - 5):n])]
+    glows = [text.count("\n", 0, m.start()) + 1 for m in re.finditer(r"\{([^{}]*)\}", text)
+             if CSS_BORDER.search(m.group(1)) and CSS_GLOW.search(m.group(1))]
+    if strokes:
+        add("assets", "WARN", f"{rel}:{strokes[0]}",
+            f"code-drawn frame: {len(strokes)} stroked rect(s) (lines {', '.join(map(str, strokes[:6]))}) and no painted art "
+            "in this component — 'border effects'; paint the frame/plate, or draw the stroke on the game's painted art")
+    if glows:
+        add("assets", "WARN", f"{rel}:{glows[0]}",
+            f"CSS border + glow box-shadow (lines {', '.join(map(str, glows[:6]))}) and no painted art — 'border effects'")
+
+
 def scan_svg(path: Path, rel: str) -> None:
     text = path.read_text(errors="ignore")
     if "<text" in text:
@@ -153,6 +189,13 @@ def scan_png(path: Path, rel: str) -> None:
     fills (4-18 KB at 640 px) beside painted premiums - two styles on one
     screen. Anti-aliased edges add a few hundred blends, so count only colours
     that cover a real share of the opaque area.
+
+    Known false positives (Sumo Monkey 2026-11-26): thin, mostly transparent
+    painted strokes downscaled from larger art (the rope frames, rope_*.png) and
+    a game whose own painted copper and paper are flat screenprint fills (its
+    copper slip has 27 colours). Explain those WARNs; do not loosen the rule:
+    a colours-per-opaque-pixel cut-off that clears the rope (0.023-0.087) also
+    clears Hard Time's genuinely flat low-pay suits (0.025-0.029).
     """
     try:
         from PIL import Image
@@ -220,6 +263,7 @@ def main() -> int:
                 skipped.append(str(path.relative_to(app)))
                 continue
         scan_code(path, str(path.relative_to(app)), palette)
+        scan_frames(path, str(path.relative_to(app)), live[path])
     for path in sorted((app / "static").rglob("*.svg")):
         if path.name in blob:
             scan_svg(path, str(path.relative_to(app)))
