@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "desktop": {
+    "passed": true,
+    "viewport": [
+      1280,
+      720
+    ],
+    "skin": "platform",
+    "realBetsSent": false,
+    "selected": {
+      "color": "rgb(10, 8, 4)",
+      "background": "rgb(236, 194, 84)"
+    },
+    "betBounds": [
+      848,
+      168,
+      408,
+      460
+    ],
+    "mockBuy": true,
+    "mockActivation": true,
+    "mockBalanceGuard": true,
+    "backReturnsToMenu": true
+  },
+  "mobile": {
+    "passed": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "skin": "platform",
+    "realBetsSent": false,
+    "selected": {
+      "color": "rgb(10, 8, 4)",
+      "background": "rgb(236, 194, 84)"
+    },
+    "betBounds": [
+      12,
+      292,
+      366,
+      460
+    ],
+    "mockBuy": true,
+    "mockActivation": true,
+    "mockBalanceGuard": true,
+    "backReturnsToMenu": true
+  },
+  "selectedHover": {
+    "background": "rgb(243, 210, 120)",
+    "color": "rgb(10, 8, 4)"
+  }
+}

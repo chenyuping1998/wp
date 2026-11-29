@@ -1,0 +1,3351 @@
+{
+  "visualPaused": false,
+  "visualSnapshot": null,
+  "audio": {
+    "fetched": [
+      {
+        "file": "/assets/audio/volt/button.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/spin.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_4.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_5.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_tick.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_count.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_stop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_coin_land.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_pop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_3.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_1.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_2.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_3.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_4.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bigwin_hit.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_big.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_super.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_mega.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_epic.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_max.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_panel.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_cap.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/fg_trigger.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/fg_intro.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_reset.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_tally.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_end.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_wave.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_cheer.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_disappoint.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_tesla_start.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/generator_rumble.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_show.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_start.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_levelup.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_shimmer.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_tension_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_wait_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_score_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "status": 200
+      }
+    ],
+    "decoded": [
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "duration": 0.31397916666666664
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "duration": 0.326
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "duration": 0.338
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "duration": 0.3019791666666667
+      },
+      {
+        "file": "/assets/audio/volt/spin.wav",
+        "duration": 0.67
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "duration": 0.35
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_3.wav",
+        "duration": 0.685
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_5.wav",
+        "duration": 0.7749791666666667
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_2.wav",
+        "duration": 0.64
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_1.wav",
+        "duration": 0.5949791666666666
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_4.wav",
+        "duration": 0.73
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "duration": 0.42
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "duration": 0.38
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "duration": 0.13497916666666668
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "duration": 0.25
+      },
+      {
+        "file": "/assets/audio/volt/button.wav",
+        "duration": 0.185
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "duration": 0.79
+      },
+      {
+        "file": "/assets/audio/volt/tesla_tick.wav",
+        "duration": 0.13497916666666668
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "duration": 0.51
+      },
+      {
+        "file": "/assets/audio/volt/tesla_count.wav",
+        "duration": 0.24
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "duration": 0.72
+      },
+      {
+        "file": "/assets/audio/volt/energy_coin_land.wav",
+        "duration": 0.55
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "duration": 0.53
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "duration": 0.92
+      },
+      {
+        "file": "/assets/audio/volt/energy_pop.wav",
+        "duration": 0.28
+      },
+      {
+        "file": "/assets/audio/volt/tesla_stop.wav",
+        "duration": 0.72
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "duration": 1.09
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_3.ogg",
+        "duration": 1.43
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "duration": 1.57
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_2.wav",
+        "duration": 1.26
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_1.ogg",
+        "duration": 1.87
+      },
+      {
+        "file": "/assets/audio/volt/bigwin_hit.wav",
+        "duration": 1.17
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_2.ogg",
+        "duration": 2.37
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_3.ogg",
+        "duration": 2.87
+      },
+      {
+        "file": "/assets/audio/volt/win_super.ogg",
+        "duration": 2.67
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_4.ogg",
+        "duration": 3.37
+      },
+      {
+        "file": "/assets/audio/volt/win_panel.wav",
+        "duration": 0.85
+      },
+      {
+        "file": "/assets/audio/volt/win_mega.ogg",
+        "duration": 3.22
+      },
+      {
+        "file": "/assets/audio/volt/win_big.ogg",
+        "duration": 2.12
+      },
+      {
+        "file": "/assets/audio/volt/win_cap.ogg",
+        "duration": 1.77
+      },
+      {
+        "file": "/assets/audio/volt/energy_reset.wav",
+        "duration": 0.7
+      },
+      {
+        "file": "/assets/audio/volt/energy_tally.wav",
+        "duration": 0.42
+      },
+      {
+        "file": "/assets/audio/volt/fg_trigger.ogg",
+        "duration": 2.17
+      },
+      {
+        "file": "/assets/audio/volt/monster_wave.wav",
+        "duration": 1.04
+      },
+      {
+        "file": "/assets/audio/volt/monster_cheer.wav",
+        "duration": 1.29
+      },
+      {
+        "file": "/assets/audio/volt/fg_intro.ogg",
+        "duration": 2.67
+      },
+      {
+        "file": "/assets/audio/volt/monster_disappoint.wav",
+        "duration": 1.025
+      },
+      {
+        "file": "/assets/audio/volt/win_max.ogg",
+        "duration": 4.32
+      },
+      {
+        "file": "/assets/audio/volt/voice_tesla_start.wav",
+        "duration": 1.17
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_1.wav",
+        "duration": 1.03
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_2.wav",
+        "duration": 1.03
+      },
+      {
+        "file": "/assets/audio/volt/win_epic.ogg",
+        "duration": 3.77
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_3.wav",
+        "duration": 1.03
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_end.wav",
+        "duration": 0.77
+      },
+      {
+        "file": "/assets/audio/volt/generator_rumble.wav",
+        "duration": 0.92
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "duration": 1.37
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "duration": 1.36
+      },
+      {
+        "file": "/assets/audio/volt/tesla_start.wav",
+        "duration": 1.22
+      },
+      {
+        "file": "/assets/audio/volt/tesla_levelup.ogg",
+        "duration": 1.57
+      },
+      {
+        "file": "/assets/audio/volt/tesla_show.ogg",
+        "duration": 1.52
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "duration": 2
+      },
+      {
+        "file": "/assets/audio/volt/reel_tension_loop.wav",
+        "duration": 2
+      },
+      {
+        "file": "/assets/audio/volt/energy_shimmer.ogg",
+        "duration": 1.52
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_loop.wav",
+        "duration": 2
+      },
+      {
+        "file": "/assets/audio/volt/tesla_score_loop.wav",
+        "duration": 2
+      },
+      {
+        "file": "/assets/audio/volt/tesla_wait_loop.wav",
+        "duration": 4
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "duration": 76.8
+      },
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "duration": 60
+      }
+    ],
+    "started": [
+      {
+        "file": "/assets/audio/volt/monster_wave.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/fg_trigger.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/fg_intro.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bigwin_hit.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_epic.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/energy_shimmer.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_end.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_panel.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bigwin_hit.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_super.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/energy_shimmer.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_end.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "loop": true
+      }
+    ],
+    "active": [
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "loop": true
+      }
+    ],
+    "states": [
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running"
+    ]
+  },
+  "seen": [
+    "Volt base independent background objects",
+    "Volt window sky lightning",
+    "Volt gear_big rotate",
+    "Volt gear_small rotate",
+    "Volt lamp swing",
+    "Volt cables pinned cable mesh",
+    "Volt electrodes arc",
+    "Volt test_tubes bubble",
+    "Volt indicators glow",
+    "Volt procedural arcs bubbles and instrument lights",
+    "Volt loading card 1",
+    "Volt loading gbS",
+    "Volt loading card 2",
+    "Volt loading meter tile -20",
+    "Volt loading meter tile -19",
+    "Volt loading meter tile -18",
+    "Volt loading meter tile -17",
+    "Volt loading meter tile -16",
+    "Volt loading meter tile -15",
+    "Volt loading meter tile -14",
+    "Volt loading multiplier",
+    "Volt loading card 3",
+    "Volt loading mummySunDisc1",
+    "Volt loading mummySunRing",
+    "Volt loading mummySunNeedle",
+    "Volt loading mummySunHub",
+    "meshWin S reel ? +0ms",
+    "Volt S instrument animation",
+    "Volt loading meter tile -13",
+    "Volt loading meter tile -12",
+    "Volt loading meter tile -11",
+    "Volt loading meter tile -8",
+    "Volt loading meter tile -7",
+    "Volt loading meter tile -6",
+    "Volt loading meter tile -5",
+    "Volt loading meter tile -4",
+    "Volt loading meter tile -3",
+    "Volt loading meter tile -2",
+    "Volt loading meter tile -1",
+    "Volt loading meter tile 0",
+    "Volt loading meter tile 1",
+    "Volt loading meter tile 2",
+    "Volt loading meter tile 3",
+    "Volt loading meter tile 4",
+    "Volt loading meter tile 5",
+    "Volt loading mummySunDisc2",
+    "Volt loading meter tile 9",
+    "Volt loading meter tile 10",
+    "Volt loading meter tile 11",
+    "Volt loading meter tile 12",
+    "Volt loading meter tile 13",
+    "Volt loading meter tile 14",
+    "Volt loading meter tile 15",
+    "Volt loading meter tile 16",
+    "Volt loading meter tile 17",
+    "Volt loading meter tile 18",
+    "Volt loading meter tile 19",
+    "Volt loading meter tile 20",
+    "Volt loading meter tile 21",
+    "Volt loading meter tile 22",
+    "Volt loading meter tile 23",
+    "Volt loading meter tile 24",
+    "Volt loading meter tile 25",
+    "Volt loading meter tile 26",
+    "Volt loading mummySunDisc3",
+    "Volt loading meter tile 27",
+    "Volt loading meter tile 28",
+    "Volt loading meter tile 29",
+    "Volt loading meter tile 30",
+    "Volt loading meter tile 31",
+    "Volt loading meter tile 32",
+    "Volt loading meter tile 33",
+    "Volt loading meter tile 34",
+    "Volt loading meter tile 35",
+    "Volt loading meter tile 36",
+    "Volt loading meter tile 37",
+    "Volt loading meter tile 38",
+    "Volt loading meter tile 39",
+    "Volt loading meter tile 40",
+    "Volt loading meter tile 41",
+    "Volt loading meter tile 42",
+    "Volt loading meter tile 43",
+    "Volt loading mummySunDisc4",
+    "Volt loading meter tile 44",
+    "Volt loading meter tile 45",
+    "Volt loading meter tile 46",
+    "Volt loading meter tile 47",
+    "Volt loading meter tile 48",
+    "Volt loading meter tile 49",
+    "Volt loading meter tile 50",
+    "Volt loading meter tile 51",
+    "Volt loading meter tile 52",
+    "Volt loading meter tile 53",
+    "Volt loading meter tile 54",
+    "Volt loading meter tile 55",
+    "Volt loading meter tile 56",
+    "Volt loading meter tile 57",
+    "Volt loading meter tile 58",
+    "Volt loading meter tile 61",
+    "Volt loading meter tile 62",
+    "Volt loading meter tile 63",
+    "Volt loading meter tile 64",
+    "Volt loading meter tile 65",
+    "Volt loading meter tile 66",
+    "Volt loading meter tile 67",
+    "Volt loading meter tile 68",
+    "Volt loading meter tile 69",
+    "Volt loading meter tile 70",
+    "Volt loading meter tile 71",
+    "Volt loading meter tile 72",
+    "Volt loading meter tile 73",
+    "Volt loading meter tile 74",
+    "Volt loading meter tile 75",
+    "Volt loading meter tile 76",
+    "Volt loading meter tile 77",
+    "Volt loading meter tile 78",
+    "Volt loading meter tile 79",
+    "Volt loading meter tile 80",
+    "Volt loading meter tile 81",
+    "Volt loading meter tile 82",
+    "Volt loading meter tile 83",
+    "Volt loading meter tile 84",
+    "Volt loading meter tile 85",
+    "Volt loading meter tile 86",
+    "Volt loading meter tile 87",
+    "Volt loading meter tile 88",
+    "Volt loading meter tile 89",
+    "Volt loading meter tile 90",
+    "Volt loading meter tile 91",
+    "Volt loading meter tile 92",
+    "Volt loading meter tile 93",
+    "Volt loading meter tile 94",
+    "Volt loading meter tile 95",
+    "Volt loading meter tile 96",
+    "Volt loading meter tile 97",
+    "Volt loading meter tile 98",
+    "Volt loading meter tile 99",
+    "Volt loading meter tile 100",
+    "Volt loading meter tile 101",
+    "Volt loading meter tile 102",
+    "Volt loading meter tile 103",
+    "Volt loading meter tile 104",
+    "Volt loading meter tile 105",
+    "Volt loading meter tile 106",
+    "Volt loading meter tile 107",
+    "Volt loading meter tile 108",
+    "Volt loading meter tile 109",
+    "Volt loading meter tile 110",
+    "Volt loading meter tile 111",
+    "Volt loading meter tile 112",
+    "Volt loading meter tile 113",
+    "Volt loading meter tile 114",
+    "Volt loading meter tile 115",
+    "Volt loading meter tile 116",
+    "Volt loading meter tile 117",
+    "Volt loading meter tile 118",
+    "Volt loading meter tile 119",
+    "Volt loading meter tile 120",
+    "Volt loading meter tile 121",
+    "Volt loading meter tile 122",
+    "Volt loading meter tile 123",
+    "Volt loading meter tile 124",
+    "Volt loading meter tile 125",
+    "Volt loading meter tile 126",
+    "Volt loading meter tile 127",
+    "Volt loading meter tile 128",
+    "Volt loading meter tile 129",
+    "Volt loading meter tile 130",
+    "Volt loading meter tile 131",
+    "Volt loading meter tile 132",
+    "Volt loading meter tile 133",
+    "Volt loading meter tile 134",
+    "Volt loading meter tile 135",
+    "Volt loading meter tile 136",
+    "Volt loading meter tile 137",
+    "Volt loading meter tile 138",
+    "Volt loading meter tile 139",
+    "Volt loading meter tile 140",
+    "Volt loading meter tile 141",
+    "Volt loading meter tile 142",
+    "Volt loading meter tile 143",
+    "Volt loading meter tile 144",
+    "Volt loading meter tile 145",
+    "Volt loading meter tile 146",
+    "Volt loading meter tile 147",
+    "Volt loading meter tile 148",
+    "Volt loading meter tile 149",
+    "Volt loading meter tile 150",
+    "Volt loading meter tile 151",
+    "Volt loading meter tile 152",
+    "Volt loading meter tile 153",
+    "Volt loading meter tile 156",
+    "Volt loading meter tile 157",
+    "Volt loading meter tile 158",
+    "Volt loading meter tile 159",
+    "Volt loading meter tile 160",
+    "Volt loading meter tile 161",
+    "Volt loading meter tile 162",
+    "Volt loading meter tile 163",
+    "Volt loading meter tile 164",
+    "Volt loading meter tile 165",
+    "Volt loading meter tile 166",
+    "Volt loading meter tile 167",
+    "Volt loading meter tile 168",
+    "Volt loading meter tile 169",
+    "Volt loading meter tile 170",
+    "Volt loading meter tile 172",
+    "Volt loading meter tile 173",
+    "Volt loading meter tile 174",
+    "Volt loading meter tile 175",
+    "Volt loading meter tile 176",
+    "Volt loading meter tile 177",
+    "Volt loading meter tile 178",
+    "Volt loading meter tile 179",
+    "Volt loading meter tile 180",
+    "Volt loading meter tile 181",
+    "Volt loading meter tile 182",
+    "Volt loading meter tile 183",
+    "Volt loading meter tile 184",
+    "Volt loading meter tile 185",
+    "Volt loading meter tile 186",
+    "Volt loading meter tile 187",
+    "Volt loading meter tile 188",
+    "Volt loading meter tile 189",
+    "Volt loading meter tile 190",
+    "Volt loading meter tile 191",
+    "Volt loading meter tile 192",
+    "Volt loading meter tile 193",
+    "Volt loading meter tile 194",
+    "Volt loading meter tile 195",
+    "Volt loading meter tile 196",
+    "Volt loading meter tile 197",
+    "Volt loading meter tile 198",
+    "Volt loading meter tile 199",
+    "Volt loading meter tile 200",
+    "Volt loading meter tile 201",
+    "Volt loading meter tile 202",
+    "Volt loading meter tile 203",
+    "Volt loading meter tile 204",
+    "Volt loading meter tile 205",
+    "Volt loading meter tile 208",
+    "Volt loading meter tile 209",
+    "Volt loading meter tile 210",
+    "Volt loading meter tile 211",
+    "Volt loading meter tile 212",
+    "Volt loading meter tile 213",
+    "Volt loading meter tile 214",
+    "Volt loading meter tile 215",
+    "Volt loading meter tile 216",
+    "Volt loading meter tile 217",
+    "Volt loading meter tile 218",
+    "Volt loading meter tile 219",
+    "Volt loading meter tile 220",
+    "Volt loading meter tile 221",
+    "Volt loading meter tile 225",
+    "Volt loading meter tile 226",
+    "Volt loading meter tile 227",
+    "Volt loading meter tile 228",
+    "Volt loading meter tile 229",
+    "Volt loading meter tile 230",
+    "Volt loading meter tile 231",
+    "Volt loading meter tile 232",
+    "Volt loading meter tile 233",
+    "Volt loading meter tile 234",
+    "Volt loading meter tile 235",
+    "Volt loading meter tile 236",
+    "Volt loading meter tile 237",
+    "Volt loading meter tile 238",
+    "Volt loading meter tile 239",
+    "Volt loading meter tile 240",
+    "Volt loading meter tile 241",
+    "Volt loading meter tile 242",
+    "Volt loading meter tile 243",
+    "Volt loading meter tile 244",
+    "Volt loading meter tile 245",
+    "Volt loading meter tile 246",
+    "Volt loading meter tile 247",
+    "Volt loading meter tile 248",
+    "Volt loading meter tile 249",
+    "Volt loading meter tile 250",
+    "Volt loading meter tile 251",
+    "Volt loading meter tile 252",
+    "Volt loading meter tile 253",
+    "Volt loading meter tile 254",
+    "Volt loading meter tile 255",
+    "Volt loading meter tile 256",
+    "Volt loading meter tile 257",
+    "Volt loading meter tile 258",
+    "Volt loading meter tile 259",
+    "Volt loading meter tile 260",
+    "Volt loading meter tile 261",
+    "Volt loading meter tile 262",
+    "Volt loading meter tile 263",
+    "Volt loading meter tile 264",
+    "Volt loading meter tile 265",
+    "Volt loading meter tile 266",
+    "Volt loading meter tile 267",
+    "Volt loading meter tile 268",
+    "Volt loading meter tile 269",
+    "Volt loading meter tile 270",
+    "Volt loading meter tile 271",
+    "Volt loading meter tile 272",
+    "Volt loading meter tile 273",
+    "Volt loading meter tile 274",
+    "Volt loading meter tile 277",
+    "Volt loading meter tile 278",
+    "Volt loading meter tile 279",
+    "Volt loading meter tile 280",
+    "Volt loading meter tile 281",
+    "Volt loading meter tile 282",
+    "Volt loading meter tile 283",
+    "Volt loading meter tile 284",
+    "Volt loading meter tile 285",
+    "Volt loading meter tile 286",
+    "Volt loading meter tile 287",
+    "Volt loading meter tile 288",
+    "Volt loading meter tile 289",
+    "Volt loading meter tile 290",
+    "Volt loading meter tile 291",
+    "Volt loading meter tile 292",
+    "Volt loading meter tile 293",
+    "Volt loading meter tile 294",
+    "Volt loading meter tile 295",
+    "Volt loading meter tile 296",
+    "Volt loading meter tile 297",
+    "Volt loading meter tile 298",
+    "Volt loading meter tile 299",
+    "Volt loading meter tile 300",
+    "Volt loading meter tile 301",
+    "Volt loading meter tile 302",
+    "Volt loading meter tile 303",
+    "Volt loading meter tile 304",
+    "Volt loading meter tile 305",
+    "Volt loading meter tile 306",
+    "Volt loading meter tile 307",
+    "Volt loading meter tile 308",
+    "Volt loading meter tile 309",
+    "Volt loading meter tile 310",
+    "Volt loading meter tile 311",
+    "Volt loading meter tile 312",
+    "Volt loading meter tile 313",
+    "Volt loading meter tile 314",
+    "Volt loading meter tile 315",
+    "Volt loading meter tile 316",
+    "Volt loading meter tile 317",
+    "Volt loading meter tile 318",
+    "Volt loading meter tile 319",
+    "Volt loading meter tile 320",
+    "Volt loading meter tile 321",
+    "Volt loading meter tile 322",
+    "Volt loading meter tile 323",
+    "Volt loading meter tile 324",
+    "Volt loading meter tile 325",
+    "Volt loading meter tile 326",
+    "Volt loading meter tile 327",
+    "Volt loading meter tile 328",
+    "Volt loading meter tile 329",
+    "Volt loading meter tile 330",
+    "Volt loading meter tile 331",
+    "Volt loading meter tile 332",
+    "Volt loading meter tile 333",
+    "Volt loading meter tile 334",
+    "Volt loading meter tile 335",
+    "Volt loading meter tile 336",
+    "Volt loading meter tile 337",
+    "Volt loading meter tile 338",
+    "Volt loading meter tile 339",
+    "Volt loading meter tile 340",
+    "Volt loading meter tile 341",
+    "Volt loading meter tile 342",
+    "Volt loading meter tile 343",
+    "Volt loading meter tile 344",
+    "Volt loading meter tile 345",
+    "Volt loading meter tile 346",
+    "Volt loading meter tile 347",
+    "Volt loading meter tile 348",
+    "Volt loading meter tile 349",
+    "Volt loading meter tile 350",
+    "Volt loading meter tile 351",
+    "Volt loading meter tile 352",
+    "Volt loading meter tile 353",
+    "Volt loading meter tile 354",
+    "Volt loading meter tile 355",
+    "Volt loading meter tile 356",
+    "Volt loading meter tile 357",
+    "Volt loading meter tile 358",
+    "Volt loading meter tile 359",
+    "Volt loading meter tile 360",
+    "Volt loading meter tile 361",
+    "Volt loading meter tile 362",
+    "Volt loading meter tile 363",
+    "Volt loading meter tile 364",
+    "Volt loading meter tile 365",
+    "Volt loading meter tile 366",
+    "Volt loading meter tile 367",
+    "Volt loading meter tile 368",
+    "Volt loading meter tile 369",
+    "Volt loading meter tile 372",
+    "Volt loading meter tile 373",
+    "Volt loading meter tile 374",
+    "Volt loading meter tile 375",
+    "Volt loading meter tile 376",
+    "Volt loading meter tile 377",
+    "Volt loading meter tile 378",
+    "Volt loading meter tile 379",
+    "Volt laboratory power transition",
+    "Volt BET anchor",
+    "meshWin S reel 2 +0ms",
+    "meshWin S reel 3 +0ms",
+    "meshWin S reel 4 +0ms",
+    "Volt feature independent background objects",
+    "Volt flywheel rotate",
+    "Volt tesla_coil arc",
+    "Volt switch_panel glow",
+    "Volt oscilloscope screen",
+    "Volt coil_lamp swing",
+    "Volt roof_cable pinned cable mesh",
+    "Volt powered feature display",
+    "meshWin L5 reel 0 +0ms",
+    "Volt L5 instrument animation",
+    "meshWin frame L5",
+    "meshWin W reel 0 +0ms",
+    "Volt W instrument animation",
+    "meshWin frame W",
+    "Volt winning circuit paths",
+    "Volt circuit score readout",
+    "meshWin L5 reel 1 +0ms",
+    "meshWin L5 reel 2 +0ms",
+    "meshWin L4 reel 0 +0ms",
+    "Volt L4 instrument animation",
+    "meshWin frame L4",
+    "meshWin L4 reel 1 +0ms",
+    "meshWin L4 reel 2 +0ms",
+    "meshWin H1 reel 0 +0ms",
+    "Volt H1 instrument animation",
+    "meshWin frame H1",
+    "meshWin L1 reel 0 +0ms",
+    "Volt L1 instrument animation",
+    "meshWin frame L1",
+    "meshWin W reel 1 +0ms",
+    "meshWin L1 reel 1 +0ms",
+    "meshWin L1 reel 2 +0ms",
+    "meshWin W reel 2 +0ms"
+  ],
+  "moving": [
+    "Volt base independent background objects",
+    "Volt gear_big rotate",
+    "Volt gear_small rotate",
+    "Volt lamp swing",
+    "Volt electrodes arc",
+    "Volt test_tubes bubble",
+    "Volt indicators glow",
+    "Volt loading card 1",
+    "Volt loading card 2",
+    "Volt loading card 3",
+    "Volt loading meter tile -18",
+    "Volt loading meter tile -17",
+    "Volt loading meter tile -16",
+    "Volt loading meter tile -15",
+    "Volt loading meter tile -14",
+    "Volt loading meter tile -4",
+    "Volt loading meter tile -3",
+    "Volt loading meter tile -2",
+    "Volt loading meter tile -1",
+    "Volt loading meter tile 0",
+    "Volt loading meter tile 1",
+    "Volt loading meter tile 2",
+    "Volt loading meter tile 3",
+    "Volt loading meter tile 4",
+    "Volt loading meter tile 5",
+    "Volt loading multiplier",
+    "Volt loading mummySunNeedle",
+    "Volt loading mummySunDisc2",
+    "Volt loading meter tile 16",
+    "Volt loading meter tile 19",
+    "Volt loading meter tile 20",
+    "Volt loading meter tile 21",
+    "Volt loading meter tile 22",
+    "Volt loading meter tile 23",
+    "Volt loading meter tile 24",
+    "Volt loading meter tile 25",
+    "Volt loading meter tile 26",
+    "Volt loading mummySunDisc3",
+    "Volt loading meter tile 32",
+    "Volt loading meter tile 35",
+    "Volt loading meter tile 36",
+    "Volt loading meter tile 37",
+    "Volt loading meter tile 38",
+    "Volt loading meter tile 39",
+    "Volt loading meter tile 40",
+    "Volt loading meter tile 41",
+    "Volt loading meter tile 42",
+    "Volt loading meter tile 43",
+    "Volt window sky lightning",
+    "Volt loading mummySunDisc4",
+    "Volt loading meter tile 46",
+    "Volt loading meter tile 50",
+    "Volt loading meter tile 51",
+    "Volt loading meter tile 52",
+    "Volt loading meter tile 53",
+    "Volt loading meter tile 54",
+    "Volt loading meter tile 55",
+    "Volt loading meter tile 56",
+    "Volt loading meter tile 57",
+    "Volt loading meter tile 58",
+    "Volt loading meter tile 67",
+    "Volt loading meter tile 68",
+    "Volt loading meter tile 70",
+    "Volt loading meter tile 71",
+    "Volt loading meter tile 72",
+    "Volt loading meter tile 73",
+    "Volt loading meter tile 74",
+    "Volt loading meter tile 75",
+    "Volt loading meter tile 76",
+    "Volt loading meter tile 77",
+    "Volt loading meter tile 90",
+    "Volt loading meter tile 91",
+    "Volt loading meter tile 92",
+    "Volt loading meter tile 93",
+    "Volt loading meter tile 94",
+    "Volt loading meter tile 95",
+    "Volt loading meter tile 96",
+    "Volt loading meter tile 97",
+    "Volt loading meter tile 98",
+    "Volt loading meter tile 107",
+    "Volt loading meter tile 108",
+    "Volt loading meter tile 109",
+    "Volt loading meter tile 110",
+    "Volt loading meter tile 111",
+    "Volt loading meter tile 112",
+    "Volt loading meter tile 113",
+    "Volt loading meter tile 114",
+    "Volt loading meter tile 115",
+    "Volt loading meter tile 121",
+    "Volt loading meter tile 122",
+    "Volt loading meter tile 123",
+    "Volt loading meter tile 124",
+    "Volt loading meter tile 125",
+    "Volt loading meter tile 126",
+    "Volt loading meter tile 127",
+    "Volt loading meter tile 128",
+    "Volt loading meter tile 129",
+    "Volt loading meter tile 130",
+    "Volt loading meter tile 137",
+    "Volt loading meter tile 141",
+    "Volt loading meter tile 142",
+    "Volt loading meter tile 143",
+    "Volt loading meter tile 144",
+    "Volt loading meter tile 145",
+    "Volt loading meter tile 146",
+    "Volt loading meter tile 147",
+    "Volt loading meter tile 148",
+    "Volt loading meter tile 149",
+    "Volt loading meter tile 161",
+    "Volt loading meter tile 162",
+    "Volt loading meter tile 163",
+    "Volt loading meter tile 164",
+    "Volt loading meter tile 165",
+    "Volt loading meter tile 166",
+    "Volt loading meter tile 167",
+    "Volt loading meter tile 168",
+    "Volt loading meter tile 169",
+    "Volt loading meter tile 170",
+    "Volt loading meter tile 178",
+    "Volt loading meter tile 179",
+    "Volt loading meter tile 180",
+    "Volt loading meter tile 181",
+    "Volt loading meter tile 182",
+    "Volt loading meter tile 183",
+    "Volt loading meter tile 184",
+    "Volt loading meter tile 185",
+    "Volt loading meter tile 186",
+    "Volt loading meter tile 187",
+    "Volt loading meter tile 192",
+    "Volt loading meter tile 193",
+    "Volt loading meter tile 195",
+    "Volt loading meter tile 196",
+    "Volt loading meter tile 197",
+    "Volt loading meter tile 198",
+    "Volt loading meter tile 199",
+    "Volt loading meter tile 200",
+    "Volt loading meter tile 201",
+    "Volt loading meter tile 202",
+    "Volt loading meter tile 212",
+    "Volt loading meter tile 213",
+    "Volt loading meter tile 214",
+    "Volt loading meter tile 215",
+    "Volt loading meter tile 216",
+    "Volt loading meter tile 217",
+    "Volt loading meter tile 218",
+    "Volt loading meter tile 219",
+    "Volt loading meter tile 220",
+    "Volt loading meter tile 221",
+    "Volt loading meter tile 232",
+    "Volt loading meter tile 235",
+    "Volt loading meter tile 236",
+    "Volt loading meter tile 237",
+    "Volt loading meter tile 238",
+    "Volt loading meter tile 239",
+    "Volt loading meter tile 240",
+    "Volt loading meter tile 241",
+    "Volt loading meter tile 242",
+    "Volt loading meter tile 248",
+    "Volt loading meter tile 251",
+    "Volt loading meter tile 252",
+    "Volt loading meter tile 253",
+    "Volt loading meter tile 254",
+    "Volt loading meter tile 255",
+    "Volt loading meter tile 256",
+    "Volt loading meter tile 257",
+    "Volt loading meter tile 258",
+    "Volt loading meter tile 259",
+    "Volt loading meter tile 262",
+    "Volt loading meter tile 266",
+    "Volt loading meter tile 267",
+    "Volt loading meter tile 268",
+    "Volt loading meter tile 269",
+    "Volt loading meter tile 270",
+    "Volt loading meter tile 271",
+    "Volt loading meter tile 272",
+    "Volt loading meter tile 273",
+    "Volt loading meter tile 274",
+    "Volt loading meter tile 283",
+    "Volt loading meter tile 284",
+    "Volt loading meter tile 286",
+    "Volt loading meter tile 287",
+    "Volt loading meter tile 288",
+    "Volt loading meter tile 289",
+    "Volt loading meter tile 290",
+    "Volt loading meter tile 291",
+    "Volt loading meter tile 292",
+    "Volt loading meter tile 293",
+    "Volt loading meter tile 306",
+    "Volt loading meter tile 307",
+    "Volt loading meter tile 308",
+    "Volt loading meter tile 309",
+    "Volt loading meter tile 310",
+    "Volt loading meter tile 311",
+    "Volt loading meter tile 312",
+    "Volt loading meter tile 313",
+    "Volt loading meter tile 314",
+    "Volt loading meter tile 323",
+    "Volt loading meter tile 324",
+    "Volt loading meter tile 325",
+    "Volt loading meter tile 326",
+    "Volt loading meter tile 327",
+    "Volt loading meter tile 328",
+    "Volt loading meter tile 329",
+    "Volt loading meter tile 330",
+    "Volt loading meter tile 331",
+    "Volt loading meter tile 337",
+    "Volt loading meter tile 338",
+    "Volt loading meter tile 339",
+    "Volt loading meter tile 340",
+    "Volt loading meter tile 341",
+    "Volt loading meter tile 342",
+    "Volt loading meter tile 343",
+    "Volt loading meter tile 344",
+    "Volt loading meter tile 345",
+    "Volt loading meter tile 346",
+    "Volt loading meter tile 353",
+    "Volt loading meter tile 357",
+    "Volt loading meter tile 358",
+    "Volt loading meter tile 359",
+    "Volt loading meter tile 360",
+    "Volt loading meter tile 361",
+    "Volt loading meter tile 362",
+    "Volt loading meter tile 363",
+    "Volt loading meter tile 364",
+    "Volt loading meter tile 365",
+    "Volt BET anchor",
+    "Volt flywheel rotate",
+    "Volt coil_lamp swing",
+    "Volt feature independent background objects",
+    "Volt circuit score readout"
+  ],
+  "nodes": [
+    {
+      "label": "Volt base independent background objects",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt window sky lightning",
+      "rotation": 0,
+      "alpha": 0,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt gear_big rotate",
+      "rotation": 0.12013101242308802,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt gear_small rotate",
+      "rotation": -0.19657802032868946,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt lamp swing",
+      "rotation": 0.008306270897086169,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt cables pinned cable mesh",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt electrodes arc",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt test_tubes bubble",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt indicators glow",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt procedural arcs bubbles and instrument lights",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt feature independent background objects",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt flywheel rotate",
+      "rotation": 92.87965091364048,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt tesla_coil arc",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt switch_panel glow",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt oscilloscope screen",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt coil_lamp swing",
+      "rotation": 0.0009302876348288603,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt roof_cable pinned cable mesh",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt procedural arcs bubbles and instrument lights",
+      "rotation": 0,
+      "alpha": 1,
+      "sceneFilters": []
+    },
+    {
+      "label": "Volt BET anchor",
+      "rotation": 0,
+      "alpha": 1,
+      "bounds": {
+        "left": 919.3333470324676,
+        "top": 643.3333429197471,
+        "width": 164.00000244379032,
+        "height": 65.33333430687578
+      },
+      "sceneFilters": []
+    }
+  ],
+  "texts": [
+    "14:27",
+    "VOLT MONSTER",
+    "VOLT MONSTER",
+    "BALANCE",
+    "—",
+    "WIN",
+    "$234.60",
+    "BET",
+    "$100.00"
+  ],
+  "seenTexts": [
+    "VOLT",
+    "MONSTER",
+    "5X5, 30 LINES — MAX WIN 10,000X",
+    "LOADING 0%",
+    "3, 4 OR 5 SCATTERS AWARD 10, 12 OR 15 FREE SPINS",
+    "LOADING 8%",
+    "LOADING 20%",
+    "LOADING 44%",
+    "3-5",
+    "FREE SPINS",
+    "3 / 4 / 5 Scatters award 10, 12, 15 Free Spins.",
+    "32X",
+    "VOLT METER",
+    "Winning free spins turn the meter. The highest multiplier stays.",
+    "TESLA WHEEL",
+    "8X",
+    "14X",
+    "4X",
+    "2X",
+    "10X",
+    "16X",
+    "1X",
+    "3,000X",
+    "May appear after a base round. LEVEL UP reaches four tiers.",
+    "PRESS ANYWHERE TO CONTINUE",
+    "6X",
+    "12X",
+    "14:22",
+    "VOLT MONSTER",
+    "BALANCE",
+    "—",
+    "WIN",
+    "$0.00",
+    "BET",
+    "$100.00",
+    "14:23",
+    "10",
+    "AWARDED",
+    "1 / 10",
+    "14:24",
+    "CLICK TO SPIN",
+    "$1.80",
+    "$0.24",
+    "$0.98",
+    "$1.70",
+    "$2.45",
+    "$3.13",
+    "$3.60",
+    "2 / 10",
+    "$0.89",
+    "$3.43",
+    "14:25",
+    "$0.78",
+    "$1.47",
+    "$2.21",
+    "$2.92",
+    "3 / 10",
+    "$5.98",
+    "$7.20",
+    "4 / 10",
+    "5 / 10",
+    "$0.57",
+    "$1.11",
+    "$1.61",
+    "6 / 10",
+    "$7.92",
+    "$9.00",
+    "7 / 10",
+    "$0.86",
+    "$1.95",
+    "$3.05",
+    "$4.18",
+    "$5.21",
+    "$6.26",
+    "8 / 10",
+    "$10.52",
+    "$14.57",
+    "$16.20",
+    "9 / 10",
+    "10 / 10",
+    "14:26",
+    "$84.00",
+    "$37.80",
+    "$12.60",
+    "$0.87",
+    "$3.36",
+    "$5.84",
+    "$8.43",
+    "$11.05",
+    "$13.43",
+    "$15.85",
+    "$18.41",
+    "$20.88",
+    "$23.59",
+    "$26.09",
+    "$28.59",
+    "$31.06",
+    "$33.49",
+    "$36.11",
+    "$38.69",
+    "$41.07",
+    "$43.64",
+    "$46.12",
+    "$48.67",
+    "$51.27",
+    "$53.85",
+    "$56.16",
+    "$58.77",
+    "$61.31",
+    "$63.84",
+    "$66.43",
+    "$68.95",
+    "$71.46",
+    "$73.80",
+    "$76.45",
+    "$78.87",
+    "$81.42",
+    "$83.91",
+    "$86.53",
+    "$89.01",
+    "$91.53",
+    "$93.99",
+    "$96.59",
+    "$98.98",
+    "$101.53",
+    "$104.06",
+    "$106.66",
+    "$109.15",
+    "$111.74",
+    "$114.28",
+    "$116.73",
+    "$218.40",
+    "$57.86",
+    "$222.04",
+    "TOTAL WIN",
+    "$3.29",
+    "$7.37",
+    "$11.29",
+    "$15.08",
+    "$18.83",
+    "$22.88",
+    "$26.62",
+    "$30.56",
+    "$34.53",
+    "$38.52",
+    "$42.51",
+    "$46.33",
+    "$50.29",
+    "$54.08",
+    "$58.04",
+    "$61.84",
+    "$65.93",
+    "$69.81",
+    "$73.63",
+    "$77.68",
+    "$81.40",
+    "$85.39",
+    "$89.15",
+    "$93.31",
+    "$97.11",
+    "$101.00",
+    "$104.88",
+    "$109.03",
+    "$112.80",
+    "$116.80",
+    "$120.63",
+    "$124.51",
+    "$128.42",
+    "$132.40",
+    "$136.30",
+    "$140.15",
+    "$144.13",
+    "$148.12",
+    "$151.82",
+    "$155.82",
+    "$160.01",
+    "$163.44",
+    "$167.44",
+    "$171.48",
+    "$175.41",
+    "$179.31",
+    "$183.16",
+    "$187.21",
+    "$191.26",
+    "$195.03",
+    "$198.86",
+    "$202.78",
+    "$206.67",
+    "$210.53",
+    "$214.47",
+    "$218.41",
+    "$222.33",
+    "$226.06",
+    "$230.16",
+    "$233.89",
+    "$234.60",
+    "14:27"
+  ],
+  "errors": [],
+  "requests": [
+    "/bet/replay/VoltMonster/1/bonus/0"
+  ]
+}

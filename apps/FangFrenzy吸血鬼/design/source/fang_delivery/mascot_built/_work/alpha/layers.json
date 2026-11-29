@@ -1,0 +1,114 @@
+{
+ "width": 1024,
+ "height": 1536,
+ "layers": {
+  "arm_l": {
+   "file": "arm_l.png",
+   "bbox": [
+    225,
+    573,
+    399,
+    1065
+   ]
+  },
+  "arm_r": {
+   "file": "arm_r.png",
+   "bbox": [
+    625,
+    573,
+    799,
+    1065
+   ]
+  },
+  "cape_back": {
+   "file": "cape_back.png",
+   "bbox": [
+    160,
+    390,
+    864,
+    1450
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "bbox": [
+    398,
+    211,
+    659,
+    528
+   ]
+  },
+  "head_blink": {
+   "file": "head_blink.png",
+   "bbox": [
+    365,
+    211,
+    646,
+    528
+   ]
+  },
+  "head_laugh": {
+   "file": "head_laugh.png",
+   "bbox": [
+    399,
+    211,
+    648,
+    528
+   ]
+  },
+  "head_scared": {
+   "file": "head_scared.png",
+   "bbox": [
+    402,
+    211,
+    645,
+    528
+   ]
+  },
+  "leg_l": {
+   "file": "leg_l.png",
+   "bbox": [
+    335,
+    930,
+    499,
+    1450
+   ]
+  },
+  "leg_r": {
+   "file": "leg_r.png",
+   "bbox": [
+    525,
+    930,
+    689,
+    1450
+   ]
+  },
+  "neck": {
+   "file": "neck.png",
+   "bbox": [
+    478,
+    478,
+    546,
+    623
+   ]
+  },
+  "pelvis": {
+   "file": "pelvis.png",
+   "bbox": [
+    400,
+    880,
+    624,
+    1030
+   ]
+  },
+  "torso": {
+   "file": "torso.png",
+   "bbox": [
+    362,
+    510,
+    662,
+    955
+   ]
+  }
+ }
+}

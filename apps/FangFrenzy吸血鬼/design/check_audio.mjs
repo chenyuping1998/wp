@@ -11,6 +11,8 @@ for(const [name,file] of files)if(!fs.existsSync(path.join(root,'static/assets/a
 for(const call of src.matchAll(/playCn(?:Sfx|Loop)\(\s*'([^']+)'/g))if(!files.has(call[1]))throw new Error(`unknown cue ${call[1]}`);
 if(/jungle\/|reel_stop',\s*rate/.test(src))throw new Error('legacy audio reference');
 for(let i=1;i<=5;i++)if(!files.has(`reel_stop_${i}`))throw new Error('five independent reel stops required');
-const check=spawnSync(process.env.PYTHON??'python',[path.join(root,'design/verify_mummy_audio.py')],{encoding:'utf8'});
-process.stdout.write(check.stdout??'');if(check.status!==0){process.stderr.write(check.stderr??'');process.exit(1);}
+// v3 (2026-11-28): every cue is fang3/, arranged from recordings by design/build_fang_audio_v3.py
+if([...files.values()].some(f=>!f.startsWith('fang3/')))throw new Error('cue outside fang3/ (no Mummy or synthetic v2 files)');
+if(!/fang3\/\$\{which/.test(src))throw new Error('BGM not on fang3/');
+const v3=spawnSync(process.env.PYTHON??'python',[path.join(root,'design/verify_fang_audio_v3.py')],{encoding:'utf8'});process.stdout.write(v3.stdout??'');if(v3.status!==0){process.stderr.write(v3.stderr??'');process.exit(1);}
 console.log(`check_audio: ${files.size} cues, provenance, mastering, loop seams and budget passed`);

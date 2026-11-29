@@ -1,0 +1,17 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_living_scene.zip",
+  "bytes": 18238800,
+  "sha256": "d175cf6969f86e4bfb6b188a48b870ed09540d264e45fc71c3f330c79bad7a05",
+  "reports": {
+    "face": "design/preview_mummy_20261107/living_scene/face_verification.json",
+    "background": "design/preview_mummy_20261107/living_scene/ambience_verification.json",
+    "betComponent": "design/preview_mummy_20261107/living_scene/bet_component_verification.json",
+    "rumble": "design/source/mummy_delivery/audio/wheel_rumble_report.json",
+    "audio": "design/source/mummy_audio/verification.json",
+    "cloth": "design/source/mummy_delivery/mascot/flow/verification.json",
+    "clothSeams": "design/source/mummy_delivery/mascot/flow/seams_verification.json",
+    "arms": "design/source/mummy_delivery/mascot/arm_verification.json",
+    "uiWheel": "design/source/mummy_delivery/ui_wheel_verification.json",
+    "runtime": "design/source/mummy_delivery/runtime_verification.json"
+  }
+}

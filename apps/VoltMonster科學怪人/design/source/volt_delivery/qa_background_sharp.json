@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "moving": [
+    "Volt gear_big rotate",
+    "Volt gear_small rotate",
+    "Volt lamp swing",
+    "Volt window sky lightning"
+  ],
+  "scenes": [
+    {
+      "alpha": 1,
+      "label": "Volt base independent background objects",
+      "rotation": 0,
+      "sceneFilters": []
+    }
+  ]
+}

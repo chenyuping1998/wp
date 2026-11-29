@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "stops": 69,
+  "sectorVertexSamples": 15316,
+  "samplesOutsidePaintedChannel": 0,
+  "oldRectangularTileOutsideSamples": 1543,
+  "oldInkSamples": 4539,
+  "layout": {
+    "innerRadius": 0.318,
+    "outerRadius": 0.39,
+    "labelRadius": 0.354,
+    "labelSize": 0.044,
+    "plateSize": 0.095,
+    "plateY": -0.006,
+    "resultScale": 1.1,
+    "visibleSegments": 7,
+    "minAngle": 0.4537856055185257,
+    "maxAngle": 2.6878070480712677
+  },
+  "method": "Every visible TypeScript plate across nine strip positions and every 0.01 stop offset from -0.34 to +0.34, sampled against the production arch texture"
+}

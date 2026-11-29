@@ -1,0 +1,23 @@
+{
+  "previews": [
+    {
+      "scene": "base",
+      "file": "background_base_v2.gif",
+      "frames": 80,
+      "bytes": 5655975
+    },
+    {
+      "scene": "feature",
+      "file": "background_feature_v2.gif",
+      "frames": 80,
+      "bytes": 8964144
+    },
+    {
+      "scene": "hold",
+      "file": "background_hold_v2.gif",
+      "frames": 80,
+      "bytes": 4546099
+    }
+  ],
+  "description": "Eight-second excerpts of the runtime background animation"
+}

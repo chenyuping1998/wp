@@ -23,6 +23,7 @@ const load = (f) => import(pathToFileURL(path.join(appRoot, 'src/game', f)).href
 const idle = await load('idleBreathe.ts');
 const land = await load('landMotion.ts');
 const tease = await load('anticipationFocus.ts');
+const { createReelBlur } = await load('reelMotion.ts');
 
 let failures = 0;
 const fail = (m) => {
@@ -70,16 +71,50 @@ const ok = (m) => console.log(`  ok ${m}`);
 		if (off > 1e-6) fail(`land ${s}: not at rest at ${land.LAND_MS}ms (${KEYS.map((k) => k + ' ' + end[k].toFixed(4)).join(' ')})`);
 	}
 	ok(`land: all ${land.LAND_SYMBOLS.length + 1} landings at rest by ${land.LAND_MS}ms`);
- // Mummy brief: a shared 750ms seven-key landing; identity is in the win acting.
- if(land.LAND_MS!==750)fail('mummy landing must last750ms');
- const first=land.landFrame('H1',125),second=land.landFrame('H1',250);
- if(first.dy>=0||second.dy<=0)fail('landing lacks authored up/down rebound');
- const scatter=land.landFrame('S',250);
- if(scatter.dy!==0||scatter.sx!==1||scatter.sy!==1)fail('Scatter should sweep light without jumping');
- else ok('mummy landing:750ms curve, Scatter stationary, one landing layer');
+ // Raygun-style stop: the reel rebounds; the art catches a short warm light.
+ if(land.LAND_MS!==300)fail('mummy landing must settle in 300ms');
+ const first=land.landFrame('H1',0),second=land.landFrame('H1',65);
+ if(first.sy>=1||second.sy<=1)fail('landing lacks compact squash and recovery');
+ for(const name of [...land.LAND_SYMBOLS,'S']) {
+  if(land.landFrame(name,32).bloom<.3)fail(`${name}: missing impact highlight`);
+  if(land.landFrame(name,210).bloom!==0)fail(`${name}: highlight outlasts the stop`);
+ }
+ const scatter=land.landFrame('S',65);
+ if(scatter.dy!==0||scatter.dx!==0||scatter.sx!==scatter.sy)fail('Scatter pop should keep its centre and aspect ratio');
+ for(const name of [...land.LAND_SYMBOLS,'S']) {
+  const pop=land.landFrame(name,80);
+  if(pop.sx<=1.025||pop.sy<=1.025)fail(`${name}: reveal lacks a small enlargement`);
+  for(let t=0;t<=land.LAND_MS;t+=5){
+   const f=land.landFrame(name,t);
+   if(f.sx>1.1||f.sy>1.1||f.dx!==0||f.dy!==0)fail(`${name}: reveal moves too far from its cell`);
+  }
+ }
+ ok('mummy landing:300ms reveal pop, fixed centre, short impact light');
 }
 
 // ── TEASE ─────────────────────────────────────────────────────────────────────
+{
+	const sweep = (fps) => {
+		const blur = createReelBlur(118), key = {};
+		let amount = 0;
+		for (let i = 0; i <= fps / 2; i++) {
+			const now = i * 1000 / fps;
+			amount = blur.sample({ now, offset: now * 4.4, key, motion: 'spinning' });
+		}
+		return { blur, amount };
+	};
+	const a = sweep(30), b = sweep(60);
+	if (Math.abs(a.amount - b.amount) > 0.01) fail('reel blur varies with frame rate');
+	if (b.amount < 18 || b.amount > 24) fail('reel sweep is too sharp or unbounded');
+	const rebased = b.blur.sample({ now: 516, offset: -8000, key: {}, motion: 'spinning' });
+	if (rebased !== b.amount) fail('padding exchange flashes the reel blur');
+	const impact = b.blur.sample({ now: 532, offset: -110, key: {}, motion: 'bouncing' });
+	if (impact > 2) fail('impact blur hides the short landing light');
+	if (b.blur.sample({ now: 548, offset: -118, key: {}, motion: 'stopped' }) !== 0)
+		fail('settled reel retains blur');
+	ok('reel blur: stable at 30/60fps, padding-safe, sharp on impact and at rest');
+}
+
 {
 	for (const tier of [1, 2]) {
 		for (let r = 1; r < 5; r++)

@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "canvas": 256,
+  "parts": {
+    "fangBatBody": "bat_body",
+    "fangBatBlink": "bat_blink",
+    "fangBatWingL": "bat_wing_l",
+    "fangBatWingR": "bat_wing_r",
+    "fangGobletBody": "goblet_body",
+    "fangGobletUmbrella": "goblet_umbrella",
+    "fangGobletStraw": "goblet_straw",
+    "fangGobletLiquid": "goblet_liquid",
+    "fangGarlicBody": "garlic_body",
+    "fangGarlicBlink": "garlic_blink",
+    "fangGarlicGrin": "garlic_grin",
+    "fangGarlicSprout": "garlic_sprout",
+    "fangGarlicCloveL": "garlic_clove_l",
+    "fangGarlicCloveR": "garlic_clove_r",
+    "fangWildBody": "wild_body",
+    "fangWildHead": "wild_head",
+    "fangWildHeadBlink": "wild_head_blink",
+    "fangWildHeadLaugh": "wild_head_laugh",
+    "fangWildHeadScared": "wild_head_scared"
+  },
+  "static": {
+    "gbH2": "h2",
+    "gbH3": "h3",
+    "gbH4": "h4",
+    "gbW": "w"
+  },
+  "staticParts": {
+    "h2": [
+      "goblet_body",
+      "goblet_liquid",
+      "goblet_umbrella",
+      "goblet_straw"
+    ],
+    "h3": [
+      "garlic_clove_l",
+      "garlic_clove_r",
+      "garlic_body",
+      "garlic_sprout"
+    ],
+    "h4": [
+      "bat_wing_l",
+      "bat_wing_r",
+      "bat_body"
+    ],
+    "w": [
+      "wild_body",
+      "wild_head"
+    ]
+  },
+  "pivots": {
+    "batWingL": [
+      103,
+      146
+    ],
+    "batWingR": [
+      153,
+      146
+    ],
+    "gobletFoot": [
+      128,
+      239
+    ],
+    "umbrella": [
+      163,
+      87
+    ],
+    "straw": [
+      79,
+      84
+    ],
+    "liquid": [
+      128,
+      86
+    ],
+    "garlicRoot": [
+      128,
+      230
+    ],
+    "sprout": [
+      124,
+      92
+    ],
+    "cloveL": [
+      104,
+      228
+    ],
+    "cloveR": [
+      152,
+      228
+    ],
+    "wildNeck": [
+      128,
+      148
+    ]
+  }
+}

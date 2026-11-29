@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "method": "Actual InlineBetMenu.svelte mounted in local Vite fixture; mock amounts only; observed via in-app browser",
+  "desktop": {"passed":true,"viewport":[1280,720],"options":60,"buttonHeight":52,"scrollHeight":1796,"viewportHeight":286,"lastAmountSelected":true,"selectedAmountRestored":true,"escapeClosed":true,"bounds":[848,168,408,460]},
+  "mobile": {"passed":true,"viewport":[390,844],"options":60,"buttonHeight":52,"scrollHeight":1796,"viewportHeight":286,"lastAmountSelected":true,"selectedAmountRestored":true,"escapeClosed":true,"bounds":[12,292,366,460]},
+  "realBetsSent": false
+}

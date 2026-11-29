@@ -1,0 +1,380 @@
+{
+  "result": {
+    "stops": [
+      {
+        "reel": 0,
+        "ms": 1158
+      },
+      {
+        "reel": 1,
+        "ms": 1406
+      },
+      {
+        "reel": 2,
+        "ms": 1655
+      },
+      {
+        "reel": 3,
+        "ms": 1855
+      },
+      {
+        "reel": 4,
+        "ms": 2095
+      }
+    ],
+    "motions": [
+      "stopped",
+      "stopped",
+      "stopped",
+      "stopped",
+      "stopped"
+    ],
+    "symbols": [
+      [
+        "L1",
+        "H3",
+        "L5",
+        "L4",
+        "H1",
+        "L3",
+        "L2"
+      ],
+      [
+        "H1",
+        "H3",
+        "H4",
+        "L2",
+        "L1",
+        "L5",
+        "H2"
+      ],
+      [
+        "H3",
+        "H1",
+        "L4",
+        "S",
+        "L3",
+        "H2",
+        "L5"
+      ],
+      [
+        "L4",
+        "L2",
+        "H2",
+        "L3",
+        "H3",
+        "L1",
+        "L4"
+      ],
+      [
+        "L3",
+        "L5",
+        "W",
+        "H4",
+        "H1",
+        "L2",
+        "L1"
+      ]
+    ]
+  },
+  "modes": [
+    {
+      "mode": "freegame",
+      "ms": 1846,
+      "stopped": true,
+      "static": true
+    },
+    {
+      "mode": "holdandspin",
+      "ms": 3148,
+      "stopped": true,
+      "static": true
+    },
+    {
+      "mode": "interrupted",
+      "ms": 595,
+      "stopped": true,
+      "static": true
+    },
+    {
+      "mode": "consecutive",
+      "ms": 1844,
+      "stopped": true,
+      "static": true
+    }
+  ],
+  "sand": {
+    "visible": true,
+    "renderable": true,
+    "bounds": {
+      "type": "rectangle",
+      "x": -403.7124841545307,
+      "y": 397.33311303717636,
+      "width": 1973.1293919715804,
+      "height": 394.21961598466265
+    },
+    "parents": [
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "Sprite",
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "mummy drifting sand",
+            "z": 0,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "x": 1221.2528509455626,
+        "y": 612.391765980475,
+        "alpha": 0,
+        "w": 111.14932000000348
+      },
+      {
+        "x": 1243.9798437679149,
+        "y": 602.4820764766422,
+        "alpha": 0,
+        "w": 113.41122476190824
+      },
+      {
+        "x": 1274.2412117290237,
+        "y": 593.6810941346359,
+        "alpha": 0,
+        "w": 115.67312952381299
+      }
+    ],
+    "count": 262,
+    "finite": true,
+    "puffs": 22,
+    "vortex": 114
+  },
+  "reduced": {
+    "visible": false,
+    "renderable": true,
+    "bounds": {
+      "type": "rectangle",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "parents": [
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "Sprite",
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "mummy drifting sand",
+            "z": 0,
+            "visible": false
+          }
+        ]
+      },
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "x": 1220.5215794064493,
+        "y": 612.0183431985294,
+        "alpha": 0,
+        "w": 111.26731000000352
+      },
+      {
+        "x": 1242.948169324287,
+        "y": 602.0586985817342,
+        "alpha": 0,
+        "w": 113.52921476190828
+      },
+      {
+        "x": 1273.0752044609947,
+        "y": 593.1956716834306,
+        "alpha": 0,
+        "w": 115.79111952381302
+      }
+    ],
+    "count": 262,
+    "finite": true,
+    "puffs": 22,
+    "vortex": 114
+  },
+  "portrait": {
+    "visible": true,
+    "renderable": true,
+    "bounds": {
+      "type": "rectangle",
+      "x": -849.2527353864166,
+      "y": 434.04135985986545,
+      "width": 2071.572120640637,
+      "height": 407.3624443207427
+    },
+    "parents": [
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "Sprite",
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": "mummy drifting sand",
+            "z": 0,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "label": null,
+        "alpha": 1,
+        "visible": true,
+        "children": [
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          },
+          {
+            "label": null,
+            "z": 0,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "x": 1339.4746871834234,
+        "y": 870.3051072801675,
+        "alpha": 0,
+        "w": 30.636440000004768
+      },
+      {
+        "x": 1342.8190801768799,
+        "y": 863.1253282490069,
+        "alpha": 0,
+        "w": 32.89834476190952
+      },
+      {
+        "x": 1345.422637731743,
+        "y": 856.0801171321838,
+        "alpha": 0,
+        "w": 35.16024952381427
+      }
+    ],
+    "count": 262,
+    "finite": true,
+    "puffs": 22,
+    "vortex": 114
+  },
+  "errors": []
+}

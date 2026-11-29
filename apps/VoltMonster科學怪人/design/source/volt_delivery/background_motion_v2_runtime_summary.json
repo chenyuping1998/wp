@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "base",
+    "errors": 0,
+    "filaments": 3,
+    "unfiltered": true
+  },
+  {
+    "mode": "feature",
+    "errors": 0,
+    "filaments": 3,
+    "unfiltered": true
+  },
+  {
+    "mode": "hold",
+    "errors": 0,
+    "filaments": 2,
+    "unfiltered": true
+  }
+]

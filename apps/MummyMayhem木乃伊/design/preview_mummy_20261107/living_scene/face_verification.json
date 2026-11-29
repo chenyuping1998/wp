@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "frames": 2021,
+  "restPoseMaxError": 0.00006103515625,
+  "triangleInversions": 0,
+  "minAreaRatio": 0.7080248677445725,
+  "maxAreaRatio": 1.2640031554131124,
+  "pupilHorizontalTravel": 12.999446868896484,
+  "clips": [
+    "face_scan",
+    "face_greet",
+    "face_focus",
+    "face_react"
+  ]
+}

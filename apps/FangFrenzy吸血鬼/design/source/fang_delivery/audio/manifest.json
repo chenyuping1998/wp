@@ -1,0 +1,282 @@
+[
+  {
+    "file": "bgm_main.ogg",
+    "loop": true,
+    "bgm": true,
+    "sha256": "e8780b04aaa29ab8051b02de329f9138ec1cfcba3b1899649c1b44ebd6c2b6a7",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bgm_main.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bgm_freespin.ogg",
+    "loop": true,
+    "bgm": true,
+    "sha256": "2260820e1a805a8fe55758016ec4e5f39a3f3576daaf85a66c45658e5fbec8a7",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bgm_freespin.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bgm_hold.ogg",
+    "loop": true,
+    "bgm": true,
+    "sha256": "8164de4825a2cf093c13384495a60be2b4c48d65d3720742f9ae7d4fe39264e6",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bgm_hold.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "count_wave.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "f593d4ccb47358ba042e55fed1c9dea7c18ae519950b673bddaa6d3e4b4da701",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/count_wave.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "count_laugh.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "67c524bb9d3d6a9212cc8f4d3a17a0c9cca69420f61d2dbcb98b104b34ad9cf8",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/count_laugh.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "count_cheer.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "0454e7f565d3f6bc717cd0caa89dae1f0d69d9ebace5c3cb3be8e7ac09227f68",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/count_cheer.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "count_scared.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "4a3c02b3c3409e9e25d0e47d7084493fd9dcac975196dbb4e03980b01fb798f0",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/count_scared.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "cape_sweep.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "bd92cc3152eb524aaf61867324bd972d2de204ad7994df2b41272e5af599439c",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/cape_sweep.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_rise.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "0d427181f72387d612701ceed39cbeff1b604e2839085882fd176d4ef6ab7243",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_rise.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_fly.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "38f3a47f9ba1835e3e778d1b3919df8c4b3fa29089cb00944eec882e8bad949a",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_fly.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_sink.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "d76fb0a55b0926cc5525e49cc06efffad772bbf2156170094dcb1fa70422b643",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_sink.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_press.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "44a878d2aeb88cd5adebf1e4693559f7a2b2a25588b4a90e3e0560af4db4ddae",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_press.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_tick.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "97194fc7b9285ead0db955ea3ec0b2aa89aac54505ea7294eb5e1aec2da6e787",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_tick.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_tick.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "5ff9734ee2f517751672826ce2797c2474ff7b942953d726740d0512d500cfcf",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_tick.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "bat_stop.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "13ad8245de152564ea124598899bbf39b2727f3e55e21e1ddc7b76fd9d6b98cd",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/bat_stop.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_stop.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "51b94fc3063f4ddd98dc5c23af2f520365c3a1b9ff146c004ddd045b60271dd4",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_stop.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_line.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "9add9d60a1cbf7c039788f07da3a736e31d885b216732310aadb5b2a04836f77",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_line.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_intro.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "f96e3499570cb47155004c12e0624be7a8add0d94573ae5b74c6a9aafa15f35f",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_intro.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_level1.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "609cc1f06455a8a1ec5d8901f12670a35c623ebb84e54fd2902e417e1f64a498",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_level1.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_level2.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "2645a3de76de1c7702f48536e5766a5af88177a3a68edd55de7c7438630064b2",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_level2.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "moon_level3.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "28599f2e2201ce37efa9b7650a3c30c9c77daafac19f0653bd55508dd08fb5cb",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/moon_level3.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_show.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "4198f7bb63a0abc93b78073583b17bc36d21e021e539100ebe42af9512503292",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_show.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_start.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "5652a06a433678589eca4c9e76cce4a4ffdcbb87a969a301ea1bc71f5aeeb728",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_start.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_levelup.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "456cc66dc868b69cf3d3fa4f39f8232571b6566d7ede7b6b4bcdc5e82c212066",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_levelup.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_win_1.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "ba9ba9b42c3ffb13a8301352f1f5cc4476e0041a4b8e19fcf9c44f8db93885e6",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_win_1.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_win_2.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "50f87268f6ddde9ba739f290e8c2bb6de19ceb6514abf2a31a152e2d44a67ba8",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_win_2.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_win_3.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "5a72aa93b28a3a6b8c775d48fcf3933d16c0da64da6be9277a8d0d0442096c0b",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_win_3.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "sun_win_4.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "0242622bc4441d52c2e9e5bcce29447acb9c891ad25c7685bd03d44f265139f1",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/sun_win_4.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "win_big.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "5abff1ec8b287f5fc55ae92a69ba03033e46d647a1d18093f1523878b1c9eb4a",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/win_big.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "win_super.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "64d3e5d8cd18fe050894d47c312c2c270c838bb03aa57ca5bcdce2b9178db112",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/win_super.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "win_mega.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "12d69ce9663df2b1b84a821de392691e0078b2af8d23461a46871cb2ee362c42",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/win_mega.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "win_epic.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "1bf46c8702c14cf8c1e203f41ecdc407eaa59d71798fd7d83db22385c7455064",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/win_epic.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "win_max.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "a7573726a190ed1684f1087932e1d9af0c0b7012639cc94f2c382c3bab9ba3b5",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/win_max.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "fg_trigger.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "a415e6093b39b4279018cc2b35bf2050e63d3a5c7330701a9a5d46740e1351a2",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/fg_trigger.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  },
+  {
+    "file": "fg_intro.ogg",
+    "loop": false,
+    "bgm": false,
+    "sha256": "50952005671836016ef210d0ee35c33df01f487e45c26f0bd4cb7593e3eb80e4",
+    "source_file": "design/source/fang_delivery/audio/masters_v2/fg_intro.wav",
+    "provenance": "CC0 instrument and foley recordings (VCSL, BigSoundBank), arranged for this game; reverb computed"
+  }
+]

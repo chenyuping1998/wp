@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "frames": 13274,
+  "minArea": 0.8638951342304547,
+  "maxArea": 1.186383472122755,
+  "maxPinError": 0.0000152587890625,
+  "maxTravel": 11.043392314197524,
+  "gustPeriodMs": 17000,
+  "stoneLandmarksPinned": true,
+  "method": "Production geometry over two gusts; cloth/fire at 30 fps including win draught; foliage/drapes at 15 fps"
+}

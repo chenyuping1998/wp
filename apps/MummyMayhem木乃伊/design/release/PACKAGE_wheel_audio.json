@@ -1,0 +1,41 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_wheel_audio.zip",
+  "bytes": 18380255,
+  "sha256": "b71e34532e11b2969bac9def9b5835c3896931e52649ec224c5b138fb1a0a919",
+  "reports": {
+    "components": "design/preview_mummy_20261107/layout_review/component_verification.json",
+    "arcClearance": "design/preview_mummy_20261107/layout_review/arc_clearance_verification.json",
+    "uiWheel": "design/source/mummy_delivery/ui_wheel_verification.json",
+    "face": "design/preview_mummy_20261107/living_scene/face_verification.json",
+    "background": "design/preview_mummy_20261107/living_scene/ambience_verification.json",
+    "audio": "design/source/mummy_audio/verification.json",
+    "clothSeams": "design/source/mummy_delivery/mascot/flow/seams_verification.json",
+    "runtime": "design/source/mummy_delivery/runtime_verification.json",
+    "wheelVolume": "design/source/mummy_delivery/audio/wheel_volume_verification.json"
+  },
+  "changes": [
+    "Scoped legacy selected-label rule to shared buttons; gold BET cells retain dark numerals, including hover",
+    "Local Buy/Activate confirmation matches charcoal, gold and Nunito UI; existing balance guard, mode activation and events retained",
+    "Big-win amount y increased from 0.16 to 0.23 of plaque height",
+    "Scarab centre multiplier uses centred anchor and optical well offset; flying numeral matches its final position, size, anchor and rotation",
+    "Restored original mummyTile/mummyTileHot/mummyTileTop carved stone textures, each masked to its inset annular footprint; bevel rims and a restrained gold result glaze preserve material detail.",
+    "Multiplier numeral tiers: 2/4 ivory, 6/8 gold, 10/12 orange, 14/16 rose, 32 violet. The strip, flyer and held result use the same colour for each value.",
+    "Raised general/sun wheel ticks by 5.35/5.46dB; general wheel stop by 3.15dB, multiplier selection by 3.52dB; sun stop/result by 2.63dB. Original player SFX controls and master compressor retained."
+  ],
+  "previews": [
+    "bet_desktop.jpg",
+    "bet_mobile.jpg",
+    "confirm_desktop.jpg",
+    "confirm_mobile.jpg",
+    "wheel_result.jpg",
+    "big_win.jpg",
+    "wheel_tiles_result.jpg",
+    "wheel_stone_tiers_low.jpg",
+    "wheel_stone_tiers_high.jpg",
+    "wheel_stone_tiers_held.jpg"
+  ],
+  "previewDirectory": "design/preview_mummy_20261107/layout_review",
+  "validationScope": "Decoded wheel cue gain/headroom audit and A/B demo; licensed audio checks; type baseline and production build. Earlier geometry/DOM/visual reports retained. No live Stake end-to-end test.",
+  "typeDiagnostics": 22,
+  "audioPreview": "design/source/mummy_delivery/audio/wheel_volume_before_after.wav"
+}

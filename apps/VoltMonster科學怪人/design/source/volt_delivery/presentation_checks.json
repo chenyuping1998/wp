@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "transitionFrames": 264,
+  "viewports": 4,
+  "coverMs": 650,
+  "durationMs": 1300,
+  "longestWinMs": 1500,
+  "timingCases": 44,
+  "checks": [
+    "opaque scene handoff",
+    "finite geometry",
+    "mobile bounds/budget",
+    "winning path endpoints",
+    "last-symbol normal/turbo completion",
+    "turbo changes during a win"
+  ]
+}

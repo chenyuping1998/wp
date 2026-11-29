@@ -1,0 +1,30 @@
+{
+ "skeleton": "../static/assets/spines/mummyCat/mummyCat.json",
+ "keep": "source/mummyCat_preamp.json",
+ "moves": [
+  "cheer",
+  "laugh",
+  "flex",
+  "fistPump",
+  "clap",
+  "dance",
+  "dance2",
+  "wave",
+  "shock",
+  "jolt",
+  "disappoint",
+  "sigh",
+  "throw",
+  "point",
+  "pointLoop",
+  "anticipate",
+  "nod",
+  "peek",
+  "egypt"
+ ],
+ "arms_as_is": [
+  "laugh",
+  "clap",
+  "anticipate"
+ ]
+}

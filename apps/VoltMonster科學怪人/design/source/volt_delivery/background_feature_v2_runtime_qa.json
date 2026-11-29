@@ -1,0 +1,1282 @@
+{
+  "audio": {
+    "active": [
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "loop": true
+      }
+    ],
+    "decoded": [
+      {
+        "duration": 0.185,
+        "file": "/assets/audio/volt/button.wav"
+      },
+      {
+        "duration": 0.3019791666666667,
+        "file": "/assets/audio/volt/reel_stop_1.wav"
+      },
+      {
+        "duration": 0.338,
+        "file": "/assets/audio/volt/reel_stop_4.wav"
+      },
+      {
+        "duration": 0.35,
+        "file": "/assets/audio/volt/reel_stop_5.wav"
+      },
+      {
+        "duration": 0.67,
+        "file": "/assets/audio/volt/spin.wav"
+      },
+      {
+        "duration": 0.64,
+        "file": "/assets/audio/volt/plasma_land_2.wav"
+      },
+      {
+        "duration": 0.73,
+        "file": "/assets/audio/volt/plasma_land_4.wav"
+      },
+      {
+        "duration": 0.7749791666666667,
+        "file": "/assets/audio/volt/plasma_land_5.wav"
+      },
+      {
+        "duration": 0.38,
+        "file": "/assets/audio/volt/current_line.wav"
+      },
+      {
+        "duration": 0.5949791666666666,
+        "file": "/assets/audio/volt/plasma_land_1.wav"
+      },
+      {
+        "duration": 0.92,
+        "file": "/assets/audio/volt/win_small.wav"
+      },
+      {
+        "duration": 0.42,
+        "file": "/assets/audio/volt/monster_land.wav"
+      },
+      {
+        "duration": 0.13497916666666668,
+        "file": "/assets/audio/volt/volt_tick.wav"
+      },
+      {
+        "duration": 0.326,
+        "file": "/assets/audio/volt/reel_stop_3.wav"
+      },
+      {
+        "duration": 0.31397916666666664,
+        "file": "/assets/audio/volt/reel_stop_2.wav"
+      },
+      {
+        "duration": 0.25,
+        "file": "/assets/audio/volt/volt_press.wav"
+      },
+      {
+        "duration": 0.79,
+        "file": "/assets/audio/volt/volt_lift.wav"
+      },
+      {
+        "duration": 0.685,
+        "file": "/assets/audio/volt/plasma_land_3.wav"
+      },
+      {
+        "duration": 1.57,
+        "file": "/assets/audio/volt/win_medium.ogg"
+      },
+      {
+        "duration": 0.24,
+        "file": "/assets/audio/volt/tesla_count.wav"
+      },
+      {
+        "duration": 0.72,
+        "file": "/assets/audio/volt/volt_stop.wav"
+      },
+      {
+        "duration": 0.51,
+        "file": "/assets/audio/volt/volt_transfer.wav"
+      },
+      {
+        "duration": 0.55,
+        "file": "/assets/audio/volt/energy_coin_land.wav"
+      },
+      {
+        "duration": 0.72,
+        "file": "/assets/audio/volt/tesla_stop.wav"
+      },
+      {
+        "duration": 0.13497916666666668,
+        "file": "/assets/audio/volt/tesla_tick.wav"
+      },
+      {
+        "duration": 0.28,
+        "file": "/assets/audio/volt/energy_pop.wav"
+      },
+      {
+        "duration": 0.53,
+        "file": "/assets/audio/volt/volt_lower.wav"
+      },
+      {
+        "duration": 1.09,
+        "file": "/assets/audio/volt/volt_charge_1.wav"
+      },
+      {
+        "duration": 1.26,
+        "file": "/assets/audio/volt/volt_charge_2.wav"
+      },
+      {
+        "duration": 1.43,
+        "file": "/assets/audio/volt/volt_charge_3.ogg"
+      },
+      {
+        "duration": 1.17,
+        "file": "/assets/audio/volt/bigwin_hit.wav"
+      },
+      {
+        "duration": 1.87,
+        "file": "/assets/audio/volt/tesla_award_1.ogg"
+      },
+      {
+        "duration": 2.37,
+        "file": "/assets/audio/volt/tesla_award_2.ogg"
+      },
+      {
+        "duration": 2.12,
+        "file": "/assets/audio/volt/win_big.ogg"
+      },
+      {
+        "duration": 2.67,
+        "file": "/assets/audio/volt/win_super.ogg"
+      },
+      {
+        "duration": 3.22,
+        "file": "/assets/audio/volt/win_mega.ogg"
+      },
+      {
+        "duration": 0.85,
+        "file": "/assets/audio/volt/win_panel.wav"
+      },
+      {
+        "duration": 2.87,
+        "file": "/assets/audio/volt/tesla_award_3.ogg"
+      },
+      {
+        "duration": 2.17,
+        "file": "/assets/audio/volt/fg_trigger.ogg"
+      },
+      {
+        "duration": 0.7,
+        "file": "/assets/audio/volt/energy_reset.wav"
+      },
+      {
+        "duration": 0.42,
+        "file": "/assets/audio/volt/energy_tally.wav"
+      },
+      {
+        "duration": 3.77,
+        "file": "/assets/audio/volt/win_epic.ogg"
+      },
+      {
+        "duration": 1.04,
+        "file": "/assets/audio/volt/monster_wave.wav"
+      },
+      {
+        "duration": 1.36,
+        "file": "/assets/audio/volt/monster_laugh.wav"
+      },
+      {
+        "duration": 2.67,
+        "file": "/assets/audio/volt/fg_intro.ogg"
+      },
+      {
+        "duration": 1.77,
+        "file": "/assets/audio/volt/win_cap.ogg"
+      },
+      {
+        "duration": 1.17,
+        "file": "/assets/audio/volt/voice_tesla_start.wav"
+      },
+      {
+        "duration": 1.29,
+        "file": "/assets/audio/volt/monster_cheer.wav"
+      },
+      {
+        "duration": 1.03,
+        "file": "/assets/audio/volt/voice_levelup_1.wav"
+      },
+      {
+        "duration": 1.025,
+        "file": "/assets/audio/volt/monster_disappoint.wav"
+      },
+      {
+        "duration": 1.03,
+        "file": "/assets/audio/volt/voice_levelup_2.wav"
+      },
+      {
+        "duration": 1.03,
+        "file": "/assets/audio/volt/voice_levelup_3.wav"
+      },
+      {
+        "duration": 0.92,
+        "file": "/assets/audio/volt/generator_rumble.wav"
+      },
+      {
+        "duration": 0.77,
+        "file": "/assets/audio/volt/win_rollup_end.wav"
+      },
+      {
+        "duration": 1.22,
+        "file": "/assets/audio/volt/tesla_start.wav"
+      },
+      {
+        "duration": 1.52,
+        "file": "/assets/audio/volt/tesla_show.ogg"
+      },
+      {
+        "duration": 1.52,
+        "file": "/assets/audio/volt/energy_shimmer.ogg"
+      },
+      {
+        "duration": 2,
+        "file": "/assets/audio/volt/volt_idle_loop.wav"
+      },
+      {
+        "duration": 1.57,
+        "file": "/assets/audio/volt/tesla_levelup.ogg"
+      },
+      {
+        "duration": 3.37,
+        "file": "/assets/audio/volt/tesla_award_4.ogg"
+      },
+      {
+        "duration": 4.32,
+        "file": "/assets/audio/volt/win_max.ogg"
+      },
+      {
+        "duration": 1.37,
+        "file": "/assets/audio/volt/lightning_sweep.wav"
+      },
+      {
+        "duration": 2,
+        "file": "/assets/audio/volt/reel_tension_loop.wav"
+      },
+      {
+        "duration": 2,
+        "file": "/assets/audio/volt/win_rollup_loop.wav"
+      },
+      {
+        "duration": 4,
+        "file": "/assets/audio/volt/tesla_wait_loop.wav"
+      },
+      {
+        "duration": 2,
+        "file": "/assets/audio/volt/tesla_score_loop.wav"
+      },
+      {
+        "duration": 76.8,
+        "file": "/assets/audio/volt/bgm_workshop.ogg"
+      },
+      {
+        "duration": 60,
+        "file": "/assets/audio/volt/bgm_overcharge.ogg"
+      }
+    ],
+    "fetched": [
+      {
+        "file": "/assets/audio/volt/button.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/spin.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_4.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_5.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_tick.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_count.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_stop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_coin_land.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_pop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_3.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_1.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_2.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_3.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_award_4.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bigwin_hit.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_big.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_super.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_mega.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_epic.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_max.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_panel.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_cap.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/fg_trigger.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/fg_intro.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_reset.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_tally.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_end.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_wave.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_laugh.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_cheer.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/monster_disappoint.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_tesla_start.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_1.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_2.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/voice_levelup_3.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/generator_rumble.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_show.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_start.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_levelup.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/energy_shimmer.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/reel_tension_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_wait_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/tesla_score_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/win_rollup_loop.wav",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "status": 200
+      },
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "status": 200
+      }
+    ],
+    "started": [
+      {
+        "file": "/assets/audio/volt/bgm_workshop.ogg",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/monster_wave.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/plasma_land_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/fg_trigger.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_cheer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_medium.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/tesla_show.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/lightning_sweep.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/bgm_overcharge.ogg",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/fg_intro.ogg",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/monster_land.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_2.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_3.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_4.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/reel_stop_5.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lift.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_idle_loop.wav",
+        "loop": true
+      },
+      {
+        "file": "/assets/audio/volt/volt_press.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_stop.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_transfer.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_charge_1.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_lower.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/win_small.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/current_line.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      },
+      {
+        "file": "/assets/audio/volt/volt_tick.wav",
+        "loop": false
+      }
+    ],
+    "states": [
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running",
+      "running"
+    ]
+  },
+  "backgroundMax": {
+    "Volt base lightning filaments and instruments": 3,
+    "Volt feature lightning filaments and instruments": 3
+  },
+  "errors": [],
+  "moving": [
+    "Volt gear_big rotate",
+    "Volt gear_small rotate",
+    "Volt loading card 1",
+    "Volt loading card 2",
+    "Volt loading card 3",
+    "Volt S moving nucleus",
+    "Volt window sky lightning",
+    "Volt loading meter tile -5",
+    "Volt loading meter tile -2",
+    "Volt loading meter tile -1",
+    "Volt loading meter tile 0",
+    "Volt loading meter tile 1",
+    "Volt loading meter tile 2",
+    "Volt loading meter tile 3",
+    "Volt loading meter tile 4",
+    "Volt loading multiplier",
+    "Volt loading meter tile 5",
+    "Volt loading mummySunNeedle",
+    "Volt loading mummySunDisc2",
+    "Volt loading meter tile 18",
+    "Volt loading meter tile 19",
+    "Volt loading meter tile 20",
+    "Volt loading meter tile 21",
+    "Volt loading meter tile 22",
+    "Volt loading meter tile 23",
+    "Volt loading meter tile 24",
+    "Volt loading meter tile 25",
+    "Volt loading meter tile 26",
+    "Volt loading mummySunDisc3",
+    "Volt loading meter tile 34",
+    "Volt loading meter tile 35",
+    "Volt loading meter tile 36",
+    "Volt loading meter tile 37",
+    "Volt loading meter tile 38",
+    "Volt loading meter tile 39",
+    "Volt loading meter tile 40",
+    "Volt loading meter tile 41",
+    "Volt loading meter tile 42",
+    "Volt loading meter tile 43",
+    "Volt loading mummySunDisc4",
+    "Volt BET anchor",
+    "Volt flywheel rotate",
+    "Volt circuit score readout"
+  ],
+  "nodes": [
+    {
+      "alpha": 1,
+      "label": "Volt feature independent background objects",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt flywheel rotate",
+      "rotation": 20.780343859843764,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt tesla_coil arc",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt switch_panel glow",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt oscilloscope screen",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt coil_lamp fixed ceiling lamp mesh",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt roof_cable pinned cable mesh",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "activity": {
+        "filaments": 2
+      },
+      "alpha": 1,
+      "label": "Volt feature lightning filaments and instruments",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "meshWin L5 reel 2 +0ms",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt L5 instrument animation",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "meshWin frame L5",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "label": "Volt winning circuit paths",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "bounds": {
+        "height": 24.04602,
+        "left": 422.7511270574951,
+        "top": 318.6701366666667,
+        "width": 62.09682588500982
+      },
+      "label": "Volt circuit score readout",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 1,
+      "bounds": {
+        "height": 24.04602,
+        "left": 422.7511270574951,
+        "top": 224.15213666666665,
+        "width": 62.09682588500982
+      },
+      "label": "Volt circuit score readout",
+      "rotation": 0,
+      "sceneFilters": []
+    },
+    {
+      "alpha": 0.55,
+      "bounds": {
+        "height": 65.33333333333326,
+        "left": 919.3333333333334,
+        "top": 643.3333333333334,
+        "width": 163.9999999999999
+      },
+      "label": "Volt BET anchor",
+      "rotation": 0,
+      "sceneFilters": []
+    }
+  ],
+  "requests": [
+    "/bet/replay/VoltMonster/1/bonus/0"
+  ],
+  "seen": [
+    "Volt base independent background objects",
+    "Volt window sky lightning",
+    "Volt gear_big rotate",
+    "Volt gear_small rotate",
+    "Volt lamp fixed ceiling lamp mesh",
+    "Volt cables pinned cable mesh",
+    "Volt electrodes arc",
+    "Volt test_tubes bubble",
+    "Volt indicators glow",
+    "Volt base lightning filaments and instruments",
+    "Volt loading card 1",
+    "Volt loading gbS",
+    "Volt loading card 2",
+    "Volt loading meter tile -20",
+    "Volt loading meter tile -19",
+    "Volt loading meter tile -18",
+    "Volt loading meter tile -17",
+    "Volt loading meter tile -16",
+    "Volt loading meter tile -15",
+    "Volt loading meter tile -14",
+    "Volt loading multiplier",
+    "Volt loading card 3",
+    "Volt loading mummySunDisc1",
+    "Volt loading mummySunRing",
+    "Volt loading mummySunNeedle",
+    "Volt loading mummySunHub",
+    "meshWin S reel ? +0ms",
+    "Volt S rigid object acting",
+    "Volt S moving nucleus",
+    "Volt S instrument animation",
+    "Volt loading meter tile -12",
+    "Volt loading meter tile -11",
+    "Volt loading meter tile -10",
+    "Volt loading meter tile -9",
+    "Volt loading meter tile -8",
+    "Volt loading meter tile -7",
+    "Volt loading meter tile -6",
+    "Volt loading meter tile -5",
+    "Volt loading meter tile -4",
+    "Volt loading meter tile -3",
+    "Volt loading meter tile -2",
+    "Volt loading meter tile -1",
+    "Volt loading meter tile 0",
+    "Volt loading meter tile 1",
+    "Volt loading meter tile 2",
+    "Volt loading meter tile 3",
+    "Volt loading meter tile 4",
+    "Volt loading meter tile 5",
+    "Volt loading mummySunDisc2",
+    "Volt loading meter tile 6",
+    "Volt loading meter tile 7",
+    "Volt loading meter tile 8",
+    "Volt loading meter tile 9",
+    "Volt loading meter tile 10",
+    "Volt loading meter tile 11",
+    "Volt loading meter tile 13",
+    "Volt loading meter tile 14",
+    "Volt loading meter tile 15",
+    "Volt loading meter tile 16",
+    "Volt loading meter tile 17",
+    "Volt loading meter tile 18",
+    "Volt loading meter tile 19",
+    "Volt loading meter tile 20",
+    "Volt loading meter tile 21",
+    "Volt loading meter tile 22",
+    "Volt loading meter tile 23",
+    "Volt loading meter tile 24",
+    "Volt loading meter tile 25",
+    "Volt loading meter tile 26",
+    "Volt loading mummySunDisc3",
+    "Volt loading meter tile 27",
+    "Volt loading meter tile 29",
+    "Volt loading meter tile 30",
+    "Volt loading meter tile 31",
+    "Volt loading meter tile 32",
+    "Volt loading meter tile 33",
+    "Volt loading meter tile 34",
+    "Volt loading meter tile 35",
+    "Volt loading meter tile 36",
+    "Volt loading meter tile 37",
+    "Volt loading meter tile 38",
+    "Volt loading meter tile 39",
+    "Volt loading meter tile 40",
+    "Volt loading meter tile 41",
+    "Volt loading meter tile 42",
+    "Volt loading meter tile 43",
+    "Volt loading mummySunDisc4",
+    "Volt laboratory power transition",
+    "Volt loading meter tile 44",
+    "Volt loading meter tile 45",
+    "Volt loading meter tile 46",
+    "Volt loading meter tile 47",
+    "Volt loading meter tile 48",
+    "Volt loading meter tile 49",
+    "Volt loading meter tile 50",
+    "Volt BET anchor",
+    "meshWin S reel 2 +0ms",
+    "meshWin S reel 3 +0ms",
+    "meshWin S reel 4 +0ms",
+    "Volt feature independent background objects",
+    "Volt flywheel rotate",
+    "Volt tesla_coil arc",
+    "Volt switch_panel glow",
+    "Volt oscilloscope screen",
+    "Volt coil_lamp fixed ceiling lamp mesh",
+    "Volt roof_cable pinned cable mesh",
+    "Volt feature lightning filaments and instruments",
+    "Volt powered feature display",
+    "meshWin L5 reel 0 +0ms",
+    "Volt L5 instrument animation",
+    "meshWin frame L5",
+    "meshWin W reel 0 +0ms",
+    "Volt W instrument animation",
+    "meshWin frame W",
+    "Volt winning circuit paths",
+    "Volt circuit score readout",
+    "meshWin L5 reel 1 +0ms",
+    "meshWin L5 reel 2 +0ms"
+  ],
+  "seenTexts": [
+    "VOLT",
+    "MONSTER",
+    "5X5, 30 LINES — MAX WIN 10,000X",
+    "LOADING 0%",
+    "3, 4 OR 5 SCATTERS AWARD 10, 12 OR 15 FREE SPINS",
+    "LOADING 2%",
+    "LOADING 20%",
+    "LOADING 34%",
+    "3-5",
+    "FREE SPINS",
+    "3 / 4 / 5 Scatters award 10, 12, 15 Free Spins.",
+    "VOLT METER",
+    "8X",
+    "14X",
+    "4X",
+    "32X",
+    "2X",
+    "10X",
+    "16X",
+    "1X",
+    "Winning free spins turn the meter. The highest multiplier stays.",
+    "3,000X",
+    "TESLA WHEEL",
+    "May appear after a base round. LEVEL UP reaches four tiers.",
+    "PRESS ANYWHERE TO CONTINUE",
+    "12X",
+    "6X",
+    "21:22",
+    "VOLT MONSTER",
+    "BALANCE",
+    "—",
+    "WIN",
+    "$0.00",
+    "BET",
+    "$100.00",
+    "21:23",
+    "10",
+    "AWARDED",
+    "1 / 10",
+    "21:24",
+    "CLICK TO SPIN",
+    "$1.80"
+  ],
+  "texts": [
+    "6X",
+    "$1.80",
+    "$1.80",
+    "FREE SPINS",
+    "1 / 10",
+    "1 / 10",
+    "1 / 10",
+    "21:24",
+    "VOLT MONSTER",
+    "VOLT MONSTER",
+    "BALANCE",
+    "—",
+    "WIN",
+    "$0.00",
+    "BET",
+    "$100.00"
+  ],
+  "visualPaused": false,
+  "visualSnapshot": null
+}

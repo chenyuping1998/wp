@@ -1,0 +1,15 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_bandage_flow.zip",
+  "bytes": 17844368,
+  "sha256": "ea1d4480133bb18244903335670934caff0bd9dfbfb7268391e21dab680b94c4",
+  "character": "Long flowing waist and tail linen; current joined neck, attached tail and lean torso retained",
+  "verification": {
+    "passed": true,
+    "bodyAndOriginalAnimationsUnchanged": true,
+    "frames": 3080,
+    "minSignedTriangleArea": 15.085479184286669,
+    "maxAnchorError": 1.6960286222345985e-05,
+    "loopSeamMaxError": 1.52587890625e-05,
+    "pointHeldClothMotion": 26.63360595703125
+  }
+}

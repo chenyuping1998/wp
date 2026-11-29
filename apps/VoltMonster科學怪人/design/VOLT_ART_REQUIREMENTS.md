@@ -7,7 +7,7 @@
 > 配套文件：
 > - 人物圖層與關節規格：[VOLT_MONSTER_RIG_SPEC.md](VOLT_MONSTER_RIG_SPEC.md)（`wp/tools/mascot-rig` 正面模板）
 > - 規則：[../VOLT_SPEC.md](../VOLT_SPEC.md)
-> - 音效需求單：還沒寫，音效目前沿用 Mummy Mayhem
+> - 音樂與音效：已重製為原創科學怪人主題（3 首配樂、66 個音效），註冊表為 `src/game/voltAudio.ts`，合成來源與母帶在 `design/source/volt_audio/`。遊戲資源不得重新接回木乃伊音檔。
 
 ---
 

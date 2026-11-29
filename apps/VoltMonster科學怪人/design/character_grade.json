@@ -1,0 +1,33 @@
+{
+ "spine_dir": "../static/assets/spines/voltMonster",
+ "keep_dir": "source/voltMonster_ungraded",
+ "atlas": "voltMonster.atlas",
+ "light": [
+  -0.6,
+  -0.8
+ ],
+ "rim": [
+  150,
+  228,
+  255
+ ],
+ "rim_strength": 0.38,
+ "shade": 0.22,
+ "contour": [
+  18,
+  30,
+  40
+ ],
+ "halo": false,
+ "slots": {
+  "head": "ffffffff",
+  "hair": "ffffffff",
+  "neck": "f0f2f4ff",
+  "torso": "e6eaeeff",
+  "arm_l": "e2e7ecff",
+  "arm_r": "e2e7ecff",
+  "pelvis": "d6dde4ff",
+  "leg_l": "c9d2dbff",
+  "leg_r": "c9d2dbff"
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_wheel_tiles.zip",
+  "bytes": 18379788,
+  "sha256": "112a824297b55c7978fcb20814036336a7077e0d5e186973298144d3d72467d8",
+  "reports": {
+    "components": "design/preview_mummy_20261107/layout_review/component_verification.json",
+    "arcClearance": "design/preview_mummy_20261107/layout_review/arc_clearance_verification.json",
+    "uiWheel": "design/source/mummy_delivery/ui_wheel_verification.json",
+    "face": "design/preview_mummy_20261107/living_scene/face_verification.json",
+    "background": "design/preview_mummy_20261107/living_scene/ambience_verification.json",
+    "audio": "design/source/mummy_audio/verification.json",
+    "clothSeams": "design/source/mummy_delivery/mascot/flow/seams_verification.json",
+    "runtime": "design/source/mummy_delivery/runtime_verification.json"
+  },
+  "changes": [
+    "Scoped legacy selected-label rule to shared buttons; gold BET cells retain dark numerals, including hover",
+    "Local Buy/Activate confirmation matches charcoal, gold and Nunito UI; existing balance guard, mode activation and events retained",
+    "Big-win amount y increased from 0.16 to 0.23 of plaque height",
+    "Scarab centre multiplier uses centred anchor and optical well offset; flying numeral matches its final position, size, anchor and rotation",
+    "Every multiplier has an inset curved plate with visible gaps; high tiers retain distinct colours; the stopped plate receives an extra gold light. Angle-dependent outer radii and end-cap clipping keep every plate off the stone frame."
+  ],
+  "previews": [
+    "bet_desktop.jpg",
+    "bet_mobile.jpg",
+    "confirm_desktop.jpg",
+    "confirm_mobile.jpg",
+    "wheel_result.jpg",
+    "big_win.jpg",
+    "wheel_tiles_result.jpg"
+  ],
+  "previewDirectory": "design/preview_mummy_20261107/layout_review",
+  "validationScope": "Local type baseline and production build; every plate sampled across all stop offsets; Pixi wheel timing and actual isolated FgArcWheel visual checks; prior DOM/art/audio checks retained; no real bets or live Stake end-to-end test",
+  "typeDiagnostics": 22
+}

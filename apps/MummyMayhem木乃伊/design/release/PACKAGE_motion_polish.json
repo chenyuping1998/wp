@@ -1,0 +1,38 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_motion_polish.zip",
+  "bytes": 17857255,
+  "sha256": "5cee96ea4b2dfa64f8ca01c80df387b34989ac321a8634eba993e8994f90ca5f",
+  "changes": "Anchored travelling cloth; individual symbol acting; coherent tomb draught, foliage, drapes and flames",
+  "reports": {
+    "cloth": {
+      "passed": true,
+      "bodyAndOriginalAnimationsUnchanged": true,
+      "frames": 3080,
+      "minSignedTriangleArea": 13.772983133792877,
+      "maxAnchorError": 1.6989380198343094e-05,
+      "loopSeamMaxError": 3.0517578125e-05,
+      "pointHeldClothMotion": 14.439773559570312
+    },
+    "seams": {
+      "passed": true,
+      "frames": 1544,
+      "minCoverage": {
+        "flow_waist": 1,
+        "flow_tail": 1
+      },
+      "worst": {},
+      "method": "First two cloth vertex rows must remain fully under existing opaque body art"
+    },
+    "ambience": {
+      "passed": true,
+      "frames": 13274,
+      "minArea": 0.8638951342304547,
+      "maxArea": 1.186383472122755,
+      "maxPinError": 1.52587890625e-05,
+      "maxTravel": 11.043392314197524,
+      "gustPeriodMs": 17000,
+      "stoneLandmarksPinned": true,
+      "method": "Production geometry over two gusts; cloth/fire at 30 fps including win draught; foliage/drapes at 15 fps"
+    }
+  }
+}

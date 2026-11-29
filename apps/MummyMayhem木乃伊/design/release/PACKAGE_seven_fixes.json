@@ -1,0 +1,12 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_seven_fixes.zip",
+  "bytes": 17873372,
+  "sha256": "13b54c826dce6e6b8dbca40a8ac39d267ce5e67cccf4fe99be8933deb6b0e438",
+  "reports": {
+    "cloth": "design/source/mummy_delivery/mascot/flow/verification.json",
+    "clothSeams": "design/source/mummy_delivery/mascot/flow/seams_verification.json",
+    "arms": "design/source/mummy_delivery/mascot/arm_verification.json",
+    "uiWheel": "design/source/mummy_delivery/ui_wheel_verification.json",
+    "runtime": "design/source/mummy_delivery/runtime_verification.json"
+  }
+}

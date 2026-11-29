@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "frames": 1278,
+  "inversions": 0,
+  "firstFold": "",
+  "minArea": 0.2907509433052208,
+  "footSlide": 0.3885972414302663,
+  "loopSeam": 0.00012630721939893664,
+  "clips": [
+    {
+      "name": "idle",
+      "duration": 4.8,
+      "frames": 289,
+      "inversions": 0
+    },
+    {
+      "name": "wave",
+      "duration": 2.15,
+      "frames": 130,
+      "inversions": 0
+    },
+    {
+      "name": "point",
+      "duration": 1.75,
+      "frames": 106,
+      "inversions": 0
+    },
+    {
+      "name": "point_hold",
+      "duration": 2.6,
+      "frames": 157,
+      "inversions": 0
+    },
+    {
+      "name": "throw",
+      "duration": 1.65,
+      "frames": 100,
+      "inversions": 0
+    },
+    {
+      "name": "cheer",
+      "duration": 1.65,
+      "frames": 100,
+      "inversions": 0
+    },
+    {
+      "name": "laugh",
+      "duration": 2.05,
+      "frames": 124,
+      "inversions": 0
+    },
+    {
+      "name": "disappoint",
+      "duration": 2.1,
+      "frames": 127,
+      "inversions": 0
+    },
+    {
+      "name": "dance",
+      "duration": 2.4,
+      "frames": 145,
+      "inversions": 0
+    }
+  ]
+}

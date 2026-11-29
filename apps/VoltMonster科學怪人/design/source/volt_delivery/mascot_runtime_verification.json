@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "frames": 833,
+  "frames": 2885,
   "animations": [
     "idle",
     "wave",
@@ -9,8 +9,159 @@
     "cheer",
     "laugh",
     "disappoint",
-    "dance"
+    "dance",
+    "look",
+    "scratch",
+    "jolt",
+    "stretch",
+    "footTap",
+    "bellyScratch",
+    "nod",
+    "fistPump",
+    "clap",
+    "flex",
+    "dance2",
+    "anticipate",
+    "pointLoop",
+    "sigh",
+    "shock",
+    "peek"
+  ],
+  "events": [
+    "clap",
+    "face_blink",
+    "face_idle",
+    "face_laugh",
+    "face_shock",
+    "face_zap",
+    "land",
+    "point",
+    "release",
+    "takeoff"
   ],
   "faces": 4,
-  "hairAttachments": 2
+  "hairAttachments": 2,
+  "hairFollow": {
+    "idle": {
+      "peakDegrees": 0.32,
+      "rotateKeys": 2,
+      "scaleKeys": 2
+    },
+    "wave": {
+      "peakDegrees": 4.44,
+      "rotateKeys": 11,
+      "scaleKeys": 2
+    },
+    "point": {
+      "peakDegrees": 8.91,
+      "rotateKeys": 26,
+      "scaleKeys": 9
+    },
+    "throw": {
+      "peakDegrees": 8.9,
+      "rotateKeys": 22,
+      "scaleKeys": 11
+    },
+    "cheer": {
+      "peakDegrees": 0.05,
+      "rotateKeys": 2,
+      "scaleKeys": 31
+    },
+    "laugh": {
+      "peakDegrees": 6.25,
+      "rotateKeys": 38,
+      "scaleKeys": 36
+    },
+    "disappoint": {
+      "peakDegrees": 4.33,
+      "rotateKeys": 21,
+      "scaleKeys": 10
+    },
+    "dance": {
+      "peakDegrees": 2.04,
+      "rotateKeys": 5,
+      "scaleKeys": 34
+    },
+    "look": {
+      "peakDegrees": 7.06,
+      "rotateKeys": 22,
+      "scaleKeys": 5
+    },
+    "scratch": {
+      "peakDegrees": 0.49,
+      "rotateKeys": 3,
+      "scaleKeys": 2
+    },
+    "jolt": {
+      "peakDegrees": 8.56,
+      "rotateKeys": 36,
+      "scaleKeys": 23
+    },
+    "stretch": {
+      "peakDegrees": 1.43,
+      "rotateKeys": 5,
+      "scaleKeys": 10
+    },
+    "footTap": {
+      "peakDegrees": 0.89,
+      "rotateKeys": 4,
+      "scaleKeys": 2
+    },
+    "bellyScratch": {
+      "peakDegrees": 0.79,
+      "rotateKeys": 20,
+      "scaleKeys": 3
+    },
+    "nod": {
+      "peakDegrees": 1.77,
+      "rotateKeys": 8,
+      "scaleKeys": 21
+    },
+    "fistPump": {
+      "peakDegrees": 4.93,
+      "rotateKeys": 14,
+      "scaleKeys": 22
+    },
+    "clap": {
+      "peakDegrees": 1.69,
+      "rotateKeys": 27,
+      "scaleKeys": 29
+    },
+    "flex": {
+      "peakDegrees": 3.77,
+      "rotateKeys": 16,
+      "scaleKeys": 17
+    },
+    "dance2": {
+      "peakDegrees": 1.16,
+      "rotateKeys": 4,
+      "scaleKeys": 33
+    },
+    "anticipate": {
+      "peakDegrees": 0.45,
+      "rotateKeys": 4,
+      "scaleKeys": 2
+    },
+    "pointLoop": {
+      "peakDegrees": 0.57,
+      "rotateKeys": 2,
+      "scaleKeys": 2
+    },
+    "sigh": {
+      "peakDegrees": 5.9,
+      "rotateKeys": 34,
+      "scaleKeys": 18
+    },
+    "shock": {
+      "peakDegrees": 9.31,
+      "rotateKeys": 43,
+      "scaleKeys": 24
+    },
+    "peek": {
+      "peakDegrees": 7.1,
+      "rotateKeys": 16,
+      "scaleKeys": 5
+    }
+  },
+  "bytes": 720929
 }

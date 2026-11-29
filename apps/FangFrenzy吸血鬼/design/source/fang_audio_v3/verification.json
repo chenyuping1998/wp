@@ -1,0 +1,530 @@
+{
+ "passed": true,
+ "files": 87,
+ "total_runtime_bytes": 3843663,
+ "errors": [],
+ "rows": [
+  {
+   "file": "bgm_main.ogg",
+   "seconds": 28.8,
+   "true_peak": -2.61,
+   "phone_db": -30.5
+  },
+  {
+   "file": "bgm_freespin.ogg",
+   "seconds": 24.0,
+   "true_peak": -2.03,
+   "phone_db": -30.1
+  },
+  {
+   "file": "bgm_hold.ogg",
+   "seconds": 26.88,
+   "true_peak": -1.95,
+   "phone_db": -34.8
+  },
+  {
+   "file": "btn.ogg",
+   "seconds": 0.14,
+   "true_peak": -14.53,
+   "phone_db": -37.2
+  },
+  {
+   "file": "spin.ogg",
+   "seconds": 0.55,
+   "true_peak": -10.22,
+   "phone_db": -25.3
+  },
+  {
+   "file": "reel_stop_1.ogg",
+   "seconds": 0.32,
+   "true_peak": -6.52,
+   "phone_db": -27.2
+  },
+  {
+   "file": "reel_stop_2.ogg",
+   "seconds": 0.32,
+   "true_peak": -6.98,
+   "phone_db": -27.2
+  },
+  {
+   "file": "reel_stop_3.ogg",
+   "seconds": 0.32,
+   "true_peak": -6.92,
+   "phone_db": -27.3
+  },
+  {
+   "file": "reel_stop_4.ogg",
+   "seconds": 0.32,
+   "true_peak": -6.31,
+   "phone_db": -27.3
+  },
+  {
+   "file": "reel_stop_5.ogg",
+   "seconds": 0.32,
+   "true_peak": -5.81,
+   "phone_db": -27.4
+  },
+  {
+   "file": "scatter_1.ogg",
+   "seconds": 0.77,
+   "true_peak": -3.91,
+   "phone_db": -22.1
+  },
+  {
+   "file": "scatter_2.ogg",
+   "seconds": 0.84,
+   "true_peak": -4.78,
+   "phone_db": -21.6
+  },
+  {
+   "file": "scatter_3.ogg",
+   "seconds": 0.91,
+   "true_peak": -5.7,
+   "phone_db": -19.5
+  },
+  {
+   "file": "scatter_4.ogg",
+   "seconds": 0.98,
+   "true_peak": -5.02,
+   "phone_db": -15.5
+  },
+  {
+   "file": "scatter_5.ogg",
+   "seconds": 1.05,
+   "true_peak": -5.18,
+   "phone_db": -15.5
+  },
+  {
+   "file": "win_small.ogg",
+   "seconds": 0.6,
+   "true_peak": -6.49,
+   "phone_db": -21.8
+  },
+  {
+   "file": "win_medium.ogg",
+   "seconds": 1.0,
+   "true_peak": -8.29,
+   "phone_db": -22.3
+  },
+  {
+   "file": "line_draw.ogg",
+   "seconds": 0.5,
+   "true_peak": -13.97,
+   "phone_db": -27.8
+  },
+  {
+   "file": "cat_land.ogg",
+   "seconds": 0.4,
+   "true_peak": -10.15,
+   "phone_db": -20.4
+  },
+  {
+   "file": "scarab_rise.ogg",
+   "seconds": 1.0,
+   "true_peak": -8.55,
+   "phone_db": -26.5
+  },
+  {
+   "file": "scarab_press.ogg",
+   "seconds": 0.45,
+   "true_peak": -8.38,
+   "phone_db": -31.3
+  },
+  {
+   "file": "scarab_tick.ogg",
+   "seconds": 0.07,
+   "true_peak": -16.02,
+   "phone_db": -34.8
+  },
+  {
+   "file": "scarab_stop.ogg",
+   "seconds": 0.7,
+   "true_peak": -7.48,
+   "phone_db": -23.0
+  },
+  {
+   "file": "scarab_fly.ogg",
+   "seconds": 0.8,
+   "true_peak": -9.58,
+   "phone_db": -19.8
+  },
+  {
+   "file": "scarab_sink.ogg",
+   "seconds": 0.7,
+   "true_peak": -10.71,
+   "phone_db": -23.4
+  },
+  {
+   "file": "scarab_mult_1.ogg",
+   "seconds": 0.95,
+   "true_peak": -6.51,
+   "phone_db": -23.6
+  },
+  {
+   "file": "scarab_mult_2.ogg",
+   "seconds": 1.2,
+   "true_peak": -6.74,
+   "phone_db": -21.4
+  },
+  {
+   "file": "scarab_mult_3.ogg",
+   "seconds": 1.45,
+   "true_peak": -6.93,
+   "phone_db": -21.1
+  },
+  {
+   "file": "sun_tick.ogg",
+   "seconds": 0.06,
+   "true_peak": -15.94,
+   "phone_db": -32.3
+  },
+  {
+   "file": "sun_count.ogg",
+   "seconds": 0.4,
+   "true_peak": -9.78,
+   "phone_db": -21.2
+  },
+  {
+   "file": "sun_stop.ogg",
+   "seconds": 0.9,
+   "true_peak": -6.48,
+   "phone_db": -27.6
+  },
+  {
+   "file": "sun_show.ogg",
+   "seconds": 1.6,
+   "true_peak": -7.51,
+   "phone_db": -25.6
+  },
+  {
+   "file": "sun_start.ogg",
+   "seconds": 1.2,
+   "true_peak": -6.97,
+   "phone_db": -32.3
+  },
+  {
+   "file": "sun_levelup.ogg",
+   "seconds": 1.2,
+   "true_peak": -6.17,
+   "phone_db": -20.0
+  },
+  {
+   "file": "sun_win_1.ogg",
+   "seconds": 1.3,
+   "true_peak": -5.53,
+   "phone_db": -24.0
+  },
+  {
+   "file": "sun_win_2.ogg",
+   "seconds": 1.7,
+   "true_peak": -5.11,
+   "phone_db": -24.2
+  },
+  {
+   "file": "sun_win_3.ogg",
+   "seconds": 2.1,
+   "true_peak": -3.9,
+   "phone_db": -24.4
+  },
+  {
+   "file": "sun_win_4.ogg",
+   "seconds": 2.5,
+   "true_peak": -4.05,
+   "phone_db": -24.3
+  },
+  {
+   "file": "coin_land.ogg",
+   "seconds": 0.5,
+   "true_peak": -8.98,
+   "phone_db": -18.4
+  },
+  {
+   "file": "coin_reset.ogg",
+   "seconds": 0.5,
+   "true_peak": -12.11,
+   "phone_db": -28.0
+  },
+  {
+   "file": "hs_tally.ogg",
+   "seconds": 0.8,
+   "true_peak": -8.01,
+   "phone_db": -21.1
+  },
+  {
+   "file": "coin_shimmer.ogg",
+   "seconds": 2.0,
+   "true_peak": -10.67,
+   "phone_db": -19.8
+  },
+  {
+   "file": "bandage_pop.ogg",
+   "seconds": 0.4,
+   "true_peak": -10.01,
+   "phone_db": -22.4
+  },
+  {
+   "file": "bandage_sweep.ogg",
+   "seconds": 0.8,
+   "true_peak": -8.65,
+   "phone_db": -19.3
+  },
+  {
+   "file": "bigwin_hit.ogg",
+   "seconds": 2.0,
+   "true_peak": -4.55,
+   "phone_db": -23.5
+  },
+  {
+   "file": "win_big.ogg",
+   "seconds": 1.6,
+   "true_peak": -3.99,
+   "phone_db": -23.1
+  },
+  {
+   "file": "win_super.ogg",
+   "seconds": 2.2,
+   "true_peak": -3.83,
+   "phone_db": -22.7
+  },
+  {
+   "file": "win_mega.ogg",
+   "seconds": 2.9,
+   "true_peak": -4.82,
+   "phone_db": -23.2
+  },
+  {
+   "file": "win_epic.ogg",
+   "seconds": 3.6,
+   "true_peak": -4.89,
+   "phone_db": -23.2
+  },
+  {
+   "file": "win_max.ogg",
+   "seconds": 4.6,
+   "true_peak": -5.01,
+   "phone_db": -23.2
+  },
+  {
+   "file": "win_panel.ogg",
+   "seconds": 1.5,
+   "true_peak": -7.06,
+   "phone_db": -22.2
+  },
+  {
+   "file": "win_cap.ogg",
+   "seconds": 3.5,
+   "true_peak": -3.3,
+   "phone_db": -23.3
+  },
+  {
+   "file": "fg_trigger.ogg",
+   "seconds": 3.0,
+   "true_peak": -5.11,
+   "phone_db": -21.8
+  },
+  {
+   "file": "fg_intro.ogg",
+   "seconds": 3.3,
+   "true_peak": -3.59,
+   "phone_db": -21.2
+  },
+  {
+   "file": "win_rollup_end.ogg",
+   "seconds": 1.0,
+   "true_peak": -7.99,
+   "phone_db": -28.4
+  },
+  {
+   "file": "win_rollup_loop.ogg",
+   "seconds": 2.4,
+   "true_peak": -12.02,
+   "phone_db": -28.9
+  },
+  {
+   "file": "scarab_button_idle.ogg",
+   "seconds": 2.4,
+   "true_peak": -15.87,
+   "phone_db": -22.8
+  },
+  {
+   "file": "reel_tension.ogg",
+   "seconds": 2.4,
+   "true_peak": -10.97,
+   "phone_db": -28.4
+  },
+  {
+   "file": "sun_wait_loop.ogg",
+   "seconds": 2.4,
+   "true_peak": -16.02,
+   "phone_db": -40.9
+  },
+  {
+   "file": "sun_score_loop.ogg",
+   "seconds": 1.2,
+   "true_peak": -10.89,
+   "phone_db": -26.1
+  },
+  {
+   "file": "cat_wave.ogg",
+   "seconds": 0.8,
+   "true_peak": -9.44,
+   "phone_db": -21.0
+  },
+  {
+   "file": "cat_laugh.ogg",
+   "seconds": 1.2,
+   "true_peak": -8.29,
+   "phone_db": -21.7
+  },
+  {
+   "file": "cat_cheer.ogg",
+   "seconds": 1.1,
+   "true_peak": -7.5,
+   "phone_db": -20.4
+  },
+  {
+   "file": "cat_disappoint.ogg",
+   "seconds": 1.1,
+   "true_peak": -8.17,
+   "phone_db": -29.2
+  },
+  {
+   "file": "voice_sun_start.ogg",
+   "seconds": 1.0,
+   "true_peak": -9.19,
+   "phone_db": -28.0
+  },
+  {
+   "file": "voice_levelup_1.ogg",
+   "seconds": 1.0,
+   "true_peak": -9.06,
+   "phone_db": -25.0
+  },
+  {
+   "file": "voice_levelup_2.ogg",
+   "seconds": 1.1,
+   "true_peak": -8.61,
+   "phone_db": -23.1
+  },
+  {
+   "file": "voice_levelup_3.ogg",
+   "seconds": 1.2,
+   "true_peak": -9.16,
+   "phone_db": -23.6
+  },
+  {
+   "file": "tomb_rumble.ogg",
+   "seconds": 2.0,
+   "true_peak": -8.23,
+   "phone_db": -31.0
+  },
+  {
+   "file": "act_h1.ogg",
+   "seconds": 1.5,
+   "true_peak": -5.62,
+   "phone_db": -18.7
+  },
+  {
+   "file": "act_h2.ogg",
+   "seconds": 1.5,
+   "true_peak": -6.75,
+   "phone_db": -21.5
+  },
+  {
+   "file": "act_h3.ogg",
+   "seconds": 1.5,
+   "true_peak": -5.02,
+   "phone_db": -22.2
+  },
+  {
+   "file": "act_h4.ogg",
+   "seconds": 1.5,
+   "true_peak": -7.03,
+   "phone_db": -19.1
+  },
+  {
+   "file": "act_w.ogg",
+   "seconds": 1.5,
+   "true_peak": -6.63,
+   "phone_db": -20.3
+  },
+  {
+   "file": "act_s.ogg",
+   "seconds": 1.5,
+   "true_peak": -7.82,
+   "phone_db": -16.0
+  },
+  {
+   "file": "act_low.ogg",
+   "seconds": 1.0,
+   "true_peak": -10.78,
+   "phone_db": -20.9
+  },
+  {
+   "file": "count_hiss.ogg",
+   "seconds": 1.0,
+   "true_peak": -3.6,
+   "phone_db": -26.4
+  },
+  {
+   "file": "count_cape.ogg",
+   "seconds": 0.8,
+   "true_peak": -8.45,
+   "phone_db": -23.2
+  },
+  {
+   "file": "count_bats.ogg",
+   "seconds": 1.6,
+   "true_peak": -6.56,
+   "phone_db": -20.0
+  },
+  {
+   "file": "count_tremble.ogg",
+   "seconds": 1.2,
+   "true_peak": -8.5,
+   "phone_db": -29.5
+  },
+  {
+   "file": "amb_bed.ogg",
+   "seconds": 14.4,
+   "true_peak": -18.14,
+   "phone_db": -40.4
+  },
+  {
+   "file": "amb_owl.ogg",
+   "seconds": 2.1,
+   "true_peak": -14.0,
+   "phone_db": -27.1
+  },
+  {
+   "file": "amb_wolf.ogg",
+   "seconds": 3.3,
+   "true_peak": -14.02,
+   "phone_db": -30.0
+  },
+  {
+   "file": "amb_thunder.ogg",
+   "seconds": 4.0,
+   "true_peak": -11.63,
+   "phone_db": -53.1
+  },
+  {
+   "file": "bg_bat.ogg",
+   "seconds": 0.9,
+   "true_peak": -18.12,
+   "phone_db": -29.0
+  },
+  {
+   "file": "ui_chip.ogg",
+   "seconds": 0.3,
+   "true_peak": -6.77,
+   "phone_db": -37.7
+  },
+  {
+   "file": "ui_buy.ogg",
+   "seconds": 1.0,
+   "true_peak": -7.93,
+   "phone_db": -17.2
+  }
+ ]
+}

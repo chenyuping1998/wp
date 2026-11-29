@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenney 音效庫</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; background: #15171c; color: #e8e8ea; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  .bar { position: sticky; top: 0; background: #15171c; padding: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  input, select { background: #22252c; color: inherit; border: 1px solid #333843; border-radius: 6px; padding: 6px 10px; }
+  input { flex: 1; min-width: 200px; }
+  h2 { font-size: 15px; margin: 20px 0 6px; color: #9fc3ff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+  button { text-align: left; background: #22252c; color: inherit; border: 1px solid #333843; border-radius: 6px; padding: 6px 8px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button:hover { border-color: #6b8fd6; }
+  button.on { background: #2e4a7a; }
+  small { color: #8a8f99; }
+</style>
+</head>
+<body>
+<h1>音效庫 <small>Kenney＋各款 CC0 原始錄音＋Lumina 渲染樣本・點一下試聽，路徑會複製到剪貼簿</small></h1>
+<div class="bar">
+  <input id="q" placeholder="搜尋檔名（例：chip、coin、powerUp、jingles_HIT）">
+  <select id="pack"><option value="">全部音效包</option></select>
+</div>
+<div id="list"></div>
+<script src="catalog.js"></script>
+<script src="catalog_extra.js"></script>
+<script>
+  const data = [...(window.KENNEY_SOUNDS || []).map(p => ({...p, pack: 'kenney/' + p.pack})), ...(window.EXTRA_SOUNDS || [])];
+  const q = document.getElementById('q'), sel = document.getElementById('pack'), list = document.getElementById('list');
+  data.forEach(p => sel.add(new Option(`${p.pack}（${p.count}）`, p.pack)));
+  let audio = null, cur = null;
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    list.innerHTML = '';
+    for (const p of data) {
+      if (sel.value && p.pack !== sel.value) continue;
+      const files = p.files.filter(f => !term || (f.path + ' ' + (f.original_filename || '')).toLowerCase().includes(term));
+      if (!files.length) continue;
+      const h = document.createElement('h2'); h.textContent = `${p.pack}（${files.length}）`; list.append(h);
+      const g = document.createElement('div'); g.className = 'grid';
+      for (const f of files) {
+        const b = document.createElement('button');
+        b.textContent = f.name; b.title = f.path + (f.original_filename ? '\n原檔：' + f.original_filename : '') + (f.used_by ? '\n用過：' + f.used_by.join('、') : '');
+        b.onclick = () => {
+          if (audio) audio.pause();
+          if (cur) cur.classList.remove('on');
+          audio = new Audio(f.path); audio.play(); cur = b; b.classList.add('on');
+          audio.onended = () => b.classList.remove('on');
+          try { navigator.clipboard.writeText('library/sounds/' + f.path); } catch (e) {}
+        };
+        g.append(b);
+      }
+      list.append(g);
+    }
+  }
+  q.oninput = render; sel.onchange = render; render();
+</script>
+</body>
+</html>

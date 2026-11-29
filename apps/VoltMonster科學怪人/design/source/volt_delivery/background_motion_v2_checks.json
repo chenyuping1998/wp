@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "frames": 4503,
+  "maxCommands": 67,
+  "peaks": {
+    "base": 3,
+    "feature": 3,
+    "hold": 2
+  },
+  "duty": {
+    "base": 0.41305796135909395,
+    "feature": 0.46635576282478347,
+    "hold": 0.3770819453697535
+  },
+  "minLampArea": 0.9428138843057997,
+  "maxLampArea": 1.0501817543324472,
+  "checks": [
+    "pinned cable brackets",
+    "fixed ceiling mounts",
+    "lamp mesh area",
+    "metal-contact endpoints",
+    "bounded finite effects",
+    "all three scenes discharge"
+  ]
+}

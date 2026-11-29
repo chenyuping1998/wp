@@ -1,0 +1,33 @@
+{
+ "skeleton": "../static/assets/spines/fangCount/fangCount.json",
+ "keep": "source/fangCount_preamp.json",
+ "moves": [
+  "cheer",
+  "laugh",
+  "flex",
+  "fistPump",
+  "clap",
+  "dance",
+  "dance2",
+  "wave",
+  "shock",
+  "jolt",
+  "disappoint",
+  "sigh",
+  "throw",
+  "point",
+  "pointLoop",
+  "anticipate",
+  "nod",
+  "peek"
+ ],
+ "arms_as_is": [
+  "laugh",
+  "clap",
+  "anticipate"
+ ],
+ "skip_bones": [
+  "cape",
+  "shoulder"
+ ]
+}

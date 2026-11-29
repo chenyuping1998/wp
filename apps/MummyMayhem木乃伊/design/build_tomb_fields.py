@@ -17,7 +17,34 @@ SPECS={
   ('curtain_right',(1560,0,1920,300),(1840,0),'cloth',1.2),
   ('drape_left',(0,760,365,1080),(90,790),'cloth',.8),
   ('drape_right',(1600,780,1890,1040),(1840,810),'cloth',.8)]}
-result={}
+# BASE: the carved cat and scarab on the left wall come to life now and then (review: "background too static").
+# 'act' fields rotate their vertices about the pivot on their own schedule (mummyAmbienceMotion.surfaceVertices),
+# not with the draught: every `every` ms, offset by `at`, one gesture `len` ms long, `osc` swings of `deg`.
+# Masks are soft ellipses (cx, cy, rx, ry) round the carved part; the plate's own pixels are warped, so nothing is
+# cut out and nothing shows twice.
+ACTS={'base':[
+  dict(name='relief_tail',rect=(70,420,175,610),pivot=(150,585),ellipse=(115,515,40,85),every=9000,at=1500,len=2200,osc=2,deg=7),
+  dict(name='relief_head',rect=(150,205,275,352),pivot=(212,362),ellipse=(212,282,52,64),every=13000,at=6200,len=2600,osc=1,deg=-3.2),
+  dict(name='scarab_wing_l',rect=(80,630,165,745),pivot=(152,682),ellipse=(122,690,36,40),every=11000,at=3800,len=900,osc=3,deg=-6),
+  dict(name='scarab_wing_r',rect=(190,630,280,745),pivot=(206,682),ellipse=(236,690,36,40),every=11000,at=3800,len=900,osc=3,deg=6)]}
+def act_fields(mode):
+ fields=[]
+ for spec in ACTS.get(mode,[]):
+  x0,y0,x1,y1=spec['rect'];cx,cy,rx,ry=spec['ellipse']
+  yy,xx=np.mgrid[0:H,0:W];mask=np.clip(1-np.hypot((xx-cx)/rx,(yy-cy)/ry),0,1).astype(np.float32)
+  mask=cv2.GaussianBlur(np.minimum(1,mask*2.2),(0,0),6)
+  weights=[]
+  for r in range(ROWS+1):
+   y=r*H/ROWS
+   for c in range(COLS+1):
+    x=c*W/COLS
+    if not(x0<=x<=x1 and y0<=y<=y1):continue
+    v=float(mask[min(H-1,round(y)),min(W-1,round(x))])
+    if v>.002:weights.append([r*(COLS+1)+c,round(v,4)])
+  fields.append(dict(name=spec['name'],rect=spec['rect'],pivot=spec['pivot'],kind='act',amp=1,weights=weights,
+   every=spec['every'],at=spec['at'],len=spec['len'],osc=spec['osc'],deg=spec['deg']))
+ return fields
+result={'base':act_fields('base')}
 for mode,specs in SPECS.items():
  name='bg_feature_far' if mode=='feature' else 'bg_holdandspin_far'
  rgb=np.array(Image.open(APP/'static/assets/sprites/mummyBackground'/f'{name}.webp').convert('RGB'));hsv=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV)

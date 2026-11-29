@@ -135,5 +135,7 @@
     "uiMayOverlapLegs": true,
     "preview": "qa_desktop_mascot_large.png",
     "buildLog": "design/volt_build_mascot_placement.log"
-  }
+  },
+  "backgroundDepthOfField": false,
+  "sharpBackgroundPreview": "qa_background_sharp.png"
 }

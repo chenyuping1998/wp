@@ -32,5 +32,24 @@
     "volt5ChargeBars": 1,
     "volt10ChargeBars": 2,
     "errors": []
+  },
+  "betMenuAnchor": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "portrait": [
+      390,
+      844
+    ],
+    "resizeBothDirections": true,
+    "desktopPanel": {
+      "left": 675.325,
+      "top": 175.325,
+      "right": 1083.325,
+      "bottom": 635.325
+    },
+    "gapPx": 8,
+    "errors": []
   }
 }

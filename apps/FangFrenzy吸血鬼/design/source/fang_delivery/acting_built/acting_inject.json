@@ -1,0 +1,56 @@
+{
+  "added": [
+    "look",
+    "scratch",
+    "jolt",
+    "stretch",
+    "footTap",
+    "bellyScratch",
+    "nod",
+    "fistPump",
+    "clap",
+    "flex",
+    "dance2",
+    "anticipate",
+    "pointLoop",
+    "sigh",
+    "shock",
+    "peek"
+  ],
+  "keptFromGame": [
+    "idle"
+  ],
+  "durationsMs": {
+    "look": 2800,
+    "scratch": 2600,
+    "jolt": 1500,
+    "stretch": 3000,
+    "footTap": 2600,
+    "bellyScratch": 2400,
+    "nod": 1000,
+    "fistPump": 1500,
+    "clap": 1700,
+    "flex": 2000,
+    "dance2": 1600,
+    "anticipate": 1600,
+    "pointLoop": 1600,
+    "sigh": 2000,
+    "shock": 1700,
+    "peek": 1200
+  },
+  "events": [
+    "clap",
+    "face_blink",
+    "face_idle",
+    "face_laugh",
+    "face_shock",
+    "face_zap",
+    "land",
+    "point",
+    "release",
+    "takeoff"
+  ],
+  "frames": 1860,
+  "bytes": 879737,
+  "work": "E:\\stake\\wp\\apps\\FangFrenzy吸血鬼\\design\\source\\fang_delivery\\acting_built"
+}

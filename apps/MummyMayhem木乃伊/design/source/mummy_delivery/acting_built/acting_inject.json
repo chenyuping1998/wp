@@ -1,0 +1,44 @@
+{
+  "added": [
+    "egypt"
+  ],
+  "keptFromGame": [
+    "idle",
+    "look",
+    "scratch",
+    "jolt",
+    "stretch",
+    "footTap",
+    "bellyScratch",
+    "nod",
+    "fistPump",
+    "clap",
+    "flex",
+    "dance2",
+    "anticipate",
+    "pointLoop",
+    "sigh",
+    "shock",
+    "peek"
+  ],
+  "durationsMs": {
+    "egypt": 3200
+  },
+  "events": [
+    "clap",
+    "face_blink",
+    "face_close",
+    "face_idle",
+    "face_laugh",
+    "face_open",
+    "face_shock",
+    "face_zap",
+    "land",
+    "point",
+    "release",
+    "takeoff"
+  ],
+  "frames": 193,
+  "bytes": 1455167,
+  "work": "E:\\stake\\wp\\apps\\MummyMayhem木乃伊\\design\\source\\mummy_delivery\\acting_built"
+}

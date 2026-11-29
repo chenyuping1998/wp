@@ -1,0 +1,42 @@
+{
+ "spine_dir": "../static/assets/spines/mummyCat",
+ "keep_dir": "source/mummyCat_ungraded",
+ "atlas": "mummyCat.atlas",
+ "light": [
+  0.62,
+  -0.78
+ ],
+ "rim": [
+  255,
+  178,
+  96
+ ],
+ "rim_strength": 0.42,
+ "shade": 0.18,
+ "contour": [
+  74,
+  46,
+  28
+ ],
+ "halo": true,
+ "halo_tone": [
+  196,
+  142,
+  88
+ ],
+ "slots": {
+  "head": "ffffffff",
+  "neck": "f4efe8ff",
+  "torso": "eee5d9ff",
+  "arm_l": "ebe1d3ff",
+  "arm_r": "ebe1d3ff",
+  "flow_chest": "ebe1d3ff",
+  "pelvis": "dfd0bdff",
+  "flow_waist": "dfd0bdff",
+  "tail": "d5c3acff",
+  "flow_tail": "d5c3acff",
+  "flow_hip_r": "d5c3acff",
+  "leg_l": "d0bda5ff",
+  "leg_r": "d0bda5ff"
+ }
+}

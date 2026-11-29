@@ -1,0 +1,33 @@
+{
+  "file": "MummyMayhem_frontend_review_20261107_layout_fixes.zip",
+  "bytes": 18379272,
+  "sha256": "33bf6d8ad7f4ca184720769665d635bc6932be8ea2506d91ab841e2d3a276ab5",
+  "reports": {
+    "components": "design/preview_mummy_20261107/layout_review/component_verification.json",
+    "arcClearance": "design/preview_mummy_20261107/layout_review/arc_clearance_verification.json",
+    "uiWheel": "design/source/mummy_delivery/ui_wheel_verification.json",
+    "face": "design/preview_mummy_20261107/living_scene/face_verification.json",
+    "background": "design/preview_mummy_20261107/living_scene/ambience_verification.json",
+    "audio": "design/source/mummy_audio/verification.json",
+    "clothSeams": "design/source/mummy_delivery/mascot/flow/seams_verification.json",
+    "runtime": "design/source/mummy_delivery/runtime_verification.json"
+  },
+  "changes": [
+    "Scoped legacy selected-label rule to shared buttons; gold BET cells retain dark numerals, including hover",
+    "Local Buy/Activate confirmation matches charcoal, gold and Nunito UI; existing balance guard, mode activation and events retained",
+    "Big-win amount y increased from 0.16 to 0.23 of plaque height",
+    "Scarab centre multiplier uses centred anchor and optical well offset; flying numeral matches its final position, size, anchor and rotation",
+    "Only stopped result lights up, using an inset annular sector; rectangular tile sprites removed"
+  ],
+  "previews": [
+    "bet_desktop.jpg",
+    "bet_mobile.jpg",
+    "confirm_desktop.jpg",
+    "confirm_mobile.jpg",
+    "wheel_result.jpg",
+    "big_win.jpg"
+  ],
+  "previewDirectory": "design/preview_mummy_20261107/layout_review",
+  "validationScope": "Local full build; actual DOM components under complete global modal CSS; actual Pixi FgArcWheel, BannerMesh and GoldText in isolated mock fixture; no real bets or live Stake end-to-end test",
+  "typeDiagnostics": 22
+}

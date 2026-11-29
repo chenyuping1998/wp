@@ -1,0 +1,34 @@
+{
+ "spine_dir": "../static/assets/spines/fangCount",
+ "keep_dir": "source/fangCount_ungraded",
+ "atlas": "fangCount.atlas",
+ "light": [
+  -0.6,
+  -0.8
+ ],
+ "rim": [
+  176,
+  184,
+  255
+ ],
+ "rim_strength": 0.36,
+ "shade": 0.2,
+ "contour": [
+  24,
+  14,
+  40
+ ],
+ "halo": false,
+ "slots": {
+  "head": "ffffffff",
+  "neck": "f2f0f6ff",
+  "torso": "e8e4f0ff",
+  "shoulder_cap_l": "e8e4f0ff",
+  "shoulder_cap_r": "e8e4f0ff",
+  "arm_l": "e4e0eeff",
+  "arm_r": "e4e0eeff",
+  "pelvis": "d8d2e6ff",
+  "leg_l": "ccc4deff",
+  "leg_r": "ccc4deff"
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "parts": [
+    {
+      "symbol": "H1",
+      "part": "brain",
+      "inkPixels": 3356,
+      "maxTravel": 11.125770401341917,
+      "maxAngle": 11
+    },
+    {
+      "symbol": "H2",
+      "part": "switch",
+      "inkPixels": 6089,
+      "maxTravel": 0,
+      "maxAngle": 36
+    },
+    {
+      "symbol": "H3",
+      "part": "liquid",
+      "inkPixels": 6587,
+      "maxTravel": 1.3946666868907367,
+      "maxAngle": 5
+    },
+    {
+      "symbol": "H3",
+      "part": "cork",
+      "inkPixels": 1371,
+      "maxTravel": 25.568837349432663,
+      "maxAngle": 22
+    },
+    {
+      "symbol": "H3",
+      "part": "dropHigh",
+      "inkPixels": 131,
+      "maxTravel": 17.009465969674242,
+      "maxAngle": 11.890690897621841
+    },
+    {
+      "symbol": "H3",
+      "part": "dropLow",
+      "inkPixels": 341,
+      "maxTravel": 17.02231120512143,
+      "maxAngle": 11.890690897621841
+    },
+    {
+      "symbol": "H4",
+      "part": "terminal",
+      "inkPixels": 1972,
+      "maxTravel": 11,
+      "maxAngle": 2.100776365271629
+    },
+    {
+      "symbol": "S",
+      "part": "nucleus",
+      "inkPixels": 1235,
+      "maxTravel": 4.009816525078908,
+      "maxAngle": 14
+    }
+  ],
+  "checks": [
+    "actual source ink",
+    "rigid area preservation",
+    "independent translation/hinge rotation",
+    "exact home pose",
+    "no whole-subject scale tracks"
+  ]
+}
