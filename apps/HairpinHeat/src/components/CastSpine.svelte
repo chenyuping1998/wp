@@ -328,6 +328,14 @@
 				clockMs = performance.now();
 				loadedAt = clockMs;
 				figure = mounted;
+				// Cues that came while the rig was loading: only the latest is seen (the cue effect), so an
+				// `enter` followed by a `watch` (a spin before the figure arrived) lost the entrance and the
+				// figure stood hidden until the NO_ENTER_FALLBACK_S fallback (12-02 「人物很慢才出來」).
+				// It makes its entrance now; the latest cue then plays on top.
+				if (stateGame.castReaction.seq !== seen && stateGame.castReaction.kind !== 'enter') {
+					if (stateGame.sceneCovered || !props.visible) enterPending = true;
+					else startEnter();
+				}
 				// QA (dev only): the live figure, its measured extents and band, a steppable clock
 				if (import.meta.env.DEV) {
 					(window as unknown as { __HH_CAST__: unknown }).__HH_CAST__ = {

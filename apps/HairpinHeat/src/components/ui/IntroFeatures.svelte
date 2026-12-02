@@ -4,6 +4,7 @@
 	import { stateUrlDerived } from 'state-shared';
 	import { stateLayout } from '../../game/stateLayout';
 	import { stateApp } from '../../game/stateApp';
+	import { loadCast } from '../../game/castRig43';
 	import { zIndex } from 'constants-shared/zIndex';
 
 	import config from '../../game/config';
@@ -157,7 +158,12 @@
 	// cannot be dismissed); whatever is behind it can then show its own error.
 	const LOAD_TIMEOUT_MS = 12_000;
 	let timedOut = $state(false);
-	const ready = $derived(stateApp.loaded || timedOut);
+	// The tap also waits for the driver (side figure, ~0.9 MB). Stone 2026-12-02 「有時候開場進去後人物會很慢
+	//才出來」: the board came up 2.0 s in and the driver 5.6 s (20 Mbit/s, tapped as soon as the card allowed,
+	// qa/1202-cast-late) — his atlas was still downloading under the audio and the rest. A failed load
+	// does not hold the card (CastSpine reports it); the timeout still lets the tap through.
+	let castReady = $state(false);
+	const ready = $derived((stateApp.loaded && castReady) || timedOut);
 
 	const dismiss = () => {
 		show = false;
@@ -191,6 +197,10 @@
 			return;
 		}
 		portrait = window.innerHeight > window.innerWidth;
+		loadCast('driver').then(
+			() => (castReady = true),
+			() => (castReady = true),
+		);
 		const id = setTimeout(() => (armed = true), 420);
 		const bail = setTimeout(() => (timedOut = true), LOAD_TIMEOUT_MS);
 		return () => {

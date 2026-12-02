@@ -1068,3 +1068,13 @@ Stone：「1.對決不要有一樣倍數的對決 2.開場不知道為什麼人�
   - 開場卡：`ui/IntroFeatures.svelte` 大螢幕橫式可放大到 1.5 倍（不超過畫面寬 62%），說明卡圖示錯開節奏上下浮動（prefers-reduced-motion 關）。
   - 驗證：svelte-check 0 錯；開發版 1920／390 實拍 out/cards_check.jpg、cards_390.jpg、pennant_game.jpg、cast_watch_native.jpg。
 - **12-02 PUBLISHED front v9**（math v2 不變，未送審）：Claude 複查 after-render（側邊人物全部沿用同版證據；對決輸方圖不在它的範圍，另在白／紅／藍底查過 0 洋紅）、gate ok、ship.sh exit 0、preflight 0 FAIL／2 WARN（A5、A9 同 v3–v8）、上傳對 v7 備份 +21／~2／−3、scratch 391、`qa/upload/upload_1202_v9.log`。打包版實跑 `qa/1202-vs-bounty/film_v9/`、`out/v9_packaged_check.jpg`（大車、對決、FG 卡，0 問題）。沒驗：音效（對決／額外一圈仍是賽車錄音）、真手機、官方 self-check（送審前要跑）。
+
+## 1202 夜：開場人物慢出來（front v10）
+
+Stone：「有時候開場進去後人物會很慢才出來」。量測 `new-games/hairpin-heat/qa/1202-cast-late/`（`tools/quick_entry.mjs`，打包版、限速、開場卡一能點就點）。
+- **原因 1**：開場卡（`ui/IntroFeatures.svelte`）只等 `stateApp.loaded`，不等車手。11-26 的 `preloadCast` 掛在 pixi 載入畫面，實際 1.84 s 才開始抓（卡片 0.9 s 就出來）；快點過去時車手圖集和點擊後才開始的音效等約 10 MB 搶網路 → 20 Mbps 盤面 2.04 s、車手 5.6 s 才出來。11-26「人物檔在載入畫面時就下載完」只在測試者停在卡片上時成立。
+  - 修：卡片 onMount 就 `loadCast('driver')`（0.87 s 開始抓），TAP TO CONTINUE 等車手到（失敗不擋，12 s 逾時照舊放行）。快點時盤面晚約 0.6–1.4 s，但第一格就有車手（out/a20.jpg、a390.jpg）。
+- **原因 2**：車手還沒載完玩家就轉，`enter` 被 `watch` 蓋掉，載完後要等 NO_ENTER_FALLBACK 2.5 s 才現身。
+  - 修：`CastSpine.svelte` 載完時若期間有非 enter 的提示，先進場再播最新的。延遲車手 16 s＋馬上轉：改前檔案到後 2.6 s 才出現（out/bd.jpg），改後 0.35 s 滑進（out/ad.jpg）。
+- 買免費遊戲：女車手、男車手回場正常（out/fg_in.jpg、fg_out.jpg），problems []。
+- after-render 複查全部「逐格相同沿用」（reports/hairpin-heat/20261202-195419-85ee7b）；ship all clean；preflight 0 FAIL／2 WARN（A5、A9 同 v3–v9）。**PUBLISHED front v10**（math v2），紀錄 `qa/upload/upload_1202_v10.log`；未送審。
