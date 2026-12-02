@@ -1,4 +1,4 @@
-export type SumoAction = 'punch' | 'jab' | 'celebrate' | 'acknowledge' | 'tease' | 'hold' | 'shiko' | 'salt';
+export type SumoAction = 'punch' | 'jab' | 'celebrate' | 'acknowledge' | 'tease' | 'hold' | 'shiko' | 'salt' | 'ready' | 'readyUp';
 export type SumoFrameMove = 'shiko' | 'salt' | 'cheer' | 'pump';
 /** frames: a hand-drawn move (CastFrames) plays instead of the skeleton; release: the cheer is asked to
  * return to rest (same serial, so the drawing player is not restarted) */
@@ -41,8 +41,9 @@ export function createSumoMotionDirector(changed: (performance: SumoPerformance)
 	const emit = (keepSerial = false) => {
 		const frames = active ? DRAWN[active] : undefined;
 		changed({
-			animation: frames ? 'idle' : active === 'acknowledge' || active === 'tease' ? 'idle_weave' : active ?? 'idle',
-			loop: active === null || !!frames,
+			animation: frames ? 'idle' : active === 'acknowledge' || active === 'tease' ? 'idle_weave' : active === 'readyUp' ? 'ready_up' : active ?? 'idle',
+			// 'ready' holds the crouch for as long as the reels run; 'ready_up' stands him up once they have stopped
+			loop: active === null || !!frames || active === 'ready',
 			// 0.8 -> 1.0 s with the longer mixes in and out (sumoMotionScene), so the sway still reaches its full swing
 			duration: active === 'acknowledge' ? 1 : active === 'tease' ? 1.2 : undefined,
 			serial: keepSerial ? serial : ++serial,
@@ -64,6 +65,11 @@ export function createSumoMotionDirector(changed: (performance: SumoPerformance)
 			if (active === 'punch') { wait(action, AFTER_PUNCH); return; }
 			if (DRAWN[action]) { active = action; releasing = false; emit(); return; }
 			if (action === 'punch') { active = 'punch'; emit(); return; }
+			// 'ready' (review 2026-11-26): the crouch while the reels run, the lowest beat of all. It never waits and never
+			// cuts anything (it may only follow its own stand-up); anything else (a punch, a pump, a sway) takes over from
+			// it. 'readyUp' (the reels have stopped) only ever follows 'ready'.
+			if (action === 'ready' && active && active !== 'readyUp') return;
+			if (action === 'readyUp') { if (active === 'ready') { active = 'readyUp'; emit(); } return; }
 			if (active === 'acknowledge' || active === 'tease') return;
 			if (action === 'acknowledge' && now() - ackEndedAt < ACK_GAP_MS) return;
 			active = action; emit();

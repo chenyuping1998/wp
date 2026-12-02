@@ -45,7 +45,14 @@ for(const cast of ['mg','fg']){
  }
  writeFileSync(rigPath,JSON.stringify(rig,null,2));
  skinShoulder(join(design,'sumo_cast',cast),output,cast);
+ // 2026-11-26: the spin crouch ('ready') is not a kit preset; it is written onto the rig after the kit, so a
+ // regeneration keeps it (design/sumo_add_ready.py, both casts, in place)
  // The official report checks the retained bones and motions. Mesh acceptance
  // is the actual runtime bake + shoulder QA; its rendering replaces this GIF.
  rmSync(join(output,'預覽.gif'),{force:true});
 }
+const ready=spawnSync('/Applications/anaconda3/bin/python3',[join(design,'sumo_add_ready.py')],{stdio:'inherit'});
+if(ready.status!==0)throw new Error('ready clip failed');
+// 2026-12-02: punch arm swap (hand-drawn punching arm shown while the elbow is open; design/sumo_add_punch_arm.py)
+const punchArm=spawnSync('/Applications/anaconda3/bin/python3',[join(design,'sumo_add_punch_arm.py')],{stdio:'inherit'});
+if(punchArm.status!==0)throw new Error('punch arm swap failed');

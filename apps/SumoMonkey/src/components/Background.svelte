@@ -7,6 +7,7 @@
 	import { getContext } from '../game/context';
 	import SumoArenaLife from './SumoArenaLife.svelte';
 	import SumoArenaObjects from './SumoArenaObjects.svelte';
+	import InkFinish from './InkFinish.svelte';
 
 	const context = getContext();
 	const showBaseBackground = $derived(context.stateGame.gameType === 'basegame');
@@ -41,6 +42,20 @@
 		};
 	});
 
+	// The generated plates retain their native aspect. Cover the original logical
+	// room rather than stretching the portrait drawing to 9:16; the separately
+	// animated objects keep their existing logical coordinates and motion.
+	const plateArt = $derived.by(() => {
+		const [w, h] = portrait ? [916, 1717] : [1672, 941];
+		const scale = Math.max(parallax.width / w, parallax.height / h);
+		return {
+			x: parallax.x + (parallax.width - w * scale) / 2,
+			y: parallax.y + (parallax.height - h * scale) / 2,
+			width: w * scale,
+			height: h * scale,
+		};
+	});
+
 	// requestAnimationFrame, not setInterval: the review checker flags interval
 	// animation, and rAF stops with the tab instead of piling up.
 	onMount(() => {
@@ -60,16 +75,16 @@
 <Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0xefeadc} zIndex={-3} />
 
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
-	<Sprite key={portrait ? 'v9BgMgPortrait' : 'v9BgMg'} {...parallax} alpha={.84} />
+	<Sprite key={portrait ? 'v9BgMgPortrait' : 'v9BgMg'} {...plateArt} alpha={.94} />
 	<Container x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} alpha={.9}>
-		<SumoArenaObjects {portrait} feature={false} />
+		<InkFinish role="objects"><SumoArenaObjects {portrait} feature={false} /></InkFinish>
 	</Container>
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
-	<Sprite key={portrait ? 'v9BgFgPortrait' : 'v9BgFg'} {...parallax} alpha={.84} />
+	<Sprite key={portrait ? 'v9BgFgPortrait' : 'v9BgFg'} {...plateArt} alpha={.94} />
 	<Container x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} alpha={.9}>
-		<SumoArenaObjects {portrait} feature={true} />
+		<InkFinish role="objects"><SumoArenaObjects {portrait} feature={true} /></InkFinish>
 	</Container>
 </FadeContainer>
 

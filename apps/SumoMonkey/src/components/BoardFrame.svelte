@@ -8,6 +8,7 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import InkFinish from './InkFinish.svelte';
 	import { Container, Graphics, Rectangle, Sprite, Text } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBet } from 'state-shared';
@@ -130,6 +131,7 @@
 		width={context.stateGameDerived.boardLayout().width}
 		height={PLANKS_H}
 	/>
+	<InkFinish role="wells">
 	{#each wellRows as k (k)}
 		{#each reels as c (c)}
 			<Sprite
@@ -141,8 +143,10 @@
 			/>
 		{/each}
 	{/each}
+	</InkFinish>
 </Container>
 
+<InkFinish role="frame">
 <Sprite
 	key="gbFrameEdge"
 	anchor={0.5}
@@ -151,6 +155,8 @@
 	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
 	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
 />
+
+</InkFinish>
 
 {#if context.stateGame.boardExpansion.active}
 	<Text text={gameText('dohyoRise', { n: context.stateGame.boardExpansion.rows })} anchor={.5}

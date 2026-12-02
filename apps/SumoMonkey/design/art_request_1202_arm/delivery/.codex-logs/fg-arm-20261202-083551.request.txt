@@ -1,0 +1,23 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 3 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/SumoMonkey/design/art_request_1202_arm/inputs/fg-arm-input.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 3 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Input image (edit this image): fg-arm-input.png
+Output: the same canvas size and layout as the input image (1536x1024).
+
+Original Japanese manga ink illustration on ivory paper, exactly matching the medium of the input image: crisp black ink contours with varied line weight (outer contour heavier than inner lines), fine controlled hatching and cross-hatching for shading, sparse dry-brush texture. Nearly monochrome: ink #282828 on ivory paper #EFEADC with light paper fold #E4E0D4; muted salmon #C47D60 only where stated. Flat opaque planes and hatching only: absolutely no gradients, airbrush, soft shading, 3D render, glow, bloom, lens flare, gold, purple or neon. No text, letters, numbers, logos, signatures or watermark anywhere. Every person and character is an adult.
+
+EDIT the attached input image. It is one frame of the muscular grinning monkey sumo wrestler: dark brown-black hatched fur, peach-ivory face and bare chest with defined pectorals and a round belly, spiky dark hair with a big topknot tied in salmon, ivory mawashi belt with a salmon knot, two ivory boxing gloves with salmon cuffs; an adult, strong and athletic, throwing a punch with his front arm (the arm on the right of the picture), on a flat magenta #FF00FF background. The bright pure green #00FF00 area is a HOLE. Keep every pixel outside the green area exactly as it is: do not move, redraw, recolour, sharpen, blur or restyle anything outside it (the head, the body, the other glove, the shoulder and upper part of the punching arm, and the punching glove with its salmon cuff all stay exactly as they are). Paint only inside the green area. Where nothing of the figure would be visible inside the hole, fill it with the same flat magenta #FF00FF as the background. No green may remain anywhere.
+
+Inside the green hole paint the rest of his punching arm. It continues the thick furred upper arm that is already there at the shoulder (left edge of the hole) and ends INSIDE the salmon cuff of the ivory boxing glove that is already there (right edge of the hole): the cuff covers the wrist completely. The arm is thrown forward and almost straight: the elbow is bent only a little, about 116 degrees on the inside of the elbow, and the elbow points down. The arm is one continuous, powerful, naturally tapering limb: the upper arm is the thickest part; it flows into a compact, firm elbow; the forearm is a little narrower than the upper arm, keeps its muscle near the elbow and tapers gently into the cuff, where it is exactly as wide as the cuff opening.
+
+The underside of the arm is ONE smooth line from the armpit to the cuff, with only a gentle angle at the elbow point. NO lump, ball, pouch, bulge or sagging mass under or around the elbow; no stacked round balls; no sausage-like segments; no swelling just before the cuff; no crease, fold line or seam drawn across the arm. Same black hatched fur as the existing upper arm, with the hatching running along the length of the arm; the same line weight; a heavy black ink outline where the arm meets the magenta background, and a clean contour where it passes in front of the body.
+
+No text, no letters, no numbers, no glow, no motion lines, no speed lines, no impact effects, no new objects, no shading gradients, not a 3D render, not a photograph.
+>>>

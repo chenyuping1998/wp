@@ -1,4 +1,9 @@
 #!/bin/zsh
+
+# claude-review:after-render (read-only acceptance gate; no API)
+if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
+  exit 1
+fi
 # Sumo Monkey — the packaging pipeline, in the one order that works.
 # Until 2026-11-10 this file was a byte-for-byte copy of Sushi Monkey's script: running it here
 # rebuilt and restaged SUSHI Monkey (a live game). Ported to this game's own paths that day.

@@ -24,7 +24,7 @@
     const display = new Mesh({ geometry, texture }); display.label = `sumo ${source.name} weighted shoulder`;
     root.addChild(display); parts.push({ source, display, geometry });
    } else {
-    const display = new Sprite(texture); display.label = `sumo ${source.name}`;
+    const display = new Sprite(texture); display.label = `sumo ${source.name}`; display.visible = source.visible;
     root.addChild(display); parts.push({ source, display });
    }
   }
@@ -40,6 +40,7 @@
   if (props.animationTime === undefined) scene.update(ticker.deltaMS / 1000);
   else scene.seek(props.animation ?? 'idle', props.animationTime, props.loop ?? true);
   for (const { source, display, geometry } of parts) {
+   display.visible = source.visible;
    if (geometry) geometry.getBuffer('aPosition').update();
    else { const v = source.matrix; matrix.set(v[0], v[1], v[2], v[3], v[4], v[5]); display.setFromMatrix(matrix); }
   }

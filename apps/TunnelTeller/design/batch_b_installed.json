@@ -1,0 +1,202 @@
+[
+  {
+    "file": "ttBgBase.png",
+    "sha256": "273602fd3dcddf3667604a2179377d473bdc1c4154c3556489b91ee808f8247a"
+  },
+  {
+    "file": "ttBgBasePortrait.png",
+    "sha256": "4bf6fb0a0c67f6cace98bbaa8b2307cfc4aa2c395a5a8120cbb0d193bc31974b"
+  },
+  {
+    "file": "ttBgBonus.png",
+    "sha256": "35c97d4a0f2d3cf03b75b7fbb06ebedf4a9dfeeaa550957174ffe2af3f674c41"
+  },
+  {
+    "file": "ttBgBonusPortrait.png",
+    "sha256": "91dea7b11555cb5d30bf68e6d1289fbcd84c917083eea5b5d6a246b139dc1a61"
+  },
+  {
+    "file": "ttBoardFrame.png",
+    "sha256": "d2ae4f248f0debc2815a6ff69f59e9273cd04d5b2ce2fa088b5afa5296c8d41b"
+  },
+  {
+    "file": "ttBoardWells.png",
+    "sha256": "6814515c16e2af79fcd3d8cca93a718fab01b2d2d799b8642aa4725541f2d81f"
+  },
+  {
+    "file": "ttBonusBack.png",
+    "sha256": "44b9c6b912355909c9887fd1f9bc415312776ea9aa8d7da0e79144cdbf524544"
+  },
+  {
+    "file": "ttBurst.png",
+    "sha256": "5a1deb5592ad3dde4c93990b133df962771e8572e7b760ef060ebadcee9154a6"
+  },
+  {
+    "file": "ttFxBlast.png",
+    "sha256": "7d2f97a3c26e1d08b10dd0c43ceef7e7fc6bcbc770257e462d303ed834329526"
+  },
+  {
+    "file": "ttFxCoinSide.png",
+    "sha256": "b8b96707c43a70c9b1dc980c6aad4493c3d1406942cbf013dc2932f00d01e0c3"
+  },
+  {
+    "file": "ttFxDebris.png",
+    "sha256": "01268c0db75c12271683035e4547450177a361c1fa83f0bf08a1f26138f08c6b"
+  },
+  {
+    "file": "ttFxPuff.png",
+    "sha256": "498bbb73aab390aad9c5764b7104d51f08763637f3d5b8f63aa0e9bc0c7ea841"
+  },
+  {
+    "file": "ttFxSparkle.png",
+    "sha256": "18160a19d644bc2da807c29d1dae2ff1fe0e13ecded0d7cc92886b49521a0b6d"
+  },
+  {
+    "file": "ttIconAutoSpin.png",
+    "sha256": "1a4af3ef4f84fbf9f999e71731078776deacd6e167f157ddd45fae3d67c2423a"
+  },
+  {
+    "file": "ttIconDecrease.png",
+    "sha256": "7b0596e365200b7f90adb803aa0294b26e1d300004230c5e22d935ca23dfa484"
+  },
+  {
+    "file": "ttIconIncrease.png",
+    "sha256": "4532621496b8feaa003b88d929c1dca19efa8cdd84003a32b148d31cfe590a74"
+  },
+  {
+    "file": "ttIconInfo.png",
+    "sha256": "92e6ae009837cacc5db7ebe663043dabe986436938acdff66b005fee836e517d"
+  },
+  {
+    "file": "ttIconMenu.png",
+    "sha256": "602ec2173c3a1178e254981ce263c0e02a1c0f586296d3b432e37cf86e91cce5"
+  },
+  {
+    "file": "ttIconMenuExit.png",
+    "sha256": "54aa5ed1f5add1e3e99d32ff452aa459f6263cb6565e1f2a25b63bb1f4deae4f"
+  },
+  {
+    "file": "ttIconPayTable.png",
+    "sha256": "5eeb8812b3e6a10de668d76a039a83bf4939b8200256b04bc9bce014343c5743"
+  },
+  {
+    "file": "ttIconReplay.png",
+    "sha256": "14071d29dbbf0fbabf8a4f36c0664de0fe117091677fa72ba3cfacb5d1eaa284"
+  },
+  {
+    "file": "ttIconSettings.png",
+    "sha256": "97468dc62c7f4c29f33fab90be07665240d3f90992f54dcd32da152799bf3704"
+  },
+  {
+    "file": "ttIconSoundOff.png",
+    "sha256": "70919e1026436c1c3f8cb04a6b5e724f0eb590376f23f3900801f09a025632aa"
+  },
+  {
+    "file": "ttIconSoundOn.png",
+    "sha256": "c0a850549200bbf92ae30a480b7ed0607305edc05df2f1d5c51be3667407ad28"
+  },
+  {
+    "file": "ttIconSpin.png",
+    "sha256": "a9c01f2a3601c73446faf4fadcef14872850bca142cbe79019c81770c7ed9b73"
+  },
+  {
+    "file": "ttIconTurbo.png",
+    "sha256": "c3eec4ebf95fae530b1593647e624c682ea05c5379fe64320feaa4df661f215e"
+  },
+  {
+    "file": "ttLogo.png",
+    "sha256": "a55604fc3a06a82efc52b02056a52717e2fa3afe75db2cdb46520c88f23a47ce"
+  },
+  {
+    "file": "ttObjCart.png",
+    "sha256": "05b49742bfa0b67b290e0bfa27933346d8b80510e1d50f3f873899586adf81cc"
+  },
+  {
+    "file": "ttObjClock.png",
+    "sha256": "93327dc5495097f6cd705d483cc454426b81c7c4a017d668494f4a6c8ed02e3c"
+  },
+  {
+    "file": "ttObjHourHand.png",
+    "sha256": "1738901edb5214f4e6bf42b5cc95f4bc2585700ffaa11ed2123cc1fbc9d25b7e"
+  },
+  {
+    "file": "ttObjLamp.png",
+    "sha256": "8209c83eccd1d0e1085ef24c80970871b67f812301d0743fb735ac1115d29038"
+  },
+  {
+    "file": "ttObjLantern.png",
+    "sha256": "6a26cb537e56650c6b18bf6ec26672ce150aac204b814df53eda6cfec1214e80"
+  },
+  {
+    "file": "ttObjMinuteHand.png",
+    "sha256": "0c7c137df00e3190c750baa8e66020a1bfdcf8b128d41bc45af242aa6c66f878"
+  },
+  {
+    "file": "ttObjWheel.png",
+    "sha256": "b610ef6ee9d2a4d8d5dbeeeab3473c6ca1a916ecfe36ca6c4eef800baf86b77e"
+  },
+  {
+    "file": "ttPanel.png",
+    "sha256": "51653b4e1375b1a331880310bd0d1f29d78a70f402c4f256dbe768b19b83bdeb"
+  },
+  {
+    "file": "ttPanelButton.png",
+    "sha256": "454e3cb612df1f01c80e46f65c5ae3d41e09135aa333c0388780f0298c654be4"
+  },
+  {
+    "file": "ttPanelButtonHover.png",
+    "sha256": "200a32100710a8738d94c4715cdb8903eba232fd0fa92a00eec5d0a0cad79bb4"
+  },
+  {
+    "file": "ttSpark.png",
+    "sha256": "a92aa4e723d4ab4c33a217208e5a65379e86633b09562f09a3d398a17e30b015"
+  },
+  {
+    "file": "ttUiButton.png",
+    "sha256": "61958d5f9805d04284c49969d914b01b86b14c29a5cc038bb69c0bb0dd75d2c0"
+  },
+  {
+    "file": "ttUiButtonHover.png",
+    "sha256": "9e47ec77e8353d0b3b7608c3e563330584bf97515cb97276267e951f50b9241e"
+  },
+  {
+    "file": "ttUiButtonOn.png",
+    "sha256": "8fe12b3749b44d3cec246d4b33970ea3b796104bf1214180412ee88002e4c3f6"
+  },
+  {
+    "file": "ttUiButtonPress.png",
+    "sha256": "c276d2c64bbcac41cd882863d4dd67ec8df6b1f52387868c0f074dca781890a8"
+  },
+  {
+    "file": "ttUiSpin.png",
+    "sha256": "21d28cb3cb172835b50f602fb66506b2f9098bb46774e8a9ea8af973c814781e"
+  },
+  {
+    "file": "ttUiSpinDisabled.png",
+    "sha256": "f79fff038fb64d94f6da2bd33923bcee79d8a34f08d09ec0c2e030f3912a9ea6"
+  },
+  {
+    "file": "ttUiSpinHover.png",
+    "sha256": "1a88dc20a55c4be33837730f738cf3f7ad1aabbff2c9af1e247b1bcc47d23e6c"
+  },
+  {
+    "file": "ttUiSpinPress.png",
+    "sha256": "7a01b8221c56eed213fc1412f50b6c16a7619ae20a291a39b4f585ab6c52a350"
+  },
+  {
+    "file": "ttWinTier2.png",
+    "sha256": "425105a949b9ff73df97ea8668efacfcebcc71f278542deae568a49330e5af74"
+  },
+  {
+    "file": "ttWinTier3.png",
+    "sha256": "5416920272c92b45c30252adda35a5dbad2ccaede2ca97703bbb6917d860a7e4"
+  },
+  {
+    "file": "ttWinTier4.png",
+    "sha256": "5ab292531293b0c3a27d76e87157222a309072affac961b1fa136f07e2cdd906"
+  },
+  {
+    "file": "ttWinTier5.png",
+    "sha256": "36c292d80f70ccb8e47fcf810024c19cb21bf61e93790c4fd068ec8e56e26e19"
+  }
+]

@@ -1,0 +1,103 @@
+<script lang="ts">
+	/**
+	 * The loading page, in the game's own woodcut dress (12-01; it was the grey interim:
+	 * a darkened plate, three ink cards and a hairline bar). The mine plate at full
+	 * strength, the logo, an ink-framed progress bar in the three inks, then the three
+	 * features on the painted panel plate (ttPanel): side by side on landscape screens,
+	 * stacked on portrait ones, each with its symbol over a title in ink and a line in red.
+	 */
+	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { FadeContainer } from 'components-pixi';
+	import { MainContainer } from 'components-layout';
+
+	import { getContext } from '../game/context';
+	import { everyFrame } from '../game/frameLoop';
+	import { GAME_FONT } from '../game/fonts';
+	import { GREY } from '../game/constants';
+	import config from '../game/config';
+	import { copy } from '../game/copy';
+	import PressToContinue from './PressToContinue.svelte';
+
+	type Props = { onloaded: () => void; onstart: () => void };
+	const props: Props = $props();
+	const context = getContext();
+
+	let progressValue = $state(0);
+	$effect(() => {
+		const target = context.stateApp.loaded ? 100 : 80;
+		const stop = everyFrame(() => {
+			if (progressValue < target) progressValue = Math.min(progressValue + 1.6, target);
+			else stop();
+		});
+		return () => stop();
+	});
+
+	const main = $derived(context.stateLayoutDerived.mainLayout());
+	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const portrait = $derived(main.height > main.width);
+	const platePortrait = $derived(canvas.width / canvas.height < 0.8);
+	const plate = $derived(platePortrait ? { key: 'ttBgBasePortrait', w: 1080, h: 1920 } : { key: 'ttBgBase', w: 1920, h: 1080 });
+	const cover = $derived(Math.max(canvas.width / plate.w, canvas.height / plate.h));
+
+	const cards = [
+		{ key: 'ttW', title: copy('ores'), text: `${copy('nuggetWild')} / ${config.coinMults.min}×–${config.coinMults.max}×` },
+		{ key: 'ttPOT', title: copy('sackWild'), text: `× (1 + ${copy('ores')})` },
+		{ key: 'ttS', title: copy('dynamiteBonus'), text: copy('openDynamite', { n: config.bonusTrigger }) },
+	];
+	/** the painted panel plate is 2000 x 1280 */
+	const PLATE_RATIO = 1280 / 2000;
+	const cardW = $derived(portrait ? Math.min(560, main.width * 0.7) : Math.min(400, (main.width - 120) / 3));
+	const cardH = $derived(cardW * PLATE_RATIO);
+	const logoW = $derived(Math.min(portrait ? 640 : 600, main.width * (portrait ? 0.78 : 0.44)));
+	const logoY = $derived(main.height * (portrait ? 0.12 : 0.17));
+	const cardsTop = $derived(portrait ? logoY + logoW * 0.19 + 36 : main.height * 0.37);
+	const cardX = (i: number) => (portrait ? main.width / 2 : main.width / 2 + (i - 1) * (cardW + 26));
+	const cardY = (i: number) => (portrait ? cardsTop + cardH / 2 + i * (cardH * 0.88 + 12) : cardsTop + cardH / 2);
+	/** one line each, shrunk to the plate's paper when a language runs long */
+	const words = (size: number, fill: number) => ({ fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: size, fill });
+	let titleW = $state([1, 1, 1]);
+	let textW = $state([1, 1, 1]);
+	const s = $derived(cardW / 400);
+	const barW = $derived(Math.min(460, main.width * 0.6));
+</script>
+
+<Sprite key={plate.key} anchor={0.5} x={canvas.width / 2} y={canvas.height / 2} width={plate.w * cover} height={plate.h * cover} />
+<MainContainer>
+	<Sprite key="ttLogo" anchor={0.5} x={main.width / 2} y={logoY} width={logoW} height={logoW * 0.375} />
+	{#if !context.stateApp.loaded}
+		<!-- an ink-framed bar: paper inside, red as it fills (gone once loaded) -->
+		<Graphics
+			x={main.width / 2}
+			y={logoY + logoW * 0.19 + 60}
+			draw={(g: PixiGraphics) => {
+				g.clear();
+				g.roundRect(-barW / 2 - 6, -15, barW + 12, 30, 15).fill({ color: GREY.ink });
+				g.roundRect(-barW / 2, -9, barW, 18, 9).fill({ color: GREY.paper });
+				if (progressValue > 1) g.roundRect(-barW / 2, -9, Math.max(18, (barW * progressValue) / 100), 18, 9).fill({ color: GREY.mid });
+			}}
+		/>
+	{/if}
+	<FadeContainer show={context.stateApp.loaded}>
+		{#each cards as card, i (card.key)}
+			<Container x={cardX(i)} y={cardY(i)}>
+				<Sprite key="ttPanel" anchor={0.5} width={cardW} height={cardH} />
+					<Sprite key={card.key} anchor={0.5} y={-cardH * 0.1} width={cardH * 0.34} height={cardH * 0.34} />
+					<Container y={cardH * 0.135} scale={Math.min(1, (cardW * 0.66) / titleW[i])}>
+						<Text anchor={0.5} text={card.title} onresize={({ width }) => (titleW[i] = Math.max(1, width))} style={words(24 * s, GREY.ink)} />
+					</Container>
+					<Container y={cardH * 0.235} scale={Math.min(1, (cardW * 0.66) / textW[i])}>
+						<Text anchor={0.5} text={card.text} onresize={({ width }) => (textW[i] = Math.max(1, width))} style={words(16 * s, GREY.mid)} />
+					</Container>
+			</Container>
+		{/each}
+	</FadeContainer>
+</MainContainer>
+<FadeContainer show={context.stateApp.loaded}>
+	<PressToContinue
+		onpress={() => {
+			props.onstart();
+			props.onloaded();
+		}}
+	/>
+</FadeContainer>

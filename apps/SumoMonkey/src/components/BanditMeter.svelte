@@ -35,7 +35,7 @@
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 	const W = $derived(Math.min(layout.width * .92, 870));
 	// THE PAINTED DOSUKOI! BOARD (review 2026-11-23, "Low quality assets"; Stone picked option A): the cut-in was a
-	// code-drawn white quadrilateral over a full-canvas dim while the painted board (sumoV9/dosukoi.png, title brushed
+	// code-drawn white quadrilateral over a full-canvas dim while the painted board (sumoV9/dosukoi.webp, title brushed
 	// into the art) sat unused since 11-19. Everything the cut-in says now goes into the board's paper well; only the
 	// reels are dimmed (BoardScrim), so the side rikishi stays lit and throws the punch himself (Mascot: banditLevelUp
 	// -> punch) — the cut-in's own copy of him would stand next to him, two of the same figure.

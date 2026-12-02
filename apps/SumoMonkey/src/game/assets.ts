@@ -4,6 +4,8 @@ export default {
 	sumo_mg_arm_back_lower: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_back_lower.png',import.meta.url).href,preload:true},
 	sumo_mg_arm_back_upper: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_back_upper.png',import.meta.url).href,preload:true},
 	sumo_mg_arm_front_lower: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_front_lower.png',import.meta.url).href,preload:true},
+	sumo_mg_arm_front_lower_ext: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_front_lower_ext.png',import.meta.url).href,preload:true},
+	sumo_mg_arm_front_upper_ext: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_front_upper_ext.png',import.meta.url).href,preload:true},
 	sumo_mg_arm_front_upper: {type:'sprite',src:new URL('../../assets/sumoCast/mg/arm_front_upper.png',import.meta.url).href,preload:true},
 	sumo_mg_fist_back: {type:'sprite',src:new URL('../../assets/sumoCast/mg/fist_back.png',import.meta.url).href,preload:true},
 	sumo_mg_fist_front: {type:'sprite',src:new URL('../../assets/sumoCast/mg/fist_front.png',import.meta.url).href,preload:true},
@@ -18,6 +20,8 @@ export default {
 	sumo_fg_arm_back_lower: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_back_lower.png',import.meta.url).href,preload:true},
 	sumo_fg_arm_back_upper: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_back_upper.png',import.meta.url).href,preload:true},
 	sumo_fg_arm_front_lower: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_front_lower.png',import.meta.url).href,preload:true},
+	sumo_fg_arm_front_lower_ext: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_front_lower_ext.png',import.meta.url).href,preload:true},
+	sumo_fg_arm_front_upper_ext: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_front_upper_ext.png',import.meta.url).href,preload:true},
 	sumo_fg_arm_front_upper: {type:'sprite',src:new URL('../../assets/sumoCast/fg/arm_front_upper.png',import.meta.url).href,preload:true},
 	sumo_fg_fist_back: {type:'sprite',src:new URL('../../assets/sumoCast/fg/fist_back.png',import.meta.url).href,preload:true},
 	sumo_fg_fist_front: {type:'sprite',src:new URL('../../assets/sumoCast/fg/fist_front.png',import.meta.url).href,preload:true},
@@ -153,7 +157,7 @@ export default {
 		preload: true,
 	},
 	// 11-24 board backing (design/build_board_wells_1124.py): stained planks behind the cells + one paper well per cell
-	smBoardPlanks: { type: 'sprite', src: new URL('../../assets/sprites/sumoFrame/board_planks.png', import.meta.url).href, preload: true },
+	smBoardPlanks: { type: 'sprite', src: new URL('../../assets/sprites/sumoFrame/board_planks.webp', import.meta.url).href, preload: true },
 	smCellWell1: { type: 'sprite', src: new URL('../../assets/sprites/sumoFrame/cell_well_1.png', import.meta.url).href, preload: true },
 	smCellWell2: { type: 'sprite', src: new URL('../../assets/sprites/sumoFrame/cell_well_2.png', import.meta.url).href, preload: true },
 	smCellWell3: { type: 'sprite', src: new URL('../../assets/sprites/sumoFrame/cell_well_3.png', import.meta.url).href, preload: true },
@@ -162,12 +166,31 @@ export default {
 	smSlipCopper: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/p_slip_copper.png', import.meta.url).href, preload: true },
 	smSlipRed: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/p_slip_red.png', import.meta.url).href, preload: true },
 	// 11-24 bet bar from the game's own parts (design/build_bar_beam_1124.py, Stone 「照示意換」)
-	smBarBeam: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/bar_beam.png', import.meta.url).href, preload: true },
+	smBarBeam: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/bar_beam.webp', import.meta.url).href, preload: true },
 	smBarCell: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/bar_cell.png', import.meta.url).href, preload: true },
 	// 11-25 bar buttons that read at their size (design/build_bar_buttons_1125.py): the medallion's rings without the
 	// floral band for the small controls (face 0.69 of the button), the whole medallion filling the box for Spin
 	smBtnDisc: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/button_disc.png', import.meta.url).href, preload: true },
 	smBtnDiscOn: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/button_disc_on.png', import.meta.url).href, preload: true },
+	// 11-26 free-spin ticket from painted parts (design/build_fs_ticket_1126.py): card_frame around menu paper,
+	// one image per ticket shape, *Lit = copper-washed paper at the top rung
+	smFsTicketL: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_l.png', import.meta.url).href, preload: true },
+	smFsTicketLLit: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_l_lit.png', import.meta.url).href, preload: true },
+	smFsTicketP164: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_p164.png', import.meta.url).href, preload: true },
+	smFsTicketP164Lit: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_p164_lit.png', import.meta.url).href, preload: true },
+	smFsTicketP124: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_p124.png', import.meta.url).href, preload: true },
+	smFsTicketP124Lit: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_ticket_p124_lit.png', import.meta.url).href, preload: true },
+	// 11-26 the win ring and the teasing reel in the game's painted rope with copper corner discs
+	// (design/build_rope_frames_1126.py; were code-drawn outlines)
+	smRopeRing: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_ring.png', import.meta.url).href, preload: true },
+	smRopeCol4: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_col_4.png', import.meta.url).href, preload: true },
+	smRopeCol5: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_col_5.png', import.meta.url).href, preload: true },
+	smRopeCol6: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_col_6.png', import.meta.url).href, preload: true },
+	smRopeCol7: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_col_7.png', import.meta.url).href, preload: true },
+	smRopeWash: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/rope_wash.png', import.meta.url).href, preload: true },
+	// the ticket's pips: the medallion discs pre-scaled to 64 px (the 256 px art aliased at ~33 px on screen)
+	smFsPip: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_pip.png', import.meta.url).href, preload: true },
+	smFsPipOn: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/fs_pip_on.png', import.meta.url).href, preload: true },
 	smSpinDisc: { type: 'sprite', src: new URL('../../assets/sprites/sumoUi/spin_disc.png', import.meta.url).href, preload: true },
 	smIconTurbo: { type: 'sprite', src: new URL('../../assets/sprites/sumoIcons/turbo.png', import.meta.url).href, preload: true },
 	smSlipWide: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/p_slip_wide.png', import.meta.url).href, preload: true },
@@ -281,7 +304,7 @@ export default {
 	// the transition's sliding door + noren (design/build_door_1123.py: painted frame posts, nobori cloth; was build_sushi_door.py)
 	smDoor: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoScene/door.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/sumoScene/door.webp', import.meta.url).href,
 		preload: true,
 	},
 	smNoren: {
@@ -464,10 +487,10 @@ export default {
 	// Go Bananas jungle backgrounds (SVG-generated ??see design/generate_art.mjs)
 	// 2026-11-19 review art (design/build_review1119_assets.py): plates per layout, the arena's
 	// moving objects, painted tier plaques and FG cards. Placement and wells: sumoV9/layout.json.
-	v9BgFg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_fg.png',import.meta.url).href,preload:true},
-	v9BgFgPortrait: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_fg_portrait.png',import.meta.url).href,preload:true},
-	v9BgMg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_mg.png',import.meta.url).href,preload:true},
-	v9BgMgPortrait: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_mg_portrait.png',import.meta.url).href,preload:true},
+	v9BgFg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_fg.webp',import.meta.url).href,preload:true},
+	v9BgFgPortrait: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_fg_portrait.webp',import.meta.url).href,preload:true},
+	v9BgMg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_mg.webp',import.meta.url).href,preload:true},
+	v9BgMgPortrait: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/bg_mg_portrait.webp',import.meta.url).href,preload:true},
 	// the four big cast moves, drawn frame by frame (design/sumo_frames/export_frames.py; meta in
 	// game/sumoFramesMeta.json): MG/FG shiko stomp on a big win, salt throw on the trigger / dohyo rise
 	v9FramesMgShiko: { type: 'spriteSheet', src: new URL('../../assets/sprites/sumoV9/frames/sumo_mg_shiko.json', import.meta.url).href, preload: true },
@@ -492,9 +515,9 @@ export default {
 	v9Crowd10: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/crowd_10.png',import.meta.url).href,preload:true},
 	v9Crowd11: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/crowd_11.png',import.meta.url).href,preload:true},
 	v9Crowd12: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/crowd_12.png',import.meta.url).href,preload:true},
-	v9Dosukoi: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/dosukoi.png',import.meta.url).href,preload:true},
-	v9FgIntro: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/fg_intro.png',import.meta.url).href,preload:true},
-	v9FgTotal: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/fg_total.png',import.meta.url).href,preload:true},
+	v9Dosukoi: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/dosukoi.webp',import.meta.url).href,preload:true},
+	v9FgIntro: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/fg_intro.webp',import.meta.url).href,preload:true},
+	v9FgTotal: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/fg_total.webp',import.meta.url).href,preload:true},
 	v9Lantern1: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/lantern_1.png',import.meta.url).href,preload:true},
 	v9Lantern2: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/lantern_2.png',import.meta.url).href,preload:true},
 	v9Lantern3: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/lantern_3.png',import.meta.url).href,preload:true},
@@ -519,22 +542,19 @@ export default {
 	v9Sparrow6: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/sparrow_6.png',import.meta.url).href,preload:true},
 	v9TasselFg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/tassel_fg.png',import.meta.url).href,preload:true},
 	v9TasselMg: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/tassel_mg.png',import.meta.url).href,preload:true},
-	v9WinBig: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_big.png',import.meta.url).href,preload:true},
-	v9WinEpic: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_epic.png',import.meta.url).href,preload:true},
-	v9WinMax: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_max.png',import.meta.url).href,preload:true},
-	v9WinMega: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_mega.png',import.meta.url).href,preload:true},
-	v9WinSuper: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_super.png',import.meta.url).href,preload:true},
+	v9WinBig: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_big.webp',import.meta.url).href,preload:true},
+	v9WinEpic: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_epic.webp',import.meta.url).href,preload:true},
+	v9WinMax: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_max.webp',import.meta.url).href,preload:true},
+	v9WinMega: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_mega.webp',import.meta.url).href,preload:true},
+	v9WinSuper: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_super.webp',import.meta.url).href,preload:true},
 	v9WinTag: {type:'sprite',src:new URL('../../assets/sprites/sumoV9/win_tag.png',import.meta.url).href,preload:true},
 	gbBgBase: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoBackground/bg_base.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/sumoBackground/bg_base.webp', import.meta.url).href,
 		preload: true,
 	},
-	gbBgFeature: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoBackground/bg_feature.png', import.meta.url).href,
-		preload: true,
-	},
+	// gbBgFeature (sumoBackground/bg_feature) is gone from the pixi preload (11-26): no sprite used the key, and
+	// the Buy Bonus card shows that file through CSS (ModalBuyBonus art()), which loads it when the menu opens.
 	// Win-spray particles. The emitter is handed this whole sheet and gives each
 	// particle one random frame out of it, so the ten frames are ten viewing
 	// angles of the same banana rather than an animation — see
@@ -595,4 +615,34 @@ export default {
 	smPf5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/p_f5.webp', import.meta.url).href, preload: true },
 	smPf6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/p_f6.webp', import.meta.url).href, preload: true },
 	smPf7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/p_f7.webp', import.meta.url).href, preload: true },
+	smL1f2: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f2.webp', import.meta.url).href, preload: true },
+	smL1f3: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f3.webp', import.meta.url).href, preload: true },
+	smL1f4: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f4.webp', import.meta.url).href, preload: true },
+	smL1f5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f5.webp', import.meta.url).href, preload: true },
+	smL1f6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f6.webp', import.meta.url).href, preload: true },
+	smL1f7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l1_f7.webp', import.meta.url).href, preload: true },
+	smL2f2: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f2.webp', import.meta.url).href, preload: true },
+	smL2f3: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f3.webp', import.meta.url).href, preload: true },
+	smL2f4: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f4.webp', import.meta.url).href, preload: true },
+	smL2f5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f5.webp', import.meta.url).href, preload: true },
+	smL2f6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f6.webp', import.meta.url).href, preload: true },
+	smL2f7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l2_f7.webp', import.meta.url).href, preload: true },
+	smL3f2: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f2.webp', import.meta.url).href, preload: true },
+	smL3f3: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f3.webp', import.meta.url).href, preload: true },
+	smL3f4: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f4.webp', import.meta.url).href, preload: true },
+	smL3f5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f5.webp', import.meta.url).href, preload: true },
+	smL3f6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f6.webp', import.meta.url).href, preload: true },
+	smL3f7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l3_f7.webp', import.meta.url).href, preload: true },
+	smL4f2: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f2.webp', import.meta.url).href, preload: true },
+	smL4f3: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f3.webp', import.meta.url).href, preload: true },
+	smL4f4: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f4.webp', import.meta.url).href, preload: true },
+	smL4f5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f5.webp', import.meta.url).href, preload: true },
+	smL4f6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f6.webp', import.meta.url).href, preload: true },
+	smL4f7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l4_f7.webp', import.meta.url).href, preload: true },
+	smL5f2: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f2.webp', import.meta.url).href, preload: true },
+	smL5f3: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f3.webp', import.meta.url).href, preload: true },
+	smL5f4: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f4.webp', import.meta.url).href, preload: true },
+	smL5f5: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f5.webp', import.meta.url).href, preload: true },
+	smL5f6: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f6.webp', import.meta.url).href, preload: true },
+	smL5f7: { type: 'sprite', src: new URL('../../assets/sprites/sumoSymbols/frames/l5_f7.webp', import.meta.url).href, preload: true },
 } as const;

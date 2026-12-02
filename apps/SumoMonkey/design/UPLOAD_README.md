@@ -1,3 +1,30 @@
+**PUBLISHED 2026-11-30 — front v48 / math v2. Approval version unchanged; not resubmitted.**
+
+Stone selected math profile A after reviewing the comparison. Standard deviation (in each mode's cost units):
+base 13.318141 → 15.981769 (+20%); bonus 1.660719 → 2.158935 (+30%); superbonus 1.482440 → 1.927172 (+30%).
+RTP remains 96.02% / 96.05% / 96.08%. Any-pay, FG entry, collect, highest feature level and max-win probabilities are preserved.
+Only three LUTs uploaded; all 200,000 books and index are byte-identical, frontend v48 unchanged. Scratch replan 0/0,
+get_game confirms math v2. SDK/book checks and 2-/3-star compliance pass; weighted playtest data and analytics rebuilt.
+Reproducible/idempotent profile is integrated after optimization in math-sdk run.py. Math/source backup:
+/Users/stone/stake-engine/_upload_backups/SumoMonkey-before-math-A-20261130-202411/.
+Proof and before/after diagrams: art-source/math_20261130/ and app design/qa/math_volatility_1130/.
+Preflight 0 FAIL; existing A5/A9/B11 warnings have individual dispositions. The shared character review policy changed
+while this math-only release was in progress; current source-bound recordings were re-reviewed and findings verified
+against the original 30fps footage. Character artwork/runtime/timing remain unchanged. Chapter edits are not continuous-playback timing evidence.
+Thumbnail/cover are included unchanged; platform store art was not updated. Older entries below are history.
+
+---
+
+**PUBLISHED 2026-11-30 — front v48 / math v1 unchanged. No approval version update or resubmission.**
+
+Four quieter MG/FG landscape/portrait plates; consistent cached ivory/ink palette for symbol rest/animation textures,
+frame, wells and moving scenery. Fixed portrait mask lifecycle when returning to landscape. Character artwork,
+poses, timing and math are unchanged. Source images/prompts/provenance: art-source/art_20261130/.
+Current motion acceptance and warning dispositions: app design/qa/release_1130/.
+Release confirmed by platform get_game and scratch replan 0/0. Unauthenticated CDN direct requests returned HTTP403; public URL gameplay was not verified.
+Thumbnail/cover remain included and unchanged; platform store art is not updated. Approval version is not moved;
+this release does not resubmit the game. Older entries below are history.
+
 **PUBLISHED 2026-11-19: front v24 (math v1 unchanged; not submitted)** — reel-start fix (Pickle Panic review 2026-11-18): SymbolWrap now culls on the tile's edges in the masked layer (a padding tile parked in its resting slot stays unmounted, the unmasked win layer keeps the centre test), so no half-cell hole runs down the reels as a spin starts. Upload: 3 files + 1 obsolete bundle delete, re-plan 0, scratch 433 = local 433. No approval open, so none moved; Studio store art not touched. Only the bottom edge changed (the top already kept a partly exposed tile for the rising FG board). preflight 1 FAIL (B10: the 39 sound files are still Sushi Monkey's — older, accepted before; not part of this upload) / 4 WARN.
 
 # Store art — thumbnail + cover re-composed with the thick-limb cast (2026-11-10, local files only)

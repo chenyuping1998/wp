@@ -12,15 +12,18 @@
 	//
 	// The meter is the feature's whole chase — each rung adds spins and raises
 	// the collect multiplier — so it sits on the same ticket as the spin count
-	// rather than somewhere the eye has to go looking for it. Drawn as a flat
-	// screenprint ticket (paper, red offset print, ink border): no gradients, no
-	// glow, matching ART_BRIEF.md §0.
+	// rather than somewhere the eye has to go looking for it.
+	//
+	// 11-26: painted, not drawn. The ticket is the Buy Bonus card's wood frame
+	// with iron corners around the menus' paper (design/build_fs_ticket_1126.py,
+	// one image per ticket shape), and the pips are the bar's medallion discs.
+	// It was a code-drawn rounded rect with an ink stroke and a black title
+	// band, which the Engine docs call "border effects" (design/qa/review_1126).
 	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
 	import InkNumber from './InkNumber.svelte';
 	import { MainContainer } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
-	import { Container, Graphics, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -31,15 +34,14 @@
 
 	const context = getContext();
 
-	const PAPER = 0xefeadc;
-	const RED = 0xc47d60;
-	const GREEN = 0x282828;
 	const INK = 0x282828;
-	const YELLOW = 0xc47d60;
 
 	const isPortrait = $derived(context.stateLayoutDerived.layoutType() === 'portrait');
 	const W = $derived(isPortrait ? 640 : SYMBOL_SIZE * 2);
 	const H = $derived(isPortrait ? context.stateGameDerived.boardLayout().ticketHeight : SYMBOL_SIZE * 1.6);
+	// the frame's border in game units, as build_fs_ticket_1126.py paints it (FRAME_MARGIN)
+	const FRAME = $derived(isPortrait ? (H < 150 ? 13 : 15) : 23);
+	const ticketShape = $derived(isPortrait ? (H < 150 ? 'smFsTicketP124' : 'smFsTicketP164') : 'smFsTicketL');
 	const position = $derived(
 		isPortrait
 			? {
@@ -76,7 +78,10 @@
 	let total = $state(0);
 
 	const title = $derived(gameText('freeSpins'));
-	const titleSize = $derived(Math.min(W * (isPortrait ? .048 : .1), (W * 1.3) / Math.max(1, title.length)));
+	const titleSize = $derived(Math.min(W * (isPortrait ? .04 : .095), (W * 1.3) / Math.max(1, title.length)));
+	// 11-26: the title sits on paper inside the frame now; a long one (БЕСПЛАТНЫЕ ВРАЩЕНИЯ) ran up to the posts
+	const titleFit = $derived(Math.min(1, ((W - 2 * FRAME) * 0.86) / Math.max(1, CanvasTextMetrics.measureText(title,
+		new TextStyle({ fontFamily: GAME_FONT, fontSize: titleSize, letterSpacing: 2 })).width)));
 
 	context.eventEmitter.subscribeOnMount({
 		freeSpinCounterShow: () => (show = true),
@@ -99,9 +104,11 @@
 		? `${gameText('rowsCount', { n: stateGame.rows })} · ` + (meter.nextAt === null ? gameText('maxLevel') : `${rungFilled}/${rungSize} → ${gameText('meterReward', { s: config.banditMeter.spinsAdded })}`)
 		: `${gameText('rowsCount', { n: stateGame.rows })} · ` + (meter.level ? removedLabelsAtLevel(meter.level) + ' → P' : gameText('chefMeter')));
 
-	// 11-24: translated, the line can run longer than the ticket (REIHEN … REIHE, ВРАЩЕНИЙ): shrink it to 92% of W
-	const progressFit = $derived(Math.min(1, (W * 0.92) / Math.max(1, CanvasTextMetrics.measureText(progressLabel,
-		new TextStyle({ fontFamily: GAME_FONT, fontSize: W * (isPortrait ? .042 : .065), letterSpacing: 1 })).width)));
+	// 11-24: translated, the line can run longer than the ticket (REIHEN … REIHE, ВРАЩЕНИЙ): shrink it to fit
+	// (11-26: inside the frame, not the whole ticket)
+	const captionSize = $derived(W * (isPortrait ? .036 : .056));
+	const progressFit = $derived(Math.min(1, ((W - 2 * FRAME) * 0.9) / Math.max(1, CanvasTextMetrics.measureText(progressLabel,
+		new TextStyle({ fontFamily: GAME_FONT, fontSize: captionSize, letterSpacing: 1 })).width)));
 
 	// a lit pip pops when it fills — driven by rAF, only while a pop is running
 	let popIndex = $state(-1);
@@ -124,75 +131,57 @@
 	});
 	$effect(() => () => cancelAnimationFrame(raf));
 
-	const drawTicket = (g: PixiGraphics) => {
-		g.clear();
-		// red offset print under the paper, like a misregistered second pass
-		g.roundRect(6, 6, W, H, 14).fill(RED);
-		g.roundRect(0, 0, W, H, 14).fill(PAPER).stroke({ width: 4, color: INK });
-		// green band behind the title
-		g.roundRect(10, 10, W - 20, H * 0.22, 8).fill(GREEN);
-	};
+	// top rung: the ticket's paper turns copper (was a code-drawn copper outline)
+	const topRung = $derived(meter.level >= config.banditMeter.thresholds.length);
 
-	const drawPips = (g: PixiGraphics) => {
-		g.clear();
+	// the pips are the bar's medallion discs: plain ring = to fill, copper face = filled
+	const pips = $derived.by(() => {
 		const n = Math.max(1, rungSize);
 		const gap = W * (isPortrait ? .075 : .16);
 		const startX = W * (isPortrait ? .73 : .5) - ((n - 1) * gap) / 2;
-		const y = H * (isPortrait ? .53 : .72);
-		for (let i = 0; i < n; i++) {
-			const lit = i < rungFilled;
+		const y = H * (isPortrait ? .53 : .665);
+		const d = W * (isPortrait ? .056 : .122);
+		return Array.from({ length: n }, (_, i) => {
 			const k = i === popIndex && popT < 1 ? 1 + 0.6 * Math.sin(popT * Math.PI) : 1;
-			const r = W * (isPortrait ? .024 : .055) * k;
-			g.circle(startX + i * gap + 3, y + 3, r).fill(INK);
-			g.circle(startX + i * gap, y, r)
-				.fill(lit ? RED : PAPER)
-				.stroke({ width: 3, color: INK });
-		}
-	};
+			return { x: startX + i * gap, y, size: d * k, lit: i < rungFilled };
+		});
+	});
 </script>
 
 <MainContainer>
 	<FadeContainer {show} {...position}>
-		<Graphics draw={drawTicket} />
-		<Text
-			anchor={0.5}
-			x={W * 0.5}
-			y={10 + H * 0.11}
-			text={title}
-			style={{
-				fontFamily: GAME_FONT,
-				fontSize: titleSize,
-				fontWeight: GAME_FONT_WEIGHT,
-				letterSpacing: 2,
-				fill: PAPER,
-				wordWrap: false,
-			}}
-		/>
-		<InkNumber text={`${Math.min(current,total)} / ${total}`} role="fs" x={W*(isPortrait ? .25 : .5)} y={H*(isPortrait ? .54 : .44)} fontSize={W*(isPortrait ? (H < 150 ? .085 : .105) : .19)}/>
-		<Graphics draw={drawPips} />
+		<Sprite key={ticketShape + (topRung ? 'Lit' : '')} width={W} height={H} />
+		<Container x={W * 0.5} y={H * (isPortrait ? .27 : .19)} scale={titleFit}>
+			<Text
+				anchor={0.5}
+				text={title}
+				style={{
+					fontFamily: GAME_FONT,
+					fontSize: titleSize,
+					fontWeight: GAME_FONT_WEIGHT,
+					letterSpacing: 2,
+					fill: INK,
+					wordWrap: false,
+				}}
+			/>
+		</Container>
+		<InkNumber text={`${Math.min(current,total)} / ${total}`} role="fs" x={W*(isPortrait ? .25 : .5)} y={H*(isPortrait ? .58 : .43)} fontSize={W*(isPortrait ? (H < 150 ? .07 : .09) : .17)}/>
+		{#each pips as pip, i (i)}
+			<Sprite key={pip.lit ? 'smFsPipOn' : 'smFsPip'} anchor={0.5} x={pip.x} y={pip.y} width={pip.size} height={pip.size} />
+		{/each}
 		<!-- the multiplier every collection is getting now -->
-		<Container x={W * 0.5} y={H * (isPortrait ? .84 : .9)} scale={progressFit}>
+		<Container x={W * 0.5} y={H * (isPortrait ? .8 : .855)} scale={progressFit}>
 			<Text
 				anchor={0.5}
 				text={progressLabel}
 				style={{
 					fontFamily: GAME_FONT,
-					fontSize: W * (isPortrait ? .042 : .065),
+					fontSize: captionSize,
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 1,
 					fill: INK,
 				}}
 			/>
 		</Container>
-		{#if meter.level >= config.banditMeter.thresholds.length}
-			<!-- top rung: the banana yellow is reserved for the collection, and the
-			     top multiplier IS the collection at its biggest -->
-			<Graphics
-				draw={(g) => {
-					g.clear();
-					g.roundRect(-4, -4, W + 8, H + 8, 18).stroke({ width: 5, color: YELLOW });
-				}}
-			/>
-		{/if}
 	</FadeContainer>
 </MainContainer>

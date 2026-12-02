@@ -12,7 +12,8 @@
  * their slot instead (symbolFrameAct.ts, started by Symbol.svelte with idleSlotElapsed below, only while the machine
  * is idle). symbolIdleFrame returns their source pose, so the code act and the drawings never play together. Their
  * IDLE_SPECS entries stay: check_symbol_idle.mjs still measures every symbol's slot act against the others, and
- * they describe the same gesture the drawings now make. L1-L5 keep their code acts.
+ * they describe the same gesture the drawings now make. L1-L5 kept their code acts until 2026-11-26, when they got a
+ * drawn twirl too.
  */
 
 export type IdleFrame = {
@@ -190,7 +191,7 @@ export const IDLE_CYCLE_MS = SLOT_MS * SLOTS;
 export const idleSlot = (reel: number, row: number) => (((row * 5 + reel) * 7) % SLOTS + SLOTS) % SLOTS;
 
 /** symbols whose settled-board act is drawn (symbolFrameAct.ts FRAME_ACTS; the gate checks the two lists agree) */
-export const FRAME_ACT_SYMBOLS: ReadonlySet<string> = new Set(['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P']);
+export const FRAME_ACT_SYMBOLS: ReadonlySet<string> = new Set(['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P', 'L1', 'L2', 'L3', 'L4', 'L5']);
 
 /** ms into this cell's slot at idle clock `t`, or -1 when it is another cell's turn */
 export const idleSlotElapsed = (t: number, reel: number, row: number) => {

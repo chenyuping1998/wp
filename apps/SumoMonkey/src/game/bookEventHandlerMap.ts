@@ -157,12 +157,27 @@ const expandBoard = async (bookEvent: BookEventOfType<'boardExpand'>) => {
 		stateGame.boardExpansion.active = false;
 };
 
+// Does this spin (up to the next reveal) go on to a move of the rikishi's that is timed to the presentation?
+const cuedMoveFollows = (bookEvent: BookEvent, bookEvents: BookEvent[]) => {
+	for (const e of bookEvents) {
+		if (e.index <= bookEvent.index) continue;
+		if (e.type === 'reveal') return false;
+		if (e.type === 'freeSpinTrigger' || e.type === 'boardExpand') return true;
+		if (e.type === 'setWin' && winLevelMap[e.winLevel as WinLevel]?.type === 'big') return true;
+		if (e.type === 'banditMeter' && (e.level > stateGame.banditMeter.level || (e.rows ?? 0) > stateGame.rows)) return true;
+	}
+	return false;
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
 		// the previous free spin paid nothing: its landing acts would be cleared by the next reveal a moment after
 		// the stop. Free spins only: a base-game round is started by the player and is never held back. First thing
 		// in the handler, so the stop button is not live on a board at rest.
 		if (bookEvent.gameType === 'freegame') await letLandingActsFinish();
+		// the rikishi drops into his crouch as the reels go and holds it until they have all stopped (review 2026-11-26:
+		// on the 71% of spins that pay nothing he had only the idle); the lowest beat, anything else takes over from it
+		eventEmitter.broadcast({ type: 'mascotReady' });
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -186,6 +201,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			// here, just not instant. SPIN_OPTIONS_TURBO_FREEGAME carries the pace.
 			isTurboOverride: bookEvent.gameType === 'freegame' ? false : undefined,
 		});
+		// every reel has stopped: he stands up out of the crouch
+		eventEmitter.broadcast({ type: 'mascotReadyEnd' });
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 	},
 	boardExpand: async (bookEvent: BookEventOfType<'boardExpand'>) => expandBoard(bookEvent),
@@ -193,9 +210,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'freeSpinCounterUpdate', current: undefined, total: bookEvent.totalFs });
 		stateUi.freeSpinCounterTotal = bookEvent.totalFs;
 	},
-	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
+	winInfo: async (bookEvent: BookEventOfType<'winInfo'>, { bookEvents }: BookEventContext) => {
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
-		eventEmitter.broadcast({ type: 'mascotAcknowledge' });
+		// every win gets a move from the rikishi (Mascot.svelte, review 2026-11-26): a punch under 1x, the pump from 1x.
+		// Not when this spin goes on to a cued move of his (big-win stomp, trigger salt, rung punch, dohyo salt): a drawn
+		// move is never cut, so a pump now would push the cue off its beat. The cue is his answer then.
+		if (!cuedMoveFollows(bookEvent, bookEvents)) eventEmitter.broadcast({ type: 'mascotWinReact', x: bookEvent.totalWin / 100 });
 
 		// One entry per winning SYMBOL, not per line — a ways game has no lines to
 		// enumerate. `positions` already lists every cell that took part, which is
@@ -259,12 +279,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// long enough to watch him do it. Since 2026-11-19 it is the hand-drawn
 		// salt throw (frame-by-frame, ~1.3 s) rather than a skeleton beat.
 		eventEmitter.broadcast({ type: 'mascotSaltThrow' });
-		await waitForTimeout(3000);
+		// Review 2026-11-26 (v43, "Board/symbol animations could be improved"): filmed, this held 3 s with only the
+		// burst, then played the Scatters' move three times; after the salt the board stood still for about 2 s, and
+		// again after the moves. Now the Scatters pop and play their drawn act at once, the frame takes the hit, and a
+		// second pass follows with the burst and the bell's answer while he finishes the salt. The
+		// trigger is about 3 s instead of about 7, with no still stretch.
+		eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 1.2 });
+		await animateSymbols({ positions: bookEvent.positions });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		// Three passes of the scatter shake — extended trigger celebration
 		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
 		await animateSymbols({ positions: bookEvent.positions });
 		// (sfx_superfreespin is the shutter's own — it played here too, twice on
 		// the same frame)

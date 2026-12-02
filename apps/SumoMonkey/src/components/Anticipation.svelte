@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { stateGame } from '../game/stateGame.svelte';
 	import { everyFrame } from '../game/frameLoop';
-	import { Graphics } from 'pixi-svelte';
+	import { Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
@@ -28,6 +28,24 @@
 	const x = $derived(getSymbolX(props.reel.reelIndex));
 	const LEFT = $derived(x - SYMBOL_SIZE / 2);
 
+	// 11-26: painted, not drawn. The teasing reel is roped off in the game's
+	// painted rope with copper discs at the corners (design/build_rope_frames_1126.py
+	// → sumoUi/rope_col_<rows>.png, one image per board height). Copper-washed menu
+	// paper pulses inside, three shide papers hang from the top rope and sway,
+	// and a copper disc bobs above and below the reel where the chevrons were. It
+	// was a code-drawn wash, three nested strokes, cell ticks and chevrons; the
+	// Engine docs call that "border effects" (design/qa/review_1126).
+	// geometry mirrored from build_rope_frames_1126.py
+	const ROPE = 14;
+	const KNOT = 1.7;
+	const INSET = 7;
+	const K = ROPE * KNOT;
+	const h = $derived(SYMBOL_SIZE * stateGame.rows);
+	const ropeKey = $derived(`smRopeCol${Math.min(7, Math.max(4, stateGame.rows))}`);
+	let clock = $state(0);
+	const sway = (i: number) => 0.14 * Math.sin(clock / 260 + i * 1.7 + props.reel.reelIndex);
+	const SHIDE = ['v9Shide1', 'v9Shide3', 'v9Shide5'];
+
 	onMount(() => {
 		// offset per reel: when several reels tease at once, a shared phase makes
 		// them strobe as one block instead of shimmering along the board
@@ -35,6 +53,7 @@
 		const rate = 145 + props.reel.reelIndex * 11;
 		const id = everyFrame(() => {
 			pulse = 0.5 + 0.5 * Math.sin(Date.now() / rate + phase);
+			clock = Date.now();
 		});
 
 		return () => id();
@@ -50,41 +69,15 @@
 </script>
 
 <BoardContainer>
-	<!-- amber wash over the whole teasing column, brightest at the rails -->
-	<Graphics
-		draw={(g) => {
-			const h = (SYMBOL_SIZE * stateGame.rows);
-			g.clear();
-			g.beginFill(0xc47d60, 0.12 + 0.08 * pulse);
-			g.drawRoundedRect(LEFT + 3, 3, SYMBOL_SIZE - 6, h - 6, 12);
-			g.endFill();
-
-			// full-height frame: three nested strokes so the edge reads as lit metal
-			g.lineStyle(5, 0xc47d60, 0.65 + 0.25 * pulse);
-			g.drawRoundedRect(LEFT + 2, 2, SYMBOL_SIZE - 4, h - 4, 13);
-			g.lineStyle(2, 0xefeadc, 0.8);
-			g.drawRoundedRect(LEFT + 6, 6, SYMBOL_SIZE - 12, h - 12, 10);
-			g.lineStyle(1.4, 0x282828, 0.8);
-			g.drawRoundedRect(LEFT + 10, 10, SYMBOL_SIZE - 20, h - 20, 8);
-
-			// cell ticks down the column so the frame reads as five slots, not a tube
-			g.lineStyle(1.5, 0x282828, 0.6);
-			for (let row = 1; row < (SYMBOL_SIZE * stateGame.rows) / SYMBOL_SIZE; row++) {
-				const y = row * SYMBOL_SIZE;
-				g.moveTo(LEFT + 14, y);
-				g.lineTo(LEFT + SYMBOL_SIZE - 14, y);
-			}
-
-			// chevrons converging on the column from above and below
-			const chev = 14 + 6 * pulse;
-			g.lineStyle(4, 0xc47d60, 0.6 + 0.3 * pulse);
-			g.moveTo(x - SYMBOL_SIZE * 0.12, -chev - 10);
-			g.lineTo(x, -chev);
-			g.lineTo(x + SYMBOL_SIZE * 0.12, -chev - 10);
-			g.moveTo(x - SYMBOL_SIZE * 0.12, h + chev + 10);
-			g.lineTo(x, h + chev);
-			g.lineTo(x + SYMBOL_SIZE * 0.12, h + chev + 10);
-		}}
-	/>
-
+	<!-- copper-washed paper over the teasing reel, brightening with the pulse -->
+	<Sprite key="smRopeWash" x={LEFT + INSET} y={INSET} width={SYMBOL_SIZE - 2 * INSET} height={h - 2 * INSET} alpha={0.2 + 0.18 * pulse} />
+	<!-- the rope round the reel, corner discs on its corners -->
+	<Sprite key={ropeKey} x={LEFT + INSET - K / 2} y={INSET - K / 2} width={SYMBOL_SIZE - 2 * INSET + K} height={h - 2 * INSET + K} alpha={0.85 + 0.15 * pulse} />
+	<!-- shide papers hanging from the top rope -->
+	{#each SHIDE as key, i (key)}
+		<Sprite {key} anchor={{ x: 0.5, y: 0 }} x={LEFT + SYMBOL_SIZE * (0.28 + i * 0.22)} y={INSET + 2} width={SYMBOL_SIZE * 0.16} height={SYMBOL_SIZE * 0.41} rotation={sway(i)} />
+	{/each}
+	<!-- where the chevrons were: a copper disc above and below the reel, bobbing toward it -->
+	<Sprite key="smFsPipOn" anchor={0.5} x={x} y={-SYMBOL_SIZE * 0.16 - 8 * pulse} width={SYMBOL_SIZE * 0.2} height={SYMBOL_SIZE * 0.2} />
+	<Sprite key="smFsPipOn" anchor={0.5} x={x} y={h + SYMBOL_SIZE * 0.16 + 8 * pulse} width={SYMBOL_SIZE * 0.2} height={SYMBOL_SIZE * 0.2} />
 </BoardContainer>

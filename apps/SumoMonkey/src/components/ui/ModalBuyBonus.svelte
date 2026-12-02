@@ -60,7 +60,7 @@
 			title: MODE_NAMES.BONUS.toUpperCase(),
 			accent: '#282828',
 			tag: 'FREE SPINS',
-			scene: art('sumoBackground/bg_base.png'),
+			scene: art('sumoBackground/bg_base.webp'),
 			focus: '60% 70%',
 			heroes: [{ src: PLATE, h: 80, x: 0, y: 10 }],
 			meter: { on: 0, of: firstRung, label: 'RIKISHI METER STARTS EMPTY' },
@@ -70,7 +70,7 @@
 			title: MODE_NAMES.SUPERBONUS.toUpperCase(),
 			accent: '#c47d60',
 			tag: 'SUPER',
-			scene: art('sumoBackground/bg_feature.png'),
+			scene: art('sumoBackground/bg_feature.webp'),
 			focus: '50% 60%',
 			heroes: [
 				{ src: PLATE, h: 72, x: -16, y: 16, r: -12 },

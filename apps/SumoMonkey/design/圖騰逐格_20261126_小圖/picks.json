@@ -1,0 +1,22 @@
+{
+ "a-ema-twirl": {
+  "1to4": "a",
+  "5to8": "a"
+ },
+ "k-board-twirl": {
+  "1to4": "a",
+  "5to8": "a"
+ },
+ "q-disc-twirl": {
+  "1to4": "a",
+  "5to8": "a"
+ },
+ "j-tag-twirl": {
+  "1to4": "b",
+  "5to8": "a"
+ },
+ "t-card-twirl": {
+  "1to4": "b",
+  "5to8": "a"
+ }
+}

@@ -26,7 +26,9 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const A = await import(path.join(appRoot, 'src/game/symbolFrameAct.ts'));
 const I = await import(path.join(appRoot, 'src/game/symbolIdleMotion.ts'));
 const assets = fs.readFileSync(path.join(appRoot, 'src/game/assets.ts'), 'utf8');
-const SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P'];
+const SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P', 'L1', 'L2', 'L3', 'L4', 'L5'];
+// 2026-11-26: the royals' twirl (design/圖騰逐格_20261126_小圖/process_royals.py, its own report; files at FILE_SCALE)
+const ROYALS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 const TILES = ['H1', 'H2', 'H3', 'H4'];
 // the acts that leave the sprite square: the trophy's lid pops 0.32 of a cell above its tile
 const OVERFLOW = ['H1'];
@@ -49,11 +51,11 @@ const readJson = (rel) => {
 	if (!fs.existsSync(p)) { problems.push(`missing: ${rel}`); return null; }
 	return JSON.parse(fs.readFileSync(p, 'utf8'));
 };
-const report = readJson('design/圖騰逐格_20261120/work/export/export_report.json');
+const report = { ...(readJson('design/圖騰逐格_20261120/work/export/export_report.json') ?? {}), ...(readJson('design/圖騰逐格_20261126_小圖/work/export_report.json') ?? {}) };
 const badgeTable = readJson('design/圖騰逐格_20261120/work/badge_P.json');
 
-if (JSON.stringify([...I.FRAME_ACT_SYMBOLS].sort()) !== JSON.stringify([...SYMBOLS].sort())) problems.push('symbolIdleMotion FRAME_ACT_SYMBOLS != the seven frame-act symbols');
-if (JSON.stringify(Object.keys(A.FRAME_ACTS).sort()) !== JSON.stringify([...SYMBOLS].sort())) problems.push('FRAME_ACTS must be exactly H1-H4, W, S, P');
+if (JSON.stringify([...I.FRAME_ACT_SYMBOLS].sort()) !== JSON.stringify([...SYMBOLS].sort())) problems.push('symbolIdleMotion FRAME_ACT_SYMBOLS != the twelve frame-act symbols');
+if (JSON.stringify(Object.keys(A.FRAME_ACTS).sort()) !== JSON.stringify([...SYMBOLS].sort())) problems.push('FRAME_ACTS must be exactly H1-H4, W, S, P, L1-L5');
 if ([...A.LAND_ACTS].sort().join() !== 'P,S,W') problems.push('S, W and P land with their act');
 if ([...A.OVERFLOW_ACTS].sort().join() !== [...OVERFLOW].sort().join()) problems.push(`OVERFLOW_ACTS ${[...A.OVERFLOW_ACTS]} != ${OVERFLOW}`);
 
@@ -63,18 +65,24 @@ for (const s of SYMBOLS) {
 	if (!spec) { problems.push(`${s}: no frame act`); continue; }
 	if (spec.keys.length !== 6 || spec.holds.length !== 6) { problems.push(`${s}: needs six drawings and six holds`); continue; }
 	const rect = A.FRAME_RECTS[s];
-	const want = [rect[2] - rect[0], rect[3] - rect[1]];
+	const fileScale = ROYALS.includes(s) ? report?.[s]?.file_scale ?? 0 : 1;
+	const want = [Math.round((rect[2] - rect[0]) * fileScale), Math.round((rect[3] - rect[1]) * fileScale)];
 	const leaves = rect[0] < 0 || rect[1] < 0 || rect[2] > 512 || rect[3] > 512;
 	if (leaves !== OVERFLOW.includes(s)) problems.push(`${s}: rect ${rect} ${leaves ? 'leaves' : 'stays inside'} the sprite square, OVERFLOW says otherwise`);
 	const r = report?.[s];
 	if (report && !r) problems.push(`${s}: not in the export report`);
 	if (r) {
 		if (JSON.stringify(r.rect_sprite_px) !== JSON.stringify([...rect])) problems.push(`${s}: FRAME_RECTS ${rect} != exported rect ${r.rect_sprite_px}`);
-		if (r.working_canvas_edge_alpha !== 0) problems.push(`${s}: a drawing touches the working canvas edge (cut before export)`);
+		if (ROYALS.includes(s)) {
+			// drawn from scratch (drawing 1 / 8 = the shipped art): the registered rest drawings must sit on the shipped one
+			if (r.drawing_cut_by_canvas) problems.push(`${s}: a drawing reaches past the 512 sprite square`);
+			const ious = Object.entries(r).filter(([k]) => k.startsWith('rest_iou_')).map(([, v]) => v);
+			if (ious.length !== 2 || ious.some((v) => !(v >= 0.85))) problems.push(`${s}: rest drawings off the shipped art (alpha IoU ${ious})`);
+		} else if (r.working_canvas_edge_alpha !== 0) problems.push(`${s}: a drawing touches the working canvas edge (cut before export)`);
 		if (Object.values(r.edge_alpha_max ?? {}).some((a) => a > 0)) problems.push(`${s}: a frame file has alpha on its border`);
 		if (Object.values(r.magenta_px ?? {}).some((a) => a > 0)) problems.push(`${s}: a frame file has magenta-tinted visible pixels`);
 		if ((r.webp ?? []).some((w) => w.back_magenta > 0 || w.back_edge_alpha > 0)) problems.push(`${s}: a decoded webp has magenta pixels or border alpha`);
-		if (!(r.export_of_rest_vs_shipped?.p99 <= 15)) problems.push(`${s}: the export of the resting art is off the shipped sprite (p99 ${r.export_of_rest_vs_shipped?.p99})`);
+		if (!ROYALS.includes(s) && !(r.export_of_rest_vs_shipped?.p99 <= 15)) problems.push(`${s}: the export of the resting art is off the shipped sprite (p99 ${r.export_of_rest_vs_shipped?.p99})`);
 		if (TILES.includes(s) && r.tile_map?.recipe_vs_shipped_tile_max !== 0) problems.push(`${s}: the card recipe no longer reproduces ${s.toLowerCase()}_tile.png`);
 	}
 	for (const key of spec.keys) {

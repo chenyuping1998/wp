@@ -1,0 +1,38 @@
+{
+ "mg-a": {
+  "ring_before": 34.1,
+  "ring_after": 26.8,
+  "shift_max": 21.4,
+  "points": 61
+ },
+ "mg-b": {
+  "ring_before": 42.4,
+  "ring_after": 23.9,
+  "shift_max": 5.2,
+  "points": 64
+ },
+ "mg-c": {
+  "ring_before": 32.0,
+  "ring_after": 21.1,
+  "shift_max": 13.6,
+  "points": 63
+ },
+ "fg-a": {
+  "ring_before": 27.7,
+  "ring_after": 18.7,
+  "shift_max": 4.1,
+  "points": 51
+ },
+ "fg-b": {
+  "ring_before": 38.0,
+  "ring_after": 21.5,
+  "shift_max": 5.3,
+  "points": 51
+ },
+ "fg-c": {
+  "ring_before": 27.1,
+  "ring_after": 21.5,
+  "shift_max": 17.8,
+  "points": 51
+ }
+}

@@ -1,7 +1,11 @@
 <script lang="ts">
+	import InkFinish from './InkFinish.svelte';
+	import { symbolArtRole } from '../game/artFinish';
 	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { GAME_FONT } from '../game/fonts';
 	import { Tween } from 'svelte/motion';
+	import { untrack } from 'svelte';
+	import { everyFrame } from '../game/frameLoop';
 	import { cubicOut } from 'svelte/easing';
 
 	import { getSymbolInfo } from '../game/utils';
@@ -112,18 +116,49 @@
 		props.symbolInfo;
 		if (props.landing) {
 			runSquash();
+			if (isRoyal) untrack(startSwing);
 		} else {
 			props.oncomplete?.();
 		}
 	});
+
+	// THE ROYALS SWING ON THEIR ROPE AS THEY LAND (review 2026-11-26, "Board/symbol animations could be improved"):
+	// A K Q J 10 are plaques hung from a rope loop, and they used to land as stiff as cards. Each now swings a few
+	// degrees about the top of its loop and settles in about a second. It runs beside the landing squash and does
+	// not hold the landing's completion, so no reel waits on it; a new spin simply starts from whatever angle.
+	const ROYALS = new Set(['L1', 'L2', 'L3', 'L4', 'L5']);
+	const isRoyal = $derived(ROYALS.has(props.symbolName ?? ''));
+	const SWING_MS = 1100;
+	let swing = $state(0);
+	let stopSwing: (() => void) | undefined;
+	const startSwing = () => {
+		stopSwing?.();
+		const start = performance.now();
+		// alternate the first direction by column so a reel's tags do not all lean the same way
+		const dir = (props.cell?.reel ?? 0) % 2 ? -1 : 1;
+		stopSwing = everyFrame(() => {
+			const s = (performance.now() - start) / 1000;
+			if (s * 1000 >= SWING_MS) {
+				swing = 0;
+				stopSwing?.();
+				stopSwing = undefined;
+				return;
+			}
+			const fade = s < 0.8 ? 1 : 1 - (s - 0.8) / 0.3;
+			swing = ((dir * 6.5 * Math.exp(-s / 0.38) * Math.sin((2 * Math.PI * s) / 0.55)) * fade * Math.PI) / 180;
+		});
+	};
+	$effect(() => () => stopSwing?.());
+	const pivotY = $derived(isRoyal ? -SYMBOL_SIZE * props.symbolInfo.sizeRatios.height * 0.42 : 0);
 </script>
 
 <!-- ReelMotion owns the measured vertical smear for the entire strip.
      Keep each symbol's natural silhouette, opacity and proportions. -->
 
+<Container y={pivotY} rotation={swing}>
 <Container
 	x={(props.x ?? 0) + (idleFrame ? idleFrame.dx * SYMBOL_SIZE : 0)}
-	y={(props.y ?? 0) + (idleFrame ? idleFrame.dy * SYMBOL_SIZE : 0)}
+	y={(props.y ?? 0) + (idleFrame ? idleFrame.dy * SYMBOL_SIZE : 0) - pivotY}
 	rotation={idleFrame?.rotation ?? 0}
 	scale={{
 		x: sx.current * (idleFrame?.scaleX ?? 1) * (1 + (props.actPop ?? 0)),
@@ -136,6 +171,7 @@
 	     resting texture and a taller drawing would be drawn at the wrong scale for a frame (Pickle Panic). -->
 	<!-- always mounted (a conditionally mounted child is appended last); the art and its act sit in their own
 	     container so the ribbon after it stays on top whenever the act sprite mounts -->
+	<InkFinish role={symbolArtRole(props.symbolName)}>
 	<Sprite anchor={0.5} key="smSPlate" {width} {height} visible={isScatter} />
 	<Container>
 		<Sprite anchor={0.5} key={props.symbolInfo.assetKey} {width} {height} visible={!props.actKey} />
@@ -153,4 +189,6 @@
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x282828 }} />
 	{/if}
+	</InkFinish>
+</Container>
 </Container>

@@ -1,6 +1,8 @@
 /**
  * Hand-drawn frame acts (house rule C1b, 2026-11-20): the symbol's DRAWING changes, not just its transform.
  *
+ * 2026-11-26: the five royals (L1-L5) twirl on their rope too (twelve acts).
+ *
  * Copied from Pickle Panic (wp-banandit/apps/PicklePanic/src/game/symbolFrameAct.ts). Each of the seven premium /
  * feature symbols (H1-H4, W, S, P) swaps its sprite through six extra drawings, 2..7 of eight; 1 and 8 are the
  * resting art itself, so the act starts and ends on the picture the reel shows. Each drawing is HELD for a number of
@@ -62,6 +64,13 @@ export const FRAME_RECTS: Record<string, readonly [number, number, number, numbe
 	W: [18, 8, 466, 482], // the topknot jumps (still inside the 512 square: W is drawn at 0.88 of a cell)
 	S: [24, 50, 488, 462],
 	P: [32, 42, 480, 470],
+	// the royals' twirl (review 2026-11-26, design/圖騰逐格_20261126_小圖/process_royals.py): the plaque turns about its
+	// rope; files at half the art resolution, sized here by the rectangle
+	L1: [12, 49, 504, 455],
+	L2: [11, 25, 493, 477],
+	L3: [78, 31, 424, 477],
+	L4: [9, 52, 477, 454],
+	L5: [57, 26, 451, 478],
 };
 /** acts whose rectangle leaves the 512 sprite square: the cell is lifted out of the board mask while they play */
 export const OVERFLOW_ACTS: ReadonlySet<string> = new Set(
@@ -85,6 +94,14 @@ export const FRAME_ACTS: Record<string, Spec> = {
 	W: act('W', [5, 4, 4, 13, 6, 6], 0.05), // rikishi: eyes shut, gathers, KIAI with the mouth wide (5), grins again
 	S: act('S', [4, 4, 5, 13, 6, 6], 0.04), // torii: the scroll rolls up under the rope (5), drops and bounces open
 	P: act('P', [5, 4, 5, 12, 6, 6], 0.03), // prize plate: tips like a dropped coin, wobbles round, lies flat
+	// review 2026-11-26 ("Board/symbol animations could be improved"): the royals - nine wins in ten - had no drawing of
+	// their own. Each plaque twirls once on its rope: front turned (2), edge-on (3), the back (4, 5 flat, 6), the front
+	// from the other side (7). The shipped lettering is laid on drawings 2 and 7.
+	L1: act('L1', [5, 4, 5, 8, 5, 6], 0.03), // A ema
+	L2: act('L2', [5, 4, 5, 8, 5, 6], 0.03), // K board
+	L3: act('L3', [5, 4, 5, 8, 5, 6], 0.03), // Q disc
+	L4: act('L4', [5, 4, 5, 8, 5, 6], 0.03), // J tag
+	L5: act('L5', [5, 4, 5, 8, 5, 6], 0.03), // 10 card
 };
 
 /** feature symbols that play the act as they land (config.ts: W Rikishi, S torii, P Prize Medallion) */

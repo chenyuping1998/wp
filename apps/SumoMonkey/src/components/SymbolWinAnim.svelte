@@ -1,8 +1,12 @@
 <script lang="ts">
+	import InkFinish from './InkFinish.svelte';
+	import { symbolArtRole } from '../game/artFinish';
 	import { everyFrame } from '../game/frameLoop';
 	import { Container, Sprite, Graphics, Text } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { stateGame } from '../game/stateGame.svelte';
+	import { stateXstateDerived } from '../game/stateXstate';
 
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getSymbolInfo } from '../game/utils';
@@ -107,20 +111,57 @@
 	// over the tile, WinCellFrame), and the move plays INSIDE it at 30% of the
 	// swell and drift and half the turn: the symbols' art fills 0.85-0.93 of a
 	// cell, so at the peak the tile meets the ring rather than its neighbour.
-	const SWELL = 0.3;
-	const DRIFT = 0.3;
-	const TURN = 0.5;
-	const rotation = $derived((sample(move.rotate, t, [0])[0] * TURN * Math.PI) / 180);
+	//
+	// Review 2026-11-26 ("Board/symbol animations could be improved", on v43): filmed, a winning tile reached about
+	// 1.1x and the royals - nine wins in ten in the base game - showed nothing but the paper flash. The move is now
+	// a pop of its own: a dip, a snap to PEAK, a settle to HOLD that breathes, and back to rest at the end. How
+	// hard it pops depends on how many cells are lit (stateGame.winLitCells): a few winners pop to 1.3x and may
+	// brush their neighbours on the snap; a board-wide win stays near 1.15x, so the 11-19 heap never comes back.
+	// The royals hang from a rope (the art's own loop), so a winning royal swings on it as it pops: a damped
+	// pendulum about the loop. Everything else rocks a little about its centre.
+	const ROYALS = new Set(['L1', 'L2', 'L3', 'L4', 'L5']);
+	const isRoyal = ROYALS.has(props.symbolName);
+	// with its drawn twirl (symbolFrameAct L1-L5) a royal swings less: the turn is the move, the swing its follow-through
+	// only a FRESH win plays the drawing (Symbol.svelte: not the idle replay of last round's lines)
+	const twirls = isRoyal && !!props.actFirst && untrack(() => !stateXstateDerived.isIdle());
+	const ROYAL_SWING = twirls ? 7 : 15;
+	const litCount = untrack(() => stateGame.winLitCells?.length ?? 1);
+	const k = litCount <= 6 ? 1 : litCount >= 16 ? 0.45 : 1 - (0.55 * (litCount - 6)) / 10;
+	const PEAK = 1 + 0.3 * k;
+	const HOLD = 1 + 0.13 * k;
+	const easeOut = (u: number) => 1 - (1 - u) ** 3;
+	const easeInOut = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2);
+	const END = WIN_MOVE_MS / 1000;
+	const pop = (s: number) => {
+		if (s < 0.07) return 1 - 0.06 * (s / 0.07);
+		if (s < 0.22) return 0.94 + (PEAK - 0.94) * easeOut((s - 0.07) / 0.15);
+		if (s < 0.45) return PEAK + (HOLD - PEAK) * easeInOut((s - 0.22) / 0.23);
+		if (s < END - 0.25) return HOLD + 0.025 * k * Math.sin(((s - 0.45) * 2 * Math.PI) / 0.7);
+		return HOLD + (1 - HOLD) * easeInOut(Math.min(1, (s - (END - 0.25)) / 0.25));
+	};
+	// the last quarter second brings any swing home with the scale
+	const fadeOut = (s: number) => (s < END - 0.3 ? 1 : Math.max(0, 1 - easeInOut((s - (END - 0.3)) / 0.3)));
+	const swingDeg = (s: number) =>
+		isRoyal
+			? s < 0.07
+				? 0
+				: ROYAL_SWING * k * Math.exp(-(s - 0.07) / 0.6) * Math.sin((2 * Math.PI * (s - 0.07)) / 0.62) * fadeOut(s)
+			: 4 * k * Math.exp(-s / 0.6) * Math.sin((2 * Math.PI * s) / 0.5) * fadeOut(s);
+	const rotation = $derived((swingDeg(t) * Math.PI) / 180);
 	const scale = $derived.by(() => {
-		const [x, y] = sample(move.scale, t, [1, 1]);
-		return { x: 1 + (x - 1) * SWELL, y: 1 + (y - 1) * SWELL };
+		const s = pop(t);
+		// the dip squashes, the snap stretches a touch
+		const q = t < 0.07 ? 0.04 * (t / 0.07) : t < 0.22 ? 0.04 * (1 - (t - 0.07) / 0.15) : 0;
+		return { x: s * (1 + q), y: s * (1 - q) };
 	});
 	// a paper flash as the tile first lands its pop (Pickle 11-18 card flash)
-	const flash = $derived(t >= 0.1 && t < 0.36 ? 0.35 * (1 - (t - 0.1) / 0.26) : 0);
-	const offset = $derived.by(() => {
-		const [x, y] = sample(move.translate, t, [0, 0]);
-		return { x: x * DRIFT * SYMBOL_SIZE, y: y * DRIFT * SYMBOL_SIZE };
-	});
+	// (not on a royal's twirl: its blank back drawings are nearly all paper, and the flash turned them into white cards)
+	const flash = $derived(twirls ? 0 : t >= 0.1 && t < 0.36 ? 0.35 * (1 - (t - 0.1) / 0.26) : 0);
+	// the royals swing about the top of their rope loop (about 0.42 of the art's height above its centre)
+	const pivotY = $derived(isRoyal ? -SYMBOL_SIZE * props.symbolInfo.sizeRatios.height * 0.42 : 0);
+	const offset = { x: 0, y: 0 };
+	void move;
+	void sample;
 	const tint = 0xffffff;
 
 	// SALT THROW. A rikishi throws salt before the bout, so a winning tile
@@ -163,15 +204,15 @@
 	Win state for sprite symbols. Rendered at local 0,0 inside whatever container
 	Symbol.svelte places.
 -->
+<Container x={(props.x ?? 0) + offset.x} y={(props.y ?? 0) + offset.y + pivotY} {rotation}>
 <Container
-	x={(props.x ?? 0) + offset.x}
-	y={(props.y ?? 0) + offset.y}
+	y={-pivotY}
 	scale={{ x: scale.x * (1 + (props.actPop ?? 0)), y: scale.y * (1 + (props.actPop ?? 0)) }}
-	{rotation}
 >
 	<!-- the resting art or a frame-act drawing, never both (see SymbolSprite); the paper flash below lights whichever
 	     is shown: a flash of the resting art over a drawing would paint the old outline on it -->
 	<!-- the Scatter's star plate / ribbon (house-rules C6), around the art in the same order as SymbolSprite -->
+	<InkFinish role={symbolArtRole(props.symbolName)}>
 	<Sprite anchor={0.5} key="smSPlate" width={w} height={h} {tint} visible={props.symbolInfo.assetKey === 'gbS'} />
 	<Container>
 		<Sprite anchor={0.5} key={props.symbolInfo.assetKey} width={w} height={h} {tint} visible={!props.actKey} />
@@ -204,6 +245,8 @@
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x282828 }} />
 	{/if}
+	</InkFinish>
+</Container>
 </Container>
 <Container x={props.x ?? 0} y={props.y ?? 0}>
 	<WinCellFrame width={FRAME_SIZE} height={FRAME_SIZE} />

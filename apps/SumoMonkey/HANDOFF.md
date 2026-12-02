@@ -1,3 +1,161 @@
+# 2026-12-02 前手臂出拳換圖：**PUBLISHED front v49**／math v2（Stone 看過改前改後後說「可以，上傳發布」）
+Stone 截圖「相撲猴手臂形狀好像怪怪的」＝MG 出拳停住那段：前手臂照彎著畫，出拳手肘打開到 50°（FG 64°）時上臂圖的手肘團垂在前臂下面。Stone 看診斷示意後選「A 伸直時換圖」（H6）。Codex 畫兩隻的出拳手臂（design/art_request_1202_arm，選 MG b／FG a），Claude 對位拆兩層 → design/sumo_cast/<c>/layers_ext；design/sumo_add_punch_arm.py 加兩個隱藏 slot＋punch 換圖時間（MG 0.325–0.787 s、FG 0.321–0.804 s；已接進 sumo_generate_motion.ts 與 build --check）；sumoMotionScene.ts／SumoFigure.svelte 支援 slot 顯示隱藏（mixAttachmentThreshold .5）；assets.ts 多 4 張；sumo_export_motion.ts 會烘焙隱藏 slot（hidden 清單），measure_cast_placement.py 跳過隱藏；sumoCastPlacement.json 刻意維持 v48 值（重量會因 11-12 之後的舊改動而變，不是這次）。
+驗收：build PASS；其他動作與原部件姿勢差 0；silhouette_diff 只有 punch 有變（全為預期）；check_outline_ink PASS；補底／切口逐格不露；實機錄影＋直式／1920／中途打斷／小獎觸發截圖；Claude 複查 reports/sumo-monkey/20261202-090802-cc3df0 0 項（出拳段各抽 13 格）；preflight 打包後 0 FAIL／2 WARN（A5 116、B11 8 檔 1.7 MB，同 v48）。
+打包 design/stage_v49_20261202.py（7 改 1 刪，備份 _upload_backups/SumoMonkey-before-v49-20261202-092343）；上傳 design/qa/arm_1202/upload_publish_front.py → 7 up／1 delete、replan 0／0、publish v49；approval 仍 closed/locked，未重新送審、商店圖未動。
+已知／未做：新畫那段毛筆觸比原圖略軟（遊戲縮小後不明顯，Stone 已看過）；Spine `celebrate` 仍是彎手臂版（遊戲不播，qc-hub 修正器看得到）；upload/SumoMonkey 根目錄的 sumo-current-motion.gif 與 preview-*.jpg 是改之前的。細節 design/qa/arm_1202/README.md。
+---
+
+# 2026-11-30 A 版數學已發布：front v48／math v2
+Stone 看完數學對照圖後選 A（保留事件頻率）。正式三模式標準差按各自成本正規化：base 13.318141→15.981769（+20%），bonus 1.660719→2.158935（+30%），superbonus 1.482440→1.927172（+30%）。RTP 仍 96.02%／96.05%／96.08%；零／有派彩、自然 FG 觸發、收集、最高升階等級聯合機率與封頂獎機率保持。至少回本／中位派彩會改變，具體比較與限制見 math_volatility_1130/README.md。
+
+只上傳三張 LUT，book／index 逐位元不變；scratch replan 0/0，get_game 已確認 math v2／front v48。未更新送審版本、未重新送審、未更換商店圖。200,000 本規則、SDK 格式／SHA／派彩、冪等與核定 A 逐項相等均通過；compliance 2-/3-star 0 FAIL／0 WARN，正式分析與試玩加權資料已重建。
+
+math-sdk/games/SumoMonkey/volatility_profile.py 與 run.py 已接入核定變更；重跑會識別已套用，不會疊加放大；來源／math v1 備份 `_upload_backups/SumoMonkey-before-math-A-20261130-202411/`。原有 run.py 效能修改保留。
+
+打包前與上傳前 preflight 0 FAIL；3 個既有 WARN（A5既有美術／層級啟發式、A9內部舊名、B11既有未引用檔）逐項處置沿用本輪美術驗收。本次共用 Claude 複查工具更新導致舊報告失效，已以同一角色來源與原始錄影重查；為符合每段證據表上限，縮短診斷片停留與章節間隔，並明列剪接點，保留全部8骨架／4手繪演出，切段清單與原片均在證據內。最新報告：/Users/stone/stake-engine/qc-hub/claude-review/reports/sumo-monkey/20261130-225838-ffb6b6/index.html。逐項結果與確認依據見 design/qa/math_volatility_1130/character-policy-dispositions.json。
+
+完整交付：design/qa/math_volatility_1130/、upload/SumoMonkey/art-source/math_20261130/；upload/SumoMonkey/math/ 與正式來源／核定 A 逐檔 SHA 一致；前端466檔與正式build相同。下文為歷史紀錄。
+
+---
+
+# 2026-11-30 美術更新已上傳發布：front v48／math v1
+Stone 已明確要求「上傳發佈」。已把核定美術與 portrait 遮罩生命週期修正發布為 **front v48**，數學維持 v1。前端466檔：上傳7檔7,070,663 bytes，刪1個舊bundle，459檔不變；上傳後replan 0 upload／0 delete，get_game確認v48。縮圖與封面完整保留，平台商店圖未更動；approval仍closed/locked，未移動送審版本、未重新送審。
+
+最新角色錄影已從修正後的正式build重錄：兩隻各8骨架動作＋4手繪演出，約30fps原片（MG1490格、FG1527格），無執行錯誤。已用來源SHA綁定後呼叫 after-render，報告 `/Users/stone/stake-engine/qc-hub/claude-review/reports/sumo-monkey/20261130-171856-2d1f6a/index.html`。本版3個待確認項目皆以密集原始格與來源程式逐項確認非缺陷：下蹲中間格被8fps抽樣略掉、回收時段實為legacy celebrate或drawn salt、腳下橢圓為650ms獨立塵土fx；舊6項也留處置對照，未靠忽略FAIL放行。驗收閘門passes，165張原生手繪素材前後輪廓對照0 LOST／0 GAINED，角色圖片44檔及骨架／動作／節奏未改。
+
+打包前、上傳前preflight均0 FAIL；最終3 WARN（A5 116個既有啟發式提示，115張舊圖逐位元一致＋1條既有直式比例；A9六檔內部舊名；B11八個既有未引用檔1.7MB）均有處置。官方self-check delta、警告、最新原片、逐項證據、上傳與平台回讀在 `design/qa/release_1130/`。打包腳本 `design/stage_art_20261130.py`；備份位置見該目錄stage-result.json。
+
+下文保留各階段的歷史紀錄；「未發布／角色複查未完成」是當時狀態，已由本段與最新證據取代。後續角色或玩法改動仍遵守先給示意，不把本次上傳授權擴成改新動作。
+
+---
+
+# 2026-11-30 Stone 指定先做美術：第一批原始樣張已出，待確認
+Stone 看過第一組示意後說「先做美術」。本輪先做桌機、手機及五類符號的美術方向樣張，沒有改正式遊戲。位置 `design/qa/review_1130/art_v1/README.md`；選用桌機 `raw/desktop-art-styleframe.png`、手機 `raw/portrait-art-styleframe-final.png`、符號 `raw/symbol-styleproof.png`。手機初版保留了參考裡 J 牌翻側面的瞬間，另出單格回正版本；初版是中間稿。
+Claude 已看實際參考並撰寫提示詞，Codex 用內建 imagegen 原文生成；四張原圖（含手機初版）均核對本聊天實際生成紀錄的提示詞、輸入路徑／指紋／順序，保存檔與工具原檔逐位元組一致。這是 style frame 候選，不是 sprite、角色分層或實機驗收；**待 Stone 看過確認後才進正式補畫／分層／整合**。平台、upload、數學、動畫均未動。
+
+# 2026-11-30 已核定六步計畫，所有項目先給 Stone 看示意
+Stone：「好 都要先給我看示意圖或示意影片」，後續「繼續」授權繼續製作示意。先做本輪六步的具體對照、配置與演出分鏡；未經 Stone 看過確認，不改正式程式、素材或數學，不打包發布。範圍記入正本 `game-reskin/references/house-rules.md` H6。示意需區分「現版／提案／既有動作借用／待製作」，不可把概念預覽說成已在遊戲裡完成。
+
+第一組已製作：`design/qa/review_1130/previews/README.md`，包含 13 張圖、六段短片、39 秒合輯與逐頁預覽。角色新增動作先以意圖分鏡標示，片中只借用既有姿勢；新掛點與補底未做。**全部待 Stone 確認**。本輪只新增 QA 示意與文件，正式 src、素材、數學、upload 與平台均未修改。
+新核對資料：用 staged math 三模式 200,000 本與權重串流精確加總，主遊戲無獎 71.0662%、收集 6.6883%（長期平均約 14.95 轉一次）、自然 FG 0.394809%（約 253.29 轉一次）；自然觸發 FG 至少升一級 67.6360%。完整數字、條件與指紋見 `previews/math-audit.json`，不能寫成固定間隔，也不能直接當作退件因果。
+
+# 2026-11-30 退件診斷（尚未修改遊戲）
+Stone 提供的新評語標籤為 **Limited gameplay depth / Low quality assets / Poor animations**，原文與診斷在
+`design/qa/review_1130/退件診斷.md`，附本次回饋截圖、來源指紋和既有實機幀。唯讀 get_game 確認平台最新 front v47 / math v1、未核准；**評語截圖沒有審查引用版本，不能寫成已確認審的是 v47**。
+已確認的現況：全盤待機週期 28 秒、每 1.4 秒僅一格；直式觀眾與旗幟關閉，390×844 的左右流蘇中心約在畫面外（x −11.9 / 401.9）；角色日常仍反覆 ready / ready_up，小獎與 feature 分級待重新對照。玩法深度／美術品質具體原因未明，需真 book 頻率與同尺寸比較，沒有據此改數學。
+本輪只記錄與診斷，未改 src、素材、build、upload、平台；未新錄實機（swap 已用約 8 GB），未宣稱修正完成。下一輪從背景可見動態、角色日常動作、盤面節奏與玩法期待點一起處理；細節與驗收條件在診斷。
+
+# Current package — crouch held while the reels run, PUBLISHED front v47 / math v1 (2026-11-26)
+v46's 'ready' was a fixed 1.3 s one-shot: he stood up before the first reel landed (reels ~2 s). Now 'ready' is a 0.8 s
+loop (one cosine pulse, keys every 1/60 s; the 1/30 s sin^2 version scored 0 on the kit's loop check) and 'ready_up' a
+0.4 s stand-up; bookEventHandlerMap broadcasts mascotReadyEnd once the board spin resolves (all reels stopped). Measured
+(console probe): a free spin that pays nothing starts the next on the same millisecond, so through a dead streak he
+stays down; a 6 s fallback stands him up. Mixes: idle->ready .18 (the crouch-in), ready->ready_up .06, ready->punch .18.
+Build chain: sumo_add_ready.py --check and sumo_crotch_specks_1126.py --check (not reverse-tested).
+Checked on dist/sumomonkey-v47a: MG dead spin every 0.12 s (down at 0.27 s, up at ~2.35 s after the last reel), small
+win (stand-up then punch at the board, continuous), turbo (crouch ~0.4 s, punch takes over), Space-hold and FG clip
+sequences (probe2.mjs), pixi extract of the figure alone at rest and through the crouch: 0 detached components at
+alpha>8 (MG); FG 33 frames: only 1-2 px components at alpha 9-10 (invisible), 0 at alpha>16.
+Correction to v46's note: the thigh layers still carry detached fur specks OUTSIDE the crotch zone (MG 51+25 comps,
+FG 40+26, alpha up to 255), not "alpha <= 8"; they stay covered by other parts in every filmed pose (extract above).
+silhouette_diff.py was not run; the layer diff (50 px removed in the crotch zone, 0 other alpha / RGB changes) and
+the extract counts stand in for it. Stage design/stage_v47_20261126.py (3 up / 1 delete), log upload_v47.log.
+
+# Current package — spin crouch, PUBLISHED front v46 / math v1 (2026-11-26)
+Stone 「用工具做新的蹲低」 (the option promised 「轉時蹲低」; v44/v45 had no spin-time move and idle_weave moves no more than
+the idle: 0.52 px/frame each vs punch 2.33). design/sumo_add_ready.py writes animations.ready onto both rigs the way the
+kit builds its jump crouch (root -42, foot IK +42 so the soles stay planted, chest -4 deg and squash .025, gloves draw
+in), 1.3 s one-shot: crouch 0.2 s, two gathering pulses, rise with a 5-unit overshoot; the other six clips are
+byte-identical (asserted); sumo_generate_motion.ts now runs it last. Director: 'ready' is the lowest beat (never waits,
+never cuts; any other action takes over). bookEventHandlerMap reveal broadcasts mascotReady on every spin (base + FG).
+The crouch spread the thighs and bared 50 px of DETACHED fur specks in the crotch gap (MG 41, FG 9; dots between the legs
+at the lowest point) → design/sumo_crotch_specks_1126.py cleared only detached components ≤15 px in the crotch zone from
+layer + Spine image + runtime crop (identical pixels; crops/rig/bake unchanged; backup design/_cast_backups/crotch_specks_*;
+marked in review_1126b/ready/removed_specks_marked.jpg). (Corrected in v47: detached specks further from the crotch
+remain, opaque, but covered in every filmed pose.) Acceptance on the packaged build (dist/sumomonkey-v46a):
+MG dead spins every 0.12 s at 1:1 + 2-4x zooms (knees, crotch, gloves), FG 4 s of spins, 390x844; kit check ready 100/0/0;
+check_sumo_motion OK; probe: cues unchanged, ready plays each FG spin. upload/SumoMonkey/spine43 synced (rig + 2 images).
+Stage design/stage_v46_20261126.py (7 up / 1 delete), log upload_v46.log. Picture review_1126b/蹲低動作_v46.jpg.
+Not resubmitted. Not checked: real phone, autoplay button.
+
+# Current package — royal twirl re-registered, PUBLISHED front v45 / math v1 (2026-11-26)
+v44 registered the royal drawings on the whole object (rope + plaque); the generator drew taller bows / loops, so the
+plaque came out up to 43 px short (the 10; A K J 12-16 px) and jumped at the 7 -> rest swap in game (caught on a 3x crop of
+the published build, design/qa/review_1126b/royal_swap_3x.jpg; in-game bounds act_bounds.mjs showed the sprite mapping
+itself was right). process_royals.py now: card_box (the ivory face) fits sx per axis, place_split scales the rope / bow rows
+and the plaque rows separately onto the shipped ones, every drawing stands on the plaque's bottom edge at the rope's x;
+the ema (L1, SX_MEAN) meets halfway with its whole width (its drawn roof eaves are wider). Gate check_symbol_frames OK;
+in game the 10 now meets its rest card at the swap (royal_swap_v45.jpg); Space-hold 66/66 acts complete. Stage
+design/stage_v45_20261126.py (33 up / 1 delete), log upload_v45.log. Summary picture 對照_v45_1126.jpg.
+Checks and the builds they ran on: probe cue timing + idle replay + 390 small/FG + buy path + audio + Space-hold 106/106
++ FG 84/84 = v44 final code (dist/sumomonkey-v44a, same code as v45 except the 30 royal files and FRAME_RECTS); turbo
+through FG = v44b (before the twirls / cue guard). Not checked: real phone, autoplay button (Space-hold only), 320x568.
+
+# Previous — review 11-26 "Poor animations" answered, PUBLISHED front v44 / math v1 (2026-11-26)
+Review on v43 (Stone confirmed): tag Poor animations only — "Board/symbol animations could be improved. Character
+animations could be improved." (Low quality assets gone.) Diagnosis design/qa/review_1126b/診斷_1126b.jpg: v43 filmed
+beside v28 (11-23, no animation tag) with the same books. Found: (1) the v43 ivory rope ring vanished on the ivory tiles
+(v28's copper frame read at once); (2) the win move ran at SWELL 0.3 (~1.1x) and the royals, nine wins in ten, only
+flashed; (3) FS trigger: ~2 s still after the salt and ~2 s after the Scatter acts; (4) per the maths 97% of base spins
+showed the cast only idle/sway (dead 71%, <1x 18.5%, 1-2x 7.4%; pump >= 2x 3.0%). Cast hand-over spikes v43 9 vs v28 79:
+the cast did not regress, it reacted too rarely.
+Changes (all code except the royal drawings):
+- WinCellFrame: rope_ring.png = the same painted rope in the royals' salmon, RING_ROPE 22 / RING_KNOT 1.45
+  (build_rope_frames_1126.py salmon(); Stone picked C of design/qa/review_1126b/選項_中獎框_1126.jpg). Teasing columns
+  keep the ivory rope.
+- SymbolWinAnim: own pop (dip .94 → PEAK 1.3 → HOLD 1.13 breathing → 1), k scaled down by stateGame.winLitCells (≤6 cells
+  full, 16+ at .45, no heap on a 16-cell win); royals swing about their rope loop (pivot 0.42 of the art height above
+  centre; 15° on a replay, 7° on a fresh win where the twirl plays), others rock 4°; paper flash off on a royal twirl
+  (it turned the blank backs into white cards).
+- SymbolSprite: royals swing ~6.5° about the loop as they land (1.1 s, does not hold the landing's completion).
+- Royal frame acts L1-L5 (Codex, design/圖騰逐格_20261126_小圖: make_refs.py blank faces → build_prompts.py → codex_imagegen
+  two passes, picks.json → process_royals.py): the plaque twirls once on its rope; the shipped face (letter, the 10's
+  handprint) laid on drawings 2 and 7, squashed to the drawn face (board minus thickness strip); per-axis registration
+  (the generator drew the plaques taller/narrower; L1 sx .97 / sy .73); files at half resolution (FILE_SCALE .5, 440 KB).
+  FRAME_ACTS / FRAME_RECTS / FRAME_ACT_SYMBOLS now twelve; check_symbol_frames.mjs reads both export reports.
+- FS trigger (bookEventHandlerMap freeSpinTrigger): Scatters pop at once + frame impact, second pass with burst; land →
+  door ~3.8 s (was ~8.4 s), no still stretch.
+- Cast (Mascot.svelte): mascotWinReact at winInfo — punch under 1x, drawn pump from 1x — unless the spin goes on to a cued
+  move (cuedMoveFollows: big setWin, freeSpinTrigger, boardExpand, banditMeter rung/rows); setWin >= 2x adds a pump only
+  if none in the last 6 s; idle shadow-boxing (punch / weave) every ~8.5-10.5 s after 6 s with no round.
+Checked on the packaged builds (see the v45 section for which build each ran on): probe v43 vs v44 (review_1126b/probe): shiko, trigger salt, rung
+punch, dohyo salt all on the same beat (shifted by the shorter trigger); actlog FG 84/84 + 9/9, Space-hold 106/106 acts
+complete (royals included); buy path to TOTAL WIN; audio probe every beat sounds; turbo through FG; 390x844 small/big.
+Stage design/stage_v44_20261126.py (34 up / 1 delete vs v43; first backup _upload_backups/SumoMonkey-before-v44-20261126-172554
+holds the real v43), log design/qa/review_1126b/upload_v44.log. Not resubmitted (Stone's; the review lock).
+Open: dead spins (71%) still show the cast only idle between rounds; real phone memory (+30 small royal textures).
+
+# Current package — painted rope win ring + teasing reel, PUBLISHED front v43 / math v1 (2026-11-26)
+Stone 「做 做到上傳發佈」 after the FS ticket. design/build_rope_frames_1126.py (card_rope tiled round a rectangle, copper
+disc on each corner, S 1.25; ROPE 14 / KNOT 1.7 / INSET 7 mirrored in WinCellFrame.svelte and Anticipation.svelte) →
+smRopeRing, smRopeCol4..7 (Anticipation picks by stateGame.rows, clamped 4..7), smRopeWash. WinCellFrame: rope sprite +
+copper discs (smFsPipOn) chasing the perimeter, same snap/breath. Anticipation: wash (alpha pulse), rope column,
+3 shide (v9Shide1/3/5) swaying from the top rope, copper discs above/below the reel. No code-drawn frame left per
+check_review_tags; its flat-fill WARN on rope_* is a false positive (thin rope / translucent tint in the game's flat
+screenprint copper). Evidence design/qa/review_1126 (框_改前改後_v43.jpg, film_v43, zoom_ring_v43.png, upload_v43.log).
+
+# Previous package — painted FS ticket, PUBLISHED front v42 / math v1 (2026-11-26; v41 + pips pre-scaled to 64 px, title fit)
+Stone picked option A of design/qa/review_1126/示意_FS計數牌_1126.jpg. FreeSpinCounter draws Sprite smFsTicketL /
+smFsTicketP164 / smFsTicketP124 (+Lit at the top rung) and the pips smFsPip / smFsPipOn (64 px, Lanczos) from design/build_fs_ticket_1126.py (card_frame nine-sliced
+around panel_paper; FRAME_MARGIN 23 / 15 / 13 game units must match `FRAME` in the component). Pips = smBtnDisc /
+smBtnDiscOn in v41 (aliased at ~33 px) → smFsPip(On) in v42; title ink on paper, scaled to fit inside the frame (titleFit). The code-drawn rect, title band and copper top-rung outline are gone. Still flagged
+as "border effects": WinCellFrame (win ring) and Anticipation (teasing column); Stone has not asked for those yet.
+Evidence design/qa/review_1126 (film_v41*, portrait_ticket_v41.jpg, v41_lit_7rows.jpg, upload_v41.log).
+
+# Previous package — ship weight, PUBLISHED front v40 / math v1 (2026-11-26)
+Engine docs (read 2026-11-25) name bundle size / load time as review criteria. v39 downloaded 79.4 MB before the intro card,
+103.3 MB before the first spin (pixi loads images in a worker → measure with a server-side request log, not resource timing:
+design/qa/review_1126/tools/load_probe.mjs + scratch serve_log.py). design/slim_assets.py converts every static sprite PNG
+over 1 MB to webp q90 and every sumo wav of 100 KB+ to AAC m4a 160 kbps (afconvert), moves the originals to
+design/_png_sources/<path> and design/_wav_sources/sumo/, patches src refs + spritesheet json + Sound.svelte. Gate
+`slim_assets.py --check` is in the build chain (fails on a heavy PNG/wav back in static or a sprite path that does not exist).
+**Builders that WRITE one of those PNGs into static (build_door_1123, build_bar_beam_1124, build_board_wells_1124,
+import_backgrounds, pack_banana_particles …) → rerun slim_assets.py afterwards; builders that READ them must read
+design/_png_sources.** gbBgFeature preload removed (unused; Buy Bonus card loads bg_feature via CSS).
+v40: 40.0 MB before the intro card, 47.6 MB before the first spin, frontend 113 → 58 MB. Evidence design/qa/review_1126
+(報告.md, 診斷_1126.jpg, 對照_v39_v40.jpg, 畫質對照_webp_1126.png, films, audio_v40, mute_v40, buy_v40, upload_v40.log).
+Open: the three code-drawn frames (WinCellFrame, FreeSpinCounter ticket, Anticipation) — Stone asked for an FS ticket mock first.
+
 # Current package — bar controls that read at their real size, PUBLISHED front v39 / math v1 (2026-11-25)
 Stone (crop of the v38 bar): 「UI Bar這樣讓按鈕都看不到了」. The whole Prize Medallion plate as every round control left a
 paper face of 0.45 of the button; icons at 0.62-0.82 in the plate's ink sat on its black floral ring (autoplay arc =
@@ -1008,3 +1166,16 @@ pump for 2–15x (idle stays on the skeleton).
   top 835 (t 0.48), MG 846 (t 0.42, stance 593 vs 611/596); `finalize_round7.py b b` (costume key, clean_match, no head fit,
   depink). FG cheer has 17 drawings again. Placement = v25 (1440, 390), cheer gaps 33–100 ms, FG cheer in free games right of
   the reels. Staged stage_v28_20261120.py (7 + 1 delete), preflight 0 FAIL, published v28. Evidence v28_蹲下段落.jpg.
+
+
+## 2026-11-30：核定美術套入本機遊戲（尚未發布）
+
+Stone 看過 art_v1 美術樣張後要求「美術套進遊戲」。四張獨立 MG／FG 橫直底圖已套入；原圖與原始提示詞保留在 design/qa/art_integrate_1130/raw/、prompts/，實際輸入路徑／指紋／順序均與原生 imagegen 紀錄核對。背景保持原比例 cover，不裁整張樣張當素材。
+
+符號靜態與所有逐格圖、框、格底、背景物件用同一組米紙 RGB 算式。第一版即時濾鏡在 FG 留下 intro 殘影；最終改為獨立材質快取套色（src/game/artFinish.ts、components/InkFinish.svelte），alpha、UV、trim 與原圖保持一致，文字與角色不套色。另修 Mascot portrait 遮罩卸載後仍被 Pixi 引用而在轉橫式停格的問題：遮罩維持掛載、以 isMask 切換，不改動作、尺寸、振幅或節奏。
+
+完整 build 通過。最新實機 QA 在 390×844／1440×900 跑小獎、收集、完整 FG、橫直切換後再轉，無執行錯誤，約 60 fps；桌機 FG 另行確認。Claude 美術複查 accepted=true；四場景、原始紀錄與所有限制見 design/qa/art_integrate_1130/integration-result.json、art-acceptance.json、final-evidence/、fade-current-desktop/。44 個角色素材檔與現有發布版逐位元一致；數學與商店圖未改。
+
+**未打包／未上傳／未發布，平台維持 front v47、math v1，未動 approval、未重新送審。** Preflight 為 1 FAIL／4 WARN：A16 缺最新角色動作複查，不能越過。改遮罩前的完整動作錄影與 API 報告已有 6 個待確認項目（MG 起跳、shiko 抬腿、腳邊特效／碎片、出拳，FG ready_up／出拳收勢），且該錄影不再是修遮罩後的最新驗收證據；留到先看動作示意、核定角色階段後處理，不擅自改新動作、不當作已通過。A5／A9／B11／B3 的逐項處置已記 integration-result.json。手機 FG 右下原按鈕部分裁切也保留為既有 UI 待查項。
+
+本機可玩預覽：http://127.0.0.1:62949/?rgs_url=stub.local&sessionID=playtest&device=desktop&currency=USD&lang=en 。預覽使用原數學 book 的 local stub，正式 build 無 QA observer／stub。

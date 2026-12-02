@@ -1,6 +1,6 @@
 # Sumo Monkey 圖騰逐格生圖單（2026-11-20）
 
-house-rules C1b：大圖騰和 feature 圖騰每個一個 8 張逐格招牌動作，第 1、8 張用現有圖，生圖只畫 2–7。做法照 `wp/.claude/skills/game-reskin/references/frame-animation.md`「圖騰也可以用」。小圖騰 L1–L5（A K Q J 10）不做。
+house-rules C1b：大圖騰和 feature 圖騰每個一個 8 張逐格招牌動作，第 1、8 張用現有圖，生圖只畫 2–7。做法照 `wp/.claude/skills/game-reskin/references/frame-animation.md`「圖騰也可以用」。小圖騰 L1–L5（A K Q J 10）這批不做；**2026-11-26 審核後另做了旋轉逐格**（design/圖騰逐格_20261126_小圖、process_royals.py，front v44）。
 
 重建：`/Applications/anaconda3/bin/python3 build_order.py`。它會重寫參考圖、提示詞、`order_overview.jpg`、`order_items.json`，以及兩款合併的訊息 `new-games/_symbol-frames-rollout/MESSAGE_to_codex_20261120_sumo_hypno.txt`。
 

@@ -1,0 +1,534 @@
+{
+ "frames": {
+  "tt43miner_neck": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 597,
+    "h": 580
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 597,
+    "h": 580
+   },
+   "sourceSize": {
+    "w": 597,
+    "h": 580
+   }
+  },
+  "tt43miner_arm_l_upper": {
+   "frame": {
+    "x": 393,
+    "y": 889,
+    "w": 275,
+    "h": 261
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 275,
+    "h": 261
+   },
+   "sourceSize": {
+    "w": 275,
+    "h": 261
+   }
+  },
+  "tt43miner_arm_l_lower": {
+   "frame": {
+    "x": 1635,
+    "y": 889,
+    "w": 185,
+    "h": 179
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 185,
+    "h": 179
+   },
+   "sourceSize": {
+    "w": 185,
+    "h": 179
+   }
+  },
+  "tt43miner_arm_l_lower_open": {
+   "frame": {
+    "x": 1822,
+    "y": 889,
+    "w": 176,
+    "h": 170
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 170
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 170
+   }
+  },
+  "tt43miner_leg_l_upper": {
+   "frame": {
+    "x": 1029,
+    "y": 0,
+    "w": 260,
+    "h": 473
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 260,
+    "h": 473
+   },
+   "sourceSize": {
+    "w": 260,
+    "h": 473
+   }
+  },
+  "tt43miner_leg_l_lower": {
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 212,
+    "h": 323
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 323
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 323
+   }
+  },
+  "tt43miner_foot_l": {
+   "frame": {
+    "x": 426,
+    "y": 1155,
+    "w": 166,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 166,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 166,
+    "h": 81
+   }
+  },
+  "tt43miner_leg_r_upper": {
+   "frame": {
+    "x": 1291,
+    "y": 0,
+    "w": 223,
+    "h": 473
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 223,
+    "h": 473
+   },
+   "sourceSize": {
+    "w": 223,
+    "h": 473
+   }
+  },
+  "tt43miner_leg_r_lower": {
+   "frame": {
+    "x": 0,
+    "y": 582,
+    "w": 235,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 235,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 235,
+    "h": 305
+   }
+  },
+  "tt43miner_foot_r": {
+   "frame": {
+    "x": 220,
+    "y": 1155,
+    "w": 204,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 81
+   }
+  },
+  "tt43miner_pelvis": {
+   "frame": {
+    "x": 0,
+    "y": 889,
+    "w": 391,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 391,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 391,
+    "h": 264
+   }
+  },
+  "tt43miner_arm_r_upper": {
+   "frame": {
+    "x": 670,
+    "y": 889,
+    "w": 184,
+    "h": 261
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 184,
+    "h": 261
+   },
+   "sourceSize": {
+    "w": 184,
+    "h": 261
+   }
+  },
+  "tt43miner_torso": {
+   "frame": {
+    "x": 599,
+    "y": 0,
+    "w": 428,
+    "h": 542
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 428,
+    "h": 542
+   },
+   "sourceSize": {
+    "w": 428,
+    "h": 542
+   }
+  },
+  "tt43miner_head_idle": {
+   "frame": {
+    "x": 1116,
+    "y": 582,
+    "w": 291,
+    "h": 294
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 294
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 294
+   }
+  },
+  "tt43miner_head_blink": {
+   "frame": {
+    "x": 530,
+    "y": 582,
+    "w": 291,
+    "h": 294
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 294
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 294
+   }
+  },
+  "tt43miner_head_grin": {
+   "frame": {
+    "x": 823,
+    "y": 582,
+    "w": 291,
+    "h": 294
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 294
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 294
+   }
+  },
+  "tt43miner_head_annoyed": {
+   "frame": {
+    "x": 237,
+    "y": 582,
+    "w": 291,
+    "h": 294
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 294
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 294
+   }
+  },
+  "tt43miner_hand_l_hip": {
+   "frame": {
+    "x": 0,
+    "y": 1155,
+    "w": 218,
+    "h": 147
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 147
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 147
+   }
+  },
+  "tt43miner_hand_l_point": {
+   "frame": {
+    "x": 1612,
+    "y": 582,
+    "w": 187,
+    "h": 274
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 187,
+    "h": 274
+   },
+   "sourceSize": {
+    "w": 187,
+    "h": 274
+   }
+  },
+  "tt43miner_hand_l_open": {
+   "frame": {
+    "x": 856,
+    "y": 889,
+    "w": 168,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 230
+   }
+  },
+  "tt43miner_arm_r_lower": {
+   "frame": {
+    "x": 1276,
+    "y": 889,
+    "w": 151,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 194
+   }
+  },
+  "tt43miner_arm_r_lower_up": {
+   "frame": {
+    "x": 1429,
+    "y": 889,
+    "w": 204,
+    "h": 187
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 187
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 187
+   }
+  },
+  "tt43miner_hand_r_pinch": {
+   "frame": {
+    "x": 1026,
+    "y": 889,
+    "w": 248,
+    "h": 211
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 211
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 211
+   }
+  },
+  "tt43miner_hand_r_open": {
+   "frame": {
+    "x": 1409,
+    "y": 582,
+    "w": 201,
+    "h": 279
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 201,
+    "h": 279
+   },
+   "sourceSize": {
+    "w": 201,
+    "h": 279
+   }
+  },
+  "tt43miner_hand_r_grip": {
+   "frame": {
+    "x": 1676,
+    "y": 0,
+    "w": 122,
+    "h": 337
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 122,
+    "h": 337
+   },
+   "sourceSize": {
+    "w": 122,
+    "h": 337
+   }
+  },
+  "tt43miner_hand_r_hatheld": {
+   "frame": {
+    "x": 1516,
+    "y": 0,
+    "w": 158,
+    "h": 379
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 379
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 379
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "1"
+ }
+}

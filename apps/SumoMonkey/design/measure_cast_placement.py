@@ -13,8 +13,10 @@ for cast in ['mg','fg']:
  clips={}
  for name,clip in d['clips'].items():
   lo=np.array([np.inf,np.inf]);hi=-lo
-  for frame in clip['frames']:
-   for part,m in zip(d['names'],frame):
+  for k,frame in enumerate(clip['frames']):
+   off=set(clip['hidden'][k]) if 'hidden' in clip else set()   # 12-02: *_ext arm parts outside the punch window
+   for j,(part,m) in enumerate(zip(d['names'],frame)):
+    if j in off:continue
     a,b,c,e,tx,ty=m;p=hulls[part]@np.array([[a,b],[c,e]])+np.array([tx,ty]);lo=np.minimum(lo,p.min(axis=0));hi=np.maximum(hi,p.max(axis=0))
   clips[name]={'left':round(float(lo[0]/d['height']),5),'right':round(float(hi[0]/d['height']),5),'top':round(float(lo[1]/d['height']),5),'bottom':round(float(hi[1]/d['height']),5)}
  out[cast]=clips

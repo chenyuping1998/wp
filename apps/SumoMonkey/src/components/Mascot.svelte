@@ -1,5 +1,5 @@
 <script lang="ts" module>
- export type EmitterEventMascot = {type:'mascotChestBeat'}|{type:'mascotThrow'}|{type:'mascotGoggleTease'}|{type:'mascotAcknowledge'}|{type:'mascotSaltThrow'};
+ export type EmitterEventMascot = {type:'mascotChestBeat'}|{type:'mascotThrow'}|{type:'mascotGoggleTease'}|{type:'mascotAcknowledge'}|{type:'mascotSaltThrow'}|{type:'mascotWinReact';x:number}|{type:'mascotReady'}|{type:'mascotReadyEnd'};
 </script>
 <script lang="ts">
  import { Container, Graphics } from 'pixi-svelte';
@@ -10,6 +10,8 @@
  import framesMeta from '../game/sumoFramesMeta.json';
  import { BOARD_SIZES } from '../game/constants';
  import { createSumoMotionDirector, type SumoPerformance } from '../game/sumoMotionDirector';
+ import { stateXstateDerived } from '../game/stateXstate';
+ import { onMount } from 'svelte';
  const context=getContext();
  // frame art: the visible ring below the reel opening, as a fraction of the 4-row opening height
  const FRAME_RING=.084,BAND_START=.6; // ring measured on screen: 1440×810 frame bottom at 639 for opening 597
@@ -93,6 +95,22 @@
  // (design/qa/review_1124b probe_mg). Only for the win pump, the everyday reaction: the shiko and the salt keep
  // 0.15 so the stomp still lands with the plaque and its sound. CastFrames waits the same (restMsFor).
  const restMixFor=(move:string|undefined)=>move==='pump'?.3:.15;
+ // IDLE LIFE (review 2026-11-26): left alone, he used to hold the guard and sway for ever. When no round has run for
+ // IDLE_AFTER ms he shadow-boxes every IDLE_EVERY ms or so: a jab at the air, then a bob and weave, in turn.
+ const IDLE_AFTER=6000,IDLE_EVERY=8500;
+ let lastPump=0,lastActive=Date.now(),lastFidget=0,fidgets=0,readyAt=0;
+ onMount(()=>{
+  const id=setInterval(()=>{
+   const now=Date.now();
+   // never left crouching: a round that ended without its stand-up (an error, a resume) gets one after 6 s
+   if(performance.animation==='ready'&&now-readyAt>6000)director.request('readyUp');
+   if(!stateXstateDerived.isIdle()){lastActive=now;return;}
+   const resting=!performance.frames&&performance.loop&&performance.animation==='idle';
+   if(!resting||now-lastActive<IDLE_AFTER||now-lastFidget<IDLE_EVERY+((fidgets*1777)%2000))return;
+   lastFidget=now;director.request(fidgets++%2?'tease':'punch');
+  },500);
+  return()=>clearInterval(id);
+ });
  context.eventEmitter.subscribeOnMount({
   mascotChestBeat:()=>director.request('celebrate'),mascotThrow:()=>director.request('punch'),mascotGoggleTease:()=>director.request('tease'),
   mascotAcknowledge:()=>director.request('acknowledge'),
@@ -102,20 +120,33 @@
   // acknowledge), a jab at the board for 2x-15x, and a celebration that lasts
   // the whole plaque for a big win (released on winHide).
   mascotSaltThrow:()=>director.request('salt'),
+  // Review 2026-11-26 ("Character animations could be improved", v43): by the maths 97% of base spins showed him
+  // only the idle (a sway under 2x, nothing on a dead spin). Every win now gets a move as its symbols light (winInfo):
+  // a punch at the board under 1x, the drawn fist pump from 1x. The total (setWin) adds the pump only if he has not
+  // pumped in the last 6 s (a collect's second total, 17007, comes about 3 s after the first); after a small-win punch a
+  // total that reaches 2x still gets its pump.
+  // the crouch while the reels run (sumo_add_ready.py 'ready' loop), every spin, base and free game; he stands up
+  // ('ready_up') when the last reel has stopped. A free spin that paid nothing starts the next one on the same
+  // millisecond, so through a dead streak he simply stays down (measured 11-26: readyEnd and the next ready 0-1 ms apart).
+  mascotReady:()=>{lastActive=Date.now();readyAt=Date.now();director.request('ready');},
+  mascotReadyEnd:()=>{lastActive=Date.now();director.request('readyUp');},
+  mascotWinReact:({x})=>{lastActive=Date.now();if(x>=1)lastPump=Date.now();director.request(x>=1?'jab':'punch');},
   winUpdate:({winLevelData})=>{
    // a big win: the hand-drawn shiko stomp as the plaque lands, then he
    // celebrates for as long as it is up
+   lastActive=Date.now();
    if(winLevelData.type==='big'){director.request('shiko');director.request('hold');}
-   else if(winLevelData.level>=4)director.request('jab');
+   else if(winLevelData.level>=4&&Date.now()-lastPump>6000){lastPump=Date.now();director.request('jab');}
   },
   winHide:()=>director.release(),
  });
 </script>
 {#if placement}
  <Container>
-  {#if portrait}
-   <Graphics isMask draw={(g)=>{g.clear();g.rect(0,-4000,context.stateLayoutDerived.mainLayout().width,4000+portrait.clipY);g.fill(0xffffff);}}/>
-  {/if}
+  <!-- Keep the mask alive across layout changes. pixi-svelte Graphics does not
+       clear its parent's mask when unmounted; the old destroyed mask then stops
+       the renderer when a portrait game rotates back to landscape. -->
+  <Graphics isMask={!!portrait} draw={(g)=>{g.clear();if(portrait){g.rect(0,-4000,context.stateLayoutDerived.mainLayout().width,4000+portrait.clipY);g.fill(0xffffff);}}}/>
   <SumoFigure {...placement} {cast} animation={performance.frames?'idle':performance.animation} loop={performance.frames?true:performance.loop} duration={performance.duration} restart={performance.serial} mirror visible={!performance.frames||skeletonUnder} rest={rest.key} restMix={rest.mix} restFreeze={rest.freeze} oncomplete={()=>{if(!performance.frames)director.complete(performance.serial);}}/>
   {#if performance.frames}
    {#key performance.serial}
