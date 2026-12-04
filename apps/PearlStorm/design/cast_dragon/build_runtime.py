@@ -1,6 +1,6 @@
 """Pack the r14 Dragon King / Dragon Princess layers for the app-owned 4.3 renderer.
 
-Source of truth: new-games/sea-dragon/art/cast-layers-1105/r14/{mg,fg}/layers (built by
+Source of truth: new-games/pearl-storm/art/cast-layers-1105/r14/{mg,fg}/layers (built by
 build_r14.sh) and the Spine 4.3 exports in r14/spine/{mg,fg}. Every Spine image must be the
 same bytes as its source layer, so the game never draws an older revision than the rig.
 
@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
-R11 = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14')  # r14 = r13 + 11-12 belt / akimbo hand / staff wrist / shoulder fixes, see r14/報告.md
+R11 = Path('/Users/stone/stake-engine/new-games/pearl-storm/art/cast-layers-1105/r14')  # r14 = r13 + 11-12 belt / akimbo hand / staff wrist / shoulder fixes, see r14/報告.md
 PAGE = 2048        # page width
 PAGE_HEIGHTS = (2048, 2304)   # page height: the smallest that fits; r14 added pauldron_r and the dragon king no longer fits 2048 (86% fill)
 CAST = {

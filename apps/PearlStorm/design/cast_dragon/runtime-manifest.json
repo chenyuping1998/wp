@@ -2,7 +2,7 @@
   "mg": {
     "atlas": "static/assets/sprites/dragonCast/mg-atlas.png",
     "atlasSha256": "6024aa9ab1e9b395fad7a4f23525380349701236de0e54476cddfd4d08d46fb3",
-    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14/spine/mg/dragon_king.json",
+    "spine": "/Users/stone/stake-engine/new-games/pearl-storm/art/cast-layers-1105/r14/spine/mg/dragon_king.json",
     "spineSha256": "bbf9b87ed2ead6d2930745dfc572e9c7170bb21f2870a476c50346d61915e144",
     "layers": 35,
     "assembledInkBox": [
@@ -17,7 +17,7 @@
   "fg": {
     "atlas": "static/assets/sprites/dragonCast/fg-atlas.png",
     "atlasSha256": "35e2e569ea5f3b83370e63e8a692fe3a32f01f4e446b7f736601955b49b408b2",
-    "spine": "/Users/stone/stake-engine/new-games/sea-dragon/art/cast-layers-1105/r14/spine/fg/dragon_princess.json",
+    "spine": "/Users/stone/stake-engine/new-games/pearl-storm/art/cast-layers-1105/r14/spine/fg/dragon_princess.json",
     "spineSha256": "f2c5f2c3f744a1aa87dbc97c1d5dff73cec859a2e75b14ca3f52868479f577d2",
     "layers": 36,
     "assembledInkBox": [

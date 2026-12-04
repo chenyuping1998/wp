@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Dragon Tide — stage the release into upload/DragonTide/. Ported from HypnoMonkey's
+# Dragon Tide — stage the release into upload/PearlStorm/. Ported from HypnoMonkey's
 # design/ship.sh (this app is a Hypno/Medusa reskin; its ?mock=1 dev RGS never ships:
 # it is gated on import.meta.env.DEV).
 #
-#   ./design/ship.sh          full pipeline, staged into upload/DragonTide/ — NO zips
+#   ./design/ship.sh          full pipeline, staged into upload/PearlStorm/ — NO zips
 #   ./design/ship.sh --zip    the same, and then build the three zips
 #   ./design/ship.sh --check  sanity greps only, no rebuild
 #
@@ -20,9 +20,10 @@ if ! command -v rg >/dev/null 2>&1; then
 fi
 
 ROOT=/Users/stone/stake-engine
-APP=$ROOT/wp-dragon/apps/DragonTide
-GAME=dragon_tide
-NAME=DragonTide
+APP=$ROOT/wp-pearl/apps/PearlStorm
+GAME=pearl_storm
+NAME=PearlStorm
+ART=DragonTide   # store-art file names inside the shipped bundle keep the pre-rename prefix
 OUT=$ROOT/upload/$NAME
 
 say() { print -P "%F{cyan}==> $1%f"; }
@@ -55,7 +56,7 @@ checks() {
   done
   diff -rq $ROOT/math-sdk/games/$GAME/library/publish_files/ $OUT/math >/dev/null \
     || { print "  FAIL: staged math differs from the math library"; fail=1; }
-  for f in cover/$NAME-Cover-BG.png cover/$NAME-Cover-FG.png thumbnail/$NAME-Thumbnail-BG.png thumbnail/$NAME-Thumbnail-FG.png; do
+  for f in cover/$ART-Cover-BG.png cover/$ART-Cover-FG.png thumbnail/$ART-Thumbnail-BG.png thumbnail/$ART-Thumbnail-FG.png; do
     [[ -f $OUT/$f ]] || { print "  FAIL: store art missing: $f"; fail=1; }
   done
   [[ $fail == 1 ]] && { print "\nPACKAGE IS CONTAMINATED — do not upload."; return 1; }

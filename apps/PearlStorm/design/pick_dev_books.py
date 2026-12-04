@@ -12,7 +12,7 @@ from pathlib import Path
 
 import zstandard as zstd
 
-PUB = Path(__file__).resolve().parents[4] / "math-sdk/games/dragon_tide/library/publish_files"
+PUB = Path(__file__).resolve().parents[4] / "math-sdk/games/pearl_storm/library/publish_files"
 OUT = Path(__file__).resolve().parents[1] / "src/dev/devBooks.json"
 
 

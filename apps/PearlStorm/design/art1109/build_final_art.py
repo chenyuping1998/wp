@@ -1,5 +1,5 @@
 """Dragon Tide final art: cut, register and clean the gen-order-1109 delivery
-(new-games/sea-dragon/art/gen-order-1109, 2026-11-09) into the shipped sprites.
+(new-games/pearl-storm/art/gen-order-1109, 2026-11-09) into the shipped sprites.
 
 Replaces the greyscale interim (design/interim). Every piece goes through the same
 clean-up — faint generator haze (alpha < 10) zeroed, the near-opaque body (alpha >= 244)
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 APP = Path(__file__).resolve().parents[2]
-SRC = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/gen-order-1109')
+SRC = Path('/Users/stone/stake-engine/new-games/pearl-storm/art/gen-order-1109')
 OUT = APP / 'static/assets/sprites/dragonArt'
 SYM = APP / 'static/assets/sprites/dragonSymbols'
 GEO_PATH = APP / 'src/game/artGeometry.json'

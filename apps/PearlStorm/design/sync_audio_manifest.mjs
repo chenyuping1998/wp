@@ -1,5 +1,5 @@
 /**
- * List the delivered Dragon Tide audio (new-games/sea-dragon/音效需求單.md, delivery-v1) for Sound.svelte.
+ * List the delivered Dragon Tide audio (new-games/pearl-storm/音效需求單.md, delivery-v1) for Sound.svelte.
  *
  *   node design/sync_audio_manifest.mjs
  *

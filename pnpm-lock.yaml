@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  apps/DragonTide:
+  apps/PearlStorm:
     dependencies:
       '@esotericsoftware/spine-core':
         specifier: 4.3.13

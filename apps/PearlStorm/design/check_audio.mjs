@@ -1,5 +1,5 @@
 /**
- * Dragon Tide audio gate (new-games/sea-dragon/音效需求單.md §3-§4, delivery-v1): every file the
+ * Dragon Tide audio gate (new-games/pearl-storm/音效需求單.md §3-§4, delivery-v1): every file the
  * manifest lists is in static/assets/audio/dragon/ and nothing else ships; formats, lengths,
  * onsets and the size budget follow the request; every cue Sound.svelte and the game request
  * exists. Loop seams and loudness are checked on the delivery side (audio/validation.json).
@@ -83,7 +83,7 @@ const spec = {
   sfx_bigwin_count: CAP(12), sfx_bigwin_end: T(2.25),
   sfx_button: CAP(0.2), sfx_buy_hover: CAP(0.3), sfx_buy_confirm: CAP(1.0), sfx_entry_reveal: CAP(1.0),
   sfx_menu_open: T(0.3), sfx_menu_close: T(0.4),
-  // x100+ board-shake boom (Claude add-quake-1110, new-games/sea-dragon/audio/source/build_quake.mjs)
+  // x100+ board-shake boom (Claude add-quake-1110, new-games/pearl-storm/audio/source/build_quake.mjs)
   sfx_quake: T(1.6), sfx_quake_top: T(2.3),
 };
 // request §3.8 voices (P2, wordless): 1.5-2.9 s; the top-pearl lines ~2.6

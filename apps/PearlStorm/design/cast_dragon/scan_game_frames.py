@@ -1,6 +1,6 @@
 """Seam/gap scan on frames rendered BY THE GAME (dragonCastScene via ?castqa inspect + pixi extract).
 
-Same detector as new-games/sea-dragon/art/tools/scan_gaps.py (transparent or half-transparent
+Same detector as new-games/pearl-storm/art/tools/scan_gaps.py (transparent or half-transparent
 pockets inside the body outline), run on the integrated renderer's output instead of the kit's.
 Usage: python3 scan_game_frames.py <frames dir> <out dir> [--prefix qa_mg] [--max-w 7]
 Frames are RGBA PNGs named qa_<kind>_<animation>_<index>_<time>.jpg (PNG bytes).
@@ -9,7 +9,7 @@ import argparse, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
-sys.path.insert(0, '/Users/stone/stake-engine/new-games/sea-dragon/art/tools')
+sys.path.insert(0, '/Users/stone/stake-engine/new-games/pearl-storm/art/tools')
 from scan_gaps import gaps  # noqa: E402
 
 

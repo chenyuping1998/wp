@@ -6,11 +6,11 @@ house rule). The cover may show both cast.
 Thumbnail: ONE character only (Stone 2026-11-10, rule: the square thumbnail shows a single
 character). The delivered cover-fg.png paints the pair touching, so it is not cut apart (that
 would chord-cut robes/ribbons); the thumbnail uses the Stone-approved Dragon King master
-(new-games/sea-dragon/art/characters/mg-dragon-king-master-v2-fit.png, same painting as the
+(new-games/pearl-storm/art/characters/mg-dragon-king-master-v2-fit.png, same painting as the
 in-game cast) on the palace-and-moon side of the sea, right of centre, bottom-left free for the
 Silverstars logo, which ships as its own file. No text on either (the delivered store-thumb has the title painted in, so it is not
 used: the platform shows the name). Store BG must not be dark (check_thumbnail.py).
-Writes upload/DragonTide/{cover,thumbnail}/.
+Writes upload/PearlStorm/{cover,thumbnail}/.
 
   /Applications/anaconda3/bin/python3 design/build_store_art.py
 """
@@ -19,9 +19,9 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-SRC = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/gen-order-1109')
-OUT = Path('/Users/stone/stake-engine/upload/DragonTide')
-KING = Path('/Users/stone/stake-engine/new-games/sea-dragon/art/characters/mg-dragon-king-master-v2-fit.png')
+SRC = Path('/Users/stone/stake-engine/new-games/pearl-storm/art/gen-order-1109')
+OUT = Path('/Users/stone/stake-engine/upload/PearlStorm')
+KING = Path('/Users/stone/stake-engine/new-games/pearl-storm/art/characters/mg-dragon-king-master-v2-fit.png')
 
 
 def clean(im: Image.Image) -> Image.Image:
