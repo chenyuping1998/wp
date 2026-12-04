@@ -2,11 +2,13 @@ import type { BetModeData } from 'state-shared';
 import { stateUrlDerived } from 'state-shared';
 
 import config from './config';
+import { pearlRules } from './pearlRules';
 
-// Dragon Tide ships four math modes: base play, EXTRA BET (math mode `ante`,
-// 1.25x the bet, more dragon gates; wins and big-win tiers stay on the 1x bet),
-// the free-spins buy and the super buy (every dragon pearl x10 or more). The
-// shared library's template meta is overridden with exactly what the math supports.
+// Delft Tulips ships four math modes: base play, EXTRA BET (math mode `ante`,
+// more Tulip Medallions; wins and big-win tiers stay on the 1x bet), the
+// free-spins buy and the super buy (math v2: about twice as many tulip bulbs, the
+// same bulb values as Free Spins). The shared library's template meta is
+// overridden with exactly what the math supports.
 //
 // Social play cannot use betting terminology anywhere the player can read it —
 // that includes the feature-buy cards, their confirmation dialog and the ticker.
@@ -25,7 +27,8 @@ const fsSpins = config.freeSpins.spins;
 const superCost = config.betModes.super_bonus.cost;
 const superRtp = `${(config.betModes.super_bonus.rtp * 100).toFixed(2)}%`;
 const superMaxWin = config.betModes.super_bonus.max_win.toLocaleString();
-const superMin = 10;
+const superMin = pearlRules.superMin;
+const superMax = Math.max(...pearlRules.superValues);
 const anteCost = config.betModes.ante.cost;
 const anteRtp = `${(config.betModes.ante.rtp * 100).toFixed(2)}%`;
 
@@ -72,11 +75,11 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`EXTRA BET costs ${anteCost}× your bet and brings more Sun Stones, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins and big-win levels are still counted on your base bet. EXTRA BET stays on until you turn it off.`,
-					`EXTRA PLAY totals ${anteCost}× your amount and brings more Sun Stones, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins are still counted on your base amount. EXTRA PLAY stays on until you turn it off.`,
+					`EXTRA BET costs ${anteCost}× your bet and brings more Tulip Medallions, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins and big-win levels are still counted on your base bet. EXTRA BET stays on until you turn it off.`,
+					`EXTRA PLAY totals ${anteCost}× your amount and brings more Tulip Medallions, raising the chance to trigger FREE SPINS, at ${anteRtp} RTP. Wins are still counted on your base amount. EXTRA PLAY stays on until you turn it off.`,
 				);
 			},
-			description: 'More Sun Stones: a higher chance of FREE SPINS.',
+			description: 'More Tulip Medallions: a higher chance of FREE SPINS.',
 			button: 'ACTIVATE',
 			get betAmountLabel() {
 				return pick('EXTRA BET', 'EXTRA PLAY');
@@ -105,8 +108,8 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			// spending, so it must not drift from the maths.
 			get dialog() {
 				return pick(
-					`Buy direct entry into FREE SPINS for ${cost}× your bet, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every sun gem on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your bet.`,
-					`Enter FREE SPINS directly for ${cost}× your amount, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every sun gem on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your amount.`,
+					`Buy direct entry into FREE SPINS for ${cost}× your bet, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every tulip bulb on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your bet.`,
+					`Enter FREE SPINS directly for ${cost}× your amount, at ${rtp} RTP. ${fsSpins} free spins. On a spin with a win, every tulip bulb on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your amount.`,
 				);
 			},
 			get description() {
@@ -139,14 +142,14 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`Buy direct entry into SUPER FREE SPINS for ${superCost}× your bet, at ${superRtp} RTP. ${fsSpins} free spins. Every sun gem is ×${superMin} or more. On a spin with a win, the gems join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your bet.`,
-					`Enter SUPER FREE SPINS directly for ${superCost}× your amount, at ${superRtp} RTP. ${fsSpins} free spins. Every sun gem is ×${superMin} or more. On a spin with a win, the gems join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your amount.`,
+					`Buy direct entry into SUPER FREE SPINS for ${superCost}× your bet, at ${superRtp} RTP. ${fsSpins} free spins. Tulip bulbs land about twice as often as in FREE SPINS, with the same values: ×${superMin} to ×${superMax}. On a spin with a win, the bulbs join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your bet.`,
+					`Enter SUPER FREE SPINS directly for ${superCost}× your amount, at ${superRtp} RTP. ${fsSpins} free spins. Tulip bulbs land about twice as often as in FREE SPINS, with the same values: ×${superMin} to ×${superMax}. On a spin with a win, the bulbs join a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${superMaxWin}× your amount.`,
 				);
 			},
 			get description() {
 				return pick(
-					`${superCost}× BET → FREE SPINS, every sun gem ×${superMin} or more`,
-					`${superCost}× AMOUNT → FREE SPINS, every sun gem ×${superMin} or more`,
+					`${superCost}× BET → FREE SPINS with about twice as many bulbs`,
+					`${superCost}× AMOUNT → FREE SPINS with about twice as many bulbs`,
 				);
 			},
 			get button() {

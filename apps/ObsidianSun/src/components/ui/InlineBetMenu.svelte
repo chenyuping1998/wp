@@ -45,14 +45,14 @@
  </div>
 {/if}
 <style>
- .bet-layer{position:fixed;inset:0;pointer-events:none;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#fdf6e3}
+ .bet-layer{position:fixed;inset:0;pointer-events:none;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#f6f3ea}
  .bet-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:auto}
- .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:16px;border:1px solid #e8b854;border-radius:12px;background:#1d5650;box-shadow:0 12px 40px #0009;overflow:hidden}
- header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font:800 21px/1.2 'Nunito','Segoe UI',Arial,sans-serif}.bet-close{border:0;color:#fdf6e3;background:transparent;font:700 28px/1 'Nunito','Segoe UI',Arial,sans-serif;cursor:pointer;min-width:36px;min-height:36px}
- .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;color:#d4d4d4}.bet-current strong{font-size:21px;color:#e8b854;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;color:#cfcbc0;margin:-4px 0 10px}
- .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#e8b854 #123a36;padding:2px 6px 2px 2px}
- .bet-amount-grid button{border:1px solid #3f8a7f;border-radius:8px;background:#0f302d;color:#fdf6e3;min-height:52px;padding:13px 6px 11px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
- .bet-amount-grid button.selected{background:#e8b854;border-color:#e8b854;color:#2a2620}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #fff;outline-offset:-3px}
- @media(hover:hover){.bet-amount-grid button:hover{border-color:#e8b854;background:#1a4a45}.bet-amount-grid button.selected:hover{background:#f3d278;color:#2a2620}}
- footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;letter-spacing:.5px;color:#cacaca}.bet-done{border:0;border-radius:8px;padding:10px 24px;background:#e8b854;color:#2a2620;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
+ .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:16px;border:1px solid #e2b33c;border-radius:12px;background:#1c4688;box-shadow:0 12px 40px #0009;overflow:hidden}
+ header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font:800 21px/1.2 'Nunito','Segoe UI',Arial,sans-serif}.bet-close{border:0;color:#f6f3ea;background:transparent;font:700 28px/1 'Nunito','Segoe UI',Arial,sans-serif;cursor:pointer;min-width:36px;min-height:36px}
+ .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;color:#d4d4d4}.bet-current strong{font-size:21px;color:#e2b33c;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;color:#cfcbc0;margin:-4px 0 10px}
+ .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#e2b33c #112c5a;padding:2px 6px 2px 2px}
+ .bet-amount-grid button{border:1px solid #5b86c9;border-radius:8px;background:#0e2550;color:#f6f3ea;min-height:52px;padding:13px 6px 11px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
+ .bet-amount-grid button.selected{background:#e2b33c;border-color:#e2b33c;color:#1b2230}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+ @media(hover:hover){.bet-amount-grid button:hover{border-color:#e2b33c;background:#234f96}.bet-amount-grid button.selected:hover{background:#f3d278;color:#1b2230}}
+ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;letter-spacing:.5px;color:#cacaca}.bet-done{border:0;border-radius:8px;padding:10px 24px;background:#e2b33c;color:#1b2230;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
 </style>

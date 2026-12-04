@@ -49,6 +49,7 @@
 	import type { RawSymbol } from '../game/types';
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, NUMBER_FACE_NAME } from '../game/fonts';
 	import {symbolIdleClock,useSymbolIdleClock} from '../game/symbolIdleClock.svelte';
+	import { stateXstateDerived } from '../game/stateXstate';
 	import {
 		BOARD_SIZES,
 		BOARD_DIMENSIONS,
@@ -89,8 +90,15 @@
 	};
 
 	/** `cell`: a watch resting on the board until the chain-end settlement;
-	 * `reveal` 0: a blank watch whose value is not shown yet (undefined = shown) */
-	type Orb = OrbVisual & { cell?: boolean; reveal?: number };
+	 * `reveal` 0: a blank watch whose value is not shown yet (undefined = shown);
+	 * `bloom` (Delft Tulips, batch 2 B): a landing bulb is drawn dormant (0), splits with a shoot (1), grows its
+	 * bud in its tier's colours (2) and stands in bloom (3 / undefined = bloomed); the number shows once bloomed */
+	type Orb = OrbVisual & { cell?: boolean; reveal?: number; bloom?: number };
+	const bloomKey = (orb: Orb) => {
+		const b = orb.bloom ?? 3;
+		if (b >= 3) return null;
+		return b < 1 ? BLANK_WATCH : `bloomT${watchTier(orb.value)}F${b < 2 ? 2 : 3}`;
+	};
 	// A watch on a cell sits a little inside the symbol frame.
 	const CELL_SCALE = 0.8;
 	// Legibility (Stone 2026-11-04, ref. 星城 天使奧丁 eyes, research/xinstar-angelodin):
@@ -155,7 +163,10 @@
 	// the TOTAL number breathes 100% → 95% → 100%, faster at every level (Odin)
 	const plateBreath=$derived(reducedMotion||plateLevel===0?0:0.5-0.5*Math.cos((symbolIdleClock.seconds/TOTAL_PLATE_BREATH_S[plateLevel])*Math.PI*2));
 	const haloBreath=$derived(reducedMotion?0:Math.sin((symbolIdleClock.seconds/HALO_LOOP_S)*Math.PI*2));
-	$effect(()=>{symbolIdleClock.focusPaused=orbs.length>0||pop!==null||amount!==null||gazeProgress>=0;});
+	// Paused only while a round is in progress (Stone 2026-11-20). An orb that paid nothing stays in its cell until the
+	// next spin; with the pause tied to "an orb is on the board" every symbol on such a board stood still from the end
+	// of the round to the next press (measured on the packaged build: 30 of 30 symbols moving before, 0 of 29 after).
+	$effect(()=>{symbolIdleClock.focusPaused=(orbs.length>0||pop!==null||amount!==null||gazeProgress>=0)&&!stateXstateDerived.isIdle();});
 	onDestroy(()=>{symbolIdleClock.focusPaused=false;});
 
 	let totalShown = $state(false);
@@ -192,7 +203,7 @@
 	const TOTAL_PLATES = artGeometry.total;
 	const plateArt = $derived.by(() => {
 		const tier = Math.min(3, plateLevel), g = TOTAL_PLATES[tier], k = WELL_H / g.well.h;
-		return { key: `mgTotalPlate${tier + 1}`, light: tier >= 2, x: WELL_X - g.well.x * k, y: -g.well.y * k, width: g.width * k, height: g.height * k,
+		return { key: `mgTotalPlate${tier + 1}`, light: true, x: WELL_X - g.well.x * k, y: -g.well.y * k, width: g.width * k, height: g.height * k,
 			window: { x: WELL_X + (g.window.x - g.well.x) * k, y: (g.window.y - g.well.y) * k, r: g.window.r * k }, wellWidth: g.well.w * k };
 	});
 	// Landscape: left of the board, below the free-spin counter. Portrait: above
@@ -359,12 +370,17 @@
 			lastBeamSound = performance.now();
 			broadcast({ type: 'soundMedusa', cue: 'gazeBeam', speed: fast ? 1.5 : 1 });
 		}
+		update(id, { bloom: 1 });
 		await tween(60 * k, (t) => set({ beam: t }));
 		if (mass && !massHit) massShock(fast);
+		update(id, { bloom: 2 });
+		// expectation point (A6): a x100+ bulb holds its bud a moment, swelling, before it opens
+		if (value >= HEAVY) await tween(260 * k, (t) => update(id, { sx: 1 + 0.1 * t, sy: 1 + 0.1 * t }));
 		// impact: a burst of the caster's light; x100+ also gets the thunderclap
 		if (value >= HEAVY) void strike(x, y, value, fast);
 		await tween(80 * k, (t) => set({ beam: 1 - t, flash: Math.sin(Math.PI * Math.min(1, t * 1.4)) }));
 		await tween(180 * k, (t) => set({ beam: 0, flash: 0, smoke: t }));
+		update(id, { bloom: 3 });
 		fx?.impact({ x, y }, value, 'orb');
 		if (voiced) broadcast({ type: 'soundMedusa', cue: 'orbHit', value, speed: fast ? 1.25 : 1 });
 		// the struck pearl rings once (its value was on it from the moment it appeared)
@@ -389,7 +405,7 @@
 			order.map(async (drop) => {
 				await wait(drop.delayMs);
 				const id = nextId++;
-				orbs = [...orbs, { id, value: drop.value, x: drop.x, y: drop.fromY, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1 }];
+				orbs = [...orbs, { id, value: drop.value, x: drop.x, y: drop.fromY, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1, bloom: 0 }];
 				await tween(drop.durationMs, (t) => {
 					const y = drop.fromY + (drop.toY - drop.fromY) * gravityProgress(t);
 					// fades in as it crosses the top edge of the board
@@ -417,7 +433,8 @@
 		const readout = { x: center.x, y: center.y - 37 };
 		baseAmount = bookEventAmountToCurrencyString(baseWin);
 		formulaDone = false;
-		broadcast({ type: 'medusaAction', animation: 'react_small' });
+		// review 2026-11-19: the figure cheers as the gems pay (was react_small, a no-op on this rig)
+		broadcast({ type: 'medusaAction', animation: 'cheer' });
 		pop = { text: '', scale: 1, alpha: 0 };
 		amount = { text: baseAmount, alpha: 0 };
 		// A watch resting where the readout opens steps up above it first, so it
@@ -587,7 +604,7 @@
 							let id = ids.get(raw);
 							if (id === undefined) {
 								id = nextId++; ids.set(raw, id);
-								orbs = [...orbs, { id, value, x: getSymbolX(reelIndex), y: symbol.symbolY.current, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1 }];
+								orbs = [...orbs, { id, value, x: getSymbolX(reelIndex), y: symbol.symbolY.current, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1, bloom: 0 }];
 							}
 							const y = symbol.symbolY.current;
 							update(id, { x: getSymbolX(reelIndex), y, alpha: Math.max(0, Math.min(1, (y + 20) / 60)) });
@@ -615,6 +632,8 @@
 						for (const [raw, id] of ids) {
 							const cell = cellOf.get(raw);
 							if (cell) update(id, { x: getSymbolX(cell.reel), y: getSymbolY(cell.slot - 1) });
+							// a bulb never struck (the 12 s guard) must not stay dormant with its value hidden
+							if (!impacts.has(raw)) update(id, { bloom: 3, alpha: 1 });
 						}
 						void Promise.all(reveals).then(() => resolve());
 					} else requestAnimationFrame(follow);
@@ -825,13 +844,13 @@
 		>
 			{#if plateLevel >= 3}
 				<!-- level 3 raises a water flame behind the plate, level 4 a brighter, faster one -->
-				<Sprite key="fxGlow" anchor={0.5} x={WELL_X} width={PLATE_WIDTH*(plateLevel>3?1.3:1.1)*(1+0.08*plateBreath)} height={PLATE_HEIGHT*(plateLevel>3?1.9:1.6)*(1+0.08*plateBreath)} tint={plateLevel>3?0x9ff5ff:0x5fe0d0} alpha={(plateLevel>3?0.75:0.5)*(0.7+0.3*plateBreath)}/>
+				<Sprite key="fxGlow" anchor={0.5} x={WELL_X} width={PLATE_WIDTH*(plateLevel>3?1.3:1.1)*(1+0.08*plateBreath)} height={PLATE_HEIGHT*(plateLevel>3?1.9:1.6)*(1+0.08*plateBreath)} tint={plateLevel>3?0x9fc2ff:0x5c8de3} alpha={(plateLevel>3?0.75:0.5)*(0.7+0.3*plateBreath)}/>
 			{/if}
 			<Sprite key={plateArt.key} x={plateArt.x} y={plateArt.y} width={plateArt.width} height={plateArt.height} />
 			<!-- the window holds the plate's tier pearl, set like a jewel: body inside the rim, crown above it -->
 			<Sprite key={`watchT${Math.min(5, plateLevel + 1)}`} x={plateArt.window.x} y={plateArt.window.y} anchor={{x:0.5,y:300/512}}
 				width={512 * plateArt.window.r * 0.86 / 150} height={512 * plateArt.window.r * 0.86 / 150} />
-			<InkText x={WELL_X} y={-WELL_H*0.27} text="TOTAL" fontSize={13} maxWidth={plateArt.wellWidth*0.8} maxHeight={11} stroke={plateArt.light?0:2} fill={plateArt.light?0x1d4a44:0xfff2d6} fontFamily={TITLE_FONT}/>
+			<InkText x={WELL_X} y={-WELL_H*0.27} text="TOTAL" fontSize={13} maxWidth={plateArt.wellWidth*0.8} maxHeight={11} stroke={plateArt.light?0:2} fill={plateArt.light?0x1c2d4b:0xfff2d6} fontFamily={TITLE_FONT}/>
 			<Container x={WELL_X} y={WELL_H*0.14} scale={1-0.05*plateBreath}>
 				<InkText x={0} y={0} text={`×${totalValue}`} fontSize={40} maxWidth={plateArt.wellWidth*0.86} maxHeight={27}/>
 			</Container>
@@ -841,7 +860,7 @@
 	<Container x={center.x} y={center.y} pivot={center} scale={openScale * (1 + 0.1 * scoreBump)}>
 		{#if pop && pop.alpha > 0}
 			<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={600 * (1 + 0.12 * scoreBump)} height={360 * (1 + 0.12 * scoreBump)}
-				tint={0x6fe8d6} blendMode="add" alpha={pop.alpha * (0.32 + 0.55 * scoreBump)} />
+				tint={0x6c9beb} blendMode="add" alpha={pop.alpha * (0.32 + 0.55 * scoreBump)} />
 		{/if}
 		<Graphics x={center.x} y={center.y} draw={drawReadoutBack} />
 		{#if pop && sheen >= 0}
@@ -902,7 +921,7 @@
 				/>
 			{/if}
 			<Sprite
-				key={(orb.reveal ?? 1) < 0.5 ? BLANK_WATCH : orbKeyFor(orb.value)}
+				key={(orb.reveal ?? 1) < 0.5 ? BLANK_WATCH : bloomKey(orb) ?? orbKeyFor(orb.value)}
 				anchor={{x:0.5,y:300/512}}
 				width={WATCH_SIZE}
 				height={WATCH_SIZE}
@@ -926,7 +945,7 @@
 				anchor={0.5}
 				y={NUMBER_Y * orb.scale}
 				scale={orb.scale}
-				alpha={(orb.stone > 0 ? 1 - orb.stone * 0.6 : 1) * (orb.reveal ?? 1)}
+				alpha={(orb.stone > 0 ? 1 - orb.stone * 0.6 : 1) * (orb.reveal ?? 1) * ((orb.bloom ?? 3) >= 3 ? 1 : 0)}
 				text={label(orb.value)}
 				style={{
 					fontFamily: GAME_FONT,

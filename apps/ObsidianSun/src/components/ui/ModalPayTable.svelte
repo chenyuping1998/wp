@@ -28,19 +28,19 @@
 		S: 'mgS',
 	};
 
-	// Names follow the Dragon Tide symbol art (art/symbols v3; lows are the five
-	// dragon-scale jade plaques). If the art changes, these names move with it.
+	// Names follow the Delft Tulips symbol art (retheme 2026-11-25). If the art
+	// changes, these names move with it.
 	const SYMBOL_LABEL: Record<string, string> = {
-		H1: 'Jade Mask',
-		H2: 'Feathered Serpent',
-		H3: 'Jaguar Helm',
-		H4: 'Obsidian Mirror',
-		L1: 'Flower Glyph',
-		L2: 'Rain Glyph',
-		L3: 'Reed Glyph',
-		L4: 'House Glyph',
-		L5: 'Wind Glyph',
-		S: 'Sun Stone — Scatter',
+		H1: 'Striped Tulip',
+		H2: 'Windmill',
+		H3: 'Delft Jar',
+		H4: 'Coin Purse',
+		L1: 'Clog',
+		L2: 'Ship',
+		L3: 'Canal House',
+		L4: 'Watering Can',
+		L5: 'Stork',
+		S: 'Tulip Medallion — Scatter',
 	};
 
 	// No W: a wild in a pay-anywhere game joins every symbol's count at once.
@@ -182,14 +182,14 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-section-title">SUN GEMS</h3>
+			<h3 class="wp-section-title">TULIP BULBS</h3>
 			<p class="wp-note">
-				Winning symbols crumble away, and the symbols above fall to replace them; the chain
-				continues until nothing more {T.pays}. Sun gems ({pearlRules.min}&times; to
+				Winning symbols shatter and are removed, and the symbols above fall to replace them; the chain
+				continues until nothing more {T.pays}. Tulip bulbs ({pearlRules.min}&times; to
 				{pearlRules.max}&times;) can land anywhere and stay put; any number can be on the board and
 				their values add up. When the chain ends, a spin that won is multiplied by the sum of its
-				gems. In Free Spins the gems are added to a TOTAL MULTIPLIER that multiplies each winning
-				spin that has gems. Sun Stone {T.payout}s are never multiplied. Max win is capped at
+				bulbs. In Free Spins the bulbs are added to a TOTAL MULTIPLIER that multiplies each winning
+				spin that has bulbs. Tulip Medallion {T.payout}s are never multiplied. Max win is capped at
 				{maxWin.toLocaleString()}&times; {T.totalBet}.
 			</p>
 		</div>
@@ -322,7 +322,7 @@
 
 		b {
 			font-weight: 800;
-			color: #1d4a44;
+			color: #1c2d4b;
 		}
 
 		/* count and value must not read as one number split in two */
@@ -344,14 +344,14 @@
 		text-align: right;
 		font-size: 0.82rem;
 		font-weight: 700;
-		color: #1d4a44;
+		color: #1c2d4b;
 	}
 
 	.wp-section-title {
 		margin: 0.5rem 0 0;
 		font-size: 1.05rem;
 		letter-spacing: 0.1em;
-		color: #1d4a44;
+		color: #1c2d4b;
 	}
 
 	.wp-examples {
@@ -384,7 +384,7 @@
 		background: rgba(42, 31, 36, 0.12);
 
 		&.lit {
-			background: #1e4950;
+			background: #1d3051;
 		}
 	}
 

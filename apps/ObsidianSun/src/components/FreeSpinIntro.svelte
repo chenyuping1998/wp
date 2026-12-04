@@ -102,7 +102,7 @@
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 4,
 					// deep jade on the cream plaque
-					fill: 0x1d4a44,
+					fill: 0x1c2d4b,
 				}}
 			/>
 		{/snippet}

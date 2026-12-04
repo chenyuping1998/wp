@@ -28,8 +28,8 @@
 
 	const GOLD = '#e8b854';
 	const INK = '#2a2620';
-	const CONSOLE = '#1d5650';
-	const BOX = '#123a36';
+	const CONSOLE = '#1c3257';
+	const BOX = '#11203b';
 	const BAR_FONT = '"Nunito", "Arial Rounded MT Bold", "Segoe UI", Arial, sans-serif';
 
 	// one refresh arrow: hairline tail thickening to a broad head (MummyBar crescent)

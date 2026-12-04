@@ -4,7 +4,7 @@ import { gazePose } from './multiplierPerformance';
 // Dragon Tide: the pearl-sum plaque in the board's own language (art/gen-order-1109): a deep
 // jade well inside a gold edge and a fine inner line, wave-scroll corners. The well stays
 // plain, so the multiplier and the win read at full contrast.
-const JADE_DEEP = 0x1f4f4a, JADE_SHADOW = 0x0c1f1d, GOLD = 0xe8b84a, GOLD_LIGHT = 0xffe3a0, FOAM = 0xeafff8;
+const JADE_DEEP = 0x1e3050, JADE_SHADOW = 0x0c131f, GOLD = 0xe8b84a, GOLD_LIGHT = 0xffe3a0, FOAM = 0xeafff8;
 
 /** The pearl-sum score plaque in the game and the frame-by-frame art review. */
 export function drawMultiplierReadout(g:Graphics,alpha:number,gazeProgress=-1){
@@ -24,7 +24,7 @@ export function drawMultiplierReadout(g:Graphics,alpha:number,gazeProgress=-1){
  // A travelling crest of sea foam runs the plaque's rails as the pearls are summed.
  // The centre stays dark to preserve the contrast of the multiplier and win.
  for(const sign of [-1,1]){
-  g.moveTo(192,sign*105).lineTo(edge,sign*105).stroke({color:0x5fe0d0,width:10,alpha:.18*a});
+  g.moveTo(192,sign*105).lineTo(edge,sign*105).stroke({color:0x5c8de3,width:10,alpha:.18*a});
   g.moveTo(edge,sign*105).lineTo(Math.min(192,edge+33),sign*105).stroke({color:FOAM,width:2.5,alpha:.9*a});
   for(let k=0;k<7;k++){const vx=176-k*58;if(vx<edge)continue;
    g.circle(vx,sign*105,3.5).fill({color:GOLD_LIGHT,alpha:.8*a});

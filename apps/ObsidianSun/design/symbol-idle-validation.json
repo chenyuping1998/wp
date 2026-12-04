@@ -3,46 +3,90 @@
   "scope": "Pure motion, actual painted bounds, wrap continuity; actual browser frames checked separately",
   "clockWrap": 120,
   "distinctCellPhases": 28,
-  "maxPaintedCellEdge": 0.4853353770410656,
+  "maxPaintedCellEdge": 0.5008768957468281,
   "symbols": {
     "H1": {
-      "description": "Top mask tile lifts and swells",
+      "description": "Striped tulip: the cup opens and the petals flare (drawn)",
       "cycle": 6,
-      "actSeconds": 1.2,
-      "visibleAct": 1.2385865172940436,
-      "ambientRange": 0.015877764793235993,
-      "maxScale": 1.0495434606917617,
-      "maxOffset": 0.034
+      "actSeconds": 0.8,
+      "visibleAct": 1.0650513261382,
+      "ambientRange": 0.01992622217640072,
+      "maxScale": 1.042602053045528,
+      "maxOffset": 0,
+      "frameAct": {
+        "drawings": [
+          "mgH1f2",
+          "mgH1f3",
+          "mgH1f4",
+          "mgH1f5",
+          "mgH1f6",
+          "mgH1f7"
+        ],
+        "ms": 633
+      }
     },
     "H2": {
-      "description": "Second mask tile pulses with a small twist",
+      "description": "Windmill: the sails turn (drawn)",
       "cycle": 5,
-      "actSeconds": 1,
-      "visibleAct": 1.1248223564718551,
-      "ambientRange": 0.012702256752165818,
-      "maxScale": 1.0449928942588742,
-      "maxOffset": 0
+      "actSeconds": 0.8,
+      "visibleAct": 1.0100024460253765,
+      "ambientRange": 0.015168646274385963,
+      "maxScale": 1.040400097841015,
+      "maxOffset": 0,
+      "frameAct": {
+        "drawings": [
+          "mgH2f2",
+          "mgH2f3",
+          "mgH2f4",
+          "mgH2f5",
+          "mgH2f6",
+          "mgH2f7"
+        ],
+        "ms": 500
+      }
     },
     "H3": {
-      "description": "Third high tile settles and swells",
+      "description": "Delft jar: rocks on its foot and the lid lifts (drawn)",
       "cycle": 8,
-      "actSeconds": 1.6,
-      "visibleAct": 1.4114465714461177,
-      "ambientRange": 0.01893087244106706,
-      "maxScale": 1.0564578628578447,
-      "maxOffset": 0.012
+      "actSeconds": 0.8,
+      "visibleAct": 1.1731268868697686,
+      "ambientRange": 0.02345837453695987,
+      "maxScale": 1.0469250754747907,
+      "maxOffset": 0,
+      "frameAct": {
+        "drawings": [
+          "mgH3f2",
+          "mgH3f3",
+          "mgH3f4",
+          "mgH3f5",
+          "mgH3f6",
+          "mgH3f7"
+        ],
+        "ms": 633
+      }
     },
     "H4": {
-      "description": "Fourth high tile hops with a squash",
+      "description": "Coin purse: the purse opens and guilders spill (drawn)",
       "cycle": 4,
       "actSeconds": 0.8,
-      "visibleAct": 1.3333333333333335,
+      "visibleAct": 1.1261402189316483,
       "ambientRange": 0.02321099983992503,
-      "maxScale": 1.0230826265288144,
-      "maxOffset": 0.04
+      "maxScale": 1.045045608757266,
+      "maxOffset": 0,
+      "frameAct": {
+        "drawings": [
+          "mgH4f2",
+          "mgH4f3",
+          "mgH4f4",
+          "mgH4f5",
+          "mgH4f6",
+          "mgH4f7"
+        ],
+        "ms": 617
+      }
     },
     "L1": {
-      "description": "Day-sign tablet drifts and flicks upward",
+      "description": "Clog tile drifts and flicks upward",
       "cycle": 6,
       "actSeconds": 1,
       "visibleAct": 1.4562030918066704,
@@ -51,7 +95,7 @@
       "maxOffset": 0.04368609275420011
     },
     "L2": {
-      "description": "Day-sign tablet narrows then opens",
+      "description": "Ship tile narrows then opens",
       "cycle": 5,
       "actSeconds": 1.2,
       "visibleAct": 2.4999999999999996,
@@ -60,7 +104,7 @@
       "maxOffset": 0.003359879630322512
     },
     "L3": {
-      "description": "Day-sign tablet pendulum kick",
+      "description": "Canal house tile pendulum kick",
       "cycle": 8,
       "actSeconds": 1.1,
       "visibleAct": 2.106850973249681,
@@ -69,7 +113,7 @@
       "maxOffset": 0.03982577534951891
     },
     "L4": {
-      "description": "Day-sign tablet double beat",
+      "description": "Watering can tile double beat",
       "cycle": 7.5,
       "actSeconds": 0.9,
       "visibleAct": 1.782314884199715,
@@ -78,7 +122,7 @@
       "maxOffset": 0
     },
     "L5": {
-      "description": "Day-sign tablet pulses",
+      "description": "Stork tile pulses",
       "cycle": 7.5,
       "actSeconds": 0.9,
       "visibleAct": 1.2499390775058128,
@@ -87,7 +131,7 @@
       "maxOffset": 0
     },
     "M": {
-      "description": "Sun gem mount breathes",
+      "description": "Tulip bulb breathes",
       "cycle": 4,
       "actSeconds": 1,
       "visibleAct": 1.1664824437485912,
@@ -96,13 +140,24 @@
       "maxOffset": 0.03499447331245774
     },
     "S": {
-      "description": "Sun Stone sways and turns a touch",
+      "description": "Tulip medallion: the centre opens and light breaks through (drawn)",
       "cycle": 4,
-      "actSeconds": 1.4,
-      "visibleAct": 2.1681757689108214,
-      "ambientRange": 0.042921506330977445,
-      "maxScale": 1.0577976761059222,
-      "maxOffset": 0.03398451656828328
+      "actSeconds": 0.8,
+      "visibleAct": 1.437471299239218,
+      "ambientRange": 0.034478179853272194,
+      "maxScale": 1.0574988519695687,
+      "maxOffset": 0.006598946630722272,
+      "frameAct": {
+        "drawings": [
+          "mgSf2",
+          "mgSf3",
+          "mgSf4",
+          "mgSf5",
+          "mgSf6",
+          "mgSf7"
+        ],
+        "ms": 633
+      }
     }
   }
 }

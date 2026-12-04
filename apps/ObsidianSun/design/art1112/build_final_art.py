@@ -297,6 +297,10 @@ def frames():
                              'slice': {'left': l + 8, 'right': w - r + 8, 'top': t + 8, 'bottom': h - b + 8}}
 
 
+# 11-18 renamed (house-rules G7: 'Obsidian' = a Stake publisher, 'Sun' = same-theme Stake titles)
+WORDMARK = 'PLUMED ALTAR'
+
+
 def logo():
     em, _ = crop_pad(clean(keyed('logo-emblem'), min_comp=600), pad=2)
     # the plain stone plaque across the middle: where the wordmark is set (never generated)
@@ -311,12 +315,12 @@ def logo():
     d = ImageDraw.Draw(text)
     size = int((pb - pt) * 0.78 * K)
     font = ImageFont.truetype(FONT, size)
-    while d.textlength('OBSIDIAN SUN', font=font) > (pr - pl) * 0.92 * K:
+    while d.textlength(WORDMARK, font=font) > (pr - pl) * 0.92 * K:
         size -= 4
         font = ImageFont.truetype(FONT, size)
     cx, cy = (ox + (pl + pr) / 2) * K, (4 + (pt + pb) / 2) * K
-    d.text((cx + 3 * K, cy + 4 * K), 'OBSIDIAN SUN', font=font, anchor='mm', fill=(30, 28, 34, 150))
-    d.text((cx, cy), 'OBSIDIAN SUN', font=font, anchor='mm', fill=OBSIDIAN + (255,), stroke_width=int(size * 0.05), stroke_fill=(214, 170, 82, 255))
+    d.text((cx + 3 * K, cy + 4 * K), WORDMARK, font=font, anchor='mm', fill=(30, 28, 34, 150))
+    d.text((cx, cy), WORDMARK, font=font, anchor='mm', fill=OBSIDIAN + (255,), stroke_width=int(size * 0.05), stroke_fill=(214, 170, 82, 255))
     canvas.alpha_composite(text.resize((1200, 450), Image.LANCZOS))
     save(canvas, OUT / 'logo.png')
     ring, _ = crop_pad(clean(keyed('loader-ring'), min_comp=200))

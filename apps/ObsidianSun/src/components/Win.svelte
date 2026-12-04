@@ -25,6 +25,8 @@
 	import GoldText from './GoldText.svelte';
 	import { TITLE_FONT } from '../game/fonts';
 	import PressToContinue from './PressToContinue.svelte';
+	import BigWinFigure from './BigWinFigure.svelte';
+	import { bigWinLayout } from '../game/bigWinLayout';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
 	import {symbolIdleClock} from '../game/symbolIdleClock.svelte';
@@ -54,7 +56,7 @@
 	const BANNER_SOURCE: Record<string, { width:number; height:number; textY:number; textHeight:number; textWidth:number }> = artGeometry.banners;
 	// presentation intensity scales with the tier
 	const TIER_FX: Record<string, { mult: number; glowTint: number }> = {
-		big: { mult: 1, glowTint: 0x5fd3c4 },
+		big: { mult: 1, glowTint: 0x5c89d6 },
 		superwin: { mult: 1.15, glowTint: 0xffd75e },
 		mega: { mult: 1.3, glowTint: 0xff9a6a },
 		epic: { mult: 1.5, glowTint: 0xff6a5a },
@@ -169,17 +171,46 @@
 	};
 	onDestroy(stopBannerFx);
 
-	const bannerPose = $derived.by(() => {
-		if (fxNow < 0) return { scale: 1, glow: 0.4, blink: 0 };
-		const t = fxNow - poseFrom;
-		// 0.9s entrance: a quick pose, a clear hold, then settle once.
-		const scale =
-			t < 0.34
-				? 0.42 + 0.68 * (1 - (1 - t / 0.34) ** 3)
-				: t < 0.59
-					? 1.1
-					: 1.1 - 0.1 * Math.min(1, (t - 0.59) / 0.31);
-		return { scale, glow: 0.42, blink: 0 };
+	// ── full-screen scene (Stone 11-18: 「報獎也想像帥刀浪人一樣用全畫面的」, 天使奧丁 §6 每級專屬背景) ──
+	// The tier's own colour over the mode's plate, the calendar stone turning behind title and amount, the
+	// mode's caster raising the staff / mirror. Each tier ARRIVES: the title slams in (奧丁 In:
+	// small and low, rushes up past its place, settles by 0.7 s), a flash, and from SUPER up the
+	// whole scene shakes (house-rules A 「夠大時整個場景震動」).
+	const SCENE_TINT: Record<string, number> = { big: 0x2c5db1, superwin: 0x3168c6, mega: 0xf2b13a, epic: 0xff7a3a, max: 0xd8324a };
+	// each tier's own painted scene (天使奧丁 §6 每級專屬背景場景; art 2026-11-18-bigwin-scenes)
+	const SCENE_KEY: Record<string, string> = { big: 'bigWinSceneBig', superwin: 'bigWinSceneSuper', mega: 'bigWinSceneMega', epic: 'bigWinSceneEpic', max: 'bigWinSceneMax' };
+	const SHAKE: Record<string, number> = { big: 0, superwin: 6, mega: 10, epic: 13, max: 16 };
+	let sceneKind = $state<'mg' | 'fg'>('mg');
+	// one figure per big win (a fresh raise, the right mode), gone once the scene has faded out
+	let figureKey = $state(0);
+	let figureOn = $state(false);
+	const easeOut = (u: number) => 1 - (1 - u) ** 3;
+	/** title slam; a tier-up skips the 0.25 s hold (its flare at the amount already led it) */
+	const slam = $derived.by(() => {
+		if (fxNow < 0) return { s: 1, y: 0, a: 1 };
+		const t = fxNow - poseFrom + (poseFrom > 0 ? 0.25 : 0);
+		if (t < 0.25) return { s: 0.3 + 0.2 * (t / 0.25), y: 0.35, a: 0.6 * (t / 0.25) };
+		if (t < 0.4) { const u = easeOut((t - 0.25) / 0.15); return { s: 0.5 + 0.8 * u, y: 0.35 - 0.55 * u, a: 1 }; }
+		if (t < 0.58) { const u = (t - 0.4) / 0.18; return { s: 1.3 - 0.33 * u, y: -0.2 + 0.22 * u, a: 1 }; }
+		if (t < 0.7) { const u = (t - 0.58) / 0.12; return { s: 0.97 + 0.03 * u, y: 0.02 * (1 - u), a: 1 }; }
+		return { s: 1 + 0.012 * Math.sin((t - 0.7) * 2.4), y: 0, a: 1 };
+	});
+	const sinceTier = $derived(fxNow < 0 ? 9 : fxNow - poseFrom);
+	/** the tier on show before the last swap: its scene stays under the new one while that fades in (0.3 s) */
+	const prevAlias = $derived(isBigWin && steps.length && shownIndex > 0 ? (winLevelMap[steps[shownIndex - 1].level as WinLevel]?.alias ?? 'big') : '');
+	const sceneIn = $derived(prevAlias ? Math.min(1, sinceTier / 0.3) : 1);
+	const flash = $derived(sinceTier < 0.32 ? (poseFrom > 0 ? 0.42 : 0.6) * (1 - sinceTier / 0.32) : 0);
+	const shake = $derived.by(() => {
+		const amp = SHAKE[shownData?.alias ?? 'big'] ?? 0;
+		if (!amp || poseFrom <= 0 || sinceTier > 0.45) return { x: 0, y: 0 };
+		const k = amp * (1 - sinceTier / 0.45);
+		return { x: Math.sin(fxNow * 97) * k, y: Math.cos(fxNow * 83) * k * 0.75 };
+	});
+	/** the figure slides in once, from its side (landscape: right, portrait: below), with a small overshoot */
+	const figIn = $derived.by(() => {
+		if (fxNow < 0) return 0;
+		const u = Math.min(1, fxNow / 0.5);
+		return 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
 	});
 
 	// each new tier: the flare at the amount, then (SWAP_S later) its plaque comes in
@@ -210,6 +241,9 @@
 		new Promise<void>((resolve) => {
 			amount = total;
 			winLevelData = data;
+			// the scene belongs to the mode the win happened in (FG: the priestess in the sun temple)
+			sceneKind = context.stateGame.gameType === 'freegame' ? 'fg' : 'mg';
+			if (data.type === 'big') { figureKey++; figureOn = true; }
 			lastShown = -1;
 			lastStep = -1;
 			skipTo = -1;
@@ -276,7 +310,9 @@
 		winShow: () => (show = true),
 		winHide: async () => {
 			show = false;
+			const shownKey = figureKey;
 			await waitForTimeout(500);
+			if (figureKey === shownKey) figureOn = false;
 			stopBannerFx();
 		},
 		winUpdate: async (emitterEvent) => {
@@ -287,133 +323,134 @@
 
 <FadeContainer {show} duration={500}>
 	{#if winLevelData}
-				{#if isBigWin}
-					<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
-				{/if}
-
-				{#if isBigWin}
-					{@const fx = TIER_FX[shownData?.alias ?? 'big'] ?? TIER_FX.big}
-					<MainContainer>
-						<BigWinFx
-							x={context.stateGameDerived.boardLayout().x}
-							y={context.stateGameDerived.boardLayout().y}
-							intensity={fx.mult}
-						/>
-					</MainContainer>
-				{/if}
-
+		{#if isBigWin}
+			{@const alias = shownData?.alias ?? 'big'}
+			{@const fx = TIER_FX[alias] ?? TIER_FX.big}
+			{@const tint = SCENE_TINT[alias] ?? SCENE_TINT.big}
+			{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
+			{@const src = BANNER_SOURCE[alias] ?? BANNER_SOURCE.big}
+			{@const canvas = context.stateLayoutDerived.canvasSizes()}
+			{@const main = context.stateLayoutDerived.mainLayout()}
+			{@const L = bigWinLayout(main, { x: (canvas.width / main.scale - main.width) / 2, y: (canvas.height / main.scale - main.height) / 2 }, sceneKind, src.height / src.width)}
+			{@const cover = Math.max(canvas.width / 1920, canvas.height / 1080) * 1.04}
+			<!-- the whole scene shakes as SUPER and up land -->
+			<Container x={shake.x} y={shake.y}>
+				<!-- backdrop over the whole canvas: the tier's painted scene; on a tier-up the new one fades in
+				     over the old (the flash covers the swap) -->
+				<Container>
+					{#if prevAlias && sceneIn < 1}
+						<Sprite key={SCENE_KEY[prevAlias] ?? SCENE_KEY.big} anchor={0.5} x={canvas.width / 2} y={canvas.height / 2} width={1920 * cover} height={1080 * cover} />
+					{/if}
+				</Container>
+				<Sprite key={SCENE_KEY[alias] ?? SCENE_KEY.big} anchor={0.5} x={canvas.width / 2} y={canvas.height / 2} width={1920 * cover} height={1080 * cover} alpha={sceneIn} />
+				<!-- a little of the tier's light over the whole scene, more at the edges: the title reads first -->
+				<CanvasSizeRectangle backgroundColor={0x120a04} backgroundAlpha={0.1} />
 				<MainContainer>
-					<!-- landscape: lifted a little (the board stands on the bet bar since D7, 11-17), so the
-					     PRESS ANYWHERE line fits between the amount and the bar -->
-					<Container
-						x={context.stateGameDerived.boardLayout().x}
-						y={context.stateGameDerived.boardLayout().y - (context.stateLayoutDerived.layoutType() === 'portrait' ? 0 : 52)}
-					>
-						{#if isBigWin}
-							{@const alias = shownData?.alias ?? 'big'}
-							{@const fx = TIER_FX[alias] ?? TIER_FX.big}
-							{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
-							{@const src = BANNER_SOURCE[alias] ?? BANNER_SOURCE.big}
-							<!--
-								The bar is deliberately wider than the board (756 against 588).
-								These frames are thin by construction — BIG is 676x97 — so the only
-								way to give the plaque vertical mass without stretching the art is
-								to scale the whole thing up, and overhanging the board is the price.
-								It reads fine on a celebration overlay, which already dims
-								everything behind it.
-							-->
-							{@const bw = SYMBOL_SIZE * 9}
-							{@const bh = bw * (src.height / src.width)}
-							{@const amountSize = SYMBOL_SIZE}
-							<Container scale={bannerPose.scale}>
-								<!-- steady, local glow behind the plaque -->
-								<Sprite
-									key="fxGlow"
-									anchor={0.5}
-									tint={fx.glowTint}
-									blendMode="add"
-									width={bw * 1.3}
-									height={bh * 3.4}
-									alpha={bannerPose.glow}
-								/>
-								<Sprite key={bannerKey} anchor={0.5} width={bw} height={bh} />
-								<GoldText text={shownData?.text ?? 'BIG WIN'} fontFamily={TITLE_FONT} y={bh * src.textY}
-									fontSize={Math.min(SYMBOL_SIZE * 0.84,bh * src.textHeight * 0.62)} maxWidth={bw * src.textWidth * 0.82} />
-								<!-- additive self-copy = the whole plaque flares -->
-								{#if bannerPose.blink > 0}
-									<Sprite
-										key={bannerKey}
-										anchor={0.5}
-										width={bw}
-										height={bh}
-										blendMode="add"
-										alpha={bannerPose.blink}
-									/>
-								{/if}
-								<!-- twinkles running the riveted rim -->
-								{#each twinkles as tw (tw.id)}
-									{@const p = Math.min(1, (fxNow - tw.born) / 0.7)}
-									<Sprite
-										key="fxStar"
-										anchor={0.5}
-										x={Math.cos(tw.angle) * bw * 0.46}
-										y={Math.sin(tw.angle) * bh * 0.46}
-										rotation={p * 2}
-										tint={0xffffff}
-										blendMode="add"
-										width={SYMBOL_SIZE * 0.5 * Math.sin(p * Math.PI)}
-										height={SYMBOL_SIZE * 0.5 * Math.sin(p * Math.PI)}
-										alpha={Math.sin(p * Math.PI)}
-									/>
-								{/each}
-							</Container>
-							<!--
-								Amount below the bar, not inside it: the well carries the tier name now.
-								Offset from the bar's own half-height so the gap stays constant as the
-								plaques change height between tiers. It stays out of the bar's entrance
-								pose, so the pose's overshoot never pushes it into the press prompt.
-							-->
-							{@const amountY = bh * 0.5 + amountSize * 0.62}
-							<GoldText
-								y={amountY}
-								maxWidth={bw * 0.86}
-								text={bookEventAmountToCountUpString(Math.round(countUpAmount), amount)}
-								fontSize={amountSize}
-							/>
-							{#if flare < 1}
-								<Sprite
-									key="fxGlow"
-									anchor={0.5}
-									y={amountY}
-									tint={flareTint}
-									blendMode="add"
-									width={amountSize * (1.2 + 3.2 * flare)}
-									height={amountSize * (1.2 + 3.2 * flare)}
-									alpha={1 - flare}
-								/>
-							{/if}
-							{#if burstShown}
-								<FxBurst scale={1.7} flavour="paper" oncomplete={() => (burstShown = false)} />
-							{/if}
-							{#key flareKey}
-								{#if flareKey > 0}
-									<FxBurst y={bh * 0.5 + amountSize * 0.62} scale={1.1} flavour="paper" />
-								{/if}
+					<!-- the tier's light behind title and amount -->
+					<Sprite key="fxGlow" anchor={0.5} x={L.cx} y={L.wheelY} width={L.wheel * 2.2} height={L.wheel * 1.7} tint={tint} blendMode="add" alpha={0.55} />
+					<BigWinFx x={L.cx} y={L.wheelY} radius={L.wheel * 0.62} intensity={fx.mult} vignette={false} />
+					<!-- the Delft tulip plate turning behind title and amount (Plumed Altar: the calendar stone) -->
+					<Sprite key="bigWinSunwheel" anchor={0.5} x={L.cx} y={L.wheelY} width={L.wheel} height={L.wheel} rotation={fxNow * 0.05} alpha={0.5} />
+					<Sprite key="bigWinSunwheel" anchor={0.5} x={L.cx} y={L.wheelY} width={L.wheel} height={L.wheel} rotation={fxNow * 0.05} blendMode="add" tint={tint} alpha={0.1 + 0.08 * Math.sin(fxNow * 2.2)} />
+				</MainContainer>
+				<!-- coins burst from the amount and fall BEHIND title, plate and figure: never over a digit -->
+				<WinCoins emit={!countUpCompleted} levelAlias={shownData?.alias} origin={{ x: L.cx, y: L.amountY }} />
+				<MainContainer>
+
+					<!-- the mode's caster (the side cast stays behind the scene) -->
+					<Container x={L.portrait ? 0 : (1 - figIn) * L.figTravel} y={L.portrait ? (1 - figIn) * L.figTravel : 0} alpha={Math.min(1, figIn * 3)}>
+						{#if figureOn}
+							{#key figureKey}
+								<BigWinFigure kind={sceneKind} x={L.figX} y={L.figY} scale={L.figScale} />
 							{/key}
-						{:else}
-							<!-- small wins: just the rolling amount over the board -->
-							<GoldText
-								maxWidth={context.stateLayoutDerived.canvasSizes().width /
-									context.stateLayoutDerived.mainLayout().scale}
-								text={bookEventAmountToCountUpString(Math.round(countUpAmount), amount)}
-								fontSize={SYMBOL_SIZE}
-							/>
 						{/if}
 					</Container>
+
+					<!-- the title: tier bar + tier name (program-drawn: locales and social terms) -->
+					<Container x={L.cx} y={L.titleY + slam.y * L.bh} scale={slam.s} alpha={slam.a}>
+						<Sprite key="fxGlow" anchor={0.5} tint={fx.glowTint} blendMode="add" width={L.bw * 1.3} height={L.bh * 3.2} alpha={0.42} />
+						<!-- the title's paper bursts erupt BEHIND the bar (a fixed layer: later pieces would land on the name) -->
+						<Container>
+							{#if burstShown}
+								<FxBurst scale={1.7 * (L.bw / 756)} flavour="paper" oncomplete={() => (burstShown = false)} />
+							{/if}
+						</Container>
+						<Sprite key={bannerKey} anchor={0.5} width={L.bw} height={L.bh} />
+						<GoldText text={shownData?.text ?? 'BIG WIN'} fontFamily={TITLE_FONT} y={L.bh * src.textY}
+							fontSize={L.bh * src.textHeight * 0.8} maxWidth={L.bw * src.textWidth * 0.86} />
+						<!-- twinkles running the rim -->
+						{#each twinkles as tw (tw.id)}
+							{@const p = Math.min(1, (fxNow - tw.born) / 0.7)}
+							<Sprite
+								key="fxStar"
+								anchor={0.5}
+								x={Math.cos(tw.angle) * L.bw * 0.46}
+								y={Math.sin(tw.angle) * L.bh * 0.46}
+								rotation={p * 2}
+								tint={0xffffff}
+								blendMode="add"
+								width={L.bh * 0.55 * Math.sin(p * Math.PI)}
+								height={L.bh * 0.55 * Math.sin(p * Math.PI)}
+								alpha={Math.sin(p * Math.PI)}
+							/>
+						{/each}
+					</Container>
+
+					<!-- the amount on the obsidian plate (a clean plate, never over the art) -->
+					<Sprite key="mgUiTicker" anchor={0.5} x={L.cx} y={L.amountY} width={L.pw} height={L.ph} />
+					<!-- a fixed layer for the tier-up flare and its burst: pieces created later would otherwise
+					     be appended on top of the digits -->
+					<Container>
+						{#if flare < 1}
+							<Sprite
+								key="fxGlow"
+								anchor={0.5}
+								x={L.cx}
+								y={L.amountY}
+								tint={flareTint}
+								blendMode="add"
+								width={L.ph * (1.6 + 4.2 * flare)}
+								height={L.ph * (1.6 + 4.2 * flare)}
+								alpha={1 - flare}
+							/>
+						{/if}
+						{#key flareKey}
+							{#if flareKey > 0}
+								<FxBurst x={L.cx} y={L.amountY} scale={1.1 * (L.bw / 756)} flavour="paper" />
+							{/if}
+						{/key}
+					</Container>
+					<!-- the digits last: the tier-up flare and its paper burst stay under them -->
+					<GoldText
+						x={L.cx}
+						y={L.amountY}
+						maxWidth={L.pw * 0.84}
+						text={bookEventAmountToCountUpString(Math.round(countUpAmount), amount)}
+						fontSize={L.ph * 0.56}
+					/>
 				</MainContainer>
-
-				<WinCoins emit={!countUpCompleted} levelAlias={shownData?.alias} />
-
-				<PressToContinue position="betweenBoardAndBottom" onpress={press} />
+			</Container>
+			<!-- each tier lands with a flash -->
+			{#if flash > 0}
+				<Container alpha={flash}>
+					<Sprite key="fxGlow" anchor={0.5} x={canvas.width / 2} y={canvas.height / 2} width={canvas.width * 2.2} height={canvas.height * 2.2} tint={0xfff4dc} blendMode="add" />
+				</Container>
+			{/if}
+			<PressToContinue x={L.pressX} y={L.pressY} onpress={press} />
+		{:else}
+			<MainContainer>
+				<Container x={context.stateGameDerived.boardLayout().x} y={context.stateGameDerived.boardLayout().y - (context.stateLayoutDerived.layoutType() === 'portrait' ? 0 : 52)}>
+					<!-- small wins: just the rolling amount over the board -->
+					<GoldText
+						maxWidth={context.stateLayoutDerived.canvasSizes().width /
+							context.stateLayoutDerived.mainLayout().scale}
+						text={bookEventAmountToCountUpString(Math.round(countUpAmount), amount)}
+						fontSize={SYMBOL_SIZE}
+					/>
+				</Container>
+			</MainContainer>
+			<WinCoins emit={!countUpCompleted} levelAlias={shownData?.alias} />
+			<PressToContinue position="betweenBoardAndBottom" onpress={press} />
+		{/if}
 	{/if}
 </FadeContainer>

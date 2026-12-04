@@ -44,12 +44,14 @@ export const socialTerms = () => {
 		paying: social ? 'awarding' : 'paying',
 		payout: social ? 'award' : 'payout',
 		payValue: social ? 'award value' : 'pay value',
-		// The genre name. "pay-anywhere" has no gambling noun in it, so unlike the
-		// verbs above it needs no social variant — but `scatterPays` would, and is
-		// deliberately not used: this game's Scatter is the feature trigger, and
-		// calling the win type "scatter pays" next to a symbol called Scatter is
-		// the one piece of industry vocabulary players reliably misread.
-		payAnywhere: 'pay-anywhere',
+		// The genre name. It needs a social variant like the verbs above: Stake
+		// review 2026-11-18 (Dragon Tide) underlined the "pay" in "pay-anywhere" (a
+		// hyphenated compound still contains the restricted word, and Stake's list
+		// maps pay → win). `scatterPays` is deliberately not used: this game's
+		// Scatter is the feature trigger, and calling the win type "scatter pays"
+		// next to a symbol called Scatter is the one piece of industry vocabulary
+		// players misread.
+		payAnywhere: social ? 'win-anywhere' : 'pay-anywhere',
 		paylines: social ? 'award lines' : 'paylines',
 
 		// ── titles ──

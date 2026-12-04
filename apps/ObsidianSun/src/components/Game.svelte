@@ -37,6 +37,7 @@
 	import FreeSpinIntro from './FreeSpinIntro.svelte';
 	import FreeSpinCounter from './FreeSpinCounter.svelte';
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
+	import CastCharge from './CastCharge.svelte';
 	import ReplayIntro from './ReplayIntro.svelte';
 	import Transition from './Transition.svelte';
 
@@ -102,25 +103,29 @@
 
 		<UI>
 			{#snippet gameName()}
-				<Container scale={0.62}><UiGameName name="OBSIDIAN SUN" /></Container>
+				<Container scale={0.62}><UiGameName name="DELFT TULIPS" /></Container>
 			{/snippet}
 			{#snippet logo()}
 				<!-- The painted wordmark is mounted on the fixed board frame. -->
 			{/snippet}
 		</UI>
-		<Win />
 		<FreeSpinIntro />
 		<FreeSpinCounter />
+		<!-- the big win is a full-screen scene (11-18): over the FG counter, under the FG end card -->
+		<Win />
 		<FreeSpinOutro />
+		<!-- the caster's prop charging on the FS plaques: over their dimming, under the portal -->
+		<MainContainer><CastCharge /></MainContainer>
 
-		<!--
-			Last, so its dimming layer and its press target sit over everything the
-			round draws. Inert unless ?replay=true.
-		-->
-		<ReplayIntro />
 		<Transition />
 	{/if}
 </App>
+
+<!--
+	The replay card is DOM (Stake review 2026-12-03: laid out like the example card),
+	so it lives outside <App>, over the canvas. Inert unless ?replay=true.
+-->
+<ReplayIntro />
 
 
 <Modals>

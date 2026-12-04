@@ -1,6 +1,22 @@
 #!/usr/bin/env python3
 """Generate Obsidian Sun's own music, effects and wordless voices, reproducibly.
 
+SINCE 2026-11-20 THE SHIPPED SET IS NOT THIS SCRIPT'S DIRECT OUTPUT. The review called the
+synthesized set "AI generated", so new-games/obsidian-sun/audio/tools/build_recorded.py rebuilds it
+with Kenney CC0 recordings in place of the stone/jade/bead/drum/rattle/bell/gravel/whoosh
+instruments (palettes A and B), and tools/assemble_final.py takes Stone's audition picks
+(audition-1120/final/picks.json, the rest palette B) into static/assets/audio/dragon/. Writing
+straight into the game folder from here would put the synthetic set back, so main() refuses
+unless OBSIDIAN_AUDIO_ALLOW_SYNTH=1; --check (re-measure the shipped files) is always allowed.
+
+SINCE 2026-11-26 THE GAME IS DELFT TULIPS and ships the Delft set: new-games/obsidian-sun/audio/delft-1126/
+tools/build_delft.py (palette H, chosen by Stone) keeps this script's cue choreography, ladders, lengths and formats
+and swaps every instrument for CC0 recordings (porcelain, clogs, guilders, windmill, canal, gulls, studio clock,
+music box / tubular bells / organ, harpsichord in palette G), with the vo_* lines played on instruments (no chant);
+delft-1126/tools/assemble_final.py copies the chosen palette here, then --check re-measures. The Aztec theme notes
+below describe the generator's original design, not what ships. build_recorded.py (palettes A-F) still reproduces
+the Aztec recorded set.
+
 Theme: a highland temple top in Mesoamerica (Aztec-style), a sun priest at dawn
 in the base game, the feathered-serpent priestess in the sun's inner sanctum at
 noon in free spins. Brief: new-games/obsidian-sun/音效需求單.md (file list,
@@ -2530,6 +2546,11 @@ def main() -> None:
     names = [n for n in args.only.split(",") if n] or list(SPEC)
     for n in names:
         assert n in SPEC, n
+    if not args.check and OUT.resolve() == (ROOT / "static/assets/audio/dragon").resolve() \
+            and os.environ.get("OBSIDIAN_AUDIO_ALLOW_SYNTH") != "1":
+        raise SystemExit("The game ships the recorded Delft set (see the docstring): rebuild it with "
+                         "new-games/obsidian-sun/audio/delft-1126/tools/build_delft.py + assemble_final.py, "
+                         "or set OBSIDIAN_AUDIO_ALLOW_SYNTH=1 to overwrite it with the synthetic set.")
     if not args.check:
         todo = list(dict.fromkeys(m for n in names for m in (ladder_of(n)[1] if ladder_of(n) else [n])))
         built = {}

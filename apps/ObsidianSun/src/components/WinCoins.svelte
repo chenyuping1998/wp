@@ -4,7 +4,9 @@
  import { MainContainer } from 'components-layout';
  import { getContext } from '../game/context';
  import type { WinLevelAlias } from '../game/winLevelMap';
- type Props={emit?:boolean;levelAlias?:WinLevelAlias};
+ // origin: where the coins burst from, in main units (default: the board centre). The full-screen
+ // big win (11-18) throws them from its amount plate.
+ type Props={emit?:boolean;levelAlias?:WinLevelAlias;origin?:{x:number;y:number}};
  const props:Props=$props();
  const context=getContext();
  type Coin={id:number;x:number;y:number;vx:number;vy:number;age:number;life:number;size:number;phase:number};
@@ -28,11 +30,11 @@
  });
 </script>
 <MainContainer>
- <Container x={context.stateGameDerived.boardLayout().x} y={context.stateGameDerived.boardLayout().y}>
+ <Container x={props.origin?.x??context.stateGameDerived.boardLayout().x} y={props.origin?.y??context.stateGameDerived.boardLayout().y}>
   {#each coins as coin (coin.id)}
    <Container x={coin.x} y={coin.y} rotation={Math.sin(coin.phase)*coin.age*.8}
     scale={{x:.12+.88*Math.abs(Math.cos(coin.phase+coin.age*7)),y:1}} alpha={Math.min(1,(coin.life-coin.age)/.24)}>
-    <Sprite key="mgL1" anchor={0.5} width={coin.size} height={coin.size}/>
+    <Sprite key="bigWinCoin" anchor={0.5} width={coin.size} height={coin.size}/>
    </Container>
   {/each}
  </Container>

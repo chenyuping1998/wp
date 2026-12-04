@@ -59,19 +59,19 @@ export default {
 
 	// tumble splash: eight frames, 256 px each (GoldBurst)
 	mgBurstSheet: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/burst_sheet.png', import.meta.url).href, preload: true },
-	// backdrop props, moved by backgroundScene (never right of x 1500)
+	// backdrop props (Delft Tulips, design/delft/build_delft_art.py backgrounds), moved by backgroundScene: all left of
+	// x 1500 (the windmill's sails are painted still into bg_base)
+	bgMgWater: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_water.png', import.meta.url).href, preload: true },
+	bgMgBoat: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_boat.png', import.meta.url).href, preload: true },
 	bgMgCloud1: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_cloud_1.png', import.meta.url).href, preload: true },
 	bgMgCloud2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_cloud_2.png', import.meta.url).href, preload: true },
-	bgMgBanner1: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_banner_1.png', import.meta.url).href, preload: true },
-	bgMgBanner2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_banner_2.png', import.meta.url).href, preload: true },
-	bgMgFlame: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_flame.png', import.meta.url).href, preload: true },
-	bgMgBirdUp: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_bird_up.png', import.meta.url).href, preload: true },
-	bgMgBirdDown: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_bird_down.png', import.meta.url).href, preload: true },
-	bgFgGarland1: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_garland_1.png', import.meta.url).href, preload: true },
-	bgFgGarland2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_garland_2.png', import.meta.url).href, preload: true },
-	bgFgGarland3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_garland_3.png', import.meta.url).href, preload: true },
-	bgFgTorchFlame: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_torch_flame.png', import.meta.url).href, preload: true },
-	bgFgLightpatch: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_lightpatch.png', import.meta.url).href, preload: true },
+	bgMgTulipsLeft: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_tulips_left.png', import.meta.url).href, preload: true },
+	bgFgVaseTulips: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_vase_tulips.png', import.meta.url).href, preload: true },
+	bgFgPaper: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_paper.png', import.meta.url).href, preload: true },
+	bgFgBoat: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_boat.png', import.meta.url).href, preload: true },
+	bgFgWindowBars: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_window_bars.png', import.meta.url).href, preload: true },
+	// a soft beam (generated gradient) for the studio's window light
+	bgLightShaft: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/light_shaft.png', import.meta.url).href, preload: true },
 
 	// scene
 	mgBgBase: {
@@ -82,6 +82,44 @@ export default {
 	mgBgFree: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/dragonBackground/bg_free.jpg', import.meta.url).href,
+		preload: true,
+	},
+
+	// full-screen big win (11-18): one painted scene per tier (design/bigwin_fullscreen/build_scenes.py,
+	// art order 2026-11-18-bigwin-scenes) + the calendar stone turning behind title and amount
+	bigWinSceneBig: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/scene_big.jpg', import.meta.url).href,
+		preload: true,
+	},
+	bigWinSceneSuper: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/scene_super.jpg', import.meta.url).href,
+		preload: true,
+	},
+	bigWinSceneMega: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/scene_mega.jpg', import.meta.url).href,
+		preload: true,
+	},
+	bigWinSceneEpic: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/scene_epic.jpg', import.meta.url).href,
+		preload: true,
+	},
+	bigWinSceneMax: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/scene_max.jpg', import.meta.url).href,
+		preload: true,
+	},
+	// the coin shower's stone (the bare flower glyph; the L1 symbol is a framed tile since 11-19)
+	bigWinCoin: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bigwin/coin.png', import.meta.url).href, preload: true },
+	// painted board wells (art 2026-11-18-low-frames-board), drawn under the symbols by boardFrameScene
+	boardWellMg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/well_mg.jpg', import.meta.url).href, preload: true },
+	boardWellFg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/well_fg.jpg', import.meta.url).href, preload: true },
+	bigWinSunwheel: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonArt/bigwin/sunwheel.png', import.meta.url).href,
 		preload: true,
 	},
 
@@ -200,6 +238,18 @@ export default {
 		preload: true,
 	},
 
+	// Delft Tulips: a landing bulb blooms (batch 2 B, design/delft/build_delft_art.py bloom): shoot, then bud per tier
+	bloomT1F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f2.png', import.meta.url).href, preload: true },
+	bloomT1F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f3.png', import.meta.url).href, preload: true },
+	bloomT2F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f2.png', import.meta.url).href, preload: true },
+	bloomT2F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f3.png', import.meta.url).href, preload: true },
+	bloomT3F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f2.png', import.meta.url).href, preload: true },
+	bloomT3F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f3.png', import.meta.url).href, preload: true },
+	bloomT4F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f2.png', import.meta.url).href, preload: true },
+	bloomT4F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f3.png', import.meta.url).href, preload: true },
+	bloomT5F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f2.png', import.meta.url).href, preload: true },
+	bloomT5F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f3.png', import.meta.url).href, preload: true },
+
 	// Five pearl tiers, one colour per multiplier band: jade, blue, violet, crimson, prism.
 	watchT1: {
 		type: 'sprite',
@@ -279,6 +329,160 @@ export default {
 	mgH4: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/dragonSymbols/h4.png', import.meta.url).href,
+		preload: true,
+	},
+	// Frame acts (house rule C1b, 2026-11-19): drawings 2..7 of the eight-drawing act of each premium and the
+	// sun stone; drawings 1 and 8 are the files above. Whole tiles with the shipped files' exact geometry,
+	// lossless (lossy WebP shifted the carved frame's colours at the swap). Built by
+	// new-games/obsidian-sun/art/2026-11-19-symbol-frames/export_game_frames.py; played by game/symbolFrameAct.ts.
+	mgH1f2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f2.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH1f3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f3.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH1f4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f4.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH1f5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f5.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH1f6: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f6.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH1f7: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h1_f7.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f2.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f3.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f4.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f5.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f6: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f6.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH2f7: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h2_f7.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f2.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f3.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f4.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f5.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f6: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f6.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH3f7: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h3_f7.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f2.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f3.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f4.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f5.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f6: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f6.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgH4f7: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/h4_f7.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f2.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f3.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f4.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f5.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf6: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f6.webp', import.meta.url).href,
+		preload: true,
+	},
+	mgSf7: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/dragonSymbols/frames/s_f7.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgL1: {

@@ -148,7 +148,7 @@
 
 	/* Button face (the rounded rectangle inside buttons) */
 	:global(.rectangle) {
-		background: #1e4950 !important;
+		background: #1d3051 !important;
 		border: 2px solid #2a1f24 !important;
 		border-radius: 10px !important;
 		box-shadow: 0 3px 0 #2a1f24 !important;
@@ -156,7 +156,7 @@
 	}
 
 	:global(.button:hover .rectangle) {
-		background: #24555d !important;
+		background: #23395e !important;
 	}
 
 	:global(.button:active .rectangle) {
@@ -234,7 +234,7 @@
 	}
 
 	:global(.bonus-card-wrap .title) {
-		color: #1d4a44 !important;
+		color: #1c2d4b !important;
 		font-family: var(--gb-title-font) !important;
 		font-weight: 400 !important;
 		letter-spacing: 0.04em !important;

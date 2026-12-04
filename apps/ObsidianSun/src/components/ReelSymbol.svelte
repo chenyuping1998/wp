@@ -31,7 +31,10 @@
 	// drop-out, which is the only genuinely fast movement; the fall-in ends in a
 	// bounce and carrying full blur through it made symbols snap from heavily
 	// smeared to perfectly sharp in a single frame.
-	const boardActing=$derived(stateGame.board.some(reel=>reel.reelState.anticipating||reel.reelState.symbols.slice(1,-1).some(symbol=>['win','explosion','spin','land'].includes(symbol.symbolState))));
+	// A multiplier's cell draws no totem (Symbol.svelte), so nothing ever resolves its 'land' back to 'static': counted
+	// here, one orb left on the board after a round that paid nothing kept boardActing true and every symbol's idle
+	// motion off until the next spin (measured 2026-11-20: 30 of 30 moving before the spin, 0 of 29 after).
+	const boardActing=$derived(stateGame.board.some(reel=>reel.reelState.anticipating||reel.reelState.symbols.slice(1,-1).some(symbol=>symbol.rawSymbol.watchValue===undefined&&['win','explosion','spin','land'].includes(symbol.symbolState))));
 	const reelMotion = $derived(stateGame.board[props.reelIndex]?.reelState.motion);
 	const blur = $derived(reelMotion === 'fallingOut' ? 1 : reelMotion === 'fallingIn' ? 0.35 : props.reelSymbol.symbolState === 'spin' ? symbolTravelBlur(props.reelSymbol, props.reelSymbol.symbolY.current) : 0);
 

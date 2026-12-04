@@ -1,0 +1,34 @@
+{
+  "mg": {
+    "atlas": "static/assets/sprites/dragonCast/mg-atlas.png",
+    "atlasSha256": "70d95cb040a2ba681b9126c07dabfd9c836f1441974b9507c526ea73bf31c640",
+    "page": 2048,
+    "scale": 1.0,
+    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast/mg/spine/mg.json",
+    "spineSha256": "124475f029533f18346d7483142a6d27da6079adcacfa6894ad1aa8ddb7e5b81",
+    "drawings": 28,
+    "assembledInkBox": [
+      138,
+      35,
+      911,
+      1458
+    ],
+    "usedPixels": 2515254
+  },
+  "fg": {
+    "atlas": "static/assets/sprites/dragonCast/fg-atlas.png",
+    "atlasSha256": "bf6dda9e27118b2527bd3cd9ea8da1a41503780b5684680762041d82fabed026",
+    "page": 2048,
+    "scale": 1.0,
+    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast/fg/spine/fg.json",
+    "spineSha256": "f3118f03fb1906603f2da409f43b84e23a83c3783a23621faea02040e602a36d",
+    "drawings": 30,
+    "assembledInkBox": [
+      148,
+      35,
+      889,
+      1458
+    ],
+    "usedPixels": 3257337
+  }
+}

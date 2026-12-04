@@ -76,14 +76,18 @@
 	const pixiApp=getContextApp();
 
 	// ── palette (sampled from the capture) ─────────────────────────────────────
-	// Obsidian Sun dress (2026-11-12): matte gold, obsidian console (bar_strip art), cream stone discs
-	const GOLD = 0xd8aa50;
-	const INK = 0x2a2620;
-	const CONSOLE = 0x2b2831;
-	const BOX = 0x1b1920;
-	const WHITE = 0xfdf6e3;
-	const POPUP = 0x2b2831;
-	const CELL = 0x141218;
+	// Delft Tulips dress (2026-11-26, retheme): the same Pearl Storm console (one clean round-rect, every control
+	// inside, cream discs; 2026-11-23 "照 Pearl Storm 改") in the theme's palette: cobalt #1f4e9c deepened for the
+	// console, a guilder-gold rim, Delft-white discs, dark ink. (Plumed Altar had it in the board frame's turquoise.)
+	const GOLD = 0xe2b33c;
+	const INK = 0x1b2230;
+	const CONSOLE = 0x1c4688;
+	const BOX = 0x112c5a;
+	const RIM = 0xd9ad45;
+	const WHITE = 0xf6f3ea;
+	const BOX_LIT = 0x2a5cb0, BOX_PRESS = 0x173d78; // the bet box's own plate, lit on hover / press
+	const POPUP = 0x1c4688;
+	const CELL = 0x0e2550;
 	// Nunito (static/fonts, OFL) — CJK labels fall through to the system's
 	const FONT = BAR_FONT;
 
@@ -153,7 +157,7 @@
 	const look = (_k: string, _dis = false) => 1;
 	// small round buttons: white idle, light grey under the cursor, a dark flash
 	// for the ~0.1 s the press is held, then whatever state the press set
-	const SMALL_IDLE = 0xfdf6e3;
+	const SMALL_IDLE = 0xf6f3ea;
 	// Hypno: the template's 0xe4e4e4 greyed the white disc under the cursor; the
 	// house rule is that hover lights a control in the game's own colour and
 	// never greys it, so the disc warms to a pale gold instead.
@@ -205,6 +209,40 @@
 	const readoutScale = $derived(
 		Math.min(1, readoutRoom / Math.max(1, stateBet.winBookEventAmount > 0 ? winX + winWidth : Math.max(balanceWidth, balanceLabelWidth))),
 	);
+
+	// ── replay: the card's six rows stay on the bar ──────────────────────────
+	// Stake review of Delft Tulips, 2026-12-03: "all required information is
+	// clearly visible during the replay". ReplayIntro.svelte publishes Mode / Base
+	// Bet / Cost Multiplier / Total Bet Cost / Payout Multiplier / Total Win in
+	// stateReplay.summary; while a replay is on screen they take the span of
+	// balance + bet box as a 3×2 grid (Wild Alchemy's bar does the same; 3×2 at
+	// every size keeps the type readable on Popout S too).
+	const replaySummary = $derived(replay ? stateReplay.summary : []);
+	const hasSummary = $derived(replaySummary.length > 0);
+	const SUM_X0 = $derived(BAL_X);
+	const SUM_X1 = $derived(CHEV_X + 48);
+	const SUM_COLS = 3;
+	const sumRows = $derived(Math.max(1, Math.ceil(replaySummary.length / SUM_COLS)));
+	const sumCellW = $derived((SUM_X1 - SUM_X0) / SUM_COLS);
+	const SUM_WIN = 0x4fd88a;
+	const sumCaptionStyle = $derived(text(21, GOLD, '700'));
+	const sumValueStyle = (tone?: 'win') => text(31, tone === 'win' ? SUM_WIN : WHITE);
+	// one caption size for the whole grid: the one the longest caption needs
+	const sumCaptionScale = $derived(
+		Math.min(1, ...replaySummary.map((row) => (sumCellW - 18) / Math.max(1, measure(row.label, sumCaptionStyle)))),
+	);
+	const sumValueScale = (value: string, tone?: 'win') =>
+		Math.min(1, (sumCellW - 18) / Math.max(1, measure(value, sumValueStyle(tone))));
+	const sumCell = (i: number) => {
+		// column by column, so each column reads as a pair: mode / base bet, cost
+		// multiplier / total cost, payout multiplier / total win
+		const col = Math.floor(i / sumRows);
+		const row = i % sumRows;
+		// as large as the panel allows (it is 142 tall and balance + bet box are hidden):
+		// Popout S (400×225) still has to read it
+		const cy = MID + (row - (sumRows - 1) / 2) * 62;
+		return { x: SUM_X0 + sumCellW * (col + 0.5), captionY: cy - 16, valueY: cy + 13 };
+	};
 
 	// bet level track: where the stake sits on the server's ladder
 	const options = $derived([...stateConfig.betAmountOptions].sort((a, b) => a - b));
@@ -615,8 +653,8 @@
 			draw={(g: PixiGraphics) => {
 				g.clear();
 				g.roundRect(PANEL.x, PANEL.y, PANEL.w, PANEL.h, PANEL.r);
-				g.fill({ color: CONSOLE, alpha: 0.92 });
-				g.stroke({ width: 2, color: 0x3f8a7f, alpha: 0.9 });
+				g.fill({ color: CONSOLE, alpha: 0.94 });
+				g.stroke({ width: 3, color: RIM, alpha: 0.95 });
 			}}
 		/>
 
@@ -650,7 +688,7 @@
 		</Container>
 
 		<!-- balance, and the win beside it while one is showing -->
-		<Container x={BAL_X} y={MID} scale={readoutScale}>
+		<Container x={BAL_X} y={MID} scale={readoutScale} visible={!hasSummary}>
 			<Text
 				y={-26}
 				anchor={{ x: 0, y: 0.5 }}
@@ -679,6 +717,7 @@
 		<Container
 			x={BETBOX.x}
 			y={BETBOX.y}
+			visible={!hasSummary}
 			eventMode="static"
 			cursor={idle && !replay ? 'pointer' : 'default'}
 			alpha={idle || autoRunning ? 1 : 0.55}
@@ -691,26 +730,57 @@
 			<Graphics
 				draw={(g: PixiGraphics) => {
 					g.clear();
+					// house rule (hover never greys out, self-check 11-23 "bet box hover goes white"): hover lights the box's own
+					// turquoise plate and rings it in gold; the label and amount keep their colours (it used to flip to a cream box)
+					const lit = idle&&!replay&&(hover==='bet'||pressed==='bet');
 					g.roundRect(0, 0, BETBOX.w, BETBOX.h, BETBOX.r);
-					g.fill({ color: idle&&!replay&&(hover==='bet'||pressed==='bet') ? WHITE : BOX });
+					g.fill({ color: lit ? (pressed==='bet' ? BOX_PRESS : BOX_LIT) : BOX });
+					if (lit) g.roundRect(1.5, 1.5, BETBOX.w - 3, BETBOX.h - 3, BETBOX.r - 1.5).stroke({ width: 3, color: GOLD, alpha: 0.95 });
 					// level track
 					const tx = 0;
 					const tw = BETBOX.w;
 					g.roundRect(tx, BETBOX.h - 9, tw, 7, 3.5);
 					g.fill({ color: 0x2a2a2a });
 					g.roundRect(tx, BETBOX.h - 9, Math.max(14, tw * levelFrac), 7, 3.5);
-					g.fill({ color: idle&&!replay&&(hover==='bet'||pressed==='bet') ? INK : WHITE });
+					g.fill({ color: WHITE });
 				}}
 			/>
-			<Text x={BETBOX.w / 2} y={28} anchor={0.5} text={i18nDerived.betAmount()} style={text(22, idle&&!replay&&(hover==='bet'||pressed==='bet')?INK:GOLD, '700')} />
+			<Text x={BETBOX.w / 2} y={28} anchor={0.5} text={i18nDerived.betAmount()} style={text(22, GOLD, '700')} />
 			<Text
 				x={BETBOX.w / 2}
 				y={64}
 				anchor={0.5}
 				scale={betValueScale}
 				text={numberToCurrencyString(stateBetDerived.betCost())}
-				style={text(36, idle&&!replay&&(hover==='bet'||pressed==='bet')?INK:WHITE)}
+				style={text(36, WHITE)}
 			/>
+		</Container>
+
+		<!-- replay: mode, base bet, multiplier, real cost, payout, total win -->
+		<Container label="bar:replay-summary" visible={hasSummary}>
+			<Graphics
+				draw={(g: PixiGraphics) => {
+					g.clear();
+					for (let c = 1; c < SUM_COLS; c++) {
+						const x = SUM_X0 + sumCellW * c;
+						g.moveTo(x, MID - 60);
+						g.lineTo(x, MID + 60);
+					}
+					g.stroke({ width: 2, color: RIM, alpha: 0.45 });
+				}}
+			/>
+			{#each replaySummary as row, i (i)}
+				{@const cell = sumCell(i)}
+				<Text x={cell.x} y={cell.captionY} anchor={0.5} scale={sumCaptionScale} text={row.label} style={sumCaptionStyle} />
+				<Text
+					x={cell.x}
+					y={cell.valueY}
+					anchor={0.5}
+					scale={sumValueScale(row.value, row.tone)}
+					text={row.value}
+					style={sumValueStyle(row.tone)}
+				/>
+			{/each}
 		</Container>
 
 		<!-- stake up / down -->
@@ -963,7 +1033,7 @@
 							draw={(g: PixiGraphics) => {
 								g.clear();
 								g.roundRect(0, 0, 148, 56, 8);
-								g.fill({ color: sel ? GOLD : hover === `r${o}` ? 0x1a4a45 : CELL });
+								g.fill({ color: sel ? GOLD : hover === `r${o}` ? 0x234f96 : CELL });
 							}}
 						/>
 						{#if o === '∞'}
@@ -996,7 +1066,7 @@
 						g.roundRect(0, 0, MENU.w, MENU.row * MENU_ROWS + 24, 12);
 						// Hypno: opaque — at 0.96 the board's symbols showed through
 						g.fill({ color: CONSOLE });
-						g.stroke({ width: 2, color: 0x3f8a7f });
+						g.stroke({ width: 2, color: 0x5b86c9 });
 					}}
 				/>
 				{#each menuRows as row, i (row.k)}
@@ -1044,7 +1114,7 @@
 								g.clear();
 								const y = MENU.row / 2;
 								g.roundRect(SLIDER.x0, y - 4, SLIDER.x1 - SLIDER.x0, 8, 4);
-								g.fill({ color: 0x3f8a7f });
+								g.fill({ color: 0x5b86c9 });
 								const x = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100;
 								g.roundRect(SLIDER.x0, y - 4, x - SLIDER.x0, 8, 4);
 								g.fill({ color: WHITE });

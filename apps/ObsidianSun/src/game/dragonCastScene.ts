@@ -6,7 +6,7 @@ import princessRig from './dragonPrincessData.json';
 import princessAtlas from './dragonPrincessAtlas.json';
 import extents from './dragonCastExtents.json';
 
-// Obsidian Sun (2026-11-13): the sun priest (base game) and the feathered-serpent priestess
+// Plumed Altar (2026-11-13): the sun priest (base game) and the feathered-serpent priestess
 // (free game) on the stand34 kit's Spine 4.3 rigs, finished by art/cast/tools/finish_rig.py:
 // a separately painted raised arm swaps in on the fastest frame of each swing (黑帝斯 act1),
 // with the arm IK off and the elbow and wrist held at the painted angles while it is up.
@@ -38,8 +38,9 @@ const CAST: Record<DragonCastKind, {
 	/** canvas y of the hip joint (portrait tucks everything below it behind the frame) */
 	hipY: number;
 }> = {
-	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 765, y: 322 }, hipY: 800 },
-	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 786, y: 292 }, hipY: 760 },
+	// Delft Tulips (11-26): the tulip bulb's centre in each hand; hip joints from art/cast-delft/<who>/joints_manual.json
+	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 812, y: 305 }, hipY: 830 },
+	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 786, y: 268 }, hipY: 760 },
 };
 const ORIGIN = { x: 512, y: 1456 };
 
@@ -51,20 +52,33 @@ const TRANSFORM_REQUESTS = new Set(['transform', 'fg_transform']);
 // and turns into a translucent silhouette until the win display ends.
 const SILHOUETTE_REQUESTS = new Set(['win_big', 'win_max', 'silhouette']);
 const SILHOUETTE = { tint: 0x2c4652, alpha: 0.45 };
+// Review 2026-11-19 (4.0/9, "character animations could be improved" x2): the side figure stood breathing through
+// every ordinary win. Stone picked "骨架反應＋逐格大反應": a win reaching 2x the bet (bookEventHandlerMap winInfo,
+// throttled), the free-game trigger / retrigger and a gem collect: the priest raises the staff (win_big, the act
+// the full-screen big win already plays) and brings it down (win_big_end), a little faster than the big-win scene;
+// the priestess lifts her mirror with cast_empty (her win_big_end has known sleeve fragments).
+// win_big's ink box stays inside cast's on the board side (dragonCastExtents.json), so the board stays clear.
+// only the explicit 'cheer' (a win, a gem collect): the free-game trigger is followed within a second by the
+// ready wind-up, which would cut a raised staff. ~1.4 s in all, so it is down before a tumble's refill cast; a cast /
+// ready / transform that still arrives mid-cheer blends over CHEER_CUT_MIX instead of the 0.12 s default.
+const CHEER_REQUESTS = new Set(['cheer']);
+const CHEER_RATE = { up: 1.8, down: 1.6 };
+const CHEER_CUT_MIX = 0.22;
+const CHEER_CLIPS = new Set(['win_big', 'win_big_end', 'cast_empty']);
 
-export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
+export function createDragonCastScene(texture: Texture, kind: DragonCastKind, opts: { devHandle?: boolean } = {}) {
 	const cast = CAST[kind], rig = cast.rig, atlas = cast.atlas;
 	const data = new SkeletonJson(loader).readSkeletonData(rig);
 	const skeleton = new Skeleton(data);
 	const stateData = new AnimationStateData(data); stateData.defaultMix = 0.12;
 	const state = new AnimationState(stateData);
-	const root = new Container(); root.label = `Obsidian Sun / ${kind === 'mg' ? 'Sun Priest' : 'Serpent Priestess'} / Spine 4.3`;
+	const root = new Container(); root.label = `Delft Tulips / ${kind === 'mg' ? 'base-game cast' : 'free-game cast'} / Spine 4.3`;
 	root.eventMode = 'none';
 	const figure = new Container(); figure.sortableChildren = true; figure.scale.x = cast.mirror ? -1 : 1; root.addChild(figure);
 	const skin = rig.skins[0].attachments as unknown as Record<string, Record<string, Attachment>>;
 	const parts = atlas.parts;
 	const meshes = new Map<string, { mesh: Mesh; geometry: MeshGeometry; positions: Float32Array }>();
-	let hidden = new Set<string>(), reduced = false, disposed = false, inspection = false, silhouetteOn = false;
+	let hidden = new Set<string>(), reduced = false, disposed = false, inspection = false, silhouetteOn = false, cheering = false;
 	state.setAnimation(0, 'idle', true);
 
 	function matrix(slotName: string, drawing: string) {
@@ -149,17 +163,39 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 			if (SILHOUETTE_REQUESTS.has(request)) { silhouetteOn = true; applyTint(); return true; }
 			if (reduced) return false;
 			const current = state.tracks[0]?.animation?.name;
+			const cutsCheer = !!current && CHEER_CLIPS.has(current) && cheering;
+			const softly = (entry: { mixDuration: number }) => { if (cutsCheer) entry.mixDuration = CHEER_CUT_MIX; cheering = false; return true; };
 			if (CAST_REQUESTS.has(request)) {
 				// a cast mid-ready (a refill pearl during the plaque) must not drop the wind-up
 				if (current === 'ready' || current === 'ready_loop' || current === 'transform') return false;
-				state.setAnimation(0, 'cast', false); state.addAnimation(0, 'idle', true, 0); return true;
+				softly(state.setAnimation(0, 'cast', false)); state.addAnimation(0, 'idle', true, 0); return true;
 			}
 			if (READY_REQUESTS.has(request)) {
 				if (current === 'ready' || current === 'ready_loop') return true;
-				state.setAnimation(0, 'ready', false); state.addAnimation(0, 'ready_loop', true, 0); return true;
+				softly(state.setAnimation(0, 'ready', false)); state.addAnimation(0, 'ready_loop', true, 0); return true;
 			}
-			if (TRANSFORM_REQUESTS.has(request)) { state.setAnimation(0, 'transform', false); state.addAnimation(0, 'idle', true, 0); return true; }
+			if (TRANSFORM_REQUESTS.has(request)) { softly(state.setAnimation(0, 'transform', false)); state.addAnimation(0, 'idle', true, 0); return true; }
+			if (CHEER_REQUESTS.has(request)) {
+				// only from rest: never cut a cast, a wind-up or a transform
+				if (current && current !== 'idle') return false;
+				// the priestess's win_big_end has 2-3 frames of sleeve-edge fragments (11-18, why the big-win scene
+				// never lowers her mirror): she lifts the mirror with her verified cast act instead
+				cheering = true;
+				if (kind === 'fg') { state.setAnimation(0, 'cast_empty', false); state.addAnimation(0, 'idle', true, 0); return true; }
+				const up = state.setAnimation(0, 'win_big', false); up.timeScale = CHEER_RATE.up;
+				const down = state.addAnimation(0, 'win_big_end', false, 0); down.timeScale = CHEER_RATE.down;
+				state.addAnimation(0, 'idle', true, 0);
+				return true;
+			}
 			return false;
+		},
+		/** Full-screen big win (11-18): the figure in the win scene raises the staff / mirror and
+		 *  holds it up (win_big -> win_big_loop); reduced motion shows the raised pose still. */
+		celebrate() {
+			if (disposed || inspection) return;
+			state.clearTracks(); skeleton.setupPose();
+			if (reduced) { state.setAnimation(0, 'win_big_loop', true); update(0); return; }
+			state.setAnimation(0, 'win_big', false); state.addAnimation(0, 'win_big_loop', true, 0); update(0);
 		},
 		/** Back to plain idle, silhouette off. */
 		reset() {
@@ -181,6 +217,6 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 			root.destroy({ children: true }); for (const item of meshes.values()) item.geometry.destroy(); meshes.clear();
 		},
 	};
-	if (import.meta.env.DEV) (globalThis as typeof globalThis & { __dragonCastScene?: unknown }).__dragonCastScene = api;
+	if (import.meta.env.DEV && opts.devHandle !== false) (globalThis as typeof globalThis & { __dragonCastScene?: unknown }).__dragonCastScene = api;
 	return api;
 }

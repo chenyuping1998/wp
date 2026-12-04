@@ -63,7 +63,7 @@
 	</MainContainer>
 	<!-- a light wash keeps the busy plaza behind the lettering: the whole canvas (self-check 11-17: a
 	     rectangle drawn from the game box left a hard-edged dark block over the top-left as it faded) -->
-	<CanvasSizeRectangle backgroundColor={0x1e4950} backgroundAlpha={0.33} />
+	<CanvasSizeRectangle backgroundColor={0x1d3051} backgroundAlpha={0.33} />
 	<MainContainer>
 
 		{#if !context.stateApp.loaded}

@@ -13,12 +13,14 @@ kept) draws the crop at (cropX, cropY) inside the attachment's full canvas.
     node design/cast_dragon/motion_extents.mjs
 """
 from pathlib import Path
-import hashlib, json, shutil, sys
+import hashlib, json, os, shutil, sys
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
-SRC = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/cast')
+# 11-26: Delft Tulips cast (tulip broker MG / tulip-catalogue painter FG) from art/cast-delft (built by
+# art/cast-delft/tools/build_v2.sh). The Plumed Altar cast (art/cast) is backed up in _plumed_altar_backup_1126/.
+SRC = Path(os.environ.get('CAST_SRC', '/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft'))
 sys.path.insert(0, str(APP / 'design' / 'cast_dragon'))
 from build_runtime import skyline, sha  # noqa: E402  (the Dragon Tide packer's helpers)
 import build_runtime as bt  # noqa: E402
@@ -36,7 +38,7 @@ def build(who: str):
     entries = {}
     for name in sorted(used):
         path = spine / 'images' / f'{name}.png'
-        source = (char / 'layers_up' / f'{name}.png') if name.endswith('_up') else (char / 'layers' / f'{name}.png')
+        source = (char / 'layers_up' / f'{name}.png') if name.endswith(('_up', '_mid')) else (char / 'layers' / f'{name}.png')
         assert path.exists(), f'missing Spine image {path}'
         assert source.exists() and sha(source) == sha(path), f'Spine image differs from its drawing: {name}'
         image = Image.open(path).convert('RGBA')
@@ -80,3 +82,8 @@ if __name__ == '__main__':
     (HERE / 'runtime-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     for who, m in manifest.items():
         print(who, m['drawings'], 'drawings ->', m['atlas'], m['page'], 'scale', m['scale'], 'ink box', m['assembledInkBox'])
+
+if __name__ == '__main__':
+    # claude-review:after-render
+    import runpy as _claude_runpy
+    _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](__file__)

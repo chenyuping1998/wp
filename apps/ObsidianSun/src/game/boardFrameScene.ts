@@ -35,10 +35,15 @@ function frameSprite(texture: Texture, g: FrameGeometry, width: number, height: 
 	return sprite;
 }
 
-export function createBoardFrameScene(textures: { mg: Texture; fg: Texture; logo: Texture }, width: number, height: number, portrait = false) {
+export function createBoardFrameScene(textures: { mg: Texture; fg: Texture; logo: Texture; wellMg?: Texture; wellFg?: Texture }, width: number, height: number, portrait = false) {
 	const root = new Container(); root.eventMode = 'none'; root.label = 'Board frame (jade, gen-order-1109)';
 	const well = new Graphics().roundRect(-2, -2, width + 4, height + 4, 4).fill({ color: WELL_FILL, alpha: WELL_ALPHA });
 	root.addChild(well);
+	// 11-19: the painted plaster wells (submission check: a flat pale fill read as unfinished); the
+	// flat fill stays under them only as a fallback while they load
+	const wellSprite = (t?: Texture) => { if (!t) return undefined; const s = new Sprite(t); s.position.set(-2, -2); s.width = width + 4; s.height = height + 4; root.addChild(s); return s; };
+	const wellMg = wellSprite(textures.wellMg), wellFg = wellSprite(textures.wellFg);
+	if (wellFg) wellFg.alpha = 0;
 	const mg = frameSprite(textures.mg, geometry.frame.mg, width, height);
 	const fg = frameSprite(textures.fg, geometry.frame.fg, width, height);
 	fg.alpha = 0;
@@ -54,11 +59,11 @@ export function createBoardFrameScene(textures: { mg: Texture; fg: Texture; logo
 	let free = 0, target = 0;
 	return {
 		root, setPortrait,
-		setFree(value: boolean, instant = false) { target = value ? 1 : 0; if (instant) { free = target; fg.alpha = free; mg.alpha = 1 - free; } },
+		setFree(value: boolean, instant = false) { target = value ? 1 : 0; if (instant) { free = target; fg.alpha = free; mg.alpha = 1 - free; if (wellFg) wellFg.alpha = free; } },
 		update(seconds: number) {
 			if (free === target) return;
 			free += Math.sign(target - free) * Math.min(Math.abs(target - free), seconds / 0.7);
-			fg.alpha = free; mg.alpha = 1 - free;
+			fg.alpha = free; mg.alpha = 1 - free; if (wellFg) wellFg.alpha = free;
 		},
 		destroy() { root.destroy({ children: true }); },
 	};

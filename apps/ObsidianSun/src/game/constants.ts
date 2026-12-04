@@ -231,9 +231,9 @@ export const TOTAL_PLATE_BREATH_S = [0, 1.02, 0.68, 0.52, 0.32] as const;
 export const GAZE_COLOR = 0xb8ff5a;
 /** A hypnotised symbol's wash (SymbolWinAnim): pale lavender, the theme's reserved violet family. */
 /** winning symbols wash toward sea foam before the tide takes them (was the hypno lavender) */
-export const HYPNO_TINT = 0xc6ece4;
+export const HYPNO_TINT = 0xc5d4ed;
 /** the tide whirl that winds over a winning symbol, and the FG portal arms */
-export const TIDE_TEAL = 0x1f7f86;
+export const TIDE_TEAL = 0x1c4489;
 
 // The board's own cell colour, used anywhere an opaque occluder is needed.
 // Deep teal rather than white: a pale board reads badly under 36 symbols.
@@ -261,7 +261,8 @@ const explosion = {
 // margin); the board cell is square, so keep their aspect: full width, shorter height.
 const HIGH_TILE_ASPECT = 1190 / 1320;
 const HIGH_RATIOS = { width: HIGH_SYMBOL_SIZE, height: HIGH_SYMBOL_SIZE * HIGH_TILE_ASPECT };
-const LOW_RATIOS = { width: LOW_SYMBOL_SIZE, height: LOW_SYMBOL_SIZE };
+// 11-19: the lows are framed tiles too (design/art1112/low_tiles.py, same 512x462 tile as the highs)
+const LOW_RATIOS = HIGH_RATIOS;
 const SPECIAL_RATIOS = {
 	width: SPECIAL_SYMBOL_SIZE,
 	height: SPECIAL_SYMBOL_SIZE,
@@ -295,7 +296,9 @@ export const SYMBOL_INFO_MAP = {
 	// a pearl is drawn by MedusaThrow (tier pearl + value); this blank pearl is only
 	// what shows while it passes through a spinning reel
 	M: mixedSymbol('mgOrbPurple', LOW_RATIOS),
-	// the Dragon Gate swings open (s_open.png, same box) while it pays and triggers
+	// the win state's own art is s_open.png (same box), but while S has a hand-drawn frame act (game/symbolFrameAct.ts)
+	// SymbolWinAnim plays the act instead — its peak drawing is the open stone — and ends on the shut stone, so
+	// s_open.png is only a fallback for an S without drawings
 	S: { ...mixedSymbol('mgS', SPECIAL_RATIOS), win: symbolSprite('mgSOpen', SPECIAL_RATIOS) },
 } as const;
 

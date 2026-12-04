@@ -7,7 +7,7 @@ import geometry from './artGeometry.json';
 // Dragon Tide (art/gen-order-1109): a jade strip edged in gold with wave-scroll ends, jade
 // discs with one gold rim, cream lettering inked in deep jade. Gold is the accent (WIN, hover);
 // red stays reserved for the red pearl, the palace gate and the big wins.
-const JADE = 0x3fa7a3, JADE_DEEP = 0x2b2831, JADE_INK = 0x141218, GOLD = 0xd8aa50, CREAM = 0xfff2d6;  // Obsidian Sun: turquoise, obsidian, matte gold (names kept from Dragon Tide)
+const JADE = 0x1f4e9c, JADE_DEEP = 0x112c5a, JADE_INK = 0x0b1630, GOLD = 0xe2b33c, CREAM = 0xf6f3ea;  // Delft Tulips (11-26): cobalt, deep navy, guilder gold, Delft white (names kept from Dragon Tide)
 // Applied once at module load (imported by Game.svelte).
 setUiTheme({
 	fontFamily: GAME_FONT,
@@ -25,9 +25,9 @@ setUiTheme({
 	panelBorder: JADE_INK,
 
 	buttonFill: JADE,
-	buttonFillLight: 0x7fcfc8,
+	buttonFillLight: 0x5b86c9,
 	buttonFillDisabled: 0x5f5c66,
-	buttonFillActive: 0x3fa7a3,
+	buttonFillActive: 0x1f4e9c,
 	buttonBorder: GOLD,
 	// All round controls share one jade face and a single gold edge.
 	buttonBorderWidth: 6,

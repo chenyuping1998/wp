@@ -36,6 +36,7 @@
 	<!-- Individual symbol acting, followed by shared petrification/fracture. -->
 	<SymbolWinAnim
 		{symbolInfo}
+		rawSymbol={props.rawSymbol}
 		name={props.rawSymbol.name}
 		petrify={props.rawSymbol.name !== 'S'}
 		x={props.x}
@@ -44,6 +45,7 @@
 	/>
 {:else if isSprite}
 	<SymbolSprite
+		rawSymbol={props.rawSymbol}
 		name={props.rawSymbol.name}
 		cell={props.cell}
 		idle={props.idle && (props.state==='static'||props.state==='postWinStatic')}

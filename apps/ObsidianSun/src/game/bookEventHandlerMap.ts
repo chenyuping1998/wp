@@ -26,6 +26,10 @@ import {medusaAnimations} from './animationTimeline';
 // padding is reelPaddingMultiplierAnticipated (8) against 1.2 for a normal reel,
 // so it waits several times longer before it even starts falling. With >=, every
 // bought round would open on a run of teased reels after the outcome was paid for.
+/** side-figure cheer (review 2026-11-19): a spin's win at 2x the bet, at most once every 4.5 s */
+const CHEER_AT = 200, CHEER_EVERY_MS = 4500;
+let lastCheerAt = -Infinity;
+
 const gateAnticipation = (anticipation: number[]) =>
 	anticipation.map((value) => (value === 1 ? value : 0));
 
@@ -58,7 +62,10 @@ const winLevelSoundsPlay = ({ winLevelData, blastTier, celebrate = true }: { win
 		eventEmitter.broadcast({ type: 'soundMedusa', cue: 'laugh' });
 		eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
 	}
-	if (winLevelData?.type === 'big') {
+	// The silhouette belongs to the full-screen big win (天使奧丁, Stone 11-05), which covers the side figure.
+	// The free-game end plaque (celebrate: false) leaves her in view: she holds the wind-up there
+	// (reference §5.4, Ready → ReadyLoop → Out); a big total turned her into a dark ghost beside the plaque (self-check 11-23).
+	if (winLevelData?.type === 'big' && celebrate) {
 		eventEmitter.broadcast({
 			type: 'medusaAction',
 			animation: winLevelData.alias === 'max' ? 'win_max' : 'win_big',
@@ -189,6 +196,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			return;
 		}
 		stateGame.tumbleChain += 1;
+		// review 2026-11-19: the side figure cheers once the spin's win reaches 2x the bet (book amounts: 100 = 1x)
+		const running = (stateGame.tumbleWin ?? 0) + (bookEvent.totalWin ?? 0);
+		if (running >= CHEER_AT && performance.now() - lastCheerAt > CHEER_EVERY_MS) {
+			lastCheerAt = performance.now();
+			eventEmitter.broadcast({ type: 'medusaAction', animation: 'cheer' });
+		}
 
 		const wins: ScatterWinDatum[] = bookEvent.wins.map((win) => ({
 			symbol: win.symbol,

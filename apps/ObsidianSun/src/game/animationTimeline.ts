@@ -3,6 +3,8 @@ export const medusaAnimations = {
 	idle: { durationMs: 6000, loop: true, blinkAtMs: 5600, snakeEveryLoops: 3 },
 	idle_fidget: { durationMs: 1500, idleAfterMs: 20000 },
 	react_small: { durationMs: 800 },
+	// review 2026-11-19: the side figure's cheer (dragonCastScene CHEER_REQUESTS)
+	cheer: { durationMs: 1400 },
 	gaze: {
 		durationMs: 800,
 		handAtMs: 100,

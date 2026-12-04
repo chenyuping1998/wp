@@ -35,6 +35,6 @@
 			{#if shine>0}<Sprite key="fxStreak" anchor={.5} x={-plate*.015} y={-plate*.2} width={plate*.27} height={plate*.025} rotation={-.25} alpha={shine*.8} blendMode="add"/>{/if}
 		</Container>
 		<!-- on the gate's plain jade plaque: cream lettering inked in deep jade -->
-		<Text x={center.x+plate*(well.x-.5)} y={center.y+plate*(well.y-.5)} anchor={.5} text={active?i18nDerived.disable():i18nDerived.buyBonus()} alpha={disabled?.6:1} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:16,lineHeight:17,wordWrap:true,wordWrapWidth:plate*well.w*.9,align:'center',fill:0xfff2d6,stroke:{color:0x16302d,width:2.5}}}/>
+		<Text x={center.x+plate*(well.x-.5)} y={center.y+plate*(well.y-.5)} anchor={.5} text={active?i18nDerived.disable():i18nDerived.buyBonus()} alpha={disabled?.6:1} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:16,lineHeight:17,wordWrap:true,wordWrapWidth:plate*well.w*.9,align:'center',fill:0xfff2d6,stroke:{color:0x151f31,width:2.5}}}/>
 	{/snippet}
 </Button>

@@ -42,12 +42,17 @@
 	// it every 1.7 s and sends motes of light up past its edges.
 	const loop = $derived(Math.max(0, ms - 750));
 	const breathe = $derived(Math.sin((loop / 1700) * Math.PI * 2) * Math.min(1, loop / 400));
-	const rotation = $derived(keyframes(ms, [[0, -35 * DEG], [380, 2 * DEG], [560, -0.3 * DEG], [750, 0]]) + 0.6 * DEG * Math.sin((loop / 2300) * Math.PI * 2) * Math.min(1, loop / 600));
-	const scale = $derived(keyframes(ms, [[0, 0.55], [380, 1.03], [560, 0.995], [750, 1]]) * (1 + 0.014 * breathe));
+	const rotation = $derived(keyframes(ms, [[0, -35 * DEG], [380, 2 * DEG], [560, -0.3 * DEG], [750, 0]]) + 1.4 * DEG * Math.sin((loop / 2300) * Math.PI * 2) * Math.min(1, loop / 600));
+	const scale = $derived(keyframes(ms, [[0, 0.55], [380, 1.03], [560, 0.995], [750, 1]]) * (1 + 0.026 * breathe));
+	// review 2026-11-19 ("Poor animations" x3; the 6.0 s and 9.1 s frames of the waiting card looked the same): a slow
+	// sunburst turns behind the plaque the whole time it waits, and the sway and breathe above are about twice as wide
+	const RAYS = 8;
+	const rayTurn = $derived((ms / 1000) * 0.16);
+	const rayAlpha = $derived(Math.min(1, ms / 600) * (0.46 + 0.1 * breathe));
 	const alpha = $derived(keyframes(ms, [[0, 0], [170, 1]]));
 	const SHEEN_PERIOD = 1700;
 	const sheen = $derived(loop > 0 ? (loop % SHEEN_PERIOD) / 900 : 2);
-	const MOTES = Array.from({ length: 14 }, (_, i) => ({ x: ((i * 0.6180339) % 1) - 0.5, speed: 0.6 + ((i * 0.37) % 1) * 0.6, phase: (i * 0.29) % 1, size: 0.12 + ((i * 0.53) % 1) * 0.1 }));
+	const MOTES = Array.from({ length: 22 }, (_, i) => ({ x: ((i * 0.6180339) % 1) - 0.5, speed: 0.6 + ((i * 0.37) % 1) * 0.6, phase: (i * 0.29) % 1, size: 0.12 + ((i * 0.53) % 1) * 0.1 }));
 
 	onMount(() => {
 		let raf = 0;
@@ -70,9 +75,15 @@
 		{scale}
 		{alpha}
 	>
+		<!-- the sunburst: long soft rays crossing at the plaque's centre, turning slowly -->
+		{#each Array.from({ length: RAYS }, (_, i) => i) as i (i)}
+			<Sprite key="fxGlow" anchor={0.5} y={TEXT_OFFSET_Y} rotation={rayTurn + (i * Math.PI) / RAYS}
+				width={SIGN_SIZES.height * (i % 2 ? 0.12 : 0.18)} height={SIGN_SIZES.width * (i % 2 ? 1.3 : 1.65)}
+				tint={props.sign === 'outro' ? 0xffd77a : 0xfff0b8} blendMode="add" alpha={rayAlpha * (i % 2 ? 0.7 : 1)} />
+		{/each}
 		<!-- a soft glow behind the plaque that breathes with it -->
 		<Sprite key="fxGlow" anchor={0.5} y={TEXT_OFFSET_Y} width={SIGN_SIZES.width * 1.15} height={SIGN_SIZES.height * 1.25}
-			tint={props.sign === 'outro' ? 0xffd77a : 0x7fe6d6} blendMode="add" alpha={Math.min(1, ms / 500) * (0.38 + 0.14 * breathe)} />
+			tint={props.sign === 'outro' ? 0xffd77a : 0x7ca4e9} blendMode="add" alpha={Math.min(1, ms / 500) * (0.38 + 0.14 * breathe)} />
 		<!-- motes of light rising past the plaque's edges -->
 		{#each MOTES as mote, i (i)}
 			{@const k = ((loop / 1000) * mote.speed * 0.45 + mote.phase) % 1}

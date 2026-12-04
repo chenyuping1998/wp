@@ -1,31 +1,24 @@
-// Buy-tile glyph for Obsidian Sun (2026-11-12), drawn by the bet bar
+// Buy-tile glyph for Delft Tulips (2026-11-26, retheme), drawn by the bet bar
 // (ui/MummyBar.svelte, bar v3). viewBox -50..50; 'ink' is the dark stamp, 'tile' is
 // cut back out in the tile's own colour. Shapes: d = filled path, c = circle
 // [cx, cy, r], s = round-capped stroke of width w. Rules: game-reskin house-rules D2
 // (每款要有自己題材的購買按鈕圖示，64 px 看得懂).
 //
-// The stepped sun temple with the sun disc over its shrine: what the buy buys is the free
-// game in the temple hall. Four tiers, a central stair, a shrine door. Never a lightning
-// bolt: the Turbo button wears one.
+// One tulip in bloom: a three-pointed cup on a stem with two long leaves (the game's tulip, the thing the
+// tulip market sells). Never a lightning bolt: the Turbo button wears one. (Plumed Altar: a stepped sun temple.)
 export type BuyIconShape =
 	| { d: string; fill: 'ink' | 'tile' }
 	| { c: [number, number, number]; fill: 'ink' | 'tile' }
 	| { s: string; w: number; fill: 'ink' | 'tile' };
 
 export const BUY_ICON: BuyIconShape[] = [
-	// sun disc over the shrine, with eight short rays
-	{ s: 'M0 -48 L0 -43 M0 -25 L0 -20 M-14 -34 L-9 -34 M9 -34 L14 -34 M-10 -44 L-6.5 -40.5 M6.5 -40.5 L10 -44 M-10 -24 L-6.5 -27.5 M6.5 -27.5 L10 -24', w: 3.2, fill: 'ink' },
-	{ c: [0, -34, 7.5], fill: 'ink' },
-	{ c: [0, -34, 3.2], fill: 'tile' },
-	// shrine with its door
-	{ d: 'M-12 -19 L12 -19 L12 -8 L-12 -8 Z', fill: 'ink' },
-	{ d: 'M-4 -15 L4 -15 L4 -8 L-4 -8 Z', fill: 'tile' },
-	// four tiers, each wider
-	{ d: 'M-20 -8 L20 -8 L20 3 L-20 3 Z', fill: 'ink' },
-	{ d: 'M-30 3 L30 3 L30 15 L-30 15 Z', fill: 'ink' },
-	{ d: 'M-40 15 L40 15 L40 27 L-40 27 Z', fill: 'ink' },
-	{ d: 'M-49 27 L49 27 L49 40 L-49 40 Z', fill: 'ink' },
-	// the central stair cut back, with its steps
-	{ d: 'M-5 -8 L5 -8 L9 40 L-9 40 Z', fill: 'tile' },
-	{ s: 'M-6 3 L6 3 M-7 15 L7 15 M-8 27 L8 27', w: 2.6, fill: 'ink' },
+	// the cup: two outer petals and the centre one, pointed tips, a round base
+	{ d: 'M-21 -8 C-25 -24 -23 -36 -18 -44 L-7 -29 L0 -48 L7 -29 L18 -44 C23 -36 25 -24 21 -8 C17 3 -17 3 -21 -8 Z', fill: 'ink' },
+	// where the centre petal overlaps the outer two
+	{ s: 'M-7 -29 C-7 -18 -5 -8 -2 -1 M7 -29 C7 -18 5 -8 2 -1', w: 2.8, fill: 'tile' },
+	// stem
+	{ s: 'M0 2 L0 47', w: 5.5, fill: 'ink' },
+	// two leaves from the foot of the stem
+	{ d: 'M-1 44 C-14 38 -31 25 -35 6 C-20 12 -8 25 -1 35 Z', fill: 'ink' },
+	{ d: 'M1 47 C14 41 29 29 33 13 C20 17 8 29 1 38 Z', fill: 'ink' },
 ];

@@ -12,6 +12,9 @@
 	type Props = {
 		onpress: () => void;
 		position?: 'bottom' | 'betweenBoardAndBottom';
+		/** an explicit line (main units, text bottom); the full-screen big win puts it under its amount */
+		y?: number;
+		x?: number;
 		/** Override the face. The loading screen sets its own; everywhere else
 		 * this prompt appears mid-game, where the interface face is correct. */
 		fontFamily?: string;
@@ -32,6 +35,7 @@
 	});
 
 	const yPosition = $derived.by(() => {
+		if (props.y !== undefined) return props.y;
 		if (props.position !== 'betweenBoardAndBottom') {
 			return context.stateLayoutDerived.mainLayout().height;
 		}
@@ -46,11 +50,11 @@
 	});
 </script>
 
-<MainContainer alignVertical="bottom">
+{#snippet line()}
 	<Text
 		text={label}
 		anchor={{ x: 0.5, y: 1 }}
-		x={context.stateLayoutDerived.mainLayout().width * 0.5}
+		x={props.x ?? context.stateLayoutDerived.mainLayout().width * 0.5}
 		y={yPosition}
 		alpha={pulse}
 		style={{
@@ -63,6 +67,12 @@
 			dropShadow: { color: 0x000000, blur: 8, distance: 2, angle: Math.PI / 2, alpha: 1 },
 		}}
 	/>
-</MainContainer>
+{/snippet}
+<!-- an explicit y is in the centred main area (the big-win scene lays out there) -->
+{#if props.y !== undefined}
+	<MainContainer>{@render line()}</MainContainer>
+{:else}
+	<MainContainer alignVertical="bottom">{@render line()}</MainContainer>
+{/if}
 <OnHotkey hotkey="Space" onpress={() => props.onpress()} />
 <OnPressFullScreen onpress={() => props.onpress()} />

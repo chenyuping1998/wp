@@ -1,4 +1,9 @@
 #!/bin/zsh
+
+# claude-review:after-render (read-only acceptance gate; no API)
+if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
+  exit 1
+fi
 # Obsidian Sun — stage the release into upload/ObsidianSun/ (forked from Dragon Tide 2026-11-12). Ported from HypnoMonkey's
 # design/ship.sh (this app is a Hypno/Medusa reskin; its ?mock=1 dev RGS never ships:
 # it is gated on import.meta.env.DEV).
@@ -36,7 +41,10 @@ checks() {
   local m=$(rg -oP --glob "*.html" --glob "*.js" --glob "*.json" "(?<![A-Za-z_$])Medusa(?![A-Z][a-z]*[(:=,.])" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
   [[ "$m" != "0" ]] && { print "  FAIL: 'Medusa' x$m in the upload frontend"; fail=1; }
   for term in "MEDUSA" "Aegis" "AEGIS" "Gorgon" "Petrif" "PETRIF" "Hypno Monkey" "HYPNO" "Hypnotist" "HYPNOTIST" \
-              "Dragon Tide" "DRAGON TIDE" "Dragon King" "DRAGON KING" "Dragon Princess" "Dragon Pearl" "DRAGON PEARL" "Dragon Gate" "DRAGON GATE" "dragon pearl" "dragon gate" "Dragon pearl" "every pearl" "the pearls" "pocket watch" "Pocket Watch" "POCKET WATCH" "WATCHES" "Watches" "WATCH " "Circus" "CIRCUS" "Sunglasses" "sunglasses"; do
+              "Dragon Tide" "DRAGON TIDE" "Dragon King" "DRAGON KING" "Dragon Princess" "Dragon Pearl" "DRAGON PEARL" "Dragon Gate" "DRAGON GATE" "dragon pearl" "dragon gate" "Dragon pearl" "every pearl" "the pearls" "pocket watch" "Pocket Watch" "POCKET WATCH" "WATCHES" "Watches" "WATCH " "Circus" "CIRCUS" "Sunglasses" "sunglasses" "Obsidian Sun" "OBSIDIAN SUN" "Sun Stone" "SUN STONE" "SUN TEMPLE" \
+              "Plumed Altar" "PLUMED ALTAR" "Smoking Mirror" "SMOKING MIRROR" "Calendar Stone" "CALENDAR STONE" "Feathered" "Jaguar" "JAGUAR" "sun gem" "Sun gem" "SUN GEM" \
+              "High Altar" "HIGH ALTAR" "Choose your rite" "CHOOSE YOUR RITE" "Sun Tumble" "SUN TUMBLE" "Sun Gems" "SUN GEMS"; do
+    # 11-25: renamed Delft Tulips (Aztec theme dropped) — the Plumed Altar names above must be gone before any upload
     local n=$(rg -o --glob "*.html" --glob "*.js" --glob "*.json" "$term" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
     [[ "$n" != "0" ]] && { print "  FAIL: '$term' x$n in the upload frontend"; fail=1; }
   done
@@ -54,7 +62,7 @@ checks() {
   done
   diff -rq $ROOT/math-sdk/games/$GAME/library/publish_files/ $OUT/math >/dev/null \
     || { print "  FAIL: staged math differs from the math library"; fail=1; }
-  for f in cover/$NAME-Cover-BG.png cover/$NAME-Cover-FG.png thumbnail/$NAME-Thumbnail-BG.png thumbnail/$NAME-Thumbnail-FG.png; do
+  for f in cover/DelftTulips-Cover-BG.png cover/DelftTulips-Cover-FG.png thumbnail/DelftTulips-Thumbnail-BG.png thumbnail/DelftTulips-Thumbnail-FG.png; do
     [[ -f $OUT/$f ]] || { print "  FAIL: store art missing: $f"; fail=1; }
   done
   [[ $fail == 1 ]] && { print "\nPACKAGE IS CONTAMINATED — do not upload."; return 1; }
@@ -75,7 +83,7 @@ cd $APP && pnpm run build
 say "3. upload frontend (fresh copy)"
 rsync -a --delete $APP/build/ $OUT/frontend/
 
-say "4. thumbnail and cover — built by design/build_store_art.py, verified in checks"
+say "4. thumbnail and cover — built by design/delft/build_store_art.py, verified in checks"
 
 say "5. README"
 cp $APP/design/UPLOAD_README.md $OUT/README.md

@@ -13,6 +13,8 @@
 		radius?: number;
 		// higher tiers burst more often and glow hotter
 		intensity?: number;
+		/** the dark square vignette; off in the full-screen scene (its edge showed on the plate) */
+		vignette?: boolean;
 	};
 
 	const props: Props = $props();
@@ -88,7 +90,9 @@
 
 <Container x={props.x ?? 0} y={props.y ?? 0}>
 	<!-- vignette first: deepens the edges so the plaque reads with more depth -->
-	<Sprite key="fxVignette" anchor={0.5} width={radius * 3.4} height={radius * 3.4} alpha={0.85} />
+	{#if props.vignette !== false}
+		<Sprite key="fxVignette" anchor={0.5} width={radius * 3.4} height={radius * 3.4} alpha={0.85} />
+	{/if}
 	<Container rotation={moteDrift}>
 		{#each motes as mote, index (index)}
 			<Sprite

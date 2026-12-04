@@ -19,8 +19,8 @@
 
 	const context = getContext();
 
-	// Jade-and-cream plaque left of the board (fs_counter.png, 512×320): the title on the
-	// jade band, the count on the cream band (bands measured by build_final_art.py)
+	// Delft tile plaque left of the board (fs_counter.png, 512×320): title over count inside its white panel
+	// (boxes measured by design/delft/build_delft_art.py plates)
 	const PANEL_RATIO = 512 / 320;
 	const BANDS = geometry.fsCounter;
 	const panelWidth = $derived(SYMBOL_SIZE * 2.1);
@@ -85,10 +85,10 @@
 				fontSize: Math.min(panelSizes.width * 0.1, (panelSizes.width * BANDS.title.w * 1.15) / Math.max(1, title.length)),
 				fontWeight: GAME_FONT_WEIGHT,
 				letterSpacing: 1,
-				// cream lettering on the jade band, inked so it holds on every screen; one colour,
-				// because a fill array renders as plain white in pixi v8
-				fill: 0xfff2d6,
-				stroke: { color: 0x16302d, width: 3 },
+				// Delft Tulips: cobalt lettering on the plaque's white panel (the Plumed Altar title sat on a jade
+				// band in cream); one colour, because a fill array renders as plain white in pixi v8
+				fill: 0x1f4e9c,
+				stroke: { color: 0xf6f3ea, width: 2 },
 				wordWrap: false,
 			}}
 		/>

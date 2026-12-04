@@ -13,7 +13,7 @@
 
 	/**
 	 * The loading-screen feature cards: the title wordmark and three illustrated
-	 * cards — the tumble, the sun gems, the free-game
+	 * cards — the tumble, the tulip bulbs, the free-game
 	 * running total. Side by side in landscape, stacked in portrait.
 	 * The pictures carry no text; every figure on the cards comes from config.
 	 */
@@ -51,18 +51,18 @@
 	const panels = [
 		{
 			key: 'mgIntro1',
-			title: 'SUN TUMBLE',
-			body: `8+ of a symbol anywhere ${T.pays}. Winners crumble away and new symbols drop in.`,
+			title: 'TULIP TUMBLE',
+			body: `8+ of a symbol anywhere ${T.pays}. Winners shatter and new symbols drop in.`,
 		},
 		{
 			key: 'mgIntro2',
-			title: 'SUN GEMS',
-			body: `On a spin with a win, every sun gem on the board multiplies the whole spin.`,
+			title: 'TULIP BULBS',
+			body: `On a spin with a win, every tulip bulb on the board multiplies the whole spin.`,
 		},
 		{
 			key: 'mgIntro3',
 			title: 'FREE SPINS',
-			body: `Gems, up to ${maxFree}×, add to a TOTAL that never resets.`,
+			body: `Bulbs, up to ${maxFree}×, add to a TOTAL that never resets.`,
 		},
 	];
 
@@ -90,16 +90,16 @@
 			<Graphics draw={drawCard} />
 			<Sprite key={panel.key} anchor={0.5} x={sceneX} y={sceneY} width={pw} height={pw * 0.75} />
 			{#if i === 1}
-				<!-- the three pearls the king casts: their values on the cream hearts -->
+				<!-- values on the painting's bulbs (Plumed Altar); Delft card 2 writes none (geometry.card2 = [], house rule E1) -->
 				{#each geometry.card2 as pearl (pearl.value)}
 					<Text text={`${pearl.value}x`} anchor={0.5} x={sceneX + (pearl.x - 0.5) * pw} y={sceneY + (pearl.y - 0.5) * pw * 0.75}
 						style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.052,fill:0xffd84a,stroke:{color:0x5a1008,width:Math.max(2,pw*.009)}}} />
 				{/each}
-			{:else if i === 2}
-				<!-- the big pearl the small ones flow into: the running TOTAL -->
+			{:else if i === 2 && geometry.card3.total}
+				<!-- the big pearl the small ones flow into: the running TOTAL (Delft card 3: none, total = null, E1) -->
 				{@const total = geometry.card3.total}
 				<Text text="TOTAL" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 - pw * 0.035}
-					style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.034,fill:0x1d4a44}} />
+					style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.034,fill:0x1c2d4b}} />
 				<Text text="×250" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 + pw * 0.022}
 					style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.062,fill:0xffd84a,stroke:{color:0x5a1008,width:Math.max(2,pw*.01)}}} />
 			{/if}
@@ -112,7 +112,7 @@
 					fontFamily: TITLE_FONT,
 					fontWeight: GAME_FONT_WEIGHT,
 					fontSize: stacked ? Math.max(19, cardW * 0.05) : cardW * 0.08,
-					fill: 0x1d4a44,
+					fill: 0x1c2d4b,
 				}}
 			/>
 			<Text

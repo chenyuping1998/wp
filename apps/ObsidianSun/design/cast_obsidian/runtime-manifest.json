@@ -1,34 +1,34 @@
 {
   "mg": {
     "atlas": "static/assets/sprites/dragonCast/mg-atlas.png",
-    "atlasSha256": "8dc1a011e03b098c17b1a97246066aa5dbbdbea38725da06e084766e75b40b45",
+    "atlasSha256": "5ecf8ff944d9a72c034ef5ad2f082e35adb165de90bd98f39a7f7c3838666ae1",
     "page": 2048,
     "scale": 1.0,
-    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast/mg/spine/mg.json",
-    "spineSha256": "ef7fa1a620fc98dea0c54b1cfcaa7184e45fe5e19943d69be2c32194a7fee01d",
-    "drawings": 28,
+    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft/mg/spine/mg.json",
+    "spineSha256": "c73a85dcdde38e26eb3c764667a5085bf4d927efc2a073f2d25a1dab334a0ff7",
+    "drawings": 31,
     "assembledInkBox": [
-      138,
-      35,
-      911,
+      159,
+      72,
+      880,
       1458
     ],
-    "usedPixels": 2518075
+    "usedPixels": 1849764
   },
   "fg": {
     "atlas": "static/assets/sprites/dragonCast/fg-atlas.png",
-    "atlasSha256": "875c3b1bb5f5158c7e9a0f066cb6410bff9d41fe38008b584fe081757193202a",
+    "atlasSha256": "b17714febd323d77171b826e05c239528f0f46b60b020f1797f6428181c5ca03",
     "page": 2048,
     "scale": 1.0,
-    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast/fg/spine/fg.json",
-    "spineSha256": "695b452dfcf582d259a15b3d4d548c76c1c8b666467a50b84c055916e27c045d",
+    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft/fg/spine/fg.json",
+    "spineSha256": "4470d0f1ffcd876cbb917bc830572a42c997e5b41c43d0493d11630bb561a21e",
     "drawings": 30,
     "assembledInkBox": [
-      148,
-      35,
-      889,
-      1458
+      189,
+      63,
+      838,
+      1459
     ],
-    "usedPixels": 3257337
+    "usedPixels": 2139889
   }
 }
