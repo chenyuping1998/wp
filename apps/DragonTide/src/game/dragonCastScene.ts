@@ -53,7 +53,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind) {
 	const skeleton = new Skeleton(data);
 	const stateData = new AnimationStateData(data); stateData.defaultMix = 0.12;
 	const state = new AnimationState(stateData);
-	const root = new Container(); root.label = `Dragon Tide / ${kind === 'mg' ? 'Dragon King' : 'Dragon Princess'} / Spine 4.3`;
+	const root = new Container(); root.label = `Pearl Storm / ${kind === 'mg' ? 'Dragon King' : 'Dragon Princess'} / Spine 4.3`;
 	root.eventMode = 'none';
 	const figure = new Container(); figure.sortableChildren = true; figure.scale.x = cast.mirror ? -1 : 1; root.addChild(figure);
 	const skin = rig.skins[0].attachments as unknown as Record<string, Record<string, Attachment>>;

@@ -102,7 +102,7 @@
 
 		<UI>
 			{#snippet gameName()}
-				<Container scale={0.62}><UiGameName name="DRAGON TIDE" /></Container>
+				<Container scale={0.62}><UiGameName name="PEARL STORM" /></Container>
 			{/snippet}
 			{#snippet logo()}
 				<!-- The painted wordmark is mounted on the fixed board frame. -->

@@ -37,7 +37,7 @@
 	<Popup zIndex={zIndex.modal} onclose={()=>stateModal.modal=null}>
 		<div class="hm-feature">
 			<header class="marquee">
-				<div class="heading"><span class="eyebrow">DRAGON TIDE</span><h2>{social?'FEATURES':'BUY BONUS'}</h2><p>CHOOSE YOUR TIDE</p></div>
+				<div class="heading"><span class="eyebrow">PEARL STORM</span><h2>{social?'FEATURES':'BUY BONUS'}</h2><p>CHOOSE YOUR STORM</p></div>
 				<div class="amount"><span>{social?'PLAY AMOUNT':'BET AMOUNT'}</span><BetMenuAmountToggle/></div>
 			</header>
 			<div class="tickets">
@@ -53,7 +53,7 @@
 							<div class="spotlight"></div>
 							<img class="assistant" src={art(superMode?'dragonArt/buy_super.png':'dragonArt/buy_fg.png')} alt=""/>
 							<div class="hero-pearl"><img src={art(`dragonArt/pearl_${superMode?'t5':'t1'}.png`)} alt=""/><strong>×{min}</strong></div>
-							<span class="show-tag">{superMode?'THE DEEP PALACE':'THE DRAGON TIDE'}</span>
+							<span class="show-tag">{superMode?'THE DEEP PALACE':'THE PEARL STORM'}</span>
 							<div class="spin-stub"><strong>{config.freeSpins.spins}</strong><span>FREE SPINS</span></div>
 						</div>
 						<div class="ticket-body">

@@ -36,7 +36,7 @@ const LEAP_SPOTS = [{ x: 150, y: 760 }, { x: 860, y: 690 }, { x: 330, y: 650 }, 
 
 export function createBackgroundScene(textures: Record<string, Texture>) {
 	seed = 7;
-	const root = new Container(); root.label = 'Dragon Tide / moonlit sea + palace hall'; root.eventMode = 'none';
+	const root = new Container(); root.label = 'Pearl Storm / moonlit sea + palace hall'; root.eventMode = 'none';
 	const sea = new Sprite(textures.mgBgBase), hall = new Sprite(textures.mgBgFree);
 	for (const sprite of [sea, hall]) { sprite.width = BACKGROUND_SIZE.width; sprite.height = BACKGROUND_SIZE.height; root.addChild(sprite); }
 	hall.alpha = 0;

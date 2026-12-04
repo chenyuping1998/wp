@@ -153,12 +153,12 @@
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-rules">
-			<h2>DRAGON TIDE — GAME RULES</h2>
+			<h2>PEARL STORM — GAME RULES</h2>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>How to play</h3>
 				<p>
-					Dragon Tide is a {reelCount}&times;{rowCount} {T.payAnywhere} video slot. There are no
+					Pearl Storm is a {reelCount}&times;{rowCount} {T.payAnywhere} video slot. There are no
 					{T.paylines} and symbols do not need to touch: if {minPayingCount} or more of the same symbol
 					are anywhere on the board, they {T.pay}. The more of that symbol there are, the higher the
 					{T.payValue}. Winning symbols then wash away, the symbols above them fall,

@@ -27,6 +27,15 @@ function createSound<TSoundName extends string>() {
 		// loadedAudio
 		loadedAudio = loadedAudioValue;
 
+		// The sprite failed to load (a dropped request on a weak connection): no
+		// sprite sounds, but the game must go on. Without this guard `new Howl`
+		// threw out of EnableSound's onMount and the portrait scene stayed black
+		// with no message (Bounty Blade self-check 2026-11-17, H26).
+		if (!loadedAudio || !loadedAudio.src || (Array.isArray(loadedAudio.src) && loadedAudio.src.length === 0)) {
+			console.error('sound sprite missing; sprite sounds disabled', loadedAudio);
+			return { destroy: () => {} };
+		}
+
 		const howl = new Howl({
 			src: loadedAudio.src,
 			sprite: loadedAudio.sprite,
