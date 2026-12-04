@@ -115,7 +115,7 @@
 	// The shadow and the edge are drawn from the same stack: left on the flat sprite they would
 	// stay behind as a dark ghost of the tassels where they hung.
 	const act = $derived(
-		frameActAt(props.symbolName ?? '', props.actT ?? (mode === 'win' ? (props.t ?? 0) : -1)),
+		frameActAt(props.symbolName ?? '', props.actT ?? (mode === 'win' ? (props.t ?? 0) : -1), mode === 'win'),
 	);
 	// set by ReelSymbol only while the cell is lifted out of the masked layer for its act: the board window, so the
 	// shadow is cut where BoardMask cut it before the lift (frameActLive.svelte.ts, ACT_SHADOW_CLIP)

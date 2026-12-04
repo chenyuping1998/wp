@@ -22,6 +22,7 @@
 		WILD_WORD,
 	} from '../game/featureStage';
 	import { makePennant, playPennant, updatePennant, pennantTextures } from '../game/wildPennant';
+	import { winShow, cellKeyOf } from '../game/winShow.svelte';
 
 	/**
 	 * STRAIGHT DASH (carReel; briefs 1123A/1123B, SPEC §2), timing and every trial number in
@@ -117,6 +118,7 @@
 	const reveal = new PIXI.Graphics();
 	road.mask = reveal;
 	road.visible = false;
+	const tileFx: { burst: PIXI.Sprite; frame: PIXI.Sprite; since: number }[] = [];
 	const tiles = props.cells.map((cell) => {
 		const c = new PIXI.Container();
 		const r = cellRect(cell.reel, cell.row);
@@ -134,7 +136,18 @@
 		word.width = r.width * WILD_WORD.width;
 		word.scale.y = word.scale.x;
 		word.label = 'wild-word';
-		c.addChild(tile, word);
+		// 12-03: a paying road cell gets the same painted win dressing as any other winning cell (SymbolWinAnim):
+		// the ray burst opening behind the wordmark and the lit card's gold frame round the tile
+		const burst = new PIXI.Sprite(tex('hhWinBurst'));
+		burst.anchor.set(0.5);
+		burst.visible = false;
+		const frame = new PIXI.Sprite(tex('hhWinFrame'));
+		frame.anchor.set(0.5);
+		frame.width = r.width;
+		frame.height = r.height;
+		frame.alpha = 0;
+		tileFx.push({ burst, frame, since: -1 });
+		c.addChild(tile, burst, word, frame);
 		road.addChild(c);
 		return c;
 	});
@@ -525,14 +538,28 @@
 		const winning = context.stateGame.winningCells;
 		tiles.forEach((tile, i) => {
 			const cell = props.cells[i];
+			// a cell of a WinLines show pays when the runner reaches it (its symbol goes to 'win'), not when the show
+			// registers its cells up front (12-03, game/winShow.svelte.ts); other wins still go by winningCells
 			const paying =
 				context.stateGame.board[cell.reel]?.reelState.symbols[cell.row]?.symbolState === 'win' ||
-				winning.some((w) => w.reel === cell.reel && w.row === cell.row);
+				(winning.some((w) => w.reel === cell.reel && w.row === cell.row) && !winShow.cells.has(cellKeyOf(cell)));
 			tile.tint = winning.length > 0 && !paying ? CAR_STAGE.tileDimTint : 0xffffff;
 			tile.scale.set(paying ? 1 + 0.035 * Math.sin(t * Math.PI * 4) : 1);
 			// a paying WILD cell waves its pennant as its line comes up
 			if (paying && !wasPaying[i]) playPennant(pennants[i].p, t);
+			const fx = tileFx[i];
+			if (paying && !wasPaying[i]) fx.since = t;
 			wasPaying[i] = paying;
+			fx.frame.alpha = paying ? Math.min(1, (t - fx.since) / 0.12) : Math.max(0, fx.frame.alpha - 1 / 13);
+			const bu = fx.since < 0 ? 1 : (t - fx.since) / 0.64;
+			fx.burst.visible = paying && bu >= 0 && bu < 1;
+			if (fx.burst.visible) {
+				const size = SYMBOL_SIZE * (1.25 + 0.75 * (1 - (1 - bu) ** 3));
+				fx.burst.width = size;
+				fx.burst.height = size;
+				fx.burst.rotation = bu * 0.27;
+				fx.burst.alpha = (1 - bu) ** 1.4;
+			}
 		});
 		pennants.forEach(({ word, p }) => updatePennant(p, t, word, ptex));
 

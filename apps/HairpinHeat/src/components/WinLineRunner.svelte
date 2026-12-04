@@ -20,6 +20,8 @@
 		// fired as the grenade crosses each reel, so symbols light up in its wake
 		onreel?: (reelIndex: number) => void;
 		oncomplete?: () => void;
+		/** 0..1 of the path covered, every frame (12-03: the painted line grows behind the runner) */
+		onprogress?: (p: number) => void;
 	};
 
 	const props: Props = $props();
@@ -48,6 +50,7 @@
 			if (!start) start = now + (props.delay ?? 0);
 			t = now - start;
 			if (t >= entryMs) reportReelsUpTo(reelAt(travelAt(t)));
+			props.onprogress?.(t < 0 ? 0 : travelAt(t));
 			if (t >= total) {
 				// guarantee the far end reported before handing back
 				reportReelsUpTo(props.points.length - 1);
@@ -121,6 +124,23 @@
 		return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
 	});
 
+	// 12-03: the runner is a little side-view race car (fx/runner_car.png, faces right) that drives the line; it
+	// leans into each hop between reels (rotation = the segment's heading) and bobs on its springs
+	const heading = $derived.by(() => {
+		const { lengths, total } = segments;
+		let want = total * Math.min(travel, 0.999);
+		let index = 0;
+		while (index < lengths.length - 1 && want > lengths[index]) {
+			want -= lengths[index];
+			index++;
+		}
+		const a = props.points[index];
+		const b = props.points[Math.min(index + 1, props.points.length - 1)];
+		return Math.atan2(b.y - a.y, b.x - a.x);
+	});
+	const CAR_LEN = $derived(150 * (props.scale ?? 1));
+	const bob = $derived(t < 0 ? 0 : Math.sin(t / 38) * 2.2 * (props.scale ?? 1));
+
 	// entry: drops in from the left of reel 1 and settles onto the start point
 	const entryOffset = $derived(t < entryMs ? -(1 - easeOutCubic(Math.max(0, t) / entryMs)) * size * 2.2 : 0);
 
@@ -139,7 +159,7 @@
 </script>
 
 {#if t >= 0 && alpha > 0}
-	<!-- soft coloured halo so each grenade stays tied to its own line colour -->
+	<!-- soft coloured halo under the car so each runner stays tied to its own line colour -->
 	<Sprite
 		key="fxGlow"
 		anchor={0.5}
@@ -147,26 +167,19 @@
 		y={pose.y}
 		tint={props.color}
 		blendMode="add"
-		width={size * 1.9}
-		height={size * 1.9}
-		alpha={alpha * 0.5}
+		width={CAR_LEN * 1.25}
+		height={CAR_LEN * 0.7}
+		rotation={heading}
+		alpha={alpha * 0.55}
 	/>
-	<!--
-		This was keyed "gbH2" — GoBananas' H2 symbol — which does not exist in this
-		game's asset registry, so the runner drew nothing and every winning line
-		animated with an invisible token. A neon spark suits the theme better than
-		a reel symbol flying down the payline, and it takes the line's own colour.
-	-->
 	<Sprite
-		key="fxGlow"
-		anchor={0.5}
+		key="hhRunnerCar"
+		anchor={{ x: 0.55, y: 0.62 }}
 		x={pose.x + entryOffset}
-		y={pose.y}
-		tint={props.color}
-		blendMode="add"
-		{rotation}
-		width={size}
-		height={size}
+		y={pose.y + bob}
+		rotation={heading * 0.85}
+		width={CAR_LEN}
+		height={CAR_LEN * (151 / 360)}
 		{alpha}
 	/>
 {/if}

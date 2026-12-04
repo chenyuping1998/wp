@@ -267,7 +267,8 @@
 	//   the box's right edge is shared so both are drawn at one scale. The right edge, the chevrons
 	//   and the stake list's anchor (the box's own bounds) stay put; a short stake changes nothing.
 	const READ_GAP = 28;
-	const BET_PAD = 18;
+	// 12-03: the painted window's chrome bezel is ~8 units each side (bet_window.png at k 0.38): keep the text on the glass
+	const BET_PAD = 36;
 	/** the stacked rows' amount size (the side-by-side one is 42) */
 	const STACK_VALUE = 34;
 	let stackBalanceLabelWidth = $state(0);
@@ -396,7 +397,7 @@
 	let betValueWidth = $state(100);
 	const betValueScale = $derived(Math.min(1, (betBoxW - BET_PAD) / Math.max(1, betValueWidth)));
 	let betCaptionWidth = $state(60);
-	const betCaptionScale = $derived(Math.min(1, (betBoxW - 14) / Math.max(1, betCaptionWidth)));
+	const betCaptionScale = $derived(Math.min(1, (betBoxW - 36) / Math.max(1, betCaptionWidth)));
 	const betLit = $derived(idle && !replay && (hover === 'bet' || pressed === 'bet'));
 
 	// the stake list opens as a DOM panel beside the BET box (ui/InlineBetMenu.svelte)
@@ -910,7 +911,7 @@
 				     left and right, 100 px top and bottom (two 150s would overrun the 263 px height) -->
 				<!-- the taller replay console (PORTRAIT_REPLAY) keeps the normal one's rim
 				     and end caps: only the field between them grows -->
-				<NineSlice key="bbUiBar" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} slice={150} sliceY={100} k={(G === PORTRAIT_REPLAY ? PORTRAIT.PANEL.h : PANEL.h) / 263} />
+				<NineSlice key="bbUiBar" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} slice={175} sliceY={100} k={(G === PORTRAIT_REPLAY ? PORTRAIT.PANEL.h : PANEL.h) / 263} />
 			</Container>
 
 			<!-- menu: three bars, an X while the menu is open -->
@@ -1031,22 +1032,12 @@
 					openBetMenu(e);
 				}}
 			>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						// Hover / press light the box's own rim and lift its indigo one
-						// step; the box never turns into a pale filled block (self-check
-						// 2026-11-14 H3: it used to flip to solid parchment with ink text).
-						g.roundRect(0, 0, betBoxW, BETBOX.h, BETBOX.r);
-						g.fill({ color: betLit ? BOX_LIT : BOX });
-						g.stroke({ width: betLit ? 3 : 2, color: betLit ? GOLD_LIGHT : GUNMETAL });
-						// level track
-						g.roundRect(4, BETBOX.h - 11, betBoxW - 8, 7, 3.5);
-						g.fill({ color: TRACK });
-						g.roundRect(4, BETBOX.h - 11, Math.max(14, (betBoxW - 8) * levelFrac), 7, 3.5);
-						g.fill({ color: betLit ? GOLD_LIGHT : BONE });
-					}}
-				/>
+				<!-- 12-03 (review tag "Poor bet UI bar"): the box is the painted chrome-bezel dashboard window
+				     (hud/bet_window.png, nine-slice) instead of a code-drawn rounded rect, and the white level track
+				     under the stake is gone (it read as a stray bar). Hover warms the chrome and puts a soft gold light
+				     behind it; it never turns into a pale block (self-check 2026-11-14 H3). -->
+				<Sprite key="fxGlow" anchor={0.5} x={betBoxW / 2} y={BETBOX.h / 2} width={betBoxW * 1.6} height={BETBOX.h * 1.7} tint={0xffc24a} blendMode="add" alpha={betLit ? 0.45 : 0} />
+				<NineSlice key="hhBetWindow" x={0} y={0} width={betBoxW} height={BETBOX.h} slice={52} k={BETBOX.h / 290} tint={betLit ? 0xffe7a8 : 0xffffff} />
 				<Container x={betBoxW / 2} y={tiny ? 27 : 31} scale={betCaptionScale}>
 					<Text
 						anchor={0.5}
@@ -1132,7 +1123,15 @@
 						}}
 					>
 						<Rectangle anchor={0.5} width={96} height={56} alpha={0.001} backgroundColor={0x000000} />
-						<Graphics draw={(g: PixiGraphics) => drawChevron(g, c.dir > 0, hover === c.k && !c.dis ? GOLD : BONE)} />
+						<!-- 12-03: the painted chrome-rimmed arrow keys (hud/step_up.png / step_down.png); hover warms the key,
+						     a press sinks it -->
+						<Sprite
+							key={c.dir > 0 ? 'hhStepUp' : 'hhStepDown'}
+							anchor={0.5}
+							width={pressed === c.k ? 48 : 52}
+							height={pressed === c.k ? 48 : 52}
+							tint={pressed === c.k ? 0xd9c79c : hover === c.k && !c.dis ? 0xffe08a : 0xffffff}
+						/>
 					</Container>
 				{/each}
 			{/if}

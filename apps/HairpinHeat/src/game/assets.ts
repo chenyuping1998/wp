@@ -91,6 +91,17 @@ export default {
 	// 12-02 themed free-games cards (art/2026-12-02-fg-cards; FreeSpinAnimation `art`)
 	hhFsPitBoard: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/fs_pit_board.png', import.meta.url).href, preload: true },
 	hhFsWinnerWreath: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/fs_winner_wreath.png', import.meta.url).href, preload: true },
+	// 12-03 review fix ("line and symbol win animations lack polish"): lit-cell gold frame (the card's own frame relit,
+	// new-games/hairpin-heat/art/2026-12-03-review-fix/tools/build_win_frame.py) and the comic star glints
+	hhWinFrame: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/win_frame.png', import.meta.url).href, preload: true },
+	hhWinBurst: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/fx/win_burst.png', import.meta.url).href, preload: true }, // 12-03 lit-cell ray burst
+	hhLineRibbon: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/line_ribbon.png', import.meta.url).href, preload: true }, // 12-03 painted win line (WinRope)
+	// 12-03 bet bar as a painted dashboard (review tag "Poor bet UI bar"): BET window and arrow keys
+	hhBetWindow: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/bet_window.png', import.meta.url).href, preload: true },
+	hhStepUp: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/step_up.png', import.meta.url).href, preload: true },
+	hhStepDown: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/step_down.png', import.meta.url).href, preload: true },
+	hhLanePlateRed: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/lane_plate_red.png', import.meta.url).href, preload: true }, // 12-03 D8 duel lane plate
+	hhLanePlateBlue: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/lane_plate_blue.png', import.meta.url).href, preload: true }, // 12-03 D8 duel lane plate
 	hhWildPennant2: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/wild_pennant_2.webp', import.meta.url).href, preload: true }, // 12-02 WILD act (game/wildPennant.ts)
 	hhWildPennant3: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/wild_pennant_3.webp', import.meta.url).href, preload: true }, // 12-02 WILD act (game/wildPennant.ts)
 	hhWildPennant4: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/wild_pennant_4.webp', import.meta.url).href, preload: true }, // 12-02 WILD act (game/wildPennant.ts)

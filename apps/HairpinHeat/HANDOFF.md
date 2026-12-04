@@ -1,3 +1,7 @@
+# 2026-12-04 相撲猴審核問題移植：**PUBLISHED front v12 → **v13****（數學不動）
+amount.ts 換官方幣別表（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XCD／加密幣／XRC／WRW）。只換 index.html／version.json／bundle，規範化後 bundle 差異只有這次修改；preflight 0 FAIL（新閘門 A18／A19／B14 PASS）；plan 3 傳 1 刪、replan 0。做法與紀錄 `/Users/stone/stake-engine/docs/review-port-1204/`，規則 house-rules H1c。未 commit。
+---
+
 # Hairpin Heat — handoff
 
 ## 現況（2026-11-24）——從這裡接
@@ -1078,3 +1082,36 @@ Stone：「有時候開場進去後人物會很慢才出來」。量測 `new-gam
   - 修：`CastSpine.svelte` 載完時若期間有非 enter 的提示，先進場再播最新的。延遲車手 16 s＋馬上轉：改前檔案到後 2.6 s 才出現（out/bd.jpg），改後 0.35 s 滑進（out/ad.jpg）。
 - 買免費遊戲：女車手、男車手回場正常（out/fg_in.jpg、fg_out.jpg），problems []。
 - after-render 複查全部「逐格相同沿用」（reports/hairpin-heat/20261202-195419-85ee7b）；ship all clean；preflight 0 FAIL／2 WARN（A5、A9 同 v3–v9）。**PUBLISHED front v10**（math v2），紀錄 `qa/upload/upload_1202_v10.log`；未送審。
+
+## 1203 退件「Low quality assets ×2、Poor animations ×2、Poor bet UI bar」→ 中獎動畫重做、程式畫框換手繪、下注列儀表板、卡片方格暗紋（主線）
+
+**退件**：審的是 front v10／math v2（平台 get_conversation：frontVersion 10、locked，12-06 13:44 台灣後才能重送）。評語只有一則：「The line and symbol win animations lack polish.」。診斷 `new-games/hairpin-heat/qa/review-1203/診斷_1203.jpg`（打包 v10 慢動作實拍，`tools/film_prod.mjs`：頁面時鐘放慢 4 倍再 screencast）。Stone 12-03 問答四題全選推薦：中獎整套重做＋賽車主題、小圖手繪逐格、下注列重畫成手繪儀表板、程式畫框全換＋卡片加質感（之後看示意選 A 方格暗紋）。
+
+**v10 看到的**：中獎格是深色卡上一層暖光＋金色洗色（土灰）、程式畫的細金框＋兩顆光點；`Board.svelte` 每經過一輪就把 `winningCells` 換成那一輪的格子，所以前面的中獎格演完 970 ms 就被當成沒中而變暗，最後一輪演完整盤才一次亮回來，線和金額牌留在亮盤上約 1.5 秒；四條線都是金／米白分不出來；金額牌壓在最後一個中獎圖騰上；A K Q J 沒有自己的中獎動作（最常見的中獎）；下注列平塗藍條＋素灰圓點、BET 框程式畫、下方一條白短線像錯誤。
+
+**改了什麼**（節奏不動：`winLinesShow` 的 await 長度與 v10 相同）：
+- `game/winShow.svelte.ts`（新）＋`WinLines.svelte`＋`Board.svelte`＋`SymbolWinAnim.svelte`：一次中獎的所有格子先登記，跑車經過才點亮，**全部格子同一刻放開**（第一格的 970 ms 與最後一格的 760 ms 取晚者），220 ms 緩回；線與金額牌跟著淡出；hide 與 show 結束都清掉登記（之後的 Scatter 慶祝不會誤用）。`Board` 的 show 模式改成「加入」winningCells 而不是取代。`utils.ts` 閒置重演不再在每一輪結尾 hide（會把放開切斷）。
+- 中獎格：深色卡保留（亮色卡版試過像平的醒目框，`LIT_CARD=false`）＋**卡片自己的金框重新上色**（`hud/win_frame.png`，`new-games/hairpin-heat/art/2026-12-03-review-fix/tools/build_win_frame.py`）＋**漫畫放射光**（`fx/win_burst.png`，畫在卡片上、圖騰下，640 ms 開完淡掉）＋角落漫畫星星輪流閃（`fx/star_0.png`）＋蹲 0.9→彈 1.3→停 1.12、白閃；6–8 格 ×0.8、9 格以上 ×0.65。圖層用固定 zIndex（條件區塊晚掛載會排到最上層，第一版放射光蓋到圖騰）。
+- 線：`WinRope.svelte`（新）pixi MeshRope＋手繪米白緞帶紋理（`hud/line_ribbon.png`）依線上色；顏色改賽車色組（紅、藍、金、綠松、橘、天藍、綠、玫瑰、米白），相鄰線號不同色相。跑點改成**側面小賽車**（`fx/runner_car.png`，沿線轉向、輕彈），線在車後長出來。胎痕版紋理試過太花，拿掉。
+- 金額牌：放在「線上中獎段之後第一個沒有任何線付錢的格子」，沒有就放最後一格那一輪最近的空格，再沒有才放最後一格下緣（夾在盤內）。全部測試牌本離線掃（`qa/review-1203/tools/plate_scan.py`）：壓到中獎格中心的牌 v10 89.5 %／94.8 % → 0 %（少於 9 格中獎的盤面）／14 %（9 格以上）。
+- A K Q J：**手繪中獎逐格**（生圖單 `art/2026-12-03-review-fix/`，`tools/process_letters.py` 以每張寬圖自己的靜止張定比例與腳底錨點、照圖塊分欄、對色），`symbolFrames/L1..L4_f2..f7.webp`，`symbolFrameAct.ts` `WIN_ONLY_ACTS`（只在中獎播，待機與落地仍是程式動作），`symbolWinMotion.ts` 小圖的程式動作改成等手繪動作演完（640 ms）才開始。
+- 賽車路面 WILD 格（CarRun）：中獎時也加金框＋放射光，且在跑車經過時才亮（v10 的 winningCells 一開始就讓整條路面閃）。
+- 程式畫框換手繪零件（house-rules D8）：對決車手倍數牌＝畫好的金額吊牌把金邊改成紅／藍（`hud/lane_plate_red|blue.png`，`tools/build_d8_parts.py`）九宮格；對決與額外一圈的輪框、`SpecialReveal` 預中框＝`win_frame.png` 九宮格／脈動＋放射光；封頂總額牌＝`hud/amount_plate.png`；`GoldText` 陣列填色改單色（畫面不變）。`check_review_tags.py` 0 FAIL／0 WARN（v3 起的 A5、A9 兩個 WARN 一併清掉）。
+- 下注列（`MummyBar.svelte`、`mummyBarGeometry.ts`）：面板換成烤漆藍儀表板＋鍍鉻飾條與螺絲（`hud/bar_plate.png`，v10 版在 `art/2026-12-03-review-fix/replaced/`，九宮格左右 175）；BET 框＝鍍鉻視窗九宮格（`hud/bet_window.png`），拿掉下方白色等級條；上下鍵＝米白鍵帽（`hud/step_up|down.png`，52 單位，hover 變暖、按下縮小）；選單與餘額右移 16 單位避開螺絲。
+- 卡片：`cards_dark/` 換成同色方格暗紋（`tools/card_texture.py` 的 a；v10 平塗卡在 `replaced/cards_dark_v10/`）。
+
+**驗收（12-03）**：
+- 開發版慢動作（`new-games/hairpin-heat/qa/review-1203/tools/film_dev.mjs`、`qa_batch*.sh`，總覽圖 `qa1/`、`qa2/`）：最滿盤面 63927、五連 80846、對決 baseDuelShown（預中框、車手倍數牌、輪框近照 `qa2/duel_zoom.jpg`）、賽車 baseCar4、≥10× midWin、封頂 wincap、turbo、收場中途按轉、自然觸發 FG（Scatter 慶祝不再套方框，C6）、超級免費整場（`qa2/slash/`）、直式 390×844，0 個主控台錯誤。
+- 下注列：`qa_tools/selfcheck.mjs` center（九個面板 0 偏移）、amounts MX$／CA$（1440×900、1024×576、425×812、400×225 0 溢出；BET 內距 18→36 讓長金額留在玻璃內）、replay、sizes、`hover.mjs`（hover／按下）。
+- 節奏（打包版 `tools/rhythm_prod.mjs`，同五本、各兩次）：每局結束時間 v10 3218–3543 ms、v11 3210–3560 ms（差 −10～+31 ms），winInfo 902–1211 ms 兩版相同（±5）。
+- 官方 self-check：`new-games/hairpin-heat/SELF_CHECK_1203_v11.md`（重跑的 NEEDS RUN 項全 PASS）。
+- after-render 複查 `qc-hub/claude-review/reports/hairpin-heat/20261203-151148-959e6b/`（人物證據逐格相同沿用）；ship.sh exit 0；preflight 0 FAIL／1 WARN（A9）。
+- **PUBLISHED front v11**（math v2），紀錄 `new-games/hairpin-heat/qa/upload/upload_1203_v11.log`；打包版實拍 `qa/review-1203/film_v11/sheet_*.jpg`（0 錯誤、0 失敗請求）。未重送審（12-06 13:44 台灣後可送）。
+- 改前改後：`qa/review-1203/中獎動畫_改前改後_1203.mp4`、`下注列_改前改後_1203.jpg`、`卡片質感_示意_1203.jpg`。
+- `src/dev/devBooks.json` 多了 5 本線獎（line1130／33015／912／63927／80846，取自 playtest stub）給之後的 QA 用。
+- 同類問題（`winningCells = symbolPositions.map` 每輪取代）也在 wp-alchemy／wp-banandit 的 Deadwood、Capo、Hot Miami、Hard Time、Wild Alchemy、Turf War：沒改（已上線或沒被要求）。
+- 沒做：對決／額外一圈音效（仍是賽車錄音）、真手機、程式沒 commit。
+- **v11 之後補驗＋修（同日）→ PUBLISHED front v12**（math v2，`upload_1203_v12.log`）：
+  - 修：對決車手倍數牌的紅／藍邊 v11 只有 10 px（遊戲裡約 2 單位，看起來是素米白牌）→ `build_d8_parts.py` 加寬到 26 px＋內側深線、吊牌被裁掉的上緣也算邊（`qa3/duel_plates.jpg`、`film_v12/sheet_1296.jpg`）；`winLinesClear`（重播開始清盤）也放開中獎格、清登記；空中獎不登記 show。
+  - 補看：Scatter 慶祝不套方框（C6，`qa3/scatter_celebration.jpg`）；額外一圈輪框＝手繪金框（superSlash2，`qa3/slash_frame.jpg`；superSlash1 的 KILL 本來就不在中獎線上、不展開，不是壞掉）；turbo、直式總覽；A K Q J 打包版逐 32 ms 放大（`qa3/A_act_zoom.jpg`：A 拉高→傾斜放大帶反光→落地擠壓，第 7 張回靜止圖沒跳），開發版舞台上 L1_f2–f7 都出現（`qa_tools/actprobe.mjs`）；CPU×4 掉幀（`tools/hitch.mjs`）：最滿盤面、四線、K 三連、賽車，最大一格 50–67 ms 都在開轉那一刻，中獎演出中 0 格超過 40 ms。
+  - 沒畫到：封頂總額牌（開發版 wincap 局沒有走到封頂顯示；程式只是把圓角矩形換成 `amount_plate` 九宮格）。

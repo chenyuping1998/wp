@@ -137,4 +137,29 @@ export default {
 	hhKILLf5: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/KILL_f5.webp', import.meta.url).href, preload: true },
 	hhKILLf6: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/KILL_f6.webp', import.meta.url).href, preload: true },
 	hhKILLf7: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/KILL_f7.webp', import.meta.url).href, preload: true },
+	hhL1f2: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f2.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL1f3: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f3.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL1f4: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f4.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL1f5: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f5.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL1f6: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f6.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL1f7: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L1_f7.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f2: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f2.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f3: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f3.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f4: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f4.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f5: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f5.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f6: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f6.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL2f7: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L2_f7.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f2: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f2.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f3: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f3.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f4: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f4.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f5: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f5.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f6: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f6.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL3f7: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L3_f7.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f2: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f2.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f3: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f3.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f4: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f4.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f5: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f5.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f6: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f6.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhL4f7: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/symbolFrames/L4_f7.webp', import.meta.url).href, preload: true }, // 12-03 win-only act (A K Q J)
+	hhRunnerCar: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/fx/runner_car.png', import.meta.url).href, preload: true }, // 12-03 the win lines' runner
 } as const;

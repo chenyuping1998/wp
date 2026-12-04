@@ -131,6 +131,8 @@ export type SymbolWinMotion = {
 // used to be 620ms of symbol plus 600-2000ms of ticking count-up is now 970ms
 // of symbol and no count-up at all.
 export const HOLD_MS = 970;
+/** the low letters' drawn win act (633 ms) plus a frame: their code motion starts after it (12-03) */
+const LOW_DRAWN_MS = 640;
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 //
@@ -299,15 +301,19 @@ const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
 		},
 	},
 	// The royals are slot-in letters on a pit board, each mounted its own way and each caught by the wind.
+	// 12-03: each letter now has a DRAWN win act first (symbolFrameAct.ts WIN_ONLY_ACTS, 633 ms); the code motion
+	// below waits for it to end (LOW_DRAWN_MS) so the two never move the letter at once
 	// A hangs from a hook at its top: it swings and settles
 	L1: {
 		hitScale: 0.8,
-		frame: (t) => rest(about(0.17 * ringFrom(t, 0, 430, 380) * closing(t), -0.42)),
+		frame: (t) => (t < LOW_DRAWN_MS ? rest({}) : rest(about(0.17 * ringFrom(t - LOW_DRAWN_MS, 0, 430, 380) * closing(t), -0.42))),
 	},
 	// K stands in a spring clip at its foot: a gust leans it over, it springs back past upright and settles
 	L2: {
 		hitScale: 0.8,
-		frame: (t) => {
+		frame: (t0) => {
+			if (t0 < LOW_DRAWN_MS) return rest({});
+			const t = t0 - LOW_DRAWN_MS;
 			const lean = t < 380 ? smooth(t / 260) : Math.exp(-(t - 380) / 170) * Math.cos((TAU * (t - 380)) / 380);
 			return rest(about(0.13 * lean * closing(t), 0.42));
 		},
@@ -315,12 +321,17 @@ const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
 	// Q turns on a pin to face the track, and flashes in the sun as it comes square again
 	L3: {
 		hitScale: 0.8,
-		frame: (t) => rest({ scaleX: 1 - 0.28 * swell(t, 0, 560), bloomAlpha: 0.6 * swell(t, 470, 300), bloomTint: 0xfff1d0 }),
+		frame: (t) =>
+			t < LOW_DRAWN_MS
+				? rest({})
+				: rest({ scaleX: 1 - 0.28 * swell(t - LOW_DRAWN_MS, 0, 560), bloomAlpha: 0.6 * swell(t - LOW_DRAWN_MS, 470, 300), bloomTint: 0xfff1d0 }),
 	},
 	// J is hinged along its top edge: the wind lifts its foot twice and lets it drop back, the top staying put
 	L4: {
 		hitScale: 0.8,
-		frame: (t) => {
+		frame: (t0) => {
+			if (t0 < LOW_DRAWN_MS) return rest({});
+			const t = t0 - LOW_DRAWN_MS;
 			const lift = 0.17 * (swell(t, 0, 380) + 0.55 * swell(t, 400, 380));
 			return rest({ scaleY: 1 - lift, dy: -0.37 * lift });
 		},

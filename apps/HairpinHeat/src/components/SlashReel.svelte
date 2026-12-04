@@ -158,7 +158,10 @@
 	partyLayer.addChild(...party.map((p) => p.s));
 
 	const fx = new PIXI.Graphics();
-	const frame = new PIXI.Graphics();
+	// 12-03 (D8): the painted gold card frame as a nine-slice round the reel (was two code-drawn rects)
+	const FRAME_K = 0.36;
+	const frame = new PIXI.NineSliceSprite({ texture: tex('hhWinFrame'), leftWidth: 48, rightWidth: 48, topHeight: 48, bottomHeight: 48 });
+	frame.scale.set(FRAME_K);
 	const grade = multiplierGrade(props.multiplier);
 	const plate = new PIXI.Container();
 	const plateBack = new PIXI.Sprite(tex(`hhMultPlate${Math.min(2, grade)}`));
@@ -309,9 +312,9 @@
 		});
 
 		// reel frame
-		frame.clear();
-		frame.rect(r.x + 3, r.y + 3, r.width - 6, r.height - 6).stroke({ width: 6, color: UI_COLORS.ink });
-		frame.rect(r.x + 7, r.y + 7, r.width - 14, r.height - 14).stroke({ width: 3, color: UI_COLORS.gold });
+		frame.position.set(r.x, r.y);
+		frame.width = r.width / FRAME_K;
+		frame.height = r.height / FRAME_K;
 
 		// result: WILD on every cell, the banner lifts away, the plate slams onto the middle cell
 		const res = clamp01((t - (S.multiplier - 0.1)) / 0.15);

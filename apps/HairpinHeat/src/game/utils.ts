@@ -119,7 +119,8 @@ const runWinLineReplay = async () => {
 		}
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins, total, replay: true });
 		if (token !== replayToken) return;
-		eventEmitter.broadcast({ type: 'winLinesHide' });
+		// no hide here (12-03): WinLines lets the pass's cells go together and fades its lines and plates out
+		// with them; a hide at the end of the pass cut that release short and left the board snapping back
 	}
 };
 

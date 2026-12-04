@@ -56,6 +56,19 @@ export const FRAME_ACTS: Record<string, Spec> = {
 	KILL: act('KILL', WIDE), // EXTRA LAP chequered flag: whipped hard to the right
 };
 
+/**
+ * 12-03 review ("The line and symbol win animations lack polish"): the four low letters, the commonest win (a K
+ * three-of-a-kind about every 3 spins), had no move of their own. Each gets a drawn WIN act (A bounces on its
+ * springs, K leans back and lunges, Q rolls and whips its tail, J hops and swings its hook; art
+ * new-games/hairpin-heat/art/2026-12-03-review-fix). Win only: idle and landing stay code motion (the lows recede).
+ */
+export const WIN_ONLY_ACTS: Record<string, Spec> = {
+	L1: act('L1', WIDE),
+	L2: act('L2', WIDE),
+	L3: act('L3', WIDE),
+	L4: act('L4', WIDE),
+};
+
 const sum = (a: readonly number[], n = a.length) => a.slice(0, n).reduce((x, y) => x + y, 0);
 
 /** ms the drawings themselves take */
@@ -78,10 +91,10 @@ export type FrameActState = { key: string; parts: FrameActPart[]; canvas: FrameC
  * What to draw `ms` into a symbol's frame act, or null when the flat art should be drawn
  * (no act for this symbol, before it, after it).
  */
-export const frameActAt = (name: string, ms: number): FrameActState | null => {
-	const spec = FRAME_ACTS[name];
+export const frameActAt = (name: string, ms: number, win = false): FrameActState | null => {
+	const spec = FRAME_ACTS[name] ?? (win ? WIN_ONLY_ACTS[name] : undefined);
 	if (!spec || !(ms >= 0)) return null;
-	const total = frameActMs(name);
+	const total = sum(spec.holds) * FRAME_MS + spec.tailMs;
 	if (ms >= total) return null;
 	let f = Math.floor(ms / FRAME_MS + 1e-6);
 	let key: string | undefined;

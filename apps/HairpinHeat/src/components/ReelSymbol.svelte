@@ -5,7 +5,7 @@
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import { symbolFocus } from '../game/anticipationFocus';
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, BOARD_DIMENSIONS } from '../game/constants';
-	import { FRAME_ACTS } from '../game/symbolFrameAct';
+	import { FRAME_ACTS, WIN_ONLY_ACTS } from '../game/symbolFrameAct';
 	import {
 		ACT_SHADOW_CLIP,
 		type ActShadowClip,
@@ -132,7 +132,9 @@
 	};
 	setContext(ACT_SHADOW_CLIP, shadowClip);
 	const liftForAct = $derived.by(() => {
-		if (reelMotion === 'spinning' || !FRAME_ACTS[props.reelSymbol.rawSymbol.name]) return false;
+		const name = props.reelSymbol.rawSymbol.name;
+		// the low letters' drawn act is win-only (symbolFrameAct.ts WIN_ONLY_ACTS): lifted only while they win
+		if (reelMotion === 'spinning' || !(FRAME_ACTS[name] || (props.reelSymbol.symbolState === 'win' && WIN_ONLY_ACTS[name]))) return false;
 		const y = props.reelSymbol.symbolY();
 		if (y < 0 || y > SYMBOL_SIZE * BOARD_DIMENSIONS.y) return false;
 		const state = props.reelSymbol.symbolState;

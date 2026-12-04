@@ -94,7 +94,8 @@
 			onresize={(sizes) => (measuredWidth = sizes.width)}
 			style={{
 				...base,
-				fill: props.fill ?? [BONE, GOLD_LIGHT, GOLD],
+				// one colour: pixi 8 draws only the first of an array, so [BONE, ...] always rendered BONE (12-03, A5)
+				fill: props.fill ?? BONE,
 				stroke: { color: props.stroke ?? INK, width: Math.max(2, props.fontSize * 0.09) },
 				dropShadow: { color: INK_DEEP, blur: Math.max(3, props.fontSize * 0.1), distance: Math.max(1.5, props.fontSize * 0.04), angle: Math.PI / 6, alpha: 0.9 },
 			}}
@@ -103,7 +104,7 @@
 			anchor={props.anchor ?? 0.5}
 			y={-bevel * 0.55}
 			text={String(props.text)}
-			style={{ ...base, fill: [0xffffff, 0xfff6dc, 0xfff6dc], stroke: { color: 0x000000, width: 0 } }}
+			style={{ ...base, fill: 0xffffff, stroke: { color: 0x000000, width: 0 } }}
 			alpha={0.25}
 		/>
 	{/if}

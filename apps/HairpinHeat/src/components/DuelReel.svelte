@@ -290,19 +290,21 @@
 		const c = new PIXI.Container();
 		const w = LANE * LANE_PLATE.w;
 		const h = H * LANE_PLATE.h;
-		const back = new PIXI.Graphics()
-			.roundRect(-w / 2, -h / 2, w, h, LANE_PLATE.radius)
-			.fill(UI_COLORS.ink)
-			.roundRect(-w / 2 + LANE_PLATE.ink, -h / 2 + LANE_PLATE.ink, w - 2 * LANE_PLATE.ink, h - 2 * LANE_PLATE.ink, LANE_PLATE.radius - 3)
-			.fill(rim)
-			.roundRect(
-				-w / 2 + LANE_PLATE.ink + LANE_PLATE.rim,
-				-h / 2 + LANE_PLATE.ink + LANE_PLATE.rim,
-				w - 2 * (LANE_PLATE.ink + LANE_PLATE.rim),
-				h - 2 * (LANE_PLATE.ink + LANE_PLATE.rim),
-				LANE_PLATE.radius - 6,
-			)
-			.fill(UI_COLORS.paper);
+		// 12-03 (house-rules D8, review tag "Low quality assets"): the painted value tag with its gold band in this
+		// side's car colour (hud/lane_plate_red|blue.png, art/2026-12-03-review-fix/tools/build_d8_parts.py) as a
+		// nine-slice, not three code-drawn rounded rects
+		const back = new PIXI.NineSliceSprite({
+			texture: tex(rim === UI_COLORS.vermilion ? 'hhLanePlateRed' : 'hhLanePlateBlue'),
+			leftWidth: 46,
+			rightWidth: 46,
+			topHeight: 46,
+			bottomHeight: 46,
+		});
+		const k9 = h / 301;
+		back.width = w / k9;
+		back.height = h / k9;
+		back.scale.set(k9);
+		back.position.set(-w / 2, -h / 2);
 		const { num, width, caps } = laneNumber(multiplier);
 		// the display face's caps measure ~0.43 of its text box (featureStage.fitPlate)
 		const fit = Math.min((h * LANE_PLATE.capsH) / Math.max(1, caps), (w * LANE_PLATE.numW) / Math.max(1, width));
@@ -424,7 +426,11 @@
 		if (t < tDecide + 0.1) panels.rect(x0, split - 3, RW, 6).fill({ color: UI_COLORS.ink, alpha: 0.9 });
 	};
 
-	const lines = new PIXI.Graphics();
+	// 12-03: the reel's frame is the painted gold card frame as a nine-slice (was two code-drawn rects)
+	const REEL_FRAME_K = 0.36;
+	const reelFrame = new PIXI.NineSliceSprite({ texture: tex('hhWinFrame'), leftWidth: 48, rightWidth: 48, topHeight: 48, bottomHeight: 48 });
+	reelFrame.scale.set(REEL_FRAME_K);
+	const lines = reelFrame;
 	const flash = new PIXI.Graphics();
 	stage.addChild(roadLayer, skidLayer, ...streaks.map((s) => s.s));
 	for (const car of cars) stage.addChild(car.shadow, car.edge, car.body);
@@ -772,10 +778,11 @@
 			context.eventEmitter.broadcast({ type: 'flagWave', seconds: flagSeconds, speed });
 		}
 
-		// frame: ink outer line, gold inner line
-		lines.clear();
-		lines.rect(x0 + 4, yTop + 4, RW - 8, yBot - yTop - 8).stroke({ width: 8, color: UI_COLORS.ink });
-		lines.rect(x0 + 8.5, yTop + 8.5, RW - 17, yBot - yTop - 17).stroke({ width: 5, color: UI_COLORS.gold });
+		// frame: the lit card's painted gold frame (hud/win_frame.png) stretched round the reel (12-03, D8)
+		reelFrame.visible = yBot - yTop > 40;
+		reelFrame.position.set(x0, yTop);
+		reelFrame.width = RW / REEL_FRAME_K;
+		reelFrame.height = (yBot - yTop) / REEL_FRAME_K;
 
 		// white flashes: the start at 1.2 s, a short one on the cut
 		let fl = 0;

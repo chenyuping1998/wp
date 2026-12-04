@@ -8,6 +8,8 @@
 		| {
 				type: 'boardWithAnimateSymbols';
 				symbolPositions: Position[];
+				/** a WinLines show (game/winShow.svelte.ts): its cells are added to the dim's list, never replace it */
+				show?: number;
 		  };
 </script>
 
@@ -42,16 +44,23 @@
 		boardSettle: ({ board }) => context.stateGameDerived.enhancedBoard.settle(board),
 		boardShow: () => (show = true),
 		boardHide: () => (show = false),
-		boardWithAnimateSymbols: async ({ symbolPositions }) => {
+		boardWithAnimateSymbols: async ({ symbolPositions, show }) => {
 			// Everything not in this volley stands down while it plays. Set before
 			// the first symbol changes state and cleared in a finally, so an
 			// interrupted volley (a new spin, a slam stop) can never leave the
 			// board dimmed with nothing lit.
 			const token = ++volleyToken;
-			context.stateGame.winningCells = symbolPositions.map((position) => ({
-				reel: position.reel,
-				row: position.row,
-			}));
+			const cells = symbolPositions.map((position) => ({ reel: position.reel, row: position.row }));
+			// A WinLines show lights its cells reel by reel but holds them all until one release (12-03): each
+			// reel's volley ADDS to the list WinLines set up front. Replacing it (v10) stood the earlier reels'
+			// cells down as soon as their own hold ran out, while later reels were still lit.
+			context.stateGame.winningCells =
+				show === undefined
+					? cells
+					: [
+							...context.stateGame.winningCells,
+							...cells.filter((c) => !context.stateGame.winningCells.some((w) => w.reel === c.reel && w.row === c.row)),
+						];
 			const getPromises = () =>
 				symbolPositions.map(async (position) => {
 					const reelSymbol = context.stateGame.board[position.reel].reelState.symbols[position.row];

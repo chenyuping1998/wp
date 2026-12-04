@@ -35,8 +35,9 @@ export const WIDE = {
 	MID: Y(969),
 	// Hairpin Heat (1123C): the plate's round caps are 146 px of 263 (~79 units here) with a bolt ~43
 	// units in; the menu glyph moved 16 right so it clears the bolt
-	MENU_X: 310,
-	BAL_X: 368,
+	// 12-03 painted dashboard plate: its end screws reach ~81 units in (v10's bolt ~43): menu and readouts 16 right
+	MENU_X: 326,
+	BAL_X: 384,
 	BETBOX: { x: 964, y: Y(914), w: 164, h: 110, r: 8 },
 	CHEV_X: 1182,
 	SPIN: { x: 1344, y: Y(969), r: 96 },
@@ -51,8 +52,8 @@ export const PORTRAIT = {
 	BUY: { x: 30, y: -386, w: 156, h: 154, r: 20 },
 	PANEL: { x: 0, y: -156, w: 1040, h: 132, r: 16 },
 	MID: -90,
-	MENU_X: 98, // clear of the plate's left cap and its bolt (~40 units in at this height; 1123C)
-	BAL_X: 154,
+	MENU_X: 114, // clear of the plate's left cap and its screw (~75 units in at this height; 12-03 dashboard plate)
+	BAL_X: 170,
 	BETBOX: { x: 636, y: -146, w: 164, h: 110, r: 8 },
 	CHEV_X: 860,
 	SPIN: { x: 520, y: -309, r: 122 },

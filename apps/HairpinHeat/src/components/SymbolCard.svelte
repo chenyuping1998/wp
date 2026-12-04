@@ -13,9 +13,12 @@
 	 * keeps its own idle acts, landing and win motion; the card only follows the
 	 * cell's dimming and an optional brighten.
 	 */
-	type Props = { name: string; x?: number; y?: number; alpha?: number; tint?: number; scale?: number };
+	type Props = { name: string; x?: number; y?: number; alpha?: number; tint?: number; scale?: number; lit?: boolean };
 	const props: Props = $props();
-	const key = $derived(boardLook === 'b' ? (DARK[SYMBOL_CARD[props.name]] ?? SYMBOL_CARD[props.name]) : SYMBOL_CARD[props.name]);
+	// `lit`: a winning cell (12-03) stands on the bright card the dark one was recoloured from
+	// 12-03: cards_dark/ now carries the tone-on-tone chequer (art/2026-12-03-review-fix/tools/card_texture.py 'a',
+	// Stone picked A; the flat v10 cards are in that folder's replaced/cards_dark_v10)
+	const key = $derived(boardLook === 'b' && !props.lit ? (DARK[SYMBOL_CARD[props.name]] ?? SYMBOL_CARD[props.name]) : SYMBOL_CARD[props.name]);
 	const fill = $derived(CARD_FILL_BY_NAME[props.name] ?? CARD_FILL);
 </script>
 

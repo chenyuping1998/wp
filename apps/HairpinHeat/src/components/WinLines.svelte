@@ -33,12 +33,19 @@
 
 	import BoardContainer from './BoardContainer.svelte';
 	import WinLineRunner from './WinLineRunner.svelte';
+	import WinRope from './WinRope.svelte';
+	import NineSlice from './NineSlice.svelte';
 	import GoldText from './GoldText.svelte';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, REEL_PADDING, BOARD_DIMENSIONS } from '../game/constants';
 	import config from '../game/config';
 	import { REF_TIMING } from '../game/refTiming';
+	import { featureTimeScale } from '../game/timeScale';
+	import { HOLD_MS } from '../game/symbolWinMotion';
+	import { winShow, cellKeyOf, WIN_RELEASE_MS, WIN_MIN_LIT_MS } from '../game/winShow.svelte';
+	import { Tween } from 'svelte/motion';
+	import { cubicInOut } from 'svelte/easing';
 
 	const context = getContext();
 
@@ -54,11 +61,12 @@
 	// Review 2026-11-18 ("Low quality assets"): the pale grey hairlines read as
 	// unfinished on the indigo board. Lines are now the game's own palette, bright
 	// enough to hold over the cards: old gold, rice paper, bamboo, steel, amber.
+	// 12-03: the racing set. v10 inherited Bounty's (rice paper, bamboo, steel): four lines of one board came out
+	// gold / cream / white and could not be told apart (review-1203/診斷_1203.jpg row 3). Neighbouring line
+	// indices get far-apart hues; the cream and gold of the cards' frames are kept off the first few.
 	const LINE_COLORS = [
-		0xf2c45a, UI_COLORS.paper, 0x9fd18a, 0xb7d0e0, 0xf0a65a,
-		0xe9d38a, 0xd9e6c4, 0xf6d9a0, 0xc8dceb, 0xffd27a,
-		0xe7c27d, 0xbfe0a8, 0xf4b86a, 0xe0e8ee, 0xf2c45a,
-		UI_COLORS.paper, 0x9fd18a, 0xb7d0e0,
+		0xe8452f, 0x4f86d9, 0xf2c45a, 0x3fb7a6, 0xf08a2e, 0x8fd0f0, 0x7cc062, 0xd65d9b, 0xf4ead2,
+		0xe8452f, 0x4f86d9, 0xf2c45a, 0x3fb7a6, 0xf08a2e, 0x8fd0f0, 0x7cc062, 0xd65d9b, 0xf4ead2, 0xe8452f,
 	];
 
 	// deterministic per-line jitter: same line always moves the same way, but no
@@ -119,6 +127,13 @@
 	let tickRaf = 0;
 	// crossing progress per line, 0..1, mirrors each grenade's travel
 	let crossed = $state<Record<number, number>>({});
+	// 12-03: continuous progress per line (the runner's travel), the painted rope grows to it
+	let progress = $state<Record<number, number>>({});
+	/** the painted line strip (WinRope); 'code' draws v10's stroked Graphics (dev comparison: ?line=code) */
+	// the painted stripe (hud/line_ribbon.png); a chevron tyre-tread strip was tried and dropped (busy over symbols)
+	const LINE_TEXTURE = 'hhLineRibbon';
+	const lineStyle: 'rope' | 'code' =
+		import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('line') === 'code' ? 'code' : 'rope';
 
 	const lineScale = $derived(lines.length >= 6 ? 0.7 : 1);
 
@@ -142,6 +157,12 @@
 	// animations across a board that is already spinning again.
 	let showGeneration = 0;
 
+	// the show's lit times (performance.now()): the release waits for the last cell to play its act
+	let firstLitAt = Infinity;
+	let lastLitAt = -Infinity;
+	// 0 on screen .. 1 gone: the lines and plates fade out with the cells' release (12-03)
+	const fade = new Tween(0, { duration: 0 });
+
 	const animatePositions = (positions: { reel: number; row: number }[]) => {
 		const fresh = positions.filter(
 			(p) =>
@@ -151,7 +172,36 @@
 		);
 		if (fresh.length === 0) return;
 		for (const p of fresh) animatedKeys.add(posKey(p));
-		context.eventEmitter.broadcast({ type: 'boardWithAnimateSymbols', symbolPositions: fresh });
+		const now = performance.now();
+		firstLitAt = Math.min(firstLitAt, now);
+		lastLitAt = Math.max(lastLitAt, now);
+		context.eventEmitter.broadcast({ type: 'boardWithAnimateSymbols', symbolPositions: fresh, show: winShow.id });
+	};
+
+	/**
+	 * Every cell of the show is lit: let them all go at one moment — the first lit cell's full hold, but never
+	 * before the last lit cell has played its drawn act — and fade the lines and plates out with them.
+	 */
+	const scheduleRelease = (generation: number) => {
+		const k = featureTimeScale();
+		const now = performance.now();
+		const at = Math.max(now, firstLitAt + HOLD_MS / k, lastLitAt + WIN_MIN_LIT_MS / k);
+		winShow.releaseAt = at;
+		setTimeout(() => {
+			if (generation !== showGeneration) return;
+			fade.set(1, { duration: WIN_RELEASE_MS / k, easing: cubicInOut }).then(() => {
+				if (generation !== showGeneration) return;
+				show = false;
+				lines = [];
+				crossed = {};
+				cancelAnimationFrame(tickRaf);
+				// the cells' own volleys clear the dim as they resolve; this is only the backstop
+				context.stateGame.winningCells = [];
+				// the show is over: no cell belongs to it any more (see winLinesHide)
+				winShow.cells = new Set();
+				winShow.id += 1;
+			});
+		}, Math.max(0, at - now));
 	};
 
 	const onGrenadeReel = (line: ActiveLine, reelIndex: number) => {
@@ -177,6 +227,11 @@
 			capTotal = total;
 			animatedKeys = new Set();
 			crossed = {};
+			progress = {};
+			fade.set(0, { duration: 0 });
+			firstLitAt = Infinity;
+			lastLitAt = -Infinity;
+
 			// SPEC §2.1: all lines of one symbol grow together, left to right; a
 			// second symbol's lines 0.3 s later. Turbo values from REF_TIMING.
 			const growMs = turboPick(REF_TIMING.lines.grow) * 1000;
@@ -186,6 +241,8 @@
 			const symbolOrder = [...new Set(wins.map((win) => win.symbol))];
 
 			const built: ActiveLine[] = [];
+			// every cell any line of this win pays on: a value plate never stands on one (12-03)
+			const winKeys = new Set(wins.flatMap((win) => win.positions).map(cellKeyOf));
 			wins.forEach((win, index) => {
 				const paylineRows: readonly number[] = (config.paylines as Readonly<Record<string, readonly number[]>>)[
 					String(win.lineIndex)
@@ -206,16 +263,30 @@
 					// the eye already is when the runner finishes and where the line
 					// stops — saying it at the start would put the number under the
 					// runner for the whole crossing.
+					// 12-03: the value is said where the line LEAVES the winning run — on the next cell along the line,
+					// which is not part of this win — so it never covers the symbols it is about (v10 sat it on the
+					// last winner's face). A five-of-a-kind has no such cell: its plate sits on the last card's lower
+					// edge, below the symbol.
 					plate: (() => {
 						const cells = win.positions.filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y);
 						const last = cells[cells.length - 1];
 						if (!last) return undefined;
-						// Lifted clear of the symbol's face rather than centred on it: the
-						// plate names that symbol, so covering it defeats the point.
-						return {
-							x: symbolCenterX(last.reel),
-							y: (last.row - 0.5) * SYMBOL_SIZE - SYMBOL_SIZE * 0.3,
-						};
+						// the first cell further along the line that no line of this win pays on, else the nearest such
+						// cell in the last cell's own reel (stub scan, qa/review-1203/tools/plate_scan.py: plates over a
+						// paying cell 89.5 % -> 0 % on boards with < 9 paying cells, 94.8 % -> 14 % on fuller ones)
+						for (let r = last.reel + 1; r < paylineRows.length; r++) {
+							if (!winKeys.has(cellKeyOf({ reel: r, row: paylineRows[r] + 1 }))) {
+								return { x: symbolCenterX(r), y: symbolCenterYFromPayline(paylineRows[r]) };
+							}
+						}
+						for (const d of [1, -1, 2, -2, 3, -3, 4, -4]) {
+							const row = last.row + d;
+							if (row >= 1 && row <= BOARD_DIMENSIONS.y && !winKeys.has(cellKeyOf({ reel: last.reel, row }))) {
+								return { x: symbolCenterX(last.reel), y: (row - 0.5) * SYMBOL_SIZE };
+							}
+						}
+						const lowest = SYMBOL_SIZE * BOARD_DIMENSIONS.y - PLATE.h / 2 - 2;
+						return { x: symbolCenterX(last.reel), y: Math.min(lowest, (last.row - 0.5) * SYMBOL_SIZE + SYMBOL_SIZE * 0.34) };
 					})(),
 					delay: 0,
 					travelMs: timing.travel,
@@ -224,6 +295,15 @@
 				});
 			});
 			if (built.length === 0) return;
+			// register the whole show up front (game/winShow.svelte.ts): the board dims everything else now,
+			// each cell lights as the runner crosses its reel, and all of them let go together
+			const showCells = wins
+				.flatMap((win) => win.positions)
+				.filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y);
+			winShow.id += 1;
+			winShow.cells = new Set(showCells.map(cellKeyOf));
+			winShow.releaseAt = Infinity;
+			context.stateGame.winningCells = [...new Map(showCells.map((p) => [cellKeyOf(p), { reel: p.reel, row: p.row }])).values()];
 
 			// Lines that end on the same cell would put their value plates exactly
 			// on top of one another, so three paying lines read as one. Stake
@@ -287,9 +367,16 @@
 			// safety net: anything the runners missed (padding rows are skipped by
 			// design) still gets its win animation before the round moves on
 			animatePositions(wins.flatMap((win) => win.positions));
+			scheduleRelease(generation);
 		},
 		winLinesHide: () => {
 			showGeneration += 1;
+			// a hard stop (a spin, a feature, the big-win screen): lit cells of the show let go now, and the show's
+			// membership is dropped so a later, non-show win on one of these cells (the scatter celebration) keeps
+			// its own hold instead of finding this show's past release time
+			winShow.releaseAt = performance.now();
+			winShow.cells = new Set();
+			fade.set(0, { duration: 0 });
 			show = false;
 			capTotal = undefined;
 			lines = [];
@@ -298,6 +385,9 @@
 		},
 		winLinesClear: () => {
 			showGeneration += 1;
+			// like a hide (ResumeBet clears before resuming a round): lit cells of a show must not wait forever
+			winShow.releaseAt = performance.now();
+			winShow.cells = new Set();
 			lines = [];
 			crossed = {};
 		},
@@ -329,6 +419,7 @@
 	const drawTrails = (g: PixiGraphics) => {
 		tick; // redraw every frame while the volley runs
 		g.clear();
+		if (lineStyle === 'rope') return;
 		const width = lines.length >= 6 ? 0.72 : 1;
 		for (const line of visibleLines) {
 			const p = line.done ? 1 : (crossed[line.lineIndex] ?? 0);
@@ -358,8 +449,19 @@
 
 {#if show && lines.length > 0}
 	<BoardContainer>
-		<Container zIndex={10}>
+		<Container zIndex={10} alpha={1 - fade.current}>
 			<Graphics draw={drawTrails} />
+			{#if lineStyle === 'rope'}
+				{#each visibleLines as line (`r${line.lineIndex}`)}
+					<WinRope
+						points={line.points}
+						color={line.color}
+						progress={line.done ? 1 : (progress[line.lineIndex] ?? 0)}
+						thickness={lines.length >= 6 ? 15 : 19}
+						textureKey={LINE_TEXTURE}
+					/>
+				{/each}
+			{/if}
 			{#each visibleLines as line (line.lineIndex)}
 				<WinLineRunner
 					points={line.points}
@@ -370,6 +472,7 @@
 					travelMs={line.travelMs}
 					settleMs={timing.settle}
 					onreel={(reelIndex) => onGrenadeReel(line, reelIndex)}
+					onprogress={(p) => (progress[line.lineIndex] = p)}
 					oncomplete={() => {
 						line.done = true;
 						line.doneAt = performance.now();
@@ -406,15 +509,8 @@
 			<!-- a capped board (H16): no per-line amounts, one total = the capped win -->
 			{#if capTotal !== undefined && scorePhase === 'total'}
 				<Container x={(SYMBOL_WIDTH * BOARD_DIMENSIONS.x) / 2 + SYMBOL_WIDTH * (REEL_PADDING - 0.5)} y={(SYMBOL_SIZE * BOARD_DIMENSIONS.y) / 2} zIndex={30}>
-					<Graphics
-						draw={(g) => {
-							g.clear();
-							g.roundRect(-TOTAL_PLATE.w / 2, -TOTAL_PLATE.h / 2, TOTAL_PLATE.w, TOTAL_PLATE.h, TOTAL_PLATE.r);
-							g.fill({ color: 0x140a24, alpha: 0.9 });
-							g.roundRect(-TOTAL_PLATE.w / 2, -TOTAL_PLATE.h / 2, TOTAL_PLATE.w, TOTAL_PLATE.h, TOTAL_PLATE.r);
-							g.stroke({ width: 3, color: 0xefc978, alpha: 0.95 });
-						}}
-					/>
+					<!-- 12-03 (D8): the painted amount plate (hud/amount_plate.png), not a code-drawn rounded rect -->
+					<NineSlice key="hhAmountPlate" x={-TOTAL_PLATE.w / 2} y={-TOTAL_PLATE.h / 2} width={TOTAL_PLATE.w} height={TOTAL_PLATE.h} slice={44} k={TOTAL_PLATE.h / 111} />
 					<GoldText text={bookEventAmountToCurrencyString(capTotal)} fontSize={52} maxWidth={TOTAL_PLATE.w - 28} y={0} />
 				</Container>
 			{/if}
