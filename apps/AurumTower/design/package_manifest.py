@@ -19,7 +19,7 @@ def entries(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
-    parser.add_argument('--root', type=Path, default=WORKSPACE / 'upload/WildAlchemy')
+    parser.add_argument('--root', type=Path, default=WORKSPACE / 'upload/AurumTower')
     args = parser.parse_args()
     actual = entries(args.root)
     target = args.root / 'ART-PACKAGE-SHA256.json'

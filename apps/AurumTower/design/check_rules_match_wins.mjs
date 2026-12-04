@@ -41,7 +41,7 @@ import { fileURLToPath } from 'url';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bundle = process.argv[2] && !process.argv[2].startsWith('--')
 	? path.resolve(process.argv[2])
-	: path.resolve(appRoot, '../../../upload/WildAlchemy/math');
+	: path.resolve(appRoot, '../../../upload/AurumTower/math');
 const config = (await import(path.join(appRoot, 'src/game/config.ts'))).default;
 
 const problems = [];

@@ -638,7 +638,7 @@ def s_fs_intro():
 # The nine win sounds (line_win, win_tier_*, coin_shimmer, fs_outro, win_cap)
 # moved to generate_wild_alchemy_win_v2.py on 2026-11-12 (Stake: "Win sounds
 # could be better"); main() below calls it. The v1 versions are in git history
-# and backed up in new-games/wild-alchemy/audio-win-v2/old/.
+# and backed up in new-games/aurum-tower/audio-win-v2/old/.
 
 
 def s_tension_loop():

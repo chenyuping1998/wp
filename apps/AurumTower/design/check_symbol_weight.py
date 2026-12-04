@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate: the shipped symbol cards keep the pay ladder readable by VALUE.
 
-Wild Alchemy's symbols are full-bleed square cards (new-games/wild-alchemy/art/
+Wild Alchemy's symbols are full-bleed square cards (new-games/aurum-tower/art/
 symbols-final), so the ladder is carried by how bright each card is as a whole,
 not by ink coverage on a transparent cell as in the Hard Time version of this
 check. The thresholds are the style-frame numbers in ART_REQUEST.md §0.1:

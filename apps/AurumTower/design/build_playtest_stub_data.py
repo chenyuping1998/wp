@@ -33,7 +33,7 @@ import sys
 import zstandard as zstd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# design -> WildAlchemy -> apps -> wp-alchemy -> repo root
+# design -> WildAlchemy -> apps -> wp-aurum -> repo root
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 BUNDLE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "upload", "WildAlchemy", "math")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dist", "wildalchemy-playtest", "stub-data.js")

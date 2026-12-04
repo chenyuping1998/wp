@@ -17,7 +17,7 @@ and the math bundle had none.
 This is that gate. Run it against the bundle that is about to be uploaded, not
 against the source tree, because copying is exactly where it went wrong.
 
-    python design/check_math_bundle.py ../../upload/WildAlchemy/math
+    python design/check_math_bundle.py ../../upload/AurumTower/math
 
 Checks, in the order they fail usefully:
 

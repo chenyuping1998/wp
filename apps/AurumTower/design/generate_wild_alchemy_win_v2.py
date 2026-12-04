@@ -72,7 +72,7 @@ Reproducible: one RNG per sound, seeded from SEED_V2 and the file name.
 
 Run:  /Applications/anaconda3/bin/python3 design/generate_wild_alchemy_win_v2.py [--preview]
       --preview also writes phone previews (AAC .m4a) and the before/after
-      reel to new-games/wild-alchemy/audio-win-v2/preview/.
+      reel to new-games/aurum-tower/audio-win-v2/preview/.
 """
 
 from __future__ import annotations

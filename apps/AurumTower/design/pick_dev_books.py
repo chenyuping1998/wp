@@ -2,8 +2,8 @@
 
     python design/pick_dev_books.py [bundle_dir]
 
-Default bundle: math-sdk/games/wild_alchemy/library/publish_files, falling back
-to upload/WildAlchemy/math. While the math is still Hard Time's, pass
+Default bundle: math-sdk/games/aurum_tower/library/publish_files, falling back
+to upload/AurumTower/math. While the math is still Hard Time's, pass
 upload/HardTime/math explicitly. Picks one or two books per shape so every
 presentation path can be replayed locally.
 """
@@ -33,9 +33,9 @@ def bundle_dir():
     if len(sys.argv) > 1:
         return Path(sys.argv[1]).resolve()
     for cand in (
-        ROOT / "math-sdk/games/wild_alchemy/library/publish_files",
-        ROOT / "math-sdk/games/wild_alchemy/library/books",
-        ROOT / "upload/WildAlchemy/math",
+        ROOT / "math-sdk/games/aurum_tower/library/publish_files",
+        ROOT / "math-sdk/games/aurum_tower/library/books",
+        ROOT / "upload/AurumTower/math",
     ):
         if cand.exists() and any(cand.glob("books_*")):
             return cand

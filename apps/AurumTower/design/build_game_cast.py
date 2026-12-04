@@ -7,7 +7,7 @@ attachment's centre by the crop offset, so the rig draws exactly the same pixels
 
   /Applications/anaconda3/bin/python3 design/build_game_cast.py
 
-Inputs (new-games/wild-alchemy/art/2026-11-10-characters, stand34 robe template + flask motion set):
+Inputs (new-games/aurum-tower/art/2026-11-10-characters, stand34 robe template + flask motion set):
   alchemist   mg/spine_v5/mg.json   + images/   (MG, 7 clips)   2026-11-13 motion v5 (Stake note: animations)
   homunculus  fg/spine_v5/fg.json   + images/   (FG, 12 clips)  was mg/spine/alchemist.json, fg/spine/homunculus.json
 Outputs: static/assets/castSpine43/<who>/{cast.json, cast_atlas.json, cast_atlas.png}

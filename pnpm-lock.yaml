@@ -1434,7 +1434,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/eslint-config-custom
 
-  apps/WildAlchemy:
+  apps/AurumTower:
     dependencies:
       '@esotericsoftware/spine-pixi-v8':
         specifier: 4.2.74

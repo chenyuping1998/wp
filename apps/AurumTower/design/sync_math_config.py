@@ -17,9 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, ".."))
 DEFAULT_SDK = os.path.abspath(os.path.join(APP, "..", "..", "..", "math-sdk"))
 
-GAME_ID = "wild_alchemy"
+GAME_ID = "aurum_tower"
 PROVIDER_NAME = "igs"
 FRONTEND_GAME_ID = "WildAlchemy"
+FRONTEND_GAME_NAME = "wild_alchemy"  # live build identity, kept after the folder rename
 
 # Presentation order for the paytable modal: specials first, then high to low.
 SYMBOL_ORDER = ["W", "S", "H1", "H2", "H3", "H4", "L1", "L2", "L3", "L4"]
@@ -33,7 +34,7 @@ def main():
 
     config = json.load(open(source, encoding="UTF-8"))
     config["providerName"] = PROVIDER_NAME
-    config["gameName"] = GAME_ID
+    config["gameName"] = FRONTEND_GAME_NAME
     config["gameID"] = FRONTEND_GAME_ID
 
     flat = {}

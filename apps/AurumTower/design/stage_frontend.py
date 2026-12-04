@@ -9,7 +9,7 @@ from game_settings import APP, WORKSPACE
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--build', type=Path, default=APP / 'build')
-parser.add_argument('--root', type=Path, default=WORKSPACE / 'upload/WildAlchemy')
+parser.add_argument('--root', type=Path, default=WORKSPACE / 'upload/AurumTower')
 parser.add_argument('--refresh-assets', action='append', default=[], help='Explicit asset folder/file to refresh, including first migration')
 args = parser.parse_args()
 for item in args.refresh_assets:

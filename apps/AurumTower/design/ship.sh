@@ -3,7 +3,7 @@
 #
 # Written on the FIRST packaging pass rather than after the fifth, because the
 # sequence has a dependency that is easy to get wrong by hand: the playtest stub
-# data is generated from upload/WildAlchemy/math, so step 3 must run AFTER step 2,
+# data is generated from upload/AurumTower/math, so step 3 must run AFTER step 2,
 # not before. Capo Nostra retyped this sequence five times in one session.
 #
 #   ./design/ship.sh          full pipeline, staged into upload/<Game>/ — NO zips
@@ -16,9 +16,9 @@
 set -e
 
 ROOT=/Users/stone/stake-engine
-APP=$ROOT/wp-alchemy/apps/WildAlchemy
-GAME=wild_alchemy
-NAME=WildAlchemy
+APP=$ROOT/wp-aurum/apps/AurumTower
+GAME=aurum_tower
+NAME=AurumTower
 PY=/Applications/anaconda3/envs/math-sdk/bin/python
 PLAYTEST=$ROOT/dist/wildalchemy-playtest
 
@@ -110,14 +110,14 @@ for f in sorted(glob.glob(os.path.join(src, "books_*.jsonl.zst"))):
     with open(f, "rb") as fh, open(os.path.join(dst, os.path.basename(f)[:-4]), "wb") as oh:
         zstandard.ZstdDecompressor().copy_stream(fh, oh)
 PYEOF
-python3 -I /Users/stone/stake-engine/new-games/wild-alchemy/qa/regress_books.py "$REGRESS_TMP" --l4-three 0.1 --super-start 1
+python3 -I /Users/stone/stake-engine/new-games/aurum-tower/qa/regress_books.py "$REGRESS_TMP" --l4-three 0.1 --super-start 1
 rm -rf "$REGRESS_TMP"
 
 say "3. rebuild the playtest stub data (reads step 2's output)"
 if [[ -n "$SKIP_STUB" ]]; then print "   SKIP_STUB set — stub data left as is (books unchanged)"; else $PY design/build_playtest_stub_data.py $ROOT/upload/$NAME/math $PLAYTEST/stub-data.js; fi
 
 say "4. frontend build + guards"
-cd $ROOT/wp-alchemy && pnpm --filter wild-alchemy build
+cd $ROOT/wp-aurum && pnpm --filter wild-alchemy build
 
 say "5. deploy the playtest build"
 mkdir -p $PLAYTEST

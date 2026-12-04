@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phone previews for the v2 win sounds (generate_wild_alchemy_win_v2.py).
 
-Writes to new-games/wild-alchemy/audio-win-v2/preview/ (outside the app, never
+Writes to new-games/aurum-tower/audio-win-v2/preview/ (outside the app, never
 shipped), AAC .m4a so an iPhone or Android phone plays them as they are:
 
   01_line_win.m4a .. 09_win_cap.m4a   each NEW sound once, at the volume
@@ -22,7 +22,7 @@ music by 1.0 (music and effects share the same default setting, 75 %), and a
 whole file by ONE gain only, so the balance heard is the game's.
 
 Spoken labels: macOS `say -v Meijia` (local system voice, Taiwanese Mandarin).
-Old files: new-games/wild-alchemy/audio-win-v2/old/ (the v1 set, backed up
+Old files: new-games/aurum-tower/audio-win-v2/old/ (the v1 set, backed up
 before v2 was written).
 
 Run: /Applications/anaconda3/bin/python3 design/build_win_v2_preview.py
@@ -45,7 +45,7 @@ import generate_wild_alchemy_win_v2 as v2  # noqa: E402
 
 SR = v2.SR
 APP = v2.ROOT
-WORK = APP.parents[2] / "new-games/wild-alchemy/audio-win-v2"
+WORK = APP.parents[2] / "new-games/aurum-tower/audio-win-v2"
 OLD = WORK / "old"
 OUT = WORK / "preview"
 NEW = v2.SFX

@@ -1,6 +1,6 @@
 """Wild Alchemy — HUD / UI / big-win runtime sprites from the keyed delivery.
 
-Source: new-games/wild-alchemy/art/game-ready-1110/keyed/{hud,fx,ui,icons,win}
+Source: new-games/aurum-tower/art/game-ready-1110/keyed/{hud,fx,ui,icons,win}
 (manifest.json + layout/{hud,win}.json). Output: static/assets/sprites/
 wildAlchemyHud/. Picks follow manifest.ab_recommendations.
 
@@ -31,7 +31,7 @@ import numpy as np
 from PIL import Image
 
 APP = Path(__file__).resolve().parents[1]
-SRC = Path('/Users/stone/stake-engine/new-games/wild-alchemy/art/game-ready-1110')
+SRC = Path('/Users/stone/stake-engine/new-games/aurum-tower/art/game-ready-1110')
 KEYED = SRC / 'keyed'
 OUT = APP / 'static/assets/sprites/wildAlchemyHud'
 OUT.mkdir(parents=True, exist_ok=True)

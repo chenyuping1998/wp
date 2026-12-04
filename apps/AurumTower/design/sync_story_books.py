@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-PUBLISH = ROOT.parent / "math-sdk/games/wild_alchemy/library/publish_files"
+PUBLISH = ROOT.parent / "math-sdk/games/aurum_tower/library/publish_files"
 OUT = Path(__file__).resolve().parent.parent / "src/stories/data"
 
 SAMPLE_COUNT = 12
