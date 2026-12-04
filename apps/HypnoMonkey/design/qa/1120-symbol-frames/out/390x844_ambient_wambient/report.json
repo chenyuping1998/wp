@@ -1,0 +1,338 @@
+{
+ "size": "390x844",
+ "mode": "ambient",
+ "book": "baseThrowWasted",
+ "cellPx": 57,
+ "strips": {},
+ "ambientBefore": {
+  "sprites": 30,
+  "moving": 30
+ },
+ "endAtMs": 3597.900000035763,
+ "roundCompleted": true,
+ "watchesLeft": 1,
+ "ambientAfter": {
+  "sprites": 29,
+  "moving": 29
+ },
+ "idleDrawingsAfterRound": {
+  "objects": 4,
+  "entries": 24
+ },
+ "actsAfterSpin": {
+  "H3#119": {
+   "first": 5045,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 5625
+  },
+  "H5#123": {
+   "first": 8942,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 9475
+  },
+  "H4#127": {
+   "first": 12862,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 13373
+  },
+  "H3#131": {
+   "first": 15877,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 16458
+  }
+ },
+ "drawLog": [
+  [
+   5045,
+   804,
+   119,
+   "H3",
+   "frames/h3_f2.webp",
+   282,
+   380
+  ],
+  [
+   5142,
+   810,
+   119,
+   "H3",
+   "frames/h3_f3.webp",
+   282,
+   380
+  ],
+  [
+   5225,
+   815,
+   119,
+   "H3",
+   "frames/h3_f4.webp",
+   282,
+   380
+  ],
+  [
+   5309,
+   820,
+   119,
+   "H3",
+   "frames/h3_f5.webp",
+   282,
+   380
+  ],
+  [
+   5525,
+   833,
+   119,
+   "H3",
+   "frames/h3_f6.webp",
+   282,
+   380
+  ],
+  [
+   5625,
+   839,
+   119,
+   "H3",
+   "frames/h3_f7.webp",
+   282,
+   380
+  ],
+  [
+   5727,
+   845,
+   119,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   8942,
+   1038,
+   123,
+   "H5",
+   "frames/h5_f2.webp",
+   339,
+   437
+  ],
+  [
+   9040,
+   1044,
+   123,
+   "H5",
+   "frames/h5_f3.webp",
+   339,
+   437
+  ],
+  [
+   9110,
+   1048,
+   123,
+   "H5",
+   "frames/h5_f4.webp",
+   339,
+   437
+  ],
+  [
+   9192,
+   1053,
+   123,
+   "H5",
+   "frames/h5_f5.webp",
+   339,
+   437
+  ],
+  [
+   9392,
+   1065,
+   123,
+   "H5",
+   "frames/h5_f6.webp",
+   339,
+   437
+  ],
+  [
+   9475,
+   1070,
+   123,
+   "H5",
+   "frames/h5_f7.webp",
+   339,
+   437
+  ],
+  [
+   9592,
+   1077,
+   123,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   12862,
+   1273,
+   127,
+   "H4",
+   "frames/h4_f2.webp",
+   55,
+   380
+  ],
+  [
+   12940,
+   1278,
+   127,
+   "H4",
+   "frames/h4_f3.webp",
+   55,
+   381
+  ],
+  [
+   13008,
+   1282,
+   127,
+   "H4",
+   "frames/h4_f4.webp",
+   55,
+   381
+  ],
+  [
+   13075,
+   1286,
+   127,
+   "H4",
+   "frames/h4_f5.webp",
+   55,
+   381
+  ],
+  [
+   13273,
+   1298,
+   127,
+   "H4",
+   "frames/h4_f6.webp",
+   55,
+   381
+  ],
+  [
+   13373,
+   1304,
+   127,
+   "H4",
+   "frames/h4_f7.webp",
+   54,
+   380
+  ],
+  [
+   13476,
+   1310,
+   127,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   15877,
+   1454,
+   131,
+   "H3",
+   "frames/h3_f2.webp",
+   282,
+   437
+  ],
+  [
+   15974,
+   1460,
+   131,
+   "H3",
+   "frames/h3_f3.webp",
+   282,
+   437
+  ],
+  [
+   16057,
+   1465,
+   131,
+   "H3",
+   "frames/h3_f4.webp",
+   282,
+   437
+  ],
+  [
+   16141,
+   1470,
+   131,
+   "H3",
+   "frames/h3_f5.webp",
+   282,
+   437
+  ],
+  [
+   16358,
+   1483,
+   131,
+   "H3",
+   "frames/h3_f6.webp",
+   282,
+   437
+  ],
+  [
+   16458,
+   1489,
+   131,
+   "H3",
+   "frames/h3_f7.webp",
+   282,
+   437
+  ]
+ ],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 18.5,
+ "frameMsMax": 31.1,
+ "framesOver70": 0,
+ "scatterLandings": {
+  "booksServed": [
+   6
+  ],
+  "expectedFromBooks": 0,
+  "inReveals": 0,
+  "incomingInTumbles": 0,
+  "loggedSActs": 0,
+  "loggedSActsComplete": 0,
+  "notComplete": []
+ },
+ "problems": [
+  "WARNING PixiJS Warning:  unknown transform action closePath"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "warning PixiJS Warning:  unknown transform action closePath"
+ ],
+ "plaques": {
+  "up": 0,
+  "seen": []
+ },
+ "events": [
+  [
+   2212,
+   "hypnoThrow",
+   ""
+  ]
+ ],
+ "sWatch": [],
+ "meshFrames": 0,
+ "meshNames": {},
+ "windowTop": 296,
+ "pitch": 56,
+ "steps": [],
+ "mockLog": 1
+}

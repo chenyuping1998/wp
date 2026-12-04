@@ -1,0 +1,8 @@
+{
+  "src/game/config.ts": "ea37f7cf80711159ec0c3dc71448a91fe5e66b2731f2afd6a8de25bab4a537ae",
+  "src/game/audioManifest.ts": "dc802f072ce0794d1113024cd4df25412e9113d8cdc954021759047221a819ea",
+  "src/game/hypnoAssistantData.json": "a11691d4aad834c310452742885435a532b29deea6cca3e4f402e93c24340229",
+  "src/game/hypnoCastAtlas.json": "6f391f1359254753baa59f11eb488721446a5b1bf83736fd6850b6616ce9a5ff",
+  "static/assets/sprites/hypnoCast/mg-atlas.png": "0350ba1eae766fa92f7dec2ff7e699349a77f65183e8e164b4877f9a760e2571",
+  "static/assets/sprites/hypnoCast/fg-atlas.png": "b980f2e42492968f72551b8ece4d568ca0ae563964a5d6ce03d9dad70031c976"
+}

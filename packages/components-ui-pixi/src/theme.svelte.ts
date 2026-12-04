@@ -571,6 +571,12 @@ export const uiTheme = $state({
 	// owns how it fits each one. Undefined for every game that does not set it,
 	// which keeps the built-in layouts exactly as they were.
 	customLayout: undefined as Component<LayoutUiProps> | undefined,
+	// With customLayout: the game's bar also serves a replay the game has NOT taken over
+	// (stateReplay.enabled false), instead of the template's centred WIN/BET stack — on a game
+	// whose board reaches low, that stack sits on the board frame (Dragon Tide, 2026-11-11).
+	// The component then hides its own bet controls when stateUi.config.mode is 'replay'.
+	// False for every game that does not set it.
+	customLayoutOwnsReplay: false,
 
 	// Portrait spin row: menu and Buy Bonus sit this far either side of centre
 	// (main-layout units). 470 was sized for the original round buttons; a larger

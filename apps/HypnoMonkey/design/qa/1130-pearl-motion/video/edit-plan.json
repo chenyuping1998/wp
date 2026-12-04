@@ -1,0 +1,90 @@
+{
+  "speed": 1,
+  "original_audio": true,
+  "segments": [
+    {
+      "name": "symbol-H1",
+      "title": "圖騰中獎｜禮帽彈起",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H1.webm",
+      "start": 1.167,
+      "duration": 4.414
+    },
+    {
+      "name": "symbol-H2",
+      "title": "圖騰中獎｜棒棒糖回彈",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H2.webm",
+      "start": 1.156,
+      "duration": 4.413
+    },
+    {
+      "name": "symbol-H3",
+      "title": "圖騰中獎｜水晶球旋動",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H3.webm",
+      "start": 1.16,
+      "duration": 4.406
+    },
+    {
+      "name": "symbol-H4",
+      "title": "圖騰中獎｜鈴鐺擺動",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H4.webm",
+      "start": 1.156,
+      "duration": 4.406
+    },
+    {
+      "name": "symbol-H5",
+      "title": "圖騰中獎｜香蕉展開",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H5.webm",
+      "start": 1.181,
+      "duration": 4.413
+    },
+    {
+      "name": "cascade-normal",
+      "title": "一般速度｜完整連消與補位",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/cascade-normal.webm",
+      "start": 0,
+      "duration": 16.282
+    },
+    {
+      "name": "cascade-turbo",
+      "title": "快轉｜圖騰、報獎框與消除同步",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/cascade-turbo.webm",
+      "start": 0,
+      "duration": 7.348
+    },
+    {
+      "name": "watch-heavy",
+      "title": "高倍數懷錶｜揭曉、結算與大獎",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/watch-heavy.webm",
+      "start": 0,
+      "duration": 22.181
+    },
+    {
+      "name": "free-spins",
+      "title": "免費遊戲｜進場與換角",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/free-spins.webm",
+      "start": 4.17,
+      "duration": 14.201
+    },
+    {
+      "name": "free-spins",
+      "title": "免費遊戲｜TOTAL 15x → 23x",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/free-spins.webm",
+      "start": 57.629,
+      "duration": 8.006
+    },
+    {
+      "name": "free-spins",
+      "title": "免費遊戲｜結算與返回主遊戲",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/free-spins.webm",
+      "start": 112.335,
+      "duration": 7.059
+    },
+    {
+      "name": "mobile-turbo",
+      "title": "手機直式｜快轉連消",
+      "source": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/mobile/mobile-turbo.webm",
+      "start": 0,
+      "duration": 7.379
+    }
+  ]
+}

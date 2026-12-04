@@ -1,0 +1,41 @@
+book baseDeadHeavy at 1024x768, rAF 61/s, round over
+   0.00  hotKey
+   0.00  soundPressBet
+   0.00  bet
+   0.00  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.09  hotKey
+   0.63  scatterWinsHide
+   0.63  hypnoWatchClear
+   0.63  hypnoWatchReveal
+   0.63  medusaAction gaze
+   0.63  soundMedusa gaze
+   0.63  soundScatterCounterClear
+   0.93  boardFrameImpact
+   0.93  ♪ sfx_reel_stop 1.00 x0.96
+   1.08  boardFrameImpact
+   1.08  ♪ sfx_reel_stop 1.00 x0.98
+   1.23  boardFrameImpact
+   1.23  ♪ sfx_reel_stop 1.00
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.53  boardFrameImpact
+   1.53  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  boardFrameImpact
+   1.68  ♪ sfx_reel_stop 1.00 x1.05
+   2.08  hypnoWatchSettle (await)
+   2.08  soundMedusa gazeBeam
+   2.08  ♪ sfx_gaze_beam 0.75
+   2.16  soundOnce sfx_wild_explode
+   2.16  ♪ sfx_crumble 0.70
+   2.46  soundMedusa orbHit
+   2.46  ♪ sfx_orb_hit_l 1.00
+   3.16  hypnoWatchSettle done 1.08 s
+   3.16  hypnoThrow (await)
+   3.16  medusaAction gaze_dud
+   3.16  soundMedusa annoyed
+   3.48  soundMedusa orbCrack
+   3.48  ♪ sfx_orb_crack 0.85
+   3.85  hypnoThrow done 0.69 s
+   4.47  stopButtonEnable
+page errors: none

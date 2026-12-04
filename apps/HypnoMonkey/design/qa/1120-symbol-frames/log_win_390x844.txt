@@ -1,0 +1,7 @@
+boot 0 30
+loading screen up: false
+cell px 57
+scatter landings {"booksServed":[0],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":0,"loggedSActsComplete":0,"notComplete":[]}
+acts {}
+ghosts 0 frame ms median/p95/max 16.6 18.5 49.1 >70ms 0 round completed true books served 1
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

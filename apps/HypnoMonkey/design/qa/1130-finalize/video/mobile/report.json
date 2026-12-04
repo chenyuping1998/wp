@@ -1,0 +1,277 @@
+{
+  "size": "390x844",
+  "report": [
+    {
+      "name": "mobile-turbo",
+      "book": "baseTumbleChain",
+      "turbo": true,
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 327.80000019073486,
+          "type": "hotKey"
+        },
+        {
+          "t": 328,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 328.2000000476837,
+          "type": "bet"
+        },
+        {
+          "t": 328.90000009536743,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 406,
+          "type": "hotKey"
+        },
+        {
+          "t": 498.40000009536743,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 499,
+          "type": "medusaPose"
+        },
+        {
+          "t": 499.10000014305115,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 499.2000000476837,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 733,
+          "type": "soundOnce"
+        },
+        {
+          "t": 733.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 733.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 733.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 733.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 733.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 916.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 916.4000000953674,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 1100.5,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 1421.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 1451.6000001430511,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 1499.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1932,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1965.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2014.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2031.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2130.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2222.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2222.100000143051,
+          "type": "scatterWinsShow",
+          "won": [
+            "L1",
+            "H3"
+          ]
+        },
+        {
+          "t": 2408.100000143051,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 2729.2000000476837,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 2759.9000000953674,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 2811.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3331.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3331.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3332,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3347.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3431.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3447,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3543,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3543.100000143051,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 3725.2000000476837,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 4051.300000190735,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 4078.300000190735,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 4127.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4615.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4647.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4664.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4780.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4871.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4871.400000095367,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 5053.200000047684,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 5374.900000095367,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 5398.900000095367,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 5446.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5881.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5881.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5913.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5996,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6046.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6438.700000047684,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 397,
+      "gameType": "basegame",
+      "frameMedian": 16.700000047683716,
+      "frameP95": 18.5,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-finalize/video/mobile/mobile-turbo.webm"
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "productionAssetsUnchanged": true
+}

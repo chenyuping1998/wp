@@ -38,9 +38,20 @@
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
 	import ReplayIntro from './ReplayIntro.svelte';
 	import Transition from './Transition.svelte';
+	import { boardShake } from '../game/boardShake.svelte';
 
 	const context = getContext();
+	// self-check 11-18 [195]: on a narrow canvas (pop-out S 400x225, portrait) the clock line's
+	// game name ran into the painted HYPNO wordmark; there the clock stands alone (as Capo Nostra)
+	const hideName = $derived(context.stateLayoutDerived.canvasSizes().width < 600);
 
+	// x100+ watch: the whole picture is knocked once (boardShake.joltScene, ATG 戰神賽特 red ball)
+	$effect(() => {
+		context.stateApp.pixiApplication?.stage.position.set(boardShake.stageX, boardShake.stageY);
+	});
+
+	// local QA only: headless timeline / capture scripts listen on the event bus (stripped from builds)
+	if (import.meta.env.DEV) (globalThis as typeof globalThis & { __hypnoEmit?: unknown }).__hypnoEmit = context.eventEmitter;
 
 	onMount(() => (context.stateLayout.showLoadingScreen = true));
 
@@ -94,7 +105,7 @@
 
 		<UI>
 			{#snippet gameName()}
-				<Container scale={0.62}><UiGameName name="HYPNO MONKEY" /></Container>
+				<Container scale={0.62}><UiGameName name={hideName ? '' : 'HYPNO MONKEY'} /></Container>
 			{/snippet}
 			{#snippet logo()}
 				<!-- The painted wordmark is mounted on the fixed board frame. -->
@@ -104,15 +115,15 @@
 		<FreeSpinIntro />
 		<FreeSpinCounter />
 		<FreeSpinOutro />
-
-		<!--
-			Last, so its dimming layer and its press target sit over everything the
-			round draws. Inert unless ?replay=true.
-		-->
-		<ReplayIntro />
 		<Transition />
 	{/if}
 </App>
+
+<!--
+	The replay card is DOM (Stake review of Delft Tulips 2026-12-03: laid out like the
+	example card), so it lives outside <App>, over the canvas. Inert unless ?replay=true.
+-->
+<ReplayIntro />
 
 
 <Modals>

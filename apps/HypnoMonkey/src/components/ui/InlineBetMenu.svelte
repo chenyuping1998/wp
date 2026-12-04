@@ -17,9 +17,13 @@
  let more=$state(false);
  const checkMore=()=>{more=!!grid&&grid.scrollHeight-grid.scrollTop-grid.clientHeight>4;};
  const close=()=>stateModal.modal=null;
+ // self-check 2026-11-14 [194] (from Static Shift): the list opens on the bar's pointerup; on touch the same tap's
+ // compatibility click lands ~80 ms later on the backdrop and closed it at once — a backdrop click that soon is ignored
+ let openedAt=0;
+ const closeFromBackdrop=()=>{if(performance.now()-openedAt<450)return;close();};
  const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight});};
  const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});};
- $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();checkMore();});}});
+ $effect(()=>{if(open){openedAt=performance.now();measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();checkMore();});}});
  const keys=(e:KeyboardEvent)=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){
   const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
@@ -28,7 +32,7 @@
 <svelte:window onresize={()=>requestAnimationFrame(measure)} onkeydown={keys}/>
 {#if open}
  <div class="bet-layer" style:z-index={zIndex.modal}>
-  <button class="bet-backdrop" aria-label="Close amount menu" onclick={close}></button>
+  <button class="bet-backdrop" aria-label="Close amount menu" onclick={closeFromBackdrop}></button>
   <div class="bet-panel" bind:this={panel} role="dialog" aria-modal="true" aria-labelledby="inline-bet-title" tabindex="-1" style:left={`${box.left}px`} style:top={`${box.top}px`} style:width={`${box.width}px`} style:max-height={`${box.height}px`}>
    <header><h2 id="inline-bet-title">{i18nDerived.betAmount()}</h2><button class="bet-close" aria-label="Close" onclick={close}>×</button></header>
    <div class="bet-current">{stateUrlDerived.social()?'PLAY AMOUNT':'BASE BET'} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>

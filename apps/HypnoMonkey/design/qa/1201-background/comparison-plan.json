@@ -1,0 +1,79 @@
+[
+  {
+    "title": "桌機｜主遊戲待機",
+    "size": "1280x800",
+    "scenario": "feature",
+    "start_seconds": [
+      0.65,
+      0.65
+    ],
+    "duration": 4.0,
+    "file": "chapter-00.mp4"
+  },
+  {
+    "title": "桌機｜免費遊戲舞台",
+    "size": "1280x800",
+    "scenario": "feature",
+    "start_seconds": [
+      17.9775,
+      17.9585
+    ],
+    "duration": 5.5,
+    "file": "chapter-01.mp4"
+  },
+  {
+    "title": "4:3｜免費遊戲舞台",
+    "size": "1024x768",
+    "scenario": "feature",
+    "start_seconds": [
+      17.8585,
+      17.85460000014305
+    ],
+    "duration": 4.5,
+    "file": "chapter-02.mp4"
+  },
+  {
+    "title": "手機直式｜主遊戲待機",
+    "size": "390x844",
+    "scenario": "feature",
+    "start_seconds": [
+      0.65,
+      0.65
+    ],
+    "duration": 4.0,
+    "file": "chapter-03.mp4"
+  },
+  {
+    "title": "手機直式｜免費遊戲舞台",
+    "size": "390x844",
+    "scenario": "feature",
+    "start_seconds": [
+      18.060599999904632,
+      18.27259999990463
+    ],
+    "duration": 5.5,
+    "file": "chapter-04.mp4"
+  },
+  {
+    "title": "手機直式｜免費遊戲讀倍數",
+    "size": "390x844",
+    "scenario": "feature",
+    "start_seconds": [
+      37.06059999990463,
+      37.27259999990463
+    ],
+    "duration": 5.0,
+    "file": "chapter-05.mp4"
+  },
+  {
+    "title": "桌機｜百倍懷錶與結算",
+    "size": "1280x800",
+    "scenario": "watch",
+    "start_seconds": [
+      10.264599999904632,
+      10.242900000095368
+    ],
+    "duration": 6.0,
+    "file": "chapter-06.mp4"
+  }
+]

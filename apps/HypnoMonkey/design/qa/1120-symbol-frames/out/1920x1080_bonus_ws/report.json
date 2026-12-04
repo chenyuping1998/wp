@@ -1,0 +1,1403 @@
+{
+ "size": "1920x1080",
+ "mode": "bonus",
+ "book": "baseTrigger",
+ "cellPx": 132,
+ "strips": {},
+ "plaquePresses": [
+  7.2,
+  111.6,
+  113.2
+ ],
+ "endAtMs": 116179.10000002384,
+ "roundCompleted": true,
+ "actsAfterSpin": {
+  "S#64": {
+   "first": 976,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1210
+  },
+  "S#68": {
+   "first": 1128,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1343
+  },
+  "S#78": {
+   "first": 1327,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1527
+  },
+  "S#80": {
+   "first": 1394,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1627
+  },
+  "S#82": {
+   "first": 1494,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1660
+  },
+  "S#86": {
+   "first": 1660,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1927
+  },
+  "S#94": {
+   "first": 2377,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 2610
+  },
+  "S#108": {
+   "first": 2726,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 2961
+  },
+  "S#120": {
+   "first": 2777,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 2927
+  },
+  "S#124": {
+   "first": 2994,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 3279
+  },
+  "S#992": {
+   "first": 49440,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 49673
+  },
+  "S#1016": {
+   "first": 49806,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 49974
+  },
+  "S#1059": {
+   "first": 51307,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 51523
+  },
+  "S#1071": {
+   "first": 51592,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 51808
+  },
+  "S#1081": {
+   "first": 51708,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 51841
+  },
+  "S#1085": {
+   "first": 51873,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 52125
+  }
+ },
+ "drawLog": [
+  [
+   976,
+   59,
+   64,
+   "S",
+   "frames/s_f2.webp",
+   632,
+   598
+  ],
+  [
+   1059,
+   64,
+   64,
+   "S",
+   "frames/s_f3.webp",
+   632,
+   621
+  ],
+  [
+   1128,
+   68,
+   64,
+   "S",
+   "frames/s_f4.webp",
+   632,
+   612
+  ],
+  [
+   1128,
+   68,
+   68,
+   "S",
+   "frames/s_f2.webp",
+   765,
+   598
+  ],
+  [
+   1194,
+   72,
+   68,
+   "S",
+   "frames/s_f3.webp",
+   765,
+   621
+  ],
+  [
+   1210,
+   73,
+   64,
+   "S",
+   "frames/s_f5.webp",
+   632,
+   614
+  ],
+  [
+   1259,
+   76,
+   68,
+   "S",
+   "frames/s_f4.webp",
+   765,
+   613
+  ],
+  [
+   1327,
+   80,
+   78,
+   "S",
+   "frames/s_f5.webp",
+   632,
+   614
+  ],
+  [
+   1327,
+   80,
+   64,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1343,
+   81,
+   68,
+   "S",
+   "frames/s_f5.webp",
+   765,
+   613
+  ],
+  [
+   1394,
+   84,
+   80,
+   "S",
+   "frames/s_f2.webp",
+   897,
+   199
+  ],
+  [
+   1427,
+   86,
+   78,
+   "S",
+   "frames/s_f6.webp",
+   632,
+   614
+  ],
+  [
+   1460,
+   88,
+   80,
+   "S",
+   "frames/s_f3.webp",
+   897,
+   223
+  ],
+  [
+   1494,
+   90,
+   82,
+   "S",
+   "frames/s_f5.webp",
+   765,
+   614
+  ],
+  [
+   1494,
+   90,
+   68,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1527,
+   92,
+   78,
+   "S",
+   "frames/s_f7.webp",
+   632,
+   614
+  ],
+  [
+   1544,
+   93,
+   80,
+   "S",
+   "frames/s_f4.webp",
+   897,
+   213
+  ],
+  [
+   1560,
+   94,
+   82,
+   "S",
+   "frames/s_f6.webp",
+   765,
+   614
+  ],
+  [
+   1627,
+   98,
+   80,
+   "S",
+   "frames/s_f5.webp",
+   897,
+   215
+  ],
+  [
+   1627,
+   98,
+   78,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1660,
+   100,
+   82,
+   "S",
+   "frames/s_f7.webp",
+   765,
+   614
+  ],
+  [
+   1660,
+   100,
+   86,
+   "S",
+   "frames/s_f5.webp",
+   897,
+   215
+  ],
+  [
+   1660,
+   100,
+   80,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1760,
+   106,
+   82,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1827,
+   110,
+   86,
+   "S",
+   "frames/s_f6.webp",
+   897,
+   215
+  ],
+  [
+   1927,
+   116,
+   86,
+   "S",
+   "frames/s_f7.webp",
+   897,
+   215
+  ],
+  [
+   2026,
+   122,
+   86,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   2377,
+   143,
+   94,
+   "S",
+   "frames/s_f2.webp",
+   1163,
+   731
+  ],
+  [
+   2461,
+   148,
+   94,
+   "S",
+   "frames/s_f3.webp",
+   1163,
+   755
+  ],
+  [
+   2527,
+   152,
+   94,
+   "S",
+   "frames/s_f4.webp",
+   1163,
+   745
+  ],
+  [
+   2610,
+   157,
+   94,
+   "S",
+   "frames/s_f5.webp",
+   1163,
+   747
+  ],
+  [
+   2726,
+   164,
+   108,
+   "S",
+   "frames/s_f2.webp",
+   1030,
+   337
+  ],
+  [
+   2777,
+   167,
+   120,
+   "S",
+   "frames/s_f5.webp",
+   1163,
+   747
+  ],
+  [
+   2777,
+   167,
+   94,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   2792,
+   168,
+   108,
+   "S",
+   "frames/s_f3.webp",
+   1030,
+   356
+  ],
+  [
+   2827,
+   170,
+   120,
+   "S",
+   "frames/s_f6.webp",
+   1163,
+   747
+  ],
+  [
+   2860,
+   172,
+   108,
+   "S",
+   "frames/s_f4.webp",
+   1030,
+   345
+  ],
+  [
+   2927,
+   176,
+   120,
+   "S",
+   "frames/s_f7.webp",
+   1163,
+   747
+  ],
+  [
+   2961,
+   178,
+   108,
+   "S",
+   "frames/s_f5.webp",
+   1030,
+   348
+  ],
+  [
+   2994,
+   180,
+   124,
+   "S",
+   "frames/s_f5.webp",
+   1030,
+   348
+  ],
+  [
+   2994,
+   180,
+   108,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3026,
+   182,
+   120,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3161,
+   190,
+   124,
+   "S",
+   "frames/s_f6.webp",
+   1030,
+   348
+  ],
+  [
+   3279,
+   197,
+   124,
+   "S",
+   "frames/s_f7.webp",
+   1030,
+   348
+  ],
+  [
+   3363,
+   202,
+   124,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   49440,
+   2967,
+   992,
+   "S",
+   "frames/s_f2.webp",
+   1163,
+   598
+  ],
+  [
+   49525,
+   2972,
+   992,
+   "S",
+   "frames/s_f3.webp",
+   1163,
+   621
+  ],
+  [
+   49591,
+   2976,
+   992,
+   "S",
+   "frames/s_f4.webp",
+   1163,
+   612
+  ],
+  [
+   49673,
+   2981,
+   992,
+   "S",
+   "frames/s_f5.webp",
+   1163,
+   614
+  ],
+  [
+   49806,
+   2989,
+   1016,
+   "S",
+   "frames/s_f5.webp",
+   1163,
+   614
+  ],
+  [
+   49806,
+   2989,
+   992,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   49892,
+   2994,
+   1016,
+   "S",
+   "frames/s_f6.webp",
+   1163,
+   614
+  ],
+  [
+   49974,
+   2999,
+   1016,
+   "S",
+   "frames/s_f7.webp",
+   1164,
+   614
+  ],
+  [
+   50093,
+   3006,
+   1016,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   51307,
+   3079,
+   1059,
+   "S",
+   "frames/s_f2.webp",
+   897,
+   731
+  ],
+  [
+   51391,
+   3084,
+   1059,
+   "S",
+   "frames/s_f3.webp",
+   897,
+   754
+  ],
+  [
+   51440,
+   3087,
+   1059,
+   "S",
+   "frames/s_f4.webp",
+   897,
+   746
+  ],
+  [
+   51523,
+   3092,
+   1059,
+   "S",
+   "frames/s_f5.webp",
+   897,
+   746
+  ],
+  [
+   51592,
+   3096,
+   1071,
+   "S",
+   "frames/s_f2.webp",
+   1030,
+   332
+  ],
+  [
+   51658,
+   3100,
+   1071,
+   "S",
+   "frames/s_f3.webp",
+   1030,
+   356
+  ],
+  [
+   51708,
+   3103,
+   1081,
+   "S",
+   "frames/s_f5.webp",
+   897,
+   747
+  ],
+  [
+   51708,
+   3103,
+   1059,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   51726,
+   3104,
+   1071,
+   "S",
+   "frames/s_f4.webp",
+   1030,
+   347
+  ],
+  [
+   51741,
+   3105,
+   1081,
+   "S",
+   "frames/s_f6.webp",
+   897,
+   747
+  ],
+  [
+   51808,
+   3109,
+   1071,
+   "S",
+   "frames/s_f5.webp",
+   1030,
+   347
+  ],
+  [
+   51841,
+   3111,
+   1081,
+   "S",
+   "frames/s_f7.webp",
+   897,
+   747
+  ],
+  [
+   51873,
+   3113,
+   1085,
+   "S",
+   "frames/s_f5.webp",
+   1030,
+   348
+  ],
+  [
+   51873,
+   3113,
+   1071,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   51940,
+   3117,
+   1081,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   52040,
+   3123,
+   1085,
+   "S",
+   "frames/s_f6.webp",
+   1030,
+   348
+  ],
+  [
+   52125,
+   3128,
+   1085,
+   "S",
+   "frames/s_f7.webp",
+   1030,
+   348
+  ],
+  [
+   52226,
+   3134,
+   1085,
+   "",
+   "gone",
+   null,
+   null
+  ]
+ ],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 18.8,
+ "frameMsMax": 53.4,
+ "framesOver70": 0,
+ "scatterLandings": {
+  "booksServed": [
+   19
+  ],
+  "expectedFromBooks": 9,
+  "inReveals": 8,
+  "incomingInTumbles": 1,
+  "loggedSActs": 16,
+  "loggedSActsComplete": 0,
+  "notComplete": [
+   "S#64:2345@976",
+   "S#68:2345@1128",
+   "S#78:567@1327",
+   "S#80:2345@1394",
+   "S#82:567@1494",
+   "S#86:567@1660",
+   "S#94:2345@2377",
+   "S#108:2345@2726",
+   "S#120:567@2777",
+   "S#124:567@2994",
+   "S#992:2345@49440",
+   "S#1016:567@49806",
+   "S#1059:2345@51307",
+   "S#1071:2345@51592",
+   "S#1081:567@51708",
+   "S#1085:567@51873"
+  ]
+ },
+ "problems": [
+  "WARNING PixiJS Warning:  unknown transform action closePath",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:99:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:100:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:101:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:103:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "WARNING     at Object.drawRings [as draw] (http://127.0.0.1:3047/src/components/FxBurst.svelte:90:6)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/.vite/",
+  "WARNING     at Object.drawRays [as draw] (http://127.0.0.1:3047/src/components/BigWinFx.svelte:86:6)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/.vite/"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "warning PixiJS Warning:  unknown transform action closePath",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#beginFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:99:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRoundedRect has been renamed to Graphics#roundRect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:100:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#endFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:101:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#lineStyle is no longer needed. Use Graphics#setStrokeStyle to set the stroke style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:103:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawCircle has been renamed to Graphics#circle\nDeprecated since v8.0.0",
+  "warning     at Object.drawRings [as draw] (http://127.0.0.1:3047/src/components/FxBurst.svelte:90:6)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/.vite/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawPolygon has been renamed to Graphics#poly\nDeprecated since v8.0.0",
+  "warning     at Object.drawRays [as draw] (http://127.0.0.1:3047/src/components/BigWinFx.svelte:86:6)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/.vite/",
+  "endGroup console.groupEnd",
+  "warning PixiJS Warning:  unknown transform action closePath"
+ ],
+ "plaques": {
+  "up": 0,
+  "seen": [
+   "freeSpinIntroShow",
+   "freeSpinOutroShow"
+  ]
+ },
+ "events": [
+  [
+   3413,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   4131,
+   "scatterBurst",
+   ""
+  ],
+  [
+   4132,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   4519,
+   "scatterBurst",
+   ""
+  ],
+  [
+   4521,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   4639,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   4765,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   4880,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   5008,
+   "boardWithAnimateSymbols",
+   ""
+  ],
+  [
+   6029,
+   "freeSpinIntroShow",
+   ""
+  ],
+  [
+   9465,
+   "freeSpinCounterUpdate",
+   1
+  ],
+  [
+   10146,
+   "freeSpinCounterUpdate",
+   1
+  ],
+  [
+   12211,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   13518,
+   "tumbleRun",
+   "[[\"L4\",\"L2\",\"L2\",\"H3\"],[\"L1\",\"L1\",\"L2\"],[],[\"H3\"],[\"L2\"],[]]"
+  ],
+  [
+   15198,
+   "freeSpinCounterUpdate",
+   2
+  ],
+  [
+   17277,
+   "freeSpinCounterUpdate",
+   3
+  ],
+  [
+   19478,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   20179,
+   "freeSpinCounterUpdate",
+   4
+  ],
+  [
+   22246,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   23554,
+   "tumbleRun",
+   "[[\"H1\",\"H1\"],[\"L4\"],[\"H5\",\"L3\",\"L3\",\"H3\"],[],[\"L1\",\"L1\",\"L4\",\"L1\"],[]]"
+  ],
+  [
+   25349,
+   "freeSpinCounterUpdate",
+   5
+  ],
+  [
+   27429,
+   "freeSpinCounterUpdate",
+   6
+  ],
+  [
+   29510,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   30814,
+   "tumbleRun",
+   "[[\"H4\"],[],[\"L1\"],[\"H3\",\"H5\"],[\"L1\",\"H3\"],[\"H1\",\"H4\",\"H4\"]]"
+  ],
+  [
+   32495,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   33808,
+   "tumbleRun",
+   "[[],[\"L1\",\"L1\",\"L1\"],[\"L4\",\"H5\",\"H5\"],[\"H3\"],[\"L1\"],[]]"
+  ],
+  [
+   35743,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   40629,
+   "freeSpinCounterUpdate",
+   7
+  ],
+  [
+   42695,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   43998,
+   "tumbleRun",
+   "[[\"L2\"],[],[],[\"H3\",\"H2\"],[\"L1\",\"L3\",\"L3\"],[\"H5\",\"H5\"]]"
+  ],
+  [
+   45794,
+   "freeSpinCounterUpdate",
+   8
+  ],
+  [
+   47876,
+   "freeSpinCounterUpdate",
+   9
+  ],
+  [
+   49942,
+   "freeSpinCounterUpdate",
+   10
+  ],
+  [
+   53063,
+   "freeSpinCounterUpdate",
+   11
+  ],
+  [
+   55144,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   56453,
+   "tumbleRun",
+   "[[\"H3\"],[\"H2\",\"H2\"],[\"L1\",\"L1\"],[],[\"L2\",\"L2\",\"L4\"],[]]"
+  ],
+  [
+   58192,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   62875,
+   "freeSpinCounterUpdate",
+   12
+  ],
+  [
+   64927,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   66239,
+   "tumbleRun",
+   "[[],[\"H3\",\"H3\"],[\"L4\"],[],[\"L2\",\"L2\"],[\"H5\",\"L2\",\"L2\"]]"
+  ],
+  [
+   68078,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   69397,
+   "tumbleRun",
+   "[[],[\"H4\",\"L1\"],[\"L4\",\"L4\"],[\"H3\",\"H2\",\"L3\"],[\"L2\"],[]]"
+  ],
+  [
+   71136,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   72446,
+   "tumbleRun",
+   "[[],[],[],[],[\"H1\",\"H1\",\"L1\",\"L1\"],[\"H2\",\"L3\",\"L1\",\"L1\"]]"
+  ],
+  [
+   74261,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   75569,
+   "tumbleRun",
+   "[[\"L4\",\"L1\",\"L1\"],[\"L3\",\"L3\"],[\"L3\",\"L3\",\"L3\"],[\"L1\",\"L3\",\"H3\"],[\"H3\",\"H1\"],[\"L4\",\"L1\",\"H2\"]]"
+  ],
+  [
+   77408,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   78719,
+   "tumbleRun",
+   "[[\"H2\"],[\"L1\"],[\"L3\",\"L3\"],[\"L3\",\"L2\"],[],[\"L4\",\"L4\"]]"
+  ],
+  [
+   80461,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   81778,
+   "tumbleRun",
+   "[[\"H5\",\"H5\",\"H2\"],[\"L1\",\"L1\"],[\"H4\",\"L1\",\"H4\"],[],[],[\"H4\",\"H2\"]]"
+  ],
+  [
+   83561,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   88541,
+   "winShow",
+   ""
+  ],
+  [
+   100071,
+   "freeSpinCounterUpdate",
+   13
+  ],
+  [
+   102126,
+   "scatterWinsShow",
+   ""
+  ],
+  [
+   103438,
+   "tumbleRun",
+   "[[\"L1\"],[\"S\",\"L1\"],[],[\"H4\"],[\"L4\",\"H5\"],[\"H5\",\"H5\",\"L3\"]]"
+  ],
+  [
+   105263,
+   "freeSpinCounterUpdate",
+   14
+  ],
+  [
+   107340,
+   "freeSpinCounterUpdate",
+   15
+  ],
+  [
+   109560,
+   "hypnoThrow",
+   ""
+  ],
+  [
+   110768,
+   "freeSpinOutroShow",
+   ""
+  ]
+ ],
+ "sWatch": [
+  [
+   "tumble",
+   103437.70000004768
+  ],
+  [
+   1330,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1360,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1407,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1440,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1488,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1520,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1571,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1604,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1648,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1681,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1729,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1762,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1809,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1841,
+   1,
+   0,
+   "static",
+   -49,
+   "stopped",
+   ""
+  ],
+  [
+   1888,
+   1,
+   0,
+   "static",
+   -49,
+   "fallingOut",
+   ""
+  ],
+  [
+   1921,
+   1,
+   0,
+   "static",
+   -49,
+   "fallingOut",
+   ""
+  ],
+  [
+   1971,
+   1,
+   0,
+   "static",
+   -49,
+   "fallingOut",
+   ""
+  ],
+  [
+   2003,
+   1,
+   0,
+   "static",
+   -49,
+   "fallingOut",
+   ""
+  ],
+  [
+   2050,
+   1,
+   0,
+   "static",
+   -49,
+   "fallingOut",
+   ""
+  ],
+  [
+   2082,
+   1,
+   0,
+   "spin",
+   -8,
+   "fallingOut",
+   ""
+  ],
+  [
+   2130,
+   1,
+   0,
+   "spin",
+   148,
+   "fallingOut",
+   ""
+  ],
+  [
+   2162,
+   1,
+   0,
+   "spin",
+   251,
+   "fallingOut",
+   ""
+  ],
+  [
+   2209,
+   1,
+   0,
+   "spin",
+   396,
+   "fallingOut",
+   ""
+  ],
+  [
+   2241,
+   1,
+   0,
+   "spin",
+   498,
+   "fallingOut",
+   ""
+  ],
+  [
+   2288,
+   1,
+   0,
+   "spin",
+   637,
+   "hanging",
+   ""
+  ],
+  [
+   2321,
+   1,
+   0,
+   "spin",
+   637,
+   "hanging",
+   ""
+  ],
+  [
+   2368,
+   1,
+   0,
+   "spin",
+   637,
+   "hanging",
+   ""
+  ],
+  [
+   2402,
+   1,
+   0,
+   "spin",
+   637,
+   "hanging",
+   ""
+  ],
+  [
+   2449,
+   1,
+   0,
+   "spin",
+   637,
+   "hanging",
+   ""
+  ]
+ ],
+ "mockLog": 1
+}

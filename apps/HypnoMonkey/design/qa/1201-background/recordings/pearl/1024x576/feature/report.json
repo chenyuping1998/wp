@@ -1,0 +1,212 @@
+{
+  "game": "pearl",
+  "size": "1024x576",
+  "mark": 5206.799999952316,
+  "duration": 21547.799999952316,
+  "perf": {
+    "p50": 16.699999809265137,
+    "p95": 18.200000047683716
+  },
+  "motion": [
+    {
+      "t": 5579.700000047684,
+      "mode": null
+    },
+    {
+      "t": 5963.799999952316,
+      "mode": null
+    },
+    {
+      "t": 6348.100000143051,
+      "mode": null
+    },
+    {
+      "t": 6731.799999952316,
+      "mode": null
+    },
+    {
+      "t": 7115.299999952316,
+      "mode": null
+    },
+    {
+      "t": 7498.700000047684,
+      "mode": null
+    },
+    {
+      "t": 7881.400000095367,
+      "mode": null
+    },
+    {
+      "t": 8264.900000095367,
+      "mode": null
+    },
+    {
+      "t": 8647.600000143051,
+      "mode": null
+    },
+    {
+      "t": 9031.200000047684,
+      "mode": null
+    },
+    {
+      "t": 9413.799999952316,
+      "mode": null
+    },
+    {
+      "t": 9798.700000047684,
+      "mode": null
+    },
+    {
+      "t": 10183.299999952316,
+      "mode": null
+    },
+    {
+      "t": 10565.600000143051,
+      "mode": null
+    },
+    {
+      "t": 10949.600000143051,
+      "mode": null
+    },
+    {
+      "t": 11333.600000143051,
+      "mode": null
+    },
+    {
+      "t": 11772.400000095367,
+      "mode": null
+    },
+    {
+      "t": 12154,
+      "mode": null
+    },
+    {
+      "t": 12537.400000095367,
+      "mode": null
+    },
+    {
+      "t": 12920.100000143051,
+      "mode": null
+    },
+    {
+      "t": 13303.400000095367,
+      "mode": null
+    },
+    {
+      "t": 13692.700000047684,
+      "mode": null
+    },
+    {
+      "t": 14075.700000047684,
+      "mode": null
+    },
+    {
+      "t": 14514.5,
+      "mode": null
+    },
+    {
+      "t": 15092.200000047684,
+      "mode": null
+    },
+    {
+      "t": 15475.900000095367,
+      "mode": null
+    },
+    {
+      "t": 15859.799999952316,
+      "mode": null
+    },
+    {
+      "t": 16243.799999952316,
+      "mode": null
+    },
+    {
+      "t": 16627.799999952316,
+      "mode": null
+    },
+    {
+      "t": 17011.60000014305,
+      "mode": null
+    },
+    {
+      "t": 17452.60000014305,
+      "mode": null
+    },
+    {
+      "t": 17838.10000014305,
+      "mode": null
+    },
+    {
+      "t": 18220.799999952316,
+      "mode": null
+    },
+    {
+      "t": 18603.900000095367,
+      "mode": null
+    },
+    {
+      "t": 18986.900000095367,
+      "mode": null
+    },
+    {
+      "t": 19371,
+      "mode": null
+    },
+    {
+      "t": 19959.60000014305,
+      "mode": null
+    },
+    {
+      "t": 20397,
+      "mode": null
+    },
+    {
+      "t": 20780.799999952316,
+      "mode": null
+    },
+    {
+      "t": 21163.799999952316,
+      "mode": null
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath",
+    "WARNING     at Object.draw (http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1570:117660)\n    at http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1486:33849\n    at NA (http://127.0.0.1:434",
+    "WARNING     at Object.draw (http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1570:117694)\n    at http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1486:33849\n    at NA (http://127.0.0.1:434",
+    "WARNING     at Object.draw (http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1570:117734)\n    at http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1486:33849\n    at NA (http://127.0.0.1:434",
+    "WARNING     at Object.draw (http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1570:117746)\n    at http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1486:33849\n    at NA (http://127.0.0.1:434",
+    "WARNING     at Object.l [as draw] (http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1570:104843)\n    at http://127.0.0.1:4341/?qa=pearl&sessionID=pearl-1024x576-1796069811491&currency=USD&lang=en&rgs_url=http%3A%2F%2F127.0.0.1%3A4341%2Fapi%2Fpearl&device=desktop:1486:33849\n    at NA (http://127.0."
+  ],
+  "count": 1,
+  "requests": [
+    {
+      "route": "/wallet/authenticate",
+      "now": 1796069813128
+    },
+    {
+      "route": "/wallet/play",
+      "now": 1796069823050,
+      "book": 19
+    },
+    {
+      "route": "/bet/event",
+      "now": 1796069823675,
+      "event": "0"
+    },
+    {
+      "route": "/bet/event",
+      "now": 1796069832195,
+      "event": "8"
+    },
+    {
+      "route": "/bet/event",
+      "now": 1796069834948,
+      "event": "11"
+    },
+    {
+      "route": "/bet/event",
+      "now": 1796069837717,
+      "event": "14"
+    }
+  ]
+}

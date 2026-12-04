@@ -183,6 +183,9 @@ stateConfig.explainInsufficientBalance = true;
 // delete this call.
 setUiTheme({
 	customLayout: MummyBar,
+	// replay links show this bar too, stripped of its bet controls, with the replay card's six rows
+	// where balance + bet box sit (Delft Tulips review 2026-12-03, ported 2026-12-04)
+	customLayoutOwnsReplay: true,
 	// Mummy's figure: the console and its buy tile take 882..1080 of the 1080
 	// box (198), the spin disc's overhang sitting over the board's foot margin
 	barHeight: 190,

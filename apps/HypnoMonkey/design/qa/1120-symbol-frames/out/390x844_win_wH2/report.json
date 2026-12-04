@@ -1,0 +1,709 @@
+{
+ "size": "390x844",
+ "mode": "win",
+ "book": "baseWinH2",
+ "cellPx": 57,
+ "strips": {
+  "win_H2": {
+   "name": "H2",
+   "done": true,
+   "cell": {
+    "x": 54,
+    "y": 324
+   },
+   "windowTop": 296,
+   "overFramePx": 3,
+   "startedAt": 2,
+   "topPx": 293,
+   "nFrames": 8,
+   "runs": "f2 x5 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x29 | none x21",
+   "drawingOrder": "234567",
+   "holdsRendered": "5,4,5,12,6,6",
+   "actMs": 632,
+   "framesWithTwoObjectsOnCellDuringDrawing": 0
+  }
+ },
+ "endAtMs": 6061.700000047684,
+ "roundCompleted": true,
+ "actsAfterSpin": {
+  "H2#112": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#114": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#116": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#118": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#120": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#122": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#124": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#126": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  },
+  "H2#128": {
+   "first": 2465,
+   "seq": "234567",
+   "startedFrom": "new object",
+   "last": 2999
+  }
+ },
+ "drawLog": [
+  [
+   2465,
+   149,
+   112,
+   "H2",
+   "frames/h2_f2.webp",
+   54,
+   324
+  ],
+  [
+   2465,
+   149,
+   114,
+   "H2",
+   "frames/h2_f2.webp",
+   111,
+   380
+  ],
+  [
+   2465,
+   149,
+   116,
+   "H2",
+   "frames/h2_f2.webp",
+   225,
+   324
+  ],
+  [
+   2465,
+   149,
+   118,
+   "H2",
+   "frames/h2_f2.webp",
+   225,
+   437
+  ],
+  [
+   2465,
+   149,
+   120,
+   "H2",
+   "frames/h2_f2.webp",
+   225,
+   494
+  ],
+  [
+   2465,
+   149,
+   122,
+   "H2",
+   "frames/h2_f2.webp",
+   225,
+   551
+  ],
+  [
+   2465,
+   149,
+   124,
+   "H2",
+   "frames/h2_f2.webp",
+   282,
+   324
+  ],
+  [
+   2465,
+   149,
+   126,
+   "H2",
+   "frames/h2_f2.webp",
+   282,
+   437
+  ],
+  [
+   2465,
+   149,
+   128,
+   "H2",
+   "frames/h2_f2.webp",
+   339,
+   494
+  ],
+  [
+   2549,
+   154,
+   112,
+   "H2",
+   "frames/h2_f3.webp",
+   54,
+   324
+  ],
+  [
+   2549,
+   154,
+   114,
+   "H2",
+   "frames/h2_f3.webp",
+   111,
+   380
+  ],
+  [
+   2549,
+   154,
+   116,
+   "H2",
+   "frames/h2_f3.webp",
+   225,
+   324
+  ],
+  [
+   2549,
+   154,
+   118,
+   "H2",
+   "frames/h2_f3.webp",
+   225,
+   437
+  ],
+  [
+   2549,
+   154,
+   120,
+   "H2",
+   "frames/h2_f3.webp",
+   225,
+   494
+  ],
+  [
+   2549,
+   154,
+   122,
+   "H2",
+   "frames/h2_f3.webp",
+   225,
+   551
+  ],
+  [
+   2549,
+   154,
+   124,
+   "H2",
+   "frames/h2_f3.webp",
+   282,
+   324
+  ],
+  [
+   2549,
+   154,
+   126,
+   "H2",
+   "frames/h2_f3.webp",
+   282,
+   437
+  ],
+  [
+   2549,
+   154,
+   128,
+   "H2",
+   "frames/h2_f3.webp",
+   339,
+   494
+  ],
+  [
+   2615,
+   158,
+   112,
+   "H2",
+   "frames/h2_f4.webp",
+   54,
+   324
+  ],
+  [
+   2615,
+   158,
+   114,
+   "H2",
+   "frames/h2_f4.webp",
+   111,
+   380
+  ],
+  [
+   2615,
+   158,
+   116,
+   "H2",
+   "frames/h2_f4.webp",
+   225,
+   324
+  ],
+  [
+   2615,
+   158,
+   118,
+   "H2",
+   "frames/h2_f4.webp",
+   225,
+   437
+  ],
+  [
+   2615,
+   158,
+   120,
+   "H2",
+   "frames/h2_f4.webp",
+   225,
+   494
+  ],
+  [
+   2615,
+   158,
+   122,
+   "H2",
+   "frames/h2_f4.webp",
+   225,
+   551
+  ],
+  [
+   2615,
+   158,
+   124,
+   "H2",
+   "frames/h2_f4.webp",
+   282,
+   324
+  ],
+  [
+   2615,
+   158,
+   126,
+   "H2",
+   "frames/h2_f4.webp",
+   282,
+   437
+  ],
+  [
+   2615,
+   158,
+   128,
+   "H2",
+   "frames/h2_f4.webp",
+   339,
+   494
+  ],
+  [
+   2698,
+   163,
+   112,
+   "H2",
+   "frames/h2_f5.webp",
+   54,
+   324
+  ],
+  [
+   2698,
+   163,
+   114,
+   "H2",
+   "frames/h2_f5.webp",
+   111,
+   380
+  ],
+  [
+   2698,
+   163,
+   116,
+   "H2",
+   "frames/h2_f5.webp",
+   225,
+   324
+  ],
+  [
+   2698,
+   163,
+   118,
+   "H2",
+   "frames/h2_f5.webp",
+   225,
+   437
+  ],
+  [
+   2698,
+   163,
+   120,
+   "H2",
+   "frames/h2_f5.webp",
+   225,
+   494
+  ],
+  [
+   2698,
+   163,
+   122,
+   "H2",
+   "frames/h2_f5.webp",
+   225,
+   551
+  ],
+  [
+   2698,
+   163,
+   124,
+   "H2",
+   "frames/h2_f5.webp",
+   282,
+   324
+  ],
+  [
+   2698,
+   163,
+   126,
+   "H2",
+   "frames/h2_f5.webp",
+   282,
+   437
+  ],
+  [
+   2698,
+   163,
+   128,
+   "H2",
+   "frames/h2_f5.webp",
+   339,
+   494
+  ],
+  [
+   2897,
+   175,
+   112,
+   "H2",
+   "frames/h2_f6.webp",
+   54,
+   324
+  ],
+  [
+   2897,
+   175,
+   114,
+   "H2",
+   "frames/h2_f6.webp",
+   111,
+   380
+  ],
+  [
+   2897,
+   175,
+   116,
+   "H2",
+   "frames/h2_f6.webp",
+   225,
+   324
+  ],
+  [
+   2897,
+   175,
+   118,
+   "H2",
+   "frames/h2_f6.webp",
+   225,
+   437
+  ],
+  [
+   2897,
+   175,
+   120,
+   "H2",
+   "frames/h2_f6.webp",
+   225,
+   494
+  ],
+  [
+   2897,
+   175,
+   122,
+   "H2",
+   "frames/h2_f6.webp",
+   225,
+   551
+  ],
+  [
+   2897,
+   175,
+   124,
+   "H2",
+   "frames/h2_f6.webp",
+   282,
+   324
+  ],
+  [
+   2897,
+   175,
+   126,
+   "H2",
+   "frames/h2_f6.webp",
+   282,
+   437
+  ],
+  [
+   2897,
+   175,
+   128,
+   "H2",
+   "frames/h2_f6.webp",
+   339,
+   494
+  ],
+  [
+   2999,
+   181,
+   112,
+   "H2",
+   "frames/h2_f7.webp",
+   54,
+   324
+  ],
+  [
+   2999,
+   181,
+   114,
+   "H2",
+   "frames/h2_f7.webp",
+   111,
+   380
+  ],
+  [
+   2999,
+   181,
+   116,
+   "H2",
+   "frames/h2_f7.webp",
+   225,
+   324
+  ],
+  [
+   2999,
+   181,
+   118,
+   "H2",
+   "frames/h2_f7.webp",
+   225,
+   437
+  ],
+  [
+   2999,
+   181,
+   120,
+   "H2",
+   "frames/h2_f7.webp",
+   225,
+   494
+  ],
+  [
+   2999,
+   181,
+   122,
+   "H2",
+   "frames/h2_f7.webp",
+   225,
+   551
+  ],
+  [
+   2999,
+   181,
+   124,
+   "H2",
+   "frames/h2_f7.webp",
+   282,
+   324
+  ],
+  [
+   2999,
+   181,
+   126,
+   "H2",
+   "frames/h2_f7.webp",
+   282,
+   437
+  ],
+  [
+   2999,
+   181,
+   128,
+   "H2",
+   "frames/h2_f7.webp",
+   339,
+   494
+  ],
+  [
+   3097,
+   187,
+   112,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   114,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   116,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   118,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   120,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   122,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   124,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   126,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   3097,
+   187,
+   128,
+   "",
+   "gone",
+   null,
+   null
+  ]
+ ],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 18.3,
+ "frameMsMax": 71.5,
+ "framesOver70": 1,
+ "scatterLandings": {
+  "booksServed": [
+   862
+  ],
+  "expectedFromBooks": 0,
+  "inReveals": 0,
+  "incomingInTumbles": 0,
+  "loggedSActs": 0,
+  "loggedSActsComplete": 0,
+  "notComplete": []
+ },
+ "problems": [
+  "WARNING PixiJS Warning:  unknown transform action closePath"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "warning PixiJS Warning:  unknown transform action closePath"
+ ],
+ "plaques": {
+  "up": 0,
+  "seen": []
+ },
+ "events": [
+  [
+   2100,
+   "scatterWinsShow",
+   "H2"
+  ],
+  [
+   3413,
+   "tumbleRun",
+   "[[\"L3\"],[\"L1\"],[],[\"L2\",\"L2\",\"H5\",\"H3\"],[\"L2\",\"L4\"],[\"L4\"]]"
+  ]
+ ],
+ "sWatch": [],
+ "meshFrames": 0,
+ "meshNames": {},
+ "windowTop": 296,
+ "pitch": 56,
+ "steps": [
+  {
+   "at": 2100,
+   "won": "H2",
+   "markToTumbleMs": 1313
+  }
+ ],
+ "mockLog": 1
+}

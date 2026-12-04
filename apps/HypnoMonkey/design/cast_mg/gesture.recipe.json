@@ -1,0 +1,129 @@
+{
+  "fps": 30,
+  "facing": 1,
+  "size": 2.34,
+  "roles": {
+    "root": "root",
+    "hip": "hip",
+    "body": "hip",
+    "chest": "chest",
+    "neck": "neck",
+    "head": "head",
+    "hat": "hat",
+    "glasses": "glasses",
+    "fistFront": "ik-fist-front",
+    "fistBack": "ik-fist-back",
+    "fists": [
+      "ik-fist-front",
+      "ik-fist-back"
+    ],
+    "feet": [
+      "ik-foot-front",
+      "ik-foot-back"
+    ],
+    "shoulders": [
+      "upperArmF",
+      "upperArmB"
+    ],
+    "tail": [
+      "tail1",
+      "tail2",
+      "tail3"
+    ],
+    "coat": [
+      "coatL",
+      "coatR"
+    ],
+    "swap:tail_3": [
+      "tail_3"
+    ],
+    "swap:tail_2": [
+      "tail_2"
+    ],
+    "swap:tail_1": [
+      "tail_1"
+    ],
+    "swap:coat_tail_l": [
+      "coat_tail_l"
+    ],
+    "swap:coat_tail_r": [
+      "coat_tail_r"
+    ],
+    "swap:arm_l_upper": [
+      "arm_l_upper"
+    ],
+    "swap:arm_l_lower": [
+      "arm_l_lower"
+    ],
+    "swap:hand_l": [
+      "hand_l_hip",
+      "hand_l_point",
+      "hand_l_open"
+    ],
+    "swap:leg_l_upper": [
+      "leg_l_upper"
+    ],
+    "swap:leg_l_lower": [
+      "leg_l_lower"
+    ],
+    "swap:foot_l": [
+      "foot_l"
+    ],
+    "swap:pelvis": [
+      "pelvis"
+    ],
+    "swap:leg_r_upper": [
+      "leg_r_upper"
+    ],
+    "swap:leg_r_lower": [
+      "leg_r_lower"
+    ],
+    "swap:foot_r": [
+      "foot_r"
+    ],
+    "swap:neck": [
+      "neck"
+    ],
+    "swap:torso": [
+      "torso"
+    ],
+    "swap:head": [
+      "head_idle",
+      "head_blink",
+      "head_spiral",
+      "head_grin",
+      "head_annoyed"
+    ],
+    "swap:hat": [
+      "hat"
+    ],
+    "swap:glasses": [
+      "glasses"
+    ],
+    "swap:arm_r_upper": [
+      "arm_r_upper"
+    ],
+    "swap:arm_r_lower": [
+      "arm_r_lower"
+    ],
+    "swap:hand_r": [
+      "hand_r_pinch",
+      "hand_r_open",
+      "hand_r_grip",
+      "hand_r_hatheld"
+    ]
+  },
+  "maxSegment": 0.1,
+  "animations": [
+    {
+      "name": "gaze",
+      "preset": "hypno-gaze",
+      "params": {
+        "pinchX": -0.071,
+        "pinchY": 0.062,
+        "pointWithin": 6,
+        "transitHand": 1
+      }
+    }
+  ]
+}

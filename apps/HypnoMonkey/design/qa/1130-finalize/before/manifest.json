@@ -1,0 +1,282 @@
+[
+  {
+    "path": "design/cast_mg/layers/arm_l_lower.png",
+    "sha256": "432d3b857c6a3f125e4b8a83e6ea6b35ea7303cdb9daa8436f5b1b22ba79a3e2"
+  },
+  {
+    "path": "design/cast_mg/layers/arm_l_upper.png",
+    "sha256": "eaee19de3d4fa005e11a37c17c792c60e9429014962cb3e5e03a8c9877525659"
+  },
+  {
+    "path": "design/cast_mg/layers/arm_r_lower.png",
+    "sha256": "23287b3e7b776ddfdc7ee6d74ee1445b9f9ad1ae315da8ce4f4b0e2938dcdac2"
+  },
+  {
+    "path": "design/cast_mg/layers/arm_r_upper.png",
+    "sha256": "837098b7121ad5d327adae31a805ff4d13cfc017c55e57b2c0d428190621b5ee"
+  },
+  {
+    "path": "design/cast_mg/layers/coat_tail_l.png",
+    "sha256": "a816ee1e671e0c220419f230b6bb38e61d382cd86e2ecc93a25c4c4d9a734ace"
+  },
+  {
+    "path": "design/cast_mg/layers/coat_tail_r.png",
+    "sha256": "6374b0db00fdc2a0c08b4b7c533dbf1e87c02aedfcc4e4eb6df3ea7f666c40bb"
+  },
+  {
+    "path": "design/cast_mg/layers/foot_l.png",
+    "sha256": "5e30dfff8c68b5da956e2282fa4cc9be28cf3555f5201b27696aa25b280a11a0"
+  },
+  {
+    "path": "design/cast_mg/layers/foot_r.png",
+    "sha256": "002524c76b7b0577d3c2261542f6385283186fda55dc2dad101bda5c214f776e"
+  },
+  {
+    "path": "design/cast_mg/layers/glasses.png",
+    "sha256": "2069aa740909528fd4fb7958ea9fb8b55c852ce0edb84571ff31f821091e8cc2"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_l_hip.png",
+    "sha256": "7656e1ce34b1bdf9ed8282cb1c9dde70f1d55d671763625c2dc53a4a5b613917"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_l_open.png",
+    "sha256": "f6068388c077e3c9ea30460a8c8d956bd4265b3791914e543eeb70023d0a1d12"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_l_point.png",
+    "sha256": "6bb3158fcd428f4f97b5ae917cf5305f185b45fd490d372afe2214ac3bd6f78a"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_r_grip.png",
+    "sha256": "e759e9c590523fe4370764da269d577e4464f8450b5996e7c7e41421551909b1"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_r_hatheld.png",
+    "sha256": "dee669235f0da5f7252553c62b9efe55fa77afba09221977726b7509869ef04a"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_r_open.png",
+    "sha256": "1188b8a2f45bb2f524c9c72c58eca5eaeeac742bc77d8c44463de45e5a6f7fee"
+  },
+  {
+    "path": "design/cast_mg/layers/hand_r_pinch.png",
+    "sha256": "fca79eaf71f88b45dbcf557a1f00dc2993c8a83598744a1e09b7946fb5a826f6"
+  },
+  {
+    "path": "design/cast_mg/layers/hat.png",
+    "sha256": "ac62532102500d6229756b2e007001c05e0fcd1031a7193f6e2f65068d7b7210"
+  },
+  {
+    "path": "design/cast_mg/layers/head_annoyed.png",
+    "sha256": "25379f098e18d56a1b7bc2b6f6642421f1bfbbf6ec277fea15f84c52b4690aea"
+  },
+  {
+    "path": "design/cast_mg/layers/head_blink.png",
+    "sha256": "47c31a3bd6e6dee70d33c63028e4c3b3641f358b2458a152ce37f91274d54b50"
+  },
+  {
+    "path": "design/cast_mg/layers/head_grin.png",
+    "sha256": "715e223a75cc8e114f5905869fdcfca81d48fb7809d8d4684a0c424702a8533f"
+  },
+  {
+    "path": "design/cast_mg/layers/head_idle.png",
+    "sha256": "30682e4f47eaf5c881d56ec3ec24c6599d08a849ebdd69d61c98b422fb3061ec"
+  },
+  {
+    "path": "design/cast_mg/layers/head_spiral.png",
+    "sha256": "1df96c078bb197fd0826ff267e4df747ebfe7b9b5427a5b181f14d3700d75c02"
+  },
+  {
+    "path": "design/cast_mg/layers/leg_l_lower.png",
+    "sha256": "c8863168b8694d0369d244b2e118bb9a1104fcde85e0c4b0cd7f0159b751d38c"
+  },
+  {
+    "path": "design/cast_mg/layers/leg_l_upper.png",
+    "sha256": "432ef43b89c68d98f2e44bf4a687e7a247fb103a029a1e55304deb0fe64d6140"
+  },
+  {
+    "path": "design/cast_mg/layers/leg_r_lower.png",
+    "sha256": "01112c9540d9112408ebb6ff385c9fae06188e696ef83ef0dfaf33c22a85811d"
+  },
+  {
+    "path": "design/cast_mg/layers/leg_r_upper.png",
+    "sha256": "89754c963096bc619de368bf226bdb45c720978afd6384675236ab685b044ad3"
+  },
+  {
+    "path": "design/cast_mg/layers/neck.png",
+    "sha256": "c78df573bd013fb5396ca1bf8b0510fbcef1b0bf2b7c14dc56a0bd1d87c9fa20"
+  },
+  {
+    "path": "design/cast_mg/layers/pelvis.png",
+    "sha256": "33adb912962c03bb22cbdf8f4a35ce0625fb5285f234996c55ea37a9c7795d72"
+  },
+  {
+    "path": "design/cast_mg/layers/tail_1.png",
+    "sha256": "990a2353c518007ea9079d4a280765e758aafb2055f604c159e73d134f301842"
+  },
+  {
+    "path": "design/cast_mg/layers/tail_2.png",
+    "sha256": "0156a9fe2a727e655d448b652b2fea75655a25f36ea4adc95aa66a3ebdb4248f"
+  },
+  {
+    "path": "design/cast_mg/layers/tail_3.png",
+    "sha256": "96ed05bf00ac79c87048a926681e0660459ead5eee73d3f35690b4f95c699541"
+  },
+  {
+    "path": "design/cast_mg/layers/torso.png",
+    "sha256": "b3e5cc3d54caadd1191b84b16ac07df12fe4a1cbe393eefc0169da1844154dca"
+  },
+  {
+    "path": "design/cast_mg/master.png",
+    "sha256": "9831f325a95a8ecfbda287e294086b930ef26b146c21fcc296e9a9acd035600e"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/arm_l_lower.png",
+    "sha256": "432d3b857c6a3f125e4b8a83e6ea6b35ea7303cdb9daa8436f5b1b22ba79a3e2"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/arm_l_upper.png",
+    "sha256": "eaee19de3d4fa005e11a37c17c792c60e9429014962cb3e5e03a8c9877525659"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/arm_r_lower.png",
+    "sha256": "23287b3e7b776ddfdc7ee6d74ee1445b9f9ad1ae315da8ce4f4b0e2938dcdac2"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/arm_r_upper.png",
+    "sha256": "837098b7121ad5d327adae31a805ff4d13cfc017c55e57b2c0d428190621b5ee"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/coat_tail_l.png",
+    "sha256": "a816ee1e671e0c220419f230b6bb38e61d382cd86e2ecc93a25c4c4d9a734ace"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/coat_tail_r.png",
+    "sha256": "6374b0db00fdc2a0c08b4b7c533dbf1e87c02aedfcc4e4eb6df3ea7f666c40bb"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/foot_l.png",
+    "sha256": "5e30dfff8c68b5da956e2282fa4cc9be28cf3555f5201b27696aa25b280a11a0"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/foot_r.png",
+    "sha256": "002524c76b7b0577d3c2261542f6385283186fda55dc2dad101bda5c214f776e"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/glasses.png",
+    "sha256": "2069aa740909528fd4fb7958ea9fb8b55c852ce0edb84571ff31f821091e8cc2"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_l_hip.png",
+    "sha256": "7656e1ce34b1bdf9ed8282cb1c9dde70f1d55d671763625c2dc53a4a5b613917"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_l_open.png",
+    "sha256": "f6068388c077e3c9ea30460a8c8d956bd4265b3791914e543eeb70023d0a1d12"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_l_point.png",
+    "sha256": "6bb3158fcd428f4f97b5ae917cf5305f185b45fd490d372afe2214ac3bd6f78a"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_r_grip.png",
+    "sha256": "e759e9c590523fe4370764da269d577e4464f8450b5996e7c7e41421551909b1"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_r_hatheld.png",
+    "sha256": "dee669235f0da5f7252553c62b9efe55fa77afba09221977726b7509869ef04a"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_r_open.png",
+    "sha256": "1188b8a2f45bb2f524c9c72c58eca5eaeeac742bc77d8c44463de45e5a6f7fee"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hand_r_pinch.png",
+    "sha256": "fca79eaf71f88b45dbcf557a1f00dc2993c8a83598744a1e09b7946fb5a826f6"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/hat.png",
+    "sha256": "ac62532102500d6229756b2e007001c05e0fcd1031a7193f6e2f65068d7b7210"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/head_annoyed.png",
+    "sha256": "25379f098e18d56a1b7bc2b6f6642421f1bfbbf6ec277fea15f84c52b4690aea"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/head_blink.png",
+    "sha256": "47c31a3bd6e6dee70d33c63028e4c3b3641f358b2458a152ce37f91274d54b50"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/head_grin.png",
+    "sha256": "715e223a75cc8e114f5905869fdcfca81d48fb7809d8d4684a0c424702a8533f"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/head_idle.png",
+    "sha256": "30682e4f47eaf5c881d56ec3ec24c6599d08a849ebdd69d61c98b422fb3061ec"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/head_spiral.png",
+    "sha256": "1df96c078bb197fd0826ff267e4df747ebfe7b9b5427a5b181f14d3700d75c02"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/leg_l_lower.png",
+    "sha256": "c8863168b8694d0369d244b2e118bb9a1104fcde85e0c4b0cd7f0159b751d38c"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/leg_l_upper.png",
+    "sha256": "432ef43b89c68d98f2e44bf4a687e7a247fb103a029a1e55304deb0fe64d6140"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/leg_r_lower.png",
+    "sha256": "01112c9540d9112408ebb6ff385c9fae06188e696ef83ef0dfaf33c22a85811d"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/leg_r_upper.png",
+    "sha256": "89754c963096bc619de368bf226bdb45c720978afd6384675236ab685b044ad3"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/neck.png",
+    "sha256": "c78df573bd013fb5396ca1bf8b0510fbcef1b0bf2b7c14dc56a0bd1d87c9fa20"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/pelvis.png",
+    "sha256": "33adb912962c03bb22cbdf8f4a35ce0625fb5285f234996c55ea37a9c7795d72"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/tail_1.png",
+    "sha256": "990a2353c518007ea9079d4a280765e758aafb2055f604c159e73d134f301842"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/tail_2.png",
+    "sha256": "0156a9fe2a727e655d448b652b2fea75655a25f36ea4adc95aa66a3ebdb4248f"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/tail_3.png",
+    "sha256": "96ed05bf00ac79c87048a926681e0660459ead5eee73d3f35690b4f95c699541"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/images/torso.png",
+    "sha256": "b3e5cc3d54caadd1191b84b16ac07df12fe4a1cbe393eefc0169da1844154dca"
+  },
+  {
+    "path": "design/cast_mg/cast_mg_spine/cast_mg.json",
+    "sha256": "d1227ffe7bb7694317c6bb0a5ecf73ef16a2be4f96642ed19e1204d2678fdf8b"
+  },
+  {
+    "path": "design/cast_mg/runtime-manifest.json",
+    "sha256": "aaff1525dfd0380ee292fe3d8006de7d68ee7f53139ee4dfaa25c8ba671af0ed"
+  },
+  {
+    "path": "src/game/hypnoCastData.json",
+    "sha256": "d1227ffe7bb7694317c6bb0a5ecf73ef16a2be4f96642ed19e1204d2678fdf8b"
+  },
+  {
+    "path": "src/game/hypnoCastAtlas.json",
+    "sha256": "6f391f1359254753baa59f11eb488721446a5b1bf83736fd6850b6616ce9a5ff"
+  },
+  {
+    "path": "static/assets/sprites/hypnoCast/mg-atlas.png",
+    "sha256": "0350ba1eae766fa92f7dec2ff7e699349a77f65183e8e164b4877f9a760e2571"
+  }
+]

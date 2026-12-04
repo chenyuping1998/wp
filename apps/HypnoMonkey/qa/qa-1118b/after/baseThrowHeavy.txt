@@ -1,0 +1,77 @@
+book baseThrowHeavy at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.09  hotKey
+   0.64  scatterWinsHide
+   0.65  hypnoWatchClear
+   0.65  soundScatterCounterClear
+   0.93  boardFrameImpact
+   0.93  ♪ sfx_reel_stop 1.00 x0.96
+   1.09  boardFrameImpact
+   1.09  ♪ sfx_reel_stop 1.00 x0.98
+   1.23  boardFrameImpact
+   1.23  ♪ sfx_reel_stop 1.00
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.55  boardFrameImpact
+   1.55  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  boardFrameImpact
+   1.68  ♪ sfx_reel_stop 1.00 x1.05
+   2.08  soundOnce sfx_winlevel_standard
+   2.08  scatterWinsShow (await)
+   2.11  ♪ sfx_win_mark 1.00
+   2.85  soundTumbleHit
+   2.85  ♪ sfx_paper_1 0.70
+   3.40  scatterWinsShow done 1.32 s
+   3.40  tumbleRun 18 (await)
+   3.40  hypnoWatchDrop gaze
+   3.45  scatterWinsHide
+   3.56  soundOnce sfx_wild_explode
+   3.56  ♪ sfx_crumble 0.70
+   3.56  medusaAction gaze
+   3.56  soundMedusa gaze
+   3.56  ♪ sfx_gaze_charge 0.80
+   4.56  soundMedusa gazeBeam
+   4.56  ♪ sfx_gaze_beam 0.75
+   4.58  ♪ sfx_drop 1.00
+   4.63  soundOnce sfx_wild_explode
+   4.63  ♪ sfx_crumble 0.70
+   4.69  ♪ sfx_drop 1.00
+   4.74  ♪ sfx_drop 1.00
+   4.78  ♪ sfx_drop 1.00
+   4.78  ♪ sfx_drop 1.00
+   4.88  ♪ sfx_drop 1.00
+   4.90  soundMedusa orbHit
+   4.90  ♪ sfx_orb_hit_l 1.00
+   5.14  tumbleRun done 1.74 s
+   5.14  hypnoWatchSettle (await)
+   5.49  hypnoWatchSettle done 0.35 s
+   5.49  hypnoThrow (await)
+   5.49  medusaAction react_small
+   5.71  soundMedusa orbFly
+   5.72  ♪ sfx_orb_fly 0.80 x0.56
+   6.53  soundMedusa orbHit
+   6.53  ♪ sfx_orb_hit_l 1.00
+   8.43  ♪ sfx_mult_count 0.60 loop
+   8.67  ♪ stop sfx_mult_count
+   8.88  hypnoThrow done 3.39 s
+   8.88  winShow
+   8.88  soundBigWinBlast
+   8.88  soundMedusa laugh
+   8.88  medusaAction win_big
+   8.88  winUpdate (await)
+   8.88  ♪ sfx_bigwin_1 1.00
+   8.88  ♪ sfx_bigwin_1_loop 0.45 loop
+  12.15  soundBigWinBlast
+  12.15  ♪ sfx_bigwin_2 1.00
+  15.15  soundBigWinBlast
+  15.15  ♪ sfx_bigwin_3 1.00
+  19.89  winUpdate done 11.02 s
+  19.89  ♪ stop sfx_bigwin_1_loop
+  19.90  winHide (await)
+  20.40  winHide done 0.51 s
+  21.03  stopButtonEnable
+page errors: none

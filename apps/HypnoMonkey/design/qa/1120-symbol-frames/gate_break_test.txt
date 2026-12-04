@@ -1,0 +1,6 @@
+check_symbol_frames FAIL
+  H4: mgH4f5 -> ../../assets/sprites/hypnoSymbols/frames/h4_f9.webp does not exist
+broken-path exit 1
+check_symbol_frames FAIL
+  bookEventHandlerMap scatterWin must wait for landing acts
+missing-wait exit 1

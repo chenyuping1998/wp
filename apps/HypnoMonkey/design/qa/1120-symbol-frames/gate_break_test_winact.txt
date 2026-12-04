@@ -1,0 +1,17 @@
+## test 1: scatterWin waits for the landing act again
+check_symbol_frames FAIL
+  bookEventHandlerMap scatterWin must not wait for the landing act (the win carries it on)
+exit 1
+## test 2: Symbol clears the act on win
+check_symbol_frames FAIL
+  Symbol.svelte must not clear the act when the cell wins
+exit 1
+## test 3: resting sprite left visible under the drawing
+check_symbol_frames FAIL
+  SymbolWinAnim.svelte must draw the act (resting sprite hidden while a drawing shows) INSTEAD of SymbolArtMesh for drawn symbols
+exit 1
+## test 4: a win restarts a running landing act
+check_symbol_frames FAIL
+  a win must carry a running landing act on (same start, kind win), not restart it at drawing 2
+  actLeftMs must report the running act's remaining time
+exit 1

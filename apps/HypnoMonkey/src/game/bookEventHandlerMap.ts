@@ -6,7 +6,8 @@ import { waitForTimeout } from 'utils-shared/wait';
 
 import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
-import { winLevelMap, type WinLevel, type WinLevelData } from './winLevelMap';
+import { winLevelMap, type WinLevelData } from './winLevelMap';
+import { plaqueLevelForAmount } from './winTiers';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position, RawSymbol, SymbolName } from './types';
@@ -14,6 +15,21 @@ import { BOARD_DIMENSIONS } from './constants';
 import config from './config';
 import { featureTotal } from './featureTotal';
 import {medusaAnimations} from './animationTimeline';
+import { actsRemainingMs, clearAllActs } from './symbolFrameAct';
+import { liveActCells } from './frameActLive.svelte';
+
+/**
+ * A drawn landing or WIN act (symbolFrameAct.ts) must show its last drawing before the next thing covers or moves its
+ * cell: the tumble (winners turn to light and burst), a big-win plaque, the free-game end plaque, the next free spin.
+ * Never more than one act; 0 when none is running. Normal play: the 1.30 s mark already holds the win act, so this
+ * waits only for a late landing. Turbo: the shared 500 ms mark contains every drawn win act, so the frame and
+ * amount stay on until the whole act is done. NOT before the scatter pay or the feature trigger: there the win carries a
+ * Scatter's running landing act on (startAct does not restart it); waiting first would play it twice.
+ */
+const letLandingActsFinish = async () => {
+	const landing = actsRemainingMs();
+	if (landing > 0) await waitForTimeout(landing + 17);
+};
 
 // The math numbers the reels after the one where the third Aegis landed 1, 2,
 // 3… (anticipation_triggers = 3, one short of the four that open free spins).
@@ -42,7 +58,7 @@ export type ScatterWinDatum = {
 	overlay: Position;
 };
 
-const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) => {
+const winLevelSoundsPlay = ({ winLevelData, blastTier }: { winLevelData: WinLevelData; blastTier?: 1 | 2 | 3 | 4 | 5 }) => {
 	if (winLevelData?.alias === 'max') eventEmitter.broadcastAsync({ type: 'uiHide' });
 	if (winLevelData?.sound?.sfx) {
 		eventEmitter.broadcast({ type: 'soundOnce', name: winLevelData.sound.sfx });
@@ -52,7 +68,7 @@ const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) =>
 	if (winLevelData?.type === 'big') {
 		eventEmitter.broadcast({
 			type: 'soundBigWinBlast',
-			tier: Math.min(5, Math.max(1, winLevelData.level - 5)) as 1 | 2 | 3 | 4 | 5,
+			tier: blastTier ?? (Math.min(5, Math.max(1, winLevelData.level - 5)) as 1 | 2 | 3 | 4 | 5),
 		});
 		eventEmitter.broadcast({ type: 'soundMedusa', cue: 'laugh' });
 		eventEmitter.broadcast({
@@ -119,6 +135,12 @@ const currentPace = () =>
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		// the next free spin: a Scatter that landed on the last one (a spin that paid nothing ends ~0.2 s after the
+		// reels stop) finishes its act before this board falls out. Base-game rounds wait in actor.ts (autoplay /
+		// Space-hold only). First thing in the handler, so the stop button is not live on a board at rest.
+		if (bookEvent.gameType === 'freegame') await letLandingActsFinish();
+		clearAllActs();
+		liveActCells.clear();
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -162,6 +184,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			}
 		}
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
+		// reference: a free spin empties its board like a base spin, reel by reel left to right (the
+		// shared spin would drop the whole board at once); a base spin already did this before its
+		// book arrived
+		if (bookEvent.gameType === 'freegame' && stateGame.board.some((reel) => reel.reelState.motion === 'stopped')) {
+			await stateGameDerived.enhancedBoard.preSpin({ paddingBoard: config.paddingReels[bookEvent.gameType] as RawSymbol[][] });
+		}
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: {
 				...bookEvent,
@@ -170,7 +198,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			},
 			paddingBoard: config.paddingReels[bookEvent.gameType] as RawSymbol[][],
 		});
-
+		// Stone 11-11 (Dragon Tide): an x100+ watch knocks the picture; the round waits for the board
+		// to be still, and a wasted throw holds so the value can be read before the watches crack.
+		if (throwEvent) await eventEmitter.broadcastAsync({ type: 'hypnoWatchSettle', pace: currentPace(), wasted: true });
 	},
 
 	/**
@@ -209,14 +239,19 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 * stop existing.
 	 */
 	tumbleBoard: async (bookEvent: BookEventOfType<'tumbleBoard'>, { bookEvents }: BookEventContext) => {
+		// a Scatter still in its landing act may sit above a winner and fall with the survivors
+		await letLandingActsFinish();
 		// the frames stay up until the winners swell white (TumbleLayer hides them)
+		const watches = watchesForLastRefill(bookEvent, bookEvents);
 		await eventEmitter.broadcastAsync({
 			type: 'tumbleRun',
 			explodingSymbols: bookEvent.explodingSymbols,
 			newSymbols: bookEvent.newSymbols,
-			watches: watchesForLastRefill(bookEvent, bookEvents),
+			watches,
 			pace: currentPace(),
 		});
+		// a watch that rode the refill in may be an x100+: let the board come to rest first
+		if (watches.length) await eventEmitter.broadcastAsync({ type: 'hypnoWatchSettle', pace: currentPace(), wasted: false });
 	},
 
 	/**
@@ -240,6 +275,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			baseWin: bookEvent.baseWin,
 			totalWin: bookEvent.totalWin,
 			toTotal: isFree,
+			// a big-win plaque follows (25x+, winTiers): the sum holds longer and opens straight into it
+			bigWin: plaqueLevelForAmount(bookEvent.totalWin) >= 6,
 			pace: currentPace(),
 		});
 		if (isFree && bookEvent.applied) stateGame.medusaTotal = bookEvent.mult;
@@ -247,6 +284,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 	/** 4+ Aegis paying on their own when the chain ended. */
 	scatterWin: async (bookEvent: BookEventOfType<'scatterWin'>) => {
+		// no letLandingActsFinish(): a Scatter still landing carries its act on as its win (see above)
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
 		eventEmitter.broadcast({
 			type: 'scatterBurst',
@@ -260,6 +298,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
+		// no letLandingActsFinish(): the triggering Scatter, often still landing, carries its act on as its win
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });
 		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
@@ -277,7 +316,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				await animateSymbols({ positions: [position] });
 			}),
 		);
-		await waitForTimeout(Math.max(0, 2000 - (performance.now() - triggerStart)));
+		// reference §5.1 (Dragon Tide): the scatters' light 0.5-1.5 s, the plaque and the caster's
+		// wind-up at ~2.2 s after the 4th scatter lands (the bar takes ~0.4 s to clear first)
+		await waitForTimeout(Math.max(0, 1100 - (performance.now() - triggerStart)));
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		// 天使奧丁 (research/xinstar-angelodin §5.1): the feature plaque comes in on
@@ -293,12 +334,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		});
 		eventEmitter.broadcast({ type: 'medusaAction', animation: 'gaze' });
 		eventEmitter.broadcast({ type: 'soundMedusa', cue: 'gaze' });
+		let swappedAt = performance.now();
 		await eventEmitter.broadcastAsync({
 			type: 'transition',
 			kind: 'portal',
 			tone: 'violet',
 			oncover: () => {
 				// the plaque stays up until the spiral has swallowed it
+				swappedAt = performance.now();
 				eventEmitter.broadcast({ type: 'freeSpinIntroHide' });
 				eventEmitter.broadcast({ type: 'medusaPose', pose: 'idle' });
 				stateGame.gameType = 'freegame';
@@ -329,6 +372,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await eventEmitter.broadcastAsync({ type: 'uiShow' });
 		await eventEmitter.broadcastAsync({ type: 'drawerButtonShow' });
 		eventEmitter.broadcast({ type: 'drawerFold' });
+		// reference §5.1: the first free spin comes 1.5 s after the scene swapped under the flash
+		await waitForTimeout(Math.max(0, 1500 - (performance.now() - swappedAt)));
 	},
 
 	updateFreeSpin: async (bookEvent: BookEventOfType<'updateFreeSpin'>) => {
@@ -346,6 +391,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>) => {
+		// no letLandingActsFinish(): as freeSpinTrigger
 		// Same bell moment as the initial trigger: three Aegis add five spins.
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_freespin' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });
@@ -380,11 +426,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinEnd: async (bookEvent: BookEventOfType<'freeSpinEnd'>) => {
+		await letLandingActsFinish();
 		// the plaque shows the WHOLE round, trigger spin included (featureTotal)
-		const total = featureTotal(bookEvent.amount, bookEvent.winLevel);
-		const winLevelData = winLevelMap[total.winLevel as WinLevel];
+		const total = featureTotal(bookEvent.amount);
+		const winLevelData = winLevelMap[total.winLevel];
 
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
+		// reference §5.3: the end plaque comes in ~0.5 s after the last spin stops (the bar takes
+		// ~0.4 s to clear first)
+		await waitForTimeout(100);
 		const fgEndStarted=performance.now();
 		eventEmitter.broadcast({ type: 'medusaAction', animation: 'fg_end' });
 		eventEmitter.broadcast({ type: 'soundMedusa', cue: 'glassesOn' });
@@ -419,11 +469,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 * tumble counter and the win ticker.
 	 */
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
-		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
+		// plaques on Dragon Tide's tiers, from the amount (winTiers): BIG 25x ... EPIC 200x, MAX at the cap
+		const winLevelData = winLevelMap[plaqueLevelForAmount(bookEvent.amount)];
 		if (!isCelebratedWinLevel(winLevelData)) return;
+		await letLandingActsFinish();
 
 		eventEmitter.broadcast({ type: 'winShow' });
-		winLevelSoundsPlay({ winLevelData });
+		// the plaque opens on BIG and climbs (Win.svelte sounds each tier it reaches)
+		winLevelSoundsPlay({ winLevelData, blastTier: 1 });
 		await eventEmitter.broadcastAsync({
 			type: 'winUpdate',
 			amount: bookEvent.amount,

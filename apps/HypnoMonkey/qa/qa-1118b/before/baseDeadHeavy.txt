@@ -1,0 +1,28 @@
+book baseDeadHeavy at 1422x800, rAF 61/s, round over
+   0.00  hotKey
+   0.00  soundPressBet
+   0.00  bet
+   0.01  hypnoWatchClear
+   0.09  hotKey
+   0.98  scatterWinsHide
+   0.98  hypnoWatchClear
+   0.98  hypnoWatchReveal
+   0.98  medusaAction gaze
+   0.98  soundMedusa gaze
+   0.98  soundScatterCounterClear
+   1.38  boardFrameImpact
+   1.41  boardFrameImpact
+   1.43  boardFrameImpact
+   1.46  boardFrameImpact
+   1.49  boardFrameImpact
+   1.54  boardFrameImpact
+   1.77  soundMedusa gazeBeam
+   1.85  hypnoThrow (await)
+   1.85  soundOnce sfx_wild_explode
+   2.15  soundMedusa orbHit
+   2.30  medusaAction gaze_dud
+   2.30  soundMedusa annoyed
+   2.62  soundMedusa orbCrack
+   2.99  hypnoThrow done 1.15 s
+   3.62  stopButtonEnable
+page errors: none

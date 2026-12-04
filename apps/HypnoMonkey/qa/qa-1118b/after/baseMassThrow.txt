@@ -1,0 +1,87 @@
+book baseMassThrow at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.10  hotKey
+   0.63  scatterWinsHide
+   0.63  hypnoWatchClear
+   0.63  hypnoWatchReveal
+   0.63  medusaAction gaze
+   0.63  soundMedusa gaze
+   0.63  soundScatterCounterClear
+   0.95  boardFrameImpact
+   0.95  ♪ sfx_reel_stop 1.00 x0.96
+   1.08  boardFrameImpact
+   1.08  ♪ sfx_reel_stop 1.00 x0.98
+   1.16  soundMedusa gazeBeam
+   1.16  ♪ sfx_gaze_beam 0.75
+   1.23  boardFrameImpact
+   1.23  ♪ sfx_reel_stop 1.00
+   1.23  soundOnce sfx_wild_explode
+   1.23  ♪ sfx_crumble 0.70
+   1.29  soundMedusa gazeBeam
+   1.29  ♪ sfx_gaze_beam 0.75
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.40  soundMedusa gazeBeam
+   1.40  ♪ sfx_gaze_beam 0.75
+   1.53  boardFrameImpact
+   1.53  ♪ sfx_reel_stop 1.00 x1.05
+   1.53  soundMedusa orbHit
+   1.53  ♪ sfx_orb_hit_s 1.00
+   1.66  soundMedusa orbHit
+   1.66  ♪ sfx_orb_hit_s 1.00
+   1.68  boardFrameImpact
+   1.68  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  soundMedusa gazeBeam
+   1.68  ♪ sfx_gaze_beam 0.75
+   1.78  soundMedusa orbHit
+   1.78  ♪ sfx_orb_hit_m 1.00
+   1.80  soundMedusa gazeBeam
+   1.80  ♪ sfx_gaze_beam 0.75
+   1.90  soundMedusa gazeBeam
+   1.90  ♪ sfx_gaze_beam 0.75
+   2.01  soundMedusa gazeBeam
+   2.01  ♪ sfx_gaze_beam 0.75
+   2.06  soundMedusa orbHit
+   2.06  ♪ sfx_orb_hit_s 1.00
+   2.09  hypnoWatchSettle (await)
+   2.10  soundMedusa gazeBeam
+   2.10  ♪ sfx_gaze_beam 0.75
+   2.16  soundMedusa orbHit
+   2.16  ♪ sfx_orb_hit_s 1.00
+   2.20  soundMedusa gazeBeam
+   2.20  ♪ sfx_gaze_beam 0.75
+   2.28  soundMedusa orbHit
+   2.28  ♪ sfx_orb_hit_s 1.00
+   2.30  soundMedusa gazeBeam
+   2.30  ♪ sfx_gaze_beam 0.75
+   2.38  soundMedusa orbHit
+   2.38  ♪ sfx_orb_hit_s 1.00
+   2.40  soundMedusa gazeBeam
+   2.40  ♪ sfx_gaze_beam 0.75
+   2.46  soundMedusa orbHit
+   2.46  ♪ sfx_orb_hit_l 1.00
+   2.56  soundMedusa orbHit
+   2.56  ♪ sfx_orb_hit_l 1.00
+   2.66  soundMedusa orbHit
+   2.66  ♪ sfx_orb_hit_l 1.00
+   2.76  soundMedusa orbHit
+   2.76  ♪ sfx_orb_hit_l 1.00
+   2.96  hypnoWatchSettle done 0.87 s
+   2.96  hypnoThrow (await)
+   2.96  medusaAction gaze_dud
+   2.96  soundMedusa annoyed
+   3.28  soundMedusa orbCrack
+   3.28  ♪ sfx_orb_crack 0.85
+   3.44  soundMedusa orbCrack
+   3.44  ♪ sfx_orb_crack_2 0.85
+   3.59  soundMedusa orbCrack
+   3.59  ♪ sfx_orb_crack 0.85
+   3.74  soundMedusa orbCrack
+   3.74  ♪ sfx_orb_crack_2 0.85
+   4.23  hypnoThrow done 1.27 s
+   4.85  stopButtonEnable
+page errors: none

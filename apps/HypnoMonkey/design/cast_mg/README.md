@@ -1,5 +1,13 @@
 # 催眠猴 MG — 2026-10-28
 
+## 2026-11-30 手勢與來源修補完成（已隨 front v25 發布）
+
+官方 stand34 gaze cue：0.5 攤掌／0.593 指向／1.235 攤掌／1.42 叉腰；由 sync_gesture.mjs 重套，骨頭／IK／620ms event 不變。Claude 修補 hand_l_point 圖軸及 hand_r_pinch/grip 腕部；同版 32 層、Spine images、母圖、atlas、684 格 GIF 與矩陣均通過一致性檢查。MG／FG 的 18 組 API 複查完整，findings 已逐項核對，輪廓 39 區無意外曝露。數值手腕 checker 的硬袖口／張指提醒仍保留，不冒稱數字全 PASS。
+
+當前證據：`../qa/1130-finalize/報告.md`、source-coherence.json、source-alpha-before-after.jpg、silhouette/diff、video、API `20261130-224530-a3f8a1`。正式重出流程：先同步 source/Spine images，batch 呼叫 build_runtime.main()，以 pipeline.py after-render hypno-monkey 複查；來源穩定後用 `design/qa/1130-finalize/finalize_artifacts.py` 重出正確 entry/exit 序列、GIF 與矩陣，重跑 verify_revision.py。不要用失去舊 stand34 的新版工具把骨頭整套重做。
+
+以下 10/28 說明／截圖為歷史；目前圖層與正式 GIF 以本節及 hash manifest 為準。
+
 ## 最新袖子補畫
 
 新版需求的四段袖子已由完整連續布料畫稿定位拆層，來源在 `source/sleeves-1028/` 和 `source/repairs-1028/`。重建前先執行 `python3 design/cast_mg/import_generated_sleeves.py`。保留原動作、關節與角色大小，完整比對在 `qa/source-repair-motion-invariants.json`。
@@ -32,7 +40,7 @@
 ## 驗收證據
 
 - `qa/final-layers-light.jpg`、`qa/final-layers-dark.jpg`：最終來源在亮暗底逐層檢查。
-- `qa/motion-01.jpg` 至 `motion-08.jpg`：官方 runtime 428 格中各動作起終及中間格；另有極限／轉場 close-frame 圖。
+- `qa/motion-01.jpg` 至 `motion-08.jpg`：10/28 歷史動作圖；當前 684 格矩陣／GIF 與全動作近照在 11/30 最終資料及 API 報告，不拿舊圖當新版證據。
 - `cast_mg_spine/預覽.gif`：同一批來源與官方評估矩陣重出的連續動作。
 - `qa/game-desktop.png`、`qa/game-mobile.png`：實際本機遊戲整合。
 - `qa/game-pose-*.png`、`qa/mobile-pose-*.png`：桌機及 320×640 直式八個實際動作狀態。

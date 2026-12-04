@@ -1,0 +1,39 @@
+book baseThrowWasted at 1422x800, rAF 61/s, round over
+   0.00  hotKey
+   0.00  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.09  hotKey
+   0.63  scatterWinsHide
+   0.63  hypnoWatchClear
+   0.63  hypnoWatchReveal
+   0.63  medusaAction gaze
+   0.63  soundMedusa gaze
+   0.63  soundScatterCounterClear
+   0.93  boardFrameImpact
+   0.93  ♪ sfx_reel_stop 1.00 x0.96
+   1.08  boardFrameImpact
+   1.08  ♪ sfx_reel_stop 1.00 x0.98
+   1.22  boardFrameImpact
+   1.22  ♪ sfx_reel_stop 1.00
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.51  boardFrameImpact
+   1.51  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  boardFrameImpact
+   1.68  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  soundMedusa gazeBeam
+   1.68  ♪ sfx_gaze_beam 0.75
+   2.06  soundMedusa orbHit
+   2.06  ♪ sfx_orb_hit_m 1.00
+   2.08  hypnoWatchSettle (await)
+   2.22  hypnoWatchSettle done 0.14 s
+   2.22  hypnoThrow (await)
+   2.22  medusaAction gaze_dud
+   2.22  soundMedusa annoyed
+   2.54  soundMedusa orbCrack
+   2.54  ♪ sfx_orb_crack 0.85
+   2.91  hypnoThrow done 0.70 s
+   3.53  stopButtonEnable
+page errors: none

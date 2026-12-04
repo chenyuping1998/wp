@@ -1,0 +1,9 @@
+boot 0 30
+loading screen up: false
+cell px 57
+idle {"name":"H1","done":true,"cell":{"x":282,"y":324},"startedAt":2,"topPx":292,"nFrames":7,"runs":"f2 x6 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x3","drawingOrder":"234567","holdsRendered":"6,4,5,12,6,6","actMs":649,"framesWithTwoObjectsOnCellDuringDrawing":0}
+idle {"name":"H5","done":true,"cell":{"x":168,"y":324},"startedAt":2,"topPx":290,"nFrames":7,"runs":"f2 x6 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x3","drawingOrder":"234567","holdsRendered":"6,4,5,12,6,6","actMs":649,"framesWithTwoObjectsOnCellDuringDrawing":0}
+scatter landings {"booksServed":[],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":3,"loggedSActsComplete":3,"notComplete":[]}
+acts {"H1#42":{"first":1056,"seq":"234567","startedFrom":"new object","last":1603},"H4#46":{"first":4455,"seq":"234567","startedFrom":"new object","last":4968},"S#50":{"first":7555,"seq":"234567","startedFrom":"new object","last":8104},"H2#54":{"first":10372,"seq":"234567","startedFrom":"new object","last":10919},"S#58":{"first":13639,"seq":"234567","startedFrom":"new object","last":14172},"H2#62":{"first":16636,"seq":"234567","startedFrom":"new object","last":17170},"S#66":{"first":20103,"seq":"234567","startedFrom":"new object","last":20636},"H5#70":{"first":23822,"seq":"234567","startedFrom":"new object","last":24370}}
+ghosts 0 frame ms median/p95/max 16.7 17.7 45.7 >70ms 0 round completed undefined books served 0
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

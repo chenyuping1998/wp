@@ -5,6 +5,7 @@
 </script>
 <script lang="ts">
 	import { Container, Graphics } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { onDestroy } from 'svelte';
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
@@ -27,6 +28,33 @@
 	// Stone 11-04: one number per win (no pop, no lift) — quick fade in, hold, fade
 	// out before the winners burst.
 	const amountAlpha = $derived(Math.min(smooth(age / markMs / 0.12), 1 - smooth((age / markMs - 0.68) / 0.32)));
+	const drawFrames = (g: PixiGraphics) => {
+		g.clear();
+		const k = age / markMs;
+		const entrance = smooth(k / 0.08);
+		const grow = 1 + 0.14 * (1 - smooth(k / 0.12));
+		const flare = Math.max(0, 1 - k / 0.14);
+		const pulse = 0.5 + 0.5 * Math.sin(age / 110);
+		const heat = Math.min(3, Math.max(0, context.stateGame.tumbleChain - 1));
+		const side = SYMBOL_SIZE * 0.94 * grow, r = 12;
+		for (const win of wins) for (const pos of win.positions) {
+			if (pos.row < 1 || pos.row > BOARD_DIMENSIONS.y) continue;
+			const x = getSymbolX(pos.reel) - side / 2;
+			const y = slotY(pos.row) - side / 2;
+			g.roundRect(x - 3, y - 3, side + 6, side + 6, r + 3).stroke({ color: 0xb877ef, width: 10 + heat * 2, alpha: entrance * (0.3 + 0.22 * pulse + 0.4 * flare) });
+			g.roundRect(x, y, side, side, r).stroke({ color: 0x7a2fd0, width: 6 + heat, alpha: entrance });
+			g.roundRect(x + 1, y + 1, side - 2, side - 2, r - 1).stroke({ color: heat >= 2 ? 0xffd75e : 0xf3e4ff, width: 2.5, alpha: entrance * (0.75 + 0.25 * pulse) });
+			if (flare > 0) g.roundRect(x, y, side, side, r).fill({ color: 0xf6eaff, alpha: 0.35 * flare });
+			// the bead: one lap of the frame over the first 70 % of the mark
+			const lap = Math.min(1, k / 0.7);
+			if (lap < 1) {
+				const d = lap * 4, edge = Math.floor(d), f = d - edge;
+				const [bx, by] = edge === 0 ? [x + side * f, y] : edge === 1 ? [x + side, y + side * f] : edge === 2 ? [x + side * (1 - f), y + side] : [x, y + side * (1 - f)];
+				g.circle(bx, by, 5 + heat).fill({ color: 0xffffff, alpha: entrance * (1 - lap * 0.6) });
+				g.circle(bx, by, 11 + heat).fill({ color: 0xffd36b, alpha: entrance * 0.35 * (1 - lap * 0.6) });
+			}
+		}
+	};
 	context.eventEmitter.subscribeOnMount({
 		scatterWinsHide: () => { generation++; visible = false; wins = []; cancelAnimationFrame(raf); },
 		scatterWinsShow: async ({ wins: incoming, pace = 'normal' }) => {
@@ -41,7 +69,7 @@
 				if (symbol) symbol.symbolState = 'win';
 			}
 			const start = performance.now();
-			const tick = (now: number) => { if (!alive || run !== generation) return; age = Math.min(timing.markMs, now - start); if (age < timing.markMs) raf = requestAnimationFrame(tick); };
+			const tick = (now: number) => { if (!alive || run !== generation) return; age = Math.max(0, Math.min(timing.markMs, now - start)); if (age < timing.markMs) raf = requestAnimationFrame(tick); };
 			raf = requestAnimationFrame(tick);
 			await waitForTimeout(timing.highlightMs);
 			if (!alive || run !== generation) return;
@@ -59,21 +87,8 @@
 				if (!winning.has(`${reel}:${row}`)) g.rect(getSymbolX(reel) - SYMBOL_SIZE / 2, slotY(row) - SYMBOL_SIZE / 2, SYMBOL_SIZE, SYMBOL_SIZE).fill({ color: 0x000000, alpha: 0.4 });
 			}
 		}} />
-		<Graphics draw={(g) => {
-			g.clear();
-			const entrance = smooth(age / markMs / 0.1);
-			const pulse = 0.5 + 0.5 * Math.sin(age / 95);
-			const heat = Math.min(3, Math.max(0, context.stateGame.tumbleChain - 1));
-			for (const win of wins) for (const pos of win.positions) {
-				if (pos.row < 1 || pos.row > BOARD_DIMENSIONS.y) continue;
-				const x = getSymbolX(pos.reel) - SYMBOL_SIZE * 0.46;
-				const y = slotY(pos.row) - SYMBOL_SIZE * 0.46;
-				g.roundRect(x, y, SYMBOL_SIZE * 0.92, SYMBOL_SIZE * 0.92, 10)
-					.stroke({ color: 0xb877ef, width: 6 + heat, alpha: entrance * (0.15 + pulse * 0.15) });
-				g.roundRect(x, y, SYMBOL_SIZE * 0.92, SYMBOL_SIZE * 0.92, 10)
-					.stroke({ color: heat >= 2 ? 0xffd75e : 0xedd6ff, width: 2, alpha: entrance * (0.65 + pulse * 0.3) });
-			}
-		}} />
+		<!-- the violet win frame (Stone 11-04 kept it violet), solid for the whole mark -->
+		<Graphics draw={drawFrames} />
 		{#each wins as win, index (index)}
 			<Container x={getSymbolX(win.overlay.reel)} y={slotY(win.overlay.row)} alpha={amountAlpha}>
 				<GoldText text={bookEventAmountToCurrencyString(win.win)} fontSize={SYMBOL_SIZE * 0.36} anchor={0.5} maxWidth={SYMBOL_SIZE * 1.9} />

@@ -140,8 +140,13 @@
 		const replayCurrency = stateUrlDerived.currency();
 		if (replayCurrency) stateBet.currency = replayCurrency;
 
-		stateBet.betAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
-		stateBet.wageredBetAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
+		// Engine [172]: `amount` is optional and may be missing or junk. A replay
+		// then still shows a stake (1.00, the platform's usual base bet) rather
+		// than "$0.00" beside a non-zero win (Bounty Blade self-check 2026-11-17).
+		const urlAmount = stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER;
+		const replayAmount = Number.isFinite(urlAmount) && urlAmount > 0 ? urlAmount : 1;
+		stateBet.betAmount = replayAmount;
+		stateBet.wageredBetAmount = replayAmount;
 		stateBet.activeBetModeKey = stateUrlDerived.mode();
 
 		// Mirrors authenticate()'s handling. Without it a failed replay request

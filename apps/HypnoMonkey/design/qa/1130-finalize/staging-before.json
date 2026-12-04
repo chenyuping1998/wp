@@ -1,0 +1,12 @@
+{
+  "backup": "/Users/stone/stake-engine/_upload_backups/HypnoMonkey-v24-20261130-230306",
+  "math_files": {
+    "books_base.jsonl.zst": "083170df622c57086b2d31936393a7bc7e1f5159aefbb5238a1a8d41fb0ebd41",
+    "books_bonus.jsonl.zst": "6079190fb4496e1c5ded48e6b1a1a83a471920e433356bcd2d6b99f0f58227d9",
+    "books_super.jsonl.zst": "66194286abb37672aadc1090a1938cd173906a1579276d38b55772eb7bf7339e",
+    "index.json": "de3a3a3140729e1cd8b3b41968d95fe1b9090995dd4c1e13549a556b31fd676f",
+    "lookUpTable_base_0.csv": "e2c9bb4831bdd79175eea734d11f2e0831686367c5b2cbea62a3c4d56b0b9f31",
+    "lookUpTable_bonus_0.csv": "8fa428e258e3833a3533fa426fca2cc1aa5377792d0e7e33358ecfe9f174cc5d",
+    "lookUpTable_super_0.csv": "c8c7abd79e4796a73006fed321db5348ac07f3cedce17827d2e1a07870b2649e"
+  }
+}

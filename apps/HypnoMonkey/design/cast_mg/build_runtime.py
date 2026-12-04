@@ -1,7 +1,7 @@
 """Crop and pack the SAME accepted source layers for the app-owned 4.3 renderer."""
 from pathlib import Path
 from PIL import Image
-import json,hashlib,shutil
+import json,hashlib,shutil,subprocess
 
 ROOT=Path(__file__).resolve().parent
 APP=ROOT.parents[1]
@@ -28,4 +28,11 @@ def main():
     shutil.copy2(spine/'cast_mg.json',game/'hypnoCastData.json')
     (ROOT/'runtime-manifest.json').write_text(json.dumps({'sourceLayers':32,'atlas':str(folder/'mg-atlas.png'),'atlasSha256':sha(folder/'mg-atlas.png'),'spineSha256':sha(spine/'cast_mg.json'),'runtimeSpineSha256':sha(game/'hypnoCastData.json'),'crops':mapping},indent=2)+'\n')
     print('Packed 32 matching source layers into a 2048x2048 atlas; RGBA texture budget 16 MiB.')
+    # Keep the toolkit-authored pointing cue after every future source rebuild.
+    subprocess.run(['node',str(ROOT/'sync_gesture.mjs')],check=True)
 if __name__=='__main__':main()
+
+if __name__ == '__main__':
+    # claude-review:after-render
+    import runpy as _claude_runpy
+    _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](__file__)

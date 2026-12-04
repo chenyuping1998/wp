@@ -1,0 +1,11 @@
+{
+  "changed_layers": [
+    "hand_l_point.png",
+    "hand_r_grip.png",
+    "hand_r_pinch.png"
+  ],
+  "author": "Claude source-processing session 96482fed-89c4-47e0-abc4-80cd875c349d",
+  "bones_changed": false,
+  "events_changed": false,
+  "review_next": "pipeline.py after-render hypno-monkey --budget 3"
+}

@@ -1,0 +1,8 @@
+boot 0 30
+loading screen up: false
+cell px 132
+ambient before {"sprites":30,"moving":30} after {"sprites":29,"moving":29} watches left 1 idle drawings after {"objects":4,"entries":24}
+scatter landings {"booksServed":[6],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":0,"loggedSActsComplete":0,"notComplete":[]}
+acts {"H4#122":{"first":5045,"seq":"234567","startedFrom":"new object","last":5543},"H3#126":{"first":8243,"seq":"234567","startedFrom":"new object","last":8809},"H3#130":{"first":11509,"seq":"234567","startedFrom":"new object","last":12093},"H3#134":{"first":15378,"seq":"234567","startedFrom":"new object","last":15959}}
+ghosts 0 frame ms median/p95/max 16.7 18.5 32.8 >70ms 0 round completed true books served 1
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

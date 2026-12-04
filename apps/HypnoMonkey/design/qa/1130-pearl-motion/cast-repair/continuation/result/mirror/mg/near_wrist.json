@@ -1,0 +1,18 @@
+{
+ "hand_r_pinch": {
+  "changed": true,
+  "width_before_min": 35.19483219141459,
+  "max_grow_px_per_side": 6.190249869765857,
+  "u_first": -3
+ },
+ "hand_r_grip": {
+  "changed": true,
+  "width_before_min": 51.22866278638818,
+  "max_grow_px_per_side": 1.4121225838577929,
+  "u_first": 6
+ },
+ "hand_r_open": {
+  "changed": false,
+  "width_min": 66.39343797035158
+ }
+}

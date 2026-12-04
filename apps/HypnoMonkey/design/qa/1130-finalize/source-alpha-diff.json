@@ -1,0 +1,30 @@
+[
+  {
+    "layer": "hand_l_point",
+    "lost_alpha128_pixels": 5049,
+    "lost_regions_at_least_3px": [
+      {
+        "pixels": 5049,
+        "box": [
+          115,
+          711,
+          289,
+          771
+        ]
+      }
+    ],
+    "disposition": "Point source rotated about the same wrist joint; near wrists smoothly widened with preserved ink. All removed silhouettes inspected against before/after, no straight cuts or notches."
+  },
+  {
+    "layer": "hand_r_pinch",
+    "lost_alpha128_pixels": 0,
+    "lost_regions_at_least_3px": [],
+    "disposition": "Point source rotated about the same wrist joint; near wrists smoothly widened with preserved ink. All removed silhouettes inspected against before/after, no straight cuts or notches."
+  },
+  {
+    "layer": "hand_r_grip",
+    "lost_alpha128_pixels": 4,
+    "lost_regions_at_least_3px": [],
+    "disposition": "Point source rotated about the same wrist joint; near wrists smoothly widened with preserved ink. All removed silhouettes inspected against before/after, no straight cuts or notches."
+  }
+]

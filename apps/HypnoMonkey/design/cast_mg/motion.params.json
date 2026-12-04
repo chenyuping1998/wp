@@ -1,4 +1,4 @@
 {
-  "gaze": { "pinchX": -0.071, "pinchY": 0.062 },
+  "gaze": { "pinchX": -0.071, "pinchY": 0.062, "pointWithin": 6, "transitHand": 1 },
   "idle_fidget": { "pinchX": -0.071, "pinchY": 0.062 }
 }

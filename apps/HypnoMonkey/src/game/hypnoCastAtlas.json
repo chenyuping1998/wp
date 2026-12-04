@@ -227,35 +227,44 @@
       "cropY": 742,
       "sourceSha256": "f6068388c077e3c9ea30460a8c8d956bd4265b3791914e543eeb70023d0a1d12"
     },
-    "tail_1": {
+    "hand_r_grip": {
       "x": 1707,
       "y": 966,
+      "width": 132,
+      "height": 133,
+      "cropX": 457,
+      "cropY": 536,
+      "sourceSha256": "9469c9c872b19b73574da840e0d14c1f69a8ceab024b7311e06c97d320d32087"
+    },
+    "tail_1": {
+      "x": 2,
+      "y": 1146,
       "width": 233,
       "height": 130,
       "cropX": 583,
       "cropY": 990,
       "sourceSha256": "990a2353c518007ea9079d4a280765e758aafb2055f604c159e73d134f301842"
     },
-    "hand_r_grip": {
-      "x": 2,
-      "y": 1146,
-      "width": 127,
-      "height": 126,
-      "cropX": 457,
-      "cropY": 536,
-      "sourceSha256": "e759e9c590523fe4370764da269d577e4464f8450b5996e7c7e41421551909b1"
-    },
     "hand_r_pinch": {
-      "x": 133,
+      "x": 239,
       "y": 1146,
-      "width": 121,
-      "height": 115,
+      "width": 129,
+      "height": 125,
       "cropX": 464,
       "cropY": 554,
-      "sourceSha256": "fca79eaf71f88b45dbcf557a1f00dc2993c8a83598744a1e09b7946fb5a826f6"
+      "sourceSha256": "4714e22d446dd4c61caee842c4ea6980e8a2bcdc1b039dc0083a1bd0e061b769"
+    },
+    "hand_l_point": {
+      "x": 372,
+      "y": 1146,
+      "width": 179,
+      "height": 111,
+      "cropX": 110,
+      "cropY": 735,
+      "sourceSha256": "6ceba27037374bec105617857ac3e4c097848e9783e8505c7e92fe4672bbb4cf"
     },
     "neck": {
-      "x": 258,
+      "x": 555,
       "y": 1146,
       "width": 158,
       "height": 106,
@@ -263,17 +272,8 @@
       "cropY": 481,
       "sourceSha256": "c78df573bd013fb5396ca1bf8b0510fbcef1b0bf2b7c14dc56a0bd1d87c9fa20"
     },
-    "hand_l_point": {
-      "x": 420,
-      "y": 1146,
-      "width": 174,
-      "height": 99,
-      "cropX": 115,
-      "cropY": 711,
-      "sourceSha256": "6bb3158fcd428f4f97b5ae917cf5305f185b45fd490d372afe2214ac3bd6f78a"
-    },
     "hand_l_hip": {
-      "x": 598,
+      "x": 717,
       "y": 1146,
       "width": 77,
       "height": 98,
@@ -282,7 +282,7 @@
       "sourceSha256": "7656e1ce34b1bdf9ed8282cb1c9dde70f1d55d671763625c2dc53a4a5b613917"
     },
     "glasses": {
-      "x": 679,
+      "x": 798,
       "y": 1146,
       "width": 183,
       "height": 72,

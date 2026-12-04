@@ -34,11 +34,13 @@ for p in (r/'layers').glob('head_*.png'):
   assert len(changes)<=1500
   assert all(215<=i%1024<335 and 365<=i//1024<545 for i in changes)
   assert all(new<=old for old,new in zip(base.getdata(),alpha.getdata()))
-with Image.open(r/'qa/final-preview.gif') as im: assert im.n_frames==428
+with Image.open(r/'qa/final-preview.gif') as im:
+ assert im.n_frames==sealed['frame_count']
+ frame_count=im.n_frames
 for p in (app/'build/_app').rglob('*.js'):
  assert 'data-cast-action' not in p.read_text() and '催眠出手' not in p.read_text(),p
 files=[r/'master.png',r/'assembled.png',r/'reference-master.png',r/'joints.json',r/'motion.params.json',r/'layers.json',r/'cast_mg_spine/cast_mg.json',r/'cast_mg_spine/預覽.gif',r/'cast_mg_spine/報告.md',r/'qa/motion-frames.json',r/'qa/game-desktop.png',r/'qa/game-mobile.png',r/'qa/final-layers-light.jpg',r/'qa/final-layers-dark.jpg',r/'runtime-manifest.json']+sorted((r/'layers').glob('*.png'))
-result={'date':'2026-10-28','scope':'MG source, eight motions and basegame integration; full reskin pending','checks':{'layers':32,'source_failures':0,'one_connected_part_each':True,'four_heads_same_alpha':True,'grin_exterior_shadow_alpha_cleanup':True,'spine_images_equal_source':True,'runtime_crops_visible_rgba_and_alpha_equal_source':True,'transparent_rgb_note':'Atlas alpha compositing clears RGB under alpha=0; only fully invisible RGB is excluded','master_equal_assembled':True,'runtime_spine_equal_export':True,'final_gif_frames':428,'production_excludes_cast_qa':True},'files':{str(p.relative_to(r)):sha(p) for p in files}}
+result={'date':'2026-11-30','scope':'MG source, eight motions and basegame integration; current visual acceptance in design/qa/1130-finalize','checks':{'layers':32,'source_failures':0,'one_connected_part_each':True,'four_heads_same_alpha':True,'grin_exterior_shadow_alpha_cleanup':True,'spine_images_equal_source':True,'runtime_crops_visible_rgba_and_alpha_equal_source':True,'transparent_rgb_note':'Atlas alpha compositing clears RGB under alpha=0; only fully invisible RGB is excluded','master_equal_assembled':True,'runtime_spine_equal_export':True,'final_gif_frames':frame_count,'production_excludes_cast_qa':True},'files':{str(p.relative_to(r)):sha(p) for p in files}}
 (r/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 # Whole portrait screenshots, no simulated UI.
 files=sorted((r/'qa').glob('mobile-pose-*.png'))
@@ -48,4 +50,4 @@ for i,p in enumerate(files):
  im=Image.open(p);assert im.size==size
  out.paste(im,(i%4*size[0],i//4*size[1]))
 out.save(r/'qa/mobile-all-poses.jpg',quality=95)
-print('PASS: 32 source layers = Spine images = runtime crop alpha + every visible RGBA pixel; Spine data and 428-frame GIF synchronized; dev panel absent in production.')
+print(f'PASS: 32 source layers = Spine images = runtime crop alpha + every visible RGBA pixel; Spine data and {frame_count}-frame GIF synchronized; dev panel absent in production.')

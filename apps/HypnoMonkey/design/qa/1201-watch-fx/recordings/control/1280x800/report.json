@@ -1,0 +1,34 @@
+{
+  "variant": "control",
+  "size": "1280x800",
+  "spin": 1806.9000000953674,
+  "length": 6101556,
+  "strikes": [
+    {
+      "ms": 6433.700000047684,
+      "x": 345.94,
+      "y": 49,
+      "value": 100,
+      "fast": false
+    }
+  ],
+  "frames": [],
+  "audio": 1,
+  "p50": 16.699999809265137,
+  "p95": 18.5,
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "count": 1,
+  "requests": [
+    {
+      "route": "/wallet/authenticate",
+      "now": 1796104391838
+    },
+    {
+      "route": "/wallet/play",
+      "now": 1796104397973,
+      "book": 17441
+    }
+  ]
+}

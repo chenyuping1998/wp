@@ -17,11 +17,18 @@ export const SYMBOL_IDLE_SPECS = {
 } as const;
 export type IdleFrame={x:number;y:number;rotation:number;sx:number;sy:number;act:number;u:number;loop:number};
 export const idleCellPhase=(reel:number,row:number)=>((reel*37+row*61+reel*row*13)%127)/127*119;
-export function symbolIdleFrame(name:string,seconds:number,phase=0,enabled=true):IdleFrame {
+/**
+ * Symbols whose settled-board act is a hand-drawn frame act (symbolFrameAct.ts FRAME_ACTS, 2026-11-20): on the board
+ * they take only the AMBIENT loop from here (ambientOnly), and the act is the drawings, one cell at a time
+ * (frameActIdle.svelte.ts). Kept as a plain list so this file stays importable by the Node gates without pixi/svelte;
+ * check_symbol_frames.mjs asserts it equals FRAME_ACTS' keys.
+ */
+export const FRAME_ACT_SYMBOLS=['H1','H2','H3','H4','H5','S'] as const;
+export function symbolIdleFrame(name:string,seconds:number,phase=0,enabled=true,ambientOnly=false):IdleFrame {
  const spec=SYMBOL_IDLE_SPECS[name as keyof typeof SYMBOL_IDLE_SPECS];
  const f:IdleFrame={x:0,y:0,rotation:0,sx:1,sy:1,act:0,u:-1,loop:0};if(!spec||!enabled)return f;
  const t=((seconds+phase)%SYMBOL_IDLE_WRAP+SYMBOL_IDLE_WRAP)%SYMBOL_IDLE_WRAP;
- const within=t%spec.cycle,u=within<spec.duration?within/spec.duration:-1;
+ const within=t%spec.cycle,u=!ambientOnly&&within<spec.duration?within/spec.duration:-1;
  const l=t/spec.loop*TAU,a=bell(u);f.act=a;f.u=u;f.loop=l;
  switch(name){
  case 'H1':f.rotation=.018*Math.sin(l)-.12*ring(u,2);f.y=-.045*a;f.sy=1+.016*Math.sin(l)+.04*a;break;
@@ -33,7 +40,7 @@ export function symbolIdleFrame(name:string,seconds:number,phase=0,enabled=true)
  case 'L2':f.rotation=.014*Math.sin(l);f.sx=1-.10*a;f.sy=1+.015*Math.cos(l)+.03*a;break;
  case 'L3':f.rotation=.02*Math.sin(l)+.13*ring(u,3);f.x=.012*Math.cos(l);break;
  case 'L4':{const p=u<0?0:Math.max(0,Math.sin(u*TAU*2))*Math.sin(Math.PI*u);f.sx=1+.06*p;f.sy=1+.012*Math.sin(l)+.065*p;break;}
- case 'S':f.rotation=.022*Math.sin(l)+.095*a;f.sx=f.sy=1+.015*Math.sin(l)+.045*a;break;
+ case 'S':f.rotation=.012*Math.sin(l)+.055*a;f.sx=f.sy=1+.015*Math.sin(l)+.05*a;break; // 11-18: less sway, more pulse, so the sunburst plate (C6) fits the cell at full size
  }
  // Rotate around the object's actual base / hanging point, not canvas center.
  f.x+=spec.pivotX*(1-Math.cos(f.rotation))+spec.pivot*Math.sin(f.rotation);f.y+=spec.pivot*(1-Math.cos(f.rotation))-spec.pivotX*Math.sin(f.rotation);

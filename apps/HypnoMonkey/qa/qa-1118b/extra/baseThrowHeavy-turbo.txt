@@ -1,0 +1,72 @@
+book baseThrowHeavy turbo at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.10  hotKey
+   0.18  scatterWinsHide
+   0.18  hypnoWatchClear
+   0.18  soundScatterCounterClear
+   0.41  ♪ sfx_reel_stop 1.00 x0.96
+   0.41  ♪ sfx_reel_stop 1.00 x0.98
+   0.41  ♪ sfx_reel_stop 1.00
+   0.41  ♪ sfx_reel_stop 1.00 x1.02
+   0.41  ♪ sfx_reel_stop 1.00 x1.05
+   0.41  ♪ sfx_reel_stop 1.00 x1.05
+   0.59  soundOnce sfx_winlevel_standard
+   0.59  scatterWinsShow (await)
+   0.59  ♪ sfx_win_mark 1.00
+   0.71  soundTumbleHit
+   0.72  ♪ sfx_paper_1 0.70
+   0.84  scatterWinsShow done 0.25 s
+   0.84  tumbleRun 18 (await)
+   0.84  hypnoWatchDrop gaze_turbo
+   0.88  scatterWinsHide
+   0.92  medusaAction gaze_turbo
+   0.92  soundMedusa gaze
+   0.92  ♪ sfx_gaze_charge 0.80 x1.50
+   0.93  soundOnce sfx_wild_explode
+   0.93  ♪ sfx_crumble 0.70
+   1.38  soundMedusa gazeBeam
+   1.38  ♪ sfx_gaze_beam 0.75 x1.50
+   1.43  soundOnce sfx_wild_explode
+   1.43  ♪ sfx_crumble 0.70
+   1.46  ♪ sfx_drop 1.00
+   1.51  ♪ sfx_drop 1.00
+   1.53  ♪ sfx_drop 1.00
+   1.54  ♪ sfx_drop 1.00
+   1.61  ♪ sfx_drop 1.00
+   1.61  soundMedusa orbHit
+   1.61  ♪ sfx_orb_hit_l 1.00 x1.25
+   1.64  ♪ sfx_drop 1.00
+   1.74  tumbleRun done 0.90 s
+   1.74  hypnoWatchSettle (await)
+   1.96  hypnoWatchSettle done 0.22 s
+   1.96  hypnoThrow (await)
+   1.96  medusaAction react_small
+   2.08  soundMedusa orbFly
+   2.08  ♪ sfx_orb_fly 0.80 x1.02
+   2.53  soundMedusa orbHit
+   2.53  ♪ sfx_orb_hit_l 1.00 x1.25
+   3.58  ♪ sfx_mult_count 0.60 loop
+   3.71  ♪ stop sfx_mult_count
+   3.96  hypnoThrow done 2.00 s
+   3.96  winShow
+   3.96  soundBigWinBlast
+   3.96  soundMedusa laugh
+   3.96  medusaAction win_big
+   3.96  winUpdate (await)
+   3.96  ♪ sfx_bigwin_1 1.00
+   3.96  ♪ sfx_bigwin_1_loop 0.45 loop
+   6.24  soundBigWinBlast
+   6.24  ♪ sfx_bigwin_2 1.00
+   8.35  soundBigWinBlast
+   8.35  ♪ sfx_bigwin_3 1.00
+  11.68  winUpdate done 7.72 s
+  11.68  ♪ stop sfx_bigwin_1_loop
+  11.68  winHide (await)
+  12.19  winHide done 0.51 s
+  12.49  stopButtonEnable
+watch fixes: none
+page errors: none

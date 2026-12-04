@@ -1,0 +1,9 @@
+boot 0 30
+loading screen up: false
+cell px 132
+idle {"name":"H5","done":true,"cell":{"x":1163,"y":348},"startedAt":2,"topPx":270,"nFrames":7,"runs":"f2 x6 | f3 x3 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x3","drawingOrder":"234567","holdsRendered":"6,3,5,12,6,6","actMs":635,"framesWithTwoObjectsOnCellDuringDrawing":0}
+idle {"name":"H1","done":true,"cell":{"x":1031,"y":747},"startedAt":2,"topPx":672,"nFrames":7,"runs":"f2 x6 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x3","drawingOrder":"234567","holdsRendered":"6,4,5,12,6,6","actMs":649,"framesWithTwoObjectsOnCellDuringDrawing":0}
+scatter landings {"booksServed":[],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":0,"loggedSActsComplete":0,"notComplete":[]}
+acts {"H5#42":{"first":575,"seq":"234567","startedFrom":"new object","last":1109},"H1#46":{"first":3695,"seq":"234567","startedFrom":"new object","last":4243}}
+ghosts 0 frame ms median/p95/max 16.7 17.8 120.2 >70ms 2 round completed undefined books served 0
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

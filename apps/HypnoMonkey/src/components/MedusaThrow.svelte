@@ -13,6 +13,8 @@
 				totalWin: number;
 				/** free game: orbs fly to the running-total plate, not the board */
 				toTotal: boolean;
+				/** the spin goes on to a big-win plaque: the sum holds longer (reference) */
+				bigWin?: boolean;
 				pace: WinPace;
 		  }
 		| {
@@ -20,10 +22,13 @@
 				type: 'hypnoWatchDrop';
 				animation: MedusaAnimation;
 				releaseMs: number;
+				/** the caster acts this long after the event (the burst) */
+				castDelayMs?: number;
 				pace: WinPace;
 				drops: WatchDrop[];
 		  }
 		| { type: 'hypnoWatchReveal'; pace: WinPace; count: number }
+		| { type: 'hypnoWatchSettle'; pace: WinPace; wasted: boolean }
 		| { type: 'hypnoWatchClear' }
 		| { type: 'medusaTotalShow' }
 		| { type: 'medusaTotalHide' };
@@ -40,7 +45,10 @@
 	import { getContext } from '../game/context';
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, NUMBER_FACE_NAME } from '../game/fonts';
 	import {symbolIdleClock,useSymbolIdleClock} from '../game/symbolIdleClock.svelte';
+	import { stateXstateDerived } from '../game/stateXstate';
+	import type { RawSymbol } from '../game/types';
 	import {
+		BOARD_DIMENSIONS,
 		BOARD_SIZES,
 		REEL_PADDING,
 		SYMBOL_SIZE,
@@ -51,7 +59,7 @@
 	} from '../game/constants';
 	import { watchCollectTiming } from '../game/hypnoWatchTiming';
 	import { gravityProgress } from '../game/symbolMotion';
-	import { shakeBoard, zoomBoard } from '../game/boardShake.svelte';
+	import { shakeBoard, joltScene, JOLT_MS } from '../game/boardShake.svelte';
 	import { getSymbolX, getSymbolY } from '../game/utils';
 	import MultiplierFx from './MultiplierFx.svelte';
 	import type { MultiplierFxController } from '../game/multiplierFxScene';
@@ -165,7 +173,10 @@
 	// the TOTAL number breathes 100% → 95% → 100%, faster at every level (Odin)
 	const plateBreath=$derived(reducedMotion||plateLevel===0?0:0.5-0.5*Math.cos((symbolIdleClock.seconds/TOTAL_PLATE_BREATH_S[plateLevel])*Math.PI*2));
 	const haloBreath=$derived(reducedMotion?0:Math.sin((symbolIdleClock.seconds/HALO_LOOP_S)*Math.PI*2));
-	$effect(()=>{symbolIdleClock.focusPaused=orbs.length>0||pop!==null||amount!==null||gazeProgress>=0;});
+	// Paused only while a round is in progress (Stone 2026-11-20). An orb that paid nothing stays in its cell until the
+	// next spin; with the pause tied to "an orb is on the board" every symbol on such a board stood still from the end
+	// of the round to the next press (measured on the packaged build: 30 of 30 symbols moving before, 0 of 29 after).
+	$effect(()=>{symbolIdleClock.focusPaused=(orbs.length>0||pop!==null||amount!==null||gazeProgress>=0)&&!stateXstateDerived.isIdle();});
 	onDestroy(()=>{symbolIdleClock.focusPaused=false;});
 
 	let totalShown = $state(false);
@@ -174,6 +185,12 @@
 	let totalEnter = $state(0);
 	let plateLevel = $state(0);
 	let scoreBump = $state(0);
+	// Dragon Tide review 2026-11-12 "Poor animations": the readout plaque only faded in. It now
+	// springs in (openScale), a halo behind it flares with every watch that lands (scoreBump), and a
+	// band of light crosses its face each time the number changes (sheen 0..1, -1 = idle).
+	let openScale = $state(1);
+	let sheen = $state(-1);
+	const runSheen = (ms: number) => { void tween(ms, (t) => (sheen = t < 1 ? t : -1)); };
 	let plateBeam = $state(0);
 	let beamTarget = $state({ x: 0, y: 0 });
 
@@ -275,19 +292,45 @@
 		await tween(ms, (t) => update(id, { ...flightPose(from, to, reducedMotion ? 1 : t), alpha: 1 }));
 	};
 
-	/** x100+ impact: thunderclap, flash, rings and a board shake (also on a wasted watch). */
+	/**
+	 * x100+ impact (also on a wasted watch), as in Dragon Tide / Pearl Storm (live 11-18; Stone 11-11
+	 * 「百倍球震動有點太大，而且震完馬上接下一手，玩家會看不懂這手在幹嘛」, reference = ATG 戰神賽特's red
+	 * x100 ball measured frame by frame, new-games/sea-dragon/qa-1111/): flash on the watch, the WHOLE
+	 * picture is knocked once (0.17-0.2 s, ~3 % of the screen height, no zoom, no rumble), then the
+	 * board is still and the value stands on it (hypnoWatchSettle) before a win is shown or the
+	 * round ends. x250+ a little harder, plus a small second knock 0.38 s in.
+	 */
+	const JOLT_STRENGTH = { heavy: 1, top: 1.15, max: 1.3, second: 0.45, secondAtMs: 380 };
+	// the reference is a landscape screen; on a portrait phone the knock is sized off the width
+	const canvasHeight = () => { const { width, height } = context.stateLayoutDerived.canvasSizes(); return Math.min(height, width * 0.6); };
+	// the board is still again at this time (performance.now clock)
+	let quakeUntil = 0;
+	const quakeFor = (ms: number) => (quakeUntil = Math.max(quakeUntil, performance.now() + ms));
+	// after the knock the still board is held this long before a win is shown (reference ~0.75 s);
+	// watches that pay nothing ring once and hold a little less (the round's own tail follows)
+	const SETTLE = { holdMs: 650, wastedHoldMs: 400, turbo: 0.5 };
 	const strike = (x: number, y: number, value: number, fast: boolean) => {
 		const color = orbColor(value);
+		const k = fast ? 0.55 : 1;
+		const q = value >= 1000 ? JOLT_STRENGTH.max : value >= 250 ? JOLT_STRENGTH.top : JOLT_STRENGTH.heavy;
 		// a handful lands at once: the board takes one big hit (massShock), each x100+ keeps its flash
 		if (!mass) {
 			broadcast({ type: 'soundOnce', name: 'sfx_wild_explode' });
-			// ATG 戰神賽特: the camera lunges at the impact while the board shakes
-			zoomBoard({ x, y }, value >= 250 ? 0.2 : 0.15, fast ? 520 : 1050);
-			shakeBoard(value >= 250 ? 2.3 : 1.7, fast ? 480 : 820);
+			joltScene(canvasHeight(), q);
+			if (value >= 250) void wait(JOLT_STRENGTH.secondAtMs * k).then(() => joltScene(canvasHeight(), JOLT_STRENGTH.second));
+			quakeFor(value >= 250 ? JOLT_STRENGTH.secondAtMs * k + JOLT_MS : JOLT_MS);
 		}
 		fx?.impact({ x, y }, value, 'orb');
-		return tween(fast ? 340 : 640, (t) => {
-			heavy = { x, y, bolt: Math.max(0, 1 - t * 2.4), ring: t, flash: Math.max(0, 1 - t * 2.2), dim: 0, color, seed: Math.random() * 100 };
+		// smoke on the watch only; the board darkens briefly once the white-out fades
+		const dimTo = value >= 250 ? 0.4 : 0.3;
+		return tween(fast ? 300 : 450, (t) => {
+			heavy = {
+				x, y, color, seed: heavy?.seed ?? Math.random() * 100,
+				bolt: Math.max(0, 1 - t * 3.4),
+				ring: t,
+				flash: Math.max(0, 1 - t * 3.1),
+				dim: dimTo * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.12) / 0.88))),
+			};
 		}).then(() => (heavy = null));
 	};
 
@@ -306,12 +349,16 @@
 	const massShock = (fast: boolean) => {
 		massHit = true;
 		broadcast({ type: 'soundOnce', name: 'sfx_wild_explode' });
-		zoomBoard({ x: BOARD_SIZES.width / 2, y: BOARD_SIZES.height / 2 }, 0.12, fast ? 700 : 1400);
-		shakeBoard(2.8, fast ? 700 : 1300);
+		joltScene(canvasHeight(), JOLT_STRENGTH.top);
+		void wait(fast ? 210 : JOLT_STRENGTH.secondAtMs).then(() => joltScene(canvasHeight(), JOLT_STRENGTH.second));
+		quakeFor((fast ? 210 : JOLT_STRENGTH.secondAtMs) + JOLT_MS);
 	};
 	let beams = $state<{ id: number; x: number; y: number; color: number; beam: number; flash: number; smoke: number }[]>([]);
 	let nextRevealAt = 0;
-	const revealWatch = async (id: number, x: number, y: number, value: number, fast: boolean, _freegame: boolean) => {
+	// 天使奧丁 FX1: the strike comes 0.15 s after the watch's cell stops
+	const STRIKE_DELAY_MS = 150;
+	const revealWatch = async (id: number, x: number, y: number, value: number, fast: boolean, _freegame: boolean, strikeDelayMs = 0) => {
+		if (strikeDelayMs > 0) await wait(strikeDelayMs * (fast ? 0.6 : 1));
 		const now = performance.now();
 		const startAt = Math.max(now, nextRevealAt);
 		nextRevealAt = startAt + revealStagger * (fast ? 0.6 : 1);
@@ -340,11 +387,14 @@
 	};
 
 	/** The hypnotist casts as the refill starts; each blank watch rides its column's refill. */
-	const dropWatches = async ({ drops, animation, releaseMs, pace }: { drops: WatchDrop[]; animation: MedusaAnimation; releaseMs: number; pace: WinPace }) => {
+	const dropWatches = async ({ drops, animation, castDelayMs = 0, releaseMs, pace }: { drops: WatchDrop[]; animation: MedusaAnimation; castDelayMs?: number; releaseMs: number; pace: WinPace }) => {
 		const fast = pace === 'turbo' || pace === 'turboFreegame';
 		const freegame = pace === 'freegame' || pace === 'turboFreegame';
-		broadcast({ type: 'medusaAction', animation, releaseMs });
-		broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+		// the caster acts at the burst; the watches already ride the refill clock
+		void wait(castDelayMs).then(() => {
+			broadcast({ type: 'medusaAction', animation, releaseMs });
+			broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+		});
 		nextRevealAt = 0;
 		mass = false; massHit = false; revealStagger = REVEAL_STAGGER_MS;
 		const order = [...drops].sort((a, b) => a.delayMs + a.durationMs - (b.delayMs + b.durationMs));
@@ -372,10 +422,10 @@
 	 * flies in first (free game), then each watch pulses and sends its value, the
 	 * readout holds "win ×N" and only then pays.
 	 */
-	const collectWatches = async ({ mult, baseWin, totalWin, toTotal, fast }: { mult: number; baseWin: number; totalWin: number; toTotal: boolean; fast: boolean }) => {
+	const collectWatches = async ({ mult, baseWin, totalWin, toTotal, fast, bigWin = false }: { mult: number; baseWin: number; totalWin: number; toTotal: boolean; fast: boolean; bigWin?: boolean }) => {
 		const watches = orbs.filter((orb) => orb.cell);
 		const previous = toTotal ? totalValue : 0;
-		const plan = watchCollectTiming({ turbo: fast, watchCount: watches.length, carriesTotal: toTotal && previous > 0, topTier: watches.some((watch) => watchTier(watch.value) === 5) });
+		const plan = watchCollectTiming({ turbo: fast, watchCount: watches.length, carriesTotal: toTotal && previous > 0, topTier: watches.some((watch) => watchTier(watch.value) === 5), freegame: toTotal, bigWin });
 		const readout = { x: center.x, y: center.y - 37 };
 		baseAmount = bookEventAmountToCurrencyString(baseWin);
 		formulaDone = false;
@@ -386,18 +436,25 @@
 		// never sits on the readout's lettering.
 		const covered = watches.filter((watch) => watch.y > READOUT_TOP - 44 && watch.y < READOUT_TOP + READOUT_HEIGHT + 44 && Math.abs(watch.x - center.x) < READOUT_HALF_WIDTH + 40);
 		const lifts = covered.map((watch) => ({ id: watch.id, from: watch.y }));
-		await tween(plan.openMs, (t) => {
+		openScale = 0.62;
+		runSheen(fast ? 300 : 520);
+		const opening = tween(plan.openMs, (t) => {
+			openScale = 0.62 + 0.38 * (1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2);
 			if (pop) pop = { ...pop, alpha: t };
 			if (amount) amount = { ...amount, alpha: t };
 			for (const lift of lifts) update(lift.id, { y: lift.from + (READOUT_TOP - 44 - lift.from) * easeOut(t) });
+		}).then(() => {
+			for (const watch of covered) watch.y = READOUT_TOP - 44;
 		});
-		for (const watch of covered) watch.y = READOUT_TOP - 44;
+		// reference: the free-game TOTAL pops 0.2 s in; a base-game watch pops with the readout
+		if (plan.leadMs > 0) await opening;
 		let shown = 0;
 		const arrive = (value: number) => {
 			shown = value;
 			pop = { text: `×${shown}`, scale: 1, alpha: 1 };
 			// the sum line now carries the base win; the paid amount comes after
 			amount = null;
+			runSheen(fast ? 220 : 380);
 			void tween(fast ? 120 : 200, (t) => {
 				scoreBump = recoil(t);
 				if (pop) pop = { ...pop, scale: 1 + 0.12 * recoil(t) };
@@ -412,31 +469,44 @@
 			orbs = orbs.filter((orb) => orb.id !== id);
 			totalBump = 0;
 			arrive(previous);
+			await wait(plan.afterTotalMs);
 		}
+		const flights: Promise<void>[] = [];
 		for (const [index, watch] of watches.entries()) {
-			if (index > 0) await wait(Math.max(0, plan.staggerMs - plan.pulseMs));
-			const from = { x: watch.x, y: watch.y };
-			await tween(plan.pulseMs, (t) => update(watch.id, { scale: CELL_SCALE * (1 + 0.18 * Math.sin(Math.PI * t)) }));
-			// its value flies to the readout; the watch itself keeps its cell, spent
-			const copy = nextId++;
-			orbs = [...orbs, { id: copy, value: watch.value, ...from, scale: CELL_SCALE, alpha: 1, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [] }];
-			// ATG: the value leaves with the comet and the watch goes blank
-			update(watch.id, { reveal: 0 });
-			await flyBetween(copy, from, readout, plan.flyMs);
-			fx?.impact(readout, watch.value, 'score');
-			broadcast({ type: 'soundMedusa', cue: 'orbHit', value: watch.value, speed: fast ? 1.25 : 1 });
-			if (watch.value >= HEAVY) shakeBoard(0.6, fast ? 260 : 380);
-			orbs = orbs.filter((orb) => orb.id !== copy);
-			arrive(shown + watch.value);
+			// one watch every 0.7 s, start to start (reference): in the base game the next pops while
+			// the last is still in the air; all fly the same time, so they land in order
+			if (index > 0) await wait(plan.staggerMs);
+			flights.push(
+				(async () => {
+					await tween(plan.pulseMs, (t) => update(watch.id, { scale: CELL_SCALE * (1 + 0.18 * Math.sin(Math.PI * t)) }));
+					// a watch lifted clear of the readout leaves from where it was lifted to
+					await opening;
+					const from = { x: watch.x, y: watch.y };
+					// its value flies to the readout; the watch itself keeps its cell, spent
+					const copy = nextId++;
+					orbs = [...orbs, { id: copy, value: watch.value, ...from, scale: CELL_SCALE, alpha: 1, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [] }];
+					// ATG: the value leaves with the comet and the watch goes blank
+					update(watch.id, { reveal: 0 });
+					await flyBetween(copy, from, readout, plan.flyMs);
+					fx?.impact(readout, watch.value, 'score');
+					broadcast({ type: 'soundMedusa', cue: 'orbHit', value: watch.value, speed: fast ? 1.25 : 1 });
+					if (watch.value >= HEAVY) shakeBoard(0.6, fast ? 260 : 380);
+					orbs = orbs.filter((orb) => orb.id !== copy);
+					arrive(shown + watch.value);
+				})(),
+			);
 		}
+		await Promise.all(flights);
+		await opening;
 		// The book is authoritative for the multiplier that pays.
 		if (shown !== mult) arrive(mult);
-		await wait(plan.holdMs);
+		await wait(plan.settleMs + plan.holdMs);
 		formulaDone = true;
 		amount = { text: baseAmount, alpha: 1 };
 		broadcast({ type: 'soundLoop', name: 'sfx_multiplier_update' });
 		try {
 			// ATG: the readout turns into the paid amount in one beat
+			runSheen(fast ? 260 : 440);
 			await countUp(baseWin, totalWin, fast ? 120 : 220);
 			void tween(fast ? 140 : 240, (t) => (scoreBump = recoil(t)));
 			if (toTotal) {
@@ -453,7 +523,8 @@
 		scoreBump = 0;
 		totalBump = 0;
 		broadcast({ type: 'medusaPose', pose: 'idle' });
-		await wait(fast ? 120 : 500);
+		// reference §4.3/§4.4: a big win opens as the sum turns into the paid amount
+		await wait(fast ? 120 : bigWin ? 0 : 500);
 		await tween(plan.collapseMs, (t) => {
 			if (pop) pop = { ...pop, alpha: 1 - t };
 			if (amount) amount = { ...amount, alpha: 1 - t };
@@ -490,9 +561,14 @@
 			const previousRaw = new Set(context.stateGame.board.flatMap((reel) => reel.reelState.symbols.map((symbol) => symbol.rawSymbol)));
 			const freegame = pace === 'freegame' || pace === 'turboFreegame';
 			const animation = pace === 'freegame' ? 'fg_gaze' : pace === 'turboFreegame' ? 'fg_gaze_turbo' : fast ? 'gaze_turbo' : 'gaze';
-			// ATG: the caster acts as the spin starts; the beam strikes ~1.5 s later
-			broadcast({ type: 'medusaAction', animation });
-			broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+			// reference (FirstBoardOdinShowDelay): the caster acts 0.25 s after the old board starts to
+			// leave. A base spin's board has already left when its book arrives, so there he acts at once
+			const cast = () => {
+				broadcast({ type: 'medusaAction', animation });
+				broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+			};
+			if (fast || context.stateGame.board.every((reel) => reel.reelState.motion === 'hanging')) cast();
+			else void wait(250).then(cast);
 			nextRevealAt = 0;
 			mass = count >= MASS; massHit = false;
 			revealStagger = mass ? Math.max(35, 1000 / count) : REVEAL_STAGGER_MS;
@@ -500,38 +576,75 @@
 			// Follow the actual reel carriers, including turbo/stop and landing bounce.
 			// The reserved raw symbol draws no totem from the moment it is installed.
 			watchesLanded = new Promise<void>((resolve) => {
-				const ids = new Map<string, number>();
-				const impacts = new Set<string>();
+				// keyed by the watch itself, not by its slot: a watch seen in two slots while its reel
+				// drops was counted twice, the count was met early and a watch still falling was never
+				// drawn (Dragon Tide / Obsidian Sun, Stone 11-17: a blank cell)
+				const ids = new Map<RawSymbol, number>();
+				const cellOf = new Map<RawSymbol, { reel: number; slot: number }>();
+				const impacts = new Set<RawSymbol>();
 				const started = performance.now();
 				const follow = () => {
 					if (!alive) { resolve(); return; }
-					let landed = 0;
+					const landed = new Set<RawSymbol>();
+					const allStopped = context.stateGame.board.every((reel) => reel.reelState.motion === 'stopped');
 					context.stateGame.board.forEach((reel, reelIndex) => {
 						reel.reelState.symbols.forEach((symbol, slot) => {
-							const value = symbol.rawSymbol.watchValue;
-							if (value === undefined || previousRaw.has(symbol.rawSymbol)) return;
-							const key = `${reelIndex}:${slot}`;
-							let id = ids.get(key);
+							const raw = symbol.rawSymbol;
+							const value = raw.watchValue;
+							if (value === undefined || previousRaw.has(raw)) return;
+							cellOf.set(raw, { reel: reelIndex, slot });
+							let id = ids.get(raw);
 							if (id === undefined) {
-								id = nextId++; ids.set(key, id);
+								id = nextId++; ids.set(raw, id);
 								orbs = [...orbs, { id, value, x: getSymbolX(reelIndex), y: symbol.symbolY.current, scale: CELL_SCALE, alpha: 0, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 0 }];
 							}
 							const y = symbol.symbolY.current;
-							update(id, { y, alpha: Math.max(0, Math.min(1, (y + 20) / 60)) });
-							if (reel.reelState.motion === 'stopped') {
-								landed++;
-								if (!impacts.has(key)) {
-									impacts.add(key);
-									reveals.push(revealWatch(id, getSymbolX(reelIndex), y, value, fast, freegame));
+							update(id, { x: getSymbolX(reelIndex), y, alpha: Math.max(0, Math.min(1, (y + 20) / 60)) });
+							// 天使奧丁 FX1: the strike is timed off the watch's own cell (it lands into its
+							// bounce here), not off the whole column coming to rest
+							if (reel.reelState.motion === 'stopped' || y >= getSymbolY(slot - 1) - SYMBOL_SIZE * 0.2) {
+								// an x100+ is struck once the WHOLE board has landed (ATG red ball: the knock
+								// comes on a finished board, not while the other reels still fall)
+								if (value >= HEAVY && !allStopped) return;
+								landed.add(raw);
+								if (!impacts.has(raw)) {
+									impacts.add(raw);
+									reveals.push(revealWatch(id, getSymbolX(reelIndex), y, value, fast, freegame, value >= HEAVY ? 0 : STRIKE_DELAY_MS));
 								}
 							}
 						});
 					});
-					if (landed >= count || performance.now() - started > 12000) void Promise.all(reveals).then(() => resolve());
-					else requestAnimationFrame(follow);
+					// follow until the reels are at rest too; the last watch read then rests on its cell
+					if ((landed.size >= count && allStopped) || performance.now() - started > 12000) {
+						for (const [raw, id] of ids) {
+							const cell = cellOf.get(raw);
+							if (cell) update(id, { x: getSymbolX(cell.reel), y: getSymbolY(cell.slot - 1) });
+						}
+						void Promise.all(reveals).then(() => resolve());
+					} else requestAnimationFrame(follow);
 				};
 				requestAnimationFrame(follow);
 			});
+		},
+		// After the board has stopped: nothing moves on until an x100+ hit has finished knocking.
+		// When the watches pay nothing the still board is then held, the x100+ watches ring once,
+		// and only then do they crack and the round end (Dragon Tide hypnoWatchSettle).
+		hypnoWatchSettle: async ({ pace, wasted }) => {
+			const fast = pace === 'turbo' || pace === 'turboFreegame';
+			await watchesLanded;
+			reconcileWatches();
+			const big = orbs.filter((orb) => orb.cell && orb.value >= HEAVY);
+			if (!big.length) return;
+			const k = fast ? SETTLE.turbo : 1;
+			const left = quakeUntil - performance.now();
+			// a watch that struck in an earlier pass of this round has had its hold already
+			if (left <= -SETTLE.holdMs * k && !wasted) return;
+			if (left > 0) await wait(left);
+			if (wasted) void tween(320 * k, (t) => {
+				const pulse = 1 + 0.14 * Math.sin(Math.PI * t);
+				for (const orb of big) update(orb.id, { sx: pulse, sy: pulse });
+			}).then(() => { for (const orb of big) update(orb.id, { sx: 1, sy: 1 }); });
+			await wait(Math.max(0, (wasted ? SETTLE.wastedHoldMs : SETTLE.holdMs) * k - Math.max(0, -left)));
 		},
 		hypnoWatchDrop: (event) => {
 			watchesLanded = dropWatches(event);
@@ -561,12 +674,14 @@
 			};
 			requestAnimationFrame(follow);
 		},
-		hypnoThrow: async ({ multipliers, applied, mult, baseWin, totalWin, toTotal, pace }) => {
+		hypnoThrow: async ({ multipliers, applied, mult, baseWin, totalWin, toTotal, bigWin, pace }) => {
 			if (multipliers.length === 0) return;
 			const fast = pace === 'turbo' || pace === 'turboFreegame';
 			await watchesLanded;
+			// never collect or crack on a board that is still knocking
+			if (quakeUntil > performance.now()) await wait(quakeUntil - performance.now());
 			if (applied && orbs.some((orb) => orb.cell)) {
-				await collectWatches({ mult, baseWin, totalWin, toTotal, fast });
+				await collectWatches({ mult, baseWin, totalWin, toTotal, fast, bigWin });
 				return;
 			}
 			if (applied) {
@@ -589,6 +704,45 @@
 
 		},
 	});
+
+	/**
+	 * Board at rest (after a board's watches struck): every watch cell has its watch drawn on it,
+	 * and no watch rests on a cell that holds none (a cell that holds a watch draws no totem, so a
+	 * missing watch would leave it empty — Dragon Tide / Obsidian Sun 11-17).
+	 */
+	const reconcileWatches = () => {
+		const board = context.stateGame.board;
+		if (board.some((reel) => reel.reelState.motion !== 'stopped')) return;
+		const fixes: string[] = [];
+		const used = new Set<number>();
+		board.forEach((reel, reelIndex) => {
+			reel.reelState.symbols.forEach((symbol, slot) => {
+				const value = symbol.rawSymbol.watchValue;
+				if (slot < 1 || slot > BOARD_DIMENSIONS.y || value === undefined) return;
+				const x = getSymbolX(reelIndex), y = getSymbolY(slot - 1);
+				const orb = orbs.find((o) => o.cell && !used.has(o.id) && Math.abs(o.x - x) < 2 && Math.abs(o.y - y) < SYMBOL_SIZE * 0.45);
+				if (orb) {
+					used.add(orb.id);
+					if (orb.y !== y) update(orb.id, { y });
+					return;
+				}
+				const id = nextId++;
+				used.add(id);
+				orbs = [...orbs, { id, value, x, y, scale: CELL_SCALE, alpha: 1, stone: 0, crack: 0, angle: 0, sx: 1, sy: 1, trail: [], cell: true, reveal: 1 }];
+				fixes.push(`added ${value}x at reel ${reelIndex} row ${slot}`);
+			});
+		});
+		const strays = orbs.filter((o) => o.cell && !used.has(o.id));
+		if (strays.length) {
+			orbs = orbs.filter((o) => !strays.includes(o));
+			fixes.push(...strays.map((o) => `removed ${o.value}x at x ${Math.round(o.x)} y ${Math.round(o.y)}`));
+		}
+		if (fixes.length && import.meta.env.DEV) {
+			console.warn('[watches] board and watches disagreed:', fixes.join('; '));
+			const log = ((window as unknown as Record<string, unknown>).__watchFixes ??= []) as string[];
+			log.push(...fixes);
+		}
+	};
 
 	const drawHeavy = (g: PixiGraphics) => {
 		g.clear();
@@ -663,8 +817,18 @@
 		</Container>
 	{/if}
 
-	<Container x={center.x} y={center.y} pivot={center} scale={1 + 0.1 * scoreBump}>
+	<Container x={center.x} y={center.y} pivot={center} scale={openScale * (1 + 0.1 * scoreBump)}>
+		{#if pop}
+			<!-- a hypno-violet halo behind the plaque, flaring with each watch that lands -->
+			<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={600 * (1 + 0.12 * scoreBump)} height={360 * (1 + 0.12 * scoreBump)}
+				tint={0xb877ef} blendMode="add" alpha={pop.alpha * (0.3 + 0.5 * scoreBump)} />
+		{/if}
 		<Graphics x={center.x} y={center.y} draw={drawReadoutBack} />
+		{#if pop && sheen >= 0}
+			<!-- a band of light crossing the plaque's face -->
+			<Sprite key="fxGlow" anchor={0.5} x={center.x - 180 + 360 * sheen} y={center.y} width={70} height={220}
+				rotation={0.35} tint={0xfff4d0} blendMode="add" alpha={pop.alpha * 0.55 * Math.sin(Math.PI * sheen)} />
+		{/if}
 		{#if pop}
 			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:0xffedc1,stroke:{color:0x3d1918,width:3}}}/>
 			<Text

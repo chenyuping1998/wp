@@ -1,0 +1,113 @@
+1920x1080_ambient_wambient H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_ambient_wambient round_done=True books=[6] S_expected=0 S_acts_complete=0/0 all_acts_complete=4/4 ghosts=0 frame_ms med/p95/max=16.7/18.5/32.8 >70ms=0 turbo=None/None
+1920x1080_auto             H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_auto             round_done=True books=[2, 12, 22, 24, 42, 47, 2, 12] S_expected=14 S_acts_complete=14/14 all_acts_complete=14/15 ghosts=0 frame_ms med/p95/max=16.7/17.7/39.8 >70ms=0 turbo=None/None
+1920x1080_auto_turbo       H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_auto_turbo       round_done=True books=[2, 12, 22, 24, 42, 47, 2, 12] S_expected=14 S_acts_complete=14/14 all_acts_complete=15/15 ghosts=0 frame_ms med/p95/max=16.7/18.5/37.6 >70ms=0 turbo=True/True
+1920x1080_auto_wautoN      H_win_expected=132 H_acts_complete=132/132 cut=1 mesh_frames=0 steps(mark->tumble ms) premium med 1310 n=16 | low-only med 1310 n=16
+1920x1080_auto_wautoN      round_done=True books=[397, 1121, 397, 1121, 397, 1121, 397, 1121] S_expected=4 S_acts_complete=8/8 all_acts_complete=140/141 ghosts=0 frame_ms med/p95/max=16.7/18.5/52.7 >70ms=0 turbo=None/False
+1920x1080_auto_wautoT      H_win_expected=132 H_acts_complete=132/132 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 479 n=16 | low-only med 255 n=16
+1920x1080_auto_wautoT      round_done=True books=[397, 1121, 397, 1121, 397, 1121, 397, 1121] S_expected=4 S_acts_complete=8/8 all_acts_complete=140/141 ghosts=0 frame_ms med/p95/max=16.7/18.6/38.3 >70ms=0 turbo=True/True
+1920x1080_bonus            H_win_expected=52 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_bonus            round_done=True books=[19] S_expected=8 S_acts_complete=8/8 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.7/44.9 >70ms=0 turbo=None/None
+1920x1080_bonus_ev         H_win_expected=52 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_bonus_ev         round_done=True books=[19] S_expected=8 S_acts_complete=8/8 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.6/48.7 >70ms=0 turbo=None/None
+1920x1080_bonus_wbonus     H_win_expected=52 H_acts_complete=52/52 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1304 n=6 | low-only med 1313 n=7
+1920x1080_bonus_wbonus     round_done=True books=[19] S_expected=8 S_acts_complete=18/18 all_acts_complete=70/71 ghosts=0 frame_ms med/p95/max=16.7/18.6/41.4 >70ms=0 turbo=None/None
+1920x1080_bonus_wchain     H_win_expected=17 H_acts_complete=17/17 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1313 n=2 | low-only med 1315 n=2
+1920x1080_bonus_wchain     round_done=True books=[397] S_expected=0 S_acts_complete=0/0 all_acts_complete=17/18 ghosts=0 frame_ms med/p95/max=16.7/18.3/41.3 >70ms=0 turbo=None/None
+1920x1080_bonus_ws         H_win_expected=52 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_bonus_ws         round_done=True books=[19] S_expected=8 S_acts_complete=8/8 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.8/53.4 >70ms=0 turbo=None/None
+1920x1080_hold             H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_hold             round_done=True books=[2, 12, 22, 24, 42, 47, 2, 12, 22, 24, 42, 47, 2, 12, 22, 24] S_expected=26 S_acts_complete=26/26 all_acts_complete=26/27 ghosts=0 frame_ms med/p95/max=16.7/18.4/31.4 >70ms=0 turbo=None/None
+1920x1080_hold_whold       H_win_expected=66 H_acts_complete=66/67 cut=1 mesh_frames=0 steps(mark->tumble ms) premium med 515 n=8 | low-only med 259 n=8
+1920x1080_hold_whold       round_done=True books=[397, 1121, 397, 1121] S_expected=2 S_acts_complete=4/4 all_acts_complete=70/72 ghosts=0 frame_ms med/p95/max=16.7/18.5/35.3 >70ms=0 turbo=None/None
+1920x1080_idle             H_win_expected=0 H_acts_complete=15/16 cut=1 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_idle             round_done=None books=[] S_expected=0 S_acts_complete=3/3 all_acts_complete=18/19 ghosts=0 frame_ms med/p95/max=16.7/18.5/116.5 >70ms=5 turbo=None/None
+1920x1080_idle_after_pause_gate H_win_expected=0 H_acts_complete=18/18 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_idle_after_pause_gate round_done=None books=[] S_expected=0 S_acts_complete=2/2 all_acts_complete=20/20 ghosts=0 frame_ms med/p95/max=16.7/18.5/118.8 >70ms=6 turbo=None/None
+1920x1080_idle_reduced     H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_idle_reduced     round_done=None books=[] S_expected=0 S_acts_complete=0/0 all_acts_complete=0/0 ghosts=0 frame_ms med/p95/max=16.7/18.2/27.9 >70ms=0 turbo=None/None
+1920x1080_idle_top         H_win_expected=0 H_acts_complete=17/17 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_idle_top         round_done=None books=[] S_expected=0 S_acts_complete=5/5 all_acts_complete=22/22 ghosts=0 frame_ms med/p95/max=16.7/18.3/126.6 >70ms=2 turbo=None/None
+1920x1080_land             H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_land             round_done=True books=[3] S_expected=2 S_acts_complete=2/2 all_acts_complete=2/2 ghosts=0 frame_ms med/p95/max=16.7/18.5/130.3 >70ms=2 turbo=None/None
+1920x1080_land_turbo       H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_land_turbo       round_done=True books=[3] S_expected=2 S_acts_complete=2/2 all_acts_complete=2/2 ghosts=0 frame_ms med/p95/max=16.7/18.7/124 >70ms=2 turbo=True/None
+1920x1080_win              H_win_expected=9 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+1920x1080_win              round_done=True books=[0] S_expected=0 S_acts_complete=0/0 all_acts_complete=0/0 ghosts=0 frame_ms med/p95/max=16.7/18.4/147.6 >70ms=2 turbo=None/None
+1920x1080_win_H1           H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1310 n=1 | low-only med None n=0
+1920x1080_win_H1           round_done=True books=[771] S_expected=0 S_acts_complete=0/0 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.4/72.3 >70ms=1 turbo=None/None
+                           strips: H1:234567(5,4,5,12,6,6)
+1920x1080_win_wH1          H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1304 n=1 | low-only med None n=0
+1920x1080_win_wH1          round_done=True books=[771] S_expected=0 S_acts_complete=0/0 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.4/79 >70ms=1 turbo=None/None
+                           strips: H1:234567(5,4,5,12,6,6)
+1920x1080_win_wH2          H_win_expected=9 H_acts_complete=9/9 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1310 n=1 | low-only med None n=0
+1920x1080_win_wH2          round_done=True books=[862] S_expected=0 S_acts_complete=0/0 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.5/61.3 >70ms=0 turbo=None/None
+                           strips: H2:234567(5,4,5,12,6,6)
+1920x1080_win_wH3          H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1311 n=1 | low-only med None n=0
+1920x1080_win_wH3          round_done=True books=[43] S_expected=1 S_acts_complete=1/1 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.6/61.9 >70ms=0 turbo=None/None
+                           strips: H3:234567(5,5,5,13,6,6)
+1920x1080_win_wH4          H_win_expected=9 H_acts_complete=9/9 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1307 n=1 | low-only med None n=0
+1920x1080_win_wH4          round_done=True books=[0] S_expected=0 S_acts_complete=0/0 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.6/79.9 >70ms=1 turbo=None/None
+                           strips: H4:234567(4,4,4,13,5,6)
+1920x1080_win_wH5          H_win_expected=11 H_acts_complete=11/11 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1309 n=1 | low-only med None n=0
+1920x1080_win_wH5          round_done=True books=[188] S_expected=0 S_acts_complete=0/0 all_acts_complete=11/11 ghosts=0 frame_ms med/p95/max=16.7/18.6/92.5 >70ms=1 turbo=None/None
+                           strips: H5:234567(5,4,5,12,6,6)
+1920x1080_win_wTopH1       H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1313 n=1 | low-only med None n=0
+1920x1080_win_wTopH1       round_done=True books=[771] S_expected=0 S_acts_complete=0/0 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.6/67.8 >70ms=0 turbo=None/None
+                           strips: H1:234567(5,4,5,12,6,6)
+1920x1080_win_wTopH5       H_win_expected=11 H_acts_complete=11/11 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1315 n=1 | low-only med None n=0
+1920x1080_win_wTopH5       round_done=True books=[188] S_expected=0 S_acts_complete=0/0 all_acts_complete=11/11 ghosts=0 frame_ms med/p95/max=16.7/18.6/88.2 >70ms=1 turbo=None/None
+                           strips: H5:234567(5,4,5,12,6,6)
+390x844_ambient_wambient   H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_ambient_wambient   round_done=True books=[6] S_expected=0 S_acts_complete=0/0 all_acts_complete=4/4 ghosts=0 frame_ms med/p95/max=16.7/18.5/31.1 >70ms=0 turbo=None/None
+390x844_auto               H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_auto               round_done=True books=[2, 12, 22, 24, 42, 47, 2, 12] S_expected=14 S_acts_complete=14/14 all_acts_complete=14/15 ghosts=0 frame_ms med/p95/max=16.7/17.7/29.5 >70ms=0 turbo=None/None
+390x844_auto_wautoN        H_win_expected=132 H_acts_complete=132/132 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1312 n=16 | low-only med 1312 n=16
+390x844_auto_wautoN        round_done=True books=[397, 1121, 397, 1121, 397, 1121, 397, 1121] S_expected=4 S_acts_complete=8/8 all_acts_complete=140/141 ghosts=0 frame_ms med/p95/max=16.7/18.5/41.5 >70ms=0 turbo=None/False
+390x844_auto_wautoT        H_win_expected=132 H_acts_complete=132/132 cut=1 mesh_frames=0 steps(mark->tumble ms) premium med 479 n=16 | low-only med 255 n=16
+390x844_auto_wautoT        round_done=True books=[397, 1121, 397, 1121, 397, 1121, 397, 1121] S_expected=4 S_acts_complete=8/8 all_acts_complete=140/141 ghosts=0 frame_ms med/p95/max=16.7/18.5/36.3 >70ms=0 turbo=True/True
+390x844_bonus              H_win_expected=52 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_bonus              round_done=True books=[19] S_expected=8 S_acts_complete=8/8 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.5/59.5 >70ms=0 turbo=None/None
+390x844_bonus_wbonus       H_win_expected=52 H_acts_complete=52/52 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1313 n=6 | low-only med 1306 n=7
+390x844_bonus_wbonus       round_done=True books=[19] S_expected=8 S_acts_complete=18/18 all_acts_complete=70/71 ghosts=0 frame_ms med/p95/max=16.7/18.8/66.3 >70ms=0 turbo=None/None
+390x844_bonus_wchain       H_win_expected=17 H_acts_complete=17/17 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1312 n=2 | low-only med 1308 n=2
+390x844_bonus_wchain       round_done=True books=[397] S_expected=0 S_acts_complete=0/0 all_acts_complete=17/18 ghosts=0 frame_ms med/p95/max=16.6/18.3/43.5 >70ms=0 turbo=None/None
+390x844_hold_whold         H_win_expected=66 H_acts_complete=66/66 cut=1 mesh_frames=0 steps(mark->tumble ms) premium med 516 n=8 | low-only med 259 n=8
+390x844_hold_whold         round_done=True books=[397, 1121, 397, 1121] S_expected=2 S_acts_complete=4/4 all_acts_complete=70/71 ghosts=0 frame_ms med/p95/max=16.7/18.5/36.7 >70ms=0 turbo=None/None
+390x844_idle               H_win_expected=0 H_acts_complete=12/12 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_idle               round_done=None books=[] S_expected=0 S_acts_complete=1/1 all_acts_complete=13/13 ghosts=0 frame_ms med/p95/max=16.7/18.6/52.9 >70ms=0 turbo=None/None
+390x844_idle_top           H_win_expected=0 H_acts_complete=5/5 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_idle_top           round_done=None books=[] S_expected=0 S_acts_complete=3/3 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/17.7/45.7 >70ms=0 turbo=None/None
+390x844_land               H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_land               round_done=True books=[3] S_expected=2 S_acts_complete=2/2 all_acts_complete=2/2 ghosts=0 frame_ms med/p95/max=16.7/18.6/45.8 >70ms=0 turbo=None/None
+390x844_win                H_win_expected=9 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+390x844_win                round_done=True books=[0] S_expected=0 S_acts_complete=0/0 all_acts_complete=0/0 ghosts=0 frame_ms med/p95/max=16.6/18.5/49.1 >70ms=0 turbo=None/None
+390x844_win_wH1            H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1318 n=1 | low-only med None n=0
+390x844_win_wH1            round_done=True books=[771] S_expected=0 S_acts_complete=0/0 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.6/18.3/60.5 >70ms=0 turbo=None/None
+                           strips: H1:234567(5,4,5,12,6,6)
+390x844_win_wH2            H_win_expected=9 H_acts_complete=9/9 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1313 n=1 | low-only med None n=0
+390x844_win_wH2            round_done=True books=[862] S_expected=0 S_acts_complete=0/0 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.3/71.5 >70ms=1 turbo=None/None
+                           strips: H2:234567(5,4,5,12,6,6)
+390x844_win_wH3            H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1309 n=1 | low-only med None n=0
+390x844_win_wH3            round_done=True books=[43] S_expected=1 S_acts_complete=1/1 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.3/71.9 >70ms=1 turbo=None/None
+                           strips: H3:234567(5,5,5,13,6,6)
+390x844_win_wH4            H_win_expected=9 H_acts_complete=9/9 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1309 n=1 | low-only med None n=0
+390x844_win_wH4            round_done=True books=[0] S_expected=0 S_acts_complete=0/0 all_acts_complete=9/9 ghosts=0 frame_ms med/p95/max=16.7/18.3/68.2 >70ms=0 turbo=None/None
+                           strips: H4:234567(4,4,4,12,6,6)
+390x844_win_wH5            H_win_expected=11 H_acts_complete=11/11 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1315 n=1 | low-only med None n=0
+390x844_win_wH5            round_done=True books=[188] S_expected=0 S_acts_complete=0/0 all_acts_complete=11/11 ghosts=0 frame_ms med/p95/max=16.7/18.6/58.2 >70ms=0 turbo=None/None
+                           strips: H5:234567(5,4,5,12,6,6)
+390x844_win_wTopH1         H_win_expected=8 H_acts_complete=8/8 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1304 n=1 | low-only med None n=0
+390x844_win_wTopH1         round_done=True books=[771] S_expected=0 S_acts_complete=0/0 all_acts_complete=8/8 ghosts=0 frame_ms med/p95/max=16.7/18.4/76.1 >70ms=1 turbo=None/None
+                           strips: H1:234567(5,4,5,12,6,6)
+390x844_win_wTopH5         H_win_expected=11 H_acts_complete=11/11 cut=0 mesh_frames=0 steps(mark->tumble ms) premium med 1315 n=1 | low-only med None n=0
+390x844_win_wTopH5         round_done=True books=[188] S_expected=0 S_acts_complete=0/0 all_acts_complete=11/11 ghosts=0 frame_ms med/p95/max=16.7/18.5/77.2 >70ms=1 turbo=None/None
+                           strips: H5:234567(5,4,5,12,6,6)
+pkg_1920_bonus             H_win_expected=0 H_acts_complete=0/0 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+pkg_1920_bonus             round_done=True books=[] S_expected=0 S_acts_complete=8/8 all_acts_complete=8/8 ghosts=None frame_ms med/p95/max=16.7/17.8/39.9 >70ms=None turbo=None/None
+pkg_1920_hold              H_win_expected=0 H_acts_complete=20/20 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+pkg_1920_hold              round_done=False books=[] S_expected=0 S_acts_complete=18/18 all_acts_complete=38/38 ghosts=None frame_ms med/p95/max=16.7/17.5/41.1 >70ms=None turbo=None/None
+pkg_390_hold               H_win_expected=0 H_acts_complete=6/6 cut=0 mesh_frames=None steps(mark->tumble ms) premium med None n=0 | low-only med None n=0
+pkg_390_hold               round_done=True books=[] S_expected=0 S_acts_complete=17/17 all_acts_complete=23/23 ghosts=None frame_ms med/p95/max=16.7/18.2/32.4 >70ms=None turbo=None/None

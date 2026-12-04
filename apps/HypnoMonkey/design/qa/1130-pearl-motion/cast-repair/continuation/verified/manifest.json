@@ -1,0 +1,132 @@
+{
+  "app": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey",
+  "method": "Frozen existing patch, idempotent; point +30 degrees, wrist width56. Current official source already matches; no rig changes",
+  "sources": {
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/leg_r_upper.png": "89754c963096bc619de368bf226bdb45c720978afd6384675236ab685b044ad3",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hat.png": "ac62532102500d6229756b2e007001c05e0fcd1031a7193f6e2f65068d7b7210",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/head_idle.png": "30682e4f47eaf5c881d56ec3ec24c6599d08a849ebdd69d61c98b422fb3061ec",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/leg_l_upper.png": "432ef43b89c68d98f2e44bf4a687e7a247fb103a029a1e55304deb0fe64d6140",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_r_grip.png": "9469c9c872b19b73574da840e0d14c1f69a8ceab024b7311e06c97d320d32087",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_r_hatheld.png": "dee669235f0da5f7252553c62b9efe55fa77afba09221977726b7509869ef04a",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/leg_r_lower.png": "01112c9540d9112408ebb6ff385c9fae06188e696ef83ef0dfaf33c22a85811d",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/tail_1.png": "990a2353c518007ea9079d4a280765e758aafb2055f604c159e73d134f301842",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/leg_l_lower.png": "c8863168b8694d0369d244b2e118bb9a1104fcde85e0c4b0cd7f0159b751d38c",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/foot_l.png": "5e30dfff8c68b5da956e2282fa4cc9be28cf3555f5201b27696aa25b280a11a0",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/coat_tail_r.png": "6374b0db00fdc2a0c08b4b7c533dbf1e87c02aedfcc4e4eb6df3ea7f666c40bb",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_l_point.png": "6ceba27037374bec105617857ac3e4c097848e9783e8505c7e92fe4672bbb4cf",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/tail_2.png": "0156a9fe2a727e655d448b652b2fea75655a25f36ea4adc95aa66a3ebdb4248f",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/tail_3.png": "96ed05bf00ac79c87048a926681e0660459ead5eee73d3f35690b4f95c699541",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/head_blink.png": "47c31a3bd6e6dee70d33c63028e4c3b3641f358b2458a152ce37f91274d54b50",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/arm_l_upper.png": "eaee19de3d4fa005e11a37c17c792c60e9429014962cb3e5e03a8c9877525659",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_r_pinch.png": "4714e22d446dd4c61caee842c4ea6980e8a2bcdc1b039dc0083a1bd0e061b769",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/arm_r_upper.png": "837098b7121ad5d327adae31a805ff4d13cfc017c55e57b2c0d428190621b5ee",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_l_hip.png": "7656e1ce34b1bdf9ed8282cb1c9dde70f1d55d671763625c2dc53a4a5b613917",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/foot_r.png": "002524c76b7b0577d3c2261542f6385283186fda55dc2dad101bda5c214f776e",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/coat_tail_l.png": "a816ee1e671e0c220419f230b6bb38e61d382cd86e2ecc93a25c4c4d9a734ace",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/torso.png": "b3e5cc3d54caadd1191b84b16ac07df12fe4a1cbe393eefc0169da1844154dca",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/arm_l_lower.png": "432d3b857c6a3f125e4b8a83e6ea6b35ea7303cdb9daa8436f5b1b22ba79a3e2",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/head_grin.png": "715e223a75cc8e114f5905869fdcfca81d48fb7809d8d4684a0c424702a8533f",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/neck.png": "c78df573bd013fb5396ca1bf8b0510fbcef1b0bf2b7c14dc56a0bd1d87c9fa20",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/pelvis.png": "33adb912962c03bb22cbdf8f4a35ce0625fb5285f234996c55ea37a9c7795d72",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_l_open.png": "f6068388c077e3c9ea30460a8c8d956bd4265b3791914e543eeb70023d0a1d12",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/hand_r_open.png": "1188b8a2f45bb2f524c9c72c58eca5eaeeac742bc77d8c44463de45e5a6f7fee",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/head_annoyed.png": "25379f098e18d56a1b7bc2b6f6642421f1bfbbf6ec277fea15f84c52b4690aea",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/head_spiral.png": "1df96c078bb197fd0826ff267e4df747ebfe7b9b5427a5b181f14d3700d75c02",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/arm_r_lower.png": "23287b3e7b776ddfdc7ee6d74ee1445b9f9ad1ae315da8ce4f4b0e2938dcdac2",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/layers/glasses.png": "2069aa740909528fd4fb7958ea9fb8b55c852ce0edb84571ff31f821091e8cc2",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_mg/joints.json": "d4c060729e15e2936b3da8821aca459c39f05f9d90e14add805ed96d3fd461f8",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/src/game/hypnoCastData.json": "d1227ffe7bb7694317c6bb0a5ecf73ef16a2be4f96642ed19e1204d2678fdf8b",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/watch.png": "374494dcb6c082014f8e8052a79ef0fc550d60669cfc81c4e9804bb647145d79",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/leg_r_upper.png": "7c9beb3df68b429c1af44e37cfe3c70c1c9e1ae0b0f6dde9889bd919e243d87e",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hat.png": "606b3ffd4312df1681174cfe2307a91fa4f3f2cea4a1f78d9e4be95b8e6e89f9",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/head_idle.png": "c6c8a57e3fce90976b5a9767d7ea652ca1975453743b8a39b583c7174b3d7c6e",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/leg_l_upper.png": "370cb1493bcc27320b90ceeb0bce2f7fb043e1a7d00cde7b1157a8632d4d5c2d",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_r_grip.png": "68c7d126eb0fab5b94c8d5e8f570dae4afb1e41b8cae904714b01a16fd3830a5",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/leg_r_lower.png": "fa089449073a6537bc62762e3555cbb71df775dfc23d4735a523fc85a3c444dd",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/tail_1.png": "d0d6abd536fa4152203604bb7780f938dc205c5c5b2bd0a86c7b3c54db607dd5",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/leg_l_lower.png": "66bbc6c55bbf2ac98bf3caeeb428f7bf7be5675aec91ae42e02078eacd15cbbd",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/foot_l.png": "2d394f9302a60f46e8d590c3bf45a20b0b467eb492d138d83097b5bb7028d96c",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_l_point.png": "1a930761698495145cabf6fdf49d69cc79bf26747dd6cd6224083294c9850ea9",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/tail_2.png": "19b5277af00424f454f72a3242f5cee9457eaab6087c78def209f9e086338b0c",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/tail_3.png": "524a96a4686df1bd0d4cf1f9ee9efec35eca95c9b3deee2d91b62f977dc93cb9",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/chain_1.png": "4908f4e345300843a9a180dbe7c9540845231735a90cf93c48f6dc9da20979b8",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/head_blink.png": "6bcef9dfcae989ebed878a6fa3b8b7a2f3c17fd9e309bd7c173434607c8a4a90",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/chain_2.png": "0758ad1ec1ffae546c39125d80a5650c6e65e48e1532e5c484924c019fdd55d1",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/arm_l_upper.png": "c0e536daed39055b40e8f4fd1f081d1189e53ea548ea6a90ba4754ce7339ffbd",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_r_pinch.png": "d1813fff4cb64fa547ea6dd33f997d4488032ba1aa280cc948014cb2b0359e77",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/chain_3.png": "3bae7f159a16c2b7a180d6e5bd2f05c4517bb591dca375b4f15688b05900aaad",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/arm_r_upper.png": "90c437ec264921d3116490f1f4a2e8178daf23332c5b92b5db1f1f31d84ef8ce",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_l_hip.png": "9cfbf570df24258019ff8c277f39fc528192c5b2ca79589172d37cfe13d198a5",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/foot_r.png": "b9f09b5faebe05363fd45e405daeea146577e0483004da3bd2f80668c1f6ff81",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/torso.png": "9dfac5fc3c933a151964791af971dedab9806fb8efd9360508cb3d5903322fd3",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/arm_l_lower.png": "07c4a66cd92aa442d1140fcf88bd5c9d58b65167a5c2a0c01611ae7e6cccc889",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/head_grin.png": "af0ca0fe588a392859510bc323eada70c23fe792e8a79853d277d2c7dcbc1379",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/neck.png": "0dbb4ece0119b1aead7961c6d2e175e65672e9a6fe31323042ef5a69fe4a3acc",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/pelvis.png": "0463c310abe632ad5a1ccd9bd7ed561eca9a832210e7d678243fe91300dde3e3",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_l_open.png": "c4097964c5d9c1fb3e050d1e0001f438ab63e249c77c28547bd16f61f2874c72",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/hand_r_open.png": "3f1a153de90d3b543cb9a4250f00fa980430ed25d5ab1c306ed01c590f2b8393",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/head_annoyed.png": "b52ba860c688fa8008d01cce48f93d6f1aa77286cf0aa521c9e1a81ae9dba711",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/head_spiral.png": "744f2ef11b65bef62913ccd3842d25a117aaed5b1eb098a969bf14a031fbcb7e",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/layers/arm_r_lower.png": "b549be0a2afffab21b95592a8c369e52c6271a99a541d4075b9646c47ad3fb5c",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/cast_fg/joints.json": "dbd1dfb342025ad671d6c1c57e9cd73c1fb579d997c98a6ce09941eb54d718f7",
+    "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/src/game/hypnoAssistantData.json": "a11691d4aad834c310452742885435a532b29deea6cca3e4f402e93c24340229"
+  },
+  "changed": {
+    "mg": [],
+    "fg": []
+  },
+  "checks": {
+    "mg/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/before/mg_limb_report.md"
+    },
+    "mg/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/after/mg_limb_report.md"
+    },
+    "mg/sequence-win_big_loop/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/sequence-win_big_loop/before/mg_limb_report.md"
+    },
+    "mg/sequence-win_big_loop/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/sequence-win_big_loop/after/mg_limb_report.md"
+    },
+    "mg/sequence-win_big_end/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/sequence-win_big_end/before/mg_limb_report.md"
+    },
+    "mg/sequence-win_big_end/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/mg/sequence-win_big_end/after/mg_limb_report.md"
+    },
+    "fg/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/before/fg_limb_report.md"
+    },
+    "fg/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/after/fg_limb_report.md"
+    },
+    "fg/sequence-win_big_loop/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/sequence-win_big_loop/before/fg_limb_report.md"
+    },
+    "fg/sequence-win_big_loop/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/sequence-win_big_loop/after/fg_limb_report.md"
+    },
+    "fg/sequence-win_big_end/before": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/sequence-win_big_end/before/fg_limb_report.md"
+    },
+    "fg/sequence-win_big_end/after": {
+      "exit": 1,
+      "report": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/continuation/verified/checks/fg/sequence-win_big_end/after/fg_limb_report.md"
+    }
+  },
+  "limitations": [
+    "No production writes / atlas integration / API review / game playtest.",
+    "Independent idle->loop/end diagnostic is not the gameplay sequence; see separate sequence check."
+  ]
+}

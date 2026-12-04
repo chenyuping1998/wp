@@ -1,0 +1,24 @@
+{
+  "mg": {
+    "loop_0_4_to_end_start_max_joint_distance": 0.0,
+    "loop_0_4_to_end_start_max_matrix_delta": 0
+  },
+  "fg": {
+    "loop_0_4_to_end_start_max_joint_distance": 0.0,
+    "loop_0_4_to_end_start_max_matrix_delta": 0,
+    "loop_cycle1_cycle2_max_matrix_delta": 3.694822225952521e-12,
+    "end_watch_deltas_f1_to_f11": [
+      12.842951,
+      13.321051,
+      13.644709,
+      13.812333,
+      13.828423,
+      13.693038,
+      13.413952,
+      13.003947,
+      12.475323,
+      5.664587,
+      3.67324
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+
+baseDeadHeavy
+  watch strike / x100 hit        1.77 ->     2.06
+  settlement starts              1.85 ->     3.12
+  settlement len                 1.15 ->     0.71
+  big-win plaques                   0 ->        0
+  round over (spin back)         3.62 ->     4.45
+
+baseMassThrow
+  watch strike / x100 hit        1.71 ->     1.16
+  settlement starts              1.84 ->     2.96
+  settlement len                 2.58 ->     1.27
+  big-win plaques                   0 ->        0
+  round over (spin back)         5.05 ->     4.85
+
+baseMultiThrow-turbo
+  first win frame                0.61 ->     0.60
+  watch strike / x100 hit        0.94 ->     0.92
+  settlement starts              3.79 ->     4.21
+  settlement len                 3.33 ->     3.93
+  big-win plaques                   0 ->        0
+  round over (spin back)         7.42 ->     8.45
+
+baseMultiThrow
+  first win frame                1.85 ->     2.08
+  watch strike / x100 hit        3.17 ->     3.55
+  settlement starts              9.31 ->    11.79
+  settlement len                 6.19 ->     7.41
+  big-win plaques                   0 ->        0
+  round over (spin back)        16.12 ->    19.83
+
+baseThrowHeavy
+  first win frame                1.85 ->     2.08
+  watch strike / x100 hit        3.17 ->     3.56
+  settlement starts              4.43 ->     5.49
+  settlement len                 2.33 ->     3.39
+  big-win plaques                   1 ->        1
+  round over (spin back)        12.83 ->    21.03
+
+baseThrowWasted
+  watch strike / x100 hit        1.77 ->     1.68
+  settlement starts              1.84 ->     2.22
+  settlement len                 1.12 ->     0.70
+  big-win plaques                   0 ->        0
+  round over (spin back)         3.58 ->     3.53
+
+baseTrigger
+  first win frame               13.76 ->    15.36
+  watch strike / x100 hit        3.23 ->     2.90
+  settlement starts              3.21 ->     3.37
+  settlement len                 1.18 ->     0.70
+  FG plaque in                   7.19 ->     5.97
+  portal                        10.39 ->    10.27
+  first FG spin                 12.43 ->    13.28
+  big-win plaques                   1 ->        1
+  FG end plaque                 85.01 ->   113.70
+  round over (spin back)        82.11 ->   120.87
+
+baseWin-turbo
+  first win frame                0.59 ->     0.60
+  watch strike / x100 hit        0.92 ->     0.92
+  big-win plaques                   0 ->        0
+  round over (spin back)         1.97 ->     1.97
+
+baseWin
+  first win frame                1.84 ->     2.06
+  watch strike / x100 hit        3.17 ->     3.53
+  big-win plaques                   0 ->        0
+  round over (spin back)         5.03 ->     5.79
+
+bonusBigTotal
+  first win frame               15.43 ->    18.54
+  watch strike / x100 hit       16.74 ->    20.01
+  settlement starts             37.13 ->    46.34
+  settlement len                 3.53 ->     4.37
+  FG plaque in                   6.26 ->     5.03
+  portal                         9.47 ->     9.33
+  first FG spin                 11.49 ->    12.36
+  big-win plaques                   2 ->        2
+  FG end plaque                 53.73 ->    76.31
+  round over (spin back)        46.11 ->    85.51
+
+bonusMultiThrow
+  first win frame               14.71 ->    17.76
+  watch strike / x100 hit        1.78 ->     3.01
+  settlement starts              3.33 ->     3.69
+  settlement len                 0.70 ->     0.70
+  FG plaque in                   6.83 ->     6.28
+  portal                        10.03 ->    10.58
+  first FG spin                 12.06 ->    13.60
+  big-win plaques                   4 ->        4
+  FG end plaque                102.36 ->   137.50
+  round over (spin back)        89.11 ->   145.28

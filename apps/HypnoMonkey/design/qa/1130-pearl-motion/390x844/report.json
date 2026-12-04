@@ -1,0 +1,569 @@
+{
+  "size": "390x844",
+  "results": [
+    {
+      "name": "baseWinH3",
+      "turbo": true,
+      "done": true,
+      "served": 43,
+      "events": [
+        {
+          "t": 594.8999999761581,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 1098.7000000476837,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 2190.2000000476837,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.200000047683716,
+      "steps": [
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 504
+        }
+      ]
+    },
+    {
+      "name": "baseTumbleChain",
+      "turbo": true,
+      "done": true,
+      "served": 397,
+      "events": [
+        {
+          "t": 582.3999999761581,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 1090.1000000238419,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 1889.7000000476837,
+          "type": "scatterWinsShow",
+          "won": [
+            "L1",
+            "H3"
+          ]
+        },
+        {
+          "t": 2396.7000000476837,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3213.2999999523163,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 3723,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 4525.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 5035.899999976158,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 6152.299999952316,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.600000023841858,
+      "steps": [
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 508
+        },
+        {
+          "won": [
+            "L1",
+            "H3"
+          ],
+          "markMs": 507
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 510
+        },
+        {
+          "won": [
+            "H2"
+          ],
+          "markMs": 510
+        }
+      ]
+    },
+    {
+      "name": "baseThrowWasted",
+      "turbo": true,
+      "done": true,
+      "served": 6,
+      "events": [
+        {
+          "t": 586.8999999761581,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 871.8999999761581,
+          "type": "hypnoThrow",
+          "mult": 1
+        }
+      ],
+      "elapsed": 1584.5,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 18.700000047683716,
+      "steps": []
+    },
+    {
+      "name": "baseTrigger",
+      "turbo": true,
+      "done": true,
+      "served": 19,
+      "events": [
+        {
+          "t": 2015.8000000715256,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 2300.3000000715256,
+          "type": "hypnoThrow",
+          "mult": 1
+        },
+        {
+          "t": 4651.100000023842,
+          "type": "freeSpinIntroShow"
+        },
+        {
+          "t": 7384.399999976158,
+          "type": "transition"
+        },
+        {
+          "t": 8902.899999976158,
+          "type": "freeSpinIntroHide"
+        },
+        {
+          "t": 9733.300000071526,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 10403.800000071526,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 11167,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 11670.700000047684,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 12506.600000023842,
+          "type": "freeSpinCounterUpdate",
+          "current": 2
+        },
+        {
+          "t": 13250.300000071526,
+          "type": "freeSpinCounterUpdate",
+          "current": 3
+        },
+        {
+          "t": 13998.5,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 14352.100000023842,
+          "type": "hypnoThrow",
+          "mult": 0
+        },
+        {
+          "t": 14729,
+          "type": "freeSpinCounterUpdate",
+          "current": 4
+        },
+        {
+          "t": 15481.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 15986.399999976158,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 16810.399999976158,
+          "type": "freeSpinCounterUpdate",
+          "current": 5
+        },
+        {
+          "t": 17564.700000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 6
+        },
+        {
+          "t": 18315.100000023842,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 18822.399999976158,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 19573.800000071526,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 20084.399999976158,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 20085.100000023842,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 20793,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 21035.5,
+          "type": "hypnoThrow",
+          "mult": 15
+        },
+        {
+          "t": 23634.899999976158,
+          "type": "freeSpinCounterUpdate",
+          "current": 7
+        },
+        {
+          "t": 24399.300000071526,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 24913.600000023842,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 25725.399999976158,
+          "type": "freeSpinCounterUpdate",
+          "current": 8
+        },
+        {
+          "t": 26466.300000071526,
+          "type": "freeSpinCounterUpdate",
+          "current": 9
+        },
+        {
+          "t": 27217,
+          "type": "freeSpinCounterUpdate",
+          "current": 10
+        },
+        {
+          "t": 29716.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 11
+        },
+        {
+          "t": 30464.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 30967.800000071526,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 30968.100000023842,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 31749.399999976158,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 31798.100000023842,
+          "type": "hypnoThrow",
+          "mult": 23
+        },
+        {
+          "t": 34283.89999997616,
+          "type": "freeSpinCounterUpdate",
+          "current": 12
+        },
+        {
+          "t": 35032.89999997616,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 35537.60000002384,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 36341.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 36851.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 37626,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 38133.89999997616,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 38941.60000002384,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5",
+            "L1"
+          ]
+        },
+        {
+          "t": 39443.39999997616,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 40257.60000002384,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 40760.800000071526,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 41491.39999997616,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 42002.10000002384,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 42002.300000071526,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 42758.800000071526,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 42884.10000002384,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 45818.39999997616,
+          "type": "winUpdate"
+        },
+        {
+          "t": 54182.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 13
+        },
+        {
+          "t": 54930.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 55433.200000047684,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 56227.39999997616,
+          "type": "freeSpinCounterUpdate",
+          "current": 14
+        },
+        {
+          "t": 56979.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 15
+        },
+        {
+          "t": 57729.39999997616,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 58079.89999997616,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 58963.10000002384,
+          "type": "freeSpinOutroShow"
+        },
+        {
+          "t": 62091.300000071526,
+          "type": "transition"
+        },
+        {
+          "t": 63597,
+          "type": "freeSpinOutroHide"
+        }
+      ],
+      "elapsed": 64839.89999997616,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 19.700000047683716,
+      "steps": [
+        {
+          "won": [
+            "H5"
+          ],
+          "markMs": 504
+        },
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 505
+        },
+        {
+          "won": [
+            "L4"
+          ],
+          "markMs": 507
+        },
+        {
+          "won": [
+            "H5"
+          ],
+          "markMs": 511
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 514
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 504
+        },
+        {
+          "won": [
+            "H2"
+          ],
+          "markMs": 505
+        },
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 510
+        },
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 508
+        },
+        {
+          "won": [
+            "H5",
+            "L1"
+          ],
+          "markMs": 502
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 503
+        },
+        {
+          "won": [
+            "L4"
+          ],
+          "markMs": 511
+        },
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 503
+        }
+      ]
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath",
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "console": [
+    "debug [vite] connecting...",
+    "debug [vite] connected.",
+    "log [mockRgs] installed — 1 books queued",
+    "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+    "warning PixiJS Warning:  unknown transform action closePath",
+    "log [mockRgs] serving book id=0 payout=0.9x (1/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (2/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (3/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (4/1)",
+    "warning PixiJS Warning:  unknown transform action closePath"
+  ]
+}

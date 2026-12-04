@@ -1,0 +1,49 @@
+book baseMassThrow at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.09  hotKey
+   1.00  scatterWinsHide
+   1.00  hypnoWatchClear
+   1.00  hypnoWatchReveal
+   1.00  medusaAction gaze
+   1.00  soundMedusa gaze
+   1.00  soundScatterCounterClear
+   1.39  boardFrameImpact
+   1.43  boardFrameImpact
+   1.44  boardFrameImpact
+   1.48  boardFrameImpact
+   1.51  boardFrameImpact
+   1.54  boardFrameImpact
+   1.71  soundMedusa gazeBeam
+   1.80  soundOnce sfx_wild_explode
+   1.81  soundMedusa gazeBeam
+   1.84  hypnoThrow (await)
+   1.91  soundMedusa gazeBeam
+   2.01  soundMedusa gazeBeam
+   2.08  soundMedusa orbHit
+   2.12  soundMedusa gazeBeam
+   2.18  soundMedusa orbHit
+   2.21  soundMedusa gazeBeam
+   2.28  soundMedusa orbHit
+   2.31  soundMedusa gazeBeam
+   2.38  soundMedusa orbHit
+   2.41  soundMedusa gazeBeam
+   2.49  soundMedusa orbHit
+   2.52  soundMedusa gazeBeam
+   2.59  soundMedusa orbHit
+   2.61  soundMedusa gazeBeam
+   2.69  soundMedusa orbHit
+   2.78  soundMedusa orbHit
+   2.89  soundMedusa orbHit
+   2.99  soundMedusa orbHit
+   3.16  medusaAction gaze_dud
+   3.16  soundMedusa annoyed
+   3.48  soundMedusa orbCrack
+   3.64  soundMedusa orbCrack
+   3.78  soundMedusa orbCrack
+   3.93  soundMedusa orbCrack
+   4.42  hypnoThrow done 2.58 s
+   5.05  stopButtonEnable
+page errors: none

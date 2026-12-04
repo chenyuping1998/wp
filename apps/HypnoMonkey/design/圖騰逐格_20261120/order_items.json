@@ -1,0 +1,66 @@
+{
+ "game": "Hypno Monkey",
+ "folder": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/圖騰逐格_20261120",
+ "items": [
+  {
+   "name": "h1-hat-pop-1to4",
+   "ref": "ref-h1.png",
+   "second": false
+  },
+  {
+   "name": "h1-hat-pop-5to8",
+   "ref": "ref-h1.png",
+   "second": true
+  },
+  {
+   "name": "h2-lolly-boing-1to4",
+   "ref": "ref-h2.png",
+   "second": false
+  },
+  {
+   "name": "h2-lolly-boing-5to8",
+   "ref": "ref-h2.png",
+   "second": true
+  },
+  {
+   "name": "h3-crystal-mist-1to4",
+   "ref": "ref-h3.png",
+   "second": false
+  },
+  {
+   "name": "h3-crystal-mist-5to8",
+   "ref": "ref-h3.png",
+   "second": true
+  },
+  {
+   "name": "h4-bell-ring-1to4",
+   "ref": "ref-h4.png",
+   "second": false
+  },
+  {
+   "name": "h4-bell-ring-5to8",
+   "ref": "ref-h4.png",
+   "second": true
+  },
+  {
+   "name": "h5-banana-peel-1to4",
+   "ref": "ref-h5.png",
+   "second": false
+  },
+  {
+   "name": "h5-banana-peel-5to8",
+   "ref": "ref-h5.png",
+   "second": true
+  },
+  {
+   "name": "s-paddle-wind-1to4",
+   "ref": "ref-s.png",
+   "second": false
+  },
+  {
+   "name": "s-paddle-wind-5to8",
+   "ref": "ref-s.png",
+   "second": true
+  }
+ ]
+}

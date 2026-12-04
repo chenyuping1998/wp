@@ -22,3 +22,7 @@ for p in (r/'board_preview_v5_6x5/symbols').glob('*.png'):
  meta[p.stem]={'hull':hull(edges),'sourceSha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'visibleBounds':canvas.getbbox()}
 (r/'hypno-symbols-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
 print('Ten independently retained circus symbols registered to 512px canvases.')
+# 11-18: the scatter wears its sunburst plate (house-rules C6) and its paddle cap is repaired —
+# rebuild the badge on the paddle just written, or this run would silently drop it
+import shutil,subprocess,sys
+shutil.copy(o/'s.png',r/'scatter_badge/src/s.png');subprocess.run([sys.executable,str(r/'scatter_badge/build_scatter_badge.py'),'--install'],check=True)

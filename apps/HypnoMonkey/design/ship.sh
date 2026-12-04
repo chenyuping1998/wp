@@ -1,4 +1,9 @@
 #!/bin/zsh
+
+# claude-review:after-render (read-only acceptance gate; no API)
+if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
+  exit 1
+fi
 # Hypno Monkey — stage the release into upload/HypnoMonkey/. Ported from
 # SumoMonkey's design/ship.sh, without the playtest stub (this app has its own
 # ?mock=1 dev RGS, which never ships: it is gated on import.meta.env.DEV).

@@ -1,0 +1,33 @@
+book baseWin turbo at 1422x800, rAF 61/s, round over
+   0.00  hotKey
+   0.00  soundPressBet
+   0.00  bet
+   0.00  hypnoWatchClear
+   0.00  ♪ sfx_spin 1.00
+   0.09  hotKey
+   0.19  scatterWinsHide
+   0.19  hypnoWatchClear
+   0.19  soundScatterCounterClear
+   0.42  ♪ sfx_reel_stop 1.00 x0.96
+   0.42  ♪ sfx_reel_stop 1.00 x0.98
+   0.42  ♪ sfx_reel_stop 1.00
+   0.42  ♪ sfx_reel_stop 1.00 x1.02
+   0.42  ♪ sfx_reel_stop 1.00 x1.05
+   0.42  ♪ sfx_reel_stop 1.00 x1.05
+   0.60  soundOnce sfx_winlevel_standard
+   0.60  scatterWinsShow (await)
+   0.60  ♪ sfx_win_mark 1.00
+   0.72  soundTumbleHit
+   0.73  ♪ sfx_paper_1 0.70
+   0.85  scatterWinsShow done 0.25 s
+   0.85  tumbleRun 9 (await)
+   0.87  scatterWinsHide
+   0.92  soundOnce sfx_wild_explode
+   0.92  ♪ sfx_crumble 0.70
+   1.40  ♪ sfx_drop 1.00
+   1.50  ♪ sfx_drop 1.00
+   1.50  ♪ sfx_drop 1.00
+   1.57  ♪ sfx_drop 1.00
+   1.67  tumbleRun done 0.82 s
+   1.97  stopButtonEnable
+page errors: none

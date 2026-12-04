@@ -1,0 +1,21 @@
+book baseWin turbo at 1422x800, rAF 60/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.10  hotKey
+   0.18  scatterWinsHide
+   0.18  hypnoWatchClear
+   0.18  medusaAction gaze_turbo
+   0.18  soundMedusa gaze
+   0.18  soundScatterCounterClear
+   0.59  soundOnce sfx_winlevel_standard
+   0.59  scatterWinsShow (await)
+   0.72  soundTumbleHit
+   0.85  scatterWinsShow done 0.25 s
+   0.85  tumbleRun 9 (await)
+   0.87  scatterWinsHide
+   0.92  soundOnce sfx_wild_explode
+   1.67  tumbleRun done 0.82 s
+   1.97  stopButtonEnable
+page errors: none

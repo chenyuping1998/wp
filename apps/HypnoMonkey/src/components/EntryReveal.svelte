@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { Container, Graphics, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
 	import { GAZE_COLOR } from '../game/constants';
@@ -55,8 +54,10 @@
 	};
 </script>
 
+<!-- Drawn in canvas pixels at the stage root (this component sits outside the board's MainContainer). It used to
+     sit inside a MainContainer scaled to 0.72, so the full-canvas veil covered only the top-left 72 % with a hard
+     edge on every game open (Delft Tulips self-check 2026-11-23; ported 2026-12-04). -->
 {#if t < 1}
-	<MainContainer>
 		<Container>
 			<Graphics draw={drawVeil} />
 			<Sprite
@@ -71,5 +72,4 @@
 				alpha={0.55 * (1 - t)}
 			/>
 		</Container>
-	</MainContainer>
 {/if}

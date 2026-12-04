@@ -1,0 +1,50 @@
+{
+  "variant": "trial",
+  "size": "390x844",
+  "spin": 1813.7000000476837,
+  "length": 5974732,
+  "strikes": [
+    {
+      "ms": 6438.799999952316,
+      "x": 345.94,
+      "y": 49,
+      "value": 100,
+      "fast": false
+    }
+  ],
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "audio": 1,
+  "p50": 16.700000047683716,
+  "p95": 18.299999952316284,
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "count": 1,
+  "requests": [
+    {
+      "route": "/wallet/authenticate",
+      "now": 1796104770986
+    },
+    {
+      "route": "/wallet/play",
+      "now": 1796104777081,
+      "book": 17441
+    }
+  ]
+}

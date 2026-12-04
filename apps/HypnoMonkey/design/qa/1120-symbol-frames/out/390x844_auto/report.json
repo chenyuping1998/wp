@@ -1,0 +1,1442 @@
+{
+ "size": "390x844",
+ "mode": "auto",
+ "book": "baseDeadLateScatter",
+ "cellPx": 57,
+ "strips": {},
+ "autoplay": 8,
+ "roundCompleted": true,
+ "endAtMs": 24231.30000001192,
+ "actsAfterSpin": {
+  "S#73": {
+   "first": 1087,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1321
+  },
+  "S#75": {
+   "first": 1154,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1371
+  },
+  "S#89": {
+   "first": 1353,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1621
+  },
+  "S#93": {
+   "first": 1488,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1687
+  },
+  "S#101": {
+   "first": 1687,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1904
+  },
+  "S#113": {
+   "first": 1954,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 2237
+  },
+  "S#192": {
+   "first": 5453,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 5671
+  },
+  "S#202": {
+   "first": 5821,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 5988
+  },
+  "S#268": {
+   "first": 8087,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 8320
+  },
+  "S#276": {
+   "first": 8387,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 8621
+  },
+  "S#374": {
+   "first": 10987,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 11221
+  },
+  "S#378": {
+   "first": 11254,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 11520
+  },
+  "S#456": {
+   "first": 13654,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 13872
+  },
+  "S#460": {
+   "first": 13938,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 14188
+  },
+  "S#496": {
+   "first": 16504,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 16738
+  },
+  "S#518": {
+   "first": 16804,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 17020
+  },
+  "S#536": {
+   "first": 16903,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 17053
+  },
+  "S#538": {
+   "first": 17038,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 17254
+  },
+  "S#548": {
+   "first": 17221,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 17338
+  },
+  "S#552": {
+   "first": 17354,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 17571
+  },
+  "S#609": {
+   "first": 19054,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 19288
+  },
+  "S#611": {
+   "first": 19121,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 19354
+  },
+  "S#627": {
+   "first": 19320,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 19605
+  },
+  "S#633": {
+   "first": 19471,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 19653
+  },
+  "S#639": {
+   "first": 19653,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 19888
+  },
+  "S#651": {
+   "first": 19921,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 20204
+  },
+  "S#726": {
+   "first": 23438,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 23670
+  },
+  "S#738": {
+   "first": 23805,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 23988
+  },
+  "H4#742": {
+   "first": 25908,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 26120
+  }
+ },
+ "drawLog": [
+  [
+   1087,
+   66,
+   73,
+   "S",
+   "frames/s_f2.webp",
+   54,
+   317
+  ],
+  [
+   1154,
+   70,
+   73,
+   "S",
+   "frames/s_f3.webp",
+   54,
+   327
+  ],
+  [
+   1154,
+   70,
+   75,
+   "S",
+   "frames/s_f2.webp",
+   111,
+   430
+  ],
+  [
+   1220,
+   74,
+   73,
+   "S",
+   "frames/s_f4.webp",
+   54,
+   323
+  ],
+  [
+   1220,
+   74,
+   75,
+   "S",
+   "frames/s_f3.webp",
+   111,
+   440
+  ],
+  [
+   1287,
+   78,
+   75,
+   "S",
+   "frames/s_f4.webp",
+   111,
+   437
+  ],
+  [
+   1321,
+   80,
+   73,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   323
+  ],
+  [
+   1353,
+   82,
+   89,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   324
+  ],
+  [
+   1353,
+   82,
+   73,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1371,
+   83,
+   75,
+   "S",
+   "frames/s_f5.webp",
+   111,
+   437
+  ],
+  [
+   1488,
+   90,
+   93,
+   "S",
+   "frames/s_f5.webp",
+   111,
+   437
+  ],
+  [
+   1488,
+   90,
+   75,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1521,
+   92,
+   89,
+   "S",
+   "frames/s_f6.webp",
+   54,
+   324
+  ],
+  [
+   1587,
+   96,
+   93,
+   "S",
+   "frames/s_f6.webp",
+   111,
+   437
+  ],
+  [
+   1621,
+   98,
+   89,
+   "S",
+   "frames/s_f7.webp",
+   54,
+   324
+  ],
+  [
+   1687,
+   102,
+   101,
+   "S",
+   "frames/s_f2.webp",
+   282,
+   317
+  ],
+  [
+   1687,
+   102,
+   93,
+   "S",
+   "frames/s_f7.webp",
+   111,
+   437
+  ],
+  [
+   1720,
+   104,
+   89,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1754,
+   106,
+   101,
+   "S",
+   "frames/s_f3.webp",
+   282,
+   327
+  ],
+  [
+   1788,
+   108,
+   93,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1820,
+   110,
+   101,
+   "S",
+   "frames/s_f4.webp",
+   282,
+   323
+  ],
+  [
+   1904,
+   115,
+   101,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   323
+  ],
+  [
+   1954,
+   118,
+   113,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   324
+  ],
+  [
+   1954,
+   118,
+   101,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   2122,
+   128,
+   113,
+   "S",
+   "frames/s_f6.webp",
+   282,
+   324
+  ],
+  [
+   2237,
+   135,
+   113,
+   "S",
+   "frames/s_f7.webp",
+   282,
+   324
+  ],
+  [
+   2321,
+   140,
+   113,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   5453,
+   328,
+   192,
+   "S",
+   "frames/s_f2.webp",
+   339,
+   487
+  ],
+  [
+   5537,
+   333,
+   192,
+   "S",
+   "frames/s_f3.webp",
+   339,
+   497
+  ],
+  [
+   5587,
+   336,
+   192,
+   "S",
+   "frames/s_f4.webp",
+   339,
+   494
+  ],
+  [
+   5671,
+   341,
+   192,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   494
+  ],
+  [
+   5821,
+   350,
+   202,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   494
+  ],
+  [
+   5821,
+   350,
+   192,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   5887,
+   354,
+   202,
+   "S",
+   "frames/s_f6.webp",
+   339,
+   494
+  ],
+  [
+   5988,
+   360,
+   202,
+   "S",
+   "frames/s_f7.webp",
+   339,
+   494
+  ],
+  [
+   6089,
+   366,
+   202,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   8087,
+   486,
+   268,
+   "S",
+   "frames/s_f2.webp",
+   282,
+   374
+  ],
+  [
+   8171,
+   491,
+   268,
+   "S",
+   "frames/s_f3.webp",
+   282,
+   384
+  ],
+  [
+   8237,
+   495,
+   268,
+   "S",
+   "frames/s_f4.webp",
+   282,
+   379
+  ],
+  [
+   8320,
+   500,
+   268,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   380
+  ],
+  [
+   8387,
+   504,
+   276,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   380
+  ],
+  [
+   8387,
+   504,
+   268,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   8538,
+   513,
+   276,
+   "S",
+   "frames/s_f6.webp",
+   282,
+   380
+  ],
+  [
+   8621,
+   518,
+   276,
+   "S",
+   "frames/s_f7.webp",
+   282,
+   380
+  ],
+  [
+   8737,
+   525,
+   276,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   10987,
+   660,
+   374,
+   "S",
+   "frames/s_f2.webp",
+   339,
+   317
+  ],
+  [
+   11053,
+   664,
+   374,
+   "S",
+   "frames/s_f3.webp",
+   339,
+   327
+  ],
+  [
+   11137,
+   669,
+   374,
+   "S",
+   "frames/s_f4.webp",
+   339,
+   323
+  ],
+  [
+   11221,
+   674,
+   374,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   323
+  ],
+  [
+   11254,
+   676,
+   378,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   324
+  ],
+  [
+   11254,
+   676,
+   374,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   11421,
+   686,
+   378,
+   "S",
+   "frames/s_f6.webp",
+   339,
+   324
+  ],
+  [
+   11520,
+   692,
+   378,
+   "S",
+   "frames/s_f7.webp",
+   339,
+   324
+  ],
+  [
+   11637,
+   699,
+   378,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   13654,
+   820,
+   456,
+   "S",
+   "frames/s_f2.webp",
+   339,
+   374
+  ],
+  [
+   13720,
+   824,
+   456,
+   "S",
+   "frames/s_f3.webp",
+   339,
+   384
+  ],
+  [
+   13788,
+   828,
+   456,
+   "S",
+   "frames/s_f4.webp",
+   339,
+   380
+  ],
+  [
+   13872,
+   833,
+   456,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   380
+  ],
+  [
+   13938,
+   837,
+   460,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   380
+  ],
+  [
+   13938,
+   837,
+   456,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   14089,
+   846,
+   460,
+   "S",
+   "frames/s_f6.webp",
+   339,
+   380
+  ],
+  [
+   14188,
+   852,
+   460,
+   "S",
+   "frames/s_f7.webp",
+   339,
+   380
+  ],
+  [
+   14287,
+   858,
+   460,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   16504,
+   991,
+   496,
+   "S",
+   "frames/s_f2.webp",
+   168,
+   544
+  ],
+  [
+   16570,
+   995,
+   496,
+   "S",
+   "frames/s_f3.webp",
+   168,
+   554
+  ],
+  [
+   16653,
+   1000,
+   496,
+   "S",
+   "frames/s_f4.webp",
+   168,
+   550
+  ],
+  [
+   16738,
+   1005,
+   496,
+   "S",
+   "frames/s_f5.webp",
+   168,
+   551
+  ],
+  [
+   16804,
+   1009,
+   518,
+   "S",
+   "frames/s_f2.webp",
+   282,
+   544
+  ],
+  [
+   16870,
+   1013,
+   518,
+   "S",
+   "frames/s_f3.webp",
+   282,
+   554
+  ],
+  [
+   16903,
+   1015,
+   536,
+   "S",
+   "frames/s_f5.webp",
+   168,
+   551
+  ],
+  [
+   16903,
+   1015,
+   496,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   16937,
+   1017,
+   518,
+   "S",
+   "frames/s_f4.webp",
+   282,
+   550
+  ],
+  [
+   16953,
+   1018,
+   536,
+   "S",
+   "frames/s_f6.webp",
+   168,
+   551
+  ],
+  [
+   17020,
+   1022,
+   518,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   551
+  ],
+  [
+   17038,
+   1023,
+   538,
+   "S",
+   "frames/s_f2.webp",
+   339,
+   430
+  ],
+  [
+   17053,
+   1024,
+   536,
+   "S",
+   "frames/s_f7.webp",
+   168,
+   551
+  ],
+  [
+   17104,
+   1027,
+   538,
+   "S",
+   "frames/s_f3.webp",
+   339,
+   441
+  ],
+  [
+   17138,
+   1029,
+   536,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   17171,
+   1031,
+   538,
+   "S",
+   "frames/s_f4.webp",
+   339,
+   437
+  ],
+  [
+   17221,
+   1034,
+   548,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   551
+  ],
+  [
+   17221,
+   1034,
+   518,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   17238,
+   1035,
+   548,
+   "S",
+   "frames/s_f6.webp",
+   282,
+   551
+  ],
+  [
+   17254,
+   1036,
+   538,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   437
+  ],
+  [
+   17338,
+   1041,
+   548,
+   "S",
+   "frames/s_f7.webp",
+   282,
+   551
+  ],
+  [
+   17354,
+   1042,
+   552,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   437
+  ],
+  [
+   17354,
+   1042,
+   538,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   17453,
+   1048,
+   548,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   17487,
+   1050,
+   552,
+   "S",
+   "frames/s_f6.webp",
+   339,
+   437
+  ],
+  [
+   17571,
+   1055,
+   552,
+   "S",
+   "frames/s_f7.webp",
+   339,
+   437
+  ],
+  [
+   17672,
+   1061,
+   552,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   19054,
+   1144,
+   609,
+   "S",
+   "frames/s_f2.webp",
+   54,
+   317
+  ],
+  [
+   19121,
+   1148,
+   609,
+   "S",
+   "frames/s_f3.webp",
+   54,
+   327
+  ],
+  [
+   19121,
+   1148,
+   611,
+   "S",
+   "frames/s_f2.webp",
+   111,
+   430
+  ],
+  [
+   19187,
+   1152,
+   609,
+   "S",
+   "frames/s_f4.webp",
+   54,
+   323
+  ],
+  [
+   19187,
+   1152,
+   611,
+   "S",
+   "frames/s_f3.webp",
+   111,
+   441
+  ],
+  [
+   19254,
+   1156,
+   611,
+   "S",
+   "frames/s_f4.webp",
+   111,
+   437
+  ],
+  [
+   19288,
+   1158,
+   609,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   323
+  ],
+  [
+   19320,
+   1160,
+   627,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   324
+  ],
+  [
+   19320,
+   1160,
+   609,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   19354,
+   1162,
+   611,
+   "S",
+   "frames/s_f5.webp",
+   111,
+   437
+  ],
+  [
+   19471,
+   1169,
+   633,
+   "S",
+   "frames/s_f5.webp",
+   111,
+   437
+  ],
+  [
+   19471,
+   1169,
+   611,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   19504,
+   1171,
+   627,
+   "S",
+   "frames/s_f6.webp",
+   54,
+   324
+  ],
+  [
+   19553,
+   1174,
+   633,
+   "S",
+   "frames/s_f6.webp",
+   111,
+   437
+  ],
+  [
+   19605,
+   1177,
+   627,
+   "S",
+   "frames/s_f7.webp",
+   54,
+   324
+  ],
+  [
+   19653,
+   1180,
+   639,
+   "S",
+   "frames/s_f2.webp",
+   282,
+   317
+  ],
+  [
+   19653,
+   1180,
+   633,
+   "S",
+   "frames/s_f7.webp",
+   111,
+   437
+  ],
+  [
+   19687,
+   1182,
+   627,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   19738,
+   1185,
+   639,
+   "S",
+   "frames/s_f3.webp",
+   282,
+   327
+  ],
+  [
+   19754,
+   1186,
+   633,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   19804,
+   1189,
+   639,
+   "S",
+   "frames/s_f4.webp",
+   282,
+   323
+  ],
+  [
+   19888,
+   1194,
+   639,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   323
+  ],
+  [
+   19921,
+   1196,
+   651,
+   "S",
+   "frames/s_f5.webp",
+   282,
+   324
+  ],
+  [
+   19921,
+   1196,
+   639,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   20104,
+   1207,
+   651,
+   "S",
+   "frames/s_f6.webp",
+   282,
+   324
+  ],
+  [
+   20204,
+   1213,
+   651,
+   "S",
+   "frames/s_f7.webp",
+   282,
+   324
+  ],
+  [
+   20303,
+   1219,
+   651,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   23438,
+   1407,
+   726,
+   "S",
+   "frames/s_f2.webp",
+   339,
+   487
+  ],
+  [
+   23520,
+   1412,
+   726,
+   "S",
+   "frames/s_f3.webp",
+   339,
+   497
+  ],
+  [
+   23586,
+   1416,
+   726,
+   "S",
+   "frames/s_f4.webp",
+   339,
+   493
+  ],
+  [
+   23670,
+   1421,
+   726,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   494
+  ],
+  [
+   23805,
+   1429,
+   738,
+   "S",
+   "frames/s_f5.webp",
+   339,
+   494
+  ],
+  [
+   23805,
+   1429,
+   726,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   23888,
+   1434,
+   738,
+   "S",
+   "frames/s_f6.webp",
+   339,
+   494
+  ],
+  [
+   23988,
+   1440,
+   738,
+   "S",
+   "frames/s_f7.webp",
+   339,
+   494
+  ],
+  [
+   24088,
+   1446,
+   738,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   25908,
+   1555,
+   742,
+   "H4",
+   "frames/h4_f2.webp",
+   111,
+   551
+  ],
+  [
+   25989,
+   1560,
+   742,
+   "H4",
+   "frames/h4_f3.webp",
+   111,
+   551
+  ],
+  [
+   26055,
+   1564,
+   742,
+   "H4",
+   "frames/h4_f4.webp",
+   111,
+   551
+  ],
+  [
+   26120,
+   1568,
+   742,
+   "H4",
+   "frames/h4_f5.webp",
+   111,
+   551
+  ]
+ ],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 17.7,
+ "frameMsMax": 29.5,
+ "framesOver70": 0,
+ "scatterLandings": {
+  "booksServed": [
+   2,
+   12,
+   22,
+   24,
+   42,
+   47,
+   2,
+   12
+  ],
+  "expectedFromBooks": 14,
+  "inReveals": 14,
+  "incomingInTumbles": 0,
+  "loggedSActs": 28,
+  "loggedSActsComplete": 0,
+  "notComplete": [
+   "S#73:2345@1087",
+   "S#75:2345@1154",
+   "S#89:567@1353",
+   "S#93:567@1488",
+   "S#101:2345@1687",
+   "S#113:567@1954",
+   "S#192:2345@5453",
+   "S#202:567@5821",
+   "S#268:2345@8087",
+   "S#276:567@8387",
+   "S#374:2345@10987",
+   "S#378:567@11254",
+   "S#456:2345@13654",
+   "S#460:567@13938",
+   "S#496:2345@16504",
+   "S#518:2345@16804",
+   "S#536:567@16903",
+   "S#538:2345@17038",
+   "S#548:567@17221",
+   "S#552:567@17354",
+   "S#609:2345@19054",
+   "S#611:2345@19121",
+   "S#627:567@19320",
+   "S#633:567@19471",
+   "S#639:2345@19653",
+   "S#651:567@19921",
+   "S#726:2345@23438",
+   "S#738:567@23805"
+  ]
+ },
+ "problems": [
+  "WARNING PixiJS Warning:  unknown transform action closePath",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:99:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:100:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:101:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "WARNING     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:103:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "warning PixiJS Warning:  unknown transform action closePath",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#beginFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:99:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules/",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRoundedRect has been renamed to Graphics#roundRect\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:100:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#endFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:101:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd",
+  "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#lineStyle is no longer needed. Use Graphics#setStrokeStyle to set the stroke style.\nDeprecated since v8.0.0",
+  "warning     at Object.draw (http://127.0.0.1:3047/src/components/Anticipation.svelte?t=1795141011443:103:8)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http://127.0.0.1:3047/node_modules/.vite/deps/chunk-LV2ZR33T.js?v=3ad1b2d7:1798:23)\n    at update_effect (http://127.0.0.1:3047/node_modules",
+  "endGroup console.groupEnd"
+ ],
+ "plaques": {
+  "up": 0,
+  "seen": []
+ },
+ "mockLog": 8
+}

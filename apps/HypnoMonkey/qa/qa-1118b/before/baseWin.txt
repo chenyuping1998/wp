@@ -1,0 +1,27 @@
+book baseWin at 1422x800, rAF 60/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.10  hotKey
+   0.98  scatterWinsHide
+   0.98  hypnoWatchClear
+   0.98  medusaAction gaze
+   0.98  soundMedusa gaze
+   0.98  soundScatterCounterClear
+   1.38  boardFrameImpact
+   1.41  boardFrameImpact
+   1.43  boardFrameImpact
+   1.48  boardFrameImpact
+   1.49  boardFrameImpact
+   1.53  boardFrameImpact
+   1.84  soundOnce sfx_winlevel_standard
+   1.84  scatterWinsShow (await)
+   2.48  soundTumbleHit
+   2.81  scatterWinsShow done 0.97 s
+   2.81  tumbleRun 9 (await)
+   3.07  scatterWinsHide
+   3.17  soundOnce sfx_wild_explode
+   4.41  tumbleRun done 1.60 s
+   5.03  stopButtonEnable
+page errors: none

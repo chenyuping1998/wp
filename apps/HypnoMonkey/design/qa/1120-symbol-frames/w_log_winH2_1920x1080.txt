@@ -1,0 +1,8 @@
+boot 0 30
+loading screen up: false
+cell px 132
+win {"name":"H2","done":true,"cell":{"x":632,"y":215},"windowTop":152,"overFramePx":8,"startedAt":2,"topPx":144,"nFrames":8,"runs":"f2 x5 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x29 | none x21","drawingOrder":"234567","holdsRendered":"5,4,5,12,6,6","actMs":633,"framesWithTwoObjectsOnCellDuringDrawing":0}
+scatter landings {"booksServed":[862],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":0,"loggedSActsComplete":0,"notComplete":[]}
+acts {"H2#112":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#114":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#116":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#118":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#120":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#122":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#124":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#126":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973},"H2#128":{"first":2438,"seq":"234567","startedFrom":"new object","last":2973}}
+ghosts 0 frame ms median/p95/max 16.7 18.5 61.3 >70ms 0 round completed true books served 1
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

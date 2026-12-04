@@ -1,0 +1,4354 @@
+{
+  "size": "1440x900",
+  "report": [
+    {
+      "name": "symbol-H1",
+      "book": "baseWinH1",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 305.90000009536743,
+          "type": "hotKey"
+        },
+        {
+          "t": 306.10000014305115,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 306.30000019073486,
+          "type": "bet"
+        },
+        {
+          "t": 306.7000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 380.40000009536743,
+          "type": "hotKey"
+        },
+        {
+          "t": 933.6000001430511,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 934,
+          "type": "medusaPose"
+        },
+        {
+          "t": 934,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 934.1000001430511,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1217.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1217.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1382.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1382.7000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1517,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1517,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1667,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1667.1000001430511,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1817.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1817.3000001907349,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1967.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1967.4000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2366.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2367,
+          "type": "scatterWinsShow",
+          "won": [
+            "H1"
+          ]
+        },
+        {
+          "t": 3134.300000190735,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3680.800000190735,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3732.2000000476837,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3839.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4982.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5032.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5100.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5982.800000190735,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 771,
+      "gameType": "basegame",
+      "frameMedian": 16.700000047683716,
+      "frameP95": 18.200000047683716,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H1.webm"
+    },
+    {
+      "name": "symbol-H2",
+      "book": "baseWinH2",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 303.2999999523163,
+          "type": "hotKey"
+        },
+        {
+          "t": 303.39999985694885,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 303.39999985694885,
+          "type": "bet"
+        },
+        {
+          "t": 303.69999980926514,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 377.89999985694885,
+          "type": "hotKey"
+        },
+        {
+          "t": 922.1999998092651,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 922.2999999523163,
+          "type": "medusaPose"
+        },
+        {
+          "t": 922.2999999523163,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 922.2999999523163,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1204.0999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1204.0999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1355.5999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1355.5999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1470.5999999046326,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1470.7999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1505.6999998092651,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1505.6999998092651,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1654.2999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1654.2999999523163,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1704.6999998092651,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1704.6999998092651,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1806,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1806.0999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1956,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1956.0999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2355.399999856949,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2355.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 3124.699999809265,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3668.899999856949,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3719.0999999046326,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3824.2999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4688.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4838.899999856949,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5038.599999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5055.899999856949,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5222.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6101.899999856949,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 862,
+      "gameType": "basegame",
+      "frameMedian": 16.699999809265137,
+      "frameP95": 18.299999952316284,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H2.webm"
+    },
+    {
+      "name": "symbol-H3",
+      "book": "baseWinH3",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 303.2000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 303.30000019073486,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 303.30000019073486,
+          "type": "bet"
+        },
+        {
+          "t": 303.60000014305115,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 377.60000014305115,
+          "type": "hotKey"
+        },
+        {
+          "t": 926,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 926.1000001430511,
+          "type": "medusaPose"
+        },
+        {
+          "t": 926.1000001430511,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 926.1000001430511,
+          "type": "medusaAction"
+        },
+        {
+          "t": 926.2000000476837,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 926.2000000476837,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1209.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1209.6000001430511,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1326.7000000476837,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1326.8000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1358.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1358.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1509.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1509.3000001907349,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1659.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1659.9000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1809.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1809.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1959.8000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1959.8000001907349,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2359.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2359.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 3122.4000000953674,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3665.100000143051,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3715.9000000953674,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3822,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4975.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5009.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5126.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6001.600000143051,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 43,
+      "gameType": "basegame",
+      "frameMedian": 16.699999809265137,
+      "frameP95": 18.199999809265137,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H3.webm"
+    },
+    {
+      "name": "symbol-H4",
+      "book": "baseWinH4",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 303.2999999523163,
+          "type": "hotKey"
+        },
+        {
+          "t": 303.40000009536743,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 303.5,
+          "type": "bet"
+        },
+        {
+          "t": 303.7000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 378.7000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 922.9000000953674,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 923.0999999046326,
+          "type": "medusaPose"
+        },
+        {
+          "t": 923.0999999046326,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 923.0999999046326,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1206.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1206.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1356.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1356.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1506.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1506.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1657.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1657.4000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1806.2999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1806.2999999523163,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1956.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1956.5999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2355.5999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2355.7000000476837,
+          "type": "scatterWinsShow",
+          "won": [
+            "H4"
+          ]
+        },
+        {
+          "t": 3117.7999999523163,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3662.0999999046326,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3712.7000000476837,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3820.2999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4790,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4873.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5106.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5221.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6094.700000047684,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 0,
+      "gameType": "basegame",
+      "frameMedian": 16.699999809265137,
+      "frameP95": 18.200000047683716,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H4.webm"
+    },
+    {
+      "name": "symbol-H5",
+      "book": "baseWinH5",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 303.2000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 303.2000000476837,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 303.30000019073486,
+          "type": "bet"
+        },
+        {
+          "t": 303.7000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 378.2000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 930.3000001907349,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 930.4000000953674,
+          "type": "medusaPose"
+        },
+        {
+          "t": 930.4000000953674,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 930.5,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1214.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1215,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1364.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1364.7000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1515.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1515.3000001907349,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1663.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1663.6000001430511,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1814.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1814.9000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1965.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1965.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2381.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2381.4000000953674,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 3149.300000190735,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3694.2000000476837,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3694.600000143051,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 3745.800000190735,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3849.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3851.7000000476837,
+          "type": "medusaAction"
+        },
+        {
+          "t": 3851.800000190735,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 4698.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4865.600000143051,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 4881.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4881.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4981.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4981.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5031.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5230.300000190735,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 5283,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 5365.300000190735,
+          "type": "hypnoThrow",
+          "mult": 5
+        },
+        {
+          "t": 5365.800000190735,
+          "type": "medusaAction"
+        },
+        {
+          "t": 5580.600000143051,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 6397.800000190735,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 8301.800000190735,
+          "type": "soundLoop"
+        },
+        {
+          "t": 8531.200000047684,
+          "type": "soundStop"
+        },
+        {
+          "t": 8531.400000095367,
+          "type": "medusaPose"
+        },
+        {
+          "t": 9869.700000047684,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 188,
+      "gameType": "basegame",
+      "frameMedian": 16.700000047683716,
+      "frameP95": 18.200000047683716,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/symbol-H5.webm"
+    },
+    {
+      "name": "cascade-normal",
+      "book": "baseTumbleChain",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 303,
+          "type": "hotKey"
+        },
+        {
+          "t": 303.09999990463257,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 303.09999990463257,
+          "type": "bet"
+        },
+        {
+          "t": 303.39999985694885,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 378.2999999523163,
+          "type": "hotKey"
+        },
+        {
+          "t": 924.0999999046326,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 924.2000000476837,
+          "type": "medusaPose"
+        },
+        {
+          "t": 924.2000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 924.2000000476837,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1208.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1208.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1357.5999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1357.5999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1507.3999998569489,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1507.3999998569489,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1658.0999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1658.0999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1807.8999998569489,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1808,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1958.5999999046326,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1958.5999999046326,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2374,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2374,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 3135.0999999046326,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3677.5999999046326,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3729.2999999523163,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3833.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4791.599999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4957.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4991.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4991.599999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5257.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5513.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5513.799999952316,
+          "type": "scatterWinsShow",
+          "won": [
+            "L1",
+            "H3"
+          ]
+        },
+        {
+          "t": 6282,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 6827.399999856949,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 6879.299999952316,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 6985.599999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8074.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8124.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8124.899999856949,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8207.099999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8274.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8357.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8608.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 8608.799999952316,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 9369.799999952316,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 9914.599999904633,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 9965.5,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 10072,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11124.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11255.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11306.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11405.599999904633,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11657.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 11657.700000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 12425.599999904633,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 12970,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 13021.5,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 13125.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14024,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14055.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14189,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14390.899999856949,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14457.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 15338.700000047684,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 397,
+      "gameType": "basegame",
+      "frameMedian": 16.700000047683716,
+      "frameP95": 18.299999952316284,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/cascade-normal.webm"
+    },
+    {
+      "name": "cascade-turbo",
+      "book": "baseTumbleChain",
+      "turbo": true,
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 301.7000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 301.80000019073486,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 301.90000009536743,
+          "type": "bet"
+        },
+        {
+          "t": 302.2000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 377.60000014305115,
+          "type": "hotKey"
+        },
+        {
+          "t": 472.5,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 472.60000014305115,
+          "type": "medusaPose"
+        },
+        {
+          "t": 472.60000014305115,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 472.60000014305115,
+          "type": "medusaAction"
+        },
+        {
+          "t": 472.60000014305115,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 472.7000000476837,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 705.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 705.8000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 705.8000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 705.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 706,
+          "type": "soundOnce"
+        },
+        {
+          "t": 706.1000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 890.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 890.4000000953674,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 1075.6000001430511,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 1399.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 1424,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 1472.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1906.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1956.3000001907349,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1956.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2006.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2106,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2201.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2201.600000143051,
+          "type": "scatterWinsShow",
+          "won": [
+            "L1",
+            "H3"
+          ]
+        },
+        {
+          "t": 2383.600000143051,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 2711.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 2734.9000000953674,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 2785.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3306.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3306.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3306.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3321.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3406.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3406.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3497.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3497.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 3679,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 4009.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 4033.600000143051,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 4084.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4556,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4605.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4622.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4722.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4813.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4813.900000095367,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 5001.5,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 5322.600000143051,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 5349,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 5399.300000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5839.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5839.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5839.800000190735,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5956.100000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6022.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6423.800000190735,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 397,
+      "gameType": "basegame",
+      "frameMedian": 16.600000143051147,
+      "frameP95": 18.399999856948853,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/cascade-turbo.webm"
+    },
+    {
+      "name": "watch-heavy",
+      "book": "baseThrowHeavy",
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 300.7000000476837,
+          "type": "hotKey"
+        },
+        {
+          "t": 300.7000000476837,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 300.7999999523163,
+          "type": "bet"
+        },
+        {
+          "t": 301.10000014305115,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 374.7999999523163,
+          "type": "hotKey"
+        },
+        {
+          "t": 920.7999999523163,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 920.9000000953674,
+          "type": "medusaPose"
+        },
+        {
+          "t": 921,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 921,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1204.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1204.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1354.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1354.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1520.9000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1520.9000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1654.4000000953674,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1654.4000000953674,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1803,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1803,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1954.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1954.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2370.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2370.7000000476837,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2",
+            "L4"
+          ]
+        },
+        {
+          "t": 3131.4000000953674,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 3674.7000000476837,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3674.9000000953674,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 3726.4000000953674,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 3831.2999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3833.2999999523163,
+          "type": "medusaAction"
+        },
+        {
+          "t": 3833.2999999523163,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 4837.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4838.400000095367,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 4904.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4971.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5021,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5054.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5055,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5137.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 5171.200000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 5388.900000095367,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 5767.400000095367,
+          "type": "hypnoThrow",
+          "mult": 100
+        },
+        {
+          "t": 5767.5,
+          "type": "medusaAction"
+        },
+        {
+          "t": 5971.200000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 6787.600000143051,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 8695,
+          "type": "soundLoop"
+        },
+        {
+          "t": 8920.799999952316,
+          "type": "soundStop"
+        },
+        {
+          "t": 8920.900000095367,
+          "type": "medusaPose"
+        },
+        {
+          "t": 9136.5,
+          "type": "winShow"
+        },
+        {
+          "t": 9136.600000143051,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 9136.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 9136.700000047684,
+          "type": "medusaAction"
+        },
+        {
+          "t": 9136.700000047684,
+          "type": "soundLoop"
+        },
+        {
+          "t": 9136.700000047684,
+          "type": "winUpdate"
+        },
+        {
+          "t": 12408,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 15404.600000143051,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 20152.10000014305,
+          "type": "soundStop"
+        },
+        {
+          "t": 20152.200000047684,
+          "type": "medusaPose"
+        },
+        {
+          "t": 20152.200000047684,
+          "type": "soundMusic"
+        },
+        {
+          "t": 20152.200000047684,
+          "type": "uiShow"
+        },
+        {
+          "t": 20152.200000047684,
+          "type": "winHide"
+        },
+        {
+          "t": 21274.900000095367,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 17441,
+      "gameType": "basegame",
+      "frameMedian": 16.699999809265137,
+      "frameP95": 19,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/watch-heavy.webm"
+    },
+    {
+      "name": "free-spins",
+      "book": "baseTrigger",
+      "feature": true,
+      "audio": 1,
+      "mime": "video/webm;codecs=vp8,opus",
+      "events": [
+        {
+          "t": 305.60000014305115,
+          "type": "hotKey"
+        },
+        {
+          "t": 305.7000000476837,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 305.90000009536743,
+          "type": "bet"
+        },
+        {
+          "t": 306.2000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 381.10000014305115,
+          "type": "hotKey"
+        },
+        {
+          "t": 934.7999999523163,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 935,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 935.2000000476837,
+          "type": "medusaPose"
+        },
+        {
+          "t": 935.2000000476837,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 935.4000000953674,
+          "type": "hypnoWatchReveal"
+        },
+        {
+          "t": 935.6000001430511,
+          "type": "medusaAction"
+        },
+        {
+          "t": 935.6000001430511,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 935.7999999523163,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 1220.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1220.2999999523163,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1253.7000000476837,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1253.7000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1368.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1368.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1403.6000001430511,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1403.6000001430511,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1520.2000000476837,
+          "type": "soundOnce"
+        },
+        {
+          "t": 1520.2000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 1521.6000001430511,
+          "type": "soundLoop"
+        },
+        {
+          "t": 1521.7000000476837,
+          "type": "soundFade"
+        },
+        {
+          "t": 1521.7999999523163,
+          "type": "soundReelTensionStart"
+        },
+        {
+          "t": 1686.7000000476837,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 1686.7999999523163,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2670.5,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 2670.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2670.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2670.600000143051,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2820.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2820.600000143051,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 2887.600000143051,
+          "type": "soundOnce"
+        },
+        {
+          "t": 2887.7000000476837,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 3020.5,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 3020.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 3154,
+          "type": "soundStop"
+        },
+        {
+          "t": 3154.100000143051,
+          "type": "soundReelTensionStop"
+        },
+        {
+          "t": 3203.7000000476837,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 3236.7999999523163,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 3535.7999999523163,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 3671.2000000476837,
+          "type": "hypnoThrow",
+          "mult": 1
+        },
+        {
+          "t": 3671.2999999523163,
+          "type": "medusaAction"
+        },
+        {
+          "t": 3671.4000000953674,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 3992.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 4371.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 4371.400000095367,
+          "type": "scatterBurst"
+        },
+        {
+          "t": 4371.5,
+          "type": "boardShow"
+        },
+        {
+          "t": 4371.5,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "soundStop"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "soundStop"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "soundFreeGameBell"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "medusaAction"
+        },
+        {
+          "t": 5024.600000143051,
+          "type": "scatterBurst"
+        },
+        {
+          "t": 5026.200000047684,
+          "type": "boardShow"
+        },
+        {
+          "t": 5026.200000047684,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 5146.299999952316,
+          "type": "boardShow"
+        },
+        {
+          "t": 5146.299999952316,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 5267.100000143051,
+          "type": "boardShow"
+        },
+        {
+          "t": 5267.100000143051,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 5388.900000095367,
+          "type": "boardShow"
+        },
+        {
+          "t": 5388.900000095367,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 5507.299999952316,
+          "type": "boardShow"
+        },
+        {
+          "t": 5507.400000095367,
+          "type": "boardWithAnimateSymbols"
+        },
+        {
+          "t": 6155.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6155.299999952316,
+          "type": "uiHide"
+        },
+        {
+          "t": 6569.700000047684,
+          "type": "medusaAction"
+        },
+        {
+          "t": 6569.700000047684,
+          "type": "freeSpinIntroShow"
+        },
+        {
+          "t": 6569.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 6569.900000095367,
+          "type": "freeSpinIntroUpdate"
+        },
+        {
+          "t": 9507.400000095367,
+          "type": "hotKey"
+        },
+        {
+          "t": 9507.5,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 9507.5,
+          "type": "stopButtonClick"
+        },
+        {
+          "t": 9507.900000095367,
+          "type": "medusaAction"
+        },
+        {
+          "t": 9507.900000095367,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 9507.900000095367,
+          "type": "transition"
+        },
+        {
+          "t": 9508.700000047684,
+          "type": "soundTransitionBlast"
+        },
+        {
+          "t": 9581.299999952316,
+          "type": "hotKey"
+        },
+        {
+          "t": 9786.100000143051,
+          "type": "hotKey"
+        },
+        {
+          "t": 9786.200000047684,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 9857.400000095367,
+          "type": "hotKey"
+        },
+        {
+          "t": 10060.5,
+          "type": "hotKey"
+        },
+        {
+          "t": 10060.5,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 10133.200000047684,
+          "type": "hotKey"
+        },
+        {
+          "t": 10338.600000143051,
+          "type": "hotKey"
+        },
+        {
+          "t": 10338.600000143051,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 10411.200000047684,
+          "type": "hotKey"
+        },
+        {
+          "t": 10612.299999952316,
+          "type": "hotKey"
+        },
+        {
+          "t": 10612.299999952316,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 10686.200000047684,
+          "type": "hotKey"
+        },
+        {
+          "t": 10889.299999952316,
+          "type": "hotKey"
+        },
+        {
+          "t": 10889.299999952316,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 10962.799999952316,
+          "type": "hotKey"
+        },
+        {
+          "t": 11020.400000095367,
+          "type": "freeSpinIntroHide"
+        },
+        {
+          "t": 11020.5,
+          "type": "medusaPose"
+        },
+        {
+          "t": 11169.700000047684,
+          "type": "soundMusic"
+        },
+        {
+          "t": 11170.100000143051,
+          "type": "medusaAction"
+        },
+        {
+          "t": 11853,
+          "type": "medusaTotalShow"
+        },
+        {
+          "t": 11853.100000143051,
+          "type": "boardFrameGlowShow"
+        },
+        {
+          "t": 11853.100000143051,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 11853.100000143051,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 11853.200000047684,
+          "type": "uiShow"
+        },
+        {
+          "t": 12269.400000095367,
+          "type": "drawerButtonShow"
+        },
+        {
+          "t": 12269.400000095367,
+          "type": "drawerFold"
+        },
+        {
+          "t": 12521.299999952316,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 12521.400000095367,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 12521.5,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 12521.600000143051,
+          "type": "medusaPose"
+        },
+        {
+          "t": 12521.600000143051,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 12521.700000047684,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 13419.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 13419.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 13569.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 13569.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 13719.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 13719.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 13868.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 13868.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 14019.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14019.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 14167.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14167.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 14569.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 14569.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 15333.200000047684,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 15876.100000143051,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 15927.200000047684,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 16031,
+          "type": "soundOnce"
+        },
+        {
+          "t": 17036.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 17187.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 17269.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 17319.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 17571.10000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 17571.10000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 2
+        },
+        {
+          "t": 17571.400000095367,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 17571.60000014305,
+          "type": "medusaPose"
+        },
+        {
+          "t": 17571.60000014305,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 17571.60000014305,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 18485.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 18485.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 18652.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 18652.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 18785.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 18785.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 18934.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 18934.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 19086.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 19086.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 19236.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 19236.400000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 19636.10000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 19636.10000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 3
+        },
+        {
+          "t": 19636.299999952316,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 19636.400000095367,
+          "type": "medusaPose"
+        },
+        {
+          "t": 19636.400000095367,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 19636.400000095367,
+          "type": "hypnoWatchReveal"
+        },
+        {
+          "t": 19636.5,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 19890.5,
+          "type": "medusaAction"
+        },
+        {
+          "t": 19890.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 20536.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 20536.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 20686.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 20686.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 20834.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 20834.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 20986.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 20986.200000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 21134.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 21134.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 21286.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 21286.200000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 21320.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 21669.400000095367,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 21685.10000014305,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 21802.900000095367,
+          "type": "hypnoThrow",
+          "mult": 0
+        },
+        {
+          "t": 21803,
+          "type": "medusaAction"
+        },
+        {
+          "t": 21803,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 22132.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 22501.60000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 22501.60000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 4
+        },
+        {
+          "t": 22501.799999952316,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 22502,
+          "type": "medusaPose"
+        },
+        {
+          "t": 22502,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 22502,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 23402.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 23402.400000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 23552.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 23552.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 23700.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 23700.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 23852.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 23852.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 24001.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 24001.200000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 24152.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 24152.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 24552.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 24552.60000014305,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 25315.400000095367,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 25859.700000047684,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 25910.900000095367,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 26018.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 26936.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 27019.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 27285.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 27401.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 27652.799999952316,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 27652.799999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 5
+        },
+        {
+          "t": 27653.10000014305,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 27653.400000095367,
+          "type": "medusaPose"
+        },
+        {
+          "t": 27653.400000095367,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 27653.400000095367,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 28568.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 28568.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 28718.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 28718.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 28868.400000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 28868.400000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 29019.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 29019.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 29169,
+          "type": "soundOnce"
+        },
+        {
+          "t": 29169,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 29317.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 29317.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 29518.799999952316,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 29518.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 29718.900000095367,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 29718.900000095367,
+          "type": "freeSpinCounterUpdate",
+          "current": 6
+        },
+        {
+          "t": 29719.299999952316,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 29719.400000095367,
+          "type": "medusaPose"
+        },
+        {
+          "t": 29719.5,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 29719.5,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 30618.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 30618.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 30767.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 30767.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 30918.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 30918.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 31085.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 31085.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 31219.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 31219.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 31368.900000095367,
+          "type": "soundOnce"
+        },
+        {
+          "t": 31368.900000095367,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 31785.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 31785.400000095367,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 32548.799999952316,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 33091.200000047684,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 33141.40000009537,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 33245.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34201.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34286.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34468.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34502.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34518.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34771.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 34771.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 35538.799999952316,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 36083.200000047684,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 36083.299999952316,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 36134,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 36239.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 36240.700000047684,
+          "type": "medusaAction"
+        },
+        {
+          "t": 36240.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37235.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 37252.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37335.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 37380.799999952316,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37401.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 37418.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 37491.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37600.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37670.60000014305,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 37718.799999952316,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37835,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 37969.10000014305,
+          "type": "hypnoThrow",
+          "mult": 15
+        },
+        {
+          "t": 37969.200000047684,
+          "type": "medusaAction"
+        },
+        {
+          "t": 38402.200000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 38919.200000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 39102.40000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 39618.90000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 39802.299999952316,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 40318.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 41428.5,
+          "type": "soundLoop"
+        },
+        {
+          "t": 41652,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 42117,
+          "type": "soundStop"
+        },
+        {
+          "t": 42117,
+          "type": "medusaPose"
+        },
+        {
+          "t": 42834.10000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 42834.10000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 7
+        },
+        {
+          "t": 42834.40000009537,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 42834.60000014305,
+          "type": "medusaPose"
+        },
+        {
+          "t": 42834.60000014305,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 42834.60000014305,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 43751.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 43751.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 43901.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 43901.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 44051.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 44051.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 44201.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 44201.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 44351.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 44351.90000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 44501.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 44501.40000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 44901.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 44901.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 45666.60000014305,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 46212.60000014305,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 46263.10000014305,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 46369.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 47351.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 47568.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 47668.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 47735.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 47987.5,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 47987.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 8
+        },
+        {
+          "t": 47987.90000009537,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 47988,
+          "type": "medusaPose"
+        },
+        {
+          "t": 47988,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 47988,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 48901,
+          "type": "soundOnce"
+        },
+        {
+          "t": 48901,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 49051.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 49051.200000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 49201.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 49201.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 49351.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 49351.40000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 49501.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 49501.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 49651.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 49652,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 50051.40000009537,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 50051.40000009537,
+          "type": "freeSpinCounterUpdate",
+          "current": 9
+        },
+        {
+          "t": 50051.60000014305,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 50051.799999952316,
+          "type": "medusaPose"
+        },
+        {
+          "t": 50051.799999952316,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 50051.799999952316,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 50967.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 50967.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 51116.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51116.90000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 51267.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51267.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 51417.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51418,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 51568.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51568.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 51618.40000009537,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 51618.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51716.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 51716.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 52134.60000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 52134.60000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 10
+        },
+        {
+          "t": 52276.299999952316,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 52276.40000009537,
+          "type": "medusaPose"
+        },
+        {
+          "t": 52276.40000009537,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 52276.5,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 53184.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 53184.40000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 53334.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 53334.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 53484.40000009537,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 53484.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 53484.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 53484.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 53634.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 53634.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 53635.299999952316,
+          "type": "soundLoop"
+        },
+        {
+          "t": 53635.299999952316,
+          "type": "soundFade"
+        },
+        {
+          "t": 53635.299999952316,
+          "type": "soundReelTensionStart"
+        },
+        {
+          "t": 53751.5,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 53751.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 54784.799999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 54784.90000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 54968.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 54968.40000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 55252.10000014305,
+          "type": "soundStop"
+        },
+        {
+          "t": 55252.10000014305,
+          "type": "soundReelTensionStop"
+        },
+        {
+          "t": 55252.40000009537,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 55252.40000009537,
+          "type": "freeSpinCounterUpdate",
+          "current": 11
+        },
+        {
+          "t": 55252.5,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 55252.700000047684,
+          "type": "medusaPose"
+        },
+        {
+          "t": 55252.700000047684,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 55252.700000047684,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 56167.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56167.700000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 56317.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56317.90000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 56468,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56468,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 56617.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56617.799999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 56767.299999952316,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56767.299999952316,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 56818.200000047684,
+          "type": "soundScatterCounterIncrease"
+        },
+        {
+          "t": 56818.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56918.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 56918.200000047684,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 57317.700000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 57317.700000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 58087.5,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 58628.40000009537,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 58628.60000014305,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 58681.200000047684,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 58787.200000047684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 58788.40000009537,
+          "type": "medusaAction"
+        },
+        {
+          "t": 58788.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 59767.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 59817.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 59818.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 59884.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 60101.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 60168,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 60355,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 60355.200000047684,
+          "type": "hypnoThrow",
+          "mult": 23
+        },
+        {
+          "t": 60355.299999952316,
+          "type": "medusaAction"
+        },
+        {
+          "t": 60567,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 62001.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 62517.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 63618.90000009537,
+          "type": "soundLoop"
+        },
+        {
+          "t": 63849.700000047684,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 64317.299999952316,
+          "type": "soundStop"
+        },
+        {
+          "t": 64317.299999952316,
+          "type": "medusaPose"
+        },
+        {
+          "t": 65034.60000014305,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 65034.60000014305,
+          "type": "freeSpinCounterUpdate",
+          "current": 12
+        },
+        {
+          "t": 65034.799999952316,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 65035,
+          "type": "medusaPose"
+        },
+        {
+          "t": 65035,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 65035.10000014305,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 65934,
+          "type": "soundOnce"
+        },
+        {
+          "t": 65934,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 66083.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 66083.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 66234.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 66234.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 66384,
+          "type": "soundOnce"
+        },
+        {
+          "t": 66384.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 66533.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 66533.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 66684.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 66684.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 67100.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 67100.70000004768,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 67861.40000009537,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 68403.29999995232,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 68455.79999995232,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 68560.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 69600.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 69683.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 69684,
+          "type": "soundOnce"
+        },
+        {
+          "t": 70000.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 70259.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 70259.79999995232,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 71028.60000014305,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 71571.10000014305,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 71621.90000009537,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 71727.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 72717.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 72750.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 72884,
+          "type": "soundOnce"
+        },
+        {
+          "t": 73049.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 73300.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 73300.70000004768,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 74069.79999995232,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 74612.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 74663.10000014305,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 74767,
+          "type": "soundOnce"
+        },
+        {
+          "t": 76033.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 76200.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 76451.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 76451.79999995232,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5",
+            "L1"
+          ]
+        },
+        {
+          "t": 77220.70000004768,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 77763.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 77813.79999995232,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 77917.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79000.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79083.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79182.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79182.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79217.20000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79333.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79587.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 79587.60000014305,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 80355.20000004768,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 80899.60000014305,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 80952.5,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 81054.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 81968.29999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82018.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82083.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82251.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82367.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82617.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 82617.70000004768,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 83381.10000014305,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 83923.90000009537,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 83923.90000009537,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 83973.79999995232,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 84078.29999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 84079.60000014305,
+          "type": "medusaAction"
+        },
+        {
+          "t": 84079.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 85167.10000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 85200.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 85217.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 85267.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 85367.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 85498.90000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 85618.5,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 85634.90000009537,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 85635,
+          "type": "medusaAction"
+        },
+        {
+          "t": 85850.20000004768,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 87283.40000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 87798.70000004768,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 89700.40000009537,
+          "type": "soundLoop"
+        },
+        {
+          "t": 89932.20000004768,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 90400.20000004768,
+          "type": "soundStop"
+        },
+        {
+          "t": 90400.20000004768,
+          "type": "medusaPose"
+        },
+        {
+          "t": 90617.90000009537,
+          "type": "winShow"
+        },
+        {
+          "t": 90617.90000009537,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 90618,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 90618,
+          "type": "medusaAction"
+        },
+        {
+          "t": 90618,
+          "type": "soundLoop"
+        },
+        {
+          "t": 90618,
+          "type": "winUpdate"
+        },
+        {
+          "t": 93886.79999995232,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 96887.10000014305,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 101633.29999995232,
+          "type": "soundStop"
+        },
+        {
+          "t": 101633.40000009537,
+          "type": "medusaPose"
+        },
+        {
+          "t": 101633.40000009537,
+          "type": "soundMusic"
+        },
+        {
+          "t": 101633.40000009537,
+          "type": "uiShow"
+        },
+        {
+          "t": 101633.60000014305,
+          "type": "winHide"
+        },
+        {
+          "t": 102134.40000009537,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 102134.40000009537,
+          "type": "freeSpinCounterUpdate",
+          "current": 13
+        },
+        {
+          "t": 102134.70000004768,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 102138.79999995232,
+          "type": "medusaPose"
+        },
+        {
+          "t": 102138.79999995232,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 102139,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 103049.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103049.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 103199.20000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103199.29999995232,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 103349.20000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103349.20000004768,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 103499.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103499.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 103649.29999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103649.29999995232,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 103799.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 103799.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 104199.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 104199.40000009537,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 104964.29999995232,
+          "type": "soundTumbleHit"
+        },
+        {
+          "t": 105507.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 105559.29999995232,
+          "type": "scatterWinsHide"
+        },
+        {
+          "t": 105663,
+          "type": "soundOnce"
+        },
+        {
+          "t": 106648.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 106682.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 106782.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 106916.20000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 107097.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 107348.5,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 107348.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 14
+        },
+        {
+          "t": 107348.79999995232,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 107350.29999995232,
+          "type": "medusaPose"
+        },
+        {
+          "t": 107350.29999995232,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 107350.29999995232,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 108265.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 108265.70000004768,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 108415.70000004768,
+          "type": "soundOnce"
+        },
+        {
+          "t": 108415.70000004768,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 108564.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 108564.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 108715.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 108715.90000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 108865.60000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 108865.60000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 109016,
+          "type": "soundOnce"
+        },
+        {
+          "t": 109016,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 109432.40000009537,
+          "type": "freeSpinCounterShow"
+        },
+        {
+          "t": 109432.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 15
+        },
+        {
+          "t": 109432.60000014305,
+          "type": "stopButtonEnable"
+        },
+        {
+          "t": 109432.70000004768,
+          "type": "medusaPose"
+        },
+        {
+          "t": 109432.70000004768,
+          "type": "hypnoWatchClear"
+        },
+        {
+          "t": 109433,
+          "type": "hypnoWatchReveal"
+        },
+        {
+          "t": 109433.10000014305,
+          "type": "soundScatterCounterClear"
+        },
+        {
+          "t": 109683.90000009537,
+          "type": "medusaAction"
+        },
+        {
+          "t": 109683.90000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 110332.5,
+          "type": "soundOnce"
+        },
+        {
+          "t": 110332.5,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 110482.29999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 110482.29999995232,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 110631.79999995232,
+          "type": "soundOnce"
+        },
+        {
+          "t": 110631.79999995232,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 110782.40000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 110782.40000009537,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 110933.10000014305,
+          "type": "soundOnce"
+        },
+        {
+          "t": 110933.10000014305,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 111082.90000009537,
+          "type": "soundOnce"
+        },
+        {
+          "t": 111083,
+          "type": "boardFrameImpact"
+        },
+        {
+          "t": 111123.60000014305,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 111482.40000009537,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 111482.5,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 111615.90000009537,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 111615.90000009537,
+          "type": "medusaAction"
+        },
+        {
+          "t": 111615.90000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 111940.79999995232,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 112327.29999995232,
+          "type": "uiHide"
+        },
+        {
+          "t": 112834.90000009537,
+          "type": "medusaAction"
+        },
+        {
+          "t": 112834.90000009537,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 112834.90000009537,
+          "type": "boardFrameGlowHide"
+        },
+        {
+          "t": 112835,
+          "type": "freeSpinOutroShow"
+        },
+        {
+          "t": 112835,
+          "type": "soundOnce"
+        },
+        {
+          "t": 112835,
+          "type": "soundBigWinBlast"
+        },
+        {
+          "t": 112835,
+          "type": "soundMedusa"
+        },
+        {
+          "t": 112835,
+          "type": "medusaAction"
+        },
+        {
+          "t": 112835,
+          "type": "soundLoop"
+        },
+        {
+          "t": 112835,
+          "type": "freeSpinOutroCountUp"
+        },
+        {
+          "t": 115650.29999995232,
+          "type": "soundStop"
+        },
+        {
+          "t": 115812,
+          "type": "hotKey"
+        },
+        {
+          "t": 115812.10000014305,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 115812.10000014305,
+          "type": "stopButtonClick"
+        },
+        {
+          "t": 115812.90000009537,
+          "type": "soundStop"
+        },
+        {
+          "t": 115813,
+          "type": "medusaPose"
+        },
+        {
+          "t": 115813,
+          "type": "soundMusic"
+        },
+        {
+          "t": 115813,
+          "type": "uiShow"
+        },
+        {
+          "t": 115813,
+          "type": "freeSpinCounterHide"
+        },
+        {
+          "t": 115813,
+          "type": "medusaTotalHide"
+        },
+        {
+          "t": 115816.5,
+          "type": "soundMusic"
+        },
+        {
+          "t": 115816.5,
+          "type": "transition"
+        },
+        {
+          "t": 115816.90000009537,
+          "type": "soundTransitionBlast"
+        },
+        {
+          "t": 115900,
+          "type": "hotKey"
+        },
+        {
+          "t": 116103.60000014305,
+          "type": "hotKey"
+        },
+        {
+          "t": 116103.60000014305,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 116176.29999995232,
+          "type": "hotKey"
+        },
+        {
+          "t": 116378,
+          "type": "hotKey"
+        },
+        {
+          "t": 116378,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 116450.70000004768,
+          "type": "hotKey"
+        },
+        {
+          "t": 116654.5,
+          "type": "hotKey"
+        },
+        {
+          "t": 116654.5,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 116727.79999995232,
+          "type": "hotKey"
+        },
+        {
+          "t": 116933.20000004768,
+          "type": "hotKey"
+        },
+        {
+          "t": 116933.20000004768,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 117005.90000009537,
+          "type": "hotKey"
+        },
+        {
+          "t": 117207.40000009537,
+          "type": "hotKey"
+        },
+        {
+          "t": 117207.40000009537,
+          "type": "soundPressBet"
+        },
+        {
+          "t": 117280,
+          "type": "hotKey"
+        },
+        {
+          "t": 117316.10000014305,
+          "type": "freeSpinOutroHide"
+        },
+        {
+          "t": 117316.20000004768,
+          "type": "medusaPose"
+        },
+        {
+          "t": 118148.70000004768,
+          "type": "uiShow"
+        },
+        {
+          "t": 118148.79999995232,
+          "type": "drawerUnfold"
+        },
+        {
+          "t": 118148.79999995232,
+          "type": "drawerButtonHide"
+        },
+        {
+          "t": 118451.20000004768,
+          "type": "stopButtonEnable"
+        }
+      ],
+      "served": 19,
+      "gameType": "basegame",
+      "frameMedian": 16.700000047683716,
+      "frameP95": 18.299999952316284,
+      "done": true,
+      "file": "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/video/desktop/free-spins.webm"
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "productionAssetsUnchanged": true
+}

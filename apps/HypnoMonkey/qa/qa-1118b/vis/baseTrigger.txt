@@ -1,0 +1,90 @@
+book baseTrigger at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.09  hotKey
+   0.65  scatterWinsHide
+   0.65  stopButtonEnable
+   0.65  hypnoWatchClear
+   0.65  hypnoWatchReveal
+   0.65  medusaAction gaze
+   0.65  soundMedusa gaze
+   0.65  soundScatterCounterClear
+   0.95  boardFrameImpact
+   0.95  ♪ sfx_reel_stop 1.00 x0.96
+   0.98  soundScatterCounterIncrease
+   0.98  soundOnce sfx_scatter_stop_1
+   0.98  ♪ sfx_scatter_land 1.00
+   1.10  boardFrameImpact
+   1.10  ♪ sfx_reel_stop 1.00 x0.98
+   1.13  soundScatterCounterIncrease
+   1.13  soundOnce sfx_scatter_stop_2
+   1.13  ♪ sfx_scatter_land 1.00 x1.06
+   1.25  boardFrameImpact
+   1.25  soundFade sfx_anticipation
+   1.25  soundReelTensionStart
+   1.26  ♪ sfx_reel_stop 1.00
+   1.26  ♪ sfx_scatter_tease 0.50 loop
+   1.39  soundScatterCounterIncrease
+   1.39  soundOnce sfx_scatter_stop_3
+   1.40  ♪ sfx_scatter_land 1.00 x1.12
+   2.40  soundScatterCounterIncrease
+   2.40  soundOnce sfx_scatter_stop_4
+   2.40  boardFrameImpact
+   2.40  ♪ sfx_scatter_land 1.00 x1.19
+   2.40  ♪ sfx_reel_stop 1.00 x1.05
+   2.55  boardFrameImpact
+   2.55  ♪ sfx_reel_stop 1.00 x1.05
+   2.61  boardFrameImpact
+   2.61  ♪ sfx_reel_stop 1.00 x1.02
+   2.75  soundScatterCounterIncrease
+   2.75  soundOnce sfx_scatter_stop_5
+   2.75  ♪ sfx_scatter_land 1.00 x1.26
+   2.88  soundReelTensionStop
+   2.88  ♪ stop sfx_scatter_tease
+   2.93  soundMedusa gazeBeam
+   2.93  ♪ sfx_gaze_beam 0.75
+   2.95  hypnoWatchSettle (await)
+   3.28  soundMedusa orbHit
+   3.28  ♪ sfx_orb_hit_s 1.00
+   3.43  hypnoWatchSettle done 0.48 s
+   3.43  hypnoThrow (await)
+   3.43  medusaAction gaze_dud
+   3.43  soundMedusa annoyed
+   3.75  soundMedusa orbCrack
+   3.75  ♪ sfx_orb_crack 0.85
+   4.13  hypnoThrow done 0.70 s
+   4.13  soundOnce sfx_scatter_win_v2
+   4.13  scatterBurst
+   4.13  boardShow
+   4.13  boardWithAnimateSymbols (await)
+   4.13  ♪ sfx_scatter_trigger 1.00
+   4.52  boardWithAnimateSymbols done 0.38 s
+   4.52  soundFreeGameBell
+   4.52  soundMedusa gasp
+   4.52  medusaAction react_small
+   4.52  scatterBurst
+   4.52  ♪ sfx_scatter_trigger 1.00
+   4.52  boardShow
+   4.52  boardWithAnimateSymbols (await)
+   4.64  boardShow
+   4.64  boardWithAnimateSymbols (await)
+   4.76  boardShow
+   4.76  boardWithAnimateSymbols (await)
+   4.88  boardShow
+   4.88  boardWithAnimateSymbols (await)
+   4.90  boardWithAnimateSymbols done 0.38 s
+   5.00  boardShow
+   5.00  boardWithAnimateSymbols (await)
+   5.02  boardWithAnimateSymbols done 0.37 s
+   5.13  boardWithAnimateSymbols done 0.37 s
+   5.26  boardWithAnimateSymbols done 0.38 s
+   5.38  boardWithAnimateSymbols done 0.38 s
+   5.62  ♪ sfx_fg_plus5 1.00
+   6.03  medusaAction win_big
+   6.03  freeSpinIntroShow
+   6.03  freeSpinIntroUpdate (await)
+   6.03  ♪ stinger_fg_intro 1.00
+page errors: none

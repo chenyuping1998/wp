@@ -1,0 +1,204 @@
+{
+  "done": true,
+  "devHooks": false,
+  "requests": [
+    {
+      "t": 1796051489096,
+      "path": "/wallet/authenticate",
+      "body": {
+        "sessionID": "extra1130",
+        "language": "en"
+      },
+      "reply": "round=false"
+    },
+    {
+      "t": 1796051499506,
+      "path": "/wallet/play",
+      "body": {
+        "mode": "BONUS",
+        "currency": "USD",
+        "sessionID": "extra1130",
+        "amount": 1000000
+      },
+      "reply": "book 16 x193.1 active=true"
+    },
+    {
+      "t": 1796051499684,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "0"
+      }
+    },
+    {
+      "t": 1796051509454,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "6"
+      }
+    },
+    {
+      "t": 1796051515921,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "21"
+      }
+    },
+    {
+      "t": 1796051520412,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "34"
+      }
+    },
+    {
+      "t": 1796051529297,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "43"
+      }
+    },
+    {
+      "t": 1796051530743,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "47"
+      }
+    },
+    {
+      "t": 1796051532252,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "51"
+      }
+    },
+    {
+      "t": 1796051533642,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "55"
+      }
+    },
+    {
+      "t": 1796051535723,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "62"
+      }
+    },
+    {
+      "t": 1796051536870,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "65"
+      }
+    },
+    {
+      "t": 1796051538343,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "69"
+      }
+    },
+    {
+      "t": 1796051544864,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "78"
+      }
+    },
+    {
+      "t": 1796051549847,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "87"
+      }
+    },
+    {
+      "t": 1796051555935,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "92"
+      }
+    },
+    {
+      "t": 1796051561776,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "108"
+      }
+    },
+    {
+      "t": 1796051562529,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "111"
+      }
+    },
+    {
+      "t": 1796051563279,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "114"
+      }
+    },
+    {
+      "t": 1796051564744,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "118"
+      }
+    },
+    {
+      "t": 1796051566232,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "122"
+      }
+    },
+    {
+      "t": 1796051574717,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "131"
+      }
+    },
+    {
+      "t": 1796051576183,
+      "path": "/bet/event",
+      "body": {
+        "sessionID": "extra1130",
+        "event": "135"
+      }
+    },
+    {
+      "t": 1796051584369,
+      "path": "/wallet/end-round",
+      "body": {
+        "sessionID": "extra1130"
+      }
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ]
+}

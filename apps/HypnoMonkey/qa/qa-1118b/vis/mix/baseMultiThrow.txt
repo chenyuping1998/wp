@@ -1,0 +1,129 @@
+book baseMultiThrow at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.10  hotKey
+   0.63  scatterWinsHide
+   0.63  hypnoWatchClear
+   0.63  soundScatterCounterClear
+   0.92  boardFrameImpact
+   0.92  ♪ sfx_reel_stop 1.00 x0.96
+   1.07  boardFrameImpact
+   1.07  ♪ sfx_reel_stop 1.00 x0.98
+   1.21  boardFrameImpact
+   1.21  ♪ sfx_reel_stop 1.00
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.51  boardFrameImpact
+   1.51  ♪ sfx_reel_stop 1.00 x1.05
+   1.68  boardFrameImpact
+   1.68  ♪ sfx_reel_stop 1.00 x1.05
+   2.08  soundOnce sfx_winlevel_standard
+   2.08  scatterWinsShow (await)
+   2.10  ♪ sfx_win_mark 1.00
+   2.85  soundTumbleHit
+   2.85  ♪ sfx_paper_1 0.70
+   3.39  scatterWinsShow done 1.31 s
+   3.39  tumbleRun 8 (await)
+   3.44  scatterWinsHide
+   3.55  soundOnce sfx_wild_explode
+   3.55  ♪ sfx_crumble 0.70
+   4.56  ♪ sfx_drop 1.00
+   4.61  ♪ sfx_drop 1.00
+   4.63  ♪ sfx_drop 1.00
+   4.73  ♪ sfx_drop 1.00
+   4.98  ♪ sfx_drop 1.00
+   5.23  tumbleRun done 1.84 s
+   5.23  soundOnce sfx_winlevel_standard
+   5.23  scatterWinsShow (await)
+   5.25  ♪ sfx_win_mark 1.00
+   6.00  soundTumbleHit
+   6.00  ♪ sfx_paper_2 0.70
+   6.54  scatterWinsShow done 1.31 s
+   6.54  tumbleRun 9 (await)
+   6.60  scatterWinsHide
+   6.70  soundOnce sfx_wild_explode
+   6.70  ♪ sfx_crumble 0.70
+   7.63  ♪ sfx_drop 1.00
+   7.83  ♪ sfx_drop 1.00
+   8.03  ♪ sfx_drop 1.00
+   8.05  ♪ sfx_drop 1.00
+   8.30  tumbleRun done 1.76 s
+   8.30  soundOnce sfx_winlevel_standard
+   8.30  scatterWinsShow (await)
+   8.31  ♪ sfx_win_mark 1.00
+   9.07  soundTumbleHit
+   9.07  ♪ sfx_paper_3 0.70
+   9.61  scatterWinsShow done 1.31 s
+   9.61  tumbleRun 8 (await)
+   9.61  hypnoWatchDrop gaze
+   9.66  scatterWinsHide
+   9.76  soundOnce sfx_wild_explode
+   9.76  ♪ sfx_crumble 0.70
+   9.77  medusaAction gaze
+   9.77  soundMedusa gaze
+   9.77  ♪ sfx_gaze_charge 0.80
+  10.63  soundMedusa gazeBeam
+  10.63  ♪ sfx_gaze_beam 0.75
+  10.65  ♪ sfx_drop 1.00
+  10.76  soundMedusa gazeBeam
+  10.76  ♪ sfx_gaze_beam 0.75
+  10.89  soundMedusa gazeBeam
+  10.89  ♪ sfx_gaze_beam 0.75
+  10.91  ♪ sfx_drop 1.00
+  10.98  ♪ sfx_drop 1.00
+  10.98  ♪ sfx_drop 1.00
+  11.00  soundMedusa orbHit
+  11.00  ♪ sfx_orb_hit_s 1.00
+  11.00  soundMedusa gazeBeam
+  11.00  ♪ sfx_gaze_beam 0.75
+  11.13  soundMedusa orbHit
+  11.13  ♪ sfx_orb_hit_s 1.00
+  11.13  soundMedusa gazeBeam
+  11.13  ♪ sfx_gaze_beam 0.75
+  11.23  tumbleRun done 1.62 s
+  11.23  hypnoWatchSettle (await)
+  11.24  soundMedusa gazeBeam
+  11.24  ♪ sfx_gaze_beam 0.75
+  11.26  soundMedusa orbHit
+  11.26  ♪ sfx_orb_hit_s 1.00
+  11.38  soundMedusa orbHit
+  11.38  ♪ sfx_orb_hit_s 1.00
+  11.48  soundMedusa orbHit
+  11.48  ♪ sfx_orb_hit_s 1.00
+  11.61  soundMedusa orbHit
+  11.61  ♪ sfx_orb_hit_s 1.00
+  11.77  hypnoWatchSettle done 0.53 s
+  11.77  hypnoThrow (await)
+  11.77  medusaAction react_small
+  11.98  soundMedusa orbFly
+  11.98  ♪ sfx_orb_fly 0.80 x0.56
+  12.68  soundMedusa orbFly
+  12.68  ♪ sfx_orb_fly 0.80 x0.56
+  12.80  soundMedusa orbHit
+  12.80  ♪ sfx_orb_hit_s 1.00
+  13.40  soundMedusa orbFly
+  13.40  ♪ sfx_orb_fly 0.80 x0.56
+  13.50  soundMedusa orbHit
+  13.50  ♪ sfx_orb_hit_s 1.00
+  14.10  soundMedusa orbFly
+  14.10  ♪ sfx_orb_fly 0.80 x0.56
+  14.21  soundMedusa orbHit
+  14.21  ♪ sfx_orb_hit_s 1.00
+  14.80  soundMedusa orbFly
+  14.80  ♪ sfx_orb_fly 0.80 x0.56
+  14.91  soundMedusa orbHit
+  14.92  ♪ sfx_orb_hit_s 1.00
+  15.50  soundMedusa orbFly
+  15.50  ♪ sfx_orb_fly 0.80 x0.56
+  15.62  soundMedusa orbHit
+  15.62  ♪ sfx_orb_hit_s 1.00
+  16.32  soundMedusa orbHit
+  16.32  ♪ sfx_orb_hit_s 1.00
+  18.22  ♪ sfx_mult_count 0.60 loop
+  18.45  ♪ stop sfx_mult_count
+  19.17  hypnoThrow done 7.40 s
+  19.79  stopButtonEnable
+page errors: none

@@ -1,0 +1,8 @@
+boot 0 30
+loading screen up: false
+cell px 57
+land {"name":"S","done":true,"cell":{"x":54,"y":544},"startedAt":2,"topPx":518,"nFrames":7,"runs":"f2 x4 | f3 x4 | f4 x5 | f5 x13 | f6 x6 | f7 x6 | rest x3","drawingOrder":"234567","holdsRendered":"4,4,5,13,6,6","actMs":634,"framesWithTwoObjectsOnCellDuringDrawing":0}
+scatter landings {"booksServed":[3],"expectedFromBooks":2,"inReveals":1,"incomingInTumbles":1,"loggedSActs":4,"loggedSActsComplete":0,"notComplete":["S#62:2345@927","S#84:567@1326","S#115:2345@4910","S#121:567@5178"]}
+acts {"S#62":{"first":927,"seq":"2345","startedFrom":"new object","last":1143},"S#84":{"first":1326,"seq":"567","startedFrom":"new object","last":1461},"S#115":{"first":4910,"seq":"2345","startedFrom":"new object","last":5144},"S#121":{"first":5178,"seq":"567","startedFrom":"new object","last":5459}}
+ghosts 0 frame ms median/p95/max 16.7 18.6 45.8 >70ms 0 round completed true books served 1
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

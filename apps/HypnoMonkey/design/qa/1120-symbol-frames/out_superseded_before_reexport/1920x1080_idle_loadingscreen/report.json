@@ -1,0 +1,82 @@
+{
+ "size": "1920x1080",
+ "mode": "idle",
+ "book": "baseThrowWasted",
+ "cellPx": 100,
+ "strips": {
+  "idle_undefined": {
+   "done": "timeout",
+   "nFrames": 0,
+   "runs": "",
+   "drawingOrder": "",
+   "holdsRendered": "",
+   "actMs": 0,
+   "framesWithTwoObjectsOnCellDuringDrawing": 0
+  }
+ },
+ "allsix": [
+  [
+   0,
+   1,
+   "H1"
+  ],
+  [
+   1,
+   1,
+   "H2"
+  ],
+  [
+   2,
+   1,
+   "H5"
+  ],
+  [
+   3,
+   3,
+   "H3"
+  ],
+  [
+   4,
+   3,
+   "H4"
+  ],
+  [
+   5,
+   2,
+   "S"
+  ]
+ ],
+ "notFilmed": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "S"
+ ],
+ "actsAfterSpin": {},
+ "drawLog": [],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 18.4,
+ "frameMsMax": 89,
+ "framesOver70": 1,
+ "scatterLandings": {
+  "booksServed": [],
+  "expectedFromBooks": 0,
+  "inReveals": 0,
+  "incomingInTumbles": 0,
+  "loggedSActs": 0,
+  "loggedSActsComplete": 0,
+  "notComplete": []
+ },
+ "problems": [],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;"
+ ],
+ "mockLog": 0
+}

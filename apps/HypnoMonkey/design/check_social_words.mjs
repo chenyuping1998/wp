@@ -100,7 +100,10 @@ const RESTRICTED = {
 
 // longest first so "total bet" is reported rather than the bare "bet" inside it
 const terms = Object.keys(RESTRICTED).sort((a, b) => b.length - a.length);
-const pattern = new RegExp(`(?<![\\w-])(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
+// A hyphen is a word boundary here (Stake review 2026-11-18, Dragon Tide): the
+// old lookarounds also excluded '-', so the rules' "pay-anywhere" passed this
+// guard and the reviewer underlined its "pay".
+const pattern = new RegExp(`(?<!\\w)(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
 
 // NOTHING is exempt any more. This used to drop "Stake Engine" before scanning,
 // on the reasoning that the platform's own name is not a wagering term — and
@@ -117,6 +120,8 @@ const SOCIAL_BRANCH_SOURCES = [
 	path.join(appRoot, 'src/game/socialTerms.ts'),
 	path.join(appRoot, 'src/game/betModeMeta.ts'),
 	path.join(appRoot, 'src/components/ui/ReplayIntro.svelte'),
+	// the DOM replay card sits at components/ (Delft port 2026-12-04); the line above never matched it
+	path.join(appRoot, 'src/components/ReplayIntro.svelte'),
 	path.join(repoRoot, 'packages/components-ui-html/src/i18n/i18nDerived.ts'),
 	path.join(repoRoot, 'packages/components-ui-pixi/src/i18n/i18nDerived.ts'),
 ];

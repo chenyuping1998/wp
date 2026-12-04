@@ -3,54 +3,60 @@
   "scope": "Pure motion, actual painted bounds, wrap continuity; actual browser frames checked separately",
   "clockWrap": 120,
   "distinctCellPhases": 28,
-  "maxPaintedCellEdge": 0.4838310819281698,
+  "maxPaintedCellEdge": 0.4792313833201513,
   "symbols": {
     "H1": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Hat balances on its brim, tips and lifts",
       "cycle": 6,
       "actSeconds": 1.2,
-      "visibleAct": 2.102621468847584,
-      "ambientRange": 0.028579976627824903,
-      "maxScale": 1.0553038715321403,
-      "maxOffset": 0.04495578623503843
+      "visibleAct": 0,
+      "ambientRange": 0.01799984208656048,
+      "maxScale": 1.0159998596324982,
+      "maxOffset": 0.006119615843481859
     },
     "H2": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Lollipop sways from its stick and turns",
       "cycle": 5,
       "actSeconds": 1,
-      "visibleAct": 2.418627185147724,
-      "ambientRange": 0.04287011653855964,
+      "visibleAct": 0,
+      "ambientRange": 0.02699991472666286,
       "maxScale": 1,
-      "maxOffset": 0.04322604524338904
+      "maxOffset": 0.009820841531252036
     },
     "H3": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Crystal settles on its base, inner orbit circles",
       "cycle": 8,
       "actSeconds": 1.6,
-      "visibleAct": 1.5363232419728812,
-      "ambientRange": 0.01893087244106706,
-      "maxScale": 1.0614529296789152,
-      "maxOffset": 0.012
+      "visibleAct": 0,
+      "ambientRange": 0.01200000000000001,
+      "maxScale": 1.018,
+      "maxOffset": 0
     },
     "H4": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Bell hangs from its handle and rings",
       "cycle": 4,
       "actSeconds": 0.8,
-      "visibleAct": 3.9093794876317918,
-      "ambientRange": 0.04835624966651032,
+      "visibleAct": 0,
+      "ambientRange": 0.024998026105095415,
       "maxScale": 1,
-      "maxOffset": 0.07094635578723821
+      "maxOffset": 0.00959511526094013
     },
     "H5": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Banana rocks on its peel and hops",
       "cycle": 7.5,
       "actSeconds": 1.1,
-      "visibleAct": 2.143128231433866,
-      "ambientRange": 0.03127507819900763,
-      "maxScale": 1.0399934748830026,
-      "maxOffset": 0.06429384694301599
+      "visibleAct": 0,
+      "ambientRange": 0.01799984208656048,
+      "maxScale": 1,
+      "maxOffset": 0.005399661038366346
     },
     "L1": {
+      "act": "code act",
       "description": "Star ticket drifts and flicks upward",
       "cycle": 6,
       "actSeconds": 1,
@@ -60,6 +66,7 @@
       "maxOffset": 0.04368609275420011
     },
     "L2": {
+      "act": "code act",
       "description": "Moon ticket curls inward then opens",
       "cycle": 5,
       "actSeconds": 1.2,
@@ -69,6 +76,7 @@
       "maxOffset": 0.003359879630322512
     },
     "L3": {
+      "act": "code act",
       "description": "Diamond ticket pendulum kick",
       "cycle": 8,
       "actSeconds": 1.1,
@@ -78,6 +86,7 @@
       "maxOffset": 0.03982577534951891
     },
     "L4": {
+      "act": "code act",
       "description": "Heart ticket double heartbeat",
       "cycle": 7.5,
       "actSeconds": 0.9,
@@ -87,13 +96,14 @@
       "maxOffset": 0
     },
     "S": {
+      "act": "hand-drawn frame act (symbolFrameAct.ts)",
       "description": "Spiral paddle sways and makes a hypnotic turn",
       "cycle": 4,
       "actSeconds": 1.4,
-      "visibleAct": 2.1681757689108214,
-      "ambientRange": 0.042921506330977445,
-      "maxScale": 1.0577976761059222,
-      "maxOffset": 0.03398451656828328
+      "visibleAct": 0,
+      "ambientRange": 0.014998815663057274,
+      "maxScale": 1.0149988156630572,
+      "maxOffset": 0.003599629380219296
     }
   }
 }

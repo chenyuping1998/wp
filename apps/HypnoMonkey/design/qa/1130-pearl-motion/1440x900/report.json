@@ -1,0 +1,763 @@
+{
+  "size": "1440x900",
+  "results": [
+    {
+      "name": "baseWinH1",
+      "turbo": false,
+      "done": true,
+      "served": 771,
+      "events": [
+        {
+          "t": 2051.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H1"
+          ]
+        },
+        {
+          "t": 3356.7999999523163,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 5857.299999952316,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 18.40000009536743,
+      "steps": [
+        {
+          "won": [
+            "H1"
+          ],
+          "markMs": 1305
+        }
+      ]
+    },
+    {
+      "name": "baseWinH2",
+      "turbo": false,
+      "done": true,
+      "served": 862,
+      "events": [
+        {
+          "t": 2078.899999976158,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 3391.2999999523163,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 5853.199999928474,
+      "gameType": "basegame",
+      "median": 16.600000023841858,
+      "p95": 18.699999928474426,
+      "steps": [
+        {
+          "won": [
+            "H2"
+          ],
+          "markMs": 1312
+        }
+      ]
+    },
+    {
+      "name": "baseWinH3",
+      "turbo": false,
+      "done": true,
+      "served": 43,
+      "events": [
+        {
+          "t": 2071.100000023842,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 3375.3000000715256,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 5857.600000023842,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 18.600000023841858,
+      "steps": [
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 1304
+        }
+      ]
+    },
+    {
+      "name": "baseWinH4",
+      "turbo": false,
+      "done": true,
+      "served": 0,
+      "events": [
+        {
+          "t": 2065.8000000715256,
+          "type": "scatterWinsShow",
+          "won": [
+            "H4"
+          ]
+        },
+        {
+          "t": 3372.5,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 5843,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 18.399999976158142,
+      "steps": [
+        {
+          "won": [
+            "H4"
+          ],
+          "markMs": 1307
+        }
+      ]
+    },
+    {
+      "name": "baseWinTopH5",
+      "turbo": false,
+      "done": true,
+      "served": 188,
+      "events": [
+        {
+          "t": 2060.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 3364.100000023842,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3365.600000023842,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 4946.100000023842,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 5043.799999952316,
+          "type": "hypnoThrow",
+          "mult": 5
+        }
+      ],
+      "elapsed": 9840.399999976158,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.799999952316284,
+      "steps": [
+        {
+          "won": [
+            "H5"
+          ],
+          "markMs": 1304
+        }
+      ]
+    },
+    {
+      "name": "baseTumbleChain",
+      "turbo": true,
+      "done": true,
+      "served": 397,
+      "events": [
+        {
+          "t": 578.8999999761581,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 1091.3000000715256,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 1891.8000000715256,
+          "type": "scatterWinsShow",
+          "won": [
+            "L1",
+            "H3"
+          ]
+        },
+        {
+          "t": 2414.600000023842,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3203.600000023842,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 3713.899999976158,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 4505.100000023842,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 5013.399999976158,
+          "type": "tumbleRun"
+        }
+      ],
+      "elapsed": 6191.899999976158,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.600000023841858,
+      "steps": [
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 512
+        },
+        {
+          "won": [
+            "L1",
+            "H3"
+          ],
+          "markMs": 523
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 510
+        },
+        {
+          "won": [
+            "H2"
+          ],
+          "markMs": 508
+        }
+      ]
+    },
+    {
+      "name": "baseThrow",
+      "turbo": false,
+      "done": true,
+      "served": 3,
+      "events": [
+        {
+          "t": 2074.7000000476837,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 3383.8000000715256,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 3384.100000023842,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 5167.800000071526,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 5258.600000023842,
+          "type": "hypnoThrow",
+          "mult": 2
+        }
+      ],
+      "elapsed": 9815.100000023842,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.40000009536743,
+      "steps": [
+        {
+          "won": [
+            "L4"
+          ],
+          "markMs": 1309
+        }
+      ]
+    },
+    {
+      "name": "baseThrowWasted",
+      "turbo": false,
+      "done": true,
+      "served": 6,
+      "events": [
+        {
+          "t": 2082.5999999046326,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 2185.7999999523163,
+          "type": "hypnoThrow",
+          "mult": 1
+        }
+      ],
+      "elapsed": 3710.7999999523163,
+      "gameType": "basegame",
+      "median": 16.700000047683716,
+      "p95": 18,
+      "steps": []
+    },
+    {
+      "name": "baseTrigger",
+      "turbo": false,
+      "done": true,
+      "served": 19,
+      "events": [
+        {
+          "t": 2926,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 3406,
+          "type": "hypnoThrow",
+          "mult": 1
+        },
+        {
+          "t": 6310.299999952316,
+          "type": "freeSpinIntroShow"
+        },
+        {
+          "t": 9192.5,
+          "type": "transition"
+        },
+        {
+          "t": 10710.5,
+          "type": "freeSpinIntroHide"
+        },
+        {
+          "t": 11543.299999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 12210.799999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 1
+        },
+        {
+          "t": 14291.399999976158,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 15605.100000023842,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 17317.200000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 2
+        },
+        {
+          "t": 19376.700000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 3
+        },
+        {
+          "t": 21459.399999976158,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 21610.399999976158,
+          "type": "hypnoThrow",
+          "mult": 0
+        },
+        {
+          "t": 22326.700000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 4
+        },
+        {
+          "t": 24405.700000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 25716.299999952316,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 27527.200000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 5
+        },
+        {
+          "t": 29625.299999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 6
+        },
+        {
+          "t": 31705.799999952316,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 33010.60000002384,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 34692.799999952316,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5"
+          ]
+        },
+        {
+          "t": 36004.39999997616,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 36004.89999997616,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 37579.200000047684,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 37942.299999952316,
+          "type": "hypnoThrow",
+          "mult": 15
+        },
+        {
+          "t": 42824.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 7
+        },
+        {
+          "t": 44888.700000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 46194.39999997616,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 47993.89999997616,
+          "type": "freeSpinCounterUpdate",
+          "current": 8
+        },
+        {
+          "t": 50040.799999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 9
+        },
+        {
+          "t": 52092.60000002384,
+          "type": "freeSpinCounterUpdate",
+          "current": 10
+        },
+        {
+          "t": 55208.700000047684,
+          "type": "freeSpinCounterUpdate",
+          "current": 11
+        },
+        {
+          "t": 57274.200000047684,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 58579.60000002384,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 58579.799999952316,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 60326.200000047684,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 60326.5,
+          "type": "hypnoThrow",
+          "mult": 23
+        },
+        {
+          "t": 65008.299999952316,
+          "type": "freeSpinCounterUpdate",
+          "current": 12
+        },
+        {
+          "t": 67089.60000002384,
+          "type": "scatterWinsShow",
+          "won": [
+            "H2"
+          ]
+        },
+        {
+          "t": 68404.10000002384,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 70242.60000002384,
+          "type": "scatterWinsShow",
+          "won": [
+            "H3"
+          ]
+        },
+        {
+          "t": 71559.5,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 73300.20000004768,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 74612,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 76441.29999995232,
+          "type": "scatterWinsShow",
+          "won": [
+            "H5",
+            "L1"
+          ]
+        },
+        {
+          "t": 77750.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 79607.5,
+          "type": "scatterWinsShow",
+          "won": [
+            "L3"
+          ]
+        },
+        {
+          "t": 80926.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 82675.39999997616,
+          "type": "scatterWinsShow",
+          "won": [
+            "L4"
+          ]
+        },
+        {
+          "t": 83986.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 83986.89999997616,
+          "type": "hypnoWatchDrop"
+        },
+        {
+          "t": 85700.60000002384,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 85756.20000004768,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 90741.5,
+          "type": "winUpdate"
+        },
+        {
+          "t": 102258.79999995232,
+          "type": "freeSpinCounterUpdate",
+          "current": 13
+        },
+        {
+          "t": 104339.20000004768,
+          "type": "scatterWinsShow",
+          "won": [
+            "L2"
+          ]
+        },
+        {
+          "t": 105659.70000004768,
+          "type": "tumbleRun"
+        },
+        {
+          "t": 107506.5,
+          "type": "freeSpinCounterUpdate",
+          "current": 14
+        },
+        {
+          "t": 109586.20000004768,
+          "type": "freeSpinCounterUpdate",
+          "current": 15
+        },
+        {
+          "t": 111655.79999995232,
+          "type": "hypnoWatchSettle"
+        },
+        {
+          "t": 111806.39999997616,
+          "type": "hypnoThrow",
+          "mult": 25
+        },
+        {
+          "t": 113028.39999997616,
+          "type": "freeSpinOutroShow"
+        },
+        {
+          "t": 116130.70000004768,
+          "type": "transition"
+        },
+        {
+          "t": 117637.60000002384,
+          "type": "freeSpinOutroHide"
+        }
+      ],
+      "elapsed": 118894.29999995232,
+      "gameType": "basegame",
+      "median": 16.699999928474426,
+      "p95": 18.700000047683716,
+      "steps": [
+        {
+          "won": [
+            "H5"
+          ],
+          "markMs": 1314
+        },
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 1311
+        },
+        {
+          "won": [
+            "L4"
+          ],
+          "markMs": 1305
+        },
+        {
+          "won": [
+            "H5"
+          ],
+          "markMs": 1312
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 1306
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 1305
+        },
+        {
+          "won": [
+            "H2"
+          ],
+          "markMs": 1315
+        },
+        {
+          "won": [
+            "H3"
+          ],
+          "markMs": 1317
+        },
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 1312
+        },
+        {
+          "won": [
+            "H5",
+            "L1"
+          ],
+          "markMs": 1309
+        },
+        {
+          "won": [
+            "L3"
+          ],
+          "markMs": 1319
+        },
+        {
+          "won": [
+            "L4"
+          ],
+          "markMs": 1311
+        },
+        {
+          "won": [
+            "L2"
+          ],
+          "markMs": 1321
+        }
+      ]
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath",
+    "WARNING     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:42:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "WARNING     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:43:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "WARNING     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:44:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "console": [
+    "warning PixiJS Warning:  unknown transform action closePath",
+    "log [mockRgs] serving book id=0 payout=0.9x (1/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (2/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (3/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (4/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (5/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (6/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (7/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (8/1)",
+    "log [mockRgs] serving book id=0 payout=0.9x (9/1)",
+    "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#beginFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+    "warning     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:42:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "endGroup console.groupEnd",
+    "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#drawRoundedRect has been renamed to Graphics#roundRect\nDeprecated since v8.0.0",
+    "warning     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:43:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "endGroup console.groupEnd",
+    "startGroupCollapsed %cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 Graphics#endFill is no longer needed. Use Graphics#fill to fill the shape with the desired style.\nDeprecated since v8.0.0",
+    "warning     at http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:44:6\n    at Proxy.forEach (<anonymous>)\n    at Object.drawDim [as draw] (http://127.0.0.1:3047/src/components/Anticipations.svelte?t=1796016071396:40:27)\n    at $effect (http://127.0.0.1:3047/@fs/Users/stone/stake-engine/wp-hypno/packages/pixi-svelte/dist/components/Graphics.svelte:34:12)\n    at update_reaction (http:",
+    "endGroup console.groupEnd",
+    "warning PixiJS Warning:  unknown transform action closePath"
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "files": [
+    {
+      "etag": "\"1a8e6f7f094e397490430113ade7500b\"",
+      "key": "front/_app/env.js",
+      "size": 19
+    },
+    {
+      "etag": "\"746e061000ece9fec5e91f183bf7cf9b\"",
+      "key": "front/_app/immutable/assets/style.DMTpaozr.css",
+      "size": 35135
+    },
+    {
+      "etag": "\"105867ad7e73948753d8d418b472573a\"",
+      "key": "front/_app/immutable/assets/style.NTk52HWn.css",
+      "size": 35336
+    },
+    {
+      "etag": "\"fe193cfc76f071625c23e0e6f83935ad\"",
+      "key": "front/_app/immutable/bundle.BdH1Hvod.js",
+      "size": 2316542
+    },
+    {
+      "etag": "\"0210a0bf76072c587e886e1522173011\"",
+      "key": "front/_app/version.json",
+      "size": 27
+    },
+    {
+      "etag": "\"beb3ef8ba2e25857daaebb9aed3f1130\"",
+      "key": "front/assets/audio/hypno/amb_circus_plaza.wav",
+      "size": 264644
+    },
+    {
+      "etag": "\"2043c2365361643f9ff9bd8e60b44824\"",
+      "key": "front/assets/audio/hypno/amb_circus_stage.wav",
+      "size": 264644
+    },
+    {
+      "etag": "\"31af832f6c21e3aacb0d64ae5a099fb9\"",
+      "key": "front/assets/audio/hypno/bgm_circus_base.wav",
+      "size": 1587644
+    },
+    {
+      "etag": "\"324dfe097741eb9acc3b07a6c22b826b\"",
+      "key": "front/assets/audio/hypno/bgm_circus_feature.wav",
+      "size": 1587644
+    },
+    {
+      "etag": "\"aad7ab9171709fad7d22870995f8684e\"",
+      "key": "front/assets/audio/hypno/sfx_balloon_squeak.wav",
+      "size": 13274
+    },
+    {
+      "etag": "\"7605fde00722367e53c6fdd552a1c7c4\"",
+      "key": "front/assets/audio/hypno/sfx_hypno_charge.wav",
+      "size": 13274
+    },
+    {
+      "etag": "\"f7460f048e73e23991bfa795dce8b22e\"",
+      "key": "front/assets/audio/hypno/sfx_hypno_spiral.wav",
+      "size": 17684
+    },
+    {
+      "etag": "\"3e920422a6f56c4bf4a861e32e1b30b6\"",
+      "key": "front/assets/audio/hypno/sfx_paper_1.wav",
+      "size": 8864
+    },
+    {
+      "etag": "\"ace41f7859bbb662e82d0384abac831b\"",
+      "key": "front/assets/audio/hypno/sfx_paper_2.wav",
+      "size": 8864
+    },
+    {
+      "etag": "\"951b2b725ee1d8257b36c82eb785fdd6\"",
+      "key": "front/assets/audio/hypno/sfx_paper_3.wav",
+      "size": 8864
+    },
+    {
+      "etag": "\"485c092c567bb6bdfb308461740ed513\"",
+      "key": "front/assets/audio/hypno/sfx_paper_4.wav",
+      "size": 8864
+    },
+    {
+      "etag": "\"38daf4a4243baccf557987a927c58b53\"",
+      "key": "front/assets/audio/hypno/sfx_paper_5.wav",
+      "size": 8864
+    },
+    {
+      "etag": "\"61f7f5019221935dd7efa864c5170ede\"",
+      "key": "front/assets/audio/hypno/sfx_paper_burst.wav",
+      "size": 24298
+    },
+    {
+      "etag": "\"35b850b4a9bc67b2bf8a98547d6ff2a1\"",
+      "key": "front/assets/audio/hypno/sfx_watch_tick.wav",
+      "size": 14156
+    },
+    {
+      "etag": "\"aa4c66fc2945f45f96d830cb69d41f1c\"",
+      "key": "front/assets/audio/medusa/amb_night.ogg",
+      "size": 150782
+    },
+    {
+      "etag": "\"ffad62201430595f2b3a5b5cb8f2d62b\"",
+      "key": "front/assets/audio/medusa/amb_plaza.ogg",
+      "size": 129776
+    },
+    {
+      "etag": "\"b58852c4fd8cbf683d6d60486c1f8302\"",
+      "key": "front/assets/audio/medusa/bgm_base.ogg",
+      "size": 896306
+    },
+    {
+      "etag": "\"55089b6fa1d26e06d2f3f245cdffe32c\"",
+      "key": "front/assets/audio/medusa/bgm_feature.ogg",
+      "size": 954038
+    },
+    {
+      "etag": "\"e0a12a424a0a3160bd78c3e573545894\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_1.wav",
+      "size": 198528
+    },
+    {
+      "etag": "\"9fc26b8fdc75839c0d0e5c949ee6d327\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_1_loop.wav",
+      "size": 141198
+    },
+    {
+      "etag": "\"31532291cefbd2344702f3a825d65a0f\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_2.wav",
+      "size": 220578
+    },
+    {
+      "etag": "\"9fc26b8fdc75839c0d0e5c949ee6d327\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_2_loop.wav",
+      "size": 141198
+    },
+    {
+      "etag": "\"8307c5a232f9639822d91efe6166b3ab\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_3.wav",
+      "size": 242628
+    },
+    {
+      "etag": "\"9fc26b8fdc75839c0d0e5c949ee6d327\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_3_loop.wav",
+      "size": 141198
+    },
+    {
+      "etag": "\"0332d6b5f17a673bcda09c1a3c9d08a0\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_4.wav",
+      "size": 264678
+    },
+    {
+      "etag": "\"9fc26b8fdc75839c0d0e5c949ee6d327\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_4_loop.wav",
+      "size": 141198
+    },
+    {
+      "etag": "\"8a31e7c325d47309437bc25069254fd3\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_5.wav",
+      "size": 286728
+    },
+    {
+      "etag": "\"9fc26b8fdc75839c0d0e5c949ee6d327\"",
+      "key": "front/assets/audio/medusa/sfx_bigwin_5_loop.wav",
+      "size": 141198
+    },
+    {
+      "etag": "\"fd1b968871d2c1b98bb5ffbe1770cf54\"",
+      "key": "front/assets/audio/medusa/sfx_button.wav",
+      "size": 8016
+    },
+    {
+      "etag": "\"9a34b084b15cc8a76ee57b0a3b7cc9a2\"",
+      "key": "front/assets/audio/medusa/sfx_buybonus_confirm.wav",
+      "size": 72402
+    },
+    {
+      "etag": "\"0ac4085a1fd9e0f5886b083430953e05\"",
+      "key": "front/assets/audio/medusa/sfx_buybonus_hover.wav",
+      "size": 21246
+    },
+    {
+      "etag": "\"de63b8d62fae99d45bda6c18da0778e4\"",
+      "key": "front/assets/audio/medusa/sfx_crumble.wav",
+      "size": 33594
+    },
+    {
+      "etag": "\"a5381fd944214c4224ede92e5242471b\"",
+      "key": "front/assets/audio/medusa/sfx_drop.wav",
+      "size": 15072
+    },
+    {
+      "etag": "\"ff8dab4c279e480f9c0e5d7e59dd9bb3\"",
+      "key": "front/assets/audio/medusa/sfx_fg_plus5.wav",
+      "size": 83868
+    },
+    {
+      "etag": "\"c17470ff95cc17946bfe8bf3954e6b3f\"",
+      "key": "front/assets/audio/medusa/sfx_gaze_beam.wav",
+      "size": 24774
+    },
+    {
+      "etag": "\"c38facc945dfa41a70b12691a09a7eae\"",
+      "key": "front/assets/audio/medusa/sfx_gaze_charge.wav",
+      "size": 24774
+    },
+    {
+      "etag": "\"987a12428681acc4396036b288b3fa96\"",
+      "key": "front/assets/audio/medusa/sfx_glasses_on.wav",
+      "size": 10662
+    },
+    {
+      "etag": "\"f976967d209d2a440701fcc863b2b376\"",
+      "key": "front/assets/audio/medusa/sfx_glasses_slide.wav",
+      "size": 19482
+    },
+    {
+      "etag": "\"3dec631ce1df880752278ed7c0fd9e11\"",
+      "key": "front/assets/audio/medusa/sfx_mult_count.wav",
+      "size": 21246
+    },
+    {
+      "etag": "\"8573d7f35b6c4fdfefa801152fde0adb\"",
+      "key": "front/assets/audio/medusa/sfx_orb_crack.wav",
+      "size": 42414
+    },
+    {
+      "etag": "\"4cfb46736c9fe2e484ab972541e7f56b\"",
+      "key": "front/assets/audio/medusa/sfx_orb_crack_2.wav",
+      "size": 42414
+    },
+    {
+      "etag": "\"8f2eb6efced95a18873f85f1d22c87c2\"",
+      "key": "front/assets/audio/medusa/sfx_orb_fly.wav",
+      "size": 39768
+    },
+    {
+      "etag": "\"b530f9ded3a28e17c2a1668650710c27\"",
+      "key": "front/assets/audio/medusa/sfx_orb_hit_l.wav",
+      "size": 51234
+    },
+    {
+      "etag": "\"61a6d8d7427f53953eb01b33bda7e76b\"",
+      "key": "front/assets/audio/medusa/sfx_orb_hit_m.wav",
+      "size": 44178
+    },
+    {
+      "etag": "\"f03dbaa236cb16262776b3dea9a7bd02\"",
+      "key": "front/assets/audio/medusa/sfx_orb_hit_s.wav",
+      "size": 37122
+    },
+    {
+      "etag": "\"12fd3d61133b67c5bf486af49de129cc\"",
+      "key": "front/assets/audio/medusa/sfx_petrify_1.wav",
+      "size": 20806
+    },
+    {
+      "etag": "\"6a464408c1e23e6a1ae57c3be692b5d4\"",
+      "key": "front/assets/audio/medusa/sfx_petrify_2.wav",
+      "size": 20806
+    },
+    {
+      "etag": "\"91cc0c7b34362fffa50a90e1c7e21b8c\"",
+      "key": "front/assets/audio/medusa/sfx_petrify_3.wav",
+      "size": 20806
+    },
+    {
+      "etag": "\"ffaea5fabd091a1b054f1e5acec3ba6a\"",
+      "key": "front/assets/audio/medusa/sfx_petrify_4.wav",
+      "size": 20806
+    },
+    {
+      "etag": "\"7e67c321a5b5cd8442c9de11fc7d8770\"",
+      "key": "front/assets/audio/medusa/sfx_petrify_5.wav",
+      "size": 20806
+    },
+    {
+      "etag": "\"3943cfdfa14e29659373fbb48aa86a95\"",
+      "key": "front/assets/audio/medusa/sfx_reel_stop.wav",
+      "size": 11986
+    },
+    {
+      "etag": "\"a3aa0e81ccec157af2434b5e99abb08a\"",
+      "key": "front/assets/audio/medusa/sfx_scatter_land.wav",
+      "size": 42414
+    },
+    {
+      "etag": "\"55f2b14cb272ff29e0a1b7b82e101dcb\"",
+      "key": "front/assets/audio/medusa/sfx_scatter_tease.wav",
+      "size": 67110
+    },
+    {
+      "etag": "\"3f9fe2f3d3a24d88234ac1605d6e83ff\"",
+      "key": "front/assets/audio/medusa/sfx_scatter_trigger.wav",
+      "size": 81222
+    },
+    {
+      "etag": "\"65bc63ebeb7873e5091379426f7ff7ce\"",
+      "key": "front/assets/audio/medusa/sfx_snake_yawn.wav",
+      "size": 67110
+    },
+    {
+      "etag": "\"d216f61bf30e6aff4e0ba5be08f96236\"",
+      "key": "front/assets/audio/medusa/sfx_snakes_hiss.wav",
+      "size": 49470
+    },
+    {
+      "etag": "\"c853c37a30b66cdbb07dfa6985cdf143\"",
+      "key": "front/assets/audio/medusa/sfx_snakes_laugh.wav",
+      "size": 84750
+    },
+    {
+      "etag": "\"e0aabfc2f77a641c0fab3df7886b69e2\"",
+      "key": "front/assets/audio/medusa/sfx_spin.wav",
+      "size": 28302
+    },
+    {
+      "etag": "\"87a21fb4fe3b061f4482cc5e84f6c30f\"",
+      "key": "front/assets/audio/medusa/sfx_statues_crack.wav",
+      "size": 57408
+    },
+    {
+      "etag": "\"085405b091a842a86ee1f0d0afabd02b\"",
+      "key": "front/assets/audio/medusa/sfx_total_mult_up.wav",
+      "size": 37122
+    },
+    {
+      "etag": "\"043d526feb3c78e86ab4ac8d3e1287ef\"",
+      "key": "front/assets/audio/medusa/sfx_total_to_win.wav",
+      "size": 24774
+    },
+    {
+      "etag": "\"f740e035784583c12d3cc66e0f5b77d4\"",
+      "key": "front/assets/audio/medusa/sfx_win_mark.wav",
+      "size": 24774
+    },
+    {
+      "etag": "\"a6e7bdd49d9914c5b169a55a8d3380b9\"",
+      "key": "front/assets/audio/medusa/stinger_fg_intro.wav",
+      "size": 308778
+    },
+    {
+      "etag": "\"1712d0cc6c0c93fa6c6bd0e403a8bb42\"",
+      "key": "front/assets/audio/medusa/stinger_fg_outro.wav",
+      "size": 322008
+    },
+    {
+      "etag": "\"68bb4ab1ea114b020a0d982f9f15dbf0\"",
+      "key": "front/assets/audio/medusa/vo_medusa_annoyed.wav",
+      "size": 48588
+    },
+    {
+      "etag": "\"79f1fe3bee8042cab8d1c4a528113716\"",
+      "key": "front/assets/audio/medusa/vo_medusa_cry_happy.wav",
+      "size": 167658
+    },
+    {
+      "etag": "\"79864709e5661f8c5ee6b8a886a0dbe0\"",
+      "key": "front/assets/audio/medusa/vo_medusa_gasp.wav",
+      "size": 65346
+    },
+    {
+      "etag": "\"618f622593c572479baa55f6540fbba0\"",
+      "key": "front/assets/audio/medusa/vo_medusa_hmm.wav",
+      "size": 48588
+    },
+    {
+      "etag": "\"df41e98f96c9bbde76901b6e84dd9229\"",
+      "key": "front/assets/audio/medusa/vo_medusa_laugh.wav",
+      "size": 154428
+    },
+    {
+      "etag": "\"aa3389371d2f31bcb7e3506dd7f80d02\"",
+      "key": "front/assets/audio/medusa/vo_medusa_laugh_2.wav",
+      "size": 162366
+    },
+    {
+      "etag": "\"f67cdb7026f33cbf8db4c83a807965b1\"",
+      "key": "front/assets/audio/medusa/vo_medusa_peek.wav",
+      "size": 32712
+    },
+    {
+      "etag": "\"a76d3375e4e7a05731edf3d4ba4e6fa2\"",
+      "key": "front/assets/spines/anticipation/anticipation.atlas",
+      "size": 1158
+    },
+    {
+      "etag": "\"d92c3cf2866736b71c23a643b42de63e\"",
+      "key": "front/assets/spines/anticipation/anticipation.json",
+      "size": 922031
+    },
+    {
+      "etag": "\"26f5398b77f916afedbcbaf895199e06\"",
+      "key": "front/assets/spines/anticipation/anticipation.png",
+      "size": 810246
+    },
+    {
+      "etag": "\"16974a2bec736b1d7bf4204ac9edef91\"",
+      "key": "front/assets/spines/anticipation/anticipation.webp",
+      "size": 168708
+    },
+    {
+      "etag": "\"9ab9f63ad3aa3224ff983487c89cc2db\"",
+      "key": "front/assets/spines/anticipation/index.ts",
+      "size": 227
+    },
+    {
+      "etag": "\"da98b1000265e4856646348ea5be31bc\"",
+      "key": "front/assets/spines/bonusButton/2.0/buy_button.atlas",
+      "size": 547
+    },
+    {
+      "etag": "\"7f008a15a615111b126a8c1315a67efd\"",
+      "key": "front/assets/spines/bonusButton/2.0/buy_button.json",
+      "size": 18388
+    },
+    {
+      "etag": "\"70e445c15d0637f83d2ceb6dba52f950\"",
+      "key": "front/assets/spines/bonusButton/2.0/buy_button.png",
+      "size": 144882
+    },
+    {
+      "etag": "\"3b80309b8406e3835dd8c78b8ddd8d7b\"",
+      "key": "front/assets/spines/bonusButton/2.0/buy_button.webp",
+      "size": 34224
+    },
+    {
+      "etag": "\"a71d5849c1914e72748a6e8171039ce0\"",
+      "key": "front/assets/spines/bonusButton/buy_button.atlas",
+      "size": 745
+    },
+    {
+      "etag": "\"38b715a8b417dd1d5b7711eefc3c60d8\"",
+      "key": "front/assets/spines/bonusButton/buy_button.json",
+      "size": 10607
+    },
+    {
+      "etag": "\"3458326fce7535c4612436aa81d893e8\"",
+      "key": "front/assets/spines/bonusButton/buy_button.png",
+      "size": 675138
+    },
+    {
+      "etag": "\"b7502f2317a3b4f3cc158c3dd27df953\"",
+      "key": "front/assets/spines/bonusButton/buy_button.webp",
+      "size": 105688
+    },
+    {
+      "etag": "\"6125e3a640ab3afe898f2af15cdc2360\"",
+      "key": "front/assets/spines/bonusButton/index.ts",
+      "size": 221
+    },
+    {
+      "etag": "\"16bb623e4046b897a2b32551c3b8feb0\"",
+      "key": "front/assets/spines/reelhouse/index.ts",
+      "size": 233
+    },
+    {
+      "etag": "\"74a193932fc4ce1507837ca81101478a\"",
+      "key": "front/assets/spines/reelhouse/reelhouse_glow.atlas",
+      "size": 242
+    },
+    {
+      "etag": "\"e116661c20cdf3f0520ee5509e69a5b1\"",
+      "key": "front/assets/spines/reelhouse/reelhouse_glow.json",
+      "size": 351153
+    },
+    {
+      "etag": "\"109cea0294a55a91d54d38255a204693\"",
+      "key": "front/assets/spines/reelhouse/reelhouse_glow.png",
+      "size": 184675
+    },
+    {
+      "etag": "\"95c6d3180527a704ac59ffb15cb47387\"",
+      "key": "front/assets/spines/reelhouse/reelhouse_glow.webp",
+      "size": 58184
+    },
+    {
+      "etag": "\"916e43cd73e27b31eade57737b56fec2\"",
+      "key": "front/assets/spines/symbols3/explosion.json",
+      "size": 747
+    },
+    {
+      "etag": "\"d60331d5ee3d33c84516c633e0ce384a\"",
+      "key": "front/assets/spines/symbols3/index.ts",
+      "size": 276
+    },
+    {
+      "etag": "\"f74aa3c836dd6bb9eaf0223cc1666ad7\"",
+      "key": "front/assets/spines/symbols3/symbols3.atlas",
+      "size": 2008
+    },
+    {
+      "etag": "\"1264d0c07a032300cb9773877e3e945d\"",
+      "key": "front/assets/spines/symbols3/symbols3.png",
+      "size": 2496020
+    },
+    {
+      "etag": "\"8ceb2a6b0b0a79969e7a3b6ed0f74939\"",
+      "key": "front/assets/spines/symbols3/symbols3.webp",
+      "size": 662558
+    },
+    {
+      "etag": "\"efcf2979353ef3a7e749c17b6eab3985\"",
+      "key": "front/assets/spines/winMeterExplosion/index.ts",
+      "size": 227
+    },
+    {
+      "etag": "\"8f59572b37520d969041cd3518a1c9d8\"",
+      "key": "front/assets/spines/winMeterExplosion/ui_explosion.atlas",
+      "size": 1126
+    },
+    {
+      "etag": "\"7a4b45d6a88448c7c9c1da41df45fc94\"",
+      "key": "front/assets/spines/winMeterExplosion/ui_explosion.json",
+      "size": 683
+    },
+    {
+      "etag": "\"4da51b539ee0a123dbcf9d105fcf9d8d\"",
+      "key": "front/assets/spines/winMeterExplosion/ui_explosion.png",
+      "size": 631118
+    },
+    {
+      "etag": "\"5ceaaa93c5b92a6eaaa092dd389cc42e\"",
+      "key": "front/assets/sprites/hypnoBackground/bg_base.jpg",
+      "size": 830197
+    },
+    {
+      "etag": "\"0699d6d1b32a7c9d70a4d33d9af6f130\"",
+      "key": "front/assets/sprites/hypnoBackground/bg_free.jpg",
+      "size": 683262
+    },
+    {
+      "etag": "\"7c107ce03437732fee42b7ba072a3517\"",
+      "key": "front/assets/sprites/hypnoBackground/bunting.png",
+      "size": 222003
+    },
+    {
+      "etag": "\"3b37d3207c699f7dce09fae0eb4f5fcf\"",
+      "key": "front/assets/sprites/hypnoBackground/curtain.png",
+      "size": 420769
+    },
+    {
+      "etag": "\"b3bd75b34f0c814bddaa30101140bc8b\"",
+      "key": "front/assets/sprites/hypnoBackground/prop_balloons.png",
+      "size": 345204
+    },
+    {
+      "etag": "\"a606398519529728c926cec19d0dc080\"",
+      "key": "front/assets/sprites/hypnoBackground/prop_spiral_sign.png",
+      "size": 392445
+    },
+    {
+      "etag": "\"9202ed7bc93b57c213fac3dc317b51ec\"",
+      "key": "front/assets/sprites/hypnoBrand/logo.png",
+      "size": 1351739
+    },
+    {
+      "etag": "\"c10ae3cedf3ae1e8dc812ee879c1d467\"",
+      "key": "front/assets/sprites/hypnoBuy/assistant.png",
+      "size": 777071
+    },
+    {
+      "etag": "\"fe6d931dd7951e9d67fa709ef01d48e4\"",
+      "key": "front/assets/sprites/hypnoCast/fg-atlas.png",
+      "size": 1550083
+    },
+    {
+      "etag": "\"f3d09a59ee8b06cb00917bfa4d1e924d\"",
+      "key": "front/assets/sprites/hypnoCast/mg-atlas.png",
+      "size": 1506725
+    },
+    {
+      "etag": "\"0399e206810843332aa933254b01f4a6\"",
+      "key": "front/assets/sprites/hypnoFrame/corner.png",
+      "size": 51731
+    },
+    {
+      "etag": "\"46d4d2bb7fb34a26e3be5d8e06adcd35\"",
+      "key": "front/assets/sprites/hypnoFrame/side.png",
+      "size": 68962
+    },
+    {
+      "etag": "\"f66912776f7193dc6289dd63706fa25e\"",
+      "key": "front/assets/sprites/hypnoFrame/top.png",
+      "size": 37385
+    },
+    {
+      "etag": "\"3cb1a829f1a49c81f8aacd04fe5ab73d\"",
+      "key": "front/assets/sprites/hypnoIntro/intro_1.png",
+      "size": 994089
+    },
+    {
+      "etag": "\"535c008aba593b46a463a2d811f4702e\"",
+      "key": "front/assets/sprites/hypnoIntro/intro_2.png",
+      "size": 925414
+    },
+    {
+      "etag": "\"4f1ced18801f583392e477150339c7dc\"",
+      "key": "front/assets/sprites/hypnoIntro/intro_3.png",
+      "size": 958147
+    },
+    {
+      "etag": "\"70652f24c5519506f528e8f0155c4664\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f2.webp",
+      "size": 16504
+    },
+    {
+      "etag": "\"8c8fee351d771ffeb6739a12e9b8f5a2\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f3.webp",
+      "size": 18382
+    },
+    {
+      "etag": "\"b45b98dcde261777d65c24c4c5576451\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f4.webp",
+      "size": 19340
+    },
+    {
+      "etag": "\"7185fbc0e271f8a8e799181409852ca8\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f5.webp",
+      "size": 21132
+    },
+    {
+      "etag": "\"9a218e8780cc9221d7984a6d67850b2c\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f6.webp",
+      "size": 19414
+    },
+    {
+      "etag": "\"6cd52002f3b496b6eefda5b601b798d5\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h1_f7.webp",
+      "size": 18220
+    },
+    {
+      "etag": "\"cef108cdc73a3f3ab50b464d068e701e\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f2.webp",
+      "size": 24020
+    },
+    {
+      "etag": "\"57f43aea82bd823b39c4d3e61bfda9cc\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f3.webp",
+      "size": 25056
+    },
+    {
+      "etag": "\"47e04369b660638090c731e9bace3ae7\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f4.webp",
+      "size": 25308
+    },
+    {
+      "etag": "\"429b6ac7f707ec95b07750037fc4a22d\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f5.webp",
+      "size": 24904
+    },
+    {
+      "etag": "\"ac6fff7f9c241d0badb19718cda0cbe0\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f6.webp",
+      "size": 23884
+    },
+    {
+      "etag": "\"8e69452ef846bf545f4bed810009bdf7\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h2_f7.webp",
+      "size": 24964
+    },
+    {
+      "etag": "\"ab3d55cda2351ca798de15c141ceab9b\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f2.webp",
+      "size": 30948
+    },
+    {
+      "etag": "\"98de6ab620cfad17df614e530159f63c\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f3.webp",
+      "size": 32222
+    },
+    {
+      "etag": "\"ec6d5ee49590339509df819f6e632027\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f4.webp",
+      "size": 32346
+    },
+    {
+      "etag": "\"91ff38b71aff16a3b58c3ac326d342d0\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f5.webp",
+      "size": 33272
+    },
+    {
+      "etag": "\"92242d3da92a963be7c74af9cd4ba705\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f6.webp",
+      "size": 32592
+    },
+    {
+      "etag": "\"5ecaea1351e0b2ba91e83a761effdde9\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h3_f7.webp",
+      "size": 31678
+    },
+    {
+      "etag": "\"0ea88b5b4611d89708e508a4a9350bd7\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f2.webp",
+      "size": 22002
+    },
+    {
+      "etag": "\"36ae9df4638621864a5dff2915b1b745\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f3.webp",
+      "size": 23688
+    },
+    {
+      "etag": "\"efc6d98eb27acdfc4e053d925f021179\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f4.webp",
+      "size": 24284
+    },
+    {
+      "etag": "\"103f259f1d60ade452a47ae39d7ce8a7\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f5.webp",
+      "size": 24248
+    },
+    {
+      "etag": "\"a62b886c991bb27fddb835ba0a7fd5d8\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f6.webp",
+      "size": 22620
+    },
+    {
+      "etag": "\"5205171af208ef0d3b435e2dac388e46\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h4_f7.webp",
+      "size": 23348
+    },
+    {
+      "etag": "\"6626fa7b0193825ba2ea1a6173655f0d\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f2.webp",
+      "size": 26000
+    },
+    {
+      "etag": "\"51a32b46183cdb65836e3d3b14d930ef\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f3.webp",
+      "size": 28952
+    },
+    {
+      "etag": "\"4761ecd7210ebff2e844092c59c3949d\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f4.webp",
+      "size": 32846
+    },
+    {
+      "etag": "\"704c8325492cd345fd21f8d07a8ff5d9\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f5.webp",
+      "size": 33892
+    },
+    {
+      "etag": "\"775a345429988e0aa57b1c3439e9c25c\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f6.webp",
+      "size": 29844
+    },
+    {
+      "etag": "\"8ad6a12bc254cd7359b289dc8550c45c\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/h5_f7.webp",
+      "size": 26724
+    },
+    {
+      "etag": "\"b4a7ccfdf128b5e59b467554c9735b8a\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f2.webp",
+      "size": 38446
+    },
+    {
+      "etag": "\"c3fdb45f0a8b19c7659e7094337020dd\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f3.webp",
+      "size": 40314
+    },
+    {
+      "etag": "\"5b87d9e7242227d0bf79d93a702da832\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f4.webp",
+      "size": 38758
+    },
+    {
+      "etag": "\"0031f3704d03e50153fe4427e92a5fd5\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f5.webp",
+      "size": 39130
+    },
+    {
+      "etag": "\"98654809727ec2b4bedc8c106e412cd1\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f6.webp",
+      "size": 39418
+    },
+    {
+      "etag": "\"9c1d1bf0de03379078c810fa6bd276f9\"",
+      "key": "front/assets/sprites/hypnoSymbols/frames/s_f7.webp",
+      "size": 38994
+    },
+    {
+      "etag": "\"a711559be703a8510112258817b4613a\"",
+      "key": "front/assets/sprites/hypnoSymbols/h1.png",
+      "size": 98254
+    },
+    {
+      "etag": "\"c8fb8d45a3514887dd77510b57db259e\"",
+      "key": "front/assets/sprites/hypnoSymbols/h2.png",
+      "size": 151185
+    },
+    {
+      "etag": "\"67dd5d1697e094b60dc1228493c631a0\"",
+      "key": "front/assets/sprites/hypnoSymbols/h3.png",
+      "size": 155708
+    },
+    {
+      "etag": "\"f962c4dc8f8aa27bbc22dbdcdc4b4dfe\"",
+      "key": "front/assets/sprites/hypnoSymbols/h4.png",
+      "size": 122540
+    },
+    {
+      "etag": "\"f73b4cc950b96c88b4aa893ae6b720f7\"",
+      "key": "front/assets/sprites/hypnoSymbols/h5.png",
+      "size": 147029
+    },
+    {
+      "etag": "\"7cebeb89e2aa0b626a5d86ce47be2d66\"",
+      "key": "front/assets/sprites/hypnoSymbols/l1.png",
+      "size": 118996
+    },
+    {
+      "etag": "\"adba6f184ad4e91e6d01c3f502dee19c\"",
+      "key": "front/assets/sprites/hypnoSymbols/l2.png",
+      "size": 111817
+    },
+    {
+      "etag": "\"433f2f5aa129f3a3130d991acc178929\"",
+      "key": "front/assets/sprites/hypnoSymbols/l3.png",
+      "size": 113805
+    },
+    {
+      "etag": "\"ad3fefba28afa6f07511afbfbd91f10a\"",
+      "key": "front/assets/sprites/hypnoSymbols/l4.png",
+      "size": 110487
+    },
+    {
+      "etag": "\"f6cc7e5de3d7b1c8020dd22e06d3e448\"",
+      "key": "front/assets/sprites/hypnoSymbols/s.png",
+      "size": 188828
+    },
+    {
+      "etag": "\"fedb0a2c07094048cb318b68871eaff2\"",
+      "key": "front/assets/sprites/hypnoUi/bar_strip.png",
+      "size": 402385
+    },
+    {
+      "etag": "\"f001ee924e19a7658ef34fc9d0076d82\"",
+      "key": "front/assets/sprites/hypnoUi/button_disc.png",
+      "size": 94659
+    },
+    {
+      "etag": "\"a4fffe5bf60315e424c2060f8120763b\"",
+      "key": "front/assets/sprites/hypnoUi/button_disc_on.png",
+      "size": 100339
+    },
+    {
+      "etag": "\"f0374ee46dfec308e680b616911b07a8\"",
+      "key": "front/assets/sprites/hypnoUi/button_single.svg",
+      "size": 181
+    },
+    {
+      "etag": "\"d5813db40492a0c8032527bcc35253a5\"",
+      "key": "front/assets/sprites/hypnoUi/button_single_on.svg",
+      "size": 181
+    },
+    {
+      "etag": "\"f9aab394a7e65a00943b897449059228\"",
+      "key": "front/assets/sprites/hypnoUi/buybonus_plate.png",
+      "size": 498201
+    },
+    {
+      "etag": "\"c08b15822e5fd9647f0bf78479bce770\"",
+      "key": "front/assets/sprites/hypnoUi/buybonus_plate_lit.png",
+      "size": 501727
+    },
+    {
+      "etag": "\"3fddd7c14b225b68e831a0dc8611c016\"",
+      "key": "front/assets/sprites/hypnoUi/fs_counter_panel.png",
+      "size": 140737
+    },
+    {
+      "etag": "\"f5e45f6ddea12ea93ec5dd027fe0b790\"",
+      "key": "front/assets/sprites/hypnoUi/fs_sign.png",
+      "size": 1829445
+    },
+    {
+      "etag": "\"68fd019dc93e77891ea9c93ae73fcc8d\"",
+      "key": "front/assets/sprites/hypnoUi/ticker_plate.png",
+      "size": 50679
+    },
+    {
+      "etag": "\"7c1b386731f001fab5449432d9817a9f\"",
+      "key": "front/assets/sprites/hypnoUi/total_plate.png",
+      "size": 144536
+    },
+    {
+      "etag": "\"e6959c825445ecba6da61449535754fa\"",
+      "key": "front/assets/sprites/hypnoUi/total_plate_high.png",
+      "size": 240517
+    },
+    {
+      "etag": "\"cd504b4ea237ab6fe69227997351cd6d\"",
+      "key": "front/assets/sprites/hypnoUi/total_plate_mid.png",
+      "size": 161095
+    },
+    {
+      "etag": "\"8cb1ef440930fb1b3c602c7aff2522ad\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-bronze.png",
+      "size": 30180
+    },
+    {
+      "etag": "\"c7e8d23c1d0f34c136812aef9f98cf4d\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-gold.png",
+      "size": 30289
+    },
+    {
+      "etag": "\"0de5c2ba69723fb645768f841f0a35d8\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-silver.png",
+      "size": 30096
+    },
+    {
+      "etag": "\"12c1c81a79951b04c7c9cbd7044cf2bd\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-t1.png",
+      "size": 32000
+    },
+    {
+      "etag": "\"5f0b215866ec356c5a67e361c9ec1ec6\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-t2.png",
+      "size": 31846
+    },
+    {
+      "etag": "\"432e4b8a67ac1655fc01ec6fc8831ef6\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-t3.png",
+      "size": 31955
+    },
+    {
+      "etag": "\"c82eda12319d67afc3fdb514baf33fd7\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-t4.png",
+      "size": 31952
+    },
+    {
+      "etag": "\"fd9bb8c2d1dcdd420fc536ae6bcd3845\"",
+      "key": "front/assets/sprites/hypnoWatches/watch-t5.png",
+      "size": 31922
+    },
+    {
+      "etag": "\"0b9e6420d0e05673d81f059ea60174ad\"",
+      "key": "front/assets/sprites/hypnoWinBanners/big.png",
+      "size": 523249
+    },
+    {
+      "etag": "\"84b37c4ecfadc553e7957e76b932ec96\"",
+      "key": "front/assets/sprites/hypnoWinBanners/epic.png",
+      "size": 1164338
+    },
+    {
+      "etag": "\"7cb47ada7aa958fbb948b3b25b80ec04\"",
+      "key": "front/assets/sprites/hypnoWinBanners/max.png",
+      "size": 1205534
+    },
+    {
+      "etag": "\"659e9bc8ef2ba70d1c7c30b4626571b4\"",
+      "key": "front/assets/sprites/hypnoWinBanners/mega.png",
+      "size": 1001507
+    },
+    {
+      "etag": "\"1016f758a63d1acb02042224f051b3c7\"",
+      "key": "front/assets/sprites/hypnoWinBanners/superwin.png",
+      "size": 656477
+    },
+    {
+      "etag": "\"0f7417df3052d90df0fb649470050de9\"",
+      "key": "front/assets/sprites/medusaFx/fx_crack_1.png",
+      "size": 4220
+    },
+    {
+      "etag": "\"60206ea5d6c1cc225f3447014b9d112d\"",
+      "key": "front/assets/sprites/medusaFx/fx_crack_2.png",
+      "size": 9267
+    },
+    {
+      "etag": "\"cfdc67ea3968ca49a26cf4dc2736b3fd\"",
+      "key": "front/assets/sprites/medusaFx/fx_crack_3.png",
+      "size": 13599
+    },
+    {
+      "etag": "\"735ac3a8db95c9c824c4f877285da60c\"",
+      "key": "front/assets/sprites/medusaFx/fx_glow.png",
+      "size": 4135
+    },
+    {
+      "etag": "\"c6c395229508e4f66bcdcc04466937b7\"",
+      "key": "front/assets/sprites/medusaFx/fx_rubble.png",
+      "size": 2515
+    },
+    {
+      "etag": "\"bf60cf7f26b47a935c9e6b8bf86cd179\"",
+      "key": "front/assets/sprites/medusaFx/fx_star.png",
+      "size": 2528
+    },
+    {
+      "etag": "\"0bdbeb9727a580246b341e49b483130a\"",
+      "key": "front/assets/sprites/medusaFx/fx_streak.png",
+      "size": 2029
+    },
+    {
+      "etag": "\"d441fde00f5b23393658da96f025a836\"",
+      "key": "front/assets/sprites/medusaFx/fx_vignette.png",
+      "size": 11351
+    },
+    {
+      "etag": "\"540bd9fa96d0c4f1f1f4d17f2748d2f3\"",
+      "key": "front/assets/sprites/medusaUiIcons/autoSpin.png",
+      "size": 7751
+    },
+    {
+      "etag": "\"d43b54ae657d23d3bfb0cf6387d94f58\"",
+      "key": "front/assets/sprites/medusaUiIcons/decrease.png",
+      "size": 1044
+    },
+    {
+      "etag": "\"a06a8613776db490d156c5698a3cd914\"",
+      "key": "front/assets/sprites/medusaUiIcons/increase.png",
+      "size": 2063
+    },
+    {
+      "etag": "\"86d7634c4b1d0d26dabdcb36437a61b7\"",
+      "key": "front/assets/sprites/medusaUiIcons/info.png",
+      "size": 2119
+    },
+    {
+      "etag": "\"46b45f8bf5dcc66f7f3c2baee0aa0d7a\"",
+      "key": "front/assets/sprites/medusaUiIcons/menu.png",
+      "size": 2564
+    },
+    {
+      "etag": "\"fddc0b5bbef5cc258a885b84b64423d9\"",
+      "key": "front/assets/sprites/medusaUiIcons/menuExit.png",
+      "size": 1720
+    },
+    {
+      "etag": "\"d8a001f9695f3445eefe7ea711127cce\"",
+      "key": "front/assets/sprites/medusaUiIcons/payTable.png",
+      "size": 4219
+    },
+    {
+      "etag": "\"39aa647f4b96fab2922f772e523f5b50\"",
+      "key": "front/assets/sprites/medusaUiIcons/settings.png",
+      "size": 7473
+    },
+    {
+      "etag": "\"6a5dc9c245cf3a448dcbe4eee531ae40\"",
+      "key": "front/assets/sprites/medusaUiIcons/soundOff.png",
+      "size": 3603
+    },
+    {
+      "etag": "\"e7c23eb1dea698457d2a909011ac77e5\"",
+      "key": "front/assets/sprites/medusaUiIcons/soundOn.png",
+      "size": 4774
+    },
+    {
+      "etag": "\"d1d47bd370b195ba2e171519623a793a\"",
+      "key": "front/assets/sprites/medusaUiIcons/spin.png",
+      "size": 5811
+    },
+    {
+      "etag": "\"afeba03b5389340b8d17bd067b2b4cc4\"",
+      "key": "front/assets/sprites/medusaUiIcons/turbo.png",
+      "size": 3239
+    },
+    {
+      "etag": "\"7443ad13ef6092dac88c4cdaf503ac60\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/autospin_active.png",
+      "size": 5724
+    },
+    {
+      "etag": "\"780b8ce02c4b5452b7878c730d5ceb27\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/autospin_active.webp",
+      "size": 28774
+    },
+    {
+      "etag": "\"8f67a92296c7d7772ae0fee5d8232082\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/autospin_active_hover.png",
+      "size": 5315
+    },
+    {
+      "etag": "\"43ec4f885169830d5432777527f28291\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/autospin_active_hover.webp",
+      "size": 28500
+    },
+    {
+      "etag": "\"146d16d811115e5b0b8f231f8c1bb3e8\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/index.ts",
+      "size": 432
+    },
+    {
+      "etag": "\"52ced0bc1b61501ff73c494980295822\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/turbo_active.png",
+      "size": 4892
+    },
+    {
+      "etag": "\"408b59c03e845b7b551271cfcff02215\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/turbo_active.webp",
+      "size": 28492
+    },
+    {
+      "etag": "\"73470bce26ed8b575ebee0e055a2e215\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/turbo_active_hover.png",
+      "size": 4555
+    },
+    {
+      "etag": "\"2df9f6790d27fa902ea5cdf4d7f16cb1\"",
+      "key": "front/assets/sprites/uiSlotsAssetsBespoke/turbo_active_hover.webp",
+      "size": 28322
+    },
+    {
+      "etag": "\"3cc7cca30c47ad4a07ea07d6fc3442be\"",
+      "key": "front/favicon.ico",
+      "size": 16821
+    },
+    {
+      "etag": "\"f67f4edb68aa29feec58cd29960acb43\"",
+      "key": "front/favicon.png",
+      "size": 26337
+    },
+    {
+      "etag": "\"93fe5a16fc8292de1875149a6cca4872\"",
+      "key": "front/favicon.svg",
+      "size": 2406
+    },
+    {
+      "etag": "\"1be2e7edc99bc4a3d9d56d68c48b5f39\"",
+      "key": "front/fonts/Nunito-OFL.txt",
+      "size": 4385
+    },
+    {
+      "etag": "\"1f0e8654e8e57040425c8ce20b01af9f\"",
+      "key": "front/fonts/Nunito.ttf",
+      "size": 276932
+    },
+    {
+      "etag": "\"63c937e25de5dd21d917e491165e4db2\"",
+      "key": "front/fonts/Rye-OFL.txt",
+      "size": 4393
+    },
+    {
+      "etag": "\"7232cf83e8c2e8b94591a76e59f9f2b5\"",
+      "key": "front/fonts/Rye.ttf",
+      "size": 183244
+    },
+    {
+      "etag": "\"627fbd2209d81a6491a0c16ed785513e\"",
+      "key": "front/fonts/TitanOne-OFL.txt",
+      "size": 4418
+    },
+    {
+      "etag": "\"6761b18549b0a1f42b728e59bcd29428\"",
+      "key": "front/fonts/TitanOne.ttf",
+      "size": 25736
+    },
+    {
+      "etag": "\"3b83ef96387f14655fc854ddc3c6bd57\"",
+      "key": "front/fonts/Ultra-LICENSE.txt",
+      "size": 11358
+    },
+    {
+      "etag": "\"a6abd961a42656645f824aea655338bd\"",
+      "key": "front/fonts/Ultra.ttf",
+      "size": 52472
+    },
+    {
+      "etag": "\"8d393f8c6620677b62ea758ab89fd5d2\"",
+      "key": "front/index.html",
+      "size": 2354230
+    },
+    {
+      "etag": "\"7282cb16324fb008d88414ee33569cf8\"",
+      "key": "front/licenses/Spine-Runtimes.txt",
+      "size": 1468
+    }
+  ]
+}

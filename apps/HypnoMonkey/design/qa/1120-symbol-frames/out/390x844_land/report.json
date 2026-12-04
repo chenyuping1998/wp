@@ -1,0 +1,253 @@
+{
+ "size": "390x844",
+ "mode": "land",
+ "book": "baseThrow",
+ "cellPx": 57,
+ "strips": {
+  "land_S": {
+   "name": "S",
+   "done": true,
+   "cell": {
+    "x": 54,
+    "y": 544
+   },
+   "startedAt": 2,
+   "topPx": 518,
+   "nFrames": 7,
+   "runs": "f2 x4 | f3 x4 | f4 x5 | f5 x13 | f6 x6 | f7 x6 | rest x3",
+   "drawingOrder": "234567",
+   "holdsRendered": "4,4,5,13,6,6",
+   "actMs": 634,
+   "framesWithTwoObjectsOnCellDuringDrawing": 0
+  }
+ },
+ "endAtMs": 10219.699999988079,
+ "roundCompleted": true,
+ "actsAfterSpin": {
+  "S#62": {
+   "first": 927,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 1143
+  },
+  "S#84": {
+   "first": 1326,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 1461
+  },
+  "S#115": {
+   "first": 4910,
+   "seq": "2345",
+   "startedFrom": "new object",
+   "last": 5144
+  },
+  "S#121": {
+   "first": 5178,
+   "seq": "567",
+   "startedFrom": "new object",
+   "last": 5459
+  }
+ },
+ "drawLog": [
+  [
+   927,
+   57,
+   62,
+   "S",
+   "frames/s_f2.webp",
+   54,
+   544
+  ],
+  [
+   995,
+   61,
+   62,
+   "S",
+   "frames/s_f3.webp",
+   54,
+   554
+  ],
+  [
+   1061,
+   65,
+   62,
+   "S",
+   "frames/s_f4.webp",
+   54,
+   550
+  ],
+  [
+   1143,
+   70,
+   62,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   551
+  ],
+  [
+   1326,
+   81,
+   84,
+   "S",
+   "frames/s_f5.webp",
+   54,
+   551
+  ],
+  [
+   1326,
+   81,
+   62,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   1363,
+   83,
+   84,
+   "S",
+   "frames/s_f6.webp",
+   54,
+   551
+  ],
+  [
+   1461,
+   89,
+   84,
+   "S",
+   "frames/s_f7.webp",
+   54,
+   551
+  ],
+  [
+   1561,
+   95,
+   84,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   4910,
+   296,
+   115,
+   "S",
+   "frames/s_f2.webp",
+   225,
+   324
+  ],
+  [
+   4994,
+   301,
+   115,
+   "S",
+   "frames/s_f3.webp",
+   225,
+   327
+  ],
+  [
+   5061,
+   305,
+   115,
+   "S",
+   "frames/s_f4.webp",
+   225,
+   322
+  ],
+  [
+   5144,
+   310,
+   115,
+   "S",
+   "frames/s_f5.webp",
+   225,
+   323
+  ],
+  [
+   5178,
+   312,
+   121,
+   "S",
+   "frames/s_f5.webp",
+   225,
+   324
+  ],
+  [
+   5178,
+   312,
+   115,
+   "",
+   "gone",
+   null,
+   null
+  ],
+  [
+   5361,
+   323,
+   121,
+   "S",
+   "frames/s_f6.webp",
+   225,
+   324
+  ],
+  [
+   5459,
+   329,
+   121,
+   "S",
+   "frames/s_f7.webp",
+   225,
+   324
+  ],
+  [
+   5561,
+   335,
+   121,
+   "",
+   "gone",
+   null,
+   null
+  ]
+ ],
+ "hookErrors": [],
+ "ghosts": [],
+ "ghostCount": 0,
+ "frameMsMedian": 16.7,
+ "frameMsP95": 18.6,
+ "frameMsMax": 45.8,
+ "framesOver70": 0,
+ "scatterLandings": {
+  "booksServed": [
+   3
+  ],
+  "expectedFromBooks": 2,
+  "inReveals": 1,
+  "incomingInTumbles": 1,
+  "loggedSActs": 4,
+  "loggedSActsComplete": 0,
+  "notComplete": [
+   "S#62:2345@927",
+   "S#84:567@1326",
+   "S#115:2345@4910",
+   "S#121:567@5178"
+  ]
+ },
+ "problems": [
+  "WARNING PixiJS Warning:  unknown transform action closePath"
+ ],
+ "console": [
+  "debug [vite] connecting...",
+  "debug [vite] connected.",
+  "log %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgl 2) http://www.pixijs.com/\n\n background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0;",
+  "warning PixiJS Warning:  unknown transform action closePath"
+ ],
+ "plaques": {
+  "up": 0,
+  "seen": []
+ },
+ "mockLog": 1
+}

@@ -1,0 +1,6 @@
+{
+  "src/game/config.ts": true,
+  "src/game/audioManifest.ts": true,
+  "src/game/hypnoAssistantData.json": true,
+  "static/assets/sprites/hypnoCast/fg-atlas.png": true
+}

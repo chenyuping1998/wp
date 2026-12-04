@@ -102,7 +102,7 @@ export const INITIAL_SYMBOL_STATE: SymbolState = 'static';
 // deliberately overflows its cell: it is what the player is hunting.
 const HIGH_SYMBOL_SIZE = 0.98;
 const LOW_SYMBOL_SIZE = 0.84;
-const SPECIAL_SYMBOL_SIZE = 1.1;
+const SPECIAL_SYMBOL_SIZE = 1.1; // the scatter sits on its sunburst plate (C6, 11-18); its act was calmed so the plate stays inside the cell (check_symbol_idle)
 
 // ---------------------------------------------------------------------------
 // Cascading (tumble) motion
@@ -121,29 +121,25 @@ const CASCADE_SHARED = {
 	symbolFallInBounceSizeMulti: 0.08,
 };
 
-// Normal speed follows the GoO 1000 transcription (research/goo1000_motion, 60 fps
-// frames, 98 px cell): reels fall out 6 f apart, bottom row first 1.2 f apart,
-// at 0.35 cell/f; new symbols enter 8.6 f apart per reel (reelFallInDelay x
-// (1.2c + 0.2) on top of the fall-out stagger), bottom first, at a near-constant
-// 0.39 cell/f, and overshoot 0.12 cell before settling in 6 f. GoO spawns 5 f
-// apart but upper symbols fall shorter, so they LAND 2-3 f apart; ours all fall
-// the same distance, so the interval is that landing gap (40 ms): a reel lands
-// in 0.52 s, GoO 0.53 s.
+// Normal speed is Dragon Tide's (Pearl Storm, live 2026-11-18; Stone 11-18「催眠猴整體節奏跟表演參考
+// 龍潮」), i.e. 天使奧丁's GameConfig.NormalTimeParameter and its recorded first board: new symbols
+// come in left to right 0.15 s a reel (reelFallInDelay x 1.2: the shared reel scales it by the
+// padding accumulated across the reels), bottom first, and land with an overshoot that settles
+// over 0.2 s; old symbols leave left to right, 0.03 s a cell, bottom first. The shared reel waits
+// for the whole board to empty and drops each symbol 6.5 rows from above, so the old board leaves
+// 0.04 s a reel and the new symbols fall faster (3.0 units/ms) to keep that clock. Cells land 40 ms
+// apart. (Was the GoO 1000 / ATG 戰神賽特 transcription until 11-18.)
 export const SPIN_OPTIONS_DEFAULT = {
 	...CASCADE_SHARED,
-	symbolFallInSpeed: 2.29,
+	symbolFallInSpeed: 3.0,
 	symbolFallInInterval: 40,
-	symbolFallInBounceSpeed: 0.118,
+	symbolFallInBounceSpeed: 0.059,
 	symbolFallInBounceSizeMulti: 0.12,
-	symbolFallOutSpeed: 2.06,
-	symbolFallOutInterval: 20,
-	// ATG 戰神賽特 (research ATG-Seth-Capture §1): the whole old board leaves
-	// first, the board stays EMPTY ~0.22 s, then the new one falls in left to
-	// right 0.13 s a reel. The padding fall and the book request already give
-	// most of the empty beat (measured 11-03), so the lead only tops it up.
-	reelFallInLeadMs: 60,
-	reelFallInDelay: 25,
-	reelFallOutDelay: 100,
+	symbolFallOutSpeed: 3.0,
+	symbolFallOutInterval: 30,
+	reelFallInLeadMs: 0,
+	reelFallInDelay: 125,
+	reelFallOutDelay: 40,
 };
 
 // A teasing reel drops slower than a normal one, so the extra padding reads as

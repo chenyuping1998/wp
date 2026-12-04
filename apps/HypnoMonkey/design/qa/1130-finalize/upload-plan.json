@@ -1,0 +1,959 @@
+{
+ "copy": [],
+ "delete": [
+  {
+   "path": "/front/_app/immutable/bundle.BZALrAcY.js",
+   "size": 2314367
+  }
+ ],
+ "plan_id": "3b13549d465637fb2e77ade17764f8d465547ff171a8a8b7e28a01740da29da8",
+ "safety": null,
+ "target": {
+  "game": "hypno-monkey",
+  "path": "/Users/stone/stake-engine/upload/HypnoMonkey/frontend",
+  "team": "silver-stars",
+  "type": "front"
+ },
+ "total_actions": 5,
+ "total_upload_size": 6177524,
+ "unchanged": [
+  {
+   "path": "/front/_app/env.js",
+   "size": 19
+  },
+  {
+   "path": "/front/_app/immutable/assets/style.DMTpaozr.css",
+   "size": 35135
+  },
+  {
+   "path": "/front/_app/immutable/assets/style.NTk52HWn.css",
+   "size": 35336
+  },
+  {
+   "path": "/front/assets/audio/hypno/amb_circus_plaza.wav",
+   "size": 264644
+  },
+  {
+   "path": "/front/assets/audio/hypno/amb_circus_stage.wav",
+   "size": 264644
+  },
+  {
+   "path": "/front/assets/audio/hypno/bgm_circus_base.wav",
+   "size": 1587644
+  },
+  {
+   "path": "/front/assets/audio/hypno/bgm_circus_feature.wav",
+   "size": 1587644
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_balloon_squeak.wav",
+   "size": 13274
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_hypno_charge.wav",
+   "size": 13274
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_hypno_spiral.wav",
+   "size": 17684
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_1.wav",
+   "size": 8864
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_2.wav",
+   "size": 8864
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_3.wav",
+   "size": 8864
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_4.wav",
+   "size": 8864
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_5.wav",
+   "size": 8864
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_paper_burst.wav",
+   "size": 24298
+  },
+  {
+   "path": "/front/assets/audio/hypno/sfx_watch_tick.wav",
+   "size": 14156
+  },
+  {
+   "path": "/front/assets/audio/medusa/amb_night.ogg",
+   "size": 150782
+  },
+  {
+   "path": "/front/assets/audio/medusa/amb_plaza.ogg",
+   "size": 129776
+  },
+  {
+   "path": "/front/assets/audio/medusa/bgm_base.ogg",
+   "size": 896306
+  },
+  {
+   "path": "/front/assets/audio/medusa/bgm_feature.ogg",
+   "size": 954038
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_1.wav",
+   "size": 198528
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_1_loop.wav",
+   "size": 141198
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_2.wav",
+   "size": 220578
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_2_loop.wav",
+   "size": 141198
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_3.wav",
+   "size": 242628
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_3_loop.wav",
+   "size": 141198
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_4.wav",
+   "size": 264678
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_4_loop.wav",
+   "size": 141198
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_5.wav",
+   "size": 286728
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_bigwin_5_loop.wav",
+   "size": 141198
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_button.wav",
+   "size": 8016
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_buybonus_confirm.wav",
+   "size": 72402
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_buybonus_hover.wav",
+   "size": 21246
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_crumble.wav",
+   "size": 33594
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_drop.wav",
+   "size": 15072
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_fg_plus5.wav",
+   "size": 83868
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_gaze_beam.wav",
+   "size": 24774
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_gaze_charge.wav",
+   "size": 24774
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_glasses_on.wav",
+   "size": 10662
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_glasses_slide.wav",
+   "size": 19482
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_mult_count.wav",
+   "size": 21246
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_crack.wav",
+   "size": 42414
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_crack_2.wav",
+   "size": 42414
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_fly.wav",
+   "size": 39768
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_hit_l.wav",
+   "size": 51234
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_hit_m.wav",
+   "size": 44178
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_orb_hit_s.wav",
+   "size": 37122
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_petrify_1.wav",
+   "size": 20806
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_petrify_2.wav",
+   "size": 20806
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_petrify_3.wav",
+   "size": 20806
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_petrify_4.wav",
+   "size": 20806
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_petrify_5.wav",
+   "size": 20806
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_reel_stop.wav",
+   "size": 11986
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_scatter_land.wav",
+   "size": 42414
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_scatter_tease.wav",
+   "size": 67110
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_scatter_trigger.wav",
+   "size": 81222
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_snake_yawn.wav",
+   "size": 67110
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_snakes_hiss.wav",
+   "size": 49470
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_snakes_laugh.wav",
+   "size": 84750
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_spin.wav",
+   "size": 28302
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_statues_crack.wav",
+   "size": 57408
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_total_mult_up.wav",
+   "size": 37122
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_total_to_win.wav",
+   "size": 24774
+  },
+  {
+   "path": "/front/assets/audio/medusa/sfx_win_mark.wav",
+   "size": 24774
+  },
+  {
+   "path": "/front/assets/audio/medusa/stinger_fg_intro.wav",
+   "size": 308778
+  },
+  {
+   "path": "/front/assets/audio/medusa/stinger_fg_outro.wav",
+   "size": 322008
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_annoyed.wav",
+   "size": 48588
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_cry_happy.wav",
+   "size": 167658
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_gasp.wav",
+   "size": 65346
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_hmm.wav",
+   "size": 48588
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_laugh.wav",
+   "size": 154428
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_laugh_2.wav",
+   "size": 162366
+  },
+  {
+   "path": "/front/assets/audio/medusa/vo_medusa_peek.wav",
+   "size": 32712
+  },
+  {
+   "path": "/front/assets/spines/anticipation/anticipation.atlas",
+   "size": 1158
+  },
+  {
+   "path": "/front/assets/spines/anticipation/anticipation.json",
+   "size": 922031
+  },
+  {
+   "path": "/front/assets/spines/anticipation/anticipation.png",
+   "size": 810246
+  },
+  {
+   "path": "/front/assets/spines/anticipation/anticipation.webp",
+   "size": 168708
+  },
+  {
+   "path": "/front/assets/spines/anticipation/index.ts",
+   "size": 227
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/2.0/buy_button.atlas",
+   "size": 547
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/2.0/buy_button.json",
+   "size": 18388
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/2.0/buy_button.png",
+   "size": 144882
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/2.0/buy_button.webp",
+   "size": 34224
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/buy_button.atlas",
+   "size": 745
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/buy_button.json",
+   "size": 10607
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/buy_button.png",
+   "size": 675138
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/buy_button.webp",
+   "size": 105688
+  },
+  {
+   "path": "/front/assets/spines/bonusButton/index.ts",
+   "size": 221
+  },
+  {
+   "path": "/front/assets/spines/reelhouse/index.ts",
+   "size": 233
+  },
+  {
+   "path": "/front/assets/spines/reelhouse/reelhouse_glow.atlas",
+   "size": 242
+  },
+  {
+   "path": "/front/assets/spines/reelhouse/reelhouse_glow.json",
+   "size": 351153
+  },
+  {
+   "path": "/front/assets/spines/reelhouse/reelhouse_glow.png",
+   "size": 184675
+  },
+  {
+   "path": "/front/assets/spines/reelhouse/reelhouse_glow.webp",
+   "size": 58184
+  },
+  {
+   "path": "/front/assets/spines/symbols3/explosion.json",
+   "size": 747
+  },
+  {
+   "path": "/front/assets/spines/symbols3/index.ts",
+   "size": 276
+  },
+  {
+   "path": "/front/assets/spines/symbols3/symbols3.atlas",
+   "size": 2008
+  },
+  {
+   "path": "/front/assets/spines/symbols3/symbols3.png",
+   "size": 2496020
+  },
+  {
+   "path": "/front/assets/spines/symbols3/symbols3.webp",
+   "size": 662558
+  },
+  {
+   "path": "/front/assets/spines/winMeterExplosion/index.ts",
+   "size": 227
+  },
+  {
+   "path": "/front/assets/spines/winMeterExplosion/ui_explosion.atlas",
+   "size": 1126
+  },
+  {
+   "path": "/front/assets/spines/winMeterExplosion/ui_explosion.json",
+   "size": 683
+  },
+  {
+   "path": "/front/assets/spines/winMeterExplosion/ui_explosion.png",
+   "size": 631118
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/bg_base.jpg",
+   "size": 830197
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/bg_free.jpg",
+   "size": 683262
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/bunting.png",
+   "size": 222003
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/curtain.png",
+   "size": 420769
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/prop_balloons.png",
+   "size": 345204
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBackground/prop_spiral_sign.png",
+   "size": 392445
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBrand/logo.png",
+   "size": 1351739
+  },
+  {
+   "path": "/front/assets/sprites/hypnoBuy/assistant.png",
+   "size": 777071
+  },
+  {
+   "path": "/front/assets/sprites/hypnoCast/fg-atlas.png",
+   "size": 1550083
+  },
+  {
+   "path": "/front/assets/sprites/hypnoFrame/corner.png",
+   "size": 51731
+  },
+  {
+   "path": "/front/assets/sprites/hypnoFrame/side.png",
+   "size": 68962
+  },
+  {
+   "path": "/front/assets/sprites/hypnoFrame/top.png",
+   "size": 37385
+  },
+  {
+   "path": "/front/assets/sprites/hypnoIntro/intro_1.png",
+   "size": 994089
+  },
+  {
+   "path": "/front/assets/sprites/hypnoIntro/intro_2.png",
+   "size": 925414
+  },
+  {
+   "path": "/front/assets/sprites/hypnoIntro/intro_3.png",
+   "size": 958147
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f2.webp",
+   "size": 16504
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f3.webp",
+   "size": 18382
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f4.webp",
+   "size": 19340
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f5.webp",
+   "size": 21132
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f6.webp",
+   "size": 19414
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h1_f7.webp",
+   "size": 18220
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f2.webp",
+   "size": 24020
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f3.webp",
+   "size": 25056
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f4.webp",
+   "size": 25308
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f5.webp",
+   "size": 24904
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f6.webp",
+   "size": 23884
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h2_f7.webp",
+   "size": 24964
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f2.webp",
+   "size": 30948
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f3.webp",
+   "size": 32222
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f4.webp",
+   "size": 32346
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f5.webp",
+   "size": 33272
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f6.webp",
+   "size": 32592
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h3_f7.webp",
+   "size": 31678
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f2.webp",
+   "size": 22002
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f3.webp",
+   "size": 23688
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f4.webp",
+   "size": 24284
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f5.webp",
+   "size": 24248
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f6.webp",
+   "size": 22620
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h4_f7.webp",
+   "size": 23348
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f2.webp",
+   "size": 26000
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f3.webp",
+   "size": 28952
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f4.webp",
+   "size": 32846
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f5.webp",
+   "size": 33892
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f6.webp",
+   "size": 29844
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/h5_f7.webp",
+   "size": 26724
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f2.webp",
+   "size": 38446
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f3.webp",
+   "size": 40314
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f4.webp",
+   "size": 38758
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f5.webp",
+   "size": 39130
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f6.webp",
+   "size": 39418
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/frames/s_f7.webp",
+   "size": 38994
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/h1.png",
+   "size": 98254
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/h2.png",
+   "size": 151185
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/h3.png",
+   "size": 155708
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/h4.png",
+   "size": 122540
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/h5.png",
+   "size": 147029
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/l1.png",
+   "size": 118996
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/l2.png",
+   "size": 111817
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/l3.png",
+   "size": 113805
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/l4.png",
+   "size": 110487
+  },
+  {
+   "path": "/front/assets/sprites/hypnoSymbols/s.png",
+   "size": 188828
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/bar_strip.png",
+   "size": 402385
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/button_disc.png",
+   "size": 94659
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/button_disc_on.png",
+   "size": 100339
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/button_single.svg",
+   "size": 181
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/button_single_on.svg",
+   "size": 181
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/buybonus_plate.png",
+   "size": 498201
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/buybonus_plate_lit.png",
+   "size": 501727
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/fs_counter_panel.png",
+   "size": 140737
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/fs_sign.png",
+   "size": 1829445
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/ticker_plate.png",
+   "size": 50679
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/total_plate.png",
+   "size": 144536
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/total_plate_high.png",
+   "size": 240517
+  },
+  {
+   "path": "/front/assets/sprites/hypnoUi/total_plate_mid.png",
+   "size": 161095
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-bronze.png",
+   "size": 30180
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-gold.png",
+   "size": 30289
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-silver.png",
+   "size": 30096
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-t1.png",
+   "size": 32000
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-t2.png",
+   "size": 31846
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-t3.png",
+   "size": 31955
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-t4.png",
+   "size": 31952
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWatches/watch-t5.png",
+   "size": 31922
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWinBanners/big.png",
+   "size": 523249
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWinBanners/epic.png",
+   "size": 1164338
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWinBanners/max.png",
+   "size": 1205534
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWinBanners/mega.png",
+   "size": 1001507
+  },
+  {
+   "path": "/front/assets/sprites/hypnoWinBanners/superwin.png",
+   "size": 656477
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_crack_1.png",
+   "size": 4220
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_crack_2.png",
+   "size": 9267
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_crack_3.png",
+   "size": 13599
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_glow.png",
+   "size": 4135
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_rubble.png",
+   "size": 2515
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_star.png",
+   "size": 2528
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_streak.png",
+   "size": 2029
+  },
+  {
+   "path": "/front/assets/sprites/medusaFx/fx_vignette.png",
+   "size": 11351
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/autoSpin.png",
+   "size": 7751
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/decrease.png",
+   "size": 1044
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/increase.png",
+   "size": 2063
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/info.png",
+   "size": 2119
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/menu.png",
+   "size": 2564
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/menuExit.png",
+   "size": 1720
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/payTable.png",
+   "size": 4219
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/settings.png",
+   "size": 7473
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/soundOff.png",
+   "size": 3603
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/soundOn.png",
+   "size": 4774
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/spin.png",
+   "size": 5811
+  },
+  {
+   "path": "/front/assets/sprites/medusaUiIcons/turbo.png",
+   "size": 3239
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/autospin_active.png",
+   "size": 5724
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/autospin_active.webp",
+   "size": 28774
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/autospin_active_hover.png",
+   "size": 5315
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/autospin_active_hover.webp",
+   "size": 28500
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/index.ts",
+   "size": 432
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/turbo_active.png",
+   "size": 4892
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/turbo_active.webp",
+   "size": 28492
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/turbo_active_hover.png",
+   "size": 4555
+  },
+  {
+   "path": "/front/assets/sprites/uiSlotsAssetsBespoke/turbo_active_hover.webp",
+   "size": 28322
+  },
+  {
+   "path": "/front/favicon.ico",
+   "size": 16821
+  },
+  {
+   "path": "/front/favicon.png",
+   "size": 26337
+  },
+  {
+   "path": "/front/favicon.svg",
+   "size": 2406
+  },
+  {
+   "path": "/front/fonts/Nunito-OFL.txt",
+   "size": 4385
+  },
+  {
+   "path": "/front/fonts/Nunito.ttf",
+   "size": 276932
+  },
+  {
+   "path": "/front/fonts/Rye-OFL.txt",
+   "size": 4393
+  },
+  {
+   "path": "/front/fonts/Rye.ttf",
+   "size": 183244
+  },
+  {
+   "path": "/front/fonts/TitanOne-OFL.txt",
+   "size": 4418
+  },
+  {
+   "path": "/front/fonts/TitanOne.ttf",
+   "size": 25736
+  },
+  {
+   "path": "/front/fonts/Ultra-LICENSE.txt",
+   "size": 11358
+  },
+  {
+   "path": "/front/fonts/Ultra.ttf",
+   "size": 52472
+  },
+  {
+   "path": "/front/licenses/Spine-Runtimes.txt",
+   "size": 1468
+  }
+ ],
+ "upload": [
+  {
+   "path": "/front/_app/immutable/bundle.BdH1Hvod.js",
+   "size": 2316542
+  },
+  {
+   "path": "/front/_app/version.json",
+   "size": 27
+  },
+  {
+   "path": "/front/assets/sprites/hypnoCast/mg-atlas.png",
+   "size": 1506725
+  },
+  {
+   "path": "/front/index.html",
+   "size": 2354230
+  }
+ ]
+}

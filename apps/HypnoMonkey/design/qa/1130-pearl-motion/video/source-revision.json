@@ -1,0 +1,9 @@
+{
+  "appSourceSha256": "1f6f6c9e315e899ce7429d977eaec4ce575faad81b792a2258a39df12653335a",
+  "source": "current local app",
+  "platformFrontVersion": 24,
+  "previewOnly": true,
+  "speed": 1,
+  "recordingFPS": 30,
+  "audio": "game original post-limiter mix"
+}

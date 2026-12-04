@@ -12,30 +12,33 @@
  // sweeps shut by 0.45 s, a white flash peaks at 0.9 s (the scene swaps under
  // it), then the curtain opens on the free game by 1.5 s.
  //
- // Portal (天使奧丁 FG_Board_Start Out, research/xinstar-angelodin §5.1), 1.6 s:
- // a swirl opens in the middle of the feature plaque and grows to fill the
- // screen by 0.85 s, the white flash peaks at 0.95 s and the scene swaps under
- // it, then the flash fades on the new scene. Ours is the hypno spiral.
- const DONE=$derived(portal?1600:1500);
- const COVER_MS=$derived(portal?900:450);
- const REVEAL_MS=$derived(portal?1050:900);
+ // Portal on Dragon Tide's clock (天使奧丁 FG_Board_Start Out, research/xinstar-angelodin §5.1):
+ // the plaque's Out runs 2.33 s and the scene swaps 1.5 s in. The hypno spiral opens in the
+ // middle of the feature plaque, light welling from its eye, grows to fill the screen by 1.4 s,
+ // the white flash peaks at 1.5 s and the scene swaps under it, then the flash fades on the
+ // new scene. (Was 1.6 s with the swap at 0.9 s until 11-18.)
+ const DONE=$derived(portal?2330:1500);
+ const COVER_MS=$derived(portal?1500:450);
+ const REVEAL_MS=$derived(portal?1650:900);
+ const GROW_MS=1400;
  const cover=$derived(elapsed<450?1-(1-elapsed/450)**3:elapsed<1000?1:(1-Math.min(1,(elapsed-1000)/500))**3);
  const white=$derived(portal
-  ?(elapsed<650?0:elapsed<950?((elapsed-650)/300)**2:Math.max(0,1-(elapsed-950)/650)**1.6)
+  ?(elapsed<1100?0:elapsed<1500?((elapsed-1100)/400)**2:Math.max(0,1-(elapsed-1500)/830)**1.6)
   :(elapsed<800||elapsed>1050?0:Math.sin(Math.PI*(elapsed-800)/250)));
  const sizes=$derived(context.stateLayoutDerived.canvasSizes());
  const board=$derived(context.stateGameDerived.boardLayout());
  const main=$derived(context.stateLayoutDerived.mainLayout());
  // portal radius in main-container units: from nothing to past every canvas corner
  const reach=$derived(Math.hypot(sizes.width,sizes.height)/Math.max(.01,main.scale));
- const grow=$derived(Math.min(1,elapsed/850));
+ const grow=$derived(Math.min(1,elapsed/GROW_MS));
  const radius=$derived(reach*(grow<.35?.12*(grow/.35)**.7:.12+.88*((grow-.35)/.65)**2.2));
  const palette=$derived(props.tone==='gold'?{arm:0xf2b632,gap:0xfff3d6,ink:0x5a3208,core:0xfff8e8}:{arm:0x9b3df5,gap:0xf5e3c3,ink:0x2a1f24,core:0xfff8e8});
  const ARMS=6,STEPS=28,TWIST=Math.PI*2.4;
  const drawPortal=(g:PixiGraphics)=>{
   g.clear();
-  if(!portal||elapsed>=1000||radius<=0)return;
-  const spin=elapsed*.011;
+  if(!portal||elapsed>=COVER_MS+100||radius<=0)return;
+  // the spiral turns faster as it opens
+  const spin=elapsed*.006+(elapsed/1000)**2*1.6;
   g.circle(0,0,radius).fill(palette.gap);
   for(let k=0;k<ARMS;k++){
    const base=spin+k*Math.PI*2/ARMS,points:number[]=[];
@@ -44,6 +47,10 @@
    g.poly(points).fill(palette.arm).stroke({color:palette.ink,width:3,alpha:.55});
   }
   g.circle(0,0,radius).stroke({color:palette.ink,width:6});
+  // Pearl Storm's gate has depth and a turning rim. Keep the hypnotic spiral
+  // as the subject, with concentric light travelling around its dark lip.
+  g.circle(0,0,radius*.94).stroke({color:palette.core,width:Math.max(2,radius*.018),alpha:.65});
+  g.circle(0,0,radius*.72).stroke({color:palette.core,width:Math.max(1,radius*.008),alpha:.28});
   // the eye of the spiral flares as it opens
   g.circle(0,0,Math.min(radius*.22,60+radius*.05)).fill({color:palette.core,alpha:.9});
  };
@@ -68,6 +75,9 @@
  {#if portal}
   <MainContainer>
    <Graphics x={board.x} y={board.y} draw={drawPortal}/>
+    <!-- light welling up from the spiral's eye (Dragon Tide review 11-12: the gate was flat stripes) -->
+    <Sprite key="fxGlow" anchor={0.5} x={board.x} y={board.y} width={radius*2.1} height={radius*2.1} tint={props.tone==='gold'?0xffd36b:0xc9a2ff} blendMode="add" alpha={.55} visible={elapsed<COVER_MS+100&&radius>0}/>
+    <Sprite key="fxGlow" anchor={0.5} x={board.x} y={board.y} width={radius*.8} height={radius*.8} tint={0xfff8e8} blendMode="add" alpha={.85} visible={elapsed<COVER_MS+100&&radius>0}/>
   </MainContainer>
  {:else}
   <Sprite key="mgTransitionCurtain" x={-(sizes.width/2+8)*(1-cover)} y={-2} width={sizes.width/2+8} height={sizes.height+4}/>

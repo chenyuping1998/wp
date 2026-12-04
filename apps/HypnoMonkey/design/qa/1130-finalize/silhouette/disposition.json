@@ -1,0 +1,14 @@
+{
+  "reviewed": true,
+  "sheets": [
+    "sheet_00.jpg",
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "regions": 39,
+  "lost": 15,
+  "gained": 24,
+  "unexpected": 0,
+  "notes": "All 39 region clusters viewed. LOST is the intended pointing-hand source rotation and revised open/point timing. Small GAINED regions are the widened near wrist. No neighbour notch, corner, gap or fragment exposed. Published atlas backup is byte-identical to v24 staged atlas; published rig differs solely in the old hand cue."
+}

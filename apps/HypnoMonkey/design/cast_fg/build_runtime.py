@@ -29,3 +29,8 @@ def main():
     (ROOT/'runtime-manifest.json').write_text(json.dumps({'sourceLayers':len(mapping),'atlas':str(folder/'fg-atlas.png'),'atlasSha256':sha(folder/'fg-atlas.png'),'spineSha256':sha(spine/'cast_fg.json'),'runtimeSpineSha256':sha(game/'hypnoAssistantData.json'),'crops':mapping},indent=2)+'\n')
     print('Packed matching final assistant source layers into a 2048x2048 atlas; RGBA texture budget 16 MiB.')
 if __name__=='__main__':main()
+
+if __name__ == '__main__':
+    # claude-review:after-render
+    import runpy as _claude_runpy
+    _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](__file__)

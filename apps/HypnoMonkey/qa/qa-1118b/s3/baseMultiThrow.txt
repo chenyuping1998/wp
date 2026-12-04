@@ -1,0 +1,73 @@
+book baseMultiThrow at 1422x800, rAF 61/s, round over
+   0.00  hotKey
+   0.00  soundPressBet
+   0.00  bet
+   0.00  hypnoWatchClear
+   0.09  hotKey
+   0.98  scatterWinsHide
+   0.98  hypnoWatchClear
+   0.98  soundScatterCounterClear
+   1.38  boardFrameImpact
+   1.41  boardFrameImpact
+   1.43  boardFrameImpact
+   1.46  boardFrameImpact
+   1.49  boardFrameImpact
+   1.53  boardFrameImpact
+   1.84  soundOnce sfx_winlevel_standard
+   1.84  scatterWinsShow (await)
+   2.47  soundTumbleHit
+   2.81  scatterWinsShow done 0.97 s
+   2.81  tumbleRun 8 (await)
+   3.07  scatterWinsHide
+   3.17  soundOnce sfx_wild_explode
+   4.43  tumbleRun done 1.61 s
+   4.43  soundOnce sfx_winlevel_standard
+   4.43  scatterWinsShow (await)
+   5.05  soundTumbleHit
+   5.38  scatterWinsShow done 0.96 s
+   5.38  tumbleRun 9 (await)
+   5.65  scatterWinsHide
+   5.75  soundOnce sfx_wild_explode
+   6.95  tumbleRun done 1.57 s
+   6.95  soundOnce sfx_winlevel_standard
+   6.95  scatterWinsShow (await)
+   7.58  soundTumbleHit
+   7.91  scatterWinsShow done 0.96 s
+   7.91  tumbleRun 8 (await)
+   7.91  hypnoWatchDrop gaze
+   7.91  medusaAction gaze
+   7.91  soundMedusa gaze
+   8.17  scatterWinsHide
+   8.28  soundOnce sfx_wild_explode
+   8.94  soundMedusa gazeBeam
+   9.09  soundMedusa gazeBeam
+   9.21  soundMedusa gazeBeam
+   9.28  soundMedusa orbHit
+   9.34  soundMedusa gazeBeam
+   9.34  tumbleRun done 1.43 s
+   9.34  hypnoWatchSettle (await)
+   9.43  soundMedusa orbHit
+   9.45  soundMedusa gazeBeam
+   9.56  soundMedusa orbHit
+   9.58  soundMedusa gazeBeam
+   9.71  soundMedusa orbHit
+   9.81  soundMedusa orbHit
+   9.94  soundMedusa orbHit
+  10.10  hypnoWatchSettle done 0.75 s
+  10.10  hypnoThrow (await)
+  10.10  medusaAction react_small
+  10.39  soundMedusa orbFly
+  10.66  soundMedusa orbHit
+  11.03  soundMedusa orbFly
+  11.30  soundMedusa orbHit
+  11.66  soundMedusa orbFly
+  11.93  soundMedusa orbHit
+  12.30  soundMedusa orbFly
+  12.56  soundMedusa orbHit
+  12.93  soundMedusa orbFly
+  13.19  soundMedusa orbHit
+  13.56  soundMedusa orbFly
+  13.83  soundMedusa orbHit
+  15.54  hypnoThrow done 5.44 s
+  16.17  stopButtonEnable
+page errors: none

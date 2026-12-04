@@ -1,0 +1,581 @@
+book superBuy at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.01  ♪ sfx_spin 1.00
+   0.10  hotKey
+   0.63  scatterWinsHide
+   0.63  stopButtonEnable
+   0.63  hypnoWatchClear
+   0.63  soundScatterCounterClear
+   0.93  boardFrameImpact
+   0.93  ♪ sfx_reel_stop 1.00 x0.96
+   0.96  soundScatterCounterIncrease
+   0.96  soundOnce sfx_scatter_stop_1
+   0.96  ♪ sfx_scatter_land 1.00
+   1.08  boardFrameImpact
+   1.08  ♪ sfx_reel_stop 1.00 x0.98
+   1.23  boardFrameImpact
+   1.23  ♪ sfx_reel_stop 1.00
+   1.38  soundScatterCounterIncrease
+   1.38  soundOnce sfx_scatter_stop_2
+   1.38  boardFrameImpact
+   1.38  ♪ sfx_scatter_land 1.00 x1.06
+   1.38  ♪ sfx_reel_stop 1.00 x1.02
+   1.53  boardFrameImpact
+   1.53  soundFade sfx_anticipation
+   1.53  soundReelTensionStart
+   1.54  ♪ sfx_reel_stop 1.00 x1.05
+   1.54  ♪ sfx_scatter_tease 0.50 loop
+   1.56  soundScatterCounterIncrease
+   1.56  soundOnce sfx_scatter_stop_3
+   1.56  ♪ sfx_scatter_land 1.00 x1.12
+   2.84  boardFrameImpact
+   2.84  ♪ sfx_reel_stop 1.00 x1.05
+   2.89  soundScatterCounterIncrease
+   2.89  soundOnce sfx_scatter_stop_4
+   2.89  ♪ sfx_scatter_land 1.00 x1.19
+   3.11  soundReelTensionStop
+   3.11  ♪ stop sfx_scatter_tease
+   3.11  soundOnce sfx_scatter_win_v2
+   3.11  scatterBurst
+   3.11  boardShow
+   3.11  boardWithAnimateSymbols (await)
+   3.11  ♪ sfx_scatter_trigger 1.00
+   3.50  boardWithAnimateSymbols done 0.39 s
+   3.50  soundFreeGameBell
+   3.50  soundMedusa gasp
+   3.50  medusaAction react_small
+   3.50  scatterBurst
+   3.50  ♪ sfx_scatter_trigger 1.00
+   3.50  boardShow
+   3.50  boardWithAnimateSymbols (await)
+   3.62  boardShow
+   3.62  boardWithAnimateSymbols (await)
+   3.75  boardShow
+   3.75  boardWithAnimateSymbols (await)
+   3.86  boardShow
+   3.86  boardWithAnimateSymbols (await)
+   3.88  boardWithAnimateSymbols done 0.38 s
+   4.00  boardWithAnimateSymbols done 0.38 s
+   4.13  boardWithAnimateSymbols done 0.38 s
+   4.23  boardWithAnimateSymbols done 0.37 s
+   4.60  ♪ sfx_fg_plus5 1.00
+   5.01  medusaAction win_big
+   5.01  freeSpinIntroShow
+   5.01  freeSpinIntroUpdate (await)
+   5.01  ♪ stinger_fg_intro 1.00
+   9.31  freeSpinIntroUpdate done 4.30 s
+   9.31  medusaAction gaze
+   9.31  soundMedusa gaze
+   9.31  transition portal (await)
+   9.32  soundTransitionBlast
+   9.32  ♪ sfx_gaze_charge 0.80
+   9.32  ♪ stinger_fg_intro 1.00
+  10.83  freeSpinIntroHide
+  10.98  medusaAction fg_trigger
+  11.02  ♪ bgm_feature 1.00 loop
+  11.02  ♪ amb_night 1.00 loop
+  11.66  transition done 2.35 s
+  11.66  medusaTotalShow
+  11.66  boardFrameGlowShow
+  11.66  freeSpinCounterShow
+  11.66  freeSpinCounterUpdate
+  12.08  drawerButtonShow (await)
+  12.08  drawerButtonShow done 0.00 s
+  12.08  drawerFold
+  12.33  freeSpinCounterShow
+  12.33  freeSpinCounterUpdate
+  12.33  stopButtonEnable
+  12.33  hypnoWatchClear
+  12.33  soundScatterCounterClear
+  13.23  boardFrameImpact
+  13.23  ♪ sfx_reel_stop 1.00 x0.96
+  13.38  boardFrameImpact
+  13.38  ♪ sfx_reel_stop 1.00 x0.98
+  13.53  boardFrameImpact
+  13.53  ♪ sfx_reel_stop 1.00
+  13.70  boardFrameImpact
+  13.70  ♪ sfx_reel_stop 1.00 x1.02
+  13.83  boardFrameImpact
+  13.83  ♪ sfx_reel_stop 1.00 x1.05
+  13.98  boardFrameImpact
+  13.98  ♪ sfx_reel_stop 1.00 x1.05
+  14.38  soundOnce sfx_winlevel_standard
+  14.38  scatterWinsShow (await)
+  14.39  ♪ sfx_win_mark 1.00
+  15.14  soundTumbleHit
+  15.15  ♪ sfx_paper_1 0.70
+  15.68  scatterWinsShow done 1.31 s
+  15.68  tumbleRun 8 (await)
+  15.73  scatterWinsHide
+  15.84  soundOnce sfx_wild_explode
+  15.84  ♪ sfx_crumble 0.70
+  16.83  ♪ sfx_drop 1.00
+  17.25  ♪ sfx_drop 1.00
+  17.28  ♪ sfx_drop 1.00
+  17.53  tumbleRun done 1.85 s
+  17.53  soundOnce sfx_winlevel_standard
+  17.53  scatterWinsShow (await)
+  17.55  ♪ sfx_win_mark 1.00
+  18.30  soundTumbleHit
+  18.30  ♪ sfx_paper_2 0.70
+  18.84  scatterWinsShow done 1.31 s
+  18.84  tumbleRun 18 (await)
+  18.89  scatterWinsHide
+  18.99  soundOnce sfx_wild_explode
+  19.00  ♪ sfx_crumble 0.70
+  20.14  ♪ sfx_drop 1.00
+  20.14  ♪ sfx_drop 1.00
+  20.14  ♪ sfx_drop 1.00
+  20.18  ♪ sfx_drop 1.00
+  20.18  ♪ sfx_drop 1.00
+  20.45  ♪ sfx_drop 1.00
+  20.70  tumbleRun done 1.86 s
+  20.70  freeSpinCounterShow
+  20.70  freeSpinCounterUpdate
+  20.70  stopButtonEnable
+  20.70  hypnoWatchClear
+  20.70  hypnoWatchReveal
+  20.70  soundScatterCounterClear
+  20.95  medusaAction fg_gaze
+  20.95  soundMedusa gaze
+  20.95  ♪ sfx_gaze_charge 0.80
+  21.61  boardFrameImpact
+  21.61  ♪ sfx_reel_stop 1.00 x0.96
+  21.76  boardFrameImpact
+  21.76  ♪ sfx_reel_stop 1.00 x0.98
+  21.91  boardFrameImpact
+  21.91  ♪ sfx_reel_stop 1.00
+  22.06  boardFrameImpact
+  22.06  ♪ sfx_reel_stop 1.00 x1.02
+  22.08  soundMedusa gazeBeam
+  22.08  ♪ sfx_gaze_beam 0.75
+  22.21  boardFrameImpact
+  22.21  ♪ sfx_reel_stop 1.00 x1.05
+  22.38  boardFrameImpact
+  22.38  ♪ sfx_reel_stop 1.00 x1.05
+  22.46  soundScatterCounterIncrease
+  22.46  soundOnce sfx_scatter_stop_1
+  22.46  ♪ sfx_scatter_land 1.00
+  22.46  soundMedusa orbHit
+  22.46  ♪ sfx_orb_hit_m 1.00
+  22.78  hypnoWatchSettle (await)
+  22.80  hypnoWatchSettle done 0.02 s
+  22.80  hypnoThrow (await)
+  22.80  medusaAction gaze_dud
+  22.80  soundMedusa annoyed
+  23.12  soundMedusa orbCrack
+  23.12  ♪ sfx_orb_crack 0.85
+  23.50  hypnoThrow done 0.70 s
+  23.50  freeSpinCounterShow
+  23.50  freeSpinCounterUpdate
+  23.50  stopButtonEnable
+  23.50  hypnoWatchClear
+  23.50  soundScatterCounterClear
+  24.39  boardFrameImpact
+  24.39  ♪ sfx_reel_stop 1.00 x0.96
+  24.55  boardFrameImpact
+  24.55  ♪ sfx_reel_stop 1.00 x0.98
+  24.70  boardFrameImpact
+  24.70  ♪ sfx_reel_stop 1.00
+  24.86  boardFrameImpact
+  24.86  ♪ sfx_reel_stop 1.00 x1.02
+  24.99  boardFrameImpact
+  24.99  ♪ sfx_reel_stop 1.00 x1.05
+  25.16  boardFrameImpact
+  25.16  ♪ sfx_reel_stop 1.00 x1.05
+  25.56  freeSpinCounterShow
+  25.56  freeSpinCounterUpdate
+  25.56  stopButtonEnable
+  25.56  hypnoWatchClear
+  25.56  soundScatterCounterClear
+  26.48  boardFrameImpact
+  26.48  ♪ sfx_reel_stop 1.00 x0.96
+  26.63  boardFrameImpact
+  26.63  ♪ sfx_reel_stop 1.00 x0.98
+  26.78  boardFrameImpact
+  26.78  ♪ sfx_reel_stop 1.00
+  26.93  boardFrameImpact
+  26.93  ♪ sfx_reel_stop 1.00 x1.02
+  27.08  boardFrameImpact
+  27.08  ♪ sfx_reel_stop 1.00 x1.05
+  27.25  boardFrameImpact
+  27.25  ♪ sfx_reel_stop 1.00 x1.05
+  27.43  soundScatterCounterIncrease
+  27.43  soundOnce sfx_scatter_stop_1
+  27.43  ♪ sfx_scatter_land 1.00
+  27.64  freeSpinCounterShow
+  27.64  freeSpinCounterUpdate
+  27.64  stopButtonEnable
+  27.64  hypnoWatchClear
+  27.64  soundScatterCounterClear
+  28.56  boardFrameImpact
+  28.56  ♪ sfx_reel_stop 1.00 x0.96
+  28.71  boardFrameImpact
+  28.71  ♪ sfx_reel_stop 1.00 x0.98
+  28.86  boardFrameImpact
+  28.86  ♪ sfx_reel_stop 1.00
+  29.01  boardFrameImpact
+  29.01  ♪ sfx_reel_stop 1.00 x1.02
+  29.16  boardFrameImpact
+  29.16  ♪ sfx_reel_stop 1.00 x1.05
+  29.33  boardFrameImpact
+  29.33  ♪ sfx_reel_stop 1.00 x1.05
+  29.73  freeSpinCounterShow
+  29.73  freeSpinCounterUpdate
+  29.73  stopButtonEnable
+  29.73  hypnoWatchClear
+  29.73  hypnoWatchReveal
+  29.73  soundScatterCounterClear
+  29.99  medusaAction fg_gaze
+  29.99  soundMedusa gaze
+  29.99  ♪ sfx_gaze_charge 0.80
+  30.65  boardFrameImpact
+  30.65  ♪ sfx_reel_stop 1.00 x0.96
+  30.80  boardFrameImpact
+  30.80  ♪ sfx_reel_stop 1.00 x0.98
+  30.95  boardFrameImpact
+  30.95  ♪ sfx_reel_stop 1.00
+  31.04  soundMedusa gazeBeam
+  31.04  ♪ sfx_gaze_beam 0.75
+  31.10  boardFrameImpact
+  31.10  ♪ sfx_reel_stop 1.00 x1.02
+  31.25  boardFrameImpact
+  31.25  ♪ sfx_reel_stop 1.00 x1.05
+  31.39  boardFrameImpact
+  31.39  ♪ sfx_reel_stop 1.00 x1.05
+  31.41  soundMedusa orbHit
+  31.41  ♪ sfx_orb_hit_m 1.00
+  31.49  soundMedusa gazeBeam
+  31.49  ♪ sfx_gaze_beam 0.75
+  31.79  hypnoWatchSettle (await)
+  31.86  soundMedusa orbHit
+  31.86  ♪ sfx_orb_hit_m 1.00
+  32.01  hypnoWatchSettle done 0.22 s
+  32.01  hypnoThrow (await)
+  32.01  medusaAction gaze_dud
+  32.01  soundMedusa annoyed
+  32.34  soundMedusa orbCrack
+  32.34  soundMedusa orbCrack
+  32.34  ♪ sfx_orb_crack_2 0.85
+  32.34  ♪ sfx_orb_crack 0.85
+  32.71  hypnoThrow done 0.70 s
+  32.71  freeSpinCounterShow
+  32.71  freeSpinCounterUpdate
+  32.71  stopButtonEnable
+  32.71  hypnoWatchClear
+  32.71  soundScatterCounterClear
+  33.61  boardFrameImpact
+  33.61  ♪ sfx_reel_stop 1.00 x0.96
+  33.76  boardFrameImpact
+  33.76  ♪ sfx_reel_stop 1.00 x0.98
+  33.91  boardFrameImpact
+  33.91  ♪ sfx_reel_stop 1.00
+  34.06  boardFrameImpact
+  34.06  ♪ sfx_reel_stop 1.00 x1.02
+  34.23  soundScatterCounterIncrease
+  34.23  soundOnce sfx_scatter_stop_1
+  34.23  boardFrameImpact
+  34.23  ♪ sfx_scatter_land 1.00
+  34.23  ♪ sfx_reel_stop 1.00 x1.05
+  34.38  boardFrameImpact
+  34.38  ♪ sfx_reel_stop 1.00 x1.05
+  34.78  soundOnce sfx_winlevel_standard
+  34.78  scatterWinsShow (await)
+  34.79  ♪ sfx_win_mark 1.00
+  35.54  soundTumbleHit
+  35.54  ♪ sfx_paper_1 0.70
+  36.08  scatterWinsShow done 1.31 s
+  36.08  tumbleRun 8 (await)
+  36.13  scatterWinsHide
+  36.24  soundOnce sfx_wild_explode
+  36.24  ♪ sfx_crumble 0.70
+  37.25  ♪ sfx_drop 1.00
+  37.50  ♪ sfx_drop 1.00
+  37.71  ♪ sfx_drop 1.00
+  37.96  tumbleRun done 1.88 s
+  37.96  soundOnce sfx_winlevel_standard
+  37.96  scatterWinsShow (await)
+  37.97  ♪ sfx_win_mark 1.00
+  38.72  soundTumbleHit
+  38.72  ♪ sfx_paper_2 0.70
+  39.27  scatterWinsShow done 1.31 s
+  39.27  tumbleRun 8 (await)
+  39.27  hypnoWatchDrop fg_gaze
+  39.32  scatterWinsHide
+  39.43  soundOnce sfx_wild_explode
+  39.43  ♪ sfx_crumble 0.70
+  39.43  medusaAction fg_gaze
+  39.43  soundMedusa gaze
+  39.43  ♪ sfx_gaze_charge 0.80
+  40.43  ♪ sfx_drop 1.00
+  40.49  soundMedusa gazeBeam
+  40.49  ♪ sfx_gaze_beam 0.75
+  40.60  ♪ sfx_drop 1.00
+  40.61  ♪ sfx_drop 1.00
+  40.86  soundMedusa orbHit
+  40.86  ♪ sfx_orb_hit_s 1.00
+  40.87  tumbleRun done 1.60 s
+  40.87  hypnoWatchSettle (await)
+  41.01  hypnoWatchSettle done 0.14 s
+  41.01  hypnoThrow (await)
+  41.01  medusaAction react_small
+  41.44  soundMedusa orbFly
+  41.45  ♪ sfx_orb_fly 0.80 x0.90
+  41.96  soundMedusa orbHit
+  41.96  ♪ sfx_orb_hit_s 1.00
+  43.06  ♪ sfx_mult_count 0.60 loop
+  43.29  soundMedusa totalUp
+  43.29  ♪ sfx_total_mult_up 1.00
+  43.76  ♪ stop sfx_mult_count
+  44.48  hypnoThrow done 3.46 s
+  44.48  freeSpinCounterShow
+  44.48  freeSpinCounterUpdate
+  44.48  stopButtonEnable
+  44.48  hypnoWatchClear
+  44.48  hypnoWatchReveal
+  44.48  soundScatterCounterClear
+  44.73  medusaAction fg_gaze
+  44.73  soundMedusa gaze
+  44.73  ♪ sfx_gaze_charge 0.80
+  45.39  boardFrameImpact
+  45.40  ♪ sfx_reel_stop 1.00 x0.96
+  45.54  boardFrameImpact
+  45.54  ♪ sfx_reel_stop 1.00 x0.98
+  45.70  boardFrameImpact
+  45.70  ♪ sfx_reel_stop 1.00
+  45.84  boardFrameImpact
+  45.84  ♪ sfx_reel_stop 1.00 x1.02
+  46.01  boardFrameImpact
+  46.01  ♪ sfx_reel_stop 1.00 x1.05
+  46.14  boardFrameImpact
+  46.14  ♪ sfx_reel_stop 1.00 x1.05
+  46.18  soundMedusa gazeBeam
+  46.18  ♪ sfx_gaze_beam 0.75
+  46.56  hypnoWatchSettle (await)
+  46.56  soundMedusa orbHit
+  46.56  ♪ sfx_orb_hit_s 1.00
+  46.71  hypnoWatchSettle done 0.15 s
+  46.71  hypnoThrow (await)
+  46.71  medusaAction gaze_dud
+  46.71  soundMedusa annoyed
+  47.03  soundMedusa orbCrack
+  47.03  ♪ sfx_orb_crack_2 0.85
+  47.41  hypnoThrow done 0.70 s
+  47.41  freeSpinCounterShow
+  47.41  freeSpinCounterUpdate
+  47.41  stopButtonEnable
+  47.41  hypnoWatchClear
+  47.41  soundScatterCounterClear
+  48.32  boardFrameImpact
+  48.32  ♪ sfx_reel_stop 1.00 x0.96
+  48.49  boardFrameImpact
+  48.49  ♪ sfx_reel_stop 1.00 x0.98
+  48.63  boardFrameImpact
+  48.63  ♪ sfx_reel_stop 1.00
+  48.74  soundScatterCounterIncrease
+  48.74  soundOnce sfx_scatter_stop_1
+  48.74  ♪ sfx_scatter_land 1.00
+  48.79  boardFrameImpact
+  48.79  ♪ sfx_reel_stop 1.00 x1.02
+  48.94  boardFrameImpact
+  48.94  ♪ sfx_reel_stop 1.00 x1.05
+  49.08  boardFrameImpact
+  49.08  ♪ sfx_reel_stop 1.00 x1.05
+  49.48  soundOnce sfx_winlevel_standard
+  49.48  scatterWinsShow (await)
+  49.49  ♪ sfx_win_mark 1.00
+  50.25  soundTumbleHit
+  50.25  ♪ sfx_paper_1 0.70
+  50.79  scatterWinsShow done 1.31 s
+  50.79  tumbleRun 10 (await)
+  50.84  scatterWinsHide
+  50.94  soundOnce sfx_wild_explode
+  50.94  ♪ sfx_crumble 0.70
+  52.01  ♪ sfx_drop 1.00
+  52.06  ♪ sfx_drop 1.00
+  52.11  ♪ sfx_drop 1.00
+  52.15  ♪ sfx_drop 1.00
+  52.33  ♪ sfx_drop 1.00
+  52.58  tumbleRun done 1.79 s
+  52.58  freeSpinCounterShow
+  52.58  freeSpinCounterUpdate
+  52.58  stopButtonEnable
+  52.58  hypnoWatchClear
+  52.58  soundScatterCounterClear
+  53.49  boardFrameImpact
+  53.49  ♪ sfx_reel_stop 1.00 x0.96
+  53.66  boardFrameImpact
+  53.66  ♪ sfx_reel_stop 1.00 x0.98
+  53.79  boardFrameImpact
+  53.79  ♪ sfx_reel_stop 1.00
+  53.96  boardFrameImpact
+  53.96  ♪ sfx_reel_stop 1.00 x1.02
+  54.11  boardFrameImpact
+  54.11  ♪ sfx_reel_stop 1.00 x1.05
+  54.24  boardFrameImpact
+  54.24  ♪ sfx_reel_stop 1.00 x1.05
+  54.66  soundOnce sfx_winlevel_standard
+  54.66  scatterWinsShow (await)
+  54.68  ♪ sfx_win_mark 1.00
+  55.43  soundTumbleHit
+  55.43  ♪ sfx_paper_1 0.70
+  55.97  scatterWinsShow done 1.31 s
+  55.97  tumbleRun 17 (await)
+  56.02  scatterWinsHide
+  56.13  soundOnce sfx_wild_explode
+  56.13  ♪ sfx_crumble 0.70
+  57.16  ♪ sfx_drop 1.00
+  57.19  ♪ sfx_drop 1.00
+  57.33  ♪ sfx_drop 1.00
+  57.41  ♪ sfx_drop 1.00
+  57.56  ♪ sfx_drop 1.00
+  57.81  tumbleRun done 1.84 s
+  57.81  freeSpinCounterShow
+  57.81  freeSpinCounterUpdate
+  57.81  stopButtonEnable
+  57.81  hypnoWatchClear
+  57.81  soundScatterCounterClear
+  58.73  boardFrameImpact
+  58.73  ♪ sfx_reel_stop 1.00 x0.96
+  58.88  boardFrameImpact
+  58.88  ♪ sfx_reel_stop 1.00 x0.98
+  59.03  boardFrameImpact
+  59.03  ♪ sfx_reel_stop 1.00
+  59.18  boardFrameImpact
+  59.18  ♪ sfx_reel_stop 1.00 x1.02
+  59.34  boardFrameImpact
+  59.34  ♪ sfx_reel_stop 1.00 x1.05
+  59.47  boardFrameImpact
+  59.47  ♪ sfx_reel_stop 1.00 x1.05
+  59.88  freeSpinCounterShow
+  59.88  freeSpinCounterUpdate
+  59.88  stopButtonEnable
+  59.88  hypnoWatchClear
+  59.88  hypnoWatchReveal
+  59.88  soundScatterCounterClear
+  60.13  medusaAction fg_gaze
+  60.13  soundMedusa gaze
+  60.13  ♪ sfx_gaze_charge 0.80
+  60.79  boardFrameImpact
+  60.79  ♪ sfx_reel_stop 1.00 x0.96
+  60.94  boardFrameImpact
+  60.94  ♪ sfx_reel_stop 1.00 x0.98
+  61.09  boardFrameImpact
+  61.09  ♪ sfx_reel_stop 1.00
+  61.24  boardFrameImpact
+  61.24  ♪ sfx_reel_stop 1.00 x1.02
+  61.39  boardFrameImpact
+  61.39  ♪ sfx_reel_stop 1.00 x1.05
+  61.54  boardFrameImpact
+  61.54  ♪ sfx_reel_stop 1.00 x1.05
+  61.58  soundMedusa gazeBeam
+  61.58  ♪ sfx_gaze_beam 0.75
+  61.94  hypnoWatchSettle (await)
+  61.94  soundMedusa orbHit
+  61.94  ♪ sfx_orb_hit_m 1.00
+  62.09  hypnoWatchSettle done 0.15 s
+  62.09  hypnoThrow (await)
+  62.09  medusaAction gaze_dud
+  62.09  soundMedusa annoyed
+  62.42  soundMedusa orbCrack
+  62.42  ♪ sfx_orb_crack 0.85
+  62.79  hypnoThrow done 0.70 s
+  62.79  freeSpinCounterShow
+  62.79  freeSpinCounterUpdate
+  62.79  stopButtonEnable
+  62.79  hypnoWatchClear
+  62.79  soundScatterCounterClear
+  63.69  boardFrameImpact
+  63.69  ♪ sfx_reel_stop 1.00 x0.96
+  63.84  boardFrameImpact
+  63.84  ♪ sfx_reel_stop 1.00 x0.98
+  64.01  boardFrameImpact
+  64.01  ♪ sfx_reel_stop 1.00
+  64.16  boardFrameImpact
+  64.16  ♪ sfx_reel_stop 1.00 x1.02
+  64.29  boardFrameImpact
+  64.29  ♪ sfx_reel_stop 1.00 x1.05
+  64.46  boardFrameImpact
+  64.46  ♪ sfx_reel_stop 1.00 x1.05
+  64.86  freeSpinCounterShow
+  64.86  freeSpinCounterUpdate
+  64.86  stopButtonEnable
+  64.86  hypnoWatchClear
+  64.86  soundScatterCounterClear
+  65.77  boardFrameImpact
+  65.77  ♪ sfx_reel_stop 1.00 x0.96
+  65.86  soundScatterCounterIncrease
+  65.86  soundOnce sfx_scatter_stop_1
+  65.86  ♪ sfx_scatter_land 1.00
+  65.92  boardFrameImpact
+  65.92  ♪ sfx_reel_stop 1.00 x0.98
+  66.09  boardFrameImpact
+  66.09  ♪ sfx_reel_stop 1.00
+  66.22  boardFrameImpact
+  66.22  ♪ sfx_reel_stop 1.00 x1.02
+  66.29  soundScatterCounterIncrease
+  66.29  soundOnce sfx_scatter_stop_2
+  66.29  ♪ sfx_scatter_land 1.00 x1.06
+  66.37  boardFrameImpact
+  66.37  ♪ sfx_reel_stop 1.00 x1.05
+  66.52  boardFrameImpact
+  66.53  ♪ sfx_reel_stop 1.00 x1.05
+  66.93  freeSpinCounterShow
+  66.93  freeSpinCounterUpdate
+  66.93  stopButtonEnable
+  66.93  hypnoWatchClear
+  66.93  hypnoWatchReveal
+  66.93  soundScatterCounterClear
+  67.18  medusaAction fg_gaze
+  67.18  soundMedusa gaze
+  67.18  ♪ sfx_gaze_charge 0.80
+  67.85  boardFrameImpact
+  67.85  ♪ sfx_reel_stop 1.00 x0.96
+  67.99  boardFrameImpact
+  67.99  ♪ sfx_reel_stop 1.00 x0.98
+  68.16  boardFrameImpact
+  68.16  ♪ sfx_reel_stop 1.00
+  68.29  boardFrameImpact
+  68.29  ♪ sfx_reel_stop 1.00 x1.02
+  68.46  boardFrameImpact
+  68.46  ♪ sfx_reel_stop 1.00 x1.05
+  68.59  boardFrameImpact
+  68.59  ♪ sfx_reel_stop 1.00 x1.05
+  68.63  soundMedusa gazeBeam
+  68.63  ♪ sfx_gaze_beam 0.75
+  68.99  hypnoWatchSettle (await)
+  68.99  soundMedusa orbHit
+  68.99  ♪ sfx_orb_hit_s 1.00
+  69.14  hypnoWatchSettle done 0.15 s
+  69.14  hypnoThrow (await)
+  69.14  medusaAction gaze_dud
+  69.14  soundMedusa annoyed
+  69.46  soundMedusa orbCrack
+  69.46  ♪ sfx_orb_crack_2 0.85
+  69.84  hypnoThrow done 0.70 s
+  70.36  medusaAction fg_end
+  70.36  soundMedusa glassesOn
+  70.36  boardFrameGlowHide
+  70.36  freeSpinOutroShow
+  70.36  freeSpinOutroCountUp (await)
+  70.37  ♪ sfx_glasses_on 0.80
+  70.37  ♪ stinger_fg_outro 1.00
+  74.56  freeSpinOutroCountUp done 4.20 s
+  74.56  freeSpinCounterHide
+  74.56  medusaTotalHide
+  74.57  transition portal (await)
+  74.57  soundTransitionBlast
+  74.57  ♪ bgm_base 1.00 loop
+  74.57  ♪ amb_plaza 1.00 loop
+  74.57  ♪ stinger_fg_intro 1.00
+  76.08  freeSpinOutroHide
+  76.91  transition done 2.34 s
+  76.91  drawerUnfold (await)
+  76.91  drawerUnfold done 0.00 s
+  76.91  drawerButtonHide
+  77.54  stopButtonEnable
+watch fixes: none
+page errors: none

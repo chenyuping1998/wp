@@ -39,7 +39,7 @@
 		L2: 'Moon Ticket',
 		L3: 'Diamond Ticket',
 		L4: 'Heart Ticket',
-		S: 'Hypnosis Paddle — Scatter',
+		S: 'Hypno Spiral — Scatter',
 	};
 
 	// No W: a wild in a pay-anywhere game joins every symbol's count at once.
@@ -186,7 +186,7 @@
 				Winning symbols are hypnotised away, and the symbols above fall to replace them; the
 				chain continues until nothing more {T.pays}. When it ends, the Hypnotist may add a pocket-watch multiplier. It
 				only counts if that spin had a win: base game values are
-				{config.hypno.baseValues.join('×, ')}×, and the whole spin's win is multiplied by it. In Free
+				{config.hypno.baseValues.join('×, ')}×; he can add up to {config.hypno.baseMaxThrows} on one spin, and the whole spin's win is multiplied by their sum. In Free
 				Spins he can add up to {config.hypno.freeMaxThrows} at once, values up to
 				{Math.max(...config.hypno.freeValues)}×; they are added to a running total that multiplies
 				the spin. Hypno Spiral {T.payout}s are never multiplied. Max win is capped at

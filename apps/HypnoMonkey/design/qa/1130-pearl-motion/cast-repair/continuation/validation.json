@@ -1,0 +1,14 @@
+{
+  "mg": {
+    "native_motion_count": 8,
+    "native_frame_count": 194,
+    "changed_png": []
+  },
+  "fg": {
+    "native_motion_count": 10,
+    "native_frame_count": 254,
+    "changed_png": []
+  },
+  "production_sources_unchanged": true,
+  "status": "NEEDS_ART"
+}

@@ -1,0 +1,69 @@
+{
+  "devHooks": false,
+  "log": [
+    {
+      "t": 1796051071889,
+      "path": "/wallet/authenticate",
+      "body": {
+        "sessionID": "review1130",
+        "language": "en"
+      },
+      "reply": "round=false"
+    },
+    {
+      "t": 1796051079488,
+      "path": "/wallet/play",
+      "body": {
+        "mode": "BASE",
+        "currency": "USD",
+        "sessionID": "review1130",
+        "amount": 1000000
+      },
+      "reply": "book 43 x1.2 active=true"
+    },
+    {
+      "t": 1796051084607,
+      "path": "/wallet/end-round",
+      "body": {
+        "sessionID": "review1130"
+      }
+    },
+    {
+      "t": 1796051085778,
+      "path": "/wallet/play",
+      "body": {
+        "mode": "BASE",
+        "currency": "USD",
+        "sessionID": "review1130",
+        "amount": 1000000
+      },
+      "reply": "book 6 x0 active=false"
+    },
+    {
+      "t": 1796051092059,
+      "path": "/wallet/play",
+      "body": {
+        "mode": "BASE",
+        "currency": "USD",
+        "sessionID": "review1130",
+        "amount": 1000000
+      },
+      "reply": "book 43 x1.2 active=true"
+    },
+    {
+      "t": 1796051097160,
+      "path": "/wallet/end-round",
+      "body": {
+        "sessionID": "review1130"
+      }
+    }
+  ],
+  "problems": [
+    "WARNING PixiJS Warning:  unknown transform action closePath"
+  ],
+  "networkHosts": [
+    "127.0.0.1:4311",
+    "127.0.0.1:4312",
+    ""
+  ]
+}

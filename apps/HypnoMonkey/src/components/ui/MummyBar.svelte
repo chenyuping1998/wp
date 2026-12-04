@@ -34,7 +34,7 @@
 	// greying them, Spin stays pressable when the balance is short so the player
 	// is told why, the menu's speaker is drawn (no emoji) and its panel is
 	// opaque, and the bar tells the background where the props' row starts.
-	import { GraphicsPath, Matrix } from 'pixi.js';
+	import { GraphicsPath, Matrix, CanvasTextMetrics, TextStyle } from 'pixi.js';
 	import { BUY_ICON } from '../../game/buyIcon';
 	import { Tween } from 'svelte/motion';
 	import { MainContainer } from 'components-layout';
@@ -117,7 +117,11 @@
 	// ── state that decides how everything looks ───────────────────────────────
 	const idle = $derived(context.stateXstateDerived.isIdle());
 	const autoRunning = $derived(stateBetDerived.hasAutoBetCounter());
-	const replay = $derived(stateReplay.enabled);
+	// A replay the game has not taken over (the ReplayIntro card starts the round, there is no
+	// replay-again control) still shows THIS bar — menu, the replay card's six rows, Turbo — with
+	// every betting control gone (uiTheme.customLayoutOwnsReplay; Delft Tulips port 2026-12-04)
+	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
+	const replay = $derived(stateReplay.enabled || bareReplay);
 	const activation = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
 	const hideBuy = $derived(uiTheme.buyBonusHideInFreeSpins && stateUi.freeSpinCounterShow);
 	const cannotAfford = $derived(!stateBetDerived.isBetCostAvailable());
@@ -369,6 +373,44 @@
 		fontSize: size,
 		fill,
 	});
+	// widths measured from the string and its style (a Text's onresize reports the previous,
+	// scaled width — Delft self-check 2026-11-17)
+	const measure = (str: string, style: ReturnType<typeof text>) =>
+		typeof document === 'undefined' ? 0 : CanvasTextMetrics.measureText(str, new TextStyle(style)).width;
+
+	// ── replay: the card's six rows stay on the bar ──────────────────────────
+	// Stake review of Delft Tulips, 2026-12-03: "all required information is
+	// clearly visible during the replay". ReplayIntro.svelte publishes Mode / Base
+	// Bet / Cost Multiplier / Total Bet Cost / Payout Multiplier / Total Win in
+	// stateReplay.summary; while a replay is on screen they take the span of
+	// balance + bet box as a 3×2 grid (Wild Alchemy's bar does the same; 3×2 at
+	// every size keeps the type readable on Popout S too). Ported 2026-12-04.
+	const replaySummary = $derived(replay ? stateReplay.summary : []);
+	const hasSummary = $derived(replaySummary.length > 0);
+	const SUM_X0 = $derived(BAL_X);
+	const SUM_X1 = $derived(CHEV_X + 48);
+	const SUM_COLS = 3;
+	const sumRows = $derived(Math.max(1, Math.ceil(replaySummary.length / SUM_COLS)));
+	const sumCellW = $derived((SUM_X1 - SUM_X0) / SUM_COLS);
+	const SUM_WIN = 0x4fd88a;
+	const sumCaptionStyle = $derived(text(21, GOLD, '700'));
+	const sumValueStyle = (tone?: 'win') => text(31, tone === 'win' ? SUM_WIN : WHITE);
+	// one caption size for the whole grid: the one the longest caption needs
+	const sumCaptionScale = $derived(
+		Math.min(1, ...replaySummary.map((row) => (sumCellW - 18) / Math.max(1, measure(row.label, sumCaptionStyle)))),
+	);
+	const sumValueScale = (value: string, tone?: 'win') =>
+		Math.min(1, (sumCellW - 18) / Math.max(1, measure(value, sumValueStyle(tone))));
+	const sumCell = (i: number) => {
+		// column by column, so each column reads as a pair: mode / base bet, cost
+		// multiplier / total cost, payout multiplier / total win
+		const col = Math.floor(i / sumRows);
+		const row = i % sumRows;
+		// as large as the panel allows (balance + bet box are hidden): Popout S
+		// (400×225) still has to read it
+		const cy = MID + (row - (sumRows - 1) / 2) * 62;
+		return { x: SUM_X0 + sumCellW * (col + 0.5), captionY: cy - 16, valueY: cy + 13 };
+	};
 
 	// ── icons, redrawn off the reference at 5-8x zoom (2026-11-07) ────────────
 
@@ -640,7 +682,7 @@
 		</Container>
 
 		<!-- balance, and the win beside it while one is showing -->
-		<Container x={BAL_X} y={MID} scale={readoutScale}>
+		<Container x={BAL_X} y={MID} scale={readoutScale} visible={!hasSummary}>
 			<Text
 				y={-26}
 				anchor={{ x: 0, y: 0.5 }}
@@ -672,6 +714,7 @@
 		<Container
 			x={BETBOX.x}
 			y={BETBOX.y}
+			visible={!hasSummary}
 			eventMode="static"
 			cursor={idle && !replay ? 'pointer' : 'default'}
 			alpha={idle || autoRunning ? 1 : 0.55}
@@ -707,6 +750,33 @@
 			/>
 		</Container>
 
+		<!-- replay: mode, base bet, multiplier, real cost, payout, total win -->
+		<Container label="bar:replay-summary" visible={hasSummary}>
+			<Graphics
+				draw={(g: PixiGraphics) => {
+					g.clear();
+					for (let c = 1; c < SUM_COLS; c++) {
+						const x = SUM_X0 + sumCellW * c;
+						g.moveTo(x, MID - 60);
+						g.lineTo(x, MID + 60);
+					}
+					g.stroke({ width: 2, color: GOLD, alpha: 0.4 });
+				}}
+			/>
+			{#each replaySummary as row, i (i)}
+				{@const cell = sumCell(i)}
+				<Text x={cell.x} y={cell.captionY} anchor={0.5} scale={sumCaptionScale} text={row.label} style={sumCaptionStyle} />
+				<Text
+					x={cell.x}
+					y={cell.valueY}
+					anchor={0.5}
+					scale={sumValueScale(row.value, row.tone)}
+					text={row.value}
+					style={sumValueStyle(row.tone)}
+				/>
+			{/each}
+		</Container>
+
 		<!-- stake up / down -->
 		{#if !replay}
 			{#each steppers as c (c.k)}
@@ -739,7 +809,9 @@
 		{/if}
 
 		<!-- ── spin ───────────────────────────────────────────────────────── -->
-		{#if replay}
+		{#if bareReplay}
+			<!-- nothing to press: the round plays from the replay card, which comes back after each run -->
+		{:else if replay}
 			<Container x={SPIN.x} y={SPIN.y} scale={0.9}>
 				<ButtonReplay anchor={0.5} />
 			</Container>

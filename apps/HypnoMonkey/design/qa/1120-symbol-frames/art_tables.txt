@@ -1,0 +1,48 @@
+SIZE (sheet fit of the rest drawing onto the shipped art, applied to the whole sheet; within = per-drawing fixed-part check)
+  H1 sheet1: sx 1.0533 sy 0.9597 rot -2.98 deg shift [8.8, 3.5] art px  IoU 0.9149 -> 0.9504 applied True
+  H1 sheet8: sx 1.0375 sy 0.9446 rot -3.49 deg shift [17.3, 4.5] art px  IoU 0.8838 -> 0.9486 applied True
+  H1 within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (1.0081, 1.2, 0.9969, 0.9891), '3': (0.9858, 1.0, 0.9804, 1.0016), '4': (0.9878, 1.0, 0.994, 1.0328), '5': (1.0122, 1.0149, 1.0101, 0.979), '6': (1.0163, 1.0299, 1.0311, 1.0056), '7': (0.998, 1.0149, 1.0017, 0.999)} corrections: {}
+  H2 sheet1: sx 1.0227 sy 0.9018 rot -1.74 deg shift [-5.4, 21.0] art px  IoU 0.8471 -> 0.9366 applied True
+  H2 sheet8: sx 0.9691 sy 0.9254 rot -0.42 deg shift [-7.2, 18.5] art px  IoU 0.8579 -> 0.9197 applied True
+  H2 within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (0.9217, 1.0, 0.9615, 0.8338), '3': (0.9652, 1.0, 1.0103, 0.9962), '4': (0.913, 1.0, 0.9482, 0.8433), '5': (0.8393, 1.0, 0.8864, 0.6032), '6': (0.875, 1.0, 0.91, 0.6541), '7': (0.9464, 1.0, 1.0086, 1.0206)} corrections: {'tip1': [-0.1, -2.0], 'tip2': [6.1, -24.7], 'tip3': [-1.4, -2.7], 'tip4': [27.4, -63.3], 'tip5': [20.1, -61.3], 'tip6': [16.2, -53.3], 'tip7': [-2.6, -3.3], 'tip8': [-0.1, -2.0], '2': 'kept (stick bends: tip-pinned only)', '3': 'kept (stick bends: tip-pinned only)', '4': 'kept (stick bends: tip-pinned only)', '5': 'kept (stick bends: tip-pinned only)', '6': 'kept (stick bends: tip-pinned only)', '7': 'kept (stick bends: tip-pinned only)'}
+  H3 sheet1: sx 1.0157 sy 0.9881 rot -0.06 deg shift [0.0, 1.7] art px  IoU 0.9743 -> 0.987 applied True
+  H3 sheet8: sx 1.015 sy 0.9876 rot -0.06 deg shift [0.0, 1.9] art px  IoU 0.9749 -> 0.9873 applied True
+  H3 within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (1.0023, 1.0, 1.0006, 1.0001), '3': (1.0023, 1.0, 1.0003, 1.0), '4': (1.0, 1.0, 1.0006, 1.0002), '5': (0.993, 0.9984, 0.9991, 0.9993), '6': (1.0, 0.9984, 1.001, 0.9996), '7': (1.0, 1.0, 1.0005, 0.9995)} corrections: {}
+  H4 sheet1: sx 1.0236 sy 0.999 rot 7.33 deg shift [-22.4, -18.9] art px  IoU 0.8109 -> 0.9518 applied True
+  H4 sheet8: sx 0.9848 sy 1.0013 rot 11.0 deg shift [-26.7, -29.4] art px  IoU 0.7545 -> 0.9332 applied True
+  H4 within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (1.0, 1.0, 0.9865, 0.9964), '3': (0.9956, 1.0, 0.9903, 1.0064), '4': (1.0, 0.9956, 1.0018, 0.9871), '5': (1.0, 1.0, 0.9987, 1.0062), '6': (1.0045, 1.0, 0.988, 1.0127), '7': (1.0, 1.0044, 0.9859, 1.0194)} corrections: {}
+  H5 sheet1: sx 1.0549 sy 0.9735 rot 0.04 deg shift [6.1, 2.9] art px  IoU 0.8855 -> 0.9325 applied True
+  H5 sheet8: sx 1.072 sy 0.9349 rot -1.02 deg shift [6.2, 4.4] art px  IoU 0.8431 -> 0.895 applied True
+  H5 within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (1.0049, 0.9948, 0.954, 0.9641), '3': (0.9852, 1.0052, 1.0031, 1.0338), '4': (0.9778, 1.0052, 1.0028, 1.0461), '5': (1.0097, 0.9896, 1.0008, 0.9753), '6': (1.0, 0.9896, 1.0099, 1.0007), '7': (1.0073, 0.9948, 1.0092, 1.004)} corrections: {}
+  S sheet1: sx 1.0124 sy 0.9667 rot 0.5 deg shift [17.4, -1.3] art px  IoU 0.3449 -> 0.9134 applied True
+  S sheet8: sx 0.9892 sy 0.977 rot -0.13 deg shift [22.5, -5.3] art px  IoU 0.2442 -> 0.7765 applied True
+  S within (sil_x, sil_y, ecc_sx, ecc_sy): {'2': (0.9947, 1.0, 0.9952, 0.9974), '3': (0.9982, 1.0, 0.9973, 0.998), '4': (1.0018, 1.0046, 1.0014, 0.9994), '5': (0.9982, 0.9954, 0.9975, 0.9999), '6': (0.9927, 0.9954, 0.9905, 0.9998), '7': (0.9963, 0.9954, 0.993, 0.9995)} corrections: {}
+SOFTNESS (drawing 1 vs shipped at reel size 132 px (1920x1080): grad ratio = crispness, dark ratio = outline weight; 1.0 = same)
+  H1 raw grad 1.093 dark 0.978 diff 29.81  ->  softened (x0.1762) grad 1.074 dark 0.981 diff 29.16
+  H2 raw grad 0.961 dark 0.944 diff 67.18  ->  softened (x0.1633) grad 0.95 dark 0.939 diff 65.99
+  H3 raw grad 0.998 dark 1.04 diff 12.13  ->  softened (x0.1572) grad 0.97 dark 0.997 diff 11.1
+  H4 raw grad 1.002 dark 0.825 diff 37.85  ->  softened (x0.1649) grad 0.973 dark 0.831 diff 36.78
+  H5 raw grad 1.004 dark 1.211 diff 46.69  ->  softened (x0.1587) grad 0.981 dark 1.158 diff 45.25
+  S raw grad 0.996 dark 1.127 diff 32.93  ->  softened (x0.1997) grad 0.967 dark 1.108 diff 31.8
+SWAP JUMP (fixed-part outline distance, art px [median, p95]; reel-size mean level change over the moving region, raw vs softened)
+  H1 outline rest->2 [0.0, 5.8] 7->rest [0.0, 3.56] | d1 vs shipped raw 29.0 soft 28.38 | rest->2 raw 122.53 soft 121.97 | 7->rest raw 59.69 soft 59.08
+  H2 outline rest->2 [2.83, 6.67] 7->rest [3.89, 7.77] | d1 vs shipped raw 67.27 soft 66.01 | rest->2 raw 125.99 soft 124.67 | 7->rest raw 91.43 soft 90.16
+  H3 outline rest->2 [0.0, 0.67] 7->rest [0.0, 0.67] | d1 vs shipped raw 12.15 soft 11.15 | rest->2 raw 16.52 soft 15.59 | 7->rest raw 19.59 soft 18.93
+  H4 outline rest->2 [0.67, 6.15] 7->rest [0.67, 7.21] | d1 vs shipped raw 37.1 soft 35.85 | rest->2 raw 85.07 soft 83.42 | 7->rest raw 57.65 soft 56.17
+  H5 outline rest->2 [0.67, 9.91] 7->rest [1.33, 10.51] | d1 vs shipped raw 40.94 soft 39.66 | rest->2 raw 113.92 soft 112.97 | 7->rest raw 112.08 soft 111.14
+  S outline rest->2 [0.0, 0.0] 7->rest [0.0, 0.0] | d1 vs shipped raw 27.94 soft 26.82 | rest->2 raw 69.18 soft 68.21 | 7->rest raw 52.7 soft 51.79
+KEYING (sheet-level: enclosed pockets cleared, tinted px de-tinted; exported: tinted px before / after the last de-tint)
+  H1 (magenta) sheets {'ref-h1.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h1-hat-pop-1to4-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h1-hat-pop-5to8-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 1, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} detinted {'2': 1, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0}
+  H2 (magenta) sheets {'ref-h2.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h2-lolly-boing-1to4-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h2-lolly-boing-5to8-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} detinted {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0}
+  H3 (green) sheets {'ref-h3.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}, 'h3-crystal-mist-1to4-a.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}, 'h3-crystal-mist-5to8-a.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} detinted {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0}
+  H4 (magenta) sheets {'ref-h4.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h4-bell-ring-1to4-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h4-bell-ring-5to8-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} detinted {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0}
+  H5 (magenta) sheets {'ref-h5.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h5-banana-peel-1to4-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}, 'h5-banana-peel-5to8-a.png': {'ground': 'magenta', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} detinted {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0}
+  S (green) sheets {'ref-s.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}, 's-paddle-wind-1to4-a.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}, 's-paddle-wind-5to8-a.png': {'ground': 'green', 'pocket_px': 0, 'tinted_px': 0}}  export before {'2': 0, '3': 0, '4': 0, '5': 0, '6': 1, '7': 4} detinted {'2': 0, '3': 0, '4': 0, '5': 0, '6': 1, '7': 4} after {'2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0} border alpha 0 rest residue {'2': 27, '3': 28, '4': 28, '5': 30, '6': 28, '7': 29}
+FILES
+  H1 rect [24, -30, 484, 454] size [460, 484] lossy q92 112992 B, lossy static shift p99 2.2, GPU 5343360 B
+  H2 rect [62, 6, 482, 486] size [420, 480] lossy q92 148136 B, lossy static shift p99 2.0, GPU 4838400 B
+  H3 rect [60, 36, 452, 486] size [392, 450] lossy q92 193058 B, lossy static shift p99 4.0, GPU 4233600 B
+  H4 rect [40, 32, 468, 500] size [428, 468] lossy q92 140190 B, lossy static shift p99 3.0, GPU 4807296 B
+  H5 rect [34, -38, 494, 482] size [460, 520] lossy q92 178258 B, lossy static shift p99 3.0, GPU 5740800 B
+  S rect [28, 44, 468, 424] size [440, 380] lossy q92 235060 B, lossy static shift p99 6.0, GPU 4012800 B
+  totals {'files': 36, 'download_bytes': 1007694, 'gpu_bytes': 28976256, 'format': {'H1': 'lossy q92', 'H2': 'lossy q92', 'H3': 'lossy q92', 'H4': 'lossy q92', 'H5': 'lossy q92', 'S': 'lossy q92'}}

@@ -1,0 +1,125 @@
+diff --git a/apps/HypnoMonkey/design/UPLOAD_README.md b/apps/HypnoMonkey/design/UPLOAD_README.md
+index 5a4353eb..4143667e 100644
+--- a/apps/HypnoMonkey/design/UPLOAD_README.md
++++ b/apps/HypnoMonkey/design/UPLOAD_README.md
+@@ -1,6 +1,10 @@
+ # Hypno Monkey
+ 
+-Status 2026-11-12: PUBLISHED front v17 + math v3 (not submitted). Front v17: Dragon Tide self-check fixes ported — the replay card names the mode and shows base bet x cost multiplier = total cost (guideline 174), the unused Stake Engine loader GIFs are gone (275), canvas display:block (no 5 px page overflow), the bet menu's SCROLL FOR MORE shows only while more is below. Math unchanged (v3). The history below is older.
++PUBLISHED 2026-11-18: front v19 (math v3 unchanged; not submitted) — ported from Dragon Tide's Stake review of 2026-11-18. In social play the rules called the game a "pay-anywhere" slot and the reviewer underlined the "pay"; the social build now says "win-anywhere" (Stake's list maps pay → win). design/check_social_words.mjs treated a hyphen as part of a word, so it never saw the "pay" in "pay-anywhere"; a hyphen is now a word boundary (preflight A13). Runtime social audit (XGC/XSC) clean on every screen incl. a negative control.
++
++Status 2026-11-17: PUBLISHED front v18 + math v3 (not submitted). Front v18: shared-package fixes ported from Bounty Blade's 2026-11-17 Engine self-check: a replay URL without a usable `amount` shows a 1.00 stake instead of $0.00 (guideline 172), and a failed sound-sprite load no longer throws (sprite sounds off, the game goes on); plus the bet menu no longer closes on the same touch that opened it (self-check [194], from Static Shift). Math unchanged (v3). ship all clean, preflight 0 FAIL / 3 WARN (A5 emoji glyphs in bar code, A9 internal Medusa ids, B9 big-win loops 3/4/5 are one file — all as in v17). Evidence qa/release-20261117-port/.
++
++Front v17 (2026-11-12): Dragon Tide self-check fixes ported — the replay card names the mode and shows base bet x cost multiplier = total cost (guideline 174), the unused Stake Engine loader GIFs are gone (275), canvas display:block (no 5 px page overflow), the bet menu's SCROLL FOR MORE shows only while more is below. Math unchanged (v3). The history below is older.
+ 
+ Front v9 published 2026-11-03; math remains v1. TOTAL plate uses actual glyph-ink centring and fits values through 15000; five pixel-extraction cases were within 1px. FG bows return to idle instead of the unrelated raised-arm recovery; repeated held big-win cues no longer restart the raise (MG/FG regression added to build). Buy Bonus now uses app-owned illustrated circus-ticket cards: configured 15 spins, 100x/400x, watch ranges and RTP, with unchanged confirmation/affordability flow. Desktop, portrait, 400x225, SC copy and 216 actual-game motion samples checked; 50-frame FG recovery GIF retained. Cast artwork and rig keys remain byte-identical. Uploaded 6 files (5,403,307 bytes), deleted 3 obsolete style/bundle files; 188 unchanged; replan 0 actions. Platform confirms front v9/math v1. Thumbnail/cover remain in the package; platform store art not changed. Evidence: qa/release-20261103-panel-motion/.
+ 
+diff --git a/apps/HypnoMonkey/design/check_social_words.mjs b/apps/HypnoMonkey/design/check_social_words.mjs
+index 74a51ece..3bec4889 100644
+--- a/apps/HypnoMonkey/design/check_social_words.mjs
++++ b/apps/HypnoMonkey/design/check_social_words.mjs
+@@ -100,7 +100,10 @@ const RESTRICTED = {
+ 
+ // longest first so "total bet" is reported rather than the bare "bet" inside it
+ const terms = Object.keys(RESTRICTED).sort((a, b) => b.length - a.length);
+-const pattern = new RegExp(`(?<![\\w-])(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
++// A hyphen is a word boundary here (Stake review 2026-11-18, Dragon Tide): the
++// old lookarounds also excluded '-', so the rules' "pay-anywhere" passed this
++// guard and the reviewer underlined its "pay".
++const pattern = new RegExp(`(?<!\\w)(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
+ 
+ // NOTHING is exempt any more. This used to drop "Stake Engine" before scanning,
+ // on the reasoning that the platform's own name is not a wagering term — and
+diff --git a/apps/HypnoMonkey/src/components/ui/InlineBetMenu.svelte b/apps/HypnoMonkey/src/components/ui/InlineBetMenu.svelte
+index c8dbe08b..4ecb6f7f 100644
+--- a/apps/HypnoMonkey/src/components/ui/InlineBetMenu.svelte
++++ b/apps/HypnoMonkey/src/components/ui/InlineBetMenu.svelte
+@@ -17,9 +17,13 @@
+  let more=$state(false);
+  const checkMore=()=>{more=!!grid&&grid.scrollHeight-grid.scrollTop-grid.clientHeight>4;};
+  const close=()=>stateModal.modal=null;
++ // self-check 2026-11-14 [194] (from Static Shift): the list opens on the bar's pointerup; on touch the same tap's
++ // compatibility click lands ~80 ms later on the backdrop and closed it at once — a backdrop click that soon is ignored
++ let openedAt=0;
++ const closeFromBackdrop=()=>{if(performance.now()-openedAt<450)return;close();};
+  const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight});};
+  const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});};
+- $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();checkMore();});}});
++ $effect(()=>{if(open){openedAt=performance.now();measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();checkMore();});}});
+  const keys=(e:KeyboardEvent)=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){
+   const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+@@ -28,7 +32,7 @@
+ <svelte:window onresize={()=>requestAnimationFrame(measure)} onkeydown={keys}/>
+ {#if open}
+  <div class="bet-layer" style:z-index={zIndex.modal}>
+-  <button class="bet-backdrop" aria-label="Close amount menu" onclick={close}></button>
++  <button class="bet-backdrop" aria-label="Close amount menu" onclick={closeFromBackdrop}></button>
+   <div class="bet-panel" bind:this={panel} role="dialog" aria-modal="true" aria-labelledby="inline-bet-title" tabindex="-1" style:left={`${box.left}px`} style:top={`${box.top}px`} style:width={`${box.width}px`} style:max-height={`${box.height}px`}>
+    <header><h2 id="inline-bet-title">{i18nDerived.betAmount()}</h2><button class="bet-close" aria-label="Close" onclick={close}>×</button></header>
+    <div class="bet-current">{stateUrlDerived.social()?'PLAY AMOUNT':'BASE BET'} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
+diff --git a/apps/HypnoMonkey/src/game/socialTerms.ts b/apps/HypnoMonkey/src/game/socialTerms.ts
+index 2ddc511c..1a7ccd1c 100644
+--- a/apps/HypnoMonkey/src/game/socialTerms.ts
++++ b/apps/HypnoMonkey/src/game/socialTerms.ts
+@@ -44,12 +44,14 @@ export const socialTerms = () => {
+ 		paying: social ? 'awarding' : 'paying',
+ 		payout: social ? 'award' : 'payout',
+ 		payValue: social ? 'award value' : 'pay value',
+-		// The genre name. "pay-anywhere" has no gambling noun in it, so unlike the
+-		// verbs above it needs no social variant — but `scatterPays` would, and is
+-		// deliberately not used: this game's Scatter is the feature trigger, and
+-		// calling the win type "scatter pays" next to a symbol called Scatter is
+-		// the one piece of industry vocabulary players reliably misread.
+-		payAnywhere: 'pay-anywhere',
++		// The genre name. It needs a social variant like the verbs above: Stake
++		// review 2026-11-18 (Dragon Tide) underlined the "pay" in "pay-anywhere" (a
++		// hyphenated compound still contains the restricted word, and Stake's list
++		// maps pay → win). `scatterPays` is deliberately not used: this game's
++		// Scatter is the feature trigger, and calling the win type "scatter pays"
++		// next to a symbol called Scatter is the one piece of industry vocabulary
++		// players misread.
++		payAnywhere: social ? 'win-anywhere' : 'pay-anywhere',
+ 		paylines: social ? 'award lines' : 'paylines',
+ 
+ 		// ── titles ──
+diff --git a/packages/components-shared/src/components/Authenticate.svelte b/packages/components-shared/src/components/Authenticate.svelte
+index db6fe5a2..7e8a310b 100644
+--- a/packages/components-shared/src/components/Authenticate.svelte
++++ b/packages/components-shared/src/components/Authenticate.svelte
+@@ -140,8 +140,13 @@
+ 		const replayCurrency = stateUrlDerived.currency();
+ 		if (replayCurrency) stateBet.currency = replayCurrency;
+ 
+-		stateBet.betAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
+-		stateBet.wageredBetAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
++		// Engine [172]: `amount` is optional and may be missing or junk. A replay
++		// then still shows a stake (1.00, the platform's usual base bet) rather
++		// than "$0.00" beside a non-zero win (Bounty Blade self-check 2026-11-17).
++		const urlAmount = stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER;
++		const replayAmount = Number.isFinite(urlAmount) && urlAmount > 0 ? urlAmount : 1;
++		stateBet.betAmount = replayAmount;
++		stateBet.wageredBetAmount = replayAmount;
+ 		stateBet.activeBetModeKey = stateUrlDerived.mode();
+ 
+ 		// Mirrors authenticate()'s handling. Without it a failed replay request
+diff --git a/packages/utils-sound/src/createSound.svelte.ts b/packages/utils-sound/src/createSound.svelte.ts
+index 3afa1233..3c4168b7 100644
+--- a/packages/utils-sound/src/createSound.svelte.ts
++++ b/packages/utils-sound/src/createSound.svelte.ts
+@@ -27,6 +27,15 @@ function createSound<TSoundName extends string>() {
+ 		// loadedAudio
+ 		loadedAudio = loadedAudioValue;
+ 
++		// The sprite failed to load (a dropped request on a weak connection): no
++		// sprite sounds, but the game must go on. Without this guard `new Howl`
++		// threw out of EnableSound's onMount and the portrait scene stayed black
++		// with no message (Bounty Blade self-check 2026-11-17, H26).
++		if (!loadedAudio || !loadedAudio.src || (Array.isArray(loadedAudio.src) && loadedAudio.src.length === 0)) {
++			console.error('sound sprite missing; sprite sounds disabled', loadedAudio);
++			return { destroy: () => {} };
++		}
++
+ 		const howl = new Howl({
+ 			src: loadedAudio.src,
+ 			sprite: loadedAudio.sprite,

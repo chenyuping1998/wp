@@ -1,0 +1,8 @@
+boot 0 30
+loading screen up: false
+cell px 132
+win {"name":"H5","done":true,"cell":{"x":632,"y":215},"windowTop":152,"overFramePx":21,"startedAt":2,"topPx":131,"nFrames":8,"runs":"f2 x5 | f3 x4 | f4 x5 | f5 x12 | f6 x6 | f7 x6 | rest x29 | none x21","drawingOrder":"234567","holdsRendered":"5,4,5,12,6,6","actMs":633,"framesWithTwoObjectsOnCellDuringDrawing":0}
+scatter landings {"booksServed":[188],"expectedFromBooks":0,"inReveals":0,"incomingInTumbles":0,"loggedSActs":0,"loggedSActsComplete":0,"notComplete":[]}
+acts {"H5#131":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#133":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#135":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#137":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#139":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#141":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#143":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#145":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#147":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#149":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977},"H5#151":{"first":2445,"seq":"234567","startedFrom":"new object","last":2977}}
+ghosts 0 frame ms median/p95/max 16.7 18.6 88.2 >70ms 1 round completed true books served 1
+problems ["WARNING PixiJS Warning:  unknown transform action closePath"]

@@ -1,0 +1,17 @@
+Stone 本次要求：「催眠猴幫我參考pearl storm的圖騰動態還有節奏那些跟整體動態那些全面修改」。你是按 canonical game-reskin house-rules F1 負責角色來源修補的 Claude。你不是唯一在工作的 agent；不要回復、覆蓋或撤銷別人的改動。回覆繁體中文。
+
+Ownership / hard bounds：只能在 /Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/qa/1130-pearl-motion/cast-repair/ 寫檔。可以唯讀專案、canonical skills、工具和既有來源。不要修改 app src、static、角色原層、工具 repo、upload、平台或工作樹其他檔。交可重跑的修補腳本與 READY.md，由協調者驗過再整合。禁止再委派、啟動別的 agent、上傳或 publish。
+
+前端已完成 Pearl Storm 式全 mark 圖騰姿勢與掃光、500ms turbo mark/amount、縮短移動段、背景焦點與舞台反應、violet/gold tease、portal depth、大獎 rAF。數學不變。
+
+真正阻擋交件的是角色舊手圖的畫法與袖口。當前正式 app=/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey。MG 骨架 src/game/hypnoCastData.json；atlas hypnoCastAtlas.json、static/assets/sprites/hypnoCast/mg-atlas.png；來源 design/cast_mg/layers/*.png。FG 同理 hypnoAssistantData/Atlas、fg-atlas、design/cast_fg。read canonical /Users/stone/stake-engine/wp/.claude/skills/game-reskin/references/house-rules.md B8、F1 與 /Users/stone/.codex/skills/spine-character/SKILL.md。純程式可修的 source 掛點/袖口直接修，不生整個新角色。不要靠縮小動作、縮小角色或遮擋掩蓋；不改 bones/IK/620ms event，不從零手寫 Spine JSON。
+
+證據：
+1. design/qa/1130-pearl-motion/limbs-after/mg_limb_report.md 與 mg_limb.json、mg_limb_flags.jpg、mg_limb_strip_gaze.jpg。每 1/60 秒量 painted hand，gaze 指手 -28..-41°（目標 ≤12°）、袖口外露、near pinch hand 0.55..0.58×腕寬。
+2. qc-hub/claude-review/reports/hypno-monkey/20261130-132956-df7daa/（最新 ongoing，sources 不再變）。當前修版 MG far hand 由 official spine-motion-kit pointWithin:6/transitHand:1 authored cue；指手只在 .593..1.235 出現，中間攤手。全部 bone curves/events/attachment geometry 未改。改善了 f31 反折141°，但手圖本身仍彎28°、cuff 太寬。
+3. previous report qc-hub/claude-review/reports/hypno-monkey/20261130-132133-32383a/ (19 findings, many are false/intentional expression swaps or idle→win_big_loop/end offline invalid sequence). 見 MG gaze f0036-arms / f0064-arms 最新版。FG gaze 的63°可能是在量抓錶手張開手指的軸，需看實圖，別盲目改。
+4. 可參考 StaticShift 已修好的 source wrist：/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/cast_v3_加粗_20261110/拆層/slim_far_wrist.py；繪出合適的 pointed-hand direction 或收窄 forearm wrist 的替換圖，跟手圖同步換，不用 handTilt 硬轉骨頭掩蓋圖層錯誤。若建立新附件，從既有 rig/PNG 掛點建立、記錄生成方法，不可改大盜猴或工具 repo。
+
+請在 ownership 資料夾 mirror 必要 source 檔修正，修法可用 Python（Claude 為來源處理端），原生亮/暗底看。檢查 MG/FG 同部位與同類手勢，至少 gaze，以及受修改手圖影響的 react_small/win_big。產出：1) 可重跑且寫入目的地參數化的修補/整合腳本（預設只寫本資料夾，不碰正式）2) 修後 layers/rig variants + 前後局部/組合對照 3) check_limb_pose painted hand 是否改善與未解旗標的真實原因 4) READY.md 清楚列 changed files、純圖修或掛點、驗到哪裡、還缺什麼。不要宣稱只因數值過就角色全部通過。不要為了通過而把真的 defect 當 false positive。
+
+請自主完成可做部分，不要回問 Stone，也不要花時間重做前端或跑整款 build。回報摘要到本資料夾 READY.md。若無法在現有素材下零缺陷，明確寫 NEEDS_ART 與最小具體補畫單，不要硬修出更差的圖。

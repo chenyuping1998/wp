@@ -1,0 +1,27 @@
+book baseThrowWasted at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.09  hotKey
+   0.99  scatterWinsHide
+   1.00  hypnoWatchClear
+   1.00  hypnoWatchReveal
+   1.00  medusaAction gaze
+   1.00  soundMedusa gaze
+   1.00  soundScatterCounterClear
+   1.39  boardFrameImpact
+   1.42  boardFrameImpact
+   1.46  boardFrameImpact
+   1.47  boardFrameImpact
+   1.51  boardFrameImpact
+   1.54  boardFrameImpact
+   1.77  soundMedusa gazeBeam
+   1.84  hypnoThrow (await)
+   2.12  soundMedusa orbHit
+   2.26  medusaAction gaze_dud
+   2.26  soundMedusa annoyed
+   2.58  soundMedusa orbCrack
+   2.96  hypnoThrow done 1.12 s
+   3.58  stopButtonEnable
+page errors: none

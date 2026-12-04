@@ -1,4 +1,34 @@
-# Hypno Monkey — 更新至 2026-10-28
+# 2026-12-04 六列重播卡＋開場遮罩：**PUBLISHED front v27 → v28**（數學 v4 不動）
+Stone 12-04「好」＝把 Delft 12-03 審核要的六列重播卡補進來。照 wp-obsidian Delft 版移植：`components/ReplayIntro.svelte` 改成 DOM 卡（掛在 Game.svelte 的 `</App>` 之後、載入畫面消失後才出現），六列 Mode／Base Bet／Cost Multiplier／Total Bet Cost／Payout Multiplier／Total Win 永遠全顯示（0x、1x 也顯示），社交用 Base Play／Feature Multiplier／Total Play Worth／Final Multiplier；`game/i18nText.ts` 加 16 語 replay* 與 modeBase；`ui/MummyBar.svelte` 重播時六列以 3×2 取代餘額＋下注框（bareReplay，重播沒有下注鈕）；共用 `components-ui-pixi` 加 `customLayoutOwnsReplay`（預設 false，Hypno uiTheme 設 true）；`design/check_social_words.mjs` 加卡片新路徑（反向測試會抓到）。
+同版另修開場遮罩：`EntryReveal.svelte` 原本包在 0.72 倍 MainContainer 裡，全畫面遮罩只蓋左上 72%，每次開遊戲都有一塊硬邊黑塊約 1 秒（Delft 11-23 自查修過，同一修法）。
+驗證（打包版，假 RGS `design/qa/1204-replay/mockrgs_replay.mjs`，照事件編號回正式數學的局）：base 0.5x／0.01 XEC 卡與下注列都是 0.005 SC；免費遊戲 100x 整局（含再觸發）演完卡片回來；超級 400x＋阿拉伯文由右到左；0x 六列；800×600、400×225（卡與開始鈕不用捲動）、390×844；RGS 只收到 /bet/replay，沒有下注或 end-round。截圖在 `design/qa/1204-replay/`。發布後補驗（v28 打包版）：卡片在／播放中／演完回來各按空白鍵和 Enter，RGS 0 個 /wallet 請求；開場遮罩在 390×844、400×225 一般模式都沒有黑塊。400×225、免費遊戲整局、超級＋阿拉伯文是在加遮罩修正前那一版驗的（兩版差異只有遮罩那 2 處）。bundle 規範化差異 30 處全是這兩項；preflight 0 FAIL（A20 由缺變 PASS）、4 WARN 同前。平台 plan 5 傳 3 刪（含 2 個樣式檔）、replan 0。未 commit。
+---
+
+# 2026-12-04 相撲猴審核問題移植：**PUBLISHED front v26 → **v27****（數學不動）
+amount.ts 換官方幣別表（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XCD／加密幣／XRC／WRW）。只換 index.html／version.json／bundle，規範化後 bundle 差異只有這次修改；preflight 0 FAIL（新閘門 A18／A19／B14 PASS）；plan 3 傳 1 刪、replan 0。做法與紀錄 `/Users/stone/stake-engine/docs/review-port-1204/`，規則 house-rules H1c。未 commit。
+---
+
+# Hypno Monkey — 更新至 2026-12-01
+
+## 2026-12-01 — 背景動態（front v26 已發布）
+
+參考 Pearl Storm 的背景分層及 Aurum Tower 的直式物件位置，把催眠猴旗布改為固定繩結、多段翻動，氣球沙袋固定、繩頂受風，螺旋招牌約 15 秒一圈。免費遊戲有暖紫跑光與上方棚光，讀倍數和大獎時退讓。使用遊戲原有獨立底圖與物件，沒有改角色、圖騰、音效、時間表或數學。
+
+同版實際瀏覽器對照含 1280×800、1024×768、390×844。桌機真 book 19 完整跑完 15 手 turbo FG，end-round 成功、回到廣場。建置及 preflight 0 FAIL；舊有三類 WARN 已處置說明。平台 front v26 / math v4，3 檔上傳、1 舊 bundle 移除、re-plan 0。平台商店圖與 approval 未操作。
+
+34.5 秒實機前後對照及驗證在 design/qa/1201-background/。眼前的遊戲效果以這一版為準。
+
+## 2026-11-30 — Pearl Storm 全面動態改版（front v25 已發布）
+
+Stone 確認示意後完成：逐格圖騰的整段彈跳／搖擺／收勢與真實 alpha 掃光、500ms 快轉標記、連消節奏、背景讓焦點、紫金聽牌、入口深度及大獎 rAF 時鐘。MG 三張手部來源由 Claude 修補並同步到 32 層、母圖、Spine images、atlas；官方 stand34 產生 gaze 換手 cue。骨頭／IK／620ms throw 與數學、FG 來源、音效清單未改。正式 MG GIF 已重出 684 格，不再使用舊預覽當新版證據。
+
+18/18 組 Claude 複查完成（US$2.626538／本份上限 US$3），14 項提醒逐項核對原生影格與連續 pose，理由在 `design/qa/1130-finalize/finding-dispositions.json`。正確序列為大獎進場→循環→收尾；全骨接點差 0。painted-hand 的袖口／張指數值旗標保留並逐項說明，未降低門檻。v24→新版四張輪廓差分表共 39 區全部看過，無意外缺口／碎片／接縫。
+
+完整 build／guards、來源同版檢查、桌機 9 本真 book、直式快轉及 production 三局（無 dev hooks）完成。八個視窗比例、選單／購買卡與 production 購買重觸發回歸另在 `extra-built/`。實體手機未測；既有 closePath warning 保留，無 runtime exception。
+
+根目錄 `upload/HypnoMonkey/` 已 stage 並發布 **front v25 / math v4**；只更新 4 檔、刪 1 個舊 bundle，re-plan 0 actions。preflight 0 FAIL／3 WARN，逐條處置見最終報告。thumbnail／cover 同版副本已在包內，平台商店圖尚未手動更新，未新增／移動 approval。v24 備份路徑在 `staging-before.json`。
+
+最新原音原速影片（105.129s）：`design/qa/1130-finalize/video/催眠猴-PearlStorm動態示意.mp4`。最終報告：`design/qa/1130-finalize/報告.md`；API 報告：`qc-hub/claude-review/reports/hypno-monkey/20261130-224530-a3f8a1/`。舊未完成記錄只代表當時進度。
 
 ## 2026-10-30 PP 掉落消除對照與報獎補強
 

@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-	import { Graphics } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { onDestroy } from 'svelte';
 	import { stateBet } from 'state-shared';
 	import { getContext } from '../game/context';
@@ -20,7 +20,6 @@
 	import { tumbleTiming } from '../game/animationTimeline';
 	import { watchDropTiming } from '../game/hypnoWatchTiming';
 	import { planCascadeColumn, gravityProgress, fallDuration, recordSymbolTravel, LANDING_OVERSHOOT, landingOvershoot } from '../game/symbolMotion';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
 	import GoldBurst from './GoldBurst.svelte';
@@ -41,18 +40,11 @@
 	const slotY = (slot: number) => (slot - 0.5) * SYMBOL_SIZE;
 	type Break = { id: number; x: number; y: number; durationMs: number; seed: number };
 	let crumbles = $state<Break[]>([]), contacts = $state<{ id: number; x: number; y: number; durationMs: number }[]>([]);
-	// ATG 戰神賽特: each winner turns into a white light ball that swells and
-	// throws a halo before it bursts
-	let flash = $state<{ cells: { x: number; y: number }[]; alpha: number; swell: number } | null>(null);
-	const drawFlash = (g: PixiGraphics) => {
-		g.clear();
-		if (!flash) return;
-		const { alpha, swell } = flash;
-		for (const cell of flash.cells) {
-			if (swell > 0) g.circle(cell.x, cell.y, SYMBOL_SIZE * (0.5 + 0.28 * swell)).fill({ color: 0xffffff, alpha: alpha * 0.35 * swell });
-			g.circle(cell.x, cell.y, SYMBOL_SIZE * (0.44 + 0.08 * swell)).fill({ color: 0xffffff, alpha });
-		}
-	};
+	// ATG 戰神賽特 / 天使奧丁: each winner turns into a light ball that swells and bursts. As in
+	// Dragon Tide after its review (2026-11-12 "Poor animations": an opaque flat white disc), the
+	// ball is light — an additive warm glow round a bright core, the symbol still showing through
+	// as it brightens — and the burst throws the glow out wide as it fades.
+	let flash = $state<{ cells: { x: number; y: number }[]; alpha: number; swell: number; out?: number } | null>(null);
 
 	/**
 	 * Cells for the watches: the highest fresh cell of a refilled column that is
@@ -100,6 +92,8 @@
 				crumbleMs: timing.clearMs,
 				fallMs: fall(first),
 				columnDelayMs: first.reel * timing.columnStaggerMs,
+				// the caster acts at the burst, in the same beat as the winners blow
+				castDelayMs: timing.restMs + timing.flashMs,
 			});
 			gapMs = drop.gapMs;
 			// A multiplier is the incoming symbol in its slot, sharing the refill clock.
@@ -107,6 +101,7 @@
 				type: 'hypnoWatchDrop',
 				animation: drop.animation,
 				releaseMs: drop.releaseMs,
+				castDelayMs: drop.castDelayMs,
 				pace,
 				drops: cells.map((cell, i) => ({
 					value: watches[i],
@@ -129,7 +124,7 @@
 		context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_wild_explode' });
 		for (const pos of explodingSymbols) board[pos.reel].reelState.symbols[pos.row].symbolState = 'explosion';
 		crumbles = pieces;
-		void (async () => { for (let i = 1; i <= 3 && flash; i++) { await sleep(25); if (flash) flash = { ...flash, alpha: 1 - i / 3 }; } flash = null; })();
+		void (async () => { for (let i = 1; i <= 5 && flash; i++) { await sleep(30); if (flash) flash = { ...flash, alpha: 1 - i / 5, out: i / 5 }; } flash = null; })();
 		const burstAt = performance.now();
 		const refillAt = burstAt + timing.crumbleMs + timing.emptyMs + gapMs;
 
@@ -192,7 +187,21 @@
 </script>
 
 <BoardContainer>
-	<Graphics draw={drawFlash} />
+	{#if flash}
+		{#each flash.cells as cell, i (i)}
+			{@const out = flash.out ?? 0}
+			<Container x={cell.x} y={cell.y}>
+				<!-- the halo: wide and soft, thrown out further by the burst -->
+				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={0xffe3a0}
+					width={SYMBOL_SIZE * (0.95 + 0.4 * flash.swell + 0.8 * out)} height={SYMBOL_SIZE * (0.95 + 0.4 * flash.swell + 0.8 * out)}
+					alpha={flash.alpha * (0.3 + 0.25 * flash.swell)} />
+				<!-- the ball: a bright core that swells with the symbol -->
+				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={0xfffaf0}
+					width={SYMBOL_SIZE * (0.6 + 0.3 * flash.swell)} height={SYMBOL_SIZE * (0.6 + 0.3 * flash.swell)}
+					alpha={flash.alpha * (0.6 + 0.3 * flash.swell)} />
+			</Container>
+		{/each}
+	{/if}
 	{#each crumbles as piece (piece.id)}
 		<GoldBurst {...piece} oncomplete={() => { if (alive) crumbles = crumbles.filter((p) => p.id !== piece.id); }} />
 	{/each}

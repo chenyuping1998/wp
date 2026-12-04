@@ -37,12 +37,17 @@
 	}));
 
 	onMount(() => {
-		const spinId = setInterval(() => {
-			rotation += 0.0045;
-			moteDrift += 0.0016;
-			pulse = 0.5 + 0.5 * Math.sin(Date.now() / 420);
-		}, 16);
-		const burstId = setInterval(() => {
+		const media = matchMedia('(prefers-reduced-motion: reduce)');
+		let raf = 0, last = performance.now(), elapsed = 0, sinceBurst = 0;
+		const tick = (now: number) => {
+			const dt = Math.max(0, Math.min(100, now - last)); last = now;
+			if (!document.hidden && !media.matches) {
+			elapsed += dt; sinceBurst += dt;
+			rotation += .0045 * dt / 16;
+			moteDrift += .0016 * dt / 16;
+			pulse = .5 + .5 * Math.sin(elapsed / 420);
+			if (sinceBurst >= 700 / intensity) {
+				sinceBurst = 0;
 			bursts = [
 				...bursts.slice(-5),
 				{
@@ -52,11 +57,12 @@
 					scale: 0.55 + Math.random() * 0.5,
 				},
 			];
-		}, 700 / intensity);
-		return () => {
-			clearInterval(spinId);
-			clearInterval(burstId);
+			}
+			}
+			raf = requestAnimationFrame(tick);
 		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
 	});
 
 	// 12 golden wedges radiating from the centre, alternating length
@@ -68,21 +74,17 @@
 			const angle = (i / rayCount) * Math.PI * 2;
 			const reach = radius * (i % 2 === 0 ? 1 : 0.78);
 			const halfWidth = Math.PI / rayCount / 1.9;
-			g.beginFill(i % 2 === 0 ? 0xffd75e : 0xffb64d, alpha);
-			g.drawPolygon([
+			g.poly([
 				0,
 				0,
 				Math.cos(angle - halfWidth) * reach,
 				Math.sin(angle - halfWidth) * reach,
 				Math.cos(angle + halfWidth) * reach,
 				Math.sin(angle + halfWidth) * reach,
-			]);
-			g.endFill();
+			]).fill({ color: i % 2 === 0 ? 0xffd75e : 0xffb64d, alpha });
 		}
 		// warm core so the rays melt into the count-up area
-		g.beginFill(0xffe9a8, (0.14 + 0.1 * pulse) * intensity);
-		g.drawCircle(0, 0, radius * 0.34);
-		g.endFill();
+		g.circle(0, 0, radius * .34).fill({ color: 0xffe9a8, alpha: Math.min(1, (.14 + .1 * pulse) * intensity) });
 	};
 </script>
 

@@ -47,28 +47,36 @@ export const medusaAnimations = {
 export type MedusaAnimation = keyof typeof medusaAnimations;
 
 /**
- * One tumble link on a fixed clock, whatever the win size (ATG 戰神賽特
- * transcription, research ATG-Seth-Capture §2, ~2.55 s a link): the winners are
- * framed while the win counts up (mark, 0.95 s), a short hold, each winner goes
- * to a white light ball that swells as the frame fades (glow), it bursts into a
- * gold star whose motes drift up (burst) WHILE the survivors drop into the
- * holes, a short look at the top gaps (empty), then the refill from the top,
- * left to right 50 ms a reel. Turbo keeps the order on a shorter clock.
+ * One tumble link on a fixed clock, whatever the win size.
+ *
+ * Normal play is Dragon Tide's, i.e. 天使奧丁's link (every link 3.0 s, base game and free game
+ * alike, whatever the chain length; Stone 11-18 「參考龍潮」): the winners are framed and act for
+ * 1.30 s (mark) while their amount shows, the frames go and each winner swells to a light ball
+ * (flash, 0.15 s), bursts at 1.45 s (crumble, 0.5 s), the column hangs open 0.15 s (empty), the
+ * refill starts at 2.10 s left to right 50 ms a reel, survivors and new symbols falling together,
+ * lands, and the next link's frames come 0.25 s after the last reel. Turbo keeps our own shorter
+ * clock. (Was the ATG 戰神賽特 2.55 s link until 11-18.)
  */
-export const tumbleTiming = ({ chain = 1, turbo = false, turboLevel = 1 } = {}) => {
-	const scale = (chain >= 4 ? 0.85 : 1) * (turbo ? 0.6 : 1) * (turbo && turboLevel === 2 ? 0.8 : 1);
-	const highlightMs = (turbo ? 120 : 620) * (turbo ? 1 : scale);
-	const stoneMs = (turbo ? 60 : 200) * (turbo ? 1 : scale);
-	const crackMs = (turbo ? 60 : 130) * (turbo ? 1 : scale);
-	const restMs = turbo ? 0 : 200 * scale;
-	const flashMs = turbo ? 70 : 150 * scale;
-	const crumbleMs = (turbo ? 220 : 310) * (turbo ? 1 : scale);
-	/** survivors start dropping this long into the burst */
-	const survivorsAtMs = turbo ? 50 : 100 * scale;
-	const emptyMs = (turbo ? 60 : 150) * (turbo ? 1 : scale);
-	const dropMs = 550 * scale;
-	const columnStaggerMs = (turbo ? 27 : 50) * scale;
-	const settleMs = 150 * scale;
+export const tumbleTiming = ({ turbo = false, turboLevel = 1 }: { chain?: number; turbo?: boolean; turboLevel?: number } = {}) => {
+	const scale = turbo ? 0.6 * (turboLevel === 2 ? 0.8 : 1) : 1;
+	// Pearl Storm's continuous mark → light → burst, with room for our six drawn poses.
+	// The longest turbo act is 483 ms. Keep the FRAME, AMOUNT and ACT together for
+	// 500 ms, for low and premium wins alike; never hide the frame at 240 ms and
+	// silently wait another quarter second for a premium drawing to finish.
+	const highlightMs = turbo ? 180 : 760;
+	const stoneMs = turbo ? 160 : 330;
+	const crackMs = turbo ? 160 : 210;
+	const restMs = 0;
+	const flashMs = turbo ? 70 : 150;
+	// Compress transit, not the readable winner pose: eight turbo links still
+	// fit inside ten seconds, including the complete 0.7x drawn highlights.
+	const crumbleMs = turbo ? 180 : 500;
+	const emptyMs = turbo ? 40 : 150;
+	/** survivors start dropping this long into the burst (normal: with the refill, as one string) */
+	const survivorsAtMs = turbo ? 50 : crumbleMs + emptyMs - 100;
+	const dropMs = turbo ? 450 * scale : 450;
+	const columnStaggerMs = turbo ? 22 * scale : 50;
+	const settleMs = turbo ? 150 * scale : 250;
 	return {
 		scale,
 		highlightMs,

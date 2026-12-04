@@ -1,0 +1,46 @@
+book baseThrowHeavy at 1422x800, rAF 61/s, round over
+   0.01  hotKey
+   0.01  soundPressBet
+   0.01  bet
+   0.01  hypnoWatchClear
+   0.10  hotKey
+   0.98  scatterWinsHide
+   0.98  hypnoWatchClear
+   0.98  soundScatterCounterClear
+   1.38  boardFrameImpact
+   1.41  boardFrameImpact
+   1.44  boardFrameImpact
+   1.48  boardFrameImpact
+   1.49  boardFrameImpact
+   1.53  boardFrameImpact
+   1.83  soundOnce sfx_winlevel_standard
+   1.83  scatterWinsShow (await)
+   2.45  soundTumbleHit
+   2.78  scatterWinsShow done 0.95 s
+   2.78  tumbleRun 18 (await)
+   2.78  hypnoWatchDrop gaze
+   2.78  medusaAction gaze
+   2.78  soundMedusa gaze
+   3.04  scatterWinsHide
+   3.15  soundOnce sfx_wild_explode
+   3.96  soundMedusa gazeBeam
+   4.03  soundOnce sfx_wild_explode
+   4.33  soundMedusa orbHit
+   4.40  tumbleRun done 1.62 s
+   4.40  hypnoWatchSettle (await)
+   4.90  hypnoWatchSettle done 0.50 s
+   4.90  hypnoThrow (await)
+   4.90  medusaAction react_small
+   5.20  soundMedusa orbFly
+   5.46  soundMedusa orbHit
+   7.18  hypnoThrow done 2.28 s
+   7.18  winShow
+   7.18  soundBigWinBlast
+   7.18  soundMedusa laugh
+   7.18  medusaAction win_big
+   7.18  winUpdate (await)
+  12.14  winUpdate done 4.96 s
+  12.14  winHide (await)
+  12.65  winHide done 0.51 s
+  13.28  stopButtonEnable
+page errors: none
