@@ -4,7 +4,7 @@
 // (rgs_url=mock.local) in the page itself, the way the live RGS does: /wallet/play debits the bet,
 // /wallet/end-round credits the win.
 //
-//   node record_clip.mjs --front upload/DragonTide/frontend --book run/book.json --out run \
+//   node record_clip.mjs --front upload/PearlStorm/frontend --book run/book.json --out run \
 //        [--book2 run/other.json] [--size 1280x720] [--secs 60] [--every 2] [--balance 1000] [--bet 1] \
 //        [--steps "wait:10000,click,wait:3500,click,wait:3000,rec,wait:1500,space"]
 //

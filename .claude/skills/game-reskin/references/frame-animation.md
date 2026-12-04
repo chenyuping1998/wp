@@ -49,7 +49,7 @@ $P $T strip frames --order f1,f2,f3,f4,f5,f6,f7,f8 --out onion.jpg --onion
 ```
 
 - 錨點：原地動作（站、擲、倒）用 `base_mid`（腳底中點）；往畫面右衝刺用 `back_left`（後腳），往左用 `back_right`。畫布預設 1400×800、地面線 760，錨點 x 700。
-- 洋紅去背內建（和 `new-games/wild-alchemy/art/tools/key_magenta.py` 同一套）。兩個人黏在一起時自動在最細的直欄切開；掉下來的斗笠、甩出去的刀等散件歸給最近的人。
+- 洋紅去背內建（和 `new-games/aurum-tower/art/tools/key_magenta.py` 同一套）。兩個人黏在一起時自動在最細的直欄切開；掉下來的斗笠、甩出去的刀等散件歸給最近的人。
 - **比例**：同一張圖裡的人通常同比例，但不同張常差 5–11%（連擲第 4 張大 11%；兩人一張的圖比四人一張的大約 10%）。`split` 會提示身高差超過 8%——但蹲、跪、倒的姿勢本來就矮，所以**要用同一個部位比**（臉、斗笠寬、前臂長），確定是比例錯了才用 `--scale` 重切那一張。斗笠歪掉、手臂擋住時斗笠寬不可靠。
 - **順序**：生出來的姿勢不一定照需求單排（對決出刀的第 7、8 張畫在身體另一側）——照實際姿勢重排播放順序，不要硬照編號。
 - 看 `onion.jpg`（每格疊上一格半透明）：腳有沒有跳、相鄰兩格的差距是否平均。
@@ -135,7 +135,7 @@ Stone：「我們圖騰都太靜態」→ 試兩個圖騰 → 看 8 張的影片
 - **收圖後用通用腳本** `scripts/symbol_frames.py`（每款寫一個小的 `process.py`，範本：Bounty `round2/process.py`、Static Shift／Plumed Altar／Pickle Panic 各自資料夾裡的）：切格 → 對位 → 靜態區用原圖 → 疊回遊戲加的字 → 連續格總覽與預覽影片。對位的定案（試過四種，前三種都歪）：一張四格的，**每張圖的靜止格用外框＋ECC 對整個原圖取比例**（生圖端畫的比例本來就差幾 %，鄰格相碰時寬度會被切，所以看高度），其餘各格用不動部位的遮罩平方差比對定位；整張卡與剛體物件（一張三格）直接用外框對外框。不動部位要選「每一格都長一樣」的地方：炸圈放在籃子裡，籃子上半就不算（拋起時是空的），只取籃底。
 - **會動的部分太小就不要做成逐格**：Bounty 的 WILD 只有苦無的紅布尾在動，從生圖切下來是碎的，最後沒進遊戲。動作要動到圖騰的主體；牌子這種剛體要有戲，就畫整張的反應。
 - 飛出去的東西要算畫布：遊戲畫布是圖騰方框四邊各多 64 px（384 → 512），Pickle 的炸圈拋到最高時超出頂邊。提示詞寫明最高到哪裡，或接進遊戲時加高畫布。
-- 各款的生圖單（都可以當範本）：`new-games/bounty-blade/art/2026-11-19-symbol-frames/build_order.py`＋`round2/`；`wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/`；`new-games/obsidian-sun/art/2026-11-19-symbol-frames/`；`wp-banandit/apps/PicklePanic/design/圖騰逐格_20261119/`。
+- 各款的生圖單（都可以當範本）：`new-games/bounty-blade/art/2026-11-19-symbol-frames/build_order.py`＋`round2/`；`wp-banandit/apps/StaticShift/design/圖騰逐格_20261119/`；`new-games/delft-tulips/art/2026-11-19-symbol-frames/`；`wp-banandit/apps/PicklePanic/design/圖騰逐格_20261119/`。
 - **接進遊戲後必查的六件事（Pickle Panic 11-19/20 front v21；第 6 件 Bounty Blade 11-20 front v16；都實際發生過）**：
   1. **動作會不會被下一件事切掉**。落地／中獎動作約 0.5 s，下面三個都會在輪子停後 0.2–0.3 s 就清掉動作或蓋住那格：沒中獎的免費遊戲下一手的 reveal、自動下注／按住空白鍵的下一局、收集演出（把罐子的複本從盤面拿走）。做法：`symbolFrameAct.ts` 記「所有落地／中獎動作演完的時刻」（`actsRemainingMs()`），這三處開頭先等它（最多一個動作長）；玩家自己按的下一局不等，待機動作不算。驗收：整場免費遊戲＋按住空白鍵連轉，逐格記錄每個動作要 2→7 全到（Pickle `design/qa/1119-symbol-frames/film.mjs` 的 `land`、`hold` 模式＋`analyze.py`）。任何一款的打包版都可以用 `new-games/_symbol-frames-rollout/actlog.mjs`＋`summarize.py` 量（只記錄不截圖；`bonus` 整場免費遊戲、`hold` 按住空白鍵連轉；一格畫好幾層的遊戲會自動合併成「每格一個動作」）。11-20 用它回查：Static Shift 免費遊戲收音機包 22/63、Wild 5/18 被切（中獎會把動作從第 2 張重播也算），Bounty Blade 只有連轉被切，Plumed Altar 沒事。
   2. **動作超出格子會被盤面遮罩切平**（最上排的漢堡、炸圈、罐蓋）。動作播放時把那格搬到中獎用的不遮罩層（Pickle `frameActLive.svelte.ts`＋`ReelSymbol liftForAct`），開轉前先放回去。

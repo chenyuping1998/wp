@@ -83,7 +83,7 @@ starting it and never run two at once.
 
 If `run.py` hangs joining a worker on a large mode (the Manager return is too
 big), merge the temp files instead of re-running:
-`math-sdk/games/wild_alchemy/design/finish_run.py` is the worked example, and
+`math-sdk/games/aurum_tower/design/finish_run.py` is the worked example, and
 `smoke_run.py` beside it is the small-sample check to run on any self-invented
 mechanic before it is written into the SPEC.
 
@@ -335,5 +335,5 @@ the house rule on permission and memory before planning repeated runs.
 
 - `stakecli check_math_compliance` 的 2 星上限：ETL 40x ≤ 0.8、ETL 10,000x ≤ 0.6、ETL sum ≤ 1.3、base 標準差 ≤ 50、CVaR ≤ 700（3 星分別 0.9／0.8／1.5／60／800）。我們每款都要 2 星＋3 星都過（preflight B4）。
 - ETL 40x 大約等於「40 倍以上的贏分佔的 RTP」。把 RTP 從主遊戲小獎搬進 FS（FS 平均變大）會直接把它推過 0.8：Plumed Altar base 標準差 34.6 那版 ETL40 0.887，只剩 3 星。
-- 做法：FS 的 RTP 比例維持原本附近，改 FS 內的分佈形狀——FS 的小結算（<40x，不算進 ETL 40x）權重加大、1000x+ 權重大幅加大，主遊戲中獎率略降。同樣 base 標準差 33.5 時 ETL40 0.693。調法與表在 `math-sdk/games/obsidian_sun/game_optimization.py` 的 `BASE_V3`。
+- 做法：FS 的 RTP 比例維持原本附近，改 FS 內的分佈形狀——FS 的小結算（<40x，不算進 ETL 40x）權重加大、1000x+ 權重大幅加大，主遊戲中獎率略降。同樣 base 標準差 33.5 時 ETL40 0.693。調法與表在 `math-sdk/games/delft_tulips/game_optimization.py` 的 `BASE_V3`。
 - 只重排權重、不重跑模擬時，最佳化器要 `library/lookup_tables/lookUpTable_<mode>.csv`＋`Segmented`＋`library/forces/force_record_<mode>.json`；複製來的遊戲若只帶 publish 檔，要從來源遊戲的 library 複製（先逐筆比對贏分相同）。SDK 的 `execute_all_tests` 對購買模式的 etl 警告沒按價格換算，以 stakecli 為準。

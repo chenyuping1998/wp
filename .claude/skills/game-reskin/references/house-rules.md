@@ -157,13 +157,13 @@
 - **做法與坑**：`references/frame-animation.md`「圖騰也可以用」；實例與腳本 `new-games/bounty-blade/art/2026-11-19-symbol-frames/`；遊戲端 `symbolFrameAct.ts`＋`SymbolArt.svelte`（陰影、描邊要跟著換）。`check_symbol_idle.mjs` 認得 `frames: true`；`preflight.py` A14 沒找到逐格動作會 WARN。
 - **驗收**：先做「現在版｜逐格版」並排影片（1920 實際大小＋放大，放在完整盤面上）；接進遊戲後在真的渲染器看停盤、中獎、落地、turbo，桌機與直式。一個圖騰約 2 張生圖、180 KB、GPU 4 MB。
 
-**C2. MG、FG 背景都要有自己會動的東西**（10-20），慢慢平移不算。**背景交件要拆物件**（11-09）：每個會動的東西一張 PNG，共用 1920×1080 畫布（火焰、蒸氣、粒子、擺動的物件、遠景月亮…），前端一層一層動。圖層清單先寫進 ART_REQUEST（範本：`new-games/wild-alchemy/SPEC.md` §3.1）。不要再用「從平面底圖裁一塊出來動」的做法。會動的東西不放在盤面後面、不放在角色後面。**每種寬度都要數得到**：桌機、16:10、4:3、直式在 MG 和 FG 各自看得到至少 3 樣在動的東西；直式要有自己的底圖或物件位置（Static Shift 11-13 被評「background too static」：只有側帶兩樣在動、直式全關、MG 和 FG 同一張底圖）。MG、FG 不可共用底圖檔。
+**C2. MG、FG 背景都要有自己會動的東西**（10-20），慢慢平移不算。**背景交件要拆物件**（11-09）：每個會動的東西一張 PNG，共用 1920×1080 畫布（火焰、蒸氣、粒子、擺動的物件、遠景月亮…），前端一層一層動。圖層清單先寫進 ART_REQUEST（範本：`new-games/aurum-tower/SPEC.md` §3.1）。不要再用「從平面底圖裁一塊出來動」的做法。會動的東西不放在盤面後面、不放在角色後面。**每種寬度都要數得到**：桌機、16:10、4:3、直式在 MG 和 FG 各自看得到至少 3 樣在動的東西；直式要有自己的底圖或物件位置（Static Shift 11-13 被評「background too static」：只有側帶兩樣在動、直式全關、MG 和 FG 同一張底圖）。MG、FG 不可共用底圖檔。
 
 **C3. 大圖騰一律有框，和小圖同一款、同樣大小**（10-28），即使參考的原版大圖騰沒框。寫進符號需求單。
 
 **C4. 符號上帶的數值每一階都讀得到**（10-20，Sushi Monkey 銅字在銅盤上＝什麼都看不到）。挑數字圖時就比字色和底色；說明頁列出每一個可能的數值，圖示和盤面上落下的樣子一致（含徽章）。
 
-**C6. Scatter 一眼就要認得出是特殊圖騰**（11-11，Stone：龍潮「sc 辨識度不足，認不出來是特殊圖騰」，同一天 Wild Alchemy「SC 辨識度要高一點，像龍潮那樣，以後要記得」）。Scatter 不可以和其他符號同一種外形（同樣的方卡、同樣的牌框）。做法照龍潮 `wp-dragon/apps/DragonTide/design/scatter_badge/build_scatter_badge.py`：主圖放在**放射星盤**上（輪廓不是方的），下方加**紅色 SCATTER 緞帶**（用這款的標題字型，淺字墨邊）。顏色從這款自己的色票取；有「金箔只給 WILD」之類的規則時，星盤改用赭色／銅綠，亮度仍要低於 WILD、高於人物。符號需求單第一版就寫進去（外形不同、帶 SCATTER 字），收圖時在 66 px 盤面大小和全部符號並排看。2×2 以上的大 Scatter 用同一張圖放大。驗：盤面截圖（桌機＋直式）裡一眼能指出每一個 Scatter。
+**C6. Scatter 一眼就要認得出是特殊圖騰**（11-11，Stone：龍潮「sc 辨識度不足，認不出來是特殊圖騰」，同一天 Wild Alchemy「SC 辨識度要高一點，像龍潮那樣，以後要記得」）。Scatter 不可以和其他符號同一種外形（同樣的方卡、同樣的牌框）。做法照龍潮 `wp-pearl/apps/PearlStorm/design/scatter_badge/build_scatter_badge.py`：主圖放在**放射星盤**上（輪廓不是方的），下方加**紅色 SCATTER 緞帶**（用這款的標題字型，淺字墨邊）。顏色從這款自己的色票取；有「金箔只給 WILD」之類的規則時，星盤改用赭色／銅綠，亮度仍要低於 WILD、高於人物。符號需求單第一版就寫進去（外形不同、帶 SCATTER 字），收圖時在 66 px 盤面大小和全部符號並排看。2×2 以上的大 Scatter 用同一張圖放大。驗：盤面截圖（桌機＋直式）裡一眼能指出每一個 Scatter。
 
 **C5. 大獎等級對照表要和數學的 winLevel 對上**（11-10，Dragon Tide）。數學用 1–5 級、前端沿用 base 的 10 級對照 → 獎牌顯示錯。換 base 或換數學時查 `setWin.winLevel` 的定義和前端的對照表是同一套，並強制每一級各看一次。
 
@@ -173,7 +173,7 @@
 
 **D1. 換皮的 UI 版面照「最近一款已過審的姊妹作」**（10-25，Stone：「不要每次都不一樣」）。下注列底板與圖示比例（整個畫布的圓盤，圖示才夠大）、Buy Bonus 底板幾何、盤面比例與位置、角色擺放規則都一樣，只有皮（配色、圖、字）不同。FG 開場的盤面大小要和 MG 一樣；feature 長出來的列不能讓開場盤面變小或角色變大。驗：過審款與新款同視窗並排截圖（1280×720、390×844），MG、下注列、FG 開場各一張。
 
-**D2. 下注列預設用第三版（v3 `MummyBar`，像酸黃瓜那樣）**（11-11，Stone：「以後 UI 都先預設那樣」；取代 11-07 的「每款都問，不預設」）。新遊戲和換皮一開始就套 v3，穿上該款自己的配色和圖；Stone 指定別的版本才換。最新、修過最多範本問題的參考實作：酸黃瓜 `wp-banandit/apps/PicklePanic`（沒有共用鉤子的 worktree，自己掛 UI 根）、催眠猴 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`（有共用鉤子）、龍潮 `wp-dragon/apps/DragonTide`。版本對照：v1 共用 `components-ui-pixi`；v2 GB 系 platformUx；v3 `MummyBar`（連在一起的浮動主控台）；v4 `SplitBar`（左下購買＋選單、底部三塊讀數、右下轉動＋turbo／auto）。Stone 要換成別版時，**先給他看版本截圖確認是哪一版**（催眠猴整套做完 v4、修完範本、打包好，當晚 Stone 看到的參考截圖其實是 v3，整輪改掉）。範本與移植步驟在 yuping 的主線：`git -C wp show origin/main:tools/ui-bar-v4/README.md`（本機 `capo-turf-hardtime` 分支沒有這個資料夾）；修好範本問題的 v3 在 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`。移植需要共用鉤子 `uiTheme.customLayout`（各 worktree 不一定有，逐段移植，不整包複製 packages）。**範本本身的已知問題，套用時一併修**：
+**D2. 下注列預設用第三版（v3 `MummyBar`，像酸黃瓜那樣）**（11-11，Stone：「以後 UI 都先預設那樣」；取代 11-07 的「每款都問，不預設」）。新遊戲和換皮一開始就套 v3，穿上該款自己的配色和圖；Stone 指定別的版本才換。最新、修過最多範本問題的參考實作：酸黃瓜 `wp-banandit/apps/PicklePanic`（沒有共用鉤子的 worktree，自己掛 UI 根）、催眠猴 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`（有共用鉤子）、龍潮 `wp-pearl/apps/PearlStorm`。版本對照：v1 共用 `components-ui-pixi`；v2 GB 系 platformUx；v3 `MummyBar`（連在一起的浮動主控台）；v4 `SplitBar`（左下購買＋選單、底部三塊讀數、右下轉動＋turbo／auto）。Stone 要換成別版時，**先給他看版本截圖確認是哪一版**（催眠猴整套做完 v4、修完範本、打包好，當晚 Stone 看到的參考截圖其實是 v3，整輪改掉）。範本與移植步驟在 yuping 的主線：`git -C wp show origin/main:tools/ui-bar-v4/README.md`（本機 `capo-turf-hardtime` 分支沒有這個資料夾）；修好範本問題的 v3 在 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`。移植需要共用鉤子 `uiTheme.customLayout`（各 worktree 不一定有，逐段移植，不整包複製 packages）。**範本本身的已知問題，套用時一併修**：
 1. `{#if open}` 的點擊攔截層會蓋在下注列上面 → 自動轉面板和 Spin 點不到。改成常駐、用 `visible`／`eventMode` 切換。
 2. turbo 第二段的「2」墨色畫在墨色上 → 看不見。
 3. hover 用 `e4e4e4` 灰 → 改主題色（`preflight.py` 會掃）。
@@ -198,7 +198,7 @@
 2. **寬盤面要限寬**，兩側各留約畫面寬 20% 給人物（Bounty 用 `BOARD_MAX_W 0.58`）；4:3 也照這樣，人物照樣出現。
 3. **人物約畫面高一半**（Wild Alchemy 1440×900 時 0.52），和盤框之間留約畫面寬 3% 的空隙，腳底對齊盤框下緣；FG 的計數牌／進度條從畫面頂端排，不從盤面頂端（盤面下移時會把人物擠小）。
 4. **下注列的每顆按鈕都要落在底板裡**：底板是有端蓋的圖（九宮格）時，選單鈕、自動轉、加速不能壓在端蓋上 → 內容整組內移、底板加長，兩端留邊。看最近幾款 v3（酸黃瓜、Wild Alchemy）的右端怎麼收。
-驗：和 Wild Alchemy（`new-games/wild-alchemy/qa/runs/built_1113_desk/00-board.png`）同尺寸並排截圖，1920×1080、1440×900、1280×720、4:3，MG 和 SFG（計數牌＋進度條）各一張；下注列放大看兩端。**版面一改就先對照，再上傳。**
+驗：和 Wild Alchemy（`new-games/aurum-tower/qa/runs/built_1113_desk/00-board.png`）同尺寸並排截圖，1920×1080、1440×900、1280×720、4:3，MG 和 SFG（計數牌＋進度條）各一張；下注列放大看兩端。**版面一改就先對照，再上傳。**
 
 **D8. 畫面上的框和牌不用程式畫線，用這款自己的手繪零件拼**（11-26，Engine 審核文件把「邊框效果」和標準字型、漸層、emoji 列在一起，算通用 AI 素材；相撲猴 v41–v43）。
 - 範圍：中獎格框、FS 計數牌、預中框、各種讀數牌和標籤。
@@ -225,7 +225,7 @@
 
 **E5. 社交版（social=true）的禁用字，藏在連字號複合字裡也算**（11-18，龍潮被退：規則「a 6×5 pay-anywhere video slot」的 pay 被圈出來）。Stake 的對照表 pay → win，所以社交版寫「win-anywhere」；buy-in、pay-out 同理。
 - 為什麼自檢 0 筆：兩支檢查（各遊戲 `design/check_social_words.mjs`、`stake-engine-slot/scripts/social_text_audit.js`）都用 `(?<![\w-])…(?![\w-])`，把連字號當成字的一部分。現在連字號算斷字，`social_text_audit.js` 也補了動詞變化（buys、costs、payouts、wagers…）。
-- 舊 worktree 的 `check_social_words.mjs` 還是舊寫法：送審前換成新的（`wp-dragon/apps/DragonTide/design/check_social_words.mjs`），preflight A13 會擋。
+- 舊 worktree 的 `check_social_words.mjs` 還是舊寫法：送審前換成新的（`wp-pearl/apps/PearlStorm/design/check_social_words.mjs`），preflight A13 會擋。
 - 相信 PASS 之前先做反向測試：在畫面上塞一段「a pay-anywhere slot」，確定稽核會 FAIL。
 - runtime 稽核要掃到每個畫面，包括以前漏過的：FS 結算面板（一路點到結束，每 3 秒掃一次＋截圖）、下注選單、餘額不足提示（餘額要在登入前就設低）、重播卡。
 
@@ -286,7 +286,7 @@
 - 全名查不到同名不夠：龍潮全網查無同名仍被退。審核沒說撞哪一款，我們推測（未證實）是 Stake 上同為海神題材的 Poseidon's Tide、Atlantis Tides（後者也是 Stake Engine 遊戲）共用了「Tide」。
 - 做法：全名＋每個實字各查一次 `site:stake.com "<字>"` 和 slotcatalog。同題材的 Stake 遊戲已經在用的字不要用；不用系列字（Megaways、XWays、Enhanced、Boosted、RTP、Gates of…、…Bonanza），也不要「題材＋WILD」。候選名附查詢結果，用 AskUserQuestion 讓 Stone 選（問卷第 2 題）。
 - **先查 Stake 上有沒有同名或近同名**（11-25 補）：Stake sitemap 有 Chaos Kings 的 *Dragon Tide*（`chaoskings-dragon-tide`，海龍題材）和 Pulse Gaming 的 *Wild Alchemist*——我們兩次因名字被退都對得上 Stake 上的同名／近同名，比「共用一個字」更像真正原因（Chaos Kings 那款上架日期未查證）。做法：抓 Stake sitemap 的遊戲 slug 清單，全名與每個字都 grep 一次；`site:stake.com` 搜尋常被搜尋引擎忽略，不能當證據。
-- 改名範圍：logo 只重做字（`wp-dragon/apps/DragonTide/design/logo_pearlstorm/build_logo_pearlstorm.py`，亮底、暗底都放大看，飄帶和捲軸要接回、不留舊字殘片）；名牌、規則標題與內文、購買面板，以及任何沿用舊名的字（例：「THE DRAGON TIDE」）；送審描述、README。ship.sh 的殘字檢查加上舊名，preflight 的 `--source-names` 也帶舊名。Studio 標題由 Stone 在後台改；slug、資料夾、gameID 不動。
+- 改名範圍：logo 只重做字（`wp-pearl/apps/PearlStorm/design/logo_pearlstorm/build_logo_pearlstorm.py`，亮底、暗底都放大看，飄帶和捲軸要接回、不留舊字殘片）；名牌、規則標題與內文、購買面板，以及任何沿用舊名的字（例：「THE DRAGON TIDE」）；送審描述、README。ship.sh 的殘字檢查加上舊名，preflight 的 `--source-names` 也帶舊名。Studio 標題由 Stone 在後台改；slug、資料夾、gameID 不動。
 
 **G8. Engine Network 遊戲要有媒體素材包，沒有就上不了線**（2026-12-03，Engine 公告「Media assets will soon be required for all Network games」；Stone 當天決定只有走 network 的做）。
 - **先分清發行範圍**（官方 Distribution 頁，12-03 讀）：送審第一次就要選「只上 Stake」（Only on Stake）或「Stake 和 network」；核准後固定，只上 Stake 的之後不能改走 network。**network 遊戲不可以是我們任何一款的換皮或複製**，所以換皮一律只上 Stake，network 只會是全新原創。開工問卷第 2b 題問定，寫進 SPEC，並在 `upload/<Game>/README.md` 寫一行「發行範圍：Only on Stake」或「發行範圍：network」（preflight B12 讀這一行）。

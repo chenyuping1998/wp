@@ -288,7 +288,7 @@ def check_social_guard(app: Path) -> None:
     code = "\n".join(l for l in read(f).splitlines() if not l.lstrip().startswith(("//", "*", "/*")))
     if "(?<![\\\\w-])" in code or "(?![\\\\w-])" in code:
         add("FAIL", "A13", "check_social_words.mjs 跳過連字號複合字（pay-anywhere、buy-in 抓不到）",
-            "換成 wp-dragon/apps/DragonTide/design/check_social_words.mjs 的 (?<!\\w)…(?!\\w)（house-rules E5）")
+            "換成 wp-pearl/apps/PearlStorm/design/check_social_words.mjs 的 (?<!\\w)…(?!\\w)（house-rules E5）")
     else:
         add("PASS", "A13", "check_social_words.mjs 把連字號當斷字")
 

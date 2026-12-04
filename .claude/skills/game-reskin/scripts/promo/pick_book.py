@@ -6,7 +6,7 @@ lookup weight, and the post must say how common a win this size is. Books are st
 `zstd -dc`, never loaded whole (8 GB Mac).
 
   # how common is a payout, and extract one book for record_clip.mjs
-  pick_book.py upload/DragonTide --mode bonus --id 7168 --out /tmp/run/book.json
+  pick_book.py upload/PearlStorm --mode bonus --id 7168 --out /tmp/run/book.json
 
   # search: every --find substring must appear in the book's JSON line; payout range in x
   pick_book.py upload/BountyBlade --mode bonus --find '"duel"' --min 50 --max 400 --limit 10

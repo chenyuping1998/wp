@@ -540,7 +540,7 @@ are easiest to leave in by accident. Match the NEW theme in:
     2026-11-09: 「背景也要做動態，可以先拆物件」).** One PNG per moving thing on a
     shared 1920×1080 canvas (flames, steam, particles, a swinging object, a far
     moon…), listed in the ART_REQUEST before generation
-    (`new-games/wild-alchemy/SPEC.md` §3.1 is the template); the frontend
+    (`new-games/aurum-tower/SPEC.md` §3.1 is the template); the frontend
     animates layer by layer. Cutting patches out of a flat approved plate
     (masks and measured positions in a `bg_fx_meta.json`, as Pickle Panic and
     Hard Time's SceneLife did) is only for a game whose plates already exist.

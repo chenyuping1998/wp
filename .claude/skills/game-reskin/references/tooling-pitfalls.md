@@ -24,8 +24,8 @@
 | `wp/` | `capo-turf-hardtime` | Capo Nostra、Turf War、Hard Time、Deadwood Express（Capo 系） |
 | `wp-banandit/` | `go-banandit` | Go Banandit、Sushi Monkey、Pickle Panic、Static Shift、Sumo Monkey（Banandit 系） |
 | `wp-hypno/` | `hypno-monkey` | Hypno Monkey（Medusa Gaze 系） |
-| `wp-dragon/` | `dragon-tide` | Dragon Tide（Hypno 系） |
-| `wp-alchemy/` | `alchemy` | Wild Alchemy（Hard Time 系） |
+| `wp-pearl/` | `dragon-tide` | Dragon Tide（Hypno 系） |
+| `wp-aurum/` | `alchemy` | Wild Alchemy（Hard Time 系） |
 
 動工前先 `git -C wp worktree list` 確認，表會過期。
 
@@ -54,7 +54,7 @@
 - 做完就關掉自己開的 server 和背景程序，不要留著「以備不時之需」。
 
 - **`design/stage_frontend.py` 只會新增與更新，不會刪**：build 已經沒有的檔會一直留在 `upload/<Game>/frontend/assets/`。Wild Alchemy 換皮後第一次重新 stage，還帶著 `castLayers/` 和十個 `hardTime*` 資料夾（ship.sh 的舊資料夾檢查擋下）。Wild Alchemy 那份已加「build 沒有就刪」；從別款複製這支腳本時把這段一起帶走，stage 完看 `ls upload/<Game>/frontend/assets`。
-- 打包好的 bundle 沒有 dev 掛鉤（`window.__ef` 之類），`replay_cdp.mjs`／`shot_ui_cdp.mjs` 開不了選單。要看 build 出來的東西是不是真的能玩，用只送鍵盤與滑鼠的腳本對 playtest（`new-games/wild-alchemy/qa/built_play_cdp.mjs`：點掉開場卡、按空白鍵轉幾局、記錄例外、HTTP 錯誤與連到的主機）。
+- 打包好的 bundle 沒有 dev 掛鉤（`window.__ef` 之類），`replay_cdp.mjs`／`shot_ui_cdp.mjs` 開不了選單。要看 build 出來的東西是不是真的能玩，用只送鍵盤與滑鼠的腳本對 playtest（`new-games/aurum-tower/qa/built_play_cdp.mjs`：點掉開場卡、按空白鍵轉幾局、記錄例外、HTTP 錯誤與連到的主機）。
 
 ## 隱藏窗格會降速：量測與截圖一律用獨立 headless Chrome
 
@@ -76,8 +76,8 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - **`Page.captureScreenshot` 在 WebGL 頁面會卡死。** 改在頁面內用 pixi 取圖再丟給本機小 sink：
   `app.renderer.extract.canvas({target: app.stage, resolution, frame: app.screen}).toDataURL()` → `POST http://127.0.0.1:8799`（python http.server＋CORS）→ 讀 PNG。DOM 疊層（開場卡、彈窗、規則）另外用 innerText 或窗格截圖。
 - **不要每次從頭寫。** 兩支現成、無 npm 相依的 CDP 腳本，複製來改遊戲名與就緒條件就能用：
-  - `new-games/sea-dragon/qa-1110/timeline_cdp.mjs`（184 行）：開 headless Chrome → 等遊戲就緒 → 點掉 loading → 播一本 dev book → 印出事件匯流排每一拍的秒數，可在指定事件後 N 秒用 pixi 取圖（`--snap-on`／`--snap-at`）。拿來對時間軸。
-  - `new-games/wild-alchemy/qa/replay_cdp.mjs`（362 行）＋ `make_sheet.py`、`trace_to_timeline.py`：重播一本 book，`--every N` 每 N 秒取圖、`--probe` 記錄轉輪狀態，排成縮圖總表。拿來看整局表演。說明在同資料夾 `README.md`。
+  - `new-games/pearl-storm/qa-1110/timeline_cdp.mjs`（184 行）：開 headless Chrome → 等遊戲就緒 → 點掉 loading → 播一本 dev book → 印出事件匯流排每一拍的秒數，可在指定事件後 N 秒用 pixi 取圖（`--snap-on`／`--snap-at`）。拿來對時間軸。
+  - `new-games/aurum-tower/qa/replay_cdp.mjs`（362 行）＋ `make_sheet.py`、`trace_to_timeline.py`：重播一本 book，`--every N` 每 N 秒取圖、`--probe` 記錄轉輪狀態，排成縮圖總表。拿來看整局表演。說明在同資料夾 `README.md`。
   - 重播進行中不要改該 app 的 `src/`（Vite 重載會清掉頁面狀態）。
 - 它吃約 85% CPU：兩次取圖之間 `app.ticker.stop()`；**build 前一定要先 kill**（沒關的話 35 秒的 build 會變 10 分鐘以上）；做完就 kill。
 - `javascript_tool` 單次 45 秒逾時：長流程用 `window.__job = (async()=>{…})()` 丟出去再輪詢。
@@ -89,7 +89,7 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - **吃記憶體的工作先講再做，而且一次只跑一個**（Stone 10-03：三個 stub 產生器＋平行 build 把 swap 推到 19.7/20 GB，卡了一小時）。吃重的有：`build_playtest_stub_data.py`（整包 books 讀進記憶體，單次到 13 GB）、數學模擬與最佳化、同時 build 多個 app、headless Chrome 批次、角色網格工具（tri_scan、多程序渲染）。
 - 開始前 `sysctl vm.swapusage`；swap 已高就先回報，不要硬疊。
 - 省記憶體的路：數學沒變就 `SKIP_STUB=1 ./design/ship.sh`；stub 用串流寫法（只留抽樣到的 book id），不要整包載入；渲染工具單程序、貼圖先縮到輸出大小、只保留極值。
-- **數學模擬每個 worker 會把整批 books 留在記憶體到最後**（Dragon Tide 11-10：FG 購買 3 worker × 16,666 局，swap 18/18.4 GB，寫完檔後卡在 `write_library_events` 40 分鐘；那次實際 97 分鐘裡 CPU 只算了 14 分鐘，其餘都在換頁）。一局免費遊戲的 book 在 Python 裡約 **270 KB**（11-12 量 Dragon Tide、Wild Alchemy），所以 **worker 數 × batching_size × 270 KB ≤ 約 1.5 GB**：4 個 worker 配 `batching_size = 1250`，並選能整除「局數 ÷ worker」的批次（除不盡時 SDK 會少跑幾局，例如 99,999、49,998；11-12 起 `run_sims.py` 會警告）。worker 不要超過 8（這台 8 核）。11-12 已改：dragon_tide、wild_alchemy、hypno_monkey、StaticShift、SumoMonkey、hard_time、turf_war；已上線的（capo_nostra、deadwood_express、GoBanandit、SushiMonkey、PicklePanic）和其他舊遊戲的 `run.py` 還是 10 worker × 5,000／50,000，真的要重跑前照這條改。批次大小不影響 books 內容（每局種子只看局號）。卡住時先確認 `library/temp_multi_threaded_files/` 每個 worker 的 books／payouts／LUT 行數一致再停，可以接著合併（`output_lookup_and_force_files`），不用重跑；範例 `math-sdk/games/dragon_tide/resume_v2.py`。只重跑最佳化器前要先 `generate_configs`，不然 `math_config.json` 是空的、Rust 會 panic `betmode index not found`。
+- **數學模擬每個 worker 會把整批 books 留在記憶體到最後**（Dragon Tide 11-10：FG 購買 3 worker × 16,666 局，swap 18/18.4 GB，寫完檔後卡在 `write_library_events` 40 分鐘；那次實際 97 分鐘裡 CPU 只算了 14 分鐘，其餘都在換頁）。一局免費遊戲的 book 在 Python 裡約 **270 KB**（11-12 量 Dragon Tide、Wild Alchemy），所以 **worker 數 × batching_size × 270 KB ≤ 約 1.5 GB**：4 個 worker 配 `batching_size = 1250`，並選能整除「局數 ÷ worker」的批次（除不盡時 SDK 會少跑幾局，例如 99,999、49,998；11-12 起 `run_sims.py` 會警告）。worker 不要超過 8（這台 8 核）。11-12 已改：dragon_tide、wild_alchemy、hypno_monkey、StaticShift、SumoMonkey、hard_time、turf_war；已上線的（capo_nostra、deadwood_express、GoBanandit、SushiMonkey、PicklePanic）和其他舊遊戲的 `run.py` 還是 10 worker × 5,000／50,000，真的要重跑前照這條改。批次大小不影響 books 內容（每局種子只看局號）。卡住時先確認 `library/temp_multi_threaded_files/` 每個 worker 的 books／payouts／LUT 行數一致再停，可以接著合併（`output_lookup_and_force_files`），不用重跑；範例 `math-sdk/games/pearl_storm/resume_v2.py`。只重跑最佳化器前要先 `generate_configs`，不然 `math_config.json` 是空的、Rust 會 panic `betmode index not found`。
 
 ## 等待長時間工作
 
@@ -108,7 +108,7 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 
 - 位置 `~/.local/bin/stakecli`；`STAKE_NO_UPDATE_CHECK=1`。登入只能 Stone 自己做（執行 `stakecli` 貼 sid，存進 keychain）。**不要索取、讀取或傳遞 SID。**
 - 離線、免登入：`stakecli compliance upload/<Game>/math`（每模式 RTP、波動、命中率、最大獎機率、2★／3★ 判定，不到 0.1 秒）。`scripts/preflight.py --upload` 會順便檢查 96.00–96.10 與「主遊戲最低、購買遞增」。
-- `stakecli mcp` 是**換行分隔的 JSON-RPC**（Content-Length 分幀會被拒）。現成客戶端：`stake-engine-slot/scripts/stakecli_call.py`；整套流程 `new-games/wild-alchemy/qa/upload_publish.py`（validate → compliance → plan → execute → scratch → publish）。
+- `stakecli mcp` 是**換行分隔的 JSON-RPC**（Content-Length 分幀會被拒）。現成客戶端：`stake-engine-slot/scripts/stakecli_call.py`；整套流程 `new-games/aurum-tower/qa/upload_publish.py`（validate → compliance → plan → execute → scratch → publish）。
 - `execute_upload`／`start_upload` 要同時給 `plan_id` **和** `team`、`game`、`type`、`path`，只給 plan_id 會被拒。
 - **遊戲要先在 engine.io dashboard 建好**，stakecli 沒有建立遊戲的功能；slug 不存在就停下來請 Stone 建。
 - 和上一版位元組相同的 PNG 平台會在伺服器端沿用，不會重傳，檔案數少是正常的。

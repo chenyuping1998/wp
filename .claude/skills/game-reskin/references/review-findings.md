@@ -133,7 +133,7 @@ JMD, KGS, MZN, PGK, TMT, TTD, UAH, XCD, 22 crypto codes, XRC and WRW. The page
 is rendered by JavaScript (a plain fetch returns an empty shell) — read it in
 the browser pane and replace `CURRENCY_META` whole, never row by row from
 memory. Crypto rows keep their own precision (`crypto: true`). Fixed in
-`wp-alchemy/packages/utils-shared/amount.ts`; every other tree still has the old
+`wp-aurum/packages/utils-shared/amount.ts`; every other tree still has the old
 table — port it before that game is submitted.
 
 ### 3b. Title already taken / "substantially similar"
@@ -157,7 +157,7 @@ unconfirmed guess is the shared word with sea-god *Poseidon's Tide* and
 **keyword on Stake** too (`site:stake.com "<word>"`), not only the full title, and
 prefer a name that shares no word with a same-theme Stake title. Renamed Pearl
 Storm. Its logo had the lettering woven into the art (letters on a ribbon, a
-dragon behind them): `wp-dragon/apps/DragonTide/design/logo_pearlstorm/build_logo_pearlstorm.py`
+dragon behind them): `wp-pearl/apps/PearlStorm/design/logo_pearlstorm/build_logo_pearlstorm.py`
 clears only the letters by colour cluster + component (faces, gold bevel, ink,
 attached jade shadow), protects the ribbon/scrolls, smooths and re-inks every cut
 edge, and sets the new word in the same treatment — reusable for any painted
@@ -188,7 +188,7 @@ together. Fix (Wild Alchemy `ReplayIntro.svelte`, `MummyBar.svelte`): card is a
 flex column where only the rows block may shrink, `@media (max-height: 420px)`
 puts the rows in a 3×2 grid; the bar uses 3×2 on tiny landscape as in portrait.
 Always run the replay link at 400×225 before submitting
-(`new-games/wild-alchemy/qa/qa1117_replay.mjs --size 400x225`).
+(`new-games/aurum-tower/qa/qa1117_replay.mjs --size 400x225`).
 
 ### 3d. Replay must look like Stake's example card (Delft Tulips, 2026-12-03)
 
@@ -197,7 +197,7 @@ Always run the replay link at 400×225 before submitting
 > visible during the replay."
 
 Same review raised EGP again ("shown as EGP throughout the game") — the old
-`ج.م` row from §3a's note, never ported out of wp-alchemy.
+`ج.م` row from §3a's note, never ported out of wp-aurum.
 
 The example: REPLAY badge, title "Bet Replay", rows **Mode / Base Bet / Cost
 Multiplier / Total Bet Cost / Payout Multiplier / Total Win** (all six always —
@@ -208,7 +208,7 @@ Stake.us wording, exactly: Base Bet → **Base Play**, Cost Multiplier →
 **Feature Multiplier**, Total Bet Cost → **Total Play Worth** (not WA's "Total
 Play Amount"), Payout Multiplier → **Final Multiplier**.
 
-Fix (`wp-obsidian/apps/ObsidianSun/src/components/ReplayIntro.svelte`): DOM card
+Fix (`wp-delft/apps/DelftTulips/src/components/ReplayIntro.svelte`): DOM card
 mounted after `</App>`, shown only once the loading screen is gone, rows also
 published to `stateReplay.summary`; `MummyBar.svelte` draws them as a 3×2 grid
 (column pairs) in place of balance + bet box while a replay is up. Replay keys
@@ -249,7 +249,7 @@ XEC should be displayed as GC, SC, and SC"): wp-banandit still had the old
 table (Arabic EGP, DKK "KR", PEN after, no AUD … XCD / crypto / XRC / WRW).
 Ported 2026-12-04 and re-compared with the docs page that day: 85 rows, 0
 differences (XRC and WRW are listed as SC on the page). Trees still on the old
-table: wp-hypno, wp-bounty, wp (and wp-dragon, live). Staged packages checked
+table: wp-hypno, wp-bounty, wp (and wp-pearl, live). Staged packages checked
 2026-12-04 (`grep -rl ج.م upload/<Game>/frontend`): Pickle Panic, Static Shift,
 Tunnel Teller, Hypno Monkey, Hairpin Heat and Hard Time all still carried the
 old table — a tree being fixed is not the package being fixed. Same day: Pickle
@@ -532,7 +532,7 @@ make it read as designed space". Reviewers read it as unfinished. Theme keys
 
 Self-check was 38 PASS / 0 FAIL; the review scored 6.0 and two reviewers tagged
 Poor animations. Filming the staged build at 100-150 ms a frame (headless Chrome
-+ CDP, `new-games/sea-dragon/qa-1112/drive.mjs` `film:` step, contact sheets)
++ CDP, `new-games/pearl-storm/qa-1112/drive.mjs` `film:` step, contact sheets)
 found five weak beats, all inherited from the template it was copied from:
 
 | beat | what it was | fix |
@@ -625,7 +625,7 @@ Lessons:
 
 ## Plumed Altar, 2026-11-19: 4.0/9 on the SAME code as an approved game (fixes not yet re-reviewed)
 
-Tags: Poor animations x3, Low quality assets x2, Bad sound design, Poor bet UI bar. Comments: "background too static", "character animations could be improved" (x2), "symbol win animations could be improved", "board/symbol animations", "AI generated sound effects". The game is Pearl Storm's machine and code (including Pearl's own post-review animation fixes, 903f2371) with new art, cast and audio; Pearl Storm is live. Filmed both staged builds with the same books (`new-games/obsidian-sun/qa-1119-review/tools/film.mjs`, `motion_map.py`; diagnosis `診斷_1119.jpg`).
+Tags: Poor animations x3, Low quality assets x2, Bad sound design, Poor bet UI bar. Comments: "background too static", "character animations could be improved" (x2), "symbol win animations could be improved", "board/symbol animations", "AI generated sound effects". The game is Pearl Storm's machine and code (including Pearl's own post-review animation fixes, 903f2371) with new art, cast and audio; Pearl Storm is live. Filmed both staged builds with the same books (`new-games/delft-tulips/qa-1119-review/tools/film.mjs`, `motion_map.py`; diagnosis `診斷_1119.jpg`).
 
 | what the reviewer saw | fix (front v10–v11) |
 | :-- | :-- |
@@ -881,7 +881,7 @@ tools/film_prod.mjs`, Tunnel Teller's clock-slowing screencast), diagnosis `診�
 Lessons:
 - **Never let a per-reel volley own the dim list.** A win that lights reel by reel has to hold every lit cell until one shared
   release, or the early cells go dark mid-show. Grep: `winningCells = symbolPositions.map` (12-03: the Bounty-family apps in
-  wp-alchemy / wp-banandit all have it; only Hairpin Heat was changed — the others are live or not asked).
+  wp-aurum / wp-banandit all have it; only Hairpin Heat was changed — the others are live or not asked).
 - **A pixi-svelte child inside `{#if}` mounts later and is appended on top** of its siblings: the first burst covered the
   symbol. Give layered children explicit `zIndex` (the parent sorts on add).
 - **pixi-svelte `Sprite`: a `scale` prop overrides `width`/`height`** (the arrow keys came out at the texture's 128 units).

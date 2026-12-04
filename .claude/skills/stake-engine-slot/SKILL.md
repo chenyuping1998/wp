@@ -40,7 +40,7 @@ pnpm --dir /Users/stone/stake-engine/<tree>/apps/<Game> run build   # the game's
 <tree>/apps/<Game>/design/ship.sh                                    # full staging into upload/<Game>/ (zips only with --zip)
 ```
 
-- `<tree>` is `wp` or a worktree (`wp-banandit`, `wp-hypno`, `wp-dragon`, `wp-alchemy`);
+- `<tree>` is `wp` or a worktree (`wp-banandit`, `wp-hypno`, `wp-pearl`, `wp-aurum`);
   `git -C wp worktree list` shows which game lives where. **Never `git checkout` /
   `restore` / `stash` in the main `wp` tree** — it carries 100+ uncommitted files.
 - `pnpm` and Node 24 are on PATH. Gates and art scripts run with
@@ -565,7 +565,7 @@ Things that have gone wrong around an upload, each at least once:
   the slug is not in `list_games`, stop and ask Stone to create it on the dashboard.
 - **`stakecli mcp` speaks newline-delimited JSON** (Content-Length framing is
   rejected). Ready-made clients: `scripts/stakecli_call.py`, and the whole flow in
-  `new-games/wild-alchemy/qa/upload_publish.py`.
+  `new-games/aurum-tower/qa/upload_publish.py`.
 - **Store art is not part of the upload.** Thumbnail and cover are changed by Stone
   by hand in the studio; every report after an upload says whether that has been
   done, and whether the approval's version was updated.

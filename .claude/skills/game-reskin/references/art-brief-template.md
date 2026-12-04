@@ -257,7 +257,7 @@ games already share.
   behind the cast.
 - **Ask for the background as object layers** (Stone, 2026-11-09): the plate,
   plus one PNG per moving thing on the same 1920×1080 canvas, listed by name in
-  the request (`new-games/wild-alchemy/SPEC.md` §3.1). Cutting pieces out of a
+  the request (`new-games/aurum-tower/SPEC.md` §3.1). Cutting pieces out of a
   flat plate afterwards (Pickle Panic's `design/build_bg_fx.py`) is the fallback
   for plates that already exist.
 - State the size (1920×1080; one batch arrived 1672×941) and that the side

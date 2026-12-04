@@ -83,7 +83,7 @@
 - 70 px 下會被看成什麼（酸黃瓜的 H4 像大麻葉）。
 
 **背景**
-- 交件拆物件層：每個會動的東西一張 PNG，共用 1920×1080 畫布；清單先寫好（`new-games/wild-alchemy/SPEC.md` §3.1）。
+- 交件拆物件層：每個會動的東西一張 PNG，共用 1920×1080 畫布；清單先寫好（`new-games/aurum-tower/SPEC.md` §3.1）。
 - 盤面後面、角色後面不放會動或細碎的東西；角色站的那一側整體往紙色退。
 
 **框、底板、按鈕、數字組**
@@ -137,10 +137,10 @@
 | 工具 | 位置 | 用途 |
 |---|---|---|
 | `check_layer_split.py`、`check_outline_ink.py` | `~/tools/spine-generator/scripts/` | 拆層收件、露邊墨線 |
-| `preview_cast.py`、`scan_gaps.py`、`gap_crops.py`、`verify_preview_equivalence.py` | `new-games/sea-dragon/art/tools/` | 套模板逐格預覽、逐格找縫、預覽與 runtime 等價 |
-| `build_r11.sh`、`build_r12.sh` 與同資料夾腳本 | `new-games/sea-dragon/art/cast-layers-1105/r11/`、`r12/` | Claude 自己拆層、補底、合成的完整範例 |
-| `key_magenta.py` | `new-games/wild-alchemy/art/tools/` | 品紅去背 |
-| `build_final_art.py` | `wp-dragon/apps/DragonTide/design/art1109/` | 整批清圖、預乘縮放、量字區、色盤壓縮 |
+| `preview_cast.py`、`scan_gaps.py`、`gap_crops.py`、`verify_preview_equivalence.py` | `new-games/pearl-storm/art/tools/` | 套模板逐格預覽、逐格找縫、預覽與 runtime 等價 |
+| `build_r11.sh`、`build_r12.sh` 與同資料夾腳本 | `new-games/pearl-storm/art/cast-layers-1105/r11/`、`r12/` | Claude 自己拆層、補底、合成的完整範例 |
+| `key_magenta.py` | `new-games/aurum-tower/art/tools/` | 品紅去背 |
+| `build_final_art.py` | `wp-pearl/apps/PearlStorm/design/art1109/` | 整批清圖、預乘縮放、量字區、色盤壓縮 |
 | `check_style.py`、`check_cast_underlay.py`、`check_thumbnail.py` | 本 skill `scripts/` | 畫風門檻、#7 自家 rig 的手臂殘影（只支援垂手的 #7 切法）、商店圖亮度 |
 | `codex_imagegen.py` | 本 skill `scripts/` | 直接叫 Codex 生圖：依 `items.md` 排隊、原圖搬進 `delivery/`、寫 `manifest.json`（11-25） |
 | `fix_shoulder_ink.py` | `wp/apps/TurfWar/design/rebuild_20261023/` | 袖肩墨線壓在手臂上的修法 |
@@ -151,7 +151,7 @@
 
 要 Codex 補「被別的部位擋住」的東西（袍子後面的腿、手臂後面的身體、鬍子後面的衣領）時，**不要**給完整母圖再寫「把 X 拿掉」：模型常把整隻重畫，位置和形狀都對不上母圖露出的部分，之後程式怎麼拼都有直邊和台階（Wild Alchemy 拼了三輪、兩次逐格驗收都沒過）。做法：Claude 先把要補的區域在輸入圖上挖成洋紅，提示詞寫「留下的像素一個都不要動，只在洞裡補畫，接上現有輪廓」；留下的像素就是對位的錨點。收圖先和輸入圖相減，確認留下的像素沒動。最前面的部位（鬍子、頭髮）要自己的封閉輪廓時，另開一張「只留這個部位、其餘洋紅」。
 
-Delft Tulips 2026-11-25 補充（`new-games/obsidian-sun/art/2026-11-25-delft-cast-repaint/生圖工單.md` 收圖紀錄）：
+Delft Tulips 2026-11-25 補充（`new-games/delft-tulips/art/2026-11-25-delft-cast-repaint/生圖工單.md` 收圖紀錄）：
 - **洞邊不能留下「斷頭」的部位。** 扠腰手挖掉、袖口留在洞外，Codex 兩張都從袖口長出手或手腕（手會躲在裙子補底裡，一動就露出）。要拿掉手，就連同那條手臂一起挖到肩膀；我們只取需要的那一塊。
 - **眨眼只挖眼皮，專注表情才挖眉毛，並寫明眉毛顏色。** 橢圓洞蓋到眉毛下緣和臉側輪廓時，MG 的灰眉被畫成黑線、遠側眼睛畫成圓圈。洞位用母圖的眼白像素定。
 - **Codex 會整張重畫**：洞外筆觸變 2–4%、黑色偏色幾個色階、條紋位置差 10–15 px。收圖要用洞周擬合顏色＋洞外逐塊位移對位後再只貼洞內（`tools/fit_hole.py`）；條紋排列不同的地方對位救不了，靠露出寬度決定：只露 1–2 px 的（錢袋後面）用母圖從可見邊延伸。

@@ -41,7 +41,7 @@ MAG = np.array([255.0, 0.0, 255.0])
 # start for a cast that wears purple, pink-violet or magenta-ish colours.
 COSTUME_KEY = os.environ.get('FRAME_ANIM_KEY') == 'costume'
 
-# ── magenta key (same algorithm as new-games/wild-alchemy/art/tools/key_magenta.py) ─────────────
+# ── magenta key (same algorithm as new-games/aurum-tower/art/tools/key_magenta.py) ─────────────
 def key(path):
     """Flat-magenta sheet -> clean RGBA: pure magenta to alpha 0, magenta-blended edge pixels get the
     nearest clean object colour and an alpha solved from the blend, specks under 12 px dropped."""
