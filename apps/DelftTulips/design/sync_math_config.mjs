@@ -25,6 +25,9 @@ const appRoot = path.resolve(here, '..');
 
 const GAME_ID = 'delft_tulips';
 const MATH_DIR = mathGameDir(GAME_ID);
+// The live build's own id (gameID/gameName in config.ts) predates the folder rename
+// (2026-12-04) and stays as shipped.
+const FRONTEND_GAME_ID = 'obsidian_sun';
 const MATH_CONFIG = path.join(MATH_DIR, 'library', 'configs', `config_fe_${GAME_ID}.json`);
 const PYTHON = process.env.MATH_PYTHON || '/Applications/anaconda3/envs/math-sdk/bin/python';
 const OUT = path.join(appRoot, 'src/game/config.ts');
@@ -43,7 +46,7 @@ const extras = JSON.parse(
 // Sanity checks. These are the shape assumptions the game code makes, and a math
 // change that breaks one would otherwise surface as a blank board.
 const problems = [];
-if (raw.gameID !== GAME_ID) problems.push(`gameID is "${raw.gameID}", expected "${GAME_ID}"`);
+if (raw.gameID !== GAME_ID && raw.gameID !== FRONTEND_GAME_ID) problems.push(`gameID is "${raw.gameID}", expected "${GAME_ID}"`);
 if (raw.numReels !== 6) problems.push(`numReels is ${raw.numReels}, expected 6`);
 if (!Array.isArray(raw.numRows) || raw.numRows.some((n) => n !== 5)) {
 	problems.push(`numRows is ${JSON.stringify(raw.numRows)}, expected six 5s`);
@@ -93,7 +96,7 @@ for (const gameType of Object.keys(raw.paddingReels)) {
 	);
 }
 
-const config = { ...raw, symbols, ...extras };
+const config = { ...raw, symbols, ...extras, gameID: FRONTEND_GAME_ID, gameName: FRONTEND_GAME_ID };
 
 const header = `// GENERATED FILE - do not edit by hand.
 // Source: math-sdk/games/${path.basename(MATH_DIR)}/library/configs/config_fe_${GAME_ID}.json
