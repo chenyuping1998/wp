@@ -4,11 +4,11 @@
 if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
   exit 1
 fi
-# Obsidian Sun — stage the release into upload/ObsidianSun/ (forked from Dragon Tide 2026-11-12). Ported from HypnoMonkey's
+# Obsidian Sun — stage the release into upload/DelftTulips/ (forked from Dragon Tide 2026-11-12). Ported from HypnoMonkey's
 # design/ship.sh (this app is a Hypno/Medusa reskin; its ?mock=1 dev RGS never ships:
 # it is gated on import.meta.env.DEV).
 #
-#   ./design/ship.sh          full pipeline, staged into upload/ObsidianSun/ — NO zips
+#   ./design/ship.sh          full pipeline, staged into upload/DelftTulips/ — NO zips
 #   ./design/ship.sh --zip    the same, and then build the three zips
 #   ./design/ship.sh --check  sanity greps only, no rebuild
 #
@@ -25,9 +25,9 @@ if ! command -v rg >/dev/null 2>&1; then
 fi
 
 ROOT=/Users/stone/stake-engine
-APP=$ROOT/wp-obsidian/apps/ObsidianSun
-GAME=obsidian_sun
-NAME=ObsidianSun
+APP=$ROOT/wp-delft/apps/DelftTulips
+GAME=delft_tulips
+NAME=DelftTulips
 OUT=$ROOT/upload/$NAME
 
 say() { print -P "%F{cyan}==> $1%f"; }

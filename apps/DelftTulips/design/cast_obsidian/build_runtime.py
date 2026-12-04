@@ -1,6 +1,6 @@
 """Pack the Obsidian Sun cast (sun priest MG / serpent priestess FG) for the app-owned 4.3 renderer.
 
-Source of truth: new-games/obsidian-sun/art/cast/<who>/ — the stand34 kit rig finished by
+Source of truth: new-games/delft-tulips/art/cast/<who>/ — the stand34 kit rig finished by
 tools/finish_rig.py (raised-arm swap drawings from cast-order-1112b, clean rest drawings, fast
 swings, wrist/elbow held while raised): <who>/spine/<who>.json + <who>/spine/images. Every Spine
 image must be the same bytes as its source drawing (layers/ or layers_up/), so the game never
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
 # 11-26: Delft Tulips cast (tulip broker MG / tulip-catalogue painter FG) from art/cast-delft (built by
 # art/cast-delft/tools/build_v2.sh). The Plumed Altar cast (art/cast) is backed up in _plumed_altar_backup_1126/.
-SRC = Path(os.environ.get('CAST_SRC', '/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft'))
+SRC = Path(os.environ.get('CAST_SRC', '/Users/stone/stake-engine/new-games/delft-tulips/art/cast-delft'))
 sys.path.insert(0, str(APP / 'design' / 'cast_dragon'))
 from build_runtime import skyline, sha  # noqa: E402  (the Dragon Tide packer's helpers)
 import build_runtime as bt  # noqa: E402

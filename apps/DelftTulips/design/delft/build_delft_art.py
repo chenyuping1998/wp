@@ -1,6 +1,6 @@
 """Delft Tulips theme art -> the game's asset files (same names and sizes the game loads today).
 
-Source of truth: /Users/stone/stake-engine/new-games/obsidian-sun/art/2026-11-25-delft-batch1 (symbols/ composited by
+Source of truth: /Users/stone/stake-engine/new-games/delft-tulips/art/2026-11-25-delft-batch1 (symbols/ composited by
 tools/build_symbols.py, board/, keyed/) and later batch 2. Replaces the Plumed Altar builders in design/art1112 for the
 files it writes (they still exist for reference; do not run them, they would put the Aztec art back).
 
@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
 APP = Path(__file__).resolve().parents[2]
-B1 = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/2026-11-25-delft-batch1')
+B1 = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/2026-11-25-delft-batch1')
 SPR = APP / 'static/assets/sprites'
 SYM, ART = SPR / 'dragonSymbols', SPR / 'dragonArt'
 GEO_PATH = APP / 'src/game/artGeometry.json'
@@ -390,7 +390,7 @@ STEPS['backgrounds'] = backgrounds
 
 
 # ------------------------------------------------------------------ bulb landing blooms (batch 2 B)
-B2 = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/2026-11-26-delft-batch2')
+B2 = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/2026-11-26-delft-batch2')
 BLOOM_PICK = {'t1': 'a', 't2': 'a', 't3': 'a', 't4': 'a', 't5': 'a'}
 
 

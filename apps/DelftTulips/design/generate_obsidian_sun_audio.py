@@ -2,14 +2,14 @@
 """Generate Obsidian Sun's own music, effects and wordless voices, reproducibly.
 
 SINCE 2026-11-20 THE SHIPPED SET IS NOT THIS SCRIPT'S DIRECT OUTPUT. The review called the
-synthesized set "AI generated", so new-games/obsidian-sun/audio/tools/build_recorded.py rebuilds it
+synthesized set "AI generated", so new-games/delft-tulips/audio/tools/build_recorded.py rebuilds it
 with Kenney CC0 recordings in place of the stone/jade/bead/drum/rattle/bell/gravel/whoosh
 instruments (palettes A and B), and tools/assemble_final.py takes Stone's audition picks
 (audition-1120/final/picks.json, the rest palette B) into static/assets/audio/dragon/. Writing
 straight into the game folder from here would put the synthetic set back, so main() refuses
 unless OBSIDIAN_AUDIO_ALLOW_SYNTH=1; --check (re-measure the shipped files) is always allowed.
 
-SINCE 2026-11-26 THE GAME IS DELFT TULIPS and ships the Delft set: new-games/obsidian-sun/audio/delft-1126/
+SINCE 2026-11-26 THE GAME IS DELFT TULIPS and ships the Delft set: new-games/delft-tulips/audio/delft-1126/
 tools/build_delft.py (palette H, chosen by Stone) keeps this script's cue choreography, ladders, lengths and formats
 and swaps every instrument for CC0 recordings (porcelain, clogs, guilders, windmill, canal, gulls, studio clock,
 music box / tubular bells / organ, harpsichord in palette G), with the vo_* lines played on instruments (no chant);
@@ -19,7 +19,7 @@ the Aztec recorded set.
 
 Theme: a highland temple top in Mesoamerica (Aztec-style), a sun priest at dawn
 in the base game, the feathered-serpent priestess in the sun's inner sanctum at
-noon in free spins. Brief: new-games/obsidian-sun/音效需求單.md (file list,
+noon in free spins. Brief: new-games/delft-tulips/音效需求單.md (file list,
 lengths, timing and formats from new-games/sea-dragon/音效需求單.md §2-§4).
 
 Palette (every sound is built only from these; nothing is sampled, nothing is
@@ -110,9 +110,9 @@ opencv-python package (cv2/.dylibs); nothing is installed. The preview is AAC
 through macOS afconvert.
 
 Output: static/assets/audio/dragon/*.{wav,ogg} (the folder name is the code's
-key), new-games/obsidian-sun/audio/validation.json (decoded measurements of
+key), new-games/delft-tulips/audio/validation.json (decoded measurements of
 every shipped file, bound by md5, read by design/check_audio.mjs) and a
-listening preview new-games/obsidian-sun/audio/preview_1114.m4a (+ .txt).
+listening preview new-games/delft-tulips/audio/preview_1114.m4a (+ .txt).
 
 Run:  /Applications/anaconda3/bin/python3 design/generate_obsidian_sun_audio.py
       --only a,b    rebuild just those cues (and re-validate)
@@ -147,7 +147,7 @@ from scipy.signal import butter, fftconvolve, lfilter, resample_poly, sosfilt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("OBSIDIAN_AUDIO_OUT", ROOT / "static/assets/audio/dragon"))
-WORK = Path(os.environ.get("OBSIDIAN_AUDIO_WORK", ROOT.parents[2] / "new-games/obsidian-sun/audio"))
+WORK = Path(os.environ.get("OBSIDIAN_AUDIO_WORK", ROOT.parents[2] / "new-games/delft-tulips/audio"))
 SR = 44100
 SEED = 7_1114_26
 VOICE_MODE = "chant"  # "chant" = formant-synthesised vowels; "calls" = conch + drum calls of the same length
@@ -2549,7 +2549,7 @@ def main() -> None:
     if not args.check and OUT.resolve() == (ROOT / "static/assets/audio/dragon").resolve() \
             and os.environ.get("OBSIDIAN_AUDIO_ALLOW_SYNTH") != "1":
         raise SystemExit("The game ships the recorded Delft set (see the docstring): rebuild it with "
-                         "new-games/obsidian-sun/audio/delft-1126/tools/build_delft.py + assemble_final.py, "
+                         "new-games/delft-tulips/audio/delft-1126/tools/build_delft.py + assemble_final.py, "
                          "or set OBSIDIAN_AUDIO_ALLOW_SYNTH=1 to overwrite it with the synthetic set.")
     if not args.check:
         todo = list(dict.fromkeys(m for n in names for m in (ladder_of(n)[1] if ladder_of(n) else [n])))

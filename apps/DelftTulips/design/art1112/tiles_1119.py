@@ -1,7 +1,7 @@
 """
 Review fix 2026-11-19 (rejected 4.0/9, "Low quality assets", "board/symbol animations"): on the board the subject
 was only about half the tile - a thick carved frame round a small window, thirty times over - so the board read as
-a field of brown boxes (new-games/obsidian-sun/qa-1119-review/診斷_1119.jpg ①). Stone picked "重排＋開生圖單":
+a field of brown boxes (new-games/delft-tulips/qa-1119-review/診斷_1119.jpg ①). Stone picked "重排＋開生圖單":
 rebuild the tiles from the art we have now (thinner frame, subject ~0.9 of the window, lows brighter), and replace
 the lows when the redraw order (art/2026-11-19-review-fix/lows) comes back.
 

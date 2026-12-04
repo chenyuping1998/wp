@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  apps/ObsidianSun:
+  apps/DelftTulips:
     dependencies:
       '@esotericsoftware/spine-core':
         specifier: 4.3.13

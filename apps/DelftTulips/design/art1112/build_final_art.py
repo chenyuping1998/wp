@@ -1,5 +1,5 @@
 """Obsidian Sun final art: cut, register and clean the gen-order-1112 delivery
-(new-games/obsidian-sun/art/gen-order-1112, picks in picks.json) into the shipped sprites.
+(new-games/delft-tulips/art/gen-order-1112, picks in picks.json) into the shipped sprites.
 
 Ported from Dragon Tide's design/art1109/build_final_art.py; the runtime file names stay the
 same (dragonArt/, dragonSymbols/, dragonBackground/) so no loader path changes. Sources are the
@@ -24,8 +24,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from scipy import ndimage
 
 APP = Path(__file__).resolve().parents[2]
-ORDER = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/gen-order-1112')
-STYLE = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/style-frame-1112/picked')
+ORDER = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/gen-order-1112')
+STYLE = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/style-frame-1112/picked')
 PICKS = json.loads((ORDER / 'picks.json').read_text())
 OUT = APP / 'static/assets/sprites/dragonArt'
 SYM = APP / 'static/assets/sprites/dragonSymbols'

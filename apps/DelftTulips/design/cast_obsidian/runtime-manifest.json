@@ -4,7 +4,7 @@
     "atlasSha256": "5ecf8ff944d9a72c034ef5ad2f082e35adb165de90bd98f39a7f7c3838666ae1",
     "page": 2048,
     "scale": 1.0,
-    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft/mg/spine/mg.json",
+    "spine": "/Users/stone/stake-engine/new-games/delft-tulips/art/cast-delft/mg/spine/mg.json",
     "spineSha256": "c73a85dcdde38e26eb3c764667a5085bf4d927efc2a073f2d25a1dab334a0ff7",
     "drawings": 31,
     "assembledInkBox": [
@@ -20,7 +20,7 @@
     "atlasSha256": "b17714febd323d77171b826e05c239528f0f46b60b020f1797f6428181c5ca03",
     "page": 2048,
     "scale": 1.0,
-    "spine": "/Users/stone/stake-engine/new-games/obsidian-sun/art/cast-delft/fg/spine/fg.json",
+    "spine": "/Users/stone/stake-engine/new-games/delft-tulips/art/cast-delft/fg/spine/fg.json",
     "spineSha256": "4470d0f1ffcd876cbb917bc830572a42c997e5b41c43d0493d11630bb561a21e",
     "drawings": 30,
     "assembledInkBox": [

@@ -1,6 +1,6 @@
 """Interim art for the full-screen big win (Stone 11-18: 「報獎也想像帥刀浪人一樣用全畫面的」).
 
-Until the painted per-tier scenes arrive (art order new-games/obsidian-sun/art/2026-11-18-bigwin-scenes/),
+Until the painted per-tier scenes arrive (art order new-games/delft-tulips/art/2026-11-18-bigwin-scenes/),
 the scene is built from art the game already ships:
   bg_mg.jpg / bg_fg.jpg  the MG / FG backdrop, softened (blur), pushed back (darker, warm vignette)
                          so the title, amount and figure read over it; the tier colour is laid on
@@ -16,7 +16,7 @@ import numpy as np
 APP = Path(__file__).resolve().parents[2]
 SPR = APP / 'static/assets/sprites'
 OUT = SPR / 'dragonArt/bigwin'
-KEYED = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/gen-order-1112/keyed')
+KEYED = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/gen-order-1112/keyed')
 OUT.mkdir(parents=True, exist_ok=True)
 
 

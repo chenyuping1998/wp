@@ -1,4 +1,4 @@
-"""Per-tier big-win scenes (art order new-games/obsidian-sun/art/2026-11-18-bigwin-scenes, Codex
+"""Per-tier big-win scenes (art order new-games/delft-tulips/art/2026-11-18-bigwin-scenes, Codex
 delivery 11-18; Claude's picks below). The generator gives 1672x941 or 1717x916: centre-cropped to
 16:9 and resized to 1920x1080. MAX (night) is lifted into the requested 0.35-0.65 mean lightness
 behind the title (delivered 0.28); the others are left as painted.
@@ -9,7 +9,7 @@ from PIL import Image
 import numpy as np
 
 APP = Path(__file__).resolve().parents[2]
-SRC = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/2026-11-18-bigwin-scenes/delivery')
+SRC = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/2026-11-18-bigwin-scenes/delivery')
 OUT = APP / 'static/assets/sprites/dragonArt/bigwin'
 PICK = {'big': 'a', 'super': 'a', 'mega': 'b', 'epic': 'a', 'max': 'a'}
 LIFT = {'max': 1.42, 'epic': 1.06}   # gamma-style lift of the mid-tones (highlights kept)

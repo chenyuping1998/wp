@@ -1,7 +1,7 @@
 """
 Low-symbol tiles and the painted board well (submission check 2026-11-18: the five stone glyphs
 floated frameless on a flat pale fill - the "frameless stickers on a flat board" Bounty Blade was
-rejected for). Art order new-games/obsidian-sun/art/2026-11-18-low-frames-board, Claude's picks
+rejected for). Art order new-games/delft-tulips/art/2026-11-18-low-frames-board, Claude's picks
 frame-low-a, board-well-mg-a, board-well-fg-b.
 
   frame-low  magenta keyed, nine-sliced to the HIGH frame's outer size (corner frets untouched,
@@ -22,7 +22,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_final_art as bfa  # noqa: E402
 
-ORDER = Path('/Users/stone/stake-engine/new-games/obsidian-sun/art/2026-11-18-low-frames-board/delivery')
+ORDER = Path('/Users/stone/stake-engine/new-games/delft-tulips/art/2026-11-18-low-frames-board/delivery')
 HERE = Path(__file__).resolve().parent
 GLYPHS = HERE / 'low_glyphs'
 ART = bfa.APP / 'static/assets/sprites/dragonArt'
