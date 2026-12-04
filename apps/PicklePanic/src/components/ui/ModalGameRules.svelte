@@ -206,11 +206,11 @@
 						<li>
 							<span class="wp-control-icons" aria-hidden="true">
 								{#if control.kind === 'tile'}
-									<span class="wp-tile"><img src={`${ICONS}/p.png`} alt="" /></span>
+									<span class="wp-tile"><img src={`${ICONS}/p.webp`} alt="" /></span>
 								{:else if control.kind === 'ring'}
 									<span class="wp-ring" style:background-image={`url('${ICONS}/ui_button_rest.png')`}><img src={`${ICONS}/icon_${control.icon}_v2.png`} alt="" /></span>
 								{:else if control.kind === 'spin'}
-									<span class="wp-spin" style:background-image={`url('${ICONS}/ui_spin_rest.png')`}><img src={`${ICONS}/icon_spin_v2.png`} alt="" /></span>
+									<span class="wp-spin" style:background-image={`url('${ICONS}/ui_spin_rest.webp')`}><img src={`${ICONS}/icon_spin_v2.png`} alt="" /></span>
 								{:else if control.kind === 'icon'}
 									<img class="wp-glyph" src={`${ICONS}/icon_${control.icon}_v2.png`} alt="" />
 								{:else if control.kind === 'volume'}
@@ -290,9 +290,9 @@
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>Pickle Jars &amp; the Cook</h3>
 				<div class="gr-art" aria-hidden="true">
-					<span class="gr-sym"><img src={`${ICONS}/w.png`} alt="" /></span>
+					<span class="gr-sym"><img src={`${ICONS}/w.webp`} alt="" /></span>
 					<span class="gr-op">+</span>
-					<span class="gr-sym"><img src={`${ICONS}/p.png`} alt="" /></span>
+					<span class="gr-sym"><img src={`${ICONS}/p.webp`} alt="" /></span>
 					<span class="gr-op">&rarr;</span>
 					<span class="gr-badge">COLLECT</span>
 				</div>
@@ -326,7 +326,7 @@
 							<span class="gr-rung-art" aria-hidden="true">
 								<span class="gr-sym sm"><img src={`${ICONS}/${['l5_10', 'l4_j', 'l3_q'][i] ?? 'l3_q'}.png`} alt="" /></span>
 								<span class="gr-op">&rarr;</span>
-								<span class="gr-sym sm"><img src={`${ICONS}/p.png`} alt="" /></span>
+								<span class="gr-sym sm"><img src={`${ICONS}/p.webp`} alt="" /></span>
 							</span>
 							<span><strong>{rung.at} Cooks</strong> &mdash; +{meter.spinsAdded} spins, all {rung.removed} symbols become Pickle Jars</span>
 						</li>
@@ -340,7 +340,7 @@
 
 			<section class="wp-card">
 				<h3 style="color: #c45240 !important"><span class="wp-accent-bar"></span>Wild</h3>
-				<p class="gr-with-art"><span class="gr-sym float"><img src={`${ICONS}/w.png`} alt="" /></span>
+				<p class="gr-with-art"><span class="gr-sym float"><img src={`${ICONS}/w.webp`} alt="" /></span>
 					The Cook Wild substitutes for every symbol except the Scatter and the Pickle Jar. It
 					does not {T.pay} as a symbol of its own.
 				</p>
@@ -362,7 +362,7 @@
 					<strong>Scatters cannot retrigger Free Spins.</strong> Scatters do not appear on the
 					reels during the feature. Extra spins come only from the Cook meter, as described
 					above. This applies to Free Spins entered by landing Scatters and to every round
-					{T.bought} from the {T.betMenu}.
+					{T.bought} from the feature menu.
 				</p>
 				<p>
 					<strong>Maximum Free Spins.</strong> The meter has {meter.thresholds.length} marks and each

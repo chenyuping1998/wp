@@ -54,6 +54,7 @@
 	import type { Snippet } from 'svelte';
 
 	import { getContext } from '../../game/context';
+	import { everyFrame } from '../../game/frameLoop';
 	import { GAME_FONT, NUMBER_FONT } from '../../game/fonts';
 	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
 	import { barGroup } from './mummyBarGeometry';
@@ -318,17 +319,18 @@
 	let spinAngle = $state(0);
 	const spinning = $derived(!idle);
 	$effect(() => {
-		const id = setInterval(() => {
-			if (spinning) spinAngle += 0.02;
+		let last = performance.now();
+		return everyFrame(() => {
+			const now=performance.now(),dt=Math.min(0.05,(now-last)/1000);last=now;
+			if (spinning) spinAngle += 1.25*dt;
 			else if (spinAngle % (Math.PI * 2) !== 0) {
 				const rest = Math.ceil(spinAngle / (Math.PI * 2)) * Math.PI * 2;
-				spinAngle = Math.min(rest, spinAngle + 0.06);
+				spinAngle = Math.min(rest, spinAngle + 3.75*dt);
 			}
-		}, 16);
-		return () => clearInterval(id);
+		});
 	});
 	// the alarm button's paper face sits a little under the disc's centre: the
-	// red cap takes the top of the art (ui_spin_rest.png, face centroid 274/512)
+	// red cap takes the top of the art (ui_spin_rest.webp, face centroid 274/512)
 	const SPIN_FACE_Y = $derived(SPIN.r * 0.07);
 
 	// ── drawing helpers ────────────────────────────────────────────────────────
@@ -515,7 +517,7 @@
 						g.stroke({ width: 2, color: INK, alpha: 0.35 });
 					}}
 				/>
-				<!-- p.png: the jar, ~79% of its canvas -->
+				<!-- p.webp: the jar, ~79% of its canvas -->
 				<Sprite key="gbP" anchor={0.5} y={2} width={BUY.h * 0.98} height={BUY.h * 0.98} />
 				{#if activation}
 					<Container y={BUY.h / 2 - 22}>

@@ -84,3 +84,15 @@ apps/**/design/_legacy_assets/
 apps/**/*.zip
 apps/**/*.tgz
 apps/**/design/**/*.wav
+
+# QA captures (screenshots / recordings / gifs) and design backups stay local —
+# Stone 2026-12-04「QA 留本機」. Reports (.md/.json) under qa/ are still pushed.
+apps/**/qa/**/*.png
+apps/**/qa/**/*.jpg
+apps/**/qa/**/*.jpeg
+apps/**/qa/**/*.webp
+apps/**/qa/**/*.gif
+apps/**/qa/**/*.webm
+apps/**/qa/**/*.mp4
+apps/**/design/_backup_*/
+/apps/StaticShift/design/圖騰逐格_20261119/review/static_shift_symbol_acts.mp4

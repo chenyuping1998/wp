@@ -4,6 +4,9 @@
 	// go and find that out would be reaching across the game to do it.
 	export type EmitterEventMascot =
 		| { type: 'mascotChestBeat' }
+		| { type: 'mascotSpinStart' }
+		| { type: 'mascotCollectStart' }
+		| { type: 'mascotCollectHit'; tier: number }
 		| {type:'mascotFsTrigger'}
 		| {type:'mascotUpgradeSlam'}
 		| {type:'scatterDing'}
@@ -97,7 +100,7 @@
 		if (context.stateLayoutDerived.layoutType() !== 'portrait') return null;
 		const board = context.stateGameDerived.boardLayout();
 		const frameHeight = board.height * board.scale * FRAME_SCALE;
-		// frame.png has transparent top padding: the opaque housing band at
+		// frame.webp has transparent top padding: the opaque housing band at
 		// y=110/1280 covers this cut, including the small frame-impact recoil.
 		return board.y - frameHeight / 2 + frameHeight * (110 / 1280);
 	});
@@ -349,6 +352,7 @@
 
 	const startTease = () => {
 		cancelAnimationFrame(teaseRaf);
+		teaseClock = 0;
 		const t0 = performance.now();
 		const step = (now: number) => {
 			teaseClock = now - t0;
@@ -402,13 +406,9 @@
 	let animationName = $state('idle');
 	let loop = $state(true);
 	const ONE_SHOTS = ['fs_trigger','upgrade_slam','cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance'];
-	// The small reactions (flinch, alert, glance, nod) may interrupt each other
-	// and idle; they never cut into the big three, which each mean something.
 	const INTERRUPTIBLE = ['idle', 'nod', 'glance', 'alert', 'flinch'];
-	const react = (name: string) => {
-		if (!INTERRUPTIBLE.includes(animationName)) return;
-		play(name, false);
-	};
+	const isFreeGame = () => context.stateGame.gameType === 'freegame';
+	const canReact = () => !celebrating && INTERRUPTIBLE.includes(animationName);
 
 	// GLANCE: idle variety. The idle loop plays for as long as the player sits
 	// there; every so often he looks over at the board and back. Sooner in the
@@ -433,7 +433,13 @@
 	let celebrating = false;
 	let lastFgReact = 0;
 	let reactedThisRound = false;
-	const play = (name: string, loops: boolean) => {
+	let timeScale = $state(1);
+	const play = (name: string, loops: boolean, speed = 1) => {
+		if (name !== 'idle' && teaseClock >= 0) {
+			cancelAnimationFrame(teaseRaf);
+			teaseClock = -1;
+		}
+		timeScale = speed;
 		animationName = name;
 		loop = loops;
 	};
@@ -489,9 +495,22 @@
 			celebrating = true;
 			play('bigwin_cheer',false);
 		},
-		// The gorilla, for the biggest way into the feature. Deliberately not the
-		// same gesture as the win: using one celebration for "you are going in" and
-		// "you won" makes both of them mean less.
+		mascotSpinStart: () => {
+			reactedThisRound = false;
+			if (teaseClock < 0 && canReact()) play(isFreeGame() ? 'alert' : 'glance', false);
+		},
+		mascotCollectStart: () => {
+			if (celebrating || (!canReact() && animationName !== 'cheer')) return;
+			// The boss leans towards the jars. The chef glances down the counter.
+			play(isFreeGame() ? 'glance' : 'alert', false, 1.15);
+		},
+		mascotCollectHit: ({ tier }) => {
+			if (!canReact()) return;
+			const cheer = tier >= 2 || (tier === 1 && !isFreeGame());
+			const react = cheer ? 'cheer' : tier === 1 ? 'alert' : 'nod';
+			play(react, false, cheer ? 1.08 : 1.28);
+		},
+		// The long laugh belongs to the bell hold on entry to the feature.
 		mascotChestBeat: () => beatChest(),
 		mascotFsTrigger:()=>{play('fs_trigger',false);startSingleImpact('fs');},
 		mascotUpgradeSlam:()=>{if(context.stateGame.gameType==='freegame'){play('upgrade_slam',false);startSingleImpact('upgrade');}},
@@ -534,11 +553,12 @@
 		// full cheer, a smaller one the nod; in the free game he reacts too, but
 		// only to wins that matter (≥2x) and never more than once every 2 spins'
 		// worth of time, so the feature does not turn into constant bouncing.
-		// the win lines replay in a loop after the round: react to the first pass only
-		boardWinAnimCancel: () => { reactedThisRound = false; },
+		// Win lines replay after the round. Consume the live pass even when an
+		// entry beat is still playing, so the idle replay cannot trigger a cheer.
 		winLinesShow: ({ wins }) => {
-			if (animationName !== 'idle' || reactedThisRound) return;
+			if (reactedThisRound) return;
 			reactedThisRound = true;
+			if (!canReact()) return;
 			const total = (wins ?? []).reduce((sum, w) => sum + (w.win ?? 0), 0);
 			const now = performance.now();
 			if (context.stateGame.gameType !== 'basegame') {
@@ -549,22 +569,20 @@
 			}
 			play(total >= 200 ? 'cheer' : 'nod', false);
 		},
-
-		// A rung up the Cook meter: he takes notice and leans in.
-		banditLevelUp: () => react('alert'),
 	});
 </script>
 
 {#if placement}
 	{#key cast.key}
 	<Container>
-	{#if portraitClipBottom !== null}
-		<Graphics isMask draw={(g) => {
+	<!-- Keep the mask alive across orientation changes. Removing a mask Graphics
+	     leaves Pixi's parent pointing at its destroyed context (null uid and
+	     containsPoint crashes on the first landscape render/pointer event). -->
+		<Graphics isMask={portraitClipBottom !== null} visible={portraitClipBottom !== null} draw={(g) => {
 			g.clear();
-			g.rect(0, 0, context.stateLayoutDerived.mainLayout().width, portraitClipBottom);
+			g.rect(0, 0, context.stateLayoutDerived.mainLayout().width, portraitClipBottom ?? context.stateLayoutDerived.mainLayout().height);
 			g.fill(0xffffff);
 		}} />
-	{/if}
 	<!-- No paper spotlight behind either figure: it read as a pale slab stuck on
 	     the backdrop (user, 2026-10-04). The backdrops are knocked back toward
 	     the paper instead (design/print_finish.py) and the ink shadow below
@@ -582,6 +600,7 @@
 			trackIndex={0}
 			{animationName}
 			{loop}
+			{timeScale}
 			{...{
 				/*
 				 * Cross-fade instead of cut. Every change of animation used to be a
@@ -597,6 +616,7 @@
 			listener={{
 				complete: (entry) => {
 					const finished = entry.animation?.name;
+					if (finished !== animationName) return;
 					// idle loops, so complete fires on every pass — only the
 					// one-shots have anywhere to go from here.
 					if(finished==='bigwin_cheer')play(celebrating?'cheer':'bigwin_hold',!celebrating);

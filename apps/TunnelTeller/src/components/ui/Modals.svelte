@@ -26,6 +26,22 @@
 	};
 
 	const props: Props = $props();
+
+	// The painted UI kit for every HTML panel and button (12-03, Stone 「都換 我要專業專案的水準」): CSS border-image
+	// nine-slices the same timber frame, option plates and red button the pixi bar uses (uiParts.ts).
+	const kit: Record<string, string> = {
+		'--tt-frame': `url(${new URL('../../../assets/tunnel/ui/ttUiFrame.webp', import.meta.url).href})`,
+		'--tt-ticket': `url(${new URL('../../../assets/tunnel/ui/ttUiTicket.webp', import.meta.url).href})`,
+		'--tt-opt': `url(${new URL('../../../assets/tunnel/ui/ttUiOpt.webp', import.meta.url).href})`,
+		'--tt-opt-hover': `url(${new URL('../../../assets/tunnel/ui/ttUiOptHover.webp', import.meta.url).href})`,
+		'--tt-opt-on': `url(${new URL('../../../assets/tunnel/ui/ttUiOptOn.webp', import.meta.url).href})`,
+		'--tt-lamp': `url(${new URL('../../../assets/tunnel/ui/ttUiLampOn.webp', import.meta.url).href})`,
+		'--tt-btn': `url(${new URL('../../../assets/tunnel/ttPanelButton.png', import.meta.url).href})`,
+		'--tt-btn-hover': `url(${new URL('../../../assets/tunnel/ttPanelButtonHover.png', import.meta.url).href})`,
+	};
+	$effect(() => {
+		for (const [k, v] of Object.entries(kit)) document.documentElement.style.setProperty(k, v);
+	});
 </script>
 
 <ModalError />
@@ -1108,5 +1124,139 @@
 			height: 18px;
 			border-width: 2px;
 		}
+	}
+	/* ══════════════════════════════════════════════════════
+	   Painted kit (12-03) — LAST so it wins over the inherited template skin above.
+	   Panels: the timber frame; cards: the cream ticket; buttons: the red pill;
+	   option buttons: the cream / lit / ochre plates. No code-drawn borders or grey.
+	   ═════════════════════════════════════════════════════ */
+	:global(html body .ui-popup-standard-content-wrap:not(:has(.bonuses-wrap))) {
+		border: 30px solid transparent !important;
+		border-image: var(--tt-frame) 99 fill / 30px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
+	:global(.pop-up-wrap .card) {
+		border: 16px solid transparent !important;
+		border-image: var(--tt-ticket) 72 66 fill / 16px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+	}
+	:global(.pop-up-wrap .buy),
+	:global(.pop-up-wrap .ok),
+	:global(.bet-done),
+	:global(.replay-start) {
+		border: 10px solid transparent !important;
+		border-width: 10px 22px !important;
+		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #f2e6c8 !important;
+		transform: none;
+	}
+	:global(.pop-up-wrap .buy:hover),
+	:global(.pop-up-wrap .ok:hover),
+	:global(.bet-done:hover),
+	:global(.replay-start:hover) {
+		border-image-source: var(--tt-btn-hover) !important;
+		filter: none !important;
+	}
+	:global(.pop-up-wrap .buy:disabled) {
+		opacity: 0.5;
+	}
+	:global(.bet-amount-grid button),
+	:global(html body .pop-up-wrap .rectangle) {
+		border: 12px solid transparent !important;
+		border-image: var(--tt-opt) 52 fill / 12px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #1c1a18 !important;
+	}
+	:global(.bet-amount-grid button:hover),
+	:global(.pop-up-wrap .button:hover .rectangle) {
+		border-image-source: var(--tt-opt-hover) !important;
+	}
+	:global(.bet-amount-grid button.on),
+	:global(.pop-up-wrap .selected .rectangle),
+	:global(.pop-up-wrap .button.selected .rectangle) {
+		border-image-source: var(--tt-opt-on) !important;
+	}
+	:global(html body .pop-up-wrap input[type='range']) {
+		accent-color: #d9a23a;
+		background: #2a211b !important;
+		border: 2px solid #b3402d !important;
+		border-radius: 0 !important;
+		height: 10px;
+	}
+	:global(.close-button) {
+		color: #f2e6c8 !important;
+		text-shadow: 0 2px 0 #1c1a18 !important;
+	}
+	:global(.close-button:hover) {
+		color: #d9a23a !important;
+	}
+
+	/* shared modal buttons (settings ON, auto-spin rounds, start): the platform skin above is very specific,
+	   so the painted kit repeats the class to outrank it */
+	:global(html body .ui-popup-standard-content-wrap .button .rectangle.rectangle.rectangle) {
+		border: 12px solid transparent !important;
+		border-image: var(--tt-opt) 52 fill / 12px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .button:hover .rectangle.rectangle.rectangle) {
+		border-image-source: var(--tt-opt-hover) !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .button:has(.selected) .rectangle.rectangle.rectangle),
+	:global(html body .ui-popup-standard-content-wrap .button:has(.rectangle[style*='2px white solid']) .rectangle.rectangle.rectangle) {
+		border-image-source: var(--tt-opt-on) !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .button span.span.span),
+	:global(html body .ui-popup-standard-content-wrap .button span) {
+		color: #1c1a18 !important;
+		text-shadow: none !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button .rectangle.rectangle.rectangle) {
+		border-width: 10px 22px !important;
+		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button:hover .rectangle.rectangle.rectangle) {
+		border-image-source: var(--tt-btn-hover) !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button span) {
+		color: #f2e6c8 !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap input.range.range[type='range']) {
+		accent-color: #d9a23a;
+		background: #2a211b !important;
+		border: 2px solid #b3402d !important;
+		border-radius: 0 !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap input.range::-webkit-slider-thumb) {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 26px;
+		height: 26px;
+		border: none;
+		background: var(--tt-lamp) center / contain no-repeat;
+	}
+	:global(html body .ui-popup-standard-content-wrap input.range) {
+		-webkit-appearance: none;
+		appearance: none;
+		height: 12px;
+	}
+	/* the buy menu's bet stepper: its white signs would vanish on the cream option plate */
+	:global(html body .toggle-wrap .sign::before),
+	:global(html body .toggle-wrap .plus::after) {
+		background: #1c1a18 !important;
+		background-color: #1c1a18 !important;
+	}
+	:global(html body .ui-popup-standard-content-wrap .button:has(.selected) span) {
+		color: #1c1a18 !important;
 	}
 </style>

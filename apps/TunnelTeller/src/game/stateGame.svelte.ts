@@ -6,6 +6,7 @@ import { createEnhanceBoard, createReelForSpinning } from 'utils-slots';
 import type { BonusCell, GameType, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import { eventEmitter } from './eventEmitter';
+import { kick, dust, KICK } from './impact';
 import { stageLayout, bonusStage, type Stage, type BonusStage } from './stageLayout';
 import config from './config';
 import {
@@ -32,6 +33,9 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		getAnticipationIsStoppable: () => true,
 		onReelStopping: () => {
 			eventEmitter.broadcast({ type: 'soundOnce', name: `reel_stop_${reelIndex + 1}` });
+			// the housing takes the reel's weight, and grit comes off its floor (impact.ts)
+			kick(KICK.reelStop);
+			dust(reelIndex);
 		},
 		onSymbolLand: ({ rawSymbol, symbolIndex }) => {
 			// padding symbols land too; only the three visible rows count
@@ -39,6 +43,8 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			if (rawSymbol.name === 'S') {
 				dynamiteLanded += 1;
 				eventEmitter.broadcast({ type: 'soundOnce', name: `dynamite_land_${Math.min(3, dynamiteLanded)}` });
+				kick(dynamiteLanded >= 3 ? KICK.dynamiteThird : KICK.dynamite, true);
+				dust(reelIndex, 1.5);
 			}
 			if (rawSymbol.name === 'POT') eventEmitter.broadcast({ type: 'soundOnce', name: 'sack_land' });
 			if (rawSymbol.name === 'C') eventEmitter.broadcast({ type: 'soundOnce', name: 'ore_land' });

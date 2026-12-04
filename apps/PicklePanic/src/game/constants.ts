@@ -170,7 +170,10 @@ export const MOTION_BLUR_VELOCITY = 31;
 export const BIG_PRIZE_FROM = 10 * 100;
 export const isBigPrize = (prize: number) => prize >= BIG_PRIZE_FROM;
 
-// The jar's paper label, measured on p.png (design: connected cream region):
+// Jar values are expressed in multiples of the base stake.
+export const jarPresentationTier = (prize: number): 0 | 1 | 2 => prize >= 100 ? 2 : prize >= 25 ? 1 : 0;
+
+// The jar's paper label, measured on p.webp (design: connected cream region):
 // centre +0.113 and width 0.527 of the sprite. The sprite is drawn at
 // SPECIAL_SYMBOL_SIZE, so both are converted to cell units here — the value
 // stamp sits on the label instead of guessing at it.

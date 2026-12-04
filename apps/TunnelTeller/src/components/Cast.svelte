@@ -76,6 +76,8 @@
 	const clearTimers = () => {
 		for (const id of timers) clearTimeout(id);
 		timers.clear();
+		clearTimeout(closeTimer);
+		celebrating = null;
 	};
 
 	// ── the step back for the point ──────────────────────────────────────────
@@ -130,18 +132,38 @@
 	 * upper arm mixes back onto the plain drawing while still up and shows as a thin frayed
 	 * tube (seen in the slowed blend QA, 2026-11-28); react_small is at most 1.1 s.
 	 */
+	// the close is rescheduled when the beat's end moves: a tapped-away big win (12-04, stateFx pressBigWinSkip)
+	// brings act.end forward, and the figure lowers his arm with the screen instead of 3.5 s after it
+	let closeTimer: ReturnType<typeof setTimeout> | undefined;
+	let celebrating: CastAct | null = null;
+	let celebrateEnd = 0;
+	const scheduleClose = (act: CastAct) => {
+		clearTimeout(closeTimer);
+		celebrateEnd = act.end;
+		const close = (act.end - performance.now()) / 1000 - clip('win_big_end').duration;
+		closeTimer = setTimeout(() => {
+			closeTimer = undefined;
+			if (!figure || celebrating !== act) return;
+			celebrating = null;
+			if (now() === 'win_big_loop') figure.play('win_big_end');
+			else if (now() === 'win_big') figure.queue(['win_big_end', 'idle']);
+			else if (now() === 'react_small') figure.queue(['win_big', 'win_big_end', 'idle']);
+		}, Math.max(0, close * 1000));
+	};
 	const celebrate = (act: CastAct) => {
 		if (!figure) return;
 		if (now() === 'react_small' && figure.clipTime() > 0.1) figure.queue(['win_big', 'win_big_loop']);
 		else figure.play('win_big', ['win_big_loop']);
-		const close = (act.end - performance.now()) / 1000 - clip('win_big_end').duration;
-		later(close, () => {
-			if (!figure) return;
-			if (now() === 'win_big_loop') figure.play('win_big_end');
-			else if (now() === 'win_big') figure.queue(['win_big_end', 'idle']);
-			else if (now() === 'react_small') figure.queue(['win_big', 'win_big_end', 'idle']);
-		});
+		celebrating = act;
+		scheduleClose(act);
 	};
+	$effect(() => {
+		const act = fx.cast[scene];
+		const end = act?.end;
+		untrack(() => {
+			if (act && act === celebrating && end !== undefined && end !== celebrateEnd) scheduleClose(act);
+		});
+	});
 	const perform = (act: CastAct) => {
 		if (!figure) return;
 		// QA (dev only): every beat the figure is handed, beside the rig's own clip starts and events

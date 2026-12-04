@@ -29,6 +29,18 @@ type Spec = {
 };
 
 const HOLDS = [5, 4, 5, 12, 6, 6] as const;
+// Winning is a separate performance from an idle glance. Keep all six drawings,
+// with a readable character-specific accent and a full recovery to the reel art.
+export const WIN_ACT_HOLDS: Record<string, readonly number[]> = {
+ H1: [5, 4, 6, 17, 8, 8],
+ H2: [8, 7, 7, 19, 7, 8],
+ H3: [4, 3, 5, 18, 8, 10],
+ H4: [9, 7, 8, 18, 9, 8],
+ W: [5, 5, 6, 21, 8, 9],
+ S: [7, 5, 6, 17, 9, 8],
+ P: [5, 4, 5, 16, 7, 9],
+};
+const holdsOf = (name: string, win = false) => win ? WIN_ACT_HOLDS[name] : FRAME_ACTS[name]?.holds;
 const six = (sym: string) => [2, 3, 4, 5, 6, 7].map((n) => `gb${sym}f${n}Sub`);
 const act = (sym: string, pop: number): Spec => ({ keys: six(sym), holds: HOLDS, peak: 3, pop });
 
@@ -45,10 +57,10 @@ export const FRAME_ACTS: Record<string, Spec> = {
 const sum = (a: readonly number[], n = a.length) => a.slice(0, n).reduce((x, y) => x + y, 0);
 
 /** ms the whole act takes (0 for a symbol without one) */
-export const frameActMs = (name: string) => (FRAME_ACTS[name] ? sum(FRAME_ACTS[name].holds) * FRAME_MS : 0);
+export const frameActMs = (name: string, win = false) => (holdsOf(name, win) ? sum(holdsOf(name, win)!) * FRAME_MS : 0);
 /** ms into the act at which the peak drawing comes up */
-export const frameActPeakMs = (name: string) =>
-	FRAME_ACTS[name] ? sum(FRAME_ACTS[name].holds, FRAME_ACTS[name].peak) * FRAME_MS : 0;
+export const frameActPeakMs = (name: string, win = false) =>
+	FRAME_ACTS[name] ? sum(holdsOf(name, win)!, FRAME_ACTS[name].peak) * FRAME_MS : 0;
 /** exponential fall-off after the peak, 0 before it and outside the act: the shape of the code-side pop */
 export const frameActHit = (name: string, ms: number, decayMs = 117) => {
 	const since = ms - frameActPeakMs(name);
@@ -58,13 +70,14 @@ export const frameActHit = (name: string, ms: number, decayMs = 117) => {
 export const frameActPop = (name: string, ms: number) => (FRAME_ACTS[name]?.pop ?? 0) * frameActHit(name, ms);
 
 /** Asset key of the drawing to show `ms` into the act, or null for the resting subject (no act, before, after). */
-export const frameActAt = (name: string, ms: number | undefined): string | null => {
+export const frameActAt = (name: string, ms: number | undefined, win = false): string | null => {
 	const spec = FRAME_ACTS[name];
 	if (!spec || ms === undefined || !(ms >= 0)) return null;
 	let f = Math.floor(ms / FRAME_MS + 1e-6);
-	for (let i = 0; i < spec.holds.length; i++) {
-		if (f < spec.holds[i]) return spec.keys[i];
-		f -= spec.holds[i];
+	const holds = holdsOf(name, win)!;
+	for (let i = 0; i < holds.length; i++) {
+		if (f < holds[i]) return spec.keys[i];
+		f -= holds[i];
 	}
 	return null;
 };

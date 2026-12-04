@@ -16,6 +16,7 @@
 	 * Choosing a card hands over to the shared ModalBuyBonusConfirm, exactly as
 	 * the shared menu did.
 	 */
+	import BroadcastHeading from './BroadcastHeading.svelte';
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateMetaDerived, stateBet, stateUrlDerived } from 'state-shared';
@@ -59,23 +60,23 @@
 	const CARDS: Record<string, Card> = {
 		BONUS: {
 			title: 'FREE SPINS',
-			accent: '#535e88',
-			tag: 'FREE SPINS',
+			accent: '#bacb85',
+			tag: 'STUDIO / 01',
 			scene: art('staticShiftScene1113/mg_land.jpg'),
 			focus: '60% 70%',
-			heroes: [{ src: PACK, h: 84, x: 0, y: 8, r: -3, badge: 10 }],
+			heroes: [{ src: art('staticShiftSymbols1113/s.png'), h: 94, x: -8, y: 1, r: -7 }, { src: PACK, h: 61, x: 22, y: 37, r: 9, badge: 10 }],
 			meter: { on: 0, of: firstRung, label: 'RELAY METER STARTS EMPTY' },
 			points: [`${spins('bonus')} free spins`, `${meter.thresholds.join(' / ')} Relays: +${meter.spinsAdded} spins, bigger collections`],
 		},
 		SUPERBONUS: {
 			title: 'SUPER FREE SPINS',
 			accent: '#e7aa53',
-			tag: 'SUPER',
+			tag: 'ROOFTOP / 02',
 			scene: art('staticShiftScene1113/fg_land.jpg'),
 			focus: '50% 60%',
 			heroes: [
-				{ src: PACK, h: 78, x: -16, y: 12, r: -8, badge: 10 },
-				{ src: PACK, h: 78, x: 16, y: 9, r: 7, badge: 25 },
+				{ src: art('staticShiftSymbols1113/w.png'), h: 94, x: -10, y: 0, r: -7 },
+				{ src: PACK, h: 65, x: 22, y: 32, r: 8, badge: 25 },
 			],
 			meter: { on: firstRung, of: firstRung, label: `COLLECTIONS START AT ×${meter.mults[1]}` },
 			points: [`${spins('superbonus')} free spins`, `Relay meter opens at ${firstRung}`],
@@ -110,15 +111,8 @@
 {#if stateModal.modal?.name === 'buyBonus'}
 	<Popup zIndex={zIndex.modal} onclose={close}>
 		<div class="menu">
-			<!-- title and amount on one row: a second row of header cost the menu its
-			     fit on a 720px-tall screen -->
-			<div class="head">
-				<div class="titles">
-					<h2 style="color: #15191f !important">{social ? 'FEATURES' : 'BUY FEATURE'}</h2>
-					<div class="sub">PICK YOUR BROADCAST</div>
-				</div>
-				<div class="amount"><BetMenuAmountToggle /></div>
-			</div>
+			<BroadcastHeading title={social ? 'CHOOSE YOUR FEATURE' : 'BUY FEATURE'} subtitle="STATIC SHIFT · PICK YOUR BROADCAST" channel="ON AIR" />
+            <div class="session-strip"><span>FREQUENCY SELECT</span><div class="amount"><BetMenuAmountToggle /></div></div>
 
 			<div class="cards">
 				{#each modes as mode (mode.mode)}
@@ -145,7 +139,7 @@
 								<span class="tag">{card.tag}</span>
 							</div>
 							<div class="body">
-								<h3 style={`color: ${card.accent} !important`}>{card.title}</h3>
+								<h3 style="color: #242735 !important">{card.title}</h3>
 								<div class="meter">
 									{#each { length: card.meter.of } as _, i (i)}
 										{@render pip(i < card.meter.on)}
@@ -155,7 +149,7 @@
 								<ul>
 									{#each card.points as p (p)}<li>{p}</li>{/each}
 								</ul>
-								<div class="cost">{mode.costMultiplier}<small>×</small></div>
+								<div class="price-row"><span>{social ? "TOTAL MULTIPLIER" : "BASE BET MULTIPLIER"}</span><div class="cost">{mode.costMultiplier}<small>×</small></div></div>
 								<button class="buy" disabled={!ok} aria-disabled={!ok} onclick={() => ok && choose(mode.mode)}>
 									{ok ? mode.text.button : 'INSUFFICIENT BALANCE'}
 									<span>{numberToCurrencyString(stateBet.betAmount * mode.costMultiplier)}</span>
@@ -171,56 +165,43 @@
 {/if}
 
 <style>
-	.menu {
-		--paper: #e5e2d6;
-		--green: #535e88;
-		--red: #e7aa53;
-		--ink: #15191f;
-		position: relative;
-		z-index: 3;
-		width: min(900px, calc(100vw - 24px));
-		max-height: calc(100vh - 20px);
-		overflow: auto;
-		box-sizing: border-box;
-		padding: 20px;
-		background: var(--paper);
-		border: 6px solid var(--green);
-		color: var(--ink);
-		font-family: var(--gb-body-font), Arial, sans-serif;
-		text-align: center;
-	}
-	.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-	.menu h2 { color: var(--ink) !important; }
-	h2 { margin: 0; font: 400 30px var(--gb-display-font, sans-serif); letter-spacing: 2px; }
-	.sub { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: 2px; }
-	.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-	.card { --accent: var(--green); display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--paper); border: 4px solid var(--accent); }
-	.card.hot { border-color: var(--red); }
-	.scene { position: relative; height: 160px; overflow: hidden; background-size: cover; background-position: center; border-bottom: 4px solid var(--accent); }
-	.light { display: none; }
-	.heroes { position: absolute; inset: 0; }
-	.hero { position: absolute; height: var(--h); aspect-ratio: 1; left: calc(50% + var(--x)); top: var(--y); transform: translateX(-50%) rotate(var(--r)); container-type: size; pointer-events: none; filter: drop-shadow(3px 3px 0 #15191f); }
-	.hero img { display: block; width: 100%; height: 100%; }
-	.hero b { position: absolute; left: 50%; top: 44%; width: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; box-sizing: border-box; border: 2px solid #15191f; border-radius: 50%; background: #f4c21b; box-shadow: 2px 2px 0 #15191f; color: #15191f; font: 400 20px/1 'Anton', 'OswaldCyr', sans-serif; font-size: 21cqh; }
-	.hero b.big { background: #e7aa53; }
-	.tag { position: absolute; top: 10px; left: 10px; padding: 4px 9px; background: var(--paper); color: var(--ink); font: 400 11px var(--gb-display-font, sans-serif); letter-spacing: 1px; }
-	.body { display: flex; flex: 1; flex-direction: column; padding: 12px; background: var(--paper); }
-	.menu h3 { color: var(--accent) !important; }
-	h3 { margin: 0 0 7px; font: 400 19px var(--gb-display-font, sans-serif); letter-spacing: 1px; }
-	.meter { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 28px; }
-	.stick { width: 21px; height: 28px; }
-	.meterlabel { margin-bottom: 7px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
-	ul { margin: 0 0 8px; padding: 0; list-style: none; text-align: center; font-size: 13px; line-height: 1.4; }
-	li::before { content: '◆'; margin-right: 6px; color: var(--accent); font-size: 8px; }
-	.cost { margin-top: auto; color: var(--accent); font: 400 40px var(--gb-display-font, sans-serif); }
-	.cost small { font-size: 23px; }
-	.buy { margin-top: 8px; padding: 10px 8px; border: 0; background: var(--accent); color: var(--paper); cursor: pointer; font: 400 15px var(--gb-display-font, sans-serif); letter-spacing: 1px; }
-	.buy:hover, .buy:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-	.buy:active { transform: translate(2px, 2px); }
-	.card.poor .scene, .card.poor .meter, .card.poor .cost { filter: grayscale(1); opacity: 0.5; }
-	.buy:disabled { background: #8b8578; color: #e6dcc4; cursor: not-allowed; outline: none; transform: none; }
-	.buy span { display: block; margin-top: 2px; font: 700 12px var(--gb-body-font, sans-serif); }
-	.foot { margin-top: 12px; color: var(--green); font-size: 12px; font-weight: 700; }
-	@media (max-height: 700px) { .menu { padding: 12px; } .cards { margin-top: 8px; } .scene { height: 95px; } ul { display: none; } .cost { font-size: 28px; } .foot { display: none; } }
-	@media (max-width: 520px) { .menu { padding: 10px; } h2 { font-size: 22px; } .sub { display: none; } .cards { gap: 8px; } .scene { height: 85px; } .body { padding: 6px; } h3 { font-size: 14px; } .meterlabel { font-size: 9px; } .buy { padding: 7px 4px; font-size: 12px; } }
+ .menu { --paper:#eee8d8; --ink:#15191f; position:relative; z-index:3; width:min(920px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; box-sizing:border-box; background:var(--paper); color:var(--ink); border:3px solid var(--ink); border-radius:8px; box-shadow:8px 10px 0 #10121a70; font-family:var(--gb-body-font),sans-serif; text-align:left; scrollbar-color:#535e88 var(--paper); }
+ .session-strip {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid #b4b0a2;background:#e0dccc;}
+ .session-strip>span {font-size:10px;font-weight:900;letter-spacing:2px;color:#41495f;}
+ .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:20px 22px 12px;}
+ .card {--accent:#bacb85;min-width:0;overflow:hidden;border:2px solid #242735;border-radius:5px;display:flex;flex-direction:column;background:#f7f1e1;box-shadow:3px 4px 0 #24273525;animation:tune-in .3s ease-out both;}
+ .card.hot {animation-delay:70ms;}
+ .scene {position:relative;height:185px;background-size:cover;background-position:center;overflow:hidden;border-bottom:3px solid #242735;}
+ .scene::after {content:'';position:absolute;inset:0;box-shadow:inset 0 -30px 28px #15191f65;pointer-events:none;}
+ .light {position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#15191f0a 3px 4px);}
+ .heroes {position:absolute;inset:0;}
+ .hero {position:absolute;height:var(--h);aspect-ratio:1;left:calc(50% + var(--x));top:var(--y);transform:translateX(-50%) rotate(var(--r));container-type:size;pointer-events:none;filter:drop-shadow(4px 5px 0 #15191f85);}
+ .hero img {display:block;width:100%;height:100%;}
+ .hero b {position:absolute;left:50%;top:44%;width:50%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;box-sizing:border-box;border:2px solid #15191f;border-radius:50%;background:#f4c21b;color:#15191f;font:400 21cqh/1 'Anton','OswaldCyr',sans-serif;}
+ .hero b.big {background:#e7aa53;}
+ .tag {position:absolute;left:12px;top:12px;z-index:1;background:#242735;color:#f0ead9;padding:6px 9px;border-left:3px solid var(--accent);font-size:9px;font-weight:800;letter-spacing:1.6px;}
+ .body {display:flex;flex:1;flex-direction:column;padding:16px 18px;}
+ .menu h3 {color:#242735 !important;margin:0 0 13px;font:400 23px/1.15 var(--gb-display-font,sans-serif);letter-spacing:.2px;}
+ .meter {display:flex;gap:5px;align-items:center;min-height:26px;}
+ .stick {width:22px;height:26px;}
+ .meterlabel {font-size:10px;font-weight:900;letter-spacing:.7px;color:#41495f;margin:6px 0 10px;}
+ ul {margin:0;padding:0;list-style:none;font-size:13px;line-height:1.6;}
+ li {padding-left:12px;position:relative;}
+ li::before {content:'+';position:absolute;left:0;font-weight:900;color:#515c39;}
+ .price-row {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:15px;}
+ .price-row>span {font-size:9px;font-weight:800;letter-spacing:1px;color:#41495f;max-width:100px;}
+ .cost {color:#242735;font:400 38px/1 var(--gb-display-font,sans-serif);}
+ .cost small {font-size:21px;}
+ .buy {width:100%;margin-top:12px;min-height:54px;padding:9px 12px;border:2px solid #242735;border-radius:3px;background:var(--accent);color:#15191f;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font:400 17px/1.2 var(--gb-display-font,sans-serif);box-shadow:0 3px 0 #242735;transition:filter .15s,transform .15s;}
+ .buy span {font:800 14px var(--gb-body-font,sans-serif);white-space:nowrap;}
+ .buy:hover {filter:brightness(1.08);transform:translateY(-1px);}
+ .buy:focus-visible {outline:3px solid #535e88;outline-offset:3px;}
+ .buy:active {transform:translateY(2px);box-shadow:0 1px 0 #242735;}
+ .card.poor .scene {filter:grayscale(1);opacity:.65;}
+ .buy:disabled {background:#d1cec4;color:#4b4c50;cursor:not-allowed;box-shadow:none;font-size:12px;transform:none;filter:none;}
+ .foot {margin:0 22px 16px;padding-top:10px;border-top:1px dashed #8f9189;font-size:10px;font-weight:700;line-height:1.6;color:#41495f;text-align:center;}
+ @keyframes tune-in {from {opacity:0;transform:translateY(8px);}to {opacity:1;transform:none;}}
+ @media(max-height:720px) and (min-width:621px) {.scene {height:115px;}.body {padding:12px 16px;}.menu h3 {margin-bottom:6px;font-size:21px;}.cards {padding-top:12px;}.price-row {padding-top:8px;}.broadcast-heading {padding:12px;}}
+ @media(max-width:620px) {.menu {width:calc(100vw - 18px);}.cards {grid-template-columns:1fr;padding:12px;gap:14px;}.session-strip {padding:10px 14px;}.scene {height:150px;}.body {padding:14px;}.foot {margin:2px 14px 14px;}.buy {min-height:48px;}.menu h3 {font-size:23px;}}
+ @media(prefers-reduced-motion:reduce) {.card {animation:none;}.buy {transition:none;}}
 </style>

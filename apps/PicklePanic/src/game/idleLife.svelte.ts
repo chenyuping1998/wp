@@ -18,7 +18,7 @@
 import { stateGame } from './stateGame.svelte';
 
 export const IDLE_PERIOD = 2.0;
-export const FIDGET_NAMES = new Set(['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P']);
+export const FIDGET_NAMES = new Set(['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P', 'L1', 'L2', 'L3', 'L4', 'L5']);
 
 export const idleLife = $state({ t: 0, featured: '' as string });
 

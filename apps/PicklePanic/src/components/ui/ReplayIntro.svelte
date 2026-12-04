@@ -2,7 +2,7 @@
 	import { stateBet, stateReplay, stateUrlDerived } from 'state-shared';
 	import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
 	import { PICKLE_PANIC_BET_MODE_META, MODE_NAMES } from '../../game/betModeMeta';
 	import { gameText } from '../../game/i18nText';
@@ -94,6 +94,12 @@
 
 	const fmtMult = (value: number) => `${Number(value.toFixed(4))}x`;
 
+	// A win is shown to as many places as it needs, up to 4 — not rounded to the
+	// stake's 2. Stake review of Sumo Monkey 2026-12-04 (issue 172): a 0.5x replay
+	// on a 0.01 SC stake read "Total Win 0.01 SC" instead of 0.005 SC. Stakes stay
+	// at exactly 2 (Capo review 2026-10-14). preflight A19 checks this.
+	const totalWinText = $derived(numberToCurrencyString(totalWin, WIN_MAX_FRACTION_DIGITS));
+
 	// The same six rows, handed to the bar so they are still on screen after the
 	// card is dismissed and after every run (stateReplay.summary). Stake review on
 	// Deadwood Express, 2026-10-04: the bar next to Replay lacked the card's info.
@@ -104,7 +110,7 @@
 			{ label: L.costMultiplier, value: fmtMult(costMultiplier) },
 			{ label: L.totalCost, value: numberToCurrencyString(totalCost) },
 			{ label: L.payoutMultiplier, value: fmtMult(payoutMultiplier), tone: 'win' },
-			{ label: L.totalWin, value: numberToCurrencyString(totalWin), tone: 'win' },
+			{ label: L.totalWin, value: totalWinText, tone: 'win' },
 		];
 	});
 </script>
@@ -140,7 +146,7 @@
 			</div>
 			<div class="row highlight">
 				<dt>{L.totalWin}</dt>
-				<dd class="win big">{numberToCurrencyString(totalWin)}</dd>
+				<dd class="win big">{totalWinText}</dd>
 			</div>
 		</dl>
 

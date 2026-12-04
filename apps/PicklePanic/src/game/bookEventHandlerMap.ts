@@ -145,6 +145,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Clear the previous spin's collection HERE, one line before the reels are
 		// released, so its flying sacks never sit over a board that is moving.
 		eventEmitter.broadcast({ type: 'banditCollectClear' });
+		eventEmitter.broadcast({ type: 'mascotSpinStart' });
 
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: { ...bookEvent, anticipation: gateAnticipation(bookEvent.anticipation, bookEvent.board) },
@@ -294,7 +295,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			if (acting > 0) await waitForTimeout(acting + 17);
 		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
 		await eventEmitter.broadcastAsync({
 			type: 'banditCollect',
 			// reveal positions carry a padding row on top; the math's do not
@@ -314,13 +314,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// Free spins: a rung adds spins and replaces one low type in later reel draws.
 	// Current-spin Ways and collection were already evaluated from its reveal.
 	banditMeter: async (bookEvent: BookEventOfType<'banditMeter'>) => {
-		stateGame.banditMeter = {
+		const nextMeter = {
 			count: bookEvent.count,
 			level: bookEvent.level,
 			mult: bookEvent.mult,
 			nextAt: bookEvent.nextAt,
 		};
 		if (bookEvent.levelUp > 0) {
+			// Fill the last pips, then unlock the replacement and extra spins together
+			// when the Cook finishes smashing the card.
+			stateGame.banditMeter = { ...stateGame.banditMeter, count: bookEvent.count };
 			eventEmitter.broadcast({ type: 'soundLadderUp', level: bookEvent.level });
 			await eventEmitter.broadcastAsync({
 				type: 'banditLevelUp',
@@ -329,6 +332,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				mult: bookEvent.mult,
 				spinsAdded: bookEvent.spinsAdded,
 			});
+		}
+		stateGame.banditMeter = nextMeter;
+		if (bookEvent.levelUp > 0) {
 			eventEmitter.broadcast({
 				type: 'freeSpinCounterUpdate',
 				current: undefined,

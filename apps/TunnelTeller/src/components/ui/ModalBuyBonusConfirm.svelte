@@ -166,4 +166,29 @@
 		.price span { font-size: 12px; margin-top: 2px; }
 		.ok { margin-top: 0; padding: 8px 6px; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
 	}
+
+	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */
+	.ticket {
+		border: 30px solid transparent !important;
+		border-image: var(--tt-frame) 99 fill / 30px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
+	.ok {
+		border: 10px solid transparent !important;
+		border-width: 10px 22px !important;
+		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #f2e6c8 !important;
+		transform: none !important;
+	}
+	.ok:hover, .ok:focus-visible {
+		border-image-source: var(--tt-btn-hover) !important;
+		filter: none !important;
+		transform: none !important;
+	}
 </style>

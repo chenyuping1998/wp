@@ -32,3 +32,18 @@ export const bigWinDuration = (level: number) => {
 	const tiers = presentationTiers(level);
 	return tiers.reduce((total, tier) => total + tier.run, 0) + (tiers.at(-1)?.hold ?? 0) + TIMING.bigWin.end;
 };
+
+/** seconds of counting (every tier's run) before the hold on the final figure */
+export const bigWinCountEnd = (level: number) => presentationTiers(level).reduce((total, tier) => total + tier.run, 0);
+
+/**
+ * Where the big-win screen is at `now`, in seconds of its schedule (presentationTiers, then the last
+ * tier's hold, then TIMING.bigWin.end). The player's tap / Space (`skippedAt`) jumps the count to its
+ * end - the final figure on the last tier's plate - and the hold and the end then run from the skip.
+ * One clock for the picture (BigWin.svelte), the handler's wait (bookEventHandlerMap bigWin) and the
+ * sound (Sound.svelte): an unskipped screen is exactly the schedule it always was.
+ */
+export const bigWinTime = (win: { level: number; start: number; skippedAt?: number }, now: number) =>
+	win.skippedAt !== undefined
+		? bigWinCountEnd(win.level) + Math.max(0, now - win.skippedAt) / 1000
+		: Math.max(0, now - win.start) / 1000;

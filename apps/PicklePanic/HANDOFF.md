@@ -1,3 +1,42 @@
+# 2026-12-04 相撲猴審核問題移植：**PUBLISHED front v24 → **v25****（數學不動）
+共用 amount.ts 換官方幣別表＋ReplayIntro 的 Total Win 改四位（和相撲猴同一個兩位小數 bug）（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XCD／加密幣／XRC／WRW）。只換 index.html／version.json／bundle，規範化後 bundle 差異只有這次修改；preflight 0 FAIL（新閘門 A18／A19／B14 PASS）；plan 3 傳 1 刪、replan 0。做法與紀錄 `/Users/stone/stake-engine/docs/review-port-1204/`，規則 house-rules H1c。未 commit。
+---
+
+# 2026-12-03 角色動態優化｜已發布 front v24／math v2
+
+台北時間 00:42:11 由 Stake Studio 回讀確認。兩位角色在開轉時各自留意盤面，收罐前做準備，最後一罐落下才按價值做反應。大笑留給進免費遊戲。兩位沿用原有骨架及圖層，重新安排動作的觸發與節奏。
+
+桌機正常速度及 Turbo、直式 250× 收罐和加轉已用正式牌局驗證。兩位各 13 段、307 格檢視與全身輪廓比對通過，Claude 複查 0 項待處理。打包後預檢 0 FAIL／2 WARN，詳 `design/qa/motion-1202/REPORT.md`。
+
+正式包在 `/Users/stone/stake-engine/upload/PicklePanic/`。前端 337 檔與 build 逐檔相符，上傳 3 檔、移除 1 個舊 bundle，重排 0 項。商店縮圖與封面沿用現版，審核單保持關閉。平台收據在 `design/qa/motion-1202/PLATFORM_RELEASE.json`。
+
+---
+
+# 2026-12-02 相撲猴參考改版｜已發布 front v23／math v2
+
+台北時間 18:52:58 已由 Stake Studio 回讀確認前端 v23。改版涵蓋太空餐廳背景與盤面層次、三檔收罐撞擊、每位廚師的收據、封頂收罐總額，以及免費遊戲 4／8／12 計數與砸牌後同步加轉。
+
+桌機與直式觸控模擬用正式數學牌局驗過單／雙廚師、高額罐、三次升階、10,000× 封頂及最後一手續局。八尺寸切換、社交小視窗、重播與購買確認通過。打包後預檢 0 FAIL／2 WARN，逐項處置與畫面見 `design/qa/sumo-reference-1202/REPORT.md`。型別檢查保留 14 項既有基線診斷。
+
+打包在 `/Users/stone/stake-engine/upload/PicklePanic/`。正式前端 337 檔，逐檔核對 SHA-256，保留縮圖三層與封面兩層。Stake Studio 上傳 3 檔、回收 1 個舊 bundle，上傳後計畫 0 項。math v2、商店縮圖與封面沿用現版，審核單保持關閉。當輪收據在 `design/qa/sumo-reference-1202/PLATFORM_RELEASE.json`。
+
+---
+
+# 2026-11-27 已發布 front v22／math v2（本輪紀錄）
+
+本輪授權：直接優化、生圖、上傳與 publish；沒有待 Stone 確認的動作。最後版本與收據見 `design/qa/review_1126/REPORT.md` 與 `PLATFORM_RELEASE.json`。本輪已於 2026-11-27 09:01:24（台北）上傳並publish，get_game確認front v22／math v2。平台尚未核准；下方為歷史紀錄。
+
+- 五套 Codex 遊戲 skills 已同步 Claude 正本。35 張無損 WebP、56 個 AAC，前端76,020,815→48,786,471 bytes（減少35.8%），原件保留。
+- 新墨線中獎框／預中／滿級票與黃色啟用鈕；五種低分配件動作與12符號待機覆蓋；WAYS紙票、單數WAY、Spin按每幀時間旋轉。
+- 修 portrait→landscape mask殘留當機、canvas4px基線、HTML標題與規則feature menu用字；退役6素材，完整rsync staging。
+- 角色13 clips×307格×2角、亮暗底、與v21剪影差異已檢視；無角色來源／rig／motion修改。八尺寸同頁切換、桌機完整FG330.4×與最高10000×、手機完整FG330.4×、實際聲音／靜音與AAC解碼通過。
+- 0FAIL preflight；2WARN（煙霧端點／直式比例、封面刻意黑墨）逐項解釋見REPORT，31項packages差異INFO已檢查，沒有整包覆蓋。
+- math v2不變，平台縮圖／封面沿用現行圖，本地stage包含完整圖層。未產ZIP、未commit／push、不變更Engine approval；Studio publish不代表平台核准或賭場上線。
+
+HardTime後續：已排定2026-11-27 10:02（台北）在本對話開始，使用者已授權直接優化、必要生圖、上傳及publish。
+
+---
+
 ## 2026-11-19 — 4.3 review fixes published as front v19 (math v2)
 
 Rejected 11-18 at 4.3/9. Diagnosis by filming v17 (design/qa/review_1118/診斷_1118.jpg). Fixed: whole-card win pop + beads/shards, small-win amount on the painted ticket, board-only big-win scrim with a cheering cook, moving plaques/intro/FG cards, Codex background objects + 9:16 portrait plates (design/art_request_1118/), Game Info redesign, audio v3 on Web Audio (design/generate_pickle_audio_v3.py; preview design/audio_preview_2026-11-18.m4a — Stone has not listened), reel-start holes (SymbolWrap culling ±1 cell). Evidence in design/qa/review_1118/ (film_*, sheet_*, 對照_1118.jpg). Staged upload/PicklePanic (backup upload/_backup_PicklePanic_1118_pre); uploaded 111 files / 3 deletes as v18, then the final-build fixes (fidget gate for padding rows, wind-up kept, slow drift, shorter lamp; shared packages untouched) as v19. Final build proven: book 74 desktop + portrait, Extra Dill buy, max tier, turbo, mute, social audit. Approval closed — resubmission is done on the website. Nothing committed.

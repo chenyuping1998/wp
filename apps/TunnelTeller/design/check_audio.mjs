@@ -85,7 +85,10 @@ if (!CUES.size) fail('CUES parsed as empty');
 if (MUSIC.length !== 2) fail(`MUSIC should hold the two loops (bgm_base, bgm_bonus), found ${MUSIC.length}`);
 
 // 3. files on disk, and nothing on disk that the maps do not name
-const named = new Set([...FILES.values(), ...MUSIC]);
+// the scenes' sound beds ride on the MUSIC entries (ambFile, 12-04)
+const AMB = [...block(/const MUSIC = \{([\s\S]*?)\n\t\} as const;/, 'the MUSIC map').matchAll(/ambFile:\s*'([^']+)'/g)].map((m) => m[1]);
+for (const file of AMB) if (!fs.existsSync(path.join(AUDIO, file))) fail(`ambience assets/audio/${file} does not exist`);
+const named = new Set([...FILES.values(), ...MUSIC, ...AMB]);
 for (const [key, file] of FILES) if (!fs.existsSync(path.join(AUDIO, file))) fail(`FILES.${key} -> assets/audio/${file} does not exist`);
 for (const file of MUSIC) if (!fs.existsSync(path.join(AUDIO, file))) fail(`music assets/audio/${file} does not exist`);
 const shipped = fs.existsSync(path.join(AUDIO, 'tunnel')) ? fs.readdirSync(path.join(AUDIO, 'tunnel')) : [];

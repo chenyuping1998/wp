@@ -1,0 +1,266 @@
+[
+  {
+    "size": "1440x900",
+    "name": "buyBonus",
+    "bounds": [
+      260,
+      84.078125,
+      920,
+      731.828125
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1440x900",
+    "name": "gameRules",
+    "bounds": [
+      290,
+      122.03125,
+      860,
+      655.9375
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1440x900",
+    "name": "payTable",
+    "bounds": [
+      290,
+      16,
+      860,
+      868
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1280x800",
+    "name": "buyBonus",
+    "bounds": [
+      180,
+      34.078125,
+      920,
+      731.828125
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1280x800",
+    "name": "gameRules",
+    "bounds": [
+      210,
+      72.03125,
+      860,
+      655.9375
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1280x800",
+    "name": "payTable",
+    "bounds": [
+      210,
+      16,
+      860,
+      768
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1024x768",
+    "name": "buyBonus",
+    "bounds": [
+      52,
+      18.828125,
+      920,
+      730.34375
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1024x768",
+    "name": "gameRules",
+    "bounds": [
+      82,
+      56.765625,
+      860,
+      654.453125
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "1024x768",
+    "name": "payTable",
+    "bounds": [
+      82,
+      16,
+      860,
+      736
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "390x844",
+    "name": "buyBonus",
+    "bounds": [
+      9,
+      12,
+      372,
+      820
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "390x844",
+    "name": "gameRules",
+    "bounds": [
+      9,
+      40.453125,
+      372,
+      763.09375
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "390x844",
+    "name": "payTable",
+    "bounds": [
+      9,
+      16,
+      372,
+      812
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "425x812",
+    "name": "buyBonus",
+    "bounds": [
+      9,
+      12,
+      407,
+      788
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "425x812",
+    "name": "gameRules",
+    "bounds": [
+      9,
+      44.078125,
+      407,
+      723.84375
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "425x812",
+    "name": "payTable",
+    "bounds": [
+      9,
+      16,
+      407,
+      780
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "320x568",
+    "name": "buyBonus",
+    "bounds": [
+      9,
+      12,
+      302,
+      544
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "320x568",
+    "name": "gameRules",
+    "bounds": [
+      9,
+      11,
+      302,
+      546
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "320x568",
+    "name": "payTable",
+    "bounds": [
+      9,
+      16,
+      302,
+      536
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "400x225",
+    "name": "buyBonus",
+    "bounds": [
+      9,
+      12,
+      382,
+      201
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "400x225",
+    "name": "gameRules",
+    "bounds": [
+      9,
+      11,
+      382,
+      203
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "400x225",
+    "name": "payTable",
+    "bounds": [
+      9,
+      16,
+      382,
+      193
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "800x450",
+    "name": "buyBonus",
+    "bounds": [
+      12,
+      12,
+      776,
+      426
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "800x450",
+    "name": "gameRules",
+    "bounds": [
+      12,
+      16,
+      776,
+      418
+    ],
+    "overflowX": false
+  },
+  {
+    "size": "800x450",
+    "name": "payTable",
+    "bounds": [
+      12,
+      16,
+      776,
+      418
+    ],
+    "overflowX": false
+  }
+]

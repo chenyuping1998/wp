@@ -53,7 +53,7 @@ export type StageInput = { canvas: Size; main: Box; standard: Box; layoutType: L
 export const BASE_SCALE = 0.89;
 /** BoardFrame draws its housing sprite at the board × this */
 export const FRAME_SCALE = 1.33751306;
-/** the housing's drawn ink (frame.png alpha), board units about the board's centre */
+/** the housing's drawn ink (frame.webp alpha), board units about the board's centre */
 export const FRAME_INK = { left: -457, right: 458, top: -351, bottom: 354 };
 /** the shared strip's height the pre-bar board was centred above (standard units) */
 const PRE_BAR_HEIGHT = 140;

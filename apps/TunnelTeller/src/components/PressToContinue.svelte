@@ -1,10 +1,11 @@
 <script lang="ts">
+	import PaintedPlate from './PaintedPlate.svelte';
 	import { everyFrame } from '../game/frameLoop';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
-	import { Graphics, Text } from 'pixi-svelte';
+	import { Text } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 	import { gameText } from '../game/i18nText';
@@ -49,15 +50,8 @@
 	<!-- an ink tag behind the prompt (review 2026-11-18): with the big-win scrim
 	     now on the board only, pale type ran straight across the cream bar.
 	     The stroke is v8's object form; the old strokeThickness drew nothing. -->
-	<Graphics
-		x={context.stateLayoutDerived.mainLayout().width * 0.5}
-		y={yPosition - 19}
-		alpha={0.55 + 0.45 * pulse}
-		draw={(g) => {
-			g.clear();
-			g.roundRect(-tagW / 2, -24, tagW, 48, 12).fill({ color: 0x1c1a18, alpha: 0.88 });
-		}}
-	/>
+	<!-- the painted hanging sign behind the prompt (12-03: was a code-drawn ink tag) -->
+	<PaintedPlate key="ttUiPromptTag" x={context.stateLayoutDerived.mainLayout().width * 0.5 - (tagW + 40) / 2} y={yPosition - 89} width={tagW + 40} height={112} border={0.3} alpha={0.85 + 0.15 * pulse} />
 	<Text
 		text={label}
 		anchor={{ x: 0.5, y: 1 }}
@@ -69,8 +63,8 @@
 			fontSize: 28,
 			fontWeight: GAME_FONT_WEIGHT,
 			letterSpacing: 4,
-			fill: 0xf2e6c8,
-			stroke: { color: 0x1c1a18, width: 5, join: 'round' },
+			fill: 0x1c1a18,
+			stroke: { color: 0xf2e6c8, width: 3, join: 'round' },
 			dropShadow: false,
 		}}
 	/>

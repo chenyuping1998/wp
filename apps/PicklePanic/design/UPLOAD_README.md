@@ -1,3 +1,38 @@
+# 2026-12-03 角色動態優化｜已發布 front v24／math v2
+
+台北時間 00:42:11 由 Stake Studio 回讀確認。兩位角色在開轉時各自留意盤面，收罐前做準備，最後一罐落下才按價值做反應。大笑留給進免費遊戲。兩位沿用原有骨架及圖層，重新安排動作的觸發與節奏。
+
+桌機正常速度及 Turbo、直式 250× 收罐和加轉已用正式牌局驗證。兩位各 13 段、307 格檢視與全身輪廓比對通過，Claude 複查 0 項待處理。打包後預檢 0 FAIL／2 WARN，詳 `design/qa/motion-1202/REPORT.md`。
+
+正式包在 `/Users/stone/stake-engine/upload/PicklePanic/`。前端 337 檔與 build 逐檔相符，上傳 3 檔、移除 1 個舊 bundle，重排 0 項。商店縮圖與封面沿用現版，審核單保持關閉。平台收據在 `design/qa/motion-1202/PLATFORM_RELEASE.json`。
+
+---
+
+# 2026-12-02 相撲猴參考改版｜已發布 front v23／math v2
+
+台北時間 18:52:58 已由 Stake Studio 回讀確認前端 v23。改版涵蓋太空餐廳背景與盤面層次、三檔收罐撞擊、每位廚師的收據、封頂收罐總額，以及免費遊戲 4／8／12 計數與砸牌後同步加轉。
+
+桌機與直式觸控模擬用正式數學牌局驗過單／雙廚師、高額罐、三次升階、10,000× 封頂及最後一手續局。八尺寸切換、社交小視窗、重播與購買確認通過。打包後預檢 0 FAIL／2 WARN，逐項處置與畫面見 `design/qa/sumo-reference-1202/REPORT.md`。型別檢查保留 14 項既有基線診斷。
+
+打包在 `/Users/stone/stake-engine/upload/PicklePanic/`。正式前端 337 檔，逐檔核對 SHA-256，保留縮圖三層與封面兩層。Stake Studio 上傳 3 檔、回收 1 個舊 bundle，上傳後計畫 0 項。math v2、商店縮圖與封面沿用現版，審核單保持關閉。當輪收據在 `design/qa/sumo-reference-1202/PLATFORM_RELEASE.json`。
+
+---
+
+# 2026-11-27 已發布 front v22／math v2（本輪紀錄）
+
+本輪授權：直接優化、生圖、上傳與 publish；沒有待 Stone 確認的動作。最後版本與收據見 `design/qa/review_1126/REPORT.md` 與 `PLATFORM_RELEASE.json`。本輪已於 2026-11-27 09:01:24（台北）上傳並publish，get_game確認front v22／math v2。平台尚未核准；下方為歷史紀錄。
+
+- 五套 Codex 遊戲 skills 已同步 Claude 正本。35 張無損 WebP、56 個 AAC，前端76,020,815→48,786,471 bytes（減少35.8%），原件保留。
+- 新墨線中獎框／預中／滿級票與黃色啟用鈕；五種低分配件動作與12符號待機覆蓋；WAYS紙票、單數WAY、Spin按每幀時間旋轉。
+- 修 portrait→landscape mask殘留當機、canvas4px基線、HTML標題與規則feature menu用字；退役6素材，完整rsync staging。
+- 角色13 clips×307格×2角、亮暗底、與v21剪影差異已檢視；無角色來源／rig／motion修改。八尺寸同頁切換、桌機完整FG330.4×與最高10000×、手機完整FG330.4×、實際聲音／靜音與AAC解碼通過。
+- 0FAIL preflight；2WARN（煙霧端點／直式比例、封面刻意黑墨）逐項解釋見REPORT，31項packages差異INFO已檢查，沒有整包覆蓋。
+- math v2不變，平台縮圖／封面沿用現行圖，本地stage包含完整圖層。未產ZIP、未commit／push、不變更Engine approval；Studio publish不代表平台核准或賭場上線。
+
+HardTime後續：已排定2026-11-27 10:02（台北）在本對話開始，使用者已授權直接優化、必要生圖、上傳及publish。
+
+---
+
 # Pickle Panic — PUBLISHED 2026-11-20 00:36: front v21 (math v2 unchanged)
 
 Hand-drawn frame acts (house rule C1b) for the seven premium / feature symbols: H1 burger pops apart, H2 hot dog squeezes, H3 rings tossed, H4 spears fan, W chomps, S bell dings, P lid flips. 8 drawings each (1 and 8 = the resting art), 42 files in frontend/assets/pickle/frames/ (4.4 MB; H2 H3 H4 W lossless, H1 S P q92). Played on a settled board (one cell at a time), at the start of a win, and as S / W / P land (P not in the free game: the collection is the beat there). Spec src/game/symbolFrameAct.ts, gate design/check_symbol_frames.mjs (in the build chain).

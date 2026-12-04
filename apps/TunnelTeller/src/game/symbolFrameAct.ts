@@ -29,3 +29,21 @@ export const noteSymbolAct = (name: string, start = performance.now(), length = 
 	if (hasFrameAct(name)) busyUntil = Math.max(busyUntil, start + length);
 };
 export const symbolActsRemainingMs = (now = performance.now()) => Math.max(0, Math.ceil(busyUntil - now));
+
+/** Win-only drawn acts (2026-12-02, review "symbol win animations"): the three lows and the prize ore's face.
+ *  They have no landing or idle act (C1b keeps the lows out of those); at a win they play like the others. */
+export const WIN_ONLY_FRAMES = ['L1', 'L2', 'L3', 'OP'] as const;
+const WIN_REST: Record<string, string> = { OP: 'ttOrePrize' };
+export const winOnlyFrameKey = (name: string, age: number, speed = 1): string | null => {
+	if (!(WIN_ONLY_FRAMES as readonly string[]).includes(name) || age < 0 || age * speed >= FRAME_ACT_MS) return null;
+	let left = age * speed;
+	for (let f = 0; f < FRAME_HOLDS.length; f++) {
+		if (left < FRAME_HOLDS[f]) return f === 0 || f === 7 ? (WIN_REST[name] ?? `tt${name}`) : `tt${name}f${f + 1}`;
+		left -= FRAME_HOLDS[f];
+	}
+	return null;
+};
+/** a win-only act also finishes before an autoplay / Space-hold hand starts (like the others) */
+export const noteWinOnlyAct = (start: number, length: number) => {
+	busyUntil = Math.max(busyUntil, start + length);
+};

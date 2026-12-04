@@ -54,7 +54,7 @@
 	const meter = config.banditMeter as { thresholds: number[]; spinsAdded: number; mults: number[] };
 	const firstRung = meter.thresholds[0];
 	const spins = (key: 'bonus' | 'superbonus') => (config.betModes[key] as { spins?: number }).spins;
-	const PLATE = art('p.png');
+	const PLATE = art('p.webp');
 	const CARDS: Record<string, Card> = {
 		BONUS: {
 			title: MODE_NAMES.BONUS.toUpperCase(),

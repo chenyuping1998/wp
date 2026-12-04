@@ -157,8 +157,9 @@
   mascotGoggleTease:()=>react('gaze'),
   // anticipation that came to nothing
   mascotDud:()=>react('gaze_dud'),
-  // the broadcast wipe starts: arm up as the shutter comes down
-  mascotThrow:()=>{figure?.play('win_big',['win_big_end','idle']);},
+  // A scene change is a cue to the studio, rather than a second big-win cheer.
+  // Leave an ongoing cheer to finish; otherwise use the accepted pointing act.
+  mascotThrow:()=>{if(figure&&!BIG.includes(figure.current()??''))react('gaze');},
  });
  $effect(()=>{context.stateGame.mascotThrowOrigin=null;});
  onDestroy(()=>{cancelAnimationFrame(raf);clearTimeout(fidgetTimer);clearTimeout(leanTimer);figure=null;});

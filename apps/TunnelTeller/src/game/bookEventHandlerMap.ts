@@ -13,7 +13,7 @@ import {
 	resetDynamiteCount,
 	cellKey,
 } from './stateGame.svelte';
-import { fx, fxId, clearFx, pruneFx, panelWait, castHooks, type CastActName, type Point, type Space } from './stateFx.svelte';
+import { fx, fxId, clearFx, pruneFx, panelWait, setBigWinSkip, castHooks, type CastActName, type Point, type Space } from './stateFx.svelte';
 import { TIMING, paced, ms } from './refTiming';
 import type {
 	BookEvent,
@@ -24,7 +24,8 @@ import type {
 } from './typesBookEvent';
 import type { BonusCell, RawSymbol, Position } from './types';
 import { BOARD_DIMENSIONS, BOARD_SIZES, SYMBOL_SIZE, SPIN_CELLS, BONUS, bonusColX, bonusRowY, toReelRow } from './constants';
-import { bigWinDuration } from './winLevelMap';
+import { bigWinDuration, bigWinCountEnd, bigWinTime } from './winLevelMap';
+import { kick, KICK } from './impact';
 import config from './config';
 
 const wait = (seconds: number) => waitForTimeout(ms(seconds));
@@ -82,8 +83,14 @@ const waitUntil = async (at: number) => {
 // The round's base-game wins, kept so the board can show them again while it
 // sits idle (utils.ts runWinLineReplay).
 let lastWinLines: WinEntry[] = [];
+/** the round's prize ores, lit again with the lines by the idle replay */
+let lastOreCells: Position[] = [];
 export const getLastWinLines = () => lastWinLines;
-export const clearLastWinLines = () => (lastWinLines = []);
+export const getLastOreCells = () => lastOreCells;
+export const clearLastWinLines = () => {
+	lastWinLines = [];
+	lastOreCells = [];
+};
 
 // ── base reveal: the reel engine wants a padding symbol above and below ─────
 const PLAIN = new Set(['H1', 'H2', 'H3', 'H4', 'L1', 'L2', 'L3']);
@@ -138,13 +145,13 @@ const dynamiteOnBoard = (): Position[] => {
 	return out;
 };
 
-const animateWinCells = (positions: Position[]) => {
+export const animateWinCells = (positions: Position[]) => {
 	for (const p of _.uniqBy(positions, (q) => cellKey(q.reel, q.row))) {
 		const s = stateGame.board[p.reel]?.reelState.symbols[toReelRow(p.row)];
 		if (s) s.symbolState = 'win';
 	}
 };
-const restWinCells = () => {
+export const restWinCells = () => {
 	for (const reel of stateGame.board) for (const s of reel.reelState.symbols) if (s.symbolState === 'win') s.symbolState = 'postWinStatic';
 };
 
@@ -169,6 +176,16 @@ let roundStartPending = false;
 const landedBlank = new Set<string>();
 const given = new Set<string>();
 const later = (seconds: number, run: () => void) => setTimeout(run, ms(seconds));
+/** the BONUS board's hits (impact.ts): a coin seating itself is small; a key or a vault opening is the
+ *  round's one big hit (a second opening in the same round gets the small one) */
+let bigKickRound = -1;
+const bonusOpenKick = () => {
+	if (stateGame.bonus.round === bigKickRound) return kick(KICK.bonusCoin);
+	bigKickRound = stateGame.bonus.round;
+	kick(KICK.bonusOpen, true);
+};
+/** a coin landing from `at` (ms) seats itself (BonusBoard landY crosses its seat) a quarter into its rebound */
+const coinSeatedAfter = () => 0.25 * paced(T.bonus.coinRebound);
 
 /** each coin's upper icon swells and gives its multiplier down; the number pops on the coin.
  *  Silver and gold coins then turn from copper (coinUpgrade). */
@@ -306,6 +323,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const reelSymbol = stateGame.board[target.reel].reelState.symbols[toReelRow(target.row)];
 		if (reelSymbol) reelSymbol.rawSymbol = { name: 'S', scatter: true };
 		fx.pop = { ...target, start: performance.now() };
+		kick(KICK.sparkHit, true);
 		burst('base', baseCell(target), SYMBOL_SIZE * 1.4, T.spark.pop);
 		cue('spark_hit');
 		stateGame.glow = dynamiteOnBoard();
@@ -389,6 +407,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.winLit = null;
 		restWinCells();
 		lastWinLines = lines;
+		lastOreCells = ore ? ore.positions : [];
 	},
 
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
@@ -418,12 +437,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// and its first round start 4.3 s into the transition.
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>, { bookEvents }: BookEventContext) => {
 		lastWinLines = [];
+		lastOreCells = [];
 		fx.lines = null;
 		fx.orePrize = null;
 		fx.winAmount = null;
 		stateGame.winLit = null;
 		restWinCells();
 		stateGame.glow = bookEvent.positions.map((p) => ({ ...p }));
+		kick(KICK.trigger, true);
 		castAct('basegame', 'trigger', T.entry.glow);
 		cue('bonus_trigger');
 		await wait(T.entry.glow);
@@ -469,6 +490,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			setCell(coin.reel, coin.row, { name: coinName(coin.coin), multiplier: coin.multiplier, at: stops[coin.reel], numberAt: Infinity });
 		}
 		if (drop?.coins.some((c) => landedBlank.has(cellKey(c.reel, c.row)))) later(stopAt - 0.15, () => cue('coin_drop'));
+		// each column that seats a coin knocks the board as it stops (one hit a column)
+		for (const col of _.uniq((drop?.coins ?? []).filter((c) => landedBlank.has(cellKey(c.reel, c.row))).map((c) => c.reel)))
+			later((stops[col] - performance.now()) / 1000 + coinSeatedAfter(), () => kick(KICK.bonusCoin));
 		const busy = b.upper.map((_cell, col) =>
 			round.some(
 				(e) =>
@@ -503,6 +527,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			setCell(p.reel, p.row, { name: 'EMPTY', at: now });
 			burst('bonus', gridCell(p), 150, 0.6);
 		}
+		bonusOpenKick();
 		cue('rock_blast');
 		await wait(T.bonus.unlock);
 	},
@@ -518,7 +543,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			landedBlank.add(cellKey(coin.reel, coin.row));
 			setCell(coin.reel, coin.row, { name: coinName(coin.coin), multiplier: coin.multiplier, at: now, numberAt: Infinity });
 		}
-		if (fresh.length) cue('coin_drop');
+		if (fresh.length) {
+			cue('coin_drop');
+			later(coinSeatedAfter(), () => kick(KICK.bonusCoin));
+		}
 		if (pending.length) await giveMultipliers(pending);
 		await wait(T.bonus.dropSettle);
 		pruneFx();
@@ -602,6 +630,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				burst('bonus', vaultCell(v.reel), 170, T.bonus.vaultOpen);
 			}
 			b.vaults = vaults;
+			bonusOpenKick();
 			castAct('freegame', 'stamp', T.bonus.vaultOpen);
 			cue('vault_open');
 			await wait(T.bonus.vaultOpen);
@@ -715,6 +744,7 @@ const bonusRound = async (bookEvent: BookEventReveal) => {
 		applyBonusReveal(bookEvent.board, true);
 	}
 	b.round += 1;
+	if (b.round === 1) bigKickRound = -1;
 	await wait(b.round === 1 ? T.bonus.firstRoundLead : paced(T.bonus.stopToNext) + T.bonus.roundRemainder);
 	pruneFx();
 	landedBlank.clear();
@@ -799,11 +829,42 @@ export const bigWinSeconds = (amount: number, level: number) => {
 	return bigWinDuration(level);
 };
 
+/**
+ * The big-win screen. Its length is the schedule (bigWinSeconds) unless the player taps / presses
+ * Space during the count (BigWin.svelte -> pressBigWinSkip): the count jumps to the final figure on the
+ * last tier's plate, and the wait becomes the rest of the last tier's hold and the end, from the skip.
+ * One skip a screen; a press in the hold or the end does nothing, and nothing carries into the next
+ * round. The picture and the sound read the same clock (winLevelMap bigWinTime).
+ */
 const bigWin = async (amount: number, level: number) => {
-	fx.bigWin = { amount, level, start: performance.now(), fromFlash: !!fx.flash };
+	const start = performance.now();
+	const total = bigWinSeconds(amount, level);
+	const countEnd = bigWinCountEnd(level);
+	fx.bigWin = { amount, level, start, fromFlash: !!fx.flash };
 	fx.flash = null;
-	castAct(stateGame.scene, 'big_win', bigWinSeconds(amount, level));
+	castAct(stateGame.scene, 'big_win', total);
+	const act = fx.cast[stateGame.scene];
 	cue(`big_win_${level}`);
-	await wait(bigWinSeconds(amount, level));
+	await new Promise<void>((resolve) => {
+		let timer = setTimeout(done, ms(total));
+		function done() {
+			clearTimeout(timer);
+			setBigWinSkip(null);
+			resolve();
+		}
+		setBigWinSkip(() => {
+			const win = fx.bigWin;
+			const now = performance.now();
+			// only while the count runs (a few frames before its end there is nothing left to skip)
+			if (!win || win.start !== start || win.skippedAt !== undefined || bigWinTime(win, now) >= countEnd - 0.1) return;
+			setBigWinSkip(null);
+			fx.bigWin = { ...win, skippedAt: now };
+			const left = total - countEnd;
+			// The beat's end moves with the screen; Cast.svelte reschedules the figure's win_big_end on it (12-04).
+			if (act && fx.cast[stateGame.scene] === act) act.end = now + ms(left);
+			clearTimeout(timer);
+			timer = setTimeout(done, ms(left));
+		});
+	});
 	fx.bigWin = null;
 };

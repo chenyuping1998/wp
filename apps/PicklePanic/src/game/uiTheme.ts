@@ -380,7 +380,7 @@ if (skin === 'platform' || skin === 'print') {
 		// over the top rail (user, 2026-10-15).
 		buyBonusLabelOffsetY: 0.055,
 
-		// The bar's end caps are brass plates of their own (ui_bar_v2.png, rivets
+		// The bar's end caps are brass plates of their own (ui_bar_v2.webp, rivets
 		// painted out 2026-10-15). At rail size the menu and turbo buttons covered
 		// under half the cap's height and read as coins set down on it; at 1.4
 		// they fill it like a fitted dial. Landscape only (portrait has no caps).

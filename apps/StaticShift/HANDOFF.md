@@ -1,3 +1,7 @@
+# 2026-12-04 相撲猴審核問題移植：**PUBLISHED front v22 → **v23****（數學不動）
+共用 amount.ts 換官方幣別表（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XCD／加密幣／XRC／WRW）。只換 index.html／version.json／bundle，規範化後 bundle 差異只有這次修改；preflight 0 FAIL（新閘門 A18／A19／B14 PASS）；plan 3 傳 1 刪、replan 0。做法與紀錄 `/Users/stone/stake-engine/docs/review-port-1204/`，規則 house-rules H1c。未 commit。
+---
+
 > Current platform status (2026-10-20): front v1 and math v1 published. Thumbnail/cover platform upload pending browser login; no approval submitted. See upload/StaticShift/qa/PLATFORM_PUBLISH_20261020.md. Earlier local-only statuses below are historical.
 
 # Static Shift - review handoff
@@ -134,3 +138,20 @@ Stone：「人物太小隻、太瘦，動作很奇怪，伸出的手有很不自
 
 **v18（11-20 00:3x，math v1 不變）**：複查找到兩件事修掉再發布——(1) 逐格大獎時頭上的 SIGNAL!／ON AIR! 拿掉（壓在 DJ 左拳上；主持人那句本來就被右上標誌蓋住），指盤面照舊有；(2) 收尾途中又叫 win_big（大獎關掉緊接轉場的 mascotThrow）會先播完收尾回到靜止圖再重來，不再卡 0.2 s。重錄：DJ mega、主持人免費遊戲（1920×1080 與 390×844，一路點擊：一般、mega 提前收尾、出場轉場）、`qa/again_check.mjs`。preflight 0 FAIL／2 WARN；re-plan 0。
 **frame_anim.py**：這次的兩條新去背規則改成 `FRAME_ANIM_KEY=costume` 才啟用（預設＝原本行為，Bounty／相撲猴的圖會差 0.1–0.5% 像素，相撲猴正在用）；本款重切要加這個旗標（加旗標重切＝已出貨的圖，0 差）。
+
+
+# Static Shift v22 — 2026-11-29 大修發布
+
+**平台已更新：front v22；math v1 不變。發布後 front 重新規劃 0 項，math 0 項。**
+
+- Game Info 改為播音台式標頭、統計與 5 個圖解分頁；獎表同步新介面。
+- Bonus 選單改為 Studio／Rooftop 頻道卡，Scatter／Relay 主圖、對比清楚的價格按鈕；保留獨立確認，不會選卡即下注。
+- 七種主要圖騰分開中獎停格與重拍；卡框固定、卡內角色演出；最後亮起的輪也能播完 1.4 秒動作。
+- 兩位角色指向／收手時序重排，主持人聳肩保留麥克風；大獎循環由 0.467 秒改 0.9 秒，轉場不再重複整段歡呼。
+- 36 段新的原創音樂／音效，場景音樂交接、聲部上限與即時靜音追蹤。
+
+驗證：完整 build、動作工具 77 測試、複查工具 36 測試、兩位各 0/1198 手腕旗標；14 組角色 API 演出與 15 項人工判讀；八尺寸 24 張選單；打包版最高獎 book 1875 完整結算 10,000×；社交購買／5 個規則頁／獎表稽核全 PASS。preflight 0 FAIL、2 WARN、1 INFO、33 PASS，逐條處置見 ENGINE_SELF_CHECK_20261129.md。
+
+限制：實體手機、完整幣別／斷線／續局／所有 replay URL 本輪未重跑。API 的風格觀察保留原文，並不保證平台下一輪評審的主觀評價。審核單未開、未重送；Studio 商店縮圖與封面未更換。本機 upload 的 thumbnail/cover 已由 ship.sh 同步既有素材，這輪未重畫商店圖。
+
+備份：`_upload_backups/StaticShift-before-overhaul-20261129/frontend/`。來源與完整證據：`wp-banandit/apps/StaticShift/design/qa/overhaul-20261128/`。Spine 工具的相容參數及測試在 `/Users/stone/tools/spine-generator-ss/`；Claude 實際逐格次序轉接在 `qc-hub/claude-review/runtime_actions.*`。

@@ -1,3 +1,18 @@
+# 2026-12-04 FG 改每 100 手：**PUBLISHED math v4**／front v50（送審串跟到 math v4）
+FG 平均 46.0×、層數比例不變、一般回報 0.500、SD 12.94。v3（120 手）當天被取代。細節 design/qa/fg_cycle_1204/README.md。
+
+# 2026-12-04 FG 週期調短：**PUBLISHED math v3**／front v50（送審串跟到 math v3）
+Stone 選每 120 手進一次 FG（原 253）、購買不動。FG 平均 93.9×→51.6×、層數比例不變、RTP 96.02%、SD 15.98→13.17。只換 base 機率表。細節 design/qa/fg_cycle_1204/README.md；工具 math-sdk/games/SumoMonkey/fg_cycle_profile.py。
+
+# 2026-12-04 Engine Support 兩項 issue：**PUBLISHED front v50**／math v2（送審串自動跟到 v50）
+送審串 12-04（v49）Engine Support 開兩項 issue（Stone 貼來「sumo」）：
+- **219 幣別**：要照官方表顯示（只有 XGC／XSC／XEC 顯示成 GC／SC／SC）。wp-banandit 的 `packages/utils-shared/amount.ts` 還是舊表（EGP 顯示阿拉伯字 ج.م、DKK「KR」、PEN 放後面、缺 AUD…XCD／加密幣／XRC／WRW）→ 整份換成 Wild Alchemy／Delft 的表；12-04 在 Chrome 開官方文件逐列比對 85 種 0 差異（文件上 XRC、WRW 也是 SC）。這是共用檔：Pickle Panic／Static Shift／Tunnel Teller 下次建置也會帶到（已上線的 GoBanandit／Sushi 不重建）。
+- **172 重播總贏分**：0.01 XEC × 0.5x 顯示 0.01 SC（應 0.005）→ `src/components/ui/ReplayIntro.svelte` 的 Total Win（卡片＋重播下注列）改用 `WIN_MAX_FRACTION_DIGITS`，押注列維持兩位。
+驗證（打包版 dist/sumomonkey-v50，launch「sumomonkey-v50」埠 4281）：社交 XEC 重播 0.5x 本（stub book 13870，amount=10000）卡片與下注列都是 0.005 SC，800×600 與 400×225；EGP 餘額／押注／購買卡 1,000.00 EGP、100.00 EGP；PEN S/1,000.00；XRC 社交 1,000.00 SC；build 內 ج.م 0 筆。截圖 design/qa/review_1204/。
+打包 design/stage_v50_20261204.py（3 改 1 刪，備份 _upload_backups/SumoMonkey-before-v50-20261204-084313）；preflight 打包前／後 0 FAIL，WARN A5 116／A9 6 檔／B11 同 v49，新 WARN B13＝X 宣傳包還沒做（12-03 新規則，核准前要補）。上傳 design/qa/review_1204/upload_publish_front.py：3 up／1 delete、replan 0／0、publish v50；get_conversation frontVersion 50（version_publish 事件）。
+待 Stone：Studio 兩個 issue 按 Mark as resolved／回覆 Engine Support。未 commit。
+---
+
 # 2026-12-02 前手臂出拳換圖：**PUBLISHED front v49**／math v2（Stone 看過改前改後後說「可以，上傳發布」）
 Stone 截圖「相撲猴手臂形狀好像怪怪的」＝MG 出拳停住那段：前手臂照彎著畫，出拳手肘打開到 50°（FG 64°）時上臂圖的手肘團垂在前臂下面。Stone 看診斷示意後選「A 伸直時換圖」（H6）。Codex 畫兩隻的出拳手臂（design/art_request_1202_arm，選 MG b／FG a），Claude 對位拆兩層 → design/sumo_cast/<c>/layers_ext；design/sumo_add_punch_arm.py 加兩個隱藏 slot＋punch 換圖時間（MG 0.325–0.787 s、FG 0.321–0.804 s；已接進 sumo_generate_motion.ts 與 build --check）；sumoMotionScene.ts／SumoFigure.svelte 支援 slot 顯示隱藏（mixAttachmentThreshold .5）；assets.ts 多 4 張；sumo_export_motion.ts 會烘焙隱藏 slot（hidden 清單），measure_cast_placement.py 跳過隱藏；sumoCastPlacement.json 刻意維持 v48 值（重量會因 11-12 之後的舊改動而變，不是這次）。
 驗收：build PASS；其他動作與原部件姿勢差 0；silhouette_diff 只有 punch 有變（全為預期）；check_outline_ink PASS；補底／切口逐格不露；實機錄影＋直式／1920／中途打斷／小獎觸發截圖；Claude 複查 reports/sumo-monkey/20261202-090802-cc3df0 0 項（出拳段各抽 13 格）；preflight 打包後 0 FAIL／2 WARN（A5 116、B11 8 檔 1.7 MB，同 v48）。

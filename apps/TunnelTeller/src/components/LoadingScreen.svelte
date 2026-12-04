@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PaintedPlate from './PaintedPlate.svelte';
 	/**
 	 * The loading page, in the game's own woodcut dress (12-01; it was the grey interim:
 	 * a darkened plate, three ink cards and a hairline bar). The mine plate at full
@@ -6,8 +7,7 @@
 	 * features on the painted panel plate (ttPanel): side by side on landscape screens,
 	 * stacked on portrait ones, each with its symbol over a title in ink and a line in red.
 	 */
-	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 
@@ -67,16 +67,9 @@
 	<Sprite key="ttLogo" anchor={0.5} x={main.width / 2} y={logoY} width={logoW} height={logoW * 0.375} />
 	{#if !context.stateApp.loaded}
 		<!-- an ink-framed bar: paper inside, red as it fills (gone once loaded) -->
-		<Graphics
-			x={main.width / 2}
-			y={logoY + logoW * 0.19 + 60}
-			draw={(g: PixiGraphics) => {
-				g.clear();
-				g.roundRect(-barW / 2 - 6, -15, barW + 12, 30, 15).fill({ color: GREY.ink });
-				g.roundRect(-barW / 2, -9, barW, 18, 9).fill({ color: GREY.paper });
-				if (progressValue > 1) g.roundRect(-barW / 2, -9, Math.max(18, (barW * progressValue) / 100), 18, 9).fill({ color: GREY.mid });
-			}}
-		/>
+		<!-- the painted timber trough filling with the ore vein (12-03: was a code-drawn ink bar) -->
+		<PaintedPlate key="ttUiTrough" x={main.width / 2 - barW / 2} y={logoY + logoW * 0.19 + 60 - 18} width={barW} height={36} border={0.3} />
+		<PaintedPlate key="ttUiTroughFill" x={main.width / 2 - barW / 2} y={logoY + logoW * 0.19 + 60 - 18} width={Math.max(52, (barW * progressValue) / 100)} height={36} border={0.3} visible={progressValue > 1} />
 	{/if}
 	<FadeContainer show={context.stateApp.loaded}>
 		{#each cards as card, i (card.key)}

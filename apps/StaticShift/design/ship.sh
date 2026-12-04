@@ -1,4 +1,9 @@
 #!/bin/zsh
+
+# claude-review:after-render (read-only acceptance gate; no API)
+if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
+  exit 1
+fi
 # Local staging only. No network upload or publication.
 set -e
 ROOT=/Users/stone/stake-engine

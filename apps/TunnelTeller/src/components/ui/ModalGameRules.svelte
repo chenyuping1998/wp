@@ -110,4 +110,14 @@
 	dd { margin: 0; }
 	.foot { margin-top: 10px; color: #623722; font-size: 12px; }
 	@media (max-width: 560px) { .control { grid-template-columns: 1fr; } .with-art img, li img { width: 36px; height: 36px; } }
+
+	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */
+	.rules {
+		border: 30px solid transparent !important;
+		border-image: var(--tt-frame) 99 fill / 30px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
 </style>

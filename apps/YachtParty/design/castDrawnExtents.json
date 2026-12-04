@@ -1,0 +1,97 @@
+{
+ "miner": {
+  "gaze": {
+   "minX": -630.0,
+   "maxX": 373.0,
+   "maxY": 1402.0,
+   "raiseLeft": null,
+   "raiseRight": null
+  },
+  "gaze_dud": {
+   "minX": -474.0,
+   "maxX": 490.0,
+   "maxY": 1398.0,
+   "raiseLeft": null,
+   "raiseRight": null
+  },
+  "win_big": {
+   "minX": -382.0,
+   "maxX": 359.0,
+   "maxY": 1438.0,
+   "raiseLeft": -251.0,
+   "raiseRight": 320.0
+  },
+  "win_big_loop": {
+   "minX": -382.0,
+   "maxX": 350.0,
+   "maxY": 1438.0,
+   "raiseLeft": -251.0,
+   "raiseRight": 320.0
+  },
+  "win_big_end": {
+   "minX": -387.0,
+   "maxX": 359.0,
+   "maxY": 1428.0,
+   "raiseLeft": -266.0,
+   "raiseRight": 320.0
+  },
+  "react_small": {
+   "minX": -512.0,
+   "maxX": 359.0,
+   "maxY": 1404.0,
+   "raiseLeft": 115.0,
+   "raiseRight": -87.0
+  },
+  "idle_fidget": {
+   "minX": -512.0,
+   "maxX": 359.0,
+   "maxY": 1404.0,
+   "raiseLeft": 115.0,
+   "raiseRight": -87.0
+  }
+ },
+ "teller": {
+  "gaze": {
+   "minX": -581.0,
+   "maxX": 307.0,
+   "maxY": 1401.0,
+   "raiseLeft": null,
+   "raiseRight": null
+  },
+  "win_big": {
+   "minX": -324.0,
+   "maxX": 322.0,
+   "maxY": 1440.0,
+   "raiseLeft": -187.0,
+   "raiseRight": 262.0
+  },
+  "win_big_loop": {
+   "minX": -324.0,
+   "maxX": 322.0,
+   "maxY": 1440.0,
+   "raiseLeft": -187.0,
+   "raiseRight": 262.0
+  },
+  "win_big_end": {
+   "minX": -324.0,
+   "maxX": 313.0,
+   "maxY": 1434.0,
+   "raiseLeft": -200.0,
+   "raiseRight": 262.0
+  },
+  "react_small": {
+   "minX": -443.0,
+   "maxX": 307.0,
+   "maxY": 1397.0,
+   "raiseLeft": null,
+   "raiseRight": null
+  },
+  "idle_fidget": {
+   "minX": -443.0,
+   "maxX": 307.0,
+   "maxY": 1397.0,
+   "raiseLeft": null,
+   "raiseRight": null
+  }
+ }
+}

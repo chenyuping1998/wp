@@ -10,6 +10,7 @@
 	import { GAME_FONT } from '../game/fonts';
  import RadioSymbolArt from './RadioSymbolArt.svelte';
  import { idleClock } from '../game/idleClock.svelte';
+ import { FRAME_ACTS, frameActPeakMs } from '../game/symbolFrameAct';
 
 	type Props = {
 		x?: number;
@@ -26,7 +27,8 @@
 	// A short anticipation, a decisive contact, then a held pose and follow-through.
  // Completion stays on a timer so background tabs cannot trap a round.
 	const TICK_MS = 16;
-	const FRAME = 0xe5e2d6;
+	const FRAME = 0xb8d080;
+ const drawn = $derived(!!FRAME_ACTS[props.symbolName]);
 
 	const move = $derived(winMoveOf(props.symbolName));
 	let t = $state(0);
@@ -70,14 +72,14 @@
 		}
 		return keys[keys.length - 1].slice(1) as K;
 	};
-	const rotation = $derived((sample(move.rotate, t, [0])[0] * Math.PI) / 180);
+	const rotation = $derived(drawn ? 0 : (sample(move.rotate, t, [0])[0] * Math.PI) / 540);
 	const scale = $derived.by(() => {
 		const [x, y] = sample(move.scale, t, [1, 1]);
-		return { x, y };
+		return drawn ? {x:1,y:1} : { x:1+(x-1)*.35, y:1+(y-1)*.35 };
 	});
 	const offset = $derived.by(() => {
 		const [x, y] = sample(move.translate, t, [0, 0]);
-		return { x: x * SYMBOL_SIZE, y: y * SYMBOL_SIZE };
+		return drawn ? {x:0,y:0} : { x:x*SYMBOL_SIZE*.35, y:y*SYMBOL_SIZE*.35 };
 	});
 
 	const w = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
@@ -85,11 +87,21 @@
 
  const drawFrame = (g: PixiGraphics) => {
   g.clear();
-  const envelope=Math.sin(Math.PI*Math.min(1,t/1.4))**2;
-  const half=SYMBOL_SIZE*.49, arm=SYMBOL_SIZE*.11; // in the seam, outside the 0.94 card (2026-11-13)
+  const peak=drawn?frameActPeakMs(props.symbolName,true)/1000:.24;
+  const contact=t>=peak?Math.exp(-(t-peak)/.22):0;
+  const fade=Math.min(1,t/.1,Math.max(0,(1.4-t)/.18));
+  const half=SYMBOL_SIZE*.482, arm=SYMBOL_SIZE*.11;
+  // A stable radio lock around the card; its drawing performs inside it.
+  // Lines live in the cell's seam, clear of Pack values and feature ribbons.
+  g.roundRect(-half,-half,half*2,half*2,2).stroke({width:1.2,color:FRAME,alpha:.38*fade});
   for(const sx of [-1,1])for(const sy of [-1,1]) {
    g.moveTo(sx*(half-arm),sy*half).lineTo(sx*half,sy*half).lineTo(sx*half,sy*(half-arm))
-    .stroke({width:2.5,color:FRAME,alpha:.35+.65*envelope});
+    .stroke({width:2.7,color:contact>.25?0xe7aa53:FRAME,alpha:fade*(.75+.25*contact)});
+  }
+  if(contact>.015) for(const side of [-1,1]) {
+   const x=side*SYMBOL_SIZE*.492;
+   for(let i=0;i<3;i++) g.moveTo(x,(i-1)*7-3-contact*4).lineTo(x,(i-1)*7+3+contact*4)
+    .stroke({width:1.4,color:0xe7aa53,alpha:contact*fade});
   }
  };
 

@@ -35,12 +35,12 @@
 		BONUS: {
 			tag: 'BONUS',
 			art: ['ttUpKEY', 'ttLoSILVER'],
-			points: [copy('resetRespins', { n: config.bonus.respins }), copy('openDynamite', { n: config.bonusTrigger })],
+			points: [copy('doubleWeights'), copy('resetRespins', { n: config.bonus.respins })],
 		},
 		BONUS_PLUS: {
 			tag: 'BONUS +',
 			art: ['ttUpPOT', 'ttUpTELLER'],
-			points: [copy('doubleWeights'), copy('sameBoard', { n: config.bonus.respins })],
+			points: [copy('grandWeights'), copy('highVolatility')],
 		},
 	};
 
@@ -146,4 +146,36 @@
 	@media (max-height: 700px) { .menu { padding: 10px; } .scene { height: 80px; } .scene img { width: 24%; top: 8px; } .desc { display: none; } .cost { font-size: 28px; } .foot { display: none; } }
 	@media (max-height: 440px) { .scene { height: 52px; } .scene img { width: 18%; top: 4px; } ul { display: none; } }
 	@media (max-width: 720px) { .cards { grid-template-columns: 1fr; } .scene { height: 70px; } .scene img { width: 16%; top: 6px; } .desc { display: none; } }
+
+	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */
+	.menu {
+		border: 30px solid transparent !important;
+		border-image: var(--tt-frame) 99 fill / 30px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
+	.card {
+		border: 16px solid transparent !important;
+		border-image: var(--tt-ticket) 72 66 fill / 16px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+	}
+	.buy {
+		border: 10px solid transparent !important;
+		border-width: 10px 22px !important;
+		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #f2e6c8 !important;
+	}
+	.buy:hover, .buy:focus-visible {
+		border-image-source: var(--tt-btn-hover) !important;
+		filter: none !important;
+	}
+	.buy:disabled {
+		opacity: 0.5;
+	}
 </style>

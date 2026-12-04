@@ -121,11 +121,9 @@ if [[ ! -f "$ROOT/upload/$NAME/frontend/index.html" ]]; then
   mkdir -p $ROOT/upload/$NAME/frontend
   rsync -a $APP/build/ $ROOT/upload/$NAME/frontend/
 else
-  cp $APP/build/index.html $ROOT/upload/$NAME/frontend/index.html
-  rsync -a --delete $APP/build/_app/ $ROOT/upload/$NAME/frontend/_app/
-  # Refresh only this game's explicit assets; do not resurrect pruned leftovers.
-  rsync -a $APP/static/assets/ $ROOT/upload/$NAME/frontend/assets/
-  rsync -a $APP/static/fonts/ $ROOT/upload/$NAME/frontend/fonts/
+  # The build is the verified delivery set. Remove retired PNG/WAV/bundles too;
+  # add-only asset staging silently retained 20 MB of superseded media.
+  rsync -a --delete $APP/build/ $ROOT/upload/$NAME/frontend/
 fi
 
 say "6b. thumbnail (BG / FG hero only / provider logo) and README"

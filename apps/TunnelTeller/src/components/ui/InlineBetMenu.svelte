@@ -325,4 +325,44 @@
 			font-size: 13px;
 		}
 	}
+
+	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */
+	.bet-panel {
+		border: 30px solid transparent !important;
+		border-image: var(--tt-frame) 99 fill / 30px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
+	.bet-amount-grid button {
+		border: 7px solid transparent !important;
+		border-width: 6px 10px !important;
+		border-image: var(--tt-opt) 52 fill / 6px 10px stretch !important;
+		padding: 0 !important;
+		line-height: 1 !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #1c1a18 !important;
+	}
+	.bet-amount-grid button:hover {
+		border-image-source: var(--tt-opt-hover) !important;
+	}
+	.bet-amount-grid button.on {
+		border-image-source: var(--tt-opt-on) !important;
+	}
+	.bet-done {
+		border: 10px solid transparent !important;
+		border-width: 10px 22px !important;
+		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		color: #f2e6c8 !important;
+	}
+	.bet-done:hover {
+		border-image-source: var(--tt-btn-hover) !important;
+		filter: none !important;
+	}
 </style>

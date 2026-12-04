@@ -25,7 +25,7 @@
 	import { GAME_FONT } from '../game/fonts';
 
 	import BoardContainer from './BoardContainer.svelte';
-	import GoldText from './GoldText.svelte';
+	import InkNumber from './InkNumber.svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { getSymbolInfo } from '../game/utils';
@@ -95,6 +95,8 @@
 	);
 
 	const ICON = $derived(SYMBOL_SIZE * 0.3);
+	let waysTextWidth = $state(SYMBOL_SIZE);
+	const waysPairWidth = $derived(ICON + SYMBOL_SIZE * 0.12 + Math.min(waysTextWidth, BOARD_SIZES.width * 0.4));
 	const LOW_LETTER: Record<string, string> = { L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' };
 
 	// ONE AT A TIME, HIGHEST FIRST.
@@ -252,13 +254,17 @@
 		<Container zIndex={10}>
 			{#if revealedReels > 0 && current}
 				{@const y = BOARD_SIZES.height + SYMBOL_SIZE * 0.3}
+				<!-- The old ink-only count disappeared into the purple/black housing.
+				     Use the same painted receipt as win amounts; measure the whole
+				     icon/count pair so it stays centred on its clean paper. -->
+				<Sprite key="gbUiTicker" anchor={0.5} x={BOARD_SIZES.width / 2} {y} width={Math.max(SYMBOL_SIZE*2.2,waysPairWidth+SYMBOL_SIZE*.5)} height={SYMBOL_SIZE*.49}/>
 				<!-- icon then count, as one centred pair: the icon is anchored on its
 				     right edge and the text on its left, so the pair stays balanced
 				     about the board's centre however long the number is. -->
 				<Sprite
-					anchor={{ x: 1, y: 0.5 }}
+					anchor={0.5}
 					key={current.assetKey}
-					x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07}
+					x={BOARD_SIZES.width / 2 - waysPairWidth / 2 + ICON / 2}
 					{y}
 					width={ICON}
 					height={ICON}
@@ -266,7 +272,7 @@
 				{#if current.letter}
 					<Text
 						anchor={0.5}
-						x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07 - ICON / 2}
+						x={BOARD_SIZES.width / 2 - waysPairWidth / 2 + ICON / 2}
 						{y}
 						text={current.letter}
 						style={{
@@ -277,14 +283,14 @@
 						}}
 					/>
 				{/if}
-				<GoldText
-					text={`${current.ways.toLocaleString()} WAYS`}
+				<InkNumber
+					text={`${current.ways.toLocaleString()} ${current.ways===1?'WAY':'WAYS'}`}
 					fontSize={SYMBOL_SIZE * 0.22}
-					x={BOARD_SIZES.width / 2 + SYMBOL_SIZE * 0.07}
+					x={BOARD_SIZES.width / 2 - waysPairWidth / 2 + ICON + SYMBOL_SIZE*.12}
 					{y}
 					anchor={{ x: 0, y: 0.5 }}
 					maxWidth={BOARD_SIZES.width * 0.4}
-					letterSpacing={1}
+					onresize={({width})=>{waysTextWidth=width;}}
 				/>
 			{/if}
 		</Container>

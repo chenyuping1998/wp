@@ -30,6 +30,7 @@
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { getSymbolInfo } from '../game/utils';
+	import { WIN_MOVE_MS } from '../game/winMoves';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, BOARD_SIZES } from '../game/constants';
 	import type { SymbolName } from '../game/types';
 
@@ -60,7 +61,7 @@
 	// A symbol's win spine runs ~1.4s. The reveal itself is far shorter, so
 	// without a hold the next spin wipes the symbols a third of the way into
 	// their animation — the same bug gen-2 had with its line volley.
-	const WIN_ANIM_VISIBLE_MS = 950;
+	const WIN_ANIM_VISIBLE_MS = WIN_MOVE_MS;
 
 
 	let wins = $state<WinWayData[]>([]);
@@ -197,10 +198,9 @@
 
 			// Turbo opts out of the extended hold: there the player asked for speed
 			// and a clipped win animation is the trade they made.
-			const elapsed = (lastReel + 1) * stagger;
 			const hold = stateBet.isTurbo
 				? HOLD_AFTER_MS
-				: Math.max(HOLD_AFTER_MS, WIN_ANIM_VISIBLE_MS - elapsed);
+				: Math.max(HOLD_AFTER_MS, WIN_ANIM_VISIBLE_MS - stagger);
 			await waitForTimeout(hold);
 			if (mine !== generation) return;
 		},

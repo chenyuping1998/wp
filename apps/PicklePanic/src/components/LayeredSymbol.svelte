@@ -5,6 +5,7 @@
  import {SYMBOL_SIZE} from '../game/constants';
  import {getSymbolInfo} from '../game/utils';
  import {FRAME_ACTS} from '../game/symbolFrameAct';
+ import {accessoryPose} from '../game/symbolAccessoryMotion';
  // flat: the symbol has a hand-drawn frame act (game/symbolFrameAct.ts) and its win IS that act: one sprite (the
  // resting art, or the drawing Symbol.svelte passes as actKey) under the root pop, never the part layers. The part
  // performance would be mid-pose (top bun 80-900 ms, the W mouth overlay 380-970 ms) when the ~0.65 s act ends.
@@ -41,7 +42,7 @@
   if(name==='w'){if(part==='head')dy=-h*.03*pulse(160,920);if(part==='glasses'){dy=-h*.03*pulse(200,960);rotation=.04*Math.sin(clamp((t-200)/760)*Math.PI*2);}if(part==='hat'){dy=-h*.045*pulse(230,990);rotation=.07*pulse(230,990);}}
   if(name==='s'){if(part==='clapper')rotation=.384*Math.sin(clamp((t-100)/900)*Math.PI*6)*Math.exp(-clamp((t-100)/900)*1.5);if(part==='flag')rotation=.15*Math.sin(clamp((t-150)/900)*Math.PI*6)*(1-clamp((t-150)/900));if(part==='paper'){dy=-h*.10*pulse(180,1000);rotation=-.13*pulse(180,1000);}}
   if(name==='p'){if(part==='lid')rotation=-.611*pulse(100,1040);if(part.startsWith('pickle'))dy=-h*.1*pulse(180+i*40,860+i*40);if(part==='liquid')sx=1+.04*pulse(200,1000);}
-  if(name.startsWith('l')&&part!=='body'){dy=-h*.035*pulse(160,1060);rotation=.07*pulse(190,1090);}
+  if(name.startsWith('l'))return accessoryPose(name,part,t,w,h);
   return{dx,dy,rotation,sx,sy};
  };
  // Win pop (review 10-17, "Poor animations"): the parts moved but the symbol as a

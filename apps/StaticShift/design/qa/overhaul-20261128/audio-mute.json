@@ -1,0 +1,16 @@
+{
+  "muted": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "playing": [
+    {
+      "src": "http://localhost:3038/assets/audio/radio/overhaul1128/bgm_main.wav?v=broadcast-20261128",
+      "vol": 0
+    }
+  ]
+}

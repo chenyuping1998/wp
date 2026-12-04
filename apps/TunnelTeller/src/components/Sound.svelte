@@ -12,14 +12,16 @@
 	 * not carry is read from the game's own state here, never changed by it:
 	 *   - the big win's tiers: big_win_N names the final level; each tier's start
 	 *     plays at its threshold (winLevelMap.winTiers run) over that tier's count
-	 *     loop, and win_end where the count lands;
+	 *     loop, and win_end where the count lands (a tap / Space skip lands it at once,
+	 *     with the last tier's sting if the skip jumped tiers);
 	 *   - the CONGRATULATIONS panel: its entrance, then a loop while it waits, its
 	 *     exit when fx.panel.outAt is set (START / BACK cut the wait);
 	 *   - sack_land in the BONUS is the bigger sack (sack_land_bonus);
 	 *   - upper_stop: something good in the upper row (sack < dynamite < teller)
 	 *     adds its charge - the BONUS expectation beat;
 	 *   - the two-dynamite tease: a fuse bed from the second dynamite while
-	 *     stateGame.teaseReels is set;
+	 *     stateGame.teaseReels is set, and the music under a lowpass (150 Hz) for
+	 *     as long as the tease shows;
 	 *   - coins: one landing / arriving per coin, at the moment its fly ends
 	 *     (fx.flies), climbing up the G pentatonic;
 	 *   - music: bgm_base / bgm_bonus follow stateGame.scene, out under a
@@ -27,14 +29,14 @@
 	 *
 	 * Web Audio: every file decoded once into an AudioBuffer, played through a
 	 * gain on the effects bus (its gain IS the effects setting, live - mute works
-	 * on iOS); music on its own bus; one limiter before the speakers as a safety
+	 * on iOS); music on its own bus (gain -> duck -> tease lowpass); one limiter before the speakers as a safety
 	 * net for pile-ups. A file that fails to decode falls back to an <audio>.
 	 *
 	 * Dev: window.__TT_CUES__ still records { name, t } for every cue, and an
 	 * unknown cue name warns in the console (design/check_audio.mjs fails the
 	 * build on one it can see).
 	 */
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 
 	import { stateSoundDerived } from 'state-shared';
 	import { base } from '$app/paths';
@@ -164,10 +166,14 @@
 	// [MUSIC_PAD, MUSIC_PAD + loop], so whatever priming the AAC decoder leaves in, the audio either
 	// side of the seam is the same music. `loop` MUST equal the build's loop length exactly.
 	const MUSIC_PAD = 0.5;
+	// ambFile: the scene's sound bed under the score (12-04: a mine gallery's drips, far picks and creaking timber;
+	// a bank hall's clock and far counter bell), on the music bus at the file's own level (mastered ~20 LU under the
+	// score), same MUSIC_PAD wrap, loop AMB_LOOP
 	const MUSIC = {
-		base: { file: 'tunnel/bgm_base.m4a', loop: 60 },
-		bonus: { file: 'tunnel/bgm_bonus.m4a', loop: (24 * 4 * 60) / 126 },
+		base: { file: 'tunnel/bgm_base.m4a', loop: 60, ambFile: 'tunnel/amb_mine.m4a' },
+		bonus: { file: 'tunnel/bgm_bonus.m4a', loop: (24 * 4 * 60) / 126, ambFile: 'tunnel/amb_vault.m4a' },
 	} as const;
+	const AMB_LOOP = 42;
 	type MusicMode = keyof typeof MUSIC;
 	/** the score under the effects (the files are mastered at the effects' level) */
 	const MUSIC_GAIN = 0.6;
@@ -194,6 +200,7 @@
 	let sfxBus: GainNode | null = null;
 	let musicBus: GainNode | null = null; // the music setting
 	let duckGain: GainNode | null = null; // dips under big wins and panels
+	let musicFilter: BiquadFilterNode | null = null; // closes over the score while the reels tease
 
 	const getAudioCtx = () => {
 		if (typeof window === 'undefined') return null;
@@ -233,7 +240,11 @@
 			musicBus = ctx.createGain();
 			duckGain = ctx.createGain();
 			musicBus.gain.value = stateSoundDerived.volumeMusic() * MUSIC_GAIN;
-			musicBus.connect(duckGain).connect(ensureOut(ctx));
+			musicFilter = ctx.createBiquadFilter();
+			musicFilter.type = 'lowpass';
+			musicFilter.frequency.value = LOWPASS_OPEN_HZ;
+			musicBus.connect(duckGain).connect(musicFilter).connect(ensureOut(ctx));
+			if (teasing) rampLowpass(LOWPASS_CLOSED_HZ, LOWPASS_CLOSE_S);
 		}
 		return musicBus;
 	};
@@ -494,7 +505,7 @@
 
 	// ─── music ───
 	let currentBgm: MusicMode | null = null;
-	let bgmNode: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
+	let bgmNode: { src: AudioBufferSourceNode; gain: GainNode; amb?: AudioBufferSourceNode } | null = null;
 	let bgmToken = 0;
 
 	async function playBgm(mode: MusicMode, fadeIn = 1.2) {
@@ -504,7 +515,7 @@
 		currentBgm = mode;
 		const ctx = getAudioCtx();
 		if (!ctx) return;
-		const buffer = await load(MUSIC[mode].file);
+		const [buffer, ambBuffer] = await Promise.all([load(MUSIC[mode].file), load(MUSIC[mode].ambFile)]);
 		if (!buffer || token !== bgmToken || currentBgm !== mode) return; // a newer call or a stop won
 		const bus = ensureMusicBus(ctx);
 		const at = ctx.currentTime + 0.05;
@@ -518,7 +529,17 @@
 		src.loopEnd = MUSIC_PAD + MUSIC[mode].loop;
 		src.connect(g).connect(bus);
 		src.start(at, MUSIC_PAD);
-		bgmNode = { src, gain: g };
+		let amb: AudioBufferSourceNode | undefined;
+		if (ambBuffer) {
+			amb = ctx.createBufferSource();
+			amb.buffer = ambBuffer;
+			amb.loop = true;
+			amb.loopStart = MUSIC_PAD;
+			amb.loopEnd = MUSIC_PAD + AMB_LOOP;
+			amb.connect(g);
+			amb.start(at, MUSIC_PAD);
+		}
+		bgmNode = { src, gain: g, amb };
 	}
 
 	function stopBgm(fade = 0.6, forget = true) {
@@ -530,6 +551,7 @@
 		if (!node) return;
 		if (!ctx) {
 			node.src.stop();
+			node.amb?.stop();
 			return;
 		}
 		const end = ctx.currentTime + fade;
@@ -537,6 +559,7 @@
 		node.gain.gain.setValueAtTime(Math.max(0.0001, node.gain.gain.value), ctx.currentTime);
 		node.gain.gain.exponentialRampToValueAtTime(0.0001, end);
 		node.src.stop(end + 0.05);
+		node.amb?.stop(end + 0.05);
 	}
 
 	/** dip the score under a fanfare for `seconds`, then bring it back */
@@ -592,21 +615,21 @@
 		for (const l of WIN_LOOPS) stopLoop(l, 0.4);
 	}
 
-	function bigWinTier(level: number) {
+	/** the tier's arrival sting alone (a skip lands on the last tier without its counting loop) */
+	function bigWinSting(level: number) {
 		// literal names per case: design/check_audio.mjs reads the names of play / playLoop calls
-		if (level === 2) {
-			play('win_start_2');
-			playLoop('win_loop_2');
-		} else if (level === 3) {
-			play('win_start_3');
-			playLoop('win_loop_3');
-		} else if (level === 4) {
-			play('win_start_4');
-			playLoop('win_loop_4');
-		} else {
-			play('win_start_5');
-			playLoop('win_loop_5');
-		}
+		if (level === 2) play('win_start_2');
+		else if (level === 3) play('win_start_3');
+		else if (level === 4) play('win_start_4');
+		else play('win_start_5');
+	}
+
+	function bigWinTier(level: number) {
+		bigWinSting(level);
+		if (level === 2) playLoop('win_loop_2');
+		else if (level === 3) playLoop('win_loop_3');
+		else if (level === 4) playLoop('win_loop_4');
+		else playLoop('win_loop_5');
 	}
 
 	function playBigWin(level: number) {
@@ -631,12 +654,50 @@
 		bigWinTimers.push(
 			setTimeout(() => {
 				for (const l of WIN_LOOPS) stopLoop(l, 0.35);
+				record('bigwin:win_end');
 				play('win_end');
 			}, countEnd * 1000),
 		);
 		const last = tiers[tiers.length - 1];
 		duckMusic(countEnd + last.hold + TIMING.bigWin.end, 0.3);
 	}
+
+	// The player skipped the count (stateFx pressBigWinSkip): the count's timers go, the last tier's sting
+	// plays if the skip jumped tiers (its plate arrives with it), the count ends (win_end) and the duck is
+	// re-set for what is left of the screen (the last tier's hold and the end, winLevelMap bigWinTime).
+	let skipHeard = 0;
+	$effect(() => {
+		const bw = fx.bigWin;
+		if (!bw || bw.skippedAt === undefined || bw.skippedAt === skipHeard) return;
+		skipHeard = bw.skippedAt;
+		const { level, start, skippedAt } = bw;
+		untrack(() => {
+			for (const t of bigWinTimers) clearTimeout(t);
+			bigWinTimers = [];
+			const tiers = presentationTiers(level);
+			const last = tiers[tiers.length - 1];
+			let at = 0;
+			let sounding = 0;
+			tiers.forEach((t, i) => {
+				if ((skippedAt - start) / 1000 >= at) sounding = i;
+				at += t.run;
+			});
+			const jumped = sounding < tiers.length - 1;
+			for (const l of WIN_LOOPS) stopLoop(l, jumped ? 0.15 : 0.35);
+			if (jumped) {
+				fadeFamily('win_start_', 0.15);
+				bigWinSting(last.level);
+			}
+			record(`bigwin:skip:${jumped ? `to_${last.level}` : 'same'}`);
+			const end = () => {
+				record('bigwin:win_end');
+				play('win_end');
+			};
+			if (jumped) bigWinTimers.push(setTimeout(end, 350));
+			else end();
+			duckMusic(last.hold + TIMING.bigWin.end, 0.3);
+		});
+	});
 
 	// the screen closing (or anything clearing it) ends the count's sounds
 	$effect(() => {
@@ -687,6 +748,48 @@
 	$effect(() => {
 		if (stateGame.teaseReels.length === 0) stopLoop('tease_loop', 0.3);
 	});
+
+	// The score goes under water while the reels tease (Bounty Blade's anticipation duck, polish 12-04): a
+	// lowpass on the MUSIC bus only closes to 150 Hz over 0.7 s and opens in 0.3 s (closing slowly is the
+	// tension arriving, opening fast the release). The fuse bed (tease_loop) is an effect and stays full.
+	// Keyed on the tease as it shows - from the second dynamite's impact (with the fuse bed) until the last
+	// teased reel's impact - not on teaseReels alone, which is set as the spin starts and would give the tease
+	// away. (symbolWin teaseLive waits for the reels' bounce to end: 0.25 s behind the sound.)
+	const LOWPASS_CLOSED_HZ = 150;
+	const LOWPASS_OPEN_HZ = 20000;
+	const LOWPASS_CLOSE_S = 0.7;
+	const LOWPASS_OPEN_S = 0.3;
+	function rampLowpass(hz: number, seconds: number) {
+		const ctx = audioCtx;
+		if (!ctx || !musicFilter) return;
+		const f = musicFilter.frequency;
+		f.cancelScheduledValues(ctx.currentTime);
+		f.setValueAtTime(Math.max(40, f.value), ctx.currentTime);
+		// exponential: a cutoff is heard on a log scale
+		f.exponentialRampToValueAtTime(hz, ctx.currentTime + seconds);
+	}
+	const teasing = $derived.by(() => {
+		const tease = stateGame.teaseReels;
+		if (!tease.length) return false;
+		for (let r = 0; r < tease[0]; r++) if (stateGame.board[r]?.reelState.motion === 'spinning') return false;
+		return tease.some((r) => stateGame.board[r]?.reelState.motion === 'spinning');
+	});
+	let lowpassClosed = false;
+	$effect(() => {
+		const live = teasing;
+		untrack(() => {
+			if (live === lowpassClosed) return;
+			lowpassClosed = live;
+			record(live ? 'lowpass:close' : 'lowpass:open');
+			if (live) rampLowpass(LOWPASS_CLOSED_HZ, LOWPASS_CLOSE_S);
+			else rampLowpass(LOWPASS_OPEN_HZ, LOWPASS_OPEN_S);
+		});
+	});
+	if (import.meta.env.DEV) {
+		const w = window as unknown as { __TT_LOWPASS__?: () => number | null; __TT_LOOPS__?: () => string[] };
+		w.__TT_LOWPASS__ = () => musicFilter?.frequency.value ?? null;
+		w.__TT_LOOPS__ = () => [...Object.keys(loopNodes), ...[...loopPending].map((n) => `pending:${n}`)];
+	}
 
 	// ─── coins: one sound per coin, when its fly lands ───
 	let lastFlyId = 0;

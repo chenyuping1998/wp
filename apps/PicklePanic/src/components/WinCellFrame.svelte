@@ -3,6 +3,7 @@
 	import { Container, Graphics } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { everyFrame } from '../game/frameLoop';
+	import NineSliceArt from './NineSliceArt.svelte';
 
 	// THE WIN FRAME (review 10-17). A winning cell had no frame at all — only
 	// the lack of the scrim marked it. ART_BRIEF §3 asks for a mustard order
@@ -29,21 +30,6 @@
 	);
 	const alpha = $derived(Math.min(1, t / 0.08));
 
-	const draw = (g: PixiGraphics) => {
-		g.clear();
-		const s = props.size / 2;
-		const r = props.size * 0.09;
-		g.roundRect(-s, -s, s * 2, s * 2, r).stroke({ color: INK, width: props.size * 0.11, alignment: 0.5 });
-		g.roundRect(-s, -s, s * 2, s * 2, r).stroke({ color: MUSTARD, width: props.size * 0.065, alignment: 0.5 });
-		g.roundRect(-s + props.size * 0.035, -s + props.size * 0.035, s * 2 - props.size * 0.07, s * 2 - props.size * 0.07, r * 0.7).stroke({ color: PAPER, width: props.size * 0.012, alignment: 0.5, alpha: 0.9 });
-		// corner ticks, slightly off-square like a hand mark
-		const L = props.size * 0.2;
-		const o = s + props.size * 0.055;
-		for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-			g.moveTo(sx * o, sy * (o - L)).lineTo(sx * o, sy * o).lineTo(sx * (o - L), sy * o);
-		}
-		g.stroke({ color: INK, width: props.size * 0.05, cap: 'round', join: 'round' });
-	};
 
 	// RUNNING BEADS + ENTRANCE SPARKS (review 2026-11-18). A ring that only
 	// breathes reads as a highlight; two paper-white beads chasing round the
@@ -94,6 +80,6 @@
 </script>
 
 <Container scale={scale} {alpha}>
-	<Graphics {draw} />
+	<NineSliceArt assetKey="gbWinRim1126" width={props.size*1.1} height={props.size*1.1} anchor={0.5} inset={48} top={48} bottom={48}/>
 </Container>
 <Graphics draw={drawFx} />

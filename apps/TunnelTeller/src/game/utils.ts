@@ -5,7 +5,9 @@ import { waitForTimeout } from 'utils-shared/wait';
 import { SYMBOL_SIZE, REEL_PADDING } from './constants';
 import { eventEmitter } from './eventEmitter';
 import type { Bet, BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
-import { bookEventHandlerMap, getLastWinLines, clearLastWinLines } from './bookEventHandlerMap';
+import { bookEventHandlerMap, getLastWinLines, getLastOreCells, clearLastWinLines, animateWinCells, restWinCells } from './bookEventHandlerMap';
+import { stateGame, cellKey } from './stateGame.svelte';
+import { winReplay } from './symbolWin.svelte';
 import { fx } from './stateFx.svelte';
 import type { RawSymbol } from './types';
 
@@ -62,34 +64,54 @@ export const playBookEvents = async (bookEvents: BookEvent[]) => {
 // Once the round is over the base board sits still until the next spin; its
 // lines are drawn again on a loop so a player who looked away can see what paid.
 const REPLAY_GAP_MS = 1600;
+/** one replay show: the cells light, hit and act again in line order while the spark runs the lines */
+const REPLAY_SHOW_MS = 1100;
 let replayToken = 0;
+
+const endReplayShow = () => {
+	fx.lines = null;
+	if (winReplay.active) {
+		stateGame.winLit = null;
+		restWinCells();
+		winReplay.active = false;
+		winReplay.lastShowEnd = performance.now();
+	}
+};
 
 export const stopWinLineReplay = () => {
 	replayToken += 1;
-	fx.lines = null;
+	endReplayShow();
+	winReplay.nextShowAt = Infinity;
 };
 
 const runWinLineReplay = async () => {
 	const wins = getLastWinLines();
-	if (wins.length === 0) return;
+	const ores = getLastOreCells();
+	if (wins.length === 0 && ores.length === 0) return;
+	const positions = [...wins.flatMap((w) => w.positions), ...ores];
 	const token = replayToken;
 	while (token === replayToken) {
+		winReplay.nextShowAt = performance.now() + REPLAY_GAP_MS;
 		await waitForTimeout(REPLAY_GAP_MS);
 		if (token !== replayToken) return;
-		fx.lines = {
-			start: performance.now(),
-			wins: wins.map((w) => ({
-				lineIndex: w.meta.lineIndex!,
-				symbol: w.symbol,
-				kind: w.kind,
-				win: w.win,
-				multiplier: w.meta.multiplier ?? 1,
-				positions: w.positions,
-			})),
-		};
-		await waitForTimeout(REPLAY_GAP_MS);
+		winReplay.active = true;
+		stateGame.winLit = _.uniq(positions.map((p) => cellKey(p.reel, p.row)));
+		animateWinCells(positions);
+		if (wins.length)
+			fx.lines = {
+				start: performance.now(),
+				wins: wins.map((w) => ({
+					lineIndex: w.meta.lineIndex!,
+					symbol: w.symbol,
+					kind: w.kind,
+					win: w.win,
+					multiplier: w.meta.multiplier ?? 1,
+					positions: w.positions,
+				})),
+			};
+		await waitForTimeout(REPLAY_SHOW_MS);
 		if (token !== replayToken) return;
-		fx.lines = null;
+		endReplayShow();
 	}
 };
 

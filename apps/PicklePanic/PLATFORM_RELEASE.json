@@ -1,0 +1,29 @@
+{
+  "game": "Pickle Panic",
+  "platform_slug": "pickle-panic",
+  "team": "silver-stars",
+  "published_at_utc": "2026-11-27T01:01:24.673373+00:00",
+  "front": 22,
+  "math": 2,
+  "math_unchanged": true,
+  "store_art": "retained current platform thumbnail and cover; staged layers included",
+  "approval": {
+    "column": "new",
+    "locked": true,
+    "open": false
+  },
+  "approved": false,
+  "publish": {
+    "published": true,
+    "result": {
+      "changed": true,
+      "code": "",
+      "message": "",
+      "version": 22
+    }
+  },
+  "frontend_files": 337,
+  "frontend_bytes": 48786471,
+  "manifest": "design/qa/review_1126/frontend-manifest-final.json",
+  "qa": "design/qa/review_1126/REPORT.md"
+}

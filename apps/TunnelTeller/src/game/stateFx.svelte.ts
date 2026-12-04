@@ -37,6 +37,7 @@ export type WinLineDatum = {
  * A beat the presentation hands the cast (Cast.svelte maps each to a clip).
  *   miner (base game):  strike   the ores turn            -> react_small } at most one react_small a hand
  *                       nod      an ordinary win           -> react_small } (11-28 books: 16.6% / 29.0% of hands)
+ *                                (also handed once by the entry reveal after START, EntryReveal.svelte)
  *                       light_fuse  two dynamite topped up -> gaze; its `throw` lands on `throwAt`,
  *                                the moment the spark leaves his fuse
  *                       shrug    two dynamite, no third    -> gaze_dud
@@ -68,8 +69,15 @@ export const fx = $state({
 	orePrize: null as null | { amount: number; positions: Position[]; start: number },
 	/** the round's win figure under the lines (an ordinary win) */
 	winAmount: null as null | { amount: number; start: number },
-	/** the big-win screen: count from zero through each tier */
-	bigWin: null as null | { amount: number; level: number; start: number; fromFlash?: boolean },
+	/** the big-win screen: count from zero through each tier. `skippedAt`: the player's tap / Space
+	 *  jumped the count to the final figure and the last tier's plate (winLevelMap bigWinClock) */
+	bigWin: null as null | { amount: number; level: number; start: number; fromFlash?: boolean; skippedAt?: number },
+	/** the housing taking a hit (impact.ts kick): the base housing or the BONUS board moves down and back */
+	kick: null as null | { start: number; strength: number },
+	/** grit and dust off a reel's floor as it lands (base board units; ReelDust.svelte) */
+	dust: [] as { id: number; reel: number; start: number; size: number }[],
+	/** the reveal after the loading screen's START (EntryReveal.svelte, impact.ts ENTRY) */
+	entry: null as null | { start: number },
 	/** CONGRATULATIONS panels */
 	panel: null as null | { kind: 'entry' | 'settlement'; amount?: number; start: number; outAt: number | null },
 	transition: null as null | { dir: 'toBonus' | 'toBase'; start: number; total: number; switchAt: number },
@@ -115,6 +123,7 @@ export const clearFx = () => {
 	fx.potBeat = null;
 	fx.spentUpper = [];
 	fx.dimAt = 0;
+	fx.dust = [];
 };
 
 // ── the panel's START / BACK button ────────────────────────────────────────
@@ -135,3 +144,13 @@ export const panelWait = (seconds: number) =>
 		panelButton.live = true;
 	});
 export const pressPanelButton = () => skipPanel?.();
+
+// ── tap / Space skips the big-win count (bookEventHandlerMap bigWin owns it) ──
+let skipBigWin: (() => void) | null = null;
+/** true while the big-win count can still be cut short (once per screen; not in its hold or end) */
+export const bigWinSkip = $state({ live: false });
+export const setBigWinSkip = (skip: (() => void) | null) => {
+	skipBigWin = skip;
+	bigWinSkip.live = !!skip;
+};
+export const pressBigWinSkip = () => skipBigWin?.();

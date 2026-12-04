@@ -13,6 +13,24 @@ let missing = 0;
 let checked = 0;
 let badTypes = 0;
 
+// HTML rule/buy surfaces also load media directly, outside the Pixi registry.
+// A converted file must not leave a literal stale filename in one of them.
+const srcRoot = path.join(appRoot, 'src');
+const scan = (dir) => fs.readdirSync(dir, {withFileTypes:true}).flatMap(e =>
+	e.isDirectory() ? scan(path.join(dir,e.name)) : /\.(svelte|ts)$/.test(e.name) ? [path.join(dir,e.name)] : []);
+for (const file of scan(srcRoot)) {
+	if (file.endsWith('assets.ts')) continue;
+	const text = fs.readFileSync(file,'utf8');
+	for (const m of text.matchAll(/(?:\/|['"])([\w-]+\.(?:png|webp))(?=['"`])/g)) {
+		const png = path.join(appRoot,'static/assets/pickle',m[1]);
+		const original = path.join(appRoot,'design/delivery_originals_1126/assets/pickle',m[1]);
+		if (!fs.existsSync(png) && fs.existsSync(original)) {
+			console.log(`  !! stale HTML asset: ${path.relative(appRoot,file)} -> ${m[1]}`);
+			missing++;
+		}
+	}
+}
+
 // Every `type:` must be one of pixi-svelte's RawType values. An unknown one is
 // not a build error — assets.ts is a plain object literal and vite does not
 // type-check — so the asset simply never loads, and the first component to ask

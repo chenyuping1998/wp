@@ -63,9 +63,11 @@
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
 	<Sprite key={portrait ? 'gbBgBasePortrait' : 'gbBgBase'} {...parallax} />
 	{#key portrait}<BackgroundFx mode="base" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
+	<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x555472} alpha={0.28} />
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
 	<Sprite key={portrait ? 'gbBgFeaturePortrait' : 'gbBgFeature'} {...parallax} />
 	{#key portrait}<BackgroundFx mode="feature" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
+	<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x3b4a40} alpha={0.23} />
 </FadeContainer>

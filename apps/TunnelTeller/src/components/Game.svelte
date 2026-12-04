@@ -4,7 +4,7 @@
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
 	import { App, Container, Sprite } from 'pixi-svelte';
-	import { stateModal, stateReplay } from 'state-shared';
+	import { stateModal, stateReplay, stateBet, stateUrlDerived } from 'state-shared';
 	import { GameVersion } from 'components-ui-html';
 
 	import GameUI from './ui/GameUI.svelte';
@@ -15,7 +15,11 @@
 	import { getContext } from '../game/context';
 	// side effect: paints the shared bar pieces grey (game/uiTheme.ts)
 	import '../game/uiTheme';
-	import { useClock } from '../game/clock.svelte';
+	import { useClock, clock } from '../game/clock.svelte';
+	import { fx } from '../game/stateFx.svelte';
+	import { bigWinShake } from '../game/bigWinFx';
+	import { kickOffset } from '../game/impact';
+	import EntryReveal from './EntryReveal.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import ResumeBet from './ResumeBet.svelte';
 	import Sound from './Sound.svelte';
@@ -32,9 +36,25 @@
 	import BigWin from './BigWin.svelte';
 	import Banner from './Banner.svelte';
 	import Transition from './Transition.svelte';
+	import { hangingLogo } from '../game/logoSign';
+	import LogoSprite from './LogoSprite.svelte';
 
 	const context = getContext();
 	useClock();
+
+	// The big win's screen shake (bigWinFx.ts) moves the stage - backdrop, cast and boards - and not the
+	// bar; over-scaled just enough that the backdrop's edges never show. BigWin.svelte shakes its own
+	// layer with the same numbers.
+	const canvasNow = $derived(context.stateLayoutDerived.canvasSizes());
+	const shake = $derived(bigWinShake(fx.bigWin, clock.now, canvasNow));
+	// in portrait the miner stands behind the housing's top beam and is clipped at it: he takes the
+	// housing's kick with it (impact.ts), so no cut line opens above the beam
+	const castKick = $derived(context.stateGame.scene === 'basegame' && context.stateLayoutDerived.layoutType() === 'portrait' ? kickOffset(clock.now) : 0);
+	/** START on the loading screen: the entry reveal, on a fresh base game only (not a replay or a resumed round) */
+	const startEntry = () => {
+		if (stateUrlDerived.replay() || stateBet.betToResume?.active || context.stateGame.scene !== 'basegame') return;
+		fx.entry = { start: performance.now() };
+	};
 
 	onMount(() => {
 		context.stateLayout.showLoadingScreen = true;
@@ -74,19 +94,23 @@
 	<EnableGameActor />
 	<EnablePixiExtension />
 
-	<Container>
+	<Container pivot={{ x: canvasNow.width / 2, y: canvasNow.height / 2 }} x={canvasNow.width / 2 + shake.x} y={canvasNow.height / 2 + shake.y} scale={1 + shake.k}>
 		<Background />
 	</Container>
 
 	{#if context.stateLayout.showLoadingScreen}
-		<LoadingScreen onstart={() => {}} onloaded={() => (context.stateLayout.showLoadingScreen = false)} />
+		<LoadingScreen onstart={startEntry} onloaded={() => (context.stateLayout.showLoadingScreen = false)} />
 	{:else}
 		<ResumeBet />
 		<Sound />
 
+		<!-- the stage: shaken by a big win's tiers (the bar and the overlays are not) -->
+		<Container pivot={{ x: canvasNow.width / 2, y: canvasNow.height / 2 }} x={canvasNow.width / 2 + shake.x} y={canvasNow.height / 2 + shake.y} scale={1 + shake.k}>
 		<MainContainer>
 			<!-- the cast first: in portrait it stands behind the housing's top beam -->
-			<Cast />
+			<Container y={castKick}>
+				<Cast />
+			</Container>
 			{#if context.stateGame.scene === 'basegame'}
 				<BoardFrame />
 			{/if}
@@ -103,6 +127,8 @@
 				<BonusBoard />
 			{/if}
 		</MainContainer>
+		</Container>
+		<EntryReveal />
 
 		<GameUI>
 			{#snippet gameName()}
@@ -110,9 +136,9 @@
 			{/snippet}
 			{#snippet logo()}
 				{#if portraitBonus}
-					<Sprite key="ttLogo" x={36 - context.stateLayoutDerived.canvasSizes().width} y={36} width={portraitBonusLogoWidth} height={portraitBonusLogoWidth * 0.375} />
-				{:else if logoScale > 0}
-					<Sprite key="ttLogo" x={-LOGO_W * logoScale} y={0} width={LOGO_W * logoScale} height={LOGO_H * logoScale} />
+					<LogoSprite x={36 - context.stateLayoutDerived.canvasSizes().width} y={36} width={portraitBonusLogoWidth} height={portraitBonusLogoWidth * 0.375} />
+				{:else if logoScale > 0 && !(context.stateGame.scene === 'basegame' && hangingLogo(context))}
+					<LogoSprite x={-LOGO_W * logoScale} y={0} width={LOGO_W * logoScale} height={LOGO_H * logoScale} />
 				{/if}
 			{/snippet}
 		</GameUI>

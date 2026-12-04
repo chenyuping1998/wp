@@ -42,7 +42,7 @@
 
 	const context = getContext();
 
-	// ─── heist-caper sound set (synthesized — see design/generate_audio_heist.py) ───
+	// Original radio sound set; 2026-11-28 mix: design/build_broadcast_audio_1128.py
 	// Spy-jazz combo plus the hardware of a robbery: safe dial, tumblers, sacks,
 	// coins, bill counter, register, roller shutter, alarm bell. The first
 	// submission shipped the Go Bananas jungle set unchanged and came back "Bad
@@ -88,40 +88,40 @@
 		| 'voice_hup';
 
 	const CN_SFX_FILES: Record<CnSfxName, string> = {
-		btn: 'radio/btn.wav',
-		spin: 'radio/spin.wav',
-		reel_stop: 'radio/reel_stop.wav',
-		scatter_1: 'radio/scatter_1.wav',
-		scatter_2: 'radio/scatter_2.wav',
-		scatter_3: 'radio/scatter_3.wav',
-		scatter_4: 'radio/scatter_4.wav',
-		scatter_5: 'radio/scatter_5.wav',
-		sack_land: 'radio/sack_land.wav',
-		bandit_land: 'radio/bandit_land.wav',
-		collect_grab: 'radio/collect_grab.wav',
-		coin_in: 'radio/coin_in.wav',
-		collect_stamp: 'radio/collect_stamp.wav',
-		tumbler_up: 'radio/tumbler_up.wav',
-		dial_tick: 'radio/dial_tick.wav',
-		reel_tension: 'radio/reel_tension.wav',
-		alarm_bell: 'radio/alarm_bell.wav',
-		alarm_trip: 'radio/alarm_trip.wav',
-		sack_throw: 'radio/sack_throw.wav',
-		shutter_down: 'radio/shutter_down.wav',
-		shutter_slam: 'radio/shutter_slam.wav',
-		safe_open: 'radio/safe_open.wav',
-		fs_intro: 'radio/fs_intro.wav',
-		win_small: 'radio/win_small.wav',
-		win_mid: 'radio/win_mid.wav',
-		bill_counter: 'radio/bill_counter.wav',
-		cash_register: 'radio/cash_register.wav',
-		bigwin_slam: 'radio/bigwin_slam.wav',
-		win_big: 'radio/win_big.wav',
-		win_super: 'radio/win_super.wav',
-		win_mega: 'radio/win_mega.wav',
-		win_epic: 'radio/win_epic.wav',
-		win_max: 'radio/win_max.wav',
-		win_cap: 'radio/win_cap.wav',
+		btn: 'radio/overhaul1128/btn.wav',
+		spin: 'radio/overhaul1128/spin.wav',
+		reel_stop: 'radio/overhaul1128/reel_stop.wav',
+		scatter_1: 'radio/overhaul1128/scatter_1.wav',
+		scatter_2: 'radio/overhaul1128/scatter_2.wav',
+		scatter_3: 'radio/overhaul1128/scatter_3.wav',
+		scatter_4: 'radio/overhaul1128/scatter_4.wav',
+		scatter_5: 'radio/overhaul1128/scatter_5.wav',
+		sack_land: 'radio/overhaul1128/sack_land.wav',
+		bandit_land: 'radio/overhaul1128/bandit_land.wav',
+		collect_grab: 'radio/overhaul1128/collect_grab.wav',
+		coin_in: 'radio/overhaul1128/coin_in.wav',
+		collect_stamp: 'radio/overhaul1128/collect_stamp.wav',
+		tumbler_up: 'radio/overhaul1128/tumbler_up.wav',
+		dial_tick: 'radio/overhaul1128/dial_tick.wav',
+		reel_tension: 'radio/overhaul1128/reel_tension.wav',
+		alarm_bell: 'radio/overhaul1128/alarm_bell.wav',
+		alarm_trip: 'radio/overhaul1128/alarm_trip.wav',
+		sack_throw: 'radio/overhaul1128/sack_throw.wav',
+		shutter_down: 'radio/overhaul1128/shutter_down.wav',
+		shutter_slam: 'radio/overhaul1128/shutter_slam.wav',
+		safe_open: 'radio/overhaul1128/safe_open.wav',
+		fs_intro: 'radio/overhaul1128/fs_intro.wav',
+		win_small: 'radio/overhaul1128/win_small.wav',
+		win_mid: 'radio/overhaul1128/win_mid.wav',
+		bill_counter: 'radio/overhaul1128/bill_counter.wav',
+		cash_register: 'radio/overhaul1128/cash_register.wav',
+		bigwin_slam: 'radio/overhaul1128/bigwin_slam.wav',
+		win_big: 'radio/overhaul1128/win_big.wav',
+		win_super: 'radio/overhaul1128/win_super.wav',
+		win_mega: 'radio/overhaul1128/win_mega.wav',
+		win_epic: 'radio/overhaul1128/win_epic.wav',
+		win_max: 'radio/overhaul1128/win_max.wav',
+		win_cap: 'radio/overhaul1128/win_cap.wav',
 		voice_laugh: 'radio/voice_laugh.wav',
 		voice_hup: 'radio/voice_hup.wav',
 	};
@@ -140,8 +140,8 @@
 		effort: 'voice_hup',
 	};
 	const MASCOT_VOICE_GAIN: Record<MascotVoice, number> = {
-		roar: 1,
-		effort: 0.8,
+		roar: 0.46,
+		effort: 0.38,
 	};
 
 	// Sprite sound names re-routed to the Chinese set.
@@ -208,11 +208,31 @@
 	};
 
 	const cnSfxAudio: Partial<Record<CnSfxName, HTMLAudioElement>> = {};
+ const activeShots = new Map<HTMLAudioElement, number>();
+ const registerShot = (audio: HTMLAudioElement, gain: number) => {
+  // Layered collections may arrive in a burst. Bound voices and keep every
+  // active one attached to the player's live master/effects volume controls.
+  if (!activeShots.has(audio) && activeShots.size >= 12) {
+   const oldest = activeShots.keys().next().value;
+   if (oldest) { oldest.pause(); activeShots.delete(oldest); }
+  }
+  activeShots.set(audio, gain);
+  audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * gain);
+  audio.onended = () => activeShots.delete(audio);
+ };
+ $effect(() => {
+  const volume = stateSoundDerived.volumeSoundEffect();
+  for (const [audio,gain] of activeShots) audio.volume = Math.min(1,volume*gain);
+  for (const node of Object.values(loopNodes)) if(node && audioCtx) {
+   node.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+   node.gain.gain.setTargetAtTime(volume*node.scale,audioCtx.currentTime,.02);
+  }
+ });
 
 	function getCnSfx(name: CnSfxName) {
 		let audio = cnSfxAudio[name];
 		if (!audio) {
-			audio = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=radio-20261024`);
+			audio = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=broadcast-20261128`);
 			audio.preload = 'auto';
 			cnSfxAudio[name] = audio;
 		}
@@ -222,7 +242,7 @@
 	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1) {
 		const audio = getCnSfx(name);
 		audio.loop = false;
-		audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
+		registerShot(audio, volumeScale);
 		// Always assign, never skip when rate is 1: getCnSfx caches one element per
 		// file, so a rate left over from the previous caller would carry into every
 		// later play of the same sample. reel_stop is shared with symbol/royal
@@ -236,7 +256,7 @@
 	// coin_in finishes, and the single cached element would cut each one off.
 	function playCnSfxLayered(name: CnSfxName, volumeScale = 1, rate = 1) {
 		const audio = getCnSfx(name).cloneNode(true) as HTMLAudioElement;
-		audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
+		registerShot(audio, volumeScale);
 		audio.playbackRate = rate;
 		audio.play().catch(() => {});
 	}
@@ -263,7 +283,7 @@
 
 	let audioCtx: AudioContext | null = null;
 	const loopBuffers: Partial<Record<CnSfxName, AudioBuffer>> = {};
-	const loopNodes: Partial<Record<CnSfxName, { src: AudioBufferSourceNode; gain: GainNode }>> = {};
+	const loopNodes: Partial<Record<CnSfxName, { src: AudioBufferSourceNode; gain: GainNode; scale:number }>> = {};
 
 	const getAudioCtx = () => {
 		if (typeof window === 'undefined') return null;
@@ -297,7 +317,7 @@
 		let buffer = loopBuffers[name];
 		if (!buffer) {
 			try {
-				const res = await fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=radio-20261024`);
+				const res = await fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=broadcast-20261128`);
 				buffer = await ctx.decodeAudioData(await res.arrayBuffer());
 				loopBuffers[name] = buffer;
 			} catch {
@@ -317,7 +337,7 @@
 		src.loop = true;
 		src.connect(gain).connect(ctx.destination);
 		src.start();
-		loopNodes[name] = { src, gain };
+		loopNodes[name] = { src, gain, scale:volumeScale };
 	}
 
 	function stopCnLoop(name: CnSfxName) {
@@ -346,32 +366,44 @@
 
 	// ─── BGM (both loops are standalone HTML5 Audio) ───
 	let bgmAudio: HTMLAudioElement | null = null;
+ let previousBgm: HTMLAudioElement | null = null;
+ let musicFade=$state(1), musicFadeRaf=0;
 	let currentBgm: 'base' | 'freespin' | null = null;
  let duckGain=$state(1),duckRaf=0;
  function duckMusic(depth:number,duration:number){
   cancelAnimationFrame(duckRaf);const start=performance.now(),from=Math.min(duckGain,depth);duckGain=from;
-  const tick=(now:number)=>{const p=Math.min(1,(now-start)/duration);duckGain=p<.20?from:from+(1-from)*((p-.20)/.80)**2;if(p<1)duckRaf=requestAnimationFrame(tick);};duckRaf=requestAnimationFrame(tick);
+  const tick=(now:number)=>{const p=Math.max(0,Math.min(1,(now-start)/duration));duckGain=p<.20?from:from+(1-from)*((p-.20)/.80)**2;if(p<1)duckRaf=requestAnimationFrame(tick);};duckRaf=requestAnimationFrame(tick);
  }
  onDestroy(()=>cancelAnimationFrame(duckRaf));
 	const BGM_FILES = {
-		base: 'radio/bgm_main.wav',
-		freespin: 'radio/bgm_freespin.wav',
+		base: 'radio/overhaul1128/bgm_main.wav',
+		freespin: 'radio/overhaul1128/bgm_freespin.wav',
 	} as const;
 
 	function playBgm(type: 'base' | 'freespin') {
 		if (currentBgm === type && bgmAudio && !bgmAudio.paused) return;
-		if (bgmAudio) {
-			bgmAudio.pause();
-			bgmAudio = null;
-		}
-		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}?v=radio-20261024`);
+  cancelAnimationFrame(musicFadeRaf);
+  previousBgm?.pause();
+  previousBgm=bgmAudio;
+		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}?v=broadcast-20261128`);
 		bgmAudio.loop = true;
-		bgmAudio.volume = stateSoundDerived.volumeMusic()*duckGain;
-		bgmAudio.play().catch(() => {});
+  musicFade=previousBgm?0:1;
+		bgmAudio.volume = stateSoundDerived.volumeMusic()*duckGain*musicFade;
+  const next=bgmAudio;
+  bgmAudio.play().then(()=>{
+   if(next!==bgmAudio || !previousBgm)return;
+   const start=performance.now();
+   const tick=(now:number)=>{
+    musicFade=Math.max(0,Math.min(1,(now-start)/650));
+    if(musicFade<1)musicFadeRaf=requestAnimationFrame(tick);
+    else {previousBgm?.pause();previousBgm=null;}
+   };musicFadeRaf=requestAnimationFrame(tick);
+  }).catch(() => {});
 		currentBgm = type;
 	}
 
 	function stopBgm() {
+  cancelAnimationFrame(musicFadeRaf);previousBgm?.pause();previousBgm=null;
 		if (bgmAudio) {
 			bgmAudio.pause();
 			bgmAudio.currentTime = 0;
@@ -382,7 +414,8 @@
 	// Keep volume in sync with settings
 	$effect(() => {
 		const vol = stateSoundDerived.volumeMusic();
-		if (bgmAudio) bgmAudio.volume = vol*duckGain;
+		if (bgmAudio) bgmAudio.volume = vol*duckGain*musicFade;
+  if(previousBgm) previousBgm.volume=vol*duckGain*(1-musicFade);
 	});
 
 	context.eventEmitter.subscribeOnMount({
@@ -489,6 +522,9 @@
 		soundCollectStamp: () => {duckMusic(.48,260);playCnSfx('collect_stamp',.9);},
 		soundShutterDown: () => playCnSfx('shutter_down', 0.85),
 		soundWinTier: ({ tier }) => {
+   // A tier upgrade takes the lead; a previous fanfare must not keep playing
+   // its harmony underneath the new one.
+   for(const name of ['win_big','win_super','win_mega','win_epic','win_max'] as CnSfxName[]) stopCnSfx(name);
 			if (tier === 'big') playCnSfx('win_big', 0.8);
 			else if (tier === 'superwin') playCnSfx('win_super', 0.8);
 			else if (tier === 'mega') playCnSfx('win_mega', 0.82);
@@ -535,6 +571,9 @@
 		playBgm('base');
 
 		return () => {
+   cancelAnimationFrame(musicFadeRaf);previousBgm?.pause();previousBgm=null;
+   for(const audio of activeShots.keys()) {audio.pause();audio.src='';}
+   activeShots.clear();
 			if (bgmAudio) {
 				bgmAudio.pause();
 				bgmAudio.src = '';

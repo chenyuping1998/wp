@@ -28,14 +28,14 @@ export const BIG_DRAWINGS = 14;
 
 type Step = readonly [drawing: number, frames: number];
 /** wind-up, the thrust to the peak (held), settle into the cheer */
-export const BIG_IN: readonly Step[] = [[REST, 4], [M_R2, 4], [F2, 9], [M_23, 3], [F3, 3], [M_34, 2], [F4, 10], [M_45, 4], [F5, 16]];
-/** mega and up, while the counter runs: the fists pump on the beat (one cycle ≈ 0.47 s) */
-export const BIG_LOOP: readonly Step[] = [[M_56, 4], [F6, 8], [M_56, 4], [F5, 12]];
+export const BIG_IN: readonly Step[] = [[REST, 4], [M_R2, 5], [F2, 7], [M_23, 3], [F3, 4], [M_34, 3], [F4, 10], [M_45, 5], [F5, 18]];
+/** A full cheer phrase, then a held smile. The old 0.47s pump read as a twitch. */
+export const BIG_LOOP: readonly Step[] = [[M_56, 5], [F6, 16], [M_56, 5], [F5, 28]];
 /**
  * back to rest; its first two steps are the loop's first half with the same holds, so an end asked
  * for in that half carries straight on from where the loop is
  */
-export const BIG_OUT: readonly Step[] = [[M_56, 4], [F6, 8], [M_67, 4], [F7, 7], [M_7R, 5]];
+export const BIG_OUT: readonly Step[] = [[M_56, 5], [F6, 16], [M_67, 5], [F7, 9], [M_7R, 7]];
 export const BIG_OUT_SHARED = BIG_OUT[0][1] + BIG_OUT[1][1];
 
 export const stepsFrames = (steps: readonly Step[]) => steps.reduce((sum, [, n]) => sum + n, 0);

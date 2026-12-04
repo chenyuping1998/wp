@@ -1,0 +1,32 @@
+{
+  "dj": {
+    "atlas_pixels_and_bytes_unchanged": true,
+    "unchanged_clips": [
+      "idle",
+      "idle_fidget",
+      "react_small",
+      "win_big",
+      "win_big_loop",
+      "win_big_end"
+    ],
+    "updated_clips": [
+      "gaze",
+      "gaze_dud"
+    ]
+  },
+  "host": {
+    "atlas_pixels_and_bytes_unchanged": true,
+    "unchanged_clips": [
+      "idle",
+      "idle_fidget",
+      "react_small",
+      "win_big",
+      "win_big_loop",
+      "win_big_end"
+    ],
+    "updated_clips": [
+      "gaze",
+      "gaze_dud"
+    ]
+  }
+}

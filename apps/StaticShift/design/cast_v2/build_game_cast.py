@@ -143,3 +143,8 @@ def verify(who, crops):
 if __name__ == '__main__':
     for who in (sys.argv[1:] or CAST):
         verify(who, build(who, CAST[who]))
+
+if __name__ == '__main__':
+    # claude-review:after-render
+    import runpy as _claude_runpy
+    _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](__file__)

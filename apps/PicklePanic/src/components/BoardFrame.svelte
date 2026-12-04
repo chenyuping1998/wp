@@ -10,20 +10,15 @@
 	import { onMount } from 'svelte';
 	import { Graphics, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { stateBet } from 'state-shared';
-
 	import { getContext } from '../game/context';
+	import { BOARD_DIMENSIONS } from '../game/constants';
 
 	const context = getContext();
 	// frame art is 1280×1280 with the board occupying the centered 1000×1000
 	const FRAME_SCALE = 1.33751306; // measured alpha opening 168..1125
 
-	// mode ambience: the frame breathes gold in the free game and cool
-	// moonlight in hold and spin; the base game stays clean
-	const isSuperspin = false;
-	const ambienceColor = $derived(
-		isSuperspin ? 0xf5e6be : context.stateGame.gameType === 'freegame' ? 0xf5e6be : null,
-	);
+	const inFeature = $derived(context.stateGame.gameType === 'freegame');
+	const ambienceColor = $derived(inFeature ? 0xf5e6be : null);
 
 	onMount(() => {
 		return () => cancelAnimationFrame(impactRaf);
@@ -84,6 +79,27 @@
 		}
 	};
 
+	const drawTrays = (g: PixiGraphics) => {
+		g.clear();
+		const layout = context.stateGameDerived.boardLayout();
+		const w = layout.width * layout.scale;
+		const h = layout.height * layout.scale;
+		const x = layout.x + impact.x - w / 2;
+		const y = layout.y + impact.y - h / 2;
+		const width = w / BOARD_DIMENSIONS.x;
+		const height = h / BOARD_DIMENSIONS.y;
+		g.rect(x, y, w, h).fill(0x171c1a);
+		for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) {
+			for (let row = 0; row < BOARD_DIMENSIONS.y; row++) {
+				const gap = width * 0.018;
+				g.roundRect(x + reel * width + gap, y + row * height + gap,
+					width - 2 * gap, height - 2 * gap, gap * 3)
+					.fill(inFeature ? 0x614a3a : 0x414735)
+					.stroke({ width: gap, color: inFeature ? 0x86634b : 0x67704f, alpha: 0.9 });
+			}
+		}
+	};
+
 	context.eventEmitter.subscribeOnMount({
 		boardFrameImpact: ({ strength }) => runImpact(strength ?? 1),
 	});
@@ -91,16 +107,7 @@
 
 <Graphics zIndex={-2} draw={drawAmbience} />
 
-<!-- The board well fills only the opening. The old opaque square backing
-     extended beyond the enamel housing and hid its drawn outside silhouette. -->
-<Graphics draw={(g) => {
-	g.clear();
-	const layout = context.stateGameDerived.boardLayout();
-	const w = layout.width * layout.scale;
-	const h = layout.height * layout.scale;
-	g.rect(layout.x + impact.x - w / 2, layout.y + impact.y - h / 2, w, h);
-	g.fill(0x20231d);
-}} />
+<Graphics draw={drawTrays} />
 
 <Sprite
 	key="gbFrameEdge"

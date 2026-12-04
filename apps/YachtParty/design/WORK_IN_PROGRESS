@@ -1,0 +1,1 @@
+Yacht Party scaffold (2026-12-04): still the source app with a new name. design/ship.sh refuses to stage while this file exists. Delete it only when design/INHERITED.md and design/INTERIM.md are resolved and the game has passed acceptance.

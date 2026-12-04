@@ -1,0 +1,4 @@
+{
+ "static/assets/castSpine43/dj/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big win (src/game/castBigWin.ts, ss_dj_win_big sheet, preloaded) replaces the rig's win_big clips - CastSpine43.useBigWin / playBig"},
+ "static/assets/castSpine43/host/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big win (src/game/castBigWin.ts, ss_host_win_big sheet, preloaded) replaces the rig's win_big clips - CastSpine43.useBigWin / playBig"}
+}

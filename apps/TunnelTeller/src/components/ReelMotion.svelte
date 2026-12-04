@@ -4,8 +4,10 @@
 	import { Container, getContextApp } from 'pixi-svelte';
 	import { getContextBoard } from 'components-shared';
 	import { stateGame } from '../game/stateGame.svelte';
-	import { SYMBOL_SIZE } from '../game/constants';
+	import { SYMBOL_SIZE, BOARD_SIZES } from '../game/constants';
 	import { createReelBlur } from '../game/reelMotion';
+	import { clock } from '../game/clock.svelte';
+	import { entryDrop } from '../game/impact';
 
 	const props: { reelIndex: number; children: Snippet } = $props();
 	const boardContext = getContextBoard();
@@ -17,6 +19,8 @@
 	const filters = [filter];
 	const blur = createReelBlur(SYMBOL_SIZE);
 	let enabled = $state(false);
+	/** the entry reveal drops the reel into its window (impact.ts); a reel that moves is never held by it */
+	const drop = $derived(reel.reelState.motion === 'stopped' ? entryDrop(props.reelIndex, clock.now, BOARD_SIZES.height + SYMBOL_SIZE * 1.1) : 0);
 	onMount(() => {
 		const ticker = app.stateApp.pixiApplication?.ticker;
 		const update = () => {
@@ -34,6 +38,6 @@
 	});
 </script>
 
-<Container label={`reel-${props.reelIndex}-${boardContext.animate ? 'foreground' : reel.reelState.motion}`} filters={enabled ? filters : []}>
+<Container label={`reel-${props.reelIndex}-${boardContext.animate ? 'foreground' : reel.reelState.motion}`} y={drop} filters={enabled ? filters : []}>
 	{@render props.children()}
 </Container>

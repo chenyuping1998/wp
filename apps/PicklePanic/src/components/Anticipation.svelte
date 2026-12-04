@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
-	import { Graphics } from 'pixi-svelte';
+	import { Container, Graphics } from 'pixi-svelte';
+	import NineSliceArt from './NineSliceArt.svelte';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
@@ -49,40 +50,25 @@
 </script>
 
 <BoardContainer>
-	<!-- amber wash over the whole teasing column, brightest at the rails -->
+	<!-- The same chipped enamel as a win, stretched with fixed-size ink corners. -->
+	<Container alpha={0.82+0.18*pulse}>
+		<NineSliceArt assetKey="gbWinRim1126" x={LEFT-2} y={-2} width={SYMBOL_SIZE+4} height={BOARD_SIZES.height+4} cornerScale={SYMBOL_SIZE/256} inset={48} top={48} bottom={48}/>
+	</Container>
 	<Graphics
 		draw={(g) => {
 			const h = BOARD_SIZES.height;
 			g.clear();
-			g.beginFill(0xc45240, 0.12 + 0.08 * pulse);
-			g.drawRoundedRect(LEFT + 3, 3, SYMBOL_SIZE - 6, h - 6, 12);
-			g.endFill();
-
-			// full-height frame: three nested strokes so the edge reads as lit metal
-			g.lineStyle(5, 0xc45240, 0.65 + 0.25 * pulse);
-			g.drawRoundedRect(LEFT + 2, 2, SYMBOL_SIZE - 4, h - 4, 13);
-			g.lineStyle(2, 0xf5e6be, 0.8);
-			g.drawRoundedRect(LEFT + 6, 6, SYMBOL_SIZE - 12, h - 12, 10);
-			g.lineStyle(1.4, 0x171c1a, 0.8);
-			g.drawRoundedRect(LEFT + 10, 10, SYMBOL_SIZE - 20, h - 20, 8);
-
-			// cell ticks down the column so the frame reads as five slots, not a tube
-			g.lineStyle(1.5, 0x4a4846, 0.6);
-			for (let row = 1; row < BOARD_SIZES.height / SYMBOL_SIZE; row++) {
-				const y = row * SYMBOL_SIZE;
-				g.moveTo(LEFT + 14, y);
-				g.lineTo(LEFT + SYMBOL_SIZE - 14, y);
-			}
+			g.roundRect(LEFT+9,9,SYMBOL_SIZE-18,h-18,8).fill({color:0xe9b83e,alpha:0.04+0.04*pulse});
 
 			// chevrons converging on the column from above and below
 			const chev = 14 + 6 * pulse;
-			g.lineStyle(4, 0xc45240, 0.6 + 0.3 * pulse);
 			g.moveTo(x - SYMBOL_SIZE * 0.12, -chev - 10);
 			g.lineTo(x, -chev);
 			g.lineTo(x + SYMBOL_SIZE * 0.12, -chev - 10);
 			g.moveTo(x - SYMBOL_SIZE * 0.12, h + chev + 10);
 			g.lineTo(x, h + chev);
 			g.lineTo(x + SYMBOL_SIZE * 0.12, h + chev + 10);
+			g.stroke({width:4,color:0xe9b83e,alpha:0.6+0.3*pulse});
 		}}
 	/>
 

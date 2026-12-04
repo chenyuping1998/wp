@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BroadcastHeading from './BroadcastHeading.svelte';
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, LEGAL_NOTICE } from 'state-shared';
@@ -11,6 +12,8 @@
 	// Shared with the pay table — the two panels describe the same game and must
 	// use the same words for it. See socialTerms.ts.
 	const T = getSocialTerms();
+ let tab = $state('overview');
+ const tabs = [{id:'overview',label:'THE BASICS'}, {id:'signals',label:'SIGNALS'}, {id:'free',label:'FREE SPINS'}, {id:'controls',label:'CONTROLS'}, {id:'details',label:'DETAILS'}];
 	const fmtValues = (v: number[]) => v.map((x) => `${x}×`).join(', ');
 
 	// Controls guide. Each row shows the actual button art from the bet bar, so a
@@ -142,9 +145,14 @@
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-rules">
-			<h2>STATIC SHIFT — GAME RULES</h2>
+			<BroadcastHeading title="GAME GUIDE" channel="MANUAL" />
+            <div class="guide-stats"><div><b>{waysCount.toLocaleString()}</b><span>WAYS</span></div><div><b>{maxWin.toLocaleString()}×</b><span>MAX WIN</span></div><div><b>{rtpPct}</b><span>BASE RTP</span></div></div>
+            <nav class="guide-tabs" aria-label="Guide sections">{#each tabs as item}<button type="button" class:active={tab === item.id} aria-pressed={tab === item.id} onclick={() => tab = item.id}>{item.label}</button>{/each}</nav>
+            <div class="guide-content">
+            {#if tab === 'overview'}<div class="quick-guide"><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/h1.png`} alt="" /><b>01 / MATCH</b><span>Match 3 or more reels, starting on the left.</span></div><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/w.png`} alt="" /><b>02 / COLLECT</b><span>Every Relay collects every Signal Pack.</span></div><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/s.png`} alt="" /><b>03 / GO LIVE</b><span>3 or more Scatters start Free Spins.</span></div></div>{/if}
+            {#if tab === 'signals'}<div class="signal-equation"><img src={`${base}/assets/sprites/staticShiftSymbols1113/w.png`} alt="Relay" /><span>+</span><img src={`${base}/assets/sprites/staticShiftSymbols1113/p.png`} alt="Signal Pack" /><strong>COLLECT<br /><small>every Pack, once per Relay</small></strong></div>{/if}
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'overview'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>How to play</h3>
 				<p>
 					<!-- Written rows-first ("4x5"), which is how this board is referred
@@ -165,7 +173,7 @@
 			<!-- Certification asked for a user interaction guide in the game
 			     information. Kept as a definition list of the actual on-screen
 			     controls, in the order they sit on the bar. -->
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'controls'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Controls</h3>
 				<ul class="wp-controls">
 					{#each controls as control (control.name)}
@@ -195,7 +203,7 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'details'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
 				<!--
 					Scroll wrapper, and the unit lifted out of every row into the header.
@@ -243,7 +251,7 @@
 			<!-- The signature mechanic gets its own section above Wild and Scatter,
 			     because it is the thing the game is built around and the only rule
 			     a player of other ways games will not already know. -->
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'signals'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Signal Packs &amp; the Relay</h3>
 				<p>
 					<strong>Signal Packs</strong> land carrying a value, stamped on the round badge on the pack
@@ -272,7 +280,7 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'free'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>The Relay meter &mdash; Free Spins</h3>
 				<p>
 					In Free Spins every Relay that lands is counted, whether or not there is a Pack to
@@ -291,7 +299,7 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'signals'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Wild</h3>
 				<p>
 					The Relay Wild substitutes for every symbol except the Scatter and the Signal Pack. It
@@ -299,7 +307,7 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'free'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Scatter</h3>
 				<p>
 					The Tape Deck Scatter appears on all five reels in the base game. It does not {T.pay} on its
@@ -309,7 +317,7 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'free'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Retriggers</h3>
 				<p>
 					<strong>Scatters cannot retrigger Free Spins.</strong> Scatters do not appear on the
@@ -327,7 +335,7 @@
 			</section>
 
 			{#if buyTiers.length}
-				<section class="wp-card">
+				<section class="wp-card" hidden={tab !== 'free'}>
 					<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 					<p>
 						Instead of waiting for Scatters, you can {T.buy} direct entry into Free Spins. Two
@@ -352,7 +360,7 @@
 				</section>
 			{/if}
 
-			<section class="wp-card">
+			<section class="wp-card" hidden={tab !== 'details'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Max Win</h3>
 				<p>
 					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet}
@@ -361,323 +369,64 @@
 				</p>
 			</section>
 
-			<div class="wp-divider"></div>
+			<div class="wp-divider" hidden={tab !== 'details'}></div>
 			<!--
 				The legal notice is SHARED — state-shared/src/legal.ts — because it is
 				the same paragraph in every game and the wording has already had to be
 				corrected once across every app that kept its own copy. Render the
 				constant; never retype the text here.
 			-->
-			<p class="wp-foot">{LEGAL_NOTICE}</p>
+			<p class="wp-foot" hidden={tab !== 'details'}>{LEGAL_NOTICE}</p>
+            </div>
 		</div>
 	</Popup>
 {/if}
 
-<style lang="scss">
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes cardFadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(10px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	@keyframes accentPulse {
-		0%, 100% { opacity: 0.7; box-shadow: 0 0 6px rgba(255, 215, 94, 0.3); }
-		50% { opacity: 1; box-shadow: 0 0 12px rgba(255, 215, 94, 0.55); }
-	}
-
-	.wp-rules {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
-		position: relative;
-		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		color: #fff;
-		text-align: left;
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		/* custom scrollbar */
-		&::-webkit-scrollbar {
-			width: 5px;
-		}
-		&::-webkit-scrollbar-track {
-			background: rgba(255, 255, 255, 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, #ffd75e 0%, #ffe98a 100%);
-			border-radius: 4px;
-		}
-
-		h2 {
-			margin: 0 0 0.35rem;
-			text-align: center;
-			font-size: 1.65rem;
-			font-weight: 800;
-			letter-spacing: 0.08em;
-			background: linear-gradient(135deg, #ffe98a 0%, #ffd75e 50%, #9ec44a 100%);
-			background-size: 200% auto;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
-			animation: shimmer 4s linear infinite;
-			filter: drop-shadow(0 0 18px rgba(255, 215, 94, 0.4));
-		}
-	}
-
-	/* Controls guide — each row pairs the button's own art with what it does, so
-	   the guide can be matched against the bar by sight rather than by name. */
-	.wp-controls {
-		list-style: none;
-		margin: 0.5rem 0 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-	}
-
-	.wp-controls li {
-		display: grid;
-		/* wide enough for the two-key stepper; a single icon sits left-aligned in
-		   the same column so every row's text starts on one line */
-		grid-template-columns: 4.6rem 1fr;
-		align-items: start;
-		gap: 0.7rem;
-	}
-
-	/* Buy Bonus is a labelled plate on the bar, not a glyph — with no icon to
-	   show, the text takes the whole row rather than leaving a gap. */
-	.wp-controls li.no-icon {
-		grid-template-columns: 1fr;
-	}
-
-	.wp-control-icons {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.wp-controls img {
-		width: 2.1rem;
-		height: 2.1rem;
-		object-fit: contain;
-		/* nudge down so the glyph optically centres on the first line of text */
-		margin-top: -0.15rem;
-	}
-
-	.wp-chev {
-		width: 2.1rem;
-		height: 2.1rem;
-		margin-top: -0.15rem;
-	}
-
-	.wp-controls img.wp-buy-tile {
-		box-sizing: border-box;
-		padding: 0.12rem;
-		border: 2px solid #e7aa53;
-		border-radius: 0.35rem;
-		background: #a6d6a4;
-	}
-
-	.wp-control-name {
-		display: block;
-		color: #fff3bd;
-		font-weight: 700;
-		font-size: 0.86rem;
-		line-height: 1.3;
-	}
-
-	.wp-control-text {
-		display: block;
-		font-size: 0.8rem;
-		line-height: 1.35;
-		opacity: 0.88;
-	}
-
-	/* Mode comparison table — RTP and max win per mode, as certification asks
-	   these be clearly stated for every mode. Values come from the maths config
-	   (see modeRows), so the table cannot drift from what the game pays. */
-	/* The backstop. Even with the unit gone the four columns can run out of room
-	   on the narrowest supported layout, and a table that scrolls sideways is
-	   readable where a clipped one is not. */
-	.wp-modes-scroll {
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-	}
-
-	.wp-modes {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.82rem;
-		margin-top: 0.35rem;
-	}
-
-	.wp-modes th,
-	.wp-modes td {
-		padding: 0.42rem 0.5rem;
-		text-align: left;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-	}
-
-	.wp-modes thead th {
-		color: rgba(255, 215, 94, 0.9);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		font-size: 0.72rem;
-		border-bottom-color: rgba(255, 215, 94, 0.35);
-	}
-
-	.wp-modes tbody th {
-		color: #fff3bd;
-		font-weight: 700;
-		white-space: nowrap;
-	}
-
-	/* RTP and max win are the two numbers being certified — keep them legible
-	   rather than letting them sit in body-copy grey */
-	.wp-modes tbody td:nth-child(3),
-	.wp-modes tbody td:nth-child(4) {
-		color: #ffffff;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-
-	.wp-modes tbody tr:last-child th,
-	.wp-modes tbody tr:last-child td {
-		border-bottom: none;
-	}
-
-	.wp-modes-note {
-		margin-top: 0.5rem;
-		font-size: 0.76rem;
-		opacity: 0.75;
-	}
-
-	/* The three buy tiers. A list rather than a table: each row is one short
-	   sentence, and a four-column table for three rows of prose reads as
-	   scaffolding around nothing. */
-	.wp-tiers {
-		margin: 0.6rem 0 0.6rem;
-		padding-left: 1.1rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-	}
-
-	.wp-tiers li {
-		font-size: 0.85rem;
-		line-height: 1.45;
-	}
-
-	.wp-card {
-		padding: 0.85rem 1rem;
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.03);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		border: 1px solid rgba(255, 255, 255, 0.05);
-		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		&:nth-child(2) { animation-delay: 0.05s; }
-		&:nth-child(3) { animation-delay: 0.1s; }
-		&:nth-child(4) { animation-delay: 0.15s; }
-		&:nth-child(5) { animation-delay: 0.2s; }
-		&:nth-child(6) { animation-delay: 0.25s; }
-		&:nth-child(7) { animation-delay: 0.3s; }
-		&:nth-child(8) { animation-delay: 0.35s; }
-		&:nth-child(9) { animation-delay: 0.4s; }
-		&:nth-child(10) { animation-delay: 0.45s; }
-		&:nth-child(11) { animation-delay: 0.5s; }
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.06);
-			border-color: rgba(255, 215, 94, 0.18);
-			box-shadow: 0 0 16px rgba(255, 215, 94, 0.1);
-		}
-
-		h3 {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			margin: 0 0 0.35rem;
-			font-size: 1.05rem;
-			font-weight: 700;
-			color: #ffd75e;
-		}
-
-		p {
-			margin: 0;
-			font-size: 0.88rem;
-			line-height: 1.55;
-			opacity: 0.88;
-			padding-left: 0.9rem;
-		}
-	}
-
-	.wp-accent-bar {
-		display: inline-block;
-		width: 3px;
-		height: 1.1em;
-		border-radius: 2px;
-		background: linear-gradient(180deg, #ffd75e, #9ec44a);
-		flex-shrink: 0;
-		animation: accentPulse 3s ease-in-out infinite;
-	}
-
-	.wp-divider {
-		width: 60%;
-		height: 1px;
-		margin: 0.25rem auto;
-		background: linear-gradient(90deg, transparent, rgba(255, 215, 94, 0.3), rgba(255, 233, 138, 0.2), transparent);
-	}
-
-	/* Screenprint modal: flat ink and paper replace the inherited metallic skin. */
-	.wp-rules { background: #e5e2d6; border: 5px solid #535e88; color: #15191f; }
-	.wp-rules h2 { background: none; -webkit-text-fill-color: #535e88; color: #535e88; animation: none; filter: none; }
-	.wp-rules::-webkit-scrollbar-thumb { background: #535e88; }
-	.wp-card, .wp-card:hover { background: #e5e2d6; border: 2px solid #535e88; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-	.wp-card h3, .wp-modes thead th { color: #8a5a14; }
-	.wp-accent-bar, .wp-divider { background: #e7aa53; animation: none; box-shadow: none; }
-	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td:nth-child(3), .wp-modes tbody td:nth-child(4) { color: #15191f; }
-	.wp-modes th, .wp-modes td { border-bottom-color: #535e88; }
-
-	.wp-foot {
-		margin: 0;
-		font-size: 0.75rem;
-		opacity: 0.5;
-		text-align: center;
-		line-height: 1.45;
-		letter-spacing: 0.02em;
-	}
+<style>
+ .wp-rules {position:relative;z-index:100;box-sizing:border-box;display:flex;flex-direction:column;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#eee8d8;color:#242735;border:3px solid #15191f;border-radius:8px;box-shadow:8px 10px 0 #10121a70;font-family:var(--gb-body-font),sans-serif;text-align:left;scrollbar-color:#535e88 #eee8d8;}
+ .guide-stats {display:grid;grid-template-columns:repeat(3,1fr);background:#e0dccc;border-bottom:1px solid #b6b3a5;}
+ .guide-stats>div {padding:14px;text-align:center;border-right:1px solid #b6b3a5;}
+ .guide-stats>div:last-child {border:0;}
+ .guide-stats b {display:block;font:400 27px/1.2 var(--gb-display-font,sans-serif);color:#242735;}
+ .guide-stats span {display:block;font-size:9px;font-weight:900;letter-spacing:1.6px;margin-top:3px;color:#41495f;}
+ .guide-tabs {position:sticky;top:0;z-index:2;display:flex;background:#eee8d8;border-bottom:2px solid #242735;padding:0 14px;overflow-x:auto;flex-shrink:0;}
+ .guide-tabs button {flex:1;min-height:47px;white-space:nowrap;padding:12px 9px;background:transparent;border:0;border-bottom:4px solid transparent;color:#41495f;font-size:10px;letter-spacing:.8px;font-family:inherit;font-weight:900;cursor:pointer;}
+ .guide-tabs button.active {border-bottom-color:#242735;color:#15191f;background:#bacb8540;}
+ .guide-tabs button:hover {background:#d8ddc5;}
+ .guide-tabs button:focus-visible {outline:2px solid #535e88;outline-offset:-4px;}
+ .guide-content {padding:20px 24px;}
+ .quick-guide {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;}
+ .quick-guide>div {display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 10px;border:1px solid #b6b3a5;border-radius:4px;background:#f7f1e1;}
+ .quick-guide img {height:96px;width:96px;object-fit:contain;}
+ .quick-guide b {font-size:10px;letter-spacing:1.2px;margin:10px 0 5px;}
+ .quick-guide span {font-size:12px;line-height:1.5;color:#41495f;}
+ .wp-card {padding:0 0 20px;margin:0 0 18px;border-bottom:1px dashed #aaa99c;}
+ .wp-card:last-of-type {margin-bottom:0;}
+ .wp-card[hidden], .wp-foot[hidden], .wp-divider[hidden] {display:none;}
+ .wp-card h3 {margin:0 0 10px;font:400 20px/1.25 var(--gb-display-font,sans-serif);color:#242735 !important;}
+ .wp-card p,.wp-card li {font-size:13px;line-height:1.75;}
+ .wp-card p {margin:8px 0;}
+ .wp-accent-bar {display:inline-block;width:5px;height:18px;background:#535e88;margin-right:9px;vertical-align:middle;}
+ .wp-tiers {padding:12px 14px 12px 29px;background:#e0dccc;border-left:3px solid #535e88;}
+ .wp-controls {margin:0;padding:0;list-style:none;}
+ .wp-controls li {display:grid;grid-template-columns:62px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #cfccbd;}
+ .wp-control-icons {display:flex;align-items:center;justify-content:center;gap:3px;}
+ .wp-controls img {width:34px;height:34px;object-fit:contain;}
+ .wp-controls img.wp-buy-tile {width:54px;height:54px;}
+ .wp-chev {width:24px;height:24px;}
+ .wp-control-name {display:block;font-weight:800;font-size:13px;}
+ .wp-control-text {display:block;font-size:12px;line-height:1.6;color:#41495f;}
+ .wp-modes-scroll {overflow-x:auto;}
+ .wp-modes {width:100%;border-collapse:collapse;font-size:12px;}
+ .wp-modes th,.wp-modes td {padding:12px 8px;border-bottom:1px solid #b6b3a5;text-align:left;line-height:1.5;}
+ .wp-modes thead th {background:#e0dccc;color:#242735;}
+ .wp-modes tbody td:nth-child(3),.wp-modes tbody td:nth-child(4) {white-space:nowrap;font-weight:800;}
+ .wp-modes-note {color:#41495f;font-size:11px !important;}
+ .wp-foot {font-size:11px;line-height:1.65;color:#41495f;}
+ .signal-equation {display:flex;align-items:center;justify-content:center;gap:15px;padding:4px 0 22px;}
+ .signal-equation img {width:92px;height:92px;object-fit:contain;}
+ .signal-equation>span {font-size:24px;}
+ .signal-equation strong {font:400 22px var(--gb-display-font,sans-serif);}
+ .signal-equation small {font:700 11px var(--gb-body-font,sans-serif);}
+ @media(max-width:520px) {.wp-rules {width:calc(100vw - 18px);max-height:calc(100dvh - 22px);}.guide-content {padding:16px 14px;}.guide-tabs {padding:0 3px;}.guide-tabs button {padding:11px 6px;font-size:9px;letter-spacing:0;}.guide-stats>div {padding:11px 5px;}.guide-stats b {font-size:23px;}.quick-guide {gap:6px;}.quick-guide>div {padding:9px 5px;}.quick-guide img {width:65px;height:65px;}.quick-guide b {font-size:8px;letter-spacing:.5px;}.quick-guide span {font-size:11px;}.signal-equation {gap:8px;}.signal-equation img {width:70px;height:70px;}.signal-equation strong {font-size:18px;}}
 </style>

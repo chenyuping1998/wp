@@ -12,7 +12,7 @@
 	import type { SymbolState, RawSymbol } from '../game/types';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
-	import { SYMBOL_SIZE, PLATE_SCALE, JAR_LABEL_Y } from '../game/constants';
+	import { SYMBOL_SIZE, PLATE_SCALE, JAR_LABEL_Y, jarPresentationTier } from '../game/constants';
 	import { idleLife, registerIdle, fidgetDone, FIDGET_NAMES } from '../game/idleLife.svelte';
 	import { everyFrame } from '../game/frameLoop';
 	import { stateBet } from 'state-shared';
@@ -189,6 +189,12 @@
 	const actSpec = $derived(hasAct ? FRAME_ACTS[props.rawSymbol.name] : undefined);
 
 	const cardKey = $derived(props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper');
+	const cardTint = $derived.by(() => {
+		const name = props.rawSymbol.name;
+		if (name === 'W') return 0xffcb96;
+		if (name === 'P') return [0xe2efb8, 0xffdc95, 0xffa88e][jarPresentationTier(props.rawSymbol.prize ?? 0)];
+		return name.startsWith('L') ? 0xe3dbe8 : 0xffffff;
+	});
 
 </script>
 
@@ -256,10 +262,10 @@
 
 <Container x={props.x ?? 0} y={props.y ?? 0} scale={cardPop.s} rotation={cardPop.r}>
 		<!-- Shared menu-slip frame remains present in spin/land/win/static states. -->
-		<Sprite key={cardKey} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} />
+		<Sprite key={cardKey} tint={cardTint} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} />
 		<!-- always mounted: a conditionally mounted sprite is appended last in pixi
 		     and would wash over the symbol instead of lighting the paper under it -->
-		<Sprite key={cardKey} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} alpha={cardPop.flash} visible={cardPop.flash > 0} blendMode="add" />
+		<Sprite key={cardKey} tint={cardTint} anchor={0.5} width={SYMBOL_SIZE * PLATE_SCALE} height={SYMBOL_SIZE * PLATE_SCALE} alpha={cardPop.flash} visible={cardPop.flash > 0} blendMode="add" />
 	{@render body(props.oncomplete)}
 	{#if isWin}
 		<WinCellFrame size={SYMBOL_SIZE * 0.9} />

@@ -33,7 +33,7 @@ index_file=stage/'math/index.json'
 need(index_file.is_file(),'math index missing')
 if index_file.is_file():
     index=json.loads(index_file.read_text())
-    expected={'base':1,'buy_coin':30,'bonus':55,'bonus_plus':79}
+    expected={'base':1,'buy_coin':30,'bonus':80,'bonus_plus':250}  # math v3 2026-12-02 (55/79 before)
     need({m['name']:m['cost'] for m in index['modes']}==expected,'mode names/costs do not match approved maths')
     for p in (stage/'math').iterdir():
         original=ROOT/'math-sdk/games/TunnelTeller/library/publish_files'/p.name

@@ -9,19 +9,20 @@
 	 * enters the board. Every value shown is the maths' own (the reveal, the
 	 * events' multiplier / totalMultiplier); counts in between are only for show.
 	 */
-	import { Container, Graphics, Sprite, Text, Rectangle } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text, Rectangle } from 'pixi-svelte';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
 	import { fx } from '../game/stateFx.svelte';
 	import { clock, progress, easeInQuart, easeOutQuart, keyed } from '../game/clock.svelte';
 	import { TIMING, paced } from '../game/refTiming';
+	import { kickOffset } from '../game/impact';
 	import { BONUS, UPPER_KEY, LOWER_KEY, GREY, bonusColX, bonusRowY } from '../game/constants';
 	import { GAME_FONT, NUMBER_FONT } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
 	import type { BonusCell } from '../game/types';
 	import FxLayer from './FxLayer.svelte';
+	import PaintedPlate from './PaintedPlate.svelte';
 	import { ink, fitInk, PLATE_FIELDS, type Ink } from '../game/inkCentre';
 
 	const context = getContext();
@@ -32,8 +33,6 @@
 	/** the ink well under the upper row, the grid and the vaults (the grid runs the board's full
 	 *  width, over the back's side rails), board units; the back's top band keeps the counters */
 	const WELL = { x: -8, y: 58, w: BONUS.width + 16, h: BONUS.height - 50 };
-	const WELL_INK = 0x2a211b;
-	const SHELF = 0x4a2a1c;
 
 	const slideX = $derived.by(() => {
 		const s = fx.upperSlide;
@@ -122,57 +121,36 @@
 	/** the paper tag every ×n sits on (upper row, sack, teller, vault): 34 px high, as wide as the figure needs */
 	const TAG_H = 34;
 	const tagW = (p: Put) => Math.max(66, p.w + 18);
-	const drawTag = (g: PixiGraphics, w: number) => {
-		g.clear();
-		g.roundRect(-w / 2, -TAG_H / 2, w, TAG_H, 9);
-		g.fill({ color: GREY.paper });
-		g.stroke({ width: 3, color: GREY.ink });
-	};
 	const COIN = PLATE_FIELDS.bonusCoin;
 	const COIN_S = C * 0.94;
 </script>
 
-<Container x={layout.x} y={layout.y} scale={layout.scale} pivot={{ x: BONUS.width / 2, y: BONUS.height / 2 }}>
+<!-- the board takes its hits as one piece (impact.ts kick: coins seating, a key / the vault opening) -->
+<Container x={layout.x} y={layout.y + kickOffset(now)} scale={layout.scale} pivot={{ x: BONUS.width / 2, y: BONUS.height / 2 }}>
 	<Sprite key="ttBonusBack" width={BONUS.width} height={BONUS.height} />
 	<!-- The back's own drawers (a 6x6 safe-deposit wall) and its row of brass knobs do not line
 	     up with this board's 6x4 grid and upper row: they showed between the cells as knobs and
 	     double frames (Stone 12-01: "the FG colours are too busy"). Its riveted frame stays; the
 	     inside is one flat ink well, with a warmer shelf for the upper row. -->
-	<Graphics
-		draw={(g: PixiGraphics) => {
-			g.clear();
-			g.roundRect(WELL.x, WELL.y, WELL.w, WELL.h, 14).fill({ color: WELL_INK });
-			g.roundRect(WELL.x + 6, BONUS.upperY - C * 0.56, WELL.w - 12, C * 1.12, 10).fill({ color: SHELF });
-			g.rect(WELL.x + 10, BONUS.upperY + C * 0.56 + 4, WELL.w - 20, 3).fill({ color: GREY.light, alpha: 0.55 });
-		}}
-	/>
+	<!-- the well: the painted calm backing (ink, faint hatching only at its edges) and a timber shelf the
+	     upper row stands on (12-03: was a code-drawn flat fill and a warm rect; same calm, now painted) -->
+	<PaintedPlate key="ttUiBonusBack" x={WELL.x} y={WELL.y} width={WELL.w} height={WELL.h} border={0.2} />
+	<PaintedPlate key="ttUiShelf" x={WELL.x + 10} y={BONUS.upperY + C * 0.5 - 6} width={WELL.w - 20} height={26} border={0.36} />
 
+	<!-- counters: one painted sign plank under both, end caps only at its two outer ends -->
+	<PaintedPlate key="ttUiHeader" x={-6} y={BONUS.countersY - 28} width={648} height={56} border={0.2} />
 	<!-- counters -->
 	<Container x={136} y={BONUS.countersY}>
-		<Graphics
-			draw={(g: PixiGraphics) => {
-				g.clear();
-				g.roundRect(-128, -26, 256, 52, 14);
-				g.fill({ color: GREY.ink, alpha: 0.9 });
-				for (let i = 0; i < 3; i++) {
-					g.circle(50 + i * 26, 0, 9);
-					g.fill({ color: i < respinsLit ? GREY.paper : GREY.dark });
-				}
-			}}
-		/>
+		<!-- the RESPINS lamps lit / dark (12-03: were code dots on a code ink pill) -->
+		{#each [0, 1, 2] as i (i)}
+			<Sprite key={i < respinsLit ? 'ttUiLampOn' : 'ttUiLampOff'} anchor={0.5} x={50 + i * 26} y={0} width={24} height={24} />
+		{/each}
 		{@const rl = put(gameText('respins'), label(18), 112, 40)}
 		{@const rn = put(`${b.respins}`, num(34, GREY.paper))}
 		<Text anchor={{ x: 0, y: 0.5 }} x={-114} y={rl.y} scale={rl.k} text={gameText('respins')} style={label(18)} />
 		<Text anchor={0.5} x={18 + rn.x} y={rn.y} text={`${b.respins}`} style={num(34, GREY.paper)} />
 	</Container>
 	<Container x={455} y={BONUS.countersY}>
-		<Graphics
-			draw={(g: PixiGraphics) => {
-				g.clear();
-				g.roundRect(-170, -26, 340, 52, 14);
-				g.fill({ color: GREY.ink, alpha: 0.9 });
-			}}
-		/>
 		{@const tl = put(gameText('total'), label(20), 66, 40)}
 		{@const tx = put(`×${b.total}`, { ...tag(32), fill: GREY.paper }, 128, 44)}
 		{@const ta = put(bookEventAmountToCurrencyString(b.total * 100), label(18, GREY.light), 96, 40)}
@@ -195,13 +173,13 @@
 						<!-- the sack's running total on the same tag as the multipliers, inside the shelf -->
 						{@const pc = put(`×${potValue()}`, tag(27), 120, TAG_H - 6)}
 						<Container y={C * 0.34}>
-							<Graphics draw={(g: PixiGraphics) => drawTag(g, tagW(pc))} />
+							<PaintedPlate key="ttUiTicket" centred width={tagW(pc)} height={TAG_H} border={0.12} />
 							<Text anchor={0.5} x={pc.x} y={pc.y} scale={pc.k} text={`×${potValue()}`} style={tag(27)} />
 						</Container>
 					{:else if cell.multiplier}
 						{@const um = put(`×${cell.multiplier}`, tag(27), 120, TAG_H - 6)}
 						<Container y={C * 0.34}>
-							<Graphics draw={(g: PixiGraphics) => drawTag(g, tagW(um))} />
+							<PaintedPlate key="ttUiTicket" centred width={tagW(um)} height={TAG_H} border={0.12} />
 							<Text anchor={0.5} x={um.x} y={um.y} scale={um.k} text={`×${cell.multiplier}`} style={tag(27)} />
 						</Container>
 					{/if}
@@ -225,7 +203,7 @@
 						{#if cell.name === 'POT' || cell.name === 'TELLER'}
 							{@const lv = put(`×${shownValue(cell)}`, tag(24), C * 0.86, TAG_H - 8)}
 							<Container y={C * 0.31}>
-								<Graphics draw={(g: PixiGraphics) => drawTag(g, Math.min(C * 0.94, tagW(lv) - 8))} />
+								<PaintedPlate key="ttUiTicket" centred width={Math.min(C * 0.94, tagW(lv) - 8)} height={TAG_H} border={0.12} />
 								<Text anchor={0.5} x={lv.x} y={lv.y} scale={lv.k} text={`×${shownValue(cell)}`} style={tag(24)} />
 							</Container>
 						{:else if cell.multiplier && showsNumber(cell)}
@@ -248,7 +226,7 @@
 			{#if v.open}
 				{@const vv = put(`×${vaultValue(v)}`, tag(24), C * 0.86, TAG_H - 8)}
 				<Container y={8}>
-					<Graphics draw={(g: PixiGraphics) => drawTag(g, Math.min(C * 0.94, tagW(vv) - 8))} />
+					<PaintedPlate key="ttUiTicket" centred width={Math.min(C * 0.94, tagW(vv) - 8)} height={TAG_H} border={0.12} />
 					<Text anchor={0.5} x={vv.x} y={vv.y} scale={vv.k} text={`×${vaultValue(v)}`} style={tag(24)} />
 				</Container>
 			{/if}

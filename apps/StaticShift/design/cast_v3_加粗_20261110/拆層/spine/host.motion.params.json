@@ -14,14 +14,23 @@
   "swing": 1,
   "handTilt": 0,
   "pointWithin": 35,
-  "transitHand": 1
+  "transitHand": 1,
+  "pointWindup": 0.32,
+  "pointReady": 0.74,
+  "pointRecover": 1.05,
+  "pointHome": 1.52,
+  "transitDelay": 0.12,
+  "transitReturnLead": 0.12
  },
  "react_small": {
   "gripRest": 1,
   "touch": 0
  },
  "gaze_dud": {
-  "gripRest": 1
+  "gripRest": 1,
+  "openAt": 0.09,
+  "hipAt": 1.1,
+  "keepGrip": 1
  },
  "win_big": {
   "gripRest": 1,

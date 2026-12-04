@@ -6,7 +6,7 @@
  import { SYMBOL_LAYERS } from '../game/symbolLayers';
  import { SYMBOL_SIZE } from '../game/constants';
  import type { IdleFrame } from '../game/symbolIdleMotion';
- import { FRAME_ACTS, frameActAt, frameActMs, frameActPop } from '../game/symbolFrameAct';
+ import { FRAME_ACTS, frameActAt, frameActMs, frameActPop, frameActPeakMs } from '../game/symbolFrameAct';
  // actT: ms into this symbol's hand-drawn frame act (game/symbolFrameAct.ts), -1 / omitted = none. In a win the
  // act runs on the win clock (`ms`) instead.
  type Props = { assetKey:string; name:string; width:number; height:number; ms:number; reelMs?:number; actU?:number; win?:boolean; idle?:IdleFrame; actT?:number };
@@ -77,7 +77,7 @@
   if(!ready)return;
   const t=props.win ? props.ms : props.actT;
   const live=props.win || actLive(t);
-  const key=hasAct && live ? frameActAt(props.name, t) : null;
+  const key=hasAct && live ? frameActAt(props.name, t, props.win) : null;
   const drawing=key ? drawings.get(key) : undefined;
   subject!.texture=drawing ?? rest!;
   // A symbol with a drawn act never warps: during a drawing a warped redraw would distort the face, and in a
@@ -91,7 +91,7 @@
   // the drawings carry their own (turned) reels: the code-spun discs would print over them
   for(const reel of reels) reel.mesh.visible=!key;
   // a drawn act's win spin starts when the drawings end, from where the discs were, so the discs never jump
-  const winFrom=hasAct ? frameActMs(props.name) : 0;
+  const winFrom=hasAct ? frameActMs(props.name, true) : 0;
   const winU=Math.max(0,Math.min(1,(props.ms-winFrom)/(1400-winFrom)));
   for(const reel of reels) {
    const angle=(props.reelMs??props.ms)/(props.name==='L4'?2600:5200)*Math.PI*2 + (props.win ? Math.PI*2*winU*winU*(3-2*winU) : 0);
@@ -106,8 +106,16 @@
   const t=props.actT;
   const skip=hasAct && !props.win && t!==undefined && t>=0 && !actSeenStart && t>=50;
   const pop=skip ? frameActPop(props.name,t) : 0;
-  body.position.set((f?.dx??0)*SYMBOL_SIZE,(f?.dy??0)*SYMBOL_SIZE);
-  body.rotation=f?.rotation??0;
-  body.scale.set((f?.scaleX??1)-pop,(f?.scaleY??1)-pop);
+  if (props.win && hasAct) {
+   const since=props.ms-frameActPeakMs(props.name,true);
+   const accent=since>=0 ? .035*Math.exp(-since/160) : 0;
+   body.position.set(0,-SYMBOL_SIZE*accent*.18);
+   body.rotation=0;
+   body.scale.set(1+accent);
+  } else {
+   body.position.set((f?.dx??0)*SYMBOL_SIZE,(f?.dy??0)*SYMBOL_SIZE);
+   body.rotation=f?.rotation??0;
+   body.scale.set((f?.scaleX??1)-pop,(f?.scaleY??1)-pop);
+  }
  });
 </script>

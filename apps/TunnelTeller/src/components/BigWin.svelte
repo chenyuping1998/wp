@@ -1,23 +1,34 @@
 <script lang="ts">
+	import PaintedPlate from './PaintedPlate.svelte';
 	/**
-	 * The big-win screen (BIG / SUPER / MEGA / EPIC), as the reference stages it:
-	 * it opens on a screen-wide flash, the tier's plate punches in at the middle of
-	 * the screen (not the board's width), and the figure counts up from zero, easing
-	 * out through each tier (presentationTiers: the same schedule the handler and the
-	 * sound use). Passing a threshold flashes again and swaps in the next plate. It
-	 * holds on the final figure, then shrinks away (TIMING.bigWin.end).
-	 * A BONUS that ends on a big win leads in with the end flash (fx.flash): its white
+	 * The big-win screen (BIG / SUPER / MEGA / EPIC), as the reference stages it: it opens on a
+	 * screen-wide flash, the tier's plate punches in at the middle of the screen (not the board's width),
+	 * and the figure counts up from zero, easing out through each tier (presentationTiers: the same
+	 * schedule the handler and the sound use). Passing a threshold flashes again and swaps in the next
+	 * plate. It holds on the final figure, then the plate punches small and drops off the screen inside
+	 * TIMING.bigWin.end. A BONUS that ends on a big win leads in with the end flash (fx.flash): its white
 	 * hands straight over to this one.
+	 *
+	 * Polish 2026-12-04 (game/bigWinFx.ts): the painted ray burst turns behind the plate (a second,
+	 * larger one the other way from MEGA), a fountain of painted nuggets and coins thickens tier by tier
+	 * behind the plate (never over a figure), glints twinkle round its rim, the scene shakes as each
+	 * tier arrives (Game.svelte shakes the stage with the same numbers), and the board's scrim deepens
+	 * per tier so the board does not read through. The title is woodcut print type: a flat fill, a thick
+	 * ink edge and a hard ink offset (no gradient).
+	 *
+	 * A tap anywhere, Space or Enter during the count skips it (stateFx pressBigWinSkip): the count jumps
+	 * to the final figure on the last tier's plate, which arrives again (punch, flash, shake), and the
+	 * hold and the end run from there. A held key (OS repeat, Space-hold play) never skips.
 	 */
-	import { Container, Sprite, Text, Rectangle, Graphics } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text, Rectangle } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
+	import { stateBet, stateConfig, stateModal } from 'state-shared';
 	import { bookEventAmountToCountUpString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
-	import { fx } from '../game/stateFx.svelte';
+	import { fx, bigWinSkip, pressBigWinSkip } from '../game/stateFx.svelte';
 	import { clock, keyed, progress } from '../game/clock.svelte';
-	import { presentationTiers } from '../game/winLevelMap';
-	import { TIMING } from '../game/refTiming';
+	import { presentationTiers, bigWinTime } from '../game/winLevelMap';
+	import { tierFx, tierNow, bigWinShake, bigWinScrim, fountain, glints, exitProgress } from '../game/bigWinFx';
 	import { GREY } from '../game/constants';
 	import { NUMBER_FONT, GAME_FONT } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
@@ -27,7 +38,7 @@
 	const context = getContext();
 	const win = $derived(fx.bigWin);
 	const now = $derived(clock.now);
-	const t = $derived(win ? Math.max(0, (now - win.start) / 1000) : 0);
+	const t = $derived(win ? bigWinTime(win, now) : 0);
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
 	const main = $derived(context.stateLayoutDerived.mainLayout());
 
@@ -47,24 +58,41 @@
 			const to = i === tiers.length - 1 ? win.amount : Math.min(win.amount, tiers[i + 1].from * 100);
 			if (age < tier.run) {
 				const p = Math.min(1, Math.max(0, age / tier.run));
-				return { tier, index: i, value: from + (to - from) * (1 - (1 - p) ** 2), age, leaving: 0 };
+				return { tier, index: i, value: from + (to - from) * (1 - (1 - p) ** 2) };
 			}
 			at += tier.run;
 		}
-		const last = tiers[tiers.length - 1];
-		const held = t - at;
-		return { tier: last, index: tiers.length - 1, value: win.amount, age: held + last.run, leaving: progress(held, last.hold, last.hold + TIMING.bigWin.end) };
+		// the final figure: the maths' own amount, never the running count
+		return { tier: tiers[tiers.length - 1], index: tiers.length - 1, value: win.amount };
 	});
-	const age = $derived(presentation?.age ?? 0);
+	/** how long the plate on show has been there (a skip brings the last plate in again) */
+	const age = $derived(win ? tierNow(win, now).age : 0);
+	const level = $derived(presentation?.tier.level ?? 2);
+	/** in portrait the miner stands right above the board: MEGA's and EPIC's big double burst keeps a little
+	 *  smaller there (BIG / SUPER keep theirs, they barely clear the plate as it is) */
+	const portrait = $derived(context.stateLayoutDerived.layoutType() === 'portrait');
+	const look = $derived.by(() => {
+		const f = tierFx(level);
+		return portrait && f.rays2 > 0 ? { ...f, rays: f.rays * 0.88, rays2: f.rays2 * 0.85 } : f;
+	});
 	/** the plate punching in at each tier's start */
 	const punch = $derived(keyed([[0, 0.35], [0.16, 1.14], [0.3, 0.96], [0.42, 1.02], [0.52, 1]], age));
 	/** the white at each tier's start (the first one carries on from the BONUS end flash) */
 	const flash = $derived.by(() => {
-		if (!presentation) return 0;
-		if (presentation.index === 0 && win?.fromFlash) return keyed([[0, 0.95], [0.35, 0]], age);
+		if (!presentation || !win) return 0;
+		if (presentation.index === 0 && win.fromFlash && win.skippedAt === undefined) return keyed([[0, 0.95], [0.35, 0]], age);
 		return keyed([[0, 0], [0.06, 0.85], [0.36, 0]], age);
 	});
-	const leaving = $derived(presentation?.leaving ?? 0);
+	const leaving = $derived(exitProgress(win, now));
+	/** the exit: a wind-up, the plate punches small, then drops off the bottom turning a little */
+	const drop = $derived(Math.max(0, (leaving - 0.38) / 0.62) ** 2);
+	const exitScale = $derived(keyed([[0, 1], [0.16, 1.08], [0.38, 0.62], [1, 0.5]], leaving));
+	const exitAlpha = $derived(leaving < 0.82 ? 1 : 1 - (leaving - 0.82) / 0.18);
+	const shake = $derived(bigWinShake(win, now, canvas));
+	const scrim = $derived(bigWinScrim(win, now) * (1 - leaving));
+	const nuggets = $derived(fountain(win, now));
+	const sparkles = $derived(win ? glints(level, t) : []);
+
 	const title = $derived(
 		presentation
 			? gameText(presentation.tier.level === 2 ? 'bigWin' : presentation.tier.level === 3 ? 'superWin' : presentation.tier.level === 4 ? 'megaWin' : 'epicWin')
@@ -79,19 +107,35 @@
 	 */
 	type Box = { y: number; w: number; h: number };
 	const TIER_LAYOUT: Record<number, { title: Box; amount: Box; titleOnRibbon: boolean; amountPlate?: boolean }> = {
-		2: { title: { y: -50, w: 660, h: 60 }, amount: { y: 36, w: 660, h: 80 }, titleOnRibbon: false },
-		3: { title: { y: -42, w: 540, h: 60 }, amount: { y: 46, w: 540, h: 84 }, titleOnRibbon: false },
-		4: { title: { y: 96, w: 520, h: 44 }, amount: { y: -3, w: 600, h: 84 }, titleOnRibbon: true },
+		2: { title: { y: -50, w: 660, h: 64 }, amount: { y: 36, w: 660, h: 80 }, titleOnRibbon: false },
+		3: { title: { y: -42, w: 540, h: 64 }, amount: { y: 46, w: 540, h: 84 }, titleOnRibbon: false },
+		4: { title: { y: 96, w: 520, h: 46 }, amount: { y: -3, w: 600, h: 84 }, titleOnRibbon: true },
 		// EPIC's middle is a sunburst (art): the figure sits on its own paper plate (numbers never on art)
-		5: { title: { y: 112, w: 520, h: 44 }, amount: { y: -44, w: 440, h: 88 }, titleOnRibbon: true, amountPlate: true },
+		5: { title: { y: 112, w: 520, h: 46 }, amount: { y: -44, w: 440, h: 88 }, titleOnRibbon: true, amountPlate: true },
 	};
-	const titleStyle = { fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: 92, fill: GREY.paper, stroke: { color: GREY.ink, width: 9, join: 'round' as const }, letterSpacing: 4 };
+	const lay = $derived(TIER_LAYOUT[level] ?? TIER_LAYOUT[2]);
+	/** woodcut print type: flat gold-ochre on the cream boards, cream on the red ribbons; a thick ink edge
+	 *  and a hard ink offset (the press's second impression), no gradient */
+	const DROP = { distance: 7, angle: Math.PI * 0.32 };
+	const titleStyle = $derived({
+		fontFamily: GAME_FONT,
+		fontWeight: '800' as const,
+		fontSize: 92,
+		fill: lay.titleOnRibbon ? GREY.paper : GREY.light,
+		stroke: { color: GREY.ink, width: 11, join: 'round' as const },
+		letterSpacing: 4,
+		dropShadow: { color: GREY.ink, alpha: 1, blur: 0, distance: DROP.distance, angle: DROP.angle },
+	});
 	const amountStyle = { fontFamily: NUMBER_FONT, fontSize: 118, fill: GREY.ink, stroke: { color: GREY.paper, width: 7, join: 'round' as const } };
-	const lay = $derived(TIER_LAYOUT[presentation?.tier.level ?? 2] ?? TIER_LAYOUT[2]);
 	const titleInk = $derived.by(() => {
 		const i = ink(title || ' ', titleStyle);
-		const k = fitInk(i, lay.title.w, lay.title.h);
-		return { x: i.x * k, y: lay.title.y + i.y * k, k };
+		const k = fitInk({ ...i, w: i.w + DROP.distance, h: i.h + DROP.distance }, lay.title.w, lay.title.h);
+		// the glyphs and their offset print together are centred on the box
+		return {
+			x: (i.x - (DROP.distance * Math.cos(DROP.angle)) / 2) * k,
+			y: lay.title.y + (i.y - (DROP.distance * Math.sin(DROP.angle)) / 2) * k,
+			k,
+		};
 	});
 	/** sized and centred on the FINAL figure, so the count-up does not breathe as digits are added */
 	const amountInk = $derived.by(() => {
@@ -100,44 +144,82 @@
 		const k = fitInk(i, lay.amount.w, lay.amount.h);
 		return { x: i.x * k, y: i.y * k, k, w: i.w * k, h: i.h * k };
 	});
+
+	// ── the skip: a fresh press only (a held key repeats keyDown; Space-hold play never skips) ──
+	const held = new Set<string>();
+	context.eventEmitter.subscribeOnMount({
+		hotKey: ({ key, action }) => {
+			if (key !== 'Space' && key !== 'Enter') return;
+			if (action === 'keyUp') {
+				held.delete(key);
+				return;
+			}
+			if (held.has(key)) return;
+			held.add(key);
+			// a jurisdiction that turns the spacebar off turns it off here too (a tap still skips)
+			if (key === 'Space' && stateConfig.jurisdiction.disabledSpacebar) return;
+			if (fx.bigWin && bigWinSkip.live && !stateBet.isSpaceHold && stateModal.modal === null) pressBigWinSkip();
+		},
+	});
 </script>
 
 {#if win && presentation}
-	<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.ink} alpha={0.001} eventMode="static" />
-	<BoardScrim alpha={0.6 * (1 - leaving)} />
-	<MainContainer>
-		<Container x={main.width / 2} y={main.height * 0.47} scale={fit * (1 - 0.35 * leaving)} alpha={1 - leaving}>
-			<!-- rays and the wheel turning behind the plate -->
-			<Sprite key="ttFxSparkle" anchor={0.5} width={900} height={900} alpha={0.35 + 0.25 * Math.sin(t * 2.4)} rotation={t * 0.3} />
-			<Sprite key="ttObjWheel" anchor={0.5} y={-40} width={560} height={560} alpha={0.9} rotation={t * 1.6 + Math.max(0, 0.6 - age) * 6} />
-			<Container scale={punch}>
-				<Sprite key={presentation.tier.art} anchor={0.5} width={PLATE_W} height={PLATE_H} />
-				<Text anchor={0.5} x={titleInk.x} y={titleInk.y} scale={titleInk.k} text={title} style={titleStyle} />
+	<!-- the whole screen is the skip button while the count runs (and swallows taps until the screen goes) -->
+	<Rectangle
+		width={canvas.width}
+		height={canvas.height}
+		backgroundColor={GREY.ink}
+		alpha={0.001}
+		eventMode="static"
+		cursor={bigWinSkip.live ? 'pointer' : 'default'}
+		onpointerup={() => pressBigWinSkip()}
+	/>
+	<!-- shaken with the stage (Game.svelte), over-scaled just enough to keep the edges covered -->
+	<Container pivot={{ x: canvas.width / 2, y: canvas.height / 2 }} x={canvas.width / 2 + shake.x} y={canvas.height / 2 + shake.y} scale={1 + shake.k}>
+		<BoardScrim alpha={scrim} />
+		<MainContainer>
+			<Container x={main.width / 2} y={main.height * 0.47} scale={fit}>
+				<!-- the painted ray burst (and from MEGA a larger one turning the other way) and the wheel -->
+				<Container scale={1 - 0.5 * leaving} alpha={Math.max(0, 1 - leaving * 1.6)}>
+					<Sprite key="ttBgHalo" anchor={0.5} width={(look.rays2 || 1) * (0.97 + 0.03 * Math.sin(t * 5))} height={(look.rays2 || 1) * (0.97 + 0.03 * Math.sin(t * 5))} rotation={-t * look.spin * 0.6} tint={look.rays2Tint} alpha={0.95} visible={look.rays2 > 0} />
+					<Sprite key="ttBurst" anchor={0.5} width={look.rays * (0.92 + 0.08 * punch)} height={look.rays * (0.92 + 0.08 * punch)} rotation={t * look.spin} tint={look.rayTint} />
+					<Sprite key="ttObjWheel" anchor={0.5} y={-40} width={look.rays * 0.8} height={look.rays * 0.8} alpha={0.9} rotation={t * 1.6 + Math.max(0, 0.6 - age) * 6} />
+				</Container>
+				<!-- the fountain: thrown up from behind the plate, falling past it (never over a figure) -->
+				<Container y={110} alpha={1 - leaving}>
+					{#each nuggets as n (n.id)}
+						<Sprite key={n.key} anchor={0.5} x={n.x} y={n.y} rotation={n.rot} scale={{ x: n.sx, y: n.sy }} />
+					{/each}
+				</Container>
+				<Container y={drop * ((main.height * 0.8) / fit)} scale={exitScale} rotation={0.14 * drop} alpha={exitAlpha}>
+					<Container scale={punch}>
+						<Sprite key={presentation.tier.art} anchor={0.5} width={PLATE_W} height={PLATE_H} />
+						<Text anchor={0.5} x={titleInk.x} y={titleInk.y} scale={titleInk.k} text={title} style={titleStyle} />
+					</Container>
+					<!-- the figure pops around its own ink centre, riding the plate's punch (never larger than its plate) -->
+					<Container y={lay.amount.y * punch} scale={keyed([[0, 1.25], [0.2, 1]], age) * Math.min(1, punch)}>
+						<!-- always mounted (a conditional child would be appended over the figure); empty off EPIC -->
+						<!-- EPIC's figure on the painted cream ticket (12-03: was a code-drawn paper rect with an ink stroke) -->
+						<PaintedPlate key="ttUiTicket" centred width={amountInk.w + 96} height={amountInk.h + 56} border={0.5} visible={!!lay.amountPlate} />
+						<Text
+							anchor={0.5}
+							x={amountInk.x}
+							y={amountInk.y}
+							scale={amountInk.k}
+							text={bookEventAmountToCountUpString(Math.round(presentation.value), win.amount)}
+							style={amountStyle}
+						/>
+					</Container>
+				</Container>
+				<!-- glints twinkling round the plate's rim -->
+				<Container alpha={Math.max(0, 1 - leaving * 2)}>
+					{#each sparkles as g (g.i)}
+						<Sprite key={g.key} anchor={0.5} x={g.x} y={g.y} rotation={g.rot} scale={(g.key === 'ttBgGlint1' ? 0.55 : 0.72) * g.s} alpha={g.s} />
+					{/each}
+				</Container>
 			</Container>
-			<!-- the figure pops around its own ink centre -->
-			<Container y={lay.amount.y} scale={keyed([[0, 1.25], [0.2, 1]], age)}>
-				<!-- always mounted (a conditional child would be appended over the figure); empty off EPIC -->
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						if (!lay.amountPlate) return;
-						const w = amountInk.w + 64, h = amountInk.h + 34;
-						g.roundRect(-w / 2, -h / 2, w, h, 18);
-						g.fill({ color: GREY.paper });
-						g.stroke({ width: 6, color: GREY.ink });
-					}}
-				/>
-				<Text
-					anchor={0.5}
-					x={amountInk.x}
-					y={amountInk.y}
-					scale={amountInk.k}
-					text={bookEventAmountToCountUpString(Math.round(presentation.value), win.amount)}
-					style={amountStyle}
-				/>
-			</Container>
-		</Container>
-	</MainContainer>
+		</MainContainer>
+	</Container>
 	{#if flash > 0}
 		<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={flash} />
 	{/if}

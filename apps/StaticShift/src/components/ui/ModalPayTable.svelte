@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BroadcastHeading from './BroadcastHeading.svelte';
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal } from 'state-shared';
@@ -92,7 +93,7 @@
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-paytable">
-			<h2>{T.payTableUpper}</h2>
+			<BroadcastHeading title={T.payTableUpper} subtitle="STATIC SHIFT · SYMBOL DIRECTORY" channel="REFERENCE" />
 			<p class="wp-note">
 				{T.paysStart} shown as a multiple of {T.totalBet}, per winning way. Wins
 				{T.winsDirection} on adjacent reels, in any position &mdash; there are no fixed lines.
@@ -563,4 +564,18 @@
 		font-weight: 700;
 		text-shadow: none;
 	}
+ .wp-paytable {box-sizing:border-box;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:3px solid #15191f;border-radius:8px;box-shadow:8px 10px 0 #10121a70;font-family:var(--gb-body-font),sans-serif;}
+ .wp-grid {padding:0 22px;gap:10px;}
+ .wp-note {margin:16px 24px;color:#41495f;opacity:1;line-height:1.65;}
+ .wp-row,.wp-row:hover {border:1px solid #b6b3a5;border-left:4px solid #535e88;border-radius:4px;background:#f7f1e1;padding:12px;animation:none;}
+ .wp-symbol-glow {width:82px;height:82px;}
+ .wp-symbol-glow img {filter:none;}
+ .wp-symbol-name {font-weight:800;font-size:12px;}
+ .wp-pay-chip,.wp-row:hover .wp-pay-chip {background:#e0dccc;border:0;border-radius:3px;padding:8px 11px;}
+ .wp-pay-chip em {color:#242735;font-size:18px;font-style:normal;}
+ .wp-pay-chip b {color:#41495f;}
+ .wp-special {color:#41495f;line-height:1.6;}
+ .wp-lines-title {margin:24px 24px 10px;color:#242735 !important;}
+ .wp-ways-example {margin:12px 24px 24px;border:1px solid #b6b3a5;border-radius:4px;padding:16px;}
+ @media(max-width:520px) {.wp-paytable {width:calc(100vw - 18px);}.wp-grid {padding:0 12px;grid-template-columns:1fr;}.wp-row {padding:10px;}.wp-note {margin:14px;}.wp-symbol-glow {width:72px;height:72px;}.wp-pay-chip {padding:7px 9px;}}
 </style>

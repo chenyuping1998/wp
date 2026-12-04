@@ -1,0 +1,85 @@
+{
+  "log": [
+    {
+      "stats": {
+        "rounds": 1,
+        "byMode": {
+          "BASE": 1
+        },
+        "balance": 999,
+        "wagered": 1,
+        "won": 0,
+        "rtpSoFar": 0
+      },
+      "texts": [
+        "ON AIR",
+        "AFTER HOURS",
+        "10×",
+        "15×",
+        "50×",
+        "25×",
+        "25×",
+        "10×",
+        "15×",
+        "$1,500.00",
+        "$1,500.00",
+        "$1,500.00",
+        "$1,500.00",
+        "×10",
+        "×10",
+        "×10",
+        "×10",
+        "FREE SPINS",
+        "15 / 42",
+        "COLLECT ×10",
+        "MAX WIN",
+        "10,000×",
+        "$10,000.00",
+        "$10,000.00",
+        "PRESS ANYWHERE TO CONTINUE"
+      ]
+    },
+    {
+      "stats": {
+        "rounds": 1,
+        "byMode": {
+          "BASE": 1
+        },
+        "balance": 10999,
+        "wagered": 1,
+        "won": 10000,
+        "rtpSoFar": 10000
+      },
+      "texts": [
+        "STATIC",
+        "89.4 FM",
+        "1,024 WAYS",
+        "10×",
+        "15×",
+        "50×",
+        "25×",
+        "25×",
+        "10×",
+        "15×",
+        "12:22",
+        "STATIC SHIFT",
+        "BALANCE",
+        "$8,859.00",
+        "WIN",
+        "$10,000.00",
+        "BET",
+        "$1.00"
+      ]
+    }
+  ],
+  "state": {
+    "rounds": 1,
+    "byMode": {
+      "BASE": 1
+    },
+    "balance": 10999,
+    "wagered": 1,
+    "won": 10000,
+    "rtpSoFar": 10000
+  }
+}

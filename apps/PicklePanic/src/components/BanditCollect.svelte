@@ -14,62 +14,60 @@
 </script>
 
 <script lang="ts">
-	// The Cook's collection: every Plate on the board flies into every Cook.
-	//
-	// Three beats, all on one rAF clock (no setInterval — the review checker
-	// flags it, and rAF pauses with the tab instead of piling frames up):
-	//   1. PICK  (0..PICK_MS)       every Plate hops, so the player sees what is
-	//                               about to be taken
-	//   2. FLY   (per Cook)       a copy of each Plate flies into the Cook,
-	//                               staggered, and the Cook's tag counts up
-	//                               one Plate at a time
-	//   3. STAMP (free spins only)  the tag is stamped "xN" and jumps to the
-	//                               multiplied figure
-	// The tags stay up through the spin's win (the setWin that follows carries
-	// the total), then fade as that win is put away. They used to stay until the
-	// next spin's reveal — through the whole idle, sitting on the Cooks' faces
-	// long after the money had moved to the WIN box.
 	import { onDestroy } from 'svelte';
 	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
+	import { stateBet } from 'state-shared';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
-	import { SYMBOL_SIZE, isBigPrize, JAR_SIZE, JAR_LABEL_Y } from '../game/constants';
+	import { BOARD_DIMENSIONS, SYMBOL_SIZE, JAR_SIZE, JAR_LABEL_Y, jarPresentationTier } from '../game/constants';
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
+	import InkNumber from './InkNumber.svelte';
+	import NineSliceArt from './NineSliceArt.svelte';
 	import SackBadge from './SackBadge.svelte';
-	import { NUMBER_FONT } from '../game/fonts';
+	import { GAME_FONT, NUMBER_FONT } from '../game/fonts';
+	import { gameText } from '../game/i18nText';
 
 	const context = getContext();
 
 	const PAPER = 0xf5e6be;
 	const RED = 0xc45240;
+	const GOLD = 0xe8ad45;
 	const INK = 0x171c1a;
 
-	const PICK_MS = 420;
-	const FLY_MS = 460;
-	const STAGGER_MS = 90;
+	const PICK_MS = 320;
+	const FLY_MS = 410;
+	const STAGGER_MS = 88;
 	const STAMP_MS = 520;
-	const HOLD_MS = 450;
+	const TAG_FADE_MS = 240;
+	const TAG_W = SYMBOL_SIZE * 0.94;
+	const TAG_H = SYMBOL_SIZE * 0.39;
+	const TOTAL_W = SYMBOL_SIZE * 2.1;
+	const TOTAL_H = SYMBOL_SIZE * 0.73;
 
 	// visible padded row r sits at (r - 0.5) * SYMBOL_SIZE
 	const cellY = (row: number) => row * SYMBOL_SIZE - SYMBOL_SIZE / 2;
 	const cellX = (reel: number) => getSymbolX(reel);
 
-	type Tag = { x: number; y: number; shown: number; stamped: boolean; pop: number };
-	type Flyer = { fromX: number; fromY: number; toX: number; toY: number; start: number; done: boolean };
+	type Tag = { x: number; y: number; cookY: number; shown: number; pop: number; hitTier: number };
+	type Flyer = { fromX: number; fromY: number; toX: number; toY: number; start: number; duration: number; tier: number };
 
-	let sacks = $state<{ x: number; y: number; value: number }[]>([]);
+	let sacks = $state<{ x: number; y: number; value: number; tier: number }[]>([]);
 	let tags = $state<Tag[]>([]);
+	let activeCells = $state(new Set<number>());
 	let flyers = $state<Flyer[]>([]);
 	let mult = $state(1);
+	let largestTier = $state(0);
 	let clock = $state(0);
 	let pickStart = $state(-1);
+	let pickDuration = $state(PICK_MS);
 	let stampStart = $state(-1);
-	// 1 while the tags are up; eased to 0 once the spin's win is put away
 	let tagAlpha = $state(1);
+	let focusAlpha = $state(0);
+	let cappedAmount = $state<number | null>(null);
 	let collected = false;
-	const TAG_FADE_MS = 320;
+	let generation = 0;
 
 	let raf = 0;
 	let running = false;
@@ -87,14 +85,18 @@
 		running = false;
 		cancelAnimationFrame(raf);
 	};
-	onDestroy(stopClock);
+	onDestroy(() => {
+		generation += 1;
+		stopClock();
+	});
 
-	// Wait on the rAF clock, so a hidden tab pauses the collection rather than
-	// letting timers race ahead of what is drawn.
-	const waitMs = (ms: number) =>
-		new Promise<void>((resolve) => {
-			const until = performance.now() + ms;
-			const check = (now: number) => (now >= until ? resolve() : requestAnimationFrame(check));
+	const waitUntil = (until: number, run: number) =>
+		new Promise<boolean>((resolve) => {
+			const check = (now: number) => {
+				if (run !== generation) resolve(false);
+				else if (now >= until) resolve(true);
+				else requestAnimationFrame(check);
+			};
 			requestAnimationFrame(check);
 		});
 
@@ -103,21 +105,22 @@
 
 	const pickHop = (i: number) => {
 		if (pickStart < 0) return 0;
-		const t = (clock - pickStart - i * 40) / PICK_MS;
+		const t = (clock - pickStart - i * 18) / pickDuration;
 		if (t <= 0 || t >= 1) return 0;
 		return Math.sin(t * Math.PI);
 	};
 
 	const flyerPos = (f: Flyer) => {
-		const t = Math.min(1, Math.max(0, (clock - f.start) / FLY_MS));
+		const t = Math.min(1, Math.max(0, (clock - f.start) / f.duration));
 		const e = easeInOut(t);
 		// a lob, not a straight line: sacks are thrown, and the arc keeps crossing
 		// paths readable when several Cooks collect at once
-		const lift = Math.sin(t * Math.PI) * SYMBOL_SIZE * 0.7;
+		const arc = Math.sin(t * Math.PI);
+		const lift = arc * Math.min(SYMBOL_SIZE * 0.65, Math.min(f.fromY, f.toY) * 0.6);
 		return {
 			x: f.fromX + (f.toX - f.fromX) * e,
 			y: f.fromY + (f.toY - f.fromY) * e - lift,
-			scale: 0.42 + 0.18 * Math.sin(t * Math.PI),
+			scale: 0.46 + (0.18 + 0.16 * f.tier) * arc,
 			visible: t > 0 && t < 1,
 		};
 	};
@@ -131,60 +134,97 @@
 
 	context.eventEmitter.subscribeOnMount({
 		banditCollect: async (event) => {
+			if (!event.sacks.length || !event.collectors.length) return;
+			const run = ++generation;
+			const tempo = stateBet.isTurbo ? 0.76 : 1;
+			const cellKey = (cell: Cell) => cell.reel * BOARD_DIMENSIONS.y + cell.row - 1;
 			startClock();
 			collected = false;
 			tagAlpha = 1;
+			focusAlpha = 1;
+			cappedAmount = null;
 			mult = event.mult;
 			stampStart = -1;
-			sacks = event.sacks.map((s) => ({ x: cellX(s.reel), y: cellY(s.row), value: s.value }));
+			activeCells = new Set([...event.sacks, ...event.collectors].map(cellKey));
+			sacks = event.sacks
+				.map((s) => ({ x: cellX(s.reel), y: cellY(s.row), value: s.value, tier: jarPresentationTier(s.value / 100) }))
+				.sort((a, b) => a.value - b.value);
+			largestTier = sacks[sacks.length - 1].tier;
 			tags = event.collectors.map((c) => ({
 				x: cellX(c.reel),
-				y: cellY(c.row) - SYMBOL_SIZE * 0.36,
+				y: Math.max(TAG_H * 0.6, cellY(c.row) - SYMBOL_SIZE * 0.34),
+				cookY: cellY(c.row),
 				shown: 0,
-				stamped: false,
-				pop: 0,
+				pop: -Infinity,
+				hitTier: 0,
 			}));
 			flyers = [];
 
+			pickDuration = PICK_MS * tempo;
 			pickStart = performance.now();
-			await waitMs(PICK_MS + sacks.length * 40);
+			context.eventEmitter.broadcast({ type: 'mascotCollectStart' });
+			if (!(await waitUntil(pickStart + pickDuration + (sacks.length - 1) * 18, run))) return;
 
-			// one Cook at a time: with two or three collecting at once, every Plate
-			// flying everywhere at the same moment is unreadable
-			for (let b = 0; b < tags.length; b++) {
-				const tag = tags[b];
+			// Each Cook gets every Jar. Stagger the flights and let the most
+			// valuable Jar land last so its value and impact have a clear beat.
+			for (const [cookIndex, tag] of tags.entries()) {
 				const base = performance.now();
 				flyers = sacks.map((s, i) => ({
 					fromX: s.x,
 					fromY: s.y,
 					toX: tag.x,
-					toY: tag.y + SYMBOL_SIZE * 0.36,
-					start: base + i * STAGGER_MS,
-					done: false,
+					toY: tag.cookY,
+					start: base + i * STAGGER_MS * tempo,
+					duration: (FLY_MS + 65 * s.tier) * tempo,
+					tier: s.tier,
 				}));
 				context.eventEmitter.broadcast({ type: 'soundCollectGrab' });
 				for (let i = 0; i < sacks.length; i++) {
-					await waitMs(i === 0 ? FLY_MS : STAGGER_MS);
+					const flight = flyers[i];
+					if (!(await waitUntil(flight.start + flight.duration, run))) return;
+					const sack = sacks[i];
 					context.eventEmitter.broadcast({ type: 'soundCoinIn', index: i });
-					tag.shown += sacks[i].value;
+					tag.shown += sack.value;
+					tag.hitTier = sack.tier;
 					tag.pop = performance.now();
+					if (sack.tier > 0) {
+						context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: sack.tier === 2 ? 1.15 : 0.65 });
+					}
+					if (cookIndex === tags.length - 1 && i === sacks.length - 1) {
+						context.eventEmitter.broadcast({ type: 'mascotCollectHit', tier: sack.tier });
+					}
 				}
-				await waitMs(120);
+				if (!(await waitUntil(performance.now() + 90 * tempo, run))) return;
 				flyers = [];
 			}
 
 			if (mult > 1) {
 				stampStart = performance.now();
 				context.eventEmitter.broadcast({ type: 'soundCollectStamp' });
-				await waitMs(STAMP_MS * 0.35);
+				if (!(await waitUntil(stampStart + STAMP_MS * 0.35, run))) return;
 				for (const tag of tags) {
-					tag.stamped = true;
 					tag.shown = event.perCollector * mult;
 					tag.pop = performance.now();
 				}
-				await waitMs(STAMP_MS * 0.65);
+				if (!(await waitUntil(stampStart + STAMP_MS, run))) return;
 			}
-			await waitMs(HOLD_MS);
+			if (!(await waitUntil(performance.now() + (220 + 135 * largestTier) * tempo, run))) return;
+			// A capped round can still show each Cook's full basket. The book
+			// provides only the paid total, so print it once for the whole board.
+			if (event.amount < event.perCollector * event.mult * event.collectors.length) {
+				cappedAmount = event.amount;
+				if (!(await waitUntil(performance.now() + 640 * tempo, run))) return;
+			}
+			const release = performance.now();
+			if (!(await new Promise<boolean>((resolve) => {
+				const step = (now: number) => {
+					if (run !== generation) return resolve(false);
+					focusAlpha = Math.max(0, 1 - (now - release) / 150);
+					if (focusAlpha > 0) requestAnimationFrame(step);
+					else resolve(true);
+				};
+				requestAnimationFrame(step);
+			}))) return;
 			pickStart = -1;
 			collected = true;
 			stopClock();
@@ -194,22 +234,29 @@
 		winHide: async () => {
 			if (!collected || tags.length === 0) return;
 			collected = false;
+			const run = generation;
 			const t0 = performance.now();
 			await new Promise<void>((resolve) => {
 				const step = (now: number) => {
+					if (run !== generation) return resolve();
 					tagAlpha = Math.max(0, 1 - (now - t0) / TAG_FADE_MS);
 					if (tagAlpha > 0) requestAnimationFrame(step);
 					else resolve();
 				};
 				requestAnimationFrame(step);
 			});
+			if (run !== generation) return;
 			tags = [];
+			cappedAmount = null;
 			stampStart = -1;
 			tagAlpha = 1;
 		},
 		banditCollectClear: () => {
+			generation += 1;
 			collected = false;
 			tagAlpha = 1;
+			focusAlpha = 0;
+			cappedAmount = null;
 			sacks = [];
 			tags = [];
 			flyers = [];
@@ -221,7 +268,7 @@
 
 	const tagPop = (tag: Tag) => {
 		const t = (clock - tag.pop) / 220;
-		return t >= 0 && t < 1 ? 1 + 0.25 * Math.sin(t * Math.PI) : 1;
+		return t >= 0 && t < 1 ? 1 + (0.11 + 0.04 * tag.hitTier) * Math.sin(t * Math.PI) : 1;
 	};
 </script>
 
@@ -234,7 +281,21 @@
 {/snippet}
 
 <BoardContainer>
-	<!-- 1. the Plates hop in place before they are taken -->
+	<Container alpha={focusAlpha} visible={focusAlpha > 0}>
+		{#if focusAlpha > 0}
+			<Graphics draw={(g) => {
+				g.clear();
+				for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) {
+					for (let row = 0; row < BOARD_DIMENSIONS.y; row++) {
+						if (activeCells.has(reel * BOARD_DIMENSIONS.y + row)) continue;
+						g.rect(reel * SYMBOL_SIZE, row * SYMBOL_SIZE, SYMBOL_SIZE, SYMBOL_SIZE)
+							.fill({ color: INK, alpha: [0.39, 0.49, 0.57][largestTier] });
+					}
+				}
+			}} />
+		{/if}
+	</Container>
+	<!-- Jars hop in place before they are collected. -->
 	{#each sacks as sack, i (i)}
 		{@const hop = pickHop(i)}
 		{#if hop > 0}
@@ -278,25 +339,45 @@
 		{/if}
 	{/each}
 
-	<!-- 3. each Cook's tag: a paper ticket with a red offset print, the way
-	     the screenprint plates are built (flat inks, no glow) -->
+	<Container>
+		{#each tags as tag, i (i)}
+			{@const impact = (clock - tag.pop) / 340}
+			{#if tag.hitTier > 0 && impact >= 0 && impact < 1}
+				<Sprite key={tag.hitTier === 2 ? 'gbFxV2_0' : 'gbFxV2_9'} anchor={0.5}
+					x={tag.x} y={tag.cookY} width={SYMBOL_SIZE * (0.75 + impact * 0.8)}
+					height={SYMBOL_SIZE * (0.75 + impact * 0.8)} alpha={1 - impact} />
+			{/if}
+		{/each}
+	</Container>
 	<Container alpha={tagAlpha}>
+	{#if cappedAmount !== null}
+		{@const title = gameText('collect')}
+		<Container x={SYMBOL_SIZE * BOARD_DIMENSIONS.x / 2} y={SYMBOL_SIZE * BOARD_DIMENSIONS.y / 2}>
+			<NineSliceArt assetKey="gbUiTicketV2" x={-TOTAL_W / 2} y={-TOTAL_H / 2}
+				width={TOTAL_W} height={TOTAL_H} inset={64} top={120} bottom={64} />
+			<Text text={title} anchor={0.5} y={-TOTAL_H * 0.38}
+				style={{ fontFamily: GAME_FONT, fontSize: Math.min(23, 290 / title.length), fill: PAPER }} />
+			<InkNumber text={bookEventAmountToCurrencyString(cappedAmount)} y={TOTAL_H * 0.12}
+				fontSize={48} maxWidth={TOTAL_W * 0.8} />
+		</Container>
+	{:else}
 	{#each tags as tag, i (i)}
 		{#if tag.shown > 0}
 			{@const s = tagPop(tag)}
 			<Container x={tag.x} y={tag.y} scale={s}>
-				<Graphics
-					draw={(g) => {
+				<NineSliceArt assetKey="gbUiTicketV2" x={-TAG_W / 2} y={-TAG_H / 2}
+					width={TAG_W} height={TAG_H} inset={64} top={120} bottom={64} />
+				<InkNumber text={bookEventAmountToCurrencyString(tag.shown)}
+					fontSize={34} maxWidth={TAG_W * 0.83} fill={tag.hitTier ? 0x772d24 : INK} />
+				{#if tag.hitTier}
+					<Graphics draw={(g) => {
 						g.clear();
-						const w = SYMBOL_SIZE * 0.92;
-						const h = SYMBOL_SIZE * 0.34;
-						g.roundRect(-w / 2 + 4, -h / 2 + 4, w, h, 8).fill(RED);
-						g.roundRect(-w / 2, -h / 2, w, h, 8).fill(PAPER).stroke({ width: 3, color: INK });
-					}}
-				/>
-				{@render ink(bookEventAmountToCurrencyString(tag.shown), 30, isBigPrize(tag.shown) ? RED : INK)}
+						g.roundRect(-TAG_W * 0.43, TAG_H * 0.36, TAG_W * 0.86, 4, 2)
+							.fill(tag.hitTier === 2 ? RED : GOLD);
+					}} />
+				{/if}
 			</Container>
-			{#if tag.stamped || stampStart >= 0}
+			{#if stampStart >= 0}
 				{@const st = stampScale()}
 				{#if st > 0}
 					<Container x={tag.x + SYMBOL_SIZE * 0.38} y={tag.y - SYMBOL_SIZE * 0.22} scale={st} rotation={-0.18}>
@@ -312,5 +393,6 @@
 			{/if}
 		{/if}
 	{/each}
+	{/if}
 	</Container>
 </BoardContainer>

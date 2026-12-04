@@ -55,7 +55,9 @@
 	import { GAME_FONT, NUMBER_FONT } from '../../game/fonts';
 	import { copy } from '../../game/copy';
 	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
+	import { fx } from '../../game/stateFx.svelte';
 	import { barGroup } from './mummyBarGeometry';
+	import PaintedPlate from '../PaintedPlate.svelte';
 
 	const props: { gameName: Snippet; logo: Snippet } = $props();
 	const context = getContext();
@@ -342,47 +344,7 @@
 	const caption = (size: number, fill: number) => ({ fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: size, fill });
 	const figure = (size: number, fill: number) => ({ fontFamily: NUMBER_FONT, fontWeight: '400' as const, fontSize: size, fill });
 
-	// a printed panel: hard ink offset, paper, ink edge, a dotted rule inside
-	const drawPrinted = (g: PixiGraphics, x: number, y: number, w: number, h: number, r: number, fill = PAPER) => {
-		g.roundRect(x + 7, y + 7, w, h, r);
-		g.fill({ color: INK, alpha: 0.42 });
-		g.roundRect(x, y, w, h, r);
-		g.fill({ color: fill });
-		g.stroke({ width: 5, color: INK });
-		// dots every ~15 units along a rect 11 inside the edge
-		const ix = x + 11;
-		const iy = y + 11;
-		const iw = w - 22;
-		const ih = h - 22;
-		const ir = Math.max(2, r - 9);
-		const runs: [number, number, number, number][] = [
-			[ix + ir, iy, ix + iw - ir, iy],
-			[ix + iw, iy + ir, ix + iw, iy + ih - ir],
-			[ix + iw - ir, iy + ih, ix + ir, iy + ih],
-			[ix, iy + ih - ir, ix, iy + ir],
-		];
-		for (const [x0, y0, x1, y1] of runs) {
-			const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 15));
-			for (let i = 0; i <= n; i++) g.circle(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, 1.9);
-		}
-		g.fill({ color: INK, alpha: 0.5 });
-	};
 
-	// ▲/▼ in the relish icons' manner: green over a fat ink line
-	const drawChevron = (g: PixiGraphics, upward: boolean, color: number) => {
-		g.clear();
-		const w = 22;
-		const h = 20 * (upward ? -1 : 1);
-		for (const [width, c] of [
-			[19, INK],
-			[9, color],
-		] as const) {
-			g.moveTo(-w, -h / 2);
-			g.lineTo(0, h / 2);
-			g.lineTo(w, -h / 2);
-			g.stroke({ width, color: c, cap: 'round', join: 'round' });
-		}
-	};
 
 	// ∞, drawn: neither Bungee nor Anton has the glyph, and the fallback face's
 	// sits small and low beside the Anton figures. A lemniscate `w` wide.
@@ -399,24 +361,6 @@
 		g.stroke({ width: w * 0.16, color, join: 'round' });
 	};
 
-	// a loudspeaker for the effects-volume row (no emoji: it renders per OS)
-	const drawSpeaker = (g: PixiGraphics, size: number) => {
-		g.clear();
-		const k = size / 24;
-		const cone = [-11, -4, -6, -4, 0, -10, 0, 10, -6, 4, -11, 4].map((v) => v * k);
-		g.poly(cone);
-		g.fill({ color: RELISH });
-		g.stroke({ width: 2.6 * k, color: INK, join: 'round' });
-		for (const r of [5.5, 10]) {
-			const a = 0.75;
-			g.moveTo((2 + Math.cos(-a) * r) * k, Math.sin(-a) * r * k);
-			g.arc(2 * k, 0, r * k, -a, a);
-			g.stroke({ width: 4.6 * k, color: INK, cap: 'round' });
-			g.moveTo((2 + Math.cos(-a) * r) * k, Math.sin(-a) * r * k);
-			g.arc(2 * k, 0, r * k, -a, a);
-			g.stroke({ width: 2 * k, color: RELISH, cap: 'round' });
-		}
-	};
 
 	// a quaver for the music row, relish on ink like the icon set
 	const drawNote = (g: PixiGraphics, size: number) => {
@@ -498,42 +442,16 @@
 					pressBuy();
 				}}
 			>
-				{#if hover === 'buy' && !buyDisabled}
-					<Graphics
-						draw={(g: PixiGraphics) => {
-							g.clear();
-							for (let k = 6; k >= 1; k--) {
-								const e = k * 4;
-								g.roundRect(-BUY.w / 2 - e, -BUY.h / 2 - e, BUY.w + e * 2, BUY.h + e * 2, BUY.r + e);
-								g.fill({ color: RED, alpha: 0.1 });
-							}
-						}}
-					/>
-				{/if}
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						g.roundRect(-BUY.w / 2 + 7, -BUY.h / 2 + 7, BUY.w, BUY.h, BUY.r);
-						g.fill({ color: INK, alpha: 0.42 });
-						g.roundRect(-BUY.w / 2, -BUY.h / 2, BUY.w, BUY.h, BUY.r);
-						g.fill({ color: pressed === 'buy' ? 0x9c9c9c : hover === 'buy' && !buyDisabled ? 0xcfcfcf : MUSTARD });
-						g.stroke({ width: 6, color: INK });
-						g.roundRect(-BUY.w / 2 + 10, -BUY.h / 2 + 10, BUY.w - 20, BUY.h - 20, BUY.r - 8);
-						g.stroke({ width: 2, color: INK, alpha: 0.35 });
-					}}
-				/>
+
+				<!-- the painted buy plate: its own lit twin on hover, pressed sinks it a little (12-03: was a code-drawn
+				     mustard square that greyed on hover and press, D4) -->
+				<PaintedPlate key={hover === 'buy' && !buyDisabled ? 'ttUiBuyHover' : 'ttUiBuy'} centred width={BUY.w} height={BUY.h} border={0.42} tint={pressed === 'buy' ? 0xd8c8a8 : 0xffffff} />
 				<!-- the dynamite placeholder: the buys open the BONUS (or an Assay Spin) -->
-				<Sprite key="ttS" anchor={0.5} y={-12} width={BUY.h * 0.62} height={BUY.h * 0.62} />
-				<Text anchor={0.5} y={BUY.h * 0.3} text={i18nDerived.buyBonus()} style={caption(20, INK)} />
+				<Sprite key="ttS" anchor={0.5} y={-15} width={BUY.h * 0.56} height={BUY.h * 0.56} />
+				<Text anchor={0.5} y={BUY.h * 0.21} scale={Math.min(1, (BUY.w - 44) / Math.max(1, i18nDerived.buyBonus().length * 11.5))} text={i18nDerived.buyBonus()} style={caption(20, INK)} />
 				{#if activation}
 					<Container y={BUY.h / 2 - 22}>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								g.roundRect(-44, -15, 88, 30, 15);
-								g.fill({ color: INK });
-							}}
-						/>
+						<PaintedPlate key="ttUiBetBox" centred width={92} height={32} border={0.26} />
 						<Text anchor={0.5} text="ON" style={caption(20, MUSTARD)} />
 					</Container>
 				{/if}
@@ -541,12 +459,8 @@
 		{/if}
 
 		<!-- ── console ────────────────────────────────────────────────────── -->
-		<Graphics
-			draw={(g: PixiGraphics) => {
-				g.clear();
-				drawPrinted(g, PANEL.x, PANEL.y, PANEL.w, PANEL.h, PANEL.r);
-			}}
-		/>
+		<!-- the painted console: riveted timber round cream paper (12-03: was a code-drawn printed panel) -->
+		<PaintedPlate key="ttUiConsole" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} border={0.62} />
 
 		<!-- menu: the bars, the cross while the menu is open -->
 		<Container
@@ -559,15 +473,8 @@
 			onpointerup={pressMenu}
 		>
 			<Rectangle anchor={0.5} width={90} height={90} alpha={0.001} backgroundColor={0x000000} />
-			{#if hover === 'menu' || stateUi.menuOpen}
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						g.circle(0, 0, 40);
-						g.fill({ color: MUSTARD, alpha: 0.55 });
-					}}
-				/>
-			{/if}
+			<!-- hover / open: the painted lit button plate behind the icon (12-03: was a code-drawn mustard disc) -->
+			<Sprite key="ttUiButtonHover" anchor={0.5} width={86} height={86} visible={hover === 'menu' || stateUi.menuOpen} />
 			<Sprite key={stateUi.menuOpen ? 'ttIconMenuExit' : 'ttIconMenu'} anchor={0.5} width={74} height={74} />
 		</Container>
 
@@ -619,18 +526,11 @@
 				openBetMenu(e);
 			}}
 		>
-			<Graphics
-				draw={(g: PixiGraphics) => {
-					g.clear();
-					g.roundRect(0, 0, BETBOX.w, BETBOX.h, BETBOX.r);
-					g.fill({ color: betLit ? RED : INK });
-					// level track
-					g.roundRect(8, BETBOX.h - 13, BETBOX.w - 16, 7, 3.5);
-					g.fill({ color: INK_SOFT });
-					g.roundRect(8, BETBOX.h - 13, Math.max(14, (BETBOX.w - 16) * levelFrac), 7, 3.5);
-					g.fill({ color: betLit ? PAPER : MUSTARD });
-				}}
-			/>
+			<!-- the painted BET plate (lit twin while the amount changes) and its level trough with the ore-vein fill
+			     (12-03: was a code-drawn ink box and bars) -->
+			<PaintedPlate key={betLit ? 'ttUiBetBoxLit' : 'ttUiBetBox'} x={0} y={0} width={BETBOX.w} height={BETBOX.h} border={0.42} />
+			<PaintedPlate key="ttUiTrough" x={12} y={BETBOX.h - 19} width={BETBOX.w - 24} height={11} border={0.09} />
+			<PaintedPlate key="ttUiTroughFill" x={12} y={BETBOX.h - 19} width={Math.max(18, (BETBOX.w - 24) * levelFrac)} height={11} border={0.09} />
 			<Text x={BETBOX.w / 2} y={27} anchor={0.5} text={i18nDerived.betAmount()} style={caption(20, betLit ? PAPER : MUSTARD)} />
 			<Text
 				x={BETBOX.w / 2}
@@ -668,7 +568,8 @@
 					}}
 				>
 					<Rectangle anchor={0.5} width={96} height={56} alpha={0.001} backgroundColor={0x000000} />
-					<Graphics draw={(g: PixiGraphics) => drawChevron(g, c.dir > 0, pressed === c.k ? RELISH_DARK : hover === c.k && !c.dis ? RED : RELISH)} />
+					<!-- the painted ± buttons (12-03: were code-drawn chevrons) -->
+					<Sprite key={c.dir > 0 ? 'ttIconIncrease' : 'ttIconDecrease'} anchor={0.5} width={hover === c.k && !c.dis ? 58 : 54} height={hover === c.k && !c.dis ? 58 : 54} tint={pressed === c.k ? 0xd8c8a8 : 0xffffff} alpha={c.dis ? 0.45 : 1} />
 				</Container>
 			{/each}
 		{/if}
@@ -699,7 +600,9 @@
 						}
 						onpress();
 					}}
-					<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || (cannotAfford && !explains)} onpress={press} />
+					<!-- while a big win is on screen Space is the big win's own skip (BigWin.svelte), not a stop that
+					     would also end autoplay; Space-hold play keeps its key -->
+					<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || (cannotAfford && !explains) || (!!fx.bigWin && !stateBet.isSpaceHold)} onpress={press} />
 					<Container
 						x={SPIN.x}
 						y={SPIN.y}
@@ -837,12 +740,7 @@
 		{#if autoPanel}
 			{@const P = { w: 488, h: 288, ...(portrait ? { x: G.W / 2 - 244 * POP, y: G.SPIN.y - G.SPIN.r - 24 - 288 * POP } : G.AUTOPANEL) }}
 			<Container x={P.x} y={P.y} scale={POP} eventMode="static" alpha={panelFade} onpointerup={(e) => e.stopPropagation()}>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						drawPrinted(g, 0, 0, P.w, P.h, 12);
-					}}
-				/>
+				<PaintedPlate key="ttUiFrame" x={-10} y={-10} width={P.w + 20} height={P.h + 20} border={0.3} />
 				<Text x={P.w / 2} y={32} anchor={0.5} text={i18nDerived.autoSpin()} style={caption(26, INK)} />
 				<Text x={P.w / 2} y={60} anchor={0.5} text={stateI18nDerived.translate('NUMBER OF ROUNDS')} style={caption(15, INK_SOFT)} />
 				{#each AUTO_OPTIONS as o, i (o)}
@@ -861,18 +759,13 @@
 							pickRounds(o);
 						}}
 					>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								g.roundRect(0, 0, 148, 56, 8);
-								g.fill({ color: sel ? RED : hover === `r${o}` ? MUSTARD : PAPER_DEEP });
-								g.stroke({ width: 3, color: INK });
-							}}
-						/>
+						<PaintedPlate key={sel ? 'ttUiOptOn' : hover === `r${o}` ? 'ttUiOptHover' : 'ttUiOpt'} x={0} y={0} width={148} height={56} border={0.34} />
 						{#if o === '∞'}
-							<Graphics x={74} y={28} draw={(g: PixiGraphics) => drawInfinity(g, 40, sel ? PAPER : INK)} />
+							<Graphics x={74} y={28} draw={(g: PixiGraphics) => drawInfinity(g, 40, INK)} />
 						{:else}
-							<Text x={74} y={30} anchor={0.5} text={o} style={figure(28, sel ? PAPER : INK)} />
+							<!-- on the gold of the picked chip the thin ink figure read grey (v10): a size up and a thin paper
+							     edge keep it ink and crisp (bold type keeps its counters open: no ink edge on ink type) -->
+							<Text x={74} y={30} anchor={0.5} text={o} style={sel ? { ...figure(31, INK), stroke: { color: PAPER, width: 3, join: 'round' as const } } : figure(28, INK)} />
 						{/if}
 					</Container>
 				{/each}
@@ -888,14 +781,7 @@
 						startAuto();
 					}}
 				>
-					<Graphics
-						draw={(g: PixiGraphics) => {
-							g.clear();
-							g.roundRect(0, 0, 148, 56, 8);
-							g.fill({ color: hover === 'start' ? 0xa8a8a8 : RED });
-							g.stroke({ width: 3, color: INK });
-						}}
-					/>
+					<Sprite key={hover === 'start' ? 'ttPanelButtonHover' : 'ttPanelButton'} x={74} y={28} anchor={0.5} width={156} height={56} />
 					<Text x={74} y={30} anchor={0.5} text={copy('start')} style={caption(22, PAPER)} />
 				</Container>
 			</Container>
@@ -910,13 +796,8 @@
 	<MainContainer standard>
 		<Container x={gx} y={gy} scale={s}>
 			<Container x={MENU.x} y={menuTop} scale={POP} eventMode="static" alpha={panelFade}>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						// opaque: at 0.96 the board's symbols showed through (Hypno)
-						drawPrinted(g, 0, 0, MENU.w, MENU.row * MENU_ROWS + 24, 12);
-					}}
-				/>
+				<!-- opaque painted frame (at 0.96 the board's symbols showed through, Hypno) -->
+				<PaintedPlate key="ttUiFrame" x={-8} y={-8} width={MENU.w + 16} height={MENU.row * MENU_ROWS + 40} border={0.28} />
 				{#each menuRows as row, i (row.k)}
 					<Container
 						y={12 + i * MENU.row}
@@ -926,7 +807,8 @@
 						onpointerout={out}
 						onpointerup={() => openModal(row.k)}
 					>
-						<Rectangle x={8} width={MENU.w - 16} height={MENU.row} alpha={hover === row.k ? 0.45 : 0.001} backgroundColor={MUSTARD} />
+						<Rectangle x={8} width={MENU.w - 16} height={MENU.row} alpha={0.001} backgroundColor={MUSTARD} />
+						<PaintedPlate key="ttUiOptHover" x={14} y={4} width={MENU.w - 28} height={MENU.row - 8} border={0.3} visible={hover === row.k} />
 						<Sprite key={row.icon} anchor={0.5} x={46} y={MENU.row / 2} width={50} height={50} />
 						<Text x={86} y={MENU.row / 2 + 1} anchor={{ x: 0, y: 0.5 }} text={row.label} style={caption(23, hover === row.k ? RED : INK)} />
 					</Container>
@@ -950,26 +832,16 @@
 						<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={PAPER} />
 						<Container x={46} y={MENU.row / 2}>
 							{#if sl.k === 'sfx'}
-								<Graphics draw={(g: PixiGraphics) => drawSpeaker(g, 30)} />
+								<Sprite key="ttIconSoundOn" anchor={0.5} width={40} height={40} />
 							{:else}
 								<Graphics draw={(g: PixiGraphics) => drawNote(g, 30)} />
 							{/if}
 						</Container>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								const y = MENU.row / 2;
-								g.roundRect(SLIDER.x0, y - 5, SLIDER.x1 - SLIDER.x0, 10, 5);
-								g.fill({ color: PAPER_DEEP });
-								g.stroke({ width: 2, color: INK });
-								const x = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100;
-								g.roundRect(SLIDER.x0, y - 5, Math.max(10, x - SLIDER.x0), 10, 5);
-								g.fill({ color: RED });
-								g.circle(x, y, 13);
-								g.fill({ color: MUSTARD });
-								g.stroke({ width: 3, color: INK });
-							}}
-						/>
+						{@const knobX = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
+						<!-- painted trough, ore-vein fill and a brass lamp for the knob (12-03: were code bars and a disc) -->
+						<PaintedPlate key="ttUiTrough" x={SLIDER.x0} y={MENU.row / 2 - 7} width={SLIDER.x1 - SLIDER.x0} height={14} border={0.11} />
+						<PaintedPlate key="ttUiTroughFill" x={SLIDER.x0} y={MENU.row / 2 - 7} width={Math.max(20, knobX - SLIDER.x0)} height={14} border={0.11} />
+						<Sprite key="ttUiLampOn" anchor={0.5} x={knobX} y={MENU.row / 2} width={30} height={30} />
 					</Container>
 				{/each}
 			</Container>

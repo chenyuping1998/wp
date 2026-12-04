@@ -1,0 +1,61 @@
+[
+  {
+    "label": "buy",
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  },
+  {
+    "label": "THE BASICS",
+    "present": true,
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  },
+  {
+    "label": "SIGNALS",
+    "present": true,
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  },
+  {
+    "label": "FREE SPINS",
+    "present": true,
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  },
+  {
+    "label": "CONTROLS",
+    "present": true,
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  },
+  {
+    "label": "DETAILS",
+    "present": true,
+    "audit": {
+      "social": true,
+      "pixiTexts": 9,
+      "hits": [],
+      "verdict": "PASS"
+    }
+  }
+]
