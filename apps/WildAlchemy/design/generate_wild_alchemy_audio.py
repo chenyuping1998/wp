@@ -24,6 +24,11 @@ Palette (every sound is built only from these, nothing is sampled):
 Every sound is original. Nothing is copied or resynthesised from Hard Time,
 Capo or any other sibling, or from the reference recordings.
 
+The nine WIN sounds (line_win, win_tier_big..max, coin_shimmer, fs_outro,
+win_cap) are built by generate_wild_alchemy_win_v2.py since 2026-11-12 - its
+docstring has their palette (adds handbell, horns, organ, choir, timpani) and
+their levels; main() here calls it so one command still rebuilds everything.
+
 Mix rules:
   * one RNG seed per sound (SEED + crc32(name)), so rebuilding one file never
     changes another and a full rebuild is bit-identical
@@ -31,8 +36,8 @@ Mix rules:
   * loops (music, coin shimmer, tension bed) are rendered CIRCULARLY: note
     tails and reverb past the loop end are folded back onto the start, and
     filters run over three tiled copies, so the seam is continuous
-  * the scatter landings and the five big-win tiers are levelled as GROUPS
-    with a deliberate ramp, not per-file peak normalisation
+  * the scatter landings are levelled as a GROUP with a deliberate ramp, not
+    per-file peak normalisation (the win set does the same for its tiers)
   * a 10 kHz low-pass on every one-shot keeps glass from turning shrill
   * music ships as AAC .m4a (afconvert), one-shots as 16-bit 44.1 kHz WAV
 
@@ -53,7 +58,6 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.ndimage import minimum_filter1d
 from scipy.signal import butter, sosfilt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -435,22 +439,6 @@ def peak_to(x, peak_db):
     return x * (db(peak_db) / m) if m else x
 
 
-def shave(x, by_db=3.0):
-    """Smooth peak limiter: pull only the top `by_db` of transients down.
-
-    Gain is computed per sample, spread with a 10 ms minimum filter (so it is
-    already down before the peak arrives) and smoothed with a 5 ms window, so it
-    rides the envelope instead of clipping the waveform.
-    """
-    level = np.abs(x).max(axis=1) if x.ndim == 2 else np.abs(x)
-    ceiling = level.max() * db(-by_db)
-    gain = np.minimum(1.0, ceiling / np.maximum(level, 1e-9))
-    gain = minimum_filter1d(gain, n_of(0.010))
-    win = np.hanning(n_of(0.005))
-    gain = np.convolve(gain, win / win.sum(), mode="same")
-    return x * (gain[:, None] if x.ndim == 2 else gain)
-
-
 def rms_l(x):
     return float(np.sqrt(np.mean(x[:, 0] ** 2)))
 
@@ -596,17 +584,6 @@ def s_plus_spins():
     return finish_oneshot(x, wet=0.22, tail=0.35)
 
 
-def s_line_win():
-    """A line paid: two quick glass chimes over a harp note."""
-    r = rng_for("line_win")
-    n = n_of(0.62)
-    x = np.zeros(n)
-    place(x, harp(midi(62), 0.6, 0.55), 0)                          # D4
-    place(x, glass(midi(74), 0.55, 0.45, 0.2, r), 0.0)              # D5
-    place(x, glass(midi(81), 0.5, 0.42, 0.2, r), 0.075)             # A5
-    return finish_oneshot(x, wet=0.2, tail=0.3)
-
-
 def s_feature_bell():
     """Feature triggered: the great bowl, a roar of flame, a glass chord."""
     r = rng_for("feature_bell")
@@ -658,98 +635,10 @@ def s_fs_intro():
     return finish_oneshot(x, wet=0.28, size=1.1, tail=0.5)
 
 
-def s_fs_outro():
-    """Free spins over: a harp cadence that settles back home in D."""
-    r = rng_for("fs_outro")
-    dur = 3.0
-    n = n_of(dur)
-    x = np.zeros(n)
-    for k, note in enumerate((76, 72, 69, 64)):                     # E5 C5 A4 E4 (Am)
-        place(x, harp(midi(note), 1.2, 0.38), 0.11 * k)
-    for note in (57, 61, 64, 67):                                   # A7 (dominant)
-        place(x, pad(midi(note), 0.95, 0.12, 0.15, 0.4), 0.45)
-    for k, note in enumerate((62, 66, 69, 74, 78)):                 # D major home
-        place(x, harp(midi(note), 1.8, 0.4), 1.15 + 0.05 * k)
-        place(x, pad(midi(note), 1.8, 0.1, 0.2, 1.0), 1.15)
-    place(x, bowl(midi(50), 1.8, 0.45, 1.0, r, strike=0.3), 1.15)
-    place(x, glass(midi(86), 1.4, 0.25, 0.5, r), 1.2)
-    return finish_oneshot(x, wet=0.3, size=1.1, tail=0.5)
-
-
-TIER_LENGTHS = {"big": 1.6, "super": 2.2, "mega": 2.9, "epic": 3.6, "max": 4.6}
-
-
-def s_tier(stage, name):
-    """Big-win sting `stage` 1..5: one D-major phrase that grows each tier."""
-    r = rng_for(f"win_tier_{name}")
-    dur = TIER_LENGTHS[name]
-    phrases = [
-        [62, 66, 69, 74],
-        [62, 66, 69, 74, 78, 81],
-        [62, 66, 69, 74, 76, 78, 81, 86],
-        [62, 66, 69, 74, 78, 81, 86, 81, 86, 90],
-        [62, 66, 69, 74, 78, 81, 86, 90, 86, 90, 93, 98],
-    ][stage - 1]
-    n = n_of(dur)
-    x = np.zeros(n)
-    final_at = dur - 0.9 - 0.05 * stage
-    spacing = (final_at - 0.05) / len(phrases)
-    for k, note in enumerate(phrases):
-        at = 0.04 + k * spacing
-        place(x, harp(midi(note), 0.9, 0.34), at)
-        place(x, glass(midi(note), 0.8, 0.26 + 0.02 * stage, 0.24, r), at + 0.004)
-        if stage >= 2 and k % 2 == 0:
-            place(x, frame_drum(0.4, 74, 0.12 + 0.03 * stage, r), at)
-        if stage >= 3 and k % 2 == 1:
-            place(x, tek(0.08, 0.2 + 0.03 * stage, r), at)
-    # the landing chord: bowl + harp + glass harmonica, bigger each tier
-    chord = (62, 69, 74, 78, 81) if stage < 4 else (50, 62, 69, 74, 78, 81, 86)
-    place(x, bowl(midi(chord[0]), 1.0 + 0.05 * stage, 0.22 + 0.04 * stage, 0.8, r, strike=0.15), final_at)
-    # strummed, not struck at one sample: seven simultaneous onsets were the
-    # peak that capped the top tiers' loudness
-    for k, note in enumerate(chord[1:]):
-        place(x, harp(midi(note), 0.95, 0.24), final_at + 0.025 * k)
-        place(x, pad(midi(note), 0.95, 0.06 + 0.012 * stage, 0.08, 0.6), final_at)
-    if stage >= 2:
-        place(x, bubbles(dur - 0.2, 10 + 8 * stage, 600, 1800, 0.10 + 0.02 * stage, r), 0.1)
-    if stage >= 4:
-        place(x, whoosh(1.0, 250, 2000, 0.4, 1.1, r) * (0.18 + 0.05 * (stage - 4)), final_at - 0.45)
-        place(x, fire_bed(1.0, 0.18, r) * ramp_env(n_of(1.0), 0.2, 0.6), final_at - 0.3)
-    x *= ramp_env(n, 0.002, 0.25)
-    return finish_oneshot(x, wet=0.26, size=1.0, tail=0.0)
-
-
-def s_win_cap():
-    """Max-win stop: the whole lab rings — bowls, a brass-like chord, a cascade."""
-    r = rng_for("win_cap")
-    dur = 3.6
-    n = n_of(dur)
-    x = np.zeros(n)
-    place(x, bowl(midi(38), dur, 1.0, 1.6, r, strike=0.6), 0)
-    place(x, bowl(midi(50), dur, 0.5, 1.2, r, strike=0.3), 0.02)
-    for note in (50, 54, 57, 62, 66):                               # D major, bowed
-        place(x, cello(midi(note), 3.2, 0.12, 0.08, 1.4), 0.0)
-    for k, note in enumerate((98, 93, 90, 86, 81, 78, 74, 78, 81, 86, 90)):
-        place(x, glass(midi(note), 0.9, 0.2, 0.3, r), 0.12 + 0.11 * k)
-    place(x, frame_drum(0.6, 66, 0.9, r), 0)
-    place(x, frame_drum(0.6, 66, 0.7, r), 1.4)
-    return finish_oneshot(x, wet=0.3, size=1.1, tail=0.4)
-
-
-def s_coin_loop():
-    """Count-up bed: gold glitter and soft bubbling, seamless at 2.0 s."""
-    r = rng_for("coin_shimmer")
-    length = 2.0
-    n = n_of(length + 1.0)
-    x = np.zeros((n, 2))
-    notes = (74, 76, 78, 81, 83, 86, 88)
-    for k in range(26):
-        at = (k + r.uniform(-0.3, 0.3)) * length / 26 % length
-        note = notes[r.integers(len(notes))]
-        place(x, pan(glass(midi(note), 0.6, r.uniform(0.18, 0.32), 0.12, r, click=0.06), r.uniform(-0.7, 0.7)), at)
-    bub = bubbles(length, 30, 500, 1500, 0.18, r)
-    x[: len(bub)] += bub[:, None]
-    return finish_loop(x, length, wet=0.25, size=0.9)
+# The nine win sounds (line_win, win_tier_*, coin_shimmer, fs_outro, win_cap)
+# moved to generate_wild_alchemy_win_v2.py on 2026-11-12 (Stake: "Win sounds
+# could be better"); main() below calls it. The v1 versions are in git history
+# and backed up in new-games/wild-alchemy/audio-win-v2/old/.
 
 
 def s_tension_loop():
@@ -883,12 +772,9 @@ def main() -> None:
         "wild_release": (s_wild_release(), -1.5),
         "ladder_step": (s_ladder_step(), -1.5),
         "plus_spins": (s_plus_spins(), -2.0),
-        "line_win": (s_line_win(), -1.5),
         "feature_bell": (s_feature_bell(), -1.5),
         "transition": (s_transition(), -2.5),
         "fs_intro": (s_fs_intro(), -1.5),
-        "fs_outro": (s_fs_outro(), -1.5),
-        "win_cap": (s_win_cap(), -1.5),
     }
     for name, (x, peak) in singles.items():
         write_wav(SFX / f"{name}.wav", peak_to(x, peak))
@@ -901,17 +787,13 @@ def main() -> None:
         gain = min(db(-23.0 + (i - 1)) / rms_l(x), db(-1.5) / np.abs(x).max())
         write_wav(SFX / f"scatter_{i}.wav", x * gain)
 
-    # Big-win tiers: levelled by RMS on one channel, +0.9 dB per tier, with a
-    # -1.5 dBFS peak ceiling so the loudest tier cannot clip.
-    print("big-win tier group")
-    target = [-19.5, -18.8, -18.1, -17.4, -16.7]
-    for stage, name in enumerate(TIER_LENGTHS, start=1):
-        x = shave(s_tier(stage, name), 3.0)
-        gain = min(db(target[stage - 1]) / rms_l(x), db(-1.5) / np.abs(x).max())
-        write_wav(SFX / f"win_tier_{name}.wav", x * gain)
+    # The win set (line win, five tiers, count-up loop, FG result, max-win
+    # stop) is v2 and levelled as one ladder there, against the routing volumes.
+    import generate_wild_alchemy_win_v2
+
+    generate_wild_alchemy_win_v2.write_win_set(SFX)
 
     print("loops")
-    write_wav(SFX / "coin_shimmer.wav", peak_to(s_coin_loop(), -4.0))
     write_wav(SFX / "reel_tension.wav", peak_to(s_tension_loop(), -6.0))
 
     print("music")

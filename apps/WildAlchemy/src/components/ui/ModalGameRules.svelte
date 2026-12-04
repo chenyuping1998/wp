@@ -115,7 +115,7 @@
 	const rowCount = config.numRows?.[0] ?? 6;
 
 	const vars: RulesVars = {
-		game: 'Wild Alchemy',
+		game: 'Aurum Tower',
 		reels: reelCount,
 		rows: rowCount,
 		lines: lineCount,
@@ -156,7 +156,7 @@
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-rules" use:popupGhost dir={C.dir}>
-			<h2>WILD ALCHEMY — {C.gameRulesCaps}</h2>
+			<h2>AURUM TOWER — {C.gameRulesCaps}</h2>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{C.howTitle}</h3>

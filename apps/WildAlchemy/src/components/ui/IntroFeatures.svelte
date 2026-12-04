@@ -137,6 +137,12 @@
 	let stage = $state<HTMLElement>();
 	let studio = $state<HTMLElement>();
 	let fit = $state(1);
+	// Pop-out S (400x225) and other very short windows: the whole stage scaled to
+	// ~0.35 and the panel text came out about 4 px (Engine [195], self-check
+	// 2026-11-12). Under COMPACT_H the logo, the volatility row and the panels'
+	// body text step aside; icons and titles stay, at a readable size.
+	const COMPACT_H = 360;
+	let compact = $state(false);
 	// Portrait: the stage spans the width, so the studio mark in the bottom-left
 	// corner sat under the TAP TO CONTINUE strip (320x568, QA 11-11 B4). The mark's
 	// height is kept clear below the stage — the card's bottom padding grows by it
@@ -144,6 +150,7 @@
 	let studioReserve = $state(0);
 	const measure = () => {
 		portrait = window.innerHeight > window.innerWidth;
+		compact = !portrait && window.innerHeight < COMPACT_H;
 		if (!stage) return;
 		const w = stage.offsetWidth;
 		const h = stage.offsetHeight;
@@ -262,8 +269,8 @@
 		     rule: lighten the backdrop, never a dark scrim) -->
 		<div class="wa-wash"></div>
 
-		<div class="wa-stage" class:portrait bind:this={stage} style:transform={fit < 1 ? `scale(${fit})` : undefined}>
-			<img class="wa-logo" src={src('waLogo')} alt="WILD ALCHEMY" />
+		<div class="wa-stage" class:portrait class:compact bind:this={stage} style:transform={fit < 1 ? `scale(${fit})` : undefined}>
+			<img class="wa-logo" src={src('waLogo')} alt="AURUM TOWER" />
 
 			<div class="wa-vol">
 				<span class="wa-vol-label">{tx('introVolatility', 'VOLATILITY')}</span>
@@ -493,6 +500,23 @@
 		);
 	}
 
+	/* Pop-out S: four panels of rules text cannot fit 400 px across at a size
+	   anyone can read, so the card shows each panel's icons and title only (the
+	   full text is one tap away in the rules), plus the lines and max win and
+	   TAP TO CONTINUE. Logo and volatility step aside too. */
+	.wa-stage.compact :global(.wa-logo),
+	.wa-stage.compact .wa-vol,
+	.wa-stage.compact .wa-panel p {
+		display: none;
+	}
+	.wa-stage.compact {
+		gap: 0.3rem;
+	}
+	/* "CONVERSION" touched the frame at 400 px */
+	.wa-stage.compact .wa-panel h2 {
+		letter-spacing: 0;
+		font-size: 0.78rem;
+	}
 	.wa-stage {
 		position: relative;
 		display: flex;

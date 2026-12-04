@@ -84,7 +84,7 @@
 		PARCHMENT,
 		WINE,
 	} from '../../game/palette';
-	import { AUTO_ROUNDS, HALO, barGroup, type BarKeepOut } from './mummyBarGeometry';
+	import { AUTO_ROUNDS, HALO, barGroup, barBoost, isTinyLandscape, TINY_TEXT, type BarKeepOut } from './mummyBarGeometry';
 
 	const props: LayoutUiProps = $props();
 	const context = getContext();
@@ -132,7 +132,7 @@
 		const zones: BarKeepOut[] = [{ x0: housing.left - gap, x1: housing.right + gap, floor: housing.bottom + gap }];
 		if (castTopStd(context, 0) !== null) {
 			const toY = (y: number) => box.y + (y - box.height * box.anchor) * box.scale;
-			const soles = toY(box.height - uiTheme.barHeight - CAST_DIAL_RISE + CAST_SOLE);
+			const soles = toY(box.height - uiTheme.barHeight * barBoost(canvas, box.width) - CAST_DIAL_RISE + CAST_SOLE);
 			zones.push({ x0: housing.right, x1: canvas.width, floor: soles + gap });
 		}
 		return zones;
@@ -191,6 +191,10 @@
 	const explains = $derived(stateConfig.explainInsufficientBalance);
 
 	let autoPanel = $state(false);
+	// tell the shared space-hold the autoplay panel is open (Engine [228])
+	$effect(() => {
+		stateUi.barPanelOpen = autoPanel;
+	});
 	// both pop-ups fade in over ~70 ms (the capture: three frames at 50 fps)
 	let panelFade = $state(1);
 	const fadeIn = () => {
@@ -245,6 +249,48 @@
 				Math.max(1, stateBet.winBookEventAmount > 0 ? winX + winWidth : Math.max(balanceWidth, balanceLabelWidth)),
 		),
 	);
+
+	// ── replay: the card's six rows stay on the bar ──────────────────────────
+	// Engine [174] (and Stake's Deadwood review 2026-10-04): once the replay card
+	// is dismissed the player must still see the mode, the multiplier and the
+	// real cost. ReplayIntro.svelte publishes the rows in stateReplay.summary;
+	// the shared bottom bar drew them, this bar replaced it and did not, so a
+	// FREE GAME replay read "BET €1.00" with no 100× anywhere (self-check
+	// 2026-11-12). The rows take the span of balance + bet box.
+	const tiny = $derived(!portrait && isTinyLandscape(canvas));
+	const replaySummary = $derived(replay ? stateReplay.summary : []);
+	const hasSummary = $derived(replaySummary.length > 0);
+	const SUM_X0 = $derived(BAL_X);
+	const SUM_X1 = $derived(CHEV_X + 48);
+	const sumCols = $derived(
+		// Pop-out S (tiny landscape) as portrait: three wide cells on two rows.
+		// Six cells on one row there squeezed each caption/value under the 1.35×
+		// readout type until they ran into each other — Stake review 2026-11-17,
+		// "does not correctly support replays in Popout S view".
+		portrait || tiny ? 3 : Math.max(1, Math.min(replaySummary.length, Math.floor((SUM_X1 - SUM_X0) / 140))),
+	);
+	const sumRows = $derived(Math.max(1, Math.ceil(replaySummary.length / sumCols)));
+	const sumCellW = $derived((SUM_X1 - SUM_X0) / sumCols);
+	let sumCaptionW = $state<number[]>([]);
+	let sumValueW = $state<number[]>([]);
+	// one caption size for the whole row: the one the longest caption needs
+	const sumCaptionScale = $derived(
+		Math.min(1, ...sumCaptionW.filter((w) => w > 0).map((w) => (sumCellW - 16) / w)),
+	);
+	const sumValueScale = (i: number) => Math.min(1, (sumCellW - 16) / Math.max(1, sumValueW[i] ?? 0));
+	const sumCell = (i: number) => {
+		const col = i % sumCols;
+		const row = Math.floor(i / sumCols);
+		// the tiny layout's type is TX (1.35×) bigger, so its rows sit further apart
+		const pitch = tiny ? 76 : 58;
+		const half = tiny ? 18 : 13;
+		const cy = sumRows === 1 ? MID : MID + (row - (sumRows - 1) / 2) * pitch;
+		return {
+			x: SUM_X0 + sumCellW * (col + 0.5),
+			captionY: sumRows === 1 ? cy - 26 : cy - half - 2,
+			valueY: sumRows === 1 ? cy + 12 : cy + half - 2,
+		};
+	};
 
 	// bet level track: where the stake sits on the server's ladder
 	const options = $derived([...stateConfig.betAmountOptions].sort((a, b) => a - b));
@@ -447,6 +493,9 @@
 		fontSize: size,
 		fill,
 	});
+	// the readouts (balance, win, bet box, replay rows) on a pop-out S window
+	const TX = $derived(tiny ? TINY_TEXT : 1);
+	const rtext = (size: number, fill: number) => text(Math.round(size * TX), fill);
 
 	// The spin roundel (spin_plate.png, 512 square): its painted edge is at 0.96
 	// of the half-width and its sepia well at 0.555 — the mark sits in the well.
@@ -728,29 +777,29 @@
 			</Container>
 
 			<!-- balance, and the win beside it while one is showing -->
-			<Container x={BAL_X} y={MID} scale={readoutScale}>
+			<Container x={BAL_X} y={MID} scale={readoutScale} visible={!hasSummary}>
 				<Text
-					y={-28}
+					y={tiny ? -34 : -26}
 					anchor={{ x: 0, y: 0.5 }}
 					text={say(i18nDerived.balance())}
-					style={text(24, CAPTION)}
+					style={rtext(24, CAPTION)}
 					onresize={({ width }) => (balanceLabelWidth = width)}
 				/>
 				<Text
-					y={12}
+					y={tiny ? 17 : 14}
 					anchor={{ x: 0, y: 0.5 }}
 					text={replay ? '—' : balanceText}
-					style={text(42, VALUE)}
+					style={rtext(42, VALUE)}
 					onresize={({ width }) => (balanceWidth = width)}
 				/>
 				{#if showWin}
-					<Text x={winX} y={-28} anchor={{ x: 0, y: 0.5 }} text={say(i18nDerived.win())} style={text(24, CAPTION)} />
+					<Text x={winX} y={tiny ? -34 : -26} anchor={{ x: 0, y: 0.5 }} text={say(i18nDerived.win())} style={rtext(24, CAPTION)} />
 					<Text
 						x={winX}
-						y={12}
+						y={tiny ? 17 : 14}
 						anchor={{ x: 0, y: 0.5 }}
 						text={winText}
-						style={text(42, WIN_VALUE)}
+						style={rtext(42, WIN_VALUE)}
 						onresize={({ width }) => (winWidth = width)}
 					/>
 				{/if}
@@ -761,6 +810,7 @@
 				label="bar:bet"
 				x={BETBOX.x}
 				y={BETBOX.y}
+				visible={!hasSummary}
 				eventMode="static"
 				cursor={idle && !replay ? 'pointer' : 'default'}
 				alpha={idle || autoRunning ? 1 : 0.55}
@@ -791,22 +841,63 @@
 				/>
 				<Text
 					x={BETBOX.w / 2}
-					y={28}
+					y={tiny ? 27 : 31}
 					anchor={0.5}
 					scale={betCaptionScale}
 					text={say(i18nDerived.betAmount())}
-					style={text(22, betLit ? INK : CAPTION)}
+					style={rtext(22, betLit ? INK : CAPTION)}
 					onresize={({ width }) => (betCaptionWidth = width)}
 				/>
 				<Text
 					x={BETBOX.w / 2}
-					y={63}
+					y={tiny ? 69 : 66}
 					anchor={0.5}
 					scale={betValueScale}
 					text={numberToCurrencyString(stateBetDerived.betCost())}
-					style={text(36, betLit ? INK : VALUE)}
+					style={rtext(36, betLit ? INK : VALUE)}
 					onresize={({ width }) => (betValueWidth = width)}
 				/>
+			</Container>
+
+			<!-- replay: mode, base bet, multiplier, real cost, payout, total win
+			     (mounted for good, switched by `visible`: see the halo note above) -->
+			<Container label="bar:replay-summary" visible={hasSummary}>
+				<Graphics
+					draw={(g: PixiGraphics) => {
+						g.clear();
+						for (let c = 1; c < sumCols; c++) {
+							const x = SUM_X0 + sumCellW * c;
+							g.moveTo(x, MID - (sumRows === 1 ? 40 : tiny ? 72 : 56));
+							g.lineTo(x, MID + (sumRows === 1 ? 40 : tiny ? 72 : 56));
+						}
+						g.stroke({ width: 2, color: RULE, alpha: 0.6 });
+					}}
+				/>
+				{#each replaySummary as row, i (i)}
+					{@const cell = sumCell(i)}
+					<Text
+						x={cell.x}
+						y={cell.captionY}
+						anchor={0.5}
+						scale={sumCaptionScale}
+						text={say(row.label)}
+						style={rtext(sumRows === 1 ? 22 : 19, CAPTION)}
+						onresize={({ width }) => {
+							sumCaptionW[i] = width;
+						}}
+					/>
+					<Text
+						x={cell.x}
+						y={cell.valueY}
+						anchor={0.5}
+						scale={sumValueScale(i)}
+						text={row.value}
+						style={rtext(sumRows === 1 ? 32 : 27, row.tone === 'win' ? WIN_VALUE : VALUE)}
+						onresize={({ width }) => {
+							sumValueW[i] = width;
+						}}
+					/>
+				{/each}
 			</Container>
 
 			<!-- stake up / down -->
@@ -909,7 +1000,25 @@
 							onpress();
 						}}
 						{@const lit = hover === 'spin' && !dis}
-						<OnHotkey hotkey="Space" disabled={stateModal.modal !== null || (cannotAfford && !explains)} onpress={press} />
+						<!-- Engine [228]: Space is harmless inside a panel. With the autoplay
+						     or menu panel open it only closes the panel; it used to start
+						     autoplay (the panel's preselected rounds) or place a bet with the
+						     menu still open (self-check 2026-11-12). Pressing Spin with the
+						     autoplay panel open still starts it: that is the panel's own
+						     confirm, a deliberate click. -->
+						<OnHotkey
+							hotkey="Space"
+							disabled={stateModal.modal !== null || stateUi.menuOpen || autoPanel || (cannotAfford && !explains)}
+							onpress={press}
+						/>
+						<OnHotkey
+							hotkey="Space"
+							disabled={stateModal.modal !== null || (!stateUi.menuOpen && !autoPanel)}
+							onpress={() => {
+								stateUi.menuOpen = false;
+								autoPanel = false;
+							}}
+						/>
 						<Container
 							label="bar:spin"
 							x={SPIN.x}

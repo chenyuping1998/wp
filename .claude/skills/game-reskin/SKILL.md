@@ -38,12 +38,13 @@ description: >-
 | 4 | 規格差異表；規格與節奏只跟哪一款參考（唯一來源） | 催眠猴節奏換三套參考、發布三次 |
 | 5 | 最高贏分、購買檔位與價格、要不要 ante、最高檔的定義（自訂的機制先跑小量模擬再定） | Dragon Tide、Wild Alchemy 都做到一半才定 |
 | 6 | 招牌機制的數字：多常出、出現時有派彩的比例、中位倍數；倍數物件每盤上限（中獎手／沒中手）、相加或相乘、是不是佔盤面格子 | Turf 整盤大框頻率改 5 輪；催眠猴倍數球數學改 4 次、定位改 4 次 |
+| 6b | **期待點**（house-rules A6；換皮沿用已有機台、機制沒變的免）：玩家在等哪一兩拍（例：龍潮丟高倍數珠、Wild Alchemy 大格圖騰與施法變牌）、多常看得到、表演怎麼放大、分幾級 | 龍潮 x100 珠的震動與停頓改了三版、數學改 v2 才常看得到；Wild Alchemy 施法改成一格一格揭曉、施法次數加倍，都在發布之後 |
 | 7 | 每個數學目標的來源：Stake 規定，還是 Stone 的偏好 | Capo 把偏好當規定守了兩輪 |
 | 8 | 參考遊戲裡 Stake 做不到的機制：拿掉後畫面空位放什麼 | Wild Alchemy 的 MG 左側要放什麼，發布時還沒定 |
 | 9 | 畫風（評分候選＋ style frame）；WILD 要多顯眼 | Capo 整款重畫；Dragon Tide 第一批全部重生 |
 | 10 | 兩隻角色是誰（都成年、MG 與 FG 不同人）、換場還是同場、站哪一側 | Wild Alchemy 角色改設定重畫 |
 | 11 | 角色動作表（哪些真的會播、大獎時演不演）、姿勢（哪隻手拿道具、另一隻放哪）、模板、Spine 4.3 直跑或烘焙 | 催眠猴叉腰手修 4 次；Static Shift 中途改 runtime 路線 |
-| 12 | 下注列版本 v1–v4（給截圖選）；UI 版面對齊哪一款已過審的姊妹作；盤面在各比例佔多滿 | 催眠猴 v4 整套做完改 v3；兩款被說盤面太小 |
+| 12 | 下注列：預設第三版 v3（像酸黃瓜，house-rules D2），只在 Stone 要別版時給截圖選；UI 版面對齊哪一款已過審的姊妹作；盤面在各比例佔多滿 | 催眠猴 v4 整套做完改 v3；兩款被說盤面太小 |
 | 13 | 沿用什麼：動作表、音效、字型不沿用來源（有 Reused assets 退件前例；工作室 logo 的 loader 是共用的，要留）；符號與道具不可是寫實槍械 | Go Banandit 5.0/9；Capo 衝鋒槍改小提琴盒 |
 | 14 | 背景：MG、FG 各有哪些會動的物件（拆層交件） | Wild Alchemy 需求單中途改 |
 | 15 | 做到哪一步：staged、上傳、publish；可不可以無人值守；重工作何時可跑 | Dragon Tide 上傳被擋；多個排程死在權限詢問 |
@@ -53,14 +54,14 @@ description: >-
 
 | 階段 | 做什麼 | 過關條件 |
 |---|---|---|
-| 0 開工 | 問卷 → SPEC（差異表、做不到清單、機制數字、動作表） | Stone 對 SPEC 回「對」 |
+| 0 開工 | 問卷 → SPEC（差異表、做不到清單、機制數字、**期待點**、動作表） | Stone 對 SPEC 回「對」，期待點那一節也點過頭 |
 | 1 Scaffold（step 1） | 複製 app 與 math、改名、開得起來；列**繼承清單** | 清單逐項標「換／留／刪」：動作表、音效、字型、loader、favicon、rig、符號顯示比例常數、色票、文案、`ship.sh`、每一支 `design/check_*`（讀的是誰的資料）。`ship.sh` 與閘門已改成這款的 |
 | 2 數學（step 2） | 預檢 → 模擬 → 最佳化 → 驗 | 跑之前：`math-retarget.md`「跑之前的預檢」。跑之後：RTP 在帶內且遞增、每個模式到得了最高贏分、自己的機制對 books 斷言、事件對帳、`stakecli compliance` 0 FAIL |
 | 3 畫風與需求單（step 3） | style frame → §0 → 需求單 | Stone 點頭的 style frame；需求單過 `art-request-rules.md` §2–§4；全身定稿圖點頭後才拆層 |
 | 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 | `art-request-rules.md` §5 的順序走完；零可見缺陷；全部動作逐格看過 |
-| 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
+| 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；每個期待點的表演做完且分級，比一般中獎明顯一級（house-rules A6）；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
 | 6 整合驗收（step 6） | 實機逐尺寸逐狀態 | 下面的驗收矩陣；官方 self-check；文案對 books。**第一次 publish 之前就要跑過**（相撲猴發了 11 版才第一次跑，當天被打 5.3） |
-| 7 商店圖（step 7、7b） | 縮圖三個檔＋封面兩層 | `check_thumbnail.py` 過；200 px 合成看得出主題 |
+| 7 商店圖（step 7、7b） | 縮圖三個檔＋封面兩層 | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖 FG 只有一個角色**（封面可以兩隻） |
 | 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明；README 寫平台狀態 |
 | 9 上傳與發布 | stakecli（`stake-engine-slot`） | 每一步都有 Stone 當下的同意；回報版本、商店圖換了沒、審核單開著沒 |
 | 10 收尾 | HANDOFF、memory、關掉自己開的 server | 這款學到的通則已寫回 skill |
@@ -68,7 +69,7 @@ description: >-
 ### 驗收矩陣（step 6 用；套範本、換框、換角色、換下注列之後也要重跑）
 
 - **尺寸**：1440×900、16:10（1280×800）、4:3（1024×768）、直式 390×844 與 425×812、320×568、pop-out S（400×225）與 L（800×450）。
-- **狀態**：loading、開場卡、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
+- **狀態**：loading、開場卡、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、每個期待點的每一級（真 book，和一般中獎並排錄）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
 - **每格看什麼**：角色面向盤面、不壓盤面與框、不被背景吃掉；數字在乾淨底上且每一階讀得到；字在底板裡置中；控制項沒壓到道具或角色；沒有來源遊戲的字、圖、顏色；hover 會亮不反灰；文字（不只數字）不橫跨角色；直式角色不裁在膝蓋。
 - **怎麼看**：隱藏的窗格量到的時間不能用；用獨立 headless Chrome（`tooling-pitfalls.md`）。AA 等級的細線以遊戲裡的畫面為準，不以離線預覽為準。
 
@@ -100,6 +101,7 @@ description: >-
 - Stone 補充（2026-10-29，催眠猴助手舉手）：**任何動作都不能出現不合理的關節角度**——手腕往後折、手掌接在前臂中段而不是袖口、手肘反折、換手圖後手腕對不上袖口。用正式 rig 每 0.12 秒渲染全部動作排成表逐張看，數字和檢查器不能代替；修法優先改 IK 目標讓前臂帶方向（手腕偏移 ≤20°），舉手過頭的動作改用直接 key 上臂／前臂，不靠兩節 IK（手肘會翻一圈）。
 - Stone 補充（2026-10-30，相撲猴腿「有東西被切掉」「腳還是亂切一通」）：**修關節形狀（例如膝蓋兩顆球）不得用直線、多邊形或弦切削掉輪廓。**被削的肢體會變直筒，留下直角、階梯與缺口，小腿肚、大腿下緣等肌肉一起消失（補畫 v5 的 MG／FG 大小腿就是這樣）。要修就重畫連續、自然收窄的有機輪廓：關節處收進相鄰部件下，離開關節後平滑接回原稿的肌肉線條。每次改輪廓後：(1) 每層 alpha 和修前原稿相減，逐塊看被移除的區域是不是該移除；(2) 合成圖與每個動作的最大彎曲格上不得有直線邊、尖角或缺口。**一隻角色被點出某部位有問題，同一部位在所有角色（MG 與 FG）都要一起查、一起修**，不能只修被點名的那隻。
 - Stone 補充（2026-11-07，Turf War 打手＋老大「手肩膀這邊還是有黑線分離感」）：**身體層上畫了袖肩（外套鼓包、襯衫肩頭）時，壓在手臂層上的那段外框墨線就是「重疊處描邊」**——出拳伸直時橫在袖子上變一條黑線。查法：身體層描邊染紅、手臂層描邊染藍，逐格看紅線是否夾在兩塊同色布料中間。修法：(1) 只把「靜止時底下就是手臂」的那段墨線＋邊緣陰影補成相鄰布料色，alpha 不動（對背景的外輪廓保留墨線，不可切）；補色用附近淺色布料的正規化模糊，邊緣羽化，不可用 inpaint 抹出灰斑；(2) 網格角色在重疊區讓身體層**直接用手臂層同一點的最終權重**（兩層同一變形），否則藏在肩包下的袖子轉得比肩包多、舉手時從邊緣滑出。同步範圍只到上臂的肩膀半段、前臂份額不要抄（會拉腋下外套、壓扁肩包頂），每次改權重都跑三角形面積閘門並和上一版比最大拉伸。改了圖層要重寫 full.png、重出商店圖。範例：`wp/apps/TurfWar/design/rebuild_20261023/fix_shoulder_ink.py`＋`build_mesh_cast.py` overlap sync，證據 `design/qa/shoulder_20261107/`。
+- Stone 補充（2026-11-11，相撲猴「變成手有缺角」）：**修一個部件，會被它露出來的鄰居也要查。**拿掉軀幹腋下的尖片後，原本被擋住的上臂手肘凹口在出拳時露出來。隱藏區被露出的邊也算輪廓，用一條樣條曲線重畫，不可直線切。交件／上傳前，用上一個發布版和新版的逐格渲染跑 `game-reskin/scripts/silhouette_diff.py`（每一塊身體變背景／背景變身體都裁成前後並排），按部位分群後每一群都要看過、確認是有意的改動。
 - 逐一檢查**所有交付動作**（spine-motion 預設六動作也須全看），包含起終格、過渡／中間格、最大彎曲與伸展。重點看肩、肘、頸、髖、膝、腕；靜態疊圖、檢查器 PASS 或流暢度 100 都不能代替實際渲染。檢查器不支援此 rig 格式時不得當作通過。
 - 先修造成缺陷的來源拆層、遮擋區補繪、權重或 rig。不得靠縮小動作／角色、加遮擋或挑好看的靜態格掩蓋；修正後重看受影響動作。合理動作預算仍須通過完整表演驗收。
 - 已整合遊戲須在桌機與直式手機實際試玩，包含 MG／FG、角色反應、轉場與 feature cut-in，檢查破口、殘影、裁切與接縫；保留實際截圖、動作預覽及新舊對照。
@@ -109,6 +111,7 @@ description: >-
 
 - 新的角色動作、Spine 動畫、圖層套動作，預設使用 `spine-character`／`spine-motion-kit`。先讀 `/Users/stone/tools/spine-generator/skills/spine-character/SKILL.md`；有圖層用 `spine-motion character`，已有 Spine4.3 骨架則用 `init`／`generate`。
 - 需求單、姿勢、畫風或交件已由使用者決定時直接沿用，不重走原型選擇或重新索取同一確認。`character` 的自動骨架僅適用其支援的拳擊架式；不得硬套不相容姿勢或自行換姿勢。
+- **逐格動畫**（生圖畫 8 張關鍵格、圖片編輯補 7 張中間格、15 張＋程式節奏特效）：整輪人物演出、大幅度的一次性動作（拔刀、倒地、擲出）用這個，待機與要混接的小反應仍用骨架。做法、提示詞結構、節奏表、坑：`references/frame-animation.md`；工具 `scripts/frame_anim.py`。Bounty Blade 2026-11-13 Stone「我要很順」後定案。
 - 下文 `archetype/`、#7、自製動作表與單圖網格路線僅用於維護採用該架構的既有遊戲，或使用者明確選用的路線。不要無故重寫可用 rig，也不要讓這些歷史流程蓋過新工具的預設。
 
 A reskin is not a copy with new colours. It is a new game that happens to start
@@ -632,7 +635,9 @@ are easiest to leave in by accident. Match the NEW theme in:
   **When the spec or rhythm copies a 星城 title** (天使奧丁 6×5 tumble with
   multiplier orbs, 東海龍王 push-board respin with thrown multipliers and a
   wheel, 血月伯爵 6×6 merged giant symbols with character-to-wild and an FG
-  points ladder), load the user-level `xinstar-spec` skill first and follow
+  points ladder, 周處除三害 5×5 19 lines with full-reel expanding multiplier
+  symbols that shoot wilds or duel, line multipliers added), load the
+  user-level `xinstar-spec` skill first and follow
   its flow: SPEC template, math rules, verbatim timing constants, cast motion
   table, Stake event format and the replay-the-captured-books acceptance. Its
   timings carry over; its extracted art and audio never ship.
@@ -1049,7 +1054,14 @@ reference for what "correct" already looks like, since this part rarely
 changes shape between reskins.
 
 Treat those layers literally. **FG contains only the main character or single
-theme hero cutout.** Do not put the game title, wordmark, provider logo,
+theme hero cutout — exactly ONE character, never the MG+FG pair** (Stone,
+2026-11-10: Dragon Tide's first thumbnail had the Dragon King and the Dragon
+Princess side by side and was sent back — 「規定是只能一隻」). The two-cast rule
+is for the game itself and the cover; the square thumbnail shows one. Default
+to the MG lead. If the only delivered store art paints the pair touching, do
+not cut them apart (that chord-cuts robes, ribbons, limbs): build the thumbnail
+FG from that character's approved full-body master instead (Dragon Tide
+`design/build_store_art.py`). Do not put the game title, wordmark, provider logo,
 decorative typography, scenery, or a full-frame colour field in FG. Provider
 art stays in the separate provider-logo file; any platform title treatment
 stays outside FG. Export genuine RGBA transparency around the hero — a painted
@@ -1089,7 +1101,8 @@ reaching it. Record the measurements in the art status or handoff.
 
 Separate from the thumbnail: the wide banner on the game's Stake Engine page.
 Every game ships one — 1920×1080 as BG + FG layers (like the thumbnail),
-top-right and bottom-left kept clear for the page's overlays. See `references/packaging.md` §6b.
+top-right and bottom-left kept clear for the page's overlays. The cover may show
+both cast; the one-character limit is the thumbnail's (step 7). See `references/packaging.md` §6b.
 
 The thumbnail's brightness rules apply to the cover too, and the cover is where
 they were missed: built from a night in-game plate and then "knocked back toward

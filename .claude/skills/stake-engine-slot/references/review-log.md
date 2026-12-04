@@ -25,6 +25,7 @@ an entry when you want to know what a reviewer's one-line comment really meant.
 - [The oncomplete race — one shape, five places](#the-oncomplete-race--one-shape-five-places)
 - [Deadwood Express post-approval — ten issues, shared fixes](#deadwood-express-post-approval--ten-issues-shared-fixes)
 - [Sushi Monkey 2026-10-20 — three things every guard passed](#sushi-monkey-2026-10-20--three-things-every-guard-passed)
+- [Turf War guidelines pass 2026-11-11 — one overflow, three issues](#turf-war-guidelines-pass-2026-11-11--one-overflow-three-issues)
 - [Production bugs worth recognising again](#production-bugs-worth-recognising-again)
 - [Working with the reviewers](#working-with-the-reviewers)
 
@@ -106,6 +107,12 @@ Run this before the first upload. Each line maps to a round that was lost.
 - [ ] A display face that is not a system default.
 - [ ] Spacebar bound to the bet button.
 - [ ] Every modal tested at the smallest supported size, including the popout.
+- [ ] **No text runs out of its box at desktop, popout S and 375×667**:
+      `scripts/ui_center_audit.js` → `__centerAudit.overflow()` per open modal at
+      each size. A `white-space: nowrap` value in a box whose width follows the
+      window fits one window only (Turf War 2026-11-11: the RTP range
+      "96.01%–96.05%" over its rules-header plate's rim, three issues — one per
+      device class).
 - [ ] Stake Engine's splash removed; your own studio logo kept.
 - [ ] **Every label sits optically centred in its button or plate — measured,
       not eyeballed** (`scripts/ui_center_audit.js`: `html()` per open modal,
@@ -657,6 +664,35 @@ guard, and each was obvious the moment someone looked at the running game.
 
 Already-live games are not patched for findings like these (Stone, 2026-10-20) —
 port to games still in review only.
+
+## Turf War guidelines pass 2026-11-11 — one overflow, three issues
+
+Guidelines review (approval open, 9/51 checked) opened the same defect three
+times, once under each device item — "Game functions correctly on
+Desktop/Laptop", "…on Popout S/L", "…on Mobile" (iPhone SE 375×667):
+
+> the RTP value in Game Rules overflows its box and overlaps the surrounding
+> borders. Please adjust the font size and spacing so all values fit within
+> their boxes and remain clearly readable.
+
+| Cause | Fix | Check that now catches it |
+| :-- | :-- | :-- |
+| The rules header's four fact plates (grid / lines / RTP / max win) are each a quarter of the panel; values were `1rem` in the title face with `white-space: nowrap`. "96.01%–96.05%" is the one long value, and it was wider than its plate at every width the reviewer tried | `fitFacts` action (`apps/TurfWar/src/components/ui/fitFacts.ts`): measures each value against its plate's inner width and sets one shared size for all four (largest that fits, ×0.92 clear of the rim); below 0.8rem the RTP range breaks after its dash onto two lines and is measured again; re-runs on resize and when the title font loads | `__centerAudit.overflow()` in `scripts/ui_center_audit.js` — every visible HTML text vs its nearest bordered / border-image / filled box's content box |
+
+Worth knowing:
+
+- **One defect, one issue per device.** Expect the guidelines pass to file a
+  layout defect under each device item it reproduces on; fixing it once
+  resolves all three, but each has to be marked resolved.
+- **The internal pre-submission pass missed it** because the rules modal had
+  only been looked at, never measured, and at a glance the overflow reads as a
+  tight fit. `html()` checks centring, not containment.
+- **Run it in every language, not only English.** Checking the fix found a
+  second overflow the reviewer had not reported: German captions
+  "Gewinnlinien" / "Maximalgewinn" under the values ran 4–10 px past the plate
+  at 375 px. `fitFacts` now sizes the captions too (own scale, 0.66 → 0.45rem).
+- **The same RTP range appears in prose** in Capo Nostra / Hard Time / Wild
+  Alchemy, where it wraps; only Turf War had it in a fixed-width plate.
 
 ## Production bugs worth recognising again
 

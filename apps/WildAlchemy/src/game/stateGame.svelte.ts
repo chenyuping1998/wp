@@ -7,6 +7,7 @@ import { createEnhanceBoard } from 'utils-slots';
 import { createGetWinLevelDataByWinLevelAlias } from 'utils-shared/winLevel';
 
 import { uiTheme } from 'components-ui-pixi';
+import { barBoost } from '../components/ui/mummyBarGeometry';
 
 import type { GameType, RawSymbol, SymbolState } from './types';
 import type { RevealBar, WildTransferPosition } from './typesBookEvent';
@@ -342,7 +343,7 @@ const landscapeFit = (y: number, scale: number) => {
 	const main = stateLayoutDerived.mainLayout();
 	// the bar stands on the screen's bottom edge in the standard box
 	const stdScale = Math.min(canvas.width / 1920, canvas.height / 1080);
-	const bottomLimit = canvas.height - uiTheme.barHeight * stdScale;
+	const bottomLimit = canvas.height - uiTheme.barHeight * barBoost(canvas) * stdScale;
 	const topLimit = LANDSCAPE_TOP_MARGIN * stdScale;
 	const toCanvasY = (v: number) => main.y + (v - main.height * main.anchor) * main.scale;
 	const toMainY = (c: number) => (c - main.y) / main.scale + main.height * main.anchor;

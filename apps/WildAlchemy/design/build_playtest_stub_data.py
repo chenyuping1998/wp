@@ -45,11 +45,18 @@ POOL_SIZE = {"base": 2500, "bonus": 250, "bonus_hits": 250, "bonus_epic": 250}
 SEED = 20260822
 
 
-def read_books(path):
+def iter_books(path):
+    """Stream the book file one line at a time. The old reader decompressed the
+    whole file and built a dict of every round (the SUPER file is ~130 MB of zstd,
+    several GB as Python objects) — the 10-03 swap stall. Only the pool and the
+    catalogue's books are ever kept now; the output is byte-for-byte the same."""
+    import io
+
     with open(path, "rb") as handle:
         with zstd.ZstdDecompressor().stream_reader(handle) as reader:
-            data = reader.read().decode("utf-8")
-    return {json.loads(line)["id"]: json.loads(line) for line in data.splitlines() if line}
+            for line in io.TextIOWrapper(reader, encoding="utf-8"):
+                if line.strip():
+                    yield json.loads(line)
 
 
 def read_weights(path):
@@ -63,35 +70,41 @@ def read_weights(path):
     return ids, weights
 
 
-def catalogue_for(books):
+def catalogue_and_keep(path, pool_ids):
     """Named book ids the play shell can force (?book=<name> in the stub), one per
     presentation shape of THIS game: the cap, a natural or bought trigger, a
     base-game conversion, a 3x3-or-larger block, a ladder step inside the
-    feature, a SUPER head start (x2 from the first spin) and a dead spin."""
+    feature, a SUPER head start (x2 from the first spin) and a dead spin.
+    One streaming pass; returns (catalogue, {id: book} for the pool + catalogue)."""
     found = {"maxWin": None, "trigger": None, "transfer": None, "block3": None,
              "ladderStep": None, "superStart": None, "dead": None}
+    kept, named = {}, {}
     best = -1
-    for book_id, book in books.items():
+    for book in iter_books(path):
+        book_id = book["id"]
         payout = book["payoutMultiplier"]
+        if book_id in pool_ids:
+            kept[book_id] = book
         if payout > best:
             best, found["maxWin"] = payout, book_id
+            named["maxWin"] = book
         types = [e["type"] for e in book["events"]]
         first = book["events"][0]
-        if found["trigger"] is None and "freeSpinTrigger" in types:
-            found["trigger"] = book_id
-        if found["transfer"] is None and "wildTransfer" in types and first.get("gameType") == "basegame":
-            found["transfer"] = book_id
-        if found["block3"] is None and any(bar["size"] >= 3 for bar in first.get("bars", [])):
-            found["block3"] = book_id
-        if found["ladderStep"] is None and "freeSpinRetrigger" in types:
-            found["ladderStep"] = book_id
-        if found["superStart"] is None and any(
-            e["type"] == "freeSpinTrigger" and e["totalFs"] == 9 for e in book["events"]
-        ):
-            found["superStart"] = book_id
-        if found["dead"] is None and payout == 0 and "wildTransfer" not in types:
-            found["dead"] = book_id
-    return found
+        checks = {
+            "trigger": "freeSpinTrigger" in types,
+            "transfer": "wildTransfer" in types and first.get("gameType") == "basegame",
+            "block3": any(bar["size"] >= 3 for bar in first.get("bars", [])),
+            "ladderStep": "freeSpinRetrigger" in types,
+            "superStart": any(e["type"] == "freeSpinTrigger" and e["totalFs"] == 9 for e in book["events"]),
+            "dead": payout == 0 and "wildTransfer" not in types,
+        }
+        for key, hit in checks.items():
+            if found[key] is None and hit:
+                found[key] = book_id
+                named[key] = book
+    for book in named.values():
+        kept[book["id"]] = book
+    return found, kept
 
 
 def main():
@@ -100,10 +113,9 @@ def main():
     data, catalogue = {}, {}
     for mode in index["modes"]:
         name = mode["name"]
-        books = read_books(os.path.join(BUNDLE, mode["events"]))
         ids, weights = read_weights(os.path.join(BUNDLE, mode["weights"]))
         pool = rng.choices(ids, weights=weights, k=POOL_SIZE.get(name, 250))
-        cat = catalogue_for(books)
+        cat, books = catalogue_and_keep(os.path.join(BUNDLE, mode["events"]), set(pool))
         keep = set(pool) | {book_id for book_id in cat.values() if book_id is not None}
         key = name.upper()
         data[key] = {

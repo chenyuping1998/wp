@@ -152,8 +152,9 @@
 		<MainContainer label="ht-board">
 			<Board />
 			<ReelDust />
-			<WideReels />
 			<Blocks />
+			<!-- after Blocks: the merge frame lights over the wide reel's big cards -->
+			<WideReels />
 			<WildTransfer />
 			<ScatterBurst />
 			<WinLines />
@@ -166,7 +167,7 @@
 			{#snippet gameName()}
 				<!-- app copy of UiGameName: the shared one is hard-coded white,
 				     unreadable on the parchment plate -->
-				<GameClock name={hideName ? '' : 'WILD ALCHEMY'} />
+				<GameClock name={hideName ? '' : 'AURUM TOWER'} />
 			{/snippet}
 			{#snippet logo()}
 				<!--

@@ -96,6 +96,8 @@ const preTransferBars = (bars: RevealBar[]): RevealBar[] =>
 		),
 	}));
 
+let spinTag = 0;
+
 const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	const visiblePositions = positions.filter((p) => p.row >= 0 && p.row < BOARD_DIMENSIONS.y);
 	if (visiblePositions.length === 0) return;
@@ -156,6 +158,21 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.mergeExtra = merge.extraCells;
 		eventEmitter.broadcast({ type: 'mergeShow', plan: merge });
 
+		// The board handed to the reel engine, every cell tagged with its place so
+		// Blocks.svelte can find a block's cells on the moving strip and spin the
+		// block in as ONE big symbol (not small cards that turn big on landing).
+		const tag = `s${++spinTag}`;
+		const spinBoard = preTransferBoard(bookEvent.board).map((reel, r) =>
+			reel.map((cell, row) => ({ ...cell, _cell: `${tag}:${r}:${row}` }) as RawSymbol),
+		);
+		eventEmitter.broadcast({
+			type: 'blocksArrive',
+			bars: transfer ? preTransferBars(bookEvent.bars) : bookEvent.bars,
+			board: spinBoard,
+			plan: merge,
+			tag,
+		});
+
 		const padding = config.paddingReels[bookEvent.gameType];
 		// Reference books carry no padding rows (SPEC §3.4): fill them from the
 		// padding reels with a seeded pick so a replay looks the same twice.
@@ -169,7 +186,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: {
 				...bookEvent,
-				board: preTransferBoard(bookEvent.board),
+				board: spinBoard,
 				paddingPositions,
 				// 1 on block reels only: the engine's 'anticipated' spin is what
 				// carries the extra travel; there is no tease in this game
@@ -245,6 +262,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// buy); inside the feature it is the step beat: the vial bursts and the
 		// giant "xN" rises (SPEC §2.5).
 		if (!stateGame.featureStarted) return;
+		// the character answers the step (house rule B12: a feature beat never
+		// plays to a still figure; self-check 2026-11-12 found it idling here)
+		cue('win025');
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_nice' });
 		await eventEmitter.broadcastAsync({ type: 'ladderStep', mult: bookEvent.globalMult });
 	},
@@ -375,6 +395,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'boardFrameGlowHide' });
 		eventEmitter.broadcast({ type: 'ladderHide' });
 		eventEmitter.broadcast({ type: 'freeSpinOutroShow' });
+		// and the result card (it idled through the whole outro before)
+		cue('win03');
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_youwon_panel' });
 		winLevelSoundsPlay({ winLevelData });
 		await eventEmitter.broadcastAsync({
@@ -449,6 +471,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (lastFreeSpinTriggerEvent) await playBookEvent(lastFreeSpinTriggerEvent, { bookEvents });
 		if (lastUpdateFreeSpinEvent) playBookEvent(lastUpdateFreeSpinEvent, { bookEvents });
 		if (lastSetTotalWinEvent) playBookEvent(lastSetTotalWinEvent, { bookEvents });
+
+		// A round resumed (or replayed) before its feature started is still on the
+		// base board: no ladder, no flask. They used to show over the alchemist on
+		// the trigger board of every bonus replay (self-check 2026-11-12); the
+		// freeSpinTrigger handler shows them itself when the feature opens.
+		if (!lastFreeSpinTriggerEvent) return;
 
 		// Rebuild the ladder a resumed round left off at.
 		const mult = lastGlobalMult?.globalMult ?? 1;

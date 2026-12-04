@@ -9,7 +9,7 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Container, Rectangle } from 'pixi-svelte';
+	import { Container } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
 	import { getContext } from '../game/context';
@@ -85,29 +85,9 @@
 </script>
 
 <BoardContainer>
-	{#each panels as panel (panel.key)}
-		<!-- one wide strip over the merging reels: hides the individual reels underneath -->
-		<Rectangle
-			x={panel.start * SYMBOL_SIZE}
-			y={0}
-			width={panel.width * SYMBOL_SIZE}
-			height={BOARD_DIMENSIONS.y * SYMBOL_SIZE}
-			backgroundColor={0x2e2219}
-			alpha={0.82}
-		/>
-		<!-- the stopped/silver block frame (frames/block_frame_stopped_silver.png) -->
-		<NineSlice
-			key="waBlockFrameStopped"
-			x={panel.start * SYMBOL_SIZE + 3}
-			y={3}
-			width={panel.width * SYMBOL_SIZE - 6}
-			height={BOARD_DIMENSIONS.y * SYMBOL_SIZE - 6}
-			slice={BLOCK_ART.slice}
-			margin={BLOCK_ART.margin}
-			k={BLOCK_K}
-			alpha={0.9}
-		/>
-	{/each}
+	<!-- (The dark panel that used to cover the merging reels is gone: the merged
+	     columns now spin as one strip of big cards drawn by Blocks.svelte, which
+	     sits under this layer so the merge frame lights over it.) -->
 	{#each frames as frame (frame.key)}
 		{#if frame.lit}
 			<!-- the merge frame (the reference's 60-frame sequence): the jade block

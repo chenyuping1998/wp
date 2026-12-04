@@ -143,7 +143,13 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		// balance cannot cover, whatever started the round (bet button, space
 		// hold, autoplay, feature buy). The bet machine's onError ends the round
 		// before onNewGameStart has moved a reel. Stake review 2026-10-15.
-		if (!stateBetDerived.isBetCostAvailable()) {
+		// The REAL cost: isBetCostAvailable() counts the cost multiplier of
+		// 'activate' modes only, so a 'buy' mode (100x, 250x) passed here at its
+		// base stake and the RGS had to answer ERR_IPB (Engine [222], Wild Alchemy
+		// self-check 2026-11-12: buy confirm open, Shift+Up, CONFIRM).
+		const mode = stateBetDerived.activeBetMode?.();
+		const realCost = stateBet.betAmount * (mode && mode.type !== 'activate' ? (mode.costMultiplier ?? 1) : 1);
+		if (!stateBetDerived.isBetCostAvailable() || realCost > stateBet.balanceAmount) {
 			stateBet.autoSpinsCounter = 0;
 			stateBet.isSpaceHold = false;
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };

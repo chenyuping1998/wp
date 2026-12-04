@@ -8,8 +8,8 @@ attachment's centre by the crop offset, so the rig draws exactly the same pixels
   /Applications/anaconda3/bin/python3 design/build_game_cast.py
 
 Inputs (new-games/wild-alchemy/art/2026-11-10-characters, stand34 robe template + flask motion set):
-  alchemist   mg/spine/alchemist.json   + images/   (MG, 7 clips)
-  homunculus  fg/spine/homunculus.json  + images/   (FG, 12 clips)
+  alchemist   mg/spine_v5/mg.json   + images/   (MG, 7 clips)   2026-11-13 motion v5 (Stake note: animations)
+  homunculus  fg/spine_v5/fg.json   + images/   (FG, 12 clips)  was mg/spine/alchemist.json, fg/spine/homunculus.json
 Outputs: static/assets/castSpine43/<who>/{cast.json, cast_atlas.json, cast_atlas.png}
 """
 import hashlib, json, math, os, sys
@@ -19,8 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, '..'))
 ART = os.path.abspath(os.path.join(APP, '..', '..', '..', 'new-games', 'wild-alchemy', 'art', '2026-11-10-characters'))
 CAST = {
-    'alchemist': {'rig': 'mg/spine/alchemist.json', 'prefix': 'wa43mg_'},
-    'homunculus': {'rig': 'fg/spine/homunculus.json', 'prefix': 'wa43fg_'},
+    'alchemist': {'rig': 'mg/spine_v5/mg.json', 'prefix': 'wa43mg_'},
+    'homunculus': {'rig': 'fg/spine_v5/fg.json', 'prefix': 'wa43fg_'},
 }
 PAD = 2          # transparent border kept around each crop (bilinear sampling)
 GAP = 2          # space between crops in the atlas

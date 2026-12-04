@@ -416,14 +416,24 @@
 	function stopCnSfx(name: CnSfxName) {
 		const running = sfxLoops[name];
 		if (running) {
+			// A ~60 ms fade, not a hard cut: stopping a loop mid-waveform left a tick at
+			// the end of every big-win banner (coin_shimmer, win sounds v2, 2026-11-13).
+			delete sfxLoops[name];
+			const ctx = running.gain.context;
+			const now = ctx.currentTime;
+			const FADE = 0.06;
 			try {
-				running.source.stop();
+				running.gain.gain.cancelScheduledValues(now);
+				running.gain.gain.setValueAtTime(running.gain.gain.value, now);
+				running.gain.gain.linearRampToValueAtTime(0, now + FADE);
+				running.source.stop(now + FADE + 0.01);
 			} catch {
 				// already stopped
 			}
-			running.source.disconnect();
-			running.gain.disconnect();
-			delete sfxLoops[name];
+			setTimeout(() => {
+				running.source.disconnect();
+				running.gain.disconnect();
+			}, (FADE + 0.05) * 1000);
 		}
 		// the fallback element, if this name ever played through it
 		const audio = cnSfxAudio[name];
@@ -484,7 +494,21 @@
 	const DUCK_OPEN_S = 0.3;
 	let audioContext: AudioContext | null = null;
 	let musicFilter: BiquadFilterNode | null = null;
+	// Music volume lives HERE, after the filter, not on the <audio> element: iOS
+	// Safari ignores HTMLMediaElement.volume, so a routed element could not be
+	// muted on an iPhone (Engine [107], self-check 2026-11-12). Elements that
+	// could not be routed (no Web Audio) still use element.volume.
+	let musicGain: GainNode | null = null;
 	let filteredElement: HTMLAudioElement | null = null;
+	const isRouted = (element: HTMLAudioElement | null) => !!element && element === filteredElement && !!musicGain;
+	const applyMusicVolume = () => {
+		const vol = stateSoundDerived.volumeMusic();
+		if (musicGain && audioContext) {
+			musicGain.gain.cancelScheduledValues(audioContext.currentTime);
+			musicGain.gain.setValueAtTime(vol, audioContext.currentTime);
+		}
+		if (bgmAudio) bgmAudio.volume = isRouted(bgmAudio) ? 1 : vol;
+	};
 
 	const routeThroughFilter = (element: HTMLAudioElement) => {
 		try {
@@ -496,7 +520,10 @@
 				musicFilter = audioContext.createBiquadFilter();
 				musicFilter.type = 'lowpass';
 				musicFilter.frequency.value = OPEN_HZ;
-				musicFilter.connect(audioContext.destination);
+				musicGain = audioContext.createGain();
+				musicGain.gain.value = stateSoundDerived.volumeMusic();
+				musicFilter.connect(musicGain);
+				musicGain.connect(audioContext.destination);
 			}
 			// One source node per element, and a new element arrives on every track
 			// change. Reconnecting an element that already has a source throws.
@@ -542,7 +569,7 @@
 		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}`);
 		routeThroughFilter(bgmAudio);
 		bgmAudio.loop = true;
-		bgmAudio.volume = stateSoundDerived.volumeMusic();
+		applyMusicVolume();
 		bgmAudio.play().catch(() => {});
 		currentBgm = type;
 	}
@@ -557,8 +584,8 @@
 
 	// Keep volume in sync with settings
 	$effect(() => {
-		const vol = stateSoundDerived.volumeMusic();
-		if (bgmAudio) bgmAudio.volume = vol;
+		void stateSoundDerived.volumeMusic();
+		applyMusicVolume();
 	});
 
 	// A loop's gain was set once, when it started. Muting (or turning effects

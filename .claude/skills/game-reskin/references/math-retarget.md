@@ -290,6 +290,29 @@ Things that are not obvious until measured:
   deliberately isn't (or vice versa), which reads as backwards regardless of
   which direction it points.
 
+## Historical variance case: Go Boomana
+
+Preserved from the `wp-skills` copy during the 2026-11-15 skill reconciliation.
+These are that game's recorded measurements, not targets or timing estimates
+for the current machine or optimizer revision:
+
+- Four runs of an unchanged config recorded bonus200 break-even shares of
+  14.9–29.1% and "lost more than half the stake" shares of 42–60%, while each
+  run's RTP was 0.9600. This supports the pre-run noise check above; one
+  before/after pair cannot establish the effect of a small scaling change.
+- The historical best-of script scored each mode separately; scoring a sum
+  across tiers let one good tier hide another tier's poor result. Any selected
+  combination still needs the current RTP, target-metric and book/LUT checks.
+- Increasing bought-tier simulation supply to 100,000 raised bonus100's
+  break-even pool from 178 to 1,708 books and reduced the most common book
+  from 1-in-492 to 1-in-1,666. Inspect book supply and weight concentration
+  before asking a small pool to carry more probability.
+
+The referenced `games/GoBoomana/optimise_best_of.py` is not present in this
+checkout. The old note's optimizer correction constants and eight-core run
+times are implementation-specific; inspect the current optimizer and follow
+the house rule on permission and memory before planning repeated runs.
+
 ## The iteration loop in practice
 
 1. Edit `game_optimization.py`.

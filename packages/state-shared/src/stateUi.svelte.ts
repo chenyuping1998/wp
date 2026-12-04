@@ -63,6 +63,10 @@ export const stateUi = $state({
 	freeSpinCounterCurrent: 0,
 	freeSpinCounterTotal: 0,
 	menuOpen: false,
+	// A game's own bar panel (e.g. a v3 bar's autoplay panel) is open: Space must
+	// not play from under it (Engine [228]). Set by the bar; read by
+	// EnableSpaceHold. Off for every game that never sets it.
+	barPanelOpen: false,
 	drawerFold: false,
 	drawerButtonShow: false,
 	config: {

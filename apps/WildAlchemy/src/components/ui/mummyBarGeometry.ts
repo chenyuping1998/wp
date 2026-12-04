@@ -66,6 +66,21 @@ type Size = { width: number; height: number };
  */
 export type BarKeepOut = { x0: number; x1: number; floor: number };
 
+/**
+ * Very short landscape windows (pop-out S is 400x225): at the ordinary size the
+ * bar's captions came out ~5 px (Engine [195], self-check 2026-11-12). Under
+ * TINY_H CSS px the bar is allowed up to the width the box gives it, and the
+ * board and the side figure stand that much higher (stateGame landscapeFit,
+ * CastAlchemy read `barBoost`). The readouts' type grows by TINY_TEXT too.
+ */
+export const TINY_H = 360;
+export const TINY_TEXT = 1.35;
+const wideMax = (boxWidth: number) => (boxWidth - 32) / WIDE.W;
+export const isTinyLandscape = (canvas: Size) => canvas.width >= canvas.height && canvas.height < TINY_H;
+/** How much taller than its `uiTheme.barHeight` the bar stands on this canvas. */
+export const barBoost = (canvas: Size, boxWidth = 1920) =>
+	isTinyLandscape(canvas) ? Math.max(1, wideMax(boxWidth)) : 1;
+
 /** Never fitted below this, whatever the screen: past it the controls stop being usable. */
 const S_MIN = 0.5;
 
@@ -110,7 +125,7 @@ export function barGroup(canvas: Size, box: Box, keepOut: BarKeepOut[] = []) {
 			keepOut.every((z) => px(p.x1) <= z.x0 || px(p.x0) >= z.x1 || py(p.top) >= z.floor),
 		);
 	};
-	let s = Math.min(1, (box.width - 32) / G.W);
+	let s = Math.min(portrait ? 1 : barBoost(canvas, box.width), (box.width - 32) / G.W);
 	while (s > S_MIN && !clear(s)) s = Math.max(S_MIN, s - 0.005);
 	return { portrait, G, s, gx: place(s).gx, gy };
 }

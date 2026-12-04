@@ -160,7 +160,8 @@ what the page draws over it:
 - top-right ~16% × 14%: the star-rating pill
 - bottom-left ~24% × 34%: the square game thumbnail tile
 
-Compose it from the game's own finished art (backdrop, BOTH cast figures,
+Compose it from the game's own finished art (backdrop, BOTH cast figures — the
+cover may show both; the square THUMBNAIL shows exactly one character, house rule G1b,
 a feature symbol, the title in the game's display face) and separate the figures from the
 backdrop with a hard ink offset shadow — NOT a pale spotlight panel, which the
 user rejected on Go Banandit as a white slab behind the character. Reference implementation:

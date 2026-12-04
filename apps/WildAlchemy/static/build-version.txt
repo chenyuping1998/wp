@@ -1,1 +1,1 @@
-WildAlchemy 2026-11-11 own art+audio (front v2 candidate)
+WildAlchemy 2026-11-13 math v3 + Stake approval notes: win sounds v2 (longer, layered win ladder; 60 ms fade on stop) + cast motion v5 (looser cloth/beard, planted boots, livelier idle/wins) (front v7 candidate)

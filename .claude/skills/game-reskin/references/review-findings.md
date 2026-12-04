@@ -376,6 +376,60 @@ make it read as designed space". Reviewers read it as unfinished. Theme keys
 
 ---
 
+## Dragon Tide, 2026-11-12: "Poor animations" x2 on a game that passed self-check
+
+Self-check was 38 PASS / 0 FAIL; the review scored 6.0 and two reviewers tagged
+Poor animations. Filming the staged build at 100-150 ms a frame (headless Chrome
++ CDP, `new-games/sea-dragon/qa-1112/drive.mjs` `film:` step, contact sheets)
+found five weak beats, all inherited from the template it was copied from:
+
+| beat | what it was | fix |
+| :-- | :-- | :-- |
+| win mark (every link) | Medusa's petrify reskinned: 2-5 % wobble for 0.76 s, then a pale wash and a teal spiral; the gold frame drawn at 20-35 % alpha | winner pops to 1.22x, rocks, shines, glows for the whole mark; solid frame with entrance flash and a running bead |
+| light ball before the burst | opaque flat white discs | additive glow (`fxGlow`) round a bright core |
+| pearl readout | code-drawn plaque that only faded | springs in, halo flares per pearl, sheen on every number change |
+| FG plaques | clock stopped at 2 s, then dead still until the press | breathe, sway, glow, motes, sheen; count beats |
+| FG gate | template hypnosis spiral recoloured (six flat stripes) | the delivered painted ring turning in on itself |
+
+Lessons:
+- **A copied sibling's animations are inherited debt.** Before submitting a
+  game forked from another, list every beat that came from the source and
+  film it; a reskin of Medusa's petrify is still petrify.
+- **Check the art delivery for pieces never wired.** `win-frame.png` was
+  delivered on 11-09 and sat unused for three days while the frame was a
+  faint code stroke.
+- **Every looping screen keeps moving while it waits.** A rAF clock that stops
+  ("if (ms < 2000)") leaves a plaque frozen for seconds.
+- **Self-check does not cover this.** Its "still characters at feature beats"
+  line only asks about the cast. Film the win mark, the burst, every plaque
+  and every transition at 100-150 ms and look before submitting.
+- Respect decisions already taken: the win amount stays "one number, no pop,
+  no lift" (Stone 11-04) — the fix was the symbols and the frame, not the number.
+
+## Static Shift, 2026-11-13: "background too static", "symbols not of satisfactory quality"
+
+The game already had a "moving background" by our own rule: a pigeon walking and
+a code-drawn sign changing colour. The review still called it static. What the
+reviewer saw (`wp-banandit/apps/StaticShift/design/審核修正_20261113/診斷_*.png`):
+
+| | what it was |
+| :-- | :-- |
+| plate | one flat 1672x941 image, **the same file for MG and FG** (md5 equal), `OVERSCAN = 1.00` so not even a drift |
+| life | two things, both in the left strip; `StudioLife` switched off at aspect ≤ 1.3, so **portrait had nothing moving** and showed the wall blown up 2.4x |
+| symbols | frameless AI "stickers" on pale lavender cards: purple props on purple cards, premiums / lows / specials one shape, busts cut with ragged edges, 79-90 % fill, Wild and Scatter with no plate or word, a branded-looking sneaker |
+
+Lessons:
+- **Count the moving things per layout, not per game.** Desktop, 16:10, 4:3
+  and portrait each need several (≥ 3) visible moving objects in MG and in FG.
+  A crop that hides the side strip hides the life.
+- **MG and FG never share a plate.** Check md5 of the two background assets.
+- **"Quality" on symbols means set design, not resolution:** one frame for the
+  whole set, a flat ground per tier, a brightness ladder, specials with their
+  own outline and word plate. Wild Alchemy (approved 11-13) is the reference
+  board; Static Shift's sticker set was the counter-example.
+- Fix: full symbol redraw as framed cards + layered MG/FG backgrounds with
+  portrait plates (order `審核修正_20261113/需求單.md`).
+
 ## When the game and the Game Info disagree, check WHICH ONE is wrong
 
 Review will report the contradiction, not the cause. Twice on this game the text

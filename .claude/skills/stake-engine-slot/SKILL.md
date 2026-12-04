@@ -23,6 +23,7 @@ separate apps over a common set of packages, so most mistakes here are either
 - Stone 補充（2026-10-29，催眠猴助手舉手）：**任何動作都不能出現不合理的關節角度**——手腕往後折、手掌接在前臂中段而不是袖口、手肘反折、換手圖後手腕對不上袖口。用正式 rig 每 0.12 秒渲染全部動作排成表逐張看，數字和檢查器不能代替；修法優先改 IK 目標讓前臂帶方向（手腕偏移 ≤20°），舉手過頭的動作改用直接 key 上臂／前臂，不靠兩節 IK（手肘會翻一圈）。
 - Stone 補充（2026-10-30，相撲猴腿「有東西被切掉」「腳還是亂切一通」）：**修關節形狀（例如膝蓋兩顆球）不得用直線、多邊形或弦切削掉輪廓。**被削的肢體會變直筒，留下直角、階梯與缺口，小腿肚、大腿下緣等肌肉一起消失（補畫 v5 的 MG／FG 大小腿就是這樣）。要修就重畫連續、自然收窄的有機輪廓：關節處收進相鄰部件下，離開關節後平滑接回原稿的肌肉線條。每次改輪廓後：(1) 每層 alpha 和修前原稿相減，逐塊看被移除的區域是不是該移除；(2) 合成圖與每個動作的最大彎曲格上不得有直線邊、尖角或缺口。**一隻角色被點出某部位有問題，同一部位在所有角色（MG 與 FG）都要一起查、一起修**，不能只修被點名的那隻。
 - Stone 補充（2026-11-07，Turf War 打手＋老大「手肩膀這邊還是有黑線分離感」）：**身體層上畫了袖肩（外套鼓包、襯衫肩頭）時，壓在手臂層上的那段外框墨線就是「重疊處描邊」**——出拳伸直時橫在袖子上變一條黑線。查法：身體層描邊染紅、手臂層描邊染藍，逐格看紅線是否夾在兩塊同色布料中間。修法：(1) 只把「靜止時底下就是手臂」的那段墨線＋邊緣陰影補成相鄰布料色，alpha 不動（對背景的外輪廓保留墨線，不可切）；補色用附近淺色布料的正規化模糊，邊緣羽化，不可用 inpaint 抹出灰斑；(2) 網格角色在重疊區讓身體層**直接用手臂層同一點的最終權重**（兩層同一變形），否則藏在肩包下的袖子轉得比肩包多、舉手時從邊緣滑出。同步範圍只到上臂的肩膀半段、前臂份額不要抄（會拉腋下外套、壓扁肩包頂），每次改權重都跑三角形面積閘門並和上一版比最大拉伸。改了圖層要重寫 full.png、重出商店圖。範例：`wp/apps/TurfWar/design/rebuild_20261023/fix_shoulder_ink.py`＋`build_mesh_cast.py` overlap sync，證據 `design/qa/shoulder_20261107/`。
+- Stone 補充（2026-11-11，相撲猴「變成手有缺角」）：**修一個部件，會被它露出來的鄰居也要查。**拿掉軀幹腋下的尖片後，原本被擋住的上臂手肘凹口在出拳時露出來。隱藏區被露出的邊也算輪廓，用一條樣條曲線重畫，不可直線切。交件／上傳前，用上一個發布版和新版的逐格渲染跑 `game-reskin/scripts/silhouette_diff.py`（每一塊身體變背景／背景變身體都裁成前後並排），按部位分群後每一群都要看過、確認是有意的改動。
 - 逐一檢查**所有交付動作**（spine-motion 預設六動作也須全看），包含起終格、過渡／中間格、最大彎曲與伸展。重點看肩、肘、頸、髖、膝、腕；靜態疊圖、檢查器 PASS 或流暢度 100 都不能代替實際渲染。檢查器不支援此 rig 格式時不得當作通過。
 - 先修造成缺陷的來源拆層、遮擋區補繪、權重或 rig。不得靠縮小動作／角色、加遮擋或挑好看的靜態格掩蓋；修正後重看受影響動作。合理動作預算仍須通過完整表演驗收。
 - 已整合遊戲須在桌機與直式手機實際試玩，包含 MG／FG、角色反應、轉場與 feature cut-in，檢查破口、殘影、裁切與接縫；保留實際截圖、動作預覽及新舊對照。
@@ -372,6 +373,15 @@ URL parameters the game receives (`stateUrlDerived`):
 
 - `social=true` forces English and forbids betting terminology everywhere the
   player can read.
+- **Use the shared legal notice when the worktree provides it:**
+  `packages/state-shared/src/legal.ts` exports `LEGAL_NOTICE`; render that
+  constant on the info page rather than retyping it. Its corrected trademark
+  line is `TM and © 2026 Engine.`, and its player-facing wording uses
+  "wins/plays/rounds" so it also works in the social build. Existing shipped
+  games with literal copies remain subject to the house rule on live games.
+  When checking this copy, include imported `.ts` constants in the text audit;
+  a guard that only scans `.svelte` files can miss them. Prove the guard catches
+  a known bad string before treating a clean run as evidence.
 - Replay is a GET to `/bet/replay/{game}/{version}/{mode}/{event}`; nothing is
   wagered and `endRound` is skipped, so a round can be replayed repeatedly.
 - Book amounts and `payoutMultiplier` are quoted against the **base** stake, not
@@ -380,6 +390,11 @@ URL parameters the game receives (`stateUrlDerived`):
   switching to French must not turn `$1,000.00` into `1 000,00 $US`.
 - Amounts in URL parameters are in API units: 1,000,000 = 1 coin. A launcher
   `balance=100000000` seeds 100 coins, not 100 million.
+
+For payout-shape tuning and optimizer variance, read
+[math-retarget.md](../game-reskin/references/math-retarget.md), including its
+pre-run noise check and historical Go Boomana case. Historical run counts,
+timings and scaling constants are not defaults for another optimizer revision.
 
 ## Shipping a new game
 

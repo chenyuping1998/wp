@@ -87,6 +87,13 @@ export type MergeGroup = {
 	frames: MergeFrame[];
 	/** the wide reel is drawn as one strip from here until it stops */
 	panelFrom: number;
+	/**
+	 * Every merge of this block in order, with when it happens (seconds after the
+	 * spin starts): framed ones at their frame, the unframed two-column ones with
+	 * the step they belong to (at 0 before the first frame). From `at` on, the
+	 * merge's columns spin as ONE wide reel of `width`-sized symbols (Blocks.svelte).
+	 */
+	spans: { at: number; cols: [start: number, width: number] }[];
 	/** when the whole block stops, seconds after the spin starts */
 	end: number;
 };
@@ -160,7 +167,17 @@ export function planMerge(bars: RevealBar[], random: () => number, reelCount: nu
 		const naturalEnd = normalStopTime(bar.reel);
 		const end = frames.length ? Math.max(naturalEnd, frames[frames.length - 1].at + STOP_AFTER_LAST_FRAME) : naturalEnd;
 		for (const frame of frames) if (frame.until === Infinity) frame.until = end;
-		groups.push({ reel: bar.reel, size: bar.size, frames, panelFrom: frames.length ? frames[0].at : 0, end });
+		const spans: MergeGroup['spans'] = [];
+		let k = 0;
+		let t = 0;
+		for (const step of steps) {
+			for (const merge of step) {
+				if (merge.tree !== tree) continue;
+				if (merge.size >= REF_TIMING.mergeFrameMinSize && k < frames.length) t = frames[k++].at;
+				spans.push({ at: t, cols: merge.cols });
+			}
+		}
+		groups.push({ reel: bar.reel, size: bar.size, frames, panelFrom: frames.length ? frames[0].at : 0, end, spans });
 
 		const delay = Math.max(0, end - naturalEnd);
 		extraCells[bar.reel] = delay * (REF_TIMING.reelSpeed / REF_TIMING.refCell.height);

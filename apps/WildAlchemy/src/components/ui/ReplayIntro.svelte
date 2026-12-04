@@ -189,10 +189,17 @@
 		overflow-y: auto;
 	}
 
+	/* The card is a column whose rows block is the only part that may shrink or
+	   scroll: the Start button and the footnote always stay on screen. On a
+	   pop-out S window (400×225) the button used to sit below the fold of an
+	   internally scrolling card, so the replay could not be started — Stake
+	   review 2026-11-17, "does not correctly support replays in Popout S view". */
 	.replay-card {
 		width: min(24rem, 100%);
 		max-height: 100%;
-		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 		box-sizing: border-box;
 		padding: 1.25rem;
 		border-radius: 14px;
@@ -206,6 +213,7 @@
 
 	.replay-badge {
 		display: inline-block;
+		align-self: center;
 		padding: 0.2rem 0.7rem;
 		border-radius: 999px;
 		background: var(--capo-gold);
@@ -223,6 +231,9 @@
 	}
 
 	.replay-rows {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
 		margin: 0;
 		padding: 0.85rem;
 		border-radius: 10px;
@@ -273,6 +284,7 @@
 	}
 
 	.replay-start {
+		flex: none;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -314,5 +326,61 @@
 		margin: 0.7rem 0 0;
 		font-size: 0.7rem;
 		opacity: 0.6;
+	}
+
+	/* Short landscape windows (pop-out S is 400×225): the six rows go into a
+	   3×2 grid, the heading shrinks to one line, and everything fits without
+	   scrolling so the whole summary and the Start button are visible at once. */
+	@media (max-height: 420px) {
+		.replay-backdrop {
+			padding: 0.4rem;
+		}
+		.replay-card {
+			width: min(34rem, 100%);
+			padding: 0.5rem 0.7rem 0.45rem;
+			border-radius: 10px;
+		}
+		.replay-badge {
+			font-size: 0.55rem;
+			padding: 0.1rem 0.5rem;
+			vertical-align: middle;
+		}
+		h2 {
+			margin: 0.15rem 0 0;
+			font-size: 1rem;
+		}
+		.replay-rows {
+			margin-top: 0.4rem;
+			padding: 0.3rem 0.4rem;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			grid-auto-flow: row;
+			gap: 0.2rem 0.5rem;
+			text-align: center;
+		}
+		.row,
+		.row.spacer,
+		.row.highlight {
+			margin: 0;
+			padding: 0.2rem 0.25rem;
+			flex-direction: column;
+			justify-content: center;
+			gap: 0.05rem;
+			font-size: 0.68rem;
+			line-height: 1.15;
+		}
+		.big {
+			font-size: 0.8rem;
+		}
+		.replay-start {
+			margin-top: 0.4rem;
+			padding: 0.4rem 0.8rem;
+			font-size: 0.9rem;
+			border-radius: 8px;
+		}
+		.replay-foot {
+			margin-top: 0.25rem;
+			font-size: 0.58rem;
+		}
 	}
 </style>

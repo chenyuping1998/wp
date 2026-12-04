@@ -40,17 +40,21 @@
 	 * here the same outward order is kept but every cell gets its own turn, at
 	 * least STEP apart, and its own charge before the outcome. The whole sequence
 	 * is capped so a free-game board full of persons still moves.
+	 *
+	 * 2026-11-12 Stone 「施法後揭曉的速度可以快一點點」: about a quarter quicker
+	 * (step MG 0.42 -> 0.32, FG 0.32 -> 0.24, caps 4.0/3.2 -> 3.0/2.4 s, charge
+	 * 0.45 -> 0.36, hold 0.6 -> 0.45); the order and the per-cell charge stay.
 	 */
 	const REVEAL = {
 		/** seconds between one cell's charge and the next */
-		step: { basegame: 0.42, freegame: 0.32 },
-		minStep: 0.2,
+		step: { basegame: 0.32, freegame: 0.24 },
+		minStep: 0.16,
 		/** the charge-to-charge spread never exceeds this many seconds */
-		spreadCap: { basegame: 4.0, freegame: 3.2 },
-		/** the reference's per-cell In clip */
-		charge: REF_TIMING.reveal.in,
+		spreadCap: { basegame: 3.0, freegame: 2.4 },
+		/** each cell's charge before its outcome (the reference's per-cell In is 0.45) */
+		charge: 0.36,
 		/** covered and churning before the first cell charges (reference 1.1 s; the per-cell charge now carries the suspense) */
-		hold: 0.6,
+		hold: 0.45,
 		/** after the last outcome, before the line pays start */
 		settle: 0.35,
 		success: 0.4,

@@ -22,6 +22,7 @@
 	import { CAST_PREFIX, loadCast, type CastMeasure, type CastWho } from '../game/castRig43';
 	import { stateGame, type CastCue } from '../game/stateGame.svelte';
 	import { uiTheme } from 'components-ui-pixi';
+	import { barBoost } from './ui/mummyBarGeometry';
 
 	type Props = {
 		who: CastWho;
@@ -193,7 +194,7 @@
 		// and never behind the bet bar or its dial. The bar lives in the standard box (not at the canvas bottom
 		// on 4:3), so the floor is taken in standard units.
 		const toCanvasY = (y: number) => std.y + (y - std.height * std.anchor) * std.scale;
-		const floor = toCanvasY(std.height - uiTheme.barHeight - DIAL_RISE);
+		const floor = toCanvasY(std.height - uiTheme.barHeight * barBoost(canvas) - DIAL_RISE);
 		const feet = Math.min(top + measure.height * natural, floor);
 		// and the highest thing it ever reaches for (the raised flask, the hop) stays under the corner logo:
 		// on wide, short windows the figure gives way rather than the logo
