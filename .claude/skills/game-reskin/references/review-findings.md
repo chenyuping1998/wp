@@ -1,5 +1,24 @@
 # What review actually raises — fix these before submitting, not after
 
+## Sumo Monkey，2026-11-30 收到：玩法深度、美術品質、動畫三項再度退件
+
+Stone 的截圖標籤：**Limited gameplay depth / Low quality assets / Poor animations**。
+
+> "The background is too static, and character animations could be improved."
+>
+> "Board/symbol animations could be improved. Character animations could be improved."
+
+本輪唯讀核對平台最新 front v47 / math v1，未核准；**評語截圖沒有審查引用版號**，不能宣稱已確認審的是 v47。
+診斷：`wp-banandit/apps/SumoMonkey/design/qa/review_1130/退件診斷.md`。本輪未改產品或發布。
+
+- 現行符號排程每 1.4 秒一格，20 格輪一遍要 **28 秒**；12 套逐格演出齊備仍可能讓短時間的普通遊戲很靜。檢查器覆蓋動作不等於玩家看到動作，應看完整盤面與普通轉動。
+- 直式關掉觀眾／旗幟，FG 又關掉燈籠；390×844 的流蘇中心經 cover 後在 x 約 −11.9 / 401.9，僅邊緣可能露入。不能以場景裡「宣告了多少物件」當可見動態數量。
+- 兩段評語都點名角色。v47 已有 ready／ready_up，但日常動作與事件差異仍需整段對照；沒有證據指向特定關節或圖層。
+- 「玩法深度不足」本輪沒有更具體說明。先量收集／升級的可見頻率與差異，不能未查真 book 就推定應改 RTP、最高獎或整套數學。
+- 晚載入的旗幟可以重現 effect 不再更新，但目前素材 preload:true、掛載在預載之後；這是潛在分支問題，**未證實是當前退件原因**。記錄要分清已觀察的現象、程式計算與推測。
+
+---
+
 Hot Miami took **four submissions**. Three rejections, then a pass — followed by
 **two rounds of items to clear before going live**. Almost none of it was game
 design.
@@ -170,6 +189,75 @@ flex column where only the rows block may shrink, `@media (max-height: 420px)`
 puts the rows in a 3×2 grid; the bar uses 3×2 on tiny landscape as in portrait.
 Always run the replay link at 400×225 before submitting
 (`new-games/wild-alchemy/qa/qa1117_replay.mjs --size 400x225`).
+
+### 3d. Replay must look like Stake's example card (Delft Tulips, 2026-12-03)
+
+> "Please ensure that the replay behavior and presentation closely resemble the
+> provided example screenshot and that all required information is clearly
+> visible during the replay."
+
+Same review raised EGP again ("shown as EGP throughout the game") — the old
+`ج.م` row from §3a's note, never ported out of wp-alchemy.
+
+The example: REPLAY badge, title "Bet Replay", rows **Mode / Base Bet / Cost
+Multiplier / Total Bet Cost / Payout Multiplier / Total Win** (all six always —
+`1x` and a `0.1x` win are shown, not hidden), a **▶ Start Replay** button and
+"This is a replay of a previous bet round. No bets will be placed." Delft's
+themed pixi plaque (REPLAY + win, one cost line, rows dropped at 1x / 0) failed.
+Stake.us wording, exactly: Base Bet → **Base Play**, Cost Multiplier →
+**Feature Multiplier**, Total Bet Cost → **Total Play Worth** (not WA's "Total
+Play Amount"), Payout Multiplier → **Final Multiplier**.
+
+Fix (`wp-obsidian/apps/ObsidianSun/src/components/ReplayIntro.svelte`): DOM card
+mounted after `</App>`, shown only once the loading screen is gone, rows also
+published to `stateReplay.summary`; `MummyBar.svelte` draws them as a 3×2 grid
+(column pairs) in place of balance + bet box while a replay is up. Replay keys
+in `game/i18nText.ts` (16 langs). `check_social_words.mjs` listed only
+`components/ui/ReplayIntro.svelte` — a card at another path was never scanned;
+add the real path and prove it with a negative control. Every unreleased tree
+with a themed replay card or the Arabic EGP row needs the same port.
+Hypno Monkey (the only other unreleased game without the six rows, preflight
+A20) got it 2026-12-04, front v28: same DOM card, `customLayoutOwnsReplay` in
+wp-hypno's components-ui-pixi, the bar's 3×2 rows. The card brings component
+CSS, so the rebuild also changes `_app/immutable/assets/style.*.css` — stage and
+upload those too (`docs/review-port-1204/port.py --css`), or the package ships an
+unstyled card. Same build: Medusa-family `EntryReveal.svelte` wrapped its
+full-canvas veil in a 0.72 MainContainer → a hard-edged black block over the
+top-left 72 % for ~1 s on every open (Delft self-check 11-23 fix: draw it at the
+stage root). Only Medusa-family games draw that veil; the GoBanandit / Bounty
+ones reveal per board column in board coordinates and are fine.
+
+### 3e. Replay Total Win rounded to the stake's 2 places (Sumo Monkey, 2026-12-04)
+
+> "The Total Win amount in Replay Mode is incorrectly rounded to 0.01 SC instead
+> of displaying the actual win of 0.0050 SC. Please ensure that win amounts are
+> displayed with up to four decimal places where necessary."
+
+Reviewer's case: base replay, 0.01 XEC stake, 0.5x → 0.005 SC. Sumo's
+`ReplayIntro.svelte` called `numberToCurrencyString(totalWin)` (default 2 = the
+stake rule), so the card and the bar's replay row both read 0.01 SC. Static
+Shift, Tunnel Teller, Hard Time and Hairpin Heat already passed
+`WIN_MAX_FRACTION_DIGITS`; Sumo's card was written separately and missed it.
+Fix: `numberToCurrencyString(totalWin, WIN_MAX_FRACTION_DIGITS)` for the Total
+Win row only — Base Play / Total Play stay at exactly 2 (§ Capo 10-14). Shows
+"0.005 SC" (as many places as needed, max 4), not padded "0.0050".
+Check: replay link with `currency=XEC&social=true&amount=10000` and a 0.5x book
+(stub `event=<id>`), at 800×600 and 400×225; card and bar row both read 0.005 SC.
+
+The same thread raised the currency table again (issue 219, "only XGC, XSC, and
+XEC should be displayed as GC, SC, and SC"): wp-banandit still had the old
+table (Arabic EGP, DKK "KR", PEN after, no AUD … XCD / crypto / XRC / WRW).
+Ported 2026-12-04 and re-compared with the docs page that day: 85 rows, 0
+differences (XRC and WRW are listed as SC on the page). Trees still on the old
+table: wp-hypno, wp-bounty, wp (and wp-dragon, live). Staged packages checked
+2026-12-04 (`grep -rl ج.م upload/<Game>/frontend`): Pickle Panic, Static Shift,
+Tunnel Teller, Hypno Monkey, Hairpin Heat and Hard Time all still carried the
+old table — a tree being fixed is not the package being fixed. Same day: Pickle
+Panic front v25 (also its replay card, same 2-place bug), Static Shift v23,
+Tunnel Teller v12, Hypno Monkey v27, Hairpin Heat v13 rebuilt and published
+(`docs/review-port-1204/`); Hard Time source fixed, package held (unfinished
+11-27 work staged). Now gated: preflight A18 / A19 / B14 (house-rules H1c). Delft and Wild Alchemy (approved) show
+the replay win the same way (`WIN_MAX_FRACTION_DIGITS`, 0.005 not 0.0050).
 
 ### 4. The store tile: one character, and mind what goes on top
 
@@ -615,6 +703,42 @@ Lessons:
   loosening the rule: a colours-per-opaque-pixel cut-off that clears the rope also clears Hard Time's genuinely flat
   low-pay suits.
 
+## Sumo Monkey, 2026-11-26: "Poor animations" only, on front v43 (Low quality assets gone)
+
+Comment: "Board/symbol animations could be improved. Character animations could be improved." The 11-23 review of v28 had
+no animation tag, so v43 was filmed beside v28 with the same books (`SumoMonkey/design/qa/review_1126b/`, diagnosis
+`診斷_1126b.jpg`; tools `pair.py` side-by-side, `region_energy.py`).
+
+| what the reviewer saw on v43 | fix (front v44) |
+| :-- | :-- |
+| win ring: the v43 painted rope was ivory on ivory tiles over a plank grid — fainter than v28's code-drawn copper frame | the same painted rope recoloured to the royals' salmon (multiply, ink twists stay) and 1.6x thicker; Stone picked it from three in-game 1:1 options |
+| winners: the inherited move at 30 % swell (~1.1x); the royals — nine wins in ten — showed only a paper flash | own pop (dip, 1.3x snap, 1.13x breathing hold) scaled down by the number of lit cells; royals swing on their rope loop; a drawn twirl for the five royals (Codex, blank faces, shipped lettering laid back on) |
+| FS trigger: salt, then ~2 s still, three faint passes of the Scatter move, ~2 s still (≈ 8 s) | Scatters pop and act at once, frame impact, second pass with the burst: ≈ 3.8 s, nothing still |
+| cast: by the maths 97 % of base spins showed only the idle (sway under 2x, nothing on a dead spin); drawn moves only on big wins | a move on every win as it lights (punch < 1x, drawn pump ≥ 1x), skipped when the spin goes on to a cued move; shadow-boxing when idle |
+
+Lessons:
+- **Measure "how often does the character visibly move" from the lookup table, not from the big-win film.** A reviewer
+  plays mostly dead and small spins; a game whose drawn moves start at 2x shows them on ~3 % of spins.
+- **A "painted part" swap can lose the signal.** v43 replaced a code-drawn frame (border effects) with painted rope and
+  the rope matched the tile colour. Compare the replacement 1:1 against what it replaced before shipping; recolour the
+  painted part rather than going back to code strokes.
+- **Shrinking a move to stop a heap leaves no move.** Scale the pop by the number of lit cells instead of a flat 30 %.
+- **A reaction added at the win must not delay cued moves.** Drawn moves are never cut, so a pump at winInfo pushed the
+  big-win stomp off the plaque in the design; look ahead in the book to the next reveal and skip the reaction when a cued
+  move follows. Check with a per-frame probe of clip/drawing timing against the previous build.
+- **Drawn turns of a lettered card: draw it blank, lay the shipped face back on.** Generated letters never match; the
+  face squashed to the drawn face width (board minus its thickness strip) reads as the same card turning. Additive paper
+  flashes turn blank backs white — switch them off for those drawings.
+- **Register drawn acts on the part the eye reads, not the whole box.** v44 fitted the generator's rest drawing to the
+  shipped box (rope + plaque); its bows were taller, so the plaque was up to 43 px short and jumped at the swap back to
+  the shipped art — published, then caught on a 3x crop of the swap and fixed in v45. Fit the face per axis, scale the
+  rope / bow rows separately onto the shipped rows, stand every drawing on the edge that never moves (the plaque's
+  bottom). Always look at the LAST drawing next to the rest art at 1:1+ in game before shipping.
+- **A new pose bares what the old ones hid.** The spin crouch (front v46, every spin) spread the thighs and showed
+  detached fur specks floating off the inner thigh edges, hidden under the other thigh since the 11-09 split. Zoom the
+  deepest frame of any new clip at 3-4x on every joint and gap; clear only detached components in that zone, in the
+  layer, the Spine image and the runtime crop together.
+
 ## When the game and the Game Info disagree, check WHICH ONE is wrong
 
 Review will report the contradiction, not the cause. Twice on this game the text
@@ -699,3 +823,108 @@ A green `run.py` proves internal consistency, not that your mechanic's own rules
 hold. `check_math_bundle.py` checks RTP, counts and payout hashes — also not
 your mechanic. Nothing in the toolchain checks the thing your Game Info promises
 the player.
+
+## Hairpin Heat, 2026-11-27: "Poor animations" only, on front v3 (a Bounty Blade reskin; Bounty v16 passed 2★)
+
+No comments, no score shown (`get_conversation`: ratingProgress complete, averageRating 0). Filmed the packaged v3 beside
+the packaged Bounty v16 with matching beats at 110 ms (`new-games/hairpin-heat/qa/review-1127/`, diagnosis
+`診斷_1127.jpg`, tools `film.mjs` / `hitch.mjs` / `cast_freq.py`). Same machine and code, so every gap is something the
+reskin replaced:
+
+| beat | Bounty v16 (passed) | Hairpin v3 (rejected) |
+| :-- | :-- | :-- |
+| side figure's big reaction | 14 hand-drawn drawings (draw the sword up / throw) | rig win_big = a fist at the waist (the brief kept one hand on the hip, the other below the shoulder) — also on the FS cards and big-win screens |
+| main feature reel | a full-reel character rises and throws, blades hit cells | a one-cell car drives ~0.35 s, mostly under smoke |
+| duel | two full-reel characters face off, cut, the loser falls | two tiny cars side by side (~10 px wide on a phone) |
+| commonest win | dark board, gold frame, gold line | pale lit cells on pale dimmed cells, thin pale line |
+
+Not gaps: both games' big-win screens stand nearly still; not jank either (cold cache, CPU ×4: worst frame 83 ms).
+Stone fixed only the first row, hand-drawn (front v4): driver whips his cap off and waves it, rival pulls a chequered flag
+from behind her back and waves it (`art/2026-11-27-big-reactions/`, frame-animation.md method).
+
+Lessons:
+- **A reskin's "same machine" is not the same show.** List every beat where the sibling had a drawn character performing
+  and the reskin put an object or a rig in its place; those are the first suspects for "Poor animations".
+- **A side rig built to be safe ends up still.** Constraints that keep joints clean (hand on hip, arm below shoulder, feet
+  planted) leave every clip looking like the rest pose. Give the figure one drawn big move; measure how often it shows
+  (here 7.4 % of base spins) and reuse it on every card the figure stands on (CardCast `again`: replay while the card waits).
+- **Drawn props go to the outer side of the side band.** The band mask cuts at the frame edge; a flag waved toward the
+  board came out as a bare stick. Wave outward, or count the reach ('fit').
+- **A prop must leave the way it came.** The generator's last in-between kept the flag in her hand and it vanished on the
+  rest drawing; draw it being put away and play the start backwards.
+- **Count the drawn top against real ceilings only** (portrait board frame, FS counter): open sky above a landscape figure
+  should not shrink it. Even then, shrinking to fit a raised prop changes an approved cast size (front v4: the rival 16 %
+  smaller in portrait FG and TITLE CHASE landscape) — Stone chose a LOW variant on the same sheet instead (front v5): size the
+  figure by the rig alone and play the variant whose drawings never rise above the rest drawing where the high one does not
+  fit. Compare cast sizes against the reviewed build in every layout before shipping a placement change.
+- **Never import a helper from a pipeline script** (`process.py` re-ran the whole symbol-frame pipeline on import). Copy
+  the function; after such an accident re-export to a temp folder and compare with the game files pixel by pixel.
+
+## Hairpin Heat, 2026-12-03: "Low quality assets" x2, "Poor animations" x2, "Poor bet UI bar"; "The line and symbol win animations lack polish." (front v10)
+
+Second rejection (the first, 11-27 on v3, was Poor animations only). Reviewed v10 = the 12-02 full-reel features, dark
+board, hand-drawn WILD pennant and FG cards. Filmed the packaged v10 in slow motion (`new-games/hairpin-heat/qa/review-1203/
+tools/film_prod.mjs`, Tunnel Teller's clock-slowing screencast), diagnosis `診斷_1203.jpg`. The win code is Bounty Blade's
+(passed 2★), so "same as the approved sibling" was the finding, not a pass: Tunnel Teller's 12-02 table was the checklist.
+
+| what v10 did | fix (front v11) |
+| :-- | :-- |
+| `Board.svelte` REPLACED `winningCells` with each reel's cells as the runner reached it: a cell lit on reel 1 finished its own 970 ms hold, was no longer in the list and stood down (opaque dark tint) while reels 3-5 were lit; the board only came back when the last reel finished, all at once, with lines and plates left on the bright board for ~1.5 s | one show owns its cells (`game/winShow.svelte.ts`): registered up front, lit in the runner's wake, ONE release for all (first cell's 970 ms or the last cell's drawn act, whichever is later), 220 ms ease back; lines and plates fade with them; volleys ADD to the dim list |
+| lit cell = deep card + additive warm glow + gold wash (muddy beige), code-drawn keyline + two beads | the card's own frame relit gold (painted, `win_frame.png`), a painted comic ray burst on the card under the symbol, comic star glints, dip-pop-settle, smaller when 6+ cells light |
+| four Graphics strokes per line in Bounty's colours (gold / cream / white: four lines unreadable), a tinted glow dot as runner | a MeshRope with a painted cream stripe tinted per line (racing colours, neighbours far apart in hue), a little side-view race car drives each line |
+| value plate on the last winner's face | first non-paying cell further along the line, else the nearest non-paying cell in the last cell's reel: stub scan 89.5 % -> 0 % of plates over a winner (sparse boards), 94.8 % -> 14 % (9+ paying cells) |
+| A K Q J (the commonest win) had no move of their own | drawn win-only acts (Codex sheets, 4 per sheet with a rest drawing each; registered by each sheet's own rest drawing, columns split by blob centroid) |
+| duel lane plates, duel / extra-lap reel frames, the reveal frame, the cap plate: code-drawn (D8) | painted parts made from the game's own art (value tag recoloured red/blue, the relit card frame as a nine-slice, the amount plate) |
+| bet bar: flat plate with grey dots, code-drawn BET box, a white "level" bar under the stake | a painted 1950s dashboard: enamel plate with chrome trim and screws, a chrome-bezel BET window, cream arrow keys; the level bar dropped |
+| deep cards: flat fills | a tone-on-tone chequer in the picture field (Stone picked A of three) |
+
+Lessons:
+- **Never let a per-reel volley own the dim list.** A win that lights reel by reel has to hold every lit cell until one shared
+  release, or the early cells go dark mid-show. Grep: `winningCells = symbolPositions.map` (12-03: the Bounty-family apps in
+  wp-alchemy / wp-banandit all have it; only Hairpin Heat was changed — the others are live or not asked).
+- **A pixi-svelte child inside `{#if}` mounts later and is appended on top** of its siblings: the first burst covered the
+  symbol. Give layered children explicit `zIndex` (the parent sorts on add).
+- **pixi-svelte `Sprite`: a `scale` prop overrides `width`/`height`** (the arrow keys came out at the texture's 128 units).
+- **Measure the plate rule over every book**, not on the three filmed boards (`plate_scan.py`).
+- `check_review_tags.py` reported 0 Poor animations on v10 as on Tunnel v7; it cannot see a win that is one wash and a hairline.
+
+## Tunnel Teller, 2026-12-02: "Poor animations" x2, "The symbol win animations could be improved." (front v7)
+
+A 彩虹寶庫 (hold-and-win) remake forked from Pickle Panic; its `Symbol.svelte` was rewritten in the greybox pass and the
+win was never upgraded from it. Filmed in slow motion (`new-games/tunnel-teller/review-1202-symbol-wins/tools/film.mjs`:
+the page's clocks run at 0.25x and the compositor is screencast, ~240 game frames/s) beside Bounty Blade v16 (passed);
+diagnosis `診斷_1202_圖騰中獎.jpg`, report `REPORT.md` there.
+
+| what the reviewer saw on v7 | fix (front v8 with math v3, published 12-02; rhythm unchanged: each presentation still the reference's 1.0 s) |
+| :-- | :-- |
+| lit cells: a ±8 % sine, no hit, no flash; losers at alpha 0.4 faded toward the cream paper, so cream winners sat on a pale board | losers tinted toward the ink; winners dip 0.9 → 1.3 → settle 1.12 (x0.8 / x0.65 when 6–8 / 9+ cells light), additive flash, the painted ray burst in its own layer under all winners, four painted glints |
+| code-drawn outline + thin line (border effects) | the cards' own wooden frame recoloured gold (`design/win_1202/build_win_parts.py`); the painted spark runs each line and the cells light in its wake (reel r at 30 + 60r ms) |
+| the three lows and the prize ore had no move of their own; the highs' drawn acts were small (flame flicker) | drawn win-only eights for the lows and the prize ore (rock splits on a gold core, gear turns a tooth, coil springs, a glint runs the bezel); the highs' acts at 1.25x so reel 5's ends inside 1.0 s |
+| the amount plate at the board centre covered the winners (the prize ore half hidden) | the plate stands on the row whose middle three cells hold fewest winners |
+| after the 1.0 s presentation the board stood still; the idle replay redrew lines only | the replay relights the cells (hit, flash, act, spark) every 1.6 s; its acts never hold the next spin; idle acts start only if they finish before the next show |
+
+Lessons:
+- **A screenshot loop cannot judge a 1-second beat.** `Page.captureScreenshot` on this Mac takes ~350 ms: the whole v7 win
+  was three frames. Slow the page's clocks (performance.now, Date.now, rAF timestamps, setTimeout/setInterval) and
+  screencast instead.
+- **`check_review_tags.py` reported 0 "Poor animations" on v7.** It cannot see a win that is only a small sine. Until it
+  can, measure the win against the passed sibling's numbers (peak scale, flash, per-symbol move) by hand.
+- **Fading losers toward a light board hides the winners.** Dim toward the ink (tint), not with alpha over a pale well.
+- **Many lines at once heap up**: thinner lines and a smaller pop when many cells light; check the busiest real book.
+- **A winning cell is a different component instance from the resting one** (this codebase: `SymbolWrap` draws a cell in the
+  unmasked layer only while its state is 'win'). A release ease written in the win instance never plays: the cell is
+  remounted at rest the frame the state changes (filmed: 1.12 -> 1.0 in one frame). Keep the cell in the win layer for the
+  release, decided in the same derivation as the layer (`ReelSymbol.svelte` `inWinLayer`); an effect that sets a flag runs
+  after the layer switch and comes too late. A first-render `winAt` of -Infinity also means "the win started long ago" in a
+  fresh instance: anything computed from it before its effect runs must be harmless.
+- **Measure act completeness passively and filter by state.** The DEV frame log now records the cell state; a win act that
+  is still running when the log is read is not a cut (`tools/actlog.mjs` marks it). Landing fragments are a separate thing.
+- **Generated framed cards come back taller than the square card** (1659x948 sheets, cards ~0.77 wide/high) while the subject
+  is not squeezed: scale the subject uniformly from its width in the near-rest drawing, use the game's own frame and field
+  pixels, and colour-match only the clusters the game art has (the rock has no gold: matching its "mids" turned the gold
+  core olive).
+- **An anticipation frame drawn under the reels is invisible.** Tunnel's two-dynamite tease (code-drawn rounded rect + pale
+  fill) sat in the wells layer under the spinning strips and showed only as a hairline between them; it was one of the
+  two expectation beats Stone asked to amplify. Draw the tease over the running reel (painted frame, sparks, embers),
+  darken the stopped cells and the wells under them except the trigger symbols, and start it only once the reels before
+  the first teasing reel are down (front v9).

@@ -149,7 +149,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		],
 		auto: [
 			'Auto Spin',
-			'Plays a chosen number of rounds automatically. Open it to set the count and any stop conditions; press it again to stop early.',
+			'Opens the rounds panel: choose how many rounds to play automatically, then press START or Spin. Press it again while it runs to stop early.',
 		],
 		turbo: ['Turbo', 'Shortens the spin and win presentations. Lit means turbo is on.'],
 		menu: [
@@ -230,7 +230,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Autospin',
-				'Spielt eine gewählte Anzahl von Runden automatisch. Öffnen Sie es, um die Anzahl und eventuelle Stoppbedingungen festzulegen; erneut drücken beendet es vorzeitig.',
+				'Öffnet die Rundenauswahl: Wählen Sie, wie viele Runden automatisch gespielt werden, und drücken Sie dann START oder „Drehen“. Erneut drücken, während es läuft, beendet es vorzeitig.',
 			],
 			turbo: ['Turbo', 'Verkürzt die Dreh- und Gewinnanimationen. Leuchtet die Taste, ist Turbo aktiv.'],
 			menu: ['Menü', 'Öffnet die Gewinntabelle, diese Regeln sowie die Ton- und Einstellungsoptionen.'],
@@ -305,7 +305,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Giro automático',
-				'Juega automáticamente el número de rondas elegido. Ábrelo para fijar la cantidad y las condiciones de parada; púlsalo de nuevo para detenerlo antes.',
+				'Abre el panel de rondas: elige cuántas rondas jugar automáticamente y pulsa START o Girar. Púlsalo de nuevo mientras está activo para detenerlo antes.',
 			],
 			turbo: ['Turbo', 'Acorta las animaciones de giro y de ganancias. Encendido significa que el turbo está activo.'],
 			menu: ['Menú', 'Abre la tabla de pagos, estas reglas y los controles de sonido y ajustes.'],
@@ -380,7 +380,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Jeu automatique',
-				'Joue automatiquement le nombre de parties choisi. Ouvrez-le pour régler le nombre et les conditions d’arrêt ; appuyez à nouveau pour l’arrêter plus tôt.',
+				'Ouvre le panneau des parties : choisissez combien de parties jouer automatiquement, puis appuyez sur START ou Lancer. Appuyez à nouveau pendant le jeu automatique pour l’arrêter plus tôt.',
 			],
 			turbo: ['Turbo', 'Raccourcit les animations de rotation et de gain. Allumé, le turbo est actif.'],
 			menu: ['Menu', 'Ouvre la table des gains, ces règles ainsi que les réglages du son et des paramètres.'],
@@ -455,7 +455,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Giro automático',
-				'Joga automaticamente o número de rodadas escolhido. Abra-o para definir a quantidade e as condições de parada; toque de novo para parar antes.',
+				'Abre o painel de rodadas: escolha quantas rodadas jogar automaticamente e toque em START ou Girar. Toque de novo enquanto estiver ativo para parar antes.',
 			],
 			turbo: ['Turbo', 'Encurta as animações de giro e de ganho. Aceso significa turbo ativado.'],
 			menu: ['Menu', 'Abre a tabela de pagamentos, estas regras e os controles de som e configurações.'],
@@ -530,7 +530,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Autospin',
-				'Rozgrywa automatycznie wybraną liczbę rund. Otwórz, aby ustawić liczbę i warunki zatrzymania; naciśnij ponownie, aby przerwać wcześniej.',
+				'Otwiera panel rund: wybierz, ile rund rozegrać automatycznie, a następnie naciśnij START lub „Zakręć”. Naciśnij ponownie w trakcie, aby przerwać wcześniej.',
 			],
 			turbo: ['Turbo', 'Skraca animacje obrotów i wygranych. Podświetlenie oznacza włączone turbo.'],
 			menu: ['Menu', 'Otwiera tabelę wypłat, te zasady oraz ustawienia dźwięku i gry.'],
@@ -606,7 +606,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Автовращение',
-				'Автоматически играет выбранное число раундов. Откройте, чтобы задать количество и условия остановки; нажмите ещё раз, чтобы остановить досрочно.',
+				'Открывает панель раундов: выберите, сколько раундов сыграть автоматически, затем нажмите START или «Вращение». Нажмите ещё раз во время игры, чтобы остановить раньше.',
 			],
 			turbo: ['Турбо', 'Сокращает анимации вращения и выигрышей. Подсветка означает, что турбо включено.'],
 			menu: ['Меню', 'Открывает таблицу выплат, эти правила, а также настройки звука и игры.'],
@@ -681,7 +681,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Otomatik döndürme',
-				'Seçilen sayıda turu otomatik oynar. Sayıyı ve durdurma koşullarını ayarlamak için açın; erken durdurmak için tekrar basın.',
+				'Tur panelini açar: kaç turun otomatik oynanacağını seçin, ardından START veya Döndür düğmesine basın. Çalışırken tekrar basarak erken durdurun.',
 			],
 			turbo: ['Turbo', 'Dönüş ve kazanç animasyonlarını kısaltır. Yanıyorsa turbo açıktır.'],
 			menu: ['Menü', 'Ödeme tablosunu, bu kuralları ve ses ile ayar kontrollerini açar.'],
@@ -752,7 +752,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Automaattipyöritys',
-				'Pelaa valitun määrän kierroksia automaattisesti. Avaa se asettaaksesi määrän ja mahdolliset pysäytysehdot; paina uudelleen pysäyttääksesi aikaisemmin.',
+				'Avaa kierrospaneelin: valitse, montako kierrosta pelataan automaattisesti, ja paina sitten START tai Pyöritä. Paina uudelleen käynnin aikana pysäyttääksesi aikaisemmin.',
 			],
 			turbo: ['Turbo', 'Lyhentää pyöritys- ja voittoanimaatioita. Kun painike palaa, turbo on päällä.'],
 			menu: ['Valikko', 'Avaa voittotaulukon, nämä säännöt sekä ääni- ja asetusvalinnat.'],
@@ -826,7 +826,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Putar otomatis',
-				'Memainkan sejumlah ronde pilihan secara otomatis. Buka untuk mengatur jumlah dan kondisi berhenti; tekan lagi untuk berhenti lebih awal.',
+				'Membuka panel ronde: pilih berapa ronde yang dimainkan otomatis, lalu tekan START atau Putar. Tekan lagi saat berjalan untuk berhenti lebih awal.',
 			],
 			turbo: ['Turbo', 'Mempersingkat animasi putaran dan kemenangan. Menyala berarti turbo aktif.'],
 			menu: ['Menu', 'Membuka tabel pembayaran, aturan ini, serta kontrol suara dan pengaturan.'],
@@ -900,7 +900,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Quay tự động',
-				'Tự động chơi số lượt đã chọn. Mở để đặt số lượt và các điều kiện dừng; nhấn lại để dừng sớm.',
+				'Mở bảng số lượt: chọn số lượt chơi tự động, rồi nhấn START hoặc Quay. Nhấn lại khi đang chạy để dừng sớm.',
 			],
 			turbo: ['Turbo', 'Rút ngắn hiệu ứng quay và thắng. Sáng đèn nghĩa là turbo đang bật.'],
 			menu: ['Menu', 'Mở bảng trả thưởng, luật chơi này cùng các điều khiển âm thanh và cài đặt.'],
@@ -971,7 +971,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'オートスピン',
-				'選んだ回数のラウンドを自動でプレイします。開いて回数と停止条件を設定し、もう一度押すと途中で止まります。',
+				'ラウンド数のパネルを開きます。自動でプレイする回数を選び、START または「スピン」を押します。実行中にもう一度押すと途中で止まります。',
 			],
 			turbo: ['ターボ', 'スピンと当たりの演出を短くします。点灯中はターボがオンです。'],
 			menu: ['メニュー', '配当表、このルール、サウンドと設定を開きます。'],
@@ -1036,7 +1036,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'자동 스핀',
-				'선택한 횟수만큼 라운드를 자동으로 플레이합니다. 열어서 횟수와 정지 조건을 설정하고, 다시 누르면 일찍 멈춥니다.',
+				`라운드 패널을 엽니다. 자동으로 플레이할 횟수를 고른 뒤 START 또는 '스핀'을(를) 누르세요. 진행 중 다시 누르면 일찍 멈춥니다.`,
 			],
 			turbo: ['터보', '스핀과 당첨 연출을 짧게 합니다. 불이 켜져 있으면 터보가 켜진 상태입니다.'],
 			menu: ['메뉴', '지급표, 이 규칙, 사운드 및 설정을 엽니다.'],
@@ -1093,7 +1093,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			stepper: ['減少／增加', '在可用的押注級距之間調高或調低押注。'],
 			amount: ['押注金額', '顯示目前押注。點一下可開啟押注選單，直接選擇任一可用級距。'],
 			buy: ['購買獎勵', '開啟特色功能選單，三種免費遊戲功能都可按標示的押注倍數直接購買。確認前會先顯示費用。'],
-			auto: ['自動旋轉', '自動進行選定的手數。開啟後可設定手數與停止條件；再按一次可提前停止。'],
+			auto: ['自動旋轉', '開啟局數面板：選擇要自動進行的局數，再按 START 或「旋轉」。進行中再按一次即可提前停止。'],
 			turbo: ['加速', '縮短旋轉與贏分演出。亮起表示加速已開啟。'],
 			menu: ['選單', '開啟賠率表、本規則，以及音效與設定。'],
 			info: ['資訊', '開啟本遊戲規則。'],
@@ -1153,7 +1153,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'الدوران التلقائي',
-				'يلعب عددًا مختارًا من الجولات تلقائيًا. افتحه لتحديد العدد وأي شروط للتوقف؛ واضغط عليه مرة أخرى لإيقافه مبكرًا.',
+				'يفتح لوحة الجولات: اختر عدد الجولات التي تُلعب تلقائيًا، ثم اضغط START أو «الدوران». اضغط عليه مرة أخرى أثناء التشغيل لإيقافه مبكرًا.',
 			],
 			turbo: ['تيربو', 'يختصر عروض الدوران والأرباح. الإضاءة تعني أن التيربو مفعّل.'],
 			menu: ['القائمة', 'تفتح جدول الأرباح وهذه القواعد وعناصر التحكم في الصوت والإعدادات.'],
@@ -1218,7 +1218,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'ऑटो स्पिन',
-				'चुनी गई संख्या में राउंड अपने-आप खेलता है। संख्या और रुकने की शर्तें तय करने के लिए इसे खोलें; जल्दी रोकने के लिए फिर से दबाएँ।',
+				`राउंड पैनल खोलता है: चुनें कि कितने राउंड अपने-आप खेलने हैं, फिर START या 'स्पिन' दबाएँ। चलते समय फिर से दबाने पर यह जल्दी रुक जाता है।`,
 			],
 			turbo: ['टर्बो', 'स्पिन और जीत की प्रस्तुतियों को छोटा करता है। जलने का मतलब है टर्बो चालू है।'],
 			menu: ['मेनू', 'पेटेबल, ये नियम, और ध्वनि व सेटिंग्स खोलता है।'],

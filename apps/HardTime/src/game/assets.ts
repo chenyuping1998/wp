@@ -1,4 +1,52 @@
 ﻿export default {
+	htH1Frame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f2.webp',import.meta.url).href,preload:true},
+	htH1Frame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f3.webp',import.meta.url).href,preload:true},
+	htH1Frame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f4.webp',import.meta.url).href,preload:true},
+	htH1Frame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f5.webp',import.meta.url).href,preload:true},
+	htH1Frame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f6.webp',import.meta.url).href,preload:true},
+	htH1Frame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h1_f7.webp',import.meta.url).href,preload:true},
+	htH2Frame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f2.webp',import.meta.url).href,preload:true},
+	htH2Frame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f3.webp',import.meta.url).href,preload:true},
+	htH2Frame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f4.webp',import.meta.url).href,preload:true},
+	htH2Frame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f5.webp',import.meta.url).href,preload:true},
+	htH2Frame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f6.webp',import.meta.url).href,preload:true},
+	htH2Frame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h2_f7.webp',import.meta.url).href,preload:true},
+	htH3Frame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f2.webp',import.meta.url).href,preload:true},
+	htH3Frame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f3.webp',import.meta.url).href,preload:true},
+	htH3Frame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f4.webp',import.meta.url).href,preload:true},
+	htH3Frame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f5.webp',import.meta.url).href,preload:true},
+	htH3Frame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f6.webp',import.meta.url).href,preload:true},
+	htH3Frame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h3_f7.webp',import.meta.url).href,preload:true},
+	htH4Frame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f2.webp',import.meta.url).href,preload:true},
+	htH4Frame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f3.webp',import.meta.url).href,preload:true},
+	htH4Frame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f4.webp',import.meta.url).href,preload:true},
+	htH4Frame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f5.webp',import.meta.url).href,preload:true},
+	htH4Frame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f6.webp',import.meta.url).href,preload:true},
+	htH4Frame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h4_f7.webp',import.meta.url).href,preload:true},
+	htH5Frame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f2.webp',import.meta.url).href,preload:true},
+	htH5Frame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f3.webp',import.meta.url).href,preload:true},
+	htH5Frame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f4.webp',import.meta.url).href,preload:true},
+	htH5Frame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f5.webp',import.meta.url).href,preload:true},
+	htH5Frame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f6.webp',import.meta.url).href,preload:true},
+	htH5Frame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/h5_f7.webp',import.meta.url).href,preload:true},
+	htWFrame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f2.webp',import.meta.url).href,preload:true},
+	htWFrame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f3.webp',import.meta.url).href,preload:true},
+	htWFrame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f4.webp',import.meta.url).href,preload:true},
+	htWFrame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f5.webp',import.meta.url).href,preload:true},
+	htWFrame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f6.webp',import.meta.url).href,preload:true},
+	htWFrame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/w_f7.webp',import.meta.url).href,preload:true},
+	htSFrame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f2.webp',import.meta.url).href,preload:true},
+	htSFrame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f3.webp',import.meta.url).href,preload:true},
+	htSFrame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f4.webp',import.meta.url).href,preload:true},
+	htSFrame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f5.webp',import.meta.url).href,preload:true},
+	htSFrame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f6.webp',import.meta.url).href,preload:true},
+	htSFrame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/fs_f7.webp',import.meta.url).href,preload:true},
+	htSWFrame2: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f2.webp',import.meta.url).href,preload:true},
+	htSWFrame3: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f3.webp',import.meta.url).href,preload:true},
+	htSWFrame4: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f4.webp',import.meta.url).href,preload:true},
+	htSWFrame5: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f5.webp',import.meta.url).href,preload:true},
+	htSWFrame6: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f6.webp',import.meta.url).href,preload:true},
+	htSWFrame7: {type:'sprite',src:new URL('../../assets/sprites/hardTimeSymbols/frames1127/sw_f7.webp',import.meta.url).href,preload:true},
 	// jungle-military riveted reel frame (SVG-generated ??see design/generate_theme_jungle.mjs)
 	hmFrameBg: {
 		type: 'sprite',
@@ -238,20 +286,6 @@
 	// Preloaded, unlike most decoration: the LOADING SCREEN draws them, so they
 	// have to be there before the thing that reports them being there. Two small
 	// PNGs (266x819 and 224x775) against a 32MB bundle.
-	// The non-mesh fallback. Cast.svelte sets USE_MESH_CAST = true so this path
-	// never renders today, but it pointed at Capo Nostra's suited boss — so the
-	// one line that would matter if the mesh path were ever turned off was the
-	// wrong man entirely.
-	hmCastGuy: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/hardTimeCast/prisoner.png', import.meta.url).href,
-		preload: false,
-	},
-	hmCastGuyMesh: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/hardTimeCast/prisoner.png', import.meta.url).href,
-		preload: false,
-	},
 	// loading screen: the crossed-arms prisoner who stands beside the board
 	// (2026-10-03; it still showed the retired A-pose cut-out)
 	htLoadingCast: {
@@ -259,40 +293,26 @@
 		src: new URL('../../assets/sprites/hardTimeCast/prisoner_crossed.png', import.meta.url).href,
 		preload: true,
 	},
-	htCastHead: {
-		type: 'sprite',
-		src: new URL('../../assets/castLayers/prisoner_crossed/head.png', import.meta.url).href,
-		preload: true,
-	},
-	htCastBody: {
-		type: 'sprite',
-		src: new URL('../../assets/castLayers/prisoner_crossed/body.png', import.meta.url).href,
-		preload: true,
-	},
 
-	// Spine cast (2026-10-20): both figures on screen at once, warden left of
-	// the board and prisoner right, on one shared idle clock. Built by
-	// design/build_cast_spine.py from the castLayers art above (weighted
-	// meshes, leg IK with the feet pinned, physics on the towel / whistle /
-	// radio cord / keys) - the Iron Jaw recipe, see Cast.svelte USE_SPINE_CAST.
-	htPrisonerSpine: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/htCast/prisoner.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/htCast/prisoner.json', import.meta.url).href,
-			scale: 1,
-		},
-		preload: true,
-	},
-	htWardenSpine: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/htCast/warden.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/htCast/warden.json', import.meta.url).href,
-			scale: 1,
-		},
-		preload: true,
-	},
+	// Cast v6 (2026-11-12, Turf War's v6 recipe): one figure at a time —
+	// prisoner in the base game, warden in free games. Weighted-mesh drawings
+	// built by design/cast_v6/ (compose.py, build_v6.py, motions.py,
+	// finalize.mjs --install); the rig itself (cast.spine.json beside them) is
+	// fetched by CastFigureV6.svelte.
+	htV6PrisonerBody: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/body.png', import.meta.url).href, preload: true },
+	htV6PrisonerTowel: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/towel.png', import.meta.url).href, preload: true },
+	htV6PrisonerArmsUpper: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/arms_upper.png', import.meta.url).href, preload: true },
+	htV6PrisonerForeUnder: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/fore_under.png', import.meta.url).href, preload: true },
+	htV6PrisonerForeOver: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/fore_over.png', import.meta.url).href, preload: true },
+	htV6PrisonerHead: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/head.png', import.meta.url).href, preload: true },
+	htV6PrisonerBlink: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/blink.png', import.meta.url).href, preload: true },
+	htV6WardenBatUpper: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/bat_upper.png', import.meta.url).href, preload: true },
+	htV6WardenBody: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/body.png', import.meta.url).href, preload: true },
+	htV6WardenFreeArm: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/free_arm.png', import.meta.url).href, preload: true },
+	htV6WardenCord: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/cord.png', import.meta.url).href, preload: true },
+	htV6WardenHead: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/head.png', import.meta.url).href, preload: true },
+	htV6WardenBlink: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/blink.png', import.meta.url).href, preload: true },
+	htV6WardenBatFore: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/bat_fore.png', import.meta.url).href, preload: true },
 
 	// (Historical) No Spine cast. The two Spine rigs that sat here (hmCastGuySpine /
 	// hmCastGirlSpine, Hot Miami's man and woman) were registered with
@@ -337,6 +357,10 @@
 		src: new URL('../../assets/sprites/hardTimeUiIcons/soundOff.png', import.meta.url).href,
 		preload: true,
 	},
+	// bet bar v3 (ui/MummyBar.svelte): the spin and turbo glyphs of the same
+	// thin steel set, never registered while the shared bar drew its own
+	htBarIconSpin: { type: 'sprite', src: new URL('../../assets/sprites/hardTimeUiIcons/spin.png', import.meta.url).href, preload: true },
+	htBarIconTurbo: { type: 'sprite', src: new URL('../../assets/sprites/hardTimeUiIcons/turbo.png', import.meta.url).href, preload: true },
 	hmIconAutoSpin: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/hardTimeUiIcons/autoSpin.png', import.meta.url).href,
@@ -407,12 +431,4 @@
 		src: new URL('../../assets/audio/sounds.json', import.meta.url).href,
 		preload: true,
 	},
-	htWardenArmR: { type: 'sprite', src: new URL('../../assets/castLayers/warden/arm_r.png', import.meta.url).href, preload: false },
-	htWardenPropBat: { type: 'sprite', src: new URL('../../assets/castLayers/warden/prop_bat.png', import.meta.url).href, preload: false },
-	htWardenBody: { type: 'sprite', src: new URL('../../assets/castLayers/warden/body.png', import.meta.url).href, preload: false },
-	htWardenArmL: { type: 'sprite', src: new URL('../../assets/castLayers/warden/arm_l.png', import.meta.url).href, preload: false },
-	htWardenDangleChain: { type: 'sprite', src: new URL('../../assets/castLayers/warden/dangle_chain.png', import.meta.url).href, preload: false },
-	htWardenHead: { type: 'sprite', src: new URL('../../assets/castLayers/warden/head.png', import.meta.url).href, preload: false },
-	htWardenDangleMask: { type: 'sprite', src: new URL('../../assets/castLayers/warden/dangle_mask.png', import.meta.url).href, preload: false },
-	htWardenFingersR: { type: 'sprite', src: new URL('../../assets/castLayers/warden/fingers_r.png', import.meta.url).href, preload: false },
 } as const;

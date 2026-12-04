@@ -5,7 +5,7 @@
                  [--palette HEX,HEX] [--docs DIR ...]
 
     APP_DIR         遊戲 app，例如 wp-banandit/apps/SumoMonkey
-    --upload        已 stage 的上傳包（frontend/ math/ thumbnail/ cover/ README.md）
+    --upload        已 stage 的上傳包（frontend/ math/ thumbnail/ cover/ README.md；network 遊戲另有 media/）
     --source-names  來源遊戲的名稱（換皮殘留檢查），逗號分隔，例如 SushiMonkey,Sushi
     --palette       來源遊戲的招牌色（傳給 check_review_tags.py）
     --docs          額外要掃「未成年用字」的需求單資料夾（例如 new-games/<game>）
@@ -125,6 +125,10 @@ def check_assets_same_src(app: Path) -> None:
         for m in re.finditer(r"^\s*([A-Za-z0-9_]+)\s*:\s*\{[^\n]*?new URL\(\s*['\"]([^'\"]+)['\"]", read(reg), re.M):
             by_src.setdefault(m.group(2), []).append(m.group(1))
         for src, keys in by_src.items():
+            # Same-state aliases (SoundOn / MonoSoundOn) are legitimate; they
+            # say nothing about hover. Still reject On sharing with Off/rest.
+            if all(re.search(r"(?:_on|On)$", k) for k in keys):
+                continue
             if len(keys) > 1 and any(re.search(r"(Lit|Hover|Active|_on$|On$|_lit|_hover|Pressed)", k) for k in keys):
                 hits.append(f"{', '.join(keys)} → {src}")
     if hits:
@@ -320,6 +324,135 @@ def check_shared_drift(app: Path) -> None:
     add("INFO", "C1", f"共用 packages 與主 wp 有 {len(out)} 處不同",
         "審核修正常只做在某一棵樹（Deadwood→Banandit 10-05）。送審前對照 review-log 最新一輪逐條確認這棵樹有："
         f"diff -rq {main}/packages {wt}/packages -x node_modules -x dist")
+
+
+
+# ───────── 幣別表＋中獎小數（Sumo 12-04 issue 219／172；WA 11-17、Delft 12-03 同一題又被開）─────────
+
+CURRENCY_REF = HERE.parent / "references" / "stake-currencies.json"
+_TS_ROW = re.compile(r"\b([A-Z]{3,5}):\s*\{\s*symbol:\s*'((?:[^'\\]|\\.)*)',\s*decimals:\s*(\d+)([^}]*)\}")
+_JS_ROW = re.compile(r'\b([A-Z]{3,5}):\{symbol:"((?:[^"\\]|\\.)*)",decimals:(\d+)([^}]*)\}')
+
+
+def _unescape(sym: str) -> str:
+    try:
+        return json.loads(f'"{sym}"')
+    except Exception:  # noqa: BLE001
+        return sym
+
+
+def _currency_rows(text: str, js: bool) -> dict[str, tuple[str, bool]]:
+    rows: dict[str, tuple[str, bool]] = {}
+    for code, sym, _dec, rest in (_JS_ROW if js else _TS_ROW).findall(text):
+        after = ("symbolAfter:!0" in rest) if js else bool(re.search(r"symbolAfter:\s*true", rest))
+        rows[code] = (_unescape(sym) if js else sym.replace("\\'", "'"), after)
+    return rows
+
+
+def _currency_diff(rows: dict[str, tuple[str, bool]]) -> list[str]:
+    ref = json.loads(read(CURRENCY_REF))["currencies"]
+    bad = []
+    for code, r in ref.items():
+        got = rows.get(code)
+        if got is None:
+            bad.append(f"{code} 缺")
+        elif got[0] != r["symbol"] or got[1] != r["after"]:
+            bad.append(f"{code} 是「{got[0]}」{'後' if got[1] else '前'}，官方「{r['symbol']}」{'後' if r['after'] else '前'}")
+    return bad
+
+
+def check_currency_source(app: Path) -> None:
+    """A18：這棵樹的 amount.ts 要和官方幣別表（references/stake-currencies.json）逐列一致。"""
+    if not CURRENCY_REF.exists():
+        add("FAIL", "A18", "官方幣別表 references/stake-currencies.json 不見了", str(CURRENCY_REF))
+        return
+    srcs = [app.parent.parent / "packages" / "utils-shared" / "amount.ts"]
+    srcs += [f for f in walk(app / "src", {".ts", ".svelte"}) if "CURRENCY_META" in read(f)]
+    found = False
+    for f in srcs:
+        if not f.exists():
+            continue
+        text = read(f)
+        rows = _currency_rows(text, js=False)
+        if not rows:
+            continue
+        found = True
+        bad = _currency_diff(rows)  # 只比表裡的列：註解裡寫到舊的 ج.م 不算
+        if bad:
+            add("FAIL", "A18", f"幣別表和官方不一致 {len(bad)} 項（{f.relative_to(app.parent.parent)}）",
+                "；".join(bad[:8]) + "。整份換成 wp-banandit/packages/utils-shared/amount.ts（12-04 對過官方 85 列），"
+                "改完重建＋重新打包＋發布（review-findings §3e）")
+        else:
+            add("PASS", "A18", "幣別表和官方 85 種一致", str(f.relative_to(app.parent.parent)))
+    if not found:
+        add("FAIL", "A18", "找不到幣別表 CURRENCY_META", "金額要照官方表顯示（不要用 Intl 的 currency 樣式），見 review-findings §3")
+
+
+def check_win_decimals(app: Path) -> None:
+    """A19：中獎金額（含重播卡 Total Win）最多四位、需要才多；押注才是固定兩位（house-rules E3）。
+    掃 app/src 和這棵樹的 packages（共用元件也會顯示中獎）。"""
+    one_arg = re.compile(r"numberToCurrencyString\(\s*([^(),]*(?:\([^()]*\))?[^(),]*)\)")
+    roots = [app / "src"] + sorted((app.parent.parent / "packages").glob("components-*/src"))
+    hits = []
+    for root in roots:
+        for f in walk(root, {".svelte", ".ts"}):
+            text = read(f)
+            for m in one_arg.finditer(text):
+                if re.search(r"win|payout", m.group(1), re.IGNORECASE):
+                    line = text.count("\n", 0, m.start()) + 1
+                    hits.append(f"{f.relative_to(app.parent.parent)}:{line} {m.group(0)[:70]}")
+    if hits:
+        add("FAIL", "A19", f"中獎金額用兩位小數顯示 {len(hits)} 處（0.005 會變 0.01）",
+            "；".join(hits[:6]) + "。改成 numberToCurrencyString(x, WIN_MAX_FRACTION_DIGITS)（Sumo 12-04 issue 172）")
+    else:
+        add("PASS", "A19", "中獎金額沒有被兩位小數截掉")
+
+
+def check_replay_card(app: Path) -> None:
+    """A20：重播要有 Stake 範例那張六列卡（Mode／Base Bet／Cost Multiplier／Total Bet Cost／Payout Multiplier／
+    Total Win，▶ Start Replay），重播中也看得到（Delft 12-03，review-findings §3d）。"""
+    roots = [app / "src"] + sorted((app.parent.parent / "packages").glob("components-*/src"))
+    cards = []
+    for root in roots:
+        for f in walk(root, {".svelte"}):
+            text = read(f)
+            if "stateReplay" in text and re.search(r"totalWin|Total Win", text) and re.search(r"payoutMultiplier|Payout Multiplier", text) \
+                    and re.search(r"costMultiplier|Cost Multiplier", text):
+                cards.append(str(f.relative_to(app.parent.parent)))
+    if cards:
+        add("PASS", "A20", "有六列重播卡", ", ".join(cards[:2]))
+    else:
+        add("FAIL", "A20", "沒有六列重播卡（Mode／Base Bet／Cost Multiplier／Total Bet Cost／Payout Multiplier／Total Win）",
+            "Delft 12-03 被開過（review-findings §3d）；照 wp-banandit/apps/SumoMonkey/src/components/ui/ReplayIntro.svelte 移植，"
+            "重播中下注列也要顯示（stateReplay.summary），社交版用 Base Play／Feature Multiplier／Total Play Worth／Final Multiplier")
+
+
+def check_currency_staged(upload: Path) -> None:
+    """B14：上傳包裡實際打包進去的幣別表要和官方一致（樹修好≠包修好，12-04 六款包都還是舊表）。"""
+    fe = upload / "frontend"
+    if not fe.exists() or not CURRENCY_REF.exists():
+        return
+    rows: dict[str, tuple[str, bool]] = {}
+    arabic = []
+    for f in [fe / "index.html", *sorted((fe / "_app").rglob("*.js"))]:
+        if not f.exists():
+            continue
+        text = read(f)
+        if "ج.م" in text:
+            arabic.append(str(f.relative_to(fe)))
+        got = _currency_rows(text, js=True)
+        if len(got) > len(rows):
+            rows = got
+    if not rows:
+        add("FAIL", "B14", "上傳包裡找不到幣別表", "前端要用官方幣別表（review-findings §3）")
+        return
+    bad = _currency_diff(rows)
+    if arabic:
+        bad.insert(0, "EGP 還是 ج.م（" + ", ".join(arabic[:2]) + "）")
+    if bad:
+        add("FAIL", "B14", f"上傳包的幣別表和官方不一致 {len(bad)} 項", "；".join(bad[:8]) + "。重建後重新打包")
+    else:
+        add("PASS", "B14", "上傳包的幣別表和官方 85 種一致")
 
 
 # ───────────────────────── upload (staged) checks ─────────────────────────
@@ -576,6 +709,137 @@ def check_bundle_size(upload: Path) -> None:
         add("PASS", "B11", f"上傳包 {scale}")
 
 
+DISTRIBUTION_LINE = re.compile(r"(?:發行範圍|distribution)\s*[:：]\s*([^\n]+)", re.IGNORECASE)
+# (相對 media/ 的 glob, 說明, 要去背, 最小寬, 最小高, 長寬比 or None)。尺寸是 Claude 12-03 自訂（公告沒給），見 packaging.md §6d
+MEDIA_ITEMS = [
+    ("brand/*-Logo.png", "遊戲 logo（全彩、透明底、寬 ≥ 2000）", True, 2000, 0, None),
+    ("asset/tiles/*-Tile-1x1.png", "方形 tile 1080×1080", False, 1080, 1080, 1.0),
+    ("asset/tiles/*-Tile-3x4.png", "直式 tile 1080×1440", False, 1080, 1440, 3 / 4),
+    ("asset/tiles/*-Tile-16x9.png", "橫式 tile 1920×1080", False, 1920, 1080, 16 / 9),
+    ("asset/characters/*-Character-MG.png", "MG 角色全身去背（高 ≥ 2000）", True, 0, 2000, None),
+    ("asset/characters/*-Character-FG.png", "FG 角色全身去背（高 ≥ 2000）", True, 0, 2000, None),
+    ("asset/backgrounds/*-Background-MG.png", "MG 背景空景 ≥ 1920×1080", False, 1920, 1080, None),
+    ("asset/backgrounds/*-Background-FG.png", "FG 背景空景 ≥ 1920×1080", False, 1920, 1080, None),
+]
+
+
+def _luma_stats(im) -> tuple[float, float]:
+    """(整張平均亮度, 外框 4% 平均亮度)，縮到 200 px 高量，Rec.709，和 check_thumbnail.py 同一把尺。"""
+    g = im.convert("RGB")
+    g = g.resize((max(1, round(g.width * 200 / g.height)), 200))
+    px = [0.2126 * r + 0.7152 * gg + 0.0722 * b for r, gg, b in g.getdata()]
+    w, h = g.size
+    b = max(1, round(min(w, h) * 0.04))
+    edge = [px[y * w + x] for y in range(h) for x in range(w) if x < b or y < b or x >= w - b or y >= h - b]
+    return sum(px) / len(px), sum(edge) / len(edge)
+
+
+def check_media_kit(upload: Path) -> None:
+    """B12（house-rules G8，2026-12-03 Engine 公告）：network 遊戲沒有媒體素材包就上不了線。
+
+    讀 README 的「發行範圍：」。只上 Stake → PASS；沒寫 → INFO；network → 檢查 upload/<Game>/media/
+    與團隊 brand 包 upload/_Team/brand/。只上 Stake 的遊戲不會因為這條多出 FAIL（G4a 遇新 FAIL 會停）。
+    """
+    m = DISTRIBUTION_LINE.search(read(upload / "README.md"))
+    if not m:
+        add("INFO", "B12", "README 沒寫發行範圍",
+            "加一行「發行範圍：Only on Stake」或「發行範圍：network」（house-rules G8）；Stone 12-03：目前每一款都只上 Stake")
+        return
+    val = m.group(1).strip()
+    if re.search(r"only\s+on\s+stake|只上\s*stake", val, re.I):
+        add("PASS", "B12", "發行範圍只上 Stake：不需要 network 素材包", val[:80])
+        return
+    if not re.search(r"network", val, re.I):
+        add("INFO", "B12", f"發行範圍寫的是「{val[:40]}」，看不出是哪一種",
+            "寫成「發行範圍：Only on Stake」或「發行範圍：network」（house-rules G8）")
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        add("WARN", "B12", "network 素材包檢查需要 Pillow", "用 /Applications/anaconda3/bin/python3 跑這支")
+        return
+    media = upload / "media"
+    problems: list[str] = []
+    warns: list[str] = []
+
+    def inspect(p: Path, need_alpha: bool, min_w: int, min_h: int, aspect: float | None, tile: bool) -> None:
+        try:
+            im = Image.open(p)
+            im.load()
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{p.name} 打不開（{e}）")
+            return
+        w, h = im.size
+        if w < min_w or h < min_h:
+            problems.append(f"{p.name} {w}×{h} 太小（要 ≥ {min_w or '-'}×{min_h or '-'}）")
+        if aspect and abs(w / h - aspect) / aspect > 0.01:
+            problems.append(f"{p.name} 比例 {w}×{h} 不是 {aspect:.3f}")
+        if need_alpha:
+            a = im.convert("RGBA").getchannel("A")
+            corners = [a.getpixel(xy) for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))]
+            if im.mode not in ("RGBA", "LA", "PA") or max(corners) > 10:
+                problems.append(f"{p.name} 不是真的去背（mode {im.mode}，四角 alpha {corners}）")
+        if tile:
+            mean, edge = _luma_stats(im)
+            if mean < 80:
+                problems.append(f"{p.name} 太暗（平均 {mean:.0f} < 80，G2）")
+            elif mean < 100:
+                warns.append(f"{p.name} 偏暗（平均 {mean:.0f}）")
+            if edge < 60:
+                warns.append(f"{p.name} 四邊偏暗（外框平均 {edge:.0f}；Stake：avoid dark edges）")
+
+    for pattern, label, need_alpha, min_w, min_h, aspect in MEDIA_ITEMS:
+        hits = sorted(media.glob(pattern)) if media.is_dir() else []
+        if not hits:
+            problems.append(f"缺 media/{pattern}：{label}")
+            continue
+        for p in hits:
+            inspect(p, need_alpha, min_w, min_h, aspect, "/tiles/" in p.as_posix())
+    symbols = sorted(media.glob("asset/symbols/*-Symbol-*.png")) if media.is_dir() else []
+    for key in ("wild", "scatter"):
+        if not [p for p in symbols if key in p.stem.lower()]:
+            problems.append(f"缺 media/asset/symbols/<Game>-Symbol-{key.upper()}.png")
+    if len(symbols) < 3:
+        problems.append(f"symbols 只有 {len(symbols)} 張：WILD、SCATTER、每個大圖騰各一張")
+    for p in symbols:
+        inspect(p, True, 512, 512, None, False)
+    team = upload.parent / "_Team" / "brand"
+    if not (team.is_dir() and list(team.glob("*.svg"))):
+        problems.append("團隊 brand 包不存在或沒有 SVG（upload/_Team/brand/，packaging.md §6d）")
+    if problems:
+        add("FAIL", "B12", f"network 遊戲的媒體素材包不齊（{len(problems)} 項）",
+            " ｜ ".join(problems[:8]) + " ｜ 沒有素材包 network 遊戲上不了線（Engine 2026-12-03）")
+    elif warns:
+        add("WARN", "B12", "network 素材包齊了，tile 亮度要看", " ｜ ".join(warns[:6]))
+    else:
+        add("PASS", "B12", "network 媒體素材包齊全", "README 要寫 Media 分頁傳了沒（stakecli 不傳）")
+
+
+def check_x_post(upload: Path) -> None:
+    """B13（house-rules G9，2026-12-03）：每款新機核准前要有 X 宣傳包 docs/x-posts/<Game>/。
+
+    只出 WARN／INFO，不出 FAIL（G4a 遇新 FAIL 會停，宣傳包不該擋上傳）。
+    影片比 frontend 裡最新的檔舊 → INFO：片段裡的畫面有改就重錄。
+    """
+    kit = upload.parent.parent / "docs" / "x-posts" / upload.name
+    missing = [n for n in ("post.md", "clip.mp4", "sheet.jpg") if not (kit / n).is_file()]
+    if missing:
+        add("WARN", "B13", f"X 宣傳包缺 {', '.join(missing)}",
+            f"{kit}；送審那包定了就做，核准當天交 Stone 發（house-rules G9、scripts/promo/README.md）")
+        return
+    post = read(kit / "post.md")
+    if "18+" not in post:
+        add("WARN", "B13", "post.md 的貼文沒有「18+ | Play responsibly」結尾", str(kit / "post.md"))
+    front = upload / "frontend"
+    newest = max((p.stat().st_mtime for p in front.rglob("*") if p.is_file()), default=0) if front.exists() else 0
+    clip_t = (kit / "clip.mp4").stat().st_mtime
+    if newest > clip_t:
+        add("INFO", "B13", "X 影片比 frontend 舊",
+            "片段裡的畫面（期待點那一拍、名字、UI）有改就用 scripts/promo/ 重錄；沒改就在回報說一句")
+        return
+    add("PASS", "B13", "X 宣傳包齊全，影片不比前端舊", str(kit))
+
+
 def check_readme(upload: Path) -> None:
     t = read(upload / "README.md")
     if not t:
@@ -647,6 +911,56 @@ def check_cast_pending(app: Path) -> None:
             f"沒問題後：node ~/tools/spine-generator-rig/bin/spine-motion.js hub-accept {key} --note \"證據在哪\"")
 
 
+def check_claude_cast_review(app: Path) -> None:
+    """Read-only: verify the post-render receipt, never spend API credits while packaging."""
+    import subprocess
+    import sys
+    hub = Path(os.environ['SPINE_QC_HUB']).parent if os.environ.get('SPINE_QC_HUB') else Path.home() / 'stake-engine/qc-hub'
+    directory = hub / 'claude-review'
+    if not (directory / 'pipeline-enabled.json').exists():
+        return
+    script = directory / 'pipeline.py'
+    if not script.exists():
+        add('FAIL', 'A16', 'Claude 動畫複查程式不存在', str(script))
+        return
+    try:
+        result = subprocess.run([sys.executable, str(script), '--registry', str(hub/'games.json'), 'gate', '--app', str(app), '--json'], capture_output=True, text=True, timeout=120)
+        output = json.loads(result.stdout)
+        status = output.get('status')
+        if status in ('live','unregistered'):
+            return
+        level = 'FAIL' if result.returncode or not output.get('ok') else ('WARN' if status == 'baseline' else 'PASS')
+        add(level, 'A16', 'Claude 動畫複查已納入角色驗收' if level == 'PASS' else 'Claude 動畫複查驗收狀態', output.get('detail','') + ('；'+output['acceptance_note'] if output.get('acceptance_note') else ''))
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        add('FAIL', 'A16', 'Claude 動畫複查狀態讀取失敗', str(error))
+
+
+def check_swap_pose(app: Path) -> None:
+    """A17 (Delft 12-03, Stone「這東西修好以後不能再犯」): swap drawings only at their painted bend."""
+    import subprocess
+    import sys
+    script = Path(__file__).resolve().parent / 'check_swap_pose.py'
+    try:
+        r = subprocess.run([sys.executable, str(script), str(app), '--json'], capture_output=True, text=True, timeout=300)
+        out = json.loads(r.stdout)
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        add('FAIL', 'A17', 'check_swap_pose.py 跑不起來', str(error))
+        return
+    if not out.get('skeletons'):
+        add('PASS', 'A17', '沒有 Spine 骨架 JSON 可查換圖姿勢', '人物不是 Spine JSON（相撲猴、Hard Time 等）：換圖格照 B8 逐格看')
+        return
+    fails = [x for x in out['results'] if x['level'] == 'FAIL']
+    warns = [x for x in out['results'] if x['level'] == 'WARN']
+    if fails:
+        add('FAIL', 'A17', f'換圖在沒畫好的彎度出現 {len(fails)} 處（舉手／出拳圖接縫、手離開袖口）',
+            '；'.join(f"{Path(x['file']).name} {x['detail']}" for x in fails[:6]) + '。修法：換圖那格骨頭一步到畫的姿勢（stepped），換圖期間關節維持畫的彎度；見 house-rules B8、obsidian-sun art/cast-delft/tools/swap_cut.py')
+    elif warns:
+        add('WARN', 'A17', '換圖期間有 IK 帶的關節，讀不到角度', '；'.join(x['detail'] for x in warns[:4]))
+    else:
+        infos = [x for x in out['results'] if x['level'] == 'INFO']
+        add('PASS', 'A17', '換圖只在畫好的彎度出現', f"{out['skeletons']} 個骨架" + (f"；{len(infos)} 處在 design/swap_pose_overrides.json 宣告為逐格圖取代（遊戲不顯示骨架那段）" if infos else ''))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("app", type=Path)
@@ -677,6 +991,11 @@ def main() -> int:
     check_km(app)
     check_shared_drift(app)
     check_cast_pending(app)
+    check_claude_cast_review(app)
+    check_swap_pose(app)
+    check_currency_source(app)
+    check_win_decimals(app)
+    check_replay_card(app)
 
     if a.upload:
         up = a.upload.resolve()
@@ -686,6 +1005,7 @@ def main() -> int:
             check_upload_structure(up)
             check_upload_contamination(up)
             check_staged_is_current(app, up)
+            check_currency_staged(up)
             modes = check_math(up)
             check_rtp_in_frontend(up, modes)
             check_store_art(up)
@@ -693,6 +1013,8 @@ def main() -> int:
             check_audio_dupes(up)
             check_audio_siblings(up)
             check_bundle_size(up)
+            check_media_kit(up)
+            check_x_post(up)
             check_readme(up)
     else:
         add("SKIP", "B", "沒給 --upload，略過上傳包檢查", "打包後再跑一次並加 --upload upload/<Game>")

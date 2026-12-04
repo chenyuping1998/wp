@@ -2,6 +2,7 @@
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import type { TextStyleFontWeight } from 'pixi.js';
 	import { Container, Text } from 'pixi-svelte';
+	import { GOLD_METAL, METAL_SHEEN, metalFill } from '../game/metalText';
 
 
 	// House numerals/labels (replaces the MM template 'gold' bitmap font): warm
@@ -44,6 +45,7 @@
 	};
 
 	const props: Props = $props();
+	const faceFill = $derived(Array.isArray(props.fill) ? metalFill(props.fill) : props.fill ?? GOLD_METAL);
 
 	let measuredWidth = $state(0);
 	const fitScale = $derived(
@@ -91,7 +93,7 @@
 		onresize={(sizes) => (measuredWidth = sizes.width)}
 		style={{
 			...base,
-			fill: props.fill ?? [0xE8D48B, 0xC9A227, 0x8A6D1F],
+			fill: faceFill,
 			stroke: { color: props.stroke ?? 0x1a1206, width: Math.max(2, props.fontSize * 0.1) },
 			dropShadow: { color: 0x000000, blur: Math.max(4, props.fontSize * 0.12), distance: Math.max(1.5, props.fontSize * 0.045), angle: Math.PI / 6, alpha: 1 },
 		}}
@@ -103,7 +105,7 @@
 		text={String(props.text)}
 		style={{
 			...base,
-			fill: [0xffffff, 0xfff3bd, 0xfff3bd],
+			fill: METAL_SHEEN,
 			stroke: { color: 0x000000, width: 0 },
 		}}
 		alpha={0.3}

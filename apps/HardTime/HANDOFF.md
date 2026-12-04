@@ -340,3 +340,23 @@ Preview http://localhost:8021/?rgs_url=stub.local&sessionID=playtest&currency=US
 ## 2026-11-02: Neon motion uploaded and published
 
 Stone requested publication of all3 new trials. Uploaded the exact tested frontend to silver-stars/hard-time; publish success **front v21**, get_game confirmed **math v3** unchanged. Plan3 uploads +1 obsolete-bundle deletion; post-upload replan0 actions, math replan0 actions. Existing thumbnail/cover retained; no platform store-art replacement, approval-version update or new review submission. Build/source hashes and incremental official checklist (with inherited coverage gaps clearly marked) are in `design/qa/neon_release_20261102/`; release receipt and self-check copied to `upload/HardTime/`. No ZIP produced.
+
+
+## 2026-11-12 — 改造成像 Turf：v6 人物（各一隻）＋Turf 節奏＋下注列 v3
+
+Stone 11-11 23:3x：「把 hardtime 改造成像 turf 類似，保留規格跟美術風格，人物動作跟節奏那些全部學 turf 複製成功經驗，人物也改回 MG FG 各一個，UI 順便改成新版的，不要有需要我確認的事就一路先做下去」。05:30 排程只跑了 3 分鐘就停，09:05 起在對話中做完。math 未動（upload/HardTime/math 與 math-sdk publish_files 逐檔相同，平台 math v3）。進度與決策全文：`design/turf_port_20261112/進度.md`。
+
+**人物（Turf War design/cast_v6 的做法）** — `design/cast_v6/`：
+- `compose.py`：v2 拆件（現在放 `design/cast_v6/pieces/<who>_spine_v2`，已移出 static）合成 Turf 式大圖並逐像素證明等於 v2；`repair_prisoner` 修三處原圖（毛巾補丁直線方塊、毛巾尖端下衣服布片鉤、左肩灰色羽化尾）。
+- `build_v6.py`：自建骨架、harmonic 權重、接縫規則、physics（毛巾獨立一層、鑰匙、哨子）。腿是**單骨壓縮 IK**（直腿用兩節 IK 膝蓋會側甩 60–85 px）。`motions.py`：Iron Jaw 節奏；囚犯 nod／chuckle／celebrate／look，典獄長 tap／point／celebrate／look；典獄長手肘鎖死、上臂 ≤ −7°（原圖限制，見檔頭）。`assemble.py` → `finalize.mjs --install` → `static/assets/castLayers/v6/`。
+- 執行端：`src/game/castDirector.ts`／`spineCastData.ts`／`spineCastFigure.ts`（Turf 版，加眨眼、`wild`＝探照燈落下）、`src/components/CastFigureV6.svelte`、`Cast.svelte`（MG 囚犯／FG 典獄長，一次一隻，右側）、`FreeSpinIntro`（典獄長 v6）、`castPlacement.ts`（地面線＝人物底下下注列零件最高點−12）。`@esotericsoftware/spine-core 4.3.13` 加進 package.json（鎖檔只加 HT 三行）。
+- 閘門：build 串 `check_cast_v6.mjs`（快）；`pnpm check:cast-spine`＝`check_spine_motion_cast.mjs`（全動作×中斷×兩倍速，兩隻各 33,900 姿勢全過）。舊人物閘門與舊資產移到 `design/_legacy_assets/cast_spine_v2_20261112/`。
+- QA 工具：`design/cast_v6/qa_sheets.sh`、`qa_zoom.py`、`pose.mjs`、`sim.mjs`、`render.py`；證據 `design/qa/turf_port_20261112/`。
+
+**節奏（Turf 11-06/07）**：`WinLines.svelte` 中獎數值改成純數字、一次一個、最大先、全部跑完才出、淡入淡出；`utils.ts` 待機重播逐條念。
+
+**下注列 v3**：`src/components/ui/MummyBar.svelte`＋`mummyBarGeometry.ts`＋`HardTimeUI.svelte`（酸黃瓜那份換 HT 鋼板九宮格／鋼框按鈕／黃銅掛鎖購買格；hover 黃銅不反灰）；`Game.svelte` 改掛 HardTimeUI；`stateGame.svelte.ts` 盤面保留高度 192（縮放 1.088），直式盤面站在按鈕列上方；規則頁自動遊戲說明 16 語言改成「局數＋START」、拿掉獨立音效鈕列、購買列畫掛鎖；`Modals.svelte` 補掛 `ModalMessage`（原本開了 explainInsufficientBalance 卻沒掛，餘額不足按轉動沒反應）。
+
+**驗收**：無頭 Chrome `design/turf_port_20261112/qa_cdp.mjs`（16:9／16:10／4:3／21:9／390×844／375×667／320×568、FG、選單、自動面板、hover、重播、社交模式稽核）；試玩 `dist/hardtime-turfport-20261112`（launch `hardtime-turfport-1112`，port 4231）。
+
+**2026-11-12 PUBLISHED front v22**（Stone「上傳發佈看看」；math v3 未動；審核單關閉未更新；receipt `upload/HardTime/RELEASE-RECEIPT-20261112-turfport.json`）。上傳前把 stage 裡 build 已沒有的 58 個舊人物檔移除（stage_frontend.py 只增不刪，日後換掉資產要記得清）。未 commit。

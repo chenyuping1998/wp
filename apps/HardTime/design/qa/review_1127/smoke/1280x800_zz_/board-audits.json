@@ -1,0 +1,18 @@
+{
+  "audit": {
+    "social": false,
+    "pixiTexts": 6,
+    "hits": [],
+    "verdict": "PASS"
+  },
+  "centre": {
+    "html": [],
+    "glyphs": [
+      {
+        "text": "$1,000.00",
+        "lowerThanCapsByFontPct": 7,
+        "capsLowInBoxPct": 0.6
+      }
+    ]
+  }
+}

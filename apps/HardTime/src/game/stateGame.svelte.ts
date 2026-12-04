@@ -11,6 +11,7 @@ import type { GameType, RawSymbol, SymbolState } from './types';
 import type { CastReactionKind } from './castMotion';
 import type { BonusTier, LitCell } from './typesBookEvent';
 import { stateLayoutDerived } from './stateLayout';
+import { barShapes } from '../components/ui/mummyBarGeometry';
 import { winLevelMap } from './winLevelMap';
 import { eventEmitter } from './eventEmitter';
 import {
@@ -254,7 +255,28 @@ export const stateGame = $state({
 // 5x4 inside a 1.78 box, so it is height-bound and can never fill the width.
 // Content *beside* the reels is what fills that — the backgrounds' edge
 // subjects — not a bigger board.
-const BOARD_SHRINK = 1.12;
+//
+// 2026-11-12: bar v3 (ui/MummyBar.svelte). The console under the board tops
+// out at 898 of 1080 (182 off the floor, WIDE geometry in
+// ui/mummyBarGeometry.ts) where the old strip was 166, and the Buy Bonus plate
+// now lives in the bar, so the left limit is gone. The board keeps its old
+// 13 px off the bar: the reserve is 192 and the scale shrinks with the room.
+const BAR_RESERVE = 192;
+const BOARD_SHRINK = 1.12 * (1080 - BAR_RESERVE) / (1080 - 166);
+
+// Portrait: the v3 bar is the console plus a row of round controls above it,
+// and how tall that is depends on the phone. The board stands just above the
+// highest of them (PORTRAIT_GAP units clear) instead of being centred over a
+// fixed strip, which left a ~150 px empty band between the board and the
+// controls on a 390x844 phone (11-12); the strip above the housing — the
+// cast and the logo — takes the room instead.
+const PORTRAIT_GAP = 22;
+const portraitBarTop = (std: ReturnType<typeof stateLayoutDerived.mainLayoutStandard>) => {
+	const canvas = stateLayoutDerived.canvasSizes();
+	const { buy, discs } = barShapes(canvas, std);
+	const top = Math.min(buy.y0, ...discs.map((d) => d.y - d.r));
+	return (top - std.y) / std.scale + std.height * std.anchor;
+};
 
 const boardLayout = () => {
 	const layout = stateLayoutDerived.mainLayout();
@@ -262,14 +284,21 @@ const boardLayout = () => {
 	// Derived from the bar's own height rather than duplicated, so the two cannot
 	// drift apart: the game box and the standard box cover the same screen, so the
 	// strip occupies the same fraction of each.
-	const barFraction = usesBar
-		? uiTheme.barHeight / stateLayoutDerived.mainLayoutStandard().height
-		: 0;
+	const std = stateLayoutDerived.mainLayoutStandard();
+	const barFraction = usesBar ? BAR_RESERVE / std.height : 0;
+	const scale = usesBar ? BOARD_SHRINK : 1;
+	// the housing's drawn ink reaches ~0.54 of the board's height either side
+	// of its centre (BoardFrame: FRAME_SCALE x FRAME_INK)
+	const inkHalf = BOARD_SIZES.height * scale * 0.54;
+	const portraitY = usesBar && std.height > std.width
+		? (portraitBarTop(std) / std.height) * layout.height - PORTRAIT_GAP * (layout.height / std.height) - inkHalf
+		: null;
 	return {
 		x: layout.width * 0.5,
-		// centred in the area above the strip, not in the whole box
-		y: layout.height * (0.5 - barFraction * 0.5),
-		scale: usesBar ? BOARD_SHRINK : 1,
+		// centred in the area above the strip, not in the whole box; in portrait
+		// standing on the controls row (see PORTRAIT_GAP)
+		y: portraitY ?? layout.height * (0.5 - barFraction * 0.5),
+		scale,
 		anchor: { x: 0.5, y: 0.5 },
 		pivot: { x: BOARD_SIZES.width / 2, y: BOARD_SIZES.height / 2 },
 		...BOARD_SIZES,

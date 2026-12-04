@@ -1,0 +1,30 @@
+{
+  "size": "1440x900",
+  "name": "max",
+  "book": 195,
+  "expected": 12000,
+  "settled": true,
+  "seconds": 133.095,
+  "frames": 640,
+  "stats": {
+    "rounds": 9,
+    "byMode": {
+      "BASE": 9
+    },
+    "balance": 19464.5,
+    "wagered": 9,
+    "won": 18473.5,
+    "rtpSoFar": 2052.6111111111113
+  },
+  "start": {
+    "rounds": 8,
+    "byMode": {
+      "BASE": 8
+    },
+    "balance": 7465.5,
+    "wagered": 8,
+    "won": 6473.5,
+    "rtpSoFar": 809.1875
+  },
+  "problems": []
+}

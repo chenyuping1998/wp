@@ -3,6 +3,7 @@
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
+	import {i18nDerived} from 'components-ui-html/src/i18n/i18nDerived';
 
 	/**
 	 * The − amount + stepper, this game's own.
@@ -38,7 +39,7 @@
 	<button
 		class="sign"
 		data-test="down-button"
-		aria-label="Decrease bet"
+		aria-label={`− ${i18nDerived.bet()}`}
 		disabled={downDisabled}
 		onclick={() => step(-1)}
 	>
@@ -50,7 +51,7 @@
 	<button
 		class="sign"
 		data-test="up-button"
-		aria-label="Increase bet"
+		aria-label={`+ ${i18nDerived.bet()}`}
 		disabled={upDisabled}
 		onclick={() => step(1)}
 	>

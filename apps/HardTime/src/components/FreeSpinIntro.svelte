@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+	import { STEEL_METAL } from '../game/metalText';
 	import { onDestroy } from 'svelte';
 	import { GAME_FONT, TITLE_FONT, TITLE_FONT_WEIGHT, GAME_FONT_WEIGHT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
 	import { featureTimeScale } from '../game/timeScale';
@@ -19,7 +20,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 	import { tierByBonusTier } from '../game/featureTiers';
 	import FeatureSplashPanel from './FeatureSplashPanel.svelte';
-	import CastSpine from './CastSpine.svelte';
+	import CastFigureV6 from './CastFigureV6.svelte';
 	import { castPlacement } from '../game/castPlacement';
 	import { MainContainer } from 'components-layout';
 	import PressToContinue from './PressToContinue.svelte';
@@ -208,12 +209,14 @@
 			carrying the spin count and the rules, and the click prompt at the foot.
 		-->
 		{#if cast.hasSideBand}
-			<!-- Use the main game's final Spine revision, above the feature scrim. -->
+			<!-- The free games' own figure (the warden), drawn by the same v6 rig that
+			     will stand beside the board, here on the near side of the scrim.
+			     Untransformed container: CastFigureV6 places itself in canvas px. -->
 			<Container>
-                <CastSpine who="warden" side="right" inline intro
-                    x={cast.x} topY={cast.topY} height={cast.height}
-                    innerEdge={cast.boardInkRight} />
-            </Container>
+				<CastFigureV6 who="warden" inline fitToGround enter="trigger"
+					x={cast.x} topY={cast.topY} height={cast.height} groundY={cast.groundY}
+					innerEdge={cast.boardInkRight} />
+			</Container>
 		{/if}
 		<MainContainer>
 			<Container x={layout.width * 0.5}>
@@ -282,7 +285,7 @@
 					fontSize: Math.min(sizes.width * 0.105, (sizes.width * 1.4) / title.length),
 					fontWeight: TITLE_FONT_WEIGHT,
 					letterSpacing: 5,
-					fill: [0xD6D8D8, 0xB8AD95, 0x76513B],
+					fill: STEEL_METAL,
 					stroke: { color: 0x14100D, width: 6 },
 				}}
 			/>

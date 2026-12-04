@@ -1,0 +1,28 @@
+{
+  "size": "390x844",
+  "name": "lockdown",
+  "book": 11,
+  "expected": 27.4,
+  "settled": true,
+  "seconds": 73.308,
+  "frames": 133,
+  "stats": {
+    "rounds": 1,
+    "byMode": {
+      "BASE": 1
+    },
+    "balance": 1026.4,
+    "wagered": 1,
+    "won": 27.4,
+    "rtpSoFar": 27.4
+  },
+  "start": {
+    "rounds": 0,
+    "byMode": {},
+    "balance": 1000,
+    "wagered": 0,
+    "won": 0,
+    "rtpSoFar": 0
+  },
+  "problems": []
+}

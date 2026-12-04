@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "BONUS",
+    "id": 4081,
+    "payout": 0.4,
+    "cost": 100
+  },
+  {
+    "mode": "BONUS_HITS",
+    "id": 12065,
+    "payout": 1.4,
+    "cost": 300
+  },
+  {
+    "mode": "BONUS_EPIC",
+    "id": 7204,
+    "payout": 3.6,
+    "cost": 600
+  }
+]

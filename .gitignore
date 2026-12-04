@@ -69,3 +69,14 @@ apps/TurfWar/design/rebuild_20261023/__pycache__/
 apps/TurfWar/design/rebuild_20261023/kit/*.gif
 apps/TurfWar/design/rebuild_20261023/kit/*/spine/預覽.*
 apps/TurfWar/design/spine_motion_cast/qa/
+
+# QA captures (screenshots / recordings / gifs) and design backups stay local —
+# Stone 2026-12-04「QA 留本機」. Reports (.md/.json) under qa/ are still pushed.
+apps/**/qa/**/*.png
+apps/**/qa/**/*.jpg
+apps/**/qa/**/*.jpeg
+apps/**/qa/**/*.webp
+apps/**/qa/**/*.gif
+apps/**/qa/**/*.webm
+apps/**/qa/**/*.mp4
+apps/**/design/_backup_*/

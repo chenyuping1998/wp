@@ -1,0 +1,122 @@
+[
+  {
+    "path": "smoke/400x225_ru_/board-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 5,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [],
+      "glyphs": [
+        {
+          "text": "$1,000.00",
+          "lowerThanCapsByFontPct": 7,
+          "capsLowInBoxPct": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "path": "smoke/400x225_ru_/menu-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 10,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [],
+      "glyphs": [
+        {
+          "text": "\u0422\u0410\u0411\u041b\u0418\u0426\u0410 \u0412\u042b\u041f\u041b\u0410\u0422",
+          "lowerThanCapsByFontPct": 6.4,
+          "capsLowInBoxPct": 0.6
+        },
+        {
+          "text": "\u041d\u0410\u0421\u0422\u0420\u041e\u0419\u041a\u0418",
+          "lowerThanCapsByFontPct": -10.3,
+          "capsLowInBoxPct": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "path": "smoke/390x844_de_/confirm-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 7,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [
+        {
+          "text": "BEST\u00c4TIGEN",
+          "dy": -1.2,
+          "dx": 1,
+          "box": "250x44"
+        }
+      ],
+      "glyphs": []
+    }
+  },
+  {
+    "path": "smoke/390x844_de_/board-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 5,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [],
+      "glyphs": [
+        {
+          "text": "$1,000.00",
+          "lowerThanCapsByFontPct": 7,
+          "capsLowInBoxPct": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "path": "smoke/425x812_en_/board-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 5,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [],
+      "glyphs": [
+        {
+          "text": "$1,000.00",
+          "lowerThanCapsByFontPct": 7,
+          "capsLowInBoxPct": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "path": "smoke/1024x768_en_/board-audits.json",
+    "audit": {
+      "social": false,
+      "pixiTexts": 6,
+      "hits": [],
+      "verdict": "PASS"
+    },
+    "centre": {
+      "html": [],
+      "glyphs": [
+        {
+          "text": "$1,000.00",
+          "lowerThanCapsByFontPct": 7,
+          "capsLowInBoxPct": 0.6
+        }
+      ]
+    }
+  }
+]

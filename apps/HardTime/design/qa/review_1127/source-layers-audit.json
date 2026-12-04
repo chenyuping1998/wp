@@ -1,0 +1,86 @@
+[
+  {
+    "who": "prisoner",
+    "layer": "body",
+    "source_same": true,
+    "sha256": "8d123b1f21fe8c07b0beac62849912c2fbe963e10e231c921b26559c88ca64f3"
+  },
+  {
+    "who": "prisoner",
+    "layer": "towel",
+    "source_same": true,
+    "sha256": "7520630ee3975601a40fc3ac5d46861079256d6eb2786bcc63652de8a00064ff"
+  },
+  {
+    "who": "prisoner",
+    "layer": "arms_upper",
+    "source_same": true,
+    "sha256": "78e20706fe7646006742678790703b78ca516e07f762c4145c5773d8c5a0a7bd"
+  },
+  {
+    "who": "prisoner",
+    "layer": "fore_under",
+    "source_same": true,
+    "sha256": "cc1ffd089a04e2db5a00c50a0d30f96f1bc02381cea931c88f3c6b89018f9fe9"
+  },
+  {
+    "who": "prisoner",
+    "layer": "fore_over",
+    "source_same": true,
+    "sha256": "191f173c0702655ebe79bd3546d11e707f6ceec833a80500ac2f787c561db5a3"
+  },
+  {
+    "who": "prisoner",
+    "layer": "head",
+    "source_same": true,
+    "sha256": "61792c62bcc9dde989b841efa34a65c74ddbc08ce35497a88f16427a970e86f7"
+  },
+  {
+    "who": "prisoner",
+    "layer": "blink",
+    "source_same": true,
+    "sha256": "68f274329f373a317c7cc8760df1bb6b476df0ef6236c15bd7e6d4dd5ec14e70"
+  },
+  {
+    "who": "warden",
+    "layer": "bat_upper",
+    "source_same": true,
+    "sha256": "f3c6a30cdc6f7c3e0bc73ac74cd33d8747a595e6c2ace692ced068bbe0fb4c9a"
+  },
+  {
+    "who": "warden",
+    "layer": "body",
+    "source_same": true,
+    "sha256": "b7a6e6bff7ef569a81d9701810d62374828613e901eedfe3acb8134ef3c8dbd3"
+  },
+  {
+    "who": "warden",
+    "layer": "free_arm",
+    "source_same": true,
+    "sha256": "5ae88b57ed3f920dfc5bd6ade639c1e48fef321dbf26bb10885a12157d38f686"
+  },
+  {
+    "who": "warden",
+    "layer": "cord",
+    "source_same": true,
+    "sha256": "4383bc7148bd1cb1e665f54ce5a2632be37e7551fc8ba53f34c8aecd355394f2"
+  },
+  {
+    "who": "warden",
+    "layer": "head",
+    "source_same": true,
+    "sha256": "3993a06cc9e9e282d71eb90b50a78534f4548029e0d3e412e649a8d012593321"
+  },
+  {
+    "who": "warden",
+    "layer": "blink",
+    "source_same": true,
+    "sha256": "438939e434488fe627ecb7289b5428748cc05123ccc8875b59424dc0a435c359"
+  },
+  {
+    "who": "warden",
+    "layer": "bat_fore",
+    "source_same": true,
+    "sha256": "d6574e06f4848ea56c62e5327d22443217c67e78ca0752c8724dbbdaab3212de"
+  }
+]

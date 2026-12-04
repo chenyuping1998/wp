@@ -15,6 +15,8 @@ import { BOARD_DIMENSIONS, INITIAL_BOARD, BIG_WIN_UNITS } from './constants';
 import { featureScaled } from './timeScale';
 import config from './config';
 import { FRAME_CLEAR } from './frameTiming';
+import {actsRemainingMs,clearFrameRuns} from './symbolFrameAct';
+import {liveActCells} from './frameActLive.svelte';
 
 // Searchlight audio, per ART_AUDIO_BRIEF.md §8.2.
 //
@@ -188,6 +190,8 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		if(bookEvent.gameType==='freegame')await waitForTimeout(actsRemainingMs());
+		clearFrameRuns();liveActCells.clear();
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });

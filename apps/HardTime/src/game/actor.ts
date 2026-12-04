@@ -10,6 +10,9 @@ import { playBet, convertTorResumableBet, stopWinLineReplay } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
+import {actsRemainingMs,clearFrameRuns} from './symbolFrameAct';
+import {liveActCells} from './frameActLive.svelte';
+import {waitForTimeout} from 'utils-shared/wait';
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -22,6 +25,8 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (lastRevealEvent) stateGameDerived.enhancedBoard.settle(lastRevealEvent.board);
 	},
 	onNewGameStart: async () => {
+		if(stateBet.isSpaceHold||stateXstateDerived.isAutoBetting())await waitForTimeout(actsRemainingMs());
+		clearFrameRuns();liveActCells.clear();
 		// FIRST, before anything else and before the early returns below: the idle
 		// win-line replay is showing last round's lines on a loop, and the reels
 		// are about to move. playBet stops it too, but playBet does not run until

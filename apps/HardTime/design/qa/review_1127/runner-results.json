@@ -1,0 +1,42 @@
+[
+  {
+    "name": "matrix-final",
+    "exit": 0
+  },
+  {
+    "name": "showcase-desktop",
+    "exit": 0
+  },
+  {
+    "name": "showcase-mobile",
+    "exit": 0
+  },
+  {
+    "name": "cast-render",
+    "exit": 0
+  },
+  {
+    "name": "smoke-de",
+    "exit": 0
+  },
+  {
+    "name": "smoke-ru",
+    "exit": 0
+  },
+  {
+    "name": "smoke-zz",
+    "exit": 0
+  },
+  {
+    "name": "smoke-social",
+    "exit": 0
+  },
+  {
+    "name": "load-fast4g",
+    "exit": 0
+  },
+  {
+    "name": "replay-eur",
+    "exit": 1
+  }
+]

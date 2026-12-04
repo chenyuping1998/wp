@@ -1,23 +1,40 @@
-import { CAST_NATIVE } from '../components/CastFigure.svelte';
 import type { getContext } from './context';
+import { barShapes } from '../components/ui/mummyBarGeometry';
 
 /**
- * Where the prisoner stands, in the STANDARD layout box (the space
- * CastFigureMesh maps to canvas px). Shared by the board's figure (Cast.svelte)
- * and the free-game splash, so the splash draws him exactly where the player
- * has just been looking at him.
+ * Where the cast stands, in the STANDARD layout box (the space CastFigureV6
+ * maps to canvas px). Shared by the board's figure (Cast.svelte) and the
+ * free-game card, so the card draws the warden exactly where the player is
+ * about to see him (2026-11-12: Turf War's placement, one figure at a time).
  *
- * The splash used to pass its own main-layout numbers instead — the wrong box,
- * mirrored, and at stage index 2 under its own scrim — so the entry card had no
- * character at all (2026-09-29 audit).
- *
- * Same arithmetic as Cast.svelte's own derivation (documented there, constant by
- * constant); change both together.
+ * The figure fills the band between the board's ink and the right screen edge:
+ * CastFigureV6 scales it by the smallest of its natural size, the room between
+ * `topY` and the ground line, and the width its whole motion envelope needs.
  */
 const FRAME_SCALE = 1280 / 1110;
 const FRAME_INK = 0.938;
 const OVERLAP = 10;
-const BLEED = 1.12; // how far past the box edge the figure runs
+const BLEED = 1.12; // natural size before the envelope fit
+/** the figure's art box, w/h (both rigs' figure boxes are ~0.36 wide) */
+const ASPECT = 0.36;
+
+/** standard-box units between the figure's feet and the bar piece under them */
+const BAR_CLEAR = 12;
+
+const groundY = (context: ReturnType<typeof getContext>, boardInkRight: number) => {
+	const std = context.stateLayoutDerived.mainLayoutStandard();
+	const canvas = context.stateLayoutDerived.canvasSizes();
+	const { panel, discs } = barShapes(canvas, std);
+	const toStdX = (x: number) => (x - std.x) / std.scale + std.width * std.anchor;
+	const toStdY = (y: number) => (y - std.y) / std.scale + std.height * std.anchor;
+	const band = { x0: boardInkRight, x1: std.width };
+	const tops: number[] = [];
+	if (toStdX(panel.x1) > band.x0 && toStdX(panel.x0) < band.x1) tops.push(toStdY(panel.y0));
+	for (const d of discs) {
+		if (toStdX(d.x + d.r) > band.x0 && toStdX(d.x - d.r) < band.x1) tops.push(toStdY(d.y - d.r));
+	}
+	return (tops.length ? Math.min(...tops) : std.height) - BAR_CLEAR;
+};
 
 export const castPlacement = (context: ReturnType<typeof getContext>) => {
 	const layout = context.stateGameDerived.boardLayout();
@@ -31,14 +48,15 @@ export const castPlacement = (context: ReturnType<typeof getContext>) => {
 		layout.x + layout.width * layout.scale * FRAME_SCALE * 0.5 * FRAME_INK,
 	);
 	const width = (std.width - (boardInkRight - OVERLAP)) * BLEED;
-	const height = (width * CAST_NATIVE.guy.h) / CAST_NATIVE.guy.w;
 	return {
 		boardInkRight,
-		width,
-		height,
+		height: width / ASPECT,
 		topY: std.height * 0.11,
 		x: boardInkRight - OVERLAP + width * 0.5,
-		groundY: std.height,
+		// feet just above the highest piece of the bet bar under the figure's
+		// band (the Spin plate rises over the console there), so the figure has
+		// a floor and never stands on a control
+		groundY: groundY(context, boardInkRight),
 		// below ~15% of the width there is no side band to stand in (portrait)
 		hasSideBand: (std.width - boardInkRight) / std.width >= 0.15,
 	};

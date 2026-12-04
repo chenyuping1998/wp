@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/game/spineCastFigure.ts",
+    "before": "a7a6747807eedc7cd905d7807729d9e30700b38206c14693df330b8581a7f29a",
+    "after": "a7a6747807eedc7cd905d7807729d9e30700b38206c14693df330b8581a7f29a",
+    "same": true
+  },
+  {
+    "path": "src/game/spineCastData.ts",
+    "before": "7332a87f1fc824fdc187b477f88883dfb46c659a5d099ee4a252eeef02f39207",
+    "after": "7332a87f1fc824fdc187b477f88883dfb46c659a5d099ee4a252eeef02f39207",
+    "same": true
+  },
+  {
+    "path": "src/game/castDirector.ts",
+    "before": "15a8938961d9bfc6d5b3a43adb7d414ec04de30c006124518364dd326f943817",
+    "after": "15a8938961d9bfc6d5b3a43adb7d414ec04de30c006124518364dd326f943817",
+    "same": true
+  },
+  {
+    "path": "src/components/CastFigureV6.svelte",
+    "before": "f9e3fc6eb735a77b10e97d18dcb38e5f27332966c8e46c515f79b89421310942",
+    "after": "f9e3fc6eb735a77b10e97d18dcb38e5f27332966c8e46c515f79b89421310942",
+    "same": true
+  }
+]

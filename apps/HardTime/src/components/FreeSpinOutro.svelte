@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+	import { GOLD_METAL } from '../game/metalText';
 	import { GAME_FONT, GAME_FONT_WEIGHT, DISPLAY_FONT, TITLE_FONT, TITLE_FONT_WEIGHT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
 	import { Text } from 'pixi-svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
@@ -88,7 +89,7 @@
 								fontSize: Math.min(sizes.width * 0.12, (sizes.width * 1.5) / title.length),
 								fontWeight: TITLE_FONT_WEIGHT,
 								letterSpacing: 6,
-								fill: [0xE8D48B, 0xC9A227, 0x8A6D1F],
+								fill: GOLD_METAL,
 								stroke: { color: 0x14100D, width: 6 },
 								dropShadow: { color: 0x000000, blur: 12, distance: 3, angle: Math.PI / 6, alpha: 1 },
 							}}

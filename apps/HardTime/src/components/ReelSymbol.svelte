@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Symbol from './Symbol.svelte';
+	import {liveActCells} from '../game/frameActLive.svelte';
+	import {LAND_ACTS} from '../game/symbolFrameAct';
 	import SymbolWrap from './SymbolWrap.svelte';
-	import { getSymbolInfo, getSymbolX } from '../game/utils';
+	import { getSymbolX } from '../game/utils';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import { symbolFocus } from '../game/anticipationFocus';
 
@@ -11,9 +13,7 @@
 	};
 
 	const props: Props = $props();
-	const symbolInfo = $derived(
-		getSymbolInfo({ rawSymbol: props.reelSymbol.rawSymbol, state: props.reelSymbol.symbolState }),
-	);
+
 
 	// A held superspin coin is drawn by the StickyPrizes overlay, but the math
 	// also leaves it on the board, so the reel carries its own copy of the same
@@ -120,12 +120,13 @@
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.reelSymbol.symbolY()}
-		animating={'animationName' in symbolInfo &&
-			(props.reelSymbol.symbolState === 'land' || props.reelSymbol.symbolState === 'win')}
+		animating={props.reelSymbol.symbolState === 'win' || (props.reelSymbol.symbolState === 'land' && LAND_ACTS.has(props.reelSymbol.rawSymbol.name)) || liveActCells.has(props.reelSymbol)}
 	>
 		<Symbol
 			state={props.reelSymbol.symbolState}
 			rawSymbol={props.reelSymbol.rawSymbol}
+			actCell={props.reelSymbol}
+			inView={props.reelSymbol.symbolIndex>=1&&props.reelSymbol.symbolIndex<=4}
 			{blur}
 			{focus}
 			cell={{ reel: props.reelIndex, row: props.reelSymbol.symbolIndex }}

@@ -18,6 +18,7 @@ an entry when you want to know what a reviewer's one-line comment really meant.
 - [Round 6 — cover art](#round-6--cover-art)
 - [The rating round](#the-rating-round)
 - [Engine docs 2026-11-25 — "How games are reviewed" and "Promote your game"](#engine-docs-2026-11-25--how-games-are-reviewed-and-promote-your-game)
+- [Engine 2026-12-03 — media assets for Network games, distribution, game tiles](#engine-2026-12-03--media-assets-for-network-games-distribution-game-tiles)
 - [Wild Party round 1 — the same two phrases, a different cause](#wild-party-round-1--the-same-two-phrases-a-different-cause)
 - [Wild Party guidelines pass — ten issues, all resolved](#wild-party-guidelines-pass--ten-issues-all-resolved)
 - [A clean replacement can still be the wrong one](#a-clean-replacement-can-still-be-the-wrong-one)
@@ -418,7 +419,9 @@ of 9; **6 or more publishes**.
   score) and **reviewers give no feedback** (it points creators to the Discord
   community instead). **This conflicts with what we still saw:** Sumo Monkey on
   2026-11-23 showed 5.7/9 with the tag "Low quality assets", and Obsidian Sun on
-  2026-11-24 showed a score. Which is current is unconfirmed. If the next review
+  2026-11-24 showed a score. **Settled 2026-11-27 (Stone): reviews now show pass
+  or fail plus the comment (tag + one sentence), never a score** — Sumo Monkey
+  11-26 and Hairpin Heat 11-27 both came back that way. If the next review
   shows only pass or fail, there are no tags left to diagnose from. Then the only
   diagnosis is `review-findings.md`'s history, `preflight.py`,
   `check_review_tags.py`, the official self-check and a real playthrough. Record
@@ -477,6 +480,47 @@ found. The page suggests these routes:
 - streamer and creator partnerships with a revenue share, and Kick streamers
   through Watchtowr;
 - paid promotion on Stake through promoteonstake.com.
+
+## Engine 2026-12-03 — media assets for Network games, distribution, game tiles
+
+**The announcement** (Engine to studios, pasted by Stone 2026-12-03): media assets will soon be required for all
+Engine **Network** games; a network game whose team media and game media sections are empty will not go live.
+Operators build their own tiles, provider pages, banners and promotions, and layouts differ, so the Stake tile is not
+enough. Listed, with no sizes:
+
+- team logos: SVG; full colour, white and monochrome; transparent backgrounds; different layouts;
+- game tiles: square, portrait and landscape;
+- game logos and artwork: logo, characters, backgrounds and key symbols as separate files;
+- tags: `asset` for individual game assets, `brand` for logos; format and aspect ratio are tagged automatically
+  when uploaded through the Media tab.
+
+**Distribution page** (`/docs/distribution`, read the same day): distribution is chosen at first submission — Only
+on Stake, or Stake and the network (whole network or selected operators) — and is fixed at launch. Only on Stake
+pays 10% GGR (7.5% guaranteed) with full Stake promotion; network pays 5% on Stake and 5% per launching operator
+(3.75% guaranteed), gets less promotion and loses New Releases priority to the team's Only-on-Stake release. An
+Only-on-Stake game can never move to the network. **Reskinning or copying an existing game for a network release is
+not allowed**; network games must be completely different from the studio's Only-on-Stake titles.
+
+**Game tiles page** (`/docs/approval-guidelines/game-tile-requirements`): the tile is built in Studio → game → Media →
+Create tile; a 3:4 tile (exported 408×546, becomes the cover) and a 16:9 cover (640×360) are both required before
+submission; layers are background (auto-lightened if too dark), transparent foreground, a gradient band and the title
+in a tile font, with the studio name from the team name. Reviewers check: bright, no dark edges, foreground filling
+the key area, gradient matching, title in the safe area, and no extra wording, promotional text or multipliers.
+
+**FAQ**: the publisher logo shown on Stake is uploaded in team Settings (then a support ticket), PNG or SVG, static,
+white on transparent, sized to fit a 388×134 frame; it appears once the first game is live.
+
+What we did: Stone confirmed every game so far is Only on Stake and chose to build the kit for network games only.
+Rule `game-reskin` house-rules G8, questionnaire row 2b, step 7c, `packaging.md` §6d (layout and our own sizes),
+preflight B12 (reads `發行範圍：` in the package README; FAIL only for a network game with an incomplete kit).
+**Studio itself, checked the same day (read only, Stone's Chrome):** team Media holds one file,
+`silverstars_logo_black_2x` (1164×888, tag `brand`): the white outline star + "SILVERSTARS STUDIO" on an opaque black
+background; team Settings uses the same image although it asks for "one colour, white, no background". Media uploads
+accept JPEG, PNG, WebP, AVIF, MP4, WebM and MOV — **not SVG**, despite the announcement. A game's Media tab (Delft
+Tulips) holds the two editor exports, tagged `tile-3:4` (408×546) and `tile-16:9` (640×360); the tile editor can pick its
+background from the game's assets and lets layers be moved and scaled freely. Distribution is not shown on the game or
+approval pages. Open: which studio mark is canonical (the outline wordmark on the platform or the gold full-colour one in
+our thumbnail folders).
 
 ## Wild Party round 1 — the same two phrases, a different cause
 

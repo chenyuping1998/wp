@@ -77,7 +77,10 @@ const RESTRICTED = {
 
 // longest first so "total bet" is reported rather than the bare "bet" inside it
 const terms = Object.keys(RESTRICTED).sort((a, b) => b.length - a.length);
-const pattern = new RegExp(`(?<![\\w-])(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?![\\w-])`, 'gi');
+// A hyphen is a word boundary here (Stake review 2026-11-18, Dragon Tide;
+// house-rules E5): the old `(?<![\\w-])…(?![\\w-])` skipped hyphenated
+// compounds, so the rules' "pay-anywhere" passed this guard.
+const pattern = new RegExp(`(?<!\\w)(${terms.map((t) => t.replace(/ /g, '\\s+')).join('|')})(?!\\w)`, 'gi');
 
 // "Stake Engine" is the platform's own name and appears in the attribution line.
 // Only the standalone word is a wagering term.
@@ -139,6 +142,11 @@ for (const file of svelteFiles(path.join(appRoot, 'src'))) {
 		}
 	}
 
+	// Tooltips, accessibility labels and Pixi Text props are player-facing too.
+	for(const m of stripped.matchAll(/\b(?:aria-label|title|alt|placeholder|text)\s*=\s*(['"])(.*?)\1/gs)){
+		const hits=dropProperNouns(m[2]).match(pattern);
+		if(hits)report(file,'literal accessible/text attribute',m[2],hits);
+	}
 	const text = dropProperNouns(stripped.replace(/<[^>]*>/g, '\n'));
 	for (const line of text.split('\n')) {
 		const hits = line.match(pattern);

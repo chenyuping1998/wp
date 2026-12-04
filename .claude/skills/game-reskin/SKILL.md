@@ -34,6 +34,7 @@ description: >-
 |---|---|---|
 | 1 | 來源遊戲、在哪棵 worktree、來源上線了沒 | 催眠猴：來源的 math 不在本機，整套重建 |
 | 2 | 題材與名稱（名稱和機制名當下就過禁用字；全名＋每個字都在 Stake 查同題材撞字，house-rules G7）、平台 slug | Wild Alchemy 打包完等 slug 卡半天；Wild Alchemy、龍潮送審後才因名字被退、改名重做 logo |
+| 2b | **發行範圍**：只上 Stake（預設；換皮只能這個），還是 Stake 和 network（必須全新原創，不能是我們任何一款的換皮）。送審時選、核准後固定。選 network 就要做 house-rules G8 的媒體素材包（＋團隊 brand 包），寫進 SPEC 與 upload README 的「發行範圍：」 | 2026-12-03 公告：素材不齊的 network 遊戲上不了線；只上 Stake 的之後也改不成 network |
 | 3 | 盤面：幾列 × 幾行，複述成「B 輪、每輪 A 格」並附格子圖 | 催眠猴「5×6」讀反，數學重建兩次 |
 | 4 | 規格差異表；規格與節奏只跟哪一款參考（唯一來源） | 催眠猴節奏換三套參考、發布三次 |
 | 5 | 最高贏分、購買檔位與價格、要不要 ante、最高檔的定義（自訂的機制先跑小量模擬再定） | Dragon Tide、Wild Alchemy 都做到一半才定 |
@@ -56,14 +57,15 @@ description: >-
 |---|---|---|
 | 0 開工 | 問卷 → SPEC（差異表、做不到清單、機制數字、**期待點**、動作表） | Stone 對 SPEC 回「對」，期待點那一節也點過頭 |
 | 1 Scaffold（step 1） | 複製 app 與 math、改名、開得起來；列**繼承清單** | 清單逐項標「換／留／刪」：動作表、音效、字型、loader、favicon、rig、符號顯示比例常數、色票、文案、`ship.sh`、每一支 `design/check_*`（讀的是誰的資料）。`ship.sh` 與閘門已改成這款的 |
-| 2 數學（step 2） | 預檢 → 模擬 → 最佳化 → 驗 | 跑之前：`math-retarget.md`「跑之前的預檢」。跑之後：RTP 在帶內且遞增、每個模式到得了最高贏分、自己的機制對 books 斷言、事件對帳、`stakecli compliance` 0 FAIL |
+| 2 數學（step 2） | 預檢 → 模擬 → 最佳化 → 驗 | 跑之前：`math-retarget.md`「跑之前的預檢」。跑之後：RTP 在帶內且遞增、新做或重跑的數學主遊戲標準差 20–50（house-rules A8）、每個模式到得了最高贏分、自己的機制對 books 斷言、事件對帳、`stakecli compliance` 0 FAIL |
 | 3 畫風與需求單（step 3） | style frame → §0 → 需求單 | Stone 點頭的 style frame；需求單過 `art-request-rules.md` §2–§4；全身定稿圖點頭後才拆層 |
-| 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 | `art-request-rules.md` §5 的順序走完；零可見缺陷；全部動作逐格看過 |
+| 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 → 重新渲染後自動 Claude API 複查 | `art-request-rules.md` §5 的順序走完；B18b 當前版本報告與逐項確認納入驗收；零可見缺陷；全部動作逐格看過 |
 | 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；每個期待點的表演做完且分級，比一般中獎明顯一級（house-rules A6）；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
 | 6 整合驗收（step 6） | 實機逐尺寸逐狀態 | 下面的驗收矩陣；官方 self-check；文案對 books。**第一次 publish 之前就要跑過**（相撲猴發了 11 版才第一次跑，當天被打 5.3） |
-| 7 商店圖（step 7、7b） | 縮圖三個檔＋封面兩層 | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖 FG 只有一個角色**（封面可以兩隻） |
-| 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明（含 B11 包大小）；README 寫平台狀態。退件會鎖 3 天、下一輪換評審（house-rules G6a），不送半修的版本 |
-| 9 上傳與發布 | stakecli（`stake-engine-slot`） | 每一步都有 Stone 當下的同意；回報版本、商店圖換了沒、審核單開著沒 |
+| 7 商店圖（step 7、7b、7c） | 縮圖三個檔＋封面兩層；**network 遊戲另做媒體素材包**（house-rules G8） | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖 FG 只有一個角色**（封面可以兩隻）；network 遊戲 `media/` 齊全（preflight B12） |
+| 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明（含 B11 包大小）；README 寫平台狀態與**發行範圍**。退件會鎖 3 天、下一輪換評審（house-rules G6a），不送半修的版本 |
+| 9 上傳與發布 | stakecli（`stake-engine-slot`） | 每一步都有 Stone 當下的同意；回報版本、商店圖換了沒、審核單開著沒；network 遊戲回報 Media 分頁的素材包傳了沒（stakecli 不傳，Stone 手動） |
+| 9b X 宣傳（送審那包定了就做；house-rules G9） | `docs/x-posts/<Game>/`：英文貼文＋期待點影片＋總覽 | 影片錄自發布版前端＋發布版數學的真 book（`scripts/promo/`）；文案 ≤280 字元、18+ 結尾、機制句對規則頁；preflight B13 不缺、影片不比前端舊；核准當天交給 Stone 發 |
 | 10 收尾 | HANDOFF、memory、關掉自己開的 server | 這款學到的通則已寫回 skill |
 
 ### 驗收矩陣（step 6 用；套範本、換框、換角色、換下注列之後也要重跑）
@@ -649,7 +651,11 @@ are easiest to leave in by accident. Match the NEW theme in:
   multiplier orbs, 東海龍王 push-board respin with thrown multipliers and a
   wheel, 血月伯爵 6×6 merged giant symbols with character-to-wild and an FG
   points ladder, 周處除三害 5×5 19 lines with full-reel expanding multiplier
-  symbols that shoot wilds or duel, line multipliers added), load the
+  symbols that shoot wilds or duel, line multipliers added, 彩虹寶庫 5×3 50
+  lines with coins that flip to wilds or cash multipliers, pot wilds that
+  multiply lines, and a key-triggered hold-and-collect bonus, 天才釣手 5×3 10
+  lines with a scatter respin that slides down, an FG wild that collects
+  valued fish with a level ladder, and a hold-and-win bonus), load the
   user-level `xinstar-spec` skill first and follow
   its flow: SPEC template, math rules, verbatim timing constants, cast motion
   table, Stake event format and the replay-the-captured-books acceptance. Its
@@ -1069,6 +1075,8 @@ per Stake's own convention — see the source game's thumbnail files as the
 reference for what "correct" already looks like, since this part rarely
 changes shape between reskins.
 
+官方「Game tiles」頁（`studio.engine.io/docs/approval-guidelines/game-tile-requirements`，2026-12-03 讀）現在這樣寫：在 Studio 遊戲頁 Media → Create tile 的編輯器裡組，切換 Tile 3:4 與 Wide 16:9；圖層＝BG（太暗會被自動調亮）、FG（去背 PNG，主角或關鍵物件）、標題後的漸層色帶、標題字（字型從 tile 字型選，下面的工作室名來自團隊名）；上傳 PNG／JPEG／WebP／AVIF，每張 ≤10 MB；匯出 3:4 為 408×546、16:9 為 640×360；兩種都要有才能送審。評審看：亮、不融進 Stake 深色底、**避免暗邊**；FG 放大填滿紅框；漸層配合 BG 且標題讀得到；標題在安全區內；**圖上不加任何字、宣傳語或倍數**（「1000x」「NEW」「BONUS」）。12-03 在 Studio 看過（Delft Tulips）：編輯器的圖層可自由移動縮放（有 Snapping、Clip Overflow），背景可從遊戲 Media 的素材選，所以我們的 1024×1024 BG＋FG 照樣能用，構圖在編輯器裡擺；存下來的兩張就是遊戲 Media 裡標 `tile-3:4`、`tile-16:9` 的圖。這一頁是 Stake 自己的 tile；給其他營運商的素材包是另一回事（step 7c）。
+
 Treat those layers literally. **FG contains only the main character or single
 theme hero cutout — exactly ONE character, never the MG+FG pair** (Stone,
 2026-11-10: Dragon Tide's first thumbnail had the Dragon King and the Dragon
@@ -1128,6 +1136,16 @@ TOWARD light behind it (gamma lift + a pale haze strongest behind the cast),
 never toward black; gate the BG in the cover script itself (Turf/Hard Time
 `design/build_cover_art.py` → `check_brightness`, mean ≥ 100).
 
+### 7c. Network 媒體素材包（只有發行範圍是 network 的遊戲；house-rules G8）
+
+2026-12-03 Engine 公告：network 遊戲的團隊 Media 與遊戲 Media 沒有素材就上不了線。營運商要拿這些素材自己做 tile、廠商頁、banner、宣傳圖，各家版面不同，Stake 用的那張 tile 不夠。換皮只能只上 Stake（官方 Distribution 頁），所以這一步只會出現在全新原創、開工問卷 2b 選了 network 的遊戲；Stone 12-03 確認目前每一款都只上 Stake。
+
+- 要交什麼、放哪、檔名、尺寸：`references/packaging.md` §6d。概要：團隊 brand 包（工作室 logo SVG 全彩／白／單色 × 幾種版型，一次做所有遊戲共用）；每款 `upload/<Game>/media/`：遊戲 logo（標 `brand`）、方／直／橫三種 tile、MG 與 FG 角色全身去背、MG 與 FG 背景空景、WILD／SCATTER／每個大圖騰各一張去背（都標 `asset`）。
+- 素材從來源層組，不重新生圖：logo、角色、背景物件、圖騰本來就分層交件。背景要「空景」：不含盤面、UI、角色、字。角色用核准過的全身母圖，和遊戲內、縮圖、封面是同一版（B17）。
+- tile 照 Stake tile 規則：亮、沒有暗邊、不放倍數、NEW、BONUS；三種比例各自構圖，不是同一張硬裁。以下是我們的解讀、公告沒寫：tile 上壓遊戲 logo、一隻角色（比照 G1b）、tile 標 `asset`。
+- 驗：`preflight.py --upload` 的 B12（README 寫「發行範圍：network」時檢查 `media/` 齊不齊、去背圖有沒有透明、尺寸夠不夠）；tile 另跑 `check_thumbnail.py` 的亮度。最後在 `media/_preview/` 出一張所有檔並排的總覽圖，亮底、暗底各看一次。
+- 上傳：stakecli 不傳 Media；Stone 在 Studio 的團隊 Media、遊戲 Media 分頁手動上傳並打標籤。README 寫清楚傳了沒。
+
 ### 8. Package
 
 **打包 means staging into `/Users/stone/stake-engine/upload/<Game>/` and stopping
@@ -1142,7 +1160,12 @@ playtest-only files in the upload build). Then run
 it re-checks the things that were missed most often (house RTP band and
 ordering, the frontend carrying the math's RTP figures, staged build = current
 build, store art present and not dark, hover keys sharing one file, minors
-wording in the art requests) and prints the manual gates that are left. Write or update a HANDOFF.md as you
+wording in the art requests, the official currency table in source and in the
+staged bundle (A18/B14), win amounts not cut to 2 places (A19) and the
+six-row replay card (A20)) and prints
+the manual gates that are left. Every review issue that gets fixed becomes a
+preflight FAIL check in the same turn and is fixed in every unreleased game's
+**staged package** (house-rules H1c). Write or update a HANDOFF.md as you
 go, not retroactively — it is the only place the exact retarget numbers and
 the reasoning behind each scale_factor live, and reconstructing that after
 the fact from a diff is much slower than writing two sentences at the time.

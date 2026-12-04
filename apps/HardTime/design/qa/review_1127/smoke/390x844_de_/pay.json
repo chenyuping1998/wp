@@ -1,0 +1,899 @@
+{
+  "scene": [
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 200.14980280225265,
+      "y": 454.78509229558307,
+      "w": 421.20000000000005,
+      "h": 911.5200000000001
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 19.384802802252636,
+      "y": 287.6730922955831,
+      "w": 10.530000000000001,
+      "h": 67.52000000000001
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 370.1654278022527,
+      "y": 296.1130922955831,
+      "w": 10.96875,
+      "h": 72.584
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 324.5354278022527,
+      "y": 334.09309229558306,
+      "w": 6.581250000000011,
+      "h": 43.888000000000034
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_vignette.png",
+      "x": 195,
+      "y": 422,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/body.png",
+      "x": 298.97102493521436,
+      "y": 443.9043397898821,
+      "w": 174.05165996076374,
+      "h": 467.917830763244
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/towel.png",
+      "x": 347.06239912546687,
+      "y": 291.7088237367913,
+      "w": 64.79442450725878,
+      "h": 154.3870750418196
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/arms_upper.png",
+      "x": 288.9946127635493,
+      "y": 287.26217778213584,
+      "w": 167.49117423555703,
+      "h": 114.40488638072773
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/fore_under.png",
+      "x": 281.3318465848646,
+      "y": 308.99275742835687,
+      "w": 147.21301972437115,
+      "h": 73.43025827766081
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/fore_over.png",
+      "x": 307.6387789188142,
+      "y": 308.4421917049814,
+      "w": 132.14732415141583,
+      "h": 50.015658087860515
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/head.png",
+      "x": 288.6811052701746,
+      "y": 193.0192450480668,
+      "w": 58.09055483732453,
+      "h": 91.18263394863723
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBoardFrame/frame_bg.png",
+      "x": 195,
+      "y": 539.3936610646881,
+      "w": 360.90958424507664,
+      "h": 288.7276673960612
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBoardFrame/frame_edge.png",
+      "x": 195,
+      "y": 539.3936610646881,
+      "w": 360.90958424507664,
+      "h": 288.7276673960612
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBrand/logo.png",
+      "x": 107.35440931780364,
+      "y": 222.64517681430954,
+      "w": 291.18136439267886,
+      "h": 126.17859123682751
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 73.2787504595186,
+      "y": 512.8702474979485,
+      "w": 133.95384787746173,
+      "h": 133.95384787746178
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 71.68734564551423,
+      "y": 508.09603305593544,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 71.68734564551421,
+      "y": 508.09603305593544,
+      "w": 132.07599019693652,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 71.68734564551423,
+      "y": 508.09603305593544,
+      "w": 125.19051203501095,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 73.27875045951862,
+      "y": 575.465503515454,
+      "w": 64.96761622056894,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 71.68734564551423,
+      "y": 570.6912890734409,
+      "w": 63.753268253829326,
+      "h": 63.75326825382922
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 71.68734564551423,
+      "y": 570.6912890734409,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 73.27875045951862,
+      "y": 450.2749914804431,
+      "w": 64.96761622056894,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 71.68734564551423,
+      "y": 445.50077703842993,
+      "w": 63.753268253829326,
+      "h": 63.75326825382933
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 71.68734564551423,
+      "y": 445.50077703842993,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 135.87400647702407,
+      "y": 450.2749914804431,
+      "w": 133.95384787746173,
+      "h": 133.95384787746167
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 134.2826016630197,
+      "y": 445.50077703843,
+      "w": 138.33551579868708,
+      "h": 138.33551579868714
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 134.2826016630197,
+      "y": 445.50077703842993,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 134.2826016630197,
+      "y": 445.50077703842993,
+      "w": 125.19051203501095,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 135.87400647702407,
+      "y": 512.8702474979485,
+      "w": 133.95384787746173,
+      "h": 133.95384787746178
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 134.2826016630197,
+      "y": 508.09603305593544,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 134.2826016630197,
+      "y": 508.09603305593544,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 134.2826016630197,
+      "y": 508.09603305593544,
+      "w": 125.19051203501095,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 135.87400647702407,
+      "y": 575.465503515454,
+      "w": 64.96761622056891,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 134.2826016630197,
+      "y": 570.6912890734409,
+      "w": 63.75326825382933,
+      "h": 63.75326825382922
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 134.2826016630197,
+      "y": 570.6912890734409,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 198.46926249452957,
+      "y": 512.8702474979485,
+      "w": 133.95384787746175,
+      "h": 133.95384787746178
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 196.87785768052515,
+      "y": 508.09603305593544,
+      "w": 138.33551579868706,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 196.87785768052518,
+      "y": 508.09603305593544,
+      "w": 132.07599019693652,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 196.87785768052518,
+      "y": 508.09603305593544,
+      "w": 125.19051203501095,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 198.46926249452957,
+      "y": 575.465503515454,
+      "w": 133.95384787746175,
+      "h": 133.95384787746167
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 196.87785768052515,
+      "y": 570.6912890734409,
+      "w": 138.33551579868706,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 196.87785768052518,
+      "y": 570.6912890734409,
+      "w": 132.07599019693652,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 196.87785768052518,
+      "y": 570.6912890734409,
+      "w": 125.19051203501095,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 198.46926249452954,
+      "y": 450.2749914804431,
+      "w": 64.96761622056891,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 196.87785768052518,
+      "y": 445.50077703842993,
+      "w": 63.75326825382933,
+      "h": 63.75326825382933
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 196.87785768052518,
+      "y": 445.50077703842993,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 261.064518512035,
+      "y": 512.8702474979485,
+      "w": 133.95384787746173,
+      "h": 133.95384787746178
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 259.47311369803066,
+      "y": 508.09603305593544,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 259.47311369803066,
+      "y": 508.09603305593544,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 259.47311369803066,
+      "y": 508.09603305593544,
+      "w": 125.19051203501093,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 261.064518512035,
+      "y": 638.0607595329594,
+      "w": 133.95384787746173,
+      "h": 133.95384787746184
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 259.47311369803066,
+      "y": 633.2865450909463,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 259.47311369803066,
+      "y": 633.2865450909463,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 259.47311369803066,
+      "y": 633.2865450909463,
+      "w": 125.19051203501093,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 261.064518512035,
+      "y": 450.2749914804431,
+      "w": 64.96761622056894,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 259.47311369803066,
+      "y": 445.50077703842993,
+      "w": 63.75326825382933,
+      "h": 63.75326825382933
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 259.47311369803066,
+      "y": 445.50077703842993,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 261.064518512035,
+      "y": 575.465503515454,
+      "w": 64.96761622056894,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 259.47311369803066,
+      "y": 570.6912890734409,
+      "w": 63.75326825382933,
+      "h": 63.75326825382922
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 259.47311369803066,
+      "y": 570.6912890734409,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 323.6597745295405,
+      "y": 512.8702474979485,
+      "w": 133.95384787746173,
+      "h": 133.95384787746178
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 508.09603305593544,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 508.09603305593544,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 508.09603305593544,
+      "w": 125.1905120350109,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 323.6597745295405,
+      "y": 638.0607595329594,
+      "w": 133.95384787746173,
+      "h": 133.95384787746184
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 633.2865450909463,
+      "w": 138.33551579868708,
+      "h": 138.33551579868708
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 633.2865450909463,
+      "w": 132.07599019693657,
+      "h": 132.07599019693657
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 322.06836971553616,
+      "y": 633.2865450909463,
+      "w": 125.1905120350109,
+      "h": 125.1905120350109
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 323.6597745295405,
+      "y": 575.465503515454,
+      "w": 64.96761622056897,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 322.06836971553616,
+      "y": 570.6912890734409,
+      "w": 63.75326825382933,
+      "h": 63.75326825382922
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 322.06836971553616,
+      "y": 570.6912890734409,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 73.48365310587208,
+      "y": 638.6754674720199,
+      "w": 73.33257551547965,
+      "h": 73.33257551547968
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 71.68734564551423,
+      "y": 633.2865450909463,
+      "w": 71.96187316939591,
+      "h": 71.96187316939586
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 71.68734564551423,
+      "y": 633.2865450909463,
+      "w": 68.5351173041866,
+      "h": 68.53511730418654
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_streak.png",
+      "x": 52.90876884026258,
+      "y": 651.2102126676211,
+      "w": 16.509098861556623,
+      "h": 34.05725358473842
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 49.29550478042094,
+      "y": 627.801926801555,
+      "w": 13.968766167719636,
+      "h": 13.96876616771965
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 57.098659254711684,
+      "y": 635.5177050922351,
+      "w": 13.275925757054395,
+      "h": 13.275925757054438
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 68.98751845701662,
+      "y": 623.1372568898107,
+      "w": 9.870520371033166,
+      "h": 9.87052037103308
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 77.9640815168,
+      "y": 629.2166517294503,
+      "w": 9.433953769899688,
+      "h": 9.433953769899745
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 83.24247951811346,
+      "y": 630.1021975115834,
+      "w": 10.386119495552919,
+      "h": 10.386119495552975
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 93.95038371620316,
+      "y": 630.9232597572676,
+      "w": 12.216688622023156,
+      "h": 12.216688622023185
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/h5_f4.webp",
+      "x": 136.07890912337757,
+      "y": 638.6754674720199,
+      "w": 109.99886327321946,
+      "h": 109.99886327321951
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/h5_f4.webp",
+      "x": 134.2826016630197,
+      "y": 633.2865450909463,
+      "w": 107.94280975409389,
+      "h": 107.94280975409379
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/h5_f4.webp",
+      "x": 134.2826016630197,
+      "y": 633.2865450909463,
+      "w": 102.80267595627987,
+      "h": 102.80267595627993
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_streak.png",
+      "x": 115.50402485776806,
+      "y": 646.1024397671767,
+      "w": 16.509098861556623,
+      "h": 34.05725358473842
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 114.85649991884338,
+      "y": 631.3283749892391,
+      "w": 12.169064681718055,
+      "h": 12.169064681718055
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 123.8197221486279,
+      "y": 629.7740367778918,
+      "w": 9.943555927919661,
+      "h": 9.94355592791976
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 129.78776674353404,
+      "y": 622.4247762199035,
+      "w": 9.413386158846151,
+      "h": 9.413386158846151
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 138.6704299669902,
+      "y": 636.7898514558871,
+      "w": 10.330759766485016,
+      "h": 10.330759766485016
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 145.99503347822397,
+      "y": 638.8472743866946,
+      "w": 13.810961020431932,
+      "h": 13.810961020431932
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 157.424147438806,
+      "y": 631.1631708010178,
+      "w": 14.986409268317914,
+      "h": 14.986409268317857
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/w_f4.webp",
+      "x": 199.20458378396572,
+      "y": 632.8198142015978,
+      "w": 134.11757436000795,
+      "h": 134.1175743600079
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/w_f4.webp",
+      "x": 196.87785768052518,
+      "y": 627.6377730438163,
+      "w": 131.61070381122278,
+      "h": 131.61070381122272
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/frames1127/w_f4.webp",
+      "x": 196.87785768052518,
+      "y": 627.6377730438163,
+      "w": 125.34352743925973,
+      "h": 125.34352743925979
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 176.28689723686063,
+      "y": 631.6868990105365,
+      "w": 12.172375026101918,
+      "h": 12.172375026101918
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 182.8177640772612,
+      "y": 628.9665756962391,
+      "w": 9.054081365452987,
+      "h": 9.05408136545293
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 194.0345718830501,
+      "y": 627.4542396148569,
+      "w": 9.643855406017508,
+      "h": 9.643855406017565
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 201.34607350483853,
+      "y": 620.7690786589343,
+      "w": 8.966175250497031,
+      "h": 8.966175250496917
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 210.9226100940587,
+      "y": 633.1110178768887,
+      "w": 9.585612741577336,
+      "h": 9.585612741577279
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_glow.png",
+      "x": 218.34441453453735,
+      "y": 627.0611736143575,
+      "w": 12.174008885967737,
+      "h": 12.17400888596785
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_streak.png",
+      "x": 179.58642300397494,
+      "y": 630.1567822900711,
+      "w": 34.190636264308694,
+      "h": 45.65509703588077
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 323.6597745295405,
+      "y": 450.2749914804431,
+      "w": 64.96761622056897,
+      "h": 64.96761622056897
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 322.06836971553616,
+      "y": 445.50077703842993,
+      "w": 63.75326825382933,
+      "h": 63.75326825382933
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 322.06836971553616,
+      "y": 445.50077703842993,
+      "w": 60.717398336980295,
+      "h": 60.717398336980295
+    },
+    {
+      "text": "$0.60",
+      "file": "",
+      "x": 196.87785768052518,
+      "y": 615.4154923020117,
+      "w": 54.514505858562245,
+      "h": 22.551121159970762
+    },
+    {
+      "text": "$0.60",
+      "file": "",
+      "x": 196.87785768052518,
+      "y": 614.5079682856947,
+      "w": 54.78676306345733,
+      "h": 22.823378364865675
+    },
+    {
+      "text": "$0.60",
+      "file": "",
+      "x": 196.87785768052518,
+      "y": 614.0088300767204,
+      "w": 52.15494341613817,
+      "h": 20.191558717546513
+    },
+    {
+      "text": "15:06",
+      "file": "",
+      "x": 51.75352478027344,
+      "y": 16,
+      "w": 63.507049560546875,
+      "h": 32
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/buybonus_plate.png",
+      "x": 46.222222222222214,
+      "y": 726.6388888888888,
+      "w": 59.71333333333333,
+      "h": 58.947777777777674
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/ticker_plate.png",
+      "x": 194.99999999999997,
+      "y": 805.7222222222222,
+      "w": 379.88888888888886,
+      "h": 52
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/menu.png",
+      "x": 29.61111111111111,
+      "y": 805.7222222222222,
+      "w": 26.72222222222222,
+      "h": 26.72222222222217
+    },
+    {
+      "text": "GUTHABEN",
+      "file": "",
+      "x": 72.06321949428983,
+      "y": 796.6944444444443,
+      "w": 43.01532787746852,
+      "h": 8.326499515109617
+    },
+    {
+      "text": "$999.60",
+      "file": "",
+      "x": 80.58661482069228,
+      "y": 810.7777777777777,
+      "w": 60.06211853027344,
+      "h": 15.859999338785883
+    },
+    {
+      "text": "GEWINN",
+      "file": "",
+      "x": 136.11663627624512,
+      "y": 796.6944444444443,
+      "w": 32.22014660305446,
+      "h": 8.326499515109617
+    },
+    {
+      "text": "$0.60",
+      "file": "",
+      "x": 140.430573993259,
+      "y": 810.7777777777777,
+      "w": 40.84802203708223,
+      "h": 15.859999338785883
+    },
+    {
+      "text": "EINSATZ",
+      "file": "",
+      "x": 266.5,
+      "y": 795.25,
+      "w": 31.793553246392122,
+      "h": 7.929999669392828
+    },
+    {
+      "text": "$1.00",
+      "file": "",
+      "x": 266.5,
+      "y": 807.8888888888889,
+      "w": 35.10397720336914,
+      "h": 15.066999647352532
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/spin_plate.png",
+      "x": 195,
+      "y": 726.6388888888888,
+      "w": 93.39777777777778,
+      "h": 93.39777777777772
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/spin.png",
+      "x": 195,
+      "y": 726.6388888888888,
+      "w": 51.98555555555555,
+      "h": 51.98555555555549
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/button_plate.png",
+      "x": 296.1111111111111,
+      "y": 726.6388888888888,
+      "w": 38.84220354808588,
+      "h": 38.84220354808599
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/autoSpin.png",
+      "x": 296.1111111111111,
+      "y": 726.6388888888888,
+      "w": 22.02777777777783,
+      "h": 22.02777777777783
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/button_plate.png",
+      "x": 351,
+      "y": 726.6388888888888,
+      "w": 38.84220354808588,
+      "h": 38.84220354808599
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/turbo.png",
+      "x": 351,
+      "y": 726.6388888888888,
+      "w": 22.02777777777783,
+      "h": 22.02777777777783
+    }
+  ],
+  "dom": {
+    "text": "GEWINNTABELLE\n\nGewinne als Vielfaches des Grundeinsatzes. Liniengewinne zahlen von links nach rechts auf 14 festen Gewinnlinien.\n\nHäftlingsmütze\n5\n×\n250\nSchlüsselbund\n5\n×\n250\n4\n×\n60\n3\n×\n25\nHandschellen\n5\n×\n125\n4\n×\n36\n3\n×\n12\nSchmuggeldose\n5\n×\n32\n4\n×\n12\n3\n×\n2,5\nBlechbecher & Löffel\n5\n×\n18\n4\n×\n6\n3\n×\n1,2\nStrichliste\n5\n×\n6\n4\n×\n2,4\n3\n×\n0,6\nPik\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nHerz\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nKaro\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nKreuz\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nZellentür – Scatter\nKein Liniengewinn – 3, 4 oder 5 Scatter bringen 8 Freispiele\nDer Suchscheinwerfer\nZahlt nicht allein – beleuchtet seine Walze von der Landeposition NACH UNTEN bis zum Boden und macht diese Positionen zu Wilds mit je einem Multiplikator. Scatter auf dieser Walze werden nicht ersetzt.\n14 GEWINNLINIEN\n\nAlle 14 Linien sind immer aktiv. Gewinne zahlen von links nach rechts ab Walze 1.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n\nDas Wild ersetzt alle Symbole außer dem Scatter und dem Suchscheinwerfer und zahlt als eigenes Symbol. Pro Linie wird nur der höchste Gewinn ausgezahlt. Der Maximalgewinn ist auf das 12.000-Fache des Grundeinsatzes begrenzt.\n\n×\nGEWINNTABELLE\n\nGewinne als Vielfaches des Grundeinsatzes. Liniengewinne zahlen von links nach rechts auf 14 festen Gewinnlinien.\n\nHäftlingsmütze\n5\n×\n250\nSchlüsselbund\n5\n×\n250\n4\n×\n60\n3\n×\n25\nHandschellen\n5\n×\n125\n4\n×\n36\n3\n×\n12\nSchmuggeldose\n5\n×\n32\n4\n×\n12\n3\n×\n2,5\nBlechbecher & Löffel\n5\n×\n18\n4\n×\n6\n3\n×\n1,2\nStrichliste\n5\n×\n6\n4\n×\n2,4\n3\n×\n0,6\nPik\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nHerz\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nKaro\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nKreuz\n5\n×\n1,2\n4\n×\n0,6\n3\n×\n0,2\nZellentür – Scatter\nKein Liniengewinn – 3, 4 oder 5 Scatter bringen 8 Freispiele\nDer Suchscheinwerfer\nZahlt nicht allein – beleuchtet seine Walze von der Landeposition NACH UNTEN bis zum Boden und macht diese Positionen zu Wilds mit je einem Multiplikator. Scatter auf dieser Walze werden nicht ersetzt.\n14 GEWINNLINIEN\n\nAlle 14 Linien sind immer aktiv. Gewinne zahlen von links nach rechts ab Walze 1.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n\nDas Wild ersetzt alle Symbole außer dem Scatter und dem Suchscheinwerfer und zahlt als eigenes Symbol. Pro Linie wird nur der höchste Gewinn ausgezahlt. Der Maximalgewinn ist auf das 12.000-Fache des Grundeinsatzes begrenzt.",
+    "scroll": [
+      390,
+      844
+    ],
+    "images": [],
+    "buttons": [
+      {
+        "text": "×",
+        "x": 352.8125,
+        "y": 7.1875,
+        "w": 30,
+        "h": 30
+      },
+      {
+        "text": "",
+        "x": -1000,
+        "y": -1000,
+        "w": 16,
+        "h": 6
+      }
+    ]
+  }
+}

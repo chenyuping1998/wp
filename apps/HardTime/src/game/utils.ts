@@ -91,6 +91,7 @@ const REPLAY_GAP_MS = 1600;
 // round's symbols) across a board that had already started moving. So the actor's
 // onNewGameStart stops it as well, at the press itself.
 let replayToken = 0;
+const REPLAY_LINE_GAP_MS = 140;
 
 export const stopWinLineReplay = () => {
 	replayToken += 1;
@@ -105,9 +106,16 @@ const runWinLineReplay = async () => {
 	while (true) {
 		await waitForTimeout(REPLAY_GAP_MS);
 		if (token !== replayToken) return;
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins, fast: true });
-		if (token !== replayToken) return;
-		eventEmitter.broadcast({ type: 'winLinesHide' });
+		// One line at a time (Turf War 2026-11-06, ported 11-12): the spin itself
+		// runs every line at once; the idle repeat walks them one by one, each
+		// with its own value, so a many-line win can actually be read line by line.
+		for (const win of wins) {
+			await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: [win], fast: true });
+			if (token !== replayToken) return;
+			eventEmitter.broadcast({ type: 'winLinesHide' });
+			if (wins.length > 1) await waitForTimeout(REPLAY_LINE_GAP_MS);
+			if (token !== replayToken) return;
+		}
 	}
 };
 

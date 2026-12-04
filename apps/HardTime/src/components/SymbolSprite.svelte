@@ -3,6 +3,8 @@
 	import { Container, Sprite } from 'pixi-svelte';
 
 	import SymbolArt from './SymbolArt.svelte';
+	import {FRAME_ACTS, LAND_ACTS, FRAME_ACT_MS} from '../game/symbolFrameAct';
+	import {featureTimeScale} from '../game/timeScale';
 	import SymbolIdleFx from './SymbolIdleFx.svelte';
 	import { symbolIdleFrame } from '../game/symbolIdleMotion';
 
@@ -14,6 +16,7 @@
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
 
 	type Props = {
+		frameKey?: string | null;
 		x?: number;
 		y?: number;
 		symbolInfo: ReturnType<typeof getSymbolInfo>;
@@ -56,7 +59,7 @@
 	// win's own impact rather than a separate fade.
 	const DIM_MS = 140;
 	const DIM_ALPHA = 0.38;
-	const DIM_TINT = 0x6a5aa0;
+	const DIM_TINT = 0x9a9284;
 	let dimAmount = $state(0);
 	$effect(() => {
 		const target = props.dim ? 1 : 0;
@@ -90,7 +93,7 @@
 		const started = performance.now();
 		let raf = 0;
 		const tick = (now: number) => {
-			const u = Math.min(1, (now - started) / DIM_MS);
+			const u = Math.max(0, Math.min(1, (now - started) / DIM_MS));
 			dimAmount = from + (target - from) * u;
 			if (u < 1) raf = requestAnimationFrame(tick);
 		};
@@ -178,9 +181,10 @@
 	const runLanding = () => {
 		cancelAnimationFrame(raf);
 		const started = performance.now();
+		const landWindow=LAND_ACTS.has(props.symbolName??'')?FRAME_ACT_MS/featureTimeScale():LAND_MS;
 		const tick = (now: number) => {
-			const t = now - started;
-			if (t >= LAND_MS) {
+			const t = Math.max(0, now - started);
+			if (t >= landWindow) {
 				// Land exactly on rest before reporting done: ReelSymbol flips the
 				// symbol to 'static' on this callback, and any residual transform
 				// would snap away in the following frame.
@@ -248,6 +252,7 @@
 		<Container scale={{ x: at(landing.scaleX), y: at(landing.scaleY) }}>
 			<SymbolArt
 				symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 				symbolName={props.symbolName}
 				mode="land"
 				t={landT}
@@ -268,6 +273,7 @@
 			<Container scale={{ x: at(landing.scaleX), y: at(landing.scaleY) }}>
 				<SymbolArt
 					symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 					symbolName={props.symbolName}
 					mode="land"
 					t={landT}
@@ -314,12 +320,13 @@
 	>
 		<SymbolArt
 			symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 			symbolName={props.symbolName}
 			mode="none"
 			cell={blur > 0.01 ? undefined : props.cell}
 			swayT={idling ? idleClock.t : undefined}
 		/>
-		{#if idling && props.cell}
+		{#if idling && props.cell && !FRAME_ACTS[props.symbolName??'']}
 			<SymbolIdleFx name={props.symbolName ?? ''} frame={idle} assetKey={props.symbolInfo.assetKey} {width} {height} />
 		{/if}
 	</Container>

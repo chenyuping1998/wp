@@ -1,4 +1,5 @@
 <script lang="ts">
+	import {everyFrame} from '../game/frameLoop';
 	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
 	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
@@ -108,21 +109,16 @@
 	let animatedProgress = $state(0);
 	$effect(() => {
 		const target = context.stateApp.loaded ? 100 : 80;
-		const interval = setInterval(() => {
-			if (animatedProgress < target) {
-				animatedProgress = Math.min(animatedProgress + 2, target);
-			} else {
-				clearInterval(interval);
-			}
-		}, 25);
-		return () => clearInterval(interval);
+		let last=performance.now();
+		return everyFrame(()=>{
+			const now=performance.now(),dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+			animatedProgress=Math.min(target,animatedProgress+80*dt);
+		});
 	});
 
 	onMount(() => {
-		const id = setInterval(() => {
-			pulseTick += 1;
-		}, 32);
-		return () => clearInterval(id);
+		const start=performance.now();
+		return everyFrame(()=>{pulseTick=(performance.now()-start)/32;});
 	});
 </script>
 

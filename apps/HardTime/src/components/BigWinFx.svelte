@@ -55,16 +55,14 @@
 		// of step with the display, so the slow turn stuttered).
 		let raf = 0;
 		let last = performance.now();
+		let nextBurst=last+700/intensity;
 		const tick = (now: number) => {
-			const dt = Math.min(0.05, (now - last) / 1000);
+			const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
 			last = now;
 			rotation += 0.28 * dt;
 			moteDrift += 0.1 * dt;
 			pulse = 0.5 + 0.5 * Math.sin(now / 420);
-			raf = requestAnimationFrame(tick);
-		};
-		raf = requestAnimationFrame(tick);
-		const burstId = setInterval(() => {
+			if(now>=nextBurst){
 			bursts = [
 				...bursts.slice(-5),
 				{
@@ -74,10 +72,14 @@
 					scale: 0.55 + Math.random() * 0.5,
 				},
 			];
-		}, 700 / intensity);
+				nextBurst=now+700/intensity;
+			}
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+
 		return () => {
 			cancelAnimationFrame(raf);
-			clearInterval(burstId);
 		};
 	});
 

@@ -1,0 +1,30 @@
+{
+  "size": "1440x900",
+  "name": "h2",
+  "book": 5068,
+  "expected": 85.8,
+  "settled": true,
+  "seconds": 17.79,
+  "frames": 109,
+  "stats": {
+    "rounds": 5,
+    "byMode": {
+      "BASE": 5
+    },
+    "balance": 1156.7,
+    "wagered": 5,
+    "won": 161.7,
+    "rtpSoFar": 32.34
+  },
+  "start": {
+    "rounds": 4,
+    "byMode": {
+      "BASE": 4
+    },
+    "balance": 1071.9,
+    "wagered": 4,
+    "won": 75.9,
+    "rtpSoFar": 18.975
+  },
+  "problems": []
+}

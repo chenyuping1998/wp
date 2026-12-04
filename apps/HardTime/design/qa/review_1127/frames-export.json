@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "h1",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/h1.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-70e883f8-ced8-4077-896b-144b0ff3ac2b.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 13,
+        "matches": 15,
+        "scale": 1.1532189705866658,
+        "angle": 0.5376067057881282,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 17,
+        "matches": 22,
+        "scale": 1.152488087198875,
+        "angle": 0.026218939312740656,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 11,
+        "matches": 15,
+        "scale": 1.1562488635148607,
+        "angle": 0.2381752336114428,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 12,
+        "matches": 21,
+        "scale": 1.1522188108205087,
+        "angle": -0.03388342177170086,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 14,
+        "matches": 19,
+        "scale": 1.1567034892283137,
+        "angle": -0.24329164279607302,
+        "clipped": true,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 12,
+        "matches": 26,
+        "scale": 1.1506147065384933,
+        "angle": 0.024793390432603462,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 16,
+        "matches": 20,
+        "scale": 1.154511839380869,
+        "angle": -0.2799040343402982,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 17,
+        "matches": 23,
+        "scale": 1.1515702886591652,
+        "angle": -0.19483663094900863,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f2.webp",
+        "bytes": 54174,
+        "sha256": "bf5ae646c1387c6940c106ca1383051c91cff641ebd7022e5e68952a446e3d3f"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f3.webp",
+        "bytes": 60722,
+        "sha256": "caed14ec27bd66770401386eb28cf740a91004112e50253b86e4595141ff9d72"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f4.webp",
+        "bytes": 54712,
+        "sha256": "6206eba31346cad6c0c9abee6bb6c32957933c3b838176c261b1e8cd9fc2e3a8"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f5.webp",
+        "bytes": 58026,
+        "sha256": "9e92a7a9904988c392c0eff7dee2530d5a59a21b701f7c79980ff61848f1df20"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f6.webp",
+        "bytes": 57560,
+        "sha256": "c063522a6c847f694893258755b7ad1e6e7bd67229318cd2dfd42c71b1b8d80b"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h1_f7.webp",
+        "bytes": 59620,
+        "sha256": "43b6427422d0de3c33cfc9198bc686a6f859deab5473a6d7af579766e35e4781"
+      }
+    ]
+  },
+  {
+    "name": "h2",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/h2.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-07007d85-ce1d-4842-a3d1-3b79a8e3aec4.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 33,
+        "matches": 68,
+        "scale": 1.1986135213511828,
+        "angle": -0.15046525674619607,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 32,
+        "matches": 69,
+        "scale": 1.1800191207284056,
+        "angle": -2.580525220675741,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 30,
+        "matches": 64,
+        "scale": 1.1944325214522828,
+        "angle": -3.3989733088389706,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 25,
+        "matches": 63,
+        "scale": 1.2014808167488231,
+        "angle": -0.7845853588886866,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 29,
+        "matches": 68,
+        "scale": 1.1702089137682246,
+        "angle": -2.4446784195976976,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 33,
+        "matches": 71,
+        "scale": 1.2070807077887304,
+        "angle": -0.5778322048673422,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 25,
+        "matches": 65,
+        "scale": 1.1816861245223866,
+        "angle": -2.765762353624886,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 28,
+        "matches": 67,
+        "scale": 1.1928229470144376,
+        "angle": -3.792323535414309,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f2.webp",
+        "bytes": 43498,
+        "sha256": "b54c9b50c8794075fc7bcb1bb211c9c9662bff734ba6a11a5220cd5963dfc0a0"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f3.webp",
+        "bytes": 43938,
+        "sha256": "6dc4cf2069d7a0c3dcd4aa8c258919d2ae30444c1e4086a23fb43d23a654d49c"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f4.webp",
+        "bytes": 43832,
+        "sha256": "9e5415804fa13424e0a3643eee22931066fbeb49304cce7bc76ab10e780965ba"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f5.webp",
+        "bytes": 42532,
+        "sha256": "96f49cf414e0086e86481826f9ffab6650902df5c735b769bc55f92af24a8bb7"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f6.webp",
+        "bytes": 43760,
+        "sha256": "ce66c209e03bfcdf7b3864ce34db0d23c1b58a3473b1d072ba0e1f8b3051bb80"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h2_f7.webp",
+        "bytes": 43284,
+        "sha256": "19661b1db1ad4385836fd230fb441419bf19fc82f7a69e597cb3ea3e90e3149d"
+      }
+    ]
+  },
+  {
+    "name": "h3",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/h3.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-cd3fc5d9-7d14-414f-8e1a-a652ef1be894.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 10,
+        "matches": 20,
+        "scale": 1.2338671972395028,
+        "angle": 1.3972206855896419,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 11,
+        "matches": 24,
+        "scale": 1.231503606661505,
+        "angle": 1.0990505987770642,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 11,
+        "matches": 16,
+        "scale": 1.1951675678025055,
+        "angle": 1.7674238271746545,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 8,
+        "matches": 12,
+        "scale": 1.1884994016554724,
+        "angle": 1.914146141240689,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 10,
+        "matches": 19,
+        "scale": 1.2417405867504827,
+        "angle": 0.5715504977672536,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 7,
+        "matches": 15,
+        "scale": 1.2384158185782401,
+        "angle": 1.3873143268892842,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 13,
+        "matches": 23,
+        "scale": 1.207821053160435,
+        "angle": 1.5539884298735203,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 10,
+        "matches": 18,
+        "scale": 1.232457789278752,
+        "angle": 1.3581716324109057,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f2.webp",
+        "bytes": 56532,
+        "sha256": "d2c6b38d4cc30903566fb72a58e2214f299c4eaac9d7f17aec140bdd157b8f31"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f3.webp",
+        "bytes": 53826,
+        "sha256": "3fe0fc02287d96e93beeceb88ca9176e2ef8c0cb3fad6b70f6f744b7b4c16c75"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f4.webp",
+        "bytes": 56646,
+        "sha256": "17564b2b364f58a9da1d600510ca83215afc1b9971de3e8f507d672117250a7d"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f5.webp",
+        "bytes": 65716,
+        "sha256": "1b62ac4fed592ad6d8da1d751237a97dfe21f3acce3b35bce44dd3861b0f3561"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f6.webp",
+        "bytes": 59854,
+        "sha256": "2273d9500d12bc8704b0dce21c940ed29511a58d85483710a759d280ef5046e5"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h3_f7.webp",
+        "bytes": 53078,
+        "sha256": "cc59779b657f9e8a6f4c9b78560a9cd97f554dd2b363ff54f09cd20ac53dc130"
+      }
+    ]
+  },
+  {
+    "name": "h4",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/h4.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-672607f5-2a91-4d57-a41d-fddbb6833bf0.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 44,
+        "matches": 62,
+        "scale": 1.359511569198348,
+        "angle": 0.32188432402528955,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 42,
+        "matches": 66,
+        "scale": 1.3582043353106548,
+        "angle": -0.10120455069241081,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 46,
+        "matches": 61,
+        "scale": 1.3569073711924524,
+        "angle": 0.23106641459344635,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 43,
+        "matches": 59,
+        "scale": 1.3598956681224736,
+        "angle": 0.13491083128388354,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 45,
+        "matches": 62,
+        "scale": 1.3580859362761537,
+        "angle": -0.13206156838512642,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 50,
+        "matches": 63,
+        "scale": 1.3645281655858497,
+        "angle": -0.30292418342585636,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 52,
+        "matches": 64,
+        "scale": 1.3601010232819648,
+        "angle": -0.016222273901508443,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 44,
+        "matches": 64,
+        "scale": 1.3627128670058668,
+        "angle": -0.10273183176514636,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f2.webp",
+        "bytes": 40518,
+        "sha256": "a0c6d9b48fe3c8b4ed862d448e4b747ba404cad438c904dda1357cf135c12da2"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f3.webp",
+        "bytes": 40480,
+        "sha256": "95c8bad1310ee06d8f3fd1d9d367dafed7e931d1a6408f1405c203ac43ee0c14"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f4.webp",
+        "bytes": 39726,
+        "sha256": "d538751bae1dabf20587d3852b781c049075eb03d27db56266dd69d86b7308fa"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f5.webp",
+        "bytes": 40188,
+        "sha256": "b97a183d38875782aa724653da54a2f30456c4810f822ad646db74b27e76a230"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f6.webp",
+        "bytes": 39724,
+        "sha256": "f35b5363a7f3fef48177ab1a1753ad3b50cbbfc8deccc46b2fe9eb27a4ae9a67"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h4_f7.webp",
+        "bytes": 40664,
+        "sha256": "8e7b5fe50d2f558267eb7a95b04b8990e448c83222f294926c05922bc8091b01"
+      }
+    ]
+  },
+  {
+    "name": "h5",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/h5.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-e3f87c48-49a2-4fdb-b7e4-646f9abcc941.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 114,
+        "matches": 195,
+        "scale": 1.141641209104358,
+        "angle": -0.31431794712799227,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 117,
+        "matches": 185,
+        "scale": 1.1391683522042404,
+        "angle": -0.40542664076602225,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 115,
+        "matches": 183,
+        "scale": 1.1420626147526816,
+        "angle": 0.33104215434119805,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 102,
+        "matches": 180,
+        "scale": 1.14641220220783,
+        "angle": 0.07798816339056736,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 115,
+        "matches": 171,
+        "scale": 1.137449605102123,
+        "angle": -0.3688383759162083,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 107,
+        "matches": 173,
+        "scale": 1.13612191982844,
+        "angle": -0.16273882597327985,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 122,
+        "matches": 188,
+        "scale": 1.1487518088915059,
+        "angle": -0.5458005443291394,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 121,
+        "matches": 170,
+        "scale": 1.1435583773678026,
+        "angle": -0.17100068352840608,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f2.webp",
+        "bytes": 40928,
+        "sha256": "ed407d27e6effcba35a67739234aac1388ff4a4fa7d686b8f918e90f58476952"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f3.webp",
+        "bytes": 40382,
+        "sha256": "d70cb1fe195e71a59520ea56aa3c8d3389dd565915e8d5ea324ba6614b32c5e5"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f4.webp",
+        "bytes": 39502,
+        "sha256": "f0a5539093e777d7110156c23d698d1bcd5ae6e98078d1239271a2bf2671da72"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f5.webp",
+        "bytes": 39302,
+        "sha256": "d29e5c496ef73af7afec1f9459d985edc919d92f893c92a7a1cbb984e83c990a"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f6.webp",
+        "bytes": 40618,
+        "sha256": "dafd6dc7a6f2114cf243868198f69ff38085680b9c2e3d38e42dd2651c5a4c23"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/h5_f7.webp",
+        "bytes": 41454,
+        "sha256": "801af7c17aa7d5eae965494dbbf991baa8d8bc7822e4ddfc4f586071f3d0a5a6"
+      }
+    ]
+  },
+  {
+    "name": "w",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/w.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-23b3626b-d542-4dda-bb25-b14c4a7ac4d6.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 53,
+        "matches": 68,
+        "scale": 1.2289806320694605,
+        "angle": 0.6625153401549191,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 38,
+        "matches": 65,
+        "scale": 1.2443570672324242,
+        "angle": 1.0582061447854987,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 51,
+        "matches": 68,
+        "scale": 1.2429113102922096,
+        "angle": 0.9735969043082855,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 56,
+        "matches": 69,
+        "scale": 1.232576529611811,
+        "angle": 0.561243243258022,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 51,
+        "matches": 65,
+        "scale": 1.2355744267388673,
+        "angle": 0.10710168100039012,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 56,
+        "matches": 77,
+        "scale": 1.236710040894358,
+        "angle": 0.36093479615302565,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 57,
+        "matches": 72,
+        "scale": 1.2280418356354088,
+        "angle": 0.2979312244967357,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 54,
+        "matches": 67,
+        "scale": 1.2310582774279366,
+        "angle": 0.7186440881275905,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f2.webp",
+        "bytes": 62236,
+        "sha256": "5b302fd22c0c0fa003434afece63ff0c739ec980658a3f9948634eacd37ac66a"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f3.webp",
+        "bytes": 61864,
+        "sha256": "5b2b6199fd25c585a887f671eb53ab29bd190ac4d54afc0f9a889752b3755497"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f4.webp",
+        "bytes": 61148,
+        "sha256": "7e2ccdb2a2722b7ef128254133854e4abbfa896812c63cb2abc1b27be1ed78da"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f5.webp",
+        "bytes": 62126,
+        "sha256": "5676927881b0c07e37a522d084c830dbb58be887f7d87745af06dafc850e27ea"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f6.webp",
+        "bytes": 61870,
+        "sha256": "0798796e9c06eb296571a8d5ba326226579ffaf076aef81cd664766cca8f4dce"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/w_f7.webp",
+        "bytes": 61614,
+        "sha256": "8579eccab0920bd4534456bad31fb6ca84548f6aac3ac816412cc43920025c6e"
+      }
+    ]
+  },
+  {
+    "name": "fs",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/fs.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-c5b755c9-acad-43d1-853b-c3ee9f4ceaf4.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 67,
+        "matches": 114,
+        "scale": 1.2643838233261322,
+        "angle": 0.00026442902111881394,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 70,
+        "matches": 118,
+        "scale": 1.264490862723631,
+        "angle": 0.06695693599502252,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 3,
+        "inliers": 39,
+        "matches": 82,
+        "scale": 1.2613422533809844,
+        "angle": 0.031151965686675123,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 4,
+        "inliers": 42,
+        "matches": 83,
+        "scale": 1.2619906500957776,
+        "angle": 0.02889055205875844,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 5,
+        "inliers": 40,
+        "matches": 97,
+        "scale": 1.2642455506186239,
+        "angle": -0.12687110081836425,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 6,
+        "inliers": 43,
+        "matches": 90,
+        "scale": 1.259641492972716,
+        "angle": 0.011808441379611937,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 7,
+        "inliers": 50,
+        "matches": 86,
+        "scale": 1.2621796232713898,
+        "angle": -0.03511214447792022,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 8,
+        "inliers": 54,
+        "matches": 115,
+        "scale": 1.260071070687311,
+        "angle": -0.16415567452879049,
+        "clipped": false,
+        "via_rest_pedestal": false
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f2.webp",
+        "bytes": 67056,
+        "sha256": "7d31b015dd7a5c1442653ff8abfae26c57a7d5f1908be35ac43790aebf6de405"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f3.webp",
+        "bytes": 70014,
+        "sha256": "72a7358313f171e4a4d719082a3777b211ab52e96e07d02c007239ebfb64d845"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f4.webp",
+        "bytes": 64840,
+        "sha256": "df34ef285668ff8d7a8fa24deeecd4f2b32a6a843ac85a3da0db0f4e9259a722"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f5.webp",
+        "bytes": 50350,
+        "sha256": "a6b1eb1dfc02457d14d4da499ee63a57b6bcf3bcb7f7afe24f87edf0d0cc2f6f"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f6.webp",
+        "bytes": 64744,
+        "sha256": "c633800b4f6c218f5e92144bf4a8f43e68547e33220c74fd17fb835e54873e75"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/fs_f7.webp",
+        "bytes": 68438,
+        "sha256": "aefd724968c3f8210a63a4764a5dbac0cadbdb018cdb3ecc7e30ba1d36adb547"
+      }
+    ]
+  },
+  {
+    "name": "sw",
+    "reference": "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/sprites/hardTimeSymbols/sw.png",
+    "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-f91cb5e5-7fa7-4564-9992-dce6667690cb.png",
+    "canvas_art_px": [
+      -128,
+      -128,
+      640,
+      640
+    ],
+    "selected_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "registration": [
+      {
+        "source_cell": 1,
+        "inliers": 6,
+        "matches": 18,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": false
+      },
+      {
+        "source_cell": 2,
+        "inliers": 14,
+        "matches": 14,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 3,
+        "inliers": 22,
+        "matches": 22,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 4,
+        "inliers": 17,
+        "matches": 17,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 5,
+        "inliers": 21,
+        "matches": 21,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 6,
+        "inliers": 16,
+        "matches": 16,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 7,
+        "inliers": 22,
+        "matches": 22,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      },
+      {
+        "source_cell": 8,
+        "inliers": 12,
+        "matches": 12,
+        "scale": 1.333972723215963,
+        "angle": 0.5423419145203603,
+        "clipped": false,
+        "via_rest_pedestal": true
+      }
+    ],
+    "files": [
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f2.webp",
+        "bytes": 56400,
+        "sha256": "b3e97a6a169036a279ec6420e81f539e3d2c5a9739ceb7633e223b2b82195827"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f3.webp",
+        "bytes": 54426,
+        "sha256": "31dd94c8512a2c65e137b027c85f01edba311d98f5ce62cc9d6aa20f7aa25fda"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f4.webp",
+        "bytes": 54484,
+        "sha256": "9f14521095fc48ac65e6be647048915599ca04171e9256eaedea07d761823112"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f5.webp",
+        "bytes": 54010,
+        "sha256": "da68172f5baf6b32b07bdd49f48a2adb3a0e45f6582a2e0d9b02722d4abc022b"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f6.webp",
+        "bytes": 53930,
+        "sha256": "0731015fdb58caeb2a8c7668e230c7bf2c292a1b71ebe348beddc323e4721697"
+      },
+      {
+        "file": "assets/sprites/hardTimeSymbols/frames1127/sw_f7.webp",
+        "bytes": 56120,
+        "sha256": "47d77a5286a0bee0c1838a92d9ba057e5d17439133e71747f6bea5fb8aae0ba3"
+      }
+    ]
+  }
+]

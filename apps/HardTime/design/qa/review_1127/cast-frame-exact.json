@@ -1,0 +1,14 @@
+[
+  {
+    "who": "prisoner",
+    "frames": 214,
+    "png_byte_identical": 214,
+    "different": []
+  },
+  {
+    "who": "warden",
+    "frames": 226,
+    "png_byte_identical": 226,
+    "different": []
+  }
+]

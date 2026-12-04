@@ -649,7 +649,7 @@
 				// Other music (win levels etc) — pause bgm, play via sprite
 				if (bgmAudio) bgmAudio.pause();
 				currentBgm = null;
-				sound.players.music.play({ name });
+				sound.players?.music.play({ name });
 			}
 		},
 		soundLoop: ({ name }) => {
@@ -658,7 +658,7 @@
 			} else if (name === 'sfx_anticipation') {
 				// covered by the reel_tension tremolo loop (soundReelTensionStart)
 			} else {
-				sound.players.loop.play({ name });
+				sound.players?.loop.play({ name });
 			}
 		},
 		soundOnce: ({ name, forcePlay }) => {
@@ -670,7 +670,7 @@
 					playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
 				}
 			} else {
-				sound.players.once.play({ name, forcePlay });
+				sound.players?.once.play({ name, forcePlay });
 			}
 		},
 		soundFreeGameBell: () => playCnSfx('gong_feature'),

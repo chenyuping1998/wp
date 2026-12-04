@@ -136,7 +136,7 @@ Stone 11-25 定：生圖單不再請他貼，Claude 用 `scripts/codex_imagegen.
 - **不要在專案資料夾裡跑**：`stake-engine/AGENTS.md` 會叫 Codex 先同步 skills。腳本用暫存資料夾當工作目錄、`-s read-only`、`approval_policy=never`。**不要加 `--ephemeral`**：沒有對話紀錄就沒辦法核對（下一條）。
 - **每張圖都對 Codex 自己的生圖紀錄核對**（Stone 11-25：正確比較重要）。`--json` 的輸出看不到生圖那一步，要看對話紀錄 `~/.codex/sessions/<日期>/rollout-*-<對話編號>.jsonl`：每張圖一筆 `kind: image_gen.generation`，寫著生圖模型實際收到的提示詞（`revisedPrompt`）、實際收到的參考圖（`inputImages`，路徑＋sha256）、透明底、狀態與存檔位置（`savedPath` = `~/.codex/generated_images/<對話編號>/exec-*.png`）。腳本只收「提示詞與檔案一字不差、參考圖路徑與指紋與順序都對、狀態完成、檔案在本次對話資料夾」的圖；其他放 `_rejected/` 附原因，該項標未完成。找不到紀錄＝一張都不收（Codex 改版換格式時會直接擋下，不會默默收圖）。
 - **參考圖要用 `referenced_image_paths` 交給生圖工具才算數**：只用 `-i` 附在對話裡，Codex 看得到，生圖模型不一定看得到。手動貼的 FG 候選單（11-25）8 次生圖只有 4 次交了參考圖。腳本在指示裡逐字給路徑，並用上一條核對。實測：提示詞只寫「照參考圖畫」，參考圖是紫三角橘邊綠點，畫出來形狀與顏色都對。
-- **生圖工具只收四個參數**：提示詞、參考圖路徑、帶入幾張對話圖、要不要透明底。**沒有尺寸參數**，尺寸由模型自己看提示詞決定（見下面「尺寸不聽單子」）。
+- **生圖工具只收四個參數**：提示詞、參考圖路徑、帶入幾張對話圖、要不要透明底。**沒有尺寸參數**，尺寸由模型自己看提示詞決定（見下面「尺寸不聽單子」）。本機內建工具在 2026-11-30 相撲猴實測 `referenced_image_paths` **最多 5 張**；六張會在生成前直接被拒。共通畫風可寫進提示詞，或由 Claude 先準備合適的參考組合，不要把第六張偷偷漏掉卻沿用聲稱有六張的提示詞／manifest。
 - **一項叫一次，不要把好幾項併成一次叫**（Stone 11-25：正確比較重要）。併起來省額度，但 Codex 比較容易把提示詞或檔名對錯。
 - **費用與速度**：每叫一次都先讀約 12 萬 token 的技能檔（算在 Stone 的 ChatGPT 方案），同一項的候選放在同一次叫（同一張提示詞，不會對錯）；單張約 1.5 分鐘，同一次叫兩張實測 54 秒全部回來。一次只跑一批，不要平行。
 - **尺寸不聽單子**（對台夫特第 1 批 91 張）：只有 1024×1536、1536×1024 照給；正方形一律回 1254×1254；長條最多到約 3:1（1920×300、2048×370、652×146 都回 2172×724）；1920×1080 回 1672×941；**接近正方形的會轉錯方向**（要 1024×924 橫的，回來多數是 1180×1330 直的）。所以提示詞要把構圖寫成在回來的比例裡也成立，收圖後由 Claude 縮放或裁切；`manifest.json` 的 `requested_size_match` 會標出來。
@@ -158,3 +158,29 @@ Stone 11-25 定：生圖單不再請他貼，Claude 用 `scripts/codex_imagegen.
 - **指定局號**：試玩版的 `stub-data.js` 最後有 `window.__STUB_CATALOGUE__`，依模式列出有名字的書（例：`BASE.level3` 是會打到 FG 滿級的那局，`BASE.scatter3` 是 3 個 Scatter）。要找有預中的局，在 `stub-data.js` 搜尋 `"anticipation":[0,0,1,2,3]`，往前找它所在的 `"books":{"<id>":` 就是局號，用 `window.__stub.force(<id>)` 指定。
 - **蓋掉舊元件做示意圖**：從它出現之前那一格裁一塊乾淨的背景貼上（相撲猴 FS 計數牌約 14.4 s 才淡入），再把新版疊上去，背景就不會透出舊的東西。
 
+
+## 直式切回橫式的遮罩生命週期（2026-11-27）
+
+酸黃瓜逐尺寸驗收發現：父 Container 還在，`{#if portrait}` 的 `<Graphics isMask>` 卸載時，pixi-svelte 的 Graphics 清理只 destroy 圖形，沒有把父層的 mask 清空。下個橫式 frame 會讀到 destroyed Graphics，報 null uid／renderPipeId／containsPoint，連選單都失效。遊戲內修法是遮罩常駐：`isMask={portrait}`、`visible={portrait}`，橫式時明確解除遮罩；不要靠重新整理繞過。例：`wp-banandit/apps/PicklePanic/src/components/Mascot.svelte`。驗：同一頁直→橫→直來回、再下注、開選單與購買；單獨冷開各尺寸抓不到這個問題。
+
+## QA 工具不要把自己的限制當成遊戲錯誤（2026-11-27）
+
+- **開場提示會翻譯**：只搜尋 PRESS／TAP 的 boot 工具會卡在已載好的德文／俄文畫面。辨識 PressToContinue 的固定元件特徵或實際載入狀態，再等盤面；不要無限重點中心或靠固定睡眠。
+- **Popup 有隱藏量測副本**：`querySelector('button.buy')` 可能選到它；按鈕內還有價格 span，完整文字也不是只有 BUY。用 viewport 內有尺寸、且 `button.contains(document.elementFromPoint(cx, cy))` 的實際頂層按鈕，原生點擊後才驗確認卡與零 play。不要用 DOM 重複文字推斷畫面真的有兩個面板。
+- **Chrome 158 的 worker 節流指令**：酸黃瓜的 image worker session 對額外的 `Network.emulateNetworkConditions` 回 Not supported。先用支援的 page profile，報告實際套用範圍；不要宣稱每個 worker 都已單獨節流，也不要把工具錯誤算成產品錯誤。冷載入時間包含本機解碼／GPU、QA fixture 開銷，應和實際傳輸 bytes 分開記，不能只因檔案變小就宣稱載入變快。
+
+## Python 子程序的 CPU 架構與 rAF 起始時間（Hard Time，2026-11-27）
+
+- 這台 Mac 的 `/usr/local/bin/node` 是 universal binary；由 Rosetta Python 啟動時可能選 x64，接著 Vite 找不到只安裝 arm64 的 `@rollup/rollup-darwin-arm64`，產生整批假的 Svelte config errors。不要重裝整個 workspace 或刪 node_modules。先印 `process.arch`；直接從原生 shell 執行，或在 QA runner 指定 Codex runtime 的 arm64-only Node。`pnpm` 的 fallback 另可能觸發自動 install／NO_TTY，不應為了跑既有檢查而接受清空 modules。
+- rAF 回呼帶的是該幀時間；在繁忙的同一幀中，效果稍晚才用 `performance.now()` 記起點時，第一個 `(now-started)` 可能是負的。淡入淡出進度要夾在 `0..1`，不能只 `Math.min(1, ...)`。Hard Time 的淡出曾因此超過 1，RGB 內插變負值，Pixi 丟 `Unable to convert color`。修時間邊界，不能只吞例外或把壞色彩轉白。
+- Hard Time 的購買確認頁按關閉會回到購買清單；跨尺寸 QA 要循環退出兩層，直到真正沒有可見 popup。`Popup` 有隱藏量測副本，原生點擊前要驗 `elementFromPoint`，不能只看 bounds。
+
+## 社交用語也包含 aria-label（Hard Time，2026-11-27）
+
+`BetStepper` 的畫面只有 CSS 加減號，卻在 `aria-label` 留了 `Increase bet` / `Decrease bet`。舊 static guard 先刪掉全部 HTML tag，因而漏掉屬性；runtime `social_text_audit.js` 正確抓到。模板字串閘門在去掉平衡的 `{…}` 後，也要逐一掃 literal `aria-label`、`title`、`alt`、`placeholder` 與 pixi `text` 屬性。先用原本的錯誤標籤確認 FAIL，修後才當 PASS。加減號的語意標籤可重用既有 i18nDerived 的各語系 BET／social PLAY，不要另留只翻英文的賭博詞。Hard Time 的修正與 canary 在 `design/qa/review_1127/`；同類 Capo Nostra 已有核准版，因此按 H1 不改它。
+
+## 2026-12-04 Tunnel Teller 大廠水準優化學到的
+- **打包版節奏 A/B**：同一個 stub、同一個書號，量 stub 印出的 `/wallet/play` 到 `/wallet/end-round` 的時間＝那一局整段演出長度。舊版用 `_upload_backups/<Game>-stage-*.tgz` 解出 frontend、複製 stub.js／stub-data.js、在 index.html 插兩行 script，開在另一個埠就能並排量。工具 `new-games/tunnel-teller/polish-1204/tools/timing.mjs`（沒中獎的局不打 end-round，會等到逾時，別放進去）。
+- **背景物件依底圖座標擺**：物件寫成底圖 px（cover 縮放），執行時算每樣的最大範圍（擺動、光暈、行程），碰到盤框、人物「實測伸手範圍」（CAST_ART，不是整條 inner–outer 帶）、下注列就不畫；窄螢幕少一樣，不會躲到盤面或人物後面。範例 `wp-banandit/apps/TunnelTeller/src/game/backgroundScene.ts`＋`components/Background.svelte`（DEV 有 `window.__ttScenery` 可印每個尺寸畫了哪些）。preflight A6 只認檔名（`backgroundScene`／`*Life.svelte` 等），換名字會被當成沒有背景動態。
+- **大獎可點掉時，角色的慶祝收尾要跟著重排**：handler 把 act.end 提前，Cast 若只在開始時排一次 win_big_end，角色會多舉 3 秒以上。Tunnel Teller `Cast.svelte` scheduleClose 監看 act.end。
+- Codex 生的物件在洋紅底上，鏈環、圈內的封閉洋紅孔洞也要去掉（面積 >12 px 就算背景），否則吊燈鏈子裡會留粉紅。

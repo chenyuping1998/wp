@@ -1,0 +1,1 @@
+OK: 8 symbol acts, 48 distinct registered files, 2520466 bytes; original at both ends

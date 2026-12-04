@@ -1,0 +1,32 @@
+import {open,sleep} from './cdp_lib.mjs';
+import {boot} from './boot.mjs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const root='/Users/stone/stake-engine',out=`${root}/wp/apps/HardTime/design/qa/review_1127/controls-final`;
+mkdirSync(out,{recursive:true});
+const preload=readFileSync(`${root}/dist/hardtime-playtest/stub-data.js`,'utf8')+';\n'+readFileSync(`${root}/wp/apps/HardTime/design/playtest_stub.js`,'utf8');
+const p=await open({size:'1440x900',out,preload,debug:false,params:'currency=USD&lang=en'});await boot(p);
+const scene=`(()=>{const r=[];const walk=(o,a=1)=>{a*=o.alpha??1;if(!o.visible||a<.05)return;const file=o.texture?.source?.resource?.src||o.texture?.source?.label||'';if(o.text||file){const b=o.getBounds();r.push({text:o.text,file,x:b.x+b.width/2,y:b.y+b.height/2,w:b.width,h:b.height})}for(const c of o.children||[])walk(c,a)};walk(window.__PIXI_APP__.stage);return r})()`;
+const art=async(fragment)=>{const r=(await p.evaluate(scene)).find(x=>x.file.includes(fragment)&&x.y>600&&x.y<900&&(fragment!=='/p.webp'||x.x<400&&x.y>700));if(!r)throw Error('Missing control '+fragment);return r};
+let target=null;const shot=async(name)=>{target=name;await sleep(450)};
+p.on('Page.screencastFrame',(r,s)=>{p.send('Page.screencastFrameAck',{sessionId:r.sessionId},s).catch(()=>{});if(target){writeFileSync(`${out}/${target}.jpg`,Buffer.from(r.data,'base64'));target=null}});
+await p.send('Page.startScreencast',{format:'jpeg',quality:90,maxWidth:1440,maxHeight:900,everyNthFrame:3},p.sessionId);
+const hover=[];
+for(const name of ['icon_menu_v2','icon_spin_v2','icon_autoSpin_v2','icon_turbo_v2','/p.webp']){const v=await art(name);await p.mouse('mouseMoved',v.x,v.y,{button:'none'});await shot('hover-'+name.replace(/\W/g,'_'));hover.push({name,scene:await p.evaluate(scene)})}
+const turbo=await art('icon_turbo_v2');await p.click(turbo.x,turbo.y);await p.mouse('mouseMoved',700,830,{button:'none'});await shot('turbo-active');
+const active=(await p.evaluate(scene)).some(x=>x.file.includes('ui_button_active_1126'));
+const auto=await art('icon_autoSpin_v2');await p.click(auto.x,auto.y);await sleep(600);const before=await p.evaluate('window.__stub.stats()');
+const options=await p.evaluate(scene);const heading=options.find(x=>x.text==='NUMBER OF ROUNDS');
+const ten=options.filter(x=>x.text==='10').sort((a,b)=>Math.hypot(a.x-heading.x,a.y-heading.y-40)-Math.hypot(b.x-heading.x,b.y-heading.y-40))[0];if(!ten)throw Error('Rounds 10 missing');await p.click(ten.x,ten.y);
+const start=(await p.evaluate(scene)).find(x=>x.text==='START');if(!start)throw Error('Auto START missing');await shot('auto-confirm');
+const gated=before.rounds===(await p.evaluate('window.__stub.stats()')).rounds;
+await p.evaluate('window.__stub.force(52972);true');await p.click(start.x,start.y);
+if(!await p.waitFor(`window.__stub.stats().rounds>=${before.rounds+2}`,480))throw Error('Autoplay did not run');
+await p.click(auto.x,auto.y);await sleep(10000);await shot('auto-stopped');
+// A priced feature first opens its confirmation; this probe never confirms it.
+const jar=await art('/p.webp');await p.click(jar.x,jar.y);await sleep(700);
+const buy=await p.evaluate(`(()=>{for(const e of document.querySelectorAll('button.buy:not(:disabled)')){const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&x>0&&x<innerWidth&&y>0&&y<innerHeight&&e.contains(document.elementFromPoint(x,y)))return {x,y}}return null})()`);
+if(!buy)throw Error('Feature BUY missing');const pricedStart=await p.evaluate('window.__stub.stats()');await p.click(buy.x,buy.y);await sleep(500);await shot('buy-confirm');
+const confirm=await p.evaluate('document.body.innerText');const paidGate=(await p.evaluate('window.__stub.stats()')).rounds===pricedStart.rounds&&/CONFIRM/i.test(confirm)&&/100[.,]00/.test(confirm);
+const report={active,gated,paidGate,confirm,stats:await p.evaluate('window.__stub.stats()'),hover,problems:p.problems.filter(s=>!s.startsWith('WARNING'))};
+writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));console.log(JSON.stringify({...report,hover:hover.map(x=>x.name)}));
+await p.send('Page.stopScreencast',{},p.sessionId);p.cleanup();process.exit(active&&gated&&paidGate&&!report.problems.length?0:1);

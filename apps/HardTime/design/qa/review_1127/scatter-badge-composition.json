@@ -1,0 +1,53 @@
+{
+  "raw": "/Users/stone/.codex/generated_images/01a2186f-389a-7c21-aaf0-1c0fa4862ff2/exec-541e900d-0434-462b-b068-db98ee23b88e.png",
+  "prompt": "scatter-badge-prompt.txt",
+  "tool": "built-in image_gen",
+  "font": "Saira 700 from app self-hosted font",
+  "gate_scale": 0.64,
+  "gate_center_y": 223,
+  "ribbon_ink_center_y": 403,
+  "files": [
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/fs.png",
+      "input_sha256": "42863ccceebdd18866f692e61b853dff41385546acf92de02154c53a05d445ac",
+      "sha256": "caa158e352b54ff5ed2fd15d1d3b5f853f92aba06e7544cc27b784565f88a5b9",
+      "bytes": 334877
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f2.webp",
+      "input_sha256": "7d31b015dd7a5c1442653ff8abfae26c57a7d5f1908be35ac43790aebf6de405",
+      "sha256": "793e003bf6afbf94c689f47bb833f073a53c06aaa09f9bc7e3671a89ae9e2871",
+      "bytes": 68664
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f3.webp",
+      "input_sha256": "72a7358313f171e4a4d719082a3777b211ab52e96e07d02c007239ebfb64d845",
+      "sha256": "f0a2a4f28d640607f5feb4955675f6dcb2c8ebec1f4ec1c0e2a1d09f09c9e1ff",
+      "bytes": 69290
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f4.webp",
+      "input_sha256": "df34ef285668ff8d7a8fa24deeecd4f2b32a6a843ac85a3da0db0f4e9259a722",
+      "sha256": "7cf66107d4bd3a275a8a6de2e8c286669306609ac0049cb7dab84de560f786d6",
+      "bytes": 68066
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f5.webp",
+      "input_sha256": "a6b1eb1dfc02457d14d4da499ee63a57b6bcf3bcb7f7afe24f87edf0d0cc2f6f",
+      "sha256": "0cde46391a11a3b47466e67b3c830493a1fa01c49d5b7f93383add42d3e7b15e",
+      "bytes": 66440
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f6.webp",
+      "input_sha256": "c633800b4f6c218f5e92144bf4a8f43e68547e33220c74fd17fb835e54873e75",
+      "sha256": "3ea4807009338c1f18da5a675bc787bf9cbd68b55b5cdedcf382988aa1b4c9b0",
+      "bytes": 67572
+    },
+    {
+      "file": "static/assets/sprites/hardTimeSymbols/frames1127/fs_f7.webp",
+      "input_sha256": "aefd724968c3f8210a63a4764a5dbac0cadbdb018cdb3ecc7e30ba1d36adb547",
+      "sha256": "1f96666d34cca6b91efe64b4177b523c1b667302a150e3bac022c0c9de00d633",
+      "bytes": 69046
+    }
+  ]
+}

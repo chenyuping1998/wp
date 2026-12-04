@@ -1,0 +1,17 @@
+{
+  "label": "final",
+  "throttled": "yes",
+  "ready": true,
+  "started": 1795764830.087,
+  "intro": 1795764868.929,
+  "end": 1795764899.631,
+  "pageMs": 32385,
+  "bytes": {
+    "toIntro": 17822391,
+    "toGame": 29892551
+  },
+  "networkTargets": [
+    "page"
+  ],
+  "problems": []
+}

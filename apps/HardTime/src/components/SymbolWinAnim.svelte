@@ -12,6 +12,7 @@
 	import SymbolArt from './SymbolArt.svelte';
 
 	type Props = {
+		frameKey?: string | null;
 		x?: number;
 		y?: number;
 		symbolInfo: ReturnType<typeof getSymbolInfo>;
@@ -140,7 +141,7 @@
 		const started = performance.now();
 		let raf = 0;
 		const tick = (now: number) => {
-			elapsed = (now - started) * featureTimeScale();
+			elapsed = Math.max(0, now - started) * featureTimeScale();
 			pulse = 0.5 + 0.5 * Math.sin(now / rate + phase);
 			raf = requestAnimationFrame(tick);
 		};
@@ -276,6 +277,7 @@
 		-->
 		<SymbolArt
 			symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 			symbolName={props.symbolName}
 			mode="win"
 			t={elapsed}
@@ -296,6 +298,7 @@
 		{#if frame.bloomAlpha > 0.01}
 			<SymbolArt
 				symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 				symbolName={props.symbolName}
 				mode="win"
 				t={elapsed}
@@ -312,6 +315,7 @@
 			<!-- the impact flash follows the PARTS, not a ghost of the flat pose -->
 			<SymbolArt
 				symbolInfo={props.symbolInfo}
+			frameKey={props.frameKey}
 				symbolName={props.symbolName}
 				mode="win"
 				t={elapsed}

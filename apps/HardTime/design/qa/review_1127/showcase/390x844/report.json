@@ -1,0 +1,90 @@
+[
+  {
+    "size": "390x844",
+    "name": "lockdown",
+    "book": 11,
+    "expected": 27.4,
+    "settled": true,
+    "seconds": 73.308,
+    "frames": 133,
+    "stats": {
+      "rounds": 1,
+      "byMode": {
+        "BASE": 1
+      },
+      "balance": 1026.4,
+      "wagered": 1,
+      "won": 27.4,
+      "rtpSoFar": 27.4
+    },
+    "start": {
+      "rounds": 0,
+      "byMode": {},
+      "balance": 1000,
+      "wagered": 0,
+      "won": 0,
+      "rtpSoFar": 0
+    },
+    "problems": []
+  },
+  {
+    "size": "390x844",
+    "name": "riot",
+    "book": 29,
+    "expected": 130.5,
+    "settled": true,
+    "seconds": 80.474,
+    "frames": 420,
+    "stats": {
+      "rounds": 2,
+      "byMode": {
+        "BASE": 2
+      },
+      "balance": 1155.9,
+      "wagered": 2,
+      "won": 157.9,
+      "rtpSoFar": 78.95
+    },
+    "start": {
+      "rounds": 1,
+      "byMode": {
+        "BASE": 1
+      },
+      "balance": 1026.4,
+      "wagered": 1,
+      "won": 27.4,
+      "rtpSoFar": 27.4
+    },
+    "problems": []
+  },
+  {
+    "size": "390x844",
+    "name": "breakout",
+    "book": 50,
+    "expected": 6153.9,
+    "settled": true,
+    "seconds": 131.174,
+    "frames": 739,
+    "stats": {
+      "rounds": 3,
+      "byMode": {
+        "BASE": 3
+      },
+      "balance": 7308.8,
+      "wagered": 3,
+      "won": 6311.8,
+      "rtpSoFar": 2103.9333333333334
+    },
+    "start": {
+      "rounds": 2,
+      "byMode": {
+        "BASE": 2
+      },
+      "balance": 1155.9,
+      "wagered": 2,
+      "won": 157.9,
+      "rtpSoFar": 78.95
+    },
+    "problems": []
+  }
+]

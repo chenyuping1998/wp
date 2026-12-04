@@ -1,0 +1,447 @@
+{
+ "game": {
+  "detail": {
+   "approval": {
+    "column": "responded",
+    "locked": false,
+    "open": false
+   },
+   "image": null,
+   "name": "Capo Nostra",
+   "onlinePlayers": 0,
+   "rating": null,
+   "slug": "capo-nostra"
+  },
+  "stats": {
+   "image": "",
+   "name": "Capo Nostra",
+   "slug": "capo-nostra",
+   "stats": [
+    {
+     "cost": 1,
+     "count": 1826,
+     "effectiveRtp": 0.7890456047755915,
+     "expectedReturn": 35819474,
+     "mode": "BASE",
+     "normalizedRtp": 0.8200318205924693,
+     "profit": 230874695,
+     "rtp": 0.9603999991909595,
+     "turnover": 904532175
+    },
+    {
+     "cost": 500,
+     "count": 3,
+     "effectiveRtp": 0.7756516003931802,
+     "expectedReturn": 1942734,
+     "mode": "BONUS_HITS",
+     "normalizedRtp": 0.77488,
+     "profit": 17094499,
+     "rtp": 0.960600000004168,
+     "turnover": 49307973
+    },
+    {
+     "cost": 100,
+     "count": 10,
+     "effectiveRtp": 0.9231475637762672,
+     "expectedReturn": 1454377,
+     "mode": "BONUS",
+     "normalizedRtp": 0.8223529411764706,
+     "profit": -8697602,
+     "rtp": 0.9604999999993963,
+     "turnover": 36819675
+    },
+    {
+     "cost": 1000,
+     "count": 13,
+     "effectiveRtp": 0.947541338975397,
+     "expectedReturn": 21905019,
+     "mode": "BONUS_EPIC",
+     "normalizedRtp": 0.9907944186046511,
+     "profit": -374397009,
+     "rtp": 0.9607999999973861,
+     "turnover": 558801528
+    }
+   ]
+  },
+  "versions": [
+   {
+    "approved": [],
+    "created": 1792270724210,
+    "type": "front",
+    "version": 53
+   },
+   {
+    "approved": [
+     {
+      "active": true,
+      "slug": ""
+     },
+     {
+      "active": true,
+      "slug": ""
+     }
+    ],
+    "created": 1791984764765,
+    "type": "front",
+    "version": 52
+   },
+   {
+    "approved": [
+     {
+      "active": true,
+      "slug": ""
+     },
+     {
+      "active": true,
+      "slug": ""
+     }
+    ],
+    "created": 1791906935371,
+    "type": "math",
+    "version": 7
+   },
+   {
+    "approved": [],
+    "created": 1791906913162,
+    "type": "front",
+    "version": 51
+   },
+   {
+    "approved": [],
+    "created": 1791654982684,
+    "type": "front",
+    "version": 50
+   },
+   {
+    "approved": [],
+    "created": 1791160478447,
+    "type": "front",
+    "version": 49
+   },
+   {
+    "approved": [],
+    "created": 1791119568231,
+    "type": "front",
+    "version": 48
+   },
+   {
+    "approved": [],
+    "created": 1791113462375,
+    "type": "front",
+    "version": 47
+   },
+   {
+    "approved": [],
+    "created": 1791099585147,
+    "type": "front",
+    "version": 46
+   },
+   {
+    "approved": [],
+    "created": 1791093158504,
+    "type": "front",
+    "version": 45
+   },
+   {
+    "approved": [],
+    "created": 1791015333328,
+    "type": "front",
+    "version": 44
+   },
+   {
+    "approved": [],
+    "created": 1790694335218,
+    "type": "front",
+    "version": 43
+   },
+   {
+    "approved": [],
+    "created": 1790591208875,
+    "type": "front",
+    "version": 42
+   },
+   {
+    "approved": [],
+    "created": 1790586868495,
+    "type": "front",
+    "version": 41
+   },
+   {
+    "approved": [],
+    "created": 1790495477900,
+    "type": "front",
+    "version": 40
+   },
+   {
+    "approved": [],
+    "created": 1790003486949,
+    "type": "front",
+    "version": 39
+   },
+   {
+    "approved": [],
+    "created": 1789950862984,
+    "type": "front",
+    "version": 38
+   },
+   {
+    "approved": [],
+    "created": 1789919589991,
+    "type": "front",
+    "version": 37
+   },
+   {
+    "approved": [],
+    "created": 1789902899338,
+    "type": "front",
+    "version": 36
+   },
+   {
+    "approved": [],
+    "created": 1789900504458,
+    "type": "front",
+    "version": 35
+   },
+   {
+    "approved": [],
+    "created": 1789573378510,
+    "type": "front",
+    "version": 34
+   },
+   {
+    "approved": [],
+    "created": 1789480219346,
+    "type": "front",
+    "version": 33
+   },
+   {
+    "approved": [],
+    "created": 1789476553060,
+    "type": "front",
+    "version": 32
+   },
+   {
+    "approved": [],
+    "created": 1789390753646,
+    "type": "front",
+    "version": 31
+   },
+   {
+    "approved": [],
+    "created": 1789345924374,
+    "type": "math",
+    "version": 6
+   },
+   {
+    "approved": [],
+    "created": 1789310464260,
+    "type": "front",
+    "version": 30
+   },
+   {
+    "approved": [],
+    "created": 1789086616598,
+    "type": "front",
+    "version": 29
+   },
+   {
+    "approved": [],
+    "created": 1789054682271,
+    "type": "front",
+    "version": 28
+   },
+   {
+    "approved": [],
+    "created": 1789052542431,
+    "type": "front",
+    "version": 27
+   },
+   {
+    "approved": [],
+    "created": 1789047327655,
+    "type": "front",
+    "version": 26
+   },
+   {
+    "approved": [],
+    "created": 1789000217464,
+    "type": "front",
+    "version": 25
+   },
+   {
+    "approved": [],
+    "created": 1788971383359,
+    "type": "front",
+    "version": 24
+   },
+   {
+    "approved": [],
+    "created": 1788968887465,
+    "type": "front",
+    "version": 23
+   },
+   {
+    "approved": [],
+    "created": 1788967626565,
+    "type": "front",
+    "version": 22
+   },
+   {
+    "approved": [],
+    "created": 1788966810127,
+    "type": "front",
+    "version": 21
+   },
+   {
+    "approved": [],
+    "created": 1788965424978,
+    "type": "front",
+    "version": 20
+   },
+   {
+    "approved": [],
+    "created": 1788963623685,
+    "type": "front",
+    "version": 19
+   },
+   {
+    "approved": [],
+    "created": 1788963114789,
+    "type": "front",
+    "version": 18
+   },
+   {
+    "approved": [],
+    "created": 1788883858139,
+    "type": "front",
+    "version": 17
+   },
+   {
+    "approved": [],
+    "created": 1788630684489,
+    "type": "front",
+    "version": 16
+   },
+   {
+    "approved": [],
+    "created": 1788532547550,
+    "type": "front",
+    "version": 15
+   },
+   {
+    "approved": [],
+    "created": 1788530013080,
+    "type": "front",
+    "version": 14
+   },
+   {
+    "approved": [],
+    "created": 1788451966380,
+    "type": "math",
+    "version": 5
+   },
+   {
+    "approved": [],
+    "created": 1788450324937,
+    "type": "front",
+    "version": 13
+   },
+   {
+    "approved": [],
+    "created": 1788450258893,
+    "type": "math",
+    "version": 4
+   },
+   {
+    "approved": [],
+    "created": 1788447845518,
+    "type": "math",
+    "version": 3
+   },
+   {
+    "approved": [],
+    "created": 1788445560509,
+    "type": "math",
+    "version": 2
+   },
+   {
+    "approved": [],
+    "created": 1788441106658,
+    "type": "front",
+    "version": 12
+   },
+   {
+    "approved": [],
+    "created": 1788439564177,
+    "type": "front",
+    "version": 11
+   },
+   {
+    "approved": [],
+    "created": 1788438471175,
+    "type": "front",
+    "version": 10
+   },
+   {
+    "approved": [],
+    "created": 1788436894750,
+    "type": "front",
+    "version": 9
+   },
+   {
+    "approved": [],
+    "created": 1788395751590,
+    "type": "front",
+    "version": 8
+   },
+   {
+    "approved": [],
+    "created": 1788395431217,
+    "type": "front",
+    "version": 7
+   },
+   {
+    "approved": [],
+    "created": 1788395025071,
+    "type": "front",
+    "version": 6
+   },
+   {
+    "approved": [],
+    "created": 1788366849321,
+    "type": "front",
+    "version": 5
+   },
+   {
+    "approved": [],
+    "created": 1788365327124,
+    "type": "front",
+    "version": 4
+   },
+   {
+    "approved": [],
+    "created": 1788359089734,
+    "type": "front",
+    "version": 3
+   },
+   {
+    "approved": [],
+    "created": 1788355471840,
+    "type": "front",
+    "version": 2
+   },
+   {
+    "approved": [],
+    "created": 1788353660123,
+    "type": "front",
+    "version": 1
+   },
+   {
+    "approved": [],
+    "created": 1788352900762,
+    "type": "math",
+    "version": 1
+   }
+  ]
+ }
+}

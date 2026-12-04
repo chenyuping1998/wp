@@ -57,6 +57,25 @@
 
 **A7. turbo 不是一味加速：期待點照樣要演好**（11-15，Bounty Blade：「turbo時no win的節奏太快 玩家根本看不出盤面是什麼就刷過去了」「turbo時對決可以慢一點點」「turbo時火焰外框預中效果也太倉促 turbo時該讓玩家期待的還是要表現好 不要一味的加速而已」）。turbo 只壓縮沒有懸念的部分（轉輪轉動、線獎重播、面板進出）；玩家在等的那一拍（A6 的期待點：預中外框、聽牌慢停、倍數砸下／翻牌、對決白閃前、大獎升級）保留大部分長度和音效，最多快到一般的 0.6–0.8 倍。沒中獎的盤面在 turbo 也要停約 0.5 秒讓人看清楚（自動轉與免費遊戲每一手之間都是）；0.5 秒是**總長**，每手結束本來就有的停頓（如 ROUND_END_HOLD）算在裡面，不要另外再疊（11-17 Obsidian Sun 疊成 0.8 秒，Stone：「主遊戲 turbo 節奏有點慢」）。上線版每手還要等網路：要結果的請求在舊盤面開始掉出時就送、end-round 和每手結束停頓同時跑，不要排在動畫後面（共用 utils-xstate createPrimaryMachines；本機 mock 用 &latency=250 量）。照星城抄錄的 turbo 數字也一樣：抄錄是參考，不是理由。驗：turbo 自動轉錄一段，空盤、聽牌、每種期待點各看一次。
 
+**A8. 新做或重跑模擬的數學，主遊戲標準差 20–50**（12-03，Stone 選「從下一款開始 ≥20」）。
+- 出處：`docs/revenue-levers-2026-12-03.md`。同一家工作室裡，主遊戲標準差 ≥20 的新作玩家數中位數約 1.08 倍；衝到 1,000 名玩家的比例是 16.9%，標準差以下的是 11.6%（218 個團隊）。我們 11 月前多數只有 9–18。
+- 效果是小幅改善，不會改變量級。
+- 上限 50 是 `stakecli compliance` 2-star 的主遊戲波動範圍。
+- RTP 照 A1 不動：同團隊內 RTP 拉到 96.6% 以上沒有差別（0.98 倍），卻確定少收 17%。
+- 最高倍數不必為此拉高：同團隊內 >20,000× 是 1.04 倍。
+- 不追溯：已上線、已過審的不動。換皮只重新加權 RTP、沒有重跑模擬的，沿用來源的標準差，但 SPEC 要寫出數字。
+- 量發布檔，不信估計（12-04 Starboard Sweetheart）：SDK 最佳化器會守住每個 fence 的機率和均值，卻把 FG／BONUS fence 擠成窄分布，主遊戲標準差從估計的 28 掉到 10.7，大獎頻率也跟著掉。做法：`math-sdk/games/YachtParty/design/natural_features.py` 接在 run.py 最佳化之後，把特色 fence 和一般遊戲 fence 都還原成模擬的自然分布（兩個平因子保住機率和均值，RTP 不動）。一般遊戲也會被擠歪：贏不到 1 倍的比例從 61% 變成 89%。
+- 驗：`stakecli compliance upload/<Game>/math | grep '"base" volatility'` 的 sigma 在 20–50。SPEC 的機制數字一節寫目標值。
+
+**A9. 建議：新機的免費遊戲／BONUS 週期先抓 150 手以內**（12-04，Stone：「以後的新機都先暫定150內」「不用擋 只是建議」；同日把相撲猴調到 100、Tunnel Teller 80、Hairpin Heat 120）。是建議起點，不是閘門：preflight 不檢查、超過也不擋，照該款規格可以不同，SPEC 寫明理由即可。
+- 指主遊戲自然觸發的平均間隔，量**發布後**的機率表（book 依權重加總，含封頂局），不是最佳化設定的 `hr`、也不是原始模擬：相撲猴設 hr 276，發布後實際是 253。
+- 開工問卷和 SPEC 的機制數字一節寫目標週期；購買模式不受這條限制。
+- RTP 不變，所以週期短，單場平均就小。先保住大場面「每手」的機率（例如 100 倍以上、招牌事件），多出來的場次給小場；主遊戲裡已經定好頻率的事件（如倍數礦石、賽車、對決）也不動。數字要附給 Stone：單場平均／中位數、10 倍以下的比例、至少回本幾手一次。
+- 和 A8 互相拉扯：週期越短，主遊戲標準差越低（相撲猴 15.98→12.94），兩條都要看。
+- 已有的做法可以照抄：只重配主遊戲機率表的後處理，接在 run.py 的最佳化之後，可重跑也不會疊加。範例 `math-sdk/games/SumoMonkey/fg_cycle_profile.py`、`TunnelTeller/design/bonus_cycle.py`、`hairpin_heat/design/fg_cycle.py`。
+- 不追溯：已上線的不動。
+- 參考量法：上傳前用發布檔量平均觸發間隔，數字寫進 SPEC／回報（不擋）。
+
 ---
 
 ## B. 角色
@@ -82,7 +101,7 @@
 **B8. 任何動作都不能有不合理的關節角度**（10-29）。手腕後折、手掌接在前臂中段、手肘反折、換手圖後手腕對不上袖口都算。交件或改動作後，用正式 rig 每 0.12 秒渲染全部動作排成表逐張看；數字和檢查器不能代替。修法與 Spine JSON 的坑：
 - bezier `curve` 是**絕對值** `[t1, v1, t2, v2]`：只改 `value` 不改控制點，每段都會盪回舊姿勢（Hypno FG 手臂一圈 85 次反向）。用「每格方向反轉次數」檢查，不是看靜態格。
 - 兩節 IK 把手舉過頭會讓手肘翻面、前臂轉一圈。舉手類動作把 IK mix 設 0、直接 key 上臂和前臂：手肘先上、前臂最後伸；放下時手肘先彎。IK 目標 ≤ 約 1.05 倍臂長。
-- **舉手換圖的過渡格也算**（11-13 Obsidian Sun，「人物四肢不可以有任何不合理的角度跟動作」）：不可把整張舉手圖鎖住手肘、在肩膀硬轉下來（手臂打直外伸、手杖斜穿身體）。手持長道具時道具一路直立，手肘先彎著抬、再伸直；兩張手臂圖在同一組骨架角度換圖（骨頭不跳），換圖點落在揮得最快那段。放下的那張圖手肘只能小開（開多了袖口內緣會變成外輪廓），其餘用手腕補。做法見 obsidian-sun `art/cast/tools/arm_path.py`。
+- **換圖只能在「畫好的彎度」出現**（2026-12-03 Delft Tulips，Claude 複查 10 項全在換圖格；Stone：「這東西修好以後不能再犯」。取代 11-13 的「同一組骨架角度換圖、骨頭不跳」——那句正是病因：舉手圖在手肘還打直時就換上，再在 0.05 s 快揮裡彎 80°，2–3 格前臂橫出、手離開袖口、肩頭碎片）。舉手、出拳等換圖只畫了一個彎度，所以：① 換上那一格骨頭**一步**到換圖畫的姿勢（前一鍵 `stepped`，沒有中間格），換回那一格一步回到放下圖的姿勢——照黑帝斯「在揮得最快那格換」；② 換圖在畫面上的整段，換圖肢體下一節（手肘、手腕）維持畫的彎度（容許 ±20°），上一節（肩、髖）照動作走；③ 過渡格不准讓換圖肢體在空中僵直甩（11-13 Stone：「人物四肢不可以有任何不合理的角度跟動作」）——放下圖照自己的路徑抬到換圖點，換圖後不再揮。做法 obsidian-sun `art/cast-delft/tools/swap_cut.py`（finish_rig 接在最後）。**preflight A17**（`scripts/check_swap_pose.py`）掃遊戲裡每個 Spine 骨架：換圖期間手肘／手腕偏離超過 20° 就 FAIL；12-03 舊版 Delft 10 FAIL、修好 0；當天 Static Shift、Tunnel Teller 大獎手圖也被抓到。人物不是 Spine JSON 的（相撲猴、Hard Time）照 B8 逐格看換圖前後各兩格。遊戲裡被逐格手繪取代、骨架那段根本不顯示的動作（Static Shift `castBigWin.ts`、Tunnel Teller `castDrawn.ts` 的大獎）寫進 `<app>/design/swap_pose_overrides.json`（骨架路徑 → clips＋why），A17 改報 INFO；宣告前先在程式裡確認逐格圖涵蓋該角色、該動作且開局前已載入。
 - **靜止畫面要逐像素等於核准母圖**，不是等於拆層輸出：拆層的補畫可能把畫在後面的肢體整片蓋掉（Obsidian 11-13 扠腰手臂被直線邊補丁蓋住）。交件前跑「圖層合成 vs 母圖」比對（obsidian `tools/master_diff.py`），再逐格掃一次浮動碎片（`tools/float_check.py`）；手腕、手肘轉到動作的最大角時，被拳頭／道具／前臂蓋住的地方要是連續的肢體，不是碎塊。
 - **切線不能露出來**（Obsidian 11-13 晚：MG 小腿被圍裙多邊形切成直線、豹皮被腿多邊形切開、FG 辮子層帶著肩上羽毛；浮動碎片和靜止比對都抓不到）。拆層的分界要落在畫好的邊上（不同材質之間：用材質分類或分水嶺貼邊，不用多邊形直線）；同一片連續的東西被拆成兩層時（膝蓋、肩披和披風）要有重疊與補底。交件前跑接縫偵測（obsidian `tools/seam_check.py` ＋ `seam_summary.py`）：每格列出露出來的切口／被蓋住的邊，逐一看圖判定，沒有解釋的群不能交件。重拆後清掉舊的「原件」暫存（obsidian `layers_up/orig/`），否則後段工具會把舊圖層蓋回去。
 
@@ -118,6 +137,14 @@
 **入口的修改只存在遊戲那份骨架裡，產生骨架的流程重跑就會蓋掉**，驗收時要把修改併回來源，並更新各款的版本基準（11-22 查）：相撲猴 `check_sumo_motion.mjs` 拿 `sumoMotion_*.json` 比動作、黑曜 `check_cast_revision.mjs` 和 Hypno `check_assistant_revision.mjs` 比骨架雜湊——入口一改 `pnpm build` 就失敗，驗收時一起更新基準；Bounty（`design/build_game_cast.py`）、Static Shift（`design/cast_v2/build_game_cast.py`）、Hard Time（`design/cast_v6/finalize.mjs`）的 build 會過，但重跑那支腳本就把入口的修改洗掉。相撲猴的 `apply`（`.base.json` 修正檔流程）重跑也一樣會蓋掉。已上線的遊戲入口不給寫（403）。說明：`~/tools/spine-generator-rig/docs/骨架編輯器.md`「只調動作與待驗收」。
 
 ---
+
+**B18b. 動畫產出後直接跑 Claude API，報告納入角色驗收**（Stone，2026-11-28）。改完骨架、換手圖、手繪逐格或播放順序，產出遊戲實際用的角色資料後，製程直接呼叫 `qc-hub/claude-review/pipeline.py after-render <game-id>`：先以最新骨架／圖集重新渲染，再用 Claude API 看手腕、肘膝、接縫、換圖、循環與收勢。手繪演出要使用遊戲自己的 sequence／holds，不能只查已被替換的骨架動作。相同內容版本重用報告，不重複扣款；失敗不自動重試，缺金鑰、預算不足、API 中斷、來源又改或格式不支援都記未完成。
+- 現有入口由 `qc-hub/claude-review/install_pipeline.py` 掛 hook（角色 runtime packer、相撲猴 exporter、Hard Time install、共用角色 GIF 與逐格 atlas）；新增遊戲／新產出入口時，同輪確認 hook 位於**最後寫完遊戲角色資料之後**，不要只開監看取代接線。來源尚未同步到遊戲時，不得拿舊 runtime 的報告當新角色證據。
+- 報告與逐項確認放 `qc-hub/claude-review/acceptance/<game-id>.md`。API 查完不等於角色驗收過；可見缺陷照 B4 修來源再重出，疑似誤報需逐格／實機確認，使用 `pipeline.py resolve <game-id>/<character-id> --finding <id> --note "理由與證據"` 逐項記錄（同一個理由確實適用的多項可重複 `--finding`；`pipeline.py findings <game-id>` 列待確認清單），不可把真缺陷標成非缺陷。
+- **12-01 起（複查器第二版）**：每個疑點再由第二輪查證看大圖、相鄰格與 60 fps 量測；判定「非缺陷」的移到報告的「第二輪查證判定非缺陷」區，**不擋打包但照列**，驗收時仍要掃過。60 fps 量測抓到的關節間隙、部件消失、單格錯位、重疊圖換序、手腕量測明顯超標，就算第一輪沒報也一定送查證；單一肢體一格跳超過身高 2.5% 的不能被第二輪自行排除。風格意見（節奏、預備、表情、腳不動）只進「風格建議」，不擋。逐格證據 SHA-256 完全相同的動作沿用前次結果與人工確認，不再扣款。
+- **12-01 起，複查器自己的程式／提示詞更新不再讓報告失效**：A16 與 hub-accept 只比對遊戲角色內容（骨架、圖、逐格圖集、播放程式）；只有規則變了時 gate 會註明「由較舊的複查規則產生」，下次動畫產出才用新規則重查，要立刻重查就 `after-render <game-id> --force`。
+- `preflight.py` **A16** 只讀當前版本檢查紀錄，打包時不額外呼叫 API；`spine-generator-rig` 的 `hub-accept` 解除待驗收前也核對當前報告、全角色範圍與未處理問題，並把 Claude 報告路徑附到原本的人工作業紀錄。B18a 的 A15、逐格、silhouette_diff、桌機與直式實機驗收照常保留。
+- 導入當下未改動的舊版本記為起點；之後角色內容一改就失效。新登記遊戲沒有起點豁免，需完成首次 API 複查。月額度預設 US$90、每次 US$2（僅本工具的本機估算）；超過就保持未完成。改複查器的提示詞、量測或證據圖之後，先跑 `qc-hub/claude-review/eval_replay.py`（重播人工判定的誤報＋植入 7 種真破圖，約 US$1.9），誤報沒增加、植入的破圖全抓到才算改好。
 
 ## C. 符號與背景
 
@@ -192,6 +219,7 @@
 **E2. 要數字「更粗、更明顯」時，不可以墨字加墨色粗邊**（10-25）。字腔會被填滿成黑團。用字級、顏色，最多加一圈細的淺色邊（約字級的 0.1）。改完看最暗、最低那一階的實際大小並放大；畫面上任何沒預期的黑塊都要對節點樹查清楚，不能當成是圖。
 
 **E3. 金額一律兩位小數，日圓也是**（10-23，覆蓋官方幣別表的 0 位）；**任何地方都不縮寫 K／M**（10-20）。`numberToCurrencyString` 已經這樣做，不要「修」回去；每個 worktree 確認有這版 `amount.ts`。計數動畫過程中也只顯示兩位（不是四位）。
+  - **例外：中獎金額最多四位、需要才多**（Stake 審核 12-04 相撲猴：重播 0.5x × 0.01 SC 顯示成 0.01 SC 被退）。押注、餘額、購買價維持剛好兩位；中獎（盤面中獎牌、下注列 WIN、FG 結算、**重播卡與重播下注列的 Total Win**）用 `WIN_MAX_FRACTION_DIGITS`（0.005 SC 顯示 0.005 SC）。計數動畫的小數位由最終金額決定（`bookEventAmountToCountUpString`），所以大額計數中途仍是兩位。幣別符號照官方表（`studio.engine.io/docs/rgs#supported-currencies`，整張換、不逐列補；review-findings §3、§3e）。
 
 **E4. 不用 emoji 當圖示、不用系統字型、不用漸層假底板、字不烤進 SVG**：`check_review_tags.py` 會抓。
 
@@ -250,7 +278,7 @@
 
 **G6a. Engine 審核文件（2026-11-25 讀，`studio.engine.io/docs/approval-guidelines/game-quality-rankings`）**：
 - 三位評審，總分 9 分，6 分以上上架。**沒過的話，審核串會鎖 3 天，之後重送時換新的評審。** 每退一次至少多等 3 天，所以不送半修的版本，每個標籤都要修到比過審的姊妹作好。
-- 文件說工作室只看得到過或不過，看不到分數，評審也不給意見。可是相撲猴 11-23、Obsidian 11-24 都還看得到分數和標籤，所以哪個才是現況還沒確定。下次審核頁實際顯示什麼，記到 `stake-engine-slot` `references/review-log.md`。
+- **現在只看得到過或不過＋評語（標籤和一句話），沒有分數**（Stone 2026-11-27 確認；11-23／11-24 那兩次還有分數，之後就沒了）。不要再向 Stone 要分數；評語照抄進 review-findings。
 - New Releases 每週五（澳洲時間）排一次，順序看**團隊**在 Engine Insights 近 30 天的排名。已上線遊戲的表現會決定下一款排的位置。
 - 被點名的扣分項：玩法淺、通用 AI 素材（標準字型、漸層、emoji、**邊框效果**）、畫風不一致、沒有 bonus；好遊戲的條件：多裝置測過、音效不卡、**包要小**。邊框效果由 `check_review_tags.py` 的 code-drawn frame WARN 抓，包大小由 preflight B11 抓（整包超過 60 MB、單張圖超過 3 MB、沒被引用的檔超過 1 MB 都算）。文件沒給數字，這三個門檻是 Claude 11-25 自己訂的（過審款的上傳包最大約 58 MB），「不送半修的版本」也是 Claude 推論的，Stone 可以改。
 
@@ -260,6 +288,42 @@
 - **先查 Stake 上有沒有同名或近同名**（11-25 補）：Stake sitemap 有 Chaos Kings 的 *Dragon Tide*（`chaoskings-dragon-tide`，海龍題材）和 Pulse Gaming 的 *Wild Alchemist*——我們兩次因名字被退都對得上 Stake 上的同名／近同名，比「共用一個字」更像真正原因（Chaos Kings 那款上架日期未查證）。做法：抓 Stake sitemap 的遊戲 slug 清單，全名與每個字都 grep 一次；`site:stake.com` 搜尋常被搜尋引擎忽略，不能當證據。
 - 改名範圍：logo 只重做字（`wp-dragon/apps/DragonTide/design/logo_pearlstorm/build_logo_pearlstorm.py`，亮底、暗底都放大看，飄帶和捲軸要接回、不留舊字殘片）；名牌、規則標題與內文、購買面板，以及任何沿用舊名的字（例：「THE DRAGON TIDE」）；送審描述、README。ship.sh 的殘字檢查加上舊名，preflight 的 `--source-names` 也帶舊名。Studio 標題由 Stone 在後台改；slug、資料夾、gameID 不動。
 
+**G8. Engine Network 遊戲要有媒體素材包，沒有就上不了線**（2026-12-03，Engine 公告「Media assets will soon be required for all Network games」；Stone 當天決定只有走 network 的做）。
+- **先分清發行範圍**（官方 Distribution 頁，12-03 讀）：送審第一次就要選「只上 Stake」（Only on Stake）或「Stake 和 network」；核准後固定，只上 Stake 的之後不能改走 network。**network 遊戲不可以是我們任何一款的換皮或複製**，所以換皮一律只上 Stake，network 只會是全新原創。開工問卷第 2b 題問定，寫進 SPEC，並在 `upload/<Game>/README.md` 寫一行「發行範圍：Only on Stake」或「發行範圍：network」（preflight B12 讀這一行）。
+- **現況**：Stone 12-03 確認目前每一款都只上 Stake → 現在沒有遊戲要補素材包。只上 Stake 的遊戲不做整包；但 logo、角色、背景、大圖騰本來就分層交件（F2、C 段），來源要留著（F3），將來要用時一天內組得出來。
+- **公告要的東西**（原文只有清單，沒有尺寸）：
+  1. 團隊 Media：工作室 logo，SVG；全彩、白色、單色三種；透明底；不同版型。
+  2. 遊戲 tile：方形、直式、橫式三種比例（各家營運商版面不同，不要以為 Stake 用的那張就夠）。
+  3. 遊戲 logo 與美術分開交：logo、角色、背景、主要圖騰各一個檔，讓營運商自己組宣傳圖、banner。
+  4. 標籤：單張遊戲素材標 `asset`，logo 標 `brand`；格式與長寬比在 Media 分頁上傳時自動標。
+- **我們的做法**：資料夾、檔名、尺寸、誰上傳見 `packaging.md` §6d。尺寸是 Claude 12-03 自訂的（公告沒給、Media 頁也沒寫尺寸）；格式以下一條 Studio 實際畫面為準。素材包不靠 stakecli，由 Stone 在 Studio 的 Media 分頁手動上傳；README 寫清楚傳了沒。
+- **Studio 實際畫面（2026-12-03 Claude 用 Stone 的 Chrome 看過，只讀）**：
+  - 團隊 Media（`/teams/silver-stars/media`）只有一張：`silverstars_logo_black_2x`（1164×888，標 `brand`）＝白色描線星形＋777＋「SILVERSTARS STUDIO」，**黑底不透明**。團隊 Settings 的 logo 也是這張；Settings 寫「One colour, white, no background」，所以黑底不合規，透明底的同款在 `wp-skills/apps/GoBananasBoat/design/vendor_logo/silverstars_logo_2x.png`（同資料夾還有 SVG、1x、4x）。**這個描線字標才是平台上登記的工作室 logo**；商店縮圖包裡的彩色直式 `Silverstars-Logo.png`（金字 SILVER STARS）是另一款，兩者並存，以哪款為準要 Stone 定。
+  - 上傳只收 **JPEG／PNG／WebP／AVIF 與 MP4／WebM／MOV，不收 SVG**（團隊與遊戲 Media 都是；Settings 收 PNG／JPG／GIF／WebP／AVIF）。公告說要 SVG，但介面傳不上去：交 PNG，SVG 原檔留在本機，等平台開放再傳。
+  - 遊戲 Media（看了 Delft Tulips）：只有 tile 編輯器存出來的兩張（3:4 408×546 標 `tile-3:4`、16:9 640×360 標 `tile-16:9`）；篩選有 ratio、format。編輯器的背景可「Select from game assets」（所以先傳到遊戲 Media 的素材可以直接拿來組 tile），圖層可自由移動縮放（有 Snapping、Clip Overflow），不是固定置中裁切。
+- **團隊 brand 包（第一款 network 遊戲開工時做）**：從平台現行的描線字標出白色、黑色單色、全彩 × 直式／橫式／只有星形，PNG（＋SVG 原檔），附圖讓 Stone 選；先問清楚以描線字標還是彩色金字版為準。
+
+**G9. 每款新機都要配一組 X 宣傳：一則文案＋一支影片，核准前做好**（2026-12-03，Stone：「以後每款新機都要配一組文案跟影片」）。核准當天由 Stone 發（帳號 @silverstarslot）；Claude 只做稿和片，不發文。
+- **放哪**：`/Users/stone/stake-engine/docs/x-posts/<Game>/`，`<Game>` 跟 `upload/<Game>/` 同名（例如 Pearl Storm 放 `DragonTide/`）。不放進 `upload/<Game>/`：stakecli 會看到，G4a 遇到無關檔案也會停。四個檔：
+  - `post.md`：英文貼文（直接貼上的那段）＋中文說明（機制句出處、book、錄自哪一版、注意事項）。
+  - `clip.mp4`：約 10–16 秒，1280×720，H.264，無聲（X 自動播放本來就是靜音）。
+  - `sheet.jpg`：每 0.5 秒一格的總覽，用來驗收，不發。
+  - `run.json`：錄影紀錄（book、模式、錯誤）。
+- **什麼時候做**：送審那一包定了就做。之後前端改到片段裡的畫面就重錄（preflight B13 會比影片和前端的時間）。換名字也要重錄。
+- **文案**：
+  - 用 Stake 上的名字（Pearl Storm，不寫 Dragon Tide），每則 ≤280 字元（網址算 23、emoji 算 2）。
+  - 結尾一律「18+ | Play responsibly」；畫面有中獎的再加「Selected gameplay highlight. Results not typical.」。
+  - 不寫 hand-drawn／hand-animated（原圖是生圖再拆層上骨架）、不保證贏、不放推薦碼或聯盟連結。
+  - 機制句照遊戲內規則頁或 FeatureIntro 原文改寫；盤面、最高倍數對 `game_config` 與規則頁。
+- **影片**：
+  - 拍這款的期待點（A6）那一拍，**大押配高倍數**（12-04 Stone：「不用是真的一局 要大押配開出高倍數的片段」）：押 $100（`--bet 100 --balance 25000`），挑期待點倍數最大、整局派彩最高的局，越少見越好；中間可硬切跳過計分，直接接大獎畫面的最終數字。結果仍從發布版數學的 book 裡挑（遊戲開得出來的），不自己拼盤面或改數字。
+  - 用**發布版前端**（`upload/<Game>/frontend`）＋**發布版數學裡的真 book**（查表權重不為 0），不拍開發版。開發樹常常已經和發布版不一樣（12-03 盤點：Pearl Storm、Bounty Blade、Aurum Tower 三棵樹都有未提交的改動）。
+  - **book 的模式要和錄影時玩的一樣**：主遊戲按轉就用 base 的 book（要拍免費遊戲就挑主遊戲自然觸發的局）；要用買 bonus 的 book 就得真的從購買選單買。12-03 Delft 第二版拿 bonus 的局在主遊戲按轉，餘額和流程都不是玩家會看到的，重錄了。`record_clip.mjs` 對不上時會在 `run.json` 的 problems 報 MODE MISMATCH。
+  - `post.md` 記下 book 的模式、id、倍數，以及這個倍數以上有多常見。
+  - 可以硬切，但只能接同一局的畫面（例如期待點之後直接接這一局的大獎結算），不剪假的中獎。畫面上不可出現舊名或被退的名字。
+- **工具**：`scripts/promo/`。`pick_book.py` 找 book、驗權重、算多常見；`record_clip.mjs` 用無頭 Chrome 開發布版、在頁面裡假裝 RGS 送那一局，逐格錄下來；`cut_clip.py` 剪成 mp4 並出總覽。用法寫在 `scripts/promo/README.md`。
+- **帳號層的東西**（X 自介、置頂、Stake 發行商頁）在 `docs/publisher-profile-and-x-copy-2026-12-03.md`。已上線遊戲的盤點與補做清單在 `docs/x-posts/README.md`。
+
 ---
 
 ## H. 已上線的遊戲、姊妹作、回報方式
@@ -268,6 +332,12 @@
 
 **H1b. 修一處，查四處**：另一隻角色的同部位、同元件的其他畫面與尺寸、所有還沒上線的姊妹作（列出來逐款打勾）、每棵 worktree 的共用 packages。新規則落地時也一樣：列出所有未上線的遊戲逐款套（「符號要會動」10-27 定下後 Static Shift 有補、相撲猴沒補，11-03 被打 5.3）。
 
+**H1c. 同一個審核問題不准第二次被開：修完當輪就做成閘門，並修好每一款未上線遊戲的「上傳包」**（2026-12-04，Stone：「以後不能犯」）。起因：幣別表 11-17 Wild Alchemy 被開、12-03 Delft 又被開、12-04 相撲猴第三次被開；重播 Total Win 四位小數 Static Shift／Tunnel Teller／Hard Time／Hairpin Heat 早就修了，相撲猴和 Pickle Panic 的重播卡是另外寫的、漏掉。review-findings 寫了「送審前移植」，沒有人照做——寫在文件裡的提醒不算防護。
+- **同一輪做三件事**：① 這款修好並發布；② 把它寫成 `scripts/preflight.py` 的 **FAIL** 檢查（原始碼一條、上傳包一條；先拿修之前的版本反向測試要 FAIL），已上線的不算；③ 對**每一款未上線遊戲的 `upload/<Game>/`** 跑這條檢查，FAIL 的就照 G4a 重建、只換程式檔、上傳發布（`docs/review-port-1204/port.py` 是範本：重建前快照 build、只准 index.html／version.json／bundle 變、規範化後的 bundle 差異只能是這次的修改、平台版本對得上、plan 只有程式檔、replan 0）。
+- **以上傳包為準，不以原始碼樹為準**：樹修好了，包還是舊的（12-04 六款包都還是 ج.م）。
+- 停下來問的情況：那款的上傳包或原始碼裡有還沒發布、和這次無關的改動（例：Hard Time 11-27 全面優化做一半，plan 54 檔）——原始碼先修，回報 Stone 決定什麼時候發。
+- 已有的閘門：**A18／B14 幣別表＝官方 85 種**（`references/stake-currencies.json`，12-04 對過文件）、**A19 中獎金額不被兩位小數截掉**（含重播卡 Total Win，app 與樹的共用元件都掃）、**A20 六列重播卡**（Delft 12-03，review-findings §3d；12-04 只有 Hypno Monkey 沒有）。
+
 **H2.「我也移植到姊妹作了」要有證據**：對姊妹作自己的 **build 產物** grep（SKILL.md「Cross-cutting principles」）。資產也要查（音效、圖只存在來源那款）。
 
 **H3. 回報完成時附證據**：實際截圖、動作預覽、新舊對照、量測數字，並說明是在哪個尺寸、哪個狀態看的。沒驗的直接說沒驗、差什麼。不要拿舊預覽證明新版。
@@ -275,6 +345,8 @@
 **H4. 回覆 Stone 一律繁體中文**，少夾英文術語；檔名、指令、程式識別字照原文。
 
 **H5. 發現新的通則就寫回 skill**：Stone 說「以後都要」「記起來」時，同一輪就寫進這份或對應的 skill 段落，並在 memory 留索引。只記在 memory 的規則 Codex 看不到。
+
+**H6. 相撲猴本輪修改一律先看示意再整合**（2026-11-30，Stone：「好 都要先給我看示意圖或示意影片」）。適用本輪核定的六步計畫：基準、美術品質、背景、角色、盤面與玩法期待點、整合驗收。先用實際素材／畫面做對照示意圖、分鏡或示意影片，明確標示哪些是現版、提案、借用既有動作，以及待製作內容；Stone 確認該項方向後才改正式遊戲。對計畫說「好」或「繼續」只授權製作示意，不等於核定尚未看過的具體畫面、動作、數學變更或發布；G4a 不可越過這個本輪先看示意的要求。這是相撲猴本輪的明確範圍，不自行擴張為其他遊戲的新限制。
 
 ## 要 Stone 決定的事一律附示意圖（2026-11-11，Wild Alchemy）
 

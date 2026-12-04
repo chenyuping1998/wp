@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+	import { STEEL_METAL } from '../game/metalText';
 	import { GAME_FONT, TITLE_FONT, TITLE_FONT_WEIGHT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { MainContainer } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
@@ -136,7 +137,7 @@
 				fontSize: Math.min(panelSizes.width * 0.115, (panelSizes.width * 1.35) / Math.max(1, title.length)),
 				fontWeight: TITLE_FONT_WEIGHT,
 				letterSpacing: 2,
-				fill: [0xd6d8d8, 0xb8ad95, 0x76513b],
+				fill: STEEL_METAL,
 				stroke: { color: 0x1a1206, width: 4 },
 				wordWrap: false,
 			}}

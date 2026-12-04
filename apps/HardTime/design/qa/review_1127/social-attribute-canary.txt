@@ -1,0 +1,7 @@
+  !! apps/HardTime/src/components/ui/BetStepper.svelte: literal accessible/text attribute
+     Decrease bet
+     bet → play
+  !! apps/HardTime/src/components/ui/BetStepper.svelte: literal accessible/text attribute
+     Increase bet
+     bet → play
+2 restricted-word problem(s) found

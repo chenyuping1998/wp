@@ -1,0 +1,721 @@
+{
+  "scene": [
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 171.99280813678428,
+      "y": 305.27468778119555,
+      "w": 345.6,
+      "h": 613.44
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 23.672808136784266,
+      "y": 192.81068778119558,
+      "w": 8.64,
+      "h": 45.44
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 311.4928081367843,
+      "y": 198.4906877811956,
+      "w": 9,
+      "h": 48.84800000000001
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBackground/bg_base.jpg",
+      "x": 274.0528081367843,
+      "y": 224.05068778119556,
+      "w": 5.399999999999977,
+      "h": 29.536
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeFx/fx_vignette.png",
+      "x": 160,
+      "y": 284,
+      "w": 320,
+      "h": 568
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/body.png",
+      "x": 241.46329688429336,
+      "y": 226.66584147260562,
+      "w": 102.82348092522406,
+      "h": 276.3059204219596
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/towel.png",
+      "x": 270.2931881276594,
+      "y": 137.32163310172226,
+      "w": 36.69816209462647,
+      "h": 92.02068515695254
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/arms_upper.png",
+      "x": 235.857582613496,
+      "y": 133.53746902396307,
+      "w": 99.65385580972409,
+      "h": 65.99717004952487
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/fore_under.png",
+      "x": 230.67747984705187,
+      "y": 146.2714458447242,
+      "w": 86.96280960468332,
+      "h": 42.06264322183203
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/fore_over.png",
+      "x": 247.1289294333147,
+      "y": 146.79927210840688,
+      "w": 77.71633499385354,
+      "h": 29.01309362678984
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/castLayers/v6/prisoner/head.png",
+      "x": 237.17869044045182,
+      "y": 78.31979550563432,
+      "w": 33.97308618435338,
+      "h": 53.78106983102215
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBoardFrame/frame_bg.png",
+      "x": 160.00000000000003,
+      "y": 318.47214394279325,
+      "w": 295.7144417053678,
+      "h": 236.57155336429412
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBoardFrame/frame_edge.png",
+      "x": 160.00000000000003,
+      "y": 318.47214394279325,
+      "w": 295.7144417053678,
+      "h": 236.57155336429412
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 60.27822075389496,
+      "y": 296.7683645479771,
+      "w": 110.73242028223918,
+      "h": 110.55346213547807
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 58.96269223794883,
+      "y": 292.8281572011559,
+      "w": 114.35450879614419,
+      "h": 114.16969687822731
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 58.962692237948836,
+      "y": 292.8281572011559,
+      "w": 109.18009663342275,
+      "h": 109.00364724572833
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 58.96269223794883,
+      "y": 292.8281572011559,
+      "w": 103.48824325442914,
+      "h": 103.3209926499795
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 60.27549390772214,
+      "y": 245.43111734663788,
+      "w": 53.206307925962555,
+      "h": 53.20630792596256
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 58.96269223794883,
+      "y": 241.54018371788118,
+      "w": 52.21179749743988,
+      "h": 52.211797497439875
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 58.96269223794883,
+      "y": 241.54018371788118,
+      "w": 49.72552142613324,
+      "h": 49.72552142613324
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 60.261331809391464,
+      "y": 347.8785444276836,
+      "w": 53.01574844054568,
+      "h": 53.01574844054562
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 58.96269223794883,
+      "y": 343.9826257133557,
+      "w": 52.024799871563516,
+      "h": 52.02479987156346
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 58.96269223794883,
+      "y": 343.9826257133557,
+      "w": 49.54742844910811,
+      "h": 49.54742844910811
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 60.26349011409066,
+      "y": 399.32319054169085,
+      "w": 53.37644551851082,
+      "h": 53.37644551851088
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 58.96269223794883,
+      "y": 395.40410416770527,
+      "w": 52.37875494807136,
+      "h": 52.37875494807133
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 58.96269223794883,
+      "y": 395.40410416770527,
+      "w": 49.884528521972726,
+      "h": 49.8845285219727
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 111.56676569457484,
+      "y": 245.4769568957035,
+      "w": 110.78052175689291,
+      "h": 110.4571069848536
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 110.25066572122351,
+      "y": 241.54018371788118,
+      "w": 114.40418368352024,
+      "h": 114.07018992361043
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 110.25066572122353,
+      "y": 241.54018371788118,
+      "w": 109.22752378833835,
+      "h": 108.9086428682435
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 110.25066572122351,
+      "y": 241.54018371788118,
+      "w": 103.53319790363824,
+      "h": 103.23094110733976
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 111.54578495403555,
+      "y": 296.7051607891292,
+      "w": 109.01450288989784,
+      "h": 108.78010511500204
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 110.25066572122351,
+      "y": 292.8281572011559,
+      "w": 112.58039784424025,
+      "h": 112.33833285240863
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 110.25066572122353,
+      "y": 292.8281572011559,
+      "w": 107.48626219517963,
+      "h": 107.25515037039918
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l1.png",
+      "x": 110.2506657212235,
+      "y": 292.8281572011559,
+      "w": 101.8827129812129,
+      "h": 101.66364964018885
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 111.53694479839152,
+      "y": 399.3564651927714,
+      "w": 54.03835143156458,
+      "h": 54.03835143156459
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 110.25066572122353,
+      "y": 395.40410416770527,
+      "w": 53.028288787983925,
+      "h": 53.02828878798391
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h5.png",
+      "x": 110.25066572122351,
+      "y": 395.40410416770527,
+      "w": 50.50313217903229,
+      "h": 50.503132179032264
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 111.57943633597223,
+      "y": 347.8892050937571,
+      "w": 53.471675313355405,
+      "h": 53.47167531335538
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 110.28597102929834,
+      "y": 343.96795328545954,
+      "w": 52.47220474675062,
+      "h": 52.47220474675066
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 110.28597102929834,
+      "y": 343.96795328545954,
+      "w": 49.97352833023871,
+      "h": 49.97352833023865
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 162.83424459778445,
+      "y": 296.73325598799784,
+      "w": 109.05542463754533,
+      "h": 109.56839396148143
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 161.53863920449822,
+      "y": 292.8281572011559,
+      "w": 112.62265815372668,
+      "h": 113.15240684807193
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 161.53863920449822,
+      "y": 292.8281572011559,
+      "w": 107.52661027346755,
+      "h": 108.03238843865697
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 161.53863920449822,
+      "y": 292.8281572011559,
+      "w": 101.92095760518254,
+      "h": 102.4003681883004
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 162.84077388314572,
+      "y": 348.02014222106266,
+      "w": 109.60501635068852,
+      "h": 109.53788813670394
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 161.53863920449822,
+      "y": 344.1161306844306,
+      "w": 113.19022716589797,
+      "h": 113.12090316921297
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 161.53863920449822,
+      "y": 344.1161306844306,
+      "w": 108.06849742988447,
+      "h": 108.0023102656287
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 161.53863920449822,
+      "y": 344.1161306844306,
+      "w": 102.43459472026967,
+      "h": 102.37185807168589
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 162.44914869470335,
+      "y": 245.44862868870297,
+      "w": 53.913123143252676,
+      "h": 53.91312314325265
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 161.22934686185036,
+      "y": 241.53717506419747,
+      "w": 52.905401215341385,
+      "h": 52.905401215341385
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h1.png",
+      "x": 161.22934686185036,
+      "y": 241.53717506419747,
+      "w": 50.38609639556324,
+      "h": 50.386096395563214
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/w.png",
+      "x": 162.8479334070392,
+      "y": 399.18774825878705,
+      "w": 59.51213496461668,
+      "h": 59.512134964616735
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/w.png",
+      "x": 161.53863920449822,
+      "y": 395.2598656511641,
+      "w": 58.399758610137894,
+      "h": 58.39975861013784
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/w.png",
+      "x": 161.53863920449822,
+      "y": 395.2598656511641,
+      "w": 55.61881772394082,
+      "h": 55.61881772394088
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 214.07682069666922,
+      "y": 245.48599905248193,
+      "w": 54.24291008742807,
+      "h": 54.24291008742807
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 212.82661268777292,
+      "y": 241.53914671938685,
+      "w": 53.229023917569634,
+      "h": 53.229023917569634
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h2.png",
+      "x": 212.82661268777292,
+      "y": 241.53914671938685,
+      "w": 50.694308492923426,
+      "h": 50.694308492923454
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 214.11895962051764,
+      "y": 296.70423326796464,
+      "w": 108.7811491522312,
+      "h": 108.75408093228373
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 212.82661268777292,
+      "y": 292.8281572011559,
+      "w": 112.33941104038828,
+      "h": 112.31145741137709
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 212.82661268777292,
+      "y": 292.8281572011559,
+      "w": 107.25617977159243,
+      "h": 107.22949101267227
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l4.png",
+      "x": 212.82661268777292,
+      "y": 292.8281572011559,
+      "w": 101.66462537591701,
+      "h": 101.63932797409697
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 214.12010576030644,
+      "y": 399.2707768613388,
+      "w": 108.87762355872133,
+      "h": 108.4902431773703
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 212.82661268777292,
+      "y": 395.40410416770527,
+      "w": 112.4390411517636,
+      "h": 112.03898944952721
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 212.82661268777292,
+      "y": 395.40410416770527,
+      "w": 107.35130173313178,
+      "h": 106.9693519178744
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l2.png",
+      "x": 212.82661268777292,
+      "y": 395.40410416770527,
+      "w": 101.75478837263677,
+      "h": 101.39275063305627
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 265.50058900287297,
+      "y": 296.7000125304255,
+      "w": 111.0358217546677,
+      "h": 112.3421728903603
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 292.8281572011559,
+      "w": 114.66783461580164,
+      "h": 116.01691686340939
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 292.8281572011559,
+      "w": 109.47924481418167,
+      "h": 110.76728261619633
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 292.8281572011559,
+      "w": 103.77179603239969,
+      "h": 104.9926849442619
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 265.4310058881119,
+      "y": 399.3473219751421,
+      "w": 110.80743565101682,
+      "h": 110.63792897043834
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 395.40410416770527,
+      "w": 114.4319779386669,
+      "h": 114.2569266470415
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 395.40410416770527,
+      "w": 109.25406038488109,
+      "h": 109.08692996617981
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/l3.png",
+      "x": 264.1145861710477,
+      "y": 395.40410416770527,
+      "w": 103.55835107571667,
+      "h": 103.39993361723214
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 265.4080432548295,
+      "y": 245.33535857908316,
+      "w": 52.80417821878311,
+      "h": 52.80417821878311
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 264.1145861710477,
+      "y": 241.45498732773757,
+      "w": 51.81718423338529,
+      "h": 51.81718423338529
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h4.png",
+      "x": 264.1145861710477,
+      "y": 241.45498732773757,
+      "w": 49.34969926989072,
+      "h": 49.34969926989072
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 265.4301023105502,
+      "y": 348.0151263634143,
+      "w": 53.70471858012709,
+      "h": 53.704718580127064
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 264.1145861710477,
+      "y": 344.06857794490674,
+      "w": 52.700892064610684,
+      "h": 52.700892064610684
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 264.1145861710477,
+      "y": 344.06857794490674,
+      "w": 50.191325775819706,
+      "h": 50.19132577581968
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 216.24838010003697,
+      "y": 347.73168571849965,
+      "w": 55.14872945863965,
+      "h": 55.14872945863965
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 214.8189446193911,
+      "y": 343.8361181877941,
+      "w": 54.11791208558094,
+      "h": 54.117912085581
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeSymbols/h3.png",
+      "x": 214.8189446193911,
+      "y": 343.8361181877941,
+      "w": 51.54086865293425,
+      "h": 51.54086865293425
+    },
+    {
+      "text": "14:44",
+      "file": "",
+      "x": 51.734947204589844,
+      "y": 16,
+      "w": 63.46989440917969,
+      "h": 32
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/buybonus_plate.png",
+      "x": 38.11666666666666,
+      "y": 471.85416666666663,
+      "w": 48.919,
+      "h": 48.29183333333333
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/ticker_plate.png",
+      "x": 160.00000000000003,
+      "y": 536.6416666666667,
+      "w": 311.2166666666667,
+      "h": 42.60000000000002
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/menu.png",
+      "x": 24.508333333333333,
+      "y": 536.6416666666667,
+      "w": 21.891666666666662,
+      "h": 21.89166666666665
+    },
+    {
+      "text": "BALANCE",
+      "file": "",
+      "x": 56.46347710291545,
+      "y": 529.2458333333333,
+      "w": 29.59362087249756,
+      "h": 6.821324602762843
+    },
+    {
+      "text": "$999.20",
+      "file": "",
+      "x": 65.9605865796407,
+      "y": 540.7833333333333,
+      "w": 48.58783982594809,
+      "h": 12.99299945831308
+    },
+    {
+      "text": "WIN",
+      "file": "",
+      "x": 104.5211994489034,
+      "y": 529.2458333333333,
+      "w": 13.150052579243976,
+      "h": 6.821324602762843
+    },
+    {
+      "text": "$0.60",
+      "file": "",
+      "x": 114.67815141677856,
+      "y": 540.7833333333333,
+      "w": 33.463956514994294,
+      "h": 12.99299945831308
+    },
+    {
+      "text": "BET",
+      "file": "",
+      "x": 218.575,
+      "y": 528.0624999999999,
+      "w": 11.613403892517113,
+      "h": 6.49649972915654
+    },
+    {
+      "text": "$1.00",
+      "file": "",
+      "x": 218.575,
+      "y": 538.4166666666666,
+      "w": 28.758258247375466,
+      "h": 12.343349711100245
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/spin_plate.png",
+      "x": 160,
+      "y": 471.85416666666663,
+      "w": 76.51433333333331,
+      "h": 76.5143333333333
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/spin.png",
+      "x": 160,
+      "y": 471.85416666666663,
+      "w": 42.588166666666666,
+      "h": 42.588166666666666
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/button_plate.png",
+      "x": 242.83333333333331,
+      "y": 471.85416666666663,
+      "w": 31.820728291316527,
+      "h": 31.820728291316527
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/autoSpin.png",
+      "x": 242.83333333333331,
+      "y": 471.85416666666663,
+      "w": 18.04583333333335,
+      "h": 18.04583333333335
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUi/button_plate.png",
+      "x": 287.8,
+      "y": 471.85416666666663,
+      "w": 31.820728291316527,
+      "h": 31.820728291316527
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeUiIcons/turbo.png",
+      "x": 287.8,
+      "y": 471.85416666666663,
+      "w": 18.04583333333335,
+      "h": 18.04583333333335
+    },
+    {
+      "file": "http://127.0.0.1:4217/upload/HardTime/frontend/assets/sprites/hardTimeBrand/logo.png",
+      "x": 89.88352745424292,
+      "y": 125.89014402776131,
+      "w": 232.94509151414314,
+      "h": 100.94287298946202
+    }
+  ],
+  "dom": {
+    "text": "HARD TIME — GAME RULES\nHow to play\n\nHard Time is a 5×4 video slot with 14 fixed paylines. Winning combinations pay left to right, starting from the leftmost reel on adjacent reels. Only the highest win is paid per line, and all line wins are added together. The theoretical return to player (RTP) is 96.05%–96.09%, depending on the mode played — every mode's figure is listed in the table below.\n\nControls\nSpin\nStarts a round for the current bet. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early.\nDecrease / increase\nSteps the bet up or down through the available bet levels.\nBET\nBet amount\nShows the current bet. Tap it to open the bet menu and choose any of the available bet levels directly.\nBuy Bonus\nOpens the feature menu, where any of the three free-spin features can be bought outright for the stated multiple of your bet. The cost is shown before you confirm.\nAuto Spin\nOpens the rounds panel: choose how many rounds to play automatically, then press START or Spin. Press it again while it runs to stop early.\nTurbo\nShortens the spin and win presentations. Lit means turbo is on.\nMenu\nOpens the pay table, these rules, and the sound and settings controls.\nInfo\nOpens these game rules.\nSettings\nOpens the volume controls: master volume, music and sound effects, each set separately.\nPay table\nLists every symbol and what it pays for 3, 4 and 5 of a kind, plus the paylines.\n\nWhile a big win is being counted up, tapping anywhere skips to the final amount.\n\nRTP & Max Win by mode\nMODE\tHOW TO ENTER\tRTP\tMAX WIN\nBase game\tEvery spin\t96.05%\t12,000× bet\nLockdown (3 Scatters)\tBuy for 100× bet\t96.06%\t12,000× bet\nRiot (4 Scatters)\tBuy for 300× bet\t96.07%\t12,000× bet\nBreakout (5 Scatters)\tBuy for 600× bet\t96.09%\t12,000× bet\n\nMax win is a multiple of the base bet, not of a feature's entry cost. When a round reaches the cap it ends immediately and the capped amount is paid.\n\nWild\n\nThe Wild substitutes for every symbol except the Scatter and the Searchlight, and pays as its own symbol on 5 of a kind.\n\nSearchlight\n\nWhen a Searchlight lands, it lights its reel from its own position down to the bottom — never upward. Every lit position becomes a Wild before any wins are evaluated, and carries a multiplier of 1× to 100×. A Searchlight landing on the top row lights four positions; one landing on the bottom row lights a single position. Scatters in that reel are not replaced. The Searchlight does not pay as a symbol of its own, and more than one can land on the same spin.\n\nA lit position counts towards a win when it is part of a winning payline, and the win is multiplied by its value. Where a payline crosses more than one lit position, every multiplier above 1× is added together and the total is applied — a 1× position adds nothing.\n\nOverlapping Beams\n\nWhen a Searchlight lands on a reel that is already lit, every position the two beams share has its existing multiplier doubled, to a maximum of 100×. Positions the new beam reaches for the first time take the new Searchlight's own value instead.\n\nScatter & Free Spins\n\nThe Scatter appears on all five reels in the base game, and on reels 3 to 5 during free spins. It does not pay on its own, and does not need to land on a payline. The number of Scatters landing together decides which feature opens, and each one awards 8 free spins. In every feature, every beam stays lit until the feature ends, so Searchlights build up across the spins and beams meeting on one reel double where they overlap:\n\n3 Scatters — Lockdown\nThe feature opens with the grid dark. Every Searchlight that lands stays lit for the rest of the feature.\n4 Scatters — Riot\nThe first free spin is guaranteed an extra Searchlight, and Searchlights land more often than in Lockdown.\n5 Scatters — Breakout\nThe first free spin is guaranteed an extra Searchlight, and the feature lands more Searchlights than any other tier — so beams meet on the same reel more often, and every overlap doubles.\nRetriggers\n\nLanding further Scatters together during a feature awards extra free spins: 2 Scatters award +2, 3 Scatters award +4, 4 Scatters award +6 and 5 Scatters award +8. This applies in all three features.\n\nThere is no limit to the number of free spins that can be won. A feature ends when its free spins run out or when the maximum win is reached.\n\nFeature Entry\n\nInstead of waiting for Scatters, each feature can be bought directly with the Buy Bonus button, for the cost shown in the table above. Each mode's RTP is shown there alongside its cost; across all modes it ranges from 96.05% to 96.09%.\n\nMax Win\n\nThe maximum payout is capped at 12,000× the base bet in every mode. Once the cap is reached the round ends immediately and the maximum win is awarded.\n\nMalfunction voids all pays and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.\n\n×\nHARD TIME — GAME RULES\nHow to play\n\nHard Time is a 5×4 video slot with 14 fixed paylines. Winning combinations pay left to right, starting from the leftmost reel on adjacent reels. Only the highest win is paid per line, and all line wins are added together. The theoretical return to player (RTP) is 96.05%–96.09%, depending on the mode played — every mode's figure is listed in the table below.\n\nControls\nSpin\nStarts a round for the current bet. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early.\nDecrease / increase\nSteps the bet up or down through the available bet levels.\nBET\nBet amount\nShows the current bet. Tap it to open the bet menu and choose any of the available bet levels directly.\nBuy Bonus\nOpens the feature menu, where any of the three free-spin features can be bought outright for the stated multiple of your bet. The cost is shown before you confirm.\nAuto Spin\nOpens the rounds panel: choose how many rounds to play automatically, then press START or Spin. Press it again while it runs to stop early.\nTurbo\nShortens the spin and win presentations. Lit means turbo is on.\nMenu\nOpens the pay table, these rules, and the sound and settings controls.\nInfo\nOpens these game rules.\nSettings\nOpens the volume controls: master volume, music and sound effects, each set separately.\nPay table\nLists every symbol and what it pays for 3, 4 and 5 of a kind, plus the paylines.\n\nWhile a big win is being counted up, tapping anywhere skips to the final amount.\n\nRTP & Max Win by mode\nMODE\tHOW TO ENTER\tRTP\tMAX WIN\nBase game\tEvery spin\t96.05%\t12,000× bet\nLockdown (3 Scatters)\tBuy for 100× bet\t96.06%\t12,000× bet\nRiot (4 Scatters)\tBuy for 300× bet\t96.07%\t12,000× bet\nBreakout (5 Scatters)\tBuy for 600× bet\t96.09%\t12,000× bet\n\nMax win is a multiple of the base bet, not of a feature's entry cost. When a round reaches the cap it ends immediately and the capped amount is paid.\n\nWild\n\nThe Wild substitutes for every symbol except the Scatter and the Searchlight, and pays as its own symbol on 5 of a kind.\n\nSearchlight\n\nWhen a Searchlight lands, it lights its reel from its own position down to the bottom — never upward. Every lit position becomes a Wild before any wins are evaluated, and carries a multiplier of 1× to 100×. A Searchlight landing on the top row lights four positions; one landing on the bottom row lights a single position. Scatters in that reel are not replaced. The Searchlight does not pay as a symbol of its own, and more than one can land on the same spin.\n\nA lit position counts towards a win when it is part of a winning payline, and the win is multiplied by its value. Where a payline crosses more than one lit position, every multiplier above 1× is added together and the total is applied — a 1× position adds nothing.\n\nOverlapping Beams\n\nWhen a Searchlight lands on a reel that is already lit, every position the two beams share has its existing multiplier doubled, to a maximum of 100×. Positions the new beam reaches for the first time take the new Searchlight's own value instead.\n\nScatter & Free Spins\n\nThe Scatter appears on all five reels in the base game, and on reels 3 to 5 during free spins. It does not pay on its own, and does not need to land on a payline. The number of Scatters landing together decides which feature opens, and each one awards 8 free spins. In every feature, every beam stays lit until the feature ends, so Searchlights build up across the spins and beams meeting on one reel double where they overlap:\n\n3 Scatters — Lockdown\nThe feature opens with the grid dark. Every Searchlight that lands stays lit for the rest of the feature.\n4 Scatters — Riot\nThe first free spin is guaranteed an extra Searchlight, and Searchlights land more often than in Lockdown.\n5 Scatters — Breakout\nThe first free spin is guaranteed an extra Searchlight, and the feature lands more Searchlights than any other tier — so beams meet on the same reel more often, and every overlap doubles.\nRetriggers\n\nLanding further Scatters together during a feature awards extra free spins: 2 Scatters award +2, 3 Scatters award +4, 4 Scatters award +6 and 5 Scatters award +8. This applies in all three features.\n\nThere is no limit to the number of free spins that can be won. A feature ends when its free spins run out or when the maximum win is reached.\n\nFeature Entry\n\nInstead of waiting for Scatters, each feature can be bought directly with the Buy Bonus button, for the cost shown in the table above. Each mode's RTP is shown there alongside its cost; across all modes it ranges from 96.05% to 96.09%.\n\nMax Win\n\nThe maximum payout is capped at 12,000× the base bet in every mode. Once the cap is reached the round ends immediately and the maximum win is awarded.\n\nMalfunction voids all pays and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.",
+    "scroll": [
+      320,
+      568
+    ],
+    "images": [],
+    "buttons": [
+      {
+        "text": "×",
+        "x": 282.8125,
+        "y": 7.1875,
+        "w": 30,
+        "h": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "mode": "BONUS",
+    "id": 14234,
+    "payout": 1.4,
+    "n": 1,
+    "events": 47
+  },
+  {
+    "mode": "BONUS_EPIC",
+    "id": 7204,
+    "payout": 3.6,
+    "n": 1,
+    "events": 56
+  },
+  {
+    "mode": "BONUS",
+    "id": 16311,
+    "payout": 5.4,
+    "n": 1,
+    "events": 53
+  },
+  {
+    "mode": "BONUS",
+    "id": 18461,
+    "payout": 6.2,
+    "n": 1,
+    "events": 45
+  },
+  {
+    "mode": "BONUS_HITS",
+    "id": 17813,
+    "payout": 10.8,
+    "n": 1,
+    "events": 56
+  }
+]

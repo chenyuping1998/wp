@@ -1,0 +1,23 @@
+{
+  "audit": {
+    "social": false,
+    "pixiTexts": 10,
+    "hits": [],
+    "verdict": "PASS"
+  },
+  "centre": {
+    "html": [],
+    "glyphs": [
+      {
+        "text": "ТАБЛИЦА ВЫПЛАТ",
+        "lowerThanCapsByFontPct": 6.4,
+        "capsLowInBoxPct": 0.6
+      },
+      {
+        "text": "НАСТРОЙКИ",
+        "lowerThanCapsByFontPct": -10.3,
+        "capsLowInBoxPct": 0.6
+      }
+    ]
+  }
+}

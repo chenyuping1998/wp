@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "BASE",
+    "id": 11,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 28,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 29,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 49,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 50,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 195,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 5068,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 29343,
+    "same": true
+  },
+  {
+    "mode": "BASE",
+    "id": 37555,
+    "same": true
+  },
+  {
+    "mode": "BONUS",
+    "id": 4081,
+    "same": true
+  },
+  {
+    "mode": "BONUS_HITS",
+    "id": 12065,
+    "same": true
+  },
+  {
+    "mode": "BONUS_EPIC",
+    "id": 7204,
+    "same": true
+  }
+]

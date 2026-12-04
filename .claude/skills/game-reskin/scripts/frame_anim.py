@@ -342,6 +342,10 @@ def main():
     s.set_defaults(fn=cmd_atlas)
     o = ap.parse_args()
     o.fn(o)
+    if o.cmd == 'atlas':
+        # claude-review:after-render
+        import runpy as _claude_runpy
+        _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](o.out)
 
 
 if __name__ == '__main__':

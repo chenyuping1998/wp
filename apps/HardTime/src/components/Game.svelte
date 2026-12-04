@@ -9,7 +9,9 @@
 	import { App, Container, Sprite, Text, REM } from 'pixi-svelte';
 	import { stateModal, stateReplay, stateUi } from 'state-shared';
 
-	import { UI, UiGameName } from 'components-ui-pixi';
+	import { UiGameName } from 'components-ui-pixi';
+	// bet bar v3 (the connected console), mounted by the game: ui/HardTimeUI.svelte
+	import HardTimeUI from './ui/HardTimeUI.svelte';
 	import { GameVersion } from 'components-ui-html';
 	import Modals from './ui/Modals.svelte';
 	import ReplayIntro from './ui/ReplayIntro.svelte';
@@ -122,8 +124,6 @@
 			<Sprite key="hmLogo" anchor={0.5} x={logo.x} y={logo.y} width={logo.width} height={logo.height} />
 		{/if}
 
-		<!-- label: CastSpine puts the warden's striking forearm directly above
-		     this layer (over the symbols, under the UI and the win banners) -->
 		<MainContainer label="ht-board">
 			<Board />
 			<ReelDust />
@@ -136,7 +136,7 @@
 
 		<EntryReveal />
 
-		<UI>
+		<HardTimeUI>
 			{#snippet gameName()}
 				<UiGameName name={hideName ? '' : 'HARD TIME'} />
 			{/snippet}
@@ -172,7 +172,7 @@
 					{/if}
 				{/if}
 			{/snippet}
-		</UI>
+		</HardTimeUI>
 		<Win />
 		<FreeSpinIntro />
 		<FreeSpinCounter />

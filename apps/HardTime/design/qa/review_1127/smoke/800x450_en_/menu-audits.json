@@ -1,0 +1,12 @@
+{
+  "audit": {
+    "social": false,
+    "pixiTexts": 13,
+    "hits": [],
+    "verdict": "PASS"
+  },
+  "centre": {
+    "html": [],
+    "glyphs": []
+  }
+}

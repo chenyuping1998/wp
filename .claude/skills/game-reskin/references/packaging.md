@@ -152,7 +152,8 @@ And a background job's "exit 0" is the wrapper's; write `$?` into the log.
 The game's Stake Engine page shows a wide **cover art** banner ("Change cover
 art" in the dashboard). It is separate from the square thumbnail and every game
 needs its own (user, 2026-10-04 — it used to be whatever image was at hand).
-The docs give no size; make it **1920×1080**, delivered as TWO layers like the
+The docs (game-tile page, read 2026-12-03) now say the 16:9 cover is composed in the Studio tile editor and
+exported at 640×360 from the layers you upload (see SKILL.md step 7); we keep delivering it at **1920×1080**, as TWO layers like the
 thumbnail: `<Game>-Cover-BG.png` (opaque backdrop) and `<Game>-Cover-FG.png`
 (cast + props on transparency, no title — the page sets the name). Keep clear
 what the page draws over it:
@@ -234,6 +235,52 @@ keeps that URL as the base for dynamic imports; every game has it), and files wh
 Each change of format shows up in stakecli as one delete plus one upload per file (Sumo v40: 66 up, 63 delete). Raise
 the upload script's delete guard for that one run, and check the planned delete list is only the old PNGs, WAVs and
 bundle before executing.
+
+## 6d. Network 媒體素材包 — 只有發行範圍是 network 的遊戲（house-rules G8，2026-12-03）
+
+Engine 公告：network 遊戲的團隊 Media 與遊戲 Media 沒有素材就上不了線。公告只列種類、沒給尺寸；下面的尺寸與檔名是
+Claude 12-03 自訂的。12-03 看過 Studio：Media 只收 JPEG／PNG／WebP／AVIF／影片，**不收 SVG**；遊戲 Media 目前只有 tile 編輯器存的 3:4 與 16:9。Stone 12-03 確認目前每一款都只上 Stake，所以現在沒有
+遊戲要做；換皮也不可以走 network（官方 Distribution 頁）。
+
+**README 要寫發行範圍**：每一包的 `README.md` 寫一行 `發行範圍：Only on Stake` 或 `發行範圍：network`。preflight B12
+讀這一行：network 才檢查下面的資料夾；只上 Stake 的不檢查；沒寫就 INFO 提醒。
+
+**每款遊戲**（`upload/<Game>/media/`，`_preview/` 不上傳）：
+
+```
+media/
+  brand/                         標籤 brand
+    <Game>-Logo.png              遊戲 logo，全彩，透明底，寬 ≥ 2000 px（只有字標＋它本身的裝飾，沒有背景）
+    <Game>-Logo-White.png        同一個 logo 的白色單色版（選配，深色版面用）
+  asset/                         標籤 asset
+    tiles/
+      <Game>-Tile-1x1.png        1080×1080
+      <Game>-Tile-3x4.png        1080×1440（直式）
+      <Game>-Tile-16x9.png       1920×1080（橫式）
+    characters/
+      <Game>-Character-MG.png    全身、透明底、高 ≥ 2000 px，核准過的母圖（和遊戲內同一版）
+      <Game>-Character-FG.png
+    backgrounds/
+      <Game>-Background-MG.png   ≥ 1920×1080，空景：不含盤面、UI、角色、字
+      <Game>-Background-FG.png
+    symbols/
+      <Game>-Symbol-<名稱>.png   WILD、SCATTER、每個大圖騰各一張；透明底、≥ 512 px；含框（C3）
+  _preview/                      所有檔並排的總覽圖（亮底＋暗底），不上傳
+```
+
+- tile＝背景＋一隻角色（G1b，預設 MG）＋遊戲 logo；**不放 logo 以外的字**：沒有倍數、NEW、BONUS、工作室名（Stake tile
+  規則）。「壓 logo」「一隻角色」「tile 標 asset」是我們的解讀，公告沒寫，對過 Media 分頁再定。三種比例各自構圖，不是同一張裁切；亮度照 G2 用 `check_thumbnail.py <tile>` 量，四邊不可暗（Stake：avoid dark edges）。
+- 去背的檔要真的有 alpha（四角透明），不是畫出來的棋盤格；B12 會查。
+- 角色、logo、圖騰都從來源層出，不重新生圖、不從截圖裁；角色改版後素材包和縮圖、封面一起重出（B17）。
+
+**團隊 brand 包**（一次做，所有 network 遊戲共用；放 `upload/_Team/brand/`，Stone 傳到團隊 Media）：白色、黑色單色、全彩 ×
+直式／橫式／只有星形，交 PNG（Media 不收 SVG，SVG 原檔留本機）。平台上現行的是描線字標「SILVERSTARS STUDIO」
+（團隊 Media 與 Settings 都是 `silverstars_logo_black_2x`，黑底，Settings 要求無背景；透明底同款
+`wp-skills/apps/GoBananasBoat/design/vendor_logo/silverstars_logo_2x.png`）；縮圖包裡的彩色金字 `Silverstars-Logo.png` 是另一款。
+以哪款為準先問 Stone（house-rules G8「Studio 實際畫面」）。
+
+**上傳**：stakecli 不傳這些。Stone 在 Studio 的團隊 Media、遊戲 Media 分頁手動上傳，logo 標 `brand`、其他標 `asset`
+（格式與長寬比會自動標）。README 與上傳回報寫清楚素材包傳了沒、是哪一版。
 
 ## 7. Sanity checks on the staged package — these are the actual gate
 

@@ -677,7 +677,7 @@
 			} else {
 				// Other music is explicitly delegated; retire the entire current bed.
 				stopBgm();
-				sound.players.music.play({ name });
+				sound.players?.music.play({ name });
 			}
 		},
 		soundLoop: ({ name }) => {
@@ -686,7 +686,7 @@
 			} else if (name === 'sfx_anticipation') {
 				// covered by the reel_tension tremolo loop (soundReelTensionStart)
 			} else {
-				sound.players.loop.play({ name });
+				sound.players?.loop.play({ name });
 			}
 		},
 		soundOnce: ({ name, forcePlay }) => {
@@ -699,7 +699,7 @@
 				}
 			} else {
 				if (REELSTOP_DEBUG) fallbackLog.push(name);
-				sound.players.once.play({ name, forcePlay });
+				sound.players?.once.play({ name, forcePlay });
 			}
 		},
 		soundFreeGameBell: () => playCnSfx('gong_feature'),

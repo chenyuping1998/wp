@@ -1,0 +1,431 @@
+{
+ "_source": "studio.engine.io/docs/rgs#supported-currencies — read in Chrome 2026-12-04, 85 rows, compared row by row (0 differences) with wp-banandit/packages/utils-shared/amount.ts. Re-read the page and replace this file whole when the docs change; never patch single rows from memory.",
+ "_review": "Wild Alchemy 2026-11-17, Delft Tulips 2026-12-03, Sumo Monkey 2026-12-04 (issue 219): every currency must show the docs' symbol/abbreviation; XGC→GC, XSC/XEC/XRC/WRW→SC.",
+ "currencies": {
+  "USD": {
+   "symbol": "$",
+   "decimals": 2,
+   "after": false
+  },
+  "CAD": {
+   "symbol": "CA$",
+   "decimals": 2,
+   "after": false
+  },
+  "JPY": {
+   "symbol": "¥",
+   "decimals": 0,
+   "after": false
+  },
+  "EUR": {
+   "symbol": "€",
+   "decimals": 2,
+   "after": false
+  },
+  "RUB": {
+   "symbol": "₽",
+   "decimals": 2,
+   "after": false
+  },
+  "CNY": {
+   "symbol": "CN¥",
+   "decimals": 2,
+   "after": false
+  },
+  "PHP": {
+   "symbol": "₱",
+   "decimals": 2,
+   "after": false
+  },
+  "INR": {
+   "symbol": "₹",
+   "decimals": 2,
+   "after": false
+  },
+  "IDR": {
+   "symbol": "Rp",
+   "decimals": 0,
+   "after": false
+  },
+  "KRW": {
+   "symbol": "₩",
+   "decimals": 0,
+   "after": false
+  },
+  "BRL": {
+   "symbol": "R$",
+   "decimals": 2,
+   "after": false
+  },
+  "MXN": {
+   "symbol": "MX$",
+   "decimals": 2,
+   "after": false
+  },
+  "DKK": {
+   "symbol": "kr",
+   "decimals": 2,
+   "after": true
+  },
+  "PLN": {
+   "symbol": "zł",
+   "decimals": 2,
+   "after": true
+  },
+  "VND": {
+   "symbol": "₫",
+   "decimals": 0,
+   "after": true
+  },
+  "TRY": {
+   "symbol": "₺",
+   "decimals": 2,
+   "after": false
+  },
+  "CLP": {
+   "symbol": "CLP",
+   "decimals": 0,
+   "after": true
+  },
+  "ARS": {
+   "symbol": "ARS",
+   "decimals": 2,
+   "after": true
+  },
+  "PEN": {
+   "symbol": "S/",
+   "decimals": 2,
+   "after": false
+  },
+  "NGN": {
+   "symbol": "₦",
+   "decimals": 2,
+   "after": false
+  },
+  "SAR": {
+   "symbol": "SAR",
+   "decimals": 2,
+   "after": true
+  },
+  "ILS": {
+   "symbol": "₪",
+   "decimals": 2,
+   "after": false
+  },
+  "AED": {
+   "symbol": "AED",
+   "decimals": 2,
+   "after": true
+  },
+  "TWD": {
+   "symbol": "NT$",
+   "decimals": 2,
+   "after": false
+  },
+  "NOK": {
+   "symbol": "kr",
+   "decimals": 2,
+   "after": true
+  },
+  "KWD": {
+   "symbol": "KD",
+   "decimals": 3,
+   "after": false
+  },
+  "JOD": {
+   "symbol": "JD",
+   "decimals": 3,
+   "after": false
+  },
+  "CRC": {
+   "symbol": "₡",
+   "decimals": 2,
+   "after": false
+  },
+  "TND": {
+   "symbol": "TND",
+   "decimals": 3,
+   "after": true
+  },
+  "SGD": {
+   "symbol": "SG$",
+   "decimals": 2,
+   "after": false
+  },
+  "MYR": {
+   "symbol": "RM",
+   "decimals": 2,
+   "after": false
+  },
+  "OMR": {
+   "symbol": "OMR",
+   "decimals": 3,
+   "after": true
+  },
+  "QAR": {
+   "symbol": "QAR",
+   "decimals": 2,
+   "after": true
+  },
+  "BHD": {
+   "symbol": "BD",
+   "decimals": 3,
+   "after": false
+  },
+  "PKR": {
+   "symbol": "₨",
+   "decimals": 2,
+   "after": false
+  },
+  "EGP": {
+   "symbol": "EGP",
+   "decimals": 2,
+   "after": true
+  },
+  "NZD": {
+   "symbol": "NZ$",
+   "decimals": 2,
+   "after": false
+  },
+  "BOB": {
+   "symbol": "Bs",
+   "decimals": 2,
+   "after": false
+  },
+  "GHS": {
+   "symbol": "GH₵",
+   "decimals": 2,
+   "after": false
+  },
+  "KES": {
+   "symbol": "KSh",
+   "decimals": 2,
+   "after": false
+  },
+  "MAD": {
+   "symbol": "MAD",
+   "decimals": 2,
+   "after": true
+  },
+  "BAM": {
+   "symbol": "KM",
+   "decimals": 2,
+   "after": false
+  },
+  "ISK": {
+   "symbol": "kr",
+   "decimals": 0,
+   "after": true
+  },
+  "TZS": {
+   "symbol": "TSh",
+   "decimals": 2,
+   "after": false
+  },
+  "UGX": {
+   "symbol": "USh",
+   "decimals": 0,
+   "after": false
+  },
+  "XOF": {
+   "symbol": "CFA",
+   "decimals": 0,
+   "after": true
+  },
+  "AUD": {
+   "symbol": "A$",
+   "decimals": 2,
+   "after": false
+  },
+  "BWP": {
+   "symbol": "P",
+   "decimals": 2,
+   "after": false
+  },
+  "GEL": {
+   "symbol": "₾",
+   "decimals": 2,
+   "after": false
+  },
+  "HNL": {
+   "symbol": "L",
+   "decimals": 2,
+   "after": false
+  },
+  "JMD": {
+   "symbol": "J$",
+   "decimals": 2,
+   "after": false
+  },
+  "KGS": {
+   "symbol": "KGS",
+   "decimals": 2,
+   "after": true
+  },
+  "MZN": {
+   "symbol": "MZN",
+   "decimals": 2,
+   "after": true
+  },
+  "PGK": {
+   "symbol": "K",
+   "decimals": 2,
+   "after": false
+  },
+  "TMT": {
+   "symbol": "TMT",
+   "decimals": 2,
+   "after": true
+  },
+  "TTD": {
+   "symbol": "TT$",
+   "decimals": 2,
+   "after": false
+  },
+  "UAH": {
+   "symbol": "₴",
+   "decimals": 2,
+   "after": false
+  },
+  "XCD": {
+   "symbol": "EC$",
+   "decimals": 2,
+   "after": false
+  },
+  "APE": {
+   "symbol": "APE",
+   "decimals": 4,
+   "after": true
+  },
+  "BCH": {
+   "symbol": "BCH",
+   "decimals": 6,
+   "after": true
+  },
+  "BNB": {
+   "symbol": "BNB",
+   "decimals": 6,
+   "after": true
+  },
+  "BTC": {
+   "symbol": "BTC",
+   "decimals": 6,
+   "after": true
+  },
+  "BUSD": {
+   "symbol": "BUSD",
+   "decimals": 2,
+   "after": true
+  },
+  "CRO": {
+   "symbol": "CRO",
+   "decimals": 4,
+   "after": true
+  },
+  "DAI": {
+   "symbol": "DAI",
+   "decimals": 2,
+   "after": true
+  },
+  "DOGE": {
+   "symbol": "DOGE",
+   "decimals": 4,
+   "after": true
+  },
+  "EOS": {
+   "symbol": "EOS",
+   "decimals": 4,
+   "after": true
+  },
+  "ETH": {
+   "symbol": "ETH",
+   "decimals": 6,
+   "after": true
+  },
+  "LINK": {
+   "symbol": "LINK",
+   "decimals": 4,
+   "after": true
+  },
+  "LTC": {
+   "symbol": "LTC",
+   "decimals": 6,
+   "after": true
+  },
+  "POL": {
+   "symbol": "POL",
+   "decimals": 4,
+   "after": true
+  },
+  "SAND": {
+   "symbol": "SAND",
+   "decimals": 4,
+   "after": true
+  },
+  "SHIB": {
+   "symbol": "SHIB",
+   "decimals": 0,
+   "after": true
+  },
+  "SOL": {
+   "symbol": "SOL",
+   "decimals": 6,
+   "after": true
+  },
+  "TRUMP": {
+   "symbol": "TRUMP",
+   "decimals": 4,
+   "after": true
+  },
+  "TRX": {
+   "symbol": "TRX",
+   "decimals": 4,
+   "after": true
+  },
+  "UNI": {
+   "symbol": "UNI",
+   "decimals": 4,
+   "after": true
+  },
+  "USDC": {
+   "symbol": "USDC",
+   "decimals": 2,
+   "after": true
+  },
+  "USDT": {
+   "symbol": "USDT",
+   "decimals": 2,
+   "after": true
+  },
+  "XRP": {
+   "symbol": "XRP",
+   "decimals": 4,
+   "after": true
+  },
+  "XGC": {
+   "symbol": "GC",
+   "decimals": 2,
+   "after": true
+  },
+  "XSC": {
+   "symbol": "SC",
+   "decimals": 2,
+   "after": true
+  },
+  "XEC": {
+   "symbol": "SC",
+   "decimals": 2,
+   "after": true
+  },
+  "XRC": {
+   "symbol": "SC",
+   "decimals": 2,
+   "after": true
+  },
+  "WRW": {
+   "symbol": "SC",
+   "decimals": 2,
+   "after": true
+  }
+ }
+}

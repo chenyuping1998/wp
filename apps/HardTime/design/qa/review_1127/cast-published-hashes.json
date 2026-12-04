@@ -1,0 +1,98 @@
+[
+  {
+    "path": "assets/castLayers/v6/prisoner/arms_upper.png",
+    "sha256": "78e20706fe7646006742678790703b78ca516e07f762c4145c5773d8c5a0a7bd",
+    "published_sha256": "78e20706fe7646006742678790703b78ca516e07f762c4145c5773d8c5a0a7bd",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/cast.spine.json",
+    "sha256": "1941bba150f3f52877a11a88b08d26909d80221169bcc1ac4dd5b437db124b87",
+    "published_sha256": "1941bba150f3f52877a11a88b08d26909d80221169bcc1ac4dd5b437db124b87",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/towel.png",
+    "sha256": "7520630ee3975601a40fc3ac5d46861079256d6eb2786bcc63652de8a00064ff",
+    "published_sha256": "7520630ee3975601a40fc3ac5d46861079256d6eb2786bcc63652de8a00064ff",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/body.png",
+    "sha256": "8d123b1f21fe8c07b0beac62849912c2fbe963e10e231c921b26559c88ca64f3",
+    "published_sha256": "8d123b1f21fe8c07b0beac62849912c2fbe963e10e231c921b26559c88ca64f3",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/fore_under.png",
+    "sha256": "cc1ffd089a04e2db5a00c50a0d30f96f1bc02381cea931c88f3c6b89018f9fe9",
+    "published_sha256": "cc1ffd089a04e2db5a00c50a0d30f96f1bc02381cea931c88f3c6b89018f9fe9",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/blink.png",
+    "sha256": "68f274329f373a317c7cc8760df1bb6b476df0ef6236c15bd7e6d4dd5ec14e70",
+    "published_sha256": "68f274329f373a317c7cc8760df1bb6b476df0ef6236c15bd7e6d4dd5ec14e70",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/head.png",
+    "sha256": "61792c62bcc9dde989b841efa34a65c74ddbc08ce35497a88f16427a970e86f7",
+    "published_sha256": "61792c62bcc9dde989b841efa34a65c74ddbc08ce35497a88f16427a970e86f7",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/prisoner/fore_over.png",
+    "sha256": "191f173c0702655ebe79bd3546d11e707f6ceec833a80500ac2f787c561db5a3",
+    "published_sha256": "191f173c0702655ebe79bd3546d11e707f6ceec833a80500ac2f787c561db5a3",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/cast.spine.json",
+    "sha256": "6ee1cc08064dc9f0f0071d997305459daf3d2e0d263966d9a927bad967cfd675",
+    "published_sha256": "6ee1cc08064dc9f0f0071d997305459daf3d2e0d263966d9a927bad967cfd675",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/body.png",
+    "sha256": "b7a6e6bff7ef569a81d9701810d62374828613e901eedfe3acb8134ef3c8dbd3",
+    "published_sha256": "b7a6e6bff7ef569a81d9701810d62374828613e901eedfe3acb8134ef3c8dbd3",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/bat_upper.png",
+    "sha256": "f3c6a30cdc6f7c3e0bc73ac74cd33d8747a595e6c2ace692ced068bbe0fb4c9a",
+    "published_sha256": "f3c6a30cdc6f7c3e0bc73ac74cd33d8747a595e6c2ace692ced068bbe0fb4c9a",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/free_arm.png",
+    "sha256": "5ae88b57ed3f920dfc5bd6ade639c1e48fef321dbf26bb10885a12157d38f686",
+    "published_sha256": "5ae88b57ed3f920dfc5bd6ade639c1e48fef321dbf26bb10885a12157d38f686",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/blink.png",
+    "sha256": "438939e434488fe627ecb7289b5428748cc05123ccc8875b59424dc0a435c359",
+    "published_sha256": "438939e434488fe627ecb7289b5428748cc05123ccc8875b59424dc0a435c359",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/head.png",
+    "sha256": "3993a06cc9e9e282d71eb90b50a78534f4548029e0d3e412e649a8d012593321",
+    "published_sha256": "3993a06cc9e9e282d71eb90b50a78534f4548029e0d3e412e649a8d012593321",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/bat_fore.png",
+    "sha256": "d6574e06f4848ea56c62e5327d22443217c67e78ca0752c8724dbbdaab3212de",
+    "published_sha256": "d6574e06f4848ea56c62e5327d22443217c67e78ca0752c8724dbbdaab3212de",
+    "same": true
+  },
+  {
+    "path": "assets/castLayers/v6/warden/cord.png",
+    "sha256": "4383bc7148bd1cb1e665f54ce5a2632be37e7551fc8ba53f34c8aecd355394f2",
+    "published_sha256": "4383bc7148bd1cb1e665f54ce5a2632be37e7551fc8ba53f34c8aecd355394f2",
+    "same": true
+  }
+]

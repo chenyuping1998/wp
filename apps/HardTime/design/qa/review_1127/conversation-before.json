@@ -1,0 +1,57 @@
+{
+ "thread": {
+  "conversation": {
+   "created": 1789488822572,
+   "eventCount": 1,
+   "events": [
+    {
+     "data": {
+      "comment": "Base Game\n\nHard Time is a 5×4 video slot with 14 fixed paylines, built around one core mechanic. The Searchlight lights its reel from where it lands down to the bottom — never upward — turning every lit position Wild before wins are evaluated and giving each a 1×–25× multiplier. Multipliers crossed by the same payline add together.\n\nOverlapping Beams\n\nWhen a Searchlight lands on a reel that is already lit, every position the two beams share has its multiplier doubled, up to 100×.\n\nFree Spins\n\nThree tiers of free spins — Lockdown (3 Scatters), Riot (4 Scatters), and Breakout (5 Scatters) — each award 8 spins, with every beam staying lit until the feature ends. Riot and Breakout open with one Searchlight already lit, and Searchlights land more often at each tier. Retriggers add 2/4/6/8 spins for 2/3/4/5 Scatters across all three tiers.\n\nBuy Bonus\n\nEach feature can be entered directly: Lockdown at 100×, Riot at 300×, Breakout at 600× total bet.\n\nRTP & Max Win\n\nRTP ranges from 94.58% (base) to 94.78% (Breakout buy mode), with a spread of 0.20% across all four modes. Max Win is capped at 12,000× total bet in every mode."
+     },
+     "id": 626305,
+     "time": 1789488822572,
+     "type": "comment",
+     "user": {
+      "id": "019e0176-748a-767b-a8ff-ae863a8088bc",
+      "image": "https://lh3.googleusercontent.com/a/ACg8ocI05DZl1nbmyyOnTDcFQsHrjKclT4RKJQI71kknKICxIK2WNOEvow=s96-c",
+      "name": "黃仕東"
+     }
+    }
+   ],
+   "frontVersion": 11,
+   "game": {
+    "name": "Hard Time",
+    "slug": "hard-time"
+   },
+   "guidelineProgress": {
+    "checked": 0,
+    "percentage": 0,
+    "total": 51
+   },
+   "locked": true,
+   "mathVersion": 1,
+   "open": false,
+   "rateableAt": 1791295712106,
+   "ratingProgress": {
+    "averageRating": 0,
+    "complete": true,
+    "count": 3,
+    "required": 3,
+    "submissions": null
+   },
+   "team": {
+    "image": "01a04d5a-4478-7727-a1a8-899957cf3b75",
+    "name": "Silver-Stars",
+    "slug": "silver-stars",
+    "stats": null,
+    "trustLevel": 0
+   },
+   "updated": 1789488822572
+  },
+  "stats": {
+   "read": 0,
+   "total": 1,
+   "unread": 1
+  }
+ }
+}

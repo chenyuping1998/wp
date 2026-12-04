@@ -20,6 +20,7 @@
 	 * one draw call — so rigging one symbol costs nothing anywhere else.
 	 */
 	type Props = {
+		frameKey?: string | null;
 		symbolInfo: ReturnType<typeof getSymbolInfo>;
 		/** board symbol name (H4, S, …); selects the rig */
 		symbolName?: string;
@@ -55,8 +56,9 @@
 	const STATIC_CHARACTER_SYMBOLS = ['H1', 'H2', 'H3'];
 	const keepCharacterArtStatic = $derived(STATIC_CHARACTER_SYMBOLS.includes(props.symbolName ?? ''));
 
-	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width * (props.scale ?? 1));
-	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height * (props.scale ?? 1));
+	const canvasScale=$derived(props.frameKey?1.5:1);
+	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width * (props.scale ?? 1) * canvasScale);
+	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height * (props.scale ?? 1) * canvasScale);
 	// Rigged only where the parts are actually doing something. At rest — the
 	// spinning strip and the settled board, which is the overwhelming majority of
 	// frames — a rigged symbol draws its ORIGINAL flat sprite: one draw call
@@ -94,6 +96,7 @@
 	// A cut between two drawings is a cut; a cut with one stretched frame either
 	// side is a movement. Horizontal only — the stretch is along the direction the
 	// character is moving, which is what a smear frame is.
+	const drawKey=$derived(props.frameKey??poseKey??props.symbolInfo.assetKey);
 	const smear = $derived(poseKey ? smearAt(props.t ?? 0, HOLD_MS) : 0);
 
 	const overlay = $derived((props.overlayAlpha ?? 0) > 0.01);
@@ -166,7 +169,7 @@
 {#if !overlay}
 	<Sprite
 		anchor={0.5}
-		key={props.symbolInfo.assetKey}
+		key={drawKey}
 		width={width * SHADOW_SCALE}
 		height={height * SHADOW_SCALE}
 		x={SHADOW_OFFSET.x}
@@ -176,7 +179,7 @@
 	/>
 	<Sprite
 		anchor={0.5}
-		key={props.symbolInfo.assetKey}
+		key={drawKey}
 		width={width * EDGE_SCALE}
 		height={height * EDGE_SCALE}
 		tint={EDGE_COLOR}
@@ -190,7 +193,7 @@
 		-->
 		<Sprite
 			anchor={0.5}
-			key={props.symbolInfo.assetKey}
+			key={drawKey}
 			width={width * RIM_SCALE}
 			height={height * RIM_SCALE}
 			tint={RIM_COLOR}
@@ -201,7 +204,7 @@
 
 	<Sprite
 		anchor={0.5}
-		key={poseKey ?? props.symbolInfo.assetKey}
+		key={drawKey}
 		width={width * (1 + 0.16 * smear)}
 		height={height * (1 - 0.05 * smear)}
 		tint={overlay ? props.overlayTint : undefined}

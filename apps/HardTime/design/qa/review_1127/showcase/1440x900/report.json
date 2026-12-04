@@ -1,0 +1,270 @@
+[
+  {
+    "size": "1440x900",
+    "name": "h5",
+    "book": 49,
+    "expected": 0.6,
+    "settled": true,
+    "seconds": 22.155,
+    "frames": 10,
+    "stats": {
+      "rounds": 1,
+      "byMode": {
+        "BASE": 1
+      },
+      "balance": 999.6,
+      "wagered": 1,
+      "won": 0.6,
+      "rtpSoFar": 0.6
+    },
+    "start": {
+      "rounds": 0,
+      "byMode": {},
+      "balance": 1000,
+      "wagered": 0,
+      "won": 0,
+      "rtpSoFar": 0
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "h4",
+    "book": 29343,
+    "expected": 9.2,
+    "settled": true,
+    "seconds": 18.542,
+    "frames": 29,
+    "stats": {
+      "rounds": 2,
+      "byMode": {
+        "BASE": 2
+      },
+      "balance": 1007.8,
+      "wagered": 2,
+      "won": 9.8,
+      "rtpSoFar": 4.9
+    },
+    "start": {
+      "rounds": 1,
+      "byMode": {
+        "BASE": 1
+      },
+      "balance": 999.6,
+      "wagered": 1,
+      "won": 0.6,
+      "rtpSoFar": 0.6
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "h3",
+    "book": 37555,
+    "expected": 12.3,
+    "settled": true,
+    "seconds": 16.776,
+    "frames": 70,
+    "stats": {
+      "rounds": 3,
+      "byMode": {
+        "BASE": 3
+      },
+      "balance": 1019.1,
+      "wagered": 3,
+      "won": 22.1,
+      "rtpSoFar": 7.366666666666666
+    },
+    "start": {
+      "rounds": 2,
+      "byMode": {
+        "BASE": 2
+      },
+      "balance": 1007.8,
+      "wagered": 2,
+      "won": 9.8,
+      "rtpSoFar": 4.9
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "h1",
+    "book": 28,
+    "expected": 53.8,
+    "settled": true,
+    "seconds": 18.221,
+    "frames": 85,
+    "stats": {
+      "rounds": 4,
+      "byMode": {
+        "BASE": 4
+      },
+      "balance": 1071.9,
+      "wagered": 4,
+      "won": 75.9,
+      "rtpSoFar": 18.975
+    },
+    "start": {
+      "rounds": 3,
+      "byMode": {
+        "BASE": 3
+      },
+      "balance": 1019.1,
+      "wagered": 3,
+      "won": 22.1,
+      "rtpSoFar": 7.366666666666666
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "h2",
+    "book": 5068,
+    "expected": 85.8,
+    "settled": true,
+    "seconds": 17.79,
+    "frames": 109,
+    "stats": {
+      "rounds": 5,
+      "byMode": {
+        "BASE": 5
+      },
+      "balance": 1156.7,
+      "wagered": 5,
+      "won": 161.7,
+      "rtpSoFar": 32.34
+    },
+    "start": {
+      "rounds": 4,
+      "byMode": {
+        "BASE": 4
+      },
+      "balance": 1071.9,
+      "wagered": 4,
+      "won": 75.9,
+      "rtpSoFar": 18.975
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "lockdown",
+    "book": 11,
+    "expected": 27.4,
+    "settled": true,
+    "seconds": 56.12,
+    "frames": 173,
+    "stats": {
+      "rounds": 6,
+      "byMode": {
+        "BASE": 6
+      },
+      "balance": 1183.1,
+      "wagered": 6,
+      "won": 189.1,
+      "rtpSoFar": 31.516666666666666
+    },
+    "start": {
+      "rounds": 5,
+      "byMode": {
+        "BASE": 5
+      },
+      "balance": 1156.7,
+      "wagered": 5,
+      "won": 161.7,
+      "rtpSoFar": 32.34
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "riot",
+    "book": 29,
+    "expected": 130.5,
+    "settled": true,
+    "seconds": 78.6,
+    "frames": 461,
+    "stats": {
+      "rounds": 7,
+      "byMode": {
+        "BASE": 7
+      },
+      "balance": 1312.6,
+      "wagered": 7,
+      "won": 319.6,
+      "rtpSoFar": 45.65714285714286
+    },
+    "start": {
+      "rounds": 6,
+      "byMode": {
+        "BASE": 6
+      },
+      "balance": 1183.1,
+      "wagered": 6,
+      "won": 189.1,
+      "rtpSoFar": 31.516666666666666
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "breakout",
+    "book": 50,
+    "expected": 6153.9,
+    "settled": true,
+    "seconds": 139.797,
+    "frames": 641,
+    "stats": {
+      "rounds": 8,
+      "byMode": {
+        "BASE": 8
+      },
+      "balance": 7465.5,
+      "wagered": 8,
+      "won": 6473.5,
+      "rtpSoFar": 809.1875
+    },
+    "start": {
+      "rounds": 7,
+      "byMode": {
+        "BASE": 7
+      },
+      "balance": 1312.6,
+      "wagered": 7,
+      "won": 319.6,
+      "rtpSoFar": 45.65714285714286
+    },
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "name": "max",
+    "book": 195,
+    "expected": 12000,
+    "settled": true,
+    "seconds": 133.095,
+    "frames": 640,
+    "stats": {
+      "rounds": 9,
+      "byMode": {
+        "BASE": 9
+      },
+      "balance": 19464.5,
+      "wagered": 9,
+      "won": 18473.5,
+      "rtpSoFar": 2052.6111111111113
+    },
+    "start": {
+      "rounds": 8,
+      "byMode": {
+        "BASE": 8
+      },
+      "balance": 7465.5,
+      "wagered": 8,
+      "won": 6473.5,
+      "rtpSoFar": 809.1875
+    },
+    "problems": []
+  }
+]

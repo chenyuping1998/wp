@@ -1,0 +1,11 @@
+file:///Users/stone/stake-engine/wp/apps/HardTime/design/check_symbol_frames.mjs:12
+  const p=new URL('../static/assets/'+rel,import.meta.url);if(!existsSync(p))throw Error('Missing '+rel);
+                                                                                   ^
+
+Error: Missing sprites/hardTimeSymbols/frames1127/h1_f2.webp
+    at file:///Users/stone/stake-engine/wp/apps/HardTime/design/check_symbol_frames.mjs:12:84
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.16.0

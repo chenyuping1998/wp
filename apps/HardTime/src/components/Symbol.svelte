@@ -1,5 +1,13 @@
 <script lang="ts">
 	import SymbolSprite from './SymbolSprite.svelte';
+	import {untrack} from 'svelte';
+	import {FRAME_ACTS, LAND_ACTS, beginFrameRun, beginIdleRun, clearFrameRun, runAt, frameActAt} from '../game/symbolFrameAct';
+	import {liveActCells} from '../game/frameActLive.svelte';
+	import {idleClock,useIdleClock} from '../game/idleClock.svelte';
+	import {symbolIdleFrame,IDLE_SPECS} from '../game/symbolIdleMotion';
+	import {idlePhase} from '../game/idleBreathe';
+	import {featureTimeScale} from '../game/timeScale';
+	import {stateXstateDerived} from '../game/stateXstate';
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import { getSymbolInfo } from '../game/utils';
 	import type { SymbolState, RawSymbol } from '../game/types';
@@ -22,6 +30,8 @@
 		focus?: { scale: number; bloom: number };
 		// board position, for the idle breath's per-cell phase
 		cell?: { reel: number; row: number };
+		actCell?: object;
+		inView?: boolean;
 		// true while another cell is paying: this one steps back
 		dim?: boolean;
 	};
@@ -30,12 +40,40 @@
 	const symbolInfo = $derived(getSymbolInfo({ rawSymbol: props.rawSymbol, state: props.state }));
 	const isSprite = $derived(symbolInfo.type === 'sprite');
 	const isWin = $derived(props.state === 'win');
+	const ownCell={};const actCell=$derived(props.actCell??ownCell);
+	const hasAct=$derived(isSprite&&!!FRAME_ACTS[props.rawSymbol.name]);
+	let actNow=$state(performance.now());let raf=0;
+	const tick=()=>{if(raf)return;const step=()=>{const now=performance.now();actNow=now;if(runAt(actCell,props.rawSymbol,now)){raf=requestAnimationFrame(step);}else{raf=0;liveActCells.delete(actCell)}};raf=requestAnimationFrame(step);};
+	const wake=()=>untrack(()=>{actNow=performance.now();if(runAt(actCell,props.rawSymbol,actNow)){liveActCells.add(actCell);tick();}});
+	$effect(()=>()=>cancelAnimationFrame(raf));
+	$effect(()=>{
+		const state=props.state;
+		if(state==='spin'){clearFrameRun(actCell);liveActCells.delete(actCell);return;}
+		if(!hasAct)return;
+		if(state==='win'||(state==='land'&&LAND_ACTS.has(props.rawSymbol.name)&&(props.inView??true))){
+			untrack(()=>beginFrameRun(actCell,props.rawSymbol,props.rawSymbol.name,performance.now(),featureTimeScale(),state==='win'?'win':'land'));
+		}
+		wake();
+	});
+	const canIdle=$derived(hasAct&&(props.state==='static'||props.state==='postWinStatic')&&!props.dim&&(props.inView??true)&&!!props.cell&&stateXstateDerived.isIdle());
+	$effect(()=>{if(canIdle)return useIdleClock();});
+	$effect(()=>{
+		if(!canIdle||!props.cell)return;
+		const name=props.rawSymbol.name,phase=idlePhase(props.cell.reel,props.cell.row),spec=IDLE_SPECS[name];
+		if(symbolIdleFrame(name,idleClock.t,phase).actU<0)return;
+		const cycle=Math.floor((idleClock.t+phase/(Math.PI*2)*spec.cycleMs)/spec.cycleMs);
+		untrack(()=>{if(beginIdleRun(actCell,props.rawSymbol,name,cycle,performance.now()))wake();});
+	});
+	const act=$derived(hasAct?runAt(actCell,props.rawSymbol,actNow):null);
+	const frameKey=$derived(act?frameActAt(act.run.name,act.ms):null);
+
 </script>
 
 {#if isSprite && isWin}
 	<!-- Win state for sprite symbols: programmatic scale+glow animation -->
 	<SymbolWinAnim
 		{symbolInfo}
+		{frameKey}
 		symbolName={props.rawSymbol.name}
 		cell={props.cell}
 		x={props.x}
@@ -45,6 +83,7 @@
 {:else if isSprite}
 	<SymbolSprite
 		{symbolInfo}
+		{frameKey}
 		symbolName={props.rawSymbol.name}
 		x={props.x}
 		y={props.y}

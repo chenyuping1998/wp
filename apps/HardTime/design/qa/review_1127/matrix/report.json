@@ -1,0 +1,74 @@
+[
+  {
+    "size": "1024x768",
+    "deltaWon": 0.6,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "390x844",
+    "deltaWon": 0.6,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "425x812",
+    "deltaWon": 0.6,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "320x568",
+    "deltaWon": 0.6,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "800x450",
+    "deltaWon": 0.6000000000000001,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "1024x576",
+    "deltaWon": 0.5999999999999999,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "400x225",
+    "deltaWon": 0.6000000000000001,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  },
+  {
+    "size": "1440x900",
+    "deltaWon": 0.6000000000000001,
+    "menu": true,
+    "info": true,
+    "pay": true,
+    "buy": true,
+    "problems": []
+  }
+]

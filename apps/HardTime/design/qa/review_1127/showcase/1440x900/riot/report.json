@@ -1,0 +1,30 @@
+{
+  "size": "1440x900",
+  "name": "riot",
+  "book": 29,
+  "expected": 130.5,
+  "settled": true,
+  "seconds": 78.6,
+  "frames": 461,
+  "stats": {
+    "rounds": 7,
+    "byMode": {
+      "BASE": 7
+    },
+    "balance": 1312.6,
+    "wagered": 7,
+    "won": 319.6,
+    "rtpSoFar": 45.65714285714286
+  },
+  "start": {
+    "rounds": 6,
+    "byMode": {
+      "BASE": 6
+    },
+    "balance": 1183.1,
+    "wagered": 6,
+    "won": 189.1,
+    "rtpSoFar": 31.516666666666666
+  },
+  "problems": []
+}

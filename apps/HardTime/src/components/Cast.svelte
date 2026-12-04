@@ -1,57 +1,49 @@
 <script lang="ts">
+  import { MainContainer } from "components-layout";
+
   import { getContext } from "../game/context";
+  import { castPlacement } from "../game/castPlacement";
   import { portraitBand, portraitCast } from "../game/cornerLogo";
-  import { CAST_NATIVE } from "./CastFigure.svelte";
-  import CastSpine from "./CastSpine.svelte";
   import { stateGame } from "../game/stateGame.svelte";
+  import CastFigureV6 from "./CastFigureV6.svelte";
 
-  // Main game and feature entry share the same Spine art and motion.
-  // Placement is measured in the bet strip's standard coordinate system.
+  /**
+   * One figure at a time beside the board, like Turf War (Stone 2026-11-11:
+   * 「人物也改回 MG FG 各一個」): the prisoner in the base game, the warden in
+   * free games. Both stand in the band right of the board, behind its housing,
+   * feet on one ground line above the bet strip; CastFigureV6 fits the whole
+   * motion envelope between the board's ink and the screen edge.
+   */
   const context = getContext();
+  const cast = $derived(castPlacement(context));
+  const who = $derived(stateGame.gameType === "freegame" ? "warden" : "prisoner");
 
-  const layout = $derived(context.stateGameDerived.boardLayout());
-  const box = $derived(context.stateLayoutDerived.mainLayout());
-  const std = $derived(context.stateLayoutDerived.mainLayoutStandard());
-  const toStandard = (xInGameBox: number) =>
-    std.width * 0.5 + ((xInGameBox - box.width * 0.5) * box.scale) / std.scale;
-
-  const who = "guy" as const;
-
-  const FRAME_SCALE = 1280 / 1110;
-  const FRAME_INK = 0.938;
-  const boardInkRight = $derived(
-    toStandard(
-      layout.x + layout.width * layout.scale * FRAME_SCALE * 0.5 * FRAME_INK,
-    ),
-  );
-  const boardInkLeft = $derived(
-    toStandard(
-      layout.x - layout.width * layout.scale * FRAME_SCALE * 0.5 * FRAME_INK,
-    ),
-  );
-
-  const OVERLAP = 10;
-  const BLEED = 1.12; // how far past the box edge the figure runs
-  const width = $derived((std.width - (boardInkRight - OVERLAP)) * BLEED);
-  const height = $derived((width * CAST_NATIVE[who].h) / CAST_NATIVE[who].w);
-  const topY = $derived(std.height * 0.11);
-  const x = $derived(boardInkRight - OVERLAP + width * 0.5);
-
-
-  const bandFraction = $derived((std.width - boardInkRight) / std.width);
-  const hasSideBand = $derived(bandFraction >= 0.15);
-
+  // ── portrait: upper body above the board (same as Turf, 2026-11-05) ──────
+  // No side band, so the figure stands in the strip above the housing with its
+  // body running down BEHIND it; the housing cuts it at the waist (prisoner's
+  // shirt hem at 0.46 of the ink, the warden's belt at 0.40) rather than
+  // wherever the width-limited scale leaves it.
   const portrait = $derived(
-    hasSideBand ? null : (() => {
+    cast.hasSideBand ? null : (() => {
       const band = portraitBand(context);
       return band ? portraitCast(context, band) : null;
     })(),
   );
 </script>
 
-{#if !stateGame.featureSplashShow && hasSideBand}
-  <CastSpine who="prisoner" side="right" {x} {topY} {height} innerEdge={boardInkRight} />
-  <CastSpine who="warden" side="left" x={boardInkLeft + OVERLAP - width * 0.5} {topY} {height} innerEdge={boardInkLeft} />
+{#if !stateGame.featureSplashShow && cast.hasSideBand}
+  <MainContainer standard>
+    {#key who}
+      <CastFigureV6 {who} x={cast.x} topY={cast.topY} height={cast.height} groundY={cast.groundY}
+        innerEdge={cast.boardInkRight} fitToGround />
+    {/key}
+  </MainContainer>
 {:else if !stateGame.featureSplashShow && portrait}
-  <CastSpine who="prisoner" side="right" x={portrait.x} topY={portrait.topY} height={portrait.height} innerEdge={portrait.innerEdge} />
+  <MainContainer standard>
+    {#key who}
+      <CastFigureV6 {who} x={portrait.x} topY={portrait.topY} height={portrait.height} groundY={portrait.groundY}
+        innerEdge={portrait.innerEdge}
+        cut={{ y: portrait.groundY, fraction: who === "warden" ? 0.4 : 0.46, minTop: portrait.topY - 30 }} />
+    {/key}
+  </MainContainer>
 {/if}

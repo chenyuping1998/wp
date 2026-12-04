@@ -60,11 +60,14 @@
 		['info', ['info']],
 		['settings', ['settings']],
 		['paytable', ['payTable']],
-		['sound', ['soundOn']],
+		// bar v3 (2026-11-12): no mute button on the bar — the menu carries the
+		// effects and music volume sliders (see 'menu' / 'settings')
 	];
 	const controls = CONTROL_ICONS.map(([key, icons]) => ({
 		icons,
-		plate: key === 'amount' ? C.amountPlate : key === 'buy' ? C.buyPlate : undefined,
+		plate: key === 'amount' ? C.amountPlate : undefined,
+		// bar v3: the buy tile carries the brass padlock (ui/MummyBar.svelte)
+		padlock: key === 'buy',
 		name: C.controls[key][0],
 		text: C.controls[key][1],
 	}));
@@ -180,6 +183,16 @@
 								-->
 								{#if control.plate}
 									<span class="wp-control-plate">{control.plate}</span>
+								{/if}
+								{#if control.padlock}
+									<!-- the buy tile's glyph, drawn as the bar draws it -->
+									<svg class="wp-control-padlock" viewBox="-50 -56 100 104" aria-hidden="true">
+										<path d="M-24 -2 V-24 A24 24 0 0 1 24 -24 V-2" fill="none" stroke="#0b0c0e" stroke-width="15" stroke-linecap="round" />
+										<path d="M-24 -2 V-24 A24 24 0 0 1 24 -24 V-2" fill="none" stroke="#b8bec4" stroke-width="8" stroke-linecap="round" />
+										<rect x="-38" y="-6" width="76" height="58" rx="10" fill="#d8b24a" stroke="#0b0c0e" stroke-width="6" />
+										<circle cx="0" cy="16" r="8" fill="#0b0c0e" />
+										<path d="M-5 18 H5 L7 38 H-7 Z" fill="#0b0c0e" />
+									</svg>
 								{/if}
 							</span>
 							<div>
@@ -425,6 +438,10 @@
 	   block, copied here while that skin was the default. It is a picture of the
 	   bar, so it has to track whichever bar is actually drawn; now that the game's
 	   own skin is the default it takes the game's own panel colour. */
+	.wp-control-padlock {
+		width: 2.1rem;
+		height: 2.1rem;
+	}
 	.wp-control-plate {
 		display: flex;
 		align-items: center;

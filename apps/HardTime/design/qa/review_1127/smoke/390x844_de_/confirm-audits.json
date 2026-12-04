@@ -1,0 +1,19 @@
+{
+  "audit": {
+    "social": false,
+    "pixiTexts": 7,
+    "hits": [],
+    "verdict": "PASS"
+  },
+  "centre": {
+    "html": [
+      {
+        "text": "BESTÄTIGEN",
+        "dy": -1.2,
+        "dx": 1,
+        "box": "250x44"
+      }
+    ],
+    "glyphs": []
+  }
+}

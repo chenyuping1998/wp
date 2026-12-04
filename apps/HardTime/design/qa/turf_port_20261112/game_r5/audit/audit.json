@@ -1,0 +1,33 @@
+{
+ "base": {
+  "glyphs": [],
+  "overflow": [],
+  "social": {
+   "social": true,
+   "pixiTexts": 6,
+   "hits": [],
+   "verdict": "PASS"
+  }
+ },
+ "menu": {
+  "glyphs": [],
+  "overflow": [],
+  "social": {
+   "social": true,
+   "pixiTexts": 9,
+   "hits": [],
+   "verdict": "PASS"
+  }
+ },
+ "autoplay": {
+  "glyphs": [],
+  "overflow": [],
+  "social": {
+   "social": true,
+   "pixiTexts": 16,
+   "hits": [],
+   "verdict": "PASS"
+  }
+ },
+ "all": []
+}

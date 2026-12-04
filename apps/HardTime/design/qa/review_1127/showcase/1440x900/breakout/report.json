@@ -1,0 +1,30 @@
+{
+  "size": "1440x900",
+  "name": "breakout",
+  "book": 50,
+  "expected": 6153.9,
+  "settled": true,
+  "seconds": 139.797,
+  "frames": 641,
+  "stats": {
+    "rounds": 8,
+    "byMode": {
+      "BASE": 8
+    },
+    "balance": 7465.5,
+    "wagered": 8,
+    "won": 6473.5,
+    "rtpSoFar": 809.1875
+  },
+  "start": {
+    "rounds": 7,
+    "byMode": {
+      "BASE": 7
+    },
+    "balance": 1312.6,
+    "wagered": 7,
+    "won": 319.6,
+    "rtpSoFar": 45.65714285714286
+  },
+  "problems": []
+}

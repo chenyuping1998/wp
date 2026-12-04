@@ -1,0 +1,227 @@
+[
+  {
+    "name": "matrix-final",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/matrix.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend",
+      "MATRIX_RESUME": "1"
+    }
+  },
+  {
+    "name": "showcase-desktop",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/showcase.mjs",
+      "1440x900",
+      "all"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "showcase-mobile",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/showcase.mjs",
+      "390x844",
+      "lockdown,riot,breakout"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "cast-render",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/cast-render.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217"
+    }
+  },
+  {
+    "name": "smoke-de",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/smoke.mjs",
+      "390x844",
+      "de"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "smoke-ru",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/smoke.mjs",
+      "400x225",
+      "ru"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "smoke-zz",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/smoke.mjs",
+      "1280x800",
+      "zz"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "smoke-social",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/smoke.mjs",
+      "425x812",
+      "en",
+      "social=true"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "load-fast4g",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/load.mjs",
+      "final",
+      "yes"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "replay-eur",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/replay.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "replay-social",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/replay.mjs",
+      "--social"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "feature-social",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/showcase.mjs",
+      "425x812",
+      "riot"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend",
+      "QA_SOCIAL": "1"
+    }
+  },
+  {
+    "name": "controls-audio",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/controls-audio.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "cast-full-guard",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/check_spine_motion_cast.mjs",
+      "--write-report",
+      "wp/apps/HardTime/design/qa/review_1127/cast-motion-guard.json"
+    ]
+  },
+  {
+    "name": "mobile-close",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/mobile-close.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "smoke-small-confirm",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/smoke.mjs",
+      "400x225",
+      "en"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "paid-buy",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/paid-buy.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "replay-bonus",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/replay.mjs",
+      "--bonus"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "invalid-rgs",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/invalid-rgs.mjs"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend"
+    }
+  },
+  {
+    "name": "showcase-final",
+    "cmd": [
+      "node",
+      "wp/apps/HardTime/design/qa/review_1127/tools/showcase.mjs",
+      "1440x900",
+      "h5,max"
+    ],
+    "env": {
+      "BB_BASE": "http://127.0.0.1:4217/upload/HardTime/frontend",
+      "QA_REVISION": "final"
+    }
+  }
+]

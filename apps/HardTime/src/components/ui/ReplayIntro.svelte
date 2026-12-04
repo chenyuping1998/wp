@@ -310,4 +310,26 @@
 		font-size: 0.7rem;
 		opacity: 0.6;
 	}
+
+	/* Short popouts keep the action visible beside compact replay metadata. */
+	@media (max-height: 360px) {
+		.replay-backdrop { padding: 0.3rem; }
+		.replay-card {
+			width: min(32rem, 100%); display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: auto minmax(0, 1fr) auto auto;
+			gap: 0.35rem 0.65rem; padding: 0.6rem; overflow: hidden;
+		}
+		.replay-badge { justify-self: start; align-self: center; font-size: 0.6rem; padding: 0.15rem 0.5rem; }
+		h2 { margin: 0; text-align: right; align-self: center; font-size: 1rem; }
+		.replay-rows { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr;
+			gap: 0.1rem 0.6rem; padding: 0.45rem; min-height: 0; overflow-y: auto; }
+		.row { gap: 0.35rem; padding: 0.12rem 0; font-size: 0.7rem; line-height: 1.2; }
+		.row.spacer, .row.highlight { margin-top: 0; }
+		.row.highlight { padding: 0.15rem 0.3rem; }
+		.big { font-size: 0.8rem; }
+		.replay-start { grid-column: 1 / -1; min-height: 2rem; margin-top: 0;
+			padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+		.replay-foot { grid-column: 1 / -1; margin: 0; font-size: 0.55rem; line-height: 1.2; }
+	}
 </style>
