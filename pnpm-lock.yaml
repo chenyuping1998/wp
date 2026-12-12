@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  apps/DelftTulips:
+  apps/FishnetFatale:
     dependencies:
       '@esotericsoftware/spine-core':
         specifier: 4.3.13

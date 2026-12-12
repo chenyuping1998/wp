@@ -1,7 +1,7 @@
 /**
  * Regenerate src/game/config.ts from the math SDK's generated frontend config.
  *
- * The math build writes library/configs/config_fe_delft_tulips.json; this copies it
+ * The math build writes library/configs/config_fe_fishnet_fatale.json; this copies it
  * across verbatim so the two can never drift by hand-editing, and merges in the
  * rules the SDK file does not carry (the dragon pearl values, the S pays,
  * free-spin counts) from the maths' own export_fe_extras.py. Re-run after every
@@ -23,11 +23,10 @@ import { mathGameDir } from '../../../tools/math_game_dir.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, '..');
 
-const GAME_ID = 'delft_tulips';
+const GAME_ID = 'fishnet_fatale';
 const MATH_DIR = mathGameDir(GAME_ID);
-// The live build's own id (gameID/gameName in config.ts) predates the folder rename
-// (2026-12-04) and stays as shipped.
-const FRONTEND_GAME_ID = 'obsidian_sun';
+// Fishnet Fatale (2026-12-13): a new game, so the frontend id is the math id (Delft kept its pre-rename id).
+const FRONTEND_GAME_ID = 'fishnet_fatale';
 const MATH_CONFIG = path.join(MATH_DIR, 'library', 'configs', `config_fe_${GAME_ID}.json`);
 const PYTHON = process.env.MATH_PYTHON || '/Applications/anaconda3/envs/math-sdk/bin/python';
 const OUT = path.join(appRoot, 'src/game/config.ts');

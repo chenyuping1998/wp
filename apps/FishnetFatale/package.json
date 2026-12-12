@@ -1,12 +1,12 @@
 {
-	"name": "delft-tulips",
+	"name": "fishnet-fatale",
 	"version": "0.0.0",
 	"private": true,
 	"license": "MIT",
 	"scripts": {
 		"format": "prettier --write --ignore-path=../../.prettierignore .",
 		"lint": "eslint \"src\"",
-		"dev": "vite dev --host --port 3063",
+		"dev": "vite dev --host --port 3068",
 		"check:refs": "node design/check_undefined_refs.mjs",
 		"check:assets": "node design/check_assets.mjs",
 		"check:audio": "node design/check_audio.mjs",
