@@ -405,7 +405,7 @@ STEPS.update({'board': board, 'logo': logo, 'ui': ui, 'plates': plates, 'bigwin_
 # D came back with an invented showgirl in the bases, the scenes and two buy cards (收圖紀錄 D); those are redone in D2
 # (-r items). A missing delivery is skipped, so the step can run as pictures land.
 CARD_PICK = {'buy-matinee': 'b', 'buy-lateshow-r': 'a', 'buy-headliner': 'a', 'buy-gala-r': 'b',
-             'intro-1-r': 'a', 'intro-2-r': 'a', 'intro-3': 'a'}
+             'intro-1-r': 'b', 'intro-2-r': 'b', 'intro-3': 'a'}
 CARD_FILE = {'buy-matinee': 'buy_matinee.jpg', 'buy-lateshow-r': 'buy_lateshow.jpg', 'buy-headliner': 'buy_headliner.jpg',
              'buy-gala-r': 'buy_gala.jpg'}
 SCENE_PICK = {'big': 'a', 'super': 'a', 'mega': 'a', 'epic': 'a', 'max': 'a'}
