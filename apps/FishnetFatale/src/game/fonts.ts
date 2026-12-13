@@ -1,29 +1,23 @@
 import { setFontKit, setLocalFonts } from 'pixi-svelte';
 
-// Circus wood type, two faces, both self-hosted (no third-party font request to
-// fail) and both free for commercial use and embedding:
+// Fishnet Fatale (Stone 12-13 picked D): two Google Fonts faces, both SIL OFL and self-hosted
+// (static/fonts/Righteous-OFL.txt, Monoton-OFL.txt):
 //
-//   TITLE_FONT  Rye (SIL OFL, static/fonts/Rye-OFL.txt) — a Tuscan/Western wood
-//               type with spurred serifs, the lettering of a screenprinted
-//               circus bill and the same family of letter as the logo. Words
-//               only: FREE SPINS, TOTAL WIN, the win tier names, plaques, BUY
-//               BONUS, headings.
-//   GAME_FONT   Ultra (Apache 2.0, static/fonts/Ultra-LICENSE.txt) — a fat
-//               Clarendon, the other poster wood type. It carries every number
-//               (win amounts, the watch dials, the spin counter, the bar
-//               readouts): its digits are plain, wide and open, which Rye's
-//               ornamented ones are not at bar size.
+//   GAME_FONT / TITLE_FONT  Righteous - a 1960s rounded geometric sign face. Every number (win amounts, the
+//               chip values, the spin counter, the bar readouts) and every title and plaque: its digits are
+//               open and wide at bar size.
+//   SHOW_FONT   Monoton - neon-tube lettering, for the big show titles only (win tiers, FREE SPINS cards,
+//               mode names on the cards) at 28 px cap height or more (ART_BRIEF 字型); below that it fills in.
 //
-// The fallbacks matter: the game ships many locales, and browsers resolve a font
-// stack per character. Rye has no Turkish/Polish/Czech accents, so those letters
-// drop to Ultra (same weight and slab); scripts neither face covers (CJK, Thai,
-// Cyrillic, Greek…) drop through to the system faces behind them — never tofu.
+// The fallbacks matter: the game ships many locales, and browsers resolve a font stack per character. Scripts
+// neither face covers (CJK, Thai, Cyrillic, Greek...) drop through to the system faces behind them - never tofu.
 const SYSTEM_STACK = '"Trebuchet MS", "Segoe UI", Tahoma, Arial, sans-serif';
 
-const FACES = { title: 'Rye', number: 'Ultra' };
+const FACES = { title: 'Righteous', number: 'Righteous', show: 'Monoton' };
 
 export const GAME_FONT = `"${FACES.number}", ${SYSTEM_STACK}`;
-export const TITLE_FONT = `"${FACES.title}", "${FACES.number}", ${SYSTEM_STACK}`;
+export const TITLE_FONT = `"${FACES.title}", ${SYSTEM_STACK}`;
+export const SHOW_FONT = `"${FACES.show}", "${FACES.title}", ${SYSTEM_STACK}`;
 
 // The primary number face, for code that has to ask document.fonts whether the
 // face is resident before caching a measurement.
@@ -57,14 +51,10 @@ setFontKit(null);
 // frame out on the fallback's metrics and never re-measures.
 setLocalFonts([
 	`${GAME_FONT_WEIGHT} 16px "${FACES.number}"`,
-	`${GAME_FONT_WEIGHT} 16px "${FACES.title}"`,
-	// the bet bar (MummyBar, bar v3): the weights it actually draws, so each is resident
-	'600 16px "Nunito"',
-	'700 16px "Nunito"',
-	'800 16px "Nunito"',
-	'900 16px "Nunito"',
+	`${GAME_FONT_WEIGHT} 16px "${FACES.show}"`,
 ]);
 
-// The bet bar's face (bar v3, after Mummy Mayhem / Pickle Panic): a heavy rounded sans. Nunito
-// is SIL OFL (static/fonts/Nunito-OFL.txt), self-hosted like the two above.
-export const BAR_FONT = '"Nunito", "Arial Rounded MT Bold", "Segoe UI", Arial, sans-serif';
+// The bet bar and the HTML panels (Fishnet 12-13, Stone's font D: numbers, small words and buttons in Righteous).
+// Righteous is single-weight: the bar draws it at 400 (MummyBar `text`), and app.html turns font synthesis off so a
+// panel's `font-weight: 800` cannot smear it into a faux bold.
+export const BAR_FONT = `"Righteous", ${SYSTEM_STACK}`;

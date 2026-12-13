@@ -1,8 +1,11 @@
 ﻿// Approved-style imagegen art: symbols, background, character, UI and brand.
 // Character poses are evaluated by the app-owned Spine 4.3 renderer.
 // Paths stay literal: Vite only bundles new URL() with a static string.
+import { barKitAssets } from './barKit';
 
 export default {
+	// the bet bar's kit (Fishnet 12-13, ported from Hypno 12-09): keys, files and nine-slice numbers live in game/barKit.ts
+	...barKitAssets,
 	// Dragon Tide: r12 cast, H1-H4 v3, backdrops v2, and the gen-order-1109 delivery
 	// (UI, panels, pearls, L1-L5, S, banners, cards, backdrop props) cut and registered by
 	// design/art1109/build_final_art.py into dragonArt/ + dragonSymbols/.

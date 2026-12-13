@@ -82,7 +82,7 @@
 	:global(.pop-up-wrap h3),
 	:global(.pop-up-wrap h4) {
 		font-family: var(--gb-title-font) !important;
-		/* Rye is single-weight — a requested bold would only be synthesised */
+		/* Righteous is single-weight — a requested bold would only be synthesised */
 		font-weight: 400 !important;
 		letter-spacing: 0.02em;
 	}

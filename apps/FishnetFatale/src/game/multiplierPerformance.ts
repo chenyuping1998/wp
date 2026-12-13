@@ -8,9 +8,10 @@ export function gazePose(progress:number){
  const t=clamp(progress),attack=clamp(t/.11),release=1-clamp((t-.68)/.32);
  return{intensity:Math.min(attack,release),reach:1-(1-clamp(t/.26))**3,focus:(1-clamp(t/.28))**2,stone:clamp((t-.17)/.55)};
 }
-/** FX colour per watch tier (constants.watchTier): green, blue, violet, crimson, gold — one hue
- * each so the bands read apart at a glance (Stone 11-03, ATG 戰神賽特 orbs). */
-export const orbColor=(value:number)=>value>=250?0xffd23a:value>=100?0xff3a44:value>=15?0xb05cff:value>=8?0x3a8cff:0x4d73b5;
+/** FX colour per chip tier (constants.watchTier), matching the painted chip rims (Fishnet 12-13): chrome silver,
+ * turquoise, coral, champagne, and gold for the black-diamond top tier — one hue each so the bands read apart at a
+ * glance (Stone 11-03, ATG 戰神賽特 orbs). */
+export const orbColor=(value:number)=>value>=250?0xffd23a:value>=100?0xe6cf9a:value>=15?0xf2785c:value>=8?0x1fb5b0:0xc9d1d8;
 export function flightPose(from:Point,to:Point,progress:number){
  const t=clamp(progress),u=t*t*(2-t),dx=to.x-from.x,dy=to.y-from.y;
  const lift=Math.min(122,Math.abs(dx)*.105+26),a={x:from.x+dx*.25,y:from.y+dy*.22-lift},b={x:to.x-dx*.20,y:to.y-dy*.12-lift*.68};

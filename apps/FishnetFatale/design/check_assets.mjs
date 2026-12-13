@@ -10,10 +10,10 @@ const appRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const source = fs.readFileSync(
-  path.join(appRoot, "src/game/assets.ts"),
-  "utf8",
-);
+// the bet bar's kit table (src/game/barKit.ts, spread into assets.ts) carries its own file paths (12-13, from Hypno)
+const source = ["src/game/assets.ts", "src/game/barKit.ts"]
+  .map((file) => fs.readFileSync(path.join(appRoot, file), "utf8"))
+  .join("\n");
 
 let missing = 0;
 let checked = 0;

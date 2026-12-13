@@ -110,8 +110,10 @@
 	// bleached a gold watch to a bare ring.
 	const WATCH_SIZE = 132;
 	const NUMBER_Y = WATCH_SIZE * 0.02;
-	const NUMBER_FACE = 0xffd84a;
-	const NUMBER_EDGE = 0x5a1008;
+	// Fishnet 12-13: the chips carry a white number face, so the value is navy ink with a white edge (still one face
+	// for every tier); gold on the white face read weakest of four options (art/2026-12-13-batch1/review/chip_numbers.png)
+	const NUMBER_FACE = 0x1b2546;
+	const NUMBER_EDGE = 0xf8f6f2;
 	const HALO_LOOP_S = 1.43;
 	const label = (value: number) => `${value}x`;
 	const numberSizes = new Map<number, number>();
@@ -953,8 +955,8 @@
 					fontSize: numberSize(orb.value),
 					fill: NUMBER_FACE,
 					// one edge for every tier (Odin), so the number never changes face
-					stroke: { color: orb.stone > 0 ? 0x4a2205 : NUMBER_EDGE, width: 6 },
-					dropShadow: { color: 0x2a0604, alpha: 0.9, angle: Math.PI / 2, distance: 3, blur: 1 },
+					stroke: { color: orb.stone > 0 ? 0x9aa0b0 : NUMBER_EDGE, width: 6 },
+					dropShadow: { color: 0x0b1020, alpha: 0.9, angle: Math.PI / 2, distance: 3, blur: 1 },
 				}}
 			/>
 		</Container>

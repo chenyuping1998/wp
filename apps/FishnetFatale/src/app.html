@@ -4,31 +4,25 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
 		<!--
-			Self-hosted circus wood type, so there is no third-party font request to fail.
-			Rye (titles) is SIL Open Font Licence (static/fonts/Rye-OFL.txt); Ultra
-			(numbers) is Apache 2.0 (static/fonts/Ultra-LICENSE.txt). Both permit
+			Self-hosted show type, so there is no third-party font request to fail.
+			Righteous (numbers, titles) and Monoton (big show titles) are SIL Open Font
+			Licence (static/fonts/Righteous-OFL.txt, Monoton-OFL.txt). Both permit
 			commercial use and embedding. See game/fonts.ts for which face goes where.
 
 			Preloaded because Pixi measures glyphs when it builds a Text, and a face
 			that arrives late leaves the first frame laid out for the fallback metrics.
 			game/fonts.ts additionally blocks startup on document.fonts.
 		-->
-		<link rel="preload" href="%sveltekit.assets%/fonts/Rye.ttf" as="font" type="font/ttf" crossorigin />
-		<link rel="preload" href="%sveltekit.assets%/fonts/Ultra.ttf" as="font" type="font/ttf" crossorigin />
-		<!-- the bet bar's face (components/ui/MummyBar, bar v3): Nunito, OFL, a
-		     variable 200..1000 weight file — see static/fonts/Nunito-OFL.txt -->
-		<link rel="preload" href="%sveltekit.assets%/fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/Righteous.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/Monoton.ttf" as="font" type="font/ttf" crossorigin />
 		<style>
-			@font-face {
-				font-family: 'Nunito';
-				src: url('%sveltekit.assets%/fonts/Nunito.ttf') format('truetype');
-				font-weight: 200 1000;
-				font-style: normal;
-				font-display: block;
+			/* Righteous and Monoton are single-weight: never let a bold request synthesise a smeared faux bold */
+			html {
+				font-synthesis: none;
 			}
 			@font-face {
-				font-family: 'Rye';
-				src: url('%sveltekit.assets%/fonts/Rye.ttf') format('truetype');
+				font-family: 'Righteous';
+				src: url('%sveltekit.assets%/fonts/Righteous.ttf') format('truetype');
 				font-weight: 400;
 				font-style: normal;
 				font-display: block;
@@ -39,8 +33,8 @@
 				display: block;
 			}
 			@font-face {
-				font-family: 'Ultra';
-				src: url('%sveltekit.assets%/fonts/Ultra.ttf') format('truetype');
+				font-family: 'Monoton';
+				src: url('%sveltekit.assets%/fonts/Monoton.ttf') format('truetype');
 				font-weight: 400;
 				font-style: normal;
 				font-display: block;
