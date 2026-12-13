@@ -8,9 +8,8 @@ writes (that script stays for reference; do not run it here, it would put the De
     /Applications/anaconda3/bin/python3 design/fishnet/build_fishnet_art.py [step ...]
     steps: symbols chips flips board logo ui plates bigwin_props (default: all)
 
-Interim until the frame-by-frame acts are drawn (C1b, after Stone approved the stills 12-13):
-frames/{h1..h4,s}_f2-f7.webp are copies of the new still tiles (the act's motion plays, the drawing does not change),
-so no Delft tulip drawing can show; s_open = s.
+The hand-drawn symbol acts (C1b) - frames/{h1..h4,s}_f2-f7.webp and s_open.png - are written by
+new-games/fishnet-fatale/art/2026-12-13-batch1/tools/build_acts.py --game (12-13); this script no longer touches them.
 """
 import json, sys
 from pathlib import Path
@@ -56,20 +55,14 @@ def symbols():
         assert im.size == (512, 462), (n, im.size)
         save(im, SYM / f'{n}.png')
         hulls[n.upper()] = {'hull': hull(im), 'source': f'dragonSymbols/{n}.png'}
-        if n.startswith('h'):
-            for f in range(2, 8):
-                save(im, SYM / 'frames' / f'{n}_f{f}.webp')
     s = Image.open(B1 / 'symbols' / 's.png').convert('RGBA')
     assert s.size == (512, 512), s.size
     box = s.getbbox()
     assert max(box[2] - box[0], box[3] - box[1]) <= 460, box   # Delft 11-26: larger left the cell in the idle lift
     save(s, SYM / 's.png')
-    save(s, SYM / 's_open.png')
-    for f in range(2, 8):
-        save(s, SYM / 'frames' / f's_f{f}.webp')
     hulls['S'] = {'hull': hull(s), 'source': 'dragonSymbols/s.png'}
     HULLS_PATH.write_text(json.dumps(hulls, indent=1) + '\n')
-    print('symbols: 9 tiles + s (SCATTER on its ribbon); frames f2-f7 and s_open = the stills until the acts are drawn')
+    print('symbols: 9 tiles + s (SCATTER on its ribbon); the drawn acts come from batch1 tools/build_acts.py --game')
 
 
 def chip(n):
