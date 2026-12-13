@@ -15,9 +15,10 @@
 	import { CanvasTextMetrics } from 'pixi.js';
 
 	// CJK line breaking for the card bodies (12-13 self-check, zh/ja at 390x844): never start a line with closing
-	// punctuation, never end one on an opening bracket, never split a Latin word or number glued into CJK text.
+	// punctuation, a small kana or the long-vowel mark, never end one on an opening bracket, never split a Latin word
+	// or number glued into CJK text.
 	// Only these bodies wrap with breakWords, so pixi's hook changes no other text in the game.
-	const NO_LINE_START = '，。、：；！？）」』〉》】ー・…％', NO_LINE_END = '（「『〈《【', LATIN = /[A-Za-z0-9×]/;
+	const NO_LINE_START = '，。、：；！？）」』〉》】ー・…％ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ', NO_LINE_END = '（「『〈《【', LATIN = /[A-Za-z0-9×]/;
 	const CJK = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
 	CanvasTextMetrics.canBreakChars = (char: string, next: string) =>
 		!NO_LINE_START.includes(next) && !NO_LINE_END.includes(char) && !(LATIN.test(char) && LATIN.test(next));
