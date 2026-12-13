@@ -103,7 +103,7 @@
 
 		<UI>
 			{#snippet gameName()}
-				<Container scale={0.62}><UiGameName name="DELFT TULIPS" /></Container>
+				<Container scale={0.62}><UiGameName name="FISHNET FATALE" /></Container>
 			{/snippet}
 			{#snippet logo()}
 				<!-- The painted wordmark is mounted on the fixed board frame. -->

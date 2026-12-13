@@ -106,9 +106,11 @@
 	// ── the six rows ──
 	const MODE_NAMES: Record<string, string> = {
 		BASE: social ? 'Base Game' : gameText('modeBase'),
-		ANTE: social ? 'EXTRA PLAY' : 'EXTRA BET',
-		BONUS: 'FREE SPINS',
-		SUPER_BONUS: 'SUPER FREE SPINS',
+		ANTE: 'FRONT ROW',
+		MATINEE: 'MATINEE',
+		BONUS: 'LATE SHOW',
+		SUPER_BONUS: 'HEADLINER',
+		GALA: 'MIDNIGHT GALA',
 	};
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
 	const modeName = $derived(MODE_NAMES[modeKey] ?? modeKey.replace(/_/g, ' '));

@@ -51,18 +51,18 @@
 	const panels = [
 		{
 			key: 'mgIntro1',
-			title: 'TULIP TUMBLE',
+			title: 'STAGE TUMBLE',
 			body: `8+ of a symbol anywhere ${T.pays}. Winners shatter and new symbols drop in.`,
 		},
 		{
 			key: 'mgIntro2',
-			title: 'TULIP BULBS',
-			body: `On a spin with a win, every tulip bulb on the board multiplies the whole spin.`,
+			title: 'HIGH-ROLLER CHIPS',
+			body: `On a spin with a win, every chip on the board multiplies the whole spin.`,
 		},
 		{
 			key: 'mgIntro3',
 			title: 'FREE SPINS',
-			body: `Bulbs, up to ${maxFree}×, add to a TOTAL that never resets.`,
+			body: `Chips, up to ${maxFree}×, add to a TOTAL that never resets.`,
 		},
 	];
 

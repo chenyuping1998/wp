@@ -64,7 +64,7 @@ const BAR_TEXT = {
 	multiplierTip: {
 		ar: 'مضاعفات الفوز',
 		de: 'GEWINNMULTIPLIKATOREN',
-		en: 'TULIP BULB MULTIPLIERS',
+		en: 'CHIP MULTIPLIERS',
 		es: 'MULTIPLICADORES',
 		fr: 'MULTIPLICATEURS',
 		id: 'PENGGANDA KEMENANGAN',

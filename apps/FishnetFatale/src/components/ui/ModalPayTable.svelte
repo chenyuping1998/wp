@@ -28,19 +28,18 @@
 		S: 'mgS',
 	};
 
-	// Names follow the Delft Tulips symbol art (retheme 2026-11-25). If the art
-	// changes, these names move with it.
+	// Names follow the Fishnet Fatale symbol art (SPEC 5.2, 2026-12-13). If the art changes, these names move with it.
 	const SYMBOL_LABEL: Record<string, string> = {
-		H1: 'Striped Tulip',
-		H2: 'Windmill',
-		H3: 'Delft Jar',
-		H4: 'Coin Purse',
-		L1: 'Clog',
-		L2: 'Ship',
-		L3: 'Canal House',
-		L4: 'Watering Can',
-		L5: 'Stork',
-		S: 'Tulip Medallion — Scatter',
+		H1: 'Rhinestone Stiletto',
+		H2: 'Diamond Choker',
+		H3: 'Crystal Atomizer',
+		H4: 'Showroom Spotlight',
+		L1: 'Spade',
+		L2: 'Heart',
+		L3: 'Diamond',
+		L4: 'Club',
+		L5: 'Lucky Horseshoe',
+		S: 'Starburst Sign — Scatter',
 	};
 
 	// No W: a wild in a pay-anywhere game joins every symbol's count at once.
@@ -182,14 +181,14 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-section-title">TULIP BULBS</h3>
+			<h3 class="wp-section-title">HIGH-ROLLER CHIPS</h3>
 			<p class="wp-note">
 				Winning symbols shatter and are removed, and the symbols above fall to replace them; the chain
-				continues until nothing more {T.pays}. Tulip bulbs ({pearlRules.min}&times; to
+				continues until nothing more {T.pays}. High-Roller Chips ({pearlRules.min}&times; to
 				{pearlRules.max}&times;) can land anywhere and stay put; any number can be on the board and
 				their values add up. When the chain ends, a spin that won is multiplied by the sum of its
-				bulbs. In Free Spins the bulbs are added to a TOTAL MULTIPLIER that multiplies each winning
-				spin that has bulbs. Tulip Medallion {T.payout}s are never multiplied. Max win is capped at
+				chips. In Free Spins the chips are added to a TOTAL MULTIPLIER that multiplies each winning
+				spin that has chips. Starburst Sign {T.payout}s are never multiplied. Max win is capped at
 				{maxWin.toLocaleString()}&times; {T.totalBet}.
 			</p>
 		</div>

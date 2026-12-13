@@ -116,6 +116,19 @@ export const installMockRgs = async () => {
 
 	let index = 0;
 	let balance = 1000;
+	// Fishnet Fatale: a buy (or FRONT ROW) serves that mode's own books and charges its price, so the buy
+	// modal's affordability and the balance after a buy can be checked; ?book= still forces one shape
+	const MODE_BOOKS: Record<string, string[]> = {
+		ante: ['anteSpin'],
+		matinee: ['matineeBuy'],
+		bonus: ['bonusPlain', 'bonusBigTotal', 'bonusRetrigger'],
+		super_bonus: ['superBuy'],
+		gala: ['galaBuy'],
+	};
+	const modeIndex: Record<string, number> = {};
+	let pendingPayout = 0;
+	const betModes = (await import('../game/config')).default.betModes as Record<string, { cost: number }>;
+	const modeCost = (mode: string) => betModes[mode]?.cost ?? 1;
 
 	const json = (body: unknown) =>
 		new Response(JSON.stringify(body), {
@@ -170,11 +183,22 @@ export const installMockRgs = async () => {
 		if (url.endsWith('/wallet/play')) {
 			const body = init?.body ? JSON.parse(String(init.body)) : {};
 			const amount = (body.amount ?? API_AMOUNT_MULTIPLIER) / API_AMOUNT_MULTIPLIER;
-			const book = sequence[index % sequence.length];
+			const mode = String(body.mode ?? 'base').toLowerCase();
+			const own = forced ? [] : (MODE_BOOKS[mode] ?? []).flatMap((key) => books[key] ?? []);
+			let book: DevBook;
+			if (own.length) {
+				const i = modeIndex[mode] ?? 0;
+				modeIndex[mode] = i + 1;
+				book = own[i % own.length];
+			} else book = sequence[index % sequence.length];
 			index += 1;
-			// Math books quote wins in hundredths of the base stake (40 = 0.40x).
+			// Math books quote wins in hundredths of the base stake (40 = 0.40x); a mode is charged its cost.
 			const payoutRatio = book.payoutMultiplier / 100;
-			balance = balance - amount + amount * payoutRatio;
+			const cost = modeCost(mode);
+			if (balance < amount * cost) return json({ error: 'ERR_IPB', message: 'insufficient balance' });
+			// like the live RGS: play debits the price, end-round credits the win
+			balance = balance - amount * cost;
+			pendingPayout = amount * payoutRatio;
 			console.log(
 				`[mockRgs] serving book id=${book.id} payout=${payoutRatio}x (${index}/${sequence.length})`,
 			);
@@ -202,7 +226,11 @@ export const installMockRgs = async () => {
 			return json({ state: book.state, payoutMultiplier: book.payoutMultiplier });
 		}
 
-		if (url.endsWith('/wallet/end-round')) return json({ balance: balanceBody() });
+		if (url.endsWith('/wallet/end-round')) {
+			balance += pendingPayout;
+			pendingPayout = 0;
+			return json({ balance: balanceBody() });
+		}
 		if (url.includes('/bet/event')) return json({ event: null });
 
 		console.warn('[mockRgs] unhandled endpoint', url);

@@ -74,6 +74,11 @@ for (const name of actualSymbols) {
 if (!extras.pearls?.values?.length) {
 	problems.push('export_fe_extras.py returned no pearl values');
 }
+// Fishnet Fatale: every buy mode needs its spin count (the buy cards and rules print it)
+for (const [mode, m] of Object.entries(raw.betModes ?? {})) {
+	if (m.buyBonus && !(extras.buySpins?.[mode] > 0)) problems.push(`export_fe_extras.py has no buySpins for ${mode}`);
+}
+if (!extras.galaValues?.length) problems.push('export_fe_extras.py returned no galaValues');
 if (problems.length) {
 	console.error('Math config failed validation:');
 	for (const p of problems) console.error(`  - ${p}`);
@@ -99,7 +104,7 @@ const config = { ...raw, symbols, ...extras, gameID: FRONTEND_GAME_ID, gameName:
 
 const header = `// GENERATED FILE - do not edit by hand.
 // Source: math-sdk/games/${path.basename(MATH_DIR)}/library/configs/config_fe_${GAME_ID}.json
-//       + export_fe_extras.py (pearl values, S pays, free-spin counts)
+//       + export_fe_extras.py (pearl values, S pays, free-spin counts, buy-mode spins, gala chip values)
 // Regenerate with: node design/sync_math_config.mjs
 `;
 

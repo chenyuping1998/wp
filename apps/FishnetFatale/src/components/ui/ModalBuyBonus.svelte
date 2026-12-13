@@ -10,12 +10,25 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import { base } from '$app/paths';
 	import config from '../../game/config';
+	import { BUY_MODE_NAME, buySpins } from '../../game/betModeMeta';
+	type BuyKey='matinee'|'bonus'|'super_bonus'|'gala';
+	const galaValues=(config as unknown as {galaValues:number[]}).galaValues;
+	// Fishnet Fatale: four shows, cheapest first (betModeMeta order). Player-facing lines stay short; every number
+	// on the card is read from config.
+	const SCENE:Record<BuyKey,string>={matinee:'dragonArt/buy_fg.jpg',bonus:'dragonArt/buy_fg.jpg',super_bonus:'dragonArt/buy_super.jpg',gala:'dragonArt/buy_super.jpg'};
+	const SHOW_TAG:Record<BuyKey,string>={matinee:'THE EARLY SHOW',bonus:'THE MAIN EVENT',super_bonus:'TOP OF THE BILL',gala:'ONE NIGHT ONLY'};
+	const LINE:Record<BuyKey,string>={
+		matinee:'The shortest show. Chips on a winning spin add to the TOTAL, which stays for the whole feature.',
+		bonus:'Chips on a winning spin add to the TOTAL, which stays for the whole feature.',
+		super_bonus:'Chips land about twice as often. The TOTAL stays for the whole feature.',
+		gala:`Every chip is ×${Math.min(...galaValues)} or more. The TOTAL stays for the whole feature.`,
+	};
 	const {eventEmitter}=getContextEventEmitter<EmitterEventModal>();
 	const social=$derived(stateUrlDerived.social());
 	const modes=$derived(stateMetaDerived.betModeMetaList().filter(mode=>mode.type==='buy'));
 	const art=(file:string)=>`${base}/assets/sprites/${file}`;
 	const affordable=(cost:number)=>stateBet.betAmount>0&&stateBet.balanceAmount>=stateBet.betAmount*cost;
-	// EXTRA BET (math mode `ante`): an 'activate' mode — it stays on until turned off.
+	// FRONT ROW (math mode `ante`): an 'activate' mode — it stays on until turned off.
 	const ante=$derived(stateMetaDerived.betModeMetaList().find(mode=>mode.type==='activate'));
 	const anteOn=$derived(stateBet.activeBetModeKey.toUpperCase()==='ANTE');
 	const toggleAnte=()=>{
@@ -37,36 +50,34 @@
 	<Popup zIndex={zIndex.modal} onclose={()=>stateModal.modal=null}>
 		<div class="hm-feature">
 			<header class="marquee">
-				<div class="heading"><span class="eyebrow">DELFT TULIPS</span><h2>{social?'FEATURES':'BUY BONUS'}</h2><p>CHOOSE YOUR LOT</p></div>
+				<div class="heading"><span class="eyebrow">FISHNET FATALE</span><h2>{social?'FEATURES':'BUY BONUS'}</h2><p>PICK YOUR SHOW</p></div>
 				<!-- the amount never wraps (self-check 11-23 [219]); a long one shrinks so the -/+ stay inside on phones -->
 				<div class="amount" style:--ka={Math.min(1,11/numberToCurrencyString(stateBet.betAmount).length)}><span>{social?'PLAY AMOUNT':'BET AMOUNT'}</span><BetMenuAmountToggle/></div>
 			</header>
 			<div class="tickets">
 				{#each modes as mode (mode.mode)}
-					{@const superMode=mode.mode==='SUPER_BONUS'}
-					{@const cfg=superMode?config.betModes.super_bonus:config.betModes.bonus}
-					{@const values=superMode?pearlRules.superValues:pearlRules.values}
+					{@const key=mode.mode.toLowerCase() as BuyKey}
+					{@const cfg=config.betModes[key]}
+					{@const values=key==='gala'?galaValues:pearlRules.values}
 					{@const min=Math.min(...values)}
 					{@const max=Math.max(...values)}
 					{@const canBuy=affordable(mode.costMultiplier)}
 					<!-- self-check 11-23 [219]: a long social price (200,000,000.00 GC) ran off the button at 400x225 and on
 					     phones; the price shrinks with its length (12 characters keep the full size) -->
 					{@const price=numberToCurrencyString(stateBet.betAmount*mode.costMultiplier)}
-					<section class="ticket" class:super={superMode}>
-						<!-- Delft Tulips: each ticket shows a band of its own full-bleed card (art batch 2 buy-fg / buy-super): the
-						     painter with a bulb, the top-tier bulb on its cushion (Plumed Altar laid a cut-out figure on the backdrop) -->
-						<div class="scene" class:card-super={superMode} style:background-image={`url('${art(superMode?'dragonArt/buy_super.jpg':'dragonArt/buy_fg.jpg')}')`}>
-							<div class="hero-pearl">{#if superMode}<img class="twin" src={art('dragonArt/pearl_t1.png')} alt=""/>{/if}<img src={art('dragonArt/pearl_t1.png')} alt=""/><strong>×{min}</strong></div>
-							<span class="show-tag">{superMode?'THE GRAND AUCTION':'THE TULIP MARKET'}</span>
-							<div class="spin-stub"><strong>{config.freeSpins.spins}</strong><span>FREE SPINS</span></div>
+					<section class="ticket tier-{key}">
+						<!-- each show has its own painted card (art batch 1 items_D buy-*); until it lands the inherited card stands in -->
+						<div class="scene" style:background-image={`url('${art(SCENE[key])}')`}>
+							<div class="hero-pearl">{#if key==='super_bonus'}<img class="twin" src={art('dragonArt/pearl_t1.png')} alt=""/>{/if}<img src={art(key==='gala'?'dragonArt/pearl_t3.png':'dragonArt/pearl_t1.png')} alt=""/><strong>×{min}</strong></div>
+							<span class="show-tag">{SHOW_TAG[key]}</span>
+							<div class="spin-stub"><strong>{buySpins(key)}</strong><span>FREE SPINS</span></div>
 						</div>
 						<div class="ticket-body">
-							<h3>{superMode?'SUPER FREE SPINS':'FREE SPINS'}</h3>
-							<div class="watch-range">BULB VALUES <strong>×{min} – ×{max}</strong></div>
-							<div class="formula" aria-label="Bulb multipliers add together"><span>×{min}</span><i>+</i><span>×5</span><i>=</i><b>×{min+5}</b></div>
-							<p>Bulbs on a winning spin add to the TOTAL.<br/>{superMode?'Bulbs land about twice as often.':'The total stays for the whole feature.'}</p>
+							<h3>{BUY_MODE_NAME[key]}</h3>
+							<div class="watch-range">CHIP VALUES <strong>×{min} – ×{max}</strong></div>
+							<p>{LINE[key]}</p>
 							<div class="ticket-divider"><span></span><b>{mode.costMultiplier}× {social?'AMOUNT':'BET'}</b><span></span></div>
-							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY FEATURE':'BUY FEATURE'}</span><strong style:--k={Math.min(1,12/price.length)}>{price}</strong></button>
+							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY':'BUY'}</span><strong style:--k={Math.min(1,12/price.length)}>{price}</strong></button>
 							<div class="card-foot"><span>{(cfg.rtp*100).toFixed(2)}% RTP</span><span>{canBuy?'CONFIRM ON NEXT SCREEN':'INSUFFICIENT BALANCE'}</span></div>
 						</div>
 					</section>
@@ -79,7 +90,7 @@
 					<button class="extra-toggle" onclick={toggleAnte}>{anteOn?'TURN OFF':'TURN ON'}</button>
 				</section>
 			{/if}
-			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString()}×</strong><span>BULBS MULTIPLY A WINNING SPIN</span></footer>
+			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString()}×</strong><span>CHIPS MULTIPLY A WINNING SPIN</span></footer>
 		</div>
 	</Popup>
 {/if}
@@ -97,7 +108,7 @@
 	.heading .eyebrow{font:11px var(--gb-display-font);letter-spacing:.18em}.heading h2{margin:3px 0;color:#ffd36a!important;font-size:30px!important;line-height:1}.heading p{margin:5px 0 0;font-size:10px;letter-spacing:.18em}
 	.amount{display:flex;flex-direction:column;gap:5px;align-items:center;font-size:10px;letter-spacing:.1em;padding:9px 14px;border:1px solid #c99746;border-radius:9px;background:#151f31}
 	.amount :global(.amount){font:calc(20px * var(--ka,1)) var(--gb-display-font);letter-spacing:0;white-space:nowrap}.amount :global(.toggle-wrap){gap:10px}
-	.tickets{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 26px 16px}.ticket{min-width:0;border:2px solid #2d456f;border-radius:11px;background:#fbf4e3;overflow:hidden;box-shadow:0 4px 0 #b9cdbf}.ticket.super{border-color:#b07a1e;box-shadow:0 4px 0 #dcc28a}
+	.tickets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px 20px 14px}.ticket{min-width:0;border:2px solid #2d456f;border-radius:11px;background:#fbf4e3;overflow:hidden;box-shadow:0 4px 0 #b9cdbf}.ticket.super{border-color:#b07a1e;box-shadow:0 4px 0 #dcc28a}
 	.scene{height:185px;background-size:cover;background-position:center 24%;position:relative;overflow:hidden;border-bottom:3px solid #e8b84a;background-color:#9baed0}
 	.scene:before{content:'';position:absolute;inset:0;background:#1c2d4b;opacity:.12}.super .scene:before{opacity:.2}
 	.scene.card-super{background-position:center 20%}.spotlight{position:absolute;left:2%;top:-5%;width:70%;height:130%;background:#eafffb;opacity:.22;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
@@ -111,6 +122,8 @@
 	.ticket p{font-size:12px;line-height:1.5;text-align:center;margin:0 0 12px;min-height:36px}.ticket-divider{display:flex;align-items:center;gap:8px;margin:10px -19px 12px;padding:8px 19px;border-top:1px dashed #9fbdb3;border-bottom:1px dashed #9fbdb3;font-size:11px}.ticket-divider span{flex:1;border-top:1px solid #c6d9d0}.ticket-divider b{white-space:nowrap}
 	.enter{width:100%;border:2px solid #151f31;border-radius:8px;background:#2d456f;color:#fff2d6;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 #151f31;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .15s,transform .15s;font-family:var(--gb-display-font)}.enter span{font-size:12px}.enter strong{font-size:calc(21px * var(--k,1));white-space:nowrap;font-weight:400;min-width:0}.super .enter{background:#b07a1e;border-color:#6e4a0c;box-shadow:0 3px 0 #6e4a0c}.enter:hover:enabled{background:#3d5a8c}.super .enter:hover:enabled{background:#c99231}.enter:active:enabled{transform:translateY(2px);box-shadow:none}.enter:disabled{background:#b6a68d;color:#5a5147;border-color:#8a7b67;box-shadow:0 3px 0 #8a7b67;cursor:default}
 	.card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:8px;font-weight:bold;letter-spacing:.03em;color:#4d6b64}.hm-feature footer{padding:0 26px 15px;display:flex;gap:7px;align-items:center;font-size:10px}.hm-feature footer strong{font:15px var(--gb-display-font)}.hm-feature footer span{margin-left:auto;font-size:8px;letter-spacing:.06em}
+	/* four tickets: equal height, the BUY rows line up even when a name wraps */
+	.ticket{display:flex;flex-direction:column}.ticket-body{flex:1;display:flex;flex-direction:column}.ticket-body p{flex:1}.ticket h3{font-size:clamp(16px,2.1vw,20px)!important;white-space:nowrap}
 	@keyframes pearl-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 	@media(max-width:600px){.hm-feature{width:calc(100vw - 30px);max-height:calc(100dvh - 55px)}.marquee{padding:23px 14px 13px;gap:10px}.heading h2{font-size:24px!important}.heading .eyebrow{font-size:9px}.heading p{font-size:8px}.amount{padding:6px;letter-spacing:0}.amount :global(.amount){font-size:calc(16px * var(--ka,1))}.amount :global(.toggle-wrap){gap:4px}.tickets{grid-template-columns:1fr;padding:15px;gap:17px}.scene{height:160px}.assistant{height:155px;right:8%}.hero-pearl{left:12%;top:16px;width:116px;height:116px}.ticket-body{padding:13px 17px 11px}.ticket h3{font-size:21px!important}.ticket-divider{margin-left:-17px;margin-right:-17px;padding-left:17px;padding-right:17px}.hm-feature footer{padding:0 15px 14px;flex-wrap:wrap}.hm-feature footer span{width:100%;margin:0}.card-foot{font-size:9px}}
 	@media(max-height:500px) and (min-width:601px){.marquee{padding-top:17px;padding-bottom:9px}.heading h2{font-size:22px!important}.tickets{padding:12px;gap:12px}.scene{height:90px}.assistant{height:88px;bottom:0}.hero-pearl{height:83px;width:83px;top:3px}.hero-pearl strong{font-size:23px}.spin-stub strong{font-size:20px}.ticket-body{padding:9px 12px}.ticket h3{font-size:17px!important}.formula{margin:7px 0}.ticket p{font-size:11px;margin-bottom:6px}.ticket-divider{margin:6px -12px;padding:5px 12px}.enter{padding:6px 9px}.enter strong{font-size:calc(17px * var(--k,1))}.card-foot{font-size:7px}.hm-feature footer{padding-bottom:9px}}
