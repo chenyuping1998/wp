@@ -30,6 +30,8 @@
 	type Icon = { kind: 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'minus' | 'plus' | 'spin' | 'auto' | 'turbo'; label?: string };
 	const CT = controlsText(T, social);
 	const autoCounts = AUTO_ROUNDS.filter((o) => o !== '∞').map(Number);
+	// FRONT ROW (math mode `ante`): named here, ahead of barWords, which fills the guide's {extra} with it
+	const extraName = 'Front Row';
 	const barWords: Record<string, string> = {
 		buy: i18nDerived.buyBonus(),
 		balance: i18nDerived.balance(),
@@ -46,6 +48,8 @@
 		sfg: BUY_MODE_NAME[BUY_MODE_ORDER[BUY_MODE_ORDER.length - 1]],
 		// "hidden during {free}": every show, bought or triggered, plays Free Spins (social play: the English guide)
 		free: social ? 'FREE SPINS' : gameText('freeSpins'),
+		// FRONT ROW by its menu name: "while {extra} is on the sign shows ON" (12-13 self-check [235])
+		extra: extraName.toUpperCase(),
 	};
 	const ICONS: Record<ControlKey, Icon[]> = {
 		buy: [{ kind: 'buy', label: barWords.buy }],
@@ -71,7 +75,6 @@
 	// Every figure is read from the maths config (design/sync_math_config.mjs),
 	// never typed in, so the rules cannot drift from what the game pays.
 	const entryVerb = social ? 'Play' : 'Buy';
-	const extraName = 'Front Row';
 	const rtpPct = `${(config.betModes.base.rtp * 100).toFixed(2)}%`;
 	const maxWin = config.betModes?.base?.max_win ?? 15000;
 	const reelCount = config.numReels;
@@ -95,7 +98,7 @@
 		{
 			name: extraName,
 			price: `${config.betModes?.ante?.cost}× ${T.bet}`,
-			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Neon Stars land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Turn it off in the same menu.`,
+			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Neon Stars land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. While it is on, the ${T.buyBonusName} sign on the bar shows ON; press the sign to turn it off.`,
 		},
 		// Fishnet Fatale: the four shows, cheapest first, each with the confirmation dialog's own text
 		...BUY_MODE_ORDER.map((key) => ({
@@ -119,7 +122,7 @@
 			label,
 			entry,
 			rtp: mode?.rtp !== undefined ? `${(mode.rtp * 100).toFixed(2)}%` : rtpPct,
-			maxWin: `${(mode?.max_win ?? maxWin).toLocaleString()}×`,
+			maxWin: `${(mode?.max_win ?? maxWin).toLocaleString('en-US')}×`,
 		};
 	});
 </script>
@@ -181,7 +184,7 @@
 								<th scope="col">Mode</th>
 								<th scope="col">How to enter</th>
 								<th scope="col">RTP</th>
-								<th scope="col">Max win<br />(&times; {T.totalBet})</th>
+								<th scope="col">Max win<br />(&times; {T.baseBet})</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -197,7 +200,8 @@
 					</table>
 				</div>
 				<p class="wp-modes-note">
-					Max wins are multiples of the {T.totalBet}. When a round reaches the cap it ends
+					Max wins are multiples of the {T.baseBet}: the {T.bet} chosen with &minus; and +, before any
+					{extraName} or show price is added. When a round reaches the cap it ends
 					immediately and the capped amount is {T.paid}.
 				</p>
 			</section>
@@ -241,7 +245,7 @@
 					or more are on the board when the chain ends they {T.pay}
 					{#each scatterPays as pay, i (pay.count)}{i > 0 ? (i === scatterPays.length - 1 ? ' or ' : ', ') : ''}{pay.value}&times;
 						for {pay.count === topScatter ? `${pay.count} or more` : pay.count}{/each}
-					the {T.totalBet}. This {T.payout} is never multiplied by a chip. {fs.trigger} or more Neon Stars in
+					the {T.baseBet}. This {T.payout} is never multiplied by a chip. {fs.trigger} or more Neon Stars in
 					the base game award <strong>{fs.spins} Free Spins</strong>.
 				</p>
 			</section>
@@ -281,7 +285,7 @@
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>Max Win</h3>
 				<p>
-					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet} in every
+					The maximum {T.payout} is capped at {maxWin.toLocaleString('en-US')}&times; the {T.baseBet} in every
 					mode. Once the cap is reached the round ends immediately and the maximum win is {T.paid}.
 				</p>
 			</section>

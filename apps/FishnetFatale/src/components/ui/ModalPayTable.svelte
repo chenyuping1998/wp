@@ -95,21 +95,22 @@
 
 	// Illustrative counts, NOT shapes: each example is a deliberately scattered
 	// set at the count that opens a band, because touching makes no difference.
-	const EXAMPLE_COLS = 6;
-	const EXAMPLE_ROWS = 6;
+	// the board's own size (12-13 self-check [26]: these were typed 6×6 on the 6×5 board); cells are [reel, row]
+	const EXAMPLE_COLS = config.numReels;
+	const EXAMPLE_ROWS = config.numRows[0];
 	const EXAMPLES: { title: string; cells: [number, number][] }[] = [
 		{
 			title: '8 anywhere',
-			cells: [[0, 1], [1, 4], [2, 0], [2, 5], [3, 2], [4, 1], [5, 3], [5, 5]],
+			cells: [[0, 1], [1, 4], [2, 0], [2, 3], [3, 2], [4, 1], [5, 3], [5, 0]],
 		},
 		{
 			title: '10 anywhere',
-			cells: [[0, 0], [0, 3], [1, 1], [1, 5], [2, 2], [3, 0], [3, 4], [4, 1], [4, 5], [5, 2]],
+			cells: [[0, 0], [0, 3], [1, 1], [1, 4], [2, 2], [3, 0], [3, 4], [4, 1], [4, 3], [5, 2]],
 		},
 		{
 			title: '12 anywhere',
 			cells: [
-				[0, 0], [0, 2], [0, 4], [1, 1], [1, 3], [2, 0], [2, 5], [3, 2], [3, 4], [4, 1], [4, 3], [5, 5],
+				[0, 0], [0, 2], [0, 4], [1, 1], [1, 3], [2, 0], [2, 4], [3, 2], [3, 4], [4, 1], [4, 3], [5, 0],
 			],
 		},
 	];
@@ -122,7 +123,7 @@
 		<div class="wp-paytable">
 			<h2>{T.payTableTitle}</h2>
 			<p class="wp-note">
-				Values shown as a multiple of the {T.totalBet}. 8 or more of the same symbol anywhere on the
+				Values shown as a multiple of the {T.baseBet}. 8 or more of the same symbol anywhere on the
 				{config.numReels}-reel, {config.numRows[0]}-row board {T.pay} &mdash; they do not have to touch, and position does not matter.
 			</p>
 
@@ -189,7 +190,7 @@
 				their values add up. When the chain ends, a spin that won is multiplied by the sum of its
 				chips. In Free Spins the chips are added to a TOTAL MULTIPLIER that multiplies each winning
 				spin that has chips. Neon Star {T.payout}s are never multiplied. Max win is capped at
-				{maxWin.toLocaleString()}&times; {T.totalBet}.
+				{maxWin.toLocaleString('en-US')}&times; the {T.baseBet}.
 			</p>
 		</div>
 	</Popup>

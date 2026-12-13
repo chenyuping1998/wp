@@ -13,11 +13,11 @@
  */
 export const installErrorLogging = () => {
 	if (typeof window === 'undefined') return;
-	if ((window as unknown as Record<string, boolean>).__medusaGazeErrorLogging) return;
-	(window as unknown as Record<string, boolean>).__medusaGazeErrorLogging = true;
+	if ((window as unknown as Record<string, boolean>).__fishnetErrorLogging) return;
+	(window as unknown as Record<string, boolean>).__fishnetErrorLogging = true;
 
 	window.addEventListener('error', (event) => {
-		console.error('[ObsidianSun] uncaught error', {
+		console.error('[FishnetFatale] uncaught error', {
 			message: event.message,
 			source: `${event.filename}:${event.lineno}:${event.colno}`,
 			error: event.error,
@@ -25,6 +25,6 @@ export const installErrorLogging = () => {
 	});
 
 	window.addEventListener('unhandledrejection', (event) => {
-		console.error('[ObsidianSun] unhandled rejection', event.reason);
+		console.error('[FishnetFatale] unhandled rejection', event.reason);
 	});
 };

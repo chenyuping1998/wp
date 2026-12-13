@@ -368,7 +368,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateUi.freeSpinCounterTotal = bookEvent.total;
 	},
 
-	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>) => {
+	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>, { bookEvents }: BookEventContext) => {
+		// A spin that reaches the 25,000× cap ends the round on that spin (wincap → setTotalWin → freeSpinRetrigger →
+		// freeSpinEnd): the math still writes the retrigger its Stars made (4 of 400,000 books, e.g. base 9703, gala
+		// 16635). No spin is left to play, so no bell and no "+5" card after MAX WIN (12-13 self-check).
+		if (bookEvents.some((event) => event.type === 'wincap' && event.index < bookEvent.index)) return;
 		// Same bell moment as the initial trigger: three Aegis add five spins.
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_freespin' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });

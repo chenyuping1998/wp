@@ -28,6 +28,24 @@
 	const modes=$derived(stateMetaDerived.betModeMetaList().filter(mode=>mode.type==='buy'));
 	const art=(file:string)=>`${base}/assets/sprites/${file}`;
 	const affordable=(cost:number)=>stateBet.betAmount>0&&stateBet.balanceAmount>=stateBet.betAmount*cost;
+	// self-check 12-13: the length guess (--k) still let a 16-character social price (50,000,000.00 GC) run 30 px off
+	// the PLAY button on the four-across 1440x900 cards. Measure it: a price that does not fit beside PLAY goes under it
+	// (the whole button width), and only if it still does not fit does it shrink (--fit). Re-measured on resize / new price.
+	const fitPrice=(node:HTMLElement,_price:string)=>{
+		const button=node.parentElement as HTMLElement;let lastWidth=-1,frame=0;
+		const fit=()=>{
+			button.classList.remove('stack');node.style.setProperty('--fit','1');
+			if(node.scrollWidth<=node.clientWidth+1)return;
+			button.classList.add('stack');
+			const room=node.clientWidth,need=node.scrollWidth;
+			if(room>0&&need>room+1)node.style.setProperty('--fit',String(Math.max(0.5,(room-2)/need)));
+		};
+		const later=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};
+		// width only: the font change alters the button height, which must not re-trigger the observer
+		const observer=new ResizeObserver(()=>{if(button.clientWidth!==lastWidth){lastWidth=button.clientWidth;later();}});
+		observer.observe(button);
+		return{update:later,destroy:()=>{observer.disconnect();cancelAnimationFrame(frame);}};
+	};
 	// FRONT ROW (math mode `ante`): an 'activate' mode — it stays on until turned off.
 	const ante=$derived(stateMetaDerived.betModeMetaList().find(mode=>mode.type==='activate'));
 	const anteOn=$derived(stateBet.activeBetModeKey.toUpperCase()==='ANTE');
@@ -77,7 +95,7 @@
 							<div class="watch-range">CHIP VALUES <strong>×{min} – ×{max}</strong></div>
 							<p>{LINE[key]}</p>
 							<div class="ticket-divider"><span></span><b>{mode.costMultiplier}× {social?'AMOUNT':'BET'}</b><span></span></div>
-							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY':'BUY'}</span><strong style:--k={Math.min(1,12/price.length)}>{price}</strong></button>
+							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY':'BUY'}</span><strong style:--k={Math.min(1,12/price.length)} use:fitPrice={price}>{price}</strong></button>
 							<div class="card-foot"><span>{(cfg.rtp*100).toFixed(2)}% RTP</span><span>{canBuy?'CONFIRM ON NEXT SCREEN':'INSUFFICIENT BALANCE'}</span></div>
 						</div>
 					</section>
@@ -90,7 +108,7 @@
 					<button class="extra-toggle" onclick={toggleAnte}>{anteOn?'TURN OFF':'TURN ON'}</button>
 				</section>
 			{/if}
-			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString()}×</strong><span>CHIPS MULTIPLY A WINNING SPIN</span></footer>
+			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString('en-US')}×</strong><span>CHIPS MULTIPLY A WINNING SPIN</span></footer>
 		</div>
 	</Popup>
 {/if}
@@ -120,15 +138,15 @@
 	.watch-range{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#1b2546;border-radius:5px;font-size:10px;font-weight:bold}.watch-range strong{font:17px var(--gb-display-font);white-space:nowrap}
 	.formula{display:flex;align-items:center;justify-content:center;gap:8px;margin:13px 0 9px}.formula span,.formula b{display:grid;place-items:center;min-width:42px;height:31px;background:#2a3768;border:1px solid #8a98b0;border-radius:6px;font:18px var(--gb-display-font)}.formula b{background:#1fb5b0;color:#1b2546;border-color:#0e1530}.super .formula b{background:#e8654a;border-color:#7a2f22}.formula i{font-size:13px;font-style:normal;color:#b8c4dc}
 	.ticket p{font-size:12px;line-height:1.5;text-align:center;margin:0 0 12px;min-height:36px}.ticket-divider{display:flex;align-items:center;gap:8px;margin:10px -19px 12px;padding:8px 19px;border-top:1px dashed #4a5a8a;border-bottom:1px dashed #4a5a8a;font-size:11px}.ticket-divider span{flex:1;border-top:1px solid #3a4a7a}.ticket-divider b{white-space:nowrap}
-	.enter{width:100%;border:2px solid #0e1530;border-radius:8px;background:#1fb5b0;color:#1b2546;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 #0b1020;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .15s,transform .15s;font-family:var(--gb-display-font)}.enter span{font-size:12px}.enter strong{font-size:calc(21px * var(--k,1));white-space:nowrap;font-weight:400;min-width:0}.super .enter{background:#e8654a;border-color:#7a2f22;box-shadow:0 3px 0 #7a2f22}.enter:hover:enabled{background:#3fd0ca}.super .enter:hover:enabled{background:#f58a6e}.enter:active:enabled{transform:translateY(2px);box-shadow:none}.enter:disabled{background:#4a5068;color:#9aa0b4;border-color:#3a3f55;box-shadow:0 3px 0 #3a3f55;cursor:default}
+	.enter{width:100%;border:2px solid #0e1530;border-radius:8px;background:#1fb5b0;color:#1b2546;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 #0b1020;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .15s,transform .15s;font-family:var(--gb-display-font)}.enter span{font-size:12px}.enter strong{font-size:calc(21px * var(--k,1) * var(--fit,1));white-space:nowrap;font-weight:400;min-width:0}.super .enter{background:#e8654a;border-color:#7a2f22;box-shadow:0 3px 0 #7a2f22}.enter:hover:enabled{background:#3fd0ca}.super .enter:hover:enabled{background:#f58a6e}.enter:active:enabled{transform:translateY(2px);box-shadow:none}.enter:global(.stack){flex-direction:column;gap:2px}.enter:global(.stack) strong{align-self:stretch;text-align:center}.enter:disabled{background:#4a5068;color:#9aa0b4;border-color:#3a3f55;box-shadow:0 3px 0 #3a3f55;cursor:default}
 	.card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:8px;font-weight:bold;letter-spacing:.03em;color:#b8c4dc}.hm-feature footer{padding:0 26px 15px;display:flex;gap:7px;align-items:center;font-size:10px}.hm-feature footer strong{font:15px var(--gb-display-font)}.hm-feature footer span{margin-left:auto;font-size:8px;letter-spacing:.06em}
 	/* four tickets: equal height, the BUY rows line up even when a name wraps */
 	.ticket{display:flex;flex-direction:column}.ticket-body{flex:1;display:flex;flex-direction:column}.ticket-body p{flex:1}.ticket h3{font-size:clamp(16px,2.1vw,20px)!important;white-space:nowrap}
 	@keyframes pearl-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 	@media(max-width:600px){.hm-feature{width:calc(100vw - 30px);max-height:calc(100dvh - 55px)}.marquee{padding:23px 14px 13px;gap:10px}.heading h2{font-size:24px!important}.heading .eyebrow{font-size:9px}.heading p{font-size:8px}.amount{padding:6px;letter-spacing:0}.amount :global(.amount){font-size:calc(16px * var(--ka,1))}.amount :global(.toggle-wrap){gap:4px}.tickets{grid-template-columns:1fr;padding:15px;gap:17px}.scene{height:160px}.assistant{height:155px;right:8%}.hero-pearl{left:12%;top:16px;width:116px;height:116px}.ticket-body{padding:13px 17px 11px}.ticket h3{font-size:21px!important}.ticket-divider{margin-left:-17px;margin-right:-17px;padding-left:17px;padding-right:17px}.hm-feature footer{padding:0 15px 14px;flex-wrap:wrap}.hm-feature footer span{width:100%;margin:0}.card-foot{font-size:9px}}
-	@media(max-height:500px) and (min-width:601px){.marquee{padding-top:17px;padding-bottom:9px}.heading h2{font-size:22px!important}.tickets{padding:12px;gap:12px}.scene{height:90px}.assistant{height:88px;bottom:0}.hero-pearl{height:83px;width:83px;top:3px}.hero-pearl strong{font-size:23px}.spin-stub strong{font-size:20px}.ticket-body{padding:9px 12px}.ticket h3{font-size:17px!important}.formula{margin:7px 0}.ticket p{font-size:11px;margin-bottom:6px}.ticket-divider{margin:6px -12px;padding:5px 12px}.enter{padding:6px 9px}.enter strong{font-size:calc(17px * var(--k,1))}.card-foot{font-size:7px}.hm-feature footer{padding-bottom:9px}}
+	@media(max-height:500px) and (min-width:601px){.marquee{padding-top:17px;padding-bottom:9px}.heading h2{font-size:22px!important}.tickets{padding:12px;gap:12px}.scene{height:90px}.assistant{height:88px;bottom:0}.hero-pearl{height:83px;width:83px;top:3px}.hero-pearl strong{font-size:23px}.spin-stub strong{font-size:20px}.ticket-body{padding:9px 12px}.ticket h3{font-size:17px!important}.formula{margin:7px 0}.ticket p{font-size:11px;margin-bottom:6px}.ticket-divider{margin:6px -12px;padding:5px 12px}.enter{padding:6px 9px}.enter strong{font-size:calc(17px * var(--k,1) * var(--fit,1))}.card-foot{font-size:7px}.hm-feature footer{padding-bottom:9px}}
 	@media(prefers-reduced-motion:reduce){.hero-pearl{animation:none}}
-	@media(max-height:420px){.hm-feature{max-height:calc(100dvh - 40px)}.marquee{padding:9px 12px;gap:8px}.heading .eyebrow,.heading p{display:none}.heading h2{font-size:18px!important}.amount{padding:3px 5px;gap:1px;font-size:8px}.amount :global(.amount){font-size:calc(14px * var(--ka,1))}.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.scene,.formula,.ticket p,.watch-range,.ticket-divider,.card-foot{display:none}.ticket-body{padding:8px}.ticket h3{font-size:13px!important;margin-bottom:6px}.enter{flex-direction:column;gap:3px;padding:5px}.enter span{font-size:9px}.enter strong{font-size:calc(15px * var(--k,1))}.hm-feature footer{padding:0 10px 7px;font-size:9px}.hm-feature footer strong{font-size:11px}.hm-feature footer span{display:none}}
+	@media(max-height:420px){.hm-feature{max-height:calc(100dvh - 40px)}.marquee{padding:9px 12px;gap:8px}.heading .eyebrow,.heading p{display:none}.heading h2{font-size:18px!important}.amount{padding:3px 5px;gap:1px;font-size:8px}.amount :global(.amount){font-size:calc(14px * var(--ka,1))}.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.scene,.formula,.ticket p,.watch-range,.ticket-divider,.card-foot{display:none}.ticket-body{padding:8px}.ticket h3{font-size:13px!important;margin-bottom:6px}.enter{flex-direction:column;gap:3px;padding:5px}.enter span{font-size:9px}.enter strong{font-size:calc(15px * var(--k,1) * var(--fit,1))}.hm-feature footer{padding:0 10px 7px;font-size:9px}.hm-feature footer strong{font-size:11px}.hm-feature footer span{display:none}}
 	/* Fishnet Fatale: four tickets (Delft had two). D9: every BUY above the panel's visible bottom at 1000x452,
 	   1440x900 and on phones; landscape keeps four columns, phones go two by two. These come last so they win. */
 	@media(max-height:620px) and (min-width:601px){
@@ -139,7 +157,7 @@
 		.spin-stub{left:auto;right:6px;bottom:6px;padding:1px 6px}.spin-stub strong{font-size:15px}
 		.ticket-body{padding:6px 9px}.ticket h3{font-size:15px!important;margin-bottom:4px}.watch-range{padding:3px 6px;font-size:9px}
 		.watch-range strong{font-size:12px}.ticket p{display:none}.ticket-divider{margin:4px -9px;padding:2px 9px}
-		.enter{padding:4px 8px}.enter strong{font-size:calc(14px * var(--k,1))}.card-foot{margin-top:3px;font-size:7px}
+		.enter{padding:4px 8px}.enter strong{font-size:calc(14px * var(--k,1) * var(--fit,1))}.card-foot{margin-top:3px;font-size:7px}
 		.extra{margin:0 12px 6px;padding:5px 12px;gap:10px}.extra p{display:none}.extra h3{font-size:14px}.extra-toggle{padding:5px 10px;min-width:96px;font-size:12px}
 		.hm-feature footer{padding:0 12px 6px;font-size:9px}.hm-feature footer span{display:none}
 	}
@@ -149,7 +167,7 @@
 		.scene{height:84px}.assistant{display:none}.hero-pearl{width:62px;height:62px;top:6px;left:6%}.hero-pearl strong{font-size:16px}.show-tag{display:none}
 		.spin-stub{left:auto;right:5px;bottom:5px;padding:1px 6px}.spin-stub strong{font-size:15px}
 		.ticket-body{padding:7px 9px}.ticket h3{font-size:15px!important;margin-bottom:5px}.watch-range{padding:3px 6px;font-size:8px}.watch-range strong{font-size:11px}
-		.ticket p{display:none}.ticket-divider{margin:5px -9px;padding:3px 9px}.enter{padding:5px 7px}.enter span{font-size:10px}.enter strong{font-size:calc(14px * var(--k,1))}
+		.ticket p{display:none}.ticket-divider{margin:5px -9px;padding:3px 9px}.enter{padding:5px 7px}.enter span{font-size:10px}.enter strong{font-size:calc(14px * var(--k,1) * var(--fit,1))}
 		.card-foot{font-size:7px}
 		.marquee{padding:14px 12px 10px}.heading h2{font-size:21px!important;white-space:nowrap}.heading p{display:none}
 		.extra{grid-template-columns:1fr auto auto;text-align:left;gap:8px;margin:0 10px 10px;padding:8px 10px}.extra p{display:none}

@@ -13,7 +13,7 @@ import type { socialTerms } from './socialTerms';
  *
  * Each text says what the control looks like (its shape and mark, never its colour: the bar's placeholder kit
  * will be repainted), where it sits in landscape and, in brackets, where it sits on tall screens. Texts may carry
- * {buy} {balance} {win} {bet} {start} {info} {paytable} {settings} {min} {max} {fg} {sfg} {free}, filled by
+ * {buy} {balance} {win} {bet} {start} {info} {paytable} {settings} {min} {max} {fg} {sfg} {free} {extra}, filled by
  * ModalGameRules with the bar's own labels in that language, the autoplay range and the feature names (which
  * stay in English everywhere, as on the intro cards).
  *
@@ -70,7 +70,7 @@ const english = (T: Terms, social: boolean): ControlsText => ({
 	controls: {
 		buy: [
 			T.buyBonusName,
-			`The upright sign at the left end of the bar, standing beside the console, with {buy} written on it (on tall screens, at the right end of the button row). Opens the feature menu, where {fg} or {sfg} can be ${T.bought} outright for the stated multiple of your ${T.bet}; the amount is shown before you confirm, and the ${T.bet} can still be changed in that menu. It is dimmed while a round is playing and hidden during {free}.`,
+			`The upright sign at the left end of the bar, standing beside the console, with {buy} written on it (on tall screens, at the right end of the button row). Opens the feature menu, where {fg} or {sfg} can be ${T.bought} outright for the stated multiple of your ${T.bet}; the amount is shown before you confirm, and the ${T.bet} can still be changed in that menu. It is dimmed while a round is playing and hidden during {free}. While {extra} is on, the sign shows ON instead, and pressing it turns {extra} off.`,
 		],
 		menu: [
 			'Menu',
@@ -117,7 +117,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Das aufrechte Schild am linken Ende der Leiste, neben der Konsole, mit der Aufschrift {buy} (im Hochformat am rechten Ende der Tastenreihe). Öffnet das Feature-Menü, in dem {fg} oder {sfg} direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden können; der Betrag wird vor der Bestätigung angezeigt, und der Einsatz lässt sich in diesem Menü noch ändern. Während einer Runde ist es abgeblendet, während der {free} ausgeblendet.',
+				'Das aufrechte Schild am linken Ende der Leiste, neben der Konsole, mit der Aufschrift {buy} (im Hochformat am rechten Ende der Tastenreihe). Öffnet das Feature-Menü, in dem {fg} oder {sfg} direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden können; der Betrag wird vor der Bestätigung angezeigt, und der Einsatz lässt sich in diesem Menü noch ändern. Während einer Runde ist es abgeblendet, während der {free} ausgeblendet. Solange der Modus {extra} eingeschaltet ist, zeigt das Schild ON; ein Druck darauf schaltet den Modus {extra} aus.',
 			],
 			menu: [
 				'Menü',
@@ -162,7 +162,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Comprar bono',
-				'El cartel vertical del extremo izquierdo de la barra, junto a la consola, con {buy} escrito (en pantallas verticales, en el extremo derecho de la fila de botones). Abre el menú de funciones, donde {fg} o {sfg} pueden comprarse directamente por el múltiplo indicado de tu apuesta; el importe se muestra antes de confirmar y la apuesta aún puede cambiarse en ese menú. Se atenúa mientras se juega una ronda y se oculta durante los {free}.',
+				'El cartel vertical del extremo izquierdo de la barra, junto a la consola, con {buy} escrito (en pantallas verticales, en el extremo derecho de la fila de botones). Abre el menú de funciones, donde {fg} o {sfg} pueden comprarse directamente por el múltiplo indicado de tu apuesta; el importe se muestra antes de confirmar y la apuesta aún puede cambiarse en ese menú. Se atenúa mientras se juega una ronda y se oculta durante los {free}. Mientras el modo {extra} está activado, el cartel muestra ON y al pulsarlo se desactiva el modo {extra}.',
 			],
 			menu: [
 				'Menú',
@@ -207,7 +207,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'Le panneau vertical à l’extrémité gauche de la barre, à côté de la console, portant l’inscription {buy} (sur écran vertical, au bout droit de la rangée de boutons). Ouvre le menu des fonctions, où {fg} ou {sfg} peuvent être achetés directement pour le multiple indiqué de votre mise ; le montant est affiché avant la confirmation et la mise peut encore être modifiée dans ce menu. Il est atténué pendant une partie et masqué pendant les {free}.',
+				'Le panneau vertical à l’extrémité gauche de la barre, à côté de la console, portant l’inscription {buy} (sur écran vertical, au bout droit de la rangée de boutons). Ouvre le menu des fonctions, où {fg} ou {sfg} peuvent être achetés directement pour le multiple indiqué de votre mise ; le montant est affiché avant la confirmation et la mise peut encore être modifiée dans ce menu. Il est atténué pendant une partie et masqué pendant les {free}. Tant que le mode {extra} est activé, le panneau affiche ON et un appui dessus désactive le mode {extra}.',
 			],
 			menu: [
 				'Menu',
@@ -252,7 +252,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'A placa vertical na ponta esquerda da barra, ao lado do console, com {buy} escrito (em telas verticais, na ponta direita da fileira de botões). Abre o menu de recursos, onde {fg} ou {sfg} podem ser comprados diretamente pelo múltiplo indicado da sua aposta; o valor é mostrado antes de confirmar e a aposta ainda pode ser alterada nesse menu. Fica esmaecida durante uma rodada e oculta durante as {free}.',
+				'A placa vertical na ponta esquerda da barra, ao lado do console, com {buy} escrito (em telas verticais, na ponta direita da fileira de botões). Abre o menu de recursos, onde {fg} ou {sfg} podem ser comprados diretamente pelo múltiplo indicado da sua aposta; o valor é mostrado antes de confirmar e a aposta ainda pode ser alterada nesse menu. Fica esmaecida durante uma rodada e oculta durante as {free}. Enquanto o modo {extra} está ligado, a placa mostra ON e tocar nela desliga o modo {extra}.',
 			],
 			menu: [
 				'Menu',
@@ -297,7 +297,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Pionowy szyld na lewym końcu paska, obok konsoli, z napisem {buy} (na ekranie pionowym na prawym końcu rzędu przycisków). Otwiera menu funkcji, w którym {fg} lub {sfg} można kupić bezpośrednio za podaną wielokrotność zakładu; kwota jest pokazywana przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy jest przygaszony, a w trakcie DARMOWYCH OBROTÓW ukryty.',
+				'Pionowy szyld na lewym końcu paska, obok konsoli, z napisem {buy} (na ekranie pionowym na prawym końcu rzędu przycisków). Otwiera menu funkcji, w którym {fg} lub {sfg} można kupić bezpośrednio za podaną wielokrotność zakładu; kwota jest pokazywana przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy jest przygaszony, a w trakcie DARMOWYCH OBROTÓW ukryty. Gdy tryb {extra} jest włączony, szyld pokazuje ON, a naciśnięcie go wyłącza tryb {extra}.',
 			],
 			menu: [
 				'Menu',
@@ -342,7 +342,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Вертикальная вывеска на левом конце панели, рядом с консолью, с надписью {buy} (на вертикальном экране — на правом конце ряда кнопок). Открывает меню функций, где {fg} или {sfg} можно купить сразу за указанное кратное ставки; сумма показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда она приглушена, во время БЕСПЛАТНЫХ ВРАЩЕНИЙ скрыта.',
+				'Вертикальная вывеска на левом конце панели, рядом с консолью, с надписью {buy} (на вертикальном экране — на правом конце ряда кнопок). Открывает меню функций, где {fg} или {sfg} можно купить сразу за указанное кратное ставки; сумма показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда она приглушена, во время БЕСПЛАТНЫХ ВРАЩЕНИЙ скрыта. Пока включён режим {extra}, на вывеске горит ON, а нажатие на неё выключает режим {extra}.',
 			],
 			menu: [
 				'Меню',
@@ -387,7 +387,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucunda, konsolun yanında duran ve üzerinde {buy} yazan dik tabela (dikey ekranlarda düğme sırasının sağ ucunda). Özellik menüsünü açar; burada {fg} veya {sfg}, bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir; tutar onaydan önce gösterilir ve bahis o menüde hâlâ değiştirilebilir. Bir tur oynanırken soluklaşır, {free} sırasında gizlenir.',
+				'Çubuğun sol ucunda, konsolun yanında duran ve üzerinde {buy} yazan dik tabela (dikey ekranlarda düğme sırasının sağ ucunda). Özellik menüsünü açar; burada {fg} veya {sfg}, bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir; tutar onaydan önce gösterilir ve bahis o menüde hâlâ değiştirilebilir. Bir tur oynanırken soluklaşır, {free} sırasında gizlenir. {extra} modu açıkken tabelada ON yazar ve tabelaya basmak {extra} modunu kapatır.',
 			],
 			menu: [
 				'Menü',
@@ -432,7 +432,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Pystykyltti palkin vasemmassa päässä konsolin vieressä, siinä teksti {buy} (pystynäytöllä painikerivin oikeassa päässä). Avaa ominaisuusvalikon, josta {fg} tai {sfg} voidaan ostaa suoraan ilmoitetulla panoksen kerrannaisella; summa näytetään ennen vahvistusta, ja panosta voi vielä muuttaa siinä valikossa. Se on himmennetty kierroksen aikana ja piilotettu ILMAISKIERROSTEN aikana.',
+				'Pystykyltti palkin vasemmassa päässä konsolin vieressä, siinä teksti {buy} (pystynäytöllä painikerivin oikeassa päässä). Avaa ominaisuusvalikon, josta {fg} tai {sfg} voidaan ostaa suoraan ilmoitetulla panoksen kerrannaisella; summa näytetään ennen vahvistusta, ja panosta voi vielä muuttaa siinä valikossa. Se on himmennetty kierroksen aikana ja piilotettu ILMAISKIERROSTEN aikana. Kun {extra}-tila on päällä, kyltissä lukee ON, ja sen painaminen kytkee {extra}-tilan pois.',
 			],
 			menu: [
 				'Valikko',
@@ -477,7 +477,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Papan tegak di ujung kiri bilah, di samping konsol, bertuliskan {buy} (di layar tegak, di ujung kanan baris tombol). Membuka menu fitur, tempat {fg} atau {sfg} dapat dibeli langsung seharga kelipatan taruhan Anda yang tertera; jumlahnya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih dapat diubah di menu itu. Papan ini diredupkan selama ronde berlangsung dan disembunyikan selama {free}.',
+				'Papan tegak di ujung kiri bilah, di samping konsol, bertuliskan {buy} (di layar tegak, di ujung kanan baris tombol). Membuka menu fitur, tempat {fg} atau {sfg} dapat dibeli langsung seharga kelipatan taruhan Anda yang tertera; jumlahnya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih dapat diubah di menu itu. Papan ini diredupkan selama ronde berlangsung dan disembunyikan selama {free}. Selama mode {extra} aktif, papan menampilkan ON dan menekannya akan mematikan mode {extra}.',
 			],
 			menu: [
 				'Menu',
@@ -522,7 +522,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Tấm biển dựng đứng ở đầu trái của thanh, bên cạnh bảng điều khiển, có dòng chữ {buy} (trên màn hình dọc, ở đầu phải của hàng nút). Mở menu tính năng, nơi có thể mua trực tiếp {fg} hoặc {sfg} với bội số tiền cược đã nêu; số tiền được hiển thị trước khi bạn xác nhận, và vẫn có thể đổi tiền cược trong menu đó. Biển mờ đi khi đang chơi một vòng và bị ẩn trong {free}.',
+				'Tấm biển dựng đứng ở đầu trái của thanh, bên cạnh bảng điều khiển, có dòng chữ {buy} (trên màn hình dọc, ở đầu phải của hàng nút). Mở menu tính năng, nơi có thể mua trực tiếp {fg} hoặc {sfg} với bội số tiền cược đã nêu; số tiền được hiển thị trước khi bạn xác nhận, và vẫn có thể đổi tiền cược trong menu đó. Biển mờ đi khi đang chơi một vòng và bị ẩn trong {free}. Khi chế độ {extra} đang bật, biển hiển thị ON và nhấn vào biển sẽ tắt chế độ {extra}.',
 			],
 			menu: [
 				'Menu',
@@ -567,7 +567,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端、コンソールの横に立つ縦長の看板で、{buy} と書かれています（縦画面ではボタン列の右端）。機能メニューを開き、{fg} または {sfg} を表示された倍率のベット額で直接購入できます。金額は確定前に表示され、ベット額はそのメニューでも変更できます。ラウンド中は暗く表示され、{free} 中は非表示になります。',
+				'バーの左端、コンソールの横に立つ縦長の看板で、{buy} と書かれています（縦画面ではボタン列の右端）。機能メニューを開き、{fg} または {sfg} を表示された倍率のベット額で直接購入できます。金額は確定前に表示され、ベット額はそのメニューでも変更できます。ラウンド中は暗く表示され、{free} 中は非表示になります。{extra} モードがオンの間は看板に ON と表示され、看板を押すと {extra} モードがオフになります。',
 			],
 			menu: [
 				'メニュー',
@@ -609,7 +609,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바의 왼쪽 끝, 콘솔 옆에 세워진 세로 간판으로 {buy}라고 적혀 있습니다(세로 화면에서는 버튼 줄의 오른쪽 끝). 기능 메뉴를 열어 {fg} 또는 {sfg}를 표시된 베팅 배수로 바로 구매할 수 있습니다. 금액은 확인 전에 표시되며, 베팅 금액은 그 메뉴에서도 바꿀 수 있습니다. 라운드 진행 중에는 어둡게 표시되고 {free} 중에는 숨겨집니다.',
+				'바의 왼쪽 끝, 콘솔 옆에 세워진 세로 간판으로 {buy}라고 적혀 있습니다(세로 화면에서는 버튼 줄의 오른쪽 끝). 기능 메뉴를 열어 {fg} 또는 {sfg}를 표시된 베팅 배수로 바로 구매할 수 있습니다. 금액은 확인 전에 표시되며, 베팅 금액은 그 메뉴에서도 바꿀 수 있습니다. 라운드 진행 중에는 어둡게 표시되고 {free} 중에는 숨겨집니다. {extra} 모드가 켜져 있는 동안에는 간판에 ON이 표시되며, 간판을 누르면 {extra} 모드가 꺼집니다.',
 			],
 			menu: [
 				'메뉴',
@@ -651,7 +651,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'購買獎勵',
-				'下注列左端、主控台旁直立的招牌，上面寫著 {buy}（直式畫面在按鈕列的右端）。開啟功能選單，可依標示的押注倍數直接購買 {fg} 或 {sfg}；確認前會顯示金額，押注也仍可在該選單中更改。回合進行中會變暗，{free} 期間隱藏。',
+				'下注列左端、主控台旁直立的招牌，上面寫著 {buy}（直式畫面在按鈕列的右端）。開啟功能選單，可依標示的押注倍數直接購買 {fg} 或 {sfg}；確認前會顯示金額，押注也仍可在該選單中更改。回合進行中會變暗，{free} 期間隱藏。{extra} 模式開啟時，招牌改顯示 ON；按下招牌即關閉 {extra} 模式。',
 			],
 			menu: [
 				'選單',
@@ -691,7 +691,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'اللافتة القائمة عند الطرف الأيسر من الشريط، بجوار لوحة التحكم، ومكتوب عليها {buy} (في الشاشات الطولية: عند الطرف الأيمن من صف الأزرار). تفتح قائمة الميزات، حيث يمكن شراء {fg} أو {sfg} مباشرة بالمضاعف المذكور من رهانك؛ يظهر المبلغ قبل التأكيد، ويمكن تغيير الرهان في تلك القائمة. تُعتَّم أثناء الجولة وتُخفى خلال الدورات المجانية.',
+				'اللافتة القائمة عند الطرف الأيسر من الشريط، بجوار لوحة التحكم، ومكتوب عليها {buy} (في الشاشات الطولية: عند الطرف الأيمن من صف الأزرار). تفتح قائمة الميزات، حيث يمكن شراء {fg} أو {sfg} مباشرة بالمضاعف المذكور من رهانك؛ يظهر المبلغ قبل التأكيد، ويمكن تغيير الرهان في تلك القائمة. تُعتَّم أثناء الجولة وتُخفى خلال الدورات المجانية. أثناء تشغيل وضع {extra} تعرض اللافتة ON، والضغط عليها يوقف وضع {extra}.',
 			],
 			menu: [
 				'القائمة',
@@ -736,7 +736,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ छोर पर, कंसोल के पास खड़ा बोर्ड, जिस पर {buy} लिखा है (लंबी स्क्रीन पर बटन पंक्ति के दाएँ छोर पर)। फ़ीचर मेनू खोलता है, जहाँ {fg} या {sfg} को आपके दांव के बताए गए गुणज पर सीधे खरीदा जा सकता है; पुष्टि से पहले राशि दिखाई जाती है, और उस मेनू में दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधला रहता है और {free} के दौरान छिपा रहता है।',
+				'बार के बाएँ छोर पर, कंसोल के पास खड़ा बोर्ड, जिस पर {buy} लिखा है (लंबी स्क्रीन पर बटन पंक्ति के दाएँ छोर पर)। फ़ीचर मेनू खोलता है, जहाँ {fg} या {sfg} को आपके दांव के बताए गए गुणज पर सीधे खरीदा जा सकता है; पुष्टि से पहले राशि दिखाई जाती है, और उस मेनू में दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधला रहता है और {free} के दौरान छिपा रहता है। जब {extra} मोड चालू हो, बोर्ड पर ON दिखता है, और उसे दबाने से {extra} मोड बंद हो जाता है।',
 			],
 			menu: [
 				'मेनू',

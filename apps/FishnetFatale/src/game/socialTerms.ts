@@ -25,6 +25,9 @@ export const socialTerms = () => {
 		// ── the stake ──
 		bet: social ? 'amount' : 'bet', // "your bet" / "your amount"
 		totalBet: social ? 'total amount' : 'total bet',
+		// what wins and the cap are multiples of: the stake chosen with − and +, before a FRONT ROW or show price
+		// (12-13 self-check [24]/[25]: the bar's BET plate shows the price, so "total bet" over-stated them)
+		baseBet: social ? 'base amount' : 'base bet',
 		betLevel: social ? 'amount level' : 'bet level',
 		betLevels: social ? 'amount levels' : 'bet levels',
 		betMenu: social ? 'play menu' : 'bet menu',

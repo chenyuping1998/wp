@@ -154,30 +154,28 @@ export default {
 		src: new URL('../../assets/sprites/dragonArt/ticker.png', import.meta.url).href,
 		preload: true,
 	},
+	// 12-13 self-check: these five still preloaded Delft's paintings (tulip sack, blue/gold discs, Delft strip) that
+	// nothing draws: MummyBar draws the kit itself. uiTheme's default-layout slots keep the keys, now on this
+	// game's kit parts and not preloaded, so nothing downloads them.
 	mgUiBuyBonus: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/buybonus.png', import.meta.url).href,
-		preload: true,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.png', import.meta.url).href,
 	},
 	mgUiBuyBonusLit: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/buybonus_lit.png', import.meta.url).href,
-		preload: true,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag_lit.png', import.meta.url).href,
 	},
 	mgUiBarStrip: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/bar_strip.png', import.meta.url).href,
-		preload: true,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/console.png', import.meta.url).href,
 	},
 	mgUiButton: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/button.png', import.meta.url).href,
-		preload: true,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round.png', import.meta.url).href,
 	},
 	mgUiButtonOn: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/button_lit.png', import.meta.url).href,
-		preload: true,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.png', import.meta.url).href,
 	},
 	mgTotalPlate1: {
 		type: 'sprite',
