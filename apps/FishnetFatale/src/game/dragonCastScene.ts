@@ -233,8 +233,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 		/** Release point (prop tip) in the parent's space, for the bolt and pearl effects. */
 		getGazeAnchors() {
 			// a drawing on show gives its own hand (castDrawn.ts); otherwise the rig's release point
-			const rel = cast.release;
-			const hand = drawnNow?.hand;
+			const rel = cast.release, hand = drawnNow?.hand;
 			const p = hand ? { x: hand.x * figure.scale.x, y: hand.y } : canvasPoint(rel.slot, rel.drawing, rel.x, rel.y);
 			const point = (q: { x: number; y: number }) => ({ x: root.x + q.x * root.scale.x, y: root.y + q.y * root.scale.y });
 			const l = point({ x: p.x - 5, y: p.y }), r = point({ x: p.x + 5, y: p.y });

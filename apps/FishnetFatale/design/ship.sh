@@ -48,6 +48,12 @@ checks() {
               "Delft" "DELFT" "Tulip" "TULIP" "tulip" "Bulb" "BULB" "bulb" "Canal" "CANAL" "Painter" "PAINTER" "Guilder" "GUILDER" "Windmill" "WINDMILL" "Medallion" "MEDALLION"; do
     # 11-25: renamed Delft Tulips (Aztec theme dropped); 12-13: Fishnet Fatale — no Delft word may ship either
     local n=$(rg -o --glob "*.html" --glob "*.js" --glob "*.json" "$term" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
+    # the perfume atomizer's squeeze bulb (H3's dev description, never on screen) is not a Delft tulip bulb;
+    # only that exact sentence is let through
+    if [[ "$term" == "bulb" ]]; then
+      local atomizer=$(rg -o --glob "*.html" --glob "*.js" --glob "*.json" "Perfume atomizer: the bulb is squeezed" $OUT/frontend 2>/dev/null | wc -l | tr -d ' ')
+      n=$((n - atomizer))
+    fi
     [[ "$n" != "0" ]] && { print "  FAIL: '$term' x$n in the upload frontend"; fail=1; }
   done
   local hosts=$(rg -o --glob "*.html" --glob "*.js" "localhost:[0-9]+|stub\.local|mock\.local" $OUT/frontend | sort -u)
@@ -57,9 +63,9 @@ checks() {
   grep -rqE "2\.5e4|25000" $OUT/frontend/_app 2>/dev/null \
     || { print "  FAIL: 25,000x cap not present in the shipped bundle"; fail=1; }
   # the shipped cast is the packed final revision (AGENTS.md: same final revision everywhere). Fishnet Fatale keeps its
-  # own manifest at design/cast/runtime-manifest.json; until the new cast is built this FAILS (the Delft cast must
-  # never pass as ours)
-  local castman=$APP/design/cast/runtime-manifest.json
+  # own manifest at design/cast_fishnet/runtime-manifest.json (build_runtime.py); a missing one FAILS (the Delft cast
+  # must never pass as ours)
+  local castman=$APP/design/cast_fishnet/runtime-manifest.json
   if [[ ! -f $castman ]]; then print "  FAIL: no Fishnet Fatale cast manifest ($castman) - the cast is not built yet"; fail=1
   else
     for k in mg fg; do

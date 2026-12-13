@@ -77,6 +77,8 @@ const declared = new Set([
 ]);
 const declarationPatterns = [
 	/\b(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)/g,
+	// the second declarator of `const a = x, b = y;` (12-13: `const rel = cast.release, hand = drawnNow?.hand`)
+	/\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=[^;\n]*?,\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,
 	/\bimport\s+([A-Za-z_$][\w$]*)/g,
 	/\bimport\s+(?:type\s+)?\{([^}]*)\}/g,
 	/\bexport\s+(?:type\s+)?\{([^}]*)\}/g,
