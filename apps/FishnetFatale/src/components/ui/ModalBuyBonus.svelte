@@ -31,6 +31,21 @@
 	// self-check 12-13: the length guess (--k) still let a 16-character social price (50,000,000.00 GC) run 30 px off
 	// the PLAY button on the four-across 1440x900 cards. Measure it: a price that does not fit beside PLAY goes under it
 	// (the whole button width), and only if it still does not fit does it shrink (--fit). Re-measured on resize / new price.
+	// A show name that is wider than its card (MIDNIGHT GALA at 320 px wide: the last A sat on the card's border, 12-13
+	// self-check) shrinks just enough to fit; every name that already fits keeps the size the layout gives it.
+	const fitTitle=(node:HTMLElement)=>{
+		const card=node.parentElement as HTMLElement;let lastWidth=-1,frame=0;
+		const fit=()=>{
+			node.style.removeProperty('font-size');
+			if(node.scrollWidth<=node.clientWidth+1)return;
+			const size=parseFloat(getComputedStyle(node).fontSize);
+			node.style.setProperty('font-size',`${Math.max(10,Math.floor(size*(node.clientWidth-2)/node.scrollWidth*10)/10)}px`,'important');
+		};
+		const later=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};
+		const observer=new ResizeObserver(()=>{if(card.clientWidth!==lastWidth){lastWidth=card.clientWidth;later();}});
+		observer.observe(card);document.fonts?.ready.then(later);
+		return{destroy:()=>{observer.disconnect();cancelAnimationFrame(frame);}};
+	};
 	const fitPrice=(node:HTMLElement,_price:string)=>{
 		const button=node.parentElement as HTMLElement;let lastWidth=-1,frame=0;
 		const fit=()=>{
@@ -91,7 +106,7 @@
 							<div class="spin-stub"><strong>{buySpins(key)}</strong><span>FREE SPINS</span></div>
 						</div>
 						<div class="ticket-body">
-							<h3>{BUY_MODE_NAME[key]}</h3>
+							<h3 use:fitTitle>{BUY_MODE_NAME[key]}</h3>
 							<div class="watch-range">CHIP VALUES <strong>×{min} – ×{max}</strong></div>
 							<p>{LINE[key]}</p>
 							<div class="ticket-divider"><span></span><b>{mode.costMultiplier}× {social?'AMOUNT':'BET'}</b><span></span></div>
