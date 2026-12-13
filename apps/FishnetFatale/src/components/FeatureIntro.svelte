@@ -18,6 +18,7 @@
 	// punctuation, never end one on an opening bracket, never split a Latin word or number glued into CJK text.
 	// Only these bodies wrap with breakWords, so pixi's hook changes no other text in the game.
 	const NO_LINE_START = '，。、：；！？）」』〉》】ー・…％', NO_LINE_END = '（「『〈《【', LATIN = /[A-Za-z0-9×]/;
+	const CJK = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
 	CanvasTextMetrics.canBreakChars = (char: string, next: string) =>
 		!NO_LINE_START.includes(next) && !NO_LINE_END.includes(char) && !(LATIN.test(char) && LATIN.test(next));
 
@@ -147,7 +148,7 @@
 					wordWrap: true,
 					// 12-13 self-check: Japanese / Chinese have no spaces, so the whole body was one token and ran out past the
 					// card at 390x844; CJK text may break between characters, everything else still breaks between words only
-					breakWords: /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(panel.body),
+					breakWords: CJK.test(panel.body),
 					wordWrapWidth: cardW * (stacked ? 0.46 : 0.8),
 				}}
 			/>
