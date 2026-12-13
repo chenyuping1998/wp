@@ -164,9 +164,10 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 	function toIdle() { state.setAnimation(0, 'idle', true); }
 	const api = {
 		root, state, skeleton, update, kind,
-		/** ink box at rest (idle) and over the acts the game plays */
+		/** ink box at rest (idle) and over every clip the side figure plays (Fishnet 12-13: the drawn kiss and the
+		 *  finale reach toward the board, so the view places the figure by this box's inner edge, not the idle's) */
 		rest: extentsOf('idle'),
-		reach: ['idle', 'cast', 'ready', 'ready_loop', 'transform'].map(extentsOf).reduce((a, b) => ({ minX: Math.min(a.minX, b.minX), maxX: Math.max(a.maxX, b.maxX), minY: Math.min(a.minY, b.minY), maxY: Math.max(a.maxY, b.maxY) })),
+		reach: ['idle', 'cast', 'cast_empty', 'ready', 'ready_loop', 'transform', 'win_big', 'win_big_loop', 'win_big_end'].map(extentsOf).reduce((a, b) => ({ minX: Math.min(a.minX, b.minX), maxX: Math.max(a.maxX, b.maxX), minY: Math.min(a.minY, b.minY), maxY: Math.max(a.maxY, b.maxY) })),
 		hipDepth: ORIGIN.y - cast.hipY,
 		inspect(name: string, seconds: number) {
 			if (!import.meta.env.DEV || !data.findAnimation(name)) return;

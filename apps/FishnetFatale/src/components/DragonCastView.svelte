@@ -56,7 +56,10 @@
 		} else {
 			const scale = props.figureHeight / height;
 			scene.root.scale.set(scale);
-			scene.root.position.set(BOARD_SIZES.width + frameRight(props.mode === 'fg' ? 'fg' : 'mg') + GAP - rest.minX * scale, BOARD_SIZES.height + FEET_BELOW_BOARD);
+			// the inner edge of everything the figure does (a hand blowing a kiss toward the board), not just the idle
+			// (cast-never-overlaps-board): the drawn acts' ink boxes are in scene.reach
+			const inner = Math.min(rest.minX, scene.reach.minX);
+			scene.root.position.set(BOARD_SIZES.width + frameRight(props.mode === 'fg' ? 'fg' : 'mg') + GAP - inner * scale, BOARD_SIZES.height + FEET_BELOW_BOARD);
 			scene.root.mask = null; if (clip) clip.visible = false;
 		}
 	});
