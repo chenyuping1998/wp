@@ -111,12 +111,12 @@
 		{
 			name: 'Base game',
 			price: `1× ${T.bet}`,
-			text: `Every spin. ${minPayingCount}+ of a symbol anywhere ${T.pays}, chains continue until nothing more does, chips multiply a spin that won, and ${fs.trigger}+ Starburst Signs award ${fs.spins} Free Spins.`,
+			text: `Every spin. ${minPayingCount}+ of a symbol anywhere ${T.pays}, chains continue until nothing more does, chips multiply a spin that won, and ${fs.trigger}+ Neon Stars award ${fs.spins} Free Spins.`,
 		},
 		{
 			name: extraName,
 			price: `${config.betModes?.ante?.cost}× ${T.bet}`,
-			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Starburst Signs land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Turn it off in the same menu.`,
+			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Neon Stars land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Turn it off in the same menu.`,
 		},
 		// Fishnet Fatale: the four shows, cheapest first, each with the confirmation dialog's own text
 		...BUY_MODE_ORDER.map((key) => ({
@@ -130,7 +130,7 @@
 	type BetMode = { cost?: number; rtp?: number; max_win?: number };
 	const modeRows = (
 		[
-			['Base game', 'base', `Every spin — or land ${fs.trigger} or more Starburst Signs`],
+			['Base game', 'base', `Every spin — or land ${fs.trigger} or more Neon Stars`],
 			[extraName, 'ante', `Every spin at ${config.betModes?.ante?.cost}× with ${extraName} on`],
 			...BUY_MODE_ORDER.map((key) => [BUY_MODE_NAME[key], key, `${entryVerb} for ${config.betModes[key].cost}× — ${buySpins(key)} Free Spins`] as const),
 		] as const
@@ -233,7 +233,7 @@
 				<p>
 					When the chain has finished, <strong>if the spin had a win from the chain</strong>, that
 					chain win is multiplied by the sum of every chip on the board. If the spin had no chain win
-					(nothing, or only a Starburst Sign {T.payout}), the chips add nothing.
+					(nothing, or only a Neon Star {T.payout}), the chips add nothing.
 				</p>
 			</section>
 
@@ -256,13 +256,13 @@
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Starburst Sign &mdash; Scatter</h3>
+				<h3><span class="wp-accent-bar"></span>Neon Star &mdash; Scatter</h3>
 				<p>
-					The Starburst Sign can land anywhere and is never removed by a chain. If {scatterPays[0]?.count ?? 4}
+					The Neon Star can land anywhere and is never removed by a chain. If {scatterPays[0]?.count ?? 4}
 					or more are on the board when the chain ends they {T.pay}
 					{#each scatterPays as pay, i (pay.count)}{i > 0 ? (i === scatterPays.length - 1 ? ' or ' : ', ') : ''}{pay.value}&times;
 						for {pay.count === topScatter ? `${pay.count} or more` : pay.count}{/each}
-					the {T.totalBet}. This {T.payout} is never multiplied by a chip. {fs.trigger} or more Starburst Signs in
+					the {T.totalBet}. This {T.payout} is never multiplied by a chip. {fs.trigger} or more Neon Stars in
 					the base game award <strong>{fs.spins} Free Spins</strong>.
 				</p>
 			</section>
@@ -270,17 +270,17 @@
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>Retriggers</h3>
 				<p>
-					During Free Spins, {fs.retrigger} or more Starburst Signs on the board when a chain ends add
+					During Free Spins, {fs.retrigger} or more Neon Stars on the board when a chain ends add
 					<strong>{fs.retriggerSpins} more Free Spins</strong>. There is no maximum number of Free
 					Spins; the feature ends when its spins run out or the maximum win is reached. This applies to
-					Free Spins won with Starburst Signs and to rounds {T.bought} from the menu.
+					Free Spins won with Neon Stars and to rounds {T.bought} from the menu.
 				</p>
 			</section>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 				<p>
-					Instead of waiting for the Starburst Signs, you can {T.buy} direct entry into Free Spins from the
+					Instead of waiting for the Neon Stars, you can {T.buy} direct entry into Free Spins from the
 					feature menu. There are four shows:
 				</p>
 				<ul>
@@ -294,7 +294,7 @@
 					{/each}
 				</ul>
 				<p>
-					Every round {T.bought} from the menu opens with {fs.trigger} or more Starburst Signs on the board and
+					Every round {T.bought} from the menu opens with {fs.trigger} or more Neon Stars on the board and
 					plays like Free Spins won in the base game; retriggers add {fs.retriggerSpins} more Free Spins in every show.
 				</p>
 			</section>

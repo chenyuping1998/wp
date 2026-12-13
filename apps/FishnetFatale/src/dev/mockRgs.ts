@@ -222,8 +222,9 @@ export const installMockRgs = async () => {
 		// and ReplayIntro has nothing to hold.
 		if (url.includes('/bet/replay/')) {
 			const book = sequence[0];
-			console.log(`[mockRgs] serving replay of book id=${book.id} (${book.payoutMultiplier}x)`);
-			return json({ state: book.state, payoutMultiplier: book.payoutMultiplier });
+			console.log(`[mockRgs] serving replay of book id=${book.id} (${book.payoutMultiplier / 100}x)`);
+			// a plain multiplier like /wallet/play's round (books store hundredths)
+			return json({ state: book.state, payoutMultiplier: book.payoutMultiplier / 100 });
 		}
 
 		if (url.endsWith('/wallet/end-round')) {

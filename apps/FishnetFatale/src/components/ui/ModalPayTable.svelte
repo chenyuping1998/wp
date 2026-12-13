@@ -33,13 +33,13 @@
 		H1: 'Rhinestone Stiletto',
 		H2: 'Diamond Choker',
 		H3: 'Crystal Atomizer',
-		H4: 'Showroom Spotlight',
+		H4: 'Stage Light',
 		L1: 'Spade',
 		L2: 'Heart',
 		L3: 'Diamond',
 		L4: 'Club',
 		L5: 'Lucky Horseshoe',
-		S: 'Starburst Sign — Scatter',
+		S: 'Neon Star — Scatter',
 	};
 
 	// No W: a wild in a pay-anywhere game joins every symbol's count at once.
@@ -188,7 +188,7 @@
 				{pearlRules.max}&times;) can land anywhere and stay put; any number can be on the board and
 				their values add up. When the chain ends, a spin that won is multiplied by the sum of its
 				chips. In Free Spins the chips are added to a TOTAL MULTIPLIER that multiplies each winning
-				spin that has chips. Starburst Sign {T.payout}s are never multiplied. Max win is capped at
+				spin that has chips. Neon Star {T.payout}s are never multiplied. Max win is capped at
 				{maxWin.toLocaleString()}&times; {T.totalBet}.
 			</p>
 		</div>

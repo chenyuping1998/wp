@@ -5,7 +5,7 @@ import config from './config';
 import { pearlRules } from './pearlRules';
 
 // Fishnet Fatale ships six math modes (math-sdk fishnet_fatale v1, 2026-12-13): base play; FRONT ROW (math mode
-// `ante`, more Starburst Signs; wins and big-win tiers stay on the 1x bet); and four direct buys into FREE SPINS
+// `ante`, more Neon Stars; wins and big-win tiers stay on the 1x bet); and four direct buys into FREE SPINS
 // that differ in length and chips: MATINEE (10 spins), LATE SHOW (15), HEADLINER (15, about twice the chips) and
 // MIDNIGHT GALA (20, every chip ×10 or more). The keys are the math mode names upper-cased.
 //
@@ -127,11 +127,11 @@ export const MEDUSA_GAZE_BET_MODE_META: Record<string, BetModeData> = {
 			title: 'FRONT ROW',
 			get dialog() {
 				return pick(
-					`FRONT ROW costs ${anteCost}× your bet and brings more Starburst Signs, raising the chance to trigger FREE SPINS, at ${pct(config.betModes.ante.rtp)} RTP. Wins and big-win levels are still counted on your base bet. FRONT ROW stays on until you turn it off.`,
-					`FRONT ROW totals ${anteCost}× your amount and brings more Starburst Signs, raising the chance to trigger FREE SPINS, at ${pct(config.betModes.ante.rtp)} RTP. Wins are still counted on your base amount. FRONT ROW stays on until you turn it off.`,
+					`FRONT ROW costs ${anteCost}× your bet and brings more Neon Stars, raising the chance to trigger FREE SPINS, at ${pct(config.betModes.ante.rtp)} RTP. Wins and big-win levels are still counted on your base bet. FRONT ROW stays on until you turn it off.`,
+					`FRONT ROW totals ${anteCost}× your amount and brings more Neon Stars, raising the chance to trigger FREE SPINS, at ${pct(config.betModes.ante.rtp)} RTP. Wins are still counted on your base amount. FRONT ROW stays on until you turn it off.`,
 				);
 			},
-			description: 'More Starburst Signs: a higher chance of FREE SPINS.',
+			description: 'More Neon Stars: a higher chance of FREE SPINS.',
 			button: 'ACTIVATE',
 			betAmountLabel: 'FRONT ROW',
 			tickerIdle: 'FRONT ROW IS ON',

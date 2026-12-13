@@ -129,4 +129,30 @@
 	@media(max-height:500px) and (min-width:601px){.marquee{padding-top:17px;padding-bottom:9px}.heading h2{font-size:22px!important}.tickets{padding:12px;gap:12px}.scene{height:90px}.assistant{height:88px;bottom:0}.hero-pearl{height:83px;width:83px;top:3px}.hero-pearl strong{font-size:23px}.spin-stub strong{font-size:20px}.ticket-body{padding:9px 12px}.ticket h3{font-size:17px!important}.formula{margin:7px 0}.ticket p{font-size:11px;margin-bottom:6px}.ticket-divider{margin:6px -12px;padding:5px 12px}.enter{padding:6px 9px}.enter strong{font-size:calc(17px * var(--k,1))}.card-foot{font-size:7px}.hm-feature footer{padding-bottom:9px}}
 	@media(prefers-reduced-motion:reduce){.hero-pearl{animation:none}}
 	@media(max-height:420px){.hm-feature{max-height:calc(100dvh - 40px)}.marquee{padding:9px 12px;gap:8px}.heading .eyebrow,.heading p{display:none}.heading h2{font-size:18px!important}.amount{padding:3px 5px;gap:1px;font-size:8px}.amount :global(.amount){font-size:calc(14px * var(--ka,1))}.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.scene,.formula,.ticket p,.watch-range,.ticket-divider,.card-foot{display:none}.ticket-body{padding:8px}.ticket h3{font-size:13px!important;margin-bottom:6px}.enter{flex-direction:column;gap:3px;padding:5px}.enter span{font-size:9px}.enter strong{font-size:calc(15px * var(--k,1))}.hm-feature footer{padding:0 10px 7px;font-size:9px}.hm-feature footer strong{font-size:11px}.hm-feature footer span{display:none}}
+	/* Fishnet Fatale: four tickets (Delft had two). D9: every BUY above the panel's visible bottom at 1000x452,
+	   1440x900 and on phones; landscape keeps four columns, phones go two by two. These come last so they win. */
+	@media(max-height:620px) and (min-width:601px){
+		.marquee{padding:8px 16px 6px}.heading .eyebrow,.heading p{display:none}.heading h2{font-size:20px!important}
+		.amount{padding:3px 8px;gap:2px;font-size:9px}.amount :global(.amount){font-size:calc(15px * var(--ka,1))}
+		.tickets{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 12px}
+		.scene{height:64px}.hero-pearl{width:58px;height:58px;top:3px;left:6%}.hero-pearl strong{font-size:16px}.show-tag{display:none}
+		.spin-stub{left:auto;right:6px;bottom:6px;padding:1px 6px}.spin-stub strong{font-size:15px}
+		.ticket-body{padding:6px 9px}.ticket h3{font-size:15px!important;margin-bottom:4px}.watch-range{padding:3px 6px;font-size:9px}
+		.watch-range strong{font-size:12px}.ticket p{display:none}.ticket-divider{margin:4px -9px;padding:2px 9px}
+		.enter{padding:4px 8px}.enter strong{font-size:calc(14px * var(--k,1))}.card-foot{margin-top:3px;font-size:7px}
+		.extra{margin:0 12px 6px;padding:5px 12px;gap:10px}.extra p{display:none}.extra h3{font-size:14px}.extra-toggle{padding:5px 10px;min-width:96px;font-size:12px}
+		.hm-feature footer{padding:0 12px 6px;font-size:9px}.hm-feature footer span{display:none}
+	}
+	@media(max-height:420px) and (min-width:601px){.scene{height:46px}.hero-pearl{width:42px;height:42px}.card-foot{display:none}.watch-range{display:none}}
+	@media(max-width:600px){
+		.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}
+		.scene{height:84px}.assistant{display:none}.hero-pearl{width:62px;height:62px;top:6px;left:6%}.hero-pearl strong{font-size:16px}.show-tag{display:none}
+		.spin-stub{left:auto;right:5px;bottom:5px;padding:1px 6px}.spin-stub strong{font-size:15px}
+		.ticket-body{padding:7px 9px}.ticket h3{font-size:15px!important;margin-bottom:5px}.watch-range{padding:3px 6px;font-size:8px}.watch-range strong{font-size:11px}
+		.ticket p{display:none}.ticket-divider{margin:5px -9px;padding:3px 9px}.enter{padding:5px 7px}.enter span{font-size:10px}.enter strong{font-size:calc(14px * var(--k,1))}
+		.card-foot{font-size:7px}
+		.marquee{padding:14px 12px 10px}.heading h2{font-size:21px!important;white-space:nowrap}.heading p{display:none}
+		.extra{grid-template-columns:1fr auto auto;text-align:left;gap:8px;margin:0 10px 10px;padding:8px 10px}.extra p{display:none}
+		.extra h3{font-size:14px}.extra-cost{align-items:flex-end;font-size:9px}.extra-cost b{font-size:12px}.extra-toggle{min-width:0;padding:6px 9px;font-size:11px}
+	}
 </style>
