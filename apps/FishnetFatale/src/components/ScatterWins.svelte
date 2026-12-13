@@ -5,7 +5,6 @@
 </script>
 <script lang="ts">
 	import { Container, Graphics, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { onDestroy } from 'svelte';
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
@@ -50,53 +49,61 @@
 			await waitForTimeout(timing.stoneMs + timing.crackMs);
 		},
 	});
-	const drawFrames = (g: PixiGraphics) => {
-		g.clear();
+	// the mark's clock, shared by every winning cell (house-rules A21, 12-13: the frame used to be three code-drawn
+	// gold round rects, a flat cream flash and a drawn dot under the painted frame; now each beat is painted art)
+	const mark = $derived.by(() => {
 		const k = age / markMs;
-		const entrance = smooth(k / 0.08);
-		const grow = 1 + 0.14 * (1 - smooth(k / 0.12));
-		const flare = Math.max(0, 1 - k / 0.14);
-		const pulse = 0.5 + 0.5 * Math.sin(age / 110);
 		const heat = Math.min(3, Math.max(0, context.stateGame.tumbleChain - 1));
-		const side = SYMBOL_SIZE * 0.94 * grow, r = 12;
-		for (const win of wins) for (const pos of win.positions) {
-			if (pos.row < 1 || pos.row > BOARD_DIMENSIONS.y) continue;
-			const x = getSymbolX(pos.reel) - side / 2;
-			const y = slotY(pos.row) - side / 2;
-			g.roundRect(x - 3, y - 3, side + 6, side + 6, r + 3).stroke({ color: 0xffd36b, width: 10 + heat * 2, alpha: entrance * (0.28 + 0.22 * pulse + 0.4 * flare) });
-			g.roundRect(x, y, side, side, r).stroke({ color: 0xd99a1e, width: 6 + heat, alpha: entrance });
-			g.roundRect(x + 1, y + 1, side - 2, side - 2, r - 1).stroke({ color: heat >= 2 ? 0xfff0a8 : 0xfff6dc, width: 2.5, alpha: entrance * (0.75 + 0.25 * pulse) });
-			if (flare > 0) g.roundRect(x, y, side, side, r).fill({ color: 0xfff4d0, alpha: 0.35 * flare });
-			// the bead: one lap of the frame over the first 70 % of the mark
-			const lap = Math.min(1, k / 0.7);
-			if (lap < 1) {
-				const d = lap * 4, edge = Math.floor(d), f = d - edge;
-				const [bx, by] = edge === 0 ? [x + side * f, y] : edge === 1 ? [x + side, y + side * f] : edge === 2 ? [x + side * (1 - f), y + side] : [x, y + side * (1 - f)];
-				g.circle(bx, by, 5 + heat).fill({ color: 0xffffff, alpha: entrance * (1 - lap * 0.6) });
-				g.circle(bx, by, 11 + heat).fill({ color: 0xffd36b, alpha: entrance * 0.35 * (1 - lap * 0.6) });
-			}
-		}
+		return {
+			k,
+			entrance: smooth(k / 0.08),
+			// snaps in from 1.14x
+			grow: 1 + 0.14 * (1 - smooth(k / 0.12)),
+			// the arrival flash, over the first 14 %
+			flare: Math.max(0, 1 - k / 0.14),
+			// a slow shimmer on the frame's chrome for the rest of the mark
+			pulse: 0.5 + 0.5 * Math.sin(age / 110),
+			heat,
+			// one lap of the frame by a rhinestone glint over the first 70 %
+			lap: Math.min(1, k / 0.7),
+		};
+	});
+	const positions = $derived(wins.flatMap((win) => win.positions).filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y));
+	/** where the glint is on its lap: along the frame's chrome band (0.455 of a cell out from the centre) */
+	const bead = (lap: number, grow: number) => {
+		const h = SYMBOL_SIZE * 0.455 * grow;
+		const d = lap * 4, edge = Math.floor(d), f = d - edge;
+		return edge === 0 ? { x: -h + 2 * h * f, y: -h } : edge === 1 ? { x: h, y: -h + 2 * h * f } : edge === 2 ? { x: h - 2 * h * f, y: h } : { x: -h, y: h - 2 * h * f };
 	};
 </script>
 {#if visible}
 	<BoardContainer>
 		<Graphics draw={(g) => {
+			// paint-ok: a translucent shade (black at 40 %) over the cells that did NOT win, so the winners read; a dim, not a plate (house-rules A21)
 			g.clear();
 			const winning = new Set(wins.flatMap((win) => win.positions.map((p) => `${p.reel}:${p.row}`)));
 			for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) for (let row = 1; row <= BOARD_DIMENSIONS.y; row++) {
 				if (!winning.has(`${reel}:${row}`)) g.rect(getSymbolX(reel) - SYMBOL_SIZE / 2, slotY(row) - SYMBOL_SIZE / 2, SYMBOL_SIZE, SYMBOL_SIZE).fill({ color: 0x000000, alpha: 0.4 });
 			}
 		}} />
-		<!-- the gold win frame (reference: a gold frame round every winner for the whole mark).
-		     Review 2026-11-12 "Poor animations": it was drawn at 20-35 % and read as nothing. Now it
-		     snaps in from 1.14x with a white-gold flash, holds solid with a slow shimmer, and a
-		     bright bead runs round it once. -->
-		<Graphics draw={drawFrames} />
-		<!-- the delivered frame art on top: its wave curls in the four corners -->
-		{#each wins.flatMap((win) => win.positions).filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y) as pos, i (i)}
-			<Sprite key="winFrameArt" anchor={0.5} x={getSymbolX(pos.reel)} y={slotY(pos.row)}
-				width={SYMBOL_SIZE * 0.98 * (1 + 0.14 * (1 - smooth(age / markMs / 0.12)))} height={SYMBOL_SIZE * 0.98 * (1 + 0.14 * (1 - smooth(age / markMs / 0.12)))}
-				tint={0xfff1c8} alpha={smooth(age / markMs / 0.08)} />
+		<!-- the win frame round every winner for the whole mark: the delivered chrome frame (dragonArt/win_frame.png).
+		     Review 2026-11-12 "Poor animations": it read as nothing. It snaps in from 1.14x under a soft flash, holds
+		     with a slow shimmer on its chrome (hotter down a tumble chain), and a rhinestone glint runs round it once. -->
+		{#each positions as pos, i (i)}
+			<Container x={getSymbolX(pos.reel)} y={slotY(pos.row)}>
+				{#if mark.flare > 0}
+					<Sprite key="fxGlow" anchor={0.5} width={SYMBOL_SIZE * 1.5} height={SYMBOL_SIZE * 1.5} tint={0xfff1d6} blendMode="add" alpha={0.4 * mark.flare * mark.entrance} />
+				{/if}
+				<Sprite key="winFrameArt" anchor={0.5} width={SYMBOL_SIZE * 0.98 * mark.grow} height={SYMBOL_SIZE * 0.98 * mark.grow} tint={0xfff1c8} alpha={mark.entrance} />
+				<!-- the shimmer: the same chrome relit (additive), so only the painted frame brightens -->
+				<Sprite key="winFrameArt" anchor={0.5} width={SYMBOL_SIZE * 0.98 * mark.grow} height={SYMBOL_SIZE * 0.98 * mark.grow} blendMode="add"
+					alpha={mark.entrance * (0.12 + 0.2 * mark.pulse + 0.3 * mark.flare + 0.07 * mark.heat)} />
+				{#if mark.lap < 1}
+					{@const b = bead(mark.lap, mark.grow)}
+					<Sprite key="fxGlow" anchor={0.5} x={b.x} y={b.y} width={34 + 6 * mark.heat} height={34 + 6 * mark.heat} tint={0xe6cf9a} blendMode="add" alpha={0.8 * mark.entrance * (1 - mark.lap * 0.6)} />
+					<Sprite key="fxStar" anchor={0.5} x={b.x} y={b.y} rotation={mark.k * 6} width={26 + 4 * mark.heat} height={26 + 4 * mark.heat} tint={0xfff6dc} blendMode="add" alpha={mark.entrance * (1 - mark.lap * 0.6)} />
+				{/if}
+			</Container>
 		{/each}
 		{#each wins as win, index (index)}
 			<Container x={getSymbolX(win.overlay.reel)} y={slotY(win.overlay.row)} alpha={amountAlpha}>

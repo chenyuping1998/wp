@@ -1,18 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite } from 'pixi-svelte';
 
-	// One-shot celebration burst: central flash, two shock rings and a spray of
-	// additive sparks. Every element is a soft texture, so it reads as light
-	// rather than as vector shapes.
+	// One-shot celebration burst: central flash and a spray of additive sparks,
+	// with painted show chips (the board's chip art, pearl_t1..t5) tumbling out
+	// of the 'paper' bursts. Every element is a painted texture, so it reads as
+	// light and props rather than as vector shapes (house-rules A21, 12-13: the
+	// chips were code-drawn rects with an ink stroke).
 	type Props = {
 		x?: number;
 		y?: number;
 		// overall size multiplier — 1 fits one symbol cell
 		scale?: number;
 		delay?: number;
-		// 'gold' celebration vs 'paper' (stone chips mixed in) for blasts
+		// 'gold' celebration vs 'paper' (show chips mixed in) for blasts
 		flavour?: 'gold' | 'paper';
 		oncomplete?: () => void;
 	};
@@ -21,7 +22,12 @@
 
 	const DURATION = 850;
 	const GOLD = [0xffd75e, 0xfff7d1, 0xffb04a, 0xffe98a];
-	const PAPER = [0xc7473e, 0xffefcb, 0xdcb249, 0x627f8d];
+	// the show's palette for the sparks between the chips: coral, champagne-white, turquoise, champagne
+	const PAPER = [0xf2785c, 0xfff3dc, 0x1fb5b0, 0xe6cf9a];
+	// the chip art (assets.ts watchT1..watchT5 = dragonArt/pearl_t1..t5.png): turquoise, coral, navy-and-red, turquoise-and-gold, chrome
+	const CHIP_KEYS = ['watchT2', 'watchT3', 'watchT5', 'watchT4', 'watchT1'];
+	// the chip's centre in its 512 px texture (the art sits low in the square)
+	const CHIP_ANCHOR = { x: 0.5, y: 300 / 512 };
 
 	type Spark = {
 		angle: number;
@@ -30,7 +36,9 @@
 		life: number;
 		color: number;
 		spin: number;
-		chip: boolean;
+		chip: string | null;
+		// a chip tumbles end over end: its width follows cos(flip)
+		flipRate: number;
 		// per-spark stagger breaks the mechanical all-at-once look
 		delay: number;
 	};
@@ -42,7 +50,8 @@
 		life: 0.55 + Math.random() * 0.3,
 		color: (props.flavour === 'paper' ? PAPER : GOLD)[i % 4],
 		spin: (Math.random() - 0.5) * 6,
-		chip: props.flavour === 'paper' && i % 3 === 0,
+		chip: props.flavour === 'paper' && i % 3 === 0 ? CHIP_KEYS[(i / 3) % CHIP_KEYS.length] : null,
+		flipRate: (6 + Math.random() * 5) * (Math.random() < 0.5 ? -1 : 1),
 		delay: Math.random() * 0.09,
 	}));
 
@@ -79,25 +88,10 @@
 			y: Math.sin(spark.angle) * dist + 130 * seconds * seconds * s,
 			size: spark.size * s * (1 - p * 0.6),
 			rot: spark.angle + spark.spin * seconds,
+			// edge-on a chip keeps a sliver of its rim, never a hairline
+			flip: Math.max(0.16, Math.abs(Math.cos(spark.flipRate * seconds))),
 			alpha: p < 0.12 ? p / 0.12 : 1 - (p - 0.12) / 0.88,
 		};
-	};
-
-	// thin expanding rings stay vector — hairline strokes read fine
-	const drawRings = (g: PixiGraphics) => {
-		g.clear();
-		if (t < 0 || t >= 1) return;
-		const s = props.scale ?? 1;
-		for (const [delayP, width] of [
-			[0, 5],
-			[0.14, 3.5],
-		] as const) {
-			const p = (t - delayP) / (1 - delayP);
-			if (p <= 0 || p >= 1) continue;
-			g.lineStyle(width * s * (1 - p), 0xffe08a, (1 - p) * 0.7);
-			g.drawCircle(0, 0, (18 + 68 * easeOut(p)) * s);
-		}
-		g.lineStyle(0);
 	};
 </script>
 
@@ -113,13 +107,13 @@
 			height={150 * (props.scale ?? 1) * easeOut(Math.min(1, t * 3))}
 			alpha={(1 - t) ** 1.6}
 		/>
-		<Graphics draw={drawRings} />
 		{#each sparks as spark, index (index)}
 			{@const state = sparkState(spark, t)}
 			{#if state}
 				{#if spark.chip}
-					<Graphics x={state.x} y={state.y} rotation={state.rot} alpha={state.alpha}
-						draw={g=>{g.clear();g.rect(-state.size*.36,-state.size*.17,state.size*.72,state.size*.34).fill(spark.color).stroke({color:0x351b19,width:1.5});}}/>
+					<!-- a painted chip, its art 0.72 of the sprite: the same span the old 0.72-wide rect had -->
+					<Sprite key={spark.chip} anchor={CHIP_ANCHOR} x={state.x} y={state.y} rotation={state.rot} alpha={state.alpha}
+						width={state.size * state.flip} height={state.size} />
 				{:else}
 					<Sprite key="fxStar" anchor={.5} x={state.x} y={state.y} rotation={state.rot} tint={spark.color} blendMode="add" width={state.size} height={state.size} alpha={state.alpha}/>
 				{/if}

@@ -494,13 +494,14 @@
 	let dragging = $state<'sfx' | 'music' | null>(null);
 	const SLIDER = { x0: 96, x1: 340 };
 	const sliders = $derived([
-		{ k: 'sfx' as const, glyph: '🔊', value: stateSound.volumeValueSoundEffect },
-		{ k: 'music' as const, glyph: '♪', value: stateSound.volumeValueMusic },
+		{ k: 'sfx' as const, value: stateSound.volumeValueSoundEffect },
+		{ k: 'music' as const, value: stateSound.volumeValueMusic },
 	]);
+	// every row and slider has the kit's painted icon (barKit icons; preloaded): no type or emoji fallback (A5 / A21, 12-13)
 	const menuRows = $derived([
-		{ k: 'gameRules' as const, label: i18nDerived.info(), glyph: 'i', icon: BAR_KIT.icons.info },
-		{ k: 'payTable' as const, label: i18nDerived.payTable(), glyph: '≡', icon: BAR_KIT.icons.paytable },
-		{ k: 'settings' as const, label: i18nDerived.settings(), glyph: '⚙', icon: BAR_KIT.icons.settings },
+		{ k: 'gameRules' as const, label: i18nDerived.info(), icon: BAR_KIT.icons.info },
+		{ k: 'payTable' as const, label: i18nDerived.payTable(), icon: BAR_KIT.icons.paytable },
+		{ k: 'settings' as const, label: i18nDerived.settings(), icon: BAR_KIT.icons.settings },
 	]);
 	const setVolume = (which: 'sfx' | 'music', localX: number) => {
 		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
@@ -659,7 +660,7 @@
 		g.poly(pts, true);
 		g.stroke({ width: w * 0.16, color, join: 'round' });
 	};
-	// a loudspeaker, `size` tall, centred: cone + two sound arcs (replaces the 🔊 emoji in the menu)
+	// a loudspeaker, `size` tall, centred: cone + two sound arcs (replaces the speaker emoji in the menu)
 	const drawSpeaker = (g: PixiGraphics, size: number, color: number) => {
 		g.clear();
 		const k = size / 24;
@@ -808,15 +809,10 @@
 						</Container>
 					{/each}
 					{#if activation}
-						<!-- an activation is running: the sign turns it off -->
+						<!-- an activation (FRONT ROW) is running: the sign turns it off. ON sits on the kit's navy option
+						     tile (chrome rim, 9-sliced: house-rules A21 12-13, it was a code-drawn round rect) -->
 						<Container y={buyArt.y0 + buyArt.h * 0.88}>
-							<Graphics
-								draw={(g: PixiGraphics) => {
-									g.clear();
-									g.roundRect(-44, -15, 88, 30, 15);
-									g.fill({ color: C.turboOnFace });
-								}}
-							/>
+							<BarSlice part={BAR_KIT.popTile} x={-44} y={-15} width={88} height={30} k={30 / BAR_KIT.popTile.size[1]} />
 							<Text anchor={0.5} text="ON" style={text(20, C.onDark)} />
 						</Container>
 					{/if}
@@ -1205,8 +1201,6 @@
 							<Rectangle width={MENU.w} height={MENU.row} alpha={hover === row.k ? 0.18 : 0.001} backgroundColor={C.tileSel} />
 							{#if has(row.icon?.key ?? null)}
 								<Sprite key={row.icon!.key} anchor={0.5} x={44} y={MENU.row / 2} width={50} height={50} />
-							{:else}
-								<Text x={44} y={MENU.row / 2} anchor={0.5} text={row.glyph} style={text(28, C.panelText)} />
 							{/if}
 							<Text x={86} y={MENU.row / 2} anchor={{ x: 0, y: 0.5 }} text={row.label} style={text(24, hover === row.k ? C.tileSel : C.panelText, '700')} />
 						</Container>
@@ -1229,7 +1223,7 @@
 						>
 							<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={0x000000} />
 							{#if sl.k === 'sfx'}
-								<!-- Hypno: drawn, not the 🔊 emoji — an emoji renders as a grey
+								<!-- Hypno: drawn, not the speaker emoji — an emoji renders as a grey
 								     colour picture that differs per OS, beside white text glyphs -->
 								{#if has(BAR_KIT.icons.sound?.key ?? null)}
 									<Sprite key={BAR_KIT.icons.sound!.key} anchor={0.5} x={44} y={MENU.row / 2} width={50} height={50} />
@@ -1239,33 +1233,14 @@
 									</Container>
 								{/if}
 							{:else if has(BAR_KIT.icons.music?.key ?? null)}
-								<!-- Fishnet 12-13 (A21): the painted note, not a type ♪ -->
+								<!-- Fishnet 12-13 (A21): the painted note, not a typed music-note glyph -->
 								<Sprite key={BAR_KIT.icons.music!.key} anchor={0.5} x={44} y={MENU.row / 2} width={46} height={46} />
-							{:else}
-								<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, C.panelText)} />
 							{/if}
-							{#if has(BAR_KIT.slider?.track.key ?? null)}
-								<!-- Fishnet 12-13 (A21): the painted groove, fill and knob (barKit.slider), 18 units tall -->
-								{@const knobX = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
-								<BarSlice part={BAR_KIT.slider.track} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={SLIDER.x1 - SLIDER.x0 + 12} height={18} k={18 / BAR_KIT.slider.track.size[1]} />
-								<BarSlice part={BAR_KIT.slider.fill} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={Math.max(18, knobX - SLIDER.x0 + 12)} height={18} k={18 / BAR_KIT.slider.fill.size[1]} />
-								<Sprite key={BAR_KIT.slider.knob.key} anchor={0.5} x={knobX} y={MENU.row / 2} width={34} height={34} />
-							{:else}
-							<Graphics
-								draw={(g: PixiGraphics) => {
-									g.clear();
-									const y = MENU.row / 2;
-									g.roundRect(SLIDER.x0, y - 4, SLIDER.x1 - SLIDER.x0, 8, 4);
-									g.fill({ color: C.sliderTrack });
-									const x = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100;
-									g.roundRect(SLIDER.x0, y - 4, x - SLIDER.x0, 8, 4);
-									g.fill({ color: C.sliderFill });
-									g.circle(x, y, 13);
-									g.fill({ color: C.sliderKnob });
-									g.stroke({ width: 3, color: C.sliderKnobRim });
-								}}
-							/>
-							{/if}
+							<!-- Fishnet 12-13 (A21): the painted groove, fill and knob (barKit.slider), 18 units tall -->
+							{@const knobX = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
+							<BarSlice part={BAR_KIT.slider.track} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={SLIDER.x1 - SLIDER.x0 + 12} height={18} k={18 / BAR_KIT.slider.track.size[1]} />
+							<BarSlice part={BAR_KIT.slider.fill} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={Math.max(18, knobX - SLIDER.x0 + 12)} height={18} k={18 / BAR_KIT.slider.fill.size[1]} />
+							<Sprite key={BAR_KIT.slider.knob.key} anchor={0.5} x={knobX} y={MENU.row / 2} width={34} height={34} />
 						</Container>
 					{/each}
 				</Container>

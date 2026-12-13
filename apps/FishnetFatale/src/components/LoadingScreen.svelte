@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Graphics, Sprite } from 'pixi-svelte';
+	import { Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
@@ -9,6 +9,8 @@
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import FeatureIntro from './FeatureIntro.svelte';
+	import BarSlice from './ui/BarSlice.svelte';
+	import { BAR_KIT } from '../game/barKit';
 
 	type Props = {
 		onloaded: () => void;
@@ -39,6 +41,14 @@
 	// the recent titles), on a 1600x600 canvas.
 	const logoWidth = $derived(Math.min(context.stateLayoutDerived.mainLayout().width * 0.82, 680));
 	const LOGO_Y = 0.24;
+
+	// the loading bar: the menu's painted volume slider (barKit.slider: a navy groove in a chrome rim, and its
+	// turquoise fill), 3-sliced so the round ends never stretch; the fill never narrower than its two round ends
+	const barWidth = $derived(Math.min(400, context.stateLayoutDerived.mainLayout().width * 0.6));
+	const barHeight = $derived(Math.max(14, barWidth / 16));
+	const barX = $derived(context.stateLayoutDerived.mainLayout().width * 0.5 - barWidth / 2);
+	const barY = $derived(context.stateLayoutDerived.mainLayout().height * LOGO_Y + logoWidth * 0.26 - barHeight / 2);
+	const fillWidth = $derived((barWidth * animatedProgress) / 100);
 
 	// the 16:9 scene fills the screen at its own aspect, cropped about the centre
 	const bgCover = $derived(
@@ -84,24 +94,21 @@
 </FadeContainer>
 
 <!--
-	Loading bar, house style: one thin bar under the title in the game's accent on
-	a dark track, and nothing else — no percentage, no tips carousel, no strapline.
+	Loading bar, house style: one bar under the title and nothing else — no percentage, no tips carousel, no
+	strapline. Painted (house-rules A21, 12-13): the menu's volume slider from the bar kit, its turquoise fill
+	growing along the navy groove; it was a code-drawn dark rect with a green fill.
 -->
 <FadeContainer show={loadingType === 'start' && !context.stateApp.loaded}>
 	<MainContainer>
-		<Graphics
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * LOGO_Y + logoWidth * 0.26}
-			draw={(g) => {
-				const barWidth = Math.min(400, context.stateLayoutDerived.mainLayout().width * 0.6);
-				const barHeight = Math.max(8, barWidth / 16);
-				g.clear();
-				g.rect(-barWidth / 2, -barHeight / 2, barWidth, barHeight).fill({ color: 0x2a1f24, alpha: 1 });
-				const fillWidth = (barWidth * animatedProgress) / 100;
-				if (fillWidth > 0) {
-					g.rect(-barWidth / 2, -barHeight / 2, fillWidth, barHeight).fill({ color: 0x8ccb6e, alpha: 1 });
-				}
-			}}
+		<BarSlice part={BAR_KIT.slider.track} x={barX} y={barY} width={barWidth} height={barHeight} k={barHeight / BAR_KIT.slider.track.size[1]} />
+		<BarSlice
+			part={BAR_KIT.slider.fill}
+			x={barX}
+			y={barY}
+			width={Math.max(barHeight, fillWidth)}
+			height={barHeight}
+			k={barHeight / BAR_KIT.slider.fill.size[1]}
+			visible={fillWidth > 0}
 		/>
 	</MainContainer>
 </FadeContainer>
@@ -116,10 +123,10 @@
 </FadeContainer>
 
 <!--
-	Transition between the loading screen and the game. The handover fires on
-	`oncover` — the frame the flash fully covers the screen — so the loading screen
-	is torn down behind the flash rather than reappearing for a beat after it.
+	Transition between the loading screen and the game: the starburst gate opens onto the stage's own backdrop. The
+	handover fires on `oncover` — the frame the gate's backdrop fully covers the screen — so the loading screen is
+	torn down behind it rather than reappearing for a beat after it.
 -->
 <FadeContainer show={loadingType === 'transition'}>
-	<TransitionAnimation oncover={props.onloaded} oncomplete={props.onloaded} />
+	<TransitionAnimation backdrop="mgBgBase" oncover={props.onloaded} oncomplete={props.onloaded} />
 </FadeContainer>

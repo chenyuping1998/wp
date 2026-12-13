@@ -7,8 +7,8 @@
 	 * (ui/MummyBar.svelte): the upright BUY BONUS sign, round buttons, readout plates. Each icon is the bar's OWN
 	 * kit drawing (game/barKit.ts: the same PNG files, so painting the kit repaints the guide) with the marks the
 	 * bar draws on it — copies of MummyBar's drawMenuIcon / drawSign / drawSpinIcon / drawBolt maths, at the
-	 * kit's face size. The menu panel's rows (info, pay table, settings, the two sliders) keep the panel's glyphs
-	 * on its colour.
+	 * kit's face size. The menu panel's rows (info, pay table, settings, the two sliders) show the kit's painted row
+	 * icons on the kit's round face (12-13: no code-drawn backing, no typed or emoji glyphs).
 	 */
 	type Kind =
 		| 'buy'
@@ -95,15 +95,17 @@
 	const PAINTED: Partial<Record<Kind, keyof typeof BAR_KIT.icons>> = { menu: 'menu', minus: 'minus', plus: 'plus', spin: 'spin', auto: 'auto', turbo: 'turbo' };
 	const painted = $derived(PAINTED[kind] ? (BAR_KIT.icons[PAINTED[kind]]?.src ?? null) : null);
 
-	// the menu panel's painted row icons (MummyBar menuRows / the sound slider); music keeps its glyph
+	// the menu panel's painted row icons (MummyBar menuRows / the two sliders). 12-13 (A5): music has its painted note
+	// too - the rules page showed a typed music-note glyph there, the only emoji a player could see
 	const ROW_ICON: Partial<Record<Kind, string | undefined>> = {
 		info: BAR_KIT.icons.info?.src,
 		paytable: BAR_KIT.icons.paytable?.src,
 		settings: BAR_KIT.icons.settings?.src,
 		sfx: BAR_KIT.icons.sound?.src,
+		music: BAR_KIT.icons.music?.src,
 	};
-	// the menu panel's row glyphs (MummyBar menuRows / sliders)
-	const GLYPH: Partial<Record<Kind, string>> = { info: 'i', paytable: '≡', settings: '⚙', music: '♪' };
+	// text fallbacks if a row icon's file were missing (plain letters, never emoji)
+	const GLYPH: Partial<Record<Kind, string>> = { info: 'i', paytable: '≡' };
 	const view = $derived(
 		kind === 'readout' || kind === 'bet' ? plate.view : kind === 'buy' ? sign.view : disc.view,
 	);
@@ -139,11 +141,12 @@
 		>
 		<rect x={-24} y={field.y0 + (field.y1 - field.y0) * 0.58} width="48" height="8" rx="4" fill={hex(C.figure)} />
 	{:else if kind === 'info' || kind === 'paytable' || kind === 'settings' || kind === 'sfx' || kind === 'music'}
-		<!-- a row of the menu panel: its glyph on the panel's colour -->
-		<!-- 12-09: the pop-up's cream field and red rim, the menu row's painted icon on it -->
-		<rect x="-46" y="-46" width="92" height="92" rx="16" fill="#f5ecd6" stroke="#8a1c1c" stroke-width="4" />
+		<!-- a row of the menu panel: its painted icon (white chrome, made for the menu's navy field) on the kit's navy
+		     round face, so it reads on the rules page's light paper. 12-13 (A21): it sat on a code-drawn cream square
+		     with a red rim (Hypno's colours) where the white icons all but vanished -->
+		<image href={BAR_KIT.round.src} x={disc.x} y={disc.y} width={disc.iw} height={disc.ih} />
 		{#if ROW_ICON[kind]}
-			<image href={ROW_ICON[kind]} x="-40" y="-40" width="80" height="80" />
+			<image href={ROW_ICON[kind]} x={-F * 0.78} y={-F * 0.78} width={F * 1.56} height={F * 1.56} />
 		{:else if kind === 'sfx'}
 			<g transform="scale(2.1)" fill={hex(C.panelText)} stroke={hex(C.panelText)}>
 				<polygon points="-11,-4 -6,-4 0,-10 0,10 -6,4 -11,4" stroke="none" />

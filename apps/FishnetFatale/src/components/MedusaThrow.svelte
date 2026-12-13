@@ -131,9 +131,8 @@
 		if (document.fonts?.check?.(`100px "${NUMBER_FACE_NAME}"`)) numberSizes.set(value, size);
 		return size;
 	};
-	// pearl body: centre at the sprite anchor (256, 300 of 512), radius 150/512 of the sprite.
-	// The delivered pearls carry their own tier colour, so nothing is painted over them.
-	const DIAL_R = WATCH_SIZE * (150 / 512);
+	// chip body: centre at the sprite anchor (256, 300 of 512). The delivered chips carry their own tier colour, so
+	// nothing is painted over them.
 	const shade = (color: number, k: number) => {
 		const ch = (shift: number) => Math.max(0, Math.min(255, Math.round(((color >> shift) & 255) * k)));
 		return (ch(16) << 16) | (ch(8) << 8) | ch(0);
@@ -915,6 +914,8 @@
 		<Container x={orb.x} y={orb.y} alpha={orb.alpha}>
 		<Container rotation={orb.angle} scale={{x:orb.scale*orb.sx,y:orb.scale*orb.sy}}>
 			{#if orb.stone === 0 && (orb.reveal ?? 1) > 0}
+				<!-- the chip's halo breathes on the 1.43 s loop (house-rules A21, 12-13: a code-drawn stroked rim ring
+				     used to breathe with it, just outside the chip's painted chrome rim; the painted halo carries it alone) -->
 				<Sprite
 					key="fxGlow"
 					anchor={0.5}
@@ -932,10 +933,6 @@
 				tint={orb.stone > 0 ? DUD_TINT : 0xffffff}
 				filters={orb.stone>0?[stoneMaterial]:[]}
 			/>
-			{#if orb.stone === 0 && (orb.reveal ?? 1) > 0}
-				<!-- Odin's eye rim flares on the same 1.43 s loop as the halo -->
-				<Graphics draw={(g) => { g.clear(); g.circle(0, 0, DIAL_R * 1.32).stroke({ color: shade(orbColor(orb.value), 1.2), width: 5, alpha: (0.45 + 0.4 * haloBreath) * (orb.reveal ?? 1) }); }} />
-			{/if}
 			{#if orb.crack > 0}
 				<Sprite
 					key={orb.crack < 1 / 3 ? 'fxCrack1' : orb.crack < 2 / 3 ? 'fxCrack2' : 'fxCrack3'}

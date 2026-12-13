@@ -18,6 +18,7 @@
 
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';
+	import '../../game/htmlKit'; // the bar kit's painted --fn-* urls on :root (A21, 12-13)
 
 	type Props = {
 		version: Snippet;
@@ -164,14 +165,34 @@
 		box-shadow: 0 1px 0 #2a1f24 !important;
 	}
 
-	/* Close button (×) */
+	/* Close button (×) — every panel's, from components-shared/Popup.svelte, which draws it as the TEXT "×".
+	   House-rules A21 (12-13): the glyph is hidden (font-size 0) and the bar's own painted round button carries the
+	   kit's painted close icon (game/htmlKit.ts), as Hairpin Heat 12-06. Hover lights the painted face, never a grey box. */
 	:global(.close-button) {
-		color: #2a1f24 !important;
-		transition: color 0.15s ease !important;
+		position: relative !important;
+		font-size: 0 !important;
+		width: 2.75rem !important;
+		height: 2.75rem !important;
+		margin: 0.6rem !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: 50% !important;
+		background: var(--fn-disc) center / contain no-repeat !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 3px 0 rgba(11, 16, 32, 0.35));
+		transition: transform 0.12s ease !important;
+	}
+
+	:global(.close-button::before) {
+		content: '';
+		position: absolute;
+		inset: 26%;
+		background: var(--fn-ic-close) center / contain no-repeat;
 	}
 
 	:global(.close-button:hover) {
-		color: #d39a2c !important;
+		background-image: var(--fn-disc-lit) !important;
+		transform: scale(1.06);
 	}
 
 	/* Modal backdrop */
