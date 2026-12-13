@@ -252,7 +252,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'A placa vertical na ponta esquerda da barra, ao lado do console, com {buy} escrito (em telas verticais, na ponta direita da fileira de botões). Abre o menu de recursos, onde {fg} ou {sfg} podem ser comprados diretamente pelo múltiplo indicado da sua aposta; o valor é mostrado antes de confirmar e a aposta ainda pode ser alterada nesse menu. Fica esmaecida durante uma rodada e oculta durante os {free}.',
+				'A placa vertical na ponta esquerda da barra, ao lado do console, com {buy} escrito (em telas verticais, na ponta direita da fileira de botões). Abre o menu de recursos, onde {fg} ou {sfg} podem ser comprados diretamente pelo múltiplo indicado da sua aposta; o valor é mostrado antes de confirmar e a aposta ainda pode ser alterada nesse menu. Fica esmaecida durante uma rodada e oculta durante as {free}.',
 			],
 			menu: [
 				'Menu',
@@ -275,7 +275,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 			],
 			stepper: [
 				'Diminuir / aumentar',
-				'Os botões redondos − e + de cada lado dessa placa (em telas verticais, de cada lado de Girar) diminuem ou aumentam a aposta um nível por toque. Ficam ocultos durante os {free}.',
+				'Os botões redondos − e + de cada lado dessa placa (em telas verticais, de cada lado de Girar) diminuem ou aumentam a aposta um nível por toque. Ficam ocultos durante as {free}.',
 			],
 			spin: [
 				'Girar',
@@ -297,7 +297,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Pionowy szyld na lewym końcu paska, obok konsoli, z napisem {buy} (na ekranie pionowym na prawym końcu rzędu przycisków). Otwiera menu funkcji, w którym {fg} lub {sfg} można kupić bezpośrednio za podaną wielokrotność zakładu; kwota jest pokazywana przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy jest przygaszony, a w trakcie {free} ukryty.',
+				'Pionowy szyld na lewym końcu paska, obok konsoli, z napisem {buy} (na ekranie pionowym na prawym końcu rzędu przycisków). Otwiera menu funkcji, w którym {fg} lub {sfg} można kupić bezpośrednio za podaną wielokrotność zakładu; kwota jest pokazywana przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy jest przygaszony, a w trakcie DARMOWYCH OBROTÓW ukryty.',
 			],
 			menu: [
 				'Menu',
@@ -320,7 +320,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 			],
 			stepper: [
 				'Zmniejsz / zwiększ',
-				'Okrągłe przyciski − i + po obu stronach tej tabliczki (na ekranie pionowym po obu stronach przycisku Zakręć) zmniejszają lub zwiększają zakład o jeden poziom na naciśnięcie. W trakcie {free} są ukryte.',
+				'Okrągłe przyciski − i + po obu stronach tej tabliczki (na ekranie pionowym po obu stronach przycisku Zakręć) zmniejszają lub zwiększają zakład o jeden poziom na naciśnięcie. W trakcie DARMOWYCH OBROTÓW są ukryte.',
 			],
 			spin: [
 				'Zakręć',
@@ -342,7 +342,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Вертикальная вывеска на левом конце панели, рядом с консолью, с надписью {buy} (на вертикальном экране — на правом конце ряда кнопок). Открывает меню функций, где {fg} или {sfg} можно купить сразу за указанное кратное ставки; сумма показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда она приглушена, во время {free} скрыта.',
+				'Вертикальная вывеска на левом конце панели, рядом с консолью, с надписью {buy} (на вертикальном экране — на правом конце ряда кнопок). Открывает меню функций, где {fg} или {sfg} можно купить сразу за указанное кратное ставки; сумма показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда она приглушена, во время БЕСПЛАТНЫХ ВРАЩЕНИЙ скрыта.',
 			],
 			menu: [
 				'Меню',
@@ -365,7 +365,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 			],
 			stepper: [
 				'Уменьшить / увеличить',
-				'Круглые кнопки − и + по обе стороны этой таблички (на вертикальном экране — по обе стороны от кнопки вращения) уменьшают или увеличивают ставку на один уровень за нажатие. Во время {free} они скрыты.',
+				'Круглые кнопки − и + по обе стороны этой таблички (на вертикальном экране — по обе стороны от кнопки вращения) уменьшают или увеличивают ставку на один уровень за нажатие. Во время БЕСПЛАТНЫХ ВРАЩЕНИЙ они скрыты.',
 			],
 			spin: [
 				'Вращение',
@@ -432,7 +432,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Pystykyltti palkin vasemmassa päässä konsolin vieressä, siinä teksti {buy} (pystynäytöllä painikerivin oikeassa päässä). Avaa ominaisuusvalikon, josta {fg} tai {sfg} voidaan ostaa suoraan ilmoitetulla panoksen kerrannaisella; summa näytetään ennen vahvistusta, ja panosta voi vielä muuttaa siinä valikossa. Se on himmennetty kierroksen aikana ja piilotettu ominaisuuden {free} aikana.',
+				'Pystykyltti palkin vasemmassa päässä konsolin vieressä, siinä teksti {buy} (pystynäytöllä painikerivin oikeassa päässä). Avaa ominaisuusvalikon, josta {fg} tai {sfg} voidaan ostaa suoraan ilmoitetulla panoksen kerrannaisella; summa näytetään ennen vahvistusta, ja panosta voi vielä muuttaa siinä valikossa. Se on himmennetty kierroksen aikana ja piilotettu ILMAISKIERROSTEN aikana.',
 			],
 			menu: [
 				'Valikko',
@@ -455,7 +455,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 			],
 			stepper: [
 				'Pienennä / suurenna',
-				'Pyöreät painikkeet − ja + kyltin molemmin puolin (pystynäytöllä Pyöritä-painikkeen molemmin puolin) pienentävät tai suurentavat panosta yhden tason painallusta kohden. Ne ovat piilossa ominaisuuden {free} aikana.',
+				'Pyöreät painikkeet − ja + kyltin molemmin puolin (pystynäytöllä Pyöritä-painikkeen molemmin puolin) pienentävät tai suurentavat panosta yhden tason painallusta kohden. Ne ovat piilossa ILMAISKIERROSTEN aikana.',
 			],
 			spin: [
 				'Pyöritä',
@@ -691,7 +691,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'اللافتة القائمة عند الطرف الأيسر من الشريط، بجوار لوحة التحكم، ومكتوب عليها {buy} (في الشاشات الطولية: عند الطرف الأيمن من صف الأزرار). تفتح قائمة الميزات، حيث يمكن شراء {fg} أو {sfg} مباشرة بالمضاعف المذكور من رهانك؛ يظهر المبلغ قبل التأكيد، ويمكن تغيير الرهان في تلك القائمة. تُعتَّم أثناء الجولة وتُخفى خلال {free}.',
+				'اللافتة القائمة عند الطرف الأيسر من الشريط، بجوار لوحة التحكم، ومكتوب عليها {buy} (في الشاشات الطولية: عند الطرف الأيمن من صف الأزرار). تفتح قائمة الميزات، حيث يمكن شراء {fg} أو {sfg} مباشرة بالمضاعف المذكور من رهانك؛ يظهر المبلغ قبل التأكيد، ويمكن تغيير الرهان في تلك القائمة. تُعتَّم أثناء الجولة وتُخفى خلال الدورات المجانية.',
 			],
 			menu: [
 				'القائمة',
@@ -714,7 +714,7 @@ const TEXT: Record<Exclude<ControlsLang, 'en'>, ControlsText> = {
 			],
 			stepper: [
 				'تقليل / زيادة',
-				'الزران الدائريان − و+ على جانبي تلك اللوحة (في الشاشات الطولية: على جانبي زر الدوران) يخفضان الرهان أو يرفعانه مستوى واحدًا مع كل ضغطة. يُخفيان خلال {free}.',
+				'الزران الدائريان − و+ على جانبي تلك اللوحة (في الشاشات الطولية: على جانبي زر الدوران) يخفضان الرهان أو يرفعانه مستوى واحدًا مع كل ضغطة. يُخفيان خلال الدورات المجانية.',
 			],
 			spin: [
 				'الدوران',

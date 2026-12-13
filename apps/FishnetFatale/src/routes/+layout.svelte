@@ -5,6 +5,7 @@
 	import Game from '../components/Game.svelte';
 	import StudioLoader from '../components/WildPartyLoader.svelte';
 	import { setContext } from '../game/context';
+	import { stateI18n } from 'state-shared';
 
 	import messagesMap from '../i18n/messagesMap';
 
@@ -13,6 +14,10 @@
 	const props: Props = $props();
 
 	setContext();
+	// 12-13 package self-check (ported from Hairpin Heat 12-09 / Starboard Sweetheart): every translate() printed
+	// "Uncompiled message detected" in the console (56 on one walk of the bar and menu). The catalogues are plain
+	// strings and the shared translate() returns them as they are; lingui only warns because no compiler is set.
+	stateI18n.i18n.setMessagesCompiler((message: string) => message);
  onMount(()=>{
   let cleanup:(()=>void)|undefined,disposed=false;
   if(import.meta.env.DEV&&new URLSearchParams(location.search).has('motionqa'))void import('../dev/motionControls').then(({installMotionControls})=>{if(!disposed)cleanup=installMotionControls();});

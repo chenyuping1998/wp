@@ -83,8 +83,9 @@ const declarationPatterns = [
 	/\bimport\s+(?:type\s+)?\{([^}]*)\}/g,
 	/\bexport\s+(?:type\s+)?\{([^}]*)\}/g,
 	// parameter lists — an arrow's parameter is a declaration too, and missing
-	// them is what made `anticipation` look bare on its own first use
-	/\(([^()]*)\)\s*(?::[^=]*?)?=>/g,
+	// them is what made `anticipation` look bare on its own first use. The return type stays on its line
+	// (12-13: a comment's "(… Sweetheart): every …" ran across lines to the next `=>` and swallowed `(message: string)`)
+	/\(([^()]*)\)\s*(?::[^=\n]*?)?=>/g,
 	/\bfunction\s*[A-Za-z_$\w]*\s*\(([^()]*)\)/g,
 	/\bcatch\s*\(([^)]*)\)/g,
 	// accessors declare a property, they do not read one (betModeMeta `get dialog()`)
