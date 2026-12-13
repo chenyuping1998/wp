@@ -6,7 +6,7 @@ tools/build_symbols.py; picks and reasons in 收圖紀錄.md). Replaces design/d
 writes (that script stays for reference; do not run it here, it would put the Delft art back).
 
     /Applications/anaconda3/bin/python3 design/fishnet/build_fishnet_art.py [step ...]
-    steps: symbols chips flips (default: all)
+    steps: symbols chips flips board logo ui plates bigwin_props (default: all)
 
 Interim until the frame-by-frame acts are drawn (C1b, after Stone approved the stills 12-13):
 frames/{h1..h4,s}_f2-f7.webp are copies of the new still tiles (the act's motion plays, the drawing does not change),
@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import cv2
 from PIL import Image
+from scipy import ndimage as ndi
 
 APP = Path(__file__).resolve().parents[2]
 B1 = Path('/Users/stone/stake-engine/new-games/fishnet-fatale/art/2026-12-13-batch1')
@@ -114,6 +115,291 @@ def flips():
 
 
 STEPS = {'symbols': symbols, 'chips': chips, 'flips': flips}
+
+
+# ------------------------------------------------------------------ batch C: board, logo, UI plates, big-win props
+# picks and reasons: batch1/收圖紀錄.md. keyed/ = magenta keyed by style-frames/tools/key_and_split.py.
+K1 = B1 / 'keyed'
+GEO_PATH = APP / 'src/game/artGeometry.json'
+PICK_C = {'frame-mg': 'a', 'frame-fg': 'a', 'well-mg-r': 'a', 'well-fg': 'a', 'logo-r': 'a', 'loader-ring': 'a',
+          'plates': 'a', 'total-plates': 'a', 'win-cell-frame': 'a', 'win-big': 'a', 'win-super': 'a', 'win-mega': 'a',
+          'win-epic': 'a', 'win-max': 'a', 'sunwheel': 'a', 'transition-medallion': 'a', 'modal-frame': 'a'}
+NAVY = (27, 37, 70)
+FRAME_SHRINK = 0.72
+CHROME = (201, 209, 216)
+
+
+def keyed(item):
+    im = Image.open(K1 / f'{item}-{PICK_C[item]}.png').convert('RGBA')
+    return im.crop(im.getbbox())
+
+
+def parts(item, min_px=4000, dilate=3):
+    """the separate drawings on one sheet, left to right then top to bottom (rows by their top)"""
+    im = keyed(item)
+    a = np.asarray(im)[..., 3] > (24 if dilate else 128)
+    lab, n = ndi.label(ndi.binary_dilation(a, iterations=dilate) if dilate else a)
+    boxes = []
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        if (lab[sl] == i).sum() < min_px:
+            continue
+        boxes.append((sl[0].start, sl[1].start, sl[0].stop, sl[1].stop))
+    boxes.sort(key=lambda b: (round(b[0] / 120), b[1]))
+    return [im.crop((b[1], b[0], b[3], b[2])) for b in boxes]
+
+
+def fit(im, size, margin=0.0):
+    im = im.crop(im.getbbox())
+    W, H = size
+    k = min(W * (1 - 2 * margin) / im.width, H * (1 - 2 * margin) / im.height)
+    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    out = Image.new('RGBA', size); out.alpha_composite(im, ((W - im.width) // 2, (H - im.height) // 2))
+    return out
+
+
+def three_slice(im, size, cap=0.22):
+    """stretch the middle of a horizontal plaque, keep both ends as drawn"""
+    im = im.crop(im.getbbox())
+    W, H = size
+    im = im.resize((max(1, round(im.width * H / im.height)), H), Image.LANCZOS)
+    c = int(im.width * cap)
+    out = Image.new('RGBA', size)
+    out.alpha_composite(im.crop((0, 0, c, H)), (0, 0)); out.alpha_composite(im.crop((im.width - c, 0, im.width, H)), (W - c, 0))
+    out.alpha_composite(im.crop((c, 0, im.width - c, H)).resize((W - 2 * c, H), Image.LANCZOS), (c, 0))
+    return out
+
+
+def nine_slice(im, size, m):
+    """draw a framed panel at `size`, its corners (m px of the source) kept as drawn, edges and middle stretched"""
+    im = im.crop(im.getbbox()); w, h = im.size; W, H = size
+    out = Image.new('RGBA', size)
+    xs, Xs = [0, m, w - m, w], [0, m, W - m, W]
+    ys, Ys = [0, m, h - m, h], [0, m, H - m, H]
+    for i in range(3):
+        for j in range(3):
+            piece = im.crop((xs[j], ys[i], xs[j + 1], ys[i + 1])).resize((Xs[j + 1] - Xs[j], Ys[i + 1] - Ys[i]), Image.LANCZOS)
+            out.alpha_composite(piece, (Xs[j], Ys[i]))
+    return out
+
+
+def field(im, tol=46):
+    """the plate's empty enamel middle the game writes on: the region round the centre in the centre's colour
+    (navy, turquoise, coral or champagne; the template measured a white well). (cx, cy, w, h) in the image's px."""
+    a = np.asarray(im).astype(np.float32)
+    H, W = a.shape[:2]
+    c = np.median(a[H // 2 - 6:H // 2 + 7, W // 2 - 6:W // 2 + 7, :3].reshape(-1, 3), 0)
+    m = (a[..., 3] > 200) & (np.abs(a[..., :3] - c).max(-1) < tol)
+    m = ndi.binary_opening(m, iterations=2)
+    lab, n = ndi.label(m)
+    reg = lab == lab[H // 2, W // 2]
+    ys, xs = np.where(reg)
+    x0, x1 = np.percentile(xs, [0.5, 99.5]); y0, y1 = np.percentile(ys, [0.5, 99.5])
+    return (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 + 1, y1 - y0 + 1
+
+
+def frame_geometry(im):
+    a = np.array(im)[..., 3]
+    H, W = a.shape
+    lab, n = ndi.label(a < 128)
+    hole = lab == lab[H // 2, W // 2]
+    ys, xs = np.where(hole)
+    l, t, r, b = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    return {'width': W, 'height': H, 'hole': {'left': l, 'top': t, 'right': r, 'bottom': b},
+            'slice': {'left': l + 8, 'right': W - r + 8, 'top': t + 8, 'bottom': H - b + 8}}
+
+
+def wells(g, cols=6, rows=5):
+    """the 30 painted wells: the regions the bright hairline outlines enclose. Returns per column (left, right) and
+    per row (top, bottom) of the wells, averaged over the column / row."""
+    H, W = g.shape
+    line = ndi.binary_dilation(g > np.percentile(g, 96), iterations=1)
+    lab, n = ndi.label(~line)
+    cell = W / cols * H / rows
+    boxes = []
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        area = (lab[sl] == i).sum()
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if 0.35 * cell < area < 1.2 * cell and 0.6 < w / h < 1.6:
+            boxes.append((sl[1].start, sl[1].stop, sl[0].start, sl[0].stop))
+    assert len(boxes) == cols * rows, len(boxes)
+    b = np.array(boxes, dtype=np.float32)
+    cx, cy = (b[:, 0] + b[:, 1]) / 2, (b[:, 2] + b[:, 3]) / 2
+    ci = np.clip((cx / (W / cols)).astype(int), 0, cols - 1); ri = np.clip((cy / (H / rows)).astype(int), 0, rows - 1)
+    assert all((ci == c).sum() == rows for c in range(cols)) and all((ri == r).sum() == cols for r in range(rows)), (ci, ri)
+    colLR = [(b[ci == c, 0].mean(), b[ci == c, 1].mean()) for c in range(cols)]
+    rowTB = [(b[ri == r, 2].mean(), b[ri == r, 3].mean()) for r in range(rows)]
+    return colLR, rowTB
+
+
+def gaps(spans):
+    """cell edges from the wells' spans: the middle of each gap; the outer edges half a gap outside the last wells"""
+    inner = [(spans[i - 1][1] + spans[i][0]) / 2 for i in range(1, len(spans))]
+    half = np.mean([spans[i][0] - spans[i - 1][1] for i in range(1, len(spans))]) / 2
+    return np.array([spans[0][0] - half] + inner + [spans[-1][1] + half], dtype=np.float32)
+
+
+def regrid(src, size=(1200, 1000)):
+    """the game stretches the well picture over the whole 6 x 5 board: the painted wells must sit exactly on the
+    cells. The delivered gaps wander by up to 10% of a cell; warp each axis piecewise-linearly so every gap's
+    middle lands on its cell edge (the painting is moved, not redrawn). Returns the warped picture, the delivered
+    edges and the largest distance (px, at `size`) of a well's centre from its cell's centre afterwards."""
+    im = Image.open(src).convert('RGB')
+    a = np.asarray(im)
+    g = np.asarray(im.convert('L')).astype(np.float32)
+    H, W = g.shape
+    colLR, rowTB = wells(g)
+    gx, gy = gaps(colLR), gaps(rowTB)
+    ix, iy = np.linspace(0, W, 7), np.linspace(0, H, 6)
+    mx = np.interp(np.arange(W, dtype=np.float32) + 0.5, ix, gx).astype(np.float32) - 0.5
+    my = np.interp(np.arange(H, dtype=np.float32) + 0.5, iy, gy).astype(np.float32) - 0.5
+    out = cv2.remap(a, np.tile(mx, (H, 1)), np.tile(my[:, None], (1, W)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    # checked at the delivered size (the hairlines break up when shrunk), reported in `size` px
+    c2, r2 = wells(np.asarray(Image.fromarray(out).convert('L')).astype(np.float32))
+    ex = max(abs((l + r) / 2 - (i + 0.5) * W / 6) for i, (l, r) in enumerate(c2)) * size[0] / W
+    ey = max(abs((t + b) / 2 - (i + 0.5) * H / 5) for i, (t, b) in enumerate(r2)) * size[1] / H
+    res = Image.fromarray(out).resize(size, Image.LANCZOS)
+    return res, (list(gx), list(gy)), (float(ex), float(ey))
+
+
+def board():
+    geo = load_json(GEO_PATH)
+    for k in ('mg', 'fg'):
+        im = keyed(f'frame-{k}')
+        # boardFrameScene draws the frame art at 0.5 (FRAME_SCALE, also DragonCastView's frame edge): at the
+        # delivered size the sequin band stood ~75 px at 1920 and its discs dwarfed the tiles' own sequins, so the
+        # art is shrunk here (band ~84 art px -> ~42 units on screen) and the code stays as it is
+        im = im.resize((round(im.width * FRAME_SHRINK), round(im.height * FRAME_SHRINK)), Image.LANCZOS)
+        save(im, ART / f'frame_{k}.png')
+        geo['frame'][k] = frame_geometry(im)
+    GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
+    for k, item in (('mg', 'well-mg-r'), ('fg', 'well-fg')):
+        res, before, err = regrid(B1 / 'delivery' / f'{item}-{PICK_C[item]}.png')
+        res.save(ART / f'well_{k}.jpg', quality=90)
+        print(f'  well {k}: gaps x {[round(v) for v in before[0]]} y {[round(v) for v in before[1]]} -> even, residual {err[0]:.1f}/{err[1]:.1f} px')
+    print('board: frames', {k: geo['frame'][k]['hole'] for k in ('mg', 'fg')}, 'wells 1200x1000')
+
+
+def logo():
+    """the sign (FISHNET / FATALE, as painted) in the template's 1200 x 450 logo canvas (boardFrameScene draws it at
+    that aspect on the frame's top edge)"""
+    save(fit(keyed('logo-r'), (1200, 450), 0.01), ART / 'logo.png')
+    print('logo: logo-r sign in 1200x450')
+
+
+def ui():
+    save(fit(keyed('loader-ring'), (256, 256), 0.02), ART / 'loader.png')
+    # plates sheet: (1) the wide notched ticket = the big-win amount plate (ticker.png, Win.svelte / bigWinLayout
+    # PLATE 652 x 146; its corner studs kept as drawn), (2) the free-spins counter (plates()), (3) a strip (spare)
+    p = parts('plates')
+    assert len(p) == 3, [q.size for q in p]
+    wide = p[0]
+    assert wide.width > 2.5 * max(q.width for q in p[1:]) or wide.width == max(q.width for q in p), [q.size for q in p]
+    save(three_slice(wide, (652, 146), 0.16), ART / 'ticker.png')
+    save(fit(keyed('win-cell-frame'), (256, 256), 0.0).resize((256, 256), Image.LANCZOS), ART / 'win_frame.png')
+    print('ui: loader, ticker (the wide amount ticket), win frame', [q.size for q in p])
+
+
+def plates():
+    geo = load_json(GEO_PATH)
+    # TOTAL plaques (MedusaThrow): the field scaled to 150 px tall; the chip of the plate's tier sits in a `window`
+    # on the plate's left edge (the show's plates have no socket and are nearly square, 1.4 : 1, so a chip inside
+    # would leave the figure under one field-height of room); TOTAL / xN are centred on the field right of the chip. `light`: the field is light (champagne) -> the words are navy, else cream.
+    tot = []
+    tp = sorted(parts('total-plates', dilate=0), key=lambda q: q.width)   # one row, each grander (wider) than the last
+    assert len(tp) == 4, [q.size for q in tp]
+    for i, im in enumerate(tp, 1):
+        cx, cy, w, h = field(im)
+        k = 150 / h
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        cx, cy, w, h = field(im)
+        # the chip hangs on the plate's left edge like a clasp, half outside: body radius 0.40 of the field height
+        # (MedusaThrow draws the chip so its body radius is 1.09 x window.r)
+        body = 0.40 * h
+        row = np.asarray(im)[round(cy), :, 3] > 128
+        edge = int(np.argmax(row))
+        win = {'x': round(edge + 0.1 * body, 1), 'y': round(cy, 1), 'r': round(body / 1.09, 1)}
+        left = max(cx - w / 2, win['x'] + body + 8)
+        right = cx + w / 2
+        light = bool(np.asarray(im)[round(cy), round(cx), :3].astype(int).mean() > 170)
+        save(im, ART / f'total_{i}.png')
+        tot.append({'width': im.width, 'height': im.height,
+                    'well': {'x': round((left + right) / 2, 1), 'y': round(cy, 1), 'w': round(right - left, 1), 'h': 150.0},
+                    'window': win, 'light': light})
+    geo['total'] = tot
+    # free-spins counter: 512 x 320 (FreeSpinCounter.svelte), title over count inside the field
+    counter = parts('plates')[1]
+    out = fit(counter, (512, 320), 0.0)
+    cx, cy, w, h = field(out)
+    y0 = cy - h / 2
+    geo['fsCounter'] = {'title': {'x': round(cx / 512, 4), 'y': round((y0 + 0.30 * h) / 320, 4), 'w': round(0.86 * w / 512, 4), 'h': round(0.24 * h / 320, 4)},
+                        'count': {'x': round(cx / 512, 4), 'y': round((y0 + 0.68 * h) / 320, 4), 'w': round(0.86 * w / 512, 4), 'h': round(0.36 * h / 320, 4)}}
+    save(out, ART / 'fs_counter.png')
+    # free-game in / out panels, 1280 x 692 (FreeSpinAnimation): the show's window frame (modal-frame a) drawn at
+    # that size with its corners as painted; the navy field as fractions
+    frame = keyed('modal-frame')
+    m = int(min(frame.size) * 0.2)
+    for key, fn in (('fsIntro', 'fs_intro.png'), ('fsOutro', 'fs_outro.png')):
+        out = nine_slice(frame, (1280, 692), m)
+        cx, cy, w, h = field(out)
+        geo[key] = {'x': round(cx / 1280, 4), 'y': round(cy / 692, 4), 'w': round(w / 1280, 4), 'h': round(h / 692, 4)}
+        save(out, ART / fn)
+    # big-win title plaques: 1500 wide, text centred in the field
+    bn = {}
+    for k2, item in (('big', 'win-big'), ('superwin', 'win-super'), ('mega', 'win-mega'), ('epic', 'win-epic'), ('max', 'win-max')):
+        im = keyed(item)
+        im = im.resize((1500, round(im.height * 1500 / im.width)), Image.LANCZOS)
+        cx, cy, w, h = field(im)
+        bn[k2] = {'width': 1500, 'height': im.height, 'textY': round((cy - im.height / 2) / im.height, 4),
+                  'textHeight': round(h / im.height, 4), 'textWidth': round(w / 1500, 4)}
+        save(im, ART / f'banner_{k2}.png')
+    geo['banners'] = bn
+    GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
+    print('plates: total', [(t['width'], t['height'], t['light']) for t in tot], 'fsCounter', geo['fsCounter']['count'],
+          'fsIntro', geo['fsIntro'], 'banners', {k: (v['height'], v['textY'], v['textWidth']) for k, v in bn.items()})
+
+
+def bigwin_props():
+    """the big-win coin is a show chip (the blank chip, as painted); the turning wheel behind the title is the
+    chrome sunburst wheel; the transition portals are the two Googie medallions (turquoise into the free game,
+    coral back out) with a round hole cut in the plain middle of the sequin disc and a chrome lip round it"""
+    (ART / 'bigwin').mkdir(exist_ok=True)
+    save(fit(Image.open(ART / 'pearl_blank.png').convert('RGBA'), (512, 512), 0.01), ART / 'bigwin' / 'coin.png')
+    save(fit(keyed('sunwheel'), (896, 896), 0.0), ART / 'bigwin' / 'sunwheel.png')
+    geo = load_json(GEO_PATH)
+    med = parts('transition-medallion')
+    assert len(med) == 2, [q.size for q in med]
+    geo['portal'] = {}
+    for key, name, im in (('in', 'portal_in', med[0]), ('out', 'portal_out', med[1])):
+        k = 1010 / max(im.size)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        can = Image.new('RGBA', (1014, 1024))
+        can.alpha_composite(im, (round(507 - im.width / 2), round(512 - im.height / 2)))
+        arr = np.asarray(can).astype(np.float32)
+        # the sequin disc's radius: walk out from the centre until the colour leaves the disc's own
+        c = arr[507 - 4:507 + 5, 503:512, :3].reshape(-1, 3).mean(0)
+        far = np.abs(arr[..., :3] - c).max(-1) > 70
+        yy, xx = np.mgrid[0:1024, 0:1014]
+        d = np.hypot(xx - 507, yy - 512)
+        disc = int(np.median([np.argmax(far[512, 507:] [10:]) + 10, np.argmax(far[512, 507::-1][10:]) + 10,
+                              np.argmax(far[512:, 507][10:]) + 10, np.argmax(far[512::-1, 507][10:]) + 10]))
+        hole = round(disc * 0.74)
+        arr[..., 3] *= np.clip((d - hole) / 2, 0, 1)
+        lip = (d >= hole) & (d < hole + 12)
+        t = np.clip((d - hole) / 12, 0, 1)
+        shade = 0.72 + 0.28 * np.cos((np.arctan2(yy - 512, xx - 507) + 2.3))   # brighter towards the upper left key
+        for ch in range(3):
+            arr[lip, ch] = (CHROME[ch] * shade[lip] * (0.85 + 0.15 * t[lip]))
+        arr[lip, 3] = 255
+        edge = (d >= hole + 12) & (d < hole + 15)
+        arr[edge, :3] = NAVY; arr[edge, 3] = 255
+        Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(ART / f'{name}.png', optimize=True)
+        geo['portal'][key] = {'width': 1014, 'height': 1024, 'hole': {'x': 507.0, 'y': 512.0, 'rx': float(hole), 'ry': float(hole)}}
+        print(f'  portal {key}: disc r {disc}, hole r {hole}')
+    GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
+    print('bigwin props: coin (blank chip), sunwheel, portals')
+
+
+STEPS.update({'board': board, 'logo': logo, 'ui': ui, 'plates': plates, 'bigwin_props': bigwin_props})
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or list(STEPS):

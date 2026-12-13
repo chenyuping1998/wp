@@ -4,10 +4,12 @@ import { setUiTheme } from 'components-ui-pixi';
 import { stateConfig } from 'state-shared';
 import geometry from './artGeometry.json';
 
-// Dragon Tide (art/gen-order-1109): a jade strip edged in gold with wave-scroll ends, jade
-// discs with one gold rim, cream lettering inked in deep jade. Gold is the accent (WIN, hover);
-// red stays reserved for the red pearl, the palace gate and the big wins.
-const JADE = 0x1f4e9c, JADE_DEEP = 0x112c5a, JADE_INK = 0x0b1630, GOLD = 0xe2b33c, CREAM = 0xf6f3ea;  // Delft Tulips (11-26): cobalt, deep navy, guilder gold, Delft white (names kept from Dragon Tide)
+// Fishnet Fatale (12-13): the show's enamel and chrome. The bar itself is painted (MummyBar + barKit.ts); these
+// are what the shared parts fall back to and what HTML panels take. Names kept from Dragon Tide / Delft so the
+// rest of the file reads as before: JADE = the navy enamel face, JADE_DEEP = midnight blue, JADE_INK = the
+// darkest navy, GOLD = champagne (the accent: WIN, hover), CREAM = stage white. Red stays reserved for the
+// SCATTER ribbon, the top chip and the big wins.
+const JADE = 0x24305e, JADE_DEEP = 0x1b2546, JADE_INK = 0x0e1530, GOLD = 0xe6cf9a, CREAM = 0xf8f6f2;
 // Applied once at module load (imported by Game.svelte).
 setUiTheme({
 	fontFamily: GAME_FONT,
@@ -25,9 +27,9 @@ setUiTheme({
 	panelBorder: JADE_INK,
 
 	buttonFill: JADE,
-	buttonFillLight: 0x5b86c9,
+	buttonFillLight: 0x3f5a9e,
 	buttonFillDisabled: 0x5f5c66,
-	buttonFillActive: 0x1f4e9c,
+	buttonFillActive: 0x1fb5b0,
 	buttonBorder: GOLD,
 	// All round controls share one jade face and a single gold edge.
 	buttonBorderWidth: 6,

@@ -194,8 +194,8 @@
 {/if}
 
 <style lang="scss">
-	/* Delft palette: cobalt card on a dimmed board, gold for the stake side and a
-	   fresh green for the win side, as the example separates them. */
+	/* Fishnet palette (12-13): navy enamel card in a chrome edge on a dimmed board, champagne for the stake side and a
+	   turquoise for the win side, as the example separates them. */
 	.replay-backdrop {
 		position: fixed;
 		inset: 0;
@@ -203,7 +203,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1rem;
-		background: rgba(6, 14, 32, 0.66);
+		background: rgba(8, 12, 28, 0.66);
 		overflow-y: auto;
 		box-sizing: border-box;
 	}
@@ -219,10 +219,10 @@
 		box-sizing: border-box;
 		padding: 1.25rem;
 		border-radius: 14px;
-		background: linear-gradient(180deg, #16336b 0%, #0c1f45 100%);
-		border: 1.5px solid rgba(226, 179, 60, 0.55);
+		background: linear-gradient(180deg, #2a3768 0%, #1b2546 100%);
+		border: 1.5px solid rgba(201, 209, 216, 0.75);
 		box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7);
-		color: #f6f3ea;
+		color: #f8f6f2;
 		font-family: 'Righteous', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
 		text-align: center;
 	}
@@ -232,8 +232,8 @@
 		align-self: center;
 		padding: 0.2rem 0.75rem;
 		border-radius: 999px;
-		background: #f2c230;
-		color: #14213d;
+		background: #1fb5b0;
+		color: #1b2546;
 		font-weight: 800;
 		font-size: 0.72rem;
 		letter-spacing: 0.12em;
@@ -253,7 +253,7 @@
 		margin: 0;
 		padding: 0.85rem;
 		border-radius: 10px;
-		background: rgba(4, 12, 30, 0.55);
+		background: rgba(10, 16, 38, 0.55);
 		text-align: left;
 	}
 
@@ -270,18 +270,18 @@
 	.row.spacer {
 		margin-top: 0.55rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid rgba(246, 243, 234, 0.14);
+		border-top: 1px solid rgba(248, 246, 242, 0.14);
 	}
 
 	.row.highlight {
 		margin-top: 0.2rem;
 		padding: 0.5rem 0.6rem;
 		border-radius: 8px;
-		background: rgba(246, 243, 234, 0.08);
+		background: rgba(248, 246, 242, 0.08);
 	}
 
 	dt {
-		color: rgba(246, 243, 234, 0.78);
+		color: rgba(248, 246, 242, 0.78);
 	}
 
 	dd {
@@ -291,13 +291,13 @@
 	}
 
 	.accent {
-		color: #f2c230;
+		color: #e6cf9a;
 	}
 	.mode {
 		letter-spacing: 0.06em;
 	}
 	.win {
-		color: #4fd88a;
+		color: #3fe6df;
 	}
 	.big {
 		font-size: 1.12rem;
@@ -314,8 +314,8 @@
 		padding: 0.8rem 1rem;
 		border: none;
 		border-radius: 10px;
-		background: linear-gradient(90deg, #f7cf2f 0%, #f5a524 100%);
-		color: #14213d;
+		background: linear-gradient(90deg, #f58a6e 0%, #e8654a 100%);
+		color: #1b2546;
 		font-family: inherit;
 		font-size: 1.08rem;
 		font-weight: 800;

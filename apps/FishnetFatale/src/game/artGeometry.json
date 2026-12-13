@@ -2,35 +2,35 @@
  "pearlT5Heart": 0.5,
  "frame": {
   "mg": {
-   "width": 1469,
-   "height": 1244,
+   "width": 957,
+   "height": 786,
    "hole": {
-    "left": 130,
-    "top": 127,
-    "right": 1339,
-    "bottom": 1116
+    "left": 84,
+    "top": 89,
+    "right": 872,
+    "bottom": 697
    },
    "slice": {
-    "left": 138,
-    "right": 138,
-    "top": 135,
-    "bottom": 136
+    "left": 92,
+    "right": 93,
+    "top": 97,
+    "bottom": 97
    }
   },
   "fg": {
-   "width": 1382,
-   "height": 1197,
+   "width": 962,
+   "height": 793,
    "hole": {
-    "left": 160,
-    "top": 156,
-    "right": 1222,
-    "bottom": 1041
+    "left": 83,
+    "top": 96,
+    "right": 880,
+    "bottom": 701
    },
    "slice": {
-    "left": 168,
-    "right": 168,
-    "top": 164,
-    "bottom": 164
+    "left": 91,
+    "right": 90,
+    "top": 104,
+    "bottom": 100
    }
   }
  },
@@ -97,127 +97,131 @@
  },
  "total": [
   {
-   "width": 684,
-   "height": 300,
+   "width": 266,
+   "height": 186,
    "well": {
-    "x": 438.0,
-    "y": 149.5,
-    "w": 399.0,
+    "x": 162.2,
+    "y": 93.5,
+    "w": 174.5,
     "h": 150.0
    },
    "window": {
-    "x": 147.7,
-    "y": 149.5,
-    "r": 103.0
-   }
+    "x": 7.0,
+    "y": 93.5,
+    "r": 55.0
+   },
+   "light": false
   },
   {
-   "width": 658,
-   "height": 300,
+   "width": 322,
+   "height": 261,
    "well": {
-    "x": 440.0,
-    "y": 150.0,
-    "w": 343.0,
+    "x": 177.2,
+    "y": 132.5,
+    "w": 206.5,
     "h": 150.0
    },
    "window": {
-    "x": 148.8,
-    "y": 149.6,
-    "r": 96.3
-   }
+    "x": 6.0,
+    "y": 132.5,
+    "r": 55.0
+   },
+   "light": false
   },
   {
-   "width": 740,
-   "height": 326,
+   "width": 303,
+   "height": 237,
    "well": {
-    "x": 488.5,
-    "y": 162.0,
-    "w": 450.0,
+    "x": 170.0,
+    "y": 119.0,
+    "w": 192.9,
     "h": 150.0
    },
    "window": {
-    "x": 159.4,
-    "y": 162.3,
-    "r": 103.6
-   }
+    "x": 6.0,
+    "y": 119.0,
+    "r": 54.7
+   },
+   "light": false
   },
   {
-   "width": 538,
-   "height": 316,
+   "width": 335,
+   "height": 357,
    "well": {
-    "x": 354.5,
-    "y": 176.0,
-    "w": 328.0,
+    "x": 176.2,
+    "y": 178.5,
+    "w": 204.5,
     "h": 150.0
    },
    "window": {
-    "x": 110.2,
-    "y": 175.6,
-    "r": 67.7
-   }
+    "x": 6.0,
+    "y": 178.5,
+    "r": 55.0
+   },
+   "light": true
   }
  ],
  "fsCounter": {
   "title": {
-   "x": 0.499,
-   "y": 0.3709,
-   "w": 0.7055,
-   "h": 0.153
+   "x": 0.5,
+   "y": 0.4059,
+   "w": 0.7676,
+   "h": 0.111
   },
   "count": {
-   "x": 0.499,
-   "y": 0.6132,
-   "w": 0.7055,
-   "h": 0.2295
+   "x": 0.5,
+   "y": 0.5817,
+   "w": 0.7676,
+   "h": 0.1665
   }
  },
  "fsIntro": {
-  "x": 0.4988,
-  "y": 0.604,
-  "w": 0.6766,
-  "h": 0.5361
+  "x": 0.5,
+  "y": 0.4964,
+  "w": 0.8461,
+  "h": 0.6965
  },
  "fsOutro": {
-  "x": 0.4996,
-  "y": 0.5766,
-  "w": 0.7047,
-  "h": 0.5188
+  "x": 0.5,
+  "y": 0.4964,
+  "w": 0.8461,
+  "h": 0.6965
  },
  "banners": {
   "big": {
    "width": 1500,
-   "height": 304,
-   "textY": -0.0016,
-   "textHeight": 0.7434,
-   "textWidth": 0.7687
+   "height": 498,
+   "textY": 0.0,
+   "textHeight": 0.6647,
+   "textWidth": 0.8893
   },
   "superwin": {
    "width": 1500,
-   "height": 298,
-   "textY": -0.0084,
-   "textHeight": 0.6711,
-   "textWidth": 0.712
+   "height": 529,
+   "textY": 0.0444,
+   "textHeight": 0.5274,
+   "textWidth": 0.8007
   },
   "mega": {
    "width": 1500,
-   "height": 475,
-   "textY": 0.1895,
-   "textHeight": 0.4674,
-   "textWidth": 0.8873
+   "height": 491,
+   "textY": 0.0499,
+   "textHeight": 0.4216,
+   "textWidth": 0.6527
   },
   "epic": {
    "width": 1500,
-   "height": 462,
-   "textY": 0.2089,
-   "textHeight": 0.4286,
-   "textWidth": 0.8653
+   "height": 571,
+   "textY": 0.1156,
+   "textHeight": 0.4028,
+   "textWidth": 0.6247
   },
   "max": {
    "width": 1500,
-   "height": 494,
-   "textY": 0.0962,
-   "textHeight": 0.3765,
-   "textWidth": 0.7967
+   "height": 753,
+   "textY": 0.0073,
+   "textHeight": 0.4396,
+   "textWidth": 0.5947
   }
  },
  "portal": {
@@ -227,8 +231,8 @@
    "hole": {
     "x": 507.0,
     "y": 512.0,
-    "rx": 256.0,
-    "ry": 256.0
+    "rx": 169.0,
+    "ry": 169.0
    }
   },
   "out": {
@@ -237,8 +241,8 @@
    "hole": {
     "x": 507.0,
     "y": 512.0,
-    "rx": 256.0,
-    "ry": 256.0
+    "rx": 166.0,
+    "ry": 166.0
    }
   }
  },

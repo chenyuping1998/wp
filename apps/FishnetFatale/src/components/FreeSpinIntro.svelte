@@ -101,8 +101,8 @@
 					fontSize: Math.min(sizes.width * 0.045, (sizes.width * 1.1) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 4,
-					// deep jade on the cream plaque
-					fill: 0x1c2d4b,
+					// Fishnet 12-13: champagne on the show window's navy field (Delft wrote deep blue on a cream plaque)
+					fill: 0xe6cf9a,
 				}}
 			/>
 		{/snippet}

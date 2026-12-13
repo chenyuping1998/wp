@@ -205,7 +205,9 @@
 	const TOTAL_PLATES = artGeometry.total;
 	const plateArt = $derived.by(() => {
 		const tier = Math.min(3, plateLevel), g = TOTAL_PLATES[tier], k = WELL_H / g.well.h;
-		return { key: `mgTotalPlate${tier + 1}`, light: true, x: WELL_X - g.well.x * k, y: -g.well.y * k, width: g.width * k, height: g.height * k,
+		// Fishnet 12-13: `light` per plate (artGeometry.total[i].light): navy / turquoise / coral fields take cream
+		// words, the champagne one navy
+		return { key: `mgTotalPlate${tier + 1}`, light: (g as { light?: boolean }).light ?? true, x: WELL_X - g.well.x * k, y: -g.well.y * k, width: g.width * k, height: g.height * k,
 			window: { x: WELL_X + (g.window.x - g.well.x) * k, y: (g.window.y - g.well.y) * k, r: g.window.r * k }, wellWidth: g.well.w * k };
 	});
 	// Landscape: left of the board, below the free-spin counter. Portrait: above
@@ -854,7 +856,7 @@
 				width={512 * plateArt.window.r * 0.86 / 150} height={512 * plateArt.window.r * 0.86 / 150} />
 			<InkText x={WELL_X} y={-WELL_H*0.27} text="TOTAL" fontSize={13} maxWidth={plateArt.wellWidth*0.8} maxHeight={11} stroke={plateArt.light?0:2} fill={plateArt.light?0x1c2d4b:0xfff2d6} fontFamily={TITLE_FONT}/>
 			<Container x={WELL_X} y={WELL_H*0.14} scale={1-0.05*plateBreath}>
-				<InkText x={0} y={0} text={`×${totalValue}`} fontSize={40} maxWidth={plateArt.wellWidth*0.86} maxHeight={27}/>
+				<InkText x={0} y={0} text={`×${totalValue}`} fontSize={40} maxWidth={plateArt.wellWidth*0.86} maxHeight={27} fill={plateArt.light?0x1b2546:undefined} stroke={plateArt.light?0:undefined}/>
 			</Container>
 		</Container>
 	{/if}

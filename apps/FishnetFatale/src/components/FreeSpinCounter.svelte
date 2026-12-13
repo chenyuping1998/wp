@@ -81,14 +81,13 @@
 			text={title}
 			style={{
 				fontFamily: TITLE_FONT,
-				// Rye runs ~7% wider than the old rounded face: keep the title off the rim
 				fontSize: Math.min(panelSizes.width * 0.1, (panelSizes.width * BANDS.title.w * 1.15) / Math.max(1, title.length)),
 				fontWeight: GAME_FONT_WEIGHT,
 				letterSpacing: 1,
-				// Delft Tulips: cobalt lettering on the plaque's white panel (the Plumed Altar title sat on a jade
-				// band in cream); one colour, because a fill array renders as plain white in pixi v8
-				fill: 0x1f4e9c,
-				stroke: { color: 0xf6f3ea, width: 2 },
+				// Fishnet 12-13: champagne lettering on the plate's navy enamel (Delft had cobalt on white); one
+				// colour, because a fill array renders as plain white in pixi v8
+				fill: 0xe6cf9a,
+				stroke: { color: 0x0e1530, width: 3 },
 				wordWrap: false,
 			}}
 		/>
