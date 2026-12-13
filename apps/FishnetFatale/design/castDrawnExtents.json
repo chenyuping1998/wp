@@ -1,0 +1,102 @@
+{
+ "mg": {
+  "cast": {
+   "minX": -436.0,
+   "maxX": 267.0,
+   "minY": -1460.0,
+   "maxY": 41.0
+  },
+  "cast_empty": {
+   "minX": -436.0,
+   "maxX": 267.0,
+   "minY": -1460.0,
+   "maxY": 41.0
+  },
+  "ready": {
+   "minX": -301.0,
+   "maxX": 269.0,
+   "minY": -1463.0,
+   "maxY": 41.0
+  },
+  "ready_loop": {
+   "minX": -301.0,
+   "maxX": 269.0,
+   "minY": -1463.0,
+   "maxY": 41.0
+  },
+  "transform": {
+   "minX": -574.0,
+   "maxX": 489.0,
+   "minY": -1465.0,
+   "maxY": 41.0
+  },
+  "win_big": {
+   "minX": -436.0,
+   "maxX": 405.0,
+   "minY": -1453.0,
+   "maxY": 40.0
+  },
+  "win_big_loop": {
+   "minX": -436.0,
+   "maxX": 423.0,
+   "minY": -1444.0,
+   "maxY": 40.0
+  },
+  "win_big_end": {
+   "minX": -440.0,
+   "maxX": 423.0,
+   "minY": -1444.0,
+   "maxY": 41.0
+  }
+ },
+ "fg": {
+  "cast": {
+   "minX": -653.0,
+   "maxX": 316.0,
+   "minY": -1435.0,
+   "maxY": 38.0
+  },
+  "cast_empty": {
+   "minX": -653.0,
+   "maxX": 316.0,
+   "minY": -1435.0,
+   "maxY": 38.0
+  },
+  "ready": {
+   "minX": -420.0,
+   "maxX": 368.0,
+   "minY": -1464.0,
+   "maxY": 37.0
+  },
+  "ready_loop": {
+   "minX": -420.0,
+   "maxX": 368.0,
+   "minY": -1464.0,
+   "maxY": 37.0
+  },
+  "transform": {
+   "minX": -590.0,
+   "maxX": 558.0,
+   "minY": -1433.0,
+   "maxY": 38.0
+  },
+  "win_big": {
+   "minX": -420.0,
+   "maxX": 467.0,
+   "minY": -1481.0,
+   "maxY": 38.0
+  },
+  "win_big_loop": {
+   "minX": -420.0,
+   "maxX": 467.0,
+   "minY": -1470.0,
+   "maxY": 38.0
+  },
+  "win_big_end": {
+   "minX": -420.0,
+   "maxX": 467.0,
+   "minY": -1462.0,
+   "maxY": 38.0
+  }
+ }
+}

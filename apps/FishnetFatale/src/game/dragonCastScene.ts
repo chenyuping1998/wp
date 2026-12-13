@@ -39,9 +39,11 @@ const CAST: Record<DragonCastKind, {
 	/** canvas y of the hip joint (portrait tucks everything below it behind the frame) */
 	hipY: number;
 }> = {
-	// Delft Tulips (11-26): the tulip bulb's centre in each hand; hip joints from art/cast-delft/<who>/joints_manual.json
-	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 812, y: 305 }, hipY: 830 },
-	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'prop', drawing: 'prop', x: 786, y: 268 }, hipY: 760 },
+	// Fishnet Fatale (12-13): the headliner (MG) and the lounge singer (FG), built by design/cast_fishnet/build_runtime.py
+	// from art/cast/<who>/export (report.json): the near hand's widest painted point and the hip bone. The idle is the
+	// rig's own motion; every other clip is a clock for the hand-drawn acts (castDrawn.ts), which give their own hand.
+	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 717, y: 440 }, hipY: 858 },
+	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 766, y: 331 }, hipY: 700 },
 };
 const ORIGIN = { x: 512, y: 1456 };
 
@@ -78,7 +80,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 	const drawn = castDrawn(kind);
 	for (const name of Object.keys(drawn)) for (const other of data.animations) if (other.name !== name) stateData.setMix(name, other.name, 0);
 	const state = new AnimationState(stateData);
-	const root = new Container(); root.label = `Delft Tulips / ${kind === 'mg' ? 'base-game cast' : 'free-game cast'} / Spine 4.3`;
+	const root = new Container(); root.label = `Fishnet Fatale / ${kind === 'mg' ? 'base-game cast' : 'free-game cast'} / Spine 4.3`;
 	root.eventMode = 'none';
 	const figure = new Container(); figure.sortableChildren = true; figure.scale.x = cast.mirror ? -1 : 1; root.addChild(figure);
 	const skin = rig.skins[0].attachments as unknown as Record<string, Record<string, Attachment>>;

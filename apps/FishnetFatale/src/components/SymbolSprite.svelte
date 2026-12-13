@@ -23,7 +23,7 @@
  const idle=$derived(symbolIdleFrame(props.name??'',symbolIdleClock.seconds,idleCellPhase(props.cell?.reel??0,props.cell?.row??0),idling));
  $effect(()=>{if(clockEnabled)return useSymbolIdleClock();});
 	// ── hand-drawn act on landing (game/symbolFrameAct.ts) ──────────────────────────────────────────────
-	// The sun stone is the symbol a player watches for: it cracks open the moment it lands. The clock starts at
+	// The neon-star Scatter is the symbol a player watches for: its points flare the moment it lands. The clock starts at
 	// touchdown and runs on past the landing squash into the settled state (this component stays mounted across
 	// land -> static), and is dropped if the reel moves again. Its start is noted per reel symbol so a trigger
 	// win that begins while it is still running continues it instead of cutting back (SymbolWinAnim).

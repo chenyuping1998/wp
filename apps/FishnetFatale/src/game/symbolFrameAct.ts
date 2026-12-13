@@ -90,7 +90,7 @@ export const frameActPace = (name: string, windowMs: number) => {
 
 /**
  * Acts in flight, per reel symbol (the RawSymbol object is the same while a cell goes land → static → win).
- * The sun stone's landing act is still running when its trigger win can start: the win continues that act
+ * The Scatter's landing act is still running when its trigger win can start: the win continues that act
  * instead of cutting back to drawing 2 (see SymbolWinAnim).
  */
 const running = new WeakMap<object, number>();

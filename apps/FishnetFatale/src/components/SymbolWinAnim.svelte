@@ -25,7 +25,7 @@
 	 * (game/symbolFrameAct.ts) — the drawings replace the texture inside the same mesh, so the pop, the
 	 * shine and the deformation act on the drawing. A tumble winner's act fits inside the mark (squeezed in
 	 * turbo, where the mark is 240 ms); it always ends on the resting art before the burst.
-	 * The sun stone: its win used to swap to s_open.png for 360 ms. The act's peak drawing IS the open stone,
+	 * The Scatter: its win used to swap to s_open.png for 360 ms. The act's peak drawing IS the flared star,
 	 * so while the act runs the drawings replace s_open, and the win lasts as long as the act (the open file is
 	 * only drawn for a symbol with no act). If the stone's landing act is still running when the win starts, the
 	 * win continues it rather than cutting back to drawing 2.
@@ -56,7 +56,7 @@
 		return () => { done = true; cancelAnimationFrame(raf); clearTimeout(fallback); };
 	});
 	const action = $derived(clamp01(elapsed / duration));
-	// the drawing for this frame; after the act the RESTING art (never s_open: the act already showed the open stone)
+	// the drawing for this frame; after the act the RESTING art (never s_open: the act already showed the flared star)
 	const actKey = $derived(drawn ? frameActKey(props.name, mountedAt + elapsed - actStart, actPace) : null);
 	const artKey = $derived(actKey ?? (drawn && restKey ? restKey : props.symbolInfo.assetKey));
 	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
