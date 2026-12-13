@@ -17,6 +17,15 @@ delft-1126/tools/assemble_final.py copies the chosen palette here, then --check 
 below describe the generator's original design, not what ships. build_recorded.py (palettes A-F) still reproduces
 the Aztec recorded set.
 
+SINCE 2026-12-13 THIS COPY IS FISHNET FATALE (a 1960s Las Vegas showroom on the Delft machine) and ships the
+Fishnet set: new-games/fishnet-fatale/audio/tools/build_fishnet.py loads this script the way build_delft.py did
+(same choreography, ladders, lengths, formats, loop handling) and plays every instrument on CC0 recordings in a
+show-band / casino palette (trumpets, trombone, upright bass, brushes, piano, glockenspiel, flute, chips, cards,
+glass, a little crowd), with the music, ambiences and the vo_* calls written new for the theme;
+tools/install_final.py copies the build here, then --check (OBSIDIAN_AUDIO_WORK=new-games/fishnet-fatale/audio)
+re-measures into new-games/fishnet-fatale/audio/validation.json, which design/check_audio.mjs reads. Delft's set
+is backed up in new-games/fishnet-fatale/audio/backup_delft_before_swap/.
+
 Theme: a highland temple top in Mesoamerica (Aztec-style), a sun priest at dawn
 in the base game, the feathered-serpent priestess in the sun's inner sanctum at
 noon in free spins. Brief: new-games/delft-tulips/音效需求單.md (file list,
@@ -110,9 +119,10 @@ opencv-python package (cv2/.dylibs); nothing is installed. The preview is AAC
 through macOS afconvert.
 
 Output: static/assets/audio/dragon/*.{wav,ogg} (the folder name is the code's
-key), new-games/delft-tulips/audio/validation.json (decoded measurements of
+key), new-games/fishnet-fatale/audio/validation.json (decoded measurements of
 every shipped file, bound by md5, read by design/check_audio.mjs) and a
-listening preview new-games/delft-tulips/audio/preview_1114.m4a (+ .txt).
+listening preview (the Fishnet one: new-games/fishnet-fatale/audio/builds/fishnet-1213/preview_fishnet_1213.m4a
++ .txt, written by build_fishnet.py --preview).
 
 Run:  /Applications/anaconda3/bin/python3 design/generate_obsidian_sun_audio.py
       --only a,b    rebuild just those cues (and re-validate)
@@ -147,7 +157,7 @@ from scipy.signal import butter, fftconvolve, lfilter, resample_poly, sosfilt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("OBSIDIAN_AUDIO_OUT", ROOT / "static/assets/audio/dragon"))
-WORK = Path(os.environ.get("OBSIDIAN_AUDIO_WORK", ROOT.parents[2] / "new-games/delft-tulips/audio"))
+WORK = Path(os.environ.get("OBSIDIAN_AUDIO_WORK", ROOT.parents[2] / "new-games/fishnet-fatale/audio"))
 SR = 44100
 SEED = 7_1114_26
 VOICE_MODE = "chant"  # "chant" = formant-synthesised vowels; "calls" = conch + drum calls of the same length
@@ -2548,8 +2558,8 @@ def main() -> None:
         assert n in SPEC, n
     if not args.check and OUT.resolve() == (ROOT / "static/assets/audio/dragon").resolve() \
             and os.environ.get("OBSIDIAN_AUDIO_ALLOW_SYNTH") != "1":
-        raise SystemExit("The game ships the recorded Delft set (see the docstring): rebuild it with "
-                         "new-games/delft-tulips/audio/delft-1126/tools/build_delft.py + assemble_final.py, "
+        raise SystemExit("The game ships the recorded Fishnet Fatale set (see the docstring): rebuild it with "
+                         "new-games/fishnet-fatale/audio/tools/build_fishnet.py + install_final.py, "
                          "or set OBSIDIAN_AUDIO_ALLOW_SYNTH=1 to overwrite it with the synthetic set.")
     if not args.check:
         todo = list(dict.fromkeys(m for n in names for m in (ladder_of(n)[1] if ladder_of(n) else [n])))
