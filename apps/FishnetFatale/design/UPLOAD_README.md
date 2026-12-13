@@ -1,4 +1,6 @@
-# Fishnet Fatale (platform slug fishnet-fatale; team silver-stars; release scope: Stake only)
+# Fishnet Fatale (platform slug fishnet-fatale; team silver-stars)
+
+發行範圍：Only on Stake
 
 Platform state 2026-12-13: the game is NOT on the platform yet. stakecli cannot create a game: Stone creates
 "Fishnet Fatale" (slug fishnet-fatale) on the Engine dashboard first, then math v1 and front v1 upload and publish.

@@ -27,7 +27,7 @@
 		const texture = context.stateApp.loadedAssets?.mgUiBarStrip as Texture | undefined;
 		if (sprite || !texture) return;
 		sprite = new NineSliceSprite({ texture, leftWidth: SLICE.left, rightWidth: SLICE.right, topHeight: SLICE.top, bottomHeight: SLICE.bottom });
-		sprite.label = 'Delft Tulips / bar console (bar_strip.png)'; sprite.eventMode = 'none';
+		sprite.label = 'Fishnet Fatale / bar console (bar_strip.png)'; sprite.eventMode = 'none';
 		parent.parent.addChild(sprite);
 	});
 	$effect(() => {
