@@ -3,6 +3,7 @@
 	import { i18nDerived } from 'components-ui-pixi';
 	import { CONTROL_ORDER, controlsLang, controlsText, fillControl, type ControlKey } from '../../game/rulesControls';
 	import { AUTO_ROUNDS } from './mummyBarGeometry';
+	import { gameText } from '../../game/i18nText';
 	import { pearlRules } from '../../game/pearlRules';
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
@@ -43,6 +44,8 @@
 		// the four shows on the buy menu, by their English names (as on the menu's tickets): "{fg} or {sfg}"
 		fg: BUY_MODE_ORDER.slice(0, -1).map((k) => BUY_MODE_NAME[k]).join(', '),
 		sfg: BUY_MODE_NAME[BUY_MODE_ORDER[BUY_MODE_ORDER.length - 1]],
+		// "hidden during {free}": every show, bought or triggered, plays Free Spins (social play: the English guide)
+		free: social ? 'FREE SPINS' : gameText('freeSpins'),
 	};
 	const ICONS: Record<ControlKey, Icon[]> = {
 		buy: [{ kind: 'buy', label: barWords.buy }],

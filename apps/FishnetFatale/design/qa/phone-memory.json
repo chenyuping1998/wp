@@ -1,0 +1,489 @@
+{
+ "tool": "game-reskin/scripts/phone_memory_probe.py",
+ "intro_click": true,
+ "measured_at": "2026-12-13 17:40:17",
+ "device": "WKWebView 390x844 @3x (iPhone 12 viewport) on 13.4",
+ "frontend": "/Users/stone/stake-engine/upload/FishnetFatale/frontend",
+ "frontend_tree_sha256": "09c9a015e7902f67a996e9d49b9f52af1a90452dd71f5ce995063fbba53e1821",
+ "idle_mb": 797,
+ "rules_mb": 829,
+ "paytable_mb": 861,
+ "play_mb": 907,
+ "play_rules_mb": 959,
+ "rules_opened": true,
+ "paytable_opened": true,
+ "play_rules_opened": true,
+ "live": {
+  "idle_mb": 724,
+  "rules_mb": 782,
+  "paytable_mb": 780,
+  "play_mb": 904,
+  "play_rules_mb": 956
+ },
+ "budget": {
+  "idle_mb": 1150,
+  "panel_mb": 1250,
+  "play_mb": 1350,
+  "play_panel_mb": 1350
+ },
+ "books": [
+  "book 374",
+  "book 8384",
+  "book 52134"
+ ],
+ "context_restore": {
+  "tested": true,
+  "after_spin": {
+   "pixi": true,
+   "renderer": "webgl",
+   "lost": false,
+   "res": 2,
+   "canvas": [
+    780,
+    1688
+   ],
+   "css": [
+    390,
+    844
+   ],
+   "released": {
+    "count": 90,
+    "megabytes": 131
+   },
+   "errs": 0,
+   "lastErrs": [],
+   "loads": 1,
+   "tex": {
+    "none|other": {
+     "n": 16,
+     "mb": 28
+    },
+    "HTMLCanvasElement|url|standin": {
+     "n": 90,
+     "mb": 131
+    },
+    "Uint8Array|other": {
+     "n": 1,
+     "mb": 0
+    },
+    "HTMLCanvasElement|other": {
+     "n": 10,
+     "mb": 2
+    }
+   }
+  },
+  "after_restore": {
+   "pixi": true,
+   "renderer": "webgl",
+   "lost": false,
+   "res": 2,
+   "canvas": [
+    780,
+    1688
+   ],
+   "css": [
+    390,
+    844
+   ],
+   "released": {
+    "count": 90,
+    "megabytes": 131
+   },
+   "errs": 0,
+   "lastErrs": [],
+   "loads": 1,
+   "tex": {
+    "none|other": {
+     "n": 16,
+     "mb": 28
+    },
+    "HTMLCanvasElement|url|standin": {
+     "n": 90,
+     "mb": 131
+    },
+    "Uint8Array|other": {
+     "n": 1,
+     "mb": 0
+    },
+    "HTMLCanvasElement|other": {
+     "n": 10,
+     "mb": 2
+    }
+   }
+  },
+  "problems": []
+ },
+ "shots": [
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/phone-memory_shots/1_idle.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/phone-memory_shots/2_rules.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/phone-memory_shots/3_paytable.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/phone-memory_shots/4_after_3_spins.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/phone-memory_shots/5_after_context_restore.png"
+ ],
+ "samples": [
+  {
+   "t": 36.9,
+   "webContentMB": 762,
+   "gpuMB": 22,
+   "top": [
+    "265 MB IOSurface (graphics)",
+    "233 MB IOAccelerator (graphics)",
+    "140 MB WebKit malloc",
+    "50 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "8160 KB JS JIT generated code"
+   ],
+   "label": "idle-1"
+  },
+  {
+   "label": "idle-2",
+   "top": [
+    "265 MB IOSurface (graphics)",
+    "233 MB IOAccelerator (graphics)",
+    "153 MB WebKit malloc",
+    "56 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "8208 KB JS JIT generated code"
+   ],
+   "js": "{\"nodes\":20,\"popups\":0}",
+   "webContentMB": 777,
+   "t": 40.3,
+   "gpuMB": 20
+  },
+  {
+   "t": 43.4,
+   "top": [
+    "265 MB IOSurface (graphics)",
+    "233 MB IOAccelerator (graphics)",
+    "114 MB WebKit malloc",
+    "27 MB IOSurface",
+    "26 MB JS VM Gigacage",
+    "8176 KB JS JIT generated code"
+   ],
+   "label": "idle-gc",
+   "webContentMB": 704,
+   "gpuMB": 20
+  },
+  {
+   "t": 46.9,
+   "label": "rules-2s",
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "243 MB IOAccelerator (graphics)",
+    "127 MB WebKit malloc",
+    "64 MB IOSurface",
+    "33 MB JS VM Gigacage",
+    "9456 KB Owned physical footprint (unmapped)"
+   ],
+   "webContentMB": 789,
+   "js": "{\"nodes\":261,\"popups\":1}",
+   "gpuMB": 22
+  },
+  {
+   "webContentMB": 794,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "136 MB WebKit malloc",
+    "64 MB IOSurface",
+    "38 MB JS VM Gigacage",
+    "9456 KB Owned physical footprint (unmapped)"
+   ],
+   "gpuMB": 22,
+   "label": "rules-4s",
+   "t": 49.3
+  },
+  {
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "144 MB WebKit malloc",
+    "64 MB IOSurface",
+    "42 MB JS VM Gigacage",
+    "9456 KB Owned physical footprint (unmapped)"
+   ],
+   "label": "rules-6s",
+   "gpuMB": 22,
+   "t": 51.7,
+   "webContentMB": 807
+  },
+  {
+   "gpuMB": 20,
+   "t": 54.8,
+   "label": "rules-gc",
+   "webContentMB": 762,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "115 MB WebKit malloc",
+    "64 MB IOSurface",
+    "27 MB JS VM Gigacage",
+    "9456 KB Owned physical footprint (unmapped)"
+   ]
+  },
+  {
+   "label": "closed-1",
+   "t": 61.3,
+   "webContentMB": 756,
+   "gpuMB": 20,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "233 MB IOAccelerator (graphics)",
+    "138 MB WebKit malloc",
+    "39 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "9456 KB Owned physical footprint (unmapped)"
+   ]
+  },
+  {
+   "gpuMB": 22,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "151 MB WebKit malloc",
+    "65 MB IOSurface",
+    "46 MB JS VM Gigacage",
+    "10 MB Owned physical footprint (unmapped)"
+   ],
+   "js": "{\"nodes\":323,\"popups\":1}",
+   "webContentMB": 814,
+   "t": 64.7,
+   "label": "paytable-2s"
+  },
+  {
+   "t": 67.1,
+   "label": "paytable-4s",
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "159 MB WebKit malloc",
+    "65 MB IOSurface",
+    "50 MB JS VM Gigacage",
+    "10 MB Owned physical footprint (unmapped)"
+   ],
+   "gpuMB": 22,
+   "webContentMB": 826
+  },
+  {
+   "webContentMB": 839,
+   "t": 69.4,
+   "gpuMB": 22,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "167 MB WebKit malloc",
+    "65 MB IOSurface",
+    "54 MB JS VM Gigacage",
+    "10 MB Owned physical footprint (unmapped)"
+   ],
+   "label": "paytable-6s"
+  },
+  {
+   "gpuMB": 22,
+   "label": "paytable-gc",
+   "t": 72.5,
+   "webContentMB": 758,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "115 MB WebKit malloc",
+    "65 MB IOSurface",
+    "26 MB JS VM Gigacage",
+    "10 MB Owned physical footprint (unmapped)"
+   ]
+  },
+  {
+   "gpuMB": 20,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "137 MB WebKit malloc",
+    "38 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "8112 KB JS JIT generated code"
+   ],
+   "webContentMB": 754,
+   "t": 79,
+   "label": "closed-2"
+  },
+  {
+   "label": "force-1",
+   "t": 79.8,
+   "top": [
+    "271 MB IOSurface (graphics)",
+    "234 MB IOAccelerator (graphics)",
+    "144 MB WebKit malloc",
+    "39 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "8128 KB JS JIT generated code"
+   ],
+   "webContentMB": 763,
+   "gpuMB": 20,
+   "js": "book 374"
+  },
+  {
+   "webContentMB": 903,
+   "top": [
+    "401 MB IOAccelerator (graphics)",
+    "253 MB IOSurface (graphics)",
+    "138 MB WebKit malloc",
+    "35 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ],
+   "js": "book 8384",
+   "t": 89.5,
+   "gpuMB": 27,
+   "label": "force-2"
+  },
+  {
+   "gpuMB": 20,
+   "top": [
+    "401 MB IOAccelerator (graphics)",
+    "253 MB IOSurface (graphics)",
+    "139 MB WebKit malloc",
+    "36 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ],
+   "js": "book 52134",
+   "webContentMB": 899,
+   "label": "force-3",
+   "t": 99.3
+  },
+  {
+   "label": "play",
+   "gpuMB": 19,
+   "top": [
+    "402 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "133 MB WebKit malloc",
+    "30 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ],
+   "js": "{\"pixi\":true,\"renderer\":\"webgl\",\"lost\":false,\"res\":2,\"canvas\":[780,1688],\"css\":[390,844],\"released\":{\"count\":90,\"megabytes\":131},\"errs\":0,\"lastErrs\":[],\"loads\":1,\"tex\":{\"none|other\":{\"n\":16,\"mb\":28},\"HTMLCanvasElement|url|standin\":{\"n\":90,\"mb\":131},\"Uint8Array|other\":{\"n\":1,\"mb\":0},\"HTMLCanvasElement|other\":{\"n\":10,\"mb\":2}}}",
+   "t": 109.6,
+   "webContentMB": 888
+  },
+  {
+   "webContentMB": 886,
+   "gpuMB": 18,
+   "label": "play-gc",
+   "t": 112.6,
+   "top": [
+    "402 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "132 MB WebKit malloc",
+    "30 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ]
+  },
+  {
+   "webContentMB": 937,
+   "gpuMB": 22,
+   "top": [
+    "403 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "133 MB WebKit malloc",
+    "64 MB IOSurface",
+    "30 MB JS VM Gigacage",
+    "11 MB JS JIT generated code"
+   ],
+   "js": "{\"nodes\":261,\"popups\":1}",
+   "label": "playrules-2s",
+   "t": 116.2
+  },
+  {
+   "top": [
+    "403 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "132 MB WebKit malloc",
+    "64 MB IOSurface",
+    "29 MB JS VM Gigacage",
+    "11 MB JS JIT generated code"
+   ],
+   "webContentMB": 935,
+   "label": "playrules-4s",
+   "gpuMB": 22,
+   "t": 118.5
+  },
+  {
+   "t": 120.9,
+   "gpuMB": 22,
+   "label": "playrules-6s",
+   "top": [
+    "403 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "132 MB WebKit malloc",
+    "64 MB IOSurface",
+    "29 MB JS VM Gigacage",
+    "11 MB JS JIT generated code"
+   ],
+   "webContentMB": 935
+  },
+  {
+   "webContentMB": 936,
+   "gpuMB": 20,
+   "top": [
+    "403 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "132 MB WebKit malloc",
+    "64 MB IOSurface",
+    "30 MB JS VM Gigacage",
+    "11 MB JS JIT generated code"
+   ],
+   "label": "playrules-gc",
+   "t": 124.1
+  },
+  {
+   "js": "{\"pixi\":true,\"renderer\":\"webgl\",\"lost\":false,\"res\":2,\"canvas\":[780,1688],\"css\":[390,844],\"released\":{\"count\":90,\"megabytes\":131},\"errs\":0,\"lastErrs\":[],\"loads\":1,\"tex\":{\"none|other\":{\"n\":16,\"mb\":28},\"HTMLCanvasElement|url|standin\":{\"n\":90,\"mb\":131},\"Uint8Array|other\":{\"n\":1,\"mb\":0},\"HTMLCanvasElement|other\":{\"n\":10,\"mb\":2}}}",
+   "t": 130.5,
+   "gpuMB": 19,
+   "label": "before-loss",
+   "webContentMB": 889,
+   "top": [
+    "402 MB IOAccelerator (graphics)",
+    "252 MB IOSurface (graphics)",
+    "131 MB WebKit malloc",
+    "29 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ]
+  },
+  {
+   "webContentMB": 588,
+   "t": 131.9,
+   "gpuMB": 23,
+   "label": "lose-context",
+   "js": "lost",
+   "top": [
+    "252 MB IOSurface (graphics)",
+    "132 MB WebKit malloc",
+    "109 MB IOAccelerator (graphics)",
+    "29 MB JS VM Gigacage",
+    "17 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ]
+  },
+  {
+   "t": 140.5,
+   "top": [
+    "252 MB IOSurface (graphics)",
+    "249 MB IOAccelerator (graphics)",
+    "135 MB WebKit malloc",
+    "32 MB JS VM Gigacage",
+    "27 MB IOSurface",
+    "11 MB JS JIT generated code"
+   ],
+   "webContentMB": 748,
+   "gpuMB": 24,
+   "label": "after-restore",
+   "js": "{\"pixi\":true,\"renderer\":\"webgl\",\"lost\":false,\"res\":2,\"canvas\":[780,1688],\"css\":[390,844],\"released\":{\"count\":90,\"megabytes\":131},\"errs\":0,\"lastErrs\":[],\"loads\":1,\"tex\":{\"none|other\":{\"n\":16,\"mb\":28},\"HTMLCanvasElement|url|standin\":{\"n\":90,\"mb\":131},\"Uint8Array|other\":{\"n\":1,\"mb\":0},\"HTMLCanvasElement|other\":{\"n\":10,\"mb\":2}}}"
+  }
+ ],
+ "pass": true,
+ "problems": [],
+ "warnings": []
+}
