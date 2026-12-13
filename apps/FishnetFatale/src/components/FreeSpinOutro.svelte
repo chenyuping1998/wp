@@ -9,7 +9,8 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { GAME_FONT, GAME_FONT_WEIGHT, TITLE_FONT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, TITLE_FONT, spacingFor } from '../game/fonts';
+	import { stateUrlDerived } from 'state-shared';
 	import { Text } from 'pixi-svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
 	// Amounts are rounded before formatting. The count-up provider hands over a
@@ -92,7 +93,7 @@
 								fontFamily: TITLE_FONT,
 								fontSize: Math.min(sizes.height * 0.26,sizes.width * 0.12, (sizes.width * 1.5) / title.length),
 								fontWeight: GAME_FONT_WEIGHT,
-								letterSpacing: 6,
+								letterSpacing: spacingFor(stateUrlDerived.lang(), 6),
 								fill: 0xf2b632,
 								stroke: { color: 0x2a1f24, width: 6 },
 								dropShadow: { color: 0x000000, blur: 10, distance: 3, angle: Math.PI / 2, alpha: 1 },

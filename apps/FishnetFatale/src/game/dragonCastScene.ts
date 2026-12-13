@@ -59,7 +59,7 @@ const SILHOUETTE = { tint: 0x2c4652, alpha: 0.45 };
 // every ordinary win. Stone picked "骨架反應＋逐格大反應": a win reaching 2x the bet (bookEventHandlerMap winInfo,
 // throttled), the free-game trigger / retrigger and a gem collect: the priest raises the staff (win_big, the act
 // the full-screen big win already plays) and brings it down (win_big_end), a little faster than the big-win scene;
-// the priestess lifts her mirror with cast_empty (her win_big_end has known sleeve fragments).
+// Fishnet Fatale: the headliner and the singer both play their hand-drawn win act up and down (castDrawn).
 // win_big's ink box stays inside cast's on the board side (dragonCastExtents.json), so the board stays clear.
 // only the explicit 'cheer' (a win, a gem collect): the free-game trigger is followed within a second by the
 // ready wind-up, which would cut a raised staff. ~1.4 s in all, so it is down before a tumble's refill cast; a cast /
@@ -204,10 +204,9 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 			if (CHEER_REQUESTS.has(request)) {
 				// only from rest: never cut a cast, a wind-up or a transform
 				if (current && current !== 'idle') return false;
-				// the priestess's win_big_end has 2-3 frames of sleeve-edge fragments (11-18, why the big-win scene
-				// never lowers her mirror): she lifts the mirror with her verified cast act instead
+				// Fishnet Fatale 12-13: both figures cheer with their own hand-drawn win act (the Delft priestess's
+				// cast_empty stand-in for a rig win_big_end with sleeve fragments is gone with that rig)
 				cheering = true;
-				if (kind === 'fg') { state.setAnimation(0, 'cast_empty', false); state.addAnimation(0, 'idle', true, 0); return true; }
 				const up = state.setAnimation(0, 'win_big', false); up.timeScale = CHEER_RATE.up;
 				const down = state.addAnimation(0, 'win_big_end', false, 0); down.timeScale = CHEER_RATE.down;
 				state.addAnimation(0, 'idle', true, 0);
@@ -234,7 +233,8 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 		/** Release point (prop tip) in the parent's space, for the bolt and pearl effects. */
 		getGazeAnchors() {
 			// a drawing on show gives its own hand (castDrawn.ts); otherwise the rig's release point
-			const rel = cast.release, hand = drawnNow?.hand;
+			const rel = cast.release;
+			const hand = drawnNow?.hand;
 			const p = hand ? { x: hand.x * figure.scale.x, y: hand.y } : canvasPoint(rel.slot, rel.drawing, rel.x, rel.y);
 			const point = (q: { x: number; y: number }) => ({ x: root.x + q.x * root.scale.x, y: root.y + q.y * root.scale.y });
 			const l = point({ x: p.x - 5, y: p.y }), r = point({ x: p.x + 5, y: p.y });

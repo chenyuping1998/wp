@@ -66,13 +66,13 @@
    "minX": -420.0,
    "maxX": 368.0,
    "minY": -1464.0,
-   "maxY": 37.0
+   "maxY": 38.0
   },
   "ready_loop": {
    "minX": -420.0,
    "maxX": 368.0,
    "minY": -1464.0,
-   "maxY": 37.0
+   "maxY": 38.0
   },
   "transform": {
    "minX": -590.0,
@@ -89,7 +89,7 @@
   "win_big_loop": {
    "minX": -420.0,
    "maxX": 467.0,
-   "minY": -1470.0,
+   "minY": -1471.0,
    "maxY": 38.0
   },
   "win_big_end": {

@@ -2,7 +2,6 @@
 // The hand-drawn acts: which drawing shows for how long on each rig clip (castDrawn.ts).
 import type { DrawnSet } from './castDrawn';
 
-// INTERIM (PARTIAL=1): 35 in-between(s) not delivered yet, their holds folded into the drawing before
 export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 	"mg": {
 		"cast": {
@@ -359,7 +358,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -270.0,
 					"right": 255.0,
 					"top": -1444.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f1_f2",
@@ -369,7 +372,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -283.0,
 					"right": 245.0,
 					"top": -1433.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f2",
@@ -379,7 +386,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -289.0,
 					"right": 254.0,
 					"top": -1432.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f2_f3",
@@ -389,7 +400,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -291.0,
 					"right": 247.0,
 					"top": -1442.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f3",
@@ -399,7 +414,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -285.0,
 					"right": 252.0,
 					"top": -1444.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f3_f4",
@@ -409,7 +428,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -291.0,
 					"right": 244.0,
 					"top": -1443.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f4",
@@ -419,7 +442,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -288.0,
 					"right": 247.0,
 					"top": -1445.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f4_f5",
@@ -429,7 +456,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -292.0,
 					"right": 245.0,
 					"top": -1452.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f5",
@@ -439,7 +470,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -301.0,
 					"right": 269.0,
 					"top": -1463.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				}
 			],
 			"holds": [
@@ -465,7 +500,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -301.0,
 					"right": 269.0,
 					"top": -1463.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f4_f5",
@@ -475,7 +514,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -292.0,
 					"right": 245.0,
 					"top": -1452.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f4",
@@ -485,7 +528,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -288.0,
 					"right": 247.0,
 					"top": -1445.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f4_f5",
@@ -495,7 +542,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -292.0,
 					"right": 245.0,
 					"top": -1452.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				}
 			],
 			"holds": [
@@ -516,7 +567,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -301.0,
 					"right": 269.0,
 					"top": -1463.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f5_f6",
@@ -526,7 +581,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -427.0,
 					"right": 309.0,
 					"top": -1462.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f6",
@@ -536,7 +595,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -446.0,
 					"right": 373.0,
 					"top": -1463.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f6_f7",
@@ -546,7 +609,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -483.0,
 					"right": 370.0,
 					"top": -1462.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f7",
@@ -556,7 +623,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -462.0,
 					"right": 403.0,
 					"top": -1462.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f7_f8",
@@ -566,7 +637,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -423.0,
 					"right": 393.0,
 					"top": -1462.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f8",
@@ -576,7 +651,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -406.0,
 					"right": 403.0,
 					"top": -1465.0,
-					"bottom": 41.0
+					"bottom": 41.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f8_f9",
@@ -586,7 +665,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -488.0,
 					"right": 450.0,
 					"top": -1457.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f9",
@@ -596,7 +679,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -574.0,
 					"right": 489.0,
 					"top": -1401.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f9_f10",
@@ -606,7 +693,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -536.0,
 					"right": 479.0,
 					"top": -1408.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f10",
@@ -616,7 +707,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -466.0,
 					"right": 481.0,
 					"top": -1402.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f10_f11",
@@ -626,7 +721,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -423.0,
 					"right": 308.0,
 					"top": -1413.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_f11",
@@ -636,7 +735,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -278.0,
 					"right": 249.0,
 					"top": -1433.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_fs_m_f11_f12",
@@ -646,7 +749,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -275.0,
 					"right": 244.0,
 					"top": -1429.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				},
 				{
 					"key": "ffd_headliner_rest",
@@ -656,7 +763,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -270.0,
 					"right": 255.0,
 					"top": -1444.0,
-					"bottom": 40.0
+					"bottom": 40.0,
+					"hand": {
+						"x": 90,
+						"y": -1176
+					}
 				}
 			],
 			"holds": [
@@ -912,6 +1023,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f1_f2",
+					"ax": 0.57766,
+					"ay": 0.97139,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 305.0,
+					"top": -1420.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_cast_f2",
 					"ax": 0.57609,
 					"ay": 0.97139,
@@ -919,6 +1040,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 307.0,
 					"top": -1420.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f2_f3",
+					"ax": 0.57923,
+					"ay": 0.97019,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 302.0,
+					"top": -1425.0,
 					"bottom": 37.0
 				},
 				{
@@ -932,6 +1063,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 38.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f3_f4",
+					"ax": 0.56836,
+					"ay": 0.97031,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 316.0,
+					"top": -1432.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_cast_f4",
 					"ax": 0.58486,
 					"ay": 0.97023,
@@ -940,6 +1081,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 311.0,
 					"top": -1429.0,
 					"bottom": 38.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f4_f5",
+					"ax": 0.63121,
+					"ay": 0.97154,
+					"scale": 2.0,
+					"left": -529.0,
+					"right": 305.0,
+					"top": -1427.0,
+					"bottom": 37.0
 				},
 				{
 					"key": "ffd_singer_cast_f5",
@@ -952,12 +1103,32 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f5_f6",
+					"ax": 0.66446,
+					"ay": 0.96982,
+					"scale": 2.0,
+					"left": -596.0,
+					"right": 298.0,
+					"top": -1407.0,
+					"bottom": 38.0
+				},
+				{
 					"key": "ffd_singer_cast_f6",
 					"ax": 0.67835,
 					"ay": 0.97115,
 					"scale": 2.0,
 					"left": -653.0,
 					"right": 306.0,
+					"top": -1407.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f6_f7",
+					"ax": 0.63092,
+					"ay": 0.96978,
+					"scale": 2.0,
+					"left": -501.0,
+					"right": 291.0,
 					"top": -1407.0,
 					"bottom": 37.0
 				},
@@ -972,6 +1143,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f7_f8",
+					"ax": 0.58889,
+					"ay": 0.97111,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 289.0,
+					"top": -1406.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_rest",
 					"ax": 0.57609,
 					"ay": 0.97119,
@@ -983,13 +1164,20 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
+				0.033333,
+				0.05,
+				0.05,
+				0.05,
 				0.083333,
-				0.1,
-				0.133333,
+				0.05,
+				0.05,
+				0.033333,
 				0.083333,
-				0.133333,
-				0.133333,
-				0.1,
+				0.05,
+				0.083333,
+				0.05,
+				0.05,
+				0.05,
 				0.083335
 			],
 			"loop": false
@@ -1007,6 +1195,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f1_f2",
+					"ax": 0.57766,
+					"ay": 0.97139,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 305.0,
+					"top": -1420.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_cast_f2",
 					"ax": 0.57609,
 					"ay": 0.97139,
@@ -1014,6 +1212,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 307.0,
 					"top": -1420.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f2_f3",
+					"ax": 0.57923,
+					"ay": 0.97019,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 302.0,
+					"top": -1425.0,
 					"bottom": 37.0
 				},
 				{
@@ -1027,6 +1235,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 38.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f3_f4",
+					"ax": 0.56836,
+					"ay": 0.97031,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 316.0,
+					"top": -1432.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_cast_f4",
 					"ax": 0.58486,
 					"ay": 0.97023,
@@ -1035,6 +1253,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 311.0,
 					"top": -1429.0,
 					"bottom": 38.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f4_f5",
+					"ax": 0.63121,
+					"ay": 0.97154,
+					"scale": 2.0,
+					"left": -529.0,
+					"right": 305.0,
+					"top": -1427.0,
+					"bottom": 37.0
 				},
 				{
 					"key": "ffd_singer_cast_f5",
@@ -1047,12 +1275,32 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f5_f6",
+					"ax": 0.66446,
+					"ay": 0.96982,
+					"scale": 2.0,
+					"left": -596.0,
+					"right": 298.0,
+					"top": -1407.0,
+					"bottom": 38.0
+				},
+				{
 					"key": "ffd_singer_cast_f6",
 					"ax": 0.67835,
 					"ay": 0.97115,
 					"scale": 2.0,
 					"left": -653.0,
 					"right": 306.0,
+					"top": -1407.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_cast_m_f6_f7",
+					"ax": 0.63092,
+					"ay": 0.96978,
+					"scale": 2.0,
+					"left": -501.0,
+					"right": 291.0,
 					"top": -1407.0,
 					"bottom": 37.0
 				},
@@ -1067,6 +1315,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_cast_m_f7_f8",
+					"ax": 0.58889,
+					"ay": 0.97111,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 289.0,
+					"top": -1406.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_rest",
 					"ax": 0.57609,
 					"ay": 0.97119,
@@ -1078,13 +1336,20 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
+				0.033333,
+				0.05,
+				0.05,
+				0.05,
 				0.083333,
-				0.1,
-				0.133333,
+				0.05,
+				0.05,
+				0.033333,
 				0.083333,
-				0.133333,
-				0.133333,
-				0.1,
+				0.05,
+				0.083333,
+				0.05,
+				0.05,
+				0.05,
 				0.083335
 			],
 			"loop": false
@@ -1099,7 +1364,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 308.0,
 					"top": -1412.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f1_f2",
+					"ax": 0.58082,
+					"ay": 0.97119,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 301.0,
+					"top": -1409.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f2",
@@ -1109,17 +1392,53 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 319.0,
 					"top": -1415.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f2_f3",
+					"ax": 0.57923,
+					"ay": 0.9699,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 301.0,
+					"top": -1413.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f3",
-					"ax": 0.67949,
-					"ay": 0.97091,
+					"ax": 0.65432,
+					"ay": 0.9699,
 					"scale": 2.0,
 					"left": -420.0,
-					"right": 192.0,
-					"top": -1395.0,
-					"bottom": 37.0
+					"right": 219.0,
+					"top": -1413.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f3_f4",
+					"ax": 0.60571,
+					"ay": 0.97003,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 270.0,
+					"top": -1419.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f4",
@@ -1129,7 +1448,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 368.0,
 					"top": -1464.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f4_f5",
+					"ax": 0.5422,
+					"ay": 0.97078,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 351.0,
+					"top": -1457.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f5",
@@ -1139,14 +1476,22 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 317.0,
 					"top": -1418.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				}
 			],
 			"holds": [
-				0.083333,
-				0.1,
-				0.1,
-				0.1,
+				0.033333,
+				0.05,
+				0.05,
+				0.05,
+				0.05,
+				0.05,
+				0.05,
+				0.05,
 				0.136667
 			],
 			"loop": false
@@ -1161,7 +1506,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 317.0,
 					"top": -1418.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f4_f5",
+					"ax": 0.5422,
+					"ay": 0.97078,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 351.0,
+					"top": -1457.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f4",
@@ -1171,12 +1534,32 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 368.0,
 					"top": -1464.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f4_f5",
+					"ax": 0.5422,
+					"ay": 0.97078,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 351.0,
+					"top": -1457.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				}
 			],
 			"holds": [
-				0.633333,
-				0.386667
+				0.5,
+				0.133333,
+				0.25,
+				0.136667
 			],
 			"loop": true
 		},
@@ -1190,7 +1573,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 317.0,
 					"top": -1418.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f5_f6",
+					"ax": 0.53829,
+					"ay": 0.96999,
+					"scale": 2.0,
+					"left": -472.0,
+					"right": 404.0,
+					"top": -1416.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f6",
@@ -1200,7 +1601,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -569.0,
 					"right": 494.0,
 					"top": -1412.0,
-					"bottom": 38.0
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f6_f7",
+					"ax": 0.54991,
+					"ay": 0.97131,
+					"scale": 2.0,
+					"left": -577.0,
+					"right": 471.0,
+					"top": -1414.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f7",
@@ -1210,7 +1629,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -590.0,
 					"right": 531.0,
 					"top": -1413.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f7_f8",
+					"ax": 0.51111,
+					"ay": 0.96999,
+					"scale": 2.0,
+					"left": -546.0,
+					"right": 520.0,
+					"top": -1415.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f8",
@@ -1220,7 +1657,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -519.0,
 					"right": 558.0,
 					"top": -1433.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f8_f9",
+					"ax": 0.50657,
+					"ay": 0.96999,
+					"scale": 2.0,
+					"left": -534.0,
+					"right": 520.0,
+					"top": -1415.0,
+					"bottom": 38.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f9",
@@ -1230,7 +1685,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -507.0,
 					"right": 508.0,
 					"top": -1413.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f9_f10",
+					"ax": 0.62368,
+					"ay": 0.97131,
+					"scale": 2.0,
+					"left": -468.0,
+					"right": 280.0,
+					"top": -1415.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f10",
@@ -1240,7 +1713,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -460.0,
 					"right": 244.0,
 					"top": -1417.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f10_f11",
+					"ax": 0.64048,
+					"ay": 0.97151,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 232.0,
+					"top": -1425.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_fs_f11",
@@ -1250,7 +1741,25 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 291.0,
 					"top": -1423.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
+				},
+				{
+					"key": "ffd_singer_fs_m_f11_f12",
+					"ax": 0.58889,
+					"ay": 0.97147,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 290.0,
+					"top": -1425.0,
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				},
 				{
 					"key": "ffd_singer_rest",
@@ -1260,17 +1769,28 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 308.0,
 					"top": -1412.0,
-					"bottom": 37.0
+					"bottom": 37.0,
+					"hand": {
+						"x": -319,
+						"y": -1170
+					}
 				}
 			],
 			"holds": [
-				0.133333,
-				0.166666,
-				0.183333,
-				0.25,
-				0.183333,
-				0.25,
-				0.183333,
+				0.05,
+				0.083333,
+				0.083333,
+				0.083333,
+				0.1,
+				0.083333,
+				0.166667,
+				0.083333,
+				0.1,
+				0.083333,
+				0.166667,
+				0.083333,
+				0.1,
+				0.083333,
 				0.250002
 			],
 			"loop": false
@@ -1288,6 +1808,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_win_m_f1_f2",
+					"ax": 0.57143,
+					"ay": 0.96999,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 311.0,
+					"top": -1417.0,
+					"bottom": 38.0
+				},
+				{
 					"key": "ffd_singer_win_f2",
 					"ax": 0.57453,
 					"ay": 0.97135,
@@ -1295,6 +1825,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 308.0,
 					"top": -1417.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_win_m_f2_f3",
+					"ax": 0.58564,
+					"ay": 0.97143,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 295.0,
+					"top": -1422.0,
 					"bottom": 37.0
 				},
 				{
@@ -1308,6 +1848,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 37.0
 				},
 				{
+					"key": "ffd_singer_win_m_f3_f4",
+					"ax": 0.50356,
+					"ay": 0.97019,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 411.0,
+					"top": -1426.0,
+					"bottom": 38.0
+				},
+				{
 					"key": "ffd_singer_win_f4",
 					"ax": 0.47216,
 					"ay": 0.97255,
@@ -1316,6 +1866,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 467.0,
 					"top": -1481.0,
 					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_win_m_f4_f5",
+					"ax": 0.48961,
+					"ay": 0.9712,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 436.0,
+					"top": -1478.0,
+					"bottom": 38.0
 				},
 				{
 					"key": "ffd_singer_win_f5",
@@ -1329,10 +1889,14 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
-				0.233333,
-				0.266666,
-				0.3,
-				0.266666,
+				0.1,
+				0.133333,
+				0.133333,
+				0.133333,
+				0.166667,
+				0.133333,
+				0.133333,
+				0.133333,
 				0.329335
 			],
 			"loop": false
@@ -1350,6 +1914,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 38.0
 				},
 				{
+					"key": "ffd_singer_win_m_f5_f6",
+					"ax": 0.49302,
+					"ay": 0.97105,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 429.0,
+					"top": -1471.0,
+					"bottom": 38.0
+				},
+				{
 					"key": "ffd_singer_win_f6",
 					"ax": 0.47216,
 					"ay": 0.9709,
@@ -1358,11 +1932,23 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 467.0,
 					"top": -1462.0,
 					"bottom": 38.0
+				},
+				{
+					"key": "ffd_singer_win_m_f5_f6",
+					"ax": 0.49302,
+					"ay": 0.97105,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 429.0,
+					"top": -1471.0,
+					"bottom": 38.0
 				}
 			],
 			"holds": [
-				0.6,
-				0.6
+				0.4,
+				0.2,
+				0.4,
+				0.2
 			],
 			"loop": true
 		},
@@ -1379,6 +1965,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"bottom": 38.0
 				},
 				{
+					"key": "ffd_singer_win_m_f6_f7",
+					"ax": 0.54499,
+					"ay": 0.96995,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 347.0,
+					"top": -1414.0,
+					"bottom": 37.0
+				},
+				{
 					"key": "ffd_singer_win_f7",
 					"ax": 0.61272,
 					"ay": 0.97123,
@@ -1386,6 +1982,16 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"left": -420.0,
 					"right": 261.0,
 					"top": -1413.0,
+					"bottom": 37.0
+				},
+				{
+					"key": "ffd_singer_win_m_f7_f8",
+					"ax": 0.60571,
+					"ay": 0.97123,
+					"scale": 2.0,
+					"left": -420.0,
+					"right": 269.0,
+					"top": -1412.0,
 					"bottom": 37.0
 				},
 				{
@@ -1400,8 +2006,10 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
-				0.333334,
-				0.366667,
+				0.166667,
+				0.166667,
+				0.2,
+				0.166667,
 				0.299999
 			],
 			"loop": false

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, spacingFor } from '../game/fonts';
+	import { stateUrlDerived } from 'state-shared';
 	import { Container, Text } from 'pixi-svelte';
 
 	// House gold numerals/labels (replaces the MM template 'gold' bitmap font):
@@ -51,7 +52,7 @@
 		fontFamily: props.fontFamily ?? GAME_FONT,
 		fontSize: props.fontSize,
 		fontWeight: GAME_FONT_WEIGHT,
-		letterSpacing: props.letterSpacing ?? 1,
+		letterSpacing: spacingFor(stateUrlDerived.lang(), props.letterSpacing ?? 1),
 	}}
 
 	<Text

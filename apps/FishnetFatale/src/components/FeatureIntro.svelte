@@ -1,21 +1,26 @@
 <script lang="ts">
 	import { pearlRules } from '../game/pearlRules';
-	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
 	import { socialTerms } from '../game/socialTerms';
+	import { gameText } from '../game/i18nText';
+	import { BAR_KIT } from '../game/barKit';
+	import BarSlice from './ui/BarSlice.svelte';
 	import config from '../game/config';
 	import geometry from '../game/artGeometry.json';
 
 	/**
 	 * The loading-screen feature cards: the title wordmark and three illustrated
-	 * cards — the tumble, the tulip bulbs, the free-game
+	 * cards — the tumble, the High-Roller chips, the free-game
 	 * running total. Side by side in landscape, stacked in portrait.
 	 * The pictures carry no text; every figure on the cards comes from config.
+	 * Fishnet 12-13: the card is the show's painted window frame (BAR_KIT.popPanel; was a code-drawn rounded
+	 * rectangle, A21), titles and bodies in the 16 languages (game/i18nText; were English only). A long title
+	 * shrinks to the card's width, a long body to the room under it.
 	 */
 	const context = getContext();
 	const T = socialTerms();
@@ -51,28 +56,27 @@
 	const panels = [
 		{
 			key: 'mgIntro1',
-			title: 'STAGE TUMBLE',
-			body: `8+ of a symbol anywhere ${T.pays}. Winners shatter and new symbols drop in.`,
+			title: gameText('introTumbleTitle'),
+			body: gameText('introTumbleBody').replace('{pays}', T.pays),
 		},
 		{
 			key: 'mgIntro2',
-			title: 'HIGH-ROLLER CHIPS',
-			body: `On a spin with a win, every chip on the board multiplies the whole spin.`,
+			title: gameText('introChipsTitle'),
+			body: gameText('introChipsBody'),
 		},
 		{
 			key: 'mgIntro3',
-			title: 'FREE SPINS',
-			body: `Chips, up to ${maxFree}×, add to a TOTAL that never resets.`,
+			title: gameText('freeSpins'),
+			body: gameText('introTotalBody').replace('{n}', String(maxFree)),
 		},
 	];
 
-	// Fishnet 12-13: a navy enamel card in a chrome edge with a champagne inner line (Delft: cream card, ink edge)
 	const INK = 0xf8f6f2;
-	const drawCard = (g: PixiGraphics) => {
-		g.clear();
-		g.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 18).fill({ color: 0x1b2546 }).stroke({ width: 5, color: 0xc9d1d8 });
-		g.roundRect(-cardW / 2 + 9, -cardH / 2 + 9, cardW - 18, cardH - 18, 12).stroke({ width: 2.5, color: 0xe6cf9a });
-	};
+	// the painted frame's corners at about a third of their drawn size on a ~400 px card (popup.png 640x456)
+	const cardK = $derived(Math.max(0.3, Math.min(0.55, Math.min(cardW, cardH) / 900)));
+	// measured text, for the fits
+	let titleW = $state([1, 1, 1]);
+	let bodyH = $state([1, 1, 1]);
 </script>
 
 <MainContainer>
@@ -88,7 +92,7 @@
 		{@const sceneY = stacked ? 0 : -cardH * 0.16}
 		{@const textX = stacked ? cardW * 0.2 : 0}
 		<Container x={cx} y={cy - 34 * tail} rotation={(i - 1) * 0.02 * tail} alpha={1 - tail}>
-			<Graphics draw={drawCard} />
+			<BarSlice part={BAR_KIT.popPanel} x={-cardW / 2} y={-cardH / 2} width={cardW} height={cardH} k={cardK} />
 			<Sprite key={panel.key} anchor={0.5} x={sceneX} y={sceneY} width={pw} height={pw * 0.75} />
 			{#if i === 1}
 				<!-- values on the painting's bulbs (Plumed Altar); Delft card 2 writes none (geometry.card2 = [], house rule E1) -->
@@ -104,23 +108,27 @@
 				<Text text="×250" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 + pw * 0.022}
 					style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.062,fill:0xffd84a,stroke:{color:0x5a1008,width:Math.max(2,pw*.01)}}} />
 			{/if}
-			<Text
-				text={panel.title}
-				anchor={0.5}
-				x={textX}
-				y={stacked ? -cardH * 0.28 : cardH * 0.17}
-				style={{
-					fontFamily: TITLE_FONT,
-					fontWeight: GAME_FONT_WEIGHT,
-					fontSize: stacked ? Math.max(19, cardW * 0.05) : cardW * 0.08,
-					fill: 0xe6cf9a,
-				}}
-			/>
+			{@const titleRoom = cardW * (stacked ? 0.5 : 0.8)}
+			{@const bodyTop = stacked ? -cardH * 0.12 : cardH * 0.25}
+			{@const bodyRoom = cardH * 0.5 - cardH * (stacked ? 0.1 : 0.06) - bodyTop}
+			<Container x={textX} y={stacked ? -cardH * 0.28 : cardH * 0.17} scale={Math.min(1, titleRoom / titleW[i])}>
+				<Text
+					text={panel.title}
+					anchor={0.5}
+					onresize={({ width }) => (titleW[i] = Math.max(1, width))}
+					style={{
+						fontFamily: TITLE_FONT,
+						fontWeight: GAME_FONT_WEIGHT,
+						fontSize: stacked ? Math.max(19, cardW * 0.05) : cardW * 0.08,
+						fill: 0xe6cf9a,
+					}}
+				/>
+			</Container>
+			<Container x={textX} y={bodyTop} scale={Math.min(1, bodyRoom / bodyH[i])}>
 			<Text
 				text={panel.body}
 				anchor={{ x: 0.5, y: 0 }}
-				x={textX}
-				y={stacked ? -cardH * 0.12 : cardH * 0.25}
+				onresize={({ height }) => (bodyH[i] = Math.max(1, height))}
 				style={{
 					fontFamily: BODY_FONT,
 					fontSize: stacked ? Math.max(16, cardW * 0.035) : cardW * 0.052,
@@ -132,6 +140,7 @@
 					wordWrapWidth: cardW * (stacked ? 0.46 : 0.8),
 				}}
 			/>
+			</Container>
 		</Container>
 	{/each}
 </MainContainer>

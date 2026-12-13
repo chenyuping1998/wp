@@ -6,7 +6,8 @@
 </script>
 
 <script lang="ts">
-	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, spacingFor } from '../game/fonts';
+	import { stateUrlDerived } from 'state-shared';
 	import { CanvasSizeRectangle } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
 	import { waitForResolve } from 'utils-shared/wait';
@@ -71,7 +72,7 @@
 					fontFamily: TITLE_FONT,
 					fontSize: Math.min(sizes.height * 0.21,sizes.width * 0.11, (sizes.width * 1.5) / title.length),
 					fontWeight: GAME_FONT_WEIGHT,
-					letterSpacing: 6,
+					letterSpacing: spacingFor(stateUrlDerived.lang(), 6),
 					fill: 0xf2b632,
 					stroke: { color: 0x2a1f24, width: 6 },
 					dropShadow: { color: 0x000000, blur: 10, distance: 3, angle: Math.PI / 2, alpha: 1 },
@@ -100,7 +101,7 @@
 					fontFamily: TITLE_FONT,
 					fontSize: Math.min(sizes.width * 0.045, (sizes.width * 1.1) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
-					letterSpacing: 4,
+					letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
 					// Fishnet 12-13: champagne on the show window's navy field (Delft wrote deep blue on a cream plaque)
 					fill: 0xe6cf9a,
 				}}

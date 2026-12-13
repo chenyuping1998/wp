@@ -14,7 +14,8 @@
 	// Distinct from ModalAutoSpinMessage, which opens with "AUTO PLAY HAS STOPPED
 	// DUE TO" and is only correct when a run actually stopped.
 	import ModalMessage from 'components-ui-html/src/components/ModalMessage.svelte';
-	import ModalSettings from 'components-ui-html/src/components/ModalSettings.svelte';
+	// the game's own copy: the painted volume meter and translated ON / OFF (12-13, check_code_drawn WARN range)
+	import ModalSettings from './ModalSettings.svelte';
 
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';

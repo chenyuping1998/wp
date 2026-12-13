@@ -62,6 +62,8 @@ export default {
 
 	// tumble splash: eight frames, 256 px each (GoldBurst)
 	mgBurstSheet: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/burst_sheet.png', import.meta.url).href, preload: true },
+	// the tumble's landing glint (ImpactDust.svelte): one painted chrome sparkle from the burst pieces (12-13)
+	fnGlint: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/glint.png', import.meta.url).href, preload: true },
 	// backdrop props (Fishnet Fatale, design/fishnet/build_fishnet_art.py backgrounds), moved by backgroundScene: all
 	// left of x 1500 (the cast strip)
 	bgMgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_chandelier.png', import.meta.url).href, preload: true },
@@ -635,6 +637,13 @@ export default {
 	ffd_singer_cast_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_f5.webp', import.meta.url).href, preload: true },
 	ffd_singer_cast_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_f6.webp', import.meta.url).href, preload: true },
 	ffd_singer_cast_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_f7.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f1_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f1_f2.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f2_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f2_f3.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f3_f4: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f3_f4.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f4_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f4_f5.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f5_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f5_f6.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f6_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f6_f7.webp', import.meta.url).href, preload: true },
+	ffd_singer_cast_m_f7_f8: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-cast_m_f7_f8.webp', import.meta.url).href, preload: true },
 	ffd_singer_fs_f10: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f10.webp', import.meta.url).href, preload: true },
 	ffd_singer_fs_f11: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f11.webp', import.meta.url).href, preload: true },
 	ffd_singer_fs_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f2.webp', import.meta.url).href, preload: true },
@@ -645,6 +654,17 @@ export default {
 	ffd_singer_fs_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f7.webp', import.meta.url).href, preload: true },
 	ffd_singer_fs_f8: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f8.webp', import.meta.url).href, preload: true },
 	ffd_singer_fs_f9: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_f9.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f10_f11: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f10_f11.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f11_f12: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f11_f12.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f1_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f1_f2.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f2_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f2_f3.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f3_f4: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f3_f4.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f4_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f4_f5.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f5_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f5_f6.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f6_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f6_f7.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f7_f8: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f7_f8.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f8_f9: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f8_f9.webp', import.meta.url).href, preload: true },
+	ffd_singer_fs_m_f9_f10: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-fs_m_f9_f10.webp', import.meta.url).href, preload: true },
 	ffd_singer_rest: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer_rest.webp', import.meta.url).href, preload: true },
 	ffd_singer_win_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_f2.webp', import.meta.url).href, preload: true },
 	ffd_singer_win_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_f3.webp', import.meta.url).href, preload: true },
@@ -652,5 +672,12 @@ export default {
 	ffd_singer_win_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_f5.webp', import.meta.url).href, preload: true },
 	ffd_singer_win_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_f6.webp', import.meta.url).href, preload: true },
 	ffd_singer_win_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_f7.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f1_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f1_f2.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f2_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f2_f3.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f3_f4: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f3_f4.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f4_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f4_f5.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f5_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f5_f6.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f6_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f6_f7.webp', import.meta.url).href, preload: true },
+	ffd_singer_win_m_f7_f8: { type: 'sprite', src: new URL('../../assets/castDrawn/singer/singer-win_m_f7_f8.webp', import.meta.url).href, preload: true },
 	// castDrawn:end
 } as const;

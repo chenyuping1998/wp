@@ -45,6 +45,8 @@ const kitUrl = {{
 	plateLit: {url('readout_plate_lit')},
 	round: {url('round')},
 	roundLit: {url('round_lit')},
+	roundOn: {url('round_on')},
+	roundOnLit: {url('round_on_lit')},
 	spin: {url('spin')},
 	spinLit: {url('spin_lit')},
 	buy: {url('buy_tag')},
@@ -92,6 +94,9 @@ const round = {{
 	face: {rd['face']},
 }};
 const roundLit = {{ ...round, key: 'fnBarRoundLit', src: kitUrl.roundLit }};
+/** turbo ON: the same painting with its navy face sunk dark / lit for hover (build_bar_kit.py round_on; was a code circle) */
+const roundOn = {{ ...round, key: 'fnBarRoundOn', src: kitUrl.roundOn }};
+const roundOnLit = {{ ...round, key: 'fnBarRoundOnLit', src: kitUrl.roundOnLit }};
 /** Spin: a turquoise enamel face ({sp['face']}) in a thick chrome rim, its painted arrows lifted into icons.spin; lit = brighter face */
 const spin = {{ key: 'fnBarSpin', src: kitUrl.spin, size: [320, 320] as [number, number], pad: NO_PAD, face: {sp['face']} }};
 const spinLit = {{ ...spin, key: 'fnBarSpinLit', src: kitUrl.spinLit }};
@@ -133,6 +138,8 @@ const sliderCap = {sl["track"][1] // 2};
 const sliderTrack = {{ key: 'fnSliderTrack', src: {url('slider_track')}, size: [{sl['track'][0]}, {sl['track'][1]}] as [number, number], pad: NO_PAD, slice: {{ l: sliderCap, r: sliderCap, t: 0, b: 0 }}, field: NO_PAD }};
 const sliderFill = {{ key: 'fnSliderFill', src: {url('slider_fill')}, size: [{sl['fill'][0]}, {sl['fill'][1]}] as [number, number], pad: NO_PAD, slice: {{ l: sliderCap, r: sliderCap, t: 0, b: 0 }}, field: NO_PAD }};
 const sliderKnob = {{ key: 'fnSliderKnob', src: {url('slider_knob')} }};
+/** a chrome rod with round ends (421x20, horizontal): the replay summary's column rules, turned upright (12-13; were code lines) */
+const divider = {{ key: 'fnDivider', src: {url('divider')}, size: [421, 20] as [number, number] }};
 
 export const BAR_KIT = {{
 	console: console_ as KitPlate,
@@ -140,6 +147,9 @@ export const BAR_KIT = {{
 	plateLit: plateLit as KitPlate,
 	round: round as KitDisc,
 	roundLit: roundLit as KitDisc,
+	/** turbo ON (dark face) / ON under the pointer */
+	roundOn: roundOn as KitDisc,
+	roundOnLit: roundOnLit as KitDisc,
 	spin: spin as KitDisc,
 	spinLit: spinLit as KitDisc,
 	buy: buy as KitSign,
@@ -152,6 +162,8 @@ export const BAR_KIT = {{
 	popCtaLit: popCtaLit as KitPlate,
 	/** the menu's volume sliders (track and fill: 3-slice pills; knob: a square sprite) */
 	slider: {{ track: sliderTrack as KitPlate, fill: sliderFill as KitPlate, knob: sliderKnob }},
+	/** the replay summary's column rules (MummyBar) */
+	divider,
 	/** painted icons, each drawn across the face ({{ key, src }}: registered by barKitAssets) */
 	icons: {{
 		menu: icon('menu', kitUrl.menu),

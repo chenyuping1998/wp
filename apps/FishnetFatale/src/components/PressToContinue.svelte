@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { uiTheme } from 'components-ui-pixi';
-	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, spacingFor } from '../game/fonts';
+	import { stateUrlDerived } from 'state-shared';
 	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
@@ -61,7 +62,7 @@
 			fontFamily: props.fontFamily ?? TITLE_FONT,
 			fontSize: 28,
 			fontWeight: GAME_FONT_WEIGHT,
-			letterSpacing: 4,
+			letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
 			fill: 0xf5e3c3,
 			stroke: { color: 0x2c1c08, width: 4 },
 			dropShadow: { color: 0x000000, blur: 8, distance: 2, angle: Math.PI / 2, alpha: 1 },

@@ -46,6 +46,8 @@ const kitUrl = {
 	plateLit: new URL('../../assets/sprites/fishnetUi/bar_kit/readout_plate_lit.png', import.meta.url).href,
 	round: new URL('../../assets/sprites/fishnetUi/bar_kit/round.png', import.meta.url).href,
 	roundLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_lit.png', import.meta.url).href,
+	roundOn: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.png', import.meta.url).href,
+	roundOnLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on_lit.png', import.meta.url).href,
 	spin: new URL('../../assets/sprites/fishnetUi/bar_kit/spin.png', import.meta.url).href,
 	spinLit: new URL('../../assets/sprites/fishnetUi/bar_kit/spin_lit.png', import.meta.url).href,
 	buy: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.png', import.meta.url).href,
@@ -93,6 +95,9 @@ const round = {
 	face: 0.816,
 };
 const roundLit = { ...round, key: 'fnBarRoundLit', src: kitUrl.roundLit };
+/** turbo ON: the same painting with its navy face sunk dark / lit for hover (build_bar_kit.py round_on; was a code circle) */
+const roundOn = { ...round, key: 'fnBarRoundOn', src: kitUrl.roundOn };
+const roundOnLit = { ...round, key: 'fnBarRoundOnLit', src: kitUrl.roundOnLit };
 /** Spin: a turquoise enamel face (0.838) in a thick chrome rim, its painted arrows lifted into icons.spin; lit = brighter face */
 const spin = { key: 'fnBarSpin', src: kitUrl.spin, size: [320, 320] as [number, number], pad: NO_PAD, face: 0.838 };
 const spinLit = { ...spin, key: 'fnBarSpinLit', src: kitUrl.spinLit };
@@ -134,6 +139,8 @@ const sliderCap = 20;
 const sliderTrack = { key: 'fnSliderTrack', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_track.png', import.meta.url).href, size: [823, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
 const sliderFill = { key: 'fnSliderFill', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_fill.png', import.meta.url).href, size: [812, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
 const sliderKnob = { key: 'fnSliderKnob', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_knob.png', import.meta.url).href };
+/** a chrome rod with round ends (421x20, horizontal): the replay summary's column rules, turned upright (12-13; were code lines) */
+const divider = { key: 'fnDivider', src: new URL('../../assets/sprites/fishnetUi/bar_kit/divider.png', import.meta.url).href, size: [421, 20] as [number, number] };
 
 export const BAR_KIT = {
 	console: console_ as KitPlate,
@@ -141,6 +148,9 @@ export const BAR_KIT = {
 	plateLit: plateLit as KitPlate,
 	round: round as KitDisc,
 	roundLit: roundLit as KitDisc,
+	/** turbo ON (dark face) / ON under the pointer */
+	roundOn: roundOn as KitDisc,
+	roundOnLit: roundOnLit as KitDisc,
 	spin: spin as KitDisc,
 	spinLit: spinLit as KitDisc,
 	buy: buy as KitSign,
@@ -153,6 +163,8 @@ export const BAR_KIT = {
 	popCtaLit: popCtaLit as KitPlate,
 	/** the menu's volume sliders (track and fill: 3-slice pills; knob: a square sprite) */
 	slider: { track: sliderTrack as KitPlate, fill: sliderFill as KitPlate, knob: sliderKnob },
+	/** the replay summary's column rules (MummyBar) */
+	divider,
 	/** painted icons, each drawn across the face ({ key, src }: registered by barKitAssets) */
 	icons: {
 		menu: icon('menu', kitUrl.menu),
@@ -202,7 +214,7 @@ export const BAR_KIT = {
 
 /** The kit's textures for game/assets.ts (preloaded: the bar is on screen from the first frame). */
 export const barKitAssets = Object.fromEntries(
-	[console_, plate, plateLit, round, roundLit, spin, spinLit, buy, buyLit, popPanel, popTile, popTileSel, popCta, popCtaLit, sliderTrack, sliderFill, sliderKnob, ...Object.values(BAR_KIT.icons)]
+	[console_, plate, plateLit, round, roundLit, roundOn, roundOnLit, spin, spinLit, buy, buyLit, popPanel, popTile, popTileSel, popCta, popCtaLit, sliderTrack, sliderFill, sliderKnob, divider, ...Object.values(BAR_KIT.icons)]
 		.filter((s): s is { key: string; src: string } => !!s)
 		.map((s) => [s.key, { type: 'sprite' as const, src: s.src, preload: true }]),
 ) as Record<string, { type: 'sprite'; src: string; preload: boolean }>;

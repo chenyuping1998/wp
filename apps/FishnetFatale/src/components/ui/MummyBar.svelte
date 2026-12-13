@@ -891,17 +891,19 @@
 			<!-- ── replay: mode, base bet, multiplier, real cost, payout, total win (mounted for good) ── -->
 			<Container label="bar:replay-summary" visible={hasSummary}>
 				<BarSlice part={PLATE} x={G.SUM.x} y={G.SUM.y} width={G.SUM.w} height={G.SUM.h} k={SUM_K} />
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						for (let c = 1; c < SUM_COLS; c++) {
-							const x = sumField.x + sumCellW * c;
-							g.moveTo(x, sumField.y + sumField.h * 0.08);
-							g.lineTo(x, sumField.y + sumField.h * 0.92);
-						}
-						g.stroke({ width: 2, color: C.caption, alpha: 0.4 });
-					}}
-				/>
+				<!-- 12-13: the kit's chrome rod turned upright between the columns (were code lines) -->
+				{#each Array.from({ length: SUM_COLS - 1 }, (_, c) => sumField.x + sumCellW * (c + 1)) as x, c (c)}
+					<Sprite
+						key={BAR_KIT.divider.key}
+						anchor={0.5}
+						x={x}
+						y={sumField.y + sumField.h * 0.5}
+						rotation={Math.PI / 2}
+						width={sumField.h * 0.84}
+						height={5}
+						alpha={0.7}
+					/>
+				{/each}
 				{#each replaySummary as row, i (i)}
 					{@const cell = sumCell(i)}
 					<Container x={cell.x} y={cell.captionY} scale={sumCaptionScale}>
@@ -1100,16 +1102,15 @@
 				<Container scale={pressed === 'turbo' ? 0.94 : 1}>
 					{@const lit = hover === 'turbo' || pressed === 'turbo'}
 					{@const f = discArt(BAR_KIT.round, TURBO.r).face}
-					{@render disc(BAR_KIT.round, BAR_KIT.roundLit, TURBO.r, lit, 0xffffff)}
-					<!-- ON: a dark face inside the ring, gold bolt(s); turbo 2 shows TWO bolts, as the rules page says -->
-					<Graphics
-						visible={stateBet.isTurbo}
-						draw={(g: PixiGraphics) => {
-							g.clear();
-							g.circle(0, 0, f * 1.02);
-							g.fill({ color: C.turboOnFace });
-						}}
-					/>
+					<!-- ON: the button's own painting with its face sunk dark (BAR_KIT.roundOn, lit under the pointer; 12-13, was a
+					     code circle); turbo 2 shows TWO bolts, as the rules page says -->
+					<!-- both stay mounted (an {#if} swap would append the new disc over the bolt) -->
+					<Container visible={!stateBet.isTurbo}>
+						{@render disc(BAR_KIT.round, BAR_KIT.roundLit, TURBO.r, lit, 0xffffff)}
+					</Container>
+					<Container visible={stateBet.isTurbo}>
+						{@render disc(BAR_KIT.roundOn, BAR_KIT.roundOnLit, TURBO.r, lit, 0xffffff)}
+					</Container>
 					{#if has((BAR_KIT.icons.turbo?.key ?? null)) && !turbo2}
 						{@render faceIcon((BAR_KIT.icons.turbo?.key ?? null), f, 1)}
 					{:else if turbo2 && has((BAR_KIT.icons.turbo2?.key ?? null))}

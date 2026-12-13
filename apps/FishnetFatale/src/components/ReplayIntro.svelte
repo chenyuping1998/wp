@@ -223,7 +223,7 @@
 		border: 1.5px solid rgba(201, 209, 216, 0.75);
 		box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7);
 		color: #f8f6f2;
-		font-family: 'Righteous', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-family: var(--fn-bar-font, 'Righteous', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif);
 		text-align: center;
 	}
 

@@ -6,7 +6,8 @@
 </script>
 
 <script lang="ts">
-	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, spacingFor } from '../game/fonts';
+	import { stateUrlDerived } from 'state-shared';
 	import { MainContainer } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
 	import { Sprite, Text } from 'pixi-svelte';
@@ -83,7 +84,7 @@
 				fontFamily: TITLE_FONT,
 				fontSize: Math.min(panelSizes.width * 0.1, (panelSizes.width * BANDS.title.w * 1.15) / Math.max(1, title.length)),
 				fontWeight: GAME_FONT_WEIGHT,
-				letterSpacing: 1,
+				letterSpacing: spacingFor(stateUrlDerived.lang(), 1),
 				// Fishnet 12-13: champagne lettering on the plate's navy enamel (Delft had cobalt on white); one
 				// colour, because a fill array renders as plain white in pixi v8
 				fill: 0xe6cf9a,

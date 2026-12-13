@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { BAR_KIT, type KitSprite } from '../../game/barKit';
 	import { twoLines } from '../../game/twoLines';
+	import { BAR_FONT } from '../../game/fonts';
 	/**
 	 * The bet bar's controls as small inline SVGs for the rules page's controls guide, so what the player reads
 	 * matches what is on the bar. 2026-12-09: the bar is Sumo Monkey / Hairpin Heat v14's arrangement
@@ -29,7 +30,7 @@
 
 	const C = BAR_KIT.colors;
 	const hex = (c: number) => `#${c.toString(16).padStart(6, '0')}`;
-	const BAR_FONT = '"Righteous", "Trebuchet MS", "Segoe UI", Arial, sans-serif';
+	// the bar's face from game/fonts (Arial / Tahoma first in Vietnamese)
 
 	/** a kit drawing fitted so its OPAQUE shape is `w` wide, centred on 0,0: the <image> box and the viewBox */
 	const fit = (e: KitSprite, w: number) => {

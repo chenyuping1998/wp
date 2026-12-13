@@ -6,7 +6,7 @@ tools/build_symbols.py; picks and reasons in 收圖紀錄.md). Replaces design/d
 writes (that script stays for reference; do not run it here, it would put the Delft art back).
 
     /Applications/anaconda3/bin/python3 design/fishnet/build_fishnet_art.py [step ...]
-    steps: symbols chips flips board logo ui plates bigwin_props (default: all)
+    steps: symbols chips flips board logo ui plates bigwin_props cards scenes backgrounds burst (default: all)
 
 The hand-drawn symbol acts (C1b) - frames/{h1..h4,s}_f2-f7.webp and s_open.png - are written by
 new-games/fishnet-fatale/art/2026-12-13-batch1/tools/build_acts.py --game (12-13); this script no longer touches them.
@@ -509,6 +509,143 @@ def backgrounds():
 
 
 STEPS['backgrounds'] = backgrounds
+
+
+# ------------------------------------------------------------------ the tumble burst (12-13: the Delft sheet was porcelain
+# shards and tulip petals). Pieces: batch1 burst-shards-a (sequins turquoise / silver / coral, rhinestones, plumes,
+# four-point sparkles; magenta keyed in keyed/). GoldBurst.svelte plays the 12 frames once, centred on the cleared
+# cell and geometry.burst.span cells wide (sizes unchanged, so splashFrames and GoldBurst need no change).
+# A flash, a turquoise neon ring, a stage-haze puff; sequins and rhinestones fly out 0.5-1.05 cell and fall, the
+# plumes go less far and float down swaying, the sparkles pop near the centre and twinkle out. One fixed seed.
+
+def burst():
+    import math
+    from PIL import ImageDraw, ImageFilter
+    GEOM = load_json(GEO_PATH)
+    FRAMES, SIZE, SPAN = 12, 320, 2.2
+    sheet = Image.open(K1 / 'burst-shards-a.png').convert('RGBA')
+    al = np.array(sheet.getchannel('A'))
+    lab, n = ndi.label(al > 24, structure=np.ones((3, 3)))
+    pieces = []
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        area = int((lab[sl] == i).sum())
+        if area < 400:
+            continue
+        x0, y0, x1, y1 = sl[1].start, sl[0].start, sl[1].stop, sl[0].stop
+        part = np.array(sheet.crop((x0 - 2, y0 - 2, x1 + 2, y1 + 2)))
+        own = np.pad(lab[sl] == i, 2)
+        part[..., 3] = np.where(own, part[..., 3], 0)
+        pieces.append(dict(im=Image.fromarray(part), area=area, cy=(y0 + y1) / 2))
+    # the sheet's rows: sequins (top), rhinestones, plumes, sparkles (bottom)
+    rows = sorted({round(p['cy'] / 120) for p in pieces})
+    kinds = {}
+    for p in pieces:
+        kinds.setdefault(round(p['cy'] / 120), []).append(p['im'])
+    seq, gem, plume, star = (kinds[r] for r in rows[:4])
+    assert (len(seq), len(gem), len(plume), len(star)) == (8, 4, 4, 2), (len(seq), len(gem), len(plume), len(star))
+    cell = SIZE / SPAN
+    c = SIZE / 2
+    rng = np.random.default_rng(1213)
+    chips = []
+    pool = [('seq', p) for p in seq] + [('seq', p.transpose(Image.FLIP_LEFT_RIGHT)) for p in seq[::2]] + \
+           [('gem', p) for p in gem] + [('plume', p) for p in plume] + [('star', p) for p in star]
+    order = rng.permutation(len(pool))
+    for i, (kind, p) in enumerate(pool):
+        size = cell * {'seq': rng.uniform(0.17, 0.23), 'gem': rng.uniform(0.15, 0.19),
+                       'plume': rng.uniform(0.36, 0.44), 'star': rng.uniform(0.34, 0.42)}[kind]
+        ang = (order[i] * 2.39996 + rng.uniform(-0.25, 0.25)) % (2 * math.pi)
+        dist = cell * {'seq': rng.uniform(0.5, 1.05), 'gem': rng.uniform(0.55, 1.1),
+                       'plume': rng.uniform(0.35, 0.7), 'star': rng.uniform(0.15, 0.45)}[kind]
+        start = (rng.uniform(-0.1, 0.1) * cell, rng.uniform(-0.1, 0.1) * cell)
+        spin = rng.uniform(200, 460) * rng.choice([-1, 1]) if kind in ('seq', 'gem') else rng.uniform(20, 60) * rng.choice([-1, 1])
+        chips.append(dict(kind=kind, im=p, k=size / max(p.size), ang=ang, dist=dist, start=start, spin=spin,
+                          phase=rng.uniform(0, 2 * math.pi), born=rng.uniform(0.0, 0.18) if kind == 'star' else 0.0))
+    puffs = [((rng.uniform(-0.25, 0.25) * cell, rng.uniform(-0.15, 0.2) * cell), rng.uniform(0.28, 0.4) * cell) for _ in range(5)]
+    out = Image.new('RGBA', (SIZE * FRAMES, SIZE), (0, 0, 0, 0))
+    yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
+    rr = np.hypot(xx - c, yy - c)
+
+    def scaled(im, k):
+        return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+
+    for f in range(FRAMES):
+        t = (f + 0.6) / FRAMES
+        frame = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        # stage haze behind everything: a warm pink-champagne puff that swells, rises a little and thins out
+        haze = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        d = ImageDraw.Draw(haze)
+        for (px, py), r in puffs:
+            grow = r * (0.6 + 0.9 * (1 - (1 - t) ** 2))
+            a = int(120 * max(0.0, 1 - t) ** 1.3)
+            cx, cy = c + px * (1 + t), c + py - 0.25 * cell * t
+            d.ellipse([cx - grow, cy - grow, cx + grow, cy + grow], fill=(246, 214, 206, a))
+        frame.alpha_composite(haze.filter(ImageFilter.GaussianBlur(cell * 0.12)))
+        # flash: spotlight white core into champagne, gone by 40 %
+        if t < 0.4:
+            fk = t / 0.4
+            radius = cell * (0.35 + 0.55 * fk)
+            glow = np.clip(1 - rr / radius, 0, 1) ** 1.5 * (1 - fk) ** 1.2
+            rgb = np.where(glow[..., None] > 0.5, np.array([255, 248, 230]), np.array([238, 205, 150]))
+            frame.alpha_composite(Image.fromarray(np.dstack([rgb, glow * 255]).astype(np.uint8)))
+        # the neon ring (the show's turquoise)
+        if t < 0.55:
+            rk = t / 0.55
+            ring_r = cell * (0.3 + 0.75 * (1 - (1 - rk) ** 2))
+            width = 7 * (1 - rk) + 1
+            ring = np.clip(1 - np.abs(rr - ring_r) / width, 0, 1) * (1 - rk) * 0.9
+            core = np.clip(1 - np.abs(rr - ring_r) / (width * 0.45), 0, 1)
+            rgb = np.stack([63 + 170 * core, 230 + 22 * core, 223 + 30 * core], -1)
+            frame.alpha_composite(Image.fromarray(np.dstack([rgb, ring * 255]).astype(np.uint8)))
+        fade = 1 - max(0.0, (t - 0.6) / 0.4)
+        pop = min(1.0, 0.55 + t / 0.12 * 0.45)
+        shadows = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        bodies = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        for ch in sorted(chips, key=lambda q: q['kind'] != 'plume'):          # plumes behind the sparkle
+            kind, (sx, sy) = ch['kind'], ch['start']
+            if kind == 'plume':
+                travel = 1 - (1 - t) ** 3
+                x = c + sx + math.cos(ch['ang']) * ch['dist'] * travel + 0.06 * cell * math.sin(ch['phase'] + t * 9)
+                y = c + sy + math.sin(ch['ang']) * ch['dist'] * travel - 0.15 * cell * travel + 0.22 * cell * t * t
+                rot = ch['spin'] * t + 14 * math.sin(ch['phase'] + t * 9)
+                k, alpha = ch['k'] * pop, fade
+            elif kind == 'star':
+                u = (t - ch['born']) / 0.55
+                if not 0 < u < 1:
+                    continue
+                x = c + sx + math.cos(ch['ang']) * ch['dist'] * (1 - (1 - u) ** 2)
+                y = c + sy + math.sin(ch['ang']) * ch['dist'] * (1 - (1 - u) ** 2)
+                tw = math.sin(math.pi * u)
+                k, alpha, rot = ch['k'] * (0.35 + 0.75 * tw), min(1.0, 1.6 * tw), ch['spin'] * u
+            else:
+                travel = 1 - (1 - t) ** 2.2
+                x = c + sx + math.cos(ch['ang']) * ch['dist'] * travel
+                y = c + sy + math.sin(ch['ang']) * ch['dist'] * travel - 0.25 * cell * travel + 0.55 * cell * t * t
+                k, alpha, rot = ch['k'] * pop * (1 - 0.15 * t), fade, ch['spin'] * t
+            q = scaled(ch['im'], k).rotate(rot, expand=True, resample=Image.BICUBIC)
+            q.putalpha(q.getchannel('A').point(lambda v, a=alpha: int(v * a)))
+            px, py = round(x - q.width / 2), round(y - q.height / 2)
+            if kind != 'star':
+                sh = Image.new('RGBA', q.size, (14, 12, 30, 0))
+                sh.putalpha(q.getchannel('A').point(lambda v: int(v * 0.4)))
+                shadows.alpha_composite(sh, (px + 2, py + 4))
+            bodies.alpha_composite(q, (px, py))
+        frame.alpha_composite(shadows.filter(ImageFilter.GaussianBlur(2.2)))
+        frame.alpha_composite(bodies)
+        out.alpha_composite(frame, (f * SIZE, 0))
+    save(out, ART / 'burst_sheet.png')
+    # the tumble's landing glint (ImpactDust.svelte; was a code ellipse and two tick lines): one painted sparkle, 64 px
+    g = star[0].crop(star[0].getbbox())
+    k = 60 / max(g.size)
+    g = g.resize((max(1, round(g.width * k)), max(1, round(g.height * k))), Image.LANCZOS)
+    glint = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    glint.alpha_composite(g, ((64 - g.width) // 2, (64 - g.height) // 2))
+    save(glint, ART / 'glint.png')
+    assert GEOM.get('burst') == {'frames': FRAMES, 'size': SIZE, 'span': SPAN}, GEOM.get('burst')
+    print(f'burst: {FRAMES} frames of {SIZE}, {len(chips)} pieces ({len(seq)} sequins + mirrors, {len(gem)} rhinestones, '
+          f'{len(plume)} plumes, {len(star)} sparkles)')
+
+
+STEPS['burst'] = burst
 
 
 if __name__ == '__main__':

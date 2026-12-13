@@ -3,8 +3,9 @@
 	// reference §5.4) and holds until the Out (transform). That wind-up barely moves the rig (hand 2.4°,
 	// head 2.3° per loop), so for the plaque's ~4 s the side figure read as just standing there
 	// (self-check 11-23; review 11-19 "character animations could be improved").
-	// The prop now charges while it is held: the sun disc / the mirror glows on the ReadyLoop's 1.02 s beat,
-	// motes spiral into it and slow sun rays turn behind it. On the Out, three flashes at 0.17 / 0.25 / 0.28 s
+	// The hand now charges while it is held (Fishnet Fatale 12-13: the headliner's hand on her headdress, the
+	// singer's microphone head; castDrawn hand points, hand.json): a glow beats on the ReadyLoop's 1.02 s,
+	// motes spiral into it and slow spotlight rays turn behind it. On the Out, three flashes at 0.17 / 0.25 / 0.28 s
 	// (reference §5.4 table: "三道光") and the glow fades as the portal comes in.
 	// The rig is untouched (no new joint angles). Drawn over the plaques' dimming (Game.svelte mounts it after
 	// FreeSpinOutro) so the light reads; Transition draws over it.
@@ -13,19 +14,20 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
 	import { medusaAnchors } from '../game/medusaAnchors.svelte';
+	import { SHOW } from '../game/showPalette';
 	import BoardContainer from './BoardContainer.svelte';
 
 	const context = getContext();
 	const LOOP_S = 1.02, RAMP_S = 0.35, FLASHES_S = [0.17, 0.25, 0.28], FLASH_LIFE_S = 0.38, OUT_FADE_S = 0.9, OUT_END_S = 1.25, OFF_FADE_S = 0.3;
-	// board px: the sun disc on the staff is ~46 across at the figure's size, the mirror ~40
+	// board px: about a hand / the microphone head at the figure's size
 	const R = 30;
 	const MOTES = Array.from({ length: 16 }, (_, k) => ({ angle: (k * 2.39996) % (Math.PI * 2), period: 1.05 + ((k * 7) % 5) * 0.13, offset: (k * 0.37) % 1, size: 3 + (k % 3) * 1.1 }));
 
 	let phase = $state<'off' | 'charge' | 'out' | 'fade'>('off');
 	let since = 0, level = 0, now = $state(0), reduced = false, raf = 0;
 	const colors = () => (context.stateGame.gameType === 'freegame'
-		? { glow: 0x427bdc, core: 0xe6fffb, mote: 0x9dbdf5, ray: 0x7ca5ec } // the serpent priestess's jade mirror
-		: { glow: 0xffb938, core: 0xfff4d0, mote: 0xffe08a, ray: 0xffd06a }); // the sun priest's disc
+		? { glow: 0xffb938, core: SHOW.spotlight, mote: 0xffe08a, ray: 0xffd06a } // the lounge singer: her gold gown under the spot
+		: { glow: SHOW.neonTurquoise, core: SHOW.cream, mote: SHOW.paleTurquoise, ray: SHOW.turquoise }); // the headliner's turquoise plumes
 
 	const run = () => {
 		cancelAnimationFrame(raf);
@@ -65,7 +67,7 @@
 		const { x, y } = medusaAnchors.center;
 		const spin = reduced ? 0 : t * 0.35;
 		if (lit > 0.01) {
-			// sun rays turning slowly behind the prop
+			// spotlight rays turning slowly behind the hand
 			for (let i = 0; i < 12; i++) {
 				const a = spin + (i * Math.PI) / 6, w = 0.085, inner = R * 0.75, outer = R * (2.5 + 0.45 * beat) * (i % 2 ? 0.72 : 1);
 				g.poly([x + Math.cos(a - w) * inner, y + Math.sin(a - w) * inner, x + Math.cos(a) * outer, y + Math.sin(a) * outer, x + Math.cos(a + w) * inner, y + Math.sin(a + w) * inner])

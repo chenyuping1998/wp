@@ -7,6 +7,8 @@
     "scale": 1.0,
     "spine": "/Users/stone/stake-engine/new-games/fishnet-fatale/art/cast/headliner/export/headliner.json",
     "spineSha256": "6b83e4a660c5a1093e9c45aabfe8f454381cc36d48b1e3796989f9c8d0686124",
+    "runtime": "src/game/dragonKingData.json",
+    "runtimeSha256": "f7295e9edffe10910757c25dc068c0bc1bcc2648cbceda9704a70673b9e0997a",
     "drawings": 16,
     "hipY": 858.0,
     "release": {
@@ -37,6 +39,8 @@
     "scale": 1.0,
     "spine": "/Users/stone/stake-engine/new-games/fishnet-fatale/art/cast/singer/export/singer.json",
     "spineSha256": "698c42a70cf78045d4a4e059eefa49c7682d8c8b7527e728bcbafa9073e21352",
+    "runtime": "src/game/dragonPrincessData.json",
+    "runtimeSha256": "63fd06ec0836b2a2f3375d11b84f7c6599d68d9318c2075f3491712631cf3e76",
     "drawings": 17,
     "hipY": 700.0,
     "release": {

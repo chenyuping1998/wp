@@ -74,7 +74,9 @@ def build(kind: str):
     (game / f'{key}Data.json').write_text(json.dumps(rig, separators=(',', ':')) + '\n')
     report = json.loads((exp / 'report.json').read_text())
     return {'who': who, 'atlas': str(out.relative_to(APP)), 'atlasSha256': sha(out), 'page': PAGE, 'scale': scale,
-            'spine': str(exp / f'{who}.json'), 'spineSha256': sha(exp / f'{who}.json'), 'drawings': len(parts),
+            'spine': str(exp / f'{who}.json'), 'spineSha256': sha(exp / f'{who}.json'),
+            # the runtime rig is the export re-serialised (plus the singer's stand slot), so it has its own digest
+            'runtime': f'src/game/{key}Data.json', 'runtimeSha256': sha(game / f'{key}Data.json'), 'drawings': len(parts),
             'hipY': report['hipY'], 'release': report['release'], 'restBBox': report['restBBox'],
             'usedPixels': sum(p['width'] * p['height'] for p in parts.values())}
 

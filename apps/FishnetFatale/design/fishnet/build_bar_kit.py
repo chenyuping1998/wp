@@ -285,8 +285,21 @@ def popups():
 
 
 STEPS = {'console': console, 'plates': plates, 'discs': discs, 'buy': buy, 'icons': icons, 'popups': popups}
+# ---------------------------------------------------------------- turbo ON (12-13; was a code-filled dark circle)
+def round_on():
+    """Turbo ON: the round button's own painting with its navy enamel face sunk dark (the bolt then reads lit on it),
+    and the same lifted a little for hover. Same pixels and size as round.png, so it swaps in where the disc is."""
+    rnd = Image.open(OUT / 'round.png').convert('RGBA')
+    save(lift(rnd, 'navy', 0.34), 'round_on'); save(lift(rnd, 'navy', 0.55), 'round_on_lit')
+
+
+STEPS['round_on'] = round_on
+
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or list(STEPS):
         STEPS[n]()
     print(json.dumps(NUM, indent=1))
-    (OUT / 'kit_numbers.json').write_text(json.dumps(NUM, indent=1) + '\n')
+    # a subset run keeps the other steps' numbers (12-13)
+    old = json.loads((OUT / 'kit_numbers.json').read_text()) if sys.argv[1:] and (OUT / 'kit_numbers.json').exists() else {}
+    (OUT / 'kit_numbers.json').write_text(json.dumps({**old, **NUM}, indent=1) + '\n')
