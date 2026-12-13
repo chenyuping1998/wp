@@ -25,8 +25,15 @@ import {
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol }: { rawSymbol: RawSymbol; reelIndex?: number }) => {
-	if (rawSymbol.name === 'S') {
+// row = the cell's symbolIndexOfBoard: -1 is the padding cell above the board, BOARD_DIMENSIONS.y the one below it.
+// The reel lands every symbol it holds, padding included, so a Neon Star resting in a padding cell (masked off, never
+// seen) used to ring the scatter landing and step its ladder (12-13, seen in the packaged act log at the bottom
+// padding row). The reel's own callback cannot say which cell (its symbolIndex is never stored), so the caller finds
+// the cell by its symbol. A tumble's incoming Star passes no row: it always drops into the board.
+const inBoard = (row?: number) => row === undefined || (row >= 0 && row < BOARD_DIMENSIONS.y);
+
+const onSymbolLand = ({ rawSymbol, row }: { rawSymbol: RawSymbol; reelIndex?: number; row?: number }) => {
+	if (rawSymbol.name === 'S' && inBoard(row)) {
 		eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
 		eventEmitter.broadcast({
 			type: 'soundOnce',
@@ -66,7 +73,8 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.1 });
 			}
 		},
-		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
+		onSymbolLand: ({ rawSymbol }) =>
+			onSymbolLand({ rawSymbol, reelIndex, row: reel.reelState.symbols.find((cell) => cell.rawSymbol === rawSymbol)?.symbolIndexOfBoard }),
 	});
 
 	reel.reelState.spinOptions = () => {
