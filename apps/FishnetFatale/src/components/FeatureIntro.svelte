@@ -108,7 +108,8 @@
 				<Text text="×250" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 + pw * 0.022}
 					style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.062,fill:0xffd84a,stroke:{color:0x5a1008,width:Math.max(2,pw*.01)}}} />
 			{/if}
-			{@const titleRoom = cardW * (stacked ? 0.5 : 0.8)}
+			<!-- a title gets the body's own width: stacked, half the card would reach the picture and the chrome edge -->
+			{@const titleRoom = cardW * (stacked ? 0.46 : 0.8)}
 			{@const bodyTop = stacked ? -cardH * 0.12 : cardH * 0.25}
 			{@const bodyRoom = cardH * 0.5 - cardH * (stacked ? 0.1 : 0.06) - bodyTop}
 			<Container x={textX} y={stacked ? -cardH * 0.28 : cardH * 0.17} scale={Math.min(1, titleRoom / titleW[i])}>

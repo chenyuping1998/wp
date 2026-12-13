@@ -114,10 +114,13 @@
 		<!-- the big win is a full-screen scene (11-18): over the FG counter, under the FG end card -->
 		<Win />
 		<FreeSpinOutro />
-		<!-- the caster's prop charging on the FS plaques: over their dimming, under the portal -->
-		<MainContainer><CastCharge /></MainContainer>
+		<!-- the caster's prop charging on the FS plaques: over their dimming, under the portal. The plaques, the end card
+		     and the portal mount inside {#if} and are appended to the stage when they show, so mount order alone put the
+		     plaque's dimming over the glow (Fishnet 12-13: the glow never showed on the plaque). zIndex 1 keeps the glow
+		     above every plaque; the portal shares it and, mounted later, stays above the glow (stable sort). -->
+		<Container zIndex={1}><MainContainer><CastCharge /></MainContainer></Container>
 
-		<Transition />
+		<Container zIndex={1}><Transition /></Container>
 	{/if}
 </App>
 
