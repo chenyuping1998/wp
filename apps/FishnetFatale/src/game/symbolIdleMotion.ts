@@ -1,4 +1,4 @@
-/** Settled-board acting: two layers (ambient loop + a short act), authored per symbol (Dragon Tide timings, Plumed Altar art).
+/** Settled-board acting: two layers (ambient loop + a short act), authored per symbol (Dragon Tide timings; Fishnet Fatale art and drawn acts 12-13).
  * H1–H4 are framed tiles that fill the cell, so their acts lift and pulse rather than swing:
  * a tile corner must never leave the cell (design/check_symbol_idle.mjs).
  * H1–H4 and S act in DRAWINGS (`frames: true`, symbolFrameAct.ts): the act window plays the hand-drawn frame act
@@ -9,17 +9,17 @@ const TAU=Math.PI*2;
 const bell=(u:number)=>u<0?0:Math.sin(Math.PI*u)**2;
 const ring=(u:number,n=3)=>u<0?0:Math.sin(Math.PI*n*u)*Math.sin(Math.PI*u);
 export const SYMBOL_IDLE_SPECS = {
- H1:{loop:3,cycle:6,duration:.8,pivotX:0,pivot:0,frames:true,description:'Striped tulip: the cup opens and the petals flare (drawn)'},
- H2:{loop:2.5,cycle:5,duration:.8,pivotX:0,pivot:0,frames:true,description:'Windmill: the sails turn (drawn)'},
- H3:{loop:4,cycle:8,duration:.8,pivotX:0,pivot:0,frames:true,description:'Delft jar: rocks on its foot and the lid lifts (drawn)'},
- H4:{loop:1,cycle:4,duration:.8,pivotX:0,pivot:0,frames:true,description:'Coin purse: the purse opens and guilders spill (drawn)'},
- L1:{loop:4,cycle:6,duration:1,pivotX:0,pivot:0,description:'Clog tile drifts and flicks upward'},
- L2:{loop:5,cycle:5,duration:1.2,pivotX:0,pivot:-.24,description:'Ship tile narrows then opens'},
- L3:{loop:2.5,cycle:8,duration:1.1,pivotX:0,pivot:-.34,description:'Canal house tile pendulum kick'},
- L4:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Watering can tile double beat'},
- L5:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Stork tile pulses'},
- M:{loop:2,cycle:4,duration:1,pivotX:0,pivot:0,description:'Tulip bulb breathes'},
- S:{loop:2,cycle:4,duration:.8,pivotX:0,pivot:.3,frames:true,description:'Tulip medallion: the centre opens and light breaks through (drawn)'},
+ H1:{loop:3,cycle:6,duration:.8,pivotX:0,pivot:0,frames:true,description:'Rhinestone stiletto: swivels on its toe (drawn)'},
+ H2:{loop:2.5,cycle:5,duration:.8,pivotX:0,pivot:0,frames:true,description:'Diamond choker: rises out of its velvet box (drawn)'},
+ H3:{loop:4,cycle:8,duration:.8,pivotX:0,pivot:0,frames:true,description:'Perfume atomizer: the bulb is squeezed, the tassel swings (drawn)'},
+ H4:{loop:1,cycle:4,duration:.8,pivotX:0,pivot:0,frames:true,description:'Stage spotlight: the lamp head swivels to face us (drawn)'},
+ L1:{loop:4,cycle:6,duration:1,pivotX:0,pivot:0,description:'Spade tile drifts and flicks upward'},
+ L2:{loop:5,cycle:5,duration:1.2,pivotX:0,pivot:-.24,description:'Heart tile narrows then opens'},
+ L3:{loop:2.5,cycle:8,duration:1.1,pivotX:0,pivot:-.34,description:'Diamond tile pendulum kick'},
+ L4:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Club tile double beat'},
+ L5:{loop:3,cycle:7.5,duration:.9,pivotX:0,pivot:0,description:'Horseshoe tile pulses'},
+ M:{loop:2,cycle:4,duration:1,pivotX:0,pivot:0,description:'Multiplier chip breathes'},
+ S:{loop:2,cycle:4,duration:.8,pivotX:0,pivot:.3,frames:true,description:'Neon starburst: the points stretch and the star turns (drawn)'},
 } as const;
 /** actT: ms into the hand-drawn frame act (symbolFrameAct.ts), -1 outside it or for a symbol without one;
  * pop: the part of sx/sy that is the code-side pop on the act's peak drawing (SymbolSprite drops it with the act) */

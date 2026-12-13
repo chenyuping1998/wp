@@ -2,17 +2,17 @@
  * Hand-drawn frame acts (house rule C1b): a symbol whose DRAWING changes, not just its transform.
  *
  * symbolIdleMotion.ts and symbolMotion.ts move a symbol as one picture: it can lift, swell and lean, but the
- * mask cannot open its eyes and the sun stone cannot split. A frame act swaps the symbol's texture through six
+ * stiletto cannot turn and the choker cannot rise out of its box. A frame act swaps the symbol's texture through six
  * extra drawings (2..7 of eight; 1 and 8 are the resting art itself) on a fixed timing table, then gives the
  * resting art back.
  *
  * Each drawing is the WHOLE tile (tier plate, carved frame, the subject's shadow, the subject; for S the stone
  * and the SCATTER ribbon) with exactly the geometry of the shipped symbol file, so a swap is one texture for
  * another on the same sprite: nothing of the resting subject can show behind a drawing, and the frame and
- * ribbon never move. Built by new-games/obsidian-sun/art/2026-11-19-symbol-frames/export_game_frames.py.
+ * ribbon never move. Built by new-games/fishnet-fatale/art/2026-12-13-batch1/tools/build_acts.py --game.
  *
  * Used for one-shot beats only — the settled board's signature act (symbolIdleMotion.ts), the start of a win,
- * and the sun stone landing — never as a loop: redrawn frames differ by a hair in every line and a slow
+ * and the Scatter landing — never as a loop: redrawn frames differ by a hair in every line and a slow
  * loop shows that as boiling.
  *
  * Method: wp/.claude/skills/game-reskin/references/frame-animation.md 「圖騰也可以用」.
@@ -32,16 +32,17 @@ const six = (prefix: string) => [2, 3, 4, 5, 6, 7].map((n) => `${prefix}f${n}`);
 const HOLDS = [5, 4, 5, 12, 6, 6] as const;
 
 export const FRAME_ACTS: Record<string, Spec> = {
-	// striped tulip: the cup loosens, opens wide on its stamens, flares, and closes again
+	// Fishnet Fatale (12-13, art/2026-12-13-batch1 tools/build_acts.py; picks in 收圖紀錄.md)
+	// rhinestone stiletto: swivels on its toe tip to a front three-quarter view, heel high, and turns back
 	H1: { keys: six('mgH1'), holds: HOLDS, peak: 3 },
-	// windmill: the sails turn a quarter (drawings picked by sail angle, design: batch 2 tools/build_acts.py)
-	H2: { keys: six('mgH2'), holds: [5, 5, 5, 5, 5, 5], peak: 3 },     // an even turn: no hold on drawing 5
-	// Delft jar: the tulips in it sway and lift
+	// diamond choker: the velvet box's lid opens, the choker rises above it, the pendant swings, it settles back
+	H2: { keys: six('mgH2'), holds: HOLDS, peak: 3 },
+	// perfume atomizer: the bulb is squeezed flat, the tassel swings out, the perfume ripples, the bulb refills
 	H3: { keys: six('mgH3'), holds: HOLDS, peak: 3 },
-	// coin purse: the clasp opens, guilders jump out and drop back
-	// the peak is drawing 4 (guilders flying over the frame); drawing 5 (coins out of the tile, an empty purse) is short
-	H4: { keys: six('mgH4'), holds: [5, 5, 10, 4, 7, 6], peak: 2 },
-	// tulip medallion: the tulip in its centre opens into full bloom (drawing 5 is the open look, s_open)
+	// stage spotlight: the lamp head swivels to face the viewer (drawing 5: the lens as a full circle) and back
+	H4: { keys: six('mgH4'), holds: HOLDS, peak: 3 },
+	// neon starburst: the points stretch out and the centre star turns a tenth (drawing 5 is the open look,
+	// s_open); the ribbon, its SCATTER word and the points behind it are the still's own pixels in every drawing
 	S: { keys: six('mgS'), holds: HOLDS, peak: 3 },
 };
 
