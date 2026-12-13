@@ -61,6 +61,7 @@ const kitUrl = {
 	paytable: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_paytable.png', import.meta.url).href,
 	settings: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_settings.png', import.meta.url).href,
 	sound: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_sound_on.png', import.meta.url).href,
+	music: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_music.png', import.meta.url).href,
 	spinMark: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_spin.png', import.meta.url).href,
 };
 /** console strip: a chrome pill round a navy enamel strip with a turquoise inner line (the round end caps inside the slice) */
@@ -127,6 +128,12 @@ const popTileSel = { ...popTile, key: 'fnPopTileSel', src: pop.tileSel };
 /** START: the coral button / lit */
 const popCta = { key: 'fnPopCta', src: pop.cta, size: [320, 78] as [number, number], pad: NO_PAD, slice: { l: 15, r: 16, t: 15, b: 16 }, field: { l: 11, r: 12, t: 11, b: 12 } };
 const popCtaLit = { ...popCta, key: 'fnPopCtaLit', src: pop.ctaLit };
+/** the menu's volume sliders: a navy groove and its turquoise fill in chrome rims (round ends inside the slice), a
+ * chrome knob with a rhinestone; drawn at the slider's height, so k = height / texture height */
+const sliderCap = 20;
+const sliderTrack = { key: 'fnSliderTrack', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_track.png', import.meta.url).href, size: [823, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
+const sliderFill = { key: 'fnSliderFill', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_fill.png', import.meta.url).href, size: [812, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
+const sliderKnob = { key: 'fnSliderKnob', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_knob.png', import.meta.url).href };
 
 export const BAR_KIT = {
 	console: console_ as KitPlate,
@@ -144,6 +151,8 @@ export const BAR_KIT = {
 	popTileSel: popTileSel as KitPlate,
 	popCta: popCta as KitPlate,
 	popCtaLit: popCtaLit as KitPlate,
+	/** the menu's volume sliders (track and fill: 3-slice pills; knob: a square sprite) */
+	slider: { track: sliderTrack as KitPlate, fill: sliderFill as KitPlate, knob: sliderKnob },
 	/** painted icons, each drawn across the face ({ key, src }: registered by barKitAssets) */
 	icons: {
 		menu: icon('menu', kitUrl.menu),
@@ -159,6 +168,7 @@ export const BAR_KIT = {
 		paytable: icon('paytable', kitUrl.paytable),
 		settings: icon('settings', kitUrl.settings),
 		sound: icon('sound', kitUrl.sound),
+		music: icon('music', kitUrl.music),
 		spin: icon('spin', kitUrl.spinMark),
 	},
 	/** words and marks drawn on the kit: the plates and faces are NAVY enamel, so words are light */
@@ -192,7 +202,7 @@ export const BAR_KIT = {
 
 /** The kit's textures for game/assets.ts (preloaded: the bar is on screen from the first frame). */
 export const barKitAssets = Object.fromEntries(
-	[console_, plate, plateLit, round, roundLit, spin, spinLit, buy, buyLit, popPanel, popTile, popTileSel, popCta, popCtaLit, ...Object.values(BAR_KIT.icons)]
+	[console_, plate, plateLit, round, roundLit, spin, spinLit, buy, buyLit, popPanel, popTile, popTileSel, popCta, popCtaLit, sliderTrack, sliderFill, sliderKnob, ...Object.values(BAR_KIT.icons)]
 		.filter((s): s is { key: string; src: string } => !!s)
 		.map((s) => [s.key, { type: 'sprite' as const, src: s.src, preload: true }]),
 ) as Record<string, { type: 'sprite'; src: string; preload: boolean }>;

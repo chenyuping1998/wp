@@ -33,7 +33,7 @@ def url(name):
 
 
 c, pl, sp, rd, by = N['console'], N['plate'], N['spin'], N['round'], N['buy']
-pp, pt, pc = N['popPanel'], N['popTile'], N['popCta']
+pp, pt, pc, sl = N['popPanel'], N['popTile'], N['popCta'], N['slider']
 L = by['label']
 body = f"""const NO_PAD: Inset = {{ l: 0, r: 0, t: 0, b: 0 }};
 
@@ -60,6 +60,7 @@ const kitUrl = {{
 	paytable: {url('icon_paytable')},
 	settings: {url('icon_settings')},
 	sound: {url('icon_sound_on')},
+	music: {url('icon_music')},
 	spinMark: {url('icon_spin')},
 }};
 /** console strip: a chrome pill round a navy enamel strip with a turquoise inner line (the round end caps inside the slice) */
@@ -126,6 +127,12 @@ const popTileSel = {{ ...popTile, key: 'fnPopTileSel', src: pop.tileSel }};
 /** START: the coral button / lit */
 const popCta = {{ key: 'fnPopCta', src: pop.cta, size: [{pc['size'][0]}, {pc['size'][1]}] as [number, number], pad: NO_PAD, slice: {ins(pc['slice'])}, field: {ins(pc['field'])} }};
 const popCtaLit = {{ ...popCta, key: 'fnPopCtaLit', src: pop.ctaLit }};
+/** the menu's volume sliders: a navy groove and its turquoise fill in chrome rims (round ends inside the slice), a
+ * chrome knob with a rhinestone; drawn at the slider's height, so k = height / texture height */
+const sliderCap = {sl["track"][1] // 2};
+const sliderTrack = {{ key: 'fnSliderTrack', src: {url('slider_track')}, size: [{sl['track'][0]}, {sl['track'][1]}] as [number, number], pad: NO_PAD, slice: {{ l: sliderCap, r: sliderCap, t: 0, b: 0 }}, field: NO_PAD }};
+const sliderFill = {{ key: 'fnSliderFill', src: {url('slider_fill')}, size: [{sl['fill'][0]}, {sl['fill'][1]}] as [number, number], pad: NO_PAD, slice: {{ l: sliderCap, r: sliderCap, t: 0, b: 0 }}, field: NO_PAD }};
+const sliderKnob = {{ key: 'fnSliderKnob', src: {url('slider_knob')} }};
 
 export const BAR_KIT = {{
 	console: console_ as KitPlate,
@@ -143,6 +150,8 @@ export const BAR_KIT = {{
 	popTileSel: popTileSel as KitPlate,
 	popCta: popCta as KitPlate,
 	popCtaLit: popCtaLit as KitPlate,
+	/** the menu's volume sliders (track and fill: 3-slice pills; knob: a square sprite) */
+	slider: {{ track: sliderTrack as KitPlate, fill: sliderFill as KitPlate, knob: sliderKnob }},
 	/** painted icons, each drawn across the face ({{ key, src }}: registered by barKitAssets) */
 	icons: {{
 		menu: icon('menu', kitUrl.menu),
@@ -158,6 +167,7 @@ export const BAR_KIT = {{
 		paytable: icon('paytable', kitUrl.paytable),
 		settings: icon('settings', kitUrl.settings),
 		sound: icon('sound', kitUrl.sound),
+		music: icon('music', kitUrl.music),
 		spin: icon('spin', kitUrl.spinMark),
 	}},
 	/** words and marks drawn on the kit: the plates and faces are NAVY enamel, so words are light */

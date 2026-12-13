@@ -1238,9 +1238,19 @@
 										<Graphics draw={(g: PixiGraphics) => drawSpeaker(g, 26, C.panelText)} />
 									</Container>
 								{/if}
+							{:else if has(BAR_KIT.icons.music?.key ?? null)}
+								<!-- Fishnet 12-13 (A21): the painted note, not a type ♪ -->
+								<Sprite key={BAR_KIT.icons.music!.key} anchor={0.5} x={44} y={MENU.row / 2} width={46} height={46} />
 							{:else}
 								<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, C.panelText)} />
 							{/if}
+							{#if has(BAR_KIT.slider?.track.key ?? null)}
+								<!-- Fishnet 12-13 (A21): the painted groove, fill and knob (barKit.slider), 18 units tall -->
+								{@const knobX = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
+								<BarSlice part={BAR_KIT.slider.track} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={SLIDER.x1 - SLIDER.x0 + 12} height={18} k={18 / BAR_KIT.slider.track.size[1]} />
+								<BarSlice part={BAR_KIT.slider.fill} x={SLIDER.x0 - 6} y={MENU.row / 2 - 9} width={Math.max(18, knobX - SLIDER.x0 + 12)} height={18} k={18 / BAR_KIT.slider.fill.size[1]} />
+								<Sprite key={BAR_KIT.slider.knob.key} anchor={0.5} x={knobX} y={MENU.row / 2} width={34} height={34} />
+							{:else}
 							<Graphics
 								draw={(g: PixiGraphics) => {
 									g.clear();
@@ -1255,6 +1265,7 @@
 									g.stroke({ width: 3, color: C.sliderKnobRim });
 								}}
 							/>
+							{/if}
 						</Container>
 					{/each}
 				</Container>
