@@ -22,7 +22,7 @@
 		const texture = context.stateApp.loadedAssets?.[kind === 'fg' ? 'dragonPrincessAtlas' : 'dragonKingAtlas'] as Texture | undefined;
 		const app = context.stateApp.pixiApplication;
 		if (disposed || scene || !texture || !app) return;
-		scene = createDragonCastScene(texture, kind); parent.parent.addChild(scene.root); ticker = app.ticker; ticker.add(tick);
+		scene = createDragonCastScene(texture, kind, { drawnTexture: (key) => context.stateApp.loadedAssets?.[key] as Texture | undefined }); parent.parent.addChild(scene.root); ticker = app.ticker; ticker.add(tick);
 		if (media) scene.setReducedMotion(media.matches);
 		if (import.meta.env.DEV && new URLSearchParams(location.search).has('castqa')) {
 			const current = scene;

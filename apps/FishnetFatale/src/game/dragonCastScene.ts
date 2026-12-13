@@ -1,10 +1,11 @@
-import { Container, Mesh, MeshGeometry, type Texture } from 'pixi.js';
+import { Container, Mesh, MeshGeometry, Sprite, Texture } from 'pixi.js';
 import { AnimationState, AnimationStateData, Skeleton, SkeletonJson, Physics, type AttachmentLoader } from '@esotericsoftware/spine-core';
 import kingRig from './dragonKingData.json';
 import kingAtlas from './dragonKingAtlas.json';
 import princessRig from './dragonPrincessData.json';
 import princessAtlas from './dragonPrincessAtlas.json';
 import extents from './dragonCastExtents.json';
+import { castDrawn, drawnAt, drawnExtents, type DrawnFrame } from './castDrawn';
 
 // Plumed Altar (2026-11-13): the sun priest (base game) and the feathered-serpent priestess
 // (free game) on the stand34 kit's Spine 4.3 rigs, finished by art/cast/tools/finish_rig.py:
@@ -66,11 +67,16 @@ const CHEER_RATE = { up: 1.8, down: 1.6 };
 const CHEER_CUT_MIX = 0.22;
 const CHEER_CLIPS = new Set(['win_big', 'win_big_end', 'cast_empty']);
 
-export function createDragonCastScene(texture: Texture, kind: DragonCastKind, opts: { devHandle?: boolean } = {}) {
+export function createDragonCastScene(texture: Texture, kind: DragonCastKind, opts: { devHandle?: boolean; drawnTexture?: (key: string) => Texture | undefined } = {}) {
 	const cast = CAST[kind], rig = cast.rig, atlas = cast.atlas;
 	const data = new SkeletonJson(loader).readSkeletonData(rig);
 	const skeleton = new Skeleton(data);
 	const stateData = new AnimationStateData(data); stateData.defaultMix = 0.12;
+	// Fishnet Fatale (12-13, SPEC 6.2 method A): every act but the idle is hand-drawn (castDrawn.ts). Out of a drawn
+	// clip the rig cuts straight to the next one: its own placeholder version of the drawn clip must never show, not
+	// even blended for a mix, and drawn -> drawn needs no mix (the new clip's first drawing shows at once).
+	const drawn = castDrawn(kind);
+	for (const name of Object.keys(drawn)) for (const other of data.animations) if (other.name !== name) stateData.setMix(name, other.name, 0);
 	const state = new AnimationState(stateData);
 	const root = new Container(); root.label = `Delft Tulips / ${kind === 'mg' ? 'base-game cast' : 'free-game cast'} / Spine 4.3`;
 	root.eventMode = 'none';
@@ -78,6 +84,9 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 	const skin = rig.skins[0].attachments as unknown as Record<string, Record<string, Attachment>>;
 	const parts = atlas.parts;
 	const meshes = new Map<string, { mesh: Mesh; geometry: MeshGeometry; positions: Float32Array }>();
+	const drawnSprite = new Sprite(Texture.EMPTY); drawnSprite.label = 'drawn'; drawnSprite.visible = false; drawnSprite.zIndex = 10_000;
+	figure.addChild(drawnSprite);
+	let drawnNow: DrawnFrame | null = null;
 	let hidden = new Set<string>(), reduced = false, disposed = false, inspection = false, silhouetteOn = false, cheering = false;
 	state.setAnimation(0, 'idle', true);
 
@@ -99,6 +108,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 	}
 	function applyTint() {
 		for (const item of meshes.values()) item.mesh.tint = silhouetteOn ? SILHOUETTE.tint : 0xffffff;
+		drawnSprite.tint = silhouetteOn ? SILHOUETTE.tint : 0xffffff;
 		figure.alpha = silhouetteOn ? SILHOUETTE.alpha : 1;
 	}
 	function update(seconds: number) {
@@ -111,6 +121,19 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 		const name = current?.animation?.name ?? 'idle';
 		const time = current ? current.loop ? current.trackTime % current.animation!.duration : Math.min(current.trackTime, current.animation!.duration) : 0;
 		const animation = (rig.animations as unknown as Record<string, { slots?: Record<string, { attachment?: { time?: number; name?: string | null }[] }> }>)[name];
+		// a drawn clip shows its drawing instead of the rig's parts; coming out of a rig clip other than the idle the
+		// rig first finishes its mix (the idle is within a few px of the rest drawing, so from it the drawings start at once)
+		const from = current?.mixingFrom, fromName = from?.animation?.name ?? '';
+		const mixingIn = !!from && fromName !== 'idle' && !drawn[fromName] && current!.mixTime < current!.mixDuration;
+		const clip = current && !mixingIn ? drawn[name] : undefined;
+		const frame = clip ? drawnAt(clip, current!.trackTime) : null;
+		const frameTexture = frame ? opts.drawnTexture?.(frame.key) : undefined;
+		const next = frame && frameTexture ? frame : null;
+		if (next !== drawnNow) {
+			drawnNow = next; drawnSprite.visible = !!next;
+			if (next && frameTexture) { drawnSprite.texture = frameTexture; drawnSprite.anchor.set(next.ax, next.ay); drawnSprite.scale.set(next.scale); }
+		}
+		if (drawnNow) { figure.sortChildren(); return; }
 		for (const [index, slot] of rig.slots.entries()) {
 			if (hidden.has(slot.name)) continue;
 			let drawing: string | null = slot.attachment;
@@ -135,7 +158,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 
 	/** Ink extents per animation in root space (mirror applied), from design/cast_dragon/motion_extents.mjs. */
 	const extentsOf = (name: string): Box => {
-		const box = (extents as Record<string, Record<string, Box>>)[kind][name] ?? (extents as Record<string, Record<string, Box>>)[kind].idle;
+		const box = drawnExtents(drawn[name]) ?? (extents as Record<string, Record<string, Box>>)[kind][name] ?? (extents as Record<string, Record<string, Box>>)[kind].idle;
 		return cast.mirror ? { minX: -box.maxX, maxX: -box.minX, minY: box.minY, maxY: box.maxY } : { ...box };
 	};
 	function toIdle() { state.setAnimation(0, 'idle', true); }
@@ -207,7 +230,9 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 		},
 		/** Release point (prop tip) in the parent's space, for the bolt and pearl effects. */
 		getGazeAnchors() {
-			const rel = cast.release, p = canvasPoint(rel.slot, rel.drawing, rel.x, rel.y);
+			// a drawing on show gives its own hand (castDrawn.ts); otherwise the rig's release point
+			const rel = cast.release, hand = drawnNow?.hand;
+			const p = hand ? { x: hand.x * figure.scale.x, y: hand.y } : canvasPoint(rel.slot, rel.drawing, rel.x, rel.y);
 			const point = (q: { x: number; y: number }) => ({ x: root.x + q.x * root.scale.x, y: root.y + q.y * root.scale.y });
 			const l = point({ x: p.x - 5, y: p.y }), r = point({ x: p.x + 5, y: p.y });
 			return { left: l, right: r, center: { x: (l.x + r.x) / 2, y: (l.y + r.y) / 2 } };

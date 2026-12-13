@@ -32,7 +32,7 @@
 		const texture = context.stateApp.loadedAssets?.[props.kind === 'fg' ? 'dragonPrincessAtlas' : 'dragonKingAtlas'] as Texture | undefined;
 		const app = context.stateApp.pixiApplication;
 		if (disposed || scene || !texture || !app) return;
-		const made = createDragonCastScene(texture, props.kind, { devHandle: false });
+		const made = createDragonCastScene(texture, props.kind, { devHandle: false, drawnTexture: (key) => context.stateApp.loadedAssets?.[key] as Texture | undefined });
 		made.setReducedMotion(matchMedia('(prefers-reduced-motion: reduce)').matches);
 		parent.parent.addChild(made.root);
 		made.celebrate();
