@@ -62,19 +62,17 @@ export default {
 
 	// tumble splash: eight frames, 256 px each (GoldBurst)
 	mgBurstSheet: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/burst_sheet.png', import.meta.url).href, preload: true },
-	// backdrop props (Delft Tulips, design/delft/build_delft_art.py backgrounds), moved by backgroundScene: all left of
-	// x 1500 (the windmill's sails are painted still into bg_base)
-	bgMgWater: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_water.png', import.meta.url).href, preload: true },
-	bgMgBoat: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_boat.png', import.meta.url).href, preload: true },
-	bgMgCloud1: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_cloud_1.png', import.meta.url).href, preload: true },
-	bgMgCloud2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_cloud_2.png', import.meta.url).href, preload: true },
-	bgMgTulipsLeft: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_tulips_left.png', import.meta.url).href, preload: true },
-	bgFgVaseTulips: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_vase_tulips.png', import.meta.url).href, preload: true },
-	bgFgPaper: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_paper.png', import.meta.url).href, preload: true },
-	bgFgBoat: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_boat.png', import.meta.url).href, preload: true },
-	bgFgWindowBars: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_window_bars.png', import.meta.url).href, preload: true },
-	// a soft beam (generated gradient) for the studio's window light
-	bgLightShaft: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/light_shaft.png', import.meta.url).href, preload: true },
+	// backdrop props (Fishnet Fatale, design/fishnet/build_fishnet_art.py backgrounds), moved by backgroundScene: all
+	// left of x 1500 (the cast strip)
+	bgMgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_chandelier.png', import.meta.url).href, preload: true },
+	bgMgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star_sign.png', import.meta.url).href, preload: true },
+	bgMgArrow: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_arrow.png', import.meta.url).href, preload: true },
+	bgMgStar: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star.png', import.meta.url).href, preload: true },
+	bgMgBeam: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_beam.png', import.meta.url).href, preload: true },
+	bgFgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_chandelier.png', import.meta.url).href, preload: true },
+	bgFgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_star_sign.png', import.meta.url).href, preload: true },
+	bgFgMoon: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_moon.png', import.meta.url).href, preload: true },
+	bgFgCocktail: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_cocktail.png', import.meta.url).href, preload: true },
 
 	// scene
 	mgBgBase: {

@@ -404,7 +404,7 @@ STEPS.update({'board': board, 'logo': logo, 'ui': ui, 'plates': plates, 'bigwin_
 # --- batch D / D2 / E (12-13): buy-menu cards, loading-screen cards, big-win scenes ---------------------------------
 # D came back with an invented showgirl in the bases, the scenes and two buy cards (收圖紀錄 D); those are redone in D2
 # (-r items). A missing delivery is skipped, so the step can run as pictures land.
-CARD_PICK = {'buy-matinee': 'b', 'buy-lateshow-r': 'a', 'buy-headliner': 'a', 'buy-gala-r': 'a',
+CARD_PICK = {'buy-matinee': 'b', 'buy-lateshow-r': 'a', 'buy-headliner': 'a', 'buy-gala-r': 'b',
              'intro-1': 'a', 'intro-2': 'a', 'intro-3': 'a'}
 CARD_FILE = {'buy-matinee': 'buy_matinee.jpg', 'buy-lateshow-r': 'buy_lateshow.jpg', 'buy-headliner': 'buy_headliner.jpg',
              'buy-gala-r': 'buy_gala.jpg'}
@@ -455,6 +455,67 @@ def scenes():
 
 
 STEPS.update({'cards': cards, 'scenes': scenes})
+
+
+# --- backgrounds (D2 bases, D object sheets; house-rules C2: the props move as separate layers) ----------------------
+BG_PICK = {'mg': ('bg-mg-base-r', 'a'), 'fg': ('bg-fg-base-r', 'b')}   # fg a: letter-like marks in the window signs
+# the object sheets' parts, named by where they sit on the sheet (centre x, y of the 1774x887 keyed sheet)
+OBJ_MG = {'mg_chandelier': (280, 250), 'mg_star_sign': (700, 230), 'mg_arrow': (1130, 160), 'mg_stars': (1110, 360),
+          'mg_beam': (1545, 445), 'mg_footlight': (1095, 665), 'mg_audience': (450, 675)}
+OBJ_FG = {'fg_chandelier': (325, 215), 'fg_cocktail': (887, 218), 'fg_star_sign': (1450, 200), 'fg_moon': (270, 663),
+          'fg_martini': (776, 658), 'fg_pianist': (1380, 630)}
+# not placed: the pianist brings his own piano (the lounge plate already has one), the audience and the footlight
+# would sit under the bet bar, the martini has no table left of the cast strip
+BG_UNUSED = {'mg_footlight', 'mg_audience', 'fg_martini', 'fg_pianist'}
+
+
+def object_parts(sheet, names):
+    im = Image.open(K1 / sheet).convert('RGBA'); a = np.asarray(im)
+    lab, n = ndi.label(ndi.binary_dilation(a[..., 3] > 40, iterations=6))
+    out = {}
+    for name, (x, y) in names.items():
+        k = lab[y, x]
+        if k == 0:   # the named point fell between strokes: take the nearest labelled pixel
+            d = ndi.distance_transform_edt(lab == 0, return_indices=True)[1]
+            k = lab[d[0][y, x], d[1][y, x]]
+        ys, xs = np.nonzero(lab == k)
+        box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        part = np.array(im.crop(box)); part[..., 3] = np.where(lab[box[1]:box[3], box[0]:box[2]] == k, part[..., 3], 0)
+        out[name] = Image.fromarray(part)
+    return out
+
+
+def backgrounds():
+    """the two plates (1920x1080 jpg, BACKGROUND_SIZE) and the props, one png each in dragonArt/bg/"""
+    for key, (item, pick) in BG_PICK.items():
+        im = delivered(item, pick)
+        if im is None:
+            continue
+        im.resize((1920, 1080), Image.LANCZOS).save(SPR / 'dragonBackground' / ('bg_base.jpg' if key == 'mg' else 'bg_free.jpg'), quality=90)
+    bg = ART / 'bg'
+    bg.mkdir(exist_ok=True)
+    for old in bg.glob('*.png'):   # Delft's canal/studio props
+        old.unlink()
+    for sheet, names in (('bg-mg-objects-b.png', OBJ_MG), ('bg-fg-objects-b.png', OBJ_FG)):
+        for name, part in object_parts(sheet, names).items():
+            if name in BG_UNUSED:
+                continue
+            if name == 'mg_stars':
+                # the row of five neon stars -> one star (the code places five and lights them in a chase)
+                # the stars touch at their tips: cut at the thinnest column near each fifth
+                cnt = (np.asarray(part)[..., 3] > 40).sum(0)
+                w = part.width
+                cuts = [0] + [int(round(w * k / 5)) - 25 + int(np.argmin(cnt[int(round(w * k / 5)) - 25:int(round(w * k / 5)) + 25]))
+                              for k in (1, 2, 3, 4)] + [w]
+                x0, x1 = cuts[2], cuts[3]
+                part = part.crop((x0, 0, x1, part.height)); name = 'mg_star'
+                part = part.crop(part.getbbox())
+            save(part, bg / f'{name}.png')
+            print(f'  {name}: {part.size}')
+    print('backgrounds: bg_base / bg_free, props in dragonArt/bg/')
+
+
+STEPS['backgrounds'] = backgrounds
 
 
 if __name__ == '__main__':

@@ -15,7 +15,7 @@
 	const galaValues=(config as unknown as {galaValues:number[]}).galaValues;
 	// Fishnet Fatale: four shows, cheapest first (betModeMeta order). Player-facing lines stay short; every number
 	// on the card is read from config.
-	const SCENE:Record<BuyKey,string>={matinee:'dragonArt/buy_matinee.jpg',bonus:'dragonArt/buy_fg.jpg',super_bonus:'dragonArt/buy_headliner.jpg',gala:'dragonArt/buy_super.jpg'};
+	const SCENE:Record<BuyKey,string>={matinee:'dragonArt/buy_matinee.jpg',bonus:'dragonArt/buy_lateshow.jpg',super_bonus:'dragonArt/buy_headliner.jpg',gala:'dragonArt/buy_gala.jpg'};
 	const SHOW_TAG:Record<BuyKey,string>={matinee:'THE EARLY SHOW',bonus:'THE MAIN EVENT',super_bonus:'TOP OF THE BILL',gala:'ONE NIGHT ONLY'};
 	const LINE:Record<BuyKey,string>={
 		matinee:'The shortest show. Chips on a winning spin add to the TOTAL, which stays for the whole feature.',
