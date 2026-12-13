@@ -66,11 +66,12 @@
 		},
 	];
 
-	const INK = 0x2a1f24;
+	// Fishnet 12-13: a navy enamel card in a chrome edge with a champagne inner line (Delft: cream card, ink edge)
+	const INK = 0xf8f6f2;
 	const drawCard = (g: PixiGraphics) => {
 		g.clear();
-		g.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 18).fill({ color: 0xefe8d8 }).stroke({ width: 5, color: INK });
-		g.roundRect(-cardW / 2 + 9, -cardH / 2 + 9, cardW - 18, cardH - 18, 12).stroke({ width: 2.5, color: 0xf2b632 });
+		g.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 18).fill({ color: 0x1b2546 }).stroke({ width: 5, color: 0xc9d1d8 });
+		g.roundRect(-cardW / 2 + 9, -cardH / 2 + 9, cardW - 18, cardH - 18, 12).stroke({ width: 2.5, color: 0xe6cf9a });
 	};
 </script>
 
@@ -112,7 +113,7 @@
 					fontFamily: TITLE_FONT,
 					fontWeight: GAME_FONT_WEIGHT,
 					fontSize: stacked ? Math.max(19, cardW * 0.05) : cardW * 0.08,
-					fill: 0x1c2d4b,
+					fill: 0xe6cf9a,
 				}}
 			/>
 			<Text

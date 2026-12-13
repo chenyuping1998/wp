@@ -401,6 +401,62 @@ def bigwin_props():
 
 STEPS.update({'board': board, 'logo': logo, 'ui': ui, 'plates': plates, 'bigwin_props': bigwin_props})
 
+# --- batch D / D2 / E (12-13): buy-menu cards, loading-screen cards, big-win scenes ---------------------------------
+# D came back with an invented showgirl in the bases, the scenes and two buy cards (收圖紀錄 D); those are redone in D2
+# (-r items). A missing delivery is skipped, so the step can run as pictures land.
+CARD_PICK = {'buy-matinee': 'b', 'buy-lateshow-r': 'a', 'buy-headliner': 'a', 'buy-gala-r': 'a',
+             'intro-1': 'a', 'intro-2': 'a', 'intro-3': 'a'}
+CARD_FILE = {'buy-matinee': 'buy_matinee.jpg', 'buy-lateshow-r': 'buy_lateshow.jpg', 'buy-headliner': 'buy_headliner.jpg',
+             'buy-gala-r': 'buy_gala.jpg'}
+SCENE_PICK = {'big': 'a', 'super': 'a', 'mega': 'a', 'epic': 'a', 'max': 'a'}
+
+
+def delivered(item, pick):
+    p = B1 / 'delivery' / f'{item}-{pick}.png'
+    if not p.exists():
+        print('  (not delivered yet)', p.name)
+        return None
+    return Image.open(p).convert('RGB')
+
+
+def cards():
+    """buy-menu cards (full-bleed portrait pictures; ModalBuyBonus shows a band of each as its ticket scene) and the
+    three loading-screen feature cards (960x720, FeatureIntro; the game writes nothing on them, geometry.card2 = [] and
+    card3.total = null, house-rules E1)"""
+    for item, fn in CARD_FILE.items():
+        im = delivered(item, CARD_PICK[item])
+        if im is not None:
+            im.resize((640, 960), Image.LANCZOS).save(ART / fn, quality=90)
+    for i in (1, 2, 3):
+        im = delivered(f'intro-{i}', CARD_PICK[f'intro-{i}'])
+        if im is None:
+            continue
+        # 1536x1024 (3:2) -> 960x720 (4:3): crop the sides evenly (the prompt kept everything inside the middle)
+        w = round(im.height * 4 / 3); x0 = (im.width - w) // 2
+        im.crop((x0, 0, x0 + w, im.height)).resize((960, 720), Image.LANCZOS).save(ART / f'intro_{i}.jpg', quality=90)
+    geo = load_json(GEO_PATH)
+    geo['card2'] = []
+    geo['card3'] = {**geo.get('card3', {}), 'total': None}
+    GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
+    print('cards: buy_*.jpg, intro_1-3.jpg (whatever has been delivered)')
+
+
+def scenes():
+    """full-screen big-win scenes, one per tier, 1920x1080 (D2 -r items; a 3:2 delivery is cropped to 16:9 around
+    the middle)"""
+    (ART / 'bigwin').mkdir(exist_ok=True)
+    for k, v in SCENE_PICK.items():
+        im = delivered(f'scene-{k}-r', v)
+        if im is None:
+            continue
+        h = round(im.width * 9 / 16); y0 = (im.height - h) // 2
+        im.crop((0, y0, im.width, y0 + h)).resize((1920, 1080), Image.LANCZOS).save(ART / 'bigwin' / f'scene_{k}.jpg', quality=90)
+    print('scenes: bigwin/scene_*.jpg (whatever has been delivered)')
+
+
+STEPS.update({'cards': cards, 'scenes': scenes})
+
+
 if __name__ == '__main__':
     for name in sys.argv[1:] or list(STEPS):
         STEPS[name]()
