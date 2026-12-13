@@ -227,8 +227,6 @@ export const totalPlateLevel = (total: number) => (total >= 100 ? 4 : total >= 5
 /** Breath period per plate level, seconds (Odin FX_Multiplier_1–4: 1.02/0.68/0.52/0.32). */
 export const TOTAL_PLATE_BREATH_S = [0, 1.02, 0.68, 0.52, 0.32] as const;
 
-/** The gaze colour — reserved for Medusa's eyes and her orbs. */
-export const GAZE_COLOR = 0xb8ff5a;
 /** A hypnotised symbol's wash (SymbolWinAnim): pale lavender, the theme's reserved violet family. */
 /** winning symbols wash toward sea foam before the tide takes them (was the hypno lavender) */
 export const HYPNO_TINT = 0xc5d4ed;

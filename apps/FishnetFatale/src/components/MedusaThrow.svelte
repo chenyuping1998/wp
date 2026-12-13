@@ -66,9 +66,11 @@
 	import { getSymbolX, getSymbolY } from '../game/utils';
 	import MultiplierFx from './MultiplierFx.svelte';
 	import type { MultiplierFxController } from '../game/multiplierFxScene';
-	import { flightPose,gazePose,recoil,orbColor,type OrbVisual } from '../game/multiplierPerformance';
+	import { flightPose,recoil,orbColor,type OrbVisual } from '../game/multiplierPerformance';
 	import artGeometry from '../game/artGeometry.json';
-	import { drawMultiplierReadout } from '../game/multiplierReadout';
+	import { BAR_KIT } from '../game/barKit';
+	import { SHOW } from '../game/showPalette';
+	import BarSlice from './ui/BarSlice.svelte';
 	import { medusaAnchors } from '../game/medusaAnchors.svelte';
 	import BoardContainer from './BoardContainer.svelte';
 	import InkText from './InkText.svelte';
@@ -177,7 +179,7 @@
 	let plateLevel = $state(0);
 	let scoreBump = $state(0);
 	// Review 2026-11-12 "Poor animations": the readout plaque only faded in. It now springs in
-	// (openScale), a jade halo behind it flares with every pearl that lands (scoreBump), and a
+	// (openScale), a turquoise halo behind it and the plaque's own chrome flare with every chip that lands (scoreBump), and a
 	// band of light crosses its face each time the number changes (sheen 0..1, -1 = idle).
 	let openScale = $state(1);
 	let sheen = $state(-1);
@@ -191,10 +193,15 @@
 	const origin = $derived(medusaAnchors.ready?medusaAnchors.center:medusaEyes(portrait, BOARD_SIZES.width, BOARD_SIZES.height));
 	const eyePoints=$derived(medusaAnchors.ready?[medusaAnchors.left,medusaAnchors.right]:[{x:origin.x-7,y:origin.y},{x:origin.x+7,y:origin.y}]);
 	const center = { x: BOARD_SIZES.width / 2, y: BOARD_SIZES.height / 2 };
-	// drawMultiplierReadout's plaque: 416 x 238 around the board centre
-	const READOUT_TOP = center.y - 119;
-	const READOUT_HALF_WIDTH = 208;
-	const READOUT_HEIGHT = 238;
+	// The readout's plaque (house-rules A21, 12-13): the show's painted window frame (BAR_KIT.popPanel, popup.png:
+	// chrome band, turquoise sequin trim, chrome starbursts on the corners, a plain navy field), nine-sliced to
+	// 440 x 272 round the board centre at 0.62 of its texture, so its corners and sequins never stretch. Every line
+	// of lettering sits on the navy field (insets 41 / 46 / 48 texture px: x ±194, y -107 .. +106 here); it was a
+	// code-drawn jade rounded rect with a gold rim and wave-scroll curls, left over from Delft.
+	const READOUT_HALF_WIDTH = 220;
+	const READOUT_HEIGHT = 272;
+	const READOUT_TOP = center.y - READOUT_HEIGHT / 2;
+	const READOUT_K = 0.62;
 
 	// TOTAL badge (total_1-4.png): each tier drawn so its plaque is WELL_H tall and centred
 	// at (WELL_X, 0) of the container; the round window holds a pearl of the plate's tier
@@ -783,57 +790,49 @@
 		}
 	};
 
+	// The x100 strike and the value beams (ATG 戰神賽特 / 天使奧丁) are painted light now (house-rules A21, 12-13):
+	// the shafts are fx_streak stood on end, the flashes and smoke fx_glow, the shock ring the show's painted
+	// starburst ring (portal_in.png) bursting out of the chip, and the impact's white-out a soft bloom from the chip
+	// instead of a flat cream box 80 px past the board frame. Code still draws two things here: the rumble's shade
+	// over the board (a dim inside the board, not a plate) and the bolt's zigzag (three stroked lines).
+	const BEAM_TOP = -460;
+	/** fx_streak's bright core is a quarter of its texture's height: a shaft `thick` wide is drawn 4x that */
+	const STREAK_THICK = 4;
+	const RING = artGeometry.portal.in;
 	const drawHeavy = (g: PixiGraphics) => {
 		g.clear();
-		for (const b of beams) {
-			if (b.beam > 0) {
-				const top = -460, foot = top + (b.y - top) * Math.min(1, b.beam * 1.6);
-				g.rect(b.x - 14, top, 28, foot - top).fill({ color: b.color, alpha: 0.45 * b.beam });
-				g.rect(b.x - 4, top, 8, foot - top).fill({ color: 0xffffff, alpha: 0.95 * b.beam });
-			}
-			if (b.flash > 0) {
-				g.circle(b.x, b.y, SYMBOL_SIZE * (0.45 + 0.35 * b.flash)).fill({ color: b.color, alpha: 0.55 * b.flash });
-				g.circle(b.x, b.y, SYMBOL_SIZE * (0.3 + 0.2 * b.flash)).fill({ color: 0xffffff, alpha: 0.9 * b.flash });
-			}
-			if (b.smoke > 0 && b.smoke < 1) {
-				const dark = shade(b.color, 0.45);
-				for (let i = 0; i < 6; i++) {
-					const a = (i / 6) * Math.PI * 2 + 0.4;
-					const r = SYMBOL_SIZE * (0.12 + 0.3 * b.smoke);
-					g.circle(b.x + Math.cos(a) * r, b.y + Math.sin(a) * r * 0.7 - 12 * b.smoke, SYMBOL_SIZE * (0.2 + 0.1 * b.smoke)).fill({ color: dark, alpha: 0.6 * (1 - b.smoke) });
-				}
-			}
-		}
 		if (!heavy) return;
-		const { x, y, bolt, ring, flash, dim, color, seed } = heavy;
-		const all = () => g.rect(-80, -80, BOARD_SIZES.width + 160, BOARD_SIZES.height + 160);
-		// the board darkens while the bolt comes down, then whites out on impact
-		// the rumble's dim stays inside the board (a box past the frame reads as a panel)
+		const { x, y, bolt, dim, seed } = heavy;
+		// the board darkens under the rumble (inside the board: a box past the frame reads as a panel)
 		if (dim > 0) g.rect(0, 0, BOARD_SIZES.width, BOARD_SIZES.height).fill({ color: 0x0b0710, alpha: 0.38 * dim });
-		if (flash > 0) all().fill({ color: 0xfff6dc, alpha: 0.7 * flash });
 		if (bolt > 0) {
-			const top = -460;
-			g.rect(x - 52, top, 104, y - top).fill({ color, alpha: 0.28 * bolt });
-			g.rect(x - 20, top, 40, y - top).fill({ color: 0xffffff, alpha: 0.3 * bolt });
 			const path = (k: number, spread: number) => {
-				g.moveTo(x, top);
-				for (let i = 1; i <= 12; i++) g.lineTo(i < 12 ? x + Math.sin(seed * k + i * 2.3) * spread : x, top + ((y - top) * i) / 12);
+				g.moveTo(x, BEAM_TOP);
+				for (let i = 1; i <= 12; i++) g.lineTo(i < 12 ? x + Math.sin(seed * k + i * 2.3) * spread : x, BEAM_TOP + ((y - BEAM_TOP) * i) / 12);
 			};
-			path(13.7, 30); g.stroke({ color, width: 26, alpha: 0.6 * bolt });
+			path(13.7, 30); g.stroke({ color: heavy.color, width: 26, alpha: 0.6 * bolt });
 			path(13.7, 30); g.stroke({ color: 0xffffff, width: 9, alpha: bolt });
 			path(7.1, 46); g.stroke({ color: 0xffffff, width: 3, alpha: 0.7 * bolt });
 		}
-		if (ring > 0 && ring < 1) {
-			const ease = 1 - (1 - ring) ** 2;
-			g.circle(x, y, 60 + 420 * ease).stroke({ color, width: 6 + 22 * (1 - ring), alpha: 1 - ring });
-			g.circle(x, y, 40 + 260 * ease).stroke({ color: 0xffffff, width: 3 + 8 * (1 - ring), alpha: 0.9 * (1 - ring) });
-			g.circle(x, y, 90 * (1 - ring) + 20).fill({ color: 0xffffff, alpha: 0.85 * (1 - ring) ** 2 });
-		}
 	};
-
-	const drawReadoutBack = (g: PixiGraphics) => {
-		drawMultiplierReadout(g,pop?.alpha??0,reducedMotion?-1:gazeProgress);
-	};
+	/** the strike's painted parts, from `heavy` (ring 0..1 is the shock's progress) */
+	const strikeFx = $derived.by(() => {
+		if (!heavy) return null;
+		const { ring, flash } = heavy;
+		const ease = 1 - (1 - ring) ** 2;
+		// the starburst ring's hole grows from just round the chip to about two cells out, drawn as light (additive) so
+		// the board shows through it, and gone before it reaches the frame
+		const hole = 40 + 170 * ease;
+		return {
+			ringOn: ring > 0 && ring < 1,
+			ringScale: hole / RING.hole.rx,
+			ringAlpha: 0.75 * (1 - ring) ** 2,
+			ringSpin: 0.5 * ease,
+			core: 2 * (90 * (1 - ring) + 20) * 1.6,
+			coreAlpha: 0.85 * (1 - ring) ** 2,
+			bloomAlpha: 0.7 * flash,
+		};
+	});
 </script>
 
 <BoardContainer>
@@ -861,18 +860,23 @@
 	{/if}
 
 	<Container x={center.x} y={center.y} pivot={center} scale={openScale * (1 + 0.1 * scoreBump)}>
-		{#if pop && pop.alpha > 0}
-			<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={600 * (1 + 0.12 * scoreBump)} height={360 * (1 + 0.12 * scoreBump)}
-				tint={0x6c9beb} blendMode="add" alpha={pop.alpha * (0.32 + 0.55 * scoreBump)} />
-		{/if}
-		<Graphics x={center.x} y={center.y} draw={drawReadoutBack} />
+		<!-- the halo and the plaque (the show's painted window frame round a plain navy field, BAR_KIT.popPanel) stay
+		     mounted and are only hidden: pixi-svelte adds a node when its block mounts, so a plaque mounted after the
+		     lettering would be drawn over it -->
+		<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={640 * (1 + 0.12 * scoreBump)} height={400 * (1 + 0.12 * scoreBump)}
+			tint={SHOW.turquoise} blendMode="add" visible={!!pop && pop.alpha > 0} alpha={(pop?.alpha ?? 0) * (0.32 + 0.55 * scoreBump)} />
+		<BarSlice part={BAR_KIT.popPanel} x={center.x - READOUT_HALF_WIDTH} y={READOUT_TOP} width={READOUT_HALF_WIDTH * 2} height={READOUT_HEIGHT} k={READOUT_K}
+			visible={!!pop && pop.alpha > 0} alpha={pop?.alpha ?? 0} />
+		<!-- each chip that lands lights the painted chrome and sequins up (an additive copy of the same plaque) -->
+		<BarSlice part={BAR_KIT.popPanel} x={center.x - READOUT_HALF_WIDTH} y={READOUT_TOP} width={READOUT_HALF_WIDTH * 2} height={READOUT_HEIGHT} k={READOUT_K}
+			blendMode="add" visible={!!pop && pop.alpha > 0 && scoreBump > 0.01} alpha={(pop?.alpha ?? 0) * 0.6 * scoreBump} />
 		{#if pop && sheen >= 0}
-			<!-- a band of light crossing the plaque, kept inside its 416 x 238 face -->
-			<Sprite key="fxGlow" anchor={0.5} x={center.x - 180 + 360 * sheen} y={center.y} width={70} height={220}
-				rotation={0.35} tint={0xfff4d0} blendMode="add" alpha={pop.alpha * 0.55 * Math.sin(Math.PI * sheen)} />
+			<!-- a band of light crossing the plaque, kept inside its navy field (x ±194, y -107..+106) -->
+			<Sprite key="fxGlow" anchor={0.5} x={center.x - 170 + 340 * sheen} y={center.y} width={70} height={200}
+				rotation={0.35} tint={SHOW.spotlight} blendMode="add" alpha={pop.alpha * 0.55 * Math.sin(Math.PI * sheen)} />
 		{/if}
 		{#if pop}
-			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:0xffedc1,stroke:{color:0x3d1918,width:3}}}/>
+			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:SHOW.champagne,stroke:{color:SHOW.ink,width:3}}}/>
 			<Text
 				anchor={0.5}
 				x={center.x}
@@ -884,12 +888,12 @@
 					fontFamily: GAME_FONT,
 					fontWeight: GAME_FONT_WEIGHT,
 					fontSize: pop.text.length>5?66:80,
-					fill: 0xffd36b,
-					stroke: { color: 0x2a1f24, width: 8 },
+					fill: SHOW.gold,
+					stroke: { color: SHOW.ink, width: 8 },
 				}}
 			/>
 			{#if pop.text}
-				<Text anchor={0.5} x={center.x} y={center.y+25} alpha={pop.alpha} text={`${baseAmount} ${pop.text}${formulaDone ? ' =' : ''}`} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:baseAmount.length>10?22:27,fill:0xf0ead2,stroke:{color:0x3d1918,width:3}}}/>
+				<Text anchor={0.5} x={center.x} y={center.y+25} alpha={pop.alpha} text={`${baseAmount} ${pop.text}${formulaDone ? ' =' : ''}`} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:baseAmount.length>10?22:27,fill:SHOW.cream,stroke:{color:SHOW.ink,width:3}}}/>
 			{/if}
 		{/if}
 		{#if amount}
@@ -903,8 +907,8 @@
 					fontFamily: GAME_FONT,
 					fontWeight: GAME_FONT_WEIGHT,
 					fontSize: amount.text.length>13?34:48,
-					fill: 0xffe08a,
-					stroke: { color: 0x2a1f24, width: 6 },
+					fill: SHOW.winGold,
+					stroke: { color: SHOW.ink, width: 6 },
 				}}
 			/>
 		{/if}
@@ -960,5 +964,53 @@
 			/>
 		</Container>
 	{/each}
+	<!-- the value beams: a shaft of the chip's colour drops onto the blank chip, flashes, and the value comes out of
+	     its smoke (all painted light: fx_streak / fx_glow) -->
+	{#each beams as b (b.id)}
+		{#if b.beam > 0}
+			{@const foot = BEAM_TOP + (b.y - BEAM_TOP) * Math.min(1, b.beam * 1.6)}
+			<Sprite key="fxStreak" anchor={{ x: 0, y: 0.5 }} rotation={Math.PI / 2} x={b.x} y={BEAM_TOP} width={foot - BEAM_TOP} height={28 * STREAK_THICK}
+				tint={b.color} alpha={0.45 * b.beam} />
+			<Sprite key="fxStreak" anchor={{ x: 0, y: 0.5 }} rotation={Math.PI / 2} x={b.x} y={BEAM_TOP} width={foot - BEAM_TOP} height={8 * STREAK_THICK}
+				blendMode="add" alpha={0.95 * b.beam} />
+		{/if}
+		{#if b.flash > 0}
+			<Sprite key="fxGlow" anchor={0.5} x={b.x} y={b.y} width={SYMBOL_SIZE * 2 * (0.45 + 0.35 * b.flash) * 1.6} height={SYMBOL_SIZE * 2 * (0.45 + 0.35 * b.flash) * 1.6}
+				tint={b.color} alpha={0.55 * b.flash} />
+			<Sprite key="fxGlow" anchor={0.5} x={b.x} y={b.y} width={SYMBOL_SIZE * 2 * (0.3 + 0.2 * b.flash) * 1.6} height={SYMBOL_SIZE * 2 * (0.3 + 0.2 * b.flash) * 1.6}
+				blendMode="add" alpha={0.9 * b.flash} />
+		{/if}
+		{#if b.smoke > 0 && b.smoke < 1}
+			{#each [0, 1, 2, 3, 4, 5] as i (i)}
+				{@const a = (i / 6) * Math.PI * 2 + 0.4}
+				{@const r = SYMBOL_SIZE * (0.12 + 0.3 * b.smoke)}
+				<Sprite key="fxGlow" anchor={0.5} x={b.x + Math.cos(a) * r} y={b.y + Math.sin(a) * r * 0.7 - 12 * b.smoke}
+					width={SYMBOL_SIZE * 2 * (0.2 + 0.1 * b.smoke) * 1.5} height={SYMBOL_SIZE * 2 * (0.2 + 0.1 * b.smoke) * 1.5}
+					tint={shade(b.color, 0.45)} alpha={0.6 * (1 - b.smoke)} />
+			{/each}
+		{/if}
+	{/each}
+	<!-- x100+: the rumble's shade and the bolt's zigzag (code), then the bolt's glow, the impact bloom, and the show's
+	     starburst ring bursting out of the chip (painted) -->
 	<Graphics draw={drawHeavy} />
+	{#if heavy && strikeFx}
+		{#if heavy.bolt > 0}
+			<Sprite key="fxStreak" anchor={{ x: 0, y: 0.5 }} rotation={Math.PI / 2} x={heavy.x} y={BEAM_TOP} width={heavy.y - BEAM_TOP} height={104 * STREAK_THICK}
+				tint={heavy.color} blendMode="add" alpha={0.28 * heavy.bolt} />
+			<Sprite key="fxStreak" anchor={{ x: 0, y: 0.5 }} rotation={Math.PI / 2} x={heavy.x} y={BEAM_TOP} width={heavy.y - BEAM_TOP} height={40 * STREAK_THICK}
+				blendMode="add" alpha={0.3 * heavy.bolt} />
+		{/if}
+		{#if strikeFx.bloomAlpha > 0}
+			<!-- the white-out: a bloom from the chip, brightest on it, reaching past the board -->
+			<Sprite key="fxGlow" anchor={0.5} x={heavy.x} y={heavy.y} width={BOARD_SIZES.width * 2.4} height={BOARD_SIZES.width * 2.4}
+				tint={SHOW.spotlight} blendMode="add" alpha={strikeFx.bloomAlpha} />
+		{/if}
+		{#if strikeFx.ringOn}
+			<Container x={heavy.x} y={heavy.y} rotation={strikeFx.ringSpin} scale={strikeFx.ringScale}>
+				<Sprite key="mgPortalIn" anchor={{ x: RING.hole.x / RING.width, y: RING.hole.y / RING.height }} width={RING.width} height={RING.height}
+					blendMode="add" alpha={strikeFx.ringAlpha} />
+			</Container>
+			<Sprite key="fxGlow" anchor={0.5} x={heavy.x} y={heavy.y} width={strikeFx.core} height={strikeFx.core} blendMode="add" alpha={strikeFx.coreAlpha} />
+		{/if}
+	{/if}
 </BoardContainer>

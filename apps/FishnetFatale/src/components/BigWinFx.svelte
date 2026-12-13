@@ -4,6 +4,7 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 
 	import FxBurst from './FxBurst.svelte';
+	import { SHOW } from '../game/showPalette';
 
 	// Ambient bed under a big-win presentation: slowly turning sun rays, drifting
 	// bokeh and celebration bursts popping around the plaque.
@@ -27,8 +28,8 @@
 	let bursts = $state<{ id: number; x: number; y: number; scale: number }[]>([]);
 	let nextBurstId = 0;
 
-	// soft bokeh reusing the glow texture, tinted per mote
-	const BOKEH_COLORS = [0xffd75e, 0xfff7d1, 0xd9e88a, 0xffb04a];
+	// soft bokeh reusing the glow texture, tinted per mote in the show's lights: gold, spotlight, neon, coral
+	const BOKEH_COLORS = [SHOW.gold, SHOW.spotlight, SHOW.paleTurquoise, SHOW.coral];
 	const motes = Array.from({ length: 14 }, (_, i) => ({
 		x: (Math.random() - 0.5) * 1200,
 		y: (Math.random() - 0.6) * 880,
@@ -61,30 +62,26 @@
 		};
 	});
 
-	// 12 golden wedges radiating from the centre, alternating length
+	// 12 faint searchlight wedges radiating from the centre under the painted sunwheel, alternating length and
+	// colour (gold, then the show's pale neon), pixi v8 API. The warm core they melt into is the glow texture
+	// below (it was a flat code-drawn disc).
+	const RAY_COUNT = 12;
 	const drawRays = (g: PixiGraphics) => {
 		g.clear();
-		const rayCount = 12;
 		const alpha = (0.14 + 0.08 * pulse) * intensity;
-		for (let i = 0; i < rayCount; i++) {
-			const angle = (i / rayCount) * Math.PI * 2;
+		const halfWidth = Math.PI / RAY_COUNT / 1.9;
+		for (let i = 0; i < RAY_COUNT; i++) {
+			const angle = (i / RAY_COUNT) * Math.PI * 2;
 			const reach = radius * (i % 2 === 0 ? 1 : 0.78);
-			const halfWidth = Math.PI / rayCount / 1.9;
-			g.beginFill(i % 2 === 0 ? 0xffd75e : 0xffb64d, alpha);
-			g.drawPolygon([
+			g.poly([
 				0,
 				0,
 				Math.cos(angle - halfWidth) * reach,
 				Math.sin(angle - halfWidth) * reach,
 				Math.cos(angle + halfWidth) * reach,
 				Math.sin(angle + halfWidth) * reach,
-			]);
-			g.endFill();
+			]).fill({ color: i % 2 === 0 ? SHOW.gold : SHOW.paleTurquoise, alpha });
 		}
-		// warm core so the rays melt into the count-up area
-		g.beginFill(0xffe9a8, (0.14 + 0.1 * pulse) * intensity);
-		g.drawCircle(0, 0, radius * 0.34);
-		g.endFill();
 	};
 </script>
 
@@ -111,6 +108,16 @@
 	<Container {rotation}>
 		<Graphics draw={drawRays} />
 	</Container>
+	<!-- the warm core the rays melt into, under the count-up -->
+	<Sprite
+		key="fxGlow"
+		anchor={0.5}
+		width={radius * 0.9}
+		height={radius * 0.9}
+		tint={SHOW.spotlight}
+		blendMode="add"
+		alpha={(0.3 + 0.2 * pulse) * intensity}
+	/>
 	{#each bursts as burst (burst.id)}
 		<FxBurst x={burst.x} y={burst.y} scale={burst.scale} />
 	{/each}

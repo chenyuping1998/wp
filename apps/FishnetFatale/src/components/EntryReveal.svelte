@@ -1,23 +1,33 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, anchorToPivot } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
-	import { GAZE_COLOR } from '../game/constants';
+	import { BACKGROUND_SIZE } from '../game/backgroundMotion';
 
 	/**
-	 * Opening: the screen starts dark and a band of gaze-green light sweeps up it,
-	 * uncovering the board as it passes. Short and simple — the board is what the
-	 * player came for.
+	 * Opening: the second half of the loading screen's starburst gate (TransitionAnimation). The gate hands over on
+	 * its cover frame (1.5 s), when the screen is the stage's painted backdrop under a soft bloom on the board, and
+	 * the loading screen (with the gate) is torn down. This picks up that exact picture: the same backdrop, drawn
+	 * where Background draws it, fades off the live scene (which has the same backdrop in the same place, so only the
+	 * board, the cast, the props and the bar fade in) while the bloom dies away, on the gate's own after-cover clock.
+	 *
+	 * House-rules A21 (12-13): this was a flat 0x0b0d14 full-screen veil with a gaze-green band sweeping up it, so the
+	 * hand-off cut from the painted backdrop to near-black and the game faded up out of a flat fill.
+	 *
+	 * Always the base stage's backdrop (mgBgBase), also on a resume into the free game: the gate shows that one, and
+	 * Background starts on the showroom and turns to the lounge by itself.
 	 */
 	const context = getContext();
 
-	const TOTAL_MS = 1100;
-	const VEIL_FROM = 0.1;
-	const VEIL_TO = 0.6;
+	// TransitionAnimation's clock after its cover frame: DONE 2330 - COVER_MS 1500; its backdrop fades over that
+	// less 80 ms, and its bloom (BLOOM 0.5, the non-gold core colour) falls off with a 1.6 power
+	const TOTAL_MS = 830;
+	const FADE_MS = 750;
+	const BLOOM = 0.5;
+	const BLOOM_CORE = 0xfff6e0;
 
-	let t = $state(0);
+	let elapsed = $state(0);
 
 	onMount(() => {
 		context.eventEmitter.broadcast({ type: 'soundEntryReveal' });
@@ -25,13 +35,13 @@
 		let start = 0;
 		const tick = (now: number) => {
 			if (!start) start = now;
-			t = (now - start) / TOTAL_MS;
-			if (t >= 1) return;
+			elapsed = now - start;
+			if (elapsed >= TOTAL_MS) return;
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
-		// rAF stops in a hidden tab; never leave the veil over the board
-		const fallback = setTimeout(() => (t = 1), TOTAL_MS + 400);
+		// rAF stops in a hidden tab; never leave the backdrop over the board
+		const fallback = setTimeout(() => (elapsed = TOTAL_MS), TOTAL_MS + 400);
 		return () => {
 			cancelAnimationFrame(raf);
 			clearTimeout(fallback);
@@ -43,33 +53,33 @@
 		return c * c * (3 - 2 * c);
 	};
 
-	const veil = $derived(1 - smooth((t - VEIL_FROM) / (VEIL_TO - VEIL_FROM)));
-	const sweep = $derived(smooth(t / 0.75));
+	const cover = $derived(1 - smooth(elapsed / FADE_MS));
+	const bloom = $derived(BLOOM * Math.max(0, 1 - elapsed / TOTAL_MS) ** 1.6);
 	const sizes = $derived(context.stateLayoutDerived.canvasSizes());
-
-	const drawVeil = (graphics: PixiGraphics) => {
-		graphics.clear();
-		if (veil <= 0) return;
-		graphics.rect(0, 0, sizes.width, sizes.height).fill({ color: 0x0b0d14, alpha: veil });
-	};
+	// the backdrop exactly where Background draws it (backgroundScene.setBounds: canvas cover, centred)
+	const scale = $derived(Math.max(sizes.width / BACKGROUND_SIZE.width, sizes.height / BACKGROUND_SIZE.height));
+	const scene = $derived({
+		w: BACKGROUND_SIZE.width * scale,
+		h: BACKGROUND_SIZE.height * scale,
+		x: (sizes.width - BACKGROUND_SIZE.width * scale) / 2,
+		y: (sizes.height - BACKGROUND_SIZE.height * scale) / 2,
+	});
+	// the board's centre in canvas pixels, where the gate's bloom sits (MainContainer: main.x/y + scale * (local - pivot))
+	const main = $derived(context.stateLayoutDerived.mainLayout());
+	const board = $derived(context.stateGameDerived.boardLayout());
+	const pivot = $derived(anchorToPivot({ anchor: main.anchor, sizes: { width: main.width, height: main.height } }));
+	const gate = $derived({ x: main.x + main.scale * (board.x - pivot.x), y: main.y + main.scale * (board.y - pivot.y) });
+	const bloomSize = $derived(Math.hypot(sizes.width, sizes.height) * 1.5);
 </script>
 
-<!-- self-check 11-23: drawn in canvas pixels at the stage root (this component sits outside the board's
-     MainContainer). It used to sit inside a MainContainer scaled to 0.72, so the full-canvas veil covered only the
-     top-left 72 % with a hard edge on every game open. -->
-{#if t < 1}
-		<Container>
-			<Graphics draw={drawVeil} />
-			<Sprite
-				key="fxGlow"
-				anchor={0.5}
-				x={sizes.width * 0.5}
-				y={sizes.height * (1.1 - sweep * 1.3)}
-				width={sizes.width * 1.6}
-				height={sizes.height * 0.45}
-				tint={GAZE_COLOR}
-				blendMode="add"
-				alpha={0.55 * (1 - t)}
-			/>
-		</Container>
+<!-- drawn in canvas pixels at the stage root, over the bar (Game.svelte mounts it after <UI>) -->
+{#if elapsed < TOTAL_MS}
+	<Container>
+		{#if cover > 0}
+			<Sprite key="mgBgBase" x={scene.x} y={scene.y} width={scene.w} height={scene.h} alpha={cover} />
+		{/if}
+		{#if bloom > 0}
+			<Sprite key="fxGlow" anchor={0.5} x={gate.x} y={gate.y} width={bloomSize} height={bloomSize} tint={BLOOM_CORE} blendMode="add" alpha={bloom} />
+		{/if}
+	</Container>
 {/if}

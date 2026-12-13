@@ -43,15 +43,10 @@ export function createMultiplierFxScene(textures:{green:Texture;purple:Texture;g
   }
   if(state.transfer>0){trails.moveTo(state.plate.x,state.plate.y).lineTo(state.score.x,state.score.y).stroke({width:9,color:0xb98aff,alpha:.15*state.transfer});trails.moveTo(state.plate.x,state.plate.y).lineTo(state.score.x,state.score.y).stroke({width:2,color:0xfff2a0,alpha:state.transfer});}
   for(const burst of bursts){const p=burst.age/.36,s=burst.strength;
-   if(burst.frame==='score'){
-    const grow=4+28*(1-(1-p)**3),a=(1-p)**2;
-    flashes.roundRect(burst.x-208-grow,burst.y-119-grow,416+grow*2,238+grow*2,22+grow*.5).stroke({width:3*(1-p)+.2,color:burst.color,alpha:.85*a});
-    for(const side of [-1,1])for(const up of [-1,1]){
-     const x=burst.x+side*(208+grow),y=burst.y+up*(119+grow);
-     flashes.moveTo(x,y).lineTo(x+side*20*Math.sin(Math.PI*p),y+up*12*Math.sin(Math.PI*p)).stroke({width:2*(1-p)+.1,color:0xfff6d5,alpha:a});
-    }
-    continue;
-   }
+   // a chip landing on the readout (or the TOTAL plate) draws nothing here: the painted plaque itself flares
+   // (MedusaThrow, an additive copy of BAR_KIT.popPanel on scoreBump). House-rules A21 (12-13): this was a
+   // code-drawn rounded-rect outline at the old jade plate's size, with corner ticks.
+   if(burst.frame==='score')continue;
    if(burst.frame==='plate'){
     flashes.ellipse(burst.x,burst.y,108+30*p,69+24*p).stroke({width:3*(1-p)+.2,color:burst.color,alpha:(1-p)**2*.8});
    }

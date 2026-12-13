@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { Graphics, Sprite } from 'pixi-svelte';
+	import { Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import type { Reel } from '../game/stateGame.svelte';
 	import { SYMBOL_SIZE, BOARD_SIZES } from '../game/constants';
 	import { getSymbolX } from '../game/utils';
+	import { SHOW } from '../game/showPalette';
 	import BoardContainer from './BoardContainer.svelte';
 
 	type Props = {
@@ -17,18 +18,19 @@
 	const context = getContext();
 
 	/**
-	 * The teasing column, under Medusa's gaze: three Aegis are down and this reel
-	 * decides the feature.
+	 * The teasing column: enough Neon Stars are down that this reel decides FREE SPINS.
 	 *
-	 * Drawn here rather than through the stock `anticipation` spine, whose art is
-	 * off-centre and too short to frame a reel. Wisps of gaze-green light climb
-	 * both rails and the rim glows; light is added rather than strokes thickened,
-	 * so it brightens without flattening.
+	 * The column turns into a marquee. Every cell wears the board's painted bulb frame (winFrameArt, the chrome
+	 * marquee with crystal bulbs) and a light chases up through the frames, bottom to top, while turquoise neon
+	 * wisps climb both rails and the column glows from within. House-rules A21 (12-13): every piece is a painted
+	 * texture; it was a code-drawn gaze-green rounded wash, a stroked rim and stroked cell ticks (pixi v7 API).
+	 * Light is added rather than strokes thickened, so it brightens without flattening.
 	 */
 	const x = $derived(getSymbolX(props.reel.reelIndex));
 	const LEFT = $derived(x - SYMBOL_SIZE / 2);
 	const RIGHT = $derived(x + SYMBOL_SIZE / 2);
 	const H = BOARD_SIZES.height;
+	const ROWS = Math.round(H / SYMBOL_SIZE);
 
 	// Seconds since the tease started. The wisps travel, so this is a running clock.
 	let t = $state(0);
@@ -55,7 +57,19 @@
 		),
 	);
 
-	const WISP_TINTS = [0x5fd06a, 0x8ce85a, 0xb8ff5a, 0xe2ffb0];
+	// the show's neon: deep turquoise to pale, with a champagne spark now and then
+	const WISP_TINTS = [SHOW.turquoise, SHOW.neonTurquoise, SHOW.paleTurquoise, SHOW.champagne];
+
+	// the marquee frames fade up over the first quarter second, then the chase runs: one light climbs the column
+	// every CHASE_S, each frame flaring as it passes and decaying behind it
+	const FRAME_IN_S = 0.25;
+	const CHASE_S = 0.6;
+	const frameIn = $derived(Math.min(1, t / FRAME_IN_S));
+	const chaseOf = (row: number) => {
+		const fromFloor = (ROWS - 1 - row) / ROWS;
+		const since = (((t / CHASE_S - fromFloor) % 1) + 1) % 1;
+		return Math.max(0, 1 - since * 2.6);
+	};
 
 	// A pool of light at the foot of the column and a spill off the top. Hoisted
 	// out of the template so the array is not rebuilt on every frame.
@@ -89,29 +103,43 @@
 </script>
 
 <BoardContainer>
-	<!-- the column glows from within; brightest at the rails -->
-	<Graphics
-		draw={(g) => {
-			g.clear();
-
-			// a wash over the whole teasing column
-			g.beginFill(0x8ce85a, 0.16 + 0.14 * pulse);
-			g.drawRoundedRect(LEFT + 3, 3, SYMBOL_SIZE - 6, H - 6, 12);
-			g.endFill();
-
-			// one bright rim, not nested strokes — the wisps carry the edge
-			g.lineStyle(2.5, 0xe2ffb0, 0.55 + 0.4 * pulse);
-			g.drawRoundedRect(LEFT + 4, 4, SYMBOL_SIZE - 8, H - 8, 12);
-
-			// cell ticks so the column still reads as six slots, not a tube
-			g.lineStyle(1.5, 0xb8ff5a, 0.14 + 0.16 * pulse);
-			for (let row = 1; row < H / SYMBOL_SIZE; row++) {
-				const y = row * SYMBOL_SIZE;
-				g.moveTo(LEFT + 16, y);
-				g.lineTo(RIGHT - 16, y);
-			}
-		}}
+	<!-- the column glows from within: a warm spotlight, so it lifts off the turquoise board instead of matching it -->
+	<Sprite
+		key="fxGlow"
+		anchor={0.5}
+		{x}
+		y={H / 2}
+		width={SYMBOL_SIZE * 1.3}
+		height={H * 1.12}
+		tint={SHOW.spotlight}
+		blendMode="add"
+		alpha={0.3 + 0.18 * pulse}
 	/>
+
+	<!-- the marquee: the painted bulb frame on every cell, and the chase light flaring through them -->
+	{#each Array.from({ length: ROWS }, (_, row) => row) as row (row)}
+		{@const chase = chaseOf(row)}
+		<Sprite
+			key="winFrameArt"
+			anchor={0.5}
+			{x}
+			y={row * SYMBOL_SIZE + SYMBOL_SIZE / 2}
+			width={SYMBOL_SIZE * 0.98}
+			height={SYMBOL_SIZE * 0.98}
+			alpha={0.85 * frameIn}
+		/>
+		<Sprite
+			key="winFrameArt"
+			anchor={0.5}
+			{x}
+			y={row * SYMBOL_SIZE + SYMBOL_SIZE / 2}
+			width={SYMBOL_SIZE * 0.98}
+			height={SYMBOL_SIZE * 0.98}
+			tint={SHOW.paleTurquoise}
+			blendMode="add"
+			alpha={frameIn * (0.18 + 0.7 * chase)}
+		/>
+	{/each}
 
 	<!-- wisps climbing both rails -->
 	{#each wisps as wisp (wisp.key)}
@@ -140,7 +168,7 @@
 			y={H * 0.5}
 			width={SYMBOL_SIZE * 0.42}
 			height={H}
-			tint={0x8ce85a}
+			tint={SHOW.turquoise}
 			blendMode="add"
 			alpha={0.26 + 0.2 * pulse}
 		/>
@@ -154,7 +182,7 @@
 			y={vent.y}
 			width={SYMBOL_SIZE * vent.width}
 			height={SYMBOL_SIZE * vent.height}
-			tint={0xb8ff5a}
+			tint={SHOW.neonTurquoise}
 			blendMode="add"
 			alpha={vent.alpha * (0.7 + 0.5 * pulse)}
 		/>

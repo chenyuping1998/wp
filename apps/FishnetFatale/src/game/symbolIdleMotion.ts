@@ -34,7 +34,8 @@ export function symbolIdleFrame(name:string,seconds:number,phase=0,enabled=true)
  // drawn acts: the drawings carry the act; the pop (scale on the peak drawing, decaying) is all the code adds
  // (the pop is eased to exactly 0 over the last 20 % of the window so the act cannot end on a step)
  const ms=u<0?-1:within*1000,hit='frames' in spec&&spec.frames?frameActHit(name,ms)*Math.min(1,(1-u)*5):0;
- // a drawn act has no whole-symbol act: `act` (which the ink accents key on) stays 0, or the accents would
+ // a drawn act has no whole-symbol act: `act` stays 0 (the code-drawn accents that keyed on it, SymbolIdleAccents,
+ // were removed 12-13 under house-rules A21; every Fishnet act is drawn), or anything keyed on it would
  // flash in over the resting art for the rest of the window after the last drawing
  if('frames' in spec&&spec.frames){f.actT=ms<frameActMs(name)?ms:-1;f.act=0;}
  switch(name){

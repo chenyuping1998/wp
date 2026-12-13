@@ -2,7 +2,6 @@
 	import { Container, Sprite } from 'pixi-svelte';
 	import { symbolIdleFrame, idleCellPhase } from '../game/symbolIdleMotion';
 	import { symbolIdleClock, useSymbolIdleClock } from '../game/symbolIdleClock.svelte';
-	import SymbolIdleAccents from './SymbolIdleAccents.svelte';
 	import { untrack } from 'svelte';
 	import { getSymbolInfo } from '../game/utils';
 	import { SYMBOL_SIZE } from '../game/constants';
@@ -74,6 +73,4 @@
 {/if}
 <Container x={(props.x??0)+width*idle.x} y={(props.y??0)+height*(pose.y+idle.y)} rotation={idle.rotation} scale={{x:idle.sx-idlePop,y:idle.sy-idlePop}}>
  <Sprite anchor={0.5} key={artKey} width={width*pose.sx} height={height*pose.sy*(1+.15*blur)} alpha={1-.07*blur}/>
- <!-- the accents keyed on the act are 0 for drawn acts (symbolIdleMotion); H3's ambient motes stay steady through it -->
- {#if idling}<SymbolIdleAccents name={props.name??''} frame={idle} {width} {height}/>{/if}
 </Container>

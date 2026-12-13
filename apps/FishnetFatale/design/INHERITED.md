@@ -14,7 +14,7 @@
 | 其他 `design/check_*`（animation、assets、background、motion、multiplier、pearl_timing、presentation、social_words、string_literals、symbol_idle、tumble_rule、undefined_refs、font_coverage） | 檢查的是程式結構，不綁 Delft 資料 | 留；換圖、換字型、換文案後重跑，第一次用先塞一個錯的確認會響 | 待換皮 |
 | `design/` 底下 Delft／Dragon／Hypno 的美術工作資料夾（art1109、art1112、cast_dragon、cast_obsidian、delft、board_preview_*、style_study_four、demedusa_1028…） | Delft 與更早的來源 | 刪：新美術進來、腳本不再引用時刪；刪之前 `grep` 有沒有人 import | 待換皮 |
 | 符號圖（`static/assets/sprites/dragonSymbols`）、符號逐格動作（frames） | Delft 鬱金香 | 換：SPEC 5.2 的 H1–H4、L1–L5、Scatter；每個大圖與 Scatter 有逐格招牌動作（C1b） | 待美術 |
-| 符號落地／中獎／待機動作表（`symbolIdleMotion.ts`、`symbolFrameAct.ts`、`SymbolIdleAccents.svelte`） | Delft 物件的動作 | 換：照新物件重定（高跟鞋不該繼承鬱金香的開花） | 待美術 |
+| 符號落地／中獎／待機動作表（`symbolIdleMotion.ts`、`symbolFrameAct.ts`；`SymbolIdleAccents.svelte` 12-13 已刪：只剩程式畫的 S 光弧，違反 A21） | Delft 物件的動作 | 換：照新物件重定（高跟鞋不該繼承鬱金香的開花） | 待美術 |
 | 每個符號的顯示比例常數（`artGeometry.json` 等） | Delft 圖的比例 | 換：新圖量過再填（量法留） | 待美術 |
 | 倍數物件（`pearl_t1..t5`、`bloom`、`MedusaThrow.svelte` 的 bloom 演出） | Delft 鬱金香球根開花 | 換：水鑽籌碼 5 級；落地演出改成籌碼落桌＋水鑽閃 | 待美術 |
 | 背景（`dragonBackground`、`dragonArt/bg`、`backgroundScene.ts`） | Delft 運河＋畫室 | 換：SPEC 5.4 霓虹秀場／午夜酒廊，拆物件 | 待美術 |

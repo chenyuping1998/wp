@@ -99,8 +99,6 @@
 			<MedusaThrow />
 		</MainContainer>
 
-		<EntryReveal />
-
 		<UI>
 			{#snippet gameName()}
 				<Container scale={0.62}><UiGameName name="FISHNET FATALE" /></Container>
@@ -109,6 +107,8 @@
 				<!-- The painted wordmark is mounted on the fixed board frame. -->
 			{/snippet}
 		</UI>
+		<!-- the loading gate's second half: its backdrop fades off the board, the cast and the bar together -->
+		<EntryReveal />
 		<FreeSpinIntro />
 		<FreeSpinCounter />
 		<!-- the big win is a full-screen scene (11-18): over the FG counter, under the FG end card -->

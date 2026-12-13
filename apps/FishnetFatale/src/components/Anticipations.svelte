@@ -24,22 +24,19 @@
 		dim.set(hasAnticipation ? 1 : 0);
 	});
 
-	// spotlight focus: while a reel is teasing, dim the reels that have already
-	// stopped so all eyes land on the glowing column
+	// spotlight focus: while a reel is teasing, the house lights go down on the reels that have already stopped
+	// so all eyes land on the glowing column. A shade over each whole column (pixi v8 API), edge to edge so the
+	// stopped columns darken as one stretch of board rather than as rounded plates (house-rules A21, 12-13).
+	const SHADE = 0x0b1020; // the show's darkest navy, not black
 	const drawDim = (g: PixiGraphics) => {
 		g.clear();
 		if (dim.current <= 0.01) return;
 		context.stateGame.board.forEach((reel, i) => {
 			if (reel.reelState.anticipating || reel.reelState.motion !== 'stopped') return;
-			g.beginFill(0x000000, 0.3 * dim.current);
-			g.drawRoundedRect(
-				getSymbolX(i) - SYMBOL_SIZE / 2 + 4,
-				4,
-				SYMBOL_SIZE - 8,
-				BOARD_SIZES.height - 8,
-				12,
-			);
-			g.endFill();
+			g.rect(getSymbolX(i) - SYMBOL_SIZE / 2, 0, SYMBOL_SIZE, BOARD_SIZES.height).fill({
+				color: SHADE,
+				alpha: 0.32 * dim.current,
+			});
 		});
 	};
 </script>

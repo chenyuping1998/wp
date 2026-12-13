@@ -23,6 +23,8 @@
 		alpha?: number;
 		tint?: number;
 		visible?: boolean;
+		/** 'add' lights the painted part up (a flare over the plate itself) */
+		blendMode?: 'normal' | 'add';
 	};
 	const props: Props = $props();
 	const app = getContextApp();
@@ -53,5 +55,6 @@
 		node.alpha = props.alpha ?? 1;
 		node.tint = props.tint ?? 0xffffff;
 		node.visible = props.visible ?? true;
+		node.blendMode = props.blendMode ?? 'normal';
 	});
 </script>

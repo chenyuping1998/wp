@@ -57,13 +57,15 @@
 	}
 
 	/* ══════════════════════════════════════════════════════
-	   Medusa Gaze modal skin — flat sitcom cartoon, like the rest of the game:
-	   marble paper, one ink colour for every outline, gold and coral accents, no
-	   gradients. Targets the shared component class names:
+	   Fishnet Fatale modal skin (12-13, house-rules A21): the shared HTML cards wear the bar kit's painted parts
+	   (game/htmlKit.ts --fn-* urls) — the pop-ups' window frame as a nine-sliced border-image round a navy field,
+	   the coral START button, the navy option tile, the round close disc. Words are light on the navy field and
+	   navy on coral. Targets the shared component class names:
 	   - .button (components-shared/Button.svelte)
 	   - .rectangle (components-ui-html/BaseIcon.svelte)
-	   - .pop-up-wrap (components-shared/Popup.svelte)
-	   - .close-button (components-shared/Popup.svelte)
+	   - .ui-popup-standard-content-wrap (components-ui-html/BaseContent.svelte)
+	   - .ui-modal-title-wrap / .ui-modal-button-wrap (BaseTitle / BaseButtonWrap)
+	   - .pop-up-wrap / .close-button (components-shared/Popup.svelte)
 	   ═════════════════════════════════════════════════════ */
 
 	/* ── typography: headings in the display face, paragraphs in a plain sans,
@@ -147,22 +149,57 @@
 		}
 	}
 
-	/* Button face (the rounded rectangle inside buttons) */
+	/* Button faces (BaseIcon's .rectangle inside a shared Button). House-rules A21 (12-13): painted, never a flat
+	   navy box. A card's own button row (CONFIRM) is the kit's coral START button; any other button (the settings
+	   ON / OFF) the kit's navy option tile. Nine-sliced with the kit's numbers (barKit.ts popCta / popTile; CSS
+	   order top right bottom left). Hover lights the painted face (lit coral / the turquoise tile), never a grey box. */
 	:global(.rectangle) {
-		background: #1d3051 !important;
-		border: 2px solid #2a1f24 !important;
-		border-radius: 10px !important;
-		box-shadow: 0 3px 0 #2a1f24 !important;
-		transition: transform 0.12s ease, background 0.12s ease !important;
+		box-sizing: border-box !important;
+		background: none !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: 9px !important;
+		border-radius: 0 !important;
+		border-image: var(--fn-tile) 14 14 15 14 fill / 9px stretch !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 3px 0 rgba(11, 16, 32, 0.35));
+		transition: transform 0.12s ease !important;
 	}
 
-	:global(.button:hover .rectangle) {
-		background: #23395e !important;
+	/* the picked option (autoplay rounds and limits mark it with a .selected label) and hover: the turquoise tile */
+	:global(.button:hover .rectangle),
+	:global(.button:has(.selected) .rectangle) {
+		border-image-source: var(--fn-tile-sel) !important;
 	}
 
 	:global(.button:active .rectangle) {
 		transform: translateY(2px) scale(0.98);
-		box-shadow: 0 1px 0 #2a1f24 !important;
+	}
+
+	:global(.ui-modal-button-wrap .rectangle) {
+		border-width: 10px !important;
+		border-image: var(--fn-cta) 15 16 16 15 fill / 10px stretch !important;
+	}
+
+	:global(.ui-modal-button-wrap .button:hover .rectangle) {
+		border-image-source: var(--fn-cta-lit) !important;
+	}
+
+	/* words on the painted buttons: cream on the navy tile; navy on coral and on the lit (turquoise) tile */
+	:global(.base-button-content) {
+		color: #f8f6f2 !important;
+		font-family: var(--gb-display-font) !important;
+		letter-spacing: 0.04em;
+	}
+
+	:global(.button:hover .base-button-content),
+	:global(.ui-modal-button-wrap .base-button-content) {
+		color: #1b2546 !important;
+	}
+
+	:global(.button .base-button-content .selected) {
+		color: #1b2546 !important;
+		text-shadow: none !important;
 	}
 
 	/* Close button (×) — every panel's, from components-shared/Popup.svelte, which draws it as the TEXT "×".
@@ -195,9 +232,9 @@
 		transform: scale(1.06);
 	}
 
-	/* Modal backdrop */
+	/* Modal backdrop: the show's darkest navy */
 	:global(.blur-layer) {
-		background-color: rgba(18, 12, 15, 0.66) !important;
+		background-color: rgba(11, 16, 32, 0.66) !important;
 	}
 
 	/* The buy-bonus layouts take both their children out of flow, so the content
@@ -205,18 +242,52 @@
 	:global(.ui-popup-standard-content-wrap:has(.bonuses-wrap)) {
 		background: none !important;
 		border: none !important;
+		border-image: none !important;
+		filter: none !important;
 		box-shadow: none !important;
 		padding: 0 !important;
 	}
 
-	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */
+	/* The shared cards (the FRONT ROW / buy CONFIRM card, the notice, the autoplay notice, settings, error).
+	   House-rules A21 (12-13): the pop-ups' painted window frame (popup.png: chrome band, turquoise sequin trim,
+	   chrome starbursts on the corners, a navy field) nine-sliced round the card at 54 / 92 of its texture: corners
+	   whole, the sequin edges stretched as the bar menu's pixi nine-slice does (repeated tiles left a notch in the
+	   chrome band at every seam on the wide notice card). The border widths are the frame's band at that
+	   scale (its field insets 41 / 46 / 48 texture px), so every word sits on the plain navy field. It was a flat
+	   cream card with an ink outline. */
 	:global(.ui-popup-standard-content-wrap) {
-		background: #efe8d8 !important;
-		color: #2a1f24 !important;
-		border: 4px solid #2a1f24 !important;
-		border-radius: 16px !important;
-		padding: 1.5rem !important;
-		box-shadow: 0 6px 0 rgba(42, 31, 36, 0.55) !important;
+		box-sizing: border-box !important;
+		background: none !important;
+		color: #f8f6f2 !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: 28px 26px 29px !important;
+		border-radius: 0 !important;
+		border-image: var(--fn-panel) 92 fill / 54px stretch !important;
+		padding: 0.7rem 1.2rem 0.9rem !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 6px 0 rgba(11, 16, 32, 0.45));
+	}
+
+	:global(.ui-popup-standard-content-wrap .ui-modal-title-wrap) {
+		color: #e6cf9a !important;
+		font-family: var(--gb-title-font) !important;
+		font-size: 1.2rem;
+		letter-spacing: 0.06em;
+	}
+
+	/* autoplay ADVANCED: the shared code-drawn white outline box round the limits is dropped (inline style) */
+	:global(.ui-popup-standard-content-wrap [style*='border: 2px solid white']) {
+		border: none !important;
+	}
+
+	/* the notices' message box: the shared 1 px white (error: red) outline is dropped; the words sit on the field */
+	:global(.ui-popup-standard-content-wrap .info-text),
+	:global(.ui-popup-standard-content-wrap .error-text) {
+		border: none !important;
+		border-radius: 0 !important;
+		padding: 0.25rem 0.5rem !important;
+		color: #f8f6f2 !important;
 	}
 
 	/* Buy Bonus cards: marble plate, ink outline, gold title */
@@ -276,11 +347,11 @@
 		width: 6px;
 	}
 	:global(::-webkit-scrollbar-track) {
-		background: rgba(42, 31, 36, 0.12);
+		background: rgba(11, 16, 32, 0.35);
 		border-radius: 3px;
 	}
 	:global(::-webkit-scrollbar-thumb) {
-		background: #2a1f24;
+		background: #8a98b0;
 		border-radius: 3px;
 	}
 
