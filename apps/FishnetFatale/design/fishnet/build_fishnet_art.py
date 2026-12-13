@@ -405,7 +405,7 @@ STEPS.update({'board': board, 'logo': logo, 'ui': ui, 'plates': plates, 'bigwin_
 # D came back with an invented showgirl in the bases, the scenes and two buy cards (收圖紀錄 D); those are redone in D2
 # (-r items). A missing delivery is skipped, so the step can run as pictures land.
 CARD_PICK = {'buy-matinee': 'b', 'buy-lateshow-r': 'a', 'buy-headliner': 'a', 'buy-gala-r': 'b',
-             'intro-1': 'a', 'intro-2': 'a', 'intro-3': 'a'}
+             'intro-1-r': 'a', 'intro-2-r': 'a', 'intro-3': 'a'}
 CARD_FILE = {'buy-matinee': 'buy_matinee.jpg', 'buy-lateshow-r': 'buy_lateshow.jpg', 'buy-headliner': 'buy_headliner.jpg',
              'buy-gala-r': 'buy_gala.jpg'}
 SCENE_PICK = {'big': 'a', 'super': 'a', 'mega': 'a', 'epic': 'a', 'max': 'a'}
@@ -427,8 +427,8 @@ def cards():
         im = delivered(item, CARD_PICK[item])
         if im is not None:
             im.resize((640, 960), Image.LANCZOS).save(ART / fn, quality=90)
-    for i in (1, 2, 3):
-        im = delivered(f'intro-{i}', CARD_PICK[f'intro-{i}'])
+    for i, item in enumerate(('intro-1-r', 'intro-2-r', 'intro-3'), 1):   # E2 redos: intro-1 drew a showgirl, intro-2 cherries and a 7
+        im = delivered(item, CARD_PICK[item])
         if im is None:
             continue
         # 1536x1024 (3:2) -> 960x720 (4:3): crop the sides evenly (the prompt kept everything inside the middle)
