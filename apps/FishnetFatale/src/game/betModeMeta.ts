@@ -53,7 +53,7 @@ function buyMode(key: BuyKey, name: string): BetModeData {
 	const maxWin = m.max_win.toLocaleString('en-US');
 	const n = spins(key);
 	const body = (unit: string) =>
-		`${n} free spins. ${CHIP_LINE[key]}On a spin with a win, every chip on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin. Maximum win: ${maxWin}× your ${unit}.`;
+		`${n} free spins. ${CHIP_LINE[key]}On a spin with a win, every chip on the board joins a TOTAL MULTIPLIER that never resets during the feature, and that total multiplies the spin's symbol wins. Maximum win: ${maxWin}× your ${unit}.`;
 	return {
 		mode: key.toUpperCase(),
 		costMultiplier: cost,

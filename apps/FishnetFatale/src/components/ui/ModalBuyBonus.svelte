@@ -108,7 +108,7 @@
 					<button class="extra-toggle" onclick={toggleAnte}>{anteOn?'TURN OFF':'TURN ON'}</button>
 				</section>
 			{/if}
-			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString('en-US')}×</strong><span>CHIPS MULTIPLY A WINNING SPIN</span></footer>
+			<footer>MAX WIN <strong>{config.betModes.base.max_win.toLocaleString('en-US')}×</strong><span>CHIPS MULTIPLY SYMBOL WINS</span></footer>
 		</div>
 	</Popup>
 {/if}
