@@ -1,4 +1,4 @@
-"""Fill src/dev/devBooks.json (the ?mock=1 dev server) with real Dragon Tide books.
+"""Fill src/dev/devBooks.json (the ?mock=1 dev server) with real Fishnet Fatale books (math fishnet_fatale, cap 25,000x).
 
 Picks one book per shape from the published set, so every presentation path can be
 replayed locally: pearls that settle, pearls on a spin with no win, S pay, a feature
@@ -88,10 +88,13 @@ picks = {
     "baseTrigger": first("base", lambda b: "freeSpinTrigger" in types(b) and 50 <= b["payoutMultiplier"] / 100 <= 400),
     "anteSpin": first("ante", lambda b: base_only(b) and b["payoutMultiplier"] > 0),
     "bonusPlain": first("bonus", lambda b: 30 <= b["payoutMultiplier"] / 100 <= 150),
-    "bonusBigTotal": max((b for i, b in zip(range(20000), books("bonus")) if b["payoutMultiplier"] < 2000000), key=lambda b: max([e["globalMult"] for e in b["events"] if e["type"] == "updateGlobalMult"] or [0])),
-    "bonusWincap": first("bonus", lambda b: b["payoutMultiplier"] == 2000000),
+    "bonusBigTotal": max((b for i, b in zip(range(20000), books("bonus")) if b["payoutMultiplier"] < 2500000), key=lambda b: max([e["globalMult"] for e in b["events"] if e["type"] == "updateGlobalMult"] or [0])),
+    "bonusWincap": first("bonus", lambda b: b["payoutMultiplier"] == 2500000),
     "bonusRetrigger": first("bonus", lambda b: "freeSpinRetrigger" in types(b)),
     "superBuy": first("super_bonus", lambda b: 150 <= b["payoutMultiplier"] / 100 <= 800),
+    # Fishnet Fatale buys (12-13): MATINEE 10 spins, MIDNIGHT GALA 20 spins with every chip x10+
+    "matineeBuy": first("matinee", lambda b: 40 <= b["payoutMultiplier"] / 100 <= 200),
+    "galaBuy": first("gala", lambda b: 400 <= b["payoutMultiplier"] / 100 <= 2000),
 }
 
 out = {k: [{"id": b["id"], "payoutMultiplier": b["payoutMultiplier"], "state": b["events"]}] for k, b in picks.items()}

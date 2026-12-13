@@ -52,6 +52,12 @@ export const uiTheme = $state({
 	buttonFill: 0x1d0b28,
 	buttonFillLight: 0x8fe6ff,
 	buttonFillDisabled: 0x5a5a5a,
+	// A disabled control drawn from plate art (sprites.button): the plate's tint, and the icon's alpha. The defaults
+	// are what UiButton has always done (plate x 0x6b6b6b, icon untouched). On a pale plate with ink icons that turns
+	// the face nearly as dark as the icon, so the control vanishes for every spin (Sumo Monkey 2026-11-25): such a game
+	// tints the plate lighter and fades the icon instead.
+	buttonPlateDisabledTint: 0x6b6b6b,
+	buttonIconDisabledAlpha: 1,
 	// Fill for a toggle button that is currently ON (turbo, autoplay). null keeps
 	// the previous behaviour, where an active button was signalled only by a
 	// thicker border — too subtle to read as a state.
@@ -111,7 +117,8 @@ export const uiTheme = $state({
 			| 'base_mobile_drawer'
 			| 'button'
 			| 'buttonActive'
-			| 'bar',
+			| 'bar'
+			| 'barCell',
 			string
 		>
 	>,
@@ -413,6 +420,13 @@ export const uiTheme = $state({
 	// (user rule, 2026-10-01 — ported from the main wp checkout).
 	hoverPlateLight: undefined as number | undefined,
 
+	// With a plate sprite, hoverPlateLight redraws the whole plate tinted - on a
+	// pale paper disc that reads as the button FILLED solid with the colour, and
+	// the hover layer mounts above the icon so the glyph disappears (Sumo Monkey,
+	// user 2026-11-03: "游標指到按鈕會把色填滿 怪"). true: light only a ring on
+	// the plate's rim instead, always mounted so it never lands over the icon.
+	hoverRimOnly: false,
+
 	// Push a control in while it is held down. `pressed` has always been handed to
 	// UiButton by Button, and nothing has ever drawn it — so a tap produced no
 	// acknowledgement at all until whatever it triggered began, which on a slow
@@ -484,6 +498,23 @@ export const uiTheme = $state({
 	// default: every game that doesn't set this keeps using railButtonScale
 	// for turbo exactly as before.
 	turboButtonScale: undefined as number | undefined,
+
+	// Menu (and its close button) and turbo when they sit on the BAR'S END CAPS,
+	// i.e. every layout but portrait, which has no strip. Checked before
+	// turboButtonScale / railButtonScale. For bars whose caps are plates of their
+	// own: a rail-sized button on one reads as a coin set down on a slab (Pickle
+	// Panic, 2026-10-15). Unset = previous behaviour, for every game.
+	barCapButtonScale: undefined as number | undefined,
+	// Nudge for the stacked caption + value readouts on the bar (Balance, Win,
+	// Bet), in bar units; negative lifts. The stack is centred on its text
+	// boxes, and a face whose ink sits low in its box reads low on the strip:
+	// Pickle Panic's Bungee/Anton pair sat 4px under the strip's middle
+	// (2026-10-16). Unset = previous behaviour, for every game.
+	barReadoutOffsetY: undefined as number | undefined,
+	// The same nudge for a stacked caption + value drawn on its own tile (the
+	// portrait Balance / Win / Bet plates), in the label's units; negative lifts.
+	// Unset = previous behaviour, for every game.
+	stackedTileTextOffsetY: undefined as number | undefined,
 
 	// Size of the turbo BOLT relative to its button (UiButton draws it as a
 	// vector, not a sprite). The component's own value is 0.72, tuned for a flat
@@ -725,6 +756,17 @@ export const uiTheme = $state({
 	//
 	// Ignored entirely unless sprites.bar is set, which no game does by default.
 	barSpriteSlice: 64,
+	// compactBottom only — skip the first section rule (menu | Balance). Set by
+	// a game whose bar art already draws an inked edge where the menu cap meets
+	// the strip, so the rule doubles it as a stray line (Pickle Panic 11-07).
+	barHideCapRule: undefined as boolean | undefined,
+	// compactBottom only — sit each readout (Balance, Win, the message, Bet) on its
+	// own plate, sprites.barCell, inside the strip instead of dividing them with
+	// section rules (Sumo Monkey 11-24: paper slips on a wooden beam). Off unless a
+	// game sets it AND supplies sprites.barCell; replay keeps its rules.
+	barCellPlates: undefined as boolean | undefined,
+	// how far each plate stays in from the strip's top and bottom, layout units
+	barCellInset: 14,
 
 	// compactBottom only — how far the vertical section rules stop short of the strip's top and
 	// bottom, in layout units. Undefined keeps the original 22. A game whose strip artwork has a

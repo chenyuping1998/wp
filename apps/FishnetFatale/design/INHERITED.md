@@ -34,3 +34,13 @@
 | `design/UPLOAD_README.md` | Delft | 換：寫這款、發行範圍：只上 Stake | 待打包 |
 | 送審說明 | — | 不送審（SPEC 0 #15）；要送時再寫 | — |
 | Delft 12-03 之後其他遊戲才有的修正（幣別表 A18、中獎四位 A19、D9／B15、G10／B16、D10／B17、bar_checks、Starboard 自查） | 不在 Delft 裡 | 移植：preflight 列出的每一條 | 見 preflight 報告 |
+
+## 共用 packages 移植（12-13）
+
+對 `wp-banandit`（Tunnel Teller、Ahoy Sweetheart 所在、最新）的 packages 三方合併（共同祖先 3c00577a）；兩邊各自的修正都留：
+
+- 從 Banandit 拿來：`Popup` 不再把面板畫第二份（相撲猴 iPhone 12 當機，B16）、`textureMemory.ts`＋`InitialiseApplication`（貼圖記憶體回收，預設不開，要在 app 設 `setTextureMemory`）、`stateConfig`／`stateUrl`（社交字從 authenticate 讀、重播金額後備值，兩個都預設關）、按住空白鍵連轉先查餘額（Go Banandit 10-15 審核）、自動轉三個面板與下注選單的字位、下注列按鈕一排（`inkCenter.ts`、`barCellPlates` 等主題鍵，預設不開）。
+- Delft 自己較新、保留：`requireAffordablePlay`（每條入口送出前查餘額，含購買模式的價格）、`turboLevel`／`turbo.ts`、`reelFallInLeadMs`、購買確認先查餘額。
+- 兩處衝突手合：`LayoutBottomBar` 讀兩種讀數位移鍵名；長訊息照 Delft 捲動、放在牌上時照 Banandit 縮到牌高。`createPrimaryMachines` 留 Delft 的守門。
+- `pixi-svelte/dist` 照 Banandit（src 只差這三個檔，等同重編）。
+- 待做：編譯與實機驗證（等數學模擬跑完再編，避免同時吃記憶體）；app 端開 `setTextureMemory` 並跑 `phone_memory_probe.py`（B16）。

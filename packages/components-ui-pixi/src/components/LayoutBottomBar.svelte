@@ -10,6 +10,7 @@
 	import LabelReplayMultiplier from './LabelReplayMultiplier.svelte';
 	import UiBarStrip from './UiBarStrip.svelte';
 	import UiLabel from './UiLabel.svelte';
+	import UiSprite from './UiSprite.svelte';
 	import { getContext } from '../context';
 	import { uiTheme } from '../theme.svelte';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
@@ -69,7 +70,7 @@
 	// two lines tall; lift it by half of that to sit centred on the bar.
 	// uiTheme.readoutOffsetY (default 0) nudges the block for a game whose value
 	// face is taller than the label's and sits on the frame's lower edge.
-	const readoutTop = $derived(barMid - UI_BASE_FONT_SIZE * READOUT_SCALE + uiTheme.readoutOffsetY);
+	const readoutTop = $derived(barMid - UI_BASE_FONT_SIZE * READOUT_SCALE + (uiTheme.barReadoutOffsetY ?? uiTheme.readoutOffsetY ?? 0));
 
 	// Frame inset from the canvas edges.
 	const FRAME_X = 24;
@@ -203,9 +204,10 @@
 	const ruleXs = $derived(
 		hasReplaySummary
 			? replaySummary.map((_, i) => DIV_1 + summaryCellW * i).concat(SUMMARY_END)
-			: flank
-				? [DIV_1, DIV_2, DIV_3]
-				: [DIV_1, DIV_2, DIV_3, dividerBeforeBet],
+			: (flank
+					? [DIV_1, DIV_2, DIV_3]
+					: [DIV_1, DIV_2, DIV_3, dividerBeforeBet]
+				).filter((x) => !(uiTheme.barHideCapRule && x === DIV_1) && !cellPlatesOn),
 	);
 
 	const replayCaptionStyle = $derived({
@@ -232,6 +234,16 @@
 	// top of the X. Measured against a 0.4-scale button (30 radius), the first item
 	// now sits 110 above the frame, leaving ~60 between caption and close button.
 	const MENU_PITCH = 130;
+	// Menu captions are centred on the menu buttons, MENU_X in from the box's left
+	// edge, so anything wider than twice that runs off the screen. German did:
+	// EINSTELLUNGEN and GEWINNTABELLE started left of x = 0 (2026-10-12). One
+	// shared shrink for the column — the longest caption decides — so the four
+	// stay one size. English fits at 1, so no game changes in English.
+	const MENU_CAPTION_MAX = MENU_X * 2 - 16;
+	let menuCaptionWidths = $state([0, 0, 0, 0]);
+	const menuCaptionScale = $derived(
+		Math.min(1, ...menuCaptionWidths.filter((w) => w > 0).map((w) => MENU_CAPTION_MAX / w)),
+	);
 	const menuItemY = $derived((i: number) => barTop - 110 - MENU_PITCH * i);
 
 	// uiTheme.barMessage, centred in the Win→stepper span
@@ -282,6 +294,22 @@
 	// Drawn strip artwork, if the game supplies any. Undefined for every game, so
 	// the vector casing below is unchanged unless one opts in.
 	const barSpriteKey = $derived(uiTheme.sprites.bar);
+	// opt-in readout plates (uiTheme.barCellPlates): one per cell, the same cells
+	// the section rules bound, so they move with the layout exactly as the rules do
+	const cellPlatesOn = $derived(!!uiTheme.barCellPlates && !!uiTheme.sprites.barCell && !hasReplaySummary);
+	const CELL_PAD = 8;
+	let messageH = $state(0);
+	// four fixed slots (Balance, Win, message, Bet), each always mounted and shown or
+	// hidden: a list that grows when the message appears re-creates its items, and
+	// pixi-svelte appends a late child LAST, so the Bet plate landed over the Bet readout
+	const cellPlates = $derived([
+		{ on: cellPlatesOn, x0: DIV_1 + CELL_PAD, x1: DIV_2 - CELL_PAD },
+		{ on: cellPlatesOn, x0: DIV_2 + CELL_PAD, x1: DIV_3 - CELL_PAD },
+		{ on: cellPlatesOn && flank && !!uiTheme.barMessage && messageWidth > 60, x0: DIV_3 + CELL_PAD, x1: MINUS_X - STEP_R - 14 },
+		flank
+			? { on: cellPlatesOn, x0: MINUS_X + STEP_R + CELL_PAD, x1: PLUS_X - STEP_R - CELL_PAD }
+			: { on: cellPlatesOn, x0: dividerBeforeBet + CELL_PAD, x1: STEP_X - 24 },
+	]);
 </script>
 
 <Container x={20}>
@@ -324,6 +352,17 @@
 			slice={uiTheme.barSpriteSlice}
 		/>
 	{/if}
+	{#each [0, 1, 2, 3] as i (i)}
+		<Container visible={cellPlates[i].on && cellPlates[i].x1 - cellPlates[i].x0 > 40}>
+			<UiSprite
+				key="barCell"
+				x={cellPlates[i].x0}
+				y={barTop + uiTheme.barCellInset}
+				width={Math.max(1, cellPlates[i].x1 - cellPlates[i].x0)}
+				height={frameH - uiTheme.barCellInset * 2}
+			/>
+		</Container>
+	{/each}
 
 	<Graphics
 		draw={(g: PixiGraphics) => {
@@ -396,7 +435,7 @@
 			// to sit around so it reads as designed space rather than a gap. Not a
 			// section rule: it separates nothing, it just breathes.
 			// flank fills that span, so there is no emptiness to give a centre to
-			if (!flank && !hasReplaySummary) {
+			if (!flank && !hasReplaySummary && !cellPlatesOn) {
 				const midY = barTop + h * 0.5;
 				const half = (h - DIV_INSET * 2) * 0.28;
 				g.moveTo(GAP_CENTER, midY - half);
@@ -502,7 +541,9 @@
 		</Container>
 	{:else}
 		{#if flank && uiTheme.barMessage && messageWidth > 60}
-			<Container x={messageX} y={barMid}>
+			<!-- on a plate (barCellPlates) the message has the plate's height, not the strip's: it shrinks to fit there
+			     (Banandit); a message longer than the strip scrolls (Delft) -->
+			<Container x={messageX} y={barMid} scale={cellPlatesOn ? Math.min(1, (frameH - uiTheme.barCellInset * 2 - 12) / Math.max(1, messageH)) : 1}>
 				<Graphics
 					isMask
 					draw={(g) => {
@@ -515,7 +556,7 @@
 					x={messageOverflow ? -messageWidth / 2 - messageOffset : 0}
 					text={uiTheme.barMessage}
 					style={messageStyle}
-					onresize={({ width }) => (messageTextWidth = width)}
+					onresize={({ width, height }) => { messageTextWidth = width; messageH = height; }}
 				/>
 				{#if messageOverflow}
 					<Text
@@ -603,46 +644,50 @@
 		<Container x={MENU_X} y={menuItemY(0)} scale={0.4}>
 			{@render props.buttonSoundSwitch({ anchor: 0.5 })}
 		</Container>
-		<Text
-			anchor={{ x: 0.5, y: 0 }}
-			x={MENU_X}
-			y={menuItemY(0) + 46}
-			text={i18nDerived.soundOn()}
-			style={captionStyle}
-		/>
+		<Container x={MENU_X} y={menuItemY(0) + 46} scale={menuCaptionScale}>
+			<Text
+				anchor={{ x: 0.5, y: 0 }}
+				text={i18nDerived.soundOn()}
+				style={captionStyle}
+				onresize={({ width }) => (menuCaptionWidths[0] = width)}
+			/>
+		</Container>
 
 		<Container x={MENU_X} y={menuItemY(1)} scale={0.4}>
 			{@render props.buttonSettings({ anchor: 0.5 })}
 		</Container>
-		<Text
-			anchor={{ x: 0.5, y: 0 }}
-			x={MENU_X}
-			y={menuItemY(1) + 46}
-			text={i18nDerived.settings()}
-			style={captionStyle}
-		/>
+		<Container x={MENU_X} y={menuItemY(1) + 46} scale={menuCaptionScale}>
+			<Text
+				anchor={{ x: 0.5, y: 0 }}
+				text={i18nDerived.settings()}
+				style={captionStyle}
+				onresize={({ width }) => (menuCaptionWidths[1] = width)}
+			/>
+		</Container>
 
 		<Container x={MENU_X} y={menuItemY(2)} scale={0.4}>
 			{@render props.buttonGameRules({ anchor: 0.5 })}
 		</Container>
-		<Text
-			anchor={{ x: 0.5, y: 0 }}
-			x={MENU_X}
-			y={menuItemY(2) + 46}
-			text={i18nDerived.info()}
-			style={captionStyle}
-		/>
+		<Container x={MENU_X} y={menuItemY(2) + 46} scale={menuCaptionScale}>
+			<Text
+				anchor={{ x: 0.5, y: 0 }}
+				text={i18nDerived.info()}
+				style={captionStyle}
+				onresize={({ width }) => (menuCaptionWidths[2] = width)}
+			/>
+		</Container>
 
 		<Container x={MENU_X} y={menuItemY(3)} scale={0.4}>
 			{@render props.buttonPayTable({ anchor: 0.5 })}
 		</Container>
-		<Text
-			anchor={{ x: 0.5, y: 0 }}
-			x={MENU_X}
-			y={menuItemY(3) + 46}
-			text={i18nDerived.payTable()}
-			style={captionStyle}
-		/>
+		<Container x={MENU_X} y={menuItemY(3) + 46} scale={menuCaptionScale}>
+			<Text
+				anchor={{ x: 0.5, y: 0 }}
+				text={i18nDerived.payTable()}
+				style={captionStyle}
+				onresize={({ width }) => (menuCaptionWidths[3] = width)}
+			/>
+		</Container>
 
 		<!-- close sits where the menu button was, so it does not move under the
 		     cursor that just opened it -->

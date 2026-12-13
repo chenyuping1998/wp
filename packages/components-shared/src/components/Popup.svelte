@@ -33,10 +33,9 @@
 	});
 </script>
 
-<div>
-	{@render props.children()}
-</div>
-
+<!-- The children used to be rendered a second time here, in normal flow below the screen: an invisible copy of
+     every open panel, with its own images, animations and hotkeys (2026-12-06: the Sumo Monkey rules were two
+     2,700 px panels on an iPhone 12 that crashed). Only the copy inside .pop-up-wrap is the one players see. -->
 <OnHotkey hotkey="Escape" onpress={closeModal} />
 
 <div class="pop-up-wrap" class:disabled style={`z-index: ${props.zIndex};`}>

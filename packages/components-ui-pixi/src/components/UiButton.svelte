@@ -8,6 +8,7 @@
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { UI_BASE_FONT_SIZE } from '../constants';
 	import { uiTheme } from '../theme.svelte';
+	import { inkOffsetY } from '../inkCenter';
 
 	type Props = Omit<ButtonProps, 'children'> & {
 		icon: ButtonIcon;
@@ -98,7 +99,15 @@
 	const iconFontSize = $derived.by(() => {
 		if (isTextMode) return UI_BASE_FONT_SIZE * 0.72;
 		return UI_BASE_FONT_SIZE * (iconFontSizeMultiplierMap[icon] ?? 1.1);
-	});
+	});	// The −/+ steppers are bare glyphs on a round plate: centred on their ink,
+	// not the text box, or they sit 1.5–2px low (Static Shift audit 2026-10-19,
+	// ui_center_audit plate() on the bar steppers; same fix as the ∞ badge).
+	const stepperInkOffset = $derived(
+		!isTextMode && (icon === 'decrease' || icon === 'increase')
+			? inkOffsetY(iconText, { fontFamily: uiTheme.fontFamily, fontWeight: uiTheme.fontWeight, fontSize: iconFontSize })
+			: 0,
+	);
+
 	const iconText = $derived.by(() => {
 		if (text) return text;
 		if (textMode === 'text') return i18nDerived[icon]();
@@ -107,6 +116,8 @@
 	const iconFill = $derived(uiTheme.buttonIconFill);
 	const iconStroke = $derived(uiTheme.buttonIconStroke);
 	// turbo bolt: outlined when idle, filled when active
+	// always passed (1 when enabled): a prop that drops out is not reset
+	const iconAlpha = $derived(buttonProps.disabled ? uiTheme.buttonIconDisabledAlpha : 1);
 	const boltColor = $derived(buttonProps.disabled ? 0xbdbdbd : uiTheme.buttonIconFill);
 </script>
 
@@ -142,7 +153,7 @@
 						// drops out of the spread is not reset, so a control disabled on
 						// the first frame (every stepper while the game loads) kept the
 						// grey for the whole session.
-						tint: buttonProps.disabled ? 0x6b6b6b : 0xffffff,
+						tint: buttonProps.disabled ? uiTheme.buttonPlateDisabledTint : 0xffffff,
 					}
 				: {}}
 			{...held
@@ -202,7 +213,21 @@
 			/>
 		{/if}
 
-		{#if uiTheme.hoverHighlight && hovered && !buttonProps.disabled && !noHover && uiTheme.hoverPlateLight !== undefined && plate}
+		{#if uiTheme.hoverHighlight && uiTheme.hoverRimOnly && !noHover && uiTheme.hoverPlateLight !== undefined}
+			<!-- a lit ring on the rim only; mounted always and shown by alpha so it
+			     keeps its place under the icon instead of mounting on top of it -->
+			<Graphics
+				x={center.x}
+				y={center.y}
+				alpha={hovered && !buttonProps.disabled ? 1 : 0}
+				draw={(g) => {
+					const r = Math.min(buttonProps.sizes.width, buttonProps.sizes.height) / 2;
+					g.clear();
+					g.circle(0, 0, r * 0.97);
+					g.stroke({ width: Math.max(2.5, r * 0.09), color: uiTheme.hoverPlateLight ?? 0xffffff, alpha: 1 });
+				}}
+			/>
+		{:else if uiTheme.hoverHighlight && hovered && !buttonProps.disabled && !noHover && uiTheme.hoverPlateLight !== undefined && plate}
 			<!-- the plate itself, lit: drawn again additive in a warm tint -->
 			<UiSprite
 				{...center}
@@ -265,6 +290,7 @@
 			<Sprite
 				{...center}
 				anchor={0.5}
+				alpha={iconAlpha}
 				key={uiTheme.icons[icon]}
 				width={buttonProps.sizes.width * iconScale}
 				height={buttonProps.sizes.width * iconScale}
@@ -275,6 +301,7 @@
 			<Graphics
 				x={center.x}
 				y={center.y}
+				alpha={iconAlpha}
 				draw={(g) => {
 					// 0.72: bolt body fills most of the circle so the hollow
 					// interior reads clearly at UI size; x widened 1.4x so the
@@ -313,7 +340,9 @@
 			<Text
 				{...center}
 				x={center.x + buttonProps.sizes.width * (iconOffsetXMap[icon] ?? 0)}
+				y={center.y - stepperInkOffset}
 				anchor={0.5}
+				alpha={iconAlpha}
 				text={iconText}
 				style={{
 					align: 'center',
