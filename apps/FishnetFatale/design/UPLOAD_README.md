@@ -2,8 +2,8 @@
 
 發行範圍：Only on Stake
 
-Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v5 (front v4 = the AI-feel
-audit fixes, front v5 = uncut free-spins panels and the portrait intro card 3 value). Store thumbnail and cover were
+Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v6 (front v4 = the AI-feel
+audit fixes, v5 = uncut free-spins panels and the portrait intro card 3 value, v6 = low symbols lifted into the palette). Store thumbnail and cover were
 uploaded in Studio on 12-14 (In review there). Not submitted for review.
 
 ## What this package is
