@@ -13,7 +13,7 @@
 
 	import config from '../../game/config';
 	import { socialTerms } from '../../game/socialTerms';
-	import { MEDUSA_GAZE_BET_MODE_META, BUY_MODE_ORDER, BUY_MODE_NAME, buySpins, ANTE_ORDER, type AnteKey } from '../../game/betModeMeta';
+	import { MEDUSA_GAZE_BET_MODE_META, BUY_MODE_ORDER, BUY_MODE_NAME, buySpins, ANTE_ORDER, rtpText, type AnteKey } from '../../game/betModeMeta';
 	const galaValues = (config as unknown as { galaValues: number[] }).galaValues;
 
 	// One vocabulary map for this page and the pay table (game/socialTerms), so
@@ -77,7 +77,7 @@
 	// Every figure is read from the maths config (design/sync_math_config.mjs),
 	// never typed in, so the rules cannot drift from what the game pays.
 	const entryVerb = social ? 'Play' : 'Buy';
-	const rtpPct = `${(config.betModes.base.rtp * 100).toFixed(2)}%`;
+	const rtpPct = rtpText(config.betModes.base.rtp);
 	const maxWin = config.betModes?.base?.max_win ?? 15000;
 	const reelCount = config.numReels;
 	const rowCount = config.numRows?.[0] ?? 6;
@@ -124,7 +124,7 @@
 		return {
 			label,
 			entry,
-			rtp: mode?.rtp !== undefined ? `${(mode.rtp * 100).toFixed(2)}%` : rtpPct,
+			rtp: mode?.rtp !== undefined ? rtpText(mode.rtp) : rtpPct,
 			maxWin: `${(mode?.max_win ?? maxWin).toLocaleString('en-US')}×`,
 		};
 	});
@@ -273,7 +273,7 @@
 					{#each BUY_MODE_ORDER as key (key)}
 						<li>
 							<strong>{BUY_MODE_NAME[key]}</strong> — {config.betModes[key].cost.toLocaleString('en-US')}&times; your {T.bet}
-							({(config.betModes[key].rtp * 100).toFixed(2)}% RTP), {buySpins(key)} Free Spins{#if key === 'super_bonus'}; chips
+							({rtpText(config.betModes[key].rtp)} RTP), {buySpins(key)} Free Spins{#if key === 'super_bonus'}; chips
 								land about twice as often, with the same values{:else if key === 'gala'}; every chip is worth
 								&times;{Math.min(...galaValues)} to &times;{Math.max(...galaValues)}{:else if key === 'revue'}; chips land about twice as
 								often and every chip is worth &times;{Math.min(...galaValues)} to &times;{Math.max(...galaValues)}{/if}.

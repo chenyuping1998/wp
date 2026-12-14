@@ -10,7 +10,7 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import { base } from '$app/paths';
 	import config from '../../game/config';
-	import { BUY_MODE_NAME, buySpins, ANTE_ORDER, ANTE_NAME, anteDescription, type BuyKey } from '../../game/betModeMeta';
+	import { BUY_MODE_NAME, buySpins, ANTE_ORDER, ANTE_NAME, anteDescription, rtpText, type BuyKey } from '../../game/betModeMeta';
 	const galaValues=(config as unknown as {galaValues:number[]}).galaValues;
 	// Fishnet Fatale: five shows, cheapest first (betModeMeta order; v2 12-14 added SHOWSTOPPER, house-rules A10).
 	// Player-facing lines stay short; every number on the card is read from config.
@@ -115,7 +115,7 @@
 							<p>{LINE[key]}</p>
 							<div class="ticket-divider"><span></span><b>{fmtX(mode.costMultiplier)}× {social?'AMOUNT':'BET'}</b><span></span></div>
 							<button class="enter" disabled={!canBuy} onclick={()=>choose(mode.mode,mode.costMultiplier)}><span>{social?'PLAY':'BUY'}</span><strong style:--k={Math.min(1,12/price.length)} use:fitPrice={price}>{price}</strong></button>
-							<div class="card-foot"><span>{(cfg.rtp*100).toFixed(2)}% RTP</span><span>{canBuy?'CONFIRM ON NEXT SCREEN':'INSUFFICIENT BALANCE'}</span></div>
+							<div class="card-foot"><span>{rtpText(cfg.rtp)} RTP</span><span>{canBuy?'CONFIRM ON NEXT SCREEN':'INSUFFICIENT BALANCE'}</span></div>
 						</div>
 					</section>
 				{/each}
@@ -126,7 +126,7 @@
 						{@const on=isOn(a.key)}
 						<section class="extra" class:on>
 							<div class="extra-text"><h3>{ANTE_NAME[a.key]}</h3><p>{anteDescription(a.key)}</p></div>
-							<div class="extra-cost"><b>{a.meta?.costMultiplier}× {social?'AMOUNT':'BET'}</b><span>{(config.betModes[a.key].rtp*100).toFixed(2)}% RTP</span></div>
+							<div class="extra-cost"><b>{a.meta?.costMultiplier}× {social?'AMOUNT':'BET'}</b><span>{rtpText(config.betModes[a.key].rtp)} RTP</span></div>
 							<button class="extra-toggle" onclick={()=>toggleAnte(a.key)}>{on?'TURN OFF':'TURN ON'}</button>
 						</section>
 					{/each}

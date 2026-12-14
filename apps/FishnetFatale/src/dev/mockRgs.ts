@@ -152,14 +152,18 @@ export const installMockRgs = async () => {
 		if (latencyMs > 0 && (url.endsWith('/wallet/play') || url.endsWith('/wallet/end-round'))) await new Promise((resolve) => setTimeout(resolve, latencyMs));
 
 		if (url.endsWith('/wallet/authenticate')) {
+			// &bet=N (dev only): a ladder that reaches N, starting on N, to see the longest prices the buy menu can show
+			// (v2 12-14: SHOWSTOPPER 1,000x at a big social bet)
+			const bigBet = Number(params.get('bet') ?? 0);
+			const ladder = [0.1, 0.5, 1, 2, 5, 10, 20, 50, 100, ...(bigBet > 100 ? [bigBet] : [])];
 			return json({
 				balance: balanceBody(),
 				config: {
 					minBet: 0.1 * API_AMOUNT_MULTIPLIER,
-					maxBet: 100 * API_AMOUNT_MULTIPLIER,
+					maxBet: Math.max(100, bigBet) * API_AMOUNT_MULTIPLIER,
 					stepBet: 0.1 * API_AMOUNT_MULTIPLIER,
-					defaultBetLevel: 1 * API_AMOUNT_MULTIPLIER,
-					betLevels: [0.1, 0.5, 1, 2, 5, 10, 20, 50, 100].map(
+					defaultBetLevel: (bigBet > 0 ? bigBet : 1) * API_AMOUNT_MULTIPLIER,
+					betLevels: ladder.map(
 						(level) => level * API_AMOUNT_MULTIPLIER,
 					),
 					betModes: {},

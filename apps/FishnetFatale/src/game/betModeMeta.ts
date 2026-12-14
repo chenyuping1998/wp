@@ -21,7 +21,11 @@ import { pearlRules } from './pearlRules';
 const pick = (normal: string, socialText: string) => (stateUrlDerived.social() ? socialText : normal);
 
 export type BuyKey = 'matinee' | 'bonus' | 'super_bonus' | 'gala' | 'revue';
-const pct = (rtp: number) => `${(rtp * 100).toFixed(2)}%`;
+// RTP exactly as the maths has it: two decimals, three when the maths has three (VIP BOOTH 96.045%). Rounding 96.045 to
+// two places gave 96.05% here while stakecli reports 96.04% (12-14): the game must not disagree with the platform.
+export const rtpText = (rtp: number) =>
+	`${(Math.round(rtp * 100000) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}%`;
+const pct = rtpText;
 const spins = (key: BuyKey) => (config as { buySpins: Record<BuyKey, number> }).buySpins[key];
 const galaValues = (config as { galaValues: number[] }).galaValues;
 
