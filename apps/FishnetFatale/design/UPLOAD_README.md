@@ -2,9 +2,9 @@
 
 發行範圍：Only on Stake
 
-Platform state 2026-12-13: the game is NOT on the platform yet. stakecli cannot create a game: Stone creates
-"Fishnet Fatale" (slug fishnet-fatale) on the Engine dashboard first, then math v1 and front v1 upload and publish.
-Not submitted for review.
+Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v5 (front v4 = the AI-feel
+audit fixes, front v5 = uncut free-spins panels and the portrait intro card 3 value). Store thumbnail and cover were
+uploaded in Studio on 12-14 (In review there). Not submitted for review.
 
 ## What this package is
 
@@ -14,7 +14,7 @@ Win cap 25,000x. Cast: the showroom headliner (base game) and the lounge singer 
 glamour, no nudity. Source game words (Delft, tulip, painter, Medusa, Dragon Tide, Plumed Altar and others) are
 grepped out of the frontend by design/ship.sh.
 
-- math/  - math-sdk/games/fishnet_fatale/library/publish_files (math v1, 12-13 full run)
+- math/  - math-sdk/games/fishnet_fatale/library/publish_files (math v2, the 12-14 market price list)
 - frontend/ - apps/FishnetFatale build (adapter-static), all build-time checks green
 - thumbnail/, cover/ - store art (BG + FG layers; the PREVIEW-only files are not uploaded)
 
