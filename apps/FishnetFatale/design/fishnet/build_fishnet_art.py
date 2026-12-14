@@ -333,8 +333,9 @@ def plates():
     # 12-14 AI-feel audit: both used to be the same nine-sliced blank modal frame (byte-identical files). Now each has
     # its own drawn board (art/2026-12-14-fs-panels, keyed there): the way in is the midnight lounge (crescent moon,
     # starbursts, piano keys, a stand mic), the way out the curtain call (coral swag, clinking coupes, chip stacks).
-    # Fitted whole (aspect kept) into the 1280 x 692 sign; the navy field measured as before.
-    for key, fn, item in (('fsIntro', 'fs_intro.png', 'fs-in-a'), ('fsOutro', 'fs_outro.png', 'fs-out-b')):
+    # Fitted whole (aspect kept) into the 1280 x 692 sign; the navy field measured as before. Picks b / a: fs-in-a
+    # and fs-out-b ran into their canvas edge (bottom rim, both sides) and lost the frame's dark outer line.
+    for key, fn, item in (('fsIntro', 'fs_intro.png', 'fs-in-b'), ('fsOutro', 'fs_outro.png', 'fs-out-a')):
         out = fit(Image.open(FS_PANELS / f'{item}.png').convert('RGBA'), (1280, 692), 0.0)
         cx, cy, w, h = field(out)
         geo[key] = {'x': round(cx / 1280, 4), 'y': round(cy / 692, 4), 'w': round(w / 1280, 4), 'h': round(h / 692, 4)}

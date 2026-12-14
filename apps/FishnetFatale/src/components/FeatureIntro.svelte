@@ -116,10 +116,13 @@
 				     enamel face with margin (house-rules E1); card3.total is measured by build_fishnet_art.py card3_plaque -->
 				{@const total = geometry.card3.total}
 				{@const plaqueH = ('h' in total ? total.h : 0.25) * pw * 0.75}
-				<Text text="TOTAL" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 - plaqueH * 0.2}
-					style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:plaqueH*.22,fill:0xfff2d6,letterSpacing:plaqueH*.02}} />
-				<Text text="×250" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 + plaqueH * 0.13}
-					style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:plaqueH*.36,fill:0xffd84a,stroke:{color:0x1b2546,width:Math.max(2,plaqueH*.03)}}} />
+				<!-- stacked (portrait) the picture is ~150 px wide and TOTAL would be ~5 px: the value alone, filling the plate -->
+				{#if !stacked}
+					<Text text="TOTAL" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 - plaqueH * 0.2}
+						style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:plaqueH*.22,fill:0xfff2d6,letterSpacing:plaqueH*.02}} />
+				{/if}
+				<Text text="×250" anchor={0.5} x={sceneX + (total.x - 0.5) * pw} y={sceneY + (total.y - 0.5) * pw * 0.75 + (stacked ? 0 : plaqueH * 0.13)}
+					style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:plaqueH*(stacked ? .58 : .36),fill:0xffd84a,stroke:{color:0x1b2546,width:Math.max(2,plaqueH*.03)}}} />
 			{/if}
 			<!-- a title gets the body's own width: stacked, half the card would reach the picture and the chrome edge -->
 			{@const titleRoom = cardW * (stacked ? 0.46 : 0.8)}
