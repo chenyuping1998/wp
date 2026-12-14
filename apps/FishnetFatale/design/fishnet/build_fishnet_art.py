@@ -431,6 +431,12 @@ def cards():
     geo['card2'] = []
     geo['card3'] = {**geo.get('card3', {}), 'total': None}
     GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
+    # 12-14 v2 buy menu: ALL-STAR REVUE (1,000x) has its own card, ordered on its own (art/2026-12-14-revue-card)
+    revue = B1.parent / '2026-12-14-revue-card' / 'delivery' / 'buy-revue-r-a.png'
+    if revue.exists():
+        Image.open(revue).convert('RGB').resize((640, 960), Image.LANCZOS).save(ART / 'buy_revue.jpg', quality=90)
+    else:
+        print('  (not delivered yet)', revue.name)
     print('cards: buy_*.jpg, intro_1-3.jpg (whatever has been delivered)')
 
 

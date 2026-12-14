@@ -87,6 +87,7 @@ picks = {
     "baseScatterPay": first("base", lambda b: b["payoutMultiplier"] < 200000 and any(e["type"] == "winInfo" and e["wins"] and e["wins"][0]["symbol"] == "S" for e in b["events"])),
     "baseTrigger": first("base", lambda b: "freeSpinTrigger" in types(b) and 50 <= b["payoutMultiplier"] / 100 <= 400),
     "anteSpin": first("ante", lambda b: base_only(b) and b["payoutMultiplier"] > 0),
+    "anteVipSpin": first("ante_vip", lambda b: base_only(b) and b["payoutMultiplier"] > 0),
     "bonusPlain": first("bonus", lambda b: 30 <= b["payoutMultiplier"] / 100 <= 150),
     "bonusBigTotal": max((b for i, b in zip(range(20000), books("bonus")) if b["payoutMultiplier"] < 2500000), key=lambda b: max([e["globalMult"] for e in b["events"] if e["type"] == "updateGlobalMult"] or [0])),
     "bonusWincap": first("bonus", lambda b: b["payoutMultiplier"] == 2500000),
@@ -95,6 +96,8 @@ picks = {
     # Fishnet Fatale buys (12-13): MATINEE 10 spins, MIDNIGHT GALA 20 spins with every chip x10+
     "matineeBuy": first("matinee", lambda b: 40 <= b["payoutMultiplier"] / 100 <= 200),
     "galaBuy": first("gala", lambda b: 400 <= b["payoutMultiplier"] / 100 <= 2000),
+    # v2 (12-14): SHOWSTOPPER (math mode revue) 1,000x, MIDNIGHT GALA's chips on the HEADLINER chip rate
+    "revueBuy": first("revue", lambda b: 800 <= b["payoutMultiplier"] / 100 <= 4000),
 }
 
 out = {k: [{"id": b["id"], "payoutMultiplier": b["payoutMultiplier"], "state": b["events"]}] for k, b in picks.items()}

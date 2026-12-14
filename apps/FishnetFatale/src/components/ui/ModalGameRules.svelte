@@ -13,7 +13,7 @@
 
 	import config from '../../game/config';
 	import { socialTerms } from '../../game/socialTerms';
-	import { MEDUSA_GAZE_BET_MODE_META, BUY_MODE_ORDER, BUY_MODE_NAME, buySpins } from '../../game/betModeMeta';
+	import { MEDUSA_GAZE_BET_MODE_META, BUY_MODE_ORDER, BUY_MODE_NAME, buySpins, ANTE_ORDER, type AnteKey } from '../../game/betModeMeta';
 	const galaValues = (config as unknown as { galaValues: number[] }).galaValues;
 
 	// One vocabulary map for this page and the pay table (game/socialTerms), so
@@ -30,8 +30,10 @@
 	type Icon = { kind: 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'minus' | 'plus' | 'spin' | 'auto' | 'turbo'; label?: string };
 	const CT = controlsText(T, social);
 	const autoCounts = AUTO_ROUNDS.filter((o) => o !== '∞').map(Number);
-	// FRONT ROW (math mode `ante`): named here, ahead of barWords, which fills the guide's {extra} with it
-	const extraName = 'Front Row';
+	// FRONT ROW (math mode `ante`) and VIP BOOTH (`ante_vip`): named here, ahead of barWords, which fills the guide's
+	// {extra} with both ("FRONT ROW / VIP BOOTH": a slash reads the same in all 16 languages, an "or" would not)
+	const ANTE_TITLE: Record<AnteKey, string> = { ante: 'Front Row', ante_vip: 'VIP Booth' };
+	const extraName = ANTE_ORDER.map((key) => ANTE_TITLE[key]).join(' / ');
 	const barWords: Record<string, string> = {
 		buy: i18nDerived.buyBonus(),
 		balance: i18nDerived.balance(),
@@ -43,12 +45,12 @@
 		settings: i18nDerived.settings(),
 		min: String(Math.min(...autoCounts)),
 		max: String(Math.max(...autoCounts)),
-		// the four shows on the buy menu, by their English names (as on the menu's tickets): "{fg} or {sfg}"
+		// the five shows on the buy menu, by their English names (as on the menu's tickets): "{fg} or {sfg}"
 		fg: BUY_MODE_ORDER.slice(0, -1).map((k) => BUY_MODE_NAME[k]).join(', '),
 		sfg: BUY_MODE_NAME[BUY_MODE_ORDER[BUY_MODE_ORDER.length - 1]],
 		// "hidden during {free}": every show, bought or triggered, plays Free Spins (social play: the English guide)
 		free: social ? 'FREE SPINS' : gameText('freeSpins'),
-		// FRONT ROW by its menu name: "while {extra} is on the sign shows ON" (12-13 self-check [235])
+		// FRONT ROW / VIP BOOTH by their menu names: "while {extra} is on the sign shows ON" (12-13 self-check [235])
 		extra: extraName.toUpperCase(),
 	};
 	const ICONS: Record<ControlKey, Icon[]> = {
@@ -95,15 +97,16 @@
 			price: `1× ${T.bet}`,
 			text: `Every spin. ${minPayingCount}+ of a symbol anywhere ${T.pays}, chains continue until nothing more does, chips multiply a spin that won, and ${fs.trigger}+ Neon Stars award ${fs.spins} Free Spins.`,
 		},
-		{
-			name: extraName,
-			price: `${config.betModes?.ante?.cost}× ${T.bet}`,
-			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes?.ante?.cost}× your ${T.bet} and Neon Stars land more often, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. While it is on, the ${T.buyBonusName} sign on the bar shows ON; press the sign to turn it off.`,
-		},
-		// Fishnet Fatale: the four shows, cheapest first, each with the confirmation dialog's own text
+		// the two base-spin switches (v2 12-14: FRONT ROW and the dearer VIP BOOTH), cheapest first
+		...ANTE_ORDER.map((key) => ({
+			name: ANTE_TITLE[key],
+			price: `${config.betModes[key].cost.toLocaleString('en-US')}× ${T.bet}`,
+			text: `A switch in the feature menu for base-game spins. While it is on, every spin is ${config.betModes[key].cost.toLocaleString('en-US')}× your ${T.bet} and Neon Stars land ${key === 'ante' ? 'more often' : 'even more often than with ' + ANTE_TITLE.ante}, so Free Spins come more often. Wins are worked out on your ${T.bet} as usual. Only one of ${ANTE_TITLE.ante} and ${ANTE_TITLE.ante_vip} can be on at a time. While one is on, the ${T.buyBonusName} sign on the bar shows ON; press the sign to turn it off.`,
+		})),
+		// Fishnet Fatale: the five shows, cheapest first, each with the confirmation dialog's own text
 		...BUY_MODE_ORDER.map((key) => ({
 			name: BUY_MODE_NAME[key],
-			price: `${config.betModes[key].cost}× ${T.bet}`,
+			price: `${config.betModes[key].cost.toLocaleString('en-US')}× ${T.bet}`,
 			text: MEDUSA_GAZE_BET_MODE_META[key.toUpperCase()].text.dialog,
 		})),
 	];
@@ -113,8 +116,8 @@
 	const modeRows = (
 		[
 			['Base game', 'base', `Every spin — or land ${fs.trigger} or more Neon Stars`],
-			[extraName, 'ante', `Every spin at ${config.betModes?.ante?.cost}× with ${extraName} on`],
-			...BUY_MODE_ORDER.map((key) => [BUY_MODE_NAME[key], key, `${entryVerb} for ${config.betModes[key].cost}× — ${buySpins(key)} Free Spins`] as const),
+			...ANTE_ORDER.map((key) => [ANTE_TITLE[key], key, `Every spin at ${config.betModes[key].cost.toLocaleString('en-US')}× with ${ANTE_TITLE[key]} on`] as const),
+			...BUY_MODE_ORDER.map((key) => [BUY_MODE_NAME[key], key, `${entryVerb} for ${config.betModes[key].cost.toLocaleString('en-US')}× — ${buySpins(key)} Free Spins`] as const),
 		] as const
 	).map(([label, key, entry]) => {
 		const mode = config.betModes?.[key] as BetMode | undefined;
@@ -201,7 +204,7 @@
 				</div>
 				<p class="wp-modes-note">
 					Max wins are multiples of the {T.baseBet}: the {T.bet} chosen with &minus; and +, before any
-					{extraName} or show price is added. When a round reaches the cap it ends
+					{ANTE_TITLE.ante}, {ANTE_TITLE.ante_vip} or show price is added. When a round reaches the cap it ends
 					immediately and the capped amount is {T.paid}.
 				</p>
 			</section>
@@ -264,15 +267,16 @@
 				<h3><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 				<p>
 					Instead of waiting for the Neon Stars, you can {T.buy} direct entry into Free Spins from the
-					feature menu. There are four shows:
+					feature menu. There are {BUY_MODE_ORDER.length} shows:
 				</p>
 				<ul>
 					{#each BUY_MODE_ORDER as key (key)}
 						<li>
-							<strong>{BUY_MODE_NAME[key]}</strong> — {config.betModes[key].cost}&times; your {T.bet}
+							<strong>{BUY_MODE_NAME[key]}</strong> — {config.betModes[key].cost.toLocaleString('en-US')}&times; your {T.bet}
 							({(config.betModes[key].rtp * 100).toFixed(2)}% RTP), {buySpins(key)} Free Spins{#if key === 'super_bonus'}; chips
 								land about twice as often, with the same values{:else if key === 'gala'}; every chip is worth
-								&times;{Math.min(...galaValues)} to &times;{Math.max(...galaValues)}{/if}.
+								&times;{Math.min(...galaValues)} to &times;{Math.max(...galaValues)}{:else if key === 'revue'}; chips land about twice as
+								often and every chip is worth &times;{Math.min(...galaValues)} to &times;{Math.max(...galaValues)}{/if}.
 						</li>
 					{/each}
 				</ul>

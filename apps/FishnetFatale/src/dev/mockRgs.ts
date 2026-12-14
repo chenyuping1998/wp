@@ -120,10 +120,12 @@ export const installMockRgs = async () => {
 	// modal's affordability and the balance after a buy can be checked; ?book= still forces one shape
 	const MODE_BOOKS: Record<string, string[]> = {
 		ante: ['anteSpin'],
+		ante_vip: ['anteVipSpin'],
 		matinee: ['matineeBuy'],
 		bonus: ['bonusPlain', 'bonusBigTotal', 'bonusRetrigger'],
 		super_bonus: ['superBuy'],
 		gala: ['galaBuy'],
+		revue: ['revueBuy'],
 	};
 	const modeIndex: Record<string, number> = {};
 	let pendingPayout = 0;

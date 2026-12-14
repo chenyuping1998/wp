@@ -103,14 +103,16 @@
 		context.eventEmitter.broadcast({ type: 'resumeBet' });
 	};
 
-	// ── the six rows ──
+	// ── the replay card's rows ──
 	const MODE_NAMES: Record<string, string> = {
 		BASE: social ? 'Base Game' : gameText('modeBase'),
 		ANTE: 'FRONT ROW',
+		ANTE_VIP: 'VIP BOOTH',
 		MATINEE: 'MATINEE',
 		BONUS: 'LATE SHOW',
 		SUPER_BONUS: 'HEADLINER',
 		GALA: 'MIDNIGHT GALA',
+		REVUE: 'SHOWSTOPPER',
 	};
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
 	const modeName = $derived(MODE_NAMES[modeKey] ?? modeKey.replace(/_/g, ' '));
@@ -127,7 +129,7 @@
 	const totalWin = $derived(
 		typeof r?.payout === 'number' ? r.payout / API_AMOUNT_MULTIPLIER : baseBet * payoutMultiplier,
 	);
-	const fmtMult = (value: number) => `${Number(value.toFixed(4))}x`;
+	const fmtMult = (value: number) => `${Number(value.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 })}x`; // 1,000x (v2 12-14 SHOWSTOPPER)
 
 	$effect(() => {
 		if (!isReplay) return;
