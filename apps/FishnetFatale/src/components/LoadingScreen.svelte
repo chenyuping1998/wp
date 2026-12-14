@@ -11,6 +11,7 @@
 	import FeatureIntro from './FeatureIntro.svelte';
 	import BarSlice from './ui/BarSlice.svelte';
 	import { BAR_KIT } from '../game/barKit';
+	import { BACKGROUND_SIZE } from '../game/backgroundMotion';
 
 	type Props = {
 		onloaded: () => void;
@@ -50,27 +51,23 @@
 	const barY = $derived(context.stateLayoutDerived.mainLayout().height * LOGO_Y + logoWidth * 0.26 - barHeight / 2);
 	const fillWidth = $derived((barWidth * animatedProgress) / 100);
 
-	// the 16:9 scene fills the screen at its own aspect, cropped about the centre
-	const bgCover = $derived(
-		Math.max(
-			context.stateLayoutDerived.mainLayout().width / 1920,
-			context.stateLayoutDerived.mainLayout().height / 1080,
-		),
-	);
+	// the 16:9 scene fills the whole CANVAS at its own aspect, cropped about the centre: exactly where Background
+	// (backgroundScene.setBounds) and the transition gate draw it. Self-check 12-14: it used to cover only the
+	// main layout, so on a 16:10 screen the game's own backdrop showed in a 45 px strip along the top and bottom
+	// with a visible seam (the chandeliers cut off at the strip's edge).
+	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const bgCover = $derived(Math.max(canvas.width / BACKGROUND_SIZE.width, canvas.height / BACKGROUND_SIZE.height));
 </script>
 
 <FadeContainer show={loadingType === 'start'}>
-	<MainContainer>
-		<Sprite
-			key="mgBgBase"
-			anchor={0.5}
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.5}
-			width={1920 * bgCover}
-			height={1080 * bgCover}
-		/>
-
-	</MainContainer>
+	<Sprite
+		key="mgBgBase"
+		anchor={0.5}
+		x={canvas.width * 0.5}
+		y={canvas.height * 0.5}
+		width={BACKGROUND_SIZE.width * bgCover}
+		height={BACKGROUND_SIZE.height * bgCover}
+	/>
 	<!-- a light wash keeps the busy plaza behind the lettering: the whole canvas (self-check 11-17: a
 	     rectangle drawn from the game box left a hard-edged dark block over the top-left as it faded) -->
 	<CanvasSizeRectangle backgroundColor={0x1d3051} backgroundAlpha={0.33} />

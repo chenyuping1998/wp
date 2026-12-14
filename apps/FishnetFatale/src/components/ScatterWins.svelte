@@ -91,9 +91,8 @@
 		     with a slow shimmer on its chrome (hotter down a tumble chain), and a rhinestone glint runs round it once. -->
 		{#each positions as pos, i (i)}
 			<Container x={getSymbolX(pos.reel)} y={slotY(pos.row)}>
-				{#if mark.flare > 0}
-					<Sprite key="fxGlow" anchor={0.5} width={SYMBOL_SIZE * 1.5} height={SYMBOL_SIZE * 1.5} tint={0xfff1d6} blendMode="add" alpha={0.4 * mark.flare * mark.entrance} />
-				{/if}
+				<!-- self-check 12-14 (AI-feel audit): a 1.5x cream additive glow over the arrival washed the silver lows
+				     to a white tile; the frame's own relit chrome (below, +0.3 x flare) carries the arrival now -->
 				<Sprite key="winFrameArt" anchor={0.5} width={SYMBOL_SIZE * 0.98 * mark.grow} height={SYMBOL_SIZE * 0.98 * mark.grow} tint={0xfff1c8} alpha={mark.entrance} />
 				<!-- the shimmer: the same chrome relit (additive), so only the painted frame brightens -->
 				<Sprite key="winFrameArt" anchor={0.5} width={SYMBOL_SIZE * 0.98 * mark.grow} height={SYMBOL_SIZE * 0.98 * mark.grow} blendMode="add"

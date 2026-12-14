@@ -68,11 +68,14 @@
 	// Review 2026-11-19 ("symbol win animations could be improved"): the pop throws a ring of gold and
 	// turquoise sparks out past the tile edge, so every winner reads as a hit, not only the highs with a
 	// drawn act. Fixed 560 ms (not a share of the mark) so turbo and long marks spark alike.
-	const SPARK_MS = 620, SPARKS = 10;
+	// Self-check 12-14 (AI-feel audit): ten gold/blue clip-art stars sprayed from the tile's centre sat right on the
+	// art and read as stock sparkle. Now seven rhinestone glints in the show's own ice-white and turquoise (the win
+	// frame's stones), smaller, born at the tile's edge and thrown outward, so the face of the symbol stays clean.
+	const SPARK_MS = 620, SPARKS = 7;
 	const seed = ((props.x ?? 0) * 7.13 + (props.y ?? 0) * 3.71) % 6.283;
 	const sparks = Array.from({ length: SPARKS }, (_, i) => {
 		const a = seed + (i / SPARKS) * Math.PI * 2 + Math.sin(i * 12.9898 + seed) * 0.25;
-		return { a, reach: 0.62 + 0.3 * ((i * 37) % 7) / 6, size: 0.3 + 0.16 * ((i * 53) % 5) / 4, tint: i % 3 === 2 ? 0x7ca8f3 : 0xffdb7a, spin: i % 2 ? 1 : -1 };
+		return { a, reach: 0.3 + 0.22 * ((i * 37) % 7) / 6, size: 0.2 + 0.1 * ((i * 53) % 5) / 4, tint: i % 3 === 2 ? 0x5fe3d6 : 0xe8f6ff, spin: i % 2 ? 1 : -1 };
 	});
 	// inside the mark: a turbo mark (240 ms) runs the whole burst faster instead of freezing it half-way
 	const sparkMs = Math.min(SPARK_MS, duration);
@@ -97,14 +100,14 @@
 		<Sprite
 			key="fxStar"
 			anchor={0.5}
-			x={Math.cos(s.a) * SYMBOL_SIZE * (0.18 + s.reach * sparkOut)}
-			y={Math.sin(s.a) * SYMBOL_SIZE * (0.18 + s.reach * sparkOut) + SYMBOL_SIZE * 0.12 * sparkT * sparkT}
+			x={Math.cos(s.a) * SYMBOL_SIZE * (0.5 + s.reach * sparkOut)}
+			y={Math.sin(s.a) * SYMBOL_SIZE * (0.5 + s.reach * sparkOut) + SYMBOL_SIZE * 0.12 * sparkT * sparkT}
 			width={SYMBOL_SIZE * s.size * (1.2 - 0.7 * sparkT)}
 			height={SYMBOL_SIZE * s.size * (1.2 - 0.7 * sparkT)}
 			rotation={s.spin * sparkT * 2.4}
 			tint={s.tint}
 			blendMode="add"
-			alpha={sparkT >= 1 ? 0 : clamp01(sparkT / 0.08) * (1 - sparkT) ** 1.3}
+			alpha={sparkT >= 1 ? 0 : 0.85 * clamp01(sparkT / 0.08) * (1 - sparkT) ** 1.3}
 		/>
 	{/each}
 </Container>

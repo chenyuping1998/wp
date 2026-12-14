@@ -20,6 +20,7 @@ from scipy import ndimage as ndi
 
 APP = Path(__file__).resolve().parents[2]
 B1 = Path('/Users/stone/stake-engine/new-games/fishnet-fatale/art/2026-12-13-batch1')
+FS_PANELS = B1.parent / '2026-12-14-fs-panels' / 'keyed'
 SPR = APP / 'static/assets/sprites'
 SYM, ART = SPR / 'dragonSymbols', SPR / 'dragonArt'
 HULLS_PATH = APP / 'design/dragon-symbols-manifest.json'
@@ -329,10 +330,12 @@ def plates():
     save(out, ART / 'fs_counter.png')
     # free-game in / out panels, 1280 x 692 (FreeSpinAnimation): the show's window frame (modal-frame a) drawn at
     # that size with its corners as painted; the navy field as fractions
-    frame = keyed('modal-frame')
-    m = int(min(frame.size) * 0.2)
-    for key, fn in (('fsIntro', 'fs_intro.png'), ('fsOutro', 'fs_outro.png')):
-        out = nine_slice(frame, (1280, 692), m)
+    # 12-14 AI-feel audit: both used to be the same nine-sliced blank modal frame (byte-identical files). Now each has
+    # its own drawn board (art/2026-12-14-fs-panels, keyed there): the way in is the midnight lounge (crescent moon,
+    # starbursts, piano keys, a stand mic), the way out the curtain call (coral swag, clinking coupes, chip stacks).
+    # Fitted whole (aspect kept) into the 1280 x 692 sign; the navy field measured as before.
+    for key, fn, item in (('fsIntro', 'fs_intro.png', 'fs-in-a'), ('fsOutro', 'fs_outro.png', 'fs-out-b')):
+        out = fit(Image.open(FS_PANELS / f'{item}.png').convert('RGBA'), (1280, 692), 0.0)
         cx, cy, w, h = field(out)
         geo[key] = {'x': round(cx / 1280, 4), 'y': round(cy / 692, 4), 'w': round(w / 1280, 4), 'h': round(h / 692, 4)}
         save(out, ART / fn)
@@ -412,10 +415,22 @@ def delivered(item, pick):
     return Image.open(p).convert('RGB')
 
 
+def card3_plaque(path):
+    """the biggest midnight-blue enamel region on intro card 3 (its blank TOTAL plaque), as fractions of the card"""
+    a = np.asarray(Image.open(path).convert('RGB')).astype(int)
+    H, W = a.shape[:2]
+    m = ndi.binary_opening((a[..., 2] > 40) & (a[..., 2] < 110) & (a[..., 0] < 60) & (a[..., 1] < 70), iterations=3)
+    lab, n = ndi.label(m)
+    big = 1 + int(np.argmax(ndi.sum(m, lab, range(1, n + 1))))
+    ys, xs = np.where(lab == big)
+    return {'x': round((xs.min() + xs.max()) / 2 / W, 4), 'y': round((ys.min() + ys.max()) / 2 / H, 4),
+            'w': round((xs.max() - xs.min()) / W, 4), 'h': round((ys.max() - ys.min()) / H, 4)}
+
+
 def cards():
     """buy-menu cards (full-bleed portrait pictures; ModalBuyBonus shows a band of each as its ticket scene) and the
-    three loading-screen feature cards (960x720, FeatureIntro; the game writes nothing on them, geometry.card2 = [] and
-    card3.total = null, house-rules E1)"""
+    three loading-screen feature cards (960x720, FeatureIntro; the game writes nothing on cards 1-2, geometry.card2 = [];
+    on card 3 it writes TOTAL on the painted plaque, card3.total, house-rules E1)"""
     for item, fn in CARD_FILE.items():
         im = delivered(item, CARD_PICK[item])
         if im is not None:
@@ -429,7 +444,10 @@ def cards():
         im.crop((x0, 0, x0 + w, im.height)).resize((960, 720), Image.LANCZOS).save(ART / f'intro_{i}.jpg', quality=90)
     geo = load_json(GEO_PATH)
     geo['card2'] = []
-    geo['card3'] = {**geo.get('card3', {}), 'total': None}
+    # 12-14 AI-feel audit: intro-3 was ordered with a blank midnight-blue enamel plaque the chips flow into (the
+    # running TOTAL), and the game wrote nothing on it, so the card showed an empty sign. The plaque is a clean
+    # plate with margin (house-rules E1 allows numbers there): FeatureIntro writes TOTAL and a value inside it.
+    geo['card3'] = {**geo.get('card3', {}), 'total': card3_plaque(ART / 'intro_3.jpg')}
     GEO_PATH.write_text(json.dumps(geo, indent=1) + '\n')
     # 12-14 v2 buy menu: ALL-STAR REVUE (1,000x) has its own card, ordered on its own (art/2026-12-14-revue-card)
     revue = B1.parent / '2026-12-14-revue-card' / 'delivery' / 'buy-revue-r-a.png'

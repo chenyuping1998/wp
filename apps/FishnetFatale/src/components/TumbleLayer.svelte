@@ -165,8 +165,8 @@
 				})),
 			});
 		}
-		// hold, then each winner turns into a white light ball that swells while
-		// its frame fades, then bursts gold
+		// hold, then each winner lights up under a warm halo that swells while
+		// its frame fades, then bursts
 		if (timing.restMs > 0) { await sleep(timing.restMs); if (!current()) return; }
 		const lit = explodingSymbols.map((pos) => ({ x: getSymbolX(pos.reel), y: slotY(pos.row) }));
 		const glowIn = timing.flashMs / 3;
@@ -245,14 +245,13 @@
 		{#each flash.cells as cell, i (i)}
 			{@const out = flash.out ?? 0}
 			<Container x={cell.x} y={cell.y}>
-				<!-- the halo: wide and soft, thrown out further by the burst -->
-				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={0xffe3a0}
-					width={SYMBOL_SIZE * (0.95 + 0.4 * flash.swell + 0.8 * out)} height={SYMBOL_SIZE * (0.95 + 0.4 * flash.swell + 0.8 * out)}
-					alpha={flash.alpha * (0.3 + 0.25 * flash.swell)} />
-				<!-- the ball: a bright core that swells with the symbol -->
-				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={0xfffaf0}
-					width={SYMBOL_SIZE * (0.6 + 0.3 * flash.swell)} height={SYMBOL_SIZE * (0.6 + 0.3 * flash.swell)}
-					alpha={flash.alpha * (0.6 + 0.3 * flash.swell)} />
+				<!-- the halo: wide and soft, thrown out further by the burst. Self-check 12-14 (AI-feel audit): a near-white
+				     additive core (0.6-0.9) on top of it saturated the silver lows to a flat white disc before the burst
+				     (the 11-12 review's "washed pale" again). The core is gone; the warm halo alone lights the symbol, which
+				     stays readable until it bursts, and only the burst (symbol gone) throws the light out wide. -->
+				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={0xffcf86}
+					width={SYMBOL_SIZE * (1.05 + 0.35 * flash.swell + 0.9 * out)} height={SYMBOL_SIZE * (1.05 + 0.35 * flash.swell + 0.9 * out)}
+					alpha={flash.alpha * (out > 0 ? 0.5 : 0.16 + 0.14 * flash.swell)} />
 			</Container>
 		{/each}
 	{/if}
