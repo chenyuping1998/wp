@@ -1,8 +1,8 @@
 {
  "tool": "bar_audit.mjs",
- "measured_at": "2026-12-14T04:59:09.608Z",
+ "measured_at": "2026-12-14T05:18:07.871Z",
  "frontend": "/Users/stone/stake-engine/upload/FishnetFatale/frontend",
- "frontend_tree_sha256": "7cfaa0cafa84464225379f323e12235f77f09a19f8fed284026e5433b5d8b0d9",
+ "frontend_tree_sha256": "24e0f671dd3ff177b00f472681bf7ab34b2c105796c99094bbad3f735b2719c7",
  "need_buy": true,
  "thresholds": {
   "1000x452": {
