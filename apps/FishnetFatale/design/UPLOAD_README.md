@@ -2,10 +2,11 @@
 
 發行範圍：Only on Stake
 
-Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v7 (front v4 = the AI-feel
+Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v8 (front v4 = the AI-feel
 audit fixes, v5 = uncut free-spins panels and the portrait intro card 3 value, v6 = low symbols lifted into the palette,
 v7 = the Scatter reads at a glance (SCATTER word centred, hot-pink neon plate) and smoother hand-drawn cast acts
-(63 extra in-betweens, 50-100 ms holds)). Re-plan after publishing: 0 differences. Store thumbnail and cover were
+(63 extra in-betweens, 50-100 ms holds), v8 = a see-through hole closed on the singer's glove wrist in two
+cheer drawings). Re-plan after publishing: 0 differences. Store thumbnail and cover were
 uploaded in Studio on 12-14 (In review there). Not submitted for review.
 
 ## What this package is
