@@ -26,15 +26,15 @@
   },
   "transform": {
    "minX": -574.0,
-   "maxX": 489.0,
-   "minY": -1465.0,
+   "maxX": 498.0,
+   "minY": -1467.0,
    "maxY": 41.0
   },
   "win_big": {
    "minX": -436.0,
    "maxX": 405.0,
    "minY": -1453.0,
-   "maxY": 40.0
+   "maxY": 41.0
   },
   "win_big_loop": {
    "minX": -436.0,
@@ -43,7 +43,7 @@
    "maxY": 40.0
   },
   "win_big_end": {
-   "minX": -440.0,
+   "minX": -446.0,
    "maxX": 423.0,
    "minY": -1444.0,
    "maxY": 41.0

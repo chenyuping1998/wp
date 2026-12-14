@@ -60,8 +60,12 @@ checks() {
   [[ -n "$hosts" ]] && { print "  FAIL: dev hosts in the upload frontend: $hosts"; fail=1; }
   rg -q "TM and © 2026 Engine\." $OUT/frontend \
     || { print "  FAIL: the dictated disclaimer line is missing or reworded"; fail=1; }
-  grep -rqE "2\.5e4|25000" $OUT/frontend/_app 2>/dev/null \
+  # 12-14: the minifier writes the cap as max_win:25e3; the old pattern ("2.5e4|25000") only ever passed because two
+  # timing numbers in castDrawnData.ts happened to contain "25000" — look for the cap itself on every mode
+  grep -rqE "max_win:(25e3|25000|2\.5e4)[,}]" $OUT/frontend/_app 2>/dev/null \
     || { print "  FAIL: 25,000x cap not present in the shipped bundle"; fail=1; }
+  [[ $(grep -rhoE "max_win:[0-9.e]+" $OUT/frontend/_app 2>/dev/null | sort -u | wc -l) -eq 1 ]] \
+    || { print "  FAIL: modes disagree on max_win in the shipped bundle"; fail=1; }
   # the shipped cast is the packed final revision (AGENTS.md: same final revision everywhere). Fishnet Fatale keeps its
   # own manifest at design/cast_fishnet/runtime-manifest.json (build_runtime.py); a missing one FAILS (the Delft cast
   # must never pass as ours)
