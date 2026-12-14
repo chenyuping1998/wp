@@ -218,6 +218,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 		 *  holds it up (win_big -> win_big_loop); reduced motion shows the raised pose still. */
 		celebrate() {
 			if (disposed || inspection) return;
+			cheering = false; // the held big-win pose is not a cheer: reset() must still bring it down
 			state.clearTracks(); skeleton.setupPose();
 			if (reduced) { state.setAnimation(0, 'win_big_loop', true); update(0); return; }
 			state.setAnimation(0, 'win_big', false); state.addAnimation(0, 'win_big_loop', true, 0); update(0);
@@ -228,6 +229,10 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 			silhouetteOn = false; applyTint();
 			const name = state.tracks[0]?.animation?.name;
 			if (name === 'cast' || name === 'transform') return; // let the act finish into idle
+			// 12-14 (Stone: "the character frames are too choppy"): the next reveal / the win display's end sent 'rest'
+			// mid-cheer and the figure popped from arms-up straight to the rest drawing; the cheer is queued into idle
+			// already (~1.4 s), so let it come down. A cast / ready / transform still cuts it softly (CHEER_CUT_MIX).
+			if (cheering && name && CHEER_CLIPS.has(name)) return;
 			state.clearTracks(); skeleton.setupPose(); toIdle(); update(0);
 		},
 		/** Release point (prop tip) in the parent's space, for the bolt and pearl effects. */
