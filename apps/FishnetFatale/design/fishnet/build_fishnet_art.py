@@ -438,6 +438,15 @@ def cards():
             im.resize((640, 960), Image.LANCZOS).save(ART / fn, quality=90)
     for i, item in enumerate(('intro-1-r', 'intro-2-r', 'intro-3'), 1):   # E2 redos: intro-1 drew a showgirl, intro-2 cherries and a 7
         im = delivered(item, CARD_PICK[item])
+        # 12-15 C7 board (art/2026-12-15-intro-c7): card 1 redrawn with the flat painted cards (b keeps the shattering
+        # shoes as separate cards; a fused them into one slab)
+        # 12-15 bust B (art/2026-12-15-bust/intro, Stone 「再大一點」→ B): cards 2 (the C7 board b) and 3 keep their
+        # own pixels except the chest, pasted from the repaint b (intro/tools/paste_chest.py)
+        c7 = {1: B1.parent / '2026-12-15-intro-c7' / 'delivery' / 'intro-1-c7-b.png',
+              2: B1.parent / '2026-12-15-bust' / 'intro' / 'paste' / 'intro-2-b.png',
+              3: B1.parent / '2026-12-15-bust' / 'intro' / 'paste' / 'intro-3-b.png'}.get(i)
+        if c7 is not None and c7.exists():
+            im = Image.open(c7).convert('RGB')
         if im is None:
             continue
         # 1536x1024 (3:2) -> 960x720 (4:3): crop the sides evenly (the prompt kept everything inside the middle)

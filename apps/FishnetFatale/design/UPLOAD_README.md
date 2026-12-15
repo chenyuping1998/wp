@@ -2,12 +2,15 @@
 
 發行範圍：Only on Stake
 
-Platform state 2026-12-14: the platform HAS been updated. PUBLISHED math v2 + front v8 (front v4 = the AI-feel
+Platform state 2026-12-16: the platform HAS been updated. PUBLISHED math v2 + front v10 (front v4 = the AI-feel
 audit fixes, v5 = uncut free-spins panels and the portrait intro card 3 value, v6 = low symbols lifted into the palette,
 v7 = the Scatter reads at a glance (SCATTER word centred, hot-pink neon plate) and smoother hand-drawn cast acts
 (63 extra in-betweens, 50-100 ms holds), v8 = a see-through hole closed on the singer's glove wrist in two
-cheer drawings). Re-plan after publishing: 0 differences. Store thumbnail and cover were
-uploaded in Studio on 12-14 (In review there). Not submitted for review.
+cheer drawings, v9 = flat painted cards on the board, a small hand-drawn act every spin and a win warm-up,
+v10 = both cast with a fuller bust (costume still fully covers it): every hand-drawn act, the idle rig, intro cards
+2 and 3; intro card 1 and 2 redrawn on the flat-card board). Re-plan after publishing: 0 differences. The store
+thumbnail and cover in this folder were rebuilt with the new cast; Studio's store art is placed by hand and still
+shows the 12-14 art until it is replaced there. Not submitted for review.
 
 ## What this package is
 

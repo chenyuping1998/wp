@@ -2,7 +2,7 @@
   "mg": {
     "who": "headliner",
     "atlas": "static/assets/sprites/dragonCast/mg-atlas.png",
-    "atlasSha256": "c3a98389191bd7e42d11170e8a3a6afe5ec0dc51fe834c9cd3cc2d8708dec6a4",
+    "atlasSha256": "9f20a8c2b698391fe71100877517619e92209ae28e988f8d90a23b8acab0d00b",
     "page": 2048,
     "scale": 1.0,
     "spine": "/Users/stone/stake-engine/new-games/fishnet-fatale/art/cast/headliner/export/headliner.json",
@@ -15,13 +15,13 @@
       "slot": "hand_r",
       "drawing": "hand_r_open",
       "bone": "handF",
-      "x": 717,
-      "y": 440,
+      "x": 710,
+      "y": 463,
       "wrist": [
         683.0,
         506.0
       ],
-      "palmRadius": 19.7
+      "palmRadius": 20.2
     },
     "restBBox": [
       242,
@@ -29,12 +29,12 @@
       767,
       1496
     ],
-    "usedPixels": 763962
+    "usedPixels": 772767
   },
   "fg": {
     "who": "singer",
     "atlas": "static/assets/sprites/dragonCast/fg-atlas.png",
-    "atlasSha256": "abd7b2d0872345b7318f2a2ab1566a2555789708c066fa39e4dfa4301ff27acf",
+    "atlasSha256": "8898cfe6e2609dd1063036070a9652199fe040156ac1d37bc72e878b4b6118b5",
     "page": 2048,
     "scale": 1.0,
     "spine": "/Users/stone/stake-engine/new-games/fishnet-fatale/art/cast/singer/export/singer.json",
@@ -53,7 +53,7 @@
         748.0,
         362.0
       ],
-      "palmRadius": 33.6
+      "palmRadius": 34.2
     },
     "restBBox": [
       220,
@@ -61,6 +61,6 @@
       820,
       1493
     ],
-    "usedPixels": 1127920
+    "usedPixels": 1131853
   }
 }
