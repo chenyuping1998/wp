@@ -10,6 +10,7 @@
 	import SymbolArtMesh from './SymbolArtMesh.svelte';
 	import { SYMBOL_INFO_MAP } from '../game/constants';
 	import { hasFrameAct, frameActKey, frameActMs, frameActPace, frameActRunningSince, noteFrameActStart } from '../game/symbolFrameAct';
+	import { cardKey } from '../game/symbolCards';
 
 	/**
 	 * A winner acting for the whole mark (天使奧丁: gold frame 1.47 s + the symbol's own win
@@ -61,6 +62,8 @@
 	const artKey = $derived(actKey ?? (drawn && restKey ? restKey : props.symbolInfo.assetKey));
 	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
+	// 12-15 (C7): the lit card stays put under the acting winner (game/symbolCards.ts); only a win lights a cell
+	const winCard = cardKey(props.name, true);
 	// the glow: in with the pop, a slow breathe, and up again as the symbol gathers
 	const glow = $derived(
 		scatter ? 0 : clamp01(action / 0.1) * (0.4 + 0.12 * Math.sin(action * Math.PI * 4)) + clamp01((action - 0.8) / 0.2) * 0.25,
@@ -94,6 +97,9 @@
 			blendMode="add"
 			alpha={glow}
 		/>
+	{/if}
+	{#if winCard}
+		<Sprite key={winCard} anchor={0.5} {width} {height} />
 	{/if}
 	<SymbolArtMesh name={props.name} assetKey={artKey} progress={action} {width} {height} />
 	{#each sparks as s}

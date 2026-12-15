@@ -7,13 +7,14 @@
 	import config from '../../game/config';
 	import assets from '../../game/assets';
 	import { socialTerms } from '../../game/socialTerms';
+	import { cardKey } from '../../game/symbolCards';
 
 	// Social play forbids gambling terminology; the shared map lives in
 	// game/socialTerms so this page and the rules page cannot drift apart.
 	const T = socialTerms();
 
 	type PayTier = { label: string; value: number };
-	type PayRow = { name: string; img: string; label: string; tiers: PayTier[] };
+	type PayRow = { name: string; img: string; card: string; label: string; tiers: PayTier[] };
 
 	const SYMBOL_ASSET: Record<string, keyof typeof assets> = {
 		H1: 'mgH1',
@@ -90,7 +91,11 @@
 			const [count, value] = Object.entries(entry)[0];
 			return { count: Number(count), value: Number(value) };
 		});
-		return { name, img: imgSrc(name), label: SYMBOL_LABEL[name] ?? name, tiers: collapseTiers(pays) };
+		// 12-15 (C7): each symbol on its own painted board card, as on the board (the silver horseshoe and the champagne
+		// diamond, bare, all but vanished on the cream row)
+		const key = cardKey(name);
+		const card = key ? ((assets as Record<string, { src?: string }>)[key]?.src ?? '') : '';
+		return { name, img: imgSrc(name), card, label: SYMBOL_LABEL[name] ?? name, tiers: collapseTiers(pays) };
 	});
 
 	// Illustrative counts, NOT shapes: each example is a deliberately scattered
@@ -132,7 +137,10 @@
 					<div class="wp-row" style="animation-delay: {i * 40}ms">
 						<div class="wp-symbol">
 							{#if row.img}
-								<img src={row.img} alt={row.label} />
+								<!-- 12-15 (C7): on its board card; the suits a little larger than on the board (55 % of the cell) -->
+								<span class="wp-icon" class:carded={!!row.card} style:background-image={row.card ? `url(${row.card})` : undefined}>
+									<img src={row.img} alt={row.label} class:low={row.name.startsWith('L')} />
+								</span>
 							{/if}
 							<span class="wp-symbol-name">{row.label}</span>
 						</div>
@@ -295,6 +303,23 @@
 			width: 3rem;
 			height: 3rem;
 			object-fit: contain;
+		}
+		img.low {
+			transform: scale(1.2);
+		}
+		.wp-icon {
+			display: inline-flex;
+			flex: none;
+			border-radius: 0.4rem;
+		}
+		.wp-icon.carded {
+			background-size: 100% 100%;
+			box-shadow: 0 1px 2px rgba(14, 21, 48, 0.35);
+		}
+		/* the board tile's proportions (512 x 462), so neither the card nor the drawing is squeezed */
+		.wp-icon.carded img {
+			width: 3.32rem;
+			height: 3rem;
 		}
 	}
 

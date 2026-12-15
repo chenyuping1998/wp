@@ -9,6 +9,7 @@
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import FeatureIntro from './FeatureIntro.svelte';
+	import WinWarm from './WinWarm.svelte';
 	import BarSlice from './ui/BarSlice.svelte';
 	import { BAR_KIT } from '../game/barKit';
 	import { BACKGROUND_SIZE } from '../game/backgroundMotion';
@@ -114,6 +115,11 @@
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
 	<FeatureIntro />
 </FadeContainer>
+
+<!-- 12-15: the first win's GPU setup happens here, on the still intro cards, not 2 s into the first round (WinWarm) -->
+{#if loadingType === 'start' && context.stateApp.loaded}
+	<WinWarm />
+{/if}
 
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
 	<PressToContinue fontFamily={TITLE_FONT} onpress={() => (loadingType = 'transition')} />

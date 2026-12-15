@@ -5,6 +5,9 @@ export const medusaAnimations = {
 	react_small: { durationMs: 800 },
 	// review 2026-11-19: the side figure's cheer (dragonCastScene CHEER_REQUESTS)
 	cheer: { durationMs: 1400 },
+	// 12-15 (Stone: 「加一段手繪每手小動作」): a small hand-drawn act at the start of every round with no chip
+	// (dragonCastScene SPIN_REQUESTS; the headliner waves and winks, the singer snaps to the beat)
+	spin: { durationMs: 850 },
 	gaze: {
 		durationMs: 800,
 		handAtMs: 100,

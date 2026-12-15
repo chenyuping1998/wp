@@ -12,8 +12,9 @@ type FrameGeometry = (typeof geometry.frame)['mg'];
  */
 // frame bar width on screen: the side bar is ~66 px of the art, drawn at half size
 const FRAME_SCALE = 0.5;
-// the jade well behind the symbols, light enough for the pale v3 tiles to keep their edge
-const WELL_FILL = 0xe6eee6;
+// the well behind the cards (only seen if its painting has not loaded): 12-15 (C7) the painted well is the plain
+// navy of the approved mock (art/2026-12-15-board-c7/tools/build_well.py: the old cell rings taken out), so this matches it
+const WELL_FILL = 0x0b1631;
 const WELL_ALPHA = 0.9;
 
 function frameSprite(texture: Texture, g: FrameGeometry, width: number, height: number) {

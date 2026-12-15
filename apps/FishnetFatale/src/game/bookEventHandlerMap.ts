@@ -151,6 +151,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const revealBoard = bookEvent.board.map(withPearls);
 		const pearls = visiblePearls(bookEvent.board);
 		if (pearls > 0) eventEmitter.broadcast({ type: 'hypnoWatchReveal', pace: currentPace(), count: pearls, top: topPearl(bookEvent.board) });
+		// 12-15: 73% of base rounds had no chip and no 2x win, so the figure only breathed through them (book-weighted,
+		// math v2). Every chip-less round now opens with her small hand-drawn act (dragonCastScene 'spin').
+		else eventEmitter.broadcast({ type: 'medusaAction', animation: 'spin' });
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 		// reference: a free spin empties its board like a base spin, reel by reel left to right
 		// (the shared spin would drop the whole board at once); a base spin already did this
@@ -377,7 +380,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_freespin' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });
 		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
-		eventEmitter.broadcast({ type: 'medusaAction', animation: 'react_small' });
+		eventEmitter.broadcast({ type: 'medusaAction', animation: 'cheer' }); // 12-15: was react_small, which this rig never played
 		await Promise.all(
 			bookEvent.positions.map(async (position, index) => {
 				await waitForTimeout(index * 120);

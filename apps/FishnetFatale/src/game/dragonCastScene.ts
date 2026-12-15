@@ -64,10 +64,15 @@ const SILHOUETTE = { tint: 0x2c4652, alpha: 0.45 };
 // only the explicit 'cheer' (a win, a gem collect): the free-game trigger is followed within a second by the
 // ready wind-up, which would cut a raised staff. ~1.4 s in all, so it is down before a tumble's refill cast; a cast /
 // ready / transform that still arrives mid-cheer blends over CHEER_CUT_MIX instead of the 0.12 s default.
-const CHEER_REQUESTS = new Set(['cheer']);
+// 12-15: the free game opening (fg_trigger, as the portal reveals the lounge) cheers too; it used to play nothing.
+const CHEER_REQUESTS = new Set(['cheer', 'fg_trigger']);
+// 12-15 (Stone 「加一段手繪每手小動作」): a round with no chip opens with a small upper-body act (headliner: a wave and
+// a wink; singer: snapping to the beat). It plays on the rig's spare 0.85 s clip `cast_empty` (nothing else asks for
+// it since the Delft priestess's stand-in went), whose drawings export_game.py now takes from the `spin` move.
+const SPIN_REQUESTS = new Set(['spin']);
 const CHEER_RATE = { up: 1.8, down: 1.6 };
 const CHEER_CUT_MIX = 0.22;
-const CHEER_CLIPS = new Set(['win_big', 'win_big_end', 'cast_empty']);
+const CHEER_CLIPS = new Set(['win_big', 'win_big_end']);
 
 export function createDragonCastScene(texture: Texture, kind: DragonCastKind, opts: { devHandle?: boolean; drawnTexture?: (key: string) => Texture | undefined } = {}) {
 	const cast = CAST[kind], rig = cast.rig, atlas = cast.atlas;
@@ -201,13 +206,24 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 				softly(state.setAnimation(0, 'ready', false)); state.addAnimation(0, 'ready_loop', true, 0); return true;
 			}
 			if (TRANSFORM_REQUESTS.has(request)) { softly(state.setAnimation(0, 'transform', false)); state.addAnimation(0, 'idle', true, 0); return true; }
-			if (CHEER_REQUESTS.has(request)) {
-				// only from rest: never cut a cast, a wind-up or a transform
+			if (SPIN_REQUESTS.has(request)) {
+				// only from rest: a cheer still coming down from the last round, a cast or a wind-up is never cut
 				if (current && current !== 'idle') return false;
+				state.setAnimation(0, 'cast_empty', false); state.addAnimation(0, 'idle', true, 0); return true;
+			}
+			if (CHEER_REQUESTS.has(request)) {
+				// only from rest or from the small round-start act: never cut a cast, a wind-up or a transform
+				const act = current === 'cast_empty' ? state.tracks[0] : null;
+				if (current && current !== 'idle' && !act) return false;
 				// Fishnet Fatale 12-13: both figures cheer with their own hand-drawn win act (the Delft priestess's
 				// cast_empty stand-in for a rig win_big_end with sleeve fragments is gone with that rig)
 				cheering = true;
-				const up = state.setAnimation(0, 'win_big', false); up.timeScale = CHEER_RATE.up;
+				// 12-15: a win can land inside the 0.85 s round-start act (turbo, a quick first tumble). Drawn clips
+				// switch drawing to drawing with no blend, so cutting it would jump from mid-wave to the cheer: the cheer
+				// takes the idle's place in the queue and starts as the act ends (at most 0.85 s late)
+				if (act) state.clearNext(act);
+				const up = act ? state.addAnimation(0, 'win_big', false, 0) : state.setAnimation(0, 'win_big', false);
+				up.timeScale = CHEER_RATE.up;
 				const down = state.addAnimation(0, 'win_big_end', false, 0); down.timeScale = CHEER_RATE.down;
 				state.addAnimation(0, 'idle', true, 0);
 				return true;
@@ -228,7 +244,7 @@ export function createDragonCastScene(texture: Texture, kind: DragonCastKind, op
 			if (inspection) return;
 			silhouetteOn = false; applyTint();
 			const name = state.tracks[0]?.animation?.name;
-			if (name === 'cast' || name === 'transform') return; // let the act finish into idle
+			if (name === 'cast' || name === 'cast_empty' || name === 'transform') return; // let the act finish into idle
 			// 12-14 (Stone: "the character frames are too choppy"): the next reveal / the win display's end sent 'rest'
 			// mid-cheer and the figure popped from arms-up straight to the rest drawing; the cheer is queued into idle
 			// already (~1.4 s), so let it come down. A cast / ready / transform still cuts it softly (CHEER_CUT_MIX).
