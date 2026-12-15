@@ -1,10 +1,10 @@
 {
  "tool": "bar_audit.mjs",
- "measured_at": "2026-12-14T15:42:04.691Z",
+ "measured_at": "2026-12-15T09:07:15.487Z",
  "frontend": "/Users/stone/stake-engine/upload/FishnetFatale/frontend",
- "frontend_tree_sha256": "90e072988b93ae5f544052a8704e886cf2fd2a279a3b153b47c5742a67b70845",
+ "frontend_tree_sha256": "56397ab418e242f837e702d39d06d074fa995e2ff558d44499ad4253f3623946",
  "need_buy": true,
- "fixed_wait": true,
+ "fixed_wait": false,
  "thresholds": {
   "1000x452": {
    "caption": 8,
@@ -49,7 +49,7 @@
     "text": "BUY",
     "cap": 8.7
    },
-   "load_ms": 14000,
+   "load_ms": 5459,
    "zone": [
     {
      "text": "BUY",
@@ -150,7 +150,7 @@
     "text": "BUY",
     "cap": 6.97
    },
-   "load_ms": 14000,
+   "load_ms": 5350,
    "zone": [
     {
      "text": "BUY",
@@ -251,7 +251,7 @@
     "text": "BUY",
     "cap": 20.78
    },
-   "load_ms": 14000,
+   "load_ms": 5253,
    "zone": [
     {
      "text": "BUY",
