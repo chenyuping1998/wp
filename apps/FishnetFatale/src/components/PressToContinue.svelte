@@ -51,8 +51,9 @@
 	const xPosition = $derived(props.x ?? context.stateLayoutDerived.mainLayout().width * 0.5);
 	const fontSize = $derived.by(() => {
 		const width = context.stateLayoutDerived.mainLayout().width;
-		// room either side of the line's centre, less a margin for the shadow
-		const room = 2 * Math.min(xPosition, width - xPosition) - 24;
+		// room either side of the line's centre, less a visible margin (at the full width less 24 the Polish line still ran
+		// edge to edge on a 390 px phone, 2 px from each side)
+		const room = 2 * Math.min(xPosition, width - xPosition) * 0.92 - 24;
 		const measured = CanvasTextMetrics.measureText(label, new TextStyle({ ...style, fontSize: FONT_SIZE })).width;
 		return measured > room && room > 0 ? Math.floor((FONT_SIZE * room) / measured * 2) / 2 : FONT_SIZE;
 	});
