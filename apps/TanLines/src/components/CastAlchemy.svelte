@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
-	 * One cast figure standing in the band beside the board (2026-11-10): the old
-	 * alchemist in the main game, the homunculus in the free games. Spine 4.3
+	 * One cast figure standing in the band beside the board: the ace hitter in the
+	 * main game, the final-rival captain in the free games (Tan Lines). Spine 4.3
 	 * rigs from spine-motion-kit (stand34 robe template, flask motion set) run on
 	 * the vendored 4.3 runtime (game/castSpine43.ts); nothing is baked.
 	 *
@@ -12,10 +12,15 @@
 	 *   transBack  fades back in on trans_back → idle
 	 *   win01…03   win_01 / win_02 / win_025 / win_03 → idle (a rig without the
 	 *              clip plays the nearest it has)
+	 * A cue whose clip the rig lacks leaves the idle running (Tan Lines, Approach A:
+	 * the rigs carry the idle alone; the spike and the wins come later as drawn
+	 * frames). Without trans_out the figure still leaves at
+	 * REF_TIMING.transOutDissolve, where `cast_release` would fire.
 	 */
 	import { AlphaFilter, Graphics, type Texture } from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
-	import { featureTimeScale } from '../game/timeScale';
+	import { featureScaled, featureTimeScale } from '../game/timeScale';
+	import { REF_TIMING } from '../game/refTiming';
 
 	import { getContext } from '../game/context';
 	import { CastSpine43 } from '../game/castSpine43';
@@ -59,6 +64,8 @@
 	let clips = new Set<string>();
 	let targetAlpha = 1;
 	let secondSet = false;
+	/** performance.now() at which the figure leaves when the rig has no trans_out to fire `cast_release` */
+	let releaseAt: number | null = null;
 
 	$effect(() => {
 		const who = props.who;
@@ -76,6 +83,10 @@
 			if (!mounted) return;
 			const now = performance.now();
 			const dt = Math.min(0.1, (now - last) / 1000);
+			if (releaseAt !== null && now >= releaseAt) {
+				releaseAt = null;
+				targetAlpha = 0;
+			}
 			last = now;
 			// the reference plays its cast videos at full length in turbo too (timeScale.ts)
 			mounted.state.timeScale = mounted.current() === 'idle' ? 1 : featureTimeScale();
@@ -139,15 +150,17 @@
 				secondSet = stateGame.gameType === 'freegame' && has('trans_in_02') && stateGame.spinRandom() < 0.5;
 				const s = secondSet ? '_02' : '';
 				targetAlpha = 1;
-				figure.play(`trans_in${s}`, [`trans_loop${s}`]);
+				if (has(`trans_in${s}`)) figure.play(`trans_in${s}`, [`trans_loop${s}`]);
 				break;
 			}
 			case 'transOut':
-				figure.play(`trans_out${set}`, []);
+				if (has(`trans_out${set}`)) figure.play(`trans_out${set}`, []);
+				else releaseAt = performance.now() + featureScaled(REF_TIMING.transOutDissolve * 1000);
 				break;
 			case 'transBack':
+				releaseAt = null;
 				targetAlpha = 1;
-				figure.play('trans_back', ['idle'], false, true);
+				if (has('trans_back')) figure.play('trans_back', ['idle'], false, true);
 				break;
 			case 'win01':
 			case 'win02':

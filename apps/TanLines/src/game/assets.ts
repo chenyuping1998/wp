@@ -118,17 +118,17 @@ export default {
 		preload: true,
 	},
 
-	// The cast as Spine 4.3 rigs (spine-motion-kit, 2026-11-10): design/build_game_cast.py
-	// packs each figure's drawings into one sheet; frames are wa43mg_* / wa43fg_*.
+	// The cast as Spine 4.3 rigs (spine-motion-kit stand34, Tan Lines 12-16): design/build_game_cast.py
+	// packs each figure's drawings into one sheet; frames are tl43ace_* / tl43cap_*.
 	// The rigs themselves (castSpine43/<who>/cast.json) are fetched by game/castRig43.ts.
-	waCast43Alchemist: {
+	tlCast43Ace: {
 		type: 'sprites',
-		src: new URL('../../assets/castSpine43/alchemist/cast_atlas.json', import.meta.url).href,
+		src: new URL('../../assets/castSpine43/ace/cast_atlas.json', import.meta.url).href,
 		preload: true,
 	},
-	waCast43Homunculus: {
+	tlCast43Captain: {
 		type: 'sprites',
-		src: new URL('../../assets/castSpine43/homunculus/cast_atlas.json', import.meta.url).href,
+		src: new URL('../../assets/castSpine43/captain/cast_atlas.json', import.meta.url).href,
 		preload: true,
 	},
 

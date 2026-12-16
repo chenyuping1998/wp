@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
-"""Wild Alchemy cast → game assets (Spine 4.3, spine-motion-kit output). Ported from Static Shift.
+"""Tan Lines cast → game assets (Spine 4.3, spine-motion-kit stand34 output). Ported from Wild Alchemy.
 
 The kit writes one full-canvas 1024×1536 PNG per attachment. This crops every attachment to its alpha
 box, packs the crops into one atlas per figure (a Pixi `sprites` sheet) and moves each region
 attachment's centre by the crop offset, so the rig draws exactly the same pixels in the same place.
 
-  /Applications/anaconda3/bin/python3 design/build_game_cast.py
+  /Applications/anaconda3/bin/python3 design/build_game_cast.py [ace|captain] [--force]
 
-Inputs (new-games/aurum-tower/art/2026-11-10-characters, stand34 robe template + flask motion set):
-  alchemist   mg/spine_v5/mg.json   + images/   (MG, 7 clips)   2026-11-13 motion v5 (Stake note: animations)
-  homunculus  fg/spine_v5/fg.json   + images/   (FG, 12 clips)  was mg/spine/alchemist.json, fg/spine/homunculus.json
+Ends with the Claude API motion review (house rule B18b, qc-hub/claude-review). Refuses to overwrite a cast.json the
+motion-correction hub has edited since the last export (see guard()).
+
+Inputs (new-games/tan-lines/art/cast, see its 拆層紀錄.md):
+  ace      ace/spine/ace.json         + images/   (MG ace hitter)
+  captain  captain/spine/captain.json + images/   (FG final-rival captain)
 Outputs: static/assets/castSpine43/<who>/{cast.json, cast_atlas.json, cast_atlas.png}
+
+Approach A (as Fishnet Fatale): the game plays only the skeleton IDLE; the big one-shot moves (the spike, the wins,
+the turn) come later as hand-drawn frames. So the exported rig keeps `idle` alone and drops every other kit clip
+(idle_fidget, gaze, react_small, … — never reviewed, and castRig43 measures placement over every clip).
+CastAlchemy keeps the idle running through a cue whose clip the rig lacks (restarting an idle copy on every win
+snapped the ponytail back to frame 0, and turbo sped it up); trans_out without a clip fades the figure out at
+REF_TIMING.transOutDissolve, as the `cast_release` event would.
 """
 import hashlib, json, math, os, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, '..'))
-ART = os.path.abspath(os.path.join(APP, '..', '..', '..', 'new-games', 'wild-alchemy', 'art', '2026-11-10-characters'))
+ART = os.path.abspath(os.path.join(APP, '..', '..', '..', 'new-games', 'tan-lines', 'art', 'cast'))
 CAST = {
-    'alchemist': {'rig': 'mg/spine_v5/mg.json', 'prefix': 'wa43mg_'},
-    'homunculus': {'rig': 'fg/spine_v5/fg.json', 'prefix': 'wa43fg_'},
+    'ace': {'rig': 'ace/spine/ace.json', 'prefix': 'tl43ace_'},
+    'captain': {'rig': 'captain/spine/captain.json', 'prefix': 'tl43cap_'},
 }
 PAD = 2          # transparent border kept around each crop (bilinear sampling)
 GAP = 2          # space between crops in the atlas
@@ -53,9 +63,18 @@ def pack(sizes):
     return pos, (ATLAS_W, h2)
 
 
+def idle_only(rig):
+    """The rig with its `idle` clip alone (Approach A); everything else the kit wrote is dropped."""
+    if 'idle' not in rig['animations']:
+        raise SystemExit('rig has no idle clip')
+    rig['animations'] = {'idle': rig['animations']['idle']}
+    rig.pop('events', None)
+    return rig
+
+
 def build(who, cfg):
     rig_path = os.path.join(ART, cfg['rig'])
-    rig = json.load(open(rig_path))
+    rig = idle_only(json.load(open(rig_path)))
     img_dir = os.path.join(os.path.dirname(rig_path), rig['skeleton'].get('images', './images/'))
     if not rig['skeleton']['spine'].startswith('4.3.'):
         raise SystemExit(f'{who}: not a Spine 4.3 rig')
@@ -107,7 +126,8 @@ def build(who, cfg):
     json.dump(sheet, open(os.path.join(out, 'cast_atlas.json'), 'w'), indent=1)
     src_hash = hashlib.sha256(open(rig_path, 'rb').read()).hexdigest()[:16]
     rig['skeleton']['images'] = ''
-    rig['wildAlchemy'] = {'prefix': cfg['prefix'], 'source': cfg['rig'], 'sourceSha256_16': src_hash}
+    rig['tanLines'] = {'prefix': cfg['prefix'], 'source': cfg['rig'], 'sourceSha256_16': src_hash,
+                     'clips': 'idle only (Approach A)'}
     json.dump(rig, open(os.path.join(out, 'cast.json'), 'w'), separators=(',', ':'))
     used = sum(w * h for w, h in sizes.values())
     print(f'{who}: {len(crops)} images → atlas {aw}×{ah} ({used / (aw * ah):.0%} used), rig {src_hash}')
@@ -137,6 +157,37 @@ def verify(who, crops):
         raise SystemExit(f'{who}: crop offsets wrong')
 
 
+# The motion-correction hub (qc-hub, house rule B18a) saves straight into castSpine43/<who>/cast.json. Each export
+# records the hash of what it wrote; a cast.json that no longer matches was edited there, and rebuilding would throw
+# those edits away. Port them into the source (spine-motion qc) first, or pass --force.
+HASHES = os.path.join(HERE, 'cast_export_hashes.json')
+
+
+def guard(who, force):
+    out = os.path.join(APP, 'static', 'assets', 'castSpine43', who, 'cast.json')
+    known = json.load(open(HASHES)).get(who) if os.path.exists(HASHES) else None
+    if force or not known or not os.path.exists(out):
+        return
+    if hashlib.sha256(open(out, 'rb').read()).hexdigest()[:16] != known:
+        raise SystemExit(f'{who}: cast.json was changed after the last export (motion-correction hub?). '
+                         'Port the edits into the source first, or rerun with --force.')
+
+
+def record(who):
+    out = os.path.join(APP, 'static', 'assets', 'castSpine43', who, 'cast.json')
+    known = json.load(open(HASHES)) if os.path.exists(HASHES) else {}
+    known[who] = hashlib.sha256(open(out, 'rb').read()).hexdigest()[:16]
+    json.dump(known, open(HASHES, 'w'), indent=1, sort_keys=True)
+
+
 if __name__ == '__main__':
-    for who in (sys.argv[1:] or CAST):
+    force = '--force' in sys.argv
+    for who in ([a for a in sys.argv[1:] if not a.startswith('--')] or CAST):
+        if who not in CAST:
+            raise SystemExit(f'unknown figure {who} (known: {", ".join(CAST)})')
+        guard(who, force)
         verify(who, build(who, CAST[who]))
+        record(who)
+    # claude-review:after-render
+    import runpy as _claude_runpy
+    _claude_runpy.run_path('/Users/stone/stake-engine/qc-hub/claude-review/render_hook.py')["after_render"](__file__)

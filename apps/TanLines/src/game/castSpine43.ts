@@ -26,7 +26,7 @@ import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
  * flips y, so (0, 0) of the view is the point between the feet.
  */
 
-export type CastRig = { skeleton: { spine: string }; wildAlchemy: { prefix: string } };
+export type CastRig = { skeleton: { spine: string }; tanLines: { prefix: string } };
 /** a box in skeleton units, y UP */
 export type CastBox = { minX: number; maxX: number; minY: number; maxY: number };
 
@@ -136,7 +136,7 @@ export class CastSpine43 {
 		}
 		const sources = new Map<unknown, Texture>();
 		for (const { slotIndex, attachment } of regionAttachments(this.skeleton)) {
-			const name = json.wildAlchemy.prefix + attachment.name;
+			const name = json.tanLines.prefix + attachment.name;
 			const frame = texture(name);
 			if (!frame) throw new Error(`Missing cast texture ${name}`);
 			// One texture per atlas page; the UVs pick the frame out of it.

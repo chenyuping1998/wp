@@ -17,7 +17,7 @@
     std.width * 0.5 + ((xInGameBox - box.width * 0.5) * box.scale) / std.scale;
 
   const who = "guy" as const;
-  const castWho = $derived(stateGame.gameType === "freegame" ? ("homunculus" as const) : ("alchemist" as const));
+  const castWho = $derived(stateGame.gameType === "freegame" ? ("captain" as const) : ("ace" as const));
 
   // BoardFrame.svelte: the housing's ink edge is 1.12x the reels (nine-sliced
   // frames/board.png, 2026-11-10); FRAME_SCALE x FRAME_INK is that edge.
@@ -57,8 +57,8 @@
   );
 </script>
 
-<!-- One figure, on the board's right, facing it: the alchemist in the main
-     game, the homunculus in the free games (house rule: two different cast). -->
+<!-- One figure, on the board's right, facing it (both masters face left): the ace in
+     the main game, the final-rival captain in the free games (house rule: two different cast). -->
 {#key castWho}
   {#if !stateGame.featureSplashShow && hasSideBand}
     <CastAlchemy who={castWho} {topY} {height} innerEdge={castEdge} />

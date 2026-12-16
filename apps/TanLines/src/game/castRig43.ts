@@ -4,9 +4,9 @@ import { measureClip, readCastData, type CastRig } from './castSpine43';
 /**
  * The two cast rigs (SPEC §4, house rule: one figure for the main game, a
  * different one for the free games). Packed by design/build_game_cast.py from
- * new-games/wild-alchemy/art/2026-11-10-characters/<mg|fg>/spine.
+ * new-games/tan-lines/art/cast/<ace|captain>/spine (Tan Lines, 12-16).
  */
-export type CastWho = 'alchemist' | 'homunculus';
+export type CastWho = 'ace' | 'captain';
 
 /** Skeleton-unit extents a placement needs (y UP, feet on 0, board on the left). */
 export type CastMeasure = {
@@ -21,10 +21,10 @@ export type CastMeasure = {
 export type CastLoaded = { rig: CastRig; data: SkeletonData; measure: CastMeasure; clips: Set<string> };
 
 const RIG_URL: Record<CastWho, string> = {
-	alchemist: new URL('../../assets/castSpine43/alchemist/cast.json', import.meta.url).href,
-	homunculus: new URL('../../assets/castSpine43/homunculus/cast.json', import.meta.url).href,
+	ace: new URL('../../assets/castSpine43/ace/cast.json', import.meta.url).href,
+	captain: new URL('../../assets/castSpine43/captain/cast.json', import.meta.url).href,
 };
-export const CAST_PREFIX: Record<CastWho, string> = { alchemist: 'wa43mg_', homunculus: 'wa43fg_' };
+export const CAST_PREFIX: Record<CastWho, string> = { ace: 'tl43ace_', captain: 'tl43cap_' };
 
 const loads = new Map<CastWho, Promise<CastLoaded>>();
 /** The rig, parsed and measured once per figure for the whole session. */
