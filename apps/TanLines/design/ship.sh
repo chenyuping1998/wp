@@ -133,8 +133,8 @@ for f in sorted(glob.glob(os.path.join(src, "books_*.jsonl.zst"))):
     with open(f, "rb") as fh, open(os.path.join(dst, os.path.basename(f)[:-4]), "wb") as oh:
         zstandard.ZstdDecompressor().copy_stream(fh, oh)
 PYEOF
-# TODO(tan-lines math): new-games/tan-lines/qa/regress_books.py must know the four buys, DRAW and POWER SERVE
-python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$REGRESS_TMP"
+# new-games/tan-lines/qa/regress_books.py (12-16): rules + DRAW start step read from the book + POWER SERVE spike on every paid spin
+python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$REGRESS_TMP" --l4-three 0.1
 rm -rf "$REGRESS_TMP"
 
 say "3. rebuild the playtest stub data (reads step 2's output)"
