@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * Review 2026-11-19 (4.0/9, "Poor bet UI bar"): the console was a flat charcoal round-rect while the painted
-	 * obsidian console (dragonArt/bar_strip.png: turquoise mosaic band, gold rim, step-fret ends; gen-order-1112)
+	 * obsidian console (dragonArt/bar_strip.webp: turquoise mosaic band, gold rim, step-fret ends; gen-order-1112)
 	 * sat loaded and unused. This draws that art as a nine-slice over the panel's box, the fret ends and the rims
 	 * at their painted proportions, only the middle stretched.
 	 *

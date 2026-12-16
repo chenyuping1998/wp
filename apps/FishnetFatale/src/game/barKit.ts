@@ -41,30 +41,30 @@ const NO_PAD: Inset = { l: 0, r: 0, t: 0, b: 0 };
 // ── the show's kit (12-13): batch C bar-console-a, cell-plates-a, spin-and-plate-a, buy-tag-b, ui-icons-b,
 // option-controls-a, modal-frame-a, panel-a. Cropped tight: no pad.
 const kitUrl = {
-	console: new URL('../../assets/sprites/fishnetUi/bar_kit/console.png', import.meta.url).href,
-	plate: new URL('../../assets/sprites/fishnetUi/bar_kit/readout_plate.png', import.meta.url).href,
-	plateLit: new URL('../../assets/sprites/fishnetUi/bar_kit/readout_plate_lit.png', import.meta.url).href,
-	round: new URL('../../assets/sprites/fishnetUi/bar_kit/round.png', import.meta.url).href,
-	roundLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_lit.png', import.meta.url).href,
-	roundOn: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.png', import.meta.url).href,
-	roundOnLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on_lit.png', import.meta.url).href,
-	spin: new URL('../../assets/sprites/fishnetUi/bar_kit/spin.png', import.meta.url).href,
-	spinLit: new URL('../../assets/sprites/fishnetUi/bar_kit/spin_lit.png', import.meta.url).href,
-	buy: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.png', import.meta.url).href,
-	buyLit: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag_lit.png', import.meta.url).href,
-	menu: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_menu.png', import.meta.url).href,
-	close: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_close.png', import.meta.url).href,
-	minus: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_minus.png', import.meta.url).href,
-	plus: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_plus.png', import.meta.url).href,
-	auto: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_auto.png', import.meta.url).href,
-	turbo: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_turbo.png', import.meta.url).href,
-	turbo2: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_turbo2.png', import.meta.url).href,
-	info: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_info.png', import.meta.url).href,
-	paytable: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_paytable.png', import.meta.url).href,
-	settings: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_settings.png', import.meta.url).href,
-	sound: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_sound_on.png', import.meta.url).href,
-	music: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_music.png', import.meta.url).href,
-	spinMark: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_spin.png', import.meta.url).href,
+	console: new URL('../../assets/sprites/fishnetUi/bar_kit/console.webp', import.meta.url).href,
+	plate: new URL('../../assets/sprites/fishnetUi/bar_kit/readout_plate.webp', import.meta.url).href,
+	plateLit: new URL('../../assets/sprites/fishnetUi/bar_kit/readout_plate_lit.webp', import.meta.url).href,
+	round: new URL('../../assets/sprites/fishnetUi/bar_kit/round.webp', import.meta.url).href,
+	roundLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_lit.webp', import.meta.url).href,
+	roundOn: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.webp', import.meta.url).href,
+	roundOnLit: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on_lit.webp', import.meta.url).href,
+	spin: new URL('../../assets/sprites/fishnetUi/bar_kit/spin.webp', import.meta.url).href,
+	spinLit: new URL('../../assets/sprites/fishnetUi/bar_kit/spin_lit.webp', import.meta.url).href,
+	buy: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.webp', import.meta.url).href,
+	buyLit: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag_lit.webp', import.meta.url).href,
+	menu: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_menu.webp', import.meta.url).href,
+	close: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_close.webp', import.meta.url).href,
+	minus: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_minus.webp', import.meta.url).href,
+	plus: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_plus.webp', import.meta.url).href,
+	auto: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_auto.webp', import.meta.url).href,
+	turbo: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_turbo.webp', import.meta.url).href,
+	turbo2: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_turbo2.webp', import.meta.url).href,
+	info: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_info.webp', import.meta.url).href,
+	paytable: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_paytable.webp', import.meta.url).href,
+	settings: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_settings.webp', import.meta.url).href,
+	sound: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_sound_on.webp', import.meta.url).href,
+	music: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_music.webp', import.meta.url).href,
+	spinMark: new URL('../../assets/sprites/fishnetUi/bar_kit/icon_spin.webp', import.meta.url).href,
 };
 /** console strip: a chrome pill round a navy enamel strip with a turquoise inner line (the round end caps inside the slice) */
 const console_ = {
@@ -119,11 +119,11 @@ const icon = (name: string, src: string) => ({ key: `fnBarIcon_${name}`, src }) 
 
 // ── the bar's pop-ups (menu, autoplay): the show's window frame, option tiles and coral buttons ─────────────────
 const pop = {
-	panel: new URL('../../assets/sprites/fishnetUi/bar_kit/popup.png', import.meta.url).href,
-	tile: new URL('../../assets/sprites/fishnetUi/bar_kit/tile.png', import.meta.url).href,
-	tileSel: new URL('../../assets/sprites/fishnetUi/bar_kit/tile_sel.png', import.meta.url).href,
-	cta: new URL('../../assets/sprites/fishnetUi/bar_kit/cta.png', import.meta.url).href,
-	ctaLit: new URL('../../assets/sprites/fishnetUi/bar_kit/cta_lit.png', import.meta.url).href,
+	panel: new URL('../../assets/sprites/fishnetUi/bar_kit/popup.webp', import.meta.url).href,
+	tile: new URL('../../assets/sprites/fishnetUi/bar_kit/tile.webp', import.meta.url).href,
+	tileSel: new URL('../../assets/sprites/fishnetUi/bar_kit/tile_sel.webp', import.meta.url).href,
+	cta: new URL('../../assets/sprites/fishnetUi/bar_kit/cta.webp', import.meta.url).href,
+	ctaLit: new URL('../../assets/sprites/fishnetUi/bar_kit/cta_lit.webp', import.meta.url).href,
 };
 /** the pop-up frame: chrome band, turquoise sequin trim, chrome starbursts on the corners, a navy field */
 const popPanel = { key: 'fnPopPanel', src: pop.panel, size: [640, 456] as [number, number], pad: NO_PAD, slice: { l: 92, r: 92, t: 92, b: 92 }, field: { l: 41, r: 41, t: 46, b: 48 } };
@@ -136,11 +136,11 @@ const popCtaLit = { ...popCta, key: 'fnPopCtaLit', src: pop.ctaLit };
 /** the menu's volume sliders: a navy groove and its turquoise fill in chrome rims (round ends inside the slice), a
  * chrome knob with a rhinestone; drawn at the slider's height, so k = height / texture height */
 const sliderCap = 20;
-const sliderTrack = { key: 'fnSliderTrack', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_track.png', import.meta.url).href, size: [823, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
-const sliderFill = { key: 'fnSliderFill', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_fill.png', import.meta.url).href, size: [812, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
-const sliderKnob = { key: 'fnSliderKnob', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_knob.png', import.meta.url).href };
+const sliderTrack = { key: 'fnSliderTrack', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_track.webp', import.meta.url).href, size: [823, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
+const sliderFill = { key: 'fnSliderFill', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_fill.webp', import.meta.url).href, size: [812, 40] as [number, number], pad: NO_PAD, slice: { l: sliderCap, r: sliderCap, t: 0, b: 0 }, field: NO_PAD };
+const sliderKnob = { key: 'fnSliderKnob', src: new URL('../../assets/sprites/fishnetUi/bar_kit/slider_knob.webp', import.meta.url).href };
 /** a chrome rod with round ends (421x20, horizontal): the replay summary's column rules, turned upright (12-13; were code lines) */
-const divider = { key: 'fnDivider', src: new URL('../../assets/sprites/fishnetUi/bar_kit/divider.png', import.meta.url).href, size: [421, 20] as [number, number] };
+const divider = { key: 'fnDivider', src: new URL('../../assets/sprites/fishnetUi/bar_kit/divider.webp', import.meta.url).href, size: [421, 20] as [number, number] };
 
 export const BAR_KIT = {
 	console: console_ as KitPlate,

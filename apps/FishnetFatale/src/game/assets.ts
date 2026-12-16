@@ -12,7 +12,7 @@ export default {
 	// r11 cast, packed by design/cast_dragon/build_runtime.py (one 2048 page each)
 	dragonKingAtlas: { type:'sprite', src:new URL('../../assets/sprites/dragonCast/mg-atlas.png',import.meta.url).href, preload:true },
 	dragonPrincessAtlas: { type:'sprite', src:new URL('../../assets/sprites/dragonCast/fg-atlas.png',import.meta.url).href, preload:true },
-	mgLoader: { type:'sprite', src:new URL('../../assets/sprites/dragonArt/loader.png',import.meta.url).href, preload:true },
+	mgLoader: { type:'sprite', src:new URL('../../assets/sprites/dragonArt/loader.webp',import.meta.url).href, preload:true },
 	explosion: {
 		type: 'spine',
 		src: {
@@ -61,20 +61,20 @@ export default {
 	},
 
 	// tumble splash: eight frames, 256 px each (GoldBurst)
-	mgBurstSheet: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/burst_sheet.png', import.meta.url).href, preload: true },
+	mgBurstSheet: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/burst_sheet.webp', import.meta.url).href, preload: true },
 	// the tumble's landing glint (ImpactDust.svelte): one painted chrome sparkle from the burst pieces (12-13)
-	fnGlint: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/glint.png', import.meta.url).href, preload: true },
+	fnGlint: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/glint.webp', import.meta.url).href, preload: true },
 	// backdrop props (Fishnet Fatale, design/fishnet/build_fishnet_art.py backgrounds), moved by backgroundScene: all
 	// left of x 1500 (the cast strip)
-	bgMgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_chandelier.png', import.meta.url).href, preload: true },
-	bgMgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star_sign.png', import.meta.url).href, preload: true },
-	bgMgArrow: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_arrow.png', import.meta.url).href, preload: true },
-	bgMgStar: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star.png', import.meta.url).href, preload: true },
-	bgMgBeam: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_beam.png', import.meta.url).href, preload: true },
-	bgFgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_chandelier.png', import.meta.url).href, preload: true },
-	bgFgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_star_sign.png', import.meta.url).href, preload: true },
-	bgFgMoon: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_moon.png', import.meta.url).href, preload: true },
-	bgFgCocktail: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_cocktail.png', import.meta.url).href, preload: true },
+	bgMgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_chandelier.webp', import.meta.url).href, preload: true },
+	bgMgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star_sign.webp', import.meta.url).href, preload: true },
+	bgMgArrow: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_arrow.webp', import.meta.url).href, preload: true },
+	bgMgStar: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_star.webp', import.meta.url).href, preload: true },
+	bgMgBeam: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/mg_beam.webp', import.meta.url).href, preload: true },
+	bgFgChandelier: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_chandelier.webp', import.meta.url).href, preload: true },
+	bgFgStarSign: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_star_sign.webp', import.meta.url).href, preload: true },
+	bgFgMoon: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_moon.webp', import.meta.url).href, preload: true },
+	bgFgCocktail: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bg/fg_cocktail.webp', import.meta.url).href, preload: true },
 
 	// scene
 	mgBgBase: {
@@ -116,13 +116,13 @@ export default {
 		preload: true,
 	},
 	// the coin shower's stone (the bare flower glyph; the L1 symbol is a framed tile since 11-19)
-	bigWinCoin: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bigwin/coin.png', import.meta.url).href, preload: true },
+	bigWinCoin: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bigwin/coin.webp', import.meta.url).href, preload: true },
 	// painted board wells (art 2026-11-18-low-frames-board), drawn under the symbols by boardFrameScene
 	boardWellMg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/well_mg.jpg', import.meta.url).href, preload: true },
 	boardWellFg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/well_fg.jpg', import.meta.url).href, preload: true },
 	bigWinSunwheel: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/bigwin/sunwheel.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/bigwin/sunwheel.webp', import.meta.url).href,
 		preload: true,
 	},
 
@@ -144,14 +144,14 @@ export default {
 	},
 	mgLogo: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/logo.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/logo.webp', import.meta.url).href,
 		preload: true,
 	},
 
 	// bet bar plates and the free-game panels
 	mgUiTicker: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/ticker.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/ticker.webp', import.meta.url).href,
 		preload: true,
 	},
 	// 12-13 self-check: these five still preloaded Delft's paintings (tulip sack, blue/gold discs, Delft strip) that
@@ -159,145 +159,145 @@ export default {
 	// game's kit parts and not preloaded, so nothing downloads them.
 	mgUiBuyBonus: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag.webp', import.meta.url).href,
 	},
 	mgUiBuyBonusLit: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag_lit.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/buy_tag_lit.webp', import.meta.url).href,
 	},
 	mgUiBarStrip: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/fishnetUi/bar_kit/console.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/console.webp', import.meta.url).href,
 	},
 	mgUiButton: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round.webp', import.meta.url).href,
 	},
 	mgUiButtonOn: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/fishnetUi/bar_kit/round_on.webp', import.meta.url).href,
 	},
 	mgTotalPlate1: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/total_1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/total_1.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgTotalPlate2: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/total_2.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/total_2.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgTotalPlate3: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/total_3.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/total_3.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgTotalPlate4: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/total_4.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/total_4.webp', import.meta.url).href,
 		preload: true,
 	},
 	// board frames, nine-sliced round the 6x5 board (boardFrameScene)
-	mgFrameMg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/frame_mg.png', import.meta.url).href, preload: true },
-	mgFrameFg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/frame_fg.png', import.meta.url).href, preload: true },
+	mgFrameMg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/frame_mg.webp', import.meta.url).href, preload: true },
+	mgFrameFg: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/frame_fg.webp', import.meta.url).href, preload: true },
 	// the whirlpool gates the transitions open (TransitionAnimation)
-	mgPortalIn: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/portal_in.png', import.meta.url).href, preload: true },
-	mgPortalOut: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/portal_out.png', import.meta.url).href },
+	mgPortalIn: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/portal_in.webp', import.meta.url).href, preload: true },
+	mgPortalOut: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/portal_out.webp', import.meta.url).href },
 	mgFsSign: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/fs_intro.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/fs_intro.webp', import.meta.url).href,
 	},
 	mgFsSignOut: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/fs_outro.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/fs_outro.webp', import.meta.url).href,
 	},
 	// the delivered gold win frame (gen-order-1109 win-frame.png, hairline thickened for cell size)
 	winFrameArt: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/win_frame.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/win_frame.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgFsPanel: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/fs_counter.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/fs_counter.webp', import.meta.url).href,
 	},
 
 	// dragon pearls: internal keys kept from the template's orb FX
 	mgOrbGreen: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t1.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgOrbPurple: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_blank.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_blank.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgOrbGold: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t5.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t5.webp', import.meta.url).href,
 		preload: true,
 	},
 
 	// Delft Tulips: a landing bulb blooms (batch 2 B, design/delft/build_delft_art.py bloom): shoot, then bud per tier
-	bloomT1F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f2.png', import.meta.url).href, preload: true },
-	bloomT1F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f3.png', import.meta.url).href, preload: true },
-	bloomT2F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f2.png', import.meta.url).href, preload: true },
-	bloomT2F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f3.png', import.meta.url).href, preload: true },
-	bloomT3F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f2.png', import.meta.url).href, preload: true },
-	bloomT3F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f3.png', import.meta.url).href, preload: true },
-	bloomT4F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f2.png', import.meta.url).href, preload: true },
-	bloomT4F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f3.png', import.meta.url).href, preload: true },
-	bloomT5F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f2.png', import.meta.url).href, preload: true },
-	bloomT5F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f3.png', import.meta.url).href, preload: true },
+	bloomT1F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f2.webp', import.meta.url).href, preload: true },
+	bloomT1F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t1_f3.webp', import.meta.url).href, preload: true },
+	bloomT2F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f2.webp', import.meta.url).href, preload: true },
+	bloomT2F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t2_f3.webp', import.meta.url).href, preload: true },
+	bloomT3F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f2.webp', import.meta.url).href, preload: true },
+	bloomT3F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t3_f3.webp', import.meta.url).href, preload: true },
+	bloomT4F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f2.webp', import.meta.url).href, preload: true },
+	bloomT4F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t4_f3.webp', import.meta.url).href, preload: true },
+	bloomT5F2: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f2.webp', import.meta.url).href, preload: true },
+	bloomT5F3: { type: 'sprite', src: new URL('../../assets/sprites/dragonArt/bloom/t5_f3.webp', import.meta.url).href, preload: true },
 
 	// Five pearl tiers, one colour per multiplier band: jade, blue, violet, crimson, prism.
 	watchT1: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t1.webp', import.meta.url).href,
 		preload: true,
 	},
 	watchT2: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t2.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t2.webp', import.meta.url).href,
 		preload: true,
 	},
 	watchT3: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t3.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t3.webp', import.meta.url).href,
 		preload: true,
 	},
 	watchT4: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t4.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t4.webp', import.meta.url).href,
 		preload: true,
 	},
 	watchT5: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/pearl_t5.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/pearl_t5.webp', import.meta.url).href,
 		preload: true,
 	},
 
 	// win-tier plaques
 	mgWinBannerBig: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/banner_big.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/banner_big.webp', import.meta.url).href,
 	},
 	mgWinBannerSuperwin: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/banner_superwin.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/banner_superwin.webp', import.meta.url).href,
 	},
 	mgWinBannerMega: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/banner_mega.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/banner_mega.webp', import.meta.url).href,
 	},
 	mgWinBannerEpic: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/banner_epic.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/banner_epic.webp', import.meta.url).href,
 	},
 	mgWinBannerMax: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/banner_max.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/banner_max.webp', import.meta.url).href,
 	},
 
 	// symbols — no W: a wild in a pay-anywhere game joins every symbol's count at
@@ -567,52 +567,52 @@ export default {
 	// bet-bar button icons in place of the template's text/emoji glyphs
 	mgIconMenu: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/menu.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/menu.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconMenuExit: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/menuExit.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/menuExit.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconSettings: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/settings.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/settings.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconInfo: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/info.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/info.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconPayTable: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/payTable.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/payTable.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconSoundOn: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/soundOn.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/soundOn.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconSoundOff: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/soundOff.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/soundOff.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconIncrease: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/increase.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/increase.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconDecrease: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/decrease.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/decrease.webp', import.meta.url).href,
 		preload: true,
 	},
 	mgIconAutoSpin: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/dragonArt/icons/autoSpin.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/dragonArt/icons/autoSpin.webp', import.meta.url).href,
 		preload: true,
 	},
 

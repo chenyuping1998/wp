@@ -29,7 +29,7 @@ def ins(d):
 
 
 def url(name):
-    return f"new URL('../../assets/sprites/fishnetUi/bar_kit/{name}.png', import.meta.url).href"
+    return f"new URL('../../assets/sprites/fishnetUi/bar_kit/{name}.webp', import.meta.url).href"
 
 
 c, pl, sp, rd, by = N['console'], N['plate'], N['spin'], N['round'], N['buy']

@@ -86,7 +86,7 @@
 				if (!winning.has(`${reel}:${row}`)) g.rect(getSymbolX(reel) - SYMBOL_SIZE / 2, slotY(row) - SYMBOL_SIZE / 2, SYMBOL_SIZE, SYMBOL_SIZE).fill({ color: 0x000000, alpha: 0.4 });
 			}
 		}} />
-		<!-- the win frame round every winner for the whole mark: the delivered chrome frame (dragonArt/win_frame.png).
+		<!-- the win frame round every winner for the whole mark: the delivered chrome frame (dragonArt/win_frame.webp).
 		     Review 2026-11-12 "Poor animations": it read as nothing. It snaps in from 1.14x under a soft flash, holds
 		     with a slow shimmer on its chrome (hotter down a tumble chain), and a rhinestone glint runs round it once. -->
 		{#each positions as pos, i (i)}

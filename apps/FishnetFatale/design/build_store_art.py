@@ -23,7 +23,7 @@ from scipy import ndimage
 
 ART = Path('/Users/stone/stake-engine/new-games/fishnet-fatale/art')
 APP = Path(__file__).resolve().parents[1]
-PROPS = APP / 'static/assets/sprites/dragonArt/bg'
+PROPS = APP / 'design/_png_sources/assets/sprites/dragonArt/bg'  # slim_assets.py moved the PNGs here
 OUT = Path('/Users/stone/stake-engine/upload/FishnetFatale')
 LOGO = Path('/Users/stone/stake-engine/upload/DelftTulips/thumbnail/Silverstars-Logo.png')
 

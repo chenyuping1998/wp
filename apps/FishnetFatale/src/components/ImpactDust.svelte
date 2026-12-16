@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Compact contact accents, kept under this legacy component name. No smoke.
-	// Fishnet Fatale 12-13: two painted chrome sparkles (dragonArt/glint.png, cut from the burst pieces) flash either
+	// Fishnet Fatale 12-13: two painted chrome sparkles (dragonArt/glint.webp, cut from the burst pieces) flash either
 	// side of where a tumbled column lands and slide out a little; they were a code ellipse and two tick lines (A21).
 	import { onMount } from 'svelte';
 	import { Container, Sprite } from 'pixi-svelte';

@@ -16,7 +16,7 @@ import type { DragonCastKind } from './dragonCastScene';
  */
 type Box = { minX: number; maxX: number; minY: number; maxY: number };
 const EXT = extents as unknown as Record<DragonCastKind, Record<string, Box>>;
-/** the obsidian amount plate (dragonArt/ticker.png) */
+/** the obsidian amount plate (dragonArt/ticker.webp) */
 export const PLATE = { width: 652, height: 146 };
 
 export type BigWinLayout = ReturnType<typeof bigWinLayout>;

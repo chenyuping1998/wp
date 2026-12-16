@@ -12,7 +12,7 @@ const compiled=await build({entryPoints:[fileURLToPath(new URL('../src/game/back
 const source=compiled.outputFiles[0].text.replaceAll('"pixi.js"',JSON.stringify(import.meta.resolve('pixi.js')));
 const {createBackgroundScene,FX_RIGHT,PROP_KEYS}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 // the props at their real pixel sizes (read from the shipped PNG headers), so bounds are honest
-const pngSize=file=>{const b=fs.readFileSync(new URL(`../static/assets/sprites/dragonArt/bg/${file}`,import.meta.url));return [b.readUInt32BE(16),b.readUInt32BE(20)];};
+const pngSize=file=>{const b=fs.readFileSync(new URL(`./_png_sources/assets/sprites/dragonArt/bg/${file}`,import.meta.url));return [b.readUInt32BE(16),b.readUInt32BE(20)];};
 const fileOf=key=>key.replace(/^bg/,'').replace(/([a-z])([A-Z0-9])/g,'$1_$2').toLowerCase()+'.png';
 const sized=key=>{const [width,height]=pngSize(fileOf(key));return new Texture({source:new TextureSource({width,height})});};
 const scene=createBackgroundScene({...Object.fromEntries(BACKGROUND_KEYS.map(key=>[key,Texture.EMPTY])),...Object.fromEntries(PROP_KEYS.map(key=>[key,sized(key)]))});

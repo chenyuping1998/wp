@@ -105,7 +105,7 @@
 					<section class="ticket tier-{key}" class:super={TOP[key]}>
 						<!-- each show has its own painted card (art batch 1 D / D2 buy-*: build_fishnet_art.py cards); the gala ticket wears coral (.super) -->
 						<div class="scene" style:background-image={`url('${art(SCENE[key])}')`}>
-							<div class="hero-pearl">{#if key==='super_bonus'||key==='revue'}<img class="twin" src={art(TOP[key]?'dragonArt/pearl_t3.png':'dragonArt/pearl_t1.png')} alt=""/>{/if}<img src={art(TOP[key]?'dragonArt/pearl_t3.png':'dragonArt/pearl_t1.png')} alt=""/><strong>×{min}</strong></div>
+							<div class="hero-pearl">{#if key==='super_bonus'||key==='revue'}<img class="twin" src={art(TOP[key]?'dragonArt/pearl_t3.webp':'dragonArt/pearl_t1.webp')} alt=""/>{/if}<img src={art(TOP[key]?'dragonArt/pearl_t3.webp':'dragonArt/pearl_t1.webp')} alt=""/><strong>×{min}</strong></div>
 							<span class="show-tag">{SHOW_TAG[key]}</span>
 							<div class="spin-stub"><strong>{buySpins(key)}</strong><span>FREE SPINS</span></div>
 						</div>

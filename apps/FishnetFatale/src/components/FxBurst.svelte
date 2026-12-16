@@ -24,7 +24,7 @@
 	const GOLD = [0xffd75e, 0xfff7d1, 0xffb04a, 0xffe98a];
 	// the show's palette for the sparks between the chips: coral, champagne-white, turquoise, champagne
 	const PAPER = [0xf2785c, 0xfff3dc, 0x1fb5b0, 0xe6cf9a];
-	// the chip art (assets.ts watchT1..watchT5 = dragonArt/pearl_t1..t5.png): turquoise, coral, navy-and-red, turquoise-and-gold, chrome
+	// the chip art (assets.ts watchT1..watchT5 = dragonArt/pearl_t1..t5.webp): turquoise, coral, navy-and-red, turquoise-and-gold, chrome
 	const CHIP_KEYS = ['watchT2', 'watchT3', 'watchT5', 'watchT4', 'watchT1'];
 	// the chip's centre in its 512 px texture (the art sits low in the square)
 	const CHIP_ANCHOR = { x: 0.5, y: 300 / 512 };
