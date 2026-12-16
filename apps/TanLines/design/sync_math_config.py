@@ -17,10 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, ".."))
 DEFAULT_SDK = os.path.abspath(os.path.join(APP, "..", "..", "..", "math-sdk"))
 
-GAME_ID = "aurum_tower"
+GAME_ID = "tan_lines"
 PROVIDER_NAME = "igs"
-FRONTEND_GAME_ID = "WildAlchemy"
-FRONTEND_GAME_NAME = "wild_alchemy"  # live build identity, kept after the folder rename
+FRONTEND_GAME_ID = "TanLines"
+FRONTEND_GAME_NAME = "tan_lines"
 
 # Presentation order for the paytable modal: specials first, then high to low.
 SYMBOL_ORDER = ["W", "S", "H1", "H2", "H3", "H4", "L1", "L2", "L3", "L4"]

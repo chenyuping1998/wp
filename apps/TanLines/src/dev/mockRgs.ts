@@ -16,7 +16,7 @@
  * `import.meta.env.DEV` is statically false, so the branch, this module and the
  * book data are all dropped.
  *
- *   http://localhost:3062/?mock=1&sessionID=dev&rgs_url=mock.local&currency=USD&device=desktop
+ *   http://localhost:3069/?mock=1&sessionID=dev&rgs_url=mock.local&currency=USD&device=desktop
  *
  * Add &book=bonusBigTotal (or any key in devBooks.json) to force one shape; the
  * default cycles through everything in order.

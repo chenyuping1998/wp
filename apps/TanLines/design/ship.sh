@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Wild Alchemy — the packaging pipeline, in the one order that works.
+# Tan Lines (scaffolded from Aurum Tower 12-16) — the packaging pipeline, in the one order that works.
 #
 # Written on the FIRST packaging pass rather than after the fifth, because the
 # sequence has a dependency that is easy to get wrong by hand: the playtest stub
-# data is generated from upload/AurumTower/math, so step 3 must run AFTER step 2,
+# data is generated from upload/TanLines/math, so step 3 must run AFTER step 2,
 # not before. Capo Nostra retyped this sequence five times in one session.
 #
 #   ./design/ship.sh          full pipeline, staged into upload/<Game>/ — NO zips
@@ -15,12 +15,19 @@
 # nothing about whether the game looks or plays right. See packaging.md §9.
 set -e
 
+# ripgrep: the word checks below use it (rg -P for word-start matches). This Mac only has Claude Code's bundled
+# copy, which a script does not inherit; without it every count was 0 and printed "all clean" (preflight A2).
+if ! command -v rg >/dev/null 2>&1; then
+  if [[ -x /Users/stone/.local/bin/claude ]]; then rg() { ARGV0=rg /Users/stone/.local/bin/claude "$@"; }
+  else print "ship.sh: rg not found - the sanity checks cannot run"; exit 1; fi
+fi
+
 ROOT=/Users/stone/stake-engine
-APP=$ROOT/wp-aurum/apps/AurumTower
-GAME=aurum_tower
-NAME=AurumTower
+APP=$ROOT/wp-tanlines/apps/TanLines
+GAME=tan_lines
+NAME=TanLines
 PY=/Applications/anaconda3/envs/math-sdk/bin/python
-PLAYTEST=$ROOT/dist/wildalchemy-playtest
+PLAYTEST=$ROOT/dist/tanlines-playtest
 
 say() { print -P "%F{cyan}==> $1%f"; }
 
@@ -35,13 +42,19 @@ checks() {
   # Wild Alchemy was cut from Hard Time: its words must not survive in the copy
   # (the interim HT art PATHS are allowed for now, see HANDOFF 23:20; the HT
   # audio folder is gone since 2026-11-10 and is now an old-asset FAIL below).
+  # Tan Lines was cut from Aurum Tower (Wild Alchemy), which was cut from Hard Time. Internal wildAlchemy*/alchemy*
+  # asset keys and folder names are known leftovers until the art is replaced; these are the PLAYER-VISIBLE words.
+  # "Alchem" only where it starts a word, so the wildAlchemyHud identifier does not count.
+  local m=$(rg -oP --glob "*.html" --glob "*.js" --glob "*.json" "(?<![A-Za-z_$])(Alchem|ALCHEM)" $ROOT/upload/$NAME/frontend 2>/dev/null | wc -l | tr -d ' ')
+  [[ "$m" != "0" ]] && { print "  FAIL: 'Alchem…' x$m in the upload frontend"; fail=1; }
   for term in "Capo Nostra" "capo_nostra" "CapoNostra" "Hot Miami" "hot_miami" \
               "Tommy Gun" "Vault Frame" "Vault Door" "Silverstars Studio" \
               "Signet Ring" "Black Sedan" "GoBananas" "SOLDIER" "THE DON" \
-              "HARD TIME" "Hard Time" "Searchlight" "WARDEN"; do
-  # ("Prisoner" is not listed: the interim cast asset key htPrisonerSpine is an
-  # identifier in the bundle, not player-facing copy; it goes with the new rigs.)
-    local n=$(grep -o "$term" $ROOT/upload/$NAME/frontend/index.html 2>/dev/null | wc -l | tr -d ' ')
+              "HARD TIME" "Hard Time" "Searchlight" "WARDEN" \
+              "Aurum" "AURUM" "Homunculus" "HOMUNCULUS" "Philosopher" "PHILOSOPHER" "Elixir" "ELIXIR" \
+              "Cauldron" "CAULDRON" "Potion" "POTION" "Flask" "FLASK" "Transmut" "TRANSMUT" "Blood Count" "BLOOD COUNT" \
+              "Whistle" "WHISTLE"; do
+    local n=$(rg -o --glob "*.html" --glob "*.js" --glob "*.json" "$term" $ROOT/upload/$NAME/frontend 2>/dev/null | wc -l | tr -d ' ')
     [[ "$n" != "0" ]] && { print "  FAIL: '$term' x$n in the upload frontend"; fail=1; }
   done
   # Playtest contamination.
@@ -57,16 +70,26 @@ checks() {
   # was one level over from where the check looked. Found by listing the zip,
   # not by the gate. A check scoped to where the last bug was is scoped to miss
   # the next one.
-  local old=$(cd $ROOT/upload/$NAME/frontend/assets 2>/dev/null && find . -type d | grep -iE "capo|hotMiami|gobananas|neon|miami|hard_time|hardtime|htCast|castLayers" || true)
+  local old=$(cd $ROOT/upload/$NAME/frontend/assets 2>/dev/null && find . -type d | grep -iE "capo|hotMiami|gobananas|neon|miami|hard_time|hardtime|htCast|castLayers|alchemy|alchemist|homunculus" || true)
   [[ -n "$old" ]] && { print "  FAIL: old-game asset folders shipped:"; print "$old" | sed 's/^/    /'; fail=1; }
   # The disclaimer line review DICTATED — see review-findings.md §1.
   grep -q "TM and © 2026 Engine\." $ROOT/upload/$NAME/frontend/index.html \
     || { print "  FAIL: the dictated disclaimer line is missing or reworded"; fail=1; }
-  # Every mode's max win must match the shipped math.
-  # The minifier writes 12000 as `12e3`. The first version of this check grepped
-  # for "12000", found nothing, and reported a correct bundle as broken.
-  grep -qE "2e4|20000" $ROOT/upload/$NAME/frontend/index.html \
-    || { print "  FAIL: 20000x cap not present in the shipped config"; fail=1; }
+  # Every mode's max win must match the shipped math. The minifier writes the cap as max_win:25e3 (Fishnet 12-14: a
+  # loose "25000" pattern passed only because unrelated timing numbers contained it) — match the key itself.
+  grep -rqE "max_win:(25e3|25000|2\.5e4)[,}]" $ROOT/upload/$NAME/frontend/_app 2>/dev/null \
+    || { print "  FAIL: 25,000x cap not present in the shipped bundle"; fail=1; }
+  [[ $(grep -rhoE "max_win:[0-9.e]+" $ROOT/upload/$NAME/frontend/_app 2>/dev/null | sort -u | wc -l) -eq 1 ]] \
+    || { print "  FAIL: modes disagree on max_win in the shipped bundle"; fail=1; }
+  # The shipped cast is the packed final revision (AGENTS.md). Tan Lines keeps its own manifest; a missing one FAILS
+  # (the Aurum alchemist must never pass as ours).
+  local castman=$APP/design/cast_tanlines/runtime-manifest.json
+  [[ -f $castman ]] || { print "  FAIL: no Tan Lines cast manifest ($castman) - the cast is not built yet"; fail=1; }
+  diff -rq $ROOT/math-sdk/games/$GAME/library/publish_files/ $ROOT/upload/$NAME/math >/dev/null \
+    || { print "  FAIL: staged math differs from the math library"; fail=1; }
+  for f in cover/TanLines-Cover-BG.png cover/TanLines-Cover-FG.png thumbnail/TanLines-Thumbnail-BG.png thumbnail/TanLines-Thumbnail-FG.png; do
+    [[ -f $ROOT/upload/$NAME/$f ]] || { print "  FAIL: store art missing: $f"; fail=1; }
+  done
 
   [[ $fail == 1 ]] && { print "\nPACKAGE IS CONTAMINATED — do not zip."; return 1; }
   print "  all clean"
@@ -98,11 +121,11 @@ $PY "$APP/design/check_math_bundle.py" "$ROOT/math-sdk/games/$GAME/library/publi
 rsync -a --delete $ROOT/math-sdk/games/$GAME/library/publish_files/ $ROOT/upload/$NAME/math/
 $PY "$APP/design/check_math_bundle.py" "$ROOT/upload/$NAME/math"
 # Hard Time's check_rules_match_wins.mjs knows Neon Frames and the Collector, not
-# this game; the rules-vs-books gate here is the Wild Alchemy regression (50
+# this game; the rules-vs-books gate here is the Aurum-machine regression (50
 # lines, blocks, WILD conversion, ladder) over the same run's plain books.
 # On the books that are actually shipped (library/books is whatever the last
 # smoke run left): decompress the staged zst into a scratch dir, check, delete.
-REGRESS_TMP=$(mktemp -d /tmp/wa-regress-XXXXXX)
+REGRESS_TMP=$(mktemp -d /tmp/tl-regress-XXXXXX)
 $PY - "$ROOT/upload/$NAME/math" "$REGRESS_TMP" <<'PYEOF'
 import glob, os, sys, zstandard
 src, dst = sys.argv[1], sys.argv[2]
@@ -110,14 +133,15 @@ for f in sorted(glob.glob(os.path.join(src, "books_*.jsonl.zst"))):
     with open(f, "rb") as fh, open(os.path.join(dst, os.path.basename(f)[:-4]), "wb") as oh:
         zstandard.ZstdDecompressor().copy_stream(fh, oh)
 PYEOF
-python3 -I /Users/stone/stake-engine/new-games/aurum-tower/qa/regress_books.py "$REGRESS_TMP" --l4-three 0.1 --super-start 1
+# TODO(tan-lines math): new-games/tan-lines/qa/regress_books.py must know the four buys, DRAW and POWER SERVE
+python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$REGRESS_TMP"
 rm -rf "$REGRESS_TMP"
 
 say "3. rebuild the playtest stub data (reads step 2's output)"
 if [[ -n "$SKIP_STUB" ]]; then print "   SKIP_STUB set — stub data left as is (books unchanged)"; else $PY design/build_playtest_stub_data.py $ROOT/upload/$NAME/math $PLAYTEST/stub-data.js; fi
 
 say "4. frontend build + guards"
-cd $ROOT/wp-aurum && pnpm --filter wild-alchemy build
+cd $ROOT/wp-tanlines && pnpm --filter tan-lines build
 
 say "5. deploy the playtest build"
 mkdir -p $PLAYTEST

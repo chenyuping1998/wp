@@ -33,10 +33,10 @@ import sys
 import zstandard as zstd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# design -> WildAlchemy -> apps -> wp-aurum -> repo root
+# design -> TanLines -> apps -> wp-tanlines -> repo root
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 BUNDLE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "upload", "WildAlchemy", "math")
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dist", "wildalchemy-playtest", "stub-data.js")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dist", "tanlines-playtest", "stub-data.js")
 
 # Enough spins that the pool does not repeat itself in a sitting, small enough
 # that the file stays loadable. The base game gets ten times as many because it
