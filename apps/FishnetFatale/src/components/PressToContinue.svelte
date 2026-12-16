@@ -6,6 +6,7 @@
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
 	import { Text } from 'pixi-svelte';
+	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 
 	import { getContext } from '../game/context';
 	import { gameText } from '../game/i18nText';
@@ -35,6 +36,27 @@
 		return () => clearInterval(id);
 	});
 
+	// 12-16 self-check: one line in sixteen languages, and Polish ran 25 px off both sides of a 390 px phone (Turkish
+	// 8 px, Russian 3 px). Kept on one line (it sits under the big-win amount and above the bar, where a second line
+	// would land on them) and shrunk only when it does not fit; every other language keeps 28.
+	const FONT_SIZE = 28;
+	const style = $derived({
+		fontFamily: props.fontFamily ?? TITLE_FONT,
+		fontWeight: GAME_FONT_WEIGHT,
+		letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
+		fill: 0xf5e3c3,
+		stroke: { color: 0x2c1c08, width: 4 },
+		dropShadow: { color: 0x000000, blur: 8, distance: 2, angle: Math.PI / 2, alpha: 1 },
+	});
+	const xPosition = $derived(props.x ?? context.stateLayoutDerived.mainLayout().width * 0.5);
+	const fontSize = $derived.by(() => {
+		const width = context.stateLayoutDerived.mainLayout().width;
+		// room either side of the line's centre, less a margin for the shadow
+		const room = 2 * Math.min(xPosition, width - xPosition) - 24;
+		const measured = CanvasTextMetrics.measureText(label, new TextStyle({ ...style, fontSize: FONT_SIZE })).width;
+		return measured > room && room > 0 ? Math.floor((FONT_SIZE * room) / measured * 2) / 2 : FONT_SIZE;
+	});
+
 	const yPosition = $derived.by(() => {
 		if (props.y !== undefined) return props.y;
 		if (props.position !== 'betweenBoardAndBottom') {
@@ -55,18 +77,10 @@
 	<Text
 		text={label}
 		anchor={{ x: 0.5, y: 1 }}
-		x={props.x ?? context.stateLayoutDerived.mainLayout().width * 0.5}
+		x={xPosition}
 		y={yPosition}
 		alpha={pulse}
-		style={{
-			fontFamily: props.fontFamily ?? TITLE_FONT,
-			fontSize: 28,
-			fontWeight: GAME_FONT_WEIGHT,
-			letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
-			fill: 0xf5e3c3,
-			stroke: { color: 0x2c1c08, width: 4 },
-			dropShadow: { color: 0x000000, blur: 8, distance: 2, angle: Math.PI / 2, alpha: 1 },
-		}}
+		style={{ ...style, fontSize }}
 	/>
 {/snippet}
 <!-- an explicit y is in the centred main area (the big-win scene lays out there) -->

@@ -231,7 +231,9 @@
 					chain win is multiplied by the new total. Chips are worth {pearls.values.join('×, ')}×.
 					In {BUY_MODE_NAME.super_bonus} chips land about twice as often, with the same values
 					({pearls.superMin}&times; to {Math.max(...pearls.superValues)}&times;). In {BUY_MODE_NAME.gala}
-					every chip is worth {Math.min(...galaValues)}&times; to {Math.max(...galaValues)}&times;.
+					every chip is worth {Math.min(...galaValues)}&times; to {Math.max(...galaValues)}&times;. In
+					{BUY_MODE_NAME.revue} chips land about twice as often and every one is worth
+					{Math.min(...galaValues)}&times; to {Math.max(...galaValues)}&times;.
 				</p>
 				<ul class="wp-tiers">
 					<li>A spin with a win and chips: the chips are added, then the win is multiplied by the total.</li>
