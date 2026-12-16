@@ -24,13 +24,18 @@ grepped out of the frontend by design/ship.sh.
 - frontend/ - apps/FishnetFatale build (adapter-static), all build-time checks green
 - thumbnail/, cover/ - store art (BG + FG layers; the PREVIEW-only files are not uploaded)
 
-## Math v1 (stakecli compliance PASS, 2-star and 3-star; check_books 400,000 books, 0 differences)
+## Math v2 (12-14; stakecli compliance PASS, 2-star and 3-star, 8 modes; check_books 550,000 books, 0 differences)
 
 | Mode | Cost | RTP | Notes |
 |---|---|---|---|
 | base | 1x | 96.03% | SD 36.0, Free Spins every 140 spins, hit rate 24% |
-| ante (FRONT ROW) | 1.25x | 96.04% | Free Spins every 106 spins |
+| ante (FRONT ROW) | 3x | 96.04% | switch; more Neon Stars, Free Spins every 34 spins; wins on the 1x bet |
+| ante_vip (VIP BOOTH) | 6x | 96.045% | switch; even more Neon Stars, Free Spins every 15 spins; wins on the 1x bet |
 | matinee (MATINEE) | 50x | 96.05% | 10 Free Spins |
 | bonus (LATE SHOW) | 100x | 96.06% | 15 Free Spins |
-| super_bonus (HEADLINER) | 200x | 96.07% | 15 Free Spins, chips doubled |
+| super_bonus (HEADLINER) | 200x | 96.07% | 15 Free Spins, chips about twice as often |
 | gala (MIDNIGHT GALA) | 500x | 96.08% | 20 Free Spins, every chip 10x or more |
+| revue (SHOWSTOPPER) | 1,000x | 96.09% | 20 Free Spins, chips about twice as often, every chip 10x or more |
+
+Max win 25,000x the base bet in every mode. Max compliant bet level 2-star 100x / 3-star 500x (the 1,000x buy).
+Math v1 (12-13) had six modes with FRONT ROW at 1.25x; its books for base and the four v1 buys are byte-identical in v2.

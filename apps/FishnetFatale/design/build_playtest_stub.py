@@ -23,7 +23,9 @@ UPLOAD = ROOT / 'upload/FishnetFatale/frontend'
 STUB_JS = ROOT / 'dist/yachtparty-playtest/stub.js'
 CRITERIA = re.compile(r'"criteria":\s*"([^"]*)"')
 # books kept per mode: base and ante play ordinary spins, the buys open a feature on every round
-KEEP = {'base': 500, 'ante': 200, 'matinee': 40, 'bonus': 40, 'super_bonus': 40, 'gala': 40}
+# 12-16: math v2 added ante_vip (VIP BOOTH 6x) and revue (SHOWSTOPPER 1,000x); without them the stub answered both with
+# BASE books at 1x (DATA[mode] || DATA.BASE), and the 12-13 data still charged FRONT ROW at its v1 cost 1.25x
+KEEP = {'base': 500, 'ante': 200, 'ante_vip': 200, 'matinee': 40, 'bonus': 40, 'super_bonus': 40, 'gala': 40, 'revue': 40}
 
 
 def sample(mode, keep, rng):
