@@ -8,6 +8,7 @@
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { UI_BASE_FONT_SIZE } from '../constants';
 	import { uiTheme } from '../theme.svelte';
+	import { inkOffsetY } from '../inkCenter';
 
 	type Props = Omit<ButtonProps, 'children'> & {
 		icon: ButtonIcon;
@@ -18,11 +19,14 @@
 		textMode?: 'icon' | 'text';
 		noHover?: boolean;
 		text?: string;
+		/** turbo only: 2 draws the second tier's two bolts (uiTheme.turboTiers) */
+		tier?: number;
 	};
 
 	const {
 		icon,
 		active,
+		tier = 1,
 		variant = 'dark',
 		textMode = 'icon',
 		text,
@@ -33,11 +37,15 @@
 		...buttonProps
 	}: Props = $props();
 
+	// uiTheme.activeByIconOnly (default []): controls whose ON state the ICON
+	// carries alone — the plate, fill and ring stay as when off, and the turbo
+	// bolt fills in its own outline colour. Every other control is unchanged.
+	const plateActive = $derived(!!active && !uiTheme.activeByIconOnly.includes(icon));
 	const backgroundColor = $derived.by(() => {
 		if (buttonProps.disabled) return uiTheme.buttonFillDisabled;
 		// an ON toggle (turbo, autoplay) needs to read as ON at a glance; a thicker
 		// border alone was too subtle to register as state
-		if (active && uiTheme.buttonFillActive !== null) return uiTheme.buttonFillActive;
+		if (plateActive && uiTheme.buttonFillActive !== null) return uiTheme.buttonFillActive;
 		if (variant === 'light') return uiTheme.buttonFillLight;
 		return uiTheme.buttonFill;
 	});
@@ -91,7 +99,15 @@
 	const iconFontSize = $derived.by(() => {
 		if (isTextMode) return UI_BASE_FONT_SIZE * 0.72;
 		return UI_BASE_FONT_SIZE * (iconFontSizeMultiplierMap[icon] ?? 1.1);
-	});
+	});	// The −/+ steppers are bare glyphs on a round plate: centred on their ink,
+	// not the text box, or they sit 1.5–2px low (Static Shift audit 2026-10-19,
+	// ui_center_audit plate() on the bar steppers; same fix as the ∞ badge).
+	const stepperInkOffset = $derived(
+		!isTextMode && (icon === 'decrease' || icon === 'increase')
+			? inkOffsetY(iconText, { fontFamily: uiTheme.fontFamily, fontWeight: uiTheme.fontWeight, fontSize: iconFontSize })
+			: 0,
+	);
+
 	const iconText = $derived.by(() => {
 		if (text) return text;
 		if (textMode === 'text') return i18nDerived[icon]();
@@ -100,6 +116,8 @@
 	const iconFill = $derived(uiTheme.buttonIconFill);
 	const iconStroke = $derived(uiTheme.buttonIconStroke);
 	// turbo bolt: outlined when idle, filled when active
+	// always passed (1 when enabled): a prop that drops out is not reset
+	const iconAlpha = $derived(buttonProps.disabled ? uiTheme.buttonIconDisabledAlpha : 1);
 	const boltColor = $derived(buttonProps.disabled ? 0xbdbdbd : uiTheme.buttonIconFill);
 </script>
 
@@ -121,18 +139,21 @@
 		     does, the ON state is carried by the art and the ring below is dropped —
 		     a heavy ring stroked over a plate that is already lit is a second frame
 		     nobody asked for. Games with only `button` keep the ring. -->
-		{@const litPlate = active ? uiTheme.sprites.buttonActive : undefined}
+		{@const litPlate = plateActive ? uiTheme.sprites.buttonActive : undefined}
 		{@const plate = litPlate ?? uiTheme.sprites.button}
 		<UiSprite
 			{...center}
 			key={litPlate ? 'buttonActive' : 'button'}
 			anchor={0.5}
-			{...plate && buttonProps.disabled
+			{...plate
 				? {
 						// tint multiplies, so it can only darken — which is the right
 						// direction for "unavailable" and the wrong one for "ON". ON is
-						// the ring below.
-						tint: 0x6b6b6b,
+						// the ring below. White when enabled, never omitted: a prop that
+						// drops out of the spread is not reset, so a control disabled on
+						// the first frame (every stepper while the game loads) kept the
+						// grey for the whole session.
+						tint: buttonProps.disabled ? uiTheme.buttonPlateDisabledTint : 0xffffff,
 					}
 				: {}}
 			{...held
@@ -149,16 +170,16 @@
 					}}
 			backgroundColor={backgroundColor}
 			borderColor={uiTheme.buttonBorder}
-			borderWidth={active ? uiTheme.buttonBorderWidthActive : uiTheme.buttonBorderWidth}
+			borderWidth={plateActive ? uiTheme.buttonBorderWidthActive : uiTheme.buttonBorderWidth}
 			borderRadius={buttonProps.sizes.width * uiTheme.buttonCornerRadius}
-			{...active
+			{...plateActive
 				? {
 						alpha: 1,
 					}
 				: {}}
 		/>
 
-		{#if plate && active && !litPlate}
+		{#if plate && plateActive && !litPlate}
 			<!-- ON state for a control drawn from plate art. The rounded rect draws
 			     this as a thicker border; a sprite has no border, so it is stroked
 			     here instead, in the same colour and at the same width. -->
@@ -192,7 +213,21 @@
 			/>
 		{/if}
 
-		{#if uiTheme.hoverHighlight && hovered && !buttonProps.disabled && !noHover && uiTheme.hoverPlateLight !== undefined && plate}
+		{#if uiTheme.hoverHighlight && uiTheme.hoverRimOnly && !noHover && uiTheme.hoverPlateLight !== undefined}
+			<!-- a lit ring on the rim only; mounted always and shown by alpha so it
+			     keeps its place under the icon instead of mounting on top of it -->
+			<Graphics
+				x={center.x}
+				y={center.y}
+				alpha={hovered && !buttonProps.disabled ? 1 : 0}
+				draw={(g) => {
+					const r = Math.min(buttonProps.sizes.width, buttonProps.sizes.height) / 2;
+					g.clear();
+					g.circle(0, 0, r * 0.97);
+					g.stroke({ width: Math.max(2.5, r * 0.09), color: uiTheme.hoverPlateLight ?? 0xffffff, alpha: 1 });
+				}}
+			/>
+		{:else if uiTheme.hoverHighlight && hovered && !buttonProps.disabled && !noHover && uiTheme.hoverPlateLight !== undefined && plate}
 			<!-- the plate itself, lit: drawn again additive in a warm tint -->
 			<UiSprite
 				{...center}
@@ -201,12 +236,11 @@
 				width={buttonProps.sizes.width}
 				height={buttonProps.sizes.height}
 				tint={uiTheme.hoverPlateLight}
-				blendMode="add"
+				plateBlend="add"
 			/>
 		{:else if uiTheme.hoverHighlight && hovered && !buttonProps.disabled && !noHover && uiTheme.hoverPlateLight !== undefined}
-			<!-- no plate art (flat drawn disc): the same warm light, added over the
-			     face and its rim — the disc brightens in the game's own metal
-			     colour instead of under a white film -->
+			<!-- flat drawn disc: a lit rim and a faint lift of the face, never a
+			     white film (a filled disc of light reads as a pale/grey button) -->
 			<Graphics
 				x={center.x}
 				y={center.y}
@@ -256,6 +290,7 @@
 			<Sprite
 				{...center}
 				anchor={0.5}
+				alpha={iconAlpha}
 				key={uiTheme.icons[icon]}
 				width={buttonProps.sizes.width * iconScale}
 				height={buttonProps.sizes.width * iconScale}
@@ -266,22 +301,48 @@
 			<Graphics
 				x={center.x}
 				y={center.y}
+				alpha={iconAlpha}
 				draw={(g) => {
 					// 0.72: bolt body fills most of the circle so the hollow
 					// interior reads clearly at UI size; x widened 1.4x so the
 					// interior area reads bigger left-right
-					const s = (buttonProps.sizes.width * (uiTheme.turboIconScale ?? 0.72)) / 96;
-					const sx = s * 1.4;
-					g.poly([10 * sx, -48 * s, -22 * sx, 6 * s, -2 * sx, 6 * s, -12 * sx, 48 * s, 24 * sx, -10 * s, 2 * sx, -10 * s]);
-					if (active) g.fill(0xffffff);
-					g.stroke({ width: buttonProps.sizes.width * 0.04, color: boltColor, join: 'round' });
+					const w = buttonProps.sizes.width;
+					const line = w * 0.04;
+					const bolt = (k: number, dx: number) => {
+						const s = ((w * (uiTheme.turboIconScale ?? 0.72)) / 96) * k;
+						const sx = s * 1.4;
+						const p = [10 * sx, -48 * s, -22 * sx, 6 * s, -2 * sx, 6 * s, -12 * sx, 48 * s, 24 * sx, -10 * s, 2 * sx, -10 * s];
+						return p.map((v, i) => (i % 2 ? v : v + dx * w));
+					};
+					g.clear();
+					if (tier === 2) {
+						// the second tier: two bolts side by side, the right one in
+						// front with a thin gap cut round it in the disc's colour, so
+						// the overlap reads as two bolts rather than one shape
+						const back = bolt(0.66, -0.15);
+						const front = bolt(0.66, 0.13);
+						g.poly(back);
+						if (active) g.fill(plateActive ? 0xffffff : boltColor);
+						g.stroke({ width: line, color: boltColor, join: 'round' });
+						g.poly(front);
+						g.stroke({ width: line + w * 0.05, color: uiTheme.turboKeylineColor ?? uiTheme.buttonFill, join: 'round' });
+						g.poly(front);
+						if (active) g.fill(plateActive ? 0xffffff : boltColor);
+						g.stroke({ width: line, color: boltColor, join: 'round' });
+						return;
+					}
+					g.poly(bolt(1, 0));
+					if (active) g.fill(plateActive ? 0xffffff : boltColor);
+					g.stroke({ width: line, color: boltColor, join: 'round' });
 				}}
 			/>
 		{:else}
 			<Text
 				{...center}
 				x={center.x + buttonProps.sizes.width * (iconOffsetXMap[icon] ?? 0)}
+				y={center.y - stepperInkOffset}
 				anchor={0.5}
+				alpha={iconAlpha}
 				text={iconText}
 				style={{
 					align: 'center',

@@ -6,7 +6,18 @@ import { requestBet, requestEndRound } from 'rgs-requests';
 
 import type { BaseBet } from './types';
 
+const requireAffordablePlay = () => {
+	if (stateBetDerived.isBetCostAvailable()) return;
+	stateBet.isSpaceHold = false;
+	stateBet.autoSpinsCounter = 0;
+	stateModal.modal = { name: 'message', message: 'insufficientFunds' };
+	throw new Error('Insufficient balance for selected play mode');
+};
+
 const handleRequestBet = async ({ onError }: { onError: () => void }) => {
+	// Recheck after the pre-spin animation too: this is the last synchronous
+	// decision before the wallet request is sent.
+	requireAffordablePlay();
 	try {
 		const data = await requestBet({
 			rgsUrl: stateUrlDerived.rgsUrl(),
@@ -76,6 +87,8 @@ type Options<TBet extends BaseBet> = {
 	onNewGameError: () => any;
 	onPlayGame: (bet: TBet) => Promise<void>;
 	checkIsBonusGame: (bet: TBet) => boolean;
+	/** The finished board's pause before the next round can start; end-round is sent during it, not after it. */
+	onRoundEndHold?: () => Promise<void>;
 };
 
 function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
@@ -86,6 +99,7 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		onNewGameError,
 		onPlayGame,
 		checkIsBonusGame,
+		onRoundEndHold,
 	} = options;
 
 	const BET_TYPE_METHODS_MAP = {
@@ -139,26 +153,29 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 
 	// newGame
 	const newGame = fromPromise(async () => {
-		// Last line of defence: no play request is ever sent for a stake the
-		// balance cannot cover, whatever started the round (bet button, space
-		// hold, autoplay, feature buy). The bet machine's onError ends the round
-		// before onNewGameStart has moved a reel. Stake review 2026-10-15.
-		// The REAL cost: isBetCostAvailable() counts the cost multiplier of
-		// 'activate' modes only, so a 'buy' mode (100x, 250x) passed here at its
-		// base stake and the RGS had to answer ERR_IPB (Engine [222], Wild Alchemy
-		// self-check 2026-11-12: buy confirm open, Shift+Up, CONFIRM).
-		const mode = stateBetDerived.activeBetMode?.();
-		const realCost = stateBet.betAmount * (mode && mode.type !== 'activate' ? (mode.costMultiplier ?? 1) : 1);
-		if (!stateBetDerived.isBetCostAvailable() || realCost > stateBet.balanceAmount) {
-			stateBet.autoSpinsCounter = 0;
-			stateBet.isSpaceHold = false;
-			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
-			throw Error('insufficientFunds: play request blocked');
+		// Every entry path (spin button, held Space, autoplay and feature confirm)
+		// converges here. Check immediately before the request, using the selected
+		// mode's full multiplier, so an unaffordable round never reaches /wallet/play.
+		// betCost() counts a 'buy' mode's multiplier too now, which is what Aurum
+		// Tower's own guard here added by hand (Engine [222], Wild Alchemy
+		// self-check 2026-11-12: buy confirm open, Shift+Up, CONFIRM → ERR_IPB).
+		requireAffordablePlay();
+		// The request goes out as the old board starts to leave, not after it has left: on the live
+		// RGS a round used to wait a whole network round trip on top of the board-out (Obsidian Sun,
+		// Stone 2026-11-17: turbo feels slow). Both finish before the round plays; a failed request
+		// restores the board only once the board-out is over.
+		const leaving = Promise.resolve(onNewGameStart());
+		const requested = handleRequestBet({ onError: () => undefined }).then(
+			(data) => ({ data, failed: false as const }),
+			(error: unknown) => ({ error, failed: true as const }),
+		);
+		await leaving;
+		const result = await requested;
+		if (result.failed) {
+			onNewGameError();
+			throw result.error;
 		}
-
-		await onNewGameStart();
-
-		const data = await handleRequestBet({ onError: onNewGameError });
+		const data = result.data;
 
 		if (data) {
 			if (data.balance) {
@@ -216,9 +233,22 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 	const endGame = fromPromise<void, { bet: TBet | null; rawBet: TBet | null }>(
 		async ({ input }) => {
 			const targetBet = input.rawBet || input.bet;
-			if (targetBet) {
-				const betType = getBetType({ bet: targetBet });
-				await BET_TYPE_METHODS_MAP[betType].endGame();
+			// end-round runs while the finished board stands, so the player does not wait for the
+			// network after the pause (it used to come after it)
+			const ending = targetBet ? BET_TYPE_METHODS_MAP[getBetType({ bet: targetBet })].endGame() : Promise.resolve();
+			await Promise.all([ending, onRoundEndHold?.()]);
+			// A BOUGHT round is one round. Bought through the feature menu's confirm,
+			// the mode was set and `bet` broadcast, and nothing set it back — the spin
+			// button and autoplay reset a buy mode, the confirm path never did. So
+			// after the round the bar's Bet readout (betAmount x the active mode's
+			// cost) kept showing the purchase: 200 where the stake was 2 (Stake
+			// review 2026-10-04, Go Bananas Boat). Reset here, at the END of the
+			// round, not when the request is sent: games read the active mode during
+			// the round they bought (Boat's hold-and-spin scenery). Activate modes
+			// stay on — they are meant to. Replays keep theirs: the URL sets it and a
+			// replay can be run again.
+			if (!stateUrlDerived.replay() && stateBetDerived.activeBetMode()?.type === 'buy') {
+				stateBet.activeBetModeKey = 'BASE';
 			}
 		},
 	);

@@ -22,9 +22,8 @@
 	const props: Props = $props();
 	const winBookEventAmountTween = new Tween(stateBet.winBookEventAmount);
 	const label = $derived(i18nDerived.win());
-	// Precision from the amount being counted TO, held for every frame. Formatted
-	// per frame, the tween's in-between values printed with up to four decimals —
-	// "$84.995" on the way to $98.00. At rest the two are the same string.
+	// Precision is decided by the amount being counted TO, not per frame: a
+	// per-frame format let the tween's in-between values print as "$1.4237".
 	const value = $derived(
 		bookEventAmountToCountUpString(winBookEventAmountTween.current, stateBet.winBookEventAmount),
 	);
@@ -71,4 +70,15 @@
 	);
 </script>
 
-<UiLabel tiled={props.tiled ?? true} {label} {value} stacked={props.stacked} {accent} maxWidth={props.maxWidth} />
+<UiLabel
+	tiled={props.tiled ?? true}
+	{label}
+	{value}
+	stacked={props.stacked}
+	{accent}
+	maxWidth={props.maxWidth}
+	pop={flash}
+	valueTint={uiTheme.winFlashTint === undefined || flash < 0.02
+		? undefined
+		: lerpHex(0xffffff, uiTheme.winFlashTint, flash)}
+/>

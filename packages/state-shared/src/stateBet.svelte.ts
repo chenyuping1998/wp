@@ -20,6 +20,11 @@ export const stateBet = $state({
 	autoSpinsSingleWinLimitAmount: Infinity,
 	isSpaceHold: false,
 	isTurbo: false,
+	// Which turbo while isTurbo is on: 1 for every game, 2 only where the UI
+	// offers a second tier (components-ui-pixi uiTheme.turboTiers). isTurbo stays
+	// the one switch everything else reads, so a game that never sets this is
+	// unchanged.
+	turboLevel: 1 as 1 | 2,
 });
 
 const correctBetAmount = (value: number) => {
@@ -76,6 +81,8 @@ const updateIsTurbo = (value: boolean, options: { persistent: boolean }) => {
 	if (persistent) isTurboLocked = value;
 
 	stateBet.isTurbo = value;
+	// off is off: the next time turbo comes on it starts from the first tier
+	if (!value) stateBet.turboLevel = 1;
 };
 
 const activeBetMode = () => stateMeta.betModeMeta?.[stateBet.activeBetModeKey.toUpperCase()]
@@ -83,12 +90,10 @@ const activeBetMode = () => stateMeta.betModeMeta?.[stateBet.activeBetModeKey.to
 	?? null;
 const isContinuousBet = () => stateBet.autoSpinsCounter > 1 || stateBet.isSpaceHold;
 const timeScale = () => (stateBet.isTurbo ? 2 : 1);
-const betCostMultiplier = () =>
-	stateBetDerived.activeBetMode().type === 'activate'
-		? stateBetDerived.activeBetMode().costMultiplier
-		: 1;
+const betCostMultiplier = () => stateBetDerived.activeBetMode()?.costMultiplier ?? 1;
 const betCost = () => stateBet.betAmount * betCostMultiplier();
-const isBetCostAvailable = () => betCost() > 0 && betCost() <= stateBet.balanceAmount;
+const isBetCostAvailable = () =>
+	Number.isFinite(betCost()) && betCost() > 0 && betCost() <= stateBet.balanceAmount;
 const hasAutoBetCounter = () => stateBet.autoSpinsCounter !== 0;
 
 export const stateBetDerived = {

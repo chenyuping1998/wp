@@ -112,7 +112,7 @@ setUiTheme({
 
 	portraitSideButtonX: 440,
 	portraitMenuScale: 0.72,
-	portraitStepScale: 0.55,
+	portraitStepButtonScale: 0.55,
 	portraitStepX: 170,
 	portraitSideClusterX: 290,
 

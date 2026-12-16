@@ -12,6 +12,7 @@
 	import LayoutSideRail from './LayoutSideRail.svelte';
 	import LayoutBottomBar from './LayoutBottomBar.svelte';
 	import { uiTheme } from '../theme.svelte';
+	import { stateUi } from 'state-shared';
 	import LabelBalance from './LabelBalance.svelte';
 	import LabelWin from './LabelWin.svelte';
 	import LabelBet from './LabelBet.svelte';
@@ -65,18 +66,28 @@
 	const requested = $derived(
 		override && override in WIDE_LAYOUT_MAP ? override : uiTheme.betBarLayout,
 	);
+	// The 1920-unit compact strip becomes too small to read or hit in a popout.
+	// Use the controls designed for a short landscape view at those sizes.
+	const compactFits = $derived.by(() => {
+		const { width, height } = stateLayoutDerived.canvasSizes();
+		return width >= 960 && height >= 540;
+	});
 
 	// Portrait keeps the full bottom bar whatever the theme asks for — there is no
 	// horizontal room for rails or a compact strip on a 1080x1920 box.
 	// A game's own bar (uiTheme.customLayout) replaces the layout in every
 	// orientation, portrait included.
-	const LayoutComponent = $derived(
-		uiTheme.customLayout
-			? uiTheme.customLayout
-			: stateLayoutDerived.layoutType() !== 'portrait' && requested in WIDE_LAYOUT_MAP
-				? WIDE_LAYOUT_MAP[requested as keyof typeof WIDE_LAYOUT_MAP]
-				: LAYOUT_COMPONENT_MAP[stateLayoutDerived.layoutType()],
-	);
+	const LayoutComponent = $derived.by(() => {
+		if (uiTheme.customLayout) return uiTheme.customLayout;
+		const type = stateLayoutDerived.layoutType();
+		if (type === 'portrait') return LayoutPortrait;
+		if (requested === 'compactBottom' && uiTheme.compactBottomSmallFallback && !compactFits) {
+			return type === 'tablet' ? LayoutTablet : LayoutLandscape;
+		}
+		return requested in WIDE_LAYOUT_MAP
+			? WIDE_LAYOUT_MAP[requested as keyof typeof WIDE_LAYOUT_MAP]
+			: LAYOUT_COMPONENT_MAP[type];
+	});
 </script>
 
 <EnableSpaceHold />
@@ -112,7 +123,11 @@
 		{/snippet}
 
 		{#snippet buttonBuyBonus(buttonProps)}
-			<ButtonBuyBonus {...buttonProps} />
+			<!-- uiTheme.buyBonusHideInFreeSpins: gone for the length of the feature,
+			     in every layout, since this snippet is the one place they all draw it -->
+			{#if !(uiTheme.buyBonusHideInFreeSpins && stateUi.freeSpinCounterShow)}
+				<ButtonBuyBonus {...buttonProps} />
+			{/if}
 		{/snippet}
 
 		{#snippet buttonBet(buttonProps)}

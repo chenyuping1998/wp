@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { stateReplay, stateUi } from 'state-shared';
 	import { BLACK } from 'constants-shared/colors';
 	import { MainContainer } from 'components-layout';
@@ -7,8 +8,9 @@
 
 	import ButtonReplay from './ButtonReplay.svelte';
 	import LabelReplayMultiplier from './LabelReplayMultiplier.svelte';
-	import UiLabel from './UiLabel.svelte';
 	import UiBarStrip from './UiBarStrip.svelte';
+	import UiLabel from './UiLabel.svelte';
+	import UiSprite from './UiSprite.svelte';
 	import { getContext } from '../context';
 	import { uiTheme } from '../theme.svelte';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
@@ -62,14 +64,19 @@
 	// "$10,000.00" win 177 (Win cell usable ~210), a "$100.00" bet 130 clearing the
 	// chevron — all inside their cells. Going higher risks the largest wins
 	// touching the Win rule.
-	const READOUT_SCALE = $derived(smallReadouts ? 0.85 : 0.68);
+	// smallViewportReadouts (Aurum, phones ≤600 px) wins; otherwise the theme
+	// key (uiTheme.readoutScale, default 0.68 — the old value), for a game whose
+	// face is condensed (Bangers) and reads small at 0.68.
+	const READOUT_SCALE = $derived(smallReadouts ? 0.85 : uiTheme.readoutScale);
 	// UiLabel stacks label at y=0 and value at y=UI_BASE_FONT_SIZE, so the block is
 	// two lines tall; lift it by half of that to sit centred on the bar.
-	const readoutTop = $derived(barMid - UI_BASE_FONT_SIZE * READOUT_SCALE + (uiTheme.barReadoutOffsetY ?? 0));
+	// uiTheme.readoutOffsetY (default 0) nudges the block for a game whose value
+	// face is taller than the label's and sits on the frame's lower edge.
+	const readoutTop = $derived(barMid - UI_BASE_FONT_SIZE * READOUT_SCALE + (uiTheme.barReadoutOffsetY ?? uiTheme.readoutOffsetY ?? 0));
 
 	// Frame inset from the canvas edges.
 	const FRAME_X = 24;
-	const frameW = $derived(box.width - FRAME_X * 2);
+	const frameW = $derived(box.width - FRAME_X - (uiTheme.barFrameRightInset ?? FRAME_X));
 	const innerRight = $derived(box.width - FRAME_X - 14);
 
 	// Right cluster, spaced by even edge-to-edge gaps rather than even centres —
@@ -108,35 +115,30 @@
 	// (33 + 150) / 2. At the old 84 the button sat visibly left of centre.
 	const MENU_X = 92;
 	const DIV_1 = 150;
+	const BALANCE_X = 286;
+	const DIV_2 = 424;
+	const WIN_X = 540;
+	const DIV_3 = 656;
+	const dividerBeforeBet = $derived(BET_X - 118);
 
-	// uiTheme.stepperLayout 'flank': − BET + in one row. The readout cells take
-	// the span the stacked arrangement leaves empty (Balance and Win each 360
-	// wide instead of 274/232), and the bet group fills DIV_3 → the spin pod.
+	// uiTheme.stepperLayout 'flank': −  BET  + in one row. The − sits 40 of air
+	// in from the Win rule, the + keeps the stacked pair's x beside the spin pod,
+	// and the readout centres between them; the empty Win→Bet cell (and its
+	// closing rule and breather tick) is what the pair takes up, and where
+	// uiTheme.barMessage is drawn. (Fishnet's geometry. Aurum Tower's tree
+	// widened Balance/Win into that span instead, which left no room for the
+	// message; merged 2026-12-16 in Fishnet's favour, Aurum's replay-in-flank kept.)
 	const flank = $derived(uiTheme.stepperLayout === 'flank');
-	const BALANCE_X = $derived(flank ? 330 : 286);
-	const DIV_2 = $derived(flank ? 510 : 424);
-	const WIN_X = $derived(flank ? 690 : 540);
-	const DIV_3 = $derived(flank ? 870 : 656);
-
-	// Flank geometry: each stepper sits 40 of air in from its neighbour — the
-	// DIV_3 rule on the left, the spin button's rim on the right — and the
-	// readout is centred between them.
 	// the stepper button is UI_BASE_SIZE * railButtonScale across before the
-	// container's own scale (ButtonIncrease/Decrease)
-	const STEP_R = $derived((UI_BASE_SIZE * (uiTheme.railButtonScale ?? 1) * uiTheme.stepButtonScale) / 2);
+	// container's own scale (ButtonIncrease/Decrease) — Aurum's measure, kept
+	const STEP_R = $derived((UI_BASE_SIZE * (uiTheme.railButtonScale ?? 1) * STEP_SCALE) / 2);
 	// ButtonBet draws UI_BASE_SIZE * 1.12 across before spinScale
 	const SPIN_R = $derived((UI_BASE_SIZE * 1.12 * uiTheme.spinScale) / 2);
-	// The pair closes in on the readout when the span allows: at its full width
-	// the − sat 250 units from the amount it changes and read as a separate
-	// control. 210 either side clears a "$100.00" readout plus its chevron.
+	// the pair closes in on the readout when the span allows: at the full width
+	// the − sat far from the amount it changes and read as a separate control
 	const FLANK_SPREAD = 210;
-	const flankMin = $derived(DIV_3 + 40 + STEP_R);
-	const flankMax = $derived(SPIN_X - SPIN_R - 44 - STEP_R);
-	const flankMid = $derived((flankMin + flankMax) * 0.5);
-	const MINUS_X = $derived(Math.max(flankMin, flankMid - FLANK_SPREAD));
-	const PLUS_X = $derived(Math.min(flankMax, flankMid + FLANK_SPREAD));
-
-	const dividerBeforeBet = $derived(BET_X - 118);
+	const PLUS_X = $derived(STEP_X);
+	const MINUS_X = $derived(Math.max(DIV_3 + 40 + STEP_R, PLUS_X - FLANK_SPREAD * 2));
 
 	// How wide a readout may draw, in ITS OWN units — the cell it sits in, less a
 	// little air, divided by the scale the container applies.
@@ -177,7 +179,9 @@
 
 	// Rules stop short of the frame's inner rails at both ends so they read as
 	// separators rather than as structure holding the frame together.
-	const DIV_INSET = 22;
+	// how far the section rules stop short of the strip's top and bottom; a game whose strip
+	// art has a narrower well than the frame (uiTheme.barRuleInset) keeps them inside it
+	const DIV_INSET = $derived(uiTheme.barRuleInset ?? 22);
 
 	// Stepper stacked rather than flanking the bet button: it saves ~90px of strip
 	// and matches how nearly every bar of this shape does it. Kept as + and − (not
@@ -205,10 +209,13 @@
 	);
 	const REPLAY_END = $derived(REPLAY_X + REPLAY_RADIUS + 12 + REPLAY_CAPTION_WIDTH + 24);
 
-	// Replay with a summary (stateReplay.summary): the strip carries every row
-	// of the replay start card, so nothing the card said is lost once it closes.
-	// Replay + caption move to the right end beside turbo; the rows share the
-	// span from the menu rule to the replay control in equal cells.
+	// Replay with a summary (stateReplay.summary, written by the game): the strip
+	// carries every row of the replay start card, so nothing the card said is
+	// lost once it closes. Stake review, 2026-10-04 (Deadwood Express): "When the
+	// replay finishes, some of the information are not included in the bet bar
+	// next to the Replay button". Replay + caption move to the right end beside
+	// turbo; the rows share the span from the menu rule to the replay control in
+	// equal cells (on a small viewport, three to a row — smallViewportReadouts).
 	const replaySummary = $derived(stateReplay.enabled ? stateReplay.summary : []);
 	const hasReplaySummary = $derived(replaySummary.length > 0);
 	const SUMMARY_TURBO_R = (UI_BASE_SIZE * 0.5) / 2;
@@ -235,9 +242,10 @@
 	const ruleXs = $derived(
 		hasReplaySummary
 			? Array.from({ length: summaryCols }, (_, i) => DIV_1 + summaryCellW * i).concat(SUMMARY_END)
-			: flank
-				? [DIV_1, DIV_2, DIV_3]
-				: [DIV_1, DIV_2, DIV_3, dividerBeforeBet],
+			: (flank
+					? [DIV_1, DIV_2, DIV_3]
+					: [DIV_1, DIV_2, DIV_3, dividerBeforeBet]
+				).filter((x) => !(uiTheme.barHideCapRule && x === DIV_1) && !cellPlatesOn),
 	);
 
 	const replayCaptionStyle = $derived({
@@ -276,9 +284,70 @@
 	);
 	const menuItemY = $derived((i: number) => barTop - 110 - MENU_PITCH * i);
 
+	// uiTheme.barMessage, centred in the Win→stepper span
+	const messageX = $derived((DIV_3 + MINUS_X - STEP_R) * 0.5);
+	const messageWidth = $derived(Math.max(0, MINUS_X - STEP_R - DIV_3 - 48));
+	let messageTextWidth = $state(0);
+	let messageOffset = $state(0);
+	let messageStart = 0;
+	const messageOverflow = $derived(messageTextWidth > messageWidth - 6);
+	const MESSAGE_SPEED = 54; // canvas pixels per second
+	const MESSAGE_GAP = 52;
+	const MESSAGE_HOLD_MS = 900;
+	$effect(() => {
+		uiTheme.barMessage;
+		messageWidth;
+		messageStart = performance.now();
+		messageOffset = 0;
+	});
+	onMount(() => {
+		let frame = 0;
+		const advance = (now: number) => {
+			if (messageOverflow) {
+				const travel = messageTextWidth + MESSAGE_GAP;
+				const cycle = MESSAGE_HOLD_MS + travel / MESSAGE_SPEED * 1000;
+				const elapsed = (now - messageStart) % cycle;
+				messageOffset = Math.max(0, (elapsed - MESSAGE_HOLD_MS) * MESSAGE_SPEED / 1000);
+			} else if (messageOffset !== 0) {
+				messageOffset = 0;
+			}
+			frame = requestAnimationFrame(advance);
+		};
+		frame = requestAnimationFrame(advance);
+		return () => cancelAnimationFrame(frame);
+	});
+	const messageStyle = $derived({
+		fontFamily: uiTheme.fontFamily,
+		fontWeight: uiTheme.fontWeight,
+		fontSize: UI_BASE_FONT_SIZE * uiTheme.barMessageScale,
+		fill: uiTheme.barMessageFill,
+		align: 'center' as const,
+		wordWrap: false,
+		// uiTheme.barMessageStroke: undefined (the default) draws no keyline
+		...(uiTheme.barMessageStroke !== undefined
+			? { stroke: { color: uiTheme.barMessageStroke, width: 3, join: 'round' as const } }
+			: {}),
+	});
+
 	// Drawn strip artwork, if the game supplies any. Undefined for every game, so
 	// the vector casing below is unchanged unless one opts in.
 	const barSpriteKey = $derived(uiTheme.sprites.bar);
+	// opt-in readout plates (uiTheme.barCellPlates): one per cell, the same cells
+	// the section rules bound, so they move with the layout exactly as the rules do
+	const cellPlatesOn = $derived(!!uiTheme.barCellPlates && !!uiTheme.sprites.barCell && !hasReplaySummary);
+	const CELL_PAD = 8;
+	let messageH = $state(0);
+	// four fixed slots (Balance, Win, message, Bet), each always mounted and shown or
+	// hidden: a list that grows when the message appears re-creates its items, and
+	// pixi-svelte appends a late child LAST, so the Bet plate landed over the Bet readout
+	const cellPlates = $derived([
+		{ on: cellPlatesOn, x0: DIV_1 + CELL_PAD, x1: DIV_2 - CELL_PAD },
+		{ on: cellPlatesOn, x0: DIV_2 + CELL_PAD, x1: DIV_3 - CELL_PAD },
+		{ on: cellPlatesOn && flank && !!uiTheme.barMessage && messageWidth > 60, x0: DIV_3 + CELL_PAD, x1: MINUS_X - STEP_R - 14 },
+		flank
+			? { on: cellPlatesOn, x0: MINUS_X + STEP_R + CELL_PAD, x1: PLUS_X - STEP_R - CELL_PAD }
+			: { on: cellPlatesOn, x0: dividerBeforeBet + CELL_PAD, x1: STEP_X - 24 },
+	]);
 </script>
 
 <Container x={20}>
@@ -321,6 +390,17 @@
 			slice={uiTheme.barSpriteSlice}
 		/>
 	{/if}
+	{#each [0, 1, 2, 3] as i (i)}
+		<Container visible={cellPlates[i].on && cellPlates[i].x1 - cellPlates[i].x0 > 40}>
+			<UiSprite
+				key="barCell"
+				x={cellPlates[i].x0}
+				y={barTop + uiTheme.barCellInset}
+				width={Math.max(1, cellPlates[i].x1 - cellPlates[i].x0)}
+				height={frameH - uiTheme.barCellInset * 2}
+			/>
+		</Container>
+	{/each}
 
 	<Graphics
 		draw={(g: PixiGraphics) => {
@@ -392,8 +472,8 @@
 			// the middle third of the frame's height — gives that emptiness a centre
 			// to sit around so it reads as designed space rather than a gap. Not a
 			// section rule: it separates nothing, it just breathes.
-			// Flank fills that span, so there is no emptiness to give a centre to.
-			if (!flank && !hasReplaySummary) {
+			// flank fills that span, so there is no emptiness to give a centre to
+			if (!flank && !hasReplaySummary && !cellPlatesOn) {
 				const midY = barTop + h * 0.5;
 				const half = (h - DIV_INSET * 2) * 0.28;
 				g.moveTo(GAP_CENTER, midY - half);
@@ -501,6 +581,34 @@
 			{@render props.buttonTurbo({ anchor: 0.5 })}
 		</Container>
 	{:else}
+		{#if flank && uiTheme.barMessage && messageWidth > 60}
+			<!-- on a plate (barCellPlates) the message has the plate's height, not the strip's: it shrinks to fit there
+			     (Banandit); a message longer than the strip scrolls (Delft) -->
+			<Container x={messageX} y={barMid} scale={cellPlatesOn ? Math.min(1, (frameH - uiTheme.barCellInset * 2 - 12) / Math.max(1, messageH)) : 1}>
+				<Graphics
+					isMask
+					draw={(g) => {
+						g.rect(-messageWidth / 2, -27, messageWidth, 54);
+						g.fill(0xffffff);
+					}}
+				/>
+				<Text
+					anchor={{ x: messageOverflow ? 0 : 0.5, y: 0.5 }}
+					x={messageOverflow ? -messageWidth / 2 - messageOffset : 0}
+					text={uiTheme.barMessage}
+					style={messageStyle}
+					onresize={({ width, height }) => { messageTextWidth = width; messageH = height; }}
+				/>
+				{#if messageOverflow}
+					<Text
+						anchor={{ x: 0, y: 0.5 }}
+						x={-messageWidth / 2 + messageTextWidth + MESSAGE_GAP - messageOffset}
+						text={uiTheme.barMessage}
+						style={messageStyle}
+					/>
+				{/if}
+			</Container>
+		{/if}
 		{#if flank}
 			<Container x={MINUS_X} y={barMid} scale={STEP_SCALE}>
 				{@render props.buttonDecrease({ anchor: 0.5 })}

@@ -25,7 +25,7 @@
 
 	// Replay summary (stateReplay.summary): every row of the replay start card,
 	// kept on screen as a 3 × 2 panel under the replay button. See the same
-	// branch in LayoutBottomBar.
+	// branch in LayoutBottomBar (Deadwood review, 2026-10-04).
 	const replaySummary = $derived(stateReplay.enabled ? stateReplay.summary : []);
 	const hasReplaySummary = $derived(replaySummary.length > 0);
 	const SUMMARY_COLS = 3;
@@ -155,7 +155,7 @@
 			<Container
 				x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5 - uiTheme.portraitStepX}
 				y={context.stateLayoutDerived.mainLayoutStandard().height - 400}
-				scale={uiTheme.portraitStepScale}
+				scale={uiTheme.portraitStepButtonScale}
 			>
 				{@render props.buttonDecrease({ anchor: 0.5 })}
 			</Container>
@@ -163,7 +163,7 @@
 			<Container
 				x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5 + uiTheme.portraitStepX}
 				y={context.stateLayoutDerived.mainLayoutStandard().height - 400}
-				scale={uiTheme.portraitStepScale}
+				scale={uiTheme.portraitStepButtonScale}
 			>
 				{@render props.buttonIncrease({ anchor: 0.5 })}
 			</Container>
@@ -256,9 +256,13 @@
 			</Container>
 		{/if}
 	{:else if stateUi.freeSpinCounterShow && !uiTheme.externalFreeSpinCounter}
+		<!-- Same 0.81 as the bet readout it replaces. At 1 the stacked counter is
+		     taller than that slot and its top edge printed over the Balance panel
+		     (Pickle Panic, 2026-10-13). -->
 		<Container
 			x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5}
 			y={context.stateLayoutDerived.mainLayoutStandard().height - 130}
+			scale={0.81}
 		>
 			<LabelFreeSpinCounter stacked />
 		</Container>
