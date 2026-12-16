@@ -20,7 +20,8 @@ inside .atlas files), castDrawn/ and the symbol frames (already webp), the jpg p
 References are patched in src/**/*.ts|svelte: `new URL('../../assets/sprites/<dir>/<name>.png', ...)`, the HTML
 modals' art('<dir>/<name>.png') helper, and the comments that name these files.
 Builders: one that WRITES a PNG into these folders (design/fishnet/build_fishnet_art.py, build_bar_kit.py, ...)
-is caught by --check in the build chain: run this script again after it. design/fishnet/write_bar_kit_ts.py now
+is caught by --check in the build chain: run this script again after it (the rebuilt PNG replaces the webp and
+the copy in design/_png_sources). design/fishnet/write_bar_kit_ts.py now
 writes .webp references; design/check_background.mjs and design/build_store_art.py read the props' PNGs from
 design/_png_sources.
 """
@@ -77,9 +78,7 @@ def convert() -> int:
         im = Image.open(png)
         im.load()
         size = png.stat().st_size
-        webp = png.with_suffix('.webp')
-        if webp.exists():
-            raise SystemExit(f'{webp.relative_to(APP)} already exists next to its PNG; resolve by hand')
+        webp = png.with_suffix('.webp')  # a PNG here is a fresh build: its webp (if any) is the stale one, replace it
         buf = io.BytesIO()
         lossy = size >= LOSSY_FROM
         if lossy:
