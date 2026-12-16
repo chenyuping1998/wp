@@ -9,8 +9,8 @@ v7 = the Scatter reads at a glance (SCATTER word centred, hot-pink neon plate) a
 cheer drawings, v9 = flat painted cards on the board, a small hand-drawn act every spin and a win warm-up,
 v10 = both cast with a fuller bust (costume still fully covers it): every hand-drawn act, the idle rig, intro cards
 2 and 3; intro card 1 and 2 redrawn on the flat-card board). Re-plan after publishing: 0 differences. The store
-thumbnail and cover in this folder were rebuilt with the new cast; Studio's store art is placed by hand and still
-shows the 12-14 art until it is replaced there. Not submitted for review.
+thumbnail and cover in this folder were rebuilt with the new cast, and Studio's 3:4 tile and 16:9 cover were
+replaced with it by hand on 12-16 (In review there). Not submitted for review.
 
 ## What this package is
 
