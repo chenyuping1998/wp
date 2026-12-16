@@ -19,7 +19,7 @@ Approach A (as Fishnet Fatale): the game plays only the skeleton IDLE; the big o
 the turn) come later as hand-drawn frames. So the exported rig keeps `idle` alone and drops every other kit clip
 (idle_fidget, gaze, react_small, … — never reviewed, and castRig43 measures placement over every clip).
 CastAlchemy keeps the idle running through a cue whose clip the rig lacks (restarting an idle copy on every win
-snapped the ponytail back to frame 0, and turbo sped it up); trans_out without a clip fades the figure out at
+snapped the ponytail back to frame 0); trans_out without a clip fades the figure out at
 REF_TIMING.transOutDissolve, as the `cast_release` event would.
 """
 import hashlib, json, math, os, sys
