@@ -10,7 +10,6 @@
 
 <script lang="ts">
 	import { getContext } from '../game/context';
-	import { BOARD_SIZES } from '../game/constants';
 	import { medusaAnimations } from '../game/animationTimeline';
 	import BoardContainer from './BoardContainer.svelte';
 	import DragonCastView from './DragonCastView.svelte';
@@ -35,8 +34,8 @@
 
 <BoardContainer>
 	{#if context.stateGame.gameType==='freegame'}
-		<DragonCastView mode="fg" {portrait} figureHeight={BOARD_SIZES.height*.98} {action}/>
+		<DragonCastView mode="fg" {portrait} {action}/>
 	{:else}
-		<DragonCastView {portrait} figureHeight={BOARD_SIZES.height*.98} {action}/>
+		<DragonCastView {portrait} {action}/>
 	{/if}
 </BoardContainer>

@@ -6,8 +6,8 @@
 	import { createDragonCastScene } from '../game/dragonCastScene';
 	import { BOARD_SIZES } from '../game/constants';
 	import { medusaAnchors, publishMedusaAnchors } from '../game/medusaAnchors.svelte';
-	import geometry from '../game/artGeometry.json';
-	const props: { mode?: 'mg' | 'fg'; portrait: boolean; figureHeight: number; action: { name: string; token: number } } = $props();
+	import { castPlacement, PORTRAIT_SCALE, PORTRAIT_CLIP_Y, PORTRAIT_OVERHANG } from '../game/castPlacement';
+	const props: { mode?: 'mg' | 'fg'; portrait: boolean; action: { name: string; token: number } } = $props();
 	const context = getContext(), parent = getContextParent();
 	let scene = $state.raw<ReturnType<typeof createDragonCastScene>>();
 	let ticker: Ticker | undefined, last = 0, disposed = false, media: MediaQueryList | undefined, removeInspection: (() => void) | undefined;
@@ -30,36 +30,25 @@
 		}
 	});
 
-	// Landscape: the figure stands in the strip right of the board, feet on the board's
-	// bottom line, its idle ink kept FRAME + GAP clear of the board (cast-never-overlaps-board).
-	// Acts may reach further (the king's cast swings the trident tip toward the board and its
-	// butt out to his outer side; ink boxes from design/cast_dragon/motion_extents.mjs).
-	// FRAME: the painted frame's right bar past the board (boardFrameScene draws the art at half
-	// size, its hole 2 art px inside the board), per mode
-	const GAP = 40, FEET_BELOW_BOARD = 6; // GAP ~3% of the width off the frame (house rule D7); stateGame CAST_REACH counts it
-	const frameRight = (kind: 'mg' | 'fg') => Math.ceil((geometry.frame[kind].width - geometry.frame[kind].hole.right - 2) * 0.5);
-	// Portrait has no side strip: the figure stands above the board's right part with
-	// everything below the hips tucked behind the frame, so arms and prop still act.
-	// The figure may hang 60 past the board's right edge (the portrait screen is ~110 wider
-	// than the board each side) so its left sleeve stays clear of the logo.
-	const PORTRAIT_SCALE = 0.36, PORTRAIT_CLIP_Y = -34, PORTRAIT_RIGHT_INSET = -60;
+	// Landscape: the figure stands in the strip right of the board, feet on the board's bottom line, sized and placed by
+	// castPlacement (12-17): its idle ink REST_GAP off the frame (house rule D7 ~3%), an act reaching toward the board
+	// (the kiss of a chip throw, the FG change) closing that gap but never touching the frame (cast-never-overlaps-board);
+	// stateGame's boardStage reserves the same reach on the right, so both read one measurement.
+	// Portrait (castPlacement PORTRAIT_*): above the board's right part, cut at the hips behind the frame.
 	let clip: Graphics | undefined;
 	$effect(() => {
 		if (!scene) return;
-		const rest = scene.rest, height = rest.maxY - rest.minY;
+		const rest = scene.rest;
 		if (props.portrait) {
 			const scale = PORTRAIT_SCALE;
 			scene.root.scale.set(scale);
-			scene.root.position.set(BOARD_SIZES.width - PORTRAIT_RIGHT_INSET - rest.maxX * scale, PORTRAIT_CLIP_Y + scene.hipDepth * scale);
+			scene.root.position.set(BOARD_SIZES.width + PORTRAIT_OVERHANG - rest.maxX * scale, PORTRAIT_CLIP_Y + scene.hipDepth * scale);
 			if (!clip) { clip = new Graphics().rect(-4000, -4000, 8000, 4000 + PORTRAIT_CLIP_Y).fill(0xffffff); scene.root.parent?.addChild(clip); }
 			clip.visible = true; scene.root.mask = clip;
 		} else {
-			const scale = props.figureHeight / height;
-			scene.root.scale.set(scale);
-			// the inner edge of everything the figure does (a hand blowing a kiss toward the board), not just the idle
-			// (cast-never-overlaps-board): the drawn acts' ink boxes are in scene.reach
-			const inner = Math.min(rest.minX, scene.reach.minX);
-			scene.root.position.set(BOARD_SIZES.width + frameRight(props.mode === 'fg' ? 'fg' : 'mg') + GAP - inner * scale, BOARD_SIZES.height + FEET_BELOW_BOARD);
+			const place = castPlacement(props.mode === 'fg' ? 'fg' : 'mg', rest, scene.reach);
+			scene.root.scale.set(place.scale);
+			scene.root.position.set(place.x, place.y);
 			scene.root.mask = null; if (clip) clip.visible = false;
 		}
 	});

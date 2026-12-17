@@ -6,6 +6,7 @@ import princessRig from './dragonPrincessData.json';
 import princessAtlas from './dragonPrincessAtlas.json';
 import extents from './dragonCastExtents.json';
 import { castDrawn, drawnAt, drawnExtents, type DrawnFrame } from './castDrawn';
+import { CAST_HIP_Y } from './castPlacement';
 
 // Plumed Altar (2026-11-13): the sun priest (base game) and the feathered-serpent priestess
 // (free game) on the stand34 kit's Spine 4.3 rigs, finished by art/cast/tools/finish_rig.py:
@@ -42,8 +43,8 @@ const CAST: Record<DragonCastKind, {
 	// Fishnet Fatale (12-13): the headliner (MG) and the lounge singer (FG), built by design/cast_fishnet/build_runtime.py
 	// from art/cast/<who>/export (report.json): the near hand's widest painted point and the hip bone. The idle is the
 	// rig's own motion; every other clip is a clock for the hand-drawn acts (castDrawn.ts), which give their own hand.
-	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 717, y: 440 }, hipY: 858 },
-	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 766, y: 331 }, hipY: 700 },
+	mg: { rig: kingRig as unknown as Rig, atlas: kingAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 717, y: 440 }, hipY: CAST_HIP_Y.mg },
+	fg: { rig: princessRig as unknown as Rig, atlas: princessAtlas, mirror: false, release: { slot: 'hand_r', drawing: 'hand_r_open', x: 766, y: 331 }, hipY: CAST_HIP_Y.fg },
 };
 const ORIGIN = { x: 512, y: 1456 };
 

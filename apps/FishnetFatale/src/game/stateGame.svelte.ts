@@ -11,6 +11,7 @@ import { stateLayoutDerived } from './stateLayout';
 import { winLevelMap } from './winLevelMap';
 import artGeometry from './artGeometry.json';
 import { eventEmitter } from './eventEmitter';
+import { castReach, castAbovePortrait } from './castPlacement';
 import {
 	SYMBOL_SIZE,
 	BOARD_SIZES,
@@ -129,9 +130,11 @@ const GROW_MAX = 1.2;
 const BAR_CLEAR = 10;
 const TOP = 16, WELL_GAP = 18, GATE_GAP = 32, EDGE = 10, SIDE = 16;
 const LOGO_ABOVE = 109, FRAME_BELOW = 48, FRAME_SIDE = 38;
-// CAST_REACH: from the board's left edge to the sun priest's staff tip at its widest swing (cast, 762 in
-// dragonCastExtents.json): 588 board + 68 frame + CAST_GAP 40 + (762 + 386) x 0.98*490/1454 = 1076
-const CAST_REACH = 1076, CAST_ABOVE_PORTRAIT = 388;
+// CAST_REACH: from the board's left edge to the furthest any act of either figure reaches (castPlacement, measured on
+// this cast's own ink; 12-17: the template's 1076 was the sun priest's staff swing and placed the figure by its widest
+// act, so the headliner stood ~9% of the width off the frame and the board stopped short, Stone「人物跟盤面有點小」)
+// CAST_ABOVE_PORTRAIT: the highest act above the board's top in portrait plus 40 clear (was 388 = 348 + 40 at scale 0.36)
+const CAST_REACH = castReach(), CAST_ABOVE_PORTRAIT = Math.ceil(castAbovePortrait()) + 40;
 // house rule D7 (11-15, Bounty Blade, "like Wild Alchemy"): the board is centred, the bet bar on the same
 // centre line under it, the cast in the strip to its right ~3% of the width off the frame; a wide board
 // takes at most BOARD_MAX_W of the width
