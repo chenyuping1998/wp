@@ -1,0 +1,238 @@
+{
+  "character": "spray_fg",
+  "created_utc": "2026-11-16T00:31:03.408183+00:00",
+  "status": "artwork_ready_for_atlas_repack_and_user_review",
+  "base_parts": 22,
+  "files": [
+    {
+      "file": "arm_l_lower.png",
+      "canvas": [
+        180,
+        213
+      ],
+      "sha256": "3edc246a75a11afcb19c7df0850e1f1da57c80f8073eeeb0fd13b7d8324e3e67",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\arm_l_lower.png"
+    },
+    {
+      "file": "arm_l_upper.png",
+      "canvas": [
+        281,
+        243
+      ],
+      "sha256": "88b36c775e4a7bb5212b732cdda13556b8c2a242cddac7f11ccd49eae9e7b8ad",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\arm_l_upper.png"
+    },
+    {
+      "file": "arm_r_lower.png",
+      "canvas": [
+        118,
+        198
+      ],
+      "sha256": "30c4ddc0db389cbda2976bbc793dc15aec099535f8654ffe8f9833759c43693e",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\arm_r_lower.png"
+    },
+    {
+      "file": "arm_r_upper.png",
+      "canvas": [
+        179,
+        224
+      ],
+      "sha256": "c46b34c5d852d50257679f1e115989bfc6fbb0a1d4fcc827988ac8084fe33a96",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\arm_r_upper.png"
+    },
+    {
+      "file": "foot_l.png",
+      "canvas": [
+        168,
+        196
+      ],
+      "sha256": "369cf7ada3e01e1d4629777519d2dc39aae60596fc309c6b49c31eade79a4dc4",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\foot_l.png"
+    },
+    {
+      "file": "foot_r.png",
+      "canvas": [
+        176,
+        199
+      ],
+      "sha256": "a4a3b6ffa70460f3f0877328483b752122513c2e4e8708067cfd3c9d6d94a898",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\foot_r.png"
+    },
+    {
+      "file": "hand_l_hip.png",
+      "canvas": [
+        187,
+        100
+      ],
+      "sha256": "c251c0db3e130cd391cc675f03ddad197bb5408eb4386601ab552621c9e53830",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\hand_l_hip.png"
+    },
+    {
+      "file": "hand_r_open.png",
+      "canvas": [
+        167,
+        146
+      ],
+      "sha256": "346b892c9a7408a58daad4da9bece68c364d8589975e34de291839730244f413",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\hand_r_open.png"
+    },
+    {
+      "file": "head_blink.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "70f5c2082bd4deaac6de0685fe55c696ba61ade5afc7a49ab436e33557c70170",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\head_blink.png"
+    },
+    {
+      "file": "head_focus.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "ae98a4ef6429966241446687cbc64d11a81aff7a9b38e36b962c641660efe249",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\head_focus.png"
+    },
+    {
+      "file": "head_idle.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "3ade828b709a62e5bace02df4016fef62bbe99d520f314366fb7527e79b0e6fa",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\head_idle.png"
+    },
+    {
+      "file": "leg_l_lower.png",
+      "canvas": [
+        143,
+        172
+      ],
+      "sha256": "93e62e753ad0626a1453722854373020ef470b035646f11c163b0db013e3d4b3",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\leg_l_lower.png"
+    },
+    {
+      "file": "leg_l_upper.png",
+      "canvas": [
+        237,
+        398
+      ],
+      "sha256": "22557b02b376872235b22ad8ac2fa05227e3bd51658012d4228ec17e7d3adb13",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\leg_l_upper.png"
+    },
+    {
+      "file": "leg_r_lower.png",
+      "canvas": [
+        158,
+        259
+      ],
+      "sha256": "9fd447673af318a92021166113018c595eade36132c3f2a1f2666624552d82f7",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\leg_r_lower.png"
+    },
+    {
+      "file": "leg_r_upper.png",
+      "canvas": [
+        158,
+        295
+      ],
+      "sha256": "15d3cf49d30995ffd42cc1f5dfbc2001fd2e8362afa0b349cd3f6729b4ece5bf",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\leg_r_upper.png"
+    },
+    {
+      "file": "neck.png",
+      "canvas": [
+        131,
+        191
+      ],
+      "sha256": "158532e0c7e186be9c4d12fc7dc3ff09ff2f61b9254b1d3992b0a385116aa4b4",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\neck.png"
+    },
+    {
+      "file": "pelvis.png",
+      "canvas": [
+        270,
+        298
+      ],
+      "sha256": "31e6719ced876abbbd655e9e9ea1f1b1c777d39851695b36b08a55287d7f046f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\pelvis.png"
+    },
+    {
+      "file": "prop.png",
+      "canvas": [
+        113,
+        162
+      ],
+      "sha256": "69253955e64b16b6f17723ee2b05777ccad550ce8d964127e33c6dde0d32c3ea",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\prop.png"
+    },
+    {
+      "file": "robe_front.png",
+      "canvas": [
+        130,
+        292
+      ],
+      "sha256": "ded710cfadeef8a4fa15efd8d0deaec12e97fe400877c1fdc9b3c6ab2b2d08db",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\robe_front.png"
+    },
+    {
+      "file": "robe_l.png",
+      "canvas": [
+        357,
+        661
+      ],
+      "sha256": "b8dac0c186b9b6e240a7957e0f4fb6bde19bfd29f82c2970c5469ba400a26cfd",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\robe_l.png"
+    },
+    {
+      "file": "robe_r.png",
+      "canvas": [
+        230,
+        605
+      ],
+      "sha256": "9e0d960c1d76c6d25e945be82355a262de540cd8baf5dddc58eed127b3d3c4c3",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\robe_r.png"
+    },
+    {
+      "file": "torso.png",
+      "canvas": [
+        236,
+        317
+      ],
+      "sha256": "f0a9741a6c8ab9eb988d1cc5ed34f1f9dfaea6882f00aa156471b0000639769b",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\torso.png"
+    },
+    {
+      "file": "full_idle.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "sha256": "e32c8a365ac64ce7e1015d070d82c8da1763fe50ea685ac4aa7667b2422ddb20",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\full_idle_native_complete.png"
+    }
+  ],
+  "checks": {
+    "exact_original_canvases": true,
+    "native_alpha": true,
+    "original_runtime_motion_export": {
+      "status": "complete",
+      "original_parts_used_as_fallback": [],
+      "new_parts": 22,
+      "total_parts": 22,
+      "pose_source": "production Spine 4.3 runtime",
+      "pose_fps": 30,
+      "pose_frames": 439
+    },
+    "visual_review": "Bright/dark part sheets, native idle composite, five sampled poses in every clip including raised-arm endpoints; no obvious exposed joint holes seen in these samples.",
+    "transparency_pockets": "Curator far eyeglass lens; shieldmaiden face/hair gap; marble sandal lace loop are intentional.",
+    "limitation": "Rendered with original runtime and original poses; final atlas repack and full in-game review are performed by project owner per art brief."
+  },
+  "motion_previews": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_fg_v2\\motion_review",
+  "layer_notes": [
+    "full_idle.png is native source scale on 1024x1536 canvas; origin (512,1456).",
+    "prop.png retains complete appearance for original rig. Where supplied, prop_body.png plus prop_glow.png recomposes prop.png exactly.",
+    "*_gold.png are aligned overlays of existing gold pigment, for lighting/animation; no base part coordinates changed."
+  ],
+  "generation": "Built-in image_gen; retained prompts and generated sources in working directory."
+}

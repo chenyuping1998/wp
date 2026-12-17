@@ -1,0 +1,221 @@
+{
+  "theme": "spray",
+  "bytes": 9407324,
+  "files": {
+    "btn": {
+      "duration": 0.14,
+      "true_peak_db": -19.961334762981885,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -43.0758020215431,
+      "sources": 1
+    },
+    "coin_shimmer": {
+      "duration": 2.12,
+      "true_peak_db": -19.414668347452476,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -29.77769207210902,
+      "sources": 1,
+      "loop_jump": 0.0,
+      "loop_end": 2.0
+    },
+    "feature_bell": {
+      "duration": 2.7,
+      "true_peak_db": -6.995022942432928,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.664649319061176,
+      "sources": 2
+    },
+    "fs_intro": {
+      "duration": 3.3441950113378685,
+      "true_peak_db": -7.995255284634793,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.24190886620481,
+      "sources": 3
+    },
+    "fs_outro": {
+      "duration": 3.292607709750567,
+      "true_peak_db": -7.864206137136314,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.07005771251277,
+      "sources": 3
+    },
+    "ladder_step": {
+      "duration": 1.5782086167800453,
+      "true_peak_db": -9.858879142637155,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -26.3400931103609,
+      "sources": 2
+    },
+    "line_win": {
+      "duration": 0.909501133786848,
+      "true_peak_db": -14.985583399202554,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -29.90012813488552,
+      "sources": 1
+    },
+    "plus_spins": {
+      "duration": 1.1495011337868482,
+      "true_peak_db": -10.941545409811607,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.664816464839944,
+      "sources": 1
+    },
+    "reel_stop": {
+      "duration": 0.23,
+      "true_peak_db": -15.99510490309435,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -39.628247161787314,
+      "sources": 1
+    },
+    "reel_stop_block": {
+      "duration": 0.56,
+      "true_peak_db": -11.995474274887552,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -39.71385828238634,
+      "sources": 2
+    },
+    "reel_tension": {
+      "duration": 2.52,
+      "true_peak_db": -19.378747285126757,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -31.23068117015718,
+      "sources": 2,
+      "loop_jump": 0.0,
+      "loop_end": 2.4
+    },
+    "scatter_1": {
+      "duration": 0.6797052154195011,
+      "true_peak_db": -16.77515418587135,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -25.841134156026655,
+      "sources": 2
+    },
+    "scatter_2": {
+      "duration": 0.78,
+      "true_peak_db": -12.765264735830385,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.133563004000045,
+      "sources": 2
+    },
+    "scatter_3": {
+      "duration": 0.85,
+      "true_peak_db": -9.509638276805191,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.36546483112774,
+      "sources": 2
+    },
+    "scatter_4": {
+      "duration": 0.8829931972789116,
+      "true_peak_db": -6.65631958486125,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -20.656885930822014,
+      "sources": 2
+    },
+    "scatter_5": {
+      "duration": 0.9739002267573696,
+      "true_peak_db": -5.31167847242589,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -18.888321246153744,
+      "sources": 2
+    },
+    "spin": {
+      "duration": 0.52,
+      "true_peak_db": -13.995901748570356,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -30.623159084252865,
+      "sources": 2
+    },
+    "transition": {
+      "duration": 2.059297052154195,
+      "true_peak_db": -11.995474274887552,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -42.00413511695248,
+      "sources": 2
+    },
+    "vial_fill": {
+      "duration": 0.71,
+      "true_peak_db": -16.985670005500992,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -33.0477130355277,
+      "sources": 2
+    },
+    "wild_charge": {
+      "duration": 1.65,
+      "true_peak_db": -10.92913138138179,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -25.205274683922973,
+      "sources": 2
+    },
+    "wild_release": {
+      "duration": 1.1334920634920636,
+      "true_peak_db": -7.851217817508057,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -21.276922197830736,
+      "sources": 2
+    },
+    "win_cap": {
+      "duration": 3.7251927437641723,
+      "true_peak_db": -4.477092898976414,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -20.477091914216217,
+      "sources": 3
+    },
+    "win_tier_big": {
+      "duration": 1.6,
+      "true_peak_db": -9.856518048462116,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -27.185937441295618,
+      "sources": 1
+    },
+    "win_tier_epic": {
+      "duration": 3.6,
+      "true_peak_db": -6.106087768752849,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.108240524493283,
+      "sources": 3
+    },
+    "win_tier_max": {
+      "duration": 4.6,
+      "true_peak_db": -4.855920223076332,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.612110243414463,
+      "sources": 3
+    },
+    "win_tier_mega": {
+      "duration": 2.9,
+      "true_peak_db": -7.356110373473435,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.133856727723924,
+      "sources": 3
+    },
+    "win_tier_super": {
+      "duration": 2.2,
+      "true_peak_db": -8.60604873159088,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -25.39727070212235,
+      "sources": 2
+    },
+    "bgm_base": {
+      "duration": 42.78666666666667,
+      "true_peak_db": -3.1922250428795333,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.964806805951,
+      "sources": 7,
+      "loop_jump": 0.009577508084475994,
+      "loop_end": 42.666666666666664,
+      "integrated_lufs": -20.06
+    },
+    "bgm_feature": {
+      "duration": 38.52,
+      "true_peak_db": -3.4725350085634803,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.710546407030744,
+      "sources": 7,
+      "loop_jump": 0.009172599762678146,
+      "loop_end": 38.4,
+      "integrated_lufs": -20.07
+    }
+  },
+  "problems": [],
+  "passed": true
+}

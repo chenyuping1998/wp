@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f5d6382a-ae09-4897-91e4-72e59fc37220.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    119,
+    403,
+    710,
+    868
+  ],
+  "status": "needs_visual_review",
+  "sha256": "45da1374570c4b4cd5a72f9edbf0598aef421adf793f85b8e935c13fbc52e5f7",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_wing_near.png",
+    "removed_alpha_pixels": 2429,
+    "bounds": [
+      119,
+      403,
+      710,
+      868
+    ],
+    "sha256": "45da1374570c4b4cd5a72f9edbf0598aef421adf793f85b8e935c13fbc52e5f7"
+  }
+}

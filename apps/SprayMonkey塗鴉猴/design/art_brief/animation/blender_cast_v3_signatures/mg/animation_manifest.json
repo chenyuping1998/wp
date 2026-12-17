@@ -1,0 +1,43 @@
+{
+  "theme": "spray",
+  "app": "SprayMonkey塗鴉猴",
+  "mode": "mg",
+  "who": "alchemist",
+  "duration": 2.5,
+  "idle_duration": 10.4,
+  "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\static\\assets\\castSpine43\\alchemist\\cast.json",
+  "runtime": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\static\\assets\\castSpine43\\alchemist\\cast-signature-v1.json",
+  "original_sha256": "b678e7e79e12d8b39abb3fbaa67d6aaec2b6d1b38d3d83affb1fc4464514631b",
+  "original_clip_count": 7,
+  "signature": "搖罐起勢",
+  "blend": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_cast_v3_signatures\\mg\\spray_mg_signature.blend",
+  "native_frames": 389,
+  "rendered_signature_frames": 76,
+  "fps": 30,
+  "preview_rest_seconds": 1.6,
+  "clips": [
+    {
+      "name": "signature",
+      "start": 1,
+      "end": 76
+    },
+    {
+      "name": "idle_refined",
+      "start": 77,
+      "end": 389
+    }
+  ],
+  "quad_error": 1.2207031270250468e-06,
+  "contact_error": 1.2789769243681803e-13,
+  "foot_drift": 0,
+  "preview_size": [
+    384,
+    576
+  ],
+  "source_size": [
+    1024,
+    1536
+  ],
+  "preview_mp4": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_cast_v3_signatures\\mg\\signature_30fps.mp4",
+  "exact_rendered_rest_return": true
+}

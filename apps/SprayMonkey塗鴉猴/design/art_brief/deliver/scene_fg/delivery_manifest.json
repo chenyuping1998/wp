@@ -1,0 +1,327 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "category": "scene_fg",
+  "generation_tool": "built-in image_gen",
+  "image_files": 18,
+  "base_canvas": [
+    1920,
+    1080
+  ],
+  "assets": [
+    {
+      "file": "00_base.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_bounds": null,
+      "sha256": "9b893325c4b643f42b4fecc9d51f8bcea9c56293150d9160d55684291c456dcc",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\00_base.png"
+    },
+    {
+      "file": "moon.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        83,
+        100,
+        914,
+        926
+      ],
+      "sha256": "bcba321557391d76c0cd06bb216e9666ac24b4cb6ed2b58ddc416b856ea51507",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\moon.png"
+    },
+    {
+      "file": "moon_light.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        83,
+        100,
+        914,
+        926
+      ],
+      "sha256": "4a91af8ed08c2bd5ad25059457a5148466376c3298ed5aa5d964063b9850cc3e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\moon_light.png"
+    },
+    {
+      "file": "05_star_4pt.png",
+      "canvas": [
+        113,
+        118
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        36,
+        28,
+        77,
+        88
+      ],
+      "sha256": "88c98649d243f35a0f69ceaac95aee4c94d63a1df45803863f9ec461dfc9b95d",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\05_star_4pt.png"
+    },
+    {
+      "file": "05_star_8pt.png",
+      "canvas": [
+        113,
+        117
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        24,
+        23,
+        89,
+        92
+      ],
+      "sha256": "531c2cbde4402bc0a3d66c12f50fffabc39755e890c9299c26263f757a1c1e11",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\05_star_8pt.png"
+    },
+    {
+      "file": "05_star_dash.png",
+      "canvas": [
+        74,
+        73
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        24,
+        29,
+        49,
+        47
+      ],
+      "sha256": "c5d2367dd7983ea1ba413dc4eca7251841db8a76b273275fbc3fe0d56fe1a036",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\05_star_dash.png"
+    },
+    {
+      "file": "05_star_dot.png",
+      "canvas": [
+        42,
+        43
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        12,
+        12,
+        30,
+        30
+      ],
+      "sha256": "230df37a32781f29750caf6e51d499594c54be2ff1afbdbe72ca520195d8fed3",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\05_star_dot.png"
+    },
+    {
+      "file": "billboard_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        50,
+        146,
+        974,
+        900
+      ],
+      "sha256": "04ab84eeecb6788df2b80862211576792c1b29a0daa5b92cfac9a6ad53820114",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\billboard_body.png"
+    },
+    {
+      "file": "billboard_neon.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        93,
+        247,
+        898,
+        551
+      ],
+      "sha256": "9aa42238010f306febbd195ec0873123fb090c657853f3c3b844ea441862b977",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\billboard_neon.png"
+    },
+    {
+      "file": "billboard_clamps_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        197,
+        247,
+        879,
+        550
+      ],
+      "sha256": "67ead7cae85394a432c54feb07d378723f27072c7484439228ef93dbe8a64d8a",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\billboard_clamps_front.png"
+    },
+    {
+      "file": "water_tank.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        194,
+        59,
+        819,
+        972
+      ],
+      "sha256": "11b56558073b112d0ee300846dd6162818074799bbc54ab6a8b2d569eb138f31",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\water_tank.png"
+    },
+    {
+      "file": "antenna_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        177,
+        49,
+        847,
+        981
+      ],
+      "sha256": "1527a51018d9aa71ff118b8e460ccae9441605821e7f7ad0984f80c7bc411ed2",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\antenna_body.png"
+    },
+    {
+      "file": "antenna_light.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        487,
+        57,
+        538,
+        101
+      ],
+      "sha256": "c45b3d9a1495ee762d2e5cfb06d0a02feceaf9c96a61a3faab86cd49f16eb337",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\antenna_light.png"
+    },
+    {
+      "file": "boombox_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        36,
+        222,
+        988,
+        830
+      ],
+      "sha256": "91eda29504f7af80e3c2e16a84ffee3d24bfe35279f9cf2f379ed408435d241d",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\boombox_body.png"
+    },
+    {
+      "file": "speaker_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        78,
+        488,
+        359,
+        779
+      ],
+      "sha256": "212bda0247c0465ac5e28d05c4e2a5bff475fbd938d5a6b85b6e435515a6ec72",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\speaker_l.png"
+    },
+    {
+      "file": "speaker_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        650,
+        489,
+        932,
+        779
+      ],
+      "sha256": "9062fa3f48c50274cb8acb8b3081be638a9c48715b57e40520977834fc68f57b",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\speaker_r.png"
+    },
+    {
+      "file": "distant_train.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        51,
+        445,
+        969,
+        612
+      ],
+      "sha256": "7aeaa17766ec02e00accd6cbcc91c2fa6e328a26c7beb69f9365dbd49aea1a6e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\distant_train.png"
+    },
+    {
+      "file": "meteor.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        170,
+        519,
+        512,
+        763
+      ],
+      "sha256": "bc51c2663bffdc4f5235e2d13bf8fd7c4cc4ff4c147c8ebabbab9b258dea87e7",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\meteor.png"
+    }
+  ],
+  "animated_groups": [],
+  "coordinate_system": "Pixels, origin top-left. Keep native canvas registration. Blender pivot = (x-W/2,H/2-y) before unit scaling.",
+  "layer_order_notes": [
+    "All scene layers remain behind game cast. Fixed glass/bridge foreground masks only occlude moving backdrop props.",
+    "Portrait: plate -> subject clipped by aperture_mask -> frame_front; eyes overlay on subject before frame.",
+    "Plant: pot -> leaves -> pot_front.",
+    "Ship: body -> sail -> yard_front.",
+    "Loom: body -> cloth -> frame_front.",
+    "Torches: flame phase -> fixture; all four files share 1024x1280 canvas.",
+    "Billboard: body -> neon -> clamps_front.",
+    "Light-only masks use add/emission; original unlit fixtures stay visible.",
+    "Wave loop has byte-identical first/last RGBA columns; repeat horizontally without trim."
+  ],
+  "validation": {
+    "bright_dark_review": true,
+    "diagnostic_motion_samples": 0,
+    "poses_per_sampled_group": 3,
+    "actual_blender_animation": "Project owner, per brief",
+    "actual_runtime_scene_layout": "Project owner, per brief",
+    "cast_zone_pixels_overlapped_in_suggested_prop_layout": 0
+  },
+  "prompts": [
+    "E:\\stake\\tools\\art_brief_scene_base_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_extraction_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_final_object_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_flight_layer_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_more_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_pigeon_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_primary_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_repairs_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_secondary_parts_jobs.json"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-284050d0-5c04-4c14-8d78-bf8e16b42786.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    137,
+    187,
+    878,
+    978
+  ],
+  "status": "needs_visual_review",
+  "sha256": "5a74f80477521f2b7b8df6415ed14d28fc0d0c981dfcc6aace2202240b739ce1",
+  "faithful_component_selection": {
+    "selected_component": 7,
+    "reason": "Remove unrelated disconnected sun/bird generated alongside requested prop",
+    "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\generated_sources\\plant_complete_before_component_selection.png"
+  },
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_complete.png",
+    "removed_alpha_pixels": 1758,
+    "bounds": [
+      137,
+      187,
+      878,
+      978
+    ],
+    "sha256": "5a74f80477521f2b7b8df6415ed14d28fc0d0c981dfcc6aace2202240b739ce1"
+  }
+}

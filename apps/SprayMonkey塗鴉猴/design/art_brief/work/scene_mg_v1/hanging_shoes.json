@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-53991b95-72db-461f-8102-57629fb82e99.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    219,
+    214,
+    525,
+    742
+  ],
+  "status": "needs_visual_review",
+  "sha256": "d09c3158f6ab50990549aa2f73ac2f6fa97d01af65c6009d209882e715ad23c4",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\hanging_shoes.png",
+    "removed_alpha_pixels": 3703,
+    "bounds": [
+      219,
+      214,
+      525,
+      742
+    ],
+    "sha256": "d09c3158f6ab50990549aa2f73ac2f6fa97d01af65c6009d209882e715ad23c4"
+  }
+}

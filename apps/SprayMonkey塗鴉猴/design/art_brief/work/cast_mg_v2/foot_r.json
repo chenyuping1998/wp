@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f4307919-4f34-4b73-b1e4-b9b4c5d0b2c2.png",
+  "canvas": [
+    198,
+    184
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_mg_原始零件\\foot_r.png",
+  "registered_alpha_bounds": false,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (foot_r) for SprayMonkey塗鴉猴, OG. Only this single right shoe: Wheat tan chunky unbranded work boot. Keep sole flat. No leg or shadow under shoe. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. daylight from upper left as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

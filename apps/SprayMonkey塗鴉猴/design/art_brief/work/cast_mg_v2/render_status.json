@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "original_parts_used_as_fallback": [],
+  "new_parts": 23,
+  "total_parts": 23,
+  "pose_source": "production Spine 4.3 runtime",
+  "pose_fps": 30,
+  "pose_frames": 267
+}

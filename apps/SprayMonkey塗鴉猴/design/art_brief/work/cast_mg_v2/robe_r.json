@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-96d551f8-9e26-438b-93fa-a8e86d819031.png",
+  "canvas": [
+    301,
+    629
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_mg_原始零件\\robe_r.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "One production skeletal animation sprite attachment, robe_r, for SprayMonkey塗鴉猴. Deep denim blue long work-coat lower panel, only three tiny cyan/pink/yellow paint flecks, no trim lettering or logos. Keep reference canvas aspect ratio, exact occupied footprint, original position, tilt, attachment endpoints, hidden overlap and original outer contour proportions. Repair extraction damage: component must be continuous and fully painted throughout its interior, without transparent holes, jagged remnants or fragments. Ignore interior extraction cuts in reference, retain natural folds and complete covered joint ends. Dark brown #4b2512 uniform ink contours, flat solid colors and ONE sharp hard edge shadow per material, no gradients, texture, airbrush, glows or glossy rendering. Lighting: daylight from upper left, in simple flat cel patches. ONLY this individual robe_r; no adjacent body parts, text, props, background, ground shadow or frame. Genuine transparent alpha.\n"
+}

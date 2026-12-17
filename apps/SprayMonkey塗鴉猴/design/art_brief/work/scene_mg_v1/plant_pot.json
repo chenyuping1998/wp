@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f3d30b00-c92c-40a7-b63a-7ac5943e7448.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    292,
+    646,
+    714,
+    979
+  ],
+  "status": "needs_visual_review",
+  "sha256": "1436ff71fc1b6d114057ad6f7c69264c65083fc5e15ef78697bf0cb8e7c6a137",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_pot.png",
+    "removed_alpha_pixels": 1879,
+    "bounds": [
+      292,
+      646,
+      714,
+      979
+    ],
+    "sha256": "1436ff71fc1b6d114057ad6f7c69264c65083fc5e15ef78697bf0cb8e7c6a137"
+  }
+}

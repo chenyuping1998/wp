@@ -1,0 +1,17 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_pot.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    293,
+    735,
+    713,
+    979
+  ],
+  "sha256": "31632f5b5ec1ab4f43859eda87c1fc27d5fc9b21e7f1b1985513b6ab6e010c0b",
+  "note": "Exact front pot lip/body pixels occlude leaf roots below soil."
+}

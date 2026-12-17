@@ -1,0 +1,64 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "category": "transition",
+  "images": 4,
+  "assets": [
+    {
+      "file": "transition-panel-b.png",
+      "canvas": [
+        1507,
+        938
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "6b47a4aba9f070d8e532fe769c2c34a5cb8705e99e1ee53160039d074e0c6981",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\transition_v1\\registered\\transition-panel-b.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-panel-b.png"
+    },
+    {
+      "file": "transition-drop-a.png",
+      "canvas": [
+        567,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "9f8c87d2549aa1b2b8d824f3e5ca2dc4f1d6380809ee438d8a11325d5400ae73",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\transition_v1\\registered\\transition-drop-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-drop-a.png"
+    },
+    {
+      "file": "transition-rays-a.png",
+      "canvas": [
+        1060,
+        1066
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "9493057168562a455ec08f7cafab46f6d61e0e9e3228648bb1eee134aceb604f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\transition_v1\\registered\\transition-rays-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-rays-a.png"
+    },
+    {
+      "file": "transition-sigil-a.png",
+      "canvas": [
+        1117,
+        1178
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "64fb2b1f87c752847ffe4616f632e5f44c59b7e564779ad27823949d521bb05c",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\transition_v1\\registered\\transition-sigil-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-sigil-a.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

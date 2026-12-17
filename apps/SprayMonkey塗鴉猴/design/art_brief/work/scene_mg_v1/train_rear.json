@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-48bd9420-9f1a-434d-92ee-bccb5f811092.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    9,
+    386,
+    982,
+    717
+  ],
+  "status": "needs_visual_review",
+  "sha256": "516d97124ef45db52185219bc05a64324987637e32f186f95b43b097e6fc70ed",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\train_rear.png",
+    "removed_alpha_pixels": 4472,
+    "bounds": [
+      9,
+      386,
+      982,
+      717
+    ],
+    "sha256": "516d97124ef45db52185219bc05a64324987637e32f186f95b43b097e6fc70ed"
+  }
+}

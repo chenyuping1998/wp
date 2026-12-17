@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-7ab75022-3970-4a52-9f30-7bf4a21cbc2e.png",
+  "canvas": [
+    187,
+    100
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_fg_原始零件\\hand_l_hip.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (hand_l_hip) for SprayMonkey塗鴉猴, Kid. Only this hand resting on the hip: Brown fur-backed MONKEY hand with tan palm and same finger count and pose as input. Match exact reference finger count, gesture and wrist location. Do not add torso, coat, hip or nearby limb remnants. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. cool blue moonlight on upper right, a little pink reflected light from left as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

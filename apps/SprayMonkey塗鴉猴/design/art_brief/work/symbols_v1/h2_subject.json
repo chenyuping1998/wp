@@ -1,0 +1,33 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-8dda224c-813f-4934-be66-c25f6f0f5934.png",
+  "canvas": [
+    512,
+    512
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    0,
+    29,
+    482,
+    512
+  ],
+  "status": "needs_visual_review",
+  "sha256": "5a8c7c48de7f2509bff4f50d57028351228808200f8d9fb475057eac6cb51359",
+  "layout": {
+    "source_box": [
+      32,
+      31,
+      480,
+      510
+    ],
+    "position": [
+      30,
+      31
+    ],
+    "size": [
+      451,
+      482
+    ],
+    "removed_fragment_pixels": 0
+  }
+}

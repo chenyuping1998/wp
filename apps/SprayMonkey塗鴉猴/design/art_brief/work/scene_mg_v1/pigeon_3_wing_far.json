@@ -1,0 +1,23 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_wing_near.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    209,
+    426,
+    695,
+    861
+  ],
+  "sha256": "1c76355d73aa6ca56cfa322dbb865e33d02d83e20cf07a1d68c363d4a99a4e6d",
+  "note": "Faithful second-wing transform from complete matching near-wing art; stored independently behind body.",
+  "transform": {
+    "scale_x": 0.87,
+    "scale_y": 0.96,
+    "x": 209,
+    "y": 426
+  }
+}

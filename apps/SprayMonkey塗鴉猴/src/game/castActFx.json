@@ -1,0 +1,154 @@
+{
+ "built": "2026-11-25",
+ "note": "design/qa_cast/act_fx_table.mjs: release = fastest prop-tip frame",
+ "figures": {
+  "alchemist": {
+   "trans_in": {
+    "duration": 0.5,
+    "release": 0.217,
+    "speed": 3717,
+    "strength": 0.82
+   },
+   "trans_loop": {
+    "duration": 1,
+    "release": 0.55,
+    "speed": 1003,
+    "strength": 0.25
+   },
+   "win_01": {
+    "duration": 1.6,
+    "release": 0.367,
+    "speed": 4526,
+    "strength": 1
+   },
+   "win_02": {
+    "duration": 1.53,
+    "release": 0.233,
+    "speed": 3739,
+    "strength": 0.83
+   },
+   "signature": {
+    "duration": 2.58,
+    "release": 1.764,
+    "speed": 1280,
+    "strength": 0.28
+   },
+   "idle_prop": {
+    "duration": 3.4,
+    "release": 0.7,
+    "speed": 452,
+    "strength": 0.25
+   },
+   "react_small": {
+    "duration": 1.3,
+    "release": 0.283,
+    "speed": 508,
+    "strength": 0.25
+   },
+   "tease": {
+    "duration": 1.8,
+    "release": 0.333,
+    "speed": 63,
+    "strength": 0.25
+   },
+   "cheer": {
+    "duration": 2.2,
+    "release": 0.267,
+    "speed": 2596,
+    "strength": 0.57
+   },
+   "convert_yes": {
+    "duration": 1.5,
+    "release": 0.233,
+    "speed": 2717,
+    "strength": 0.6
+   }
+  },
+  "homunculus": {
+   "trans_in": {
+    "duration": 0.5,
+    "release": 0.233,
+    "speed": 3547,
+    "strength": 0.65
+   },
+   "trans_loop": {
+    "duration": 1,
+    "release": 0.433,
+    "speed": 966,
+    "strength": 0.25
+   },
+   "trans_in_02": {
+    "duration": 0.5,
+    "release": 0.233,
+    "speed": 3556,
+    "strength": 0.66
+   },
+   "trans_loop_02": {
+    "duration": 1,
+    "release": 0.883,
+    "speed": 627,
+    "strength": 0.25
+   },
+   "win_01": {
+    "duration": 1.6,
+    "release": 0.383,
+    "speed": 4358,
+    "strength": 0.8
+   },
+   "win_02": {
+    "duration": 1.53,
+    "release": 0.233,
+    "speed": 3496,
+    "strength": 0.64
+   },
+   "win_025": {
+    "duration": 2,
+    "release": 0.383,
+    "speed": 4051,
+    "strength": 0.75
+   },
+   "win_03": {
+    "duration": 1.53,
+    "release": 0.266,
+    "speed": 5422,
+    "strength": 1
+   },
+   "signature": {
+    "duration": 2.68,
+    "release": 1.831,
+    "speed": 1214,
+    "strength": 0.25
+   },
+   "idle_prop": {
+    "duration": 3.4,
+    "release": 0.7,
+    "speed": 409,
+    "strength": 0.25
+   },
+   "react_small": {
+    "duration": 1.3,
+    "release": 0.267,
+    "speed": 504,
+    "strength": 0.25
+   },
+   "tease": {
+    "duration": 1.8,
+    "release": 0.467,
+    "speed": 69,
+    "strength": 0.25
+   },
+   "cheer": {
+    "duration": 2.2,
+    "release": 0.267,
+    "speed": 2560,
+    "strength": 0.47
+   },
+   "convert_yes": {
+    "duration": 1.5,
+    "release": 0.233,
+    "speed": 2618,
+    "strength": 0.48
+   }
+  }
+ }
+}

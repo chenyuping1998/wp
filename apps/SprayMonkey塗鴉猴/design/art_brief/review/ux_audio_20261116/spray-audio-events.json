@@ -1,0 +1,92 @@
+[
+  {
+    "level": "info",
+    "message": "Theme music ready base sampleRate 48000 loopEnd 42.666666666666664 context suspended",
+    "timestamp": "2026-11-16T12:57:26.782Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte"
+  },
+  {
+    "level": "debug",
+    "message": "[vite] hot updated: /src/components/ui/ThemeInfoShell.svelte?svelte&type=style&lang.css",
+    "timestamp": "2026-11-16T12:57:54.007Z",
+    "url": "http://127.0.0.1:3067/@vite/client"
+  },
+  {
+    "level": "info",
+    "message": "Theme music ready base sampleRate 48000 loopEnd 42.666666666666664 context running",
+    "timestamp": "2026-11-16T12:59:59.734Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937193"
+  },
+  {
+    "level": "info",
+    "message": "Theme music ready base sampleRate 48000 loopEnd 42.666666666666664 context running",
+    "timestamp": "2026-11-16T13:01:00.821Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme music ready base sampleRate 48000 loopEnd 42.666666666666664 context suspended",
+    "timestamp": "2026-11-16T13:04:03.877Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 25.152",
+    "timestamp": "2026-11-16T13:05:02.939Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop_block rate 1 at 25.301333333333332",
+    "timestamp": "2026-11-16T13:05:03.088Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 25.501333333333335",
+    "timestamp": "2026-11-16T13:05:03.290Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 25.672",
+    "timestamp": "2026-11-16T13:05:03.465Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 25.84",
+    "timestamp": "2026-11-16T13:05:03.633Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 51.42133333333334",
+    "timestamp": "2026-11-16T13:05:29.207Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 51.6",
+    "timestamp": "2026-11-16T13:05:29.398Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 51.792",
+    "timestamp": "2026-11-16T13:05:29.580Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop_block rate 1 at 52",
+    "timestamp": "2026-11-16T13:05:29.794Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  },
+  {
+    "level": "info",
+    "message": "Theme reel stop reel_stop rate 1 at 52.152",
+    "timestamp": "2026-11-16T13:05:29.939Z",
+    "url": "http://127.0.0.1:3067/src/components/Sound.svelte?t=1794833937306"
+  }
+]

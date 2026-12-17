@@ -1,0 +1,93 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "version": "20261116_v1",
+  "images": [
+    {
+      "file": "background_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "7a95161568a9200c07d0deb7fff2d29deed92ab96f635f14f6317c797a05f921",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\background_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "background_square_20261116_v1.jpg",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "4074497c8397d89d895cc9613169434fe0d31e8013417e2f158de027ef15529a",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\background_square.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_16x9_20261116_v1.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "b2ebba31e18ed6f145d4f331fc188cf6a662992b110171321fe4be97002d1ae4",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\characters_16x9.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "2a058db0e1b309cc5d10da04182f81bdaf6cc1a13a2cc93b57a87001271f8aa9",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\characters_square.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "cover_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "40df72bec2ff7c06ab3527adbd60b4f100bf69828ab327348d2f3a86b46531b5",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\cover_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "thumbnail_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "5246e5910ad756c04a4353c5ff505852ec0fef61aaa0598fcd19bf19d00f17d9",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cover_v1\\registered\\thumbnail_square.png",
+      "static_relative_path": null
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "layers": "Matching true-alpha character pair plus independently generated bright background, supplied for both wide and square layouts. No baked-in text or UI.",
+  "validation": "Light/dark transparency, expressions/hands/props, 16:9 composition, square crop and descriptive brightness metrics reviewed.",
+  "master_sizes": {
+    "wide": [
+      1920,
+      1080
+    ],
+    "square": [
+      1024,
+      1024
+    ]
+  },
+  "platform_note": "High-resolution art masters; no unprovided numerical platform acceptance threshold is asserted."
+}

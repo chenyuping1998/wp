@@ -1,0 +1,23 @@
+{
+  "method": "faithful separation of original painted foreground hands; unchanged coordinates",
+  "regions": [
+    [
+      155,
+      382,
+      239,
+      481
+    ],
+    [
+      282,
+      397,
+      370,
+      487
+    ]
+  ],
+  "alpha_bounds": [
+    160,
+    383,
+    361,
+    482
+  ]
+}

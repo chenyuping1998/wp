@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-9ca3cfe6-0029-435f-ace3-cefccaae04fd.png",
+  "canvas": [
+    436,
+    340
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_mg_原始零件\\torso.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint this single torso attachment for SprayMonkey塗鴉猴. Exact input silhouette, orientation, shoulder sockets, neck opening, waist endpoints, scale and transparent canvas margins must remain fixed. Upper body of deep denim blue long work coat, orange fabric hood folded at the shoulders, off-white T-shirt and plain dark belt. Two or three tiny cyan/pink paint flecks. No sleeves or arms. Flat illustration with uniform dark brown #4b2512 ink contours, solid local color fills plus ONE hard-edged shadow per material. No gradients, soft shading, glossy rendering, texture or glow. Lighting: daylight from upper left, only flat hard bounded color shapes. ONLY this torso, no head, arms, hands, legs, surrounding clothing pieces, ground or text. Preserve complete hidden overlap at joints. Real transparent background. Keep the input canvas aspect ratio (436:340).\n"
+}

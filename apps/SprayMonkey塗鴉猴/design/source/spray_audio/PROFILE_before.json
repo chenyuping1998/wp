@@ -1,0 +1,218 @@
+{
+  "btn": {
+    "rms_db": -43.0226626626455,
+    "peak_db": -18.00051964147548,
+    "high_band_pct": 12.466957342661445,
+    "bass_below_60_pct": 0.010191164229526742,
+    "loop_rms_range_db": 0.0,
+    "sha256": "bca527ac3f61ae100f8047eecf40d82761e1bd0d3820203e5c0afa09b68ec51d"
+  },
+  "coin_shimmer": {
+    "rms_db": -37.67810470067021,
+    "peak_db": -24.065451570398785,
+    "high_band_pct": 0.6013247748237308,
+    "bass_below_60_pct": 0.032568469718272416,
+    "loop_rms_range_db": 5.829865270034631,
+    "sha256": "ab0a92602024e82da4a8712828fc1bc6efd7356d84ccf7f1cbbaa1850ac189c8"
+  },
+  "feature_bell": {
+    "rms_db": -23.614998747955994,
+    "peak_db": -7.0005506829029605,
+    "high_band_pct": 2.1818799962541813,
+    "bass_below_60_pct": 0.011121395629432637,
+    "loop_rms_range_db": 221.2888186770545,
+    "sha256": "c630949e962bc37e08fb33895a346d2432ba378ade8757166b7c32cd0049b95e"
+  },
+  "fs_intro": {
+    "rms_db": -24.183564786666732,
+    "peak_db": -8.000782896515972,
+    "high_band_pct": 3.0931496579017574,
+    "bass_below_60_pct": 0.06667116926223925,
+    "loop_rms_range_db": 220.39440986007313,
+    "sha256": "927c3141216062c25b560ed1f09ee0adc834369f27a866bbcceaa8da4d92551e"
+  },
+  "fs_outro": {
+    "rms_db": -24.00345483949566,
+    "peak_db": -8.000782896515972,
+    "high_band_pct": 2.8224262053737825,
+    "bass_below_60_pct": 0.0776771786438661,
+    "loop_rms_range_db": 220.7682554379012,
+    "sha256": "e123586671dbf6467b6585e673b7e16496d7d92d5d0415a143e7d36540b2d1a5"
+  },
+  "ladder_step": {
+    "rms_db": -25.815620704105655,
+    "peak_db": -10.000965225135376,
+    "high_band_pct": 2.578755412088527,
+    "bass_below_60_pct": 0.010616985422937096,
+    "loop_rms_range_db": 218.42095513950844,
+    "sha256": "72a20f908706d57d6f89497c230c041710703c6ba11d6ee93e20e4d93abcf730"
+  },
+  "line_win": {
+    "rms_db": -27.62640194293105,
+    "peak_db": -13.000996335608328,
+    "high_band_pct": 2.451687464341673,
+    "bass_below_60_pct": 0.009151159329147583,
+    "loop_rms_range_db": 58.12427827938913,
+    "sha256": "34c3c22f44f4b6733c16392384d12097bcf4a2f6a04e94c28b54ab0c8671b7e5"
+  },
+  "plus_spins": {
+    "rms_db": -24.79571244343489,
+    "peak_db": -11.001201294891912,
+    "high_band_pct": 5.072720995441363,
+    "bass_below_60_pct": 0.005987331238285931,
+    "loop_rms_range_db": 54.76460712676692,
+    "sha256": "0a3f4c926863c3f70f626d1b553a5ee570edf670455a570ceb44dbba63eb4976"
+  },
+  "reel_stop": {
+    "rms_db": -43.037168146845204,
+    "peak_db": -16.000632247293233,
+    "high_band_pct": 12.476733163105465,
+    "bass_below_60_pct": 0.012150853506551337,
+    "loop_rms_range_db": 27.389882168481066,
+    "sha256": "cbe1950a85fc0a1d88d060a987b91a0f636d9576a5da962da1faf26681d471b8"
+  },
+  "reel_stop_block": {
+    "rms_db": -39.71567413843769,
+    "peak_db": -12.001001994948961,
+    "high_band_pct": 11.976426108680053,
+    "bass_below_60_pct": 0.007664346496895899,
+    "loop_rms_range_db": 70.25395690412168,
+    "sha256": "8274968f9fb95749543bcbfa5bc3d8faa0688a86333856261a1e81feba495d54"
+  },
+  "reel_tension": {
+    "rms_db": -35.08869419455763,
+    "peak_db": -23.006730066642813,
+    "high_band_pct": 0.6577469303383561,
+    "bass_below_60_pct": 0.0344714858943914,
+    "loop_rms_range_db": 4.693842897281833,
+    "sha256": "ab3f62bfc878e75c97be14d2869ed706fc27d64670a81a132cb37901ee69e82d"
+  },
+  "scatter_1": {
+    "rms_db": -25.838630739279193,
+    "peak_db": -16.81544934173038,
+    "high_band_pct": 0.12290189766656655,
+    "bass_below_60_pct": 0.008977755382176196,
+    "loop_rms_range_db": 46.35838002970411,
+    "sha256": "9d912ef9eef1f923bc62b3aebfb0ba84e997ba58a4d93c15f4475d9f502fe5a2"
+  },
+  "scatter_2": {
+    "rms_db": -24.13189885496047,
+    "peak_db": -12.815884047232338,
+    "high_band_pct": 0.07947146510307879,
+    "bass_below_60_pct": 0.00782054897913973,
+    "loop_rms_range_db": 50.76523614799929,
+    "sha256": "dd9e2edcccbbf156656da3a7983e71d5ae8aeb1e7ef51e1753d1746053b95dd7"
+  },
+  "scatter_3": {
+    "rms_db": -22.363925117940386,
+    "peak_db": -9.53024031842196,
+    "high_band_pct": 0.07151946249433186,
+    "bass_below_60_pct": 0.005778782198548319,
+    "loop_rms_range_db": 47.1704899341939,
+    "sha256": "ffcebd75415a797d3b344aadd37245bb483f55828b431057a5dd6e434b7d4a87"
+  },
+  "scatter_4": {
+    "rms_db": -20.655325234562348,
+    "peak_db": -6.785436513847754,
+    "high_band_pct": 0.0807565756031287,
+    "bass_below_60_pct": 0.004943932428987481,
+    "loop_rms_range_db": 44.986398136506004,
+    "sha256": "2f8b7dbd6a5d1a59895a7fb7d918aeb30d9093b078a7383735f5efdadafe0304"
+  },
+  "scatter_5": {
+    "rms_db": -18.886627769575572,
+    "peak_db": -5.445260216564925,
+    "high_band_pct": 0.09068700242130756,
+    "bass_below_60_pct": 0.0051718212410029355,
+    "loop_rms_range_db": 49.72876209788977,
+    "sha256": "a5e3c2f4c7b499952f5c51e9dd80e2ad2c90cb282e51aa566b0ad826e37f0a7b"
+  },
+  "spin": {
+    "rms_db": -29.400551129155815,
+    "peak_db": -13.000996335608328,
+    "high_band_pct": 0.00013150159390080103,
+    "bass_below_60_pct": 3.579246027955999,
+    "loop_rms_range_db": 64.53769732614526,
+    "sha256": "3b55d61ce91e33be39a61e60fa021009a6849364630781c214ed783f2939e21f"
+  },
+  "transition": {
+    "rms_db": -41.852639280722244,
+    "peak_db": -12.001001994948961,
+    "high_band_pct": 14.442123757988078,
+    "bass_below_60_pct": 1.6983441517494349,
+    "loop_rms_range_db": 184.90196204756137,
+    "sha256": "5971a1e1ac6f775a845764e62d9e4c060660145ed4e2f4a95b55ee3fe604b7e8"
+  },
+  "vial_fill": {
+    "rms_db": -26.05465399534605,
+    "peak_db": -13.000996335608328,
+    "high_band_pct": 2.8880985619430892,
+    "bass_below_60_pct": 0.007130113217553752,
+    "loop_rms_range_db": 45.00375017567856,
+    "sha256": "e40ebab9432462230fea9d17f85b52eef9cd74390e91a39115c0d4b7fac81ac4"
+  },
+  "wild_charge": {
+    "rms_db": -25.291974482600892,
+    "peak_db": -11.001201294891912,
+    "high_band_pct": 0.9643609731598292,
+    "bass_below_60_pct": 0.02637998444135679,
+    "loop_rms_range_db": 47.711959610965515,
+    "sha256": "e052fe1f91e9110907f2c800340f540e24bcb90475581d411ae8e066378f3ee4"
+  },
+  "wild_release": {
+    "rms_db": -21.52104398845129,
+    "peak_db": -8.000782896515972,
+    "high_band_pct": 3.0272183494557137,
+    "bass_below_60_pct": 0.009507515034531703,
+    "loop_rms_range_db": 57.08068997719581,
+    "sha256": "2c1a5e41d8b52d329ea19dca1bc80c02eead0cbb867780f96e73e7e894a8c967"
+  },
+  "win_cap": {
+    "rms_db": -23.53940909969579,
+    "peak_db": -7.0005506829029605,
+    "high_band_pct": 2.8224240275036725,
+    "bass_below_60_pct": 0.0776757073290696,
+    "loop_rms_range_db": 221.68562274883578,
+    "sha256": "568f778e37442ec09fc9e2eaec2eed738fe757ece1a859a49060337da60c9619"
+  },
+  "win_tier_big": {
+    "rms_db": -26.701496302801218,
+    "peak_db": -10.000965225135376,
+    "high_band_pct": 2.4642451054626493,
+    "bass_below_60_pct": 0.011377865975329126,
+    "loop_rms_range_db": 217.642536088783,
+    "sha256": "1ce00b45cabb3ea2004d9fee01ad2ab243371cef5e8a1fb69cde803caef46bcd"
+  },
+  "win_tier_epic": {
+    "rms_db": -22.44344839380147,
+    "peak_db": -6.25051814643832,
+    "high_band_pct": 3.372911705653034,
+    "bass_below_60_pct": 0.10941765538142478,
+    "loop_rms_range_db": 21.74180281804042,
+    "sha256": "e2ee6a632b2d678bafb45b30d105a1242e5b984daab254c60004f611465cca4f"
+  },
+  "win_tier_max": {
+    "rms_db": -21.874164105438325,
+    "peak_db": -5.000377362660108,
+    "high_band_pct": 3.6969588118069288,
+    "bass_below_60_pct": 0.12710123549148677,
+    "loop_rms_range_db": 27.548022439672998,
+    "sha256": "ddd245d39d40cdd09af2d2c49320f692f472935c39154029f154959f95da85ad"
+  },
+  "win_tier_mega": {
+    "rms_db": -23.51040877070663,
+    "peak_db": -7.500723547372877,
+    "high_band_pct": 3.3351238728902866,
+    "bass_below_60_pct": 0.09982548815075357,
+    "loop_rms_range_db": 15.47600845232268,
+    "sha256": "7edb29eba6d0e428bf12460819284421a7b6718a71146fa040d742acd7d80c19"
+  },
+  "win_tier_super": {
+    "rms_db": -24.90045280297359,
+    "peak_db": -8.750744640205236,
+    "high_band_pct": 3.0768965381481728,
+    "bass_below_60_pct": 0.09174822389717911,
+    "loop_rms_range_db": 77.49943825952303,
+    "sha256": "e45a61b4513b2c32283380196b1c0fdf9fd24df64ebccb364d0be1a450dfb4f0"
+  }
+}

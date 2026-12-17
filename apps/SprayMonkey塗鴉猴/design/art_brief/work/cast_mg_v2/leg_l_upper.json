@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-5419c280-164a-4d35-8724-4c159c2c3f40.png",
+  "canvas": [
+    208,
+    394
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_mg_原始零件\\leg_l_upper.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (leg_l_upper) for SprayMonkey塗鴉猴, OG. Only this single upper leg / thigh clothing segment: Olive green work trousers. Do not add the neighboring leg, shoe or hip. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. daylight from upper left as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

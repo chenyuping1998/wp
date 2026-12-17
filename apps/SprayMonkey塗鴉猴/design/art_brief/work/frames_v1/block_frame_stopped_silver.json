@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-c361dcd1-7c9d-45c2-b8e2-ac1262e51ec2.png",
+  "canvas": [
+    773,
+    773
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    773,
+    773
+  ],
+  "status": "needs_visual_review",
+  "sha256": "84fa421e8944f8206074f562b780833cd98aa27406b712085f4c8d9793347651",
+  "registration": {
+    "id": "SprayMonkey_block_frame_stopped_silver",
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\frames_v1\\block_frame_stopped_silver.png",
+    "canvas": [
+      773,
+      773
+    ],
+    "source_outer": [
+      4,
+      5,
+      769,
+      769
+    ],
+    "source_inner": [
+      45,
+      45,
+      729,
+      729
+    ],
+    "target_outer": [
+      5,
+      5,
+      769,
+      768
+    ],
+    "target_inner": [
+      43,
+      44,
+      730,
+      729
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "84fa421e8944f8206074f562b780833cd98aa27406b712085f4c8d9793347651"
+  }
+}

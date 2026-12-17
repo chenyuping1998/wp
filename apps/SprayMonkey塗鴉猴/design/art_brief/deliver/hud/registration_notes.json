@@ -1,0 +1,207 @@
+{
+  "panel_backing_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\generated_sources\\concrete_backing_material.png",
+  "coin_atlas_registration": [
+    {
+      "frame": 1,
+      "source_box": [
+        23,
+        23,
+        338,
+        341
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 2,
+      "source_box": [
+        29,
+        24,
+        325,
+        340
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 3,
+      "source_box": [
+        66,
+        24,
+        285,
+        341
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 4,
+      "source_box": [
+        138,
+        24,
+        225,
+        341
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 5,
+      "source_box": [
+        64,
+        23,
+        295,
+        341
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 6,
+      "source_box": [
+        28,
+        23,
+        324,
+        341
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 7,
+      "source_box": [
+        20,
+        22,
+        340,
+        342
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 8,
+      "source_box": [
+        26,
+        23,
+        330,
+        342
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 9,
+      "source_box": [
+        59,
+        24,
+        306,
+        342
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 10,
+      "source_box": [
+        136,
+        24,
+        223,
+        342
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 11,
+      "source_box": [
+        53,
+        24,
+        303,
+        342
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 12,
+      "source_box": [
+        21,
+        24,
+        337,
+        343
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    }
+  ],
+  "win_big_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_super_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_mega_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_epic_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "meter_registration": {
+    "body_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_body_corrected.png",
+    "fill_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_liquid_opaque.png",
+    "original_aperture_y": [
+      237,
+      478
+    ],
+    "registered_aperture_y": [
+      190,
+      506
+    ],
+    "liquid_offset": [
+      11.5,
+      189.5
+    ],
+    "aperture_bottom": 506.5,
+    "scope": "Faithful pixel registration and window alpha; no game-code change."
+  }
+}

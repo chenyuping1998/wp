@@ -1,0 +1,32 @@
+SprayMonkey塗鴉猴 美術交件索引
+
+交件目錄：E:\stake\wp\apps\SprayMonkey塗鴉猴\design\art_brief\deliver
+封面目錄：E:\stake\wp\apps\SprayMonkey塗鴉猴\封面圖
+
+各類主圖檔數（不含預覽與生成來源）：
+cast_mg: 24
+cast_fg: 23
+symbols: 62
+scene_mg: 42
+scene_fg: 18
+frames: 3
+hud: 24
+fx: 2
+transition: 4
+brand: 1
+covers: 6
+
+主圖檔合計：209
+提示詞與修正版本：E:\stake\tools\art_brief_prompt_archive.json
+繪製工具：內建 ImageGen。所有生成來源與選用版本保留在 design/art_brief/work/。
+
+背景為乾淨底圖＋透明可動分件；發光、鳥翅、船帆、布、鐘擺、列車與循環水面可分開製作動態。
+背景的建議擺位、支點、原生畫布與遮擋順序見 scene_mg/、scene_fg/ 的 manifest 和 previews。
+HUD 儀表沿用液面座標；金幣維持 4×3、每格128×128 的12格旋轉圖集。
+所有可直接替換的圖已依原檔名、尺寸、格式更新 static/assets/；舊圖保留於 ref/ 備份。
+盤面與大格框的 alpha 與原件逐像素相同。
+
+驗收範圍：亮／暗底、原尺寸、人物57段動作的抽樣逐格檢視、背景17組各3姿態、儀表4個液面與大獎合成。
+原始靜態預覽為美術合成／支點診斷。追加動態已完成 57 段原人物動作的 Blender 算繪；每段目視起終／中間姿態，所有影格解碼。已做本機美術顯示驗收，未宣稱逐一目視每一影格或完成正式 RGS 認證。
+追加授權後已完成 atlas 重包、Blender 背景／人物／獎圖動態與遊戲接入。詳見 ../animation/動態交件索引.txt。
+本次未變更遊戲數學、事件流程、骨架與第三版 UI 按鈕。

@@ -1,0 +1,21 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-3f90c721-bace-408b-9c47-21d2792089d3.png",
+  "canvas": [
+    158,
+    259
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_fg_原始零件\\leg_r_lower.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": false,
+  "export_matte": {
+    "background_rgb": [
+      252.0,
+      5.0,
+      252.0
+    ],
+    "distance_threshold": 200,
+    "method": "outer export-matte removal; solid painted garment interior retained; no painting"
+  },
+  "prompt": "Repaint ONE isolated production game sprite attachment (leg_r_lower) for SprayMonkey塗鴉猴, Kid. Only this single lower leg / shin clothing segment: Charcoal black athletic trousers. Do not add the neighboring leg, shoe or hip. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. cool blue moonlight on upper right, a little pink reflected light from left as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

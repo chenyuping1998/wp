@@ -1,0 +1,83 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "mode": "fg",
+  "scene": "SprayMonkey_fg_cast",
+  "blend": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_cast_v1\\fg\\SprayMonkey_fg_cast.blend",
+  "frames": 438,
+  "fps": 30,
+  "clips": [
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 47
+    },
+    {
+      "name": "trans_in",
+      "start": 48,
+      "end": 63
+    },
+    {
+      "name": "trans_loop",
+      "start": 64,
+      "end": 94
+    },
+    {
+      "name": "trans_out",
+      "start": 95,
+      "end": 125
+    },
+    {
+      "name": "trans_back",
+      "start": 126,
+      "end": 172
+    },
+    {
+      "name": "trans_in_02",
+      "start": 173,
+      "end": 188
+    },
+    {
+      "name": "trans_loop_02",
+      "start": 189,
+      "end": 219
+    },
+    {
+      "name": "trans_out_02",
+      "start": 220,
+      "end": 250
+    },
+    {
+      "name": "win_01",
+      "start": 251,
+      "end": 297
+    },
+    {
+      "name": "win_02",
+      "start": 298,
+      "end": 344
+    },
+    {
+      "name": "win_025",
+      "start": 345,
+      "end": 391
+    },
+    {
+      "name": "win_03",
+      "start": 392,
+      "end": 438
+    }
+  ],
+  "parts": 22,
+  "max_affine_quad_error_world_units": 1.2207031265809576e-06,
+  "master_size": [
+    1024,
+    1536
+  ],
+  "preview_size": [
+    384,
+    576
+  ],
+  "status": "SUPERSEDED - failed affine shape-key QA; do not use",
+  "superseded_by": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_cast_v2\\fg\\SprayMonkey_fg_cast.blend",
+  "reason": "Accumulated from_mix shape-key deltas; corrected and validated in blender_cast_v2."
+}

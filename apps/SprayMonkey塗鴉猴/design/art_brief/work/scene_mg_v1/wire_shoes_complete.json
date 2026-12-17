@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-c3d88d7d-87b7-4614-8481-a29373ffa408.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    35,
+    186,
+    989,
+    742
+  ],
+  "status": "needs_visual_review",
+  "sha256": "114b343bd037c06ae755e8b00d226655a8303327ff590336467313078c332299",
+  "faithful_component_selection": {
+    "selected_component": 10,
+    "reason": "Remove unrelated disconnected sun/bird generated alongside requested prop",
+    "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\generated_sources\\wire_shoes_complete_before_component_selection.png"
+  },
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\wire_shoes_complete.png",
+    "removed_alpha_pixels": 1384,
+    "bounds": [
+      35,
+      186,
+      989,
+      742
+    ],
+    "sha256": "114b343bd037c06ae755e8b00d226655a8303327ff590336467313078c332299"
+  }
+}

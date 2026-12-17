@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-4b8a68ef-3078-4e83-a145-4c4468de176f.png",
+  "canvas": [
+    130,
+    292
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_fg_原始零件\\robe_front.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "One production skeletal animation sprite attachment, robe_front, for SprayMonkey塗鴉猴. Off-white long inner-shirt front insert with simple folds. Keep reference canvas aspect ratio, exact occupied footprint, original position, tilt, attachment endpoints, hidden overlap and original outer contour proportions. Repair extraction damage: component must be continuous and fully painted throughout its interior, without transparent holes, jagged remnants or fragments. Ignore interior extraction cuts in reference, retain natural folds and complete covered joint ends. Dark brown #4b2512 uniform ink contours, flat solid colors and ONE sharp hard edge shadow per material, no gradients, texture, airbrush, glows or glossy rendering. Lighting: cool blue moonlight on upper right, a little pink reflected light from left, in simple flat cel patches. ONLY this individual robe_front; no adjacent body parts, text, props, background, ground shadow or frame. Genuine transparent alpha.\n"
+}

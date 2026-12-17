@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-bf8dd508-b316-467d-9752-fe5db9eef402.png",
+  "canvas": [
+    265,
+    274
+  ],
+  "reference": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\ref\\cast_mg_原始零件\\arm_l_upper.png",
+  "registered_alpha_bounds": false,
+  "native_alpha": true,
+  "prompt": "Repaint the ONE upper-arm sleeve attachment in reference for SprayMonkey塗鴉猴, OG. Required costume material: Deep denim blue work coat sleeve and off-white cuff with one tiny cyan paint fleck. This piece stops at the elbow: do not add a wrist, hand or wrist cuff. Preserve exact silhouette footprint, orientation, shoulder/elbow/wrist endpoints, full hidden overlap shapes, scale and transparent margins. Do not straighten or re-pose the bent sleeve. Clean dark brown #4b2512 outlines, solid flat colors with ONE hard edged cel shadow per material. daylight from upper left, expressed as simple flat patches. No gradients, airbrush, textures, glow, glossy material, text or brand. No hand, torso, head or adjacent parts. One continuous sleeve only, transparent alpha. Keep original canvas aspect ratio.\n"
+}

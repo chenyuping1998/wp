@@ -1,0 +1,18 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "scene": "SprayMonkey_symbols",
+  "blend": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_symbols_v1\\SprayMonkey_symbols.blend",
+  "frames": 120,
+  "fps": 30,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    1280,
+    720
+  ],
+  "symbols": 13,
+  "status": "13 editable symbol gestures rendered and packaged",
+  "preview_mp4": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\animation\\blender_symbols_v1\\symbol_gestures_30fps.mp4"
+}

@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-14b2ad45-b38e-49e7-bc1d-51c7f5e2547a.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    123,
+    85,
+    863,
+    973
+  ],
+  "status": "needs_visual_review",
+  "sha256": "e615fca7c00beb8e53a7a1a917ad46018da5537700e4a89195e1c8052a246807",
+  "faithful_component_selection": {
+    "selected_component": 2,
+    "reason": "Remove unrelated disconnected sun/bird generated alongside requested prop",
+    "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\generated_sources\\pigeon_3_standing_before_component_selection.png"
+  },
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_standing.png",
+    "removed_alpha_pixels": 1248,
+    "bounds": [
+      123,
+      85,
+      863,
+      973
+    ],
+    "sha256": "e615fca7c00beb8e53a7a1a917ad46018da5537700e4a89195e1c8052a246807"
+  }
+}

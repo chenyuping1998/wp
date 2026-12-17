@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-8d2b8710-7f64-4237-9ff7-9eb77c0d97ef.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    177,
+    49,
+    847,
+    981
+  ],
+  "status": "needs_visual_review",
+  "sha256": "1527a51018d9aa71ff118b8e460ccae9441605821e7f7ad0984f80c7bc411ed2",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\antenna_body.png",
+    "removed_alpha_pixels": 22687,
+    "bounds": [
+      177,
+      49,
+      847,
+      981
+    ],
+    "sha256": "1527a51018d9aa71ff118b8e460ccae9441605821e7f7ad0984f80c7bc411ed2"
+  }
+}

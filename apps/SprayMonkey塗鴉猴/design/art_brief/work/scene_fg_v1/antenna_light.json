@@ -1,0 +1,23 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\antenna_body.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    487,
+    57,
+    538,
+    101
+  ],
+  "sha256": "c45b3d9a1495ee762d2e5cfb06d0a02feceaf9c96a61a3faab86cd49f16eb337",
+  "status": "needs_visual_review",
+  "blend_mode": "add",
+  "suggested_strength": [
+    0,
+    0.35
+  ],
+  "note": "Exact painted emissive-source pixels; underlying unlit fixture stays intact."
+}

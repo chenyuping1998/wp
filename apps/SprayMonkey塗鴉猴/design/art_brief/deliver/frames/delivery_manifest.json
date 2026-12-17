@@ -1,0 +1,57 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "assets": [
+    {
+      "file": "board.png",
+      "canvas": [
+        1146,
+        1147
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        1142,
+        1143
+      ],
+      "sha256": "2b7e12301a5861a7fe8c56bc856a90f51d21103cd35a176fb82cb397a53e0bad",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\frames_v1\\board.png"
+    },
+    {
+      "file": "block_frame_merge_jade.png",
+      "canvas": [
+        773,
+        773
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        769,
+        769
+      ],
+      "sha256": "1178403e004d88809e06e0358456444d9d1548dada7072a723360796301b9139",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\frames_v1\\block_frame_merge_jade.png"
+    },
+    {
+      "file": "block_frame_stopped_silver.png",
+      "canvas": [
+        773,
+        773
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        769,
+        769
+      ],
+      "sha256": "84fa421e8944f8206074f562b780833cd98aa27406b712085f4c8d9793347651",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\frames_v1\\block_frame_stopped_silver.png"
+    }
+  ],
+  "original_alpha_identical": true,
+  "geometry": "Native canvas, band and aperture match original exactly; existing nine-slice coordinates retained.",
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_frame_jobs.json"
+}

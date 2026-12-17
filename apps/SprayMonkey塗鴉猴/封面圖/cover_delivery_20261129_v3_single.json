@@ -1,0 +1,49 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "version": "20261129_v3_single",
+  "images": [
+    {
+      "role": "cover",
+      "file": "cover_16x9_20261129_v3_single.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "6c40724b5feb2cd7393b11b5998fac96a176f8ec6d4f5347ff315d4a36ea59a0"
+    },
+    {
+      "role": "character",
+      "file": "character_16x9_20261129_v3_single.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "74c281508a974b788058b7be1a6d36841387a32a1277b697a71b2e432640166b"
+    },
+    {
+      "role": "background",
+      "file": "background_16x9_20261129_v3_single.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "dcdfeea388280b5d6f59d3364fe45f20089386edbfd777acfa5684e33a543ae5"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "character_reference": "草稿_雙人_20261117/thumbnail_square_native_20261117_v2.png",
+  "background_source": "background_16x9_native_20261117_v2.png",
+  "character_rect_on_cover": [
+    650,
+    54,
+    770,
+    1026
+  ],
+  "prompt": "Use case: stylized-concept. Create ONE finished transparent alpha PNG layer of a single character for the new 16:9 promotional cover of the original game Spray Monkey.\nImage 1 is a character identity and cover illustration style reference. Use ONLY the older anthropomorphic monkey on the left, the red-beanie OG. The other figure in Image 1 must be completely absent in the new image. Image 2 is the existing background plate, used only to match its warm bright upper-left sunlight, graphic shadow direction, line weight and saturated colors. Do not draw any part of the background.\nKeep the OG monkey's distinctive brown fur, round visible ear, gray bushy eyebrows and cheek fur, angular gray goatee, tan muzzle and charismatic half-smile, red knit beanie, paint-flecked dark denim-blue coat over a vivid orange hoodie and off-white T-shirt, and vivid red aerosol can with a silver top and bold cyan and golden-yellow abstract paint stripes. Match the clean bold inks, hard-edged cel shading, graphic folds and rich classic street-comic finish of Image 1. Give him a fresh dynamic three-quarter hero pose, torso turned with the head making eye contact and the large red spray can held up near his face, slightly foreshortened toward the viewer while leaving the face unobstructed. Gripping fingers visibly wrap naturally around the can, with the index finger resting on the nozzle. Other hand clearly reads against the hip. Two arms, two plausible hands. Make the head and prop big and easy to recognize at thumbnail size. Keep distinct warm sunlit planes and rich blue shadow on the coat. Keep the face, cap, prop, hands, elbows and coat silhouette complete within the sides and top of the frame. Use a tight portrait-proportioned composition from head to upper thigh for a cover foreground. Lower coat/upper thighs may bleed deliberately to the bottom edge for compositing. Pose silhouette with compact width so the background will be visible on both sides of him in the 16:9 cover.\nOutput ONLY the single figure and his handheld can, with true transparent alpha everywhere outside the figure. No paint clouds, backdrop, floor, shadow cast on the ground, white edging, glow outlines, checkerboard, typography, logo, lettering or watermark."
+}

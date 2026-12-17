@@ -1,0 +1,32 @@
+{
+  "id": "spray",
+  "name": "SPRAY MONKEY",
+  "role": "Street Artist",
+  "panel": "#20252e",
+  "card": "#2c3340",
+  "accent": "#67d8dc",
+  "text": "#f5f1e8",
+  "hero_ratio": 0.6666666666666666,
+  "symbol_names": {
+    "H1": "Street Artist",
+    "H2": "Graffiti Artist",
+    "H3": "Beat Maker",
+    "H4": "Train Painter",
+    "L1": "Crown",
+    "L2": "Lightning Tag",
+    "L3": "Star Tag",
+    "L4": "Paint Smile",
+    "S": "Metro Train — Scatter"
+  },
+  "symbol_names_zh": {
+    "H1": "街頭畫家",
+    "H2": "塗鴉畫家",
+    "H3": "節奏製作人",
+    "H4": "列車畫家",
+    "L1": "皇冠",
+    "L2": "閃電塗鴉",
+    "L3": "星形塗鴉",
+    "L4": "笑臉塗鴉",
+    "S": "地鐵列車 — Scatter"
+  }
+}

@@ -1,0 +1,130 @@
+"""Occasional background acts layered over the Blender loops (2026-11-22).
+
+    python design/qa_scene/build_scene_events.py [appDir]
+
+The Blender backdrop (static/assets/artBriefMotion/<mg|fg>) is an 8 s loop, the
+same every pass, and several props in it barely move (pigeons flap 2-3 deg with
+still heads, the night-museum statues turn 1-2 deg). This writes
+src/game/sceneEvents.json: for each scene, a handful of short acts on existing
+parts (no new art), each repeating at its own random interval, which
+src/game/sceneEvents.ts applies on top of the baked track every frame.
+
+A part image is a 1024 square with the object somewhere inside it, mapped over
+the whole quad, so pivots are measured here from the PNG's opaque box and
+stored as uv; the runtime interpolates them on the quad of the moment.
+Restraint (memory motion-restraint-pro-feel): one gesture, then a long still.
+"""
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+APP = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2])
+
+# channel = {kind, amp[, cycles]}; kinds: swing (decaying), hold (out-hold-back),
+# pulse (one bump), beats (n bumps), flicker (alpha dips)
+def swing(amp, cycles=2.5):
+    return {'kind': 'swing', 'amp': amp, 'cycles': cycles}
+
+
+def hold(amp):
+    return {'kind': 'hold', 'amp': amp}
+
+
+def pulse(amp):
+    return {'kind': 'pulse', 'amp': amp}
+
+
+def beats(amp, n):
+    return {'kind': 'beats', 'amp': amp, 'cycles': n}
+
+
+def flicker(amp, n=3):
+    return {'kind': 'flicker', 'amp': amp, 'cycles': n}
+
+
+def act(parts, pivot_part, at, every, dur, group=None, delay=0, **ch):
+    """acts sharing a `group` start together (a bird's flap and its hop)"""
+    row = {'parts': parts, 'pivot': {'part': pivot_part, 'at': at}, 'every': every, 'dur': dur, 'channels': ch}
+    if group:
+        row['group'] = group
+    if delay:
+        row['delay'] = delay
+    return row
+
+
+SPECS = {
+    'spray': {
+        'mg': [
+            act(['hanging_shoes'], 'hanging_shoes', 'top', (10, 16), 2.6, group='street_gust', rot=swing(0.32, 2.05)),
+            act(['plant_leaves'], 'plant_leaves', 'bottom', (10, 16), 2.4, group='street_gust', delay=0.18, rot=swing(-0.26, 2.3)),
+            act(['bin_lid'], 'bin_lid', 'right', (7, 11), 0.64, group='lid', rot=hold(0.19), dy=pulse(-7)),
+            act(['bin_lid'], 'bin_lid', 'right', (7, 11), 0.66, group='lid', delay=0.54, rot=swing(0.12, 2.4)),
+            act(['steam_vent'], 'steam_vent', 'bottom', (6, 10), 1.6, sx=pulse(0.12), sy=pulse(0.3), alpha=pulse(0.35)),
+        ],
+        'fg': [
+            act(['billboard_neon'], 'billboard_neon', 'center', (9, 15), 0.7, alpha=flicker(-0.75, 3)),
+            act(['speaker_l'], 'speaker_l', 'center', (5, 8), 0.66, group='speaker_beat', sx=beats(0.10, 2), sy=beats(-0.06, 2)),
+            act(['speaker_r'], 'speaker_r', 'center', (5, 8), 0.66, group='speaker_beat', delay=0.10, sx=beats(0.10, 2), sy=beats(-0.06, 2)),
+        ],
+    },
+    'gallery': {
+        'mg': [
+            act(['chandelier', 'chandelier_light'], 'chandelier', 'top', (10, 16), 3.2, rot=swing(0.035, 2)),
+            act(['small_bust_head'], 'small_bust_head', 'bottom', (9, 14), 2.6, rot=hold(0.09)),
+            act(['clock_pendulum'], 'clock_pendulum', 'top', (14, 22), 1.2, rot=swing(0.05, 2)),
+        ],
+        'fg': [
+            # the living statues: a head turns, an arm lifts, then they freeze again
+            act(['statue_l_head'], 'statue_l_head', 'bottom', (8, 13), 2.4, rot=hold(0.11)),
+            act(['statue_r_head'], 'statue_r_head', 'bottom', (9, 15), 2.4, rot=hold(-0.11)),
+            act(['statue_l_arm_r'], 'statue_l_arm_r', 'top', (12, 19), 2.0, rot=hold(-0.1)),
+            act(['statue_r_arm_l'], 'statue_r_arm_l', 'top', (13, 20), 2.0, rot=hold(0.1)),
+            act(['06_pennant'], '06_pennant', 'left', (7, 12), 1.6, rot=swing(0.07, 3)),
+        ],
+    },
+    'fjord': {
+        'mg': [
+            act(['raven_head'], 'raven_head', 'bottom', (6, 11), 1.2, rot=hold(0.2)),
+            act(['raven_wing_far', 'raven_wing_near'], 'raven_wing_near', 'top', (12, 18), 0.8, group='raven_flap', rot=swing(0.42, 3)),
+            act(['raven_body', 'raven_head', 'raven_wing_far', 'raven_wing_near'], 'raven_body', 'bottom', (12, 18), 0.8, group='raven_flap', dy=pulse(-9)),
+            act(['dried_fish_bundle'], 'dried_fish_bundle', 'top', (9, 15), 2.6, rot=swing(0.08, 2.5)),
+            act(['herb_bundle'], 'herb_bundle', 'top', (10, 17), 2.6, rot=swing(-0.08, 2.5)),
+            act(['wall_shield_2'], 'wall_shield_2', 'top', (16, 26), 1.8, rot=swing(0.03, 2)),
+            act(['loom_cloth'], 'loom_cloth', 'top', (10, 16), 3.0, rot=swing(0.02, 1.5)),
+        ],
+        'fg': [
+            act(['longship_body', 'longship_sail', 'longship_yard_front'], 'longship_body', 'bottom', (8, 12), 4.0,
+                rot=swing(0.025, 1.5), dy=swing(5, 1.5)),
+        ],
+    },
+}
+
+
+def main():
+    theme = json.loads((APP / 'src/game/artBriefSymbols.json').read_text(encoding='utf-8'))['theme']
+    out = {'theme': theme, 'scenes': {}}
+    for scene, acts in SPECS[theme].items():
+        base = APP / 'static/assets/artBriefMotion' / scene
+        meta = json.loads((base / 'scene.json').read_text(encoding='utf-8'))
+        images = {m['name']: m['image'] for m in meta['meshes']}
+        rows = []
+        for a in acts:
+            missing = [p for p in a['parts'] if p not in images]
+            if missing:
+                raise SystemExit(f'{theme}/{scene}: no part {missing}')
+            im = Image.open(base / images[a['pivot']['part']])
+            w, h = im.size
+            x0, y0, x1, y1 = im.getbbox()
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            at = {'top': (cx, y0), 'bottom': (cx, y1), 'center': (cx, cy), 'left': (x0, cy), 'right': (x1, cy)}[a['pivot']['at']]
+            rows.append({**a, 'pivot': {'part': a['pivot']['part'], 'uv': [round(at[0] / w, 4), round(at[1] / h, 4)]}})
+        out['scenes'][scene] = rows
+    dst = APP / 'src/game/sceneEvents.json'
+    dst.write_text(json.dumps(out, indent=1), encoding='utf-8')
+    print(theme, {k: len(v) for k, v in out['scenes'].items()}, '->', dst)
+
+
+if __name__ == '__main__':
+    main()

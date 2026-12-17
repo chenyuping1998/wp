@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-62294ce1-d648-4392-b789-0cde013bfe0e.png",
+  "canvas": [
+    1146,
+    1147
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    1146,
+    1147
+  ],
+  "status": "needs_visual_review",
+  "sha256": "2b7e12301a5861a7fe8c56bc856a90f51d21103cd35a176fb82cb397a53e0bad",
+  "registration": {
+    "id": "SprayMonkey_board",
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\frames_v1\\board.png",
+    "canvas": [
+      1146,
+      1147
+    ],
+    "source_outer": [
+      4,
+      3,
+      1144,
+      1143
+    ],
+    "source_inner": [
+      104,
+      105,
+      1044,
+      1046
+    ],
+    "target_outer": [
+      4,
+      5,
+      1141,
+      1142
+    ],
+    "target_inner": [
+      104,
+      107,
+      1042,
+      1041
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "2b7e12301a5861a7fe8c56bc856a90f51d21103cd35a176fb82cb397a53e0bad"
+  }
+}

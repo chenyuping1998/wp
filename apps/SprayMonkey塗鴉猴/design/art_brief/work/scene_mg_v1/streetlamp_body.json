@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-7321a13b-d1aa-4798-b860-233dfeb14ed3.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    276,
+    64,
+    968,
+    333
+  ],
+  "status": "needs_visual_review",
+  "sha256": "0e4b9d7f6b1d1afde069db743c5fda6f234666575dadc6c2b0b1d400d80857a8",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\streetlamp_body.png",
+    "removed_alpha_pixels": 5474,
+    "bounds": [
+      276,
+      64,
+      968,
+      333
+    ],
+    "sha256": "0e4b9d7f6b1d1afde069db743c5fda6f234666575dadc6c2b0b1d400d80857a8"
+  }
+}

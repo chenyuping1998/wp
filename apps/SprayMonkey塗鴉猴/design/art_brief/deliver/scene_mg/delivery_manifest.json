@@ -1,0 +1,944 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "category": "scene_mg",
+  "generation_tool": "built-in image_gen",
+  "image_files": 42,
+  "base_canvas": [
+    1920,
+    1080
+  ],
+  "assets": [
+    {
+      "file": "00_base.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_bounds": null,
+      "sha256": "f4e7c45e7ed645936f91607da2666ac408fa35ab77f739af6ccfdce602329bd9",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\00_base.png"
+    },
+    {
+      "file": "train_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        33,
+        386,
+        1013,
+        718
+      ],
+      "sha256": "8e437e1e97b9f0c369d0438e68a299613ada94e7b7af0b0b4e5783e2e5b78841",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\train_front.png"
+    },
+    {
+      "file": "train_middle.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        8,
+        386,
+        1016,
+        715
+      ],
+      "sha256": "6e76af375428d51f83b2374a3b3c5735d85003d63ba42aac0382e27eca33712a",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\train_middle.png"
+    },
+    {
+      "file": "train_rear.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        9,
+        386,
+        982,
+        717
+      ],
+      "sha256": "516d97124ef45db52185219bc05a64324987637e32f186f95b43b097e6fc70ed",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\train_rear.png"
+    },
+    {
+      "file": "fire_escape.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        112,
+        91,
+        476,
+        619
+      ],
+      "sha256": "9520249e79d7b55ae72d1d3bf4b4e4ea5917001b58c77deadf3dfa2a11a5f791",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\fire_escape.png"
+    },
+    {
+      "file": "plant_pot.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        292,
+        646,
+        714,
+        979
+      ],
+      "sha256": "1436ff71fc1b6d114057ad6f7c69264c65083fc5e15ef78697bf0cb8e7c6a137",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_pot.png"
+    },
+    {
+      "file": "plant_leaves.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        137,
+        186,
+        878,
+        818
+      ],
+      "sha256": "30a0062f4a9f659c6befc6c671f0099d96f01a1f927ea02c2fa768f255f73c26",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_leaves.png"
+    },
+    {
+      "file": "plant_pot_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        293,
+        735,
+        713,
+        979
+      ],
+      "sha256": "31632f5b5ec1ab4f43859eda87c1fc27d5fc9b21e7f1b1985513b6ab6e010c0b",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\plant_pot_front.png"
+    },
+    {
+      "file": "wire.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        34,
+        186,
+        990,
+        249
+      ],
+      "sha256": "f56d5e5faebd92fc802b3cac7de581fafdf58358cb1b6776217f942eae243cd9",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\wire.png"
+    },
+    {
+      "file": "hanging_shoes.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        219,
+        214,
+        525,
+        742
+      ],
+      "sha256": "d09c3158f6ab50990549aa2f73ac2f6fa97d01af65c6009d209882e715ad23c4",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\hanging_shoes.png"
+    },
+    {
+      "file": "pigeon_1_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        120,
+        332,
+        850,
+        974
+      ],
+      "sha256": "878e89327e81b93571a9dc05e7c0c9beb6412c4954ffef0df8164995d15c8ef5",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_body.png"
+    },
+    {
+      "file": "pigeon_1_head.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        536,
+        81,
+        869,
+        525
+      ],
+      "sha256": "bbaf79d4bffddb464ab0264a13afb50a825e35515cfe708a9bdec64e1644f167",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_head.png"
+    },
+    {
+      "file": "pigeon_1_wing_near.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        119,
+        403,
+        710,
+        868
+      ],
+      "sha256": "45da1374570c4b4cd5a72f9edbf0598aef421adf793f85b8e935c13fbc52e5f7",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_wing_near.png"
+    },
+    {
+      "file": "pigeon_1_wing_far.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        288,
+        411,
+        680,
+        762
+      ],
+      "sha256": "67a782335d2afe213522315b55d2ed49dd45f972fedc70987ea1199221582514",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_wing_far.png"
+    },
+    {
+      "file": "pigeon_1_flight_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        46,
+        91,
+        1000,
+        923
+      ],
+      "sha256": "d29197e3bcb3f43b78836d79079f308bb01d35e40846b7bbaebaa301cc468155",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_flight_body.png"
+    },
+    {
+      "file": "pigeon_1_flight_wing_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        64,
+        889,
+        859
+      ],
+      "sha256": "54a9c21cbd1ba104e6ed1629f5371559288b0e1c04618c6c38acdb11605d8615",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_flight_wing_l.png"
+    },
+    {
+      "file": "pigeon_1_flight_wing_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        33,
+        99,
+        1008,
+        746
+      ],
+      "sha256": "bfd42dc5cb6ecd8fa473b35658cd42589108b6acab663e225b5a8624837276d9",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_1_flight_wing_r.png"
+    },
+    {
+      "file": "pigeon_2_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        214,
+        395,
+        896,
+        967
+      ],
+      "sha256": "ed7ec3ed4ba8796dc4407be31cd2d0f218e2743555ead6996776bd7e4832171e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_body.png"
+    },
+    {
+      "file": "pigeon_2_head.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        230,
+        137,
+        550,
+        516
+      ],
+      "sha256": "0106b9d148f8b5d3bd0d1321a098077befac95eea21f3613f76aed923ceee318",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_head.png"
+    },
+    {
+      "file": "pigeon_2_wing_near.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        374,
+        438,
+        894,
+        854
+      ],
+      "sha256": "083701202a85d1f85fad06b9be59f5ce2cc31585cdbb153bb5126a78b41e459e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_wing_near.png"
+    },
+    {
+      "file": "pigeon_2_wing_far.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        387,
+        432,
+        883,
+        781
+      ],
+      "sha256": "948abfa7bf81f3c4ff4506e3ec81cbd353df90ab08ff2cf968ba15692e823591",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_wing_far.png"
+    },
+    {
+      "file": "pigeon_2_flight_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        56,
+        988,
+        998
+      ],
+      "sha256": "bede99194b6ad7d76eead8ab535c6f611383293c35a936982bcc987b08e97800",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_flight_body.png"
+    },
+    {
+      "file": "pigeon_2_flight_wing_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        84,
+        982,
+        913
+      ],
+      "sha256": "2e80215117c68a64cc3ccef3a525ebf51590d3018829202862c66f9706a893ac",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_flight_wing_l.png"
+    },
+    {
+      "file": "pigeon_2_flight_wing_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        49,
+        17,
+        1019,
+        899
+      ],
+      "sha256": "b569ef8e4df6bdd19dfd4c6f8273a426fc363f575bc47a902a46681d5934ceaa",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_2_flight_wing_r.png"
+    },
+    {
+      "file": "pigeon_3_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        122,
+        400,
+        842,
+        974
+      ],
+      "sha256": "54a383e297ff559d1cea83b7c7b68c8f78de116afa744f3f9b373ef2daa58bd0",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_body.png"
+    },
+    {
+      "file": "pigeon_3_head.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        534,
+        84,
+        863,
+        506
+      ],
+      "sha256": "62dad1b471950cb26e771bff335538f4461fdea540c61db426f5fd8c3d42b3e5",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_head.png"
+    },
+    {
+      "file": "pigeon_3_wing_near.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        123,
+        418,
+        684,
+        871
+      ],
+      "sha256": "06a76e863c9d20747699260fdd3fdb3dbd9cf0ee063b56dd9d5e645a95aa5e96",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_wing_near.png"
+    },
+    {
+      "file": "pigeon_3_wing_far.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        209,
+        426,
+        695,
+        861
+      ],
+      "sha256": "1c76355d73aa6ca56cfa322dbb865e33d02d83e20cf07a1d68c363d4a99a4e6d",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_wing_far.png"
+    },
+    {
+      "file": "pigeon_3_flight_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        37,
+        947,
+        937
+      ],
+      "sha256": "7a00c8980a27038cbf6e43e3df1d7818119d7e2108d75ef0f6258a83f52b13cb",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_flight_body.png"
+    },
+    {
+      "file": "pigeon_3_flight_wing_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        27,
+        69,
+        1001,
+        996
+      ],
+      "sha256": "945615a51ae1120764c57d513b4e6062242bda0b61b480095deaebc3d827f74e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_flight_wing_l.png"
+    },
+    {
+      "file": "pigeon_3_flight_wing_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        53,
+        140,
+        998,
+        946
+      ],
+      "sha256": "86225150f20f6735978ca252ef2ba01652289dfd48f1d243ce2d2d0a6c6b0b76",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\pigeon_3_flight_wing_r.png"
+    },
+    {
+      "file": "streetlamp_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        276,
+        64,
+        968,
+        333
+      ],
+      "sha256": "0e4b9d7f6b1d1afde069db743c5fda6f234666575dadc6c2b0b1d400d80857a8",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\streetlamp_body.png"
+    },
+    {
+      "file": "streetlamp_light.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        398,
+        277,
+        470,
+        328
+      ],
+      "sha256": "100ce551630e93805a044115ce1d90e15bba07fec5eea63c0935ead9e397bab6",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\streetlamp_light.png"
+    },
+    {
+      "file": "bin_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        68,
+        258,
+        956,
+        934
+      ],
+      "sha256": "27cef1ba8704cbccec512e478fd280c66c49ceca6aef763c796ed79136dbcb39",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\bin_body.png"
+    },
+    {
+      "file": "bin_lid.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        106,
+        111,
+        908,
+        417
+      ],
+      "sha256": "50f1e110af43789614b034fcb57688bd61762ac24f918fb85371624e9f43649e",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\bin_lid.png"
+    },
+    {
+      "file": "hydrant_cans.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        100,
+        294,
+        948,
+        941
+      ],
+      "sha256": "dab26fb0e06012823169a39b7826741751b48837b60fcbb4a9d9999f4566f657",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\hydrant_cans.png"
+    },
+    {
+      "file": "steam_vent.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        74,
+        417,
+        950,
+        674
+      ],
+      "sha256": "ec89bb64b8ee96d8e2f80287af7607d40c49ecabb85404cec8a3b13aac099a47",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\steam_vent.png"
+    },
+    {
+      "file": "paper_1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1001,
+        1024
+      ],
+      "sha256": "b7e34da008795821380c4c0a5ea08d2d49ab077f1e0d24f35af8e9082298f7cf",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\paper_1.png"
+    },
+    {
+      "file": "paper_2.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        136,
+        148,
+        888,
+        847
+      ],
+      "sha256": "c58385bcc7cfb22ceb31a870537b4fb810d757bc05a6c6255c4127176c17df22",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\paper_2.png"
+    },
+    {
+      "file": "paper_3.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        170,
+        175,
+        854,
+        861
+      ],
+      "sha256": "e74bfa883d2f3e49745cb7e5d88ab604304f60e2634de9d8427cb81cadb9eaeb",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\paper_3.png"
+    },
+    {
+      "file": "paper_4.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        113,
+        356,
+        943,
+        692
+      ],
+      "sha256": "7ff7acac3b4996f999869694f1763a767dc29183d0f66d1e1db1b33d3564c34f",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\paper_4.png"
+    },
+    {
+      "file": "bridge_front.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        225,
+        1920,
+        425
+      ],
+      "sha256": "b1e0c54283ff5497c943c1e702e12209755d27fc5041d69812bef922bf59c4ed",
+      "working_source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\bridge_front.png"
+    }
+  ],
+  "animated_groups": [
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "plant",
+      "parts": [
+        "plant_pot",
+        "plant_leaves",
+        "plant_pot_front"
+      ],
+      "moving": {
+        "plant_leaves": {
+          "type": "rotate",
+          "pivot": [
+            512,
+            730
+          ],
+          "amp": 4
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "shoes",
+      "parts": [
+        "wire",
+        "hanging_shoes"
+      ],
+      "moving": {
+        "hanging_shoes": {
+          "type": "rotate",
+          "pivot": [
+            450,
+            228
+          ],
+          "amp": 5
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "bin",
+      "parts": [
+        "bin_body",
+        "bin_lid"
+      ],
+      "moving": {
+        "bin_lid": {
+          "type": "translate",
+          "offset": [
+            0,
+            -45
+          ],
+          "pivot": [
+            512,
+            300
+          ]
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "pigeon_1",
+      "parts": [
+        "pigeon_1_wing_far",
+        "pigeon_1_body",
+        "pigeon_1_head",
+        "pigeon_1_wing_near"
+      ],
+      "moving": {
+        "pigeon_1_wing_near": {
+          "type": "rotate",
+          "pivot": [
+            665,
+            435
+          ],
+          "amp": 7
+        },
+        "pigeon_1_wing_far": {
+          "type": "rotate",
+          "pivot": [
+            665,
+            435
+          ],
+          "amp": -7
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "flight_1",
+      "parts": [
+        "pigeon_1_flight_wing_l",
+        "pigeon_1_flight_wing_r",
+        "pigeon_1_flight_body"
+      ],
+      "moving": {
+        "pigeon_1_flight_wing_l": {
+          "type": "rotate",
+          "pivot": [
+            455,
+            530
+          ],
+          "amp": 6
+        },
+        "pigeon_1_flight_wing_r": {
+          "type": "rotate",
+          "pivot": [
+            660,
+            490
+          ],
+          "amp": -6
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "pigeon_2",
+      "parts": [
+        "pigeon_2_wing_far",
+        "pigeon_2_body",
+        "pigeon_2_head",
+        "pigeon_2_wing_near"
+      ],
+      "moving": {
+        "pigeon_2_wing_near": {
+          "type": "rotate",
+          "pivot": [
+            420,
+            450
+          ],
+          "amp": 7
+        },
+        "pigeon_2_wing_far": {
+          "type": "rotate",
+          "pivot": [
+            420,
+            450
+          ],
+          "amp": -7
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "flight_2",
+      "parts": [
+        "pigeon_2_flight_wing_l",
+        "pigeon_2_flight_wing_r",
+        "pigeon_2_flight_body"
+      ],
+      "moving": {
+        "pigeon_2_flight_wing_l": {
+          "type": "rotate",
+          "pivot": [
+            455,
+            530
+          ],
+          "amp": 6
+        },
+        "pigeon_2_flight_wing_r": {
+          "type": "rotate",
+          "pivot": [
+            660,
+            490
+          ],
+          "amp": -6
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "pigeon_3",
+      "parts": [
+        "pigeon_3_wing_far",
+        "pigeon_3_body",
+        "pigeon_3_head",
+        "pigeon_3_wing_near"
+      ],
+      "moving": {
+        "pigeon_3_wing_near": {
+          "type": "rotate",
+          "pivot": [
+            665,
+            435
+          ],
+          "amp": 7
+        },
+        "pigeon_3_wing_far": {
+          "type": "rotate",
+          "pivot": [
+            665,
+            435
+          ],
+          "amp": -7
+        }
+      }
+    },
+    {
+      "app": "SprayMonkey塗鴉猴",
+      "mode": "mg",
+      "name": "flight_3",
+      "parts": [
+        "pigeon_3_flight_wing_l",
+        "pigeon_3_flight_wing_r",
+        "pigeon_3_flight_body"
+      ],
+      "moving": {
+        "pigeon_3_flight_wing_l": {
+          "type": "rotate",
+          "pivot": [
+            455,
+            530
+          ],
+          "amp": 6
+        },
+        "pigeon_3_flight_wing_r": {
+          "type": "rotate",
+          "pivot": [
+            660,
+            490
+          ],
+          "amp": -6
+        }
+      }
+    }
+  ],
+  "coordinate_system": "Pixels, origin top-left. Keep native canvas registration. Blender pivot = (x-W/2,H/2-y) before unit scaling.",
+  "layer_order_notes": [
+    "All scene layers remain behind game cast. Fixed glass/bridge foreground masks only occlude moving backdrop props.",
+    "Portrait: plate -> subject clipped by aperture_mask -> frame_front; eyes overlay on subject before frame.",
+    "Plant: pot -> leaves -> pot_front.",
+    "Ship: body -> sail -> yard_front.",
+    "Loom: body -> cloth -> frame_front.",
+    "Torches: flame phase -> fixture; all four files share 1024x1280 canvas.",
+    "Billboard: body -> neon -> clamps_front.",
+    "Light-only masks use add/emission; original unlit fixtures stay visible.",
+    "Wave loop has byte-identical first/last RGBA columns; repeat horizontally without trim."
+  ],
+  "validation": {
+    "bright_dark_review": true,
+    "diagnostic_motion_samples": 9,
+    "poses_per_sampled_group": 3,
+    "actual_blender_animation": "Project owner, per brief",
+    "actual_runtime_scene_layout": "Project owner, per brief",
+    "cast_zone_pixels_overlapped_in_suggested_prop_layout": 0
+  },
+  "prompts": [
+    "E:\\stake\\tools\\art_brief_scene_base_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_extraction_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_final_object_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_flight_layer_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_more_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_pigeon_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_primary_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_repairs_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_secondary_parts_jobs.json"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "category": "hud",
+  "images": 24,
+  "assets": [
+    {
+      "file": "flask_body.png",
+      "canvas": [
+        412,
+        623
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "f291da252cfd27b1de4eadba0f84b2a9b7f132b271349528a4aa84ddb46ed71c",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\flask_body.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_body.png"
+    },
+    {
+      "file": "flask_liquid.png",
+      "canvas": [
+        381,
+        332
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a6cfc4882b51d02eeff4f704d33028a984e6b59d5985278a41a9c8551fe32b6f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\flask_liquid.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_liquid.png"
+    },
+    {
+      "file": "flask_flame.png",
+      "canvas": [
+        360,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "8d5b48892742c37c64daed28472dc732104510440b2eb1302a78dcad7fa2820f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\flask_flame.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_flame.png"
+    },
+    {
+      "file": "orb.png",
+      "canvas": [
+        96,
+        99
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "326299a74d84598d074b593a538afec18c952e04caa4dea649167be59e4c6d47",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\orb.png",
+      "static_relative_path": "sprites/wildAlchemyHud/orb.png"
+    },
+    {
+      "file": "fireball.png",
+      "canvas": [
+        300,
+        174
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "e08f945175057595a7b77a4b68af38e522f7596c8d675670fd203b2c03d9596d",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\fireball.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fireball.png"
+    },
+    {
+      "file": "ladder_unlit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "3765f24bff2a19d013f652599d4628e234c2aae837c1fd00007ef17ce68b4a5a",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\ladder_unlit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_unlit.png"
+    },
+    {
+      "file": "ladder_lit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "f182ae4f7d7547a164328fd6236351da549f5ef30daeb5ab70e6eee0a85423e5",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\ladder_lit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_lit.png"
+    },
+    {
+      "file": "ladder_current.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "073eba0e923d052794b9e2fe0019d9bd1eb5ff7920a21bba3ac3af68745bd24d",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\ladder_current.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_current.png"
+    },
+    {
+      "file": "fs_counter.png",
+      "canvas": [
+        724,
+        246
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "2bb863de094e10739ba38e32a9e00535f3993dd44781ef6af178cb7ea1b20ebe",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\fs_counter.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fs_counter.png"
+    },
+    {
+      "file": "panel.png",
+      "canvas": [
+        1060,
+        673
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "11bb7c625fc4e9289df0f8629bc37f1718d2854ec0b7405cac93aa926884b898",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\panel.png",
+      "static_relative_path": "sprites/wildAlchemyHud/panel.png"
+    },
+    {
+      "file": "win_title_plate.png",
+      "canvas": [
+        1078,
+        361
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "4d83eb933161eb7475fe4ffa84527b873b2972bb0b27feb023db06fb311e1484",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_title_plate.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_title_plate.png"
+    },
+    {
+      "file": "coin.png",
+      "canvas": [
+        512,
+        384
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "338b15bd8e466dbdffac8227dceab5dfe972f920683c858fae25358ba50c4a17",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\coin.png",
+      "static_relative_path": "sprites/coin/coin.png"
+    },
+    {
+      "file": "win_big_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "073ce0008705fc8dd258ce26a398ac96669ef52e7511a261b7dc4ab5b1617803",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_big_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_bg.jpg"
+    },
+    {
+      "file": "win_big_fg_l.png",
+      "canvas": [
+        244,
+        464
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "89e14075188f945caf33b9c23f83894b1d70aa4bdf0ebc7f932fd10e2a0cf9fc",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_l.png"
+    },
+    {
+      "file": "win_super_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "56b28b86b62f328893022492e2639b1b020edb5f44752d7db7dd0ef6ab71b799",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_super_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_bg.jpg"
+    },
+    {
+      "file": "win_super_fg_l.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "bc52155d4cc69caf49f93bf0a489078a104fc8bc0ba28d8cc7eb1058bf4f7696",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_l.png"
+    },
+    {
+      "file": "win_mega_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "5ab7dd2eec8bab2edfd0f003a3c3184aabd54956601ddbb95e9245ea67355477",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_bg.jpg"
+    },
+    {
+      "file": "win_mega_fg_l.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "1f18b6523e268a4fc8a1c0cb4f60a7e4fe399afedc60b3ba403eca348eee86e9",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_l.png"
+    },
+    {
+      "file": "win_epic_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "6605c7bfe66868051733b0cd012e02316881d1a29b7aa12ba8d67537e106b731",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_bg.jpg"
+    },
+    {
+      "file": "win_epic_fg_l.png",
+      "canvas": [
+        217,
+        391
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "964a8d78b869605f9fb7f801679aba3073ed576118986b7b4aa483854d76f979",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_l.png"
+    },
+    {
+      "file": "win_big_fg_r.png",
+      "canvas": [
+        244,
+        463
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "3c3517b72ce76c5b89de653506758503c9a672fb2db12b6167979f9fb44042b5",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_r.png"
+    },
+    {
+      "file": "win_super_fg_r.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "dad5e469c699432073855f0e87ddd4d9ad6f30e0c2e250948a79526469529d8d",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_r.png"
+    },
+    {
+      "file": "win_mega_fg_r.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "7843dca485d8662f101b7338b0716aacb1e9b3e24fa65e09a4cd0ccbd563e403",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_r.png"
+    },
+    {
+      "file": "win_epic_fg_r.png",
+      "canvas": [
+        215,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "e519ad5af0d0f01e95ee161e3d3bc9f40ed918e6900f05d7e6b0cc2fee56ce43",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_r.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

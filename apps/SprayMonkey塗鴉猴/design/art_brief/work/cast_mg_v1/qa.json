@@ -1,0 +1,14 @@
+{
+  "status": "draft_needs_revision",
+  "part": "head_idle",
+  "target_size": [
+    252,
+    228
+  ],
+  "issues": [
+    "face reads too human; monkey muzzle needs redesign",
+    "soft shading exceeds flat-fill brief",
+    "joint alignment and expressions not validated"
+  ],
+  "production_installed": false
+}

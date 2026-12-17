@@ -1,0 +1,151 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "moon",
+      "layer_order": [
+        "moon"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.17448856799037304,
+        "x": 1415.517448856799,
+        "y": 38.42358604091457
+      },
+      "target_box": [
+        1430,
+        55,
+        145,
+        145
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "distant_train",
+      "layer_order": [
+        "distant_train"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.38922155688622756,
+        "x": 361.3023952095808,
+        "y": 526.7964071856287
+      },
+      "target_box": [
+        110,
+        700,
+        900,
+        65
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "billboard",
+      "layer_order": [
+        "billboard_body",
+        "billboard_neon",
+        "billboard_clamps_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.4004329004329004,
+        "x": 9.978354978354979,
+        "y": 549.6103896103897
+      },
+      "target_box": [
+        30,
+        600,
+        370,
+        310
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "tank",
+      "layer_order": [
+        "water_tank"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.368,
+        "x": 1258.608,
+        "y": 542.672
+      },
+      "target_box": [
+        1330,
+        530,
+        230,
+        370
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "antenna",
+      "layer_order": [
+        "antenna_body"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.23916292974588937,
+        "x": 1337.4289985052317,
+        "y": 329.3811659192825
+      },
+      "target_box": [
+        1380,
+        214,
+        160,
+        350
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "boombox",
+      "layer_order": [
+        "boombox_body",
+        "speaker_l",
+        "speaker_r"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.29605263157894735,
+        "x": 1255.921052631579,
+        "y": 809.2763157894736
+      },
+      "target_box": [
+        1260,
+        875,
+        295,
+        180
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}

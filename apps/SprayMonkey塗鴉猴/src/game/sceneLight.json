@@ -1,0 +1,84 @@
+{
+ "mg": {
+  "passes": [
+   {
+    "id": "lamp",
+    "mode": "breathe",
+    "box": [
+     1360,
+     200,
+     560,
+     560
+    ],
+    "strength": 0.28,
+    "tex": "light/lamp.webp",
+    "period": 5.5,
+    "buzz": [
+     16,
+     30
+    ]
+   },
+   {
+    "id": "sweep",
+    "mode": "sweep",
+    "box": [
+     0,
+     420,
+     640,
+     660
+    ],
+    "strength": 0.4,
+    "tex": "light/sweep.webp",
+    "every": [
+     14,
+     24
+    ],
+    "dur": 2.6,
+    "size": [
+     480,
+     250
+    ],
+    "path": [
+     -180,
+     800,
+     700
+    ],
+    "tint": 16773590
+   }
+  ]
+ },
+ "fg": {
+  "passes": [
+   {
+    "id": "neon",
+    "mode": "breathe",
+    "box": [
+     0,
+     430,
+     640,
+     650
+    ],
+    "strength": 0.34,
+    "tex": "light/neon.webp",
+    "period": 2.6,
+    "buzz": [
+     9,
+     16
+    ]
+   },
+   {
+    "id": "beacon",
+    "mode": "blink",
+    "box": [
+     1380,
+     280,
+     160,
+     150
+    ],
+    "strength": 0.45,
+    "tex": "light/beacon.webp",
+    "period": 2.4
+   }
+  ]
+ }
+}

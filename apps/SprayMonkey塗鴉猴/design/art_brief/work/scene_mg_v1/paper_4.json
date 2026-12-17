@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-d6a1f61e-8b35-41cc-a985-88b5e73e1a6d.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    113,
+    356,
+    943,
+    692
+  ],
+  "status": "needs_visual_review",
+  "sha256": "7ff7acac3b4996f999869694f1763a767dc29183d0f66d1e1db1b33d3564c34f",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\paper_4.png",
+    "removed_alpha_pixels": 2712,
+    "bounds": [
+      113,
+      356,
+      943,
+      692
+    ],
+    "sha256": "7ff7acac3b4996f999869694f1763a767dc29183d0f66d1e1db1b33d3564c34f"
+  }
+}

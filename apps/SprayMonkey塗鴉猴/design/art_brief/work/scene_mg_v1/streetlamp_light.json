@@ -1,0 +1,23 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\streetlamp_body.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    398,
+    277,
+    470,
+    328
+  ],
+  "sha256": "100ce551630e93805a044115ce1d90e15bba07fec5eea63c0935ead9e397bab6",
+  "status": "needs_visual_review",
+  "blend_mode": "add",
+  "suggested_strength": [
+    0,
+    0.35
+  ],
+  "note": "Exact painted emissive-source pixels; underlying unlit fixture stays intact."
+}

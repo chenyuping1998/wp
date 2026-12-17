@@ -1,0 +1,18 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\meteor.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    170,
+    519,
+    512,
+    763
+  ],
+  "sha256": "bc51c2663bffdc4f5235e2d13bf8fd7c4cc4ff4c147c8ebabbab9b258dea87e7",
+  "status": "needs_visual_review",
+  "note": "Shared background meteor source."
+}

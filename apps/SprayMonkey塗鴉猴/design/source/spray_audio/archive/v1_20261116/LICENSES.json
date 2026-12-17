@@ -1,0 +1,749 @@
+[
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "source_file": "raw/bass.wav",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Woodwinds/Clarinet/stac/DCClar_stac_D4_v1_rr1_sum.wav",
+    "source_file": "raw/clarinet.wav",
+    "sha256": "eb4305356c58c5c14e3bcbe24aa888ee361024412016ac02acdda15668387c40"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+    "source_file": "raw/hat.wav",
+    "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_f1.wav",
+    "source_file": "raw/snare.wav",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "source_file": "raw/bass.wav",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+    "source_file": "raw/hat.wav",
+    "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_f1.wav",
+    "source_file": "raw/snare.wav",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/btn.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/coin_shimmer.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/coin_shimmer.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/feature_bell.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/feature_bell.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/ladder_step.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/ladder_step.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/line_win.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/plus_spins.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/reel_stop.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/reel_tension.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/reel_tension.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/scatter_1.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_1.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/scatter_2.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_2.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/scatter_3.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_3.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/scatter_4.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_4.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/scatter_5.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_5.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/spin.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/spin.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/transition.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/transition.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/vial_fill.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/vial_fill.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/wild_charge.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/wild_charge.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "sfx/wild_release.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "sfx/wild_release.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_tier_big.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_tier_super.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/win_tier_super.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_04.ogg",
+    "source_file": "raw/metal.ogg",
+    "sha256": "7f91945ce8e8337c9be832d2e2b8c0c411723731e2f160b89801554ea6b7fdb9"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "source_file": "raw/piano.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://freesound.org/people/richwise/sounds/476839/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "original_filename": "476839_1481531-hq.mp3",
+    "source_file": "raw/spray.mp3",
+    "sha256": "d3767a570c7295ed2993312353381a8df1006e0db01bc6a1b0c622cb27616fb8"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "source_file": "raw/brass.wav",
+    "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "source_file": "raw/bassdrum.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  }
+]

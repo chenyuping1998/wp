@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-9ac9096c-3886-4def-a4bb-d8dbab2c7626.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    100,
+    294,
+    948,
+    941
+  ],
+  "status": "needs_visual_review",
+  "sha256": "dab26fb0e06012823169a39b7826741751b48837b60fcbb4a9d9999f4566f657",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\hydrant_cans.png",
+    "removed_alpha_pixels": 0,
+    "bounds": [
+      100,
+      294,
+      948,
+      941
+    ],
+    "sha256": "dab26fb0e06012823169a39b7826741751b48837b60fcbb4a9d9999f4566f657"
+  },
+  "faithful_component_selection": {
+    "selected_component": 10,
+    "reason": "Remove unrelated disconnected sun/bird generated alongside requested prop",
+    "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\generated_sources\\hydrant_cans_before_component_selection.png"
+  }
+}

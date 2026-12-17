@@ -1,0 +1,10 @@
+音效 v3 — 2026-11-22（Kenney 音效庫）
+1. 27 支音效改以 wp/library/sounds/kenney 的 CC0 實物錄音當底層（本款用到 29 個檔，複製在 raw/kenney/，來源與 sha256 在 KENNEY_SOURCES.json，LICENSES.json 已涵蓋）。
+2. 主題：塗鴉猴＝鐵罐／金屬輕擊／噴罐嘶聲；夜博物館＝陶石輕敲／玻璃／重門／鐘；維京＝木頭（升調當主體）／皮件／盾牌叮聲。
+3. 樂句：本款用 Kenney「Sax jingles」系列，每段自動偵測結尾主音並移到 D（與 v2 BGM 同調，偏向往上移）；夜博物館撥弦升八度再疊一層高八度；樂句層另補 3 kHz。
+4. 處理：依音效分級低切（按鈕 300 Hz、停輪 220 Hz…）、250 Hz -3 dB、2.5 kHz +4 dB；scatter 與五級大獎的響度階梯在 EQ 之後設定。
+5. 量測（v2→v3）：多數功能音的 1–4 kHz 能量占比大幅提高（手機喇叭聽得到的頻段）；逐支數字用 scratchpad 的 audio_profile 腳本量。
+6. 沒換：兩首 BGM（v2 原編曲）、檔名、長度、播放邏輯（Sound.svelte、聲部上限、跳過淡出）。
+重建：python design/build_spray_audio.py；驗收：python design/check_wild_alchemy_audio.py；試聽混音：python design/source/spray_audio/qa/build_mix_previews.py
+回退：design/source/spray_audio/archive/v2_20261117/
+本輪沒有人耳主觀試聽，請上機聽 twenty_spins.mp3／wins_and_skip.mp3／preview.mp3。

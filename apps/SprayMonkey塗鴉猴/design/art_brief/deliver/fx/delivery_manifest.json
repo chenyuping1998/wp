@@ -1,0 +1,40 @@
+{
+  "app": "SprayMonkey塗鴉猴",
+  "category": "fx",
+  "images": 2,
+  "assets": [
+    {
+      "file": "fx_seal.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "d34965a63bfa2cf3c02a5131fb4c548270395d6accce4dba1fc1195293fde39d",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\fx_v1\\registered\\fx_seal.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_seal.png"
+    },
+    {
+      "file": "fx_success_ring.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "e9a3b3c2f3c1f28fb247e1cbe980409600b9bf6bb6895042f641a913689e357c",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\fx_v1\\registered\\fx_success_ring.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_success_ring.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

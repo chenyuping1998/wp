@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-a04eb686-f131-4855-b31f-da1d79f8ca71.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    194,
+    59,
+    819,
+    972
+  ],
+  "status": "needs_visual_review",
+  "sha256": "11b56558073b112d0ee300846dd6162818074799bbc54ab6a8b2d569eb138f31",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_fg_v1\\water_tank.png",
+    "removed_alpha_pixels": 11880,
+    "bounds": [
+      194,
+      59,
+      819,
+      972
+    ],
+    "sha256": "11b56558073b112d0ee300846dd6162818074799bbc54ab6a8b2d569eb138f31"
+  }
+}

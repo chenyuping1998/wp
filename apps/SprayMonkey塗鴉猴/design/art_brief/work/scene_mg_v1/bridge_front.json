@@ -1,0 +1,18 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\scene_mg_v1\\00_base.png"
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "alpha_bounds": [
+    0,
+    225,
+    1920,
+    425
+  ],
+  "sha256": "b1e0c54283ff5497c943c1e702e12209755d27fc5041d69812bef922bf59c4ed",
+  "status": "needs_visual_review",
+  "note": "Faithful fixed architecture pixels. Place at native plate origin above moving moon/stars or train."
+}

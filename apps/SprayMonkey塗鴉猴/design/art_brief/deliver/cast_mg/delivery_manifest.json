@@ -1,0 +1,247 @@
+{
+  "character": "spray_mg",
+  "created_utc": "2026-11-16T00:31:03.110189+00:00",
+  "status": "artwork_ready_for_atlas_repack_and_user_review",
+  "base_parts": 23,
+  "files": [
+    {
+      "file": "arm_l_lower.png",
+      "canvas": [
+        192,
+        165
+      ],
+      "sha256": "928d1ba60947130171975688c3ec89dca42bf67391cbe9c9bfeee03ed8277169",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\arm_l_lower.png"
+    },
+    {
+      "file": "arm_l_upper.png",
+      "canvas": [
+        265,
+        274
+      ],
+      "sha256": "e410a4c0753960153aa854fe571266f42558570cd28e0b0a5fc49a7d7a2cf700",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\arm_l_upper.png"
+    },
+    {
+      "file": "arm_r_lower.png",
+      "canvas": [
+        121,
+        226
+      ],
+      "sha256": "32deb4641683715792fb292d322c1266ae1a8ae9dda36f6e04f810ab430dacfd",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\arm_r_lower.png"
+    },
+    {
+      "file": "arm_r_upper.png",
+      "canvas": [
+        155,
+        223
+      ],
+      "sha256": "dfb51d8a98dd11f9d3c1ad366f0aa3e8fda8e12f1641f9498c1e4150e544dc1f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\arm_r_upper.png"
+    },
+    {
+      "file": "beard_1.png",
+      "canvas": [
+        135,
+        322
+      ],
+      "sha256": "cfa58268f9f1dfd3535e563660d9ae2142aed51c7da0b2c2325e696cb450d00f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\beard_1.png"
+    },
+    {
+      "file": "foot_l.png",
+      "canvas": [
+        168,
+        165
+      ],
+      "sha256": "2716e9fb1e2ee76a27f2b0e2bc1fb82eed9cca6aeb9a6be360cfbd099ccc5d90",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\foot_l.png"
+    },
+    {
+      "file": "foot_r.png",
+      "canvas": [
+        198,
+        184
+      ],
+      "sha256": "4b2c699ecaa89470cdd94a2ec933ba9931e44c876b4e2486565ccda9b45de5c6",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\foot_r.png"
+    },
+    {
+      "file": "hand_l_hip.png",
+      "canvas": [
+        165,
+        107
+      ],
+      "sha256": "d29a2533779bb58531842b8411f57d010b1104dee93d231c55575835fdcfb0fe",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\hand_l_hip.png"
+    },
+    {
+      "file": "hand_r_open.png",
+      "canvas": [
+        171,
+        167
+      ],
+      "sha256": "4a12b4133ccc0905579fad9c8072ee6b2aaa5accd2a42fa9c3878fb264d17fa8",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\hand_r_open.png"
+    },
+    {
+      "file": "head_blink.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "9a6254218e1ed5757467d22309e1187e36c369c46e3c902aee0b4d54ae3be586",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\head_blink.png"
+    },
+    {
+      "file": "head_focus.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "db695ac4622a27fefc74f00db8920e0d47048e6453ca17d46deaaf75cdfb3eb1",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\head_focus.png"
+    },
+    {
+      "file": "head_idle.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "830c6bc77a8bcd9046cef97d24ebc7ad587bf958a90d290881ba4c5259517555",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\head_idle.png"
+    },
+    {
+      "file": "leg_l_lower.png",
+      "canvas": [
+        176,
+        360
+      ],
+      "sha256": "70aa46118d7431b4a4c0fa02ab680dad5a601c95f730b060018da20062ef111c",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\leg_l_lower.png"
+    },
+    {
+      "file": "leg_l_upper.png",
+      "canvas": [
+        208,
+        394
+      ],
+      "sha256": "41f85ed75e649e9b987c4478c37d645cc577a8ee308f1b5c842520d400128e31",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\leg_l_upper.png"
+    },
+    {
+      "file": "leg_r_lower.png",
+      "canvas": [
+        169,
+        324
+      ],
+      "sha256": "407c6cae318a1894d54c4e556e3ed08b1c99a778bda64bad612b048604a28aa1",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\leg_r_lower.png"
+    },
+    {
+      "file": "leg_r_upper.png",
+      "canvas": [
+        152,
+        397
+      ],
+      "sha256": "a43f74e2af57ab22564a844f67e59877d51296657e8df29a88273207ea4bf02f",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\leg_r_upper.png"
+    },
+    {
+      "file": "neck.png",
+      "canvas": [
+        195,
+        221
+      ],
+      "sha256": "7df9bec037e306e4b12887735fb4887f4472d09d3dba92006a8dbd33328d4886",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\neck.png"
+    },
+    {
+      "file": "pelvis.png",
+      "canvas": [
+        58,
+        75
+      ],
+      "sha256": "6a7c51292bfea6e5fc1f7fb6ef2e7e4f2a604229844ff3113e2427296cc8e739",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\pelvis.png"
+    },
+    {
+      "file": "prop.png",
+      "canvas": [
+        108,
+        145
+      ],
+      "sha256": "8de0e79a9ddd52e6f9cedabad3c757dc330bde75963e515c9cf1cde3371e2c1e",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\prop.png"
+    },
+    {
+      "file": "robe_front.png",
+      "canvas": [
+        297,
+        539
+      ],
+      "sha256": "f13591f55f1fa35ba4dfa79ddbb3198381c34dde1d0ec60ca50931439d3b88d2",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\robe_front.png"
+    },
+    {
+      "file": "robe_l.png",
+      "canvas": [
+        355,
+        649
+      ],
+      "sha256": "3647c38f6a8af07598141b61691260103d8264a95c52f9b02242d25b05e781bd",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\robe_l.png"
+    },
+    {
+      "file": "robe_r.png",
+      "canvas": [
+        301,
+        629
+      ],
+      "sha256": "c7e5d08268c74e8432a7aae0e6c41a35ff9b3f1530a4138a77a812a313e20867",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\robe_r.png"
+    },
+    {
+      "file": "torso.png",
+      "canvas": [
+        436,
+        340
+      ],
+      "sha256": "4fe1746e28871257a7a140647ce5aa8416f319898f715bb1052f448f622f557e",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\torso.png"
+    },
+    {
+      "file": "full_idle.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "sha256": "c9a59d00d6b1aebd93a7a9176d6fc77a59ee6bc778159e729eb5d00b9dec3ddc",
+      "source": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\full_idle_native_complete.png"
+    }
+  ],
+  "checks": {
+    "exact_original_canvases": true,
+    "native_alpha": true,
+    "original_runtime_motion_export": {
+      "status": "complete",
+      "original_parts_used_as_fallback": [],
+      "new_parts": 23,
+      "total_parts": 23,
+      "pose_source": "production Spine 4.3 runtime",
+      "pose_fps": 30,
+      "pose_frames": 267
+    },
+    "visual_review": "Bright/dark part sheets, native idle composite, five sampled poses in every clip including raised-arm endpoints; no obvious exposed joint holes seen in these samples.",
+    "transparency_pockets": "Curator far eyeglass lens; shieldmaiden face/hair gap; marble sandal lace loop are intentional.",
+    "limitation": "Rendered with original runtime and original poses; final atlas repack and full in-game review are performed by project owner per art brief."
+  },
+  "motion_previews": "E:\\stake\\wp\\apps\\SprayMonkey塗鴉猴\\design\\art_brief\\work\\cast_mg_v2\\motion_review",
+  "layer_notes": [
+    "full_idle.png is native source scale on 1024x1536 canvas; origin (512,1456).",
+    "prop.png retains complete appearance for original rig. Where supplied, prop_body.png plus prop_glow.png recomposes prop.png exactly.",
+    "*_gold.png are aligned overlays of existing gold pigment, for lighting/animation; no base part coordinates changed."
+  ],
+  "generation": "Built-in image_gen; retained prompts and generated sources in working directory."
+}

@@ -1,0 +1,321 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "train_front",
+      "layer_order": [
+        "train_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.5102040816326531,
+        "x": 83.16326530612244,
+        "y": -140.81632653061226
+      },
+      "target_box": [
+        100,
+        55,
+        500,
+        170
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "train_middle",
+      "layer_order": [
+        "train_middle"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.49603174603174605,
+        "x": 586.031746031746,
+        "y": -129.66269841269843
+      },
+      "target_box": [
+        590,
+        55,
+        500,
+        170
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "train_rear",
+      "layer_order": [
+        "train_rear"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.513874614594039,
+        "x": 1075.3751284686537,
+        "y": -142.93422404933196
+      },
+      "target_box": [
+        1080,
+        55,
+        500,
+        170
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "fire_escape",
+      "layer_order": [
+        "fire_escape"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.7734806629834254,
+        "x": -72.40331491712708,
+        "y": 201.9889502762431
+      },
+      "target_box": [
+        15,
+        250,
+        280,
+        430
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "plant",
+      "layer_order": [
+        "plant_pot",
+        "plant_leaves",
+        "plant_pot_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.11486486486486487,
+        "x": 144.14864864864865,
+        "y": 387.66216216216213
+      },
+      "target_box": [
+        160,
+        390,
+        85,
+        110
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "shoes",
+      "layer_order": [
+        "wire",
+        "hanging_shoes"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.418848167539267,
+        "x": -4.659685863874346,
+        "y": 179.2146596858639
+      },
+      "target_box": [
+        10,
+        220,
+        400,
+        270
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "streetlamp",
+      "layer_order": [
+        "streetlamp_body"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.4341534008683068,
+        "x": 1449.739507959479,
+        "y": 105.86107091172214
+      },
+      "target_box": [
+        1570,
+        90,
+        300,
+        160
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "bin",
+      "layer_order": [
+        "bin_body",
+        "bin_lid"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.21396396396396397,
+        "x": 45.45045045045045,
+        "y": 805.1576576576576
+      },
+      "target_box": [
+        60,
+        745,
+        190,
+        260
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "hydrant",
+      "layer_order": [
+        "hydrant_cans"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.25943396226415094,
+        "x": 1194.0566037735848,
+        "y": 775.872641509434
+      },
+      "target_box": [
+        1220,
+        850,
+        220,
+        170
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "vent",
+      "layer_order": [
+        "steam_vent"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.20594965675057209,
+        "x": 394.5537757437071,
+        "y": 906.1899313501144
+      },
+      "target_box": [
+        410,
+        990,
+        180,
+        55
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "pigeon_1",
+      "layer_order": [
+        "pigeon_1_wing_far",
+        "pigeon_1_body",
+        "pigeon_1_head",
+        "pigeon_1_wing_near"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.1268357810413885,
+        "x": 274.7797062750334,
+        "y": 861.588785046729
+      },
+      "target_box": [
+        290,
+        870,
+        95,
+        115
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "pigeon_2",
+      "layer_order": [
+        "pigeon_2_wing_far",
+        "pigeon_2_body",
+        "pigeon_2_head",
+        "pigeon_2_wing_near"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.13215859030837004,
+        "x": 391.58590308370043,
+        "y": 872.2026431718061
+      },
+      "target_box": [
+        420,
+        890,
+        90,
+        110
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "pigeon_3",
+      "layer_order": [
+        "pigeon_3_wing_far",
+        "pigeon_3_body",
+        "pigeon_3_head",
+        "pigeon_3_wing_near"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.12162162162162163,
+        "x": 1135.162162162162,
+        "y": 876.5405405405405
+      },
+      "target_box": [
+        1150,
+        885,
+        90,
+        110
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}
