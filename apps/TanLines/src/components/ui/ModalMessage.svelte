@@ -88,25 +88,39 @@
 		overflow-wrap: anywhere;
 	}
 
+	/* OK: the bar kit's coral START button (BAR_KIT.popCta, slice 27, via game/htmlKit.ts's --tl-cta) at 12 px
+	   corners, the lit drawing under the pointer or keyboard focus; navy words on coral (BAR_KIT.colors ctaText).
+	   12-17, house-rules A21: it was a code-drawn navy box with a gold outline, next to the confirm card's painted
+	   CONFIRM. Titan One is single-weight: 400. */
 	.ok {
+		box-sizing: border-box;
 		min-width: 7rem;
-		padding: 0.5rem 1.4rem;
-		border: 2px solid var(--capo-gold-dark);
-		border-radius: 8px;
-		background: var(--capo-ink);
-		color: var(--capo-bone);
-		font-family: var(--hm-title-font, var(--gb-display-font));
+		padding: 0.15rem 1.1rem;
+		border-style: solid;
+		border-color: transparent;
+		border-width: 12px;
+		border-radius: 0;
+		border-image: var(--tl-cta) 27 fill / 12px stretch;
+		background: none;
+		color: var(--tl-cta-text);
+		/* !important: Modals.svelte sets every button in a pop-up to the body face (!important); buttons take
+		   Titan One here, as the confirm card's CONFIRM does */
+		font-family: var(--hm-title-font, var(--gb-display-font)) !important;
 		font-size: 1.05rem;
-		font-weight: 700;
+		font-weight: 400;
 		letter-spacing: 0.08em;
 		cursor: pointer;
+		filter: drop-shadow(0 3px 0 rgba(var(--capo-ink-deep-rgb), 0.35));
+		transition: transform 0.12s ease;
 
+		/* keyboard focus keeps the browser's focus ring on top of the lit drawing */
 		&:hover,
 		&:focus-visible {
-			background: var(--capo-ink-deep);
-			border-color: var(--capo-gold);
-			color: var(--capo-gold-light);
-			outline: none;
+			border-image-source: var(--tl-cta-lit);
+		}
+
+		&:active {
+			transform: translateY(2px) scale(0.98);
 		}
 	}
 

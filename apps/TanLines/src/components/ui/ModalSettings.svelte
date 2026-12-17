@@ -9,7 +9,8 @@
 	import { i18nDerived } from 'components-ui-html/src/i18n/i18nDerived';
 
 	// Copy of components-ui-html's ModalSettings, only so it can mount the local
-	// ModalSettingsSound (translated ON / OFF caption).
+	// ModalSettingsSound: translated ON / OFF caption, and (12-17, after Fishnet Fatale)
+	// the bar kit's painted volume meter in place of the browser's range line.
 	import ModalSettingsSound from './ModalSettingsSound.svelte';
 </script>
 
@@ -41,6 +42,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		/* phones too: the painted volume meter (ModalSettingsSound) has no width of its own the way the browser's
+		   range had (~130 px), so without a floor the panel shrinks to its captions and the meter to a stub */
+		min-width: min(300px, 76vw);
 
 		@media (min-width: 480px) {
 			min-width: 360px;
