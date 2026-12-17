@@ -9,21 +9,22 @@ dev：`pnpm --dir apps/TanLines dev`（埠 3069），`?mock=1&sessionID=dev&rgs_
 
 | 部分 | 狀態 | 在哪 |
 |---|---|---|
-| 角色 | 王牌 v13／隊長 v11 待機進遊戲（拆層定版） | `new-games/tan-lines/art/cast/`、`design/build_game_cast.py` |
-| FG 梯子 | 移到桌機左欄（Stone 12-17 選 B） | 0f3e5555 |
-| 符號 B 批 | 四位選手、A K Q J、Scatter 救生員瞭望台；C7 平塗格 | e97223fd |
-| C 批 HUD | 盤框、合併框、記分板（12 燈）、賽程表、FREE SPINS 牌、面板、大獎字牌、logo C、字型 Titan One | 63c4d30f |
-| WILD | 四張金卡（字牌後製加高＋Titan One 烤字） | 63c4d30f |
-| 預告欄、轉換特效 | 手繪合併框取代程式畫；沙塵雲一團（fx 圖已裁，assets 待接） | b6b2c5ba |
-| 文案 | 鍊金術士→扣殺、塔→救生員瞭望台、圖騰名＝球場位置（16 語） | b6b2c5ba |
-| 下注列 | 移植 Fishnet 手繪零件版進行中（C2 零件 `static/assets/sprites/tanLinesUi/bar_kit/`，`design/tanlines/build_bar_kit.py`） | 未提交 |
+| 數學接線 | 七模式（WARM UP 3×、POWER SERVE 6×、QUALIFIER 100×、ROUND OF 16 250×、DRAW 500× 抽籤、SEMIFINAL 1,000×）、最高 25,000×、`rallyPoints` | `config.ts`、`betModeMeta.ts` |
+| 角色待機 | 王牌 v13／隊長 v11（拆層定版）；FG 梯子移桌機左欄（Stone 12-17 選 B） | `new-games/tan-lines/art/cast/`、`design/build_game_cast.py`、0f3e5555 |
+| 角色逐格 | 王牌 win01 握拳進遊戲（8c656937）；K1 其餘七套關鍵格已驗、55 張中間格 12-17 晚生圖中 | `new-games/tan-lines/art/2026-12-17-cast-frames/` |
+| 符號 | 四位選手半身卡、A K Q J 光字母、Scatter 救生員瞭望台、四張 WILD；C7 平塗格 | e97223fd、63c4d30f |
+| 圖騰逐格 | H1–H4、W1–W4、Scatter 各 6 格（待機、中獎、Scatter 落地）；待機規格 `frames: true` | 51f2e204、c0ed60b9，`new-games/tan-lines/art/2026-12-17-batch1/tools/build_acts_F.py` |
+| HUD | 盤框、合併框、記分板、賽程表、FREE SPINS 牌、面板、大獎字牌、logo C、Titan One；下注列 Fishnet 手繪零件版 | 63c4d30f、284b16f5 |
+| 背景／轉場／大獎／購買卡 | 白天預賽／夜間決賽、沙浪轉場、海灘大獎、購買卡場景 | 9cd4e608 |
+| 音效 | 自己合成的海灘排球音效 | 9bd394e7，`static/assets/audio/tan_lines` |
+| 文案 | 16 語 70 鍵齊、佔位符一致；規則 16 語 | `src/game/i18nText.ts`、`rulesText.ts` |
+| 商店圖 | 封面兩隻、縮圖王牌 | 6f93078c，`design/build_store_art.py` |
+| 舊機台路徑 | `sprites/wildAlchemy*` 已刪；直式 logo 比例修正 | 06130f74 |
 
-生圖紀錄：`new-games/tan-lines/art/2026-12-17-batch1/生圖單.md`（B、B2、C、C2 收圖紀錄）。
+生圖紀錄：`new-games/tan-lines/art/2026-12-17-batch1/生圖單.md`。
 
 ## 還沒做
 
-1. **前端還是 Aurum 的兩個模式**：`config.ts`（最高 20,000×，數學是 25,000×）、`betModeMeta.ts`（FREE GAME／SUPER FREE GAME）、事件 `bloodPoints`（數學已改名 `rallyPoints`）。要照 Fishnet 的做法接七模式：加注開關 WARM UP 3×（`ante`）、POWER SERVE 6×（`power`，每手必扣殺），購買 QUALIFIER 100×（`bonus`，×1 開始）、ROUND OF 16 250×（`round16`，×2）、DRAW 500×（`draw`，起跳階隨機：×1 30%、×2 30%、×3 20%、×5 12%、×8 6%、×12 2%，要有抽籤揭曉）、SEMIFINAL 1,000×（`semifinal`，×5）。數字一律從 `math-sdk/games/tan_lines/library/publish_files` 同步，不手打。
-2. 背景 D 批（白天賽場／夜間決賽＋會動的物件）生圖中，收圖後換掉 `assetsScene.ts` 的 `wildAlchemyScene/*` 與 `sceneLayout.json`。
-3. E 批：轉場（換掉燒瓶徽章）、大獎四級、購買卡、開場卡；F 批圖騰逐格；G 批商店圖。
-4. A21 還剩：`LoadingScreen.svelte` 進度條、`WinLines.svelte` 中獎線金額牌（下注列零件註冊後改用 bar_kit）。
-5. 音效、自我檢查、preflight、打包、上傳、發布（不送審）。
+1. 角色逐格：中間格收圖 → `cut_inb.py` → `export_game.py`（含 B18b API 複查）→ 每 0.12 秒逐格看 → 兩隻四種比例、全部提示點遊戲內看 → 提交。
+2. 官方 self-check＋house checks（ui_center_audit、social_text_audit 反向測試、check_cast_underlay）、preflight `--upload`、打包 `upload/TanLines`、verify_package、stakecli 上傳、發布（不送審）。
+3. preflight 剩下要寫理由的 WARN：A21（SymbolWinAnim 中獎角括號）、A22（光字母 K 字形粗，誤報）、A5（BoardFrame 環境光描邊；重播專用空白卡平塗）。
