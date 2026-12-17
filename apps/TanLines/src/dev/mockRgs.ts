@@ -178,11 +178,13 @@ export const installMockRgs = async () => {
 				book = sequence[index % sequence.length];
 				index += 1;
 			}
-			// Math books quote wins in hundredths of the BASE stake (40 = 0.40x);
-			// `amount` is what the round cost (base stake × the mode's cost).
+			// Math books quote wins in hundredths of the BASE stake (40 = 0.40x).
+			// The client posts the base stake (createPrimaryMachines: stateBet.betAmount); the RGS debits it × the
+			// mode's cost and pays the multiplier on the base stake.
 			const payoutRatio = book.payoutMultiplier / 100;
-			const baseStake = amount / (config.betModes[mode]?.cost ?? 1);
-			balance = balance - amount + baseStake * payoutRatio;
+			const baseStake = amount;
+			const cost = baseStake * (config.betModes[mode]?.cost ?? 1);
+			balance = balance - cost + baseStake * payoutRatio;
 			console.log(`[mockRgs] ${mode}: serving book id=${book.id} payout=${payoutRatio}x`);
 			return json({
 				balance: balanceBody(),

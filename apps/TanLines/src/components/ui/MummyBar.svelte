@@ -405,7 +405,10 @@
 		stateModal.modal = { name: 'betAmountMenu' };
 	};
 
-	// ── the BUY BONUS plate (ButtonBuyBonus's rules; this game has no 'activate' mode) ──────────────────────
+	// ── the BUY BONUS plate (ButtonBuyBonus's rules). WARM UP and POWER SERVE are 'activate' modes: while one is on
+	// the plate carries an ON tile (as Fishnet's sign does), and pressing it still opens the feature menu, where the
+	// boost is turned off or swapped for the other one ──────────────────────────────────────────────────────────
+	const activation = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
 	const buyDisabled = $derived(!idle);
 	const pressBuy = () => {
 		if (buyDisabled) return;
@@ -433,6 +436,8 @@
 			w: L.w * buyArt.w,
 			h: L.h * buyArt.h,
 		};
+		// a boost on: the words take the field's upper 64 %, the ON tile its foot
+		const live = activation ? { ...band, y: band.y - band.h * 0.18, h: band.h * 0.64 } : band;
 		const raw = i18nDerived.buyBonus();
 		const parts = (e.lines > 1 ? twoLines(raw) : [raw]).map(say);
 		const size = 40;
@@ -440,8 +445,8 @@
 		const ms = parts.map((p) => ({ str: p, m: inkOf(p, size) }));
 		const inkH = ms.reduce((a, { m }) => a + m.asc + m.desc, 0) + gap * (ms.length - 1);
 		const inkW = Math.max(1, ...ms.map(({ m }) => m.w));
-		const sc = Math.min((band.h * (ms.length > 1 ? 0.84 : 0.66)) / Math.max(1, inkH), (band.w * 0.86) / inkW);
-		let y = band.y - (inkH * sc) / 2;
+		const sc = Math.min((live.h * (ms.length > 1 ? 0.84 : 0.66)) / Math.max(1, inkH), (live.w * 0.86) / inkW);
+		let y = live.y - (inkH * sc) / 2;
 		const lines = ms.map(({ str, m }) => {
 			const base = y + m.asc * sc;
 			y = base + (m.desc + gap) * sc;
@@ -747,6 +752,14 @@
 							<Text anchor={{ x: 0.5, y: 0 }} y={line.top} text={line.str} style={text(buyLabel.size, buyLit ? C.buyLabelLit : C.buyLabel)} />
 						</Container>
 					{/each}
+					{#if activation}
+						<!-- a boost (WARM UP / POWER SERVE) is on: ON on the kit's navy option tile, over the plate's foot -->
+						{@const th = buyLabel.band.h * 0.3}
+						<Container x={buyLabel.band.x} y={buyLabel.band.y + buyLabel.band.h * 0.5 - th * 0.62}>
+							<BarSlice part={BAR_KIT.popTile} x={-th * 1.5} y={-th / 2} width={th * 3} height={th} k={th / BAR_KIT.popTile.size[1]} />
+							<Text anchor={0.5} text="ON" style={text(th * 0.66, C.onDark)} />
+						</Container>
+					{/if}
 				</Container>
 			</Container>
 
