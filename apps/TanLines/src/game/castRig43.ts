@@ -1,5 +1,6 @@
 import type { SkeletonData } from '../vendor/spine-core-4.3.13/index.js';
 import { measureClip, readCastData, type CastRig } from './castSpine43';
+import { drawnExtents } from './castDrawn';
 
 /**
  * The two cast rigs (SPEC §4, house rule: one figure for the main game, a
@@ -39,8 +40,11 @@ export const loadCast = (who: CastWho) => {
 			.then((rig) => {
 				const data = readCastData(rig);
 				const clips = new Set(data.animations.map((a) => a.name));
-				const boxes = new Map([...clips].map((clip) => [clip, measureClip(data, clip)]));
-				const all = [...boxes.values()];
+				// Only what can play: the rig's idle (its other template clips — arms swung 120–180° with no swap
+				// drawings — are never cued) and the hand-drawn acts (castDrawn.ts, y down there).
+				const all = [measureClip(data, 'idle')];
+				const drawn = drawnExtents(who);
+				if (drawn) all.push({ minX: drawn.minX, maxX: drawn.maxX, minY: -drawn.maxY, maxY: -drawn.minY });
 				// The crown at rest is the head's top, not the flask: measured on the
 				// idle with the hand and the prop left out would need the slots; the
 				// rig's canvas is 1536 tall with the crown drawn at y = 160 and the

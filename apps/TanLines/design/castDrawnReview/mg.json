@@ -1,0 +1,223 @@
+{
+ "frames": {
+  "tld_ace_rest": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 313,
+    "h": 738
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52716,
+    "y": 0.97967
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f2": {
+   "frame": {
+    "x": 315,
+    "y": 0,
+    "w": 284,
+    "h": 741
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.47183,
+    "y": 0.98111
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f3": {
+   "frame": {
+    "x": 601,
+    "y": 0,
+    "w": 302,
+    "h": 742
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50331,
+    "y": 0.98113
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f4": {
+   "frame": {
+    "x": 905,
+    "y": 0,
+    "w": 307,
+    "h": 737
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5114,
+    "y": 0.981
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f5": {
+   "frame": {
+    "x": 1214,
+    "y": 0,
+    "w": 295,
+    "h": 747
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.49492,
+    "y": 0.98126
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f6": {
+   "frame": {
+    "x": 1511,
+    "y": 0,
+    "w": 307,
+    "h": 749
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5114,
+    "y": 0.98131
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_f7": {
+   "frame": {
+    "x": 1820,
+    "y": 0,
+    "w": 336,
+    "h": 744
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.55952,
+    "y": 0.97984
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f1_f2": {
+   "frame": {
+    "x": 2158,
+    "y": 0,
+    "w": 311,
+    "h": 739
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5209,
+    "y": 0.9797
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f2_f3": {
+   "frame": {
+    "x": 2471,
+    "y": 0,
+    "w": 301,
+    "h": 745
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50166,
+    "y": 0.97718
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f3_f4": {
+   "frame": {
+    "x": 2774,
+    "y": 0,
+    "w": 317,
+    "h": 749
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52681,
+    "y": 0.97463
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f4_f5": {
+   "frame": {
+    "x": 3093,
+    "y": 0,
+    "w": 311,
+    "h": 744
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51768,
+    "y": 0.97446
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f5_f6": {
+   "frame": {
+    "x": 3406,
+    "y": 0,
+    "w": 308,
+    "h": 761
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50974,
+    "y": 0.96978
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f6_f7": {
+   "frame": {
+    "x": 3716,
+    "y": 0,
+    "w": 337,
+    "h": 758
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.55786,
+    "y": 0.97098
+   },
+   "scale": 2.0
+  },
+  "tld_ace_win01_m_f7_f8": {
+   "frame": {
+    "x": 0,
+    "y": 763,
+    "w": 322,
+    "h": 750
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54037,
+    "y": 0.97333
+   },
+   "scale": 2.0
+  }
+ },
+ "meta": {
+  "image": "mg.png",
+  "size": {
+   "w": 4096,
+   "h": 1513
+  },
+  "scale": 1,
+  "note": "review only: the game loads the webp files (castDrawnData.ts)"
+ }
+}

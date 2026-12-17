@@ -159,4 +159,20 @@ export default {
 	...assetsScene,
 	// the bet bar's kit (Tan Lines 12-17, ported from Fishnet Fatale): keys, files and nine-slice numbers live in game/barKit.ts
 	...barKitAssets,
+	// castDrawn:start (export_game.py)
+	tld_ace_rest: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace_rest.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f2.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f3.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f4: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f4.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f5.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f6.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_f7.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f1_f2: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f1_f2.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f2_f3: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f2_f3.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f3_f4: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f3_f4.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f4_f5: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f4_f5.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f5_f6: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f5_f6.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f6_f7: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f6_f7.webp', import.meta.url).href, preload: true },
+	tld_ace_win01_m_f7_f8: { type: 'sprite', src: new URL('../../assets/castDrawn/ace/ace-win01_m_f7_f8.webp', import.meta.url).href, preload: true },
+	// castDrawn:end
 } as const;

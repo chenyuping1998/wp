@@ -10,14 +10,16 @@
 	 *   transOut   trans_out; its `cast_release` event (0.2 s) empties the
 	 *              figure's place, as in the reference
 	 *   transBack  fades back in on trans_back → idle
-	 *   win01…03   win_01 / win_02 / win_025 / win_03 → idle (a rig without the
-	 *              clip plays the nearest it has)
-	 * A cue whose clip the rig lacks leaves the idle running (Tan Lines, Approach A:
-	 * the rigs carry the idle alone; the spike and the wins come later as drawn
-	 * frames). Without trans_out the figure still leaves at
-	 * REF_TIMING.transOutDissolve, where `cast_release` would fire.
+	 *   win01…03   win_01 / win_02 / win_025 / win_03 → idle (a figure without the
+	 *              clip plays the nearest act it has)
+	 * A clip that is hand-drawn (castDrawn.ts, SPEC §3 method A, as in Fishnet
+	 * Fatale) shows its drawings over the hidden rig on its own clock, then hands
+	 * back to the rig's idle from its first frame (the last drawing is the rig's
+	 * rest, so the swap is the same picture). A cue with neither a drawn clip nor
+	 * a rig clip leaves the idle running. Without trans_out the figure still
+	 * leaves at REF_TIMING.transOutDissolve, where `cast_release` would fire.
 	 */
-	import { AlphaFilter, Graphics, type Texture } from 'pixi.js';
+	import { AlphaFilter, Graphics, Sprite, Texture } from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
 	import { featureScaled, featureTimeScale } from '../game/timeScale';
 	import { REF_TIMING } from '../game/refTiming';
@@ -25,6 +27,7 @@
 	import { getContext } from '../game/context';
 	import { CastSpine43 } from '../game/castSpine43';
 	import { CAST_PREFIX, loadCast, type CastMeasure, type CastWho } from '../game/castRig43';
+	import { castDrawn, drawnAt, drawnLength, type DrawnClip, type DrawnFrame } from '../game/castDrawn';
 	import { stateGame, type CastCue } from '../game/stateGame.svelte';
 	import { uiTheme } from 'components-ui-pixi';
 	import { barBoost } from './ui/mummyBarGeometry';
@@ -66,6 +69,15 @@
 	let secondSet = false;
 	/** performance.now() at which the figure leaves when the rig has no trans_out to fire `cast_release` */
 	let releaseAt: number | null = null;
+	const drawn = $derived(castDrawn(props.who));
+	/** the hand-drawn clip on show (its clock runs in seconds of feature time) and what follows it */
+	let drawnPlay: { clip: DrawnClip; t: number; then: string[]; fadeIn: boolean } | null = null;
+	/** the act's last drawing fading out over the rig it handed back to */
+	let drawnTail: { frame: DrawnFrame; t: number } | null = null;
+	/** seconds the drawing takes to fade in over the rig and out again: the idle is at any phase when an act starts
+	 * and restarts at its first frame when it ends, a few px off the rest picture (the ponytail tip up to 28 rig px) */
+	const CROSSFADE_S = 0.08;
+	let drawnSprite: Sprite | null = null;
 
 	$effect(() => {
 		const who = props.who;
@@ -92,6 +104,46 @@
 			mounted.state.timeScale = mounted.current() === 'idle' ? 1 : featureTimeScale();
 			mounted.update(now);
 			const view = mounted.view;
+			// a hand-drawn act: its drawing at its own time, over the hidden rig; at its end the next queued clip
+			// (drawn or the rig's), the rig restarting from its first frame (its rest, the act's last drawing)
+			let frame: DrawnFrame | null = null;
+			let opacity = 1;
+			if (drawnPlay) {
+				const before = drawnPlay.t;
+				drawnPlay.t += dt * featureTimeScale();
+				for (const ev of drawnPlay.clip.events ?? []) {
+					if (ev.t >= before && ev.t < drawnPlay.t && ev.name === 'cast_release') targetAlpha = 0;
+				}
+				if (!drawnPlay.clip.loop && drawnPlay.t >= drawnLength(drawnPlay.clip)) {
+					const [next, ...rest] = drawnPlay.then;
+					const last = drawnPlay.clip.frames[drawnPlay.clip.frames.length - 1];
+					drawnPlay = null;
+					if (next) start(next, rest, false, true);
+					if (!drawnPlay) drawnTail = { frame: last, t: 0 };
+				}
+				if (drawnPlay) {
+					frame = drawnAt(drawnPlay.clip, drawnPlay.t);
+					opacity = drawnPlay.fadeIn ? Math.min(1, drawnPlay.t / CROSSFADE_S) : 1;
+				}
+			} else if (drawnTail) {
+				drawnTail.t += dt;
+				if (drawnTail.t >= CROSSFADE_S) drawnTail = null;
+				else {
+					frame = drawnTail.frame;
+					opacity = 1 - drawnTail.t / CROSSFADE_S;
+				}
+			}
+			const texture = frame ? (app.stateApp.loadedAssets as Record<string, Texture | undefined>)[frame.key] : undefined;
+			const sprite = drawnSprite!;
+			if (frame && texture) {
+				if (sprite.texture !== texture) sprite.texture = texture;
+				sprite.anchor.set(frame.ax, frame.ay);
+				sprite.scale.set(view.scale.x * frame.scale);
+				sprite.position.copyFrom(view.position);
+			}
+			const drawing = !!(frame && texture);
+			// the rig shows under a drawing that is still fading in or out
+			const covered = drawing && opacity >= 1;
 			// The figure is ~22 overlapping layers: fading the container's own alpha lets the hidden ones
 			// (legs behind the robe, the sleeve behind the chest) show through. It is flattened first and the
 			// whole picture is faded as one (AlphaFilter), only while it is neither fully shown nor fully hidden.
@@ -100,7 +152,9 @@
 				shown = targetAlpha < shown ? Math.max(targetAlpha, shown - step) : Math.min(targetAlpha, shown + step);
 			}
 			if (shadow) shadow.alpha = shown;
-			view.visible = shown > 0;
+			view.visible = shown > 0 && !covered;
+			sprite.visible = shown > 0 && drawing;
+			sprite.alpha = shown * opacity;
 			if (shown > 0 && shown < 1) {
 				fade.alpha = shown;
 				if (!filtered) view.filters = fadeFilters;
@@ -119,8 +173,12 @@
 			const at = Math.min(2, pixi.stage.children.length);
 			shadow = new Graphics().ellipse(0, 0, 100, 100).fill({ color: 0x2a1c10, alpha: 0.2 });
 			shadow.label = `wa-cast-shadow-${who}`;
+			drawnSprite = new Sprite(Texture.EMPTY);
+			drawnSprite.label = `wa-cast-drawn-${who}`;
+			drawnSprite.visible = false;
 			pixi.stage.addChildAt(shadow, at);
 			pixi.stage.addChildAt(mounted.view, at + 1);
+			pixi.stage.addChildAt(drawnSprite, at + 2);
 			pixi.ticker.add(tick);
 			clips = loaded.clips;
 			measure = loaded.measure;
@@ -133,13 +191,36 @@
 			mounted?.destroy();
 			shadow?.destroy();
 			shadow = null;
+			drawnSprite?.destroy();
+			drawnSprite = null;
+			drawnPlay = null;
+			drawnTail = null;
 			figure = null;
 		};
 	});
 
 	// ── cues ────────────────────────────────────────────────────────────────
-	const has = (name: string) => clips.has(name);
+	const has = (name: string) => !!drawn[name] || clips.has(name);
 	const firstOf = (...names: string[]) => names.find(has) ?? null;
+	/**
+	 * Play `name` (hand-drawn or the rig's), then each of `then`; the last one loops. A drawn clip leaves the rig
+	 * running underneath and restarts it from its first frame when the drawings hand back.
+	 */
+	function start(name: string, then: string[] = ['idle'], snap = false, fromDrawing = false) {
+		if (!figure) return;
+		const clip = drawn[name];
+		if (clip) {
+			// from the rig (not from another drawing, nor onto a hidden figure) the first drawing fades in over it
+			drawnPlay = { clip, t: 0, then, fadeIn: !fromDrawing && !drawnPlay && !snap };
+			drawnTail = null;
+			return;
+		}
+		drawnPlay = null;
+		// the rig queues only its own clips (a drawn clip cannot follow a rig clip; none does)
+		const queue = then.filter((n) => clips.has(n));
+		const loops = queue.length === 0 && (name === 'idle' || name.startsWith('trans_loop'));
+		figure.play(name, queue, loops, snap || name === 'idle');
+	}
 
 	const onCue = (kind: CastCue) => {
 		if (!figure) return;
@@ -150,30 +231,36 @@
 				secondSet = stateGame.gameType === 'freegame' && has('trans_in_02') && stateGame.spinRandom() < 0.5;
 				const s = secondSet ? '_02' : '';
 				targetAlpha = 1;
-				if (has(`trans_in${s}`)) figure.play(`trans_in${s}`, [`trans_loop${s}`]);
+				if (has(`trans_in${s}`)) start(`trans_in${s}`, [`trans_loop${s}`]);
 				break;
 			}
-			case 'transOut':
-				if (has(`trans_out${set}`)) figure.play(`trans_out${set}`, []);
-				else releaseAt = performance.now() + featureScaled(REF_TIMING.transOutDissolve * 1000);
+			case 'transOut': {
+				const name = `trans_out${set}`;
+				if (has(name)) start(name, []);
+				// the figure leaves at the clip's `cast_release` (rig event, or the drawn act's own); without one at
+				// the reference's dissolve point
+				const drawnRelease = drawn[name]?.events?.some((e) => e.name === 'cast_release');
+				if (!clips.has(name) && !drawnRelease) releaseAt = performance.now() + featureScaled(REF_TIMING.transOutDissolve * 1000);
 				break;
+			}
 			case 'transBack':
 				releaseAt = null;
 				targetAlpha = 1;
-				if (has('trans_back')) figure.play('trans_back', ['idle'], false, true);
+				if (has('trans_back')) start('trans_back', ['idle'], true);
 				break;
 			case 'win01':
 			case 'win02':
 			case 'win025':
 			case 'win03':
 			case 'trigger': {
+				// every cue resolves to an act the figure has (a figure with any win act always answers)
 				const clip =
-					kind === 'win01' ? firstOf('win_01')
+					kind === 'win01' ? firstOf('win_01', 'win_02')
 					: kind === 'win02' ? firstOf('win_02', 'win_01')
-					: kind === 'win025' ? firstOf('win_025', 'win_02')
-					: firstOf('win_03', 'win_02');
+					: kind === 'win025' ? firstOf('win_025', 'win_02', 'win_01')
+					: firstOf('win_03', 'win_02', 'win_025', 'win_01');
 				targetAlpha = 1;
-				if (clip) figure.play(clip, ['idle']);
+				if (clip) start(clip, ['idle']);
 				break;
 			}
 			default:
