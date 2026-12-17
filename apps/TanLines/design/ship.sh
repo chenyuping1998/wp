@@ -81,10 +81,31 @@ checks() {
     || { print "  FAIL: 25,000x cap not present in the shipped bundle"; fail=1; }
   [[ $(grep -rhoE "max_win:[0-9.e]+" $ROOT/upload/$NAME/frontend/_app 2>/dev/null | sort -u | wc -l) -eq 1 ]] \
     || { print "  FAIL: modes disagree on max_win in the shipped bundle"; fail=1; }
-  # The shipped cast is the packed final revision (AGENTS.md). Tan Lines keeps its own manifest; a missing one FAILS
-  # (the Aurum alchemist must never pass as ours).
-  local castman=$APP/design/cast_tanlines/runtime-manifest.json
-  [[ -f $castman ]] || { print "  FAIL: no Tan Lines cast manifest ($castman) - the cast is not built yet"; fail=1; }
+  # The shipped cast is the packed final revision (AGENTS.md): each staged castSpine43/<who>/cast.json carries the
+  # sha256 of the source rig it was exported from (build_game_cast.py, tanLines.sourceSha256_16); it must be the
+  # source rig's current hash, and the hub's export hash must match the staged file (no hub edit left unexported).
+  # 12-17: was the Aurum-era design/cast_tanlines/runtime-manifest.json, which this game's export never writes.
+  APP=$APP ROOT=$ROOT NAME=$NAME python3 - <<'CASTEOF' || fail=1
+import glob, hashlib, json, os, sys
+app, up = os.environ["APP"], os.path.join(os.environ["ROOT"], "upload", os.environ["NAME"], "frontend")
+art = os.path.join(os.environ["ROOT"], "new-games", "tan-lines", "art", "cast")
+known = json.load(open(os.path.join(app, "design", "cast_export_hashes.json")))
+bad = 0
+for who in ("ace", "captain"):
+    staged = glob.glob(os.path.join(up, "**", "castSpine43", who, "cast.json"), recursive=True) or \
+        [p for p in glob.glob(os.path.join(up, "**", "*.json"), recursive=True) if '"tanLines"' in open(p, errors="ignore").read(4096) and f"/{who}/" in p]
+    src = os.path.join(app, "static", "assets", "castSpine43", who, "cast.json")
+    stamp = json.load(open(src)).get("tanLines", {})
+    rig = os.path.join(art, stamp.get("source", "?"))
+    now = hashlib.sha256(open(rig, "rb").read()).hexdigest()[:16] if os.path.exists(rig) else None
+    if not stamp or stamp.get("sourceSha256_16") != now:
+        print(f"  FAIL: {who} cast.json was not exported from the current source rig ({stamp.get('sourceSha256_16')} vs {now})"); bad = 1
+    if hashlib.sha256(open(src, "rb").read()).hexdigest()[:16] != known.get(who):
+        print(f"  FAIL: {who} cast.json differs from the last export (hub edit not exported? build_game_cast.py)"); bad = 1
+    if not any(hashlib.sha256(open(p, "rb").read()).digest() == hashlib.sha256(open(src, "rb").read()).digest() for p in staged):
+        print(f"  FAIL: {who} cast.json is not in the staged frontend as built"); bad = 1
+sys.exit(bad)
+CASTEOF
   diff -rq $ROOT/math-sdk/games/$GAME/library/publish_files/ $ROOT/upload/$NAME/math >/dev/null \
     || { print "  FAIL: staged math differs from the math library"; fail=1; }
   for f in cover/TanLines-Cover-BG.png cover/TanLines-Cover-FG.png thumbnail/TanLines-Thumbnail-BG.png thumbnail/TanLines-Thumbnail-FG.png; do
