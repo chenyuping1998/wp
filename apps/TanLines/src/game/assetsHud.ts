@@ -24,22 +24,14 @@ export default {
 	// FG intro / outro card (FreeSpinAnimation.svelte)
 	waPanel: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/panel.png', import.meta.url).href },
 
-	// ── bet bar (uiTheme.ts sprites / icons) ──────────────────────────────────
-	waUiBar: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/bar_plate.png', import.meta.url).href, preload: true },
+	// ── old bet bar art still read elsewhere: the buy plate (IntroFeatures' buy panel), the spin roundel and four
+	// menu icons (BarIcon, the rules page's controls guide). The bar itself draws game/barKit.ts (12-17).
 	waUiBuy: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/buy_plate.png', import.meta.url).href, preload: true },
-	waUiBuyLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/buy_plate_lit.png', import.meta.url).href, preload: true },
 	waUiSpin: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/spin_plate.png', import.meta.url).href, preload: true },
-	waUiButton: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/button_disc.png', import.meta.url).href, preload: true },
-	waIconMenu: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_menu.png', import.meta.url).href, preload: true },
-	waIconMenuExit: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_menuExit.png', import.meta.url).href, preload: true },
 	waIconSettings: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_settings.png', import.meta.url).href, preload: true },
 	waIconInfo: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_info.png', import.meta.url).href, preload: true },
 	waIconPayTable: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_payTable.png', import.meta.url).href, preload: true },
 	waIconSoundOn: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_soundOn.png', import.meta.url).href, preload: true },
-	waIconSoundOff: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_soundOff.png', import.meta.url).href, preload: true },
-	waIconAutoSpin: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_autoSpin.png', import.meta.url).href, preload: true },
-	waIconIncrease: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_increase.png', import.meta.url).href, preload: true },
-	waIconDecrease: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_decrease.png', import.meta.url).href, preload: true },
 
 	// ── big-win scenes (Win.svelte): BG plate, FG left/right, shared title ────
 	waWinBigBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_bg.jpg', import.meta.url).href },

@@ -1,14 +1,14 @@
 <script lang="ts">
-	// The stake list bar v3 opens beside its BET box (Mummy Mayhem's inline menu,
-	// via Hypno Monkey / Pickle Panic / Dragon Tide), in place of the full-screen
-	// bet menu (ui/ModalBetMenu.svelte, still in the tree, no longer mounted).
+	// The stake list the bet bar opens beside its BET plate (Mummy Mayhem's inline menu, via Hypno Monkey /
+	// Pickle Panic / Dragon Tide / Fishnet Fatale), in place of the full-screen bet menu (ui/ModalBetMenu.svelte,
+	// still in the tree, no longer mounted). It opens where ui/MummyBar.svelte's BET plate says it stands
+	// (game/inlineBetAnchor.svelte.ts).
 	//
-	// Wild Alchemy (2026-11-11): the manuscript dress — a sepia panel with an
-	// ochre rule, amounts on sepia chips edged in verdigris, the chosen amount on
-	// ochre; Saira (the game's face); every word in the player's language
-	// (game/i18nText.ts), socialTerms-safe English in social play. The chosen chip
-	// is marked with `.on`, not `.selected` (house-rules D2 item 8: `.selected`
-	// is also a global class in ui/Modals.svelte's popup skin).
+	// Tan Lines (12-17): the bar kit's colours — a navy panel in cream piping with a sea-glass inner line, amounts
+	// on navy chips edged in teal, the chosen amount on sunflower, DONE on coral; Titan One (single weight: every
+	// rule asks for 400). Every word in the player's language (game/i18nText.ts), socialTerms-safe English in
+	// social play. The chosen chip is marked with `.on`, not `.selected` (house-rules D2 item 8: `.selected` is
+	// also a global class in ui/Modals.svelte's popup skin).
 	import { tick } from 'svelte';
 	import { stateBet, stateBetDerived, stateConfig, stateModal, stateUrlDerived } from 'state-shared';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -44,6 +44,14 @@
 	// the "scroll for more" hint only when the list really runs past the panel
 	let overflows = $state(false);
 	const close = () => (stateModal.modal = null);
+	// self-check 2026-11-14 [194] (from Static Shift, via Fishnet): the list opens on the bar's pointerup; on touch
+	// the same tap's compatibility click lands ~80 ms later on the backdrop and closed it at once — a backdrop click
+	// that soon is ignored
+	let openedAt = 0;
+	const closeFromBackdrop = () => {
+		if (performance.now() - openedAt < 450) return;
+		close();
+	};
 	const measure = () => {
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
@@ -56,6 +64,7 @@
 	};
 	$effect(() => {
 		if (!open) return;
+		openedAt = performance.now();
 		measure();
 		void tick().then(() => {
 			overflows = !!grid && grid.scrollHeight > grid.clientHeight + 2;
@@ -92,7 +101,7 @@
 <svelte:window onresize={() => requestAnimationFrame(measure)} onkeydown={keys} />
 {#if open}
 	<div class="bet-layer" style:z-index={zIndex.modal} dir={rtl}>
-		<button class="bet-backdrop" aria-label={L.close} onclick={close}></button>
+		<button class="bet-backdrop" aria-label={L.close} onclick={closeFromBackdrop}></button>
 		<div
 			class="bet-panel"
 			bind:this={panel}
@@ -134,12 +143,15 @@
 {/if}
 
 <style>
+	/* the bar kit's colours (game/barKit.ts): navy #1d2b4a, sea-glass teal #2fb3a8, coral #f0604d, cream #faf7f0,
+	   sunflower #f6c445. Literal here: game/palette.ts (the --capo-* properties) still carries the inherited sepia. */
 	.bet-layer {
 		position: fixed;
 		inset: 0;
 		pointer-events: none;
-		font-family: var(--hm-title-font, 'Saira', 'Arial Narrow', Arial, sans-serif);
-		color: var(--capo-bone);
+		font-family: var(--hm-title-font, 'Titan One', 'Arial Rounded MT Bold', Arial, sans-serif);
+		font-weight: 400;
+		color: #faf7f0;
 	}
 	.bet-backdrop {
 		position: absolute;
@@ -157,14 +169,14 @@
 		box-sizing: border-box;
 		pointer-events: auto;
 		padding: 16px;
-		border: 2px solid var(--capo-gold);
-		border-radius: 12px;
+		border: 3px solid #faf7f0;
+		border-radius: 14px;
 		/* opaque: no board showing through (house-rules D3) */
-		background: var(--capo-ink-deep);
+		background: #1d2b4a;
 		box-shadow:
-			inset 0 0 0 5px var(--capo-ink-deep),
-			inset 0 0 0 6px rgba(63, 138, 110, 0.75),
-			0 12px 40px rgba(0, 0, 0, 0.55);
+			inset 0 0 0 4px #1d2b4a,
+			inset 0 0 0 6px rgba(47, 179, 168, 0.85),
+			0 12px 40px rgba(17, 27, 51, 0.55);
 		overflow: hidden;
 	}
 	header {
@@ -175,8 +187,8 @@
 	}
 	h2 {
 		margin: 0;
-		font: 700 21px/1.2 var(--hm-title-font, 'Saira', Arial, sans-serif);
-		color: var(--capo-gold);
+		font: 400 21px/1.2 var(--hm-title-font, 'Titan One', Arial, sans-serif);
+		color: #f6c445;
 		letter-spacing: 0.04em;
 	}
 	:global([dir='rtl']) h2 {
@@ -195,13 +207,13 @@
 	.bet-close svg {
 		width: 18px;
 		height: 18px;
-		stroke: var(--capo-bone);
+		stroke: #faf7f0;
 		stroke-width: 2.6;
 		stroke-linecap: round;
 		fill: none;
 	}
 	.bet-close:hover svg {
-		stroke: var(--capo-gold-light);
+		stroke: #f6c445;
 	}
 	.bet-current {
 		display: flex;
@@ -210,17 +222,18 @@
 		gap: 10px;
 		margin: 8px 0 12px;
 		font-size: 13px;
-		font-weight: 600;
-		color: #cdbb94;
+		font-weight: 400;
+		color: #9fdcd5;
 	}
 	.bet-current strong {
 		font-size: 21px;
-		color: var(--capo-gold-light);
+		font-weight: 400;
+		color: #f6c445;
 		font-variant-numeric: tabular-nums;
 	}
 	.bet-total {
 		font-size: 13px;
-		color: #cdbb94;
+		color: #9fdcd5;
 		margin: -4px 0 10px;
 	}
 	.bet-amount-grid {
@@ -234,44 +247,44 @@
 		overscroll-behavior: contain;
 		touch-action: pan-y;
 		scrollbar-width: thin;
-		scrollbar-color: var(--capo-gold) var(--capo-ink);
+		scrollbar-color: #2fb3a8 #111b33;
 		padding: 2px 6px 2px 2px;
 	}
 	.bet-amount-grid button {
-		border: 1px solid var(--capo-gunmetal);
-		border-radius: 8px;
-		background: var(--capo-ink);
-		color: var(--capo-bone);
+		border: 2px solid #2fb3a8;
+		border-radius: 10px;
+		background: #111b33;
+		color: #faf7f0;
 		min-height: 52px;
 		padding: 13px 6px 11px;
-		font: 700 18px/1.2 var(--hm-number-font, 'Saira', Arial, sans-serif);
+		font: 400 18px/1.2 var(--hm-number-font, 'Titan One', Arial, sans-serif);
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 		cursor: pointer;
 	}
 	.bet-amount-grid button.on {
-		background: var(--capo-gold);
-		border-color: var(--capo-gold-light);
-		color: var(--capo-ink-deep);
+		background: #f6c445;
+		border-color: #faf7f0;
+		color: #1d2b4a;
 	}
 	.bet-amount-grid button:focus-visible,
 	.bet-done:focus-visible,
 	.bet-close:focus-visible {
-		outline: 2px solid var(--capo-gold-light);
+		outline: 2px solid #f6c445;
 		outline-offset: -3px;
 	}
-	/* hover warms a chip toward ochre, never a grey (house-rules D4) */
+	/* hover lights a chip in the kit's own colours, never a grey (house-rules D4) */
 	@media (hover: hover) {
 		.bet-amount-grid button:hover {
-			border-color: var(--capo-gold);
-			background: #523b22;
+			border-color: #f6c445;
+			background: #2a4170;
 		}
 		.bet-amount-grid button.on:hover {
-			background: var(--capo-gold-light);
-			color: var(--capo-ink-deep);
+			background: #ffd76a;
+			color: #1d2b4a;
 		}
 		.bet-done:hover {
-			background: var(--capo-gold-light);
+			background: #ff7a66;
 		}
 	}
 	footer {
@@ -285,15 +298,15 @@
 	footer span {
 		font-size: 11px;
 		letter-spacing: 0.04em;
-		color: #b9a682;
+		color: #9fdcd5;
 	}
 	.bet-done {
-		border: 1px solid var(--capo-ink-deep);
-		border-radius: 8px;
+		border: 2px solid #faf7f0;
+		border-radius: 10px;
 		padding: 10px 24px;
-		background: var(--capo-gold);
-		color: var(--capo-ink-deep);
-		font: 700 16px var(--hm-title-font, 'Saira', Arial, sans-serif);
+		background: #f0604d;
+		color: #1d2b4a;
+		font: 400 16px var(--hm-title-font, 'Titan One', Arial, sans-serif);
 		min-height: 44px;
 		cursor: pointer;
 	}

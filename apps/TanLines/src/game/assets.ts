@@ -1,5 +1,6 @@
 ﻿import assetsHud from './assetsHud';
 import assetsScene from './assetsScene';
+import { barKitAssets } from './barKit';
 
 // The asset registry. Every entry here is Wild Alchemy's own art; the
 // inherited Hard Time keys (prison backdrops, plates, icons, win banners,
@@ -149,4 +150,6 @@ export default {
 	},
 	...assetsHud,
 	...assetsScene,
+	// the bet bar's kit (Tan Lines 12-17, ported from Fishnet Fatale): keys, files and nine-slice numbers live in game/barKit.ts
+	...barKitAssets,
 } as const;

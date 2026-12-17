@@ -7,87 +7,69 @@ import {
 	GAME_FONT_WEIGHT,
 } from './fonts';
 import { stateConfig, stateUrlDerived } from 'state-shared';
-import {
-	BONE,
-	GOLD,
-	GOLD_DARK,
-	GOLD_LIGHT,
-	GUNMETAL,
-	GUNMETAL_DARK,
-	INK,
-	INK_DEEP,
-	WINE,
-} from './palette';
 import { setUiTheme } from 'components-ui-pixi';
 import MummyBar from '../components/ui/MummyBar.svelte';
 import { UI_BASE_FONT_SIZE } from 'components-ui-pixi/src/constants';
 import barMessages from 'components-ui-pixi/src/i18n/messagesMap';
 import { WILD_ALCHEMY_BET_MODE_META } from './betModeMeta';
 
-// Wild Alchemy's bet bar, in the manuscript palette (game/palette.ts, ART_REQUEST
-// §0): a sepia strip framed in verdigris and cream (ui-ticker-b), ochre plates
-// for the round controls, the illuminated roundel for SPIN, the parchment Buy
-// plate. Plate art: design/build_hud_assets.py → assets/sprites/wildAlchemyHud.
+// Tan Lines' bet bar (12-17). The bar itself is painted and drawn by MummyBar (uiTheme.customLayout below) from
+// game/barKit.ts — every plate, disc, icon and word colour is in that one table. What this block sets is what the
+// shared parts fall back to (and what the shared layout would draw if customLayout were removed): the beach
+// palette, the kit's own sprites and icons. Wild Alchemy's sepia / ochre / verdigris dress was here until 12-17.
 //
-// Hard Time's steel plates, brass icons and gunmetal colours were here until
-// 2026-11-10; none of them is referenced any more.
-//
-// The three readouts on the sepia strip, told apart by border and brightness
-// inside the palette rather than by three hues:
-//
-//   BALANCE  vermilion border, bone label   the quietest
-//   WIN      ochre border, ochre-light      the warm loud one — it is the money
-//   BET      verdigris border, ochre label  the cool one, and the only one you
-//                                           can press (labelAffordance chevron)
+// The palette (the brief's five colours, plus one shade each way for edges and pressed faces):
+const NAVY = 0x1d2b4a; // fields: the console, the readout plates, Spin's centre
+const NAVY_DEEP = 0x111b33; // edges and the darkest stroke under a navy face
+const TEAL = 0x2fb3a8; // sea-glass: round buttons, the lit plates' inner line
+const TEAL_DEEP = 0x1f7f78; // a control that cannot act right now: deep teal, never a grey
+const CORAL = 0xf0604d; // the buy plate's frame, START, the ON accents
+const CREAM = 0xfaf7f0; // words and figures on navy, piping
+const SUNFLOWER = 0xf6c445; // WIN while a win shows, hover on words
 setUiTheme({
-	// Words on the bar in the title face, numbers in the display face — fonts.ts.
+	// Titan One for words and figures (fonts.ts: single weight, always 400)
 	fontFamily: BAR_LABEL_FONT,
 	fontWeight: BAR_LABEL_FONT_WEIGHT,
 	valueFontFamily: BAR_VALUE_FONT,
 	valueFontWeight: BAR_VALUE_FONT_WEIGHT,
 	labelFontWeight: BAR_LABEL_FONT_WEIGHT,
 
-	// Vector fallbacks under the plate art (and the disabled / ON states, which
-	// the shared button draws over a plate as tint and ring).
-	buttonFill: INK,
-	buttonFillLight: GOLD_DARK,
-	// deep verdigris, not a grey: a dead control goes cold while the strip stays
-	// warm, which reads as unavailable rather than as a rendering fault
-	buttonFillDisabled: GUNMETAL_DARK,
-	// vermilion ring for an ON toggle (turbo / autoplay) over the ochre plate
-	buttonFillActive: WINE,
-	buttonBorder: WINE,
-	buttonIconFill: BONE,
-	buttonIconStroke: INK,
+	// Vector fallbacks under the plate art (and the disabled / ON states the shared button draws over a plate).
+	buttonFill: TEAL,
+	buttonFillLight: 0x5fd0c6,
+	buttonFillDisabled: TEAL_DEEP,
+	// coral ring for an ON toggle (turbo / autoplay) over the teal disc
+	buttonFillActive: CORAL,
+	buttonBorder: CREAM,
+	buttonIconFill: CREAM,
+	buttonIconStroke: NAVY,
 
-	betFill: INK,
-	betBorder: GOLD,
+	betFill: NAVY,
+	betBorder: CREAM,
 
-	panelFill: INK,
-	panelBorder: WINE,
-	labelFill: GOLD,
-	balanceLabelFill: BONE,
-	winAccent: { border: GOLD, label: GOLD_LIGHT },
-	betAccent: { border: GUNMETAL, label: GOLD },
-	valueFill: BONE,
-	valueStroke: INK_DEEP,
-	valueShadow: INK_DEEP,
+	panelFill: NAVY,
+	panelBorder: CREAM,
+	labelFill: CREAM,
+	balanceLabelFill: CREAM,
+	winAccent: { border: TEAL, label: SUNFLOWER },
+	betAccent: { border: TEAL, label: CREAM },
+	valueFill: CREAM,
+	valueStroke: NAVY_DEEP,
+	valueShadow: NAVY_DEEP,
 
-	// The strip: ui-ticker-b (1077×182 runtime), three-sliced so the verdigris
-	// finials keep their shape and only the sepia field stretches. The finial
-	// and its cream/ochre seam end at x ≈ 116 of the runtime file; 120 keeps the
-	// whole seam on the cap side. barStyle/barFill/barAlpha are the fallback if
-	// the sprite key is ever removed.
+	// The strip: tanLinesHud/bar_plate.png 1077x156, three-sliced so the teal end caps keep their shape and only
+	// the navy field stretches. The caps end at x 75 (left) / 1001 (right) and the cream piping's curve by x 63:
+	// 78 keeps both on the cap side (game/barKit.ts console.slice).
 	barStyle: 'framed',
-	barFill: INK_DEEP,
-	barAlpha: 0.96,
-	barSpriteSlice: 120,
+	barFill: NAVY,
+	barAlpha: 1,
+	barSpriteSlice: 78,
 
-	// Geometry: the board's room is derived from barHeight (stateGame landscapeFit
-	// keeps the whole housing above barHeight std px). 166 was the old bar's
-	// strip; bar v3 at 16:9 then had to shrink to 0.61x to clear the board, far
-	// smaller than the approved sibling's (Dragon Tide, house rule D1). 180 lets
-	// it stand at ~0.9x while the board gives up as little as it can.
+	// Geometry: barHeight still sizes the BOARD (stateGame landscapeFit keeps the whole housing above barHeight std
+	// units) and the side figure's floor (CastAlchemy.svelte), and MummyBar fits the bar under that line
+	// (mummyBarGeometry.barGroup). The painted bar's tallest piece under the housing is Spin at 171 units, so 180
+	// (with the 8-unit gap the fit keeps) holds it at full size — Fishnet's 190 is for a board that yields to its
+	// bar, which this one does not. Do not change it to move the bar.
 	barHeight: 180,
 	barFrameBottom: 46,
 	spinScale: 1.14,
@@ -96,14 +78,10 @@ setUiTheme({
 	buyBonusRailScale: 1.35,
 	buyBonusYFraction: 0.7,
 
-	// sepia caption on the parchment Buy plate
-	buyBonusLabelFill: INK,
-	// White = no tint. NOT cosmetic: pixi-svelte's propsSyncEffect skips props
-	// that are undefined, so the disabled tint (0x767670 / 0x8a8a8a) set while
-	// the reels run was never taken off again and the plate stayed grey at
-	// idle. Passing an explicit tint whenever the plate is enabled resets it.
-	// (The round rail buttons have the same stuck tint and no theme hook — see
-	// HANDOFF; the fix is one line in the shared UiSprite/UiButton.)
+	// navy caption on the sand buy plate
+	buyBonusLabelFill: NAVY,
+	// White = no tint. NOT cosmetic: pixi-svelte's propsSyncEffect skips props that are undefined, so a disabled
+	// tint set while the reels run was never taken off again (shared layout only).
 	buyBonusIdleTint: 0xffffff,
 
 	labelAffordance: true,
@@ -118,45 +96,32 @@ setUiTheme({
 
 	buyBonusHideInFreeSpins: true,
 
-	// Hover lights the control's OWN plate (house rule D4 — never the white
-	// 反灰 box): the round plate is drawn again additive in a warm ochre, and
-	// the Buy plate draws its own lit copy (waUiBuyLit, a 40%-value copy of the
-	// plate) additive in the same warm ochre.
-	//
-	// The lit copy used to be added at full strength (tint white): parchment
-	// 240 + 96 clipped to white, and because pixi-svelte appends the hover
-	// sprite AFTER the caption (it mounts on hover), the caption's sepia ink got
-	// the same +96 and went grey — the plate read as disabled (QA 11-11 B9).
-	// Through this tint (lit copy × 0x8c6630 ≈ +45/+33/+12 RGB on the field,
-	// +53/+36/+11 on the ink) the plate warms and brightens like the round
-	// plates do, nothing clips to white, and the caption stays dark sepia.
+	// Hover lights the control's OWN plate (house rule D4 — never the white 反灰 box): the shared layout draws the
+	// buy plate's painted lit copy over it, at full strength (the lit drawing is the same plate repainted lighter).
 	hoverHighlight: true,
-	hoverPlateLight: 0x5c4018,
+	hoverPlateLight: 0x2a6f8f,
 	buyBonusHoverSprite: 'buyBonusGlyph',
-	buyBonusHoverSpriteTint: 0x8c6630,
+	buyBonusHoverSpriteTint: 0xffffff,
+	buyBonusHoverSpriteBlend: 'normal',
 
 	spinButtonGlow: false,
 
-	// The spin roundel's well (repainted sepia so the white spin mark reads)
-	// is 0.57 of the plate; the mark's outer edge is radius × 1.18, so 0.22
-	// puts it at ~0.52 — inside the well with a margin.
+	// Spin's navy centre is 0.668 of the plate (barKit spin.face); the mark's outer edge is radius x 1.18, so
+	// 0.22 puts it at ~0.52 — inside the centre with a margin.
 	betIconScale: 0.22,
 
-	// The round plate (button_disc.png, the ochre pill's two ends joined) has
-	// a thin ink rim and a vermilion lip at the bottom; the icons are padded
-	// to 0.82 of their square, so 0.62 lands their ink at ~0.51 of the plate.
+	// The round plate (bar_kit/round.png): a teal face inside a cream piping ring at 0.852 of the width; the kit's
+	// icons fill 0.78 of their square, so 0.62 lands their ink at ~0.48 of the plate.
 	buttonIconScale: 0.62,
 	railButtonScale: 1.15,
 	turboButtonScale: 1.15,
-	// the disc is a soft squircle, not a circle: radius ≈ 0.42 of its width,
-	// so the ON ring / press shadow / hover lift follow its outline
-	buttonCornerRadius: 0.42,
+	buttonCornerRadius: 0.5,
 	iconScales: {
 		autoSpin: 0.62,
 	},
 
-	// Platform UX conventions (Hacksaw's shared UI bundle constants) — behaviour
-	// only, nothing styled from it. localStorage 'platformUx' = 'off' reverts.
+	// Platform UX conventions (Hacksaw's shared UI bundle constants) — behaviour only, nothing styled from it.
+	// localStorage 'platformUx' = 'off' reverts.
 	platformUx: {
 		betRepeatMs: 150,
 		betToSpinCooldownMs: 500,
@@ -169,32 +134,30 @@ setUiTheme({
 
 	pressFeedback: true,
 
+	// the bar kit's own textures (game/barKit.ts barKitAssets)
 	sprites: {
-		buyBonus: 'waUiBuy',
-		// the lit copy, drawn additive on hover — see buyBonusHoverSprite
-		buyBonusGlyph: 'waUiBuyLit',
-		button: 'waUiButton',
-		bet: 'waUiSpin',
-		// the compact bottom bar passes its readouts `tiled={false}`, so this
-		// only matters if a layout ever tiles them; same art as the strip
-		base_ticker: 'waUiBar',
-		bar: 'waUiBar',
+		buyBonus: 'tlBarBuy',
+		// the lit copy, drawn over the plate on hover — see buyBonusHoverSprite
+		buyBonusGlyph: 'tlBarBuyLit',
+		button: 'tlBarRound',
+		buttonActive: 'tlBarRoundOn',
+		bet: 'tlBarSpin',
+		base_ticker: 'tlBarConsole',
+		bar: 'tlBarConsole',
 	},
 
-	// drawn icons (cream with sepia outline) in place of text/emoji glyphs
+	// the kit's painted icons (cream marks, navy outline, coral shadow) in place of text / emoji glyphs
 	icons: {
-		menu: 'waIconMenu',
-		menuExit: 'waIconMenuExit',
-		settings: 'waIconSettings',
-		info: 'waIconInfo',
-		payTable: 'waIconPayTable',
-		soundOn: 'waIconSoundOn',
-		soundOff: 'waIconSoundOff',
-		autoSpin: 'waIconAutoSpin',
-		increase: 'waIconIncrease',
-		decrease: 'waIconDecrease',
-		// turbo stays UiButton's vector bolt (hollow off / filled on) — a static
-		// sprite cannot show the toggle; it takes buttonIconFill/Stroke above
+		menu: 'tlBarIcon_menu',
+		menuExit: 'tlBarIcon_close',
+		settings: 'tlBarIcon_settings',
+		info: 'tlBarIcon_info',
+		payTable: 'tlBarIcon_paytable',
+		soundOn: 'tlBarIcon_sound',
+		autoSpin: 'tlBarIcon_auto',
+		increase: 'tlBarIcon_plus',
+		decrease: 'tlBarIcon_minus',
+		// turbo stays UiButton's vector bolt (hollow off / filled on) — a static sprite cannot show the toggle
 	},
 });
 
@@ -266,23 +229,18 @@ setUiTheme({
 // already raised twice on this codebase.
 stateConfig.explainInsufficientBalance = true;
 
-// ── BET BAR V3 (2026-11-11, Stone: 「UI換成新版」; house-rules D2 「以後 UI 都先
-// 預設那樣」) ─────────────────────────────────────────────────────────────────
+// ── THE BET BAR (12-17: Fishnet Fatale's painted-kit bar, house-rules D10) ─────────────────────────────────────
 //
-// The connected floating console (components/ui/MummyBar.svelte, ported from
-// Dragon Tide's copy, which carries the template fixes listed in D2) in this
-// game's manuscript dress. uiTheme.customLayout replaces the shared layout in
-// every orientation; customLayoutOwnsReplay keeps it for a replay the game has
-// not taken over (this game takes its replays over, ResumeBet.svelte, so the
-// bar's replay-again button is what a replay shows).
+// components/ui/MummyBar.svelte draws the whole bar from game/barKit.ts (Sumo / Hairpin v14 arrangement: every
+// figure on its own plate, WIN always shown, BUY BONUS written on the buy plate). uiTheme.customLayout replaces the
+// shared layout in every orientation; customLayoutOwnsReplay keeps it for a replay the game has not taken over
+// (this game takes its replays over, ResumeBet.svelte, so the bar's replay-again button is what a replay shows).
 //
-// barHeight / betBarLayout above are NOT the bar's size any more: they still
-// size the BOARD (game/stateGame.svelte.ts boardLayout) and the side figure's
-// floor (CastAlchemy.svelte), and both stay exactly where they were — the v3
-// bar is fitted into the room those leave (ui/mummyBarGeometry.ts barGroup).
-// Do not change them to move the bar.
+// barHeight / betBarLayout above are NOT the bar's size: they size the BOARD (game/stateGame.svelte.ts
+// boardLayout) and the side figure's floor (CastAlchemy.svelte), and the bar is fitted into the room those leave
+// (ui/mummyBarGeometry.ts barGroup). Do not change them to move the bar.
 //
-// To go back to the old strip, delete this call.
+// To go back to the shared strip, delete this call.
 setUiTheme({
 	customLayout: MummyBar,
 	customLayoutOwnsReplay: true,
@@ -292,15 +250,16 @@ setUiTheme({
 //
 // The shared button word-wraps its caption at buyBonusLabelWrapWidth but never
 // breaks a word, and a script written without spaces is one "word": Japanese
-// ボーナス購入 ran off both sides of the parchment field. So the caption's size
+// ボーナス購入 ran off both sides of the plate's field. So the caption's size
 // is fitted here, per locale, against the plate's own field: the widest
 // unbreakable unit must fit the wrap width and the wrapped block's ink must fit
 // the field's height (Hangul / Devanagari touched the frame at English size). Measured with the bar's own face; refitted once the
 // web fonts are in (the first measure may run on the fallback face).
 const BUY_LABEL_RATIO = 0.68; // the shared default, kept for English
 const BUY_LABEL_WRAP = 116; // the shared default wrap width (base units)
-/** buy_plate.png's parchment field: rows 204–435 of 640 → 54 of the 150 box */
-const BUY_FIELD_H = (231 / 640) * 150 * 0.92;
+/** buy_plate.png's sand field: rows 218–421 of 640 → 48 of the 150 box (shared ButtonBuyBonus only; the
+ *  painted bar fits its own BUY BONUS, MummyBar buyLabel) */
+const BUY_FIELD_H = (204 / 640) * 150 * 0.92;
 /** ink height of one line, in em: caps ~0.72; scripts with tall marks (Hangul,
  *  Devanagari's headline + matras, Arabic, CJK, Vietnamese stacked accents) ~1 */
 const inkEm = (lang: string) => (['ar', 'hi', 'ja', 'ko', 'vi', 'zh'].includes(lang) ? 1 : 0.72);
@@ -463,12 +422,12 @@ if (skin === 'hacksaw') {
 		valueShadow: 0x000000,
 		buyBonusLabelFill: 0xffffff,
 
-		// The neutral casing keeps the game's own Buy plate (waUiBuy, parchment)
+		// The neutral casing keeps the game's own Buy plate (tlBarBuy, sand in coral)
 		// and its lit hover copy; base_ticker is left out — a framed plate
 		// behind a flat grey strip reads as two different bars stacked.
 		sprites: {
-			buyBonus: 'waUiBuy',
-			buyBonusGlyph: 'waUiBuyLit',
+			buyBonus: 'tlBarBuy',
+			buyBonusGlyph: 'tlBarBuyLit',
 		},
 
 		// with the plate art gone the CTA falls back to its rounded rect. A light
