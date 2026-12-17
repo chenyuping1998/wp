@@ -10,14 +10,14 @@ import { barKitAssets } from './barKit';
 // backdrops, frames, logo and transition in assetsScene.ts.
 //
 // The `hm*` symbol keys keep their old names on purpose: the art behind them
-// is this game's (sprites/wildAlchemy/symbols), and constants.ts, the pay
+// is this game's (sprites/tanLines/symbols), and constants.ts, the pay
 // table and the buy card all address the symbols by these keys.
 export default {
 	// A blank, non-paying card. Only reference-book replays use it: the reference
 	// game's `B` symbol belonged to a card-flip bonus this game does not have.
 	waBlank: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/blank.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/blank.png', import.meta.url).href,
 		preload: true,
 	},
 	// soft-falloff FX textures — every particle in the game is one of these,
@@ -67,7 +67,7 @@ export default {
 		src: new URL('../../assets/sprites/tanLines/fx/fx_success_ring.png', import.meta.url).href,
 		preload: true,
 	},
-	// ── symbols (sprites/wildAlchemy/symbols) ───────────────────────────────
+	// ── symbols (sprites/tanLines/symbols) ──────────────────────────────────
 	hmH1: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/tanLines/symbols/h1.png', import.meta.url).href,

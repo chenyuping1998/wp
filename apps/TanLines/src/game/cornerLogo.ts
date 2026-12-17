@@ -121,8 +121,9 @@ export const nameHitsHousing = (context: Context, nameRight: number) => {
  *  Was 110; 100 = stateGame.svelte.ts PORTRAIT_BAND_MIN, which the portrait
  *  board fit keeps free above the housing (320x568 had no strip at all). */
 const MIN_PORTRAIT_BAND = 100;
-/** The logo art's canvas: wildAlchemyScene/brand/logo.png, 1853x706. */
-const LOGO_ASPECT = 1853 / 706;
+/** The logo art's canvas: tanLinesHud/logo.png (assetsScene waLogo), 1600x870. 12-17: was still the inherited
+ *  logo's 1853x706, which squashed the portrait logo to 70 % of its height (the ball drawn as an ellipse). */
+const LOGO_ASPECT = 1600 / 870;
 
 export type PortraitBand = { top: number; bottom: number; width: number };
 /** The logo's ink as fractions of its canvas (measured off the PNG). */

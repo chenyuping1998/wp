@@ -8,6 +8,6 @@
 - [ ] 角色反應：只有待機骨架；逐格動作在做（王牌小獎握拳試做中，12-17），扣殺套組、勝利動作、隊長全套未畫。
 - [x] 圖騰逐格動作（C1b）：H1–H4、四張 WILD、Scatter 各 8 格（symbolFrames/，build_acts_F.py），待機招牌動作、得獎開場、Scatter 落地都播（game/symbolFrameAct.ts，12-17）。
 - [x] 音效：Tan Lines 自己的合成音（static/assets/audio/tan_lines，design/generate_tan_lines_audio.py，12-17）。
-- [ ] 舊機台路徑名：圖檔仍在 sprites/wildAlchemy*（符號、logo、部分 HUD），玩家看得到的網址含來源名（preflight A9）。
+- [x] 舊機台路徑名：唯一還在用的 blank.png 搬到 sprites/tanLines，沒人引用的 sprites/wildAlchemy*（舊符號、HUD、場景）刪掉（12-17）；玩家看得到的網址不再含來源名。
 - [x] 商店圖：縮圖一隻角色（王牌）、封面 BG＋FG 兩隻（design/build_store_art.py，12-17）。
 - [x] favicon：排球（static/favicon.svg，12-17）。

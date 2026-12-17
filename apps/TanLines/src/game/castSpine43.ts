@@ -41,26 +41,26 @@ const loader: AttachmentLoader = {
 		return new RegionAttachment(name, sequence);
 	},
 	newMeshAttachment: () => {
-		throw new Error('Wild Alchemy cast rigs have no mesh attachments');
+		throw new Error('Cast rigs have no mesh attachments');
 	},
 	newBoundingBoxAttachment: () => {
-		throw new Error('Wild Alchemy cast rigs have no bounding boxes');
+		throw new Error('Cast rigs have no bounding boxes');
 	},
 	newPathAttachment: () => {
-		throw new Error('Wild Alchemy cast rigs have no paths');
+		throw new Error('Cast rigs have no paths');
 	},
 	newPointAttachment: () => {
-		throw new Error('Wild Alchemy cast rigs have no points');
+		throw new Error('Cast rigs have no points');
 	},
 	newClippingAttachment: () => {
-		throw new Error('Wild Alchemy cast rigs have no clipping');
+		throw new Error('Cast rigs have no clipping');
 	},
 };
 
 type Part = { attachment: RegionAttachment; mesh: Mesh; positions: Float32Array };
 
 export const readCastData = (json: CastRig) => {
-	if (!json.skeleton.spine.startsWith('4.3.')) throw new Error('Wild Alchemy cast needs a Spine 4.3 rig');
+	if (!json.skeleton.spine.startsWith('4.3.')) throw new Error('The cast needs a Spine 4.3 rig');
 	return new SkeletonJson(loader).readSkeletonData(json);
 };
 
@@ -101,7 +101,7 @@ export const measureClip = (data: SkeletonData, animation: string): CastBox => {
 const regionAttachments = (skeleton: Skeleton) => {
 	const out: { slotIndex: number; attachment: RegionAttachment }[] = [];
 	const skin = skeleton.data.defaultSkin;
-	if (!skin) throw new Error('Wild Alchemy cast rig has no default skin');
+	if (!skin) throw new Error('Cast rig has no default skin');
 	for (const entry of skin.getAttachments()) {
 		if (!(entry.attachment instanceof RegionAttachment)) throw new Error(`Cast attachment ${entry.placeholder} is not a region`);
 		out.push({ slotIndex: entry.slotIndex, attachment: entry.attachment });
