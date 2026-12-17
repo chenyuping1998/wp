@@ -16,5 +16,8 @@ export function installDragonCastControls(scene: { inspect(name: string, time: n
 	const resume = document.createElement('button'); resume.textContent = '繼續遊戲'; resume.onclick = () => scene.resume(); panel.append(resume);
 	const hide = document.createElement('button'); hide.textContent = '收起動作列'; hide.onclick = () => panel.remove(); panel.append(hide);
 	if (new URLSearchParams(location.search).has('motionqa')) { panel.style.top = 'auto'; panel.style.bottom = '8px'; }
-	document.body.append(panel); return () => panel.remove();
+	// any clip at any time from the console or a capture script (12-18: the widest drawn frame of an act is not on a fixed button time)
+	const hooks = ((window as unknown as Record<string, unknown>).__castInspect ??= {}) as Record<string, (name: string, time: number) => void>;
+	hooks[kind] = (name, time) => scene.inspect(name, time);
+	document.body.append(panel); return () => { panel.remove(); delete hooks[kind]; };
 }

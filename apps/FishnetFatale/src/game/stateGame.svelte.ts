@@ -126,9 +126,11 @@ const BOARD_SHRINK = 0.89;
 // near-square tablet box, whose width the cast already fills), the old fit and centre stay.
 // Margins are standard-layout units; everything else is measured in board units on the art
 // (frame and wordmark: boardFrameScene; cast reach: dragonCastExtents.json, MG cast / win_big).
-const GROW_MAX = 1.2;
+// 12-18: 1.2 -> 1.3 (Stone 12-17「人物跟盤面有點小」): on phones the cap bound before the cast's reach or the
+// screen did (800x450 cap 1.011 vs reach 1.080; 390x844 cap 1.068 vs width 1.133)
+const GROW_MAX = 1.3;
 const BAR_CLEAR = 10;
-const TOP = 16, WELL_GAP = 18, GATE_GAP = 32, EDGE = 10, SIDE = 16;
+const TOP = 16, WELL_GAP = 18, GATE_GAP = 32, EDGE = 10, PORTRAIT_SIDE = 32;
 const LOGO_ABOVE = 109, FRAME_BELOW = 48, FRAME_SIDE = 38;
 // CAST_REACH: from the board's left edge to the furthest any act of either figure reaches (castPlacement, measured on
 // this cast's own ink; 12-17: the template's 1076 was the sun priest's staff swing and placed the figure by its widest
@@ -151,10 +153,18 @@ function boardStage(base: BoardPlace, main: { width: number; height: number }, s
 	const k = main.width / std.width; // standard -> game units (each layout's two boxes share an aspect)
 	const BW = BOARD_SIZES.width, BH = BOARD_SIZES.height;
 	const cap = base.scale * GROW_MAX;
+	// how far the screen reaches past the game box above and below it (the box is centred): the portrait
+	// controls and the landscape bar sit on the screen's bottom edge, not the box's
+	const canvas = stateLayoutDerived.canvasSizes?.();
+	const scaleOnScreen = (main as { scale?: number }).scale ?? 0;
+	const below = canvas && scaleOnScreen > 0 ? Math.max(0, (canvas.height / scaleOnScreen - main.height) / 2) : 0;
 	if (portrait) {
-		const top = TOP * k, foot = (PORTRAIT_CONTROLS_TOP - WELL_GAP) * k;
+		// 12-18: on a phone taller than 9:16 (390x844) the cast and board use the whole screen height, not just
+		// the box's; the cap no longer binds first, so the board is held by the screen width with PORTRAIT_SIDE
+		// either side
+		const top = TOP * k - below, foot = (PORTRAIT_CONTROLS_TOP - WELL_GAP) * k + below;
 		const byHeight = (foot - top) / (CAST_ABOVE_PORTRAIT + BH + FRAME_BELOW);
-		const byWidth = (main.width - 2 * SIDE * k) / (BW + 2 * FRAME_SIDE);
+		const byWidth = (main.width - 2 * PORTRAIT_SIDE * k) / (BW + 2 * FRAME_SIDE);
 		const scale = Math.min(cap, byHeight, byWidth);
 		if (scale <= base.scale) return base;
 		const slack = foot - top - (CAST_ABOVE_PORTRAIT + BH + FRAME_BELOW) * scale;
@@ -166,9 +176,6 @@ function boardStage(base: BoardPlace, main: { width: number; height: number }, s
 	const gateRight = (uiTheme.railWidth * 0.5 + GATE_HALF_PER_PLATE * uiTheme.buyBonusPlateScale) * k;
 	// the bar sits on the screen's bottom edge: on a screen taller than the 16:9 box (4:3) that is below the
 	// box, so the board's foot follows it down (D7: the board stands on the bar at every aspect)
-	const canvas = stateLayoutDerived.canvasSizes?.();
-	const scaleOnScreen = (main as { scale?: number }).scale ?? 0;
-	const below = canvas && scaleOnScreen > 0 ? Math.max(0, (canvas.height / scaleOnScreen - main.height) / 2) : 0;
 	// the frame's foot (its corner suns) clears the bar's top rim, not just its inner well (self-check 11-17:
 	// the bar covered the lower half of both corner suns)
 	void well;

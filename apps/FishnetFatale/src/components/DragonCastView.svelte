@@ -6,7 +6,7 @@
 	import { createDragonCastScene } from '../game/dragonCastScene';
 	import { BOARD_SIZES } from '../game/constants';
 	import { medusaAnchors, publishMedusaAnchors } from '../game/medusaAnchors.svelte';
-	import { castPlacement, PORTRAIT_SCALE, PORTRAIT_CLIP_Y, PORTRAIT_OVERHANG } from '../game/castPlacement';
+	import { castPlacement, PORTRAIT_SCALE, PORTRAIT_CLIP_Y, PORTRAIT_OVERHANG, PORTRAIT_EDGE } from '../game/castPlacement';
 	const props: { mode?: 'mg' | 'fg'; portrait: boolean; action: { name: string; token: number } } = $props();
 	const context = getContext(), parent = getContextParent();
 	let scene = $state.raw<ReturnType<typeof createDragonCastScene>>();
@@ -36,13 +36,21 @@
 	// stateGame's boardStage reserves the same reach on the right, so both read one measurement.
 	// Portrait (castPlacement PORTRAIT_*): above the board's right part, cut at the hips behind the frame.
 	let clip: Graphics | undefined;
+	// the screen's right edge in board units (the game box is centred on the screen; the board sits in the box)
+	const screenRight = $derived.by(() => {
+		const board = context.stateGameDerived.boardLayout(), main = context.stateLayoutDerived.mainLayout() as { width: number; scale?: number };
+		const canvas = context.stateLayoutDerived.canvasSizes?.();
+		const halfScreen = canvas && main.scale ? Math.max(main.width, canvas.width / main.scale) / 2 : main.width / 2;
+		return BOARD_SIZES.width / 2 + (main.width / 2 + halfScreen - board.x) / board.scale;
+	});
 	$effect(() => {
 		if (!scene) return;
 		const rest = scene.rest;
 		if (props.portrait) {
 			const scale = PORTRAIT_SCALE;
 			scene.root.scale.set(scale);
-			scene.root.position.set(BOARD_SIZES.width + PORTRAIT_OVERHANG - rest.maxX * scale, PORTRAIT_CLIP_Y + scene.hipDepth * scale);
+			const right = Math.min(BOARD_SIZES.width + PORTRAIT_OVERHANG, screenRight - PORTRAIT_EDGE);
+			scene.root.position.set(right - rest.maxX * scale, PORTRAIT_CLIP_Y + scene.hipDepth * scale);
 			if (!clip) { clip = new Graphics().rect(-4000, -4000, 8000, 4000 + PORTRAIT_CLIP_Y).fill(0xffffff); scene.root.parent?.addChild(clip); }
 			clip.visible = true; scene.root.mask = clip;
 		} else {
