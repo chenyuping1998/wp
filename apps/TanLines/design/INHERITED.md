@@ -18,7 +18,7 @@
 | 盤框、大格框、HUD（`wildAlchemyHud`、`LadderHud`、`hudLayout.ts`）、大獎五級、轉場（`wildAlchemyScene/transition`） | Aurum | 換：記分板、賽程表階梯、沙塵、開燈轉場 | 待美術 |
 | 扣殺變 WILD 演出（`WildTransfer.svelte`、霧） | Aurum 煉金霧 | 改：沙塵蓋住、球砸進盤面；失敗＝司線紅旗；節奏照 Aurum（SPEC 第 0 節） | 待美術 |
 | 角色（`castSpine43/alchemist`、`homunculus`、`CastAlchemy.svelte`、`castRig43.ts`、`castSpine43.ts`） | Aurum 老術士／人造人 | 換：MG 王牌攻擊手、FG 決賽對手隊長；spine-motion-kit＋大動作手繪逐格；動作表 SPEC 第 3 節 | 待美術 |
-| 音效、音樂（`static/assets/audio/wild_alchemy`、`sounds.json`／`sounds.wav`） | Aurum（合成） | 換：SPEC 第 4 節 | 待音效 |
+| 音效、音樂（`static/assets/audio/tan_lines`、`sounds.json`／`sounds.wav`） | Tan Lines（合成，design/generate_tan_lines_audio.py） | 已換（12-17） | 已換 |
 | 字型（Saira） | Aurum | 換：待樣張一起定；換完跑 16 語字型覆蓋 | 待樣張 |
 | 配色常數（`uiTheme.ts`、`palette.ts`） | Aurum 紫金 | 換 | 待樣張 |
 | 規則頁、賠率表、購買卡、開場卡文案（`ModalGameRules`、`ModalPayTable`、`ModalBuyBonus`、`IntroFeatures`、`i18nText.ts`、`rulesText.ts`、`featureRules.ts`、16 語） | Aurum（兩檔購買、20,000×） | 換：名稱、加注 WARM UP／POWER SERVE、四檔購買含 DRAW 神秘、25,000×、選手名 | 待數學定價 |

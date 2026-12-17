@@ -16,7 +16,7 @@ if (!callback.includes('if (block && reelIndex !== block.reel) return;')) failur
 if (!sound.includes('const REEL_STOP_MIN_GAP = 0.072')) failures.push('audio-clock stop scheduler is missing');
 if (!sound.includes("sfx_reel_stop: { name: 'reel_stop', volume: 0.38, rate: 1 }")) failures.push('normal stop is not unified at rate 1');
 // 2026-11-10: the block landing has its own heavier sound (reel_stop_block.wav,
-// design/generate_wild_alchemy_audio.py) instead of the stop pitched up 1.18x.
+// design/generate_tan_lines_audio.py) instead of the stop pitched up 1.18x.
 // It still goes through the same 72ms audio-clock queue as the reel stops.
 if (!sound.includes("sfx_reel_stop_tease: { name: 'reel_stop_block', volume: 0.6, rate: 1 }")) failures.push('block stop is not routed to reel_stop_block');
 if (!sound.includes('playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1)')) failures.push('block stop bypasses the reel-stop queue');

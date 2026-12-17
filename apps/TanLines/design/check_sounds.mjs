@@ -1,6 +1,6 @@
 // Gate: no sound name may reach the template's sprite.
 //
-// Sound.svelte routes broadcast sound names to the Wild Alchemy set through
+// Sound.svelte routes broadcast sound names to the Tan Lines set through
 // SPRITE_TO_CN, and anything NOT in that map falls through to
 // `sound.players.once.play({ name })` — the howler sprite in
 // static/assets/audio/sounds.json. In this app that sprite is a silent
@@ -121,6 +121,6 @@ if (problems.length) {
 	process.exit(1);
 }
 console.log(
-	`OK: all ${used.size} broadcast sound names resolve to the Wild Alchemy set ` +
+	`OK: all ${used.size} broadcast sound names resolve to the Tan Lines set ` +
 		`(${mapped.size} mapped, ${Object.keys(HANDLED).length} handled directly)`,
 );

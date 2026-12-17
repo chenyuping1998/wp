@@ -38,13 +38,15 @@
 
 	const context = getContext();
 
-	// ─── Wild Alchemy sound set (design/generate_wild_alchemy_audio.py) ───
+	// ─── Tan Lines sound set (design/generate_tan_lines_audio.py) ───
 	//
-	// The game's own synthesized set: struck glass, bubbles, flame, a brass bowl,
-	// wood and parchment taps, and two harp/cello/glass-harmonica music loops.
-	// It replaced the Hard Time files this app was scaffolded with (2026-11-10);
-	// design/check_wild_alchemy_audio.py checks levels, loop seams, escalation and
-	// that no file is byte-identical to a sibling's.
+	// The game's own synthesized beach-volleyball set: steel pan, marimba,
+	// ukulele, hand drums, a crowd in three cheer levels, surf, sand, the spike,
+	// a referee's whistle (feature trigger and max-win stop only), and two music
+	// loops (daytime C major island pop, night-finals A minor). It replaced the
+	// set inherited from the game this one was reskinned from (2026-12-17);
+	// design/check_tan_lines_audio.py checks levels, loop seams, escalation, size
+	// and that no file is byte-identical to a sibling's.
 	// Standalone Web Audio / HTML5 Audio; the howler sprite (sounds.json) is a
 	// silent stand-in, so a name missing here plays nothing rather than another
 	// game's sample (design/check_sounds.mjs fails the build on such a name).
@@ -78,36 +80,36 @@
 		| 'reel_tension';
 
 	const CN_SFX_FILES: Record<CnSfxName, string> = {
-		btn: 'wild_alchemy/sfx/btn.wav',
-		spin: 'wild_alchemy/sfx/spin.wav',
-		reel_stop: 'wild_alchemy/sfx/reel_stop.wav',
-		reel_stop_block: 'wild_alchemy/sfx/reel_stop_block.wav',
-		vial_fill: 'wild_alchemy/sfx/vial_fill.wav',
-		scatter_1: 'wild_alchemy/sfx/scatter_1.wav',
-		scatter_2: 'wild_alchemy/sfx/scatter_2.wav',
-		scatter_3: 'wild_alchemy/sfx/scatter_3.wav',
-		scatter_4: 'wild_alchemy/sfx/scatter_4.wav',
-		scatter_5: 'wild_alchemy/sfx/scatter_5.wav',
-		wild_charge: 'wild_alchemy/sfx/wild_charge.wav',
-		wild_release: 'wild_alchemy/sfx/wild_release.wav',
-		ladder_step: 'wild_alchemy/sfx/ladder_step.wav',
-		plus_spins: 'wild_alchemy/sfx/plus_spins.wav',
-		line_win: 'wild_alchemy/sfx/line_win.wav',
-		feature_bell: 'wild_alchemy/sfx/feature_bell.wav',
-		transition: 'wild_alchemy/sfx/transition.wav',
-		fs_intro: 'wild_alchemy/sfx/fs_intro.wav',
-		fs_outro: 'wild_alchemy/sfx/fs_outro.wav',
-		win_tier_big: 'wild_alchemy/sfx/win_tier_big.wav',
-		win_tier_super: 'wild_alchemy/sfx/win_tier_super.wav',
-		win_tier_mega: 'wild_alchemy/sfx/win_tier_mega.wav',
-		win_tier_epic: 'wild_alchemy/sfx/win_tier_epic.wav',
-		win_tier_max: 'wild_alchemy/sfx/win_tier_max.wav',
-		win_cap: 'wild_alchemy/sfx/win_cap.wav',
+		btn: 'tan_lines/sfx/btn.wav',
+		spin: 'tan_lines/sfx/spin.wav',
+		reel_stop: 'tan_lines/sfx/reel_stop.wav',
+		reel_stop_block: 'tan_lines/sfx/reel_stop_block.wav',
+		vial_fill: 'tan_lines/sfx/vial_fill.wav',
+		scatter_1: 'tan_lines/sfx/scatter_1.wav',
+		scatter_2: 'tan_lines/sfx/scatter_2.wav',
+		scatter_3: 'tan_lines/sfx/scatter_3.wav',
+		scatter_4: 'tan_lines/sfx/scatter_4.wav',
+		scatter_5: 'tan_lines/sfx/scatter_5.wav',
+		wild_charge: 'tan_lines/sfx/wild_charge.wav',
+		wild_release: 'tan_lines/sfx/wild_release.wav',
+		ladder_step: 'tan_lines/sfx/ladder_step.wav',
+		plus_spins: 'tan_lines/sfx/plus_spins.wav',
+		line_win: 'tan_lines/sfx/line_win.wav',
+		feature_bell: 'tan_lines/sfx/feature_bell.wav',
+		transition: 'tan_lines/sfx/transition.wav',
+		fs_intro: 'tan_lines/sfx/fs_intro.wav',
+		fs_outro: 'tan_lines/sfx/fs_outro.wav',
+		win_tier_big: 'tan_lines/sfx/win_tier_big.wav',
+		win_tier_super: 'tan_lines/sfx/win_tier_super.wav',
+		win_tier_mega: 'tan_lines/sfx/win_tier_mega.wav',
+		win_tier_epic: 'tan_lines/sfx/win_tier_epic.wav',
+		win_tier_max: 'tan_lines/sfx/win_tier_max.wav',
+		win_cap: 'tan_lines/sfx/win_cap.wav',
 		// loops (rendered circularly, seam-checked)
-		coin_shimmer: 'wild_alchemy/sfx/coin_shimmer.wav',
+		coin_shimmer: 'tan_lines/sfx/coin_shimmer.wav',
 		// Spare: Anticipations.svelte is not mounted (this game never teases),
 		// but its soundReelTensionStart handler stays wired to a real file.
-		reel_tension: 'wild_alchemy/sfx/reel_tension.wav',
+		reel_tension: 'tan_lines/sfx/reel_tension.wav',
 	};
 
 	// Broadcast names → this set.
@@ -133,14 +135,14 @@
 		sfx_scatter_stop_3: { name: 'scatter_3' },
 		sfx_scatter_stop_4: { name: 'scatter_4' },
 		sfx_scatter_stop_5: { name: 'scatter_5' },
-		// point orbs into the flask / a merge frame lighting / FS intro count slam
+		// rally point into the scoreboard / a merge frame lighting / FS intro count slam
 		sfx_multiplier_landing: { name: 'vial_fill', volume: 0.7 },
-		// WILD forecast at 0.4 s (bookEventHandlerMap reveal): the brew boils.
-		// This one-shot was unmapped and silent under the Hard Time set.
+		// WILD forecast at 0.4 s (bookEventHandlerMap reveal): the ace tosses the
+		// ball and the stand goes "ooooh".
 		sfx_anticipation: { name: 'wild_charge', volume: 0.75 },
-		// trans_out (character leaps into the swarm) and the FG trigger frames
+		// trans_out (the spike: ball into the board, sand burst) and the FG trigger frames
 		sfx_scatter_win_v2: { name: 'wild_release', volume: 0.85 },
-		// ladder step: flask bursts, giant X2
+		// ladder step: scoreboard flips, the bracket climbs, the stand cheers
 		sfx_winlevel_nice: { name: 'ladder_step', volume: 0.85 },
 		// +3 free spins, and the FG trigger right before the transition
 		sfx_superfreespin: { name: 'plus_spins', volume: 0.8 },
@@ -473,8 +475,8 @@
 	// ─── the anticipation duck ────────────────────────────────────────────────
 	//
 	// A lowpass filter closing over the MUSIC while a reel teases, and opening
-	// again when it resolves. From the Hacksaw spec the user supplied: their
-	// anticipation is three things at once — the reel slows to half speed, its
+	// again when it resolves. From a reference spec: the anticipation is three
+	// things at once — the reel slows to half speed, its
 	// strip is swapped for a scatter-dense one, and the music bus gets a lowpass
 	// that takes 0.7s to close to 150Hz and only 0.3s to snap back to 20kHz.
 	//
@@ -551,13 +553,16 @@
 	// ─── BGM (both loops are standalone HTML5 Audio) ───
 	let bgmAudio: HTMLAudioElement | null = null;
 	let currentBgm: 'base' | 'freespin' | null = null;
-	// Wild Alchemy's own loops (design/generate_wild_alchemy_audio.py): harp,
-	// bowed drone, glass harmonica, frame drum and a quiet bubbling bed. MG is
-	// D Dorian at 80 bpm, FG A harmonic minor at 104 bpm; both 16 bars, rendered
-	// circularly so the loop point is continuous. AAC keeps the download small.
+	// Tan Lines' own loops (design/generate_tan_lines_audio.py). MG: daytime
+	// island pop in C major, 100 bpm, 20 bars - ukulele, steel pan, marimba,
+	// bass, shaker, congas over a soft surf bed. FG: night finals in A natural
+	// minor, 120 bpm, 20 bars - surdo, claps, marimba ostinato, pad, steel pan
+	// and the night crowd. Rendered circularly so the loop point is continuous;
+	// the two keys share every note, so any sting lands cleanly over either.
+	// AAC keeps the download small.
 	const BGM_FILES = {
-		base: 'wild_alchemy/bgm_base.m4a',
-		freespin: 'wild_alchemy/bgm_feature.m4a',
+		base: 'tan_lines/bgm_base.m4a',
+		freespin: 'tan_lines/bgm_feature.m4a',
 	} as const;
 
 	function playBgm(type: 'base' | 'freespin') {
