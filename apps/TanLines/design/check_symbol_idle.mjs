@@ -4,8 +4,10 @@
 // it currently feels too static." The 1% breath was the only idle motion.
 // Checks, against the sampled output of game/symbolIdleMotion.ts:
 //   coverage    every symbol in SYMBOL list has a spec
-//   visible     each act moves ≥ 4% scale, ≥ 3° rotation, ≥ 3% offset or flickers
-//   distinct    no two symbols trace the same act (normalised curve distance)
+//   visible     each act moves ≥ 4% scale, ≥ 3° rotation, ≥ 3% offset or flickers — or the symbol plays a
+//               hand-drawn act in its window (game/symbolFrameAct.ts, C1b; 12-17 Tan Lines: the person cards
+//               and WILDs only rock a little, the act is the drawing)
+//   distinct    no two symbols trace the same act (normalised curve distance); a drawn act is its own drawing
 //   in its cell scale ≤ 1.12, offset ≤ 0.10 cell
 //   wrap-safe   every loop/cycle divides IDLE_WRAP_MS
 //   spread      on a 5×4 board at most 6 cells are mid-act at any instant
@@ -22,6 +24,11 @@ const problems = [];
 const curves = {};
 const runtime = (await import('node:fs')).readFileSync(path.join(appRoot, 'src/components/SymbolSprite.svelte'), 'utf8');
 if (!runtime.includes('symbolIdleFrame(') || !runtime.includes('!props.dim') || !runtime.includes('!props.focus')) problems.push('idle acts must be wired and gated on dim/tease');
+// symbols whose idle act is hand-drawn: registered in symbolFrameAct.ts and played by SymbolSprite in the window
+const frameSrc = (await import('node:fs')).readFileSync(path.join(appRoot, 'src/game/symbolFrameAct.ts'), 'utf8');
+const DRAWN_KEY = { H1: 'hmH1', H2: 'hmH2', H3: 'hmH3', H4: 'hmH4', W: 'hmW', S: 'hmS' };
+const drawn = new Set(Object.entries(DRAWN_KEY).filter(([, k]) => new RegExp(`\\b${k}: spec\\(`).test(frameSrc)).map(([s]) => s));
+if (drawn.size && !(runtime.includes('frameActAt(') && runtime.includes('idleActT'))) problems.push('drawn acts must be played in the idle window (SymbolSprite)');
 for (const s of SYMBOLS) {
 	const spec = IDLE_SPECS[s];
 	if (!spec) { problems.push(`${s}: no idle spec`); continue; }
@@ -39,7 +46,7 @@ for (const s of SYMBOLS) {
 		curve.push([f.scaleX - 1, f.scaleY - 1, f.rotation, f.dx, f.dy, 1 - f.alpha]);
 	}
 	maxOff = off;
-	const visible = spec.overlay || sc >= 0.04 || rot >= (3 * Math.PI) / 180 || off >= 0.03 || flick >= 0.3;
+	const visible = spec.overlay || drawn.has(s) || sc >= 0.04 || rot >= (3 * Math.PI) / 180 || off >= 0.03 || flick >= 0.3;
 	if (!visible) problems.push(`${s}: act not visible (scale ${sc.toFixed(3)}, rot ${((rot * 180) / Math.PI).toFixed(1)}°, off ${off.toFixed(3)})`);
 	if (maxS > 1.12) problems.push(`${s}: scale ${maxS.toFixed(3)} leaves its cell`);
 	if (maxOff > 0.1) problems.push(`${s}: offset ${maxOff.toFixed(3)} leaves its cell`);
@@ -49,6 +56,7 @@ for (const s of SYMBOLS) {
 const names = Object.keys(curves);
 for (let a = 0; a < names.length; a++)
 	for (let b = a + 1; b < names.length; b++) {
+		if (drawn.has(names[a]) || drawn.has(names[b])) continue;
 		const A = curves[names[a]], B = curves[names[b]];
 		let d = 0, n = 0;
 		for (let i = 0; i < A.length; i++) for (let k = 0; k < 6; k++) { d += Math.abs(A[i][k] - B[i][k]); n++; }

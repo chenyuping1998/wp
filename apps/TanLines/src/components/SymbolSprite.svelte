@@ -4,7 +4,9 @@
 
 	import SymbolArt from './SymbolArt.svelte';
 	import SymbolIdleFx from './SymbolIdleFx.svelte';
-	import { symbolIdleFrame } from '../game/symbolIdleMotion';
+	import { symbolIdleFrame, IDLE_SPECS } from '../game/symbolIdleMotion';
+	import { frameActAt, frameActMs, hasFrameAct, noteFrameActStart, clearFrameAct } from '../game/symbolFrameAct';
+	import { stateXstateDerived } from '../game/stateXstate';
 
 	import { getSymbolInfo } from '../game/utils';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -143,6 +145,53 @@
 		if (!idling || !props.cell) return;
 		return useIdleClock();
 	});
+
+	// ── hand-drawn acts (game/symbolFrameAct.ts, house rule C1b) ───────────────
+	//
+	// On the settled board each person card and WILD plays its drawn act inside its idle act window (the card's
+	// rock in symbolIdleMotion.ts runs over the same window). The idle clock is free-running, so a cell that starts
+	// idling inside its window would cut from the resting art straight to drawing 5: the drawings play only if this
+	// sprite saw the window open, and only when no round is in progress (an act that starts between two autoplay
+	// rounds is cut by the next spin).
+	const assetKey = $derived(props.symbolInfo.assetKey);
+	let idleWindowPrev = -1, idleWindowOk = false;
+	const idleActT = $derived.by(() => {
+		const spec = IDLE_SPECS[props.symbolName ?? ''];
+		const ms = idling && props.cell && spec && idle.actU >= 0 ? idle.actU * spec.actMs : -1;
+		if (ms >= 0 && idleWindowPrev < 0) idleWindowOk = ms < 100 && untrack(() => stateXstateDerived.isIdle());
+		idleWindowPrev = ms;
+		return ms >= 0 && idleWindowOk ? ms : -1;
+	});
+	// The Scatter is the symbol a player watches for: its points flare the moment it lands. The clock starts at
+	// touchdown and runs on past the 240 ms landing into the settled state (this component stays mounted from land
+	// to static), and is dropped if the reel moves again. Its start is noted per cell so a trigger win that begins
+	// while it runs continues it (SymbolWinAnim).
+	const LAND_ACT = ['hmS'];
+	let landActT = $state(-1), landActRaf = 0;
+	const stopLandAct = () => { cancelAnimationFrame(landActRaf); landActRaf = 0; landActT = -1; };
+	$effect(() => {
+		if (!props.landing || !LAND_ACT.includes(assetKey)) return;
+		const key = assetKey, total = frameActMs(key), started = performance.now();
+		untrack(() => { cancelAnimationFrame(landActRaf); if (props.cell) noteFrameActStart(props.cell, key, started); });
+		const tick = (now: number) => {
+			const t = Math.max(0, now - started);
+			if (t >= total) return stopLandAct();
+			landActT = t;
+			landActRaf = requestAnimationFrame(tick);
+		};
+		landActRaf = requestAnimationFrame(tick);
+		// no cleanup on purpose: `landing` going false is the landing ending, not the act
+	});
+	$effect(() => {
+		if (blur > 0.01 && untrack(() => landActT) >= 0) {
+			stopLandAct();
+			if (props.cell) clearFrameAct(props.cell);
+		}
+	});
+	$effect(() => () => cancelAnimationFrame(landActRaf));
+	const act = $derived(
+		hasFrameAct(assetKey) && blur <= 0.01 ? frameActAt(assetKey, landActT >= 0 ? landActT : idleActT >= 0 ? idleActT : undefined) : null,
+	);
 	const focusBloom = $derived(props.focus?.bloom ?? 0);
 
 	// ── landing ────────────────────────────────────────────────────────────────
@@ -266,6 +315,7 @@
 				mode="land"
 				t={landT}
 				cell={props.cell}
+				{act}
 			/>
 		</Container>
 		<!--
@@ -285,6 +335,7 @@
 					symbolName={props.symbolName}
 					mode="land"
 					t={landT}
+					{act}
 					overlayTint={landing.bloomTint}
 					overlayAlpha={landing.bloomAlpha * Math.min(1, weight)}
 				/>
@@ -337,6 +388,7 @@
 			mode="none"
 			cell={blur > 0.01 ? undefined : props.cell}
 			swayT={idling ? idleClock.t : undefined}
+			{act}
 		/>
 		{#if idling && props.cell}
 			<SymbolIdleFx name={props.symbolName ?? ''} frame={idle} assetKey={props.symbolInfo.assetKey} {width} {height} />

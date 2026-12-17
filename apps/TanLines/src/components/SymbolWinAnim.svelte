@@ -10,6 +10,7 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { getSymbolWinMotion, HOLD_MS } from '../game/symbolWinMotion';
 	import SymbolArt from './SymbolArt.svelte';
+	import { frameActAt, frameActRunningSince } from '../game/symbolFrameAct';
 	import { cardKey, CARD_SHARE } from '../game/symbolCards';
 
 	type Props = {
@@ -48,6 +49,13 @@
 	 */
 	const isBigWin = $derived(stateGame.currentWinTotal >= BIG_WIN_UNITS);
 	const frame = $derived(motion.frame(elapsed));
+	// The drawn act (game/symbolFrameAct.ts, C1b) opens the win, on the win's own clock (turbo-scaled). A Scatter
+	// whose landing act is still running continues it rather than cutting back to drawing 2.
+	const mountedAt = performance.now();
+	const actFrom = frameActRunningSince(props.cell, props.symbolInfo.assetKey, mountedAt);
+	const act = $derived(
+		frameActAt(props.symbolInfo.assetKey, actFrom !== null ? mountedAt - actFrom + elapsed : elapsed),
+	);
 
 	// --- motion ---------------------------------------------------------------
 	//
@@ -276,6 +284,7 @@
 			symbolName={props.symbolName}
 			mode="win"
 			t={elapsed}
+			{act}
 			cell={props.cell}
 			big={isBigWin}
 		/>
@@ -296,6 +305,7 @@
 				symbolName={props.symbolName}
 				mode="win"
 				t={elapsed}
+				{act}
 				overlayTint={frame.bloomTint}
 				overlayAlpha={frame.bloomAlpha}
 			/>
@@ -312,6 +322,7 @@
 				symbolName={props.symbolName}
 				mode="win"
 				t={elapsed}
+				{act}
 				overlayTint={0xffffff}
 				overlayAlpha={flash.current}
 			/>

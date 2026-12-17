@@ -1,0 +1,47 @@
+{
+ "h1": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "h2": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "h3": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "h4": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "s": {
+  "frames": 6,
+  "mode": "swap",
+  "scale": 1.18
+ },
+ "w_h1": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "w_h2": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "w_h3": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ },
+ "w_h4": {
+  "frames": 6,
+  "mode": "over",
+  "scale": 1.0
+ }
+}

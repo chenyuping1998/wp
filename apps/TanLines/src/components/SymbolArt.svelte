@@ -5,6 +5,7 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { poseKeyAt, smearAt } from '../game/posePlan';
 	import { HOLD_MS } from '../game/symbolWinMotion';
+	import type { FrameActDraw } from '../game/symbolFrameAct';
 
 	/**
 	 * The symbol's art, drawn either as the single flat sprite it has always been
@@ -49,6 +50,11 @@
 		 * ambient breath.
 		 */
 		swayT?: number;
+		/**
+		 * A hand-drawn act's drawing for this frame (game/symbolFrameAct.ts), or nothing. 'over' draws it on top
+		 * of the symbol's own art (the moving part of an opaque card); 'swap' draws it instead, `scale` x the size.
+		 */
+		act?: FrameActDraw | null;
 	};
 
 	const props: Props = $props();
@@ -97,6 +103,11 @@
 	const smear = $derived(poseKey ? smearAt(props.t ?? 0, HOLD_MS) : 0);
 
 	const overlay = $derived((props.overlayAlpha ?? 0) > 0.01);
+	// a 'swap' act replaces the art (and its shadow and edge, which are its silhouette); an 'over' act adds to it
+	const swap = $derived(props.act?.mode === 'swap' ? props.act : null);
+	const over = $derived(props.act?.mode === 'over' ? props.act : null);
+	const baseKey = $derived(swap?.key ?? props.symbolInfo.assetKey);
+	const actScale = $derived(swap?.scale ?? 1);
 	// The symbol's own light, on only while it is paying. Skipped entirely when
 	// this instance is drawing the flash or bloom copy — a light drawn three times
 	// over itself is just a white blob.
@@ -135,13 +146,12 @@
 <!--
 	WEIGHT: a shadow and an edge, drawn under whichever art follows.
 
-	The reference build the user pointed at (MadLab's Nights of Miami — same
-	5x4/14-line shape, same engine, and it passed the review this game has now
-	failed three times) draws every symbol with a hard drop shadow and a heavy
+	A reference build Stone pointed at (same 5x4/14-line shape, same engine,
+	passed review) draws every symbol with a hard drop shadow and a heavy
 	border, and its royals with a bright rim inside that border. Ours were flat
-	art dropped straight onto a flat purple panel. The difference does not read
-	as a different style: theirs are objects sitting on a board, ours are
-	stickers printed on it.
+	art dropped straight onto a flat panel. The difference does not read as a
+	different style: theirs are objects sitting on a board, ours are stickers
+	printed on it.
 
 	Done as two extra draws of the SYMBOL'S OWN TEXTURE rather than as baked
 	art, for three reasons that all turned out to matter:
@@ -166,9 +176,9 @@
 {#if !overlay}
 	<Sprite
 		anchor={0.5}
-		key={props.symbolInfo.assetKey}
-		width={width * SHADOW_SCALE}
-		height={height * SHADOW_SCALE}
+		key={baseKey}
+		width={width * actScale * SHADOW_SCALE}
+		height={height * actScale * SHADOW_SCALE}
 		x={SHADOW_OFFSET.x}
 		y={SHADOW_OFFSET.y}
 		tint={0x000000}
@@ -176,9 +186,9 @@
 	/>
 	<Sprite
 		anchor={0.5}
-		key={props.symbolInfo.assetKey}
-		width={width * EDGE_SCALE}
-		height={height * EDGE_SCALE}
+		key={baseKey}
+		width={width * actScale * EDGE_SCALE}
+		height={height * actScale * EDGE_SCALE}
 		tint={EDGE_COLOR}
 	/>
 	{#if hasRim}
@@ -201,10 +211,22 @@
 
 	<Sprite
 		anchor={0.5}
-		key={poseKey ?? props.symbolInfo.assetKey}
-		width={width * (1 + 0.16 * smear)}
-		height={height * (1 - 0.05 * smear)}
+		key={swap ? swap.key : (poseKey ?? props.symbolInfo.assetKey)}
+		width={width * actScale * (1 + 0.16 * smear)}
+		height={height * actScale * (1 - 0.05 * smear)}
 		tint={overlay ? props.overlayTint : undefined}
 		alpha={overlay ? props.overlayAlpha : 1}
 		blendMode={overlay ? 'add' : undefined}
 	/>
+	{#if over}
+		<!-- the moving part of the card, drawn on the card itself (game/symbolFrameAct.ts) -->
+		<Sprite
+			anchor={0.5}
+			key={over.key}
+			width={width * (1 + 0.16 * smear)}
+			height={height * (1 - 0.05 * smear)}
+			tint={overlay ? props.overlayTint : undefined}
+			alpha={overlay ? props.overlayAlpha : 1}
+			blendMode={overlay ? 'add' : undefined}
+		/>
+	{/if}
