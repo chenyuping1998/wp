@@ -83,10 +83,12 @@ export const HUD_ART = {
 /** Each big-win tier's plate and player: BIG the overhead set (h1, day), SUPER the forearm pass (h3, golden hour),
  * MEGA the block at the net (captain, floodlights), EPIC the jump serve (ace, fireworks); MAX reuses EPIC. */
 export const WIN_SCENES = {
-	big: { bg: 'tlWinBigBg', player: 'h1', keys: { wind: 'tlWinH1Wind', strike: 'tlWinH1Strike', ball: 'tlWinH1Ball' } },
-	superwin: { bg: 'tlWinSuperBg', player: 'h3', keys: { wind: 'tlWinH3Wind', strike: 'tlWinH3Strike', ball: 'tlWinH3Ball' } },
-	mega: { bg: 'tlWinMegaBg', player: 'captain', keys: { wind: 'tlWinCaptainWind', strike: 'tlWinCaptainStrike', ball: 'tlWinCaptainBall' } },
-	epic: { bg: 'tlWinEpicBg', player: 'ace', keys: { wind: 'tlWinAceWind', strike: 'tlWinAceStrike', ball: 'tlWinAceBall' } },
+	// windBall: her wind-up frame already holds the next ball (toss, set, incoming pass), so the ball she hit must be
+	// gone before she is back in it — two balls on screen otherwise
+	big: { bg: 'tlWinBigBg', player: 'h1', windBall: true, keys: { wind: 'tlWinH1Wind', strike: 'tlWinH1Strike', ball: 'tlWinH1Ball' } },
+	superwin: { bg: 'tlWinSuperBg', player: 'h3', windBall: true, keys: { wind: 'tlWinH3Wind', strike: 'tlWinH3Strike', ball: 'tlWinH3Ball' } },
+	mega: { bg: 'tlWinMegaBg', player: 'captain', windBall: false, keys: { wind: 'tlWinCaptainWind', strike: 'tlWinCaptainStrike', ball: 'tlWinCaptainBall' } },
+	epic: { bg: 'tlWinEpicBg', player: 'ace', windBall: true, keys: { wind: 'tlWinAceWind', strike: 'tlWinAceStrike', ball: 'tlWinAceBall' } },
 } as const;
 
 /** Frame metrics measured by export_E.py: sizes, the feet's x (the two frames are aligned on it), where the ball

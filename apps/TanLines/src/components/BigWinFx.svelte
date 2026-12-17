@@ -128,11 +128,20 @@
 			const y = (1 - u) ** 2 * b.y0 + 2 * (1 - u) * u * b.y1 + u ** 2 * b.y2;
 			return { x, y: y - size / 2, size, rot: u * 9, alpha: 1 };
 		}
-		// two decaying bounces rolling right, then rest; gone before the next strike
 		const r = s - FLIGHT;
+		// a jump server is back in her wind-up, the next ball in her hand, 0.3 s after this one lands: it buries itself
+		// in the sand burst instead of bouncing
+		if (scene.windBall && P.air) {
+			const sink = clamp01(r / 0.16);
+			if (sink >= 1) return null;
+			return { x: b.x2, y: b.y2 - (size / 2) * (1 - sink), size: size * (1 - 0.35 * sink), rot: 9, alpha: 1 - sink };
+		}
+		// two decaying bounces rolling right, then rest; gone before the next strike — or before she is back in a
+		// wind-up that holds the next ball
+		const goneBy = scene.windBall ? backAt - 0.08 : PERIOD - 0.15;
 		const hop = r < 0.7 ? Math.abs(Math.sin((Math.PI * r) / 0.35)) * size * 1.1 * (1 - r / 0.7) : 0;
 		const roll = Math.min(r, 0.9) * 45 * sc;
-		const fade = clamp01((PERIOD - 0.15 - since) / 0.3);
+		const fade = clamp01((goneBy - since) / 0.3);
 		return { x: b.x2 + roll, y: b.y2 - size / 2 - hop, size, rot: 9 + roll / (size * 0.5), alpha: fade };
 	});
 	const impact = $derived(since - 0.04 - FLIGHT); // seconds since the ball hit the sand

@@ -7,7 +7,8 @@
 	 *              → `onblack` (the caller swaps the scene in here, out of sight)
 	 *   0.52–0.90  the ball emblem pops out at the centre, the ray wheel opening behind it
 	 *   …–1.50     held: the rays turn, the emblem sways, twelve lamps round it light one by one
-	 *   1.50–2.26  the sand runs on to the right — its trailing edge (the same crest, mirrored) sweeps across and
+	 *   1.50       `onreveal`: the caller brings its next card in now, so it is uncovered rather than drawn over the emblem
+ *   1.50–2.26  the sand runs on to the right — its trailing edge (the same crest, mirrored) sweeps across and
 	 *              uncovers the new scene — while the emblem and the rays swell and fade
 	 *
 	 * The band is one piece: [mirrored crest][flat sand][crest]. The flat part is the wave body's own colour
@@ -18,7 +19,7 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
 
-	type Props = { onblack?: () => void; oncomplete: () => void };
+	type Props = { onblack?: () => void; onreveal?: () => void; oncomplete: () => void };
 	const props: Props = $props();
 	const context = getContext();
 
@@ -28,6 +29,7 @@
 	const REVEAL_MS = 760;
 	const TOTAL_MS = SWEEP_MS + BURST_MS + HOLD_MS + REVEAL_MS;
 	const COVER_AT = SWEEP_MS;
+	const REVEAL_AT = SWEEP_MS + BURST_MS + HOLD_MS;
 
 	/** sand_wave.webp: 679×1080, solid on every row from its faded back edge up to x 207, body median #f4be64 */
 	const WAVE = { w: 679, h: 1080, solid: 207 };
@@ -37,6 +39,7 @@
 
 	let elapsed = $state(0);
 	let blackFired = false;
+	let revealFired = false;
 	let completed = false;
 
 	const sizes = $derived(context.stateLayoutDerived.canvasSizes());
@@ -81,13 +84,14 @@
 			w: size,
 			h: size * (EMBLEM.h / EMBLEM.w),
 			rotation: 0.06 * Math.sin((elapsed / 1000) * 3.2) * burstT,
-			alpha: burstT > 0 ? 1 - revealT : 0,
+			// gone in the first half of the reveal, before the card coming in under the sand is readable
+			alpha: burstT > 0 ? 1 - clamp(revealT / 0.45) : 0,
 		};
 	});
 	const rays = $derived.by(() => ({
 		size: unit * 1.05 * clamp(burstT * 1.3) * (1 + 0.7 * revealT),
 		rotation: -(elapsed / 1000) * 0.6,
-		alpha: burstT > 0 ? 0.85 * (1 - revealT) : 0,
+		alpha: burstT > 0 ? 0.85 * (1 - clamp(revealT / 0.55)) : 0,
 	}));
 	const lamp = (i: number) => {
 		const on = clamp((elapsed - SWEEP_MS - 140 - i * ((BURST_MS + HOLD_MS - 260) / LAMPS)) / 90);
@@ -97,7 +101,7 @@
 			x: sizes.width / 2 + Math.cos(a) * r,
 			y: sizes.height / 2 + Math.sin(a) * r,
 			size: unit * 0.075 * (0.6 + 0.4 * on) * (1 + 0.15 * Math.sin(elapsed / 90 + i)),
-			alpha: on * (1 - revealT),
+			alpha: on * (1 - clamp(revealT / 0.4)),
 		};
 	};
 
@@ -111,6 +115,10 @@
 			if (!blackFired && elapsed >= COVER_AT) {
 				blackFired = true;
 				props.onblack?.();
+			}
+			if (!revealFired && elapsed >= REVEAL_AT) {
+				revealFired = true;
+				props.onreveal?.();
 			}
 			if (elapsed >= TOTAL_MS) {
 				if (!completed) {
@@ -126,7 +134,9 @@
 	});
 </script>
 
-<Container>
+<!-- above everything the caller mounts under it in the black (the FG card mounts later, so by mount order it would
+     land on top of the sand) -->
+<Container zIndex={100}>
 	<Graphics draw={drawSand} />
 	<!-- the trailing crest, mirrored: its solid body on the right, the spray pointing back left -->
 	<Container x={trail + waveW} scale={{ x: -1, y: 1 }}>

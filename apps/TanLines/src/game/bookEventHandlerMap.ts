@@ -344,6 +344,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'blocksClear' });
 		eventEmitter.broadcast({ type: 'boardFrameGlowShow' });
 
+		// the card comes in as the sand clears, after the emblem's hold
+		await eventEmitter.broadcastAsync({ type: 'transitionReveal' });
 		eventEmitter.broadcast({ type: 'freeSpinIntroShow' });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'jng_intro_fs' });
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });

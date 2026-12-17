@@ -1,5 +1,8 @@
 <script lang="ts" module>
-	export type EmitterEventTransition = { type: 'transition' };
+	export type EmitterEventTransition =
+		| { type: 'transition' }
+		/** resolves when the sand starts to clear (at once if no transition is running) */
+		| { type: 'transitionReveal' };
 </script>
 
 <script lang="ts">
@@ -12,6 +15,12 @@
 
 	let transitioning = $state(false);
 	let onblack = $state(() => {});
+	let revealed = true;
+	let revealWaiters: (() => void)[] = [];
+	const reveal = () => {
+		revealed = true;
+		revealWaiters.splice(0).forEach((resolve) => resolve());
+	};
 
 	context.eventEmitter.subscribeOnMount({
 		// Resolves at FULL BLACK, not at the end.
@@ -25,7 +34,14 @@
 		// the caller does next, and unmounts itself when that finishes.
 		transition: async () => {
 			transitioning = true;
+			revealed = false;
 			await waitForResolve((resolve) => (onblack = resolve));
+		},
+		// The FG card waits for this: mounted in the black it would sit over the emblem and its scrim would
+		// muddy the sand for the whole hold.
+		transitionReveal: async () => {
+			if (revealed) return;
+			await waitForResolve((resolve) => revealWaiters.push(resolve));
 		},
 	});
 </script>
@@ -33,6 +49,10 @@
 {#if transitioning}
 	<TransitionAnimation
 		onblack={() => onblack()}
-		oncomplete={() => (transitioning = false)}
+		onreveal={reveal}
+		oncomplete={() => {
+			reveal();
+			transitioning = false;
+		}}
 	/>
 {/if}
