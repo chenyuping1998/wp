@@ -69,9 +69,18 @@
 		twinkle?: boolean;
 		keyName?: string;
 		dur?: number;
+		/** drift: [left, right] plate x the object wraps across */
+		zone?: number[];
+		/** fly: seconds per wing beat */
+		flap?: number;
+		/** crowd: seconds a cheer lasts */
+		hold?: number | number[];
 	};
-	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; motion?: Motion };
-	type Scene = { base: string; edgeAnchor?: boolean; layers: Layer[] };
+	// under: drawn below the cast-band wash (the backdrop behind the cast is
+	// knocked back with the plate). fx: mirrored.
+	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; under?: boolean; fx?: boolean; motion?: Motion };
+	// wash: the cast-band wash colour (default paper)
+	type Scene = { base: string; edgeAnchor?: boolean; wash?: number; layers: Layer[] };
 	const SCENES = layout as unknown as Record<SceneName, Scene>;
 
 	const app = getContextApp();
@@ -114,9 +123,9 @@
 		return t * t * (3 - 2 * t);
 	};
 	const washTextures = new Map<string, Texture>();
-	const washTexture = (splitFrac: number): Texture => {
+	const washTexture = (splitFrac: number, colour: number): Texture => {
 		// quantised so a resize does not mint a new texture every frame
-		const key = splitFrac <= 0 ? 'flat' : splitFrac.toFixed(2);
+		const key = `${colour}:${splitFrac <= 0 ? 'flat' : splitFrac.toFixed(2)}`;
 		const cached = washTextures.get(key);
 		if (cached) return cached;
 		const W = 128;
@@ -126,9 +135,9 @@
 		canvas.height = H;
 		const ctx = canvas.getContext('2d')!;
 		const img = ctx.createImageData(W, H);
-		const r = (PAPER >> 16) & 255;
-		const g = (PAPER >> 8) & 255;
-		const b = PAPER & 255;
+		const r = (colour >> 16) & 255;
+		const g = (colour >> 8) & 255;
+		const b = colour & 255;
 		for (let y = 0; y < H; y++) {
 			const v = (y + 0.5) / H;
 			const fall =
@@ -160,7 +169,7 @@
 		const toX = (x: number) => (x - props.x) / props.scale;
 		const toY = (y: number) => (y - props.y) / props.scale;
 		const splitFrac = w.split > w.top ? (w.split - w.top) / (w.bottom - w.top) : 0;
-		washLayer.texture = washTexture(splitFrac);
+		washLayer.texture = washTexture(splitFrac, SCENES[props.scene].wash ?? PAPER);
 		washLayer.visible = true;
 		washLayer.position.set(toX(w.left), toY(w.top));
 		washLayer.width = toX(w.right) - toX(w.left) + 1;
@@ -199,6 +208,8 @@
 		base.width = 1920;
 		base.height = 1080;
 		root.addChild(base);
+		const underBox = new Container();
+		root.addChild(underBox);
 		root.addChild(washLayer);
 
 		scene.layers.forEach((layer, index) => {
@@ -207,6 +218,7 @@
 			const m = layer.motion;
 			const kind = m?.type ?? 'static';
 			const seed = index * 7.13 + (props.scene === 'fg' ? 101 : 0);
+			const host = layer.under ? underBox : root;
 
 			// ── particle systems ────────────────────────────────────────────
 			if (kind === 'dust' && m?.keys && m.zones) {
@@ -220,7 +232,7 @@
 					const node = sprite(m.keys![i % m.keys!.length]);
 					// portrait shows the plate ~1.4x larger: keep motes mote-sized
 					node.scale.set(lerp(s0, s1, hash(seed + i * 3.1)) * (orient === 'land' ? 1 : 0.55));
-					root.addChild(node);
+					host.addChild(node);
 					return {
 						node,
 						z,
@@ -251,7 +263,7 @@
 				const node = sprite(m.keyName);
 				node.scale.set(range(m.s, 0.4)[0]);
 				node.alpha = 0;
-				root.addChild(node);
+				host.addChild(node);
 				const zones = m.zones.filter((z) => isCentre(z) === (orient === 'port')).map(shiftZone);
 				const [e0, e1] = range(m.every, 10);
 				const dur = m.dur ?? 0.9;
@@ -285,7 +297,7 @@
 				const period = m.period ?? 3;
 				const bubbles = Array.from({ length: count }, (_, i) => {
 					const node = sprite(m.keys![i % m.keys!.length]);
-					root.addChild(node);
+					host.addChild(node);
 					return { node, i };
 				});
 				actors.push((t) => {
@@ -305,6 +317,89 @@
 				return;
 			}
 
+			// a bird crossing the sky now and then: beats, glides, beats
+			if (kind === 'fly' && m?.keys && m.zones) {
+				const textures = m.keys.map((k) => tex(k));
+				const node = sprite(m.keys[0]);
+				const sc = range(m.s, 0.5)[0];
+				node.alpha = 0;
+				host.addChild(node);
+				const [e0, e1] = range(m.every, 12);
+				const speed = range(m.speed, 160)[0];
+				const flap = m.flap ?? 0.34;
+				let n = 0;
+				let start = 2 + hash(seed) * 5;
+				let path = { x0: 0, x1: 0, y: 0, dur: 1 };
+				const aim = () => {
+					const z = m.zones![n % m.zones!.length];
+					path = { x0: z[0], x1: z[2], y: lerp(z[1], z[3], hash(seed + n * 3.7)), dur: Math.abs(z[2] - z[0]) / speed };
+				};
+				aim();
+				actors.push((t) => {
+					if (t >= start + path.dur) {
+						n += 1;
+						start = t + lerp(e0, e1, hash(seed + n * 1.9));
+						aim();
+					}
+					const p = (t - start) / path.dur;
+					if (p < 0 || p > 1) {
+						node.alpha = 0;
+						return;
+					}
+					const local = t - start;
+					const gliding = frac(local / 2.2) > 0.55;
+					const beat = gliding ? 1 : Math.floor(local / (flap / 2)) % 2;
+					node.texture = textures[beat] ?? node.texture;
+					// the art faces left (beak at the left)
+					node.scale.set(path.x1 > path.x0 ? -sc : sc, sc);
+					node.position.set(lerp(path.x0, path.x1, p), path.y + Math.sin(local * 2.4) * 8);
+					node.alpha = Math.min(1, p / 0.06, (1 - p) / 0.06);
+				});
+				return;
+			}
+
+			// fireworks: a shell opens fast, hangs, sinks a little and fades
+			if (kind === 'burst' && m?.keys && m.zones) {
+				const count = m.count ?? 1;
+				const [s0, s1] = range(m.s, 0.5);
+				const [e0, e1] = range(m.every, 4);
+				const dur = m.dur ?? 2.4;
+				const shells = Array.from({ length: count }, (_, i) => {
+					const node = sprite(m.keys![i % m.keys!.length]);
+					node.alpha = 0;
+					host.addChild(node);
+					return { node, i, n: 0, start: 1.2 + i * 1.9 + hash(seed + i) * 2, x: 0, y: 0, s: s0 };
+				});
+				const aim = (sh: (typeof shells)[number]) => {
+					const k = sh.i * 97 + sh.n;
+					const z = m.zones![k % m.zones!.length];
+					sh.x = lerp(z[0], z[2], hash(seed + k * 2.1));
+					sh.y = lerp(z[1], z[3], hash(seed + k * 4.3));
+					sh.s = lerp(s0, s1, hash(seed + k * 6.7));
+					sh.node.texture = tex(m.keys![(sh.i + sh.n) % m.keys!.length]) ?? sh.node.texture;
+				};
+				shells.forEach(aim);
+				actors.push((t) => {
+					for (const sh of shells) {
+						if (t >= sh.start + dur) {
+							sh.n += 1;
+							sh.start = t + lerp(e0, e1, hash(seed + (sh.i * 97 + sh.n) * 1.3));
+							aim(sh);
+						}
+						const p = (t - sh.start) / dur;
+						if (p < 0 || p > 1) {
+							sh.node.alpha = 0;
+							continue;
+						}
+						const open = 1 - (1 - Math.min(1, p / 0.22)) ** 3;
+						sh.node.scale.set(sh.s * (0.3 + 0.7 * open));
+						sh.node.position.set(sh.x, sh.y + 26 * p * p);
+						sh.node.alpha = Math.min(1, p / 0.05) * (p < 0.4 ? 1 : 1 - (p - 0.4) / 0.6);
+					}
+				});
+				return;
+			}
+
 			// ── single objects ──────────────────────────────────────────────
 			const ax = layer.ax ?? 0.5;
 			const ay = layer.ay ?? 0.5;
@@ -312,9 +407,9 @@
 			const holder = new Container();
 			holder.label = layer.key;
 			holder.position.set(shiftX(layer.x ?? 0), layer.y ?? 0);
-			root.addChild(holder);
+			host.addChild(holder);
 			const node = sprite(layer.key, ax, ay);
-			node.scale.set(s);
+			node.scale.set(layer.fx ? -s : s, s);
 
 			const period = m?.period ?? 2;
 			const w = TAU / period;
@@ -392,6 +487,51 @@
 					const a = w * t + ph;
 					holder.skew.y = 0.05 * Math.sin(a);
 					holder.scale.set(1 + 0.035 * Math.sin(a * 2 + 1), 1 + 0.015 * Math.sin(a + 2));
+				});
+			} else if (kind === 'drift') {
+				// clouds: wrap across the zone, fading at its ends (behind the
+				// board or past the screen edge, so the fade is rarely seen)
+				const z = m?.zone ?? [-400, 2320];
+				const span = z[1] - z[0];
+				const speed = range(m?.speed, 10)[0];
+				const x0 = shiftX(layer.x ?? 0);
+				const bob = m?.amp ?? 4;
+				actors.push((t) => {
+					const x = z[0] + frac((x0 - z[0] + speed * t) / span) * span;
+					holder.position.set(x, (layer.y ?? 0) + bob * Math.sin(w * t + ph));
+					holder.alpha = Math.max(0, Math.min(1, (x - z[0]) / 140, (z[1] - x) / 140));
+				});
+			} else if (kind === 'crowd') {
+				// the stand: arms down, then a cheer (arms up, a little bounce)
+				const down = tex(m?.keys?.[0] ?? layer.key);
+				const up = tex(m?.keys?.[1] ?? layer.key);
+				const [e0, e1] = range(m?.every, 8);
+				const [h0, h1] = range(m?.hold, 1.8);
+				let n = 0;
+				let next = 3 + hash(seed) * 4;
+				let from = -10;
+				let until = -10;
+				actors.push((t) => {
+					if (t >= next) {
+						n += 1;
+						from = t;
+						until = t + lerp(h0, h1, hash(seed + n * 2.7));
+						next = until + lerp(e0, e1, hash(seed + n * 1.1));
+					}
+					const on = t < until;
+					node.texture = (on ? up : down) ?? node.texture;
+					node.y = on ? -5 * Math.abs(Math.sin((t - from) * 7)) : 0;
+				});
+			} else if (kind === 'halo') {
+				// a lamp's light: an additive glow, breathing
+				node.tint = m?.tint ?? 0xfff3d8;
+				node.blendMode = 'add';
+				node.width = m?.glowSize ?? 200;
+				node.height = m?.glowSize ?? 200;
+				const top = range(m?.alpha, 0.4)[0];
+				actors.push((t) => {
+					const a = w * t + ph;
+					node.alpha = top * (0.8 + 0.2 * Math.sin(a) + 0.05 * Math.sin(a * 5.3));
 				});
 			} else if (kind === 'perch') {
 				const [e0, e1] = range(m?.every, 9);

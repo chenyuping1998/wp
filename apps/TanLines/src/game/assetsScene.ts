@@ -1,7 +1,8 @@
 /**
- * Scene art (2026-11-10 delivery, new-games/wild-alchemy/art/game-ready-1110):
- * the MG / FG backdrops delivered as one layer per moving object (SPEC §3.1),
- * the board and block frames, the logo and the MG↔FG transition.
+ * Scene art. Backdrops: Tan Lines batch D (new-games/tan-lines/art/2026-12-17-batch1,
+ * tools/export_D.py), one layer per moving object. Frames / transition: still
+ * the Wild Alchemy 2026-11-10 delivery until batch E replaces them.
+ * Also the board and block frames, the logo and the MG↔FG transition.
  *
  * Merged into game/assets.ts. Placement of the backdrop layers lives in
  * game/sceneLayout.json, their motion in components/SceneLife.svelte.
@@ -14,56 +15,34 @@
 const scene = (src: string) => ({ type: 'sprite' as const, src, preload: true });
 
 export default {
-	// ── MG: the alchemist's laboratory ──────────────────────────────────────
-	waSceneMgBase: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/00_base.jpg', import.meta.url).href),
-	waSceneMgMoon: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/01_moon_crescent.png', import.meta.url).href),
-	waSceneMgTower: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/01_far_tower.png', import.meta.url).href),
-	waSceneMgBookshelf: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/02_bookshelf.png', import.meta.url).href),
-	waSceneMgCauldron: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/02_cauldron.png', import.meta.url).href),
-	waSceneMgDistillation: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/02_distillation_table.png', import.meta.url).href),
-	waSceneMgCandlestick1: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candlestick_1.png', import.meta.url).href),
-	waSceneMgCandlestick2: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candlestick_2.png', import.meta.url).href),
-	waSceneMgCandlestick3: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candlestick_3.png', import.meta.url).href),
-	waSceneMgFlame1: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candle_flame_1.png', import.meta.url).href),
-	waSceneMgFlame2: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candle_flame_2.png', import.meta.url).href),
-	waSceneMgFlame3: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_candle_flame_3.png', import.meta.url).href),
-	waSceneMgFurnace: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_furnace_grate.png', import.meta.url).href),
-	waSceneMgFurnaceFlame: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/03_furnace_flame.png', import.meta.url).href),
-	waSceneMgSteam: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/04_steam_plume.png', import.meta.url).href),
-	waSceneMgBubbleS: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/04_bubble_small.png', import.meta.url).href),
-	waSceneMgBubbleM: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/04_bubble_medium.png', import.meta.url).href),
-	waSceneMgBubbleL: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/04_bubble_large.png', import.meta.url).href),
-	waSceneMgDustDot: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/05_dust_dot.png', import.meta.url).href),
-	waSceneMgDustFleck: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/05_dust_fleck.png', import.meta.url).href),
-	waSceneMgDustDiamond: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/05_dust_diamond.png', import.meta.url).href),
-	waSceneMgDustSpeck: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/05_dust_speck.png', import.meta.url).href),
-	waSceneMgHerbs: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/06_herb_bundle.png', import.meta.url).href),
-	waSceneMgLantern: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/06_lantern.png', import.meta.url).href),
-	waSceneMgPendulum: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/06_pendulum.png', import.meta.url).href),
-	waSceneMgBooks: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/07_book_pile.png', import.meta.url).href),
-	waSceneMgScroll: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/07_scroll.png', import.meta.url).href),
-	waSceneMgLedge: scene(new URL('../../assets/sprites/wildAlchemyScene/mg/07_table_ledge.png', import.meta.url).href),
+	// ── MG: the beach court by day (Tan Lines batch D, 12-17). Object PNGs are
+	// 1.5x their size on the 1920 plate: sceneLayout.json draws them at s <= 0.67.
+	// The right-hand palm of the brief was dropped (it stood behind the cast).
+	waSceneMgBase: scene(new URL('../../assets/sprites/tanLinesScene/mg/base.jpg', import.meta.url).href),
+	tlSceneMgPalmTrunkL: scene(new URL('../../assets/sprites/tanLinesScene/mg/palm_trunk_l.png', import.meta.url).href),
+	tlSceneMgPalmCrownL: scene(new URL('../../assets/sprites/tanLinesScene/mg/palm_crown_l.png', import.meta.url).href),
+	tlSceneMgPole: scene(new URL('../../assets/sprites/tanLinesScene/mg/pole.png', import.meta.url).href),
+	tlSceneMgFlagCoral: scene(new URL('../../assets/sprites/tanLinesScene/mg/flag_coral.png', import.meta.url).href),
+	tlSceneMgFlagTeal: scene(new URL('../../assets/sprites/tanLinesScene/mg/flag_teal.png', import.meta.url).href),
+	tlSceneMgFlagYellow: scene(new URL('../../assets/sprites/tanLinesScene/mg/flag_yellow.png', import.meta.url).href),
+	tlSceneMgCloudL: scene(new URL('../../assets/sprites/tanLinesScene/mg/cloud_l.png', import.meta.url).href),
+	tlSceneMgCloudM: scene(new URL('../../assets/sprites/tanLinesScene/mg/cloud_m.png', import.meta.url).href),
+	tlSceneMgCloudS: scene(new URL('../../assets/sprites/tanLinesScene/mg/cloud_s.png', import.meta.url).href),
+	tlSceneMgGullUp: scene(new URL('../../assets/sprites/tanLinesScene/mg/gull_up.png', import.meta.url).href),
+	tlSceneMgGullLevel: scene(new URL('../../assets/sprites/tanLinesScene/mg/gull_level.png', import.meta.url).href),
 
-	// ── FG: the tower top ───────────────────────────────────────────────────
-	waSceneFgBase: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/00_base.jpg', import.meta.url).href),
-	waSceneFgMoon: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/01_moon_full.png', import.meta.url).href),
-	waSceneFgMeteor: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/01_meteor.png', import.meta.url).href),
-	waSceneFgStar: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/01_star.png', import.meta.url).href),
-	waSceneFgAltar: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/02_altar.png', import.meta.url).href),
-	waSceneFgBalustradeL: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/02_balustrade_left.png', import.meta.url).href),
-	waSceneFgBalustradeR: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/02_balustrade_right.png', import.meta.url).href),
-	waSceneFgBrazierL: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/03_brazier_left.png', import.meta.url).href),
-	waSceneFgBrazierR: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/03_brazier_right.png', import.meta.url).href),
-	waSceneFgBrazierFlameL: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/03_brazier_flame_left.png', import.meta.url).href),
-	waSceneFgBrazierFlameR: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/03_brazier_flame_right.png', import.meta.url).href),
-	waSceneFgAltarSmoke: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/04_altar_smoke.png', import.meta.url).href),
-	waSceneFgStar4: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/05_star_4pt.png', import.meta.url).href),
-	waSceneFgStar8: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/05_star_8pt.png', import.meta.url).href),
-	waSceneFgStarDash: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/05_star_dash.png', import.meta.url).href),
-	waSceneFgStarDot: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/05_star_dot.png', import.meta.url).href),
-	waSceneFgPennant: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/06_pennant.png', import.meta.url).href),
-	waSceneFgChime: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/06_wind_chime.png', import.meta.url).href),
-	waSceneFgRaven: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/07_raven_on_perch.png', import.meta.url).href),
+	// ── FG: the same court at night, floodlit, fireworks over the sea ───────
+	waSceneFgBase: scene(new URL('../../assets/sprites/tanLinesScene/fg/base.jpg', import.meta.url).href),
+	tlSceneFgMoon: scene(new URL('../../assets/sprites/tanLinesScene/fg/moon.png', import.meta.url).href),
+	tlSceneFgBurstCoral: scene(new URL('../../assets/sprites/tanLinesScene/fg/burst_coral.png', import.meta.url).href),
+	tlSceneFgBurstTeal: scene(new URL('../../assets/sprites/tanLinesScene/fg/burst_teal.png', import.meta.url).href),
+	tlSceneFgBurstYellow: scene(new URL('../../assets/sprites/tanLinesScene/fg/burst_yellow.png', import.meta.url).href),
+	tlSceneFgStar4: scene(new URL('../../assets/sprites/tanLinesScene/fg/star4.png', import.meta.url).href),
+	tlSceneFgStar8: scene(new URL('../../assets/sprites/tanLinesScene/fg/star8.png', import.meta.url).href),
+	tlSceneFgStarDot: scene(new URL('../../assets/sprites/tanLinesScene/fg/star_dot.png', import.meta.url).href),
+	tlSceneFgStarDash: scene(new URL('../../assets/sprites/tanLinesScene/fg/star_dash.png', import.meta.url).href),
+	tlSceneFgCrowdDown: scene(new URL('../../assets/sprites/tanLinesScene/fg/crowd_down.png', import.meta.url).href),
+	tlSceneFgCrowdUp: scene(new URL('../../assets/sprites/tanLinesScene/fg/crowd_up.png', import.meta.url).href),
 
 	// ── frames ──────────────────────────────────────────────────────────────
 	waBoardFrame: scene(new URL('../../assets/sprites/tanLinesHud/board.png', import.meta.url).href),

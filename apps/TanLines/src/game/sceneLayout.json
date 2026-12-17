@@ -1,323 +1,432 @@
 {
-	"_doc": "Wild Alchemy backdrop composition (SPEC §3.1). Plate coordinates: both scenes are laid out on a 1920x1080 canvas (the FG plate is delivered at 1672x941 and drawn scaled to it). The objects were delivered without placement data; every x/y/s below was set by hand against the plates and the desktop / 4:3 / portrait screenshots. ax/ay = anchor (the pivot for swing/flicker). s = scale of the native PNG. only: 'land' | 'port' limits a layer to one orientation. Motions are implemented in components/SceneLife.svelte. edgeAnchor (scene): on a narrower-than-16:9 landscape screen the plate is cropped at both sides; with edgeAnchor the side objects slide in by the crop so they stay at the screen edges (FG: open sky, nothing on the plate to stay registered to). MG keeps its objects registered to the plate's niche and window. Cast band (landscape, 2026-11-11): nothing is placed where the cast stands — plate x > ~1470 below y ~270 (MG, cast close to the board) / x > ~1620 (FG, past the ladder); only the paper wash is there.",
+	"_doc": "Tan Lines backdrop composition (batch D, 12-17; art/2026-12-17-batch1/tools/export_D.py). Plate coordinates on the 1920x1080 canvas. The board covers plate x 535-1385 in every landscape window (it is height-limited, the plate is height-fitted); the visible left strip starts at x 28 (16:9) / 121 (16:10) / 261 (4:3), the right strip ends at 1892 / 1800 / 1659; the cast stands at ~1460-1770 from y ~170 down. Portrait shows x 717-1201: sky y 15-282 above the board (logo left, cast right; FG: the HUD block left), sand y 717-885 below it. FG keeps the left strip clear (the ladder column, 12-17 option B): its only life there is the floodlight glow at the far edge. under: drawn below the cast-band wash (anything that passes behind the cast is knocked back with the plate). wash: the wash colour of the scene. Object PNGs are 1.5x their plate size; s scales the native PNG. ax/ay = anchor (the pivot for swing/flutter). only: 'land' | 'port'. Motions: components/SceneLife.svelte (drift = clouds, fly = gull, burst = fireworks, crowd = stand cheering, halo = floodlight).",
 	"mg": {
 		"base": "waSceneMgBase",
 		"edgeAnchor": false,
 		"layers": [
 			{
-				"key": "waSceneMgMoon",
-				"x": 1786,
-				"y": 236,
-				"ax": 0.5,
-				"ay": 0.5,
-				"s": 0.3,
+				"key": "tlSceneMgCloudL",
+				"x": 120,
+				"y": 82,
+				"s": 0.5,
 				"only": "land",
+				"under": true,
 				"motion": {
-					"type": "glow",
-					"period": 4.2,
-					"tint": 16774616
-				}
-			},
-			{
-				"key": "waSceneMgHerbs",
-				"x": 40,
-				"y": 50,
-				"ax": 0.5,
-				"ay": 0,
-				"s": 0.36,
-				"only": "land",
-				"motion": {
-					"type": "swing",
-					"amp": 2.6,
-					"period": 2.4,
-					"phase": 0.3
-				}
-			},
-			{
-				"key": "waSceneMgLantern",
-				"x": 412,
-				"y": 40,
-				"ax": 0.5,
-				"ay": 0,
-				"s": 0.48,
-				"only": "land",
-				"motion": {
-					"type": "swing",
-					"amp": 3.2,
-					"period": 2.1,
-					"phase": 1.7,
-					"glowAt": [
-						0.5,
-						0.86
+					"type": "drift",
+					"speed": 9,
+					"zone": [
+						-380,
+						760
 					],
-					"glowSize": 110
+					"period": 7,
+					"phase": 0,
+					"amp": 3
 				}
 			},
 			{
-				"key": "waSceneMgPendulum",
-				"x": 1508,
-				"y": -74,
-				"ax": 0.5,
-				"ay": 0,
-				"s": 0.42,
+				"key": "tlSceneMgCloudM",
+				"x": -120,
+				"y": 165,
+				"s": 0.45,
 				"only": "land",
+				"under": true,
 				"motion": {
-					"type": "swing",
-					"amp": 7,
-					"period": 2.0,
-					"phase": 0
+					"type": "drift",
+					"speed": 11,
+					"zone": [
+						-380,
+						760
+					],
+					"period": 6,
+					"phase": 0.4,
+					"amp": 3
 				}
 			},
 			{
-				"key": "waSceneMgSteam",
-				"x": 118,
-				"y": 318,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.17,
+				"key": "tlSceneMgCloudS",
+				"x": 430,
+				"y": 225,
+				"s": 0.5,
 				"only": "land",
+				"under": true,
 				"motion": {
-					"type": "rise",
-					"period": 3.6,
-					"dist": 60,
-					"copies": 2,
-					"alpha": 0.8
+					"type": "drift",
+					"speed": 13,
+					"zone": [
+						-380,
+						760
+					],
+					"period": 5,
+					"phase": 0.7,
+					"amp": 3
 				}
 			},
 			{
-				"key": "waSceneMgCauldron",
-				"x": 118,
-				"y": 421,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.29,
-				"only": "land"
+				"key": "tlSceneMgCloudM",
+				"x": 1520,
+				"y": 92,
+				"s": 0.5,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "drift",
+					"speed": 10,
+					"zone": [
+						1180,
+						2300
+					],
+					"period": 7,
+					"phase": 0.2,
+					"amp": 3
+				}
 			},
 			{
-				"key": "bubbles",
-				"x": 118,
-				"y": 322,
+				"key": "tlSceneMgCloudS",
+				"x": 1980,
+				"y": 240,
+				"s": 0.5,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "drift",
+					"speed": 14,
+					"zone": [
+						1180,
+						2300
+					],
+					"period": 6,
+					"phase": 0.6,
+					"amp": 3
+				}
+			},
+			{
+				"key": "gull",
 				"only": "land",
 				"motion": {
-					"type": "bubbles",
+					"type": "fly",
 					"keys": [
-						"waSceneMgBubbleS",
-						"waSceneMgBubbleM",
-						"waSceneMgBubbleL"
+						"tlSceneMgGullUp",
+						"tlSceneMgGullLevel"
 					],
-					"count": 4,
-					"period": 3.0,
-					"dist": 70,
-					"spread": 44,
-					"s": [
-						0.05,
-						0.1
-					]
-				}
-			},
-			{
-				"key": "waSceneMgCandlestick1",
-				"x": 282,
-				"y": 421,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.34,
-				"only": "land"
-			},
-			{
-				"key": "waSceneMgFlame1",
-				"x": 283,
-				"y": 290,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.22,
-				"only": "land",
-				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0
-				}
-			},
-			{
-				"key": "waSceneMgBooks",
-				"x": 118,
-				"y": 561,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.38,
-				"only": "land"
-			},
-			{
-				"key": "waSceneMgCandlestick2",
-				"x": 282,
-				"y": 561,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.34,
-				"only": "land"
-			},
-			{
-				"key": "waSceneMgFlame2",
-				"x": 283,
-				"y": 430,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.22,
-				"only": "land",
-				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0.37
-				}
-			},
-			{
-				"key": "waSceneMgCandlestick1",
-				"x": 764,
-				"y": 845,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.24,
-				"only": "port"
-			},
-			{
-				"key": "waSceneMgFlame1",
-				"x": 765,
-				"y": 752,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.17,
-				"only": "port",
-				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0
-				}
-			},
-			{
-				"key": "waSceneMgCandlestick3",
-				"x": 1156,
-				"y": 845,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.24,
-				"only": "port"
-			},
-			{
-				"key": "waSceneMgFlame3",
-				"x": 1157,
-				"y": 752,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.17,
-				"only": "port",
-				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0.45
-				}
-			},
-			{
-				"key": "dust",
-				"only": "both",
-				"motion": {
-					"type": "dust",
-					"keys": [
-						"waSceneMgDustDot",
-						"waSceneMgDustFleck",
-						"waSceneMgDustDiamond",
-						"waSceneMgDustSpeck"
-					],
-					"count": 22,
 					"zones": [
 						[
-							0,
-							60,
-							470,
-							900
-						],
-						[
-							1460,
-							110,
-							1920,
-							250
-						],
-						[
-							720,
-							60,
-							950,
-							280
+							640,
+							250,
+							-120,
+							292
 						]
 					],
-					"s": [
-						0.32,
-						0.6
+					"every": [
+						9,
+						16
 					],
-					"speed": [
+					"speed": 150,
+					"s": 0.55
+				}
+			},
+			{
+				"key": "gull",
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "fly",
+					"keys": [
+						"tlSceneMgGullUp",
+						"tlSceneMgGullLevel"
+					],
+					"zones": [
+						[
+							2000,
+							118,
+							1300,
+							168
+						]
+					],
+					"every": [
+						13,
+						21
+					],
+					"speed": 140,
+					"s": 0.5
+				}
+			},
+			{
+				"key": "tlSceneMgPalmTrunkL",
+				"x": 400,
+				"y": 575,
+				"ax": 0.65,
+				"ay": 1,
+				"s": 0.5,
+				"only": "land"
+			},
+			{
+				"key": "tlSceneMgPalmCrownL",
+				"x": 410,
+				"y": 158,
+				"ax": 0.5,
+				"ay": 0.555,
+				"s": 0.5,
+				"only": "land",
+				"motion": {
+					"type": "swing",
+					"amp": 2.2,
+					"period": 3.4,
+					"phase": 0.1
+				}
+			},
+			{
+				"key": "tlSceneMgPole",
+				"x": 175,
+				"y": 322,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.6,
+				"only": "land"
+			},
+			{
+				"key": "tlSceneMgFlagCoral",
+				"x": 178,
+				"y": 166,
+				"ax": 0,
+				"ay": 0.5,
+				"s": 0.6,
+				"only": "land",
+				"motion": {
+					"type": "flutter",
+					"period": 0.9,
+					"phase": 0.2
+				}
+			},
+			{
+				"key": "tlSceneMgPole",
+				"x": 1432,
+				"y": 472,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.6,
+				"only": "land",
+				"under": true
+			},
+			{
+				"key": "tlSceneMgFlagYellow",
+				"x": 1435,
+				"y": 316,
+				"ax": 0,
+				"ay": 0.5,
+				"s": 0.6,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "flutter",
+					"period": 1.0,
+					"phase": 0.6
+				}
+			},
+			{
+				"key": "tlSceneMgCloudL",
+				"x": 820,
+				"y": 62,
+				"s": 0.45,
+				"only": "port",
+				"under": true,
+				"motion": {
+					"type": "drift",
+					"speed": 8,
+					"zone": [
+						560,
+						1360
+					],
+					"period": 7,
+					"phase": 0,
+					"amp": 3
+				}
+			},
+			{
+				"key": "tlSceneMgCloudS",
+				"x": 1150,
+				"y": 212,
+				"s": 0.45,
+				"only": "port",
+				"under": true,
+				"motion": {
+					"type": "drift",
+					"speed": 11,
+					"zone": [
+						560,
+						1360
+					],
+					"period": 6,
+					"phase": 0.5,
+					"amp": 3
+				}
+			},
+			{
+				"key": "gull",
+				"only": "port",
+				"under": true,
+				"motion": {
+					"type": "fly",
+					"keys": [
+						"tlSceneMgGullUp",
+						"tlSceneMgGullLevel"
+					],
+					"zones": [
+						[
+							1260,
+							48,
+							660,
+							84
+						]
+					],
+					"every": [
 						10,
-						22
+						18
 					],
-					"alpha": [
-						0.45,
-						0.85
-					]
+					"speed": 120,
+					"s": 0.45
+				}
+			},
+			{
+				"key": "tlSceneMgPole",
+				"x": 779,
+				"y": 862,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.4,
+				"only": "port"
+			},
+			{
+				"key": "tlSceneMgFlagCoral",
+				"x": 781,
+				"y": 758,
+				"ax": 0,
+				"ay": 0.5,
+				"s": 0.4,
+				"only": "port",
+				"motion": {
+					"type": "flutter",
+					"period": 0.9,
+					"phase": 0.1
+				}
+			},
+			{
+				"key": "tlSceneMgPole",
+				"x": 1170,
+				"y": 862,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.4,
+				"only": "port"
+			},
+			{
+				"key": "tlSceneMgFlagTeal",
+				"x": 1168,
+				"y": 758,
+				"ax": 0,
+				"ay": 0.5,
+				"s": 0.4,
+				"fx": true,
+				"only": "port",
+				"motion": {
+					"type": "flutter",
+					"period": 1.0,
+					"phase": 0.5
 				}
 			}
 		]
 	},
 	"fg": {
 		"base": "waSceneFgBase",
-		"edgeAnchor": true,
+		"edgeAnchor": false,
+		"wash": 14082025,
 		"layers": [
 			{
-				"key": "meteor",
-				"only": "both",
+				"key": "fxGlow",
+				"x": 57,
+				"y": 62,
 				"motion": {
-					"type": "meteor",
-					"keyName": "waSceneFgMeteor",
-					"every": [
-						8,
-						15
-					],
-					"dur": 0.9,
-					"s": 0.42,
-					"zones": [
-						[
-							260,
-							50,
-							470,
-							190
-						],
-						[
-							760,
-							60,
-							940,
-							150
-						]
-					]
-				}
+					"type": "halo",
+					"glowSize": 300,
+					"tint": 16773576,
+					"alpha": 0.45,
+					"period": 3.1,
+					"phase": 0
+				},
+				"only": "land"
 			},
 			{
-				"key": "waSceneFgMoon",
-				"x": 78,
-				"y": 142,
-				"ax": 0.5,
-				"ay": 0.5,
-				"s": 0.28,
+				"key": "fxGlow",
+				"x": 1865,
+				"y": 62,
+				"motion": {
+					"type": "halo",
+					"glowSize": 300,
+					"tint": 16773576,
+					"alpha": 0.45,
+					"period": 3.1,
+					"phase": 0.5
+				},
+				"only": "land"
+			},
+			{
+				"key": "tlSceneFgMoon",
+				"x": 1442,
+				"y": 118,
+				"s": 0.5,
 				"only": "land",
+				"under": true,
 				"motion": {
 					"type": "glow",
-					"period": 4.6,
-					"tint": 16774616
+					"period": 5,
+					"tint": 16774104
 				}
 			},
 			{
-				"key": "waSceneFgStar",
-				"x": 1810,
-				"y": 212,
-				"ax": 0.5,
-				"ay": 0.5,
-				"s": 0.34,
+				"key": "tlSceneFgStar4",
+				"x": 1522,
+				"y": 40,
+				"s": 0.5,
 				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "twinkle",
+					"period": 2.6,
+					"phase": 0
+				}
+			},
+			{
+				"key": "tlSceneFgStar8",
+				"x": 1476,
+				"y": 252,
+				"s": 0.45,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "twinkle",
+					"period": 2.6,
+					"phase": 0.35
+				}
+			},
+			{
+				"key": "tlSceneFgStar4",
+				"x": 1862,
+				"y": 218,
+				"s": 0.4,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "twinkle",
+					"period": 2.6,
+					"phase": 0.7
+				}
+			},
+			{
+				"key": "tlSceneFgStarDot",
+				"x": 1700,
+				"y": 150,
+				"s": 0.6,
+				"only": "land",
+				"under": true,
 				"motion": {
 					"type": "twinkle",
 					"period": 2.6,
@@ -325,178 +434,139 @@
 				}
 			},
 			{
-				"key": "waSceneFgChime",
-				"x": 212,
-				"y": 40,
-				"ax": 0.5,
-				"ay": 0,
-				"s": 0.28,
+				"key": "fireworks",
 				"only": "land",
+				"under": true,
 				"motion": {
-					"type": "swing",
-					"amp": 4.5,
-					"period": 1.8,
-					"phase": 0.9
-				}
-			},
-			{
-				"key": "waSceneFgPennant",
-				"x": -8,
-				"y": 250,
-				"ax": 0.06,
-				"ay": 0.14,
-				"s": 0.36,
-				"only": "land",
-				"motion": {
-					"type": "flutter",
-					"period": 2.2,
-					"phase": 0
-				}
-			},
-			{
-				"key": "waSceneFgBalustradeL",
-				"x": -10,
-				"y": 905,
-				"ax": 0,
-				"ay": 1,
-				"s": 0.55,
-				"only": "land"
-			},
-			{
-				"key": "waSceneFgBrazierFlameL",
-				"x": 338,
-				"y": 845,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.26,
-				"only": "land",
-				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0.15
-				}
-			},
-			{
-				"key": "waSceneFgBrazierL",
-				"x": 338,
-				"y": 905,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.3,
-				"only": "land"
-			},
-			{
-				"key": "waSceneFgRaven",
-				"x": 100,
-				"y": 748,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.2,
-				"only": "land",
-				"motion": {
-					"type": "perch",
+					"type": "burst",
+					"keys": [
+						"tlSceneFgBurstCoral",
+						"tlSceneFgBurstTeal",
+						"tlSceneFgBurstYellow"
+					],
+					"zones": [
+						[
+							1420,
+							20,
+							1880,
+							130
+						]
+					],
+					"count": 2,
 					"every": [
-						7,
+						2.2,
+						4.5
+					],
+					"s": [
+						0.42,
+						0.6
+					],
+					"dur": 2.6
+				}
+			},
+			{
+				"key": "tlSceneFgCrowdDown",
+				"x": 1690,
+				"y": 528,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.667,
+				"only": "land",
+				"under": true,
+				"motion": {
+					"type": "crowd",
+					"keys": [
+						"tlSceneFgCrowdDown",
+						"tlSceneFgCrowdUp"
+					],
+					"every": [
+						6,
 						11
+					],
+					"hold": [
+						1.4,
+						2.4
 					]
 				}
 			},
 			{
-				"key": "waSceneFgBrazierFlameL",
-				"x": 772,
-				"y": 790,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.15,
+				"key": "tlSceneFgStar4",
+				"x": 762,
+				"y": 40,
+				"s": 0.4,
 				"only": "port",
+				"under": true,
 				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0.15
+					"type": "twinkle",
+					"period": 2.6,
+					"phase": 0
 				}
 			},
 			{
-				"key": "waSceneFgBrazierL",
-				"x": 772,
-				"y": 845,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.18,
-				"only": "port"
-			},
-			{
-				"key": "waSceneFgBrazierFlameR",
-				"x": 1148,
-				"y": 790,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.15,
+				"key": "tlSceneFgStar8",
+				"x": 1182,
+				"y": 150,
+				"s": 0.4,
 				"only": "port",
+				"under": true,
 				"motion": {
-					"type": "flicker",
-					"period": 1.0,
-					"phase": 0.6
+					"type": "twinkle",
+					"period": 2.6,
+					"phase": 0.5
 				}
 			},
 			{
-				"key": "waSceneFgBrazierR",
-				"x": 1148,
-				"y": 845,
-				"ax": 0.5,
-				"ay": 1,
-				"s": 0.18,
-				"only": "port"
-			},
-			{
-				"key": "stars",
-				"only": "both",
+				"key": "fireworks",
+				"only": "port",
+				"under": true,
 				"motion": {
-					"type": "dust",
-					"twinkle": true,
+					"type": "burst",
 					"keys": [
-						"waSceneFgStarDot",
-						"waSceneFgStar4",
-						"waSceneFgStarDash",
-						"waSceneFgStar8"
+						"tlSceneFgBurstCoral",
+						"tlSceneFgBurstTeal",
+						"tlSceneFgBurstYellow"
 					],
-					"count": 16,
 					"zones": [
 						[
-							0,
-							520,
-							170,
-							720
-						],
-						[
-							170,
-							50,
-							470,
-							220
-						],
-						[
-							1580,
-							130,
-							1920,
-							250
-						],
-						[
-							720,
-							60,
-							950,
-							280
+							760,
+							30,
+							1160,
+							120
 						]
 					],
+					"count": 1,
+					"every": [
+						3,
+						6
+					],
 					"s": [
-						0.18,
-						0.38
+						0.32,
+						0.45
 					],
-					"speed": [
-						4,
-						9
+					"dur": 2.6
+				}
+			},
+			{
+				"key": "tlSceneFgCrowdDown",
+				"x": 960,
+				"y": 885,
+				"ax": 0.5,
+				"ay": 1,
+				"s": 0.6,
+				"only": "port",
+				"motion": {
+					"type": "crowd",
+					"keys": [
+						"tlSceneFgCrowdDown",
+						"tlSceneFgCrowdUp"
 					],
-					"alpha": [
-						0.55,
-						0.95
+					"every": [
+						6,
+						11
+					],
+					"hold": [
+						1.4,
+						2.4
 					]
 				}
 			}
