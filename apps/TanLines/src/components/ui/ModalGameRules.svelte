@@ -42,18 +42,17 @@
 	const G = gameRulesText(lang, T, social);
 
 	// Controls guide, in the order the controls sit on the bet bar (bar v3,
-	// ui/MummyBar.svelte, 2026-11-11): the buy tile, then along the console the
-	// menu bars and the menu panel's rows, BALANCE / WIN, the BET box and its
-	// arrows, Spin, and Auto Spin over Turbo. Each row shows the control as the
-	// bar draws it (ui/BarIcon.svelte), so a player matches what they read to
-	// what they see; every pressable control is listed (house-rules D2 item 9:
-	// the old guide still showed the shared bar's icons and promised autoplay
-	// stop conditions this bar does not have).
-	type BarKind = 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'step' | 'spin' | 'auto' | 'turbo';
+	// ui/MummyBar.svelte; Tan Lines 12-17): the BUY BONUS plate, then along the
+	// console the menu button and the menu panel's rows, BALANCE / WIN, − / BET
+	// / +, Spin, Auto Spin and Turbo. Each row shows the control as the bar draws
+	// it (ui/BarIcon.svelte, from the bar's own kit), so a player matches what
+	// they read to what they see; every pressable control is listed (house-rules
+	// D2 item 9).
+	type BarKind = 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'minus' | 'plus' | 'spin' | 'auto' | 'turbo';
 	const balanceLabel = i18nDerived.balance();
 	const betLabel = i18nDerived.betAmount();
 	const CONTROL_ICONS: Record<ControlKey, { kind: BarKind; label?: string }[]> = {
-		buy: [{ kind: 'buy' }],
+		buy: [{ kind: 'buy', label: i18nDerived.buyBonus() }],
 		menu: [{ kind: 'menu' }],
 		info: [{ kind: 'info' }],
 		paytable: [{ kind: 'paytable' }],
@@ -61,16 +60,19 @@
 		sound: [{ kind: 'sfx' }, { kind: 'music' }],
 		readout: [{ kind: 'readout', label: balanceLabel }],
 		amount: [{ kind: 'bet', label: betLabel }],
-		stepper: [{ kind: 'step' }],
+		stepper: [{ kind: 'minus' }, { kind: 'plus' }],
 		spin: [{ kind: 'spin' }],
 		auto: [{ kind: 'auto' }],
 		turbo: [{ kind: 'turbo' }],
 	};
 	// The guide's texts name the bar's own labels and the autoplay panel's
-	// range ({balance} {win} {start} {info} {paytable} {settings} {min} {max}),
+	// range ({buy} {balance} {win} {bet} {start} {info} {paytable} {settings} {min} {max}),
 	// read from where the bar reads them so the two cannot disagree.
 	const rounds = AUTO_ROUNDS.map(Number).filter((n) => Number.isFinite(n));
 	const fillIn: Record<string, string> = {
+		// {buy} / {bet}: the BUY BONUS and BET plates' own words (social: PLAY BONUS / AMOUNT)
+		buy: i18nDerived.buyBonus(),
+		bet: betLabel,
 		balance: balanceLabel,
 		win: i18nDerived.win(),
 		start: gameText('start'),
@@ -175,7 +177,7 @@
 						<li>
 							<span class="wp-control-icons" aria-hidden="true">
 								{#each control.icons as icon, i (i)}
-									<span class={icon.kind === 'readout' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
+									<span class={icon.kind === 'readout' || icon.kind === 'buy' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
 										><BarIcon kind={icon.kind} label={icon.label} /></span
 									>
 								{/each}
@@ -435,7 +437,7 @@
 		margin-top: -0.1rem;
 	}
 
-	/* the BALANCE readout is wider than it is tall: it takes the whole column */
+	/* the BUY BONUS plate and the BALANCE readout are wider than they are tall: they take the whole column */
 	.wp-bar-plate {
 		width: 4.6rem;
 	}

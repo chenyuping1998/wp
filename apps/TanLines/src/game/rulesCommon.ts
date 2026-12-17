@@ -8,8 +8,9 @@ import type { getSocialTerms } from './socialTerms';
  * feature entry, max win, the disclaimer), in every locale the UI ships (2026-10-13, P2-C — the
  * rules were English-only while the bet bar and the intro card followed ?lang=).
  *
- * Same file in CapoNostra, TurfWar and HardTime — change all three together.
- * Each game's own sections live in its game/rulesText.ts.
+ * Started as the file CapoNostra, TurfWar and HardTime share; Tan Lines' copy has its own controls guide (its bar
+ * v3 with the BUY BONUS plate and the boosts, 12-17), so it is no longer the same file. Each game's own sections
+ * live in its game/rulesText.ts.
  *
  * English is built from socialTerms, so social play keeps its vetted wording
  * word for word; social play is English-only (stateUrlDerived.lang() already
@@ -69,11 +70,18 @@ export type RulesVars = {
 };
 
 /**
- * The bet bar's controls in the order they sit on it (bar v3, ui/MummyBar.svelte:
- * the buy tile, then along the console the menu bars and the menu panel's rows,
- * BALANCE / WIN, the BET box and its arrows, Spin, Auto Spin over Turbo). Texts
- * may carry {balance} {win} {start} {info} {paytable} {settings} {min} {max},
- * filled by ui/ModalGameRules.svelte with the bar's own labels and round range.
+ * The bet bar's controls in the order they sit on it (bar v3, ui/MummyBar.svelte + mummyBarGeometry.ts):
+ *
+ *   landscape  BUY BONUS plate | console: menu · BALANCE · WIN · − · BET · + · Spin · Auto Spin · Turbo
+ *   portrait   menu · WIN · BUY BONUS / Auto Spin · − · Spin · + · Turbo / BALANCE · BET
+ *
+ * (the menu panel's rows follow the menu button). Each text says what the control looks like (shape and
+ * mark, not colour), where it sits in landscape and, in brackets, on tall screens. Texts may carry {buy}
+ * {balance} {win} {bet} {start} {info} {paytable} {settings} {min} {max}, filled by ui/ModalGameRules.svelte
+ * with the bar's own labels and round range. Feature and boost names (QUALIFIER, ROUND OF 16, DRAW,
+ * SEMIFINAL; WARM UP, POWER SERVE) stay in English in every language. The non-English look/position
+ * sentences are adapted from Fishnet Fatale's reviewed controls guide (12-17); the boost and ON-tile
+ * sentences are not yet reviewed by a native speaker.
  */
 export type ControlKey =
 	| 'buy'
@@ -151,11 +159,11 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	controls: {
 		buy: [
 			T.buyBonusName,
-			`The parchment tile at the left end of the bar, marked with a flask. Opens the feature menu, where either of the two free-spin features can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the top of that menu. It is dimmed while a round is playing and hidden during free spins.`,
+			`The flat plate with {buy} written on it, at the left end of the bar beside the console (on tall screens, at the top right, beside {win}). Opens the feature menu, where any of the four free-spin features — QUALIFIER, ROUND OF 16, DRAW or SEMIFINAL — can be ${T.bought} outright for the stated multiple of your ${T.bet}, and where either of two boosts, WARM UP or POWER SERVE, can be turned on for every spin until you turn it off. The ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed in that menu. The plate is dimmed while a round is playing and hidden during free spins. While a boost is on, the plate shows a small ON tile under its words; pressing it still opens the feature menu, where the boost is turned off or swapped for the other one.`,
 		],
 		menu: [
 			'Menu',
-			'The three bars at the left of the console. Opens a panel with {info}, {paytable} and {settings}, and two volume sliders. While the panel is open the bars show an X: press it again, press anywhere else or press Esc to close it.',
+			'The round button with three bars at the left end of the console (on tall screens, at the top left). Opens a panel with {info}, {paytable} and {settings}, and two volume sliders. While the panel is open the button shows an X: press it again, press anywhere else or press Esc to close it.',
 		],
 		info: ['Info', 'Opens these game rules.'],
 		settings: [
@@ -172,27 +180,27 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		],
 		readout: [
 			'Balance and win',
-			"{balance}, beside the menu bars, shows what you have. While a round has a win to show, {win} appears next to it and counts up to the round's total.",
+			'Two labelled plates right of the menu button: first {balance}, then {win} (on tall screens, {win} sits in the middle of the top row and {balance} at the bottom left). {balance} shows what you have. The {win} plate is always shown: when a round wins, the amount counts up as the wins are shown and the plate lights up; it goes back to zero when the next round starts.',
 		],
 		amount: [
 			social ? 'Amount' : 'Bet amount',
-			`The box on the console shows the current ${T.bet}; the line along its foot shows where it sits among the ${T.betLevels}. Press it to open the ${T.betMenu} beside it and choose any level directly.`,
+			`The plate labelled {bet} between the − and + buttons (on tall screens, at the bottom right) shows the current ${T.bet}; while a boost is on, it shows the ${T.cost} of each spin instead: your ${T.bet} times that boost's multiple. Press it to open the ${T.betMenu} beside it and choose any level directly.`,
 		],
 		stepper: [
 			'Decrease / increase',
-			`The two arrows right of that box step the ${T.bet} down or up one level per press.`,
+			`The round − and + buttons either side of that plate (on tall screens, either side of Spin) step the ${T.bet} down or up one level per press, through the available ${T.betLevels}. They are hidden during free spins.`,
 		],
 		spin: [
 			'Spin',
-			`The large round button near the right end of the console. Starts a round for the current ${T.bet}; the space bar does the same. Its arrows turn while the reels are moving — press it again then to bring them to rest early.`,
+			`The large round button right of the + button (on tall screens, in the middle of the button row). Starts a round for the current ${T.bet}; the space bar does the same. Its arrows turn while the reels are moving — press it again then to bring them to rest early.`,
 		],
 		auto: [
 			'Auto Spin',
-			'The upper small button at the right end of the console. Opens a panel to choose how many rounds to play automatically, from {min} up to {max} or unlimited (∞); pick a number, then press {start} or Spin. While it runs, Spin counts down the rounds left. Press Auto Spin or Spin again to stop.',
+			'The round button with the circular arrow and a play mark, right of Spin (on tall screens, the first button of the row, left of −). Opens a panel to choose how many rounds to play automatically, from {min} up to {max} or unlimited (∞); pick a number, then press {start} or Spin. While it runs, its face dims and Spin counts down the rounds left. Press Auto Spin or Spin again to stop.',
 		],
 		turbo: [
 			'Turbo',
-			'The lower small button at the right end of the console. Press it to turn turbo on (the button turns dark with a gold bolt): shorter spins and win presentations. Press it again to turn it off.',
+			'The round button with the lightning bolt at the right end of the console (on tall screens, right of the + button). Press it to turn turbo on (its face sinks dark): shorter spins and win presentations. Press it again to turn it off.',
 		],
 	},
 	skipNote: 'While a big win is being counted up, tapping anywhere skips to the final amount.',
@@ -239,11 +247,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Die Pergamentkachel am linken Ende der Leiste mit dem Kolben. Öffnet das Feature-Menü, in dem jedes der beiden Freispiel-Features direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist sie abgeblendet, in Freispielen ausgeblendet.',
+				'Die flache Platte mit der Aufschrift {buy} am linken Ende der Leiste, neben der Konsole (im Hochformat oben rechts, neben {win}). Öffnet das Feature-Menü: Dort kann jedes der vier Freispiel-Features – QUALIFIER, ROUND OF 16, DRAW oder SEMIFINAL – direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden, und einer der zwei Boosts, WARM UP oder POWER SERVE, lässt sich einschalten; er gilt dann für jeden Spin, bis Sie ihn ausschalten. Der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich in diesem Menü noch ändern. Während einer Runde ist die Platte abgeblendet, in Freispielen ausgeblendet. Solange ein Boost eingeschaltet ist, zeigt die Platte unter ihrer Aufschrift ein kleines ON-Feld; ein Druck darauf öffnet weiterhin das Feature-Menü, wo der Boost ausgeschaltet oder gegen den anderen getauscht wird.',
 			],
 			menu: [
 				'Menü',
-				'Die drei Balken links auf der Konsole. Öffnet ein Feld mit {info}, {paytable} und {settings} sowie zwei Lautstärkereglern. Solange es offen ist, zeigen die Balken ein X: erneut drücken, irgendwo anders drücken oder Esc schließt es.',
+				'Die runde Taste mit drei Balken am linken Ende der Konsole (im Hochformat oben links). Öffnet ein Feld mit {info}, {paytable} und {settings} sowie zwei Lautstärkereglern. Solange es offen ist, zeigt die Taste ein X: erneut drücken, irgendwo anders drücken oder Esc schließt es.',
 			],
 			info: ['Info', 'Öffnet diese Spielregeln.'],
 			settings: [
@@ -260,27 +268,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Guthaben und Gewinn',
-				'{balance} neben den Menübalken zeigt Ihr Guthaben. Hat eine Runde einen Gewinn, erscheint daneben {win} und zählt bis zur Gesamtsumme der Runde hoch.',
+				'Die zwei beschrifteten Anzeigefelder rechts neben der Menütaste: erst {balance}, dann {win} (im Hochformat steht {win} oben in der Mitte, {balance} unten links). {balance} zeigt Ihr Guthaben. Das Feld {win} ist immer zu sehen: Gewinnt eine Runde, zählt der Betrag hoch, während die Gewinne gezeigt werden, und das Feld leuchtet auf; mit Beginn der nächsten Runde steht es wieder auf null.',
 			],
 			amount: [
 				'Einsatzbetrag',
-				'Das Feld auf der Konsole zeigt den aktuellen Einsatz; die Linie an seinem unteren Rand zeigt, wo er unter den Einsatzstufen liegt. Drücken Sie darauf, um daneben das Einsatzmenü zu öffnen und direkt eine Stufe zu wählen.',
+				'Das Feld mit der Aufschrift {bet} zwischen den Tasten − und + (im Hochformat unten rechts) zeigt den aktuellen Einsatz; solange ein Boost eingeschaltet ist, zeigt es stattdessen den Preis pro Spin, also den Einsatz mal dem Vielfachen des Boosts. Drücken Sie darauf, um das Einsatzmenü daneben zu öffnen und direkt eine Stufe zu wählen.',
 			],
 			stepper: [
 				'Verringern / Erhöhen',
-				'Die zwei Pfeile rechts neben dem Feld senken oder erhöhen den Einsatz um eine Stufe pro Druck.',
+				'Die runden Tasten − und + links und rechts dieses Felds (im Hochformat links und rechts von Drehen) senken oder erhöhen den Einsatz um eine Stufe pro Druck. In Freispielen sind sie ausgeblendet.',
 			],
 			spin: [
 				'Drehen',
-				'Die große runde Taste nahe dem rechten Ende der Konsole. Startet eine Runde mit dem aktuellen Einsatz; die Leertaste bewirkt dasselbe. Während sich die Walzen drehen, drehen sich ihre Pfeile mit – ein erneuter Druck hält die Walzen dann vorzeitig an.',
+				'Die große runde Taste rechts neben der Taste + (im Hochformat in der Mitte der Tastenreihe). Startet eine Runde mit dem aktuellen Einsatz; die Leertaste bewirkt dasselbe. Während sich die Walzen drehen, drehen sich ihre Pfeile mit – ein erneuter Druck hält die Walzen dann vorzeitig an.',
 			],
 			auto: [
 				'Autospin',
-				'Die obere kleine Taste am rechten Ende der Konsole. Öffnet ein Feld, in dem Sie wählen, wie viele Runden automatisch gespielt werden: von {min} bis {max} oder unbegrenzt (∞); Anzahl wählen, dann {start} oder Drehen drücken. Während des Laufs zählt die Drehen-Taste die restlichen Runden herunter. Autospin oder Drehen erneut drücken beendet ihn.',
+				'Die runde Taste mit Kreispfeil und Abspielzeichen rechts neben Drehen (im Hochformat die erste Taste der Reihe, links von −). Öffnet ein Feld, in dem Sie wählen, wie viele Runden automatisch gespielt werden: von {min} bis {max} oder unbegrenzt (∞); Anzahl wählen, dann {start} oder Drehen drücken. Während des Laufs wird ihre Fläche gedämpft und Drehen zählt die restlichen Runden herunter. Autospin oder Drehen erneut drücken beendet ihn.',
 			],
 			turbo: [
 				'Turbo',
-				'Die untere kleine Taste am rechten Ende der Konsole. Ein Druck schaltet Turbo ein (die Taste wird dunkel mit goldenem Blitz): kürzere Drehungen und Gewinnanimationen. Ein weiterer Druck schaltet ihn aus.',
+				'Die runde Taste mit dem Blitz am rechten Ende der Konsole (im Hochformat rechts neben +). Ein Druck schaltet Turbo ein (ihre Fläche wird dunkel): kürzere Drehungen und Gewinnanimationen. Ein weiterer Druck schaltet ihn aus.',
 			],
 		},
 		skipNote:
@@ -324,11 +332,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bono',
-				'La ficha de pergamino del extremo izquierdo de la barra, con un matraz. Abre el menú de funciones, donde cualquiera de las dos funciones de giros gratis puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
+				'La placa plana con {buy} escrito, en el extremo izquierdo de la barra, junto a la consola (en pantallas verticales, arriba a la derecha, junto a {win}). Abre el menú de funciones, donde cualquiera de las cuatro funciones de giros gratis —QUALIFIER, ROUND OF 16, DRAW o SEMIFINAL— puede comprarse directamente por el múltiplo indicado de tu apuesta, y donde puede activarse uno de los dos potenciadores, WARM UP o POWER SERVE, que se aplica a cada giro hasta que lo desactives. El coste se muestra antes de confirmar y la apuesta aún puede cambiarse en ese menú. La placa se atenúa mientras se juega una ronda y se oculta durante los giros gratis. Mientras un potenciador está activado, la placa muestra una pequeña ficha ON bajo su texto; al pulsarla se sigue abriendo el menú de funciones, donde el potenciador se desactiva o se cambia por el otro.',
 			],
 			menu: [
 				'Menú',
-				'Las tres barras a la izquierda de la consola. Abre un panel con {info}, {paytable} y {settings}, y dos controles de volumen. Mientras está abierto, las barras muestran una X: púlsala de nuevo, pulsa en cualquier otro lugar o pulsa Esc para cerrarlo.',
+				'El botón redondo con tres barras en el extremo izquierdo de la consola (en pantallas verticales, arriba a la izquierda). Abre un panel con {info}, {paytable} y {settings}, y dos controles de volumen. Mientras está abierto, el botón muestra una X: púlsalo de nuevo, pulsa en cualquier otro lugar o pulsa Esc para cerrarlo.',
 			],
 			info: ['Info', 'Abre estas reglas del juego.'],
 			settings: [
@@ -345,27 +353,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Saldo y ganancia',
-				'{balance}, junto a las barras del menú, muestra lo que tienes. Cuando una ronda tiene una ganancia que mostrar, aparece {win} a su lado y cuenta hasta el total de la ronda.',
+				'Las dos placas rotuladas a la derecha del botón de menú: primero {balance}, luego {win} (en pantallas verticales, {win} va arriba en el centro y {balance}, abajo a la izquierda). {balance} muestra lo que tienes. La placa {win} siempre está visible: cuando una ronda gana, el importe sube a medida que se muestran las ganancias y la placa se ilumina; vuelve a cero al empezar la siguiente ronda.',
 			],
 			amount: [
 				'Importe de la apuesta',
-				'La casilla de la consola muestra la apuesta actual; la línea de su borde inferior indica dónde está entre los niveles de apuesta. Púlsala para abrir a su lado el menú de apuestas y elegir directamente cualquier nivel.',
+				'La placa rotulada {bet} entre los botones − y + (en pantallas verticales, abajo a la derecha) muestra la apuesta actual; mientras un potenciador está activado, muestra en su lugar el coste de cada giro, es decir, la apuesta por el múltiplo del potenciador. Púlsala para abrir el menú de apuestas a su lado y elegir cualquier nivel directamente.',
 			],
 			stepper: [
 				'Bajar / subir',
-				'Las dos flechas a la derecha de esa casilla bajan o suben la apuesta un nivel por pulsación.',
+				'Los botones redondos − y + a ambos lados de esa placa (en pantallas verticales, a ambos lados de Girar) bajan o suben la apuesta un nivel por pulsación. Se ocultan durante los giros gratis.',
 			],
 			spin: [
 				'Girar',
-				'El botón redondo grande cerca del extremo derecho de la consola. Inicia una ronda con la apuesta actual; la barra espaciadora hace lo mismo. Sus flechas giran mientras los carretes se mueven: púlsalo de nuevo entonces para detenerlos antes de tiempo.',
+				'El botón redondo grande a la derecha del botón + (en pantallas verticales, en el centro de la fila de botones). Inicia una ronda con la apuesta actual; la barra espaciadora hace lo mismo. Sus flechas giran mientras los carretes se mueven: púlsalo de nuevo entonces para detenerlos antes de tiempo.',
 			],
 			auto: [
 				'Giro automático',
-				'El botón pequeño superior del extremo derecho de la consola. Abre un panel para elegir cuántas rondas jugar automáticamente, de {min} a {max} o ilimitadas (∞); elige un número y pulsa {start} o Girar. Mientras dura, Girar cuenta las rondas que quedan. Pulsa Giro automático o Girar de nuevo para detenerlo.',
+				'El botón redondo con la flecha circular y el signo de reproducir, a la derecha de Girar (en pantallas verticales, el primer botón de la fila, a la izquierda de −). Abre un panel para elegir cuántas rondas jugar automáticamente, de {min} a {max} o ilimitadas (∞); elige un número y pulsa {start} o Girar. Mientras funciona, su cara se atenúa y Girar cuenta las rondas que quedan. Pulsa Giro automático o Girar de nuevo para detenerlo.',
 			],
 			turbo: [
 				'Turbo',
-				'El botón pequeño inferior del extremo derecho de la consola. Púlsalo para activar el turbo (el botón se oscurece con un rayo dorado): giros y presentaciones de ganancias más cortos. Púlsalo de nuevo para desactivarlo.',
+				'El botón redondo con el rayo en el extremo derecho de la consola (en pantallas verticales, a la derecha de +). Púlsalo para activar el turbo (su cara se oscurece): giros y presentaciones de ganancias más cortos. Púlsalo de nuevo para desactivarlo.',
 			],
 		},
 		skipNote: 'Mientras se cuenta una gran ganancia, tocar en cualquier lugar salta al importe final.',
@@ -409,11 +417,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'La tuile de parchemin à l\'extrémité gauche de la barre, marquée d\'un flacon. Ouvre le menu des fonctions, où l\'une ou l\'autre des deux fonctions de tours gratuits peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Elle est atténuée pendant une partie et masquée pendant les tours gratuits.',
+				'La plaque plate portant l’inscription {buy}, à l’extrémité gauche de la barre, à côté de la console (sur écran vertical, en haut à droite, à côté de {win}). Ouvre le menu des fonctions, où chacune des quatre fonctions de tours gratuits — QUALIFIER, ROUND OF 16, DRAW ou SEMIFINAL — peut être achetée directement pour le multiple indiqué de votre mise, et où l’un des deux boosts, WARM UP ou POWER SERVE, peut être activé pour chaque tour jusqu’à ce que vous le désactiviez. Le coût est affiché avant la confirmation et la mise peut encore être modifiée dans ce menu. La plaque est atténuée pendant une partie et masquée pendant les tours gratuits. Tant qu’un boost est activé, la plaque affiche une petite pastille ON sous son inscription ; un appui dessus ouvre toujours le menu des fonctions, où le boost se désactive ou s’échange contre l’autre.',
 			],
 			menu: [
 				'Menu',
-				'Les trois barres à gauche de la console. Ouvre un panneau avec {info}, {paytable} et {settings}, et deux curseurs de volume. Tant qu\'il est ouvert, les barres affichent un X : appuyez de nouveau dessus, appuyez ailleurs ou appuyez sur Échap pour le fermer.',
+				'Le bouton rond à trois barres à l’extrémité gauche de la console (sur écran vertical, en haut à gauche). Ouvre un panneau avec {info}, {paytable} et {settings}, ainsi que deux curseurs de volume. Tant qu’il est ouvert, le bouton affiche un X : appuyez de nouveau, appuyez ailleurs ou appuyez sur Échap pour le fermer.',
 			],
 			info: ['Info', 'Ouvre ces règles du jeu.'],
 			settings: [
@@ -430,27 +438,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Solde et gain',
-				'{balance}, à côté des barres du menu, indique ce que vous avez. Quand une partie a un gain à afficher, {win} apparaît à côté et compte jusqu\'au total de la partie.',
+				'Les deux plaques titrées à droite du bouton de menu : d’abord {balance}, puis {win} (sur écran vertical, {win} est en haut au centre et {balance} en bas à gauche). {balance} indique ce dont vous disposez. La plaque {win} est toujours affichée : quand une partie gagne, le montant augmente à mesure que les gains sont présentés et la plaque s’allume ; elle revient à zéro au début de la partie suivante.',
 			],
 			amount: [
 				'Montant de la mise',
-				'La case de la console affiche la mise actuelle ; la ligne au bas de la case indique sa place parmi les niveaux de mise. Appuyez dessus pour ouvrir à côté le menu des mises et choisir directement un niveau.',
+				'La plaque titrée {bet} entre les boutons − et + (sur écran vertical, en bas à droite) affiche la mise actuelle ; tant qu’un boost est activé, elle affiche à la place le coût de chaque tour, soit la mise multipliée par le coefficient du boost. Appuyez dessus pour ouvrir le menu des mises à côté et choisir directement un niveau.',
 			],
 			stepper: [
 				'Diminuer / augmenter',
-				'Les deux flèches à droite de cette case baissent ou augmentent la mise d\'un niveau par appui.',
+				'Les boutons ronds − et + de part et d’autre de cette plaque (sur écran vertical, de part et d’autre de Lancer) baissent ou augmentent la mise d’un niveau par appui. Ils sont masqués pendant les tours gratuits.',
 			],
 			spin: [
 				'Lancer',
-				'Le grand bouton rond près de l\'extrémité droite de la console. Lance une partie avec la mise actuelle ; la barre d\'espace fait de même. Ses flèches tournent pendant que les rouleaux bougent : appuyez de nouveau à ce moment-là pour les arrêter plus tôt.',
+				'Le grand bouton rond à droite du bouton + (sur écran vertical, au milieu de la rangée de boutons). Lance une partie avec la mise actuelle ; la barre d’espace fait de même. Ses flèches tournent pendant que les rouleaux bougent : appuyez de nouveau à ce moment-là pour les arrêter plus tôt.',
 			],
 			auto: [
 				'Jeu automatique',
-				'Le petit bouton du haut à l\'extrémité droite de la console. Ouvre un panneau pour choisir combien de parties jouer automatiquement, de {min} à {max} ou sans limite (∞) ; choisissez un nombre, puis appuyez sur {start} ou sur Lancer. Pendant le jeu automatique, Lancer décompte les parties restantes. Appuyez de nouveau sur Jeu automatique ou sur Lancer pour l\'arrêter.',
+				'Le bouton rond à flèche circulaire et signe lecture, à droite de Lancer (sur écran vertical, le premier bouton de la rangée, à gauche de −). Ouvre un panneau pour choisir combien de parties jouer automatiquement, de {min} à {max} ou sans limite (∞) ; choisissez un nombre, puis appuyez sur {start} ou Lancer. Pendant la série, sa face s’assombrit et Lancer décompte les parties restantes. Appuyez de nouveau sur Jeu automatique ou Lancer pour l’arrêter.',
 			],
 			turbo: [
 				'Turbo',
-				'Le petit bouton du bas à l\'extrémité droite de la console. Un appui active le turbo (le bouton devient sombre avec un éclair doré) : tours et présentations des gains plus courts. Un nouvel appui le désactive.',
+				'Le bouton rond à l’éclair à l’extrémité droite de la console (sur écran vertical, à droite de +). Un appui active le turbo (sa face s’assombrit) : tours et présentations des gains plus courts. Un nouvel appui le désactive.',
 			],
 		},
 		skipNote: 'Pendant le décompte d’un gros gain, toucher n’importe où passe directement au montant final.',
@@ -494,11 +502,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'O bloco de pergaminho na ponta esquerda da barra, com um frasco. Abre o menu de recursos, onde qualquer um dos dois recursos de rodadas grátis pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecido durante uma rodada e oculto durante as rodadas grátis.',
+				'A placa plana com {buy} escrito, na ponta esquerda da barra, ao lado do console (em telas verticais, no alto à direita, ao lado de {win}). Abre o menu de recursos, onde qualquer um dos quatro recursos de rodadas grátis — QUALIFIER, ROUND OF 16, DRAW ou SEMIFINAL — pode ser comprado diretamente pelo múltiplo indicado da sua aposta, e onde um dos dois reforços, WARM UP ou POWER SERVE, pode ser ligado para valer em cada giro até você desligá-lo. O custo é mostrado antes de confirmar e a aposta ainda pode ser alterada nesse menu. A placa fica esmaecida durante uma rodada e oculta durante as rodadas grátis. Enquanto um reforço está ligado, a placa mostra uma pequena etiqueta ON sob o texto; tocar nela continua abrindo o menu de recursos, onde o reforço é desligado ou trocado pelo outro.',
 			],
 			menu: [
 				'Menu',
-				'As três barras à esquerda do console. Abre um painel com {info}, {paytable} e {settings}, além de dois controles de volume. Enquanto o painel está aberto, as barras mostram um X: toque nele de novo, toque em qualquer outro lugar ou pressione Esc para fechar.',
+				'O botão redondo com três barras na ponta esquerda do console (em telas verticais, no alto à esquerda). Abre um painel com {info}, {paytable} e {settings}, além de dois controles de volume. Enquanto o painel está aberto, o botão mostra um X: toque nele de novo, toque em qualquer outro lugar ou pressione Esc para fechar.',
 			],
 			info: ['Info', 'Abre estas regras do jogo.'],
 			settings: [
@@ -515,27 +523,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Saldo e ganho',
-				'{balance}, ao lado das barras do menu, mostra o que você tem. Quando uma rodada tem um ganho a mostrar, {win} aparece ao lado e conta até o total da rodada.',
+				'As duas placas identificadas à direita do botão de menu: primeiro {balance}, depois {win} (em telas verticais, {win} fica no alto, ao centro, e {balance} embaixo à esquerda). {balance} mostra o que você tem. A placa {win} está sempre visível: quando uma rodada ganha, o valor sobe à medida que os ganhos são mostrados e a placa se acende; ela volta a zero quando a próxima rodada começa.',
 			],
 			amount: [
 				'Valor da aposta',
-				'A caixa no console mostra a aposta atual; a linha na base da caixa mostra onde ela está entre os níveis de aposta. Toque nela para abrir ao lado o menu de apostas e escolher qualquer nível diretamente.',
+				'A placa identificada como {bet} entre os botões − e + (em telas verticais, embaixo à direita) mostra a aposta atual; enquanto um reforço está ligado, mostra em vez disso o custo de cada giro, ou seja, a aposta vezes o múltiplo do reforço. Toque nela para abrir o menu de apostas ao lado e escolher qualquer nível diretamente.',
 			],
 			stepper: [
 				'Diminuir / aumentar',
-				'As duas setas à direita dessa caixa diminuem ou aumentam a aposta um nível por toque.',
+				'Os botões redondos − e + de cada lado dessa placa (em telas verticais, de cada lado de Girar) diminuem ou aumentam a aposta um nível por toque. Ficam ocultos durante as rodadas grátis.',
 			],
 			spin: [
 				'Girar',
-				'O botão redondo grande perto da ponta direita do console. Inicia uma rodada com a aposta atual; a barra de espaço faz o mesmo. Suas setas giram enquanto os rolos se movem: toque nele de novo nesse momento para pará-los antes.',
+				'O botão redondo grande à direita do botão + (em telas verticais, no meio da fileira de botões). Inicia uma rodada com a aposta atual; a barra de espaço faz o mesmo. Suas setas giram enquanto os rolos se movem: toque nele de novo nesse momento para pará-los antes.',
 			],
 			auto: [
 				'Giro automático',
-				'O botão pequeno de cima na ponta direita do console. Abre um painel para escolher quantas rodadas jogar automaticamente, de {min} a {max} ou ilimitadas (∞); escolha um número e toque em {start} ou Girar. Durante a execução, Girar mostra a contagem regressiva das rodadas restantes. Toque em Giro automático ou Girar de novo para parar.',
+				'O botão redondo com a seta circular e o sinal de play, à direita de Girar (em telas verticais, o primeiro botão da fileira, à esquerda de −). Abre um painel para escolher quantas rodadas jogar automaticamente, de {min} a {max} ou ilimitadas (∞); escolha um número e toque em {start} ou Girar. Enquanto funciona, sua face escurece e Girar mostra a contagem regressiva das rodadas restantes. Toque em Giro automático ou Girar de novo para parar.',
 			],
 			turbo: [
 				'Turbo',
-				'O botão pequeno de baixo na ponta direita do console. Toque para ligar o turbo (o botão fica escuro com um raio dourado): giros e apresentações de ganhos mais curtos. Toque de novo para desligar.',
+				'O botão redondo com o raio na ponta direita do console (em telas verticais, à direita de +). Toque para ligar o turbo (sua face escurece): giros e apresentações de ganhos mais curtos. Toque de novo para desligar.',
 			],
 		},
 		skipNote: 'Enquanto um grande ganho é contado, tocar em qualquer lugar pula para o valor final.',
@@ -579,11 +587,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Pergaminowy kafelek na lewym końcu paska, z kolbą. Otwiera menu funkcji, w którym każdą z dwóch funkcji darmowych obrotów można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniony, a w darmowych obrotach ukryty.',
+				'Płaska tabliczka z napisem {buy} na lewym końcu paska, obok konsoli (na ekranie pionowym u góry po prawej, obok {win}). Otwiera menu funkcji, w którym każdą z czterech funkcji darmowych obrotów — QUALIFIER, ROUND OF 16, DRAW lub SEMIFINAL — można kupić bezpośrednio za podaną wielokrotność zakładu, a jedno z dwóch wzmocnień, WARM UP lub POWER SERVE, można włączyć na każdy obrót, dopóki go nie wyłączysz. Koszt jest pokazywany przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy tabliczka jest przygaszona, a w darmowych obrotach ukryta. Gdy wzmocnienie jest włączone, tabliczka pokazuje pod napisem mały kafelek ON; naciśnięcie jej nadal otwiera menu funkcji, gdzie wzmocnienie się wyłącza lub zamienia na drugie.',
 			],
 			menu: [
 				'Menu',
-				'Trzy paski po lewej stronie konsoli. Otwiera panel z {info}, {paytable} i {settings} oraz dwoma suwakami głośności. Gdy panel jest otwarty, paski zmieniają się w X: naciśnij go ponownie, naciśnij w innym miejscu lub naciśnij Esc, aby go zamknąć.',
+				'Okrągły przycisk z trzema paskami na lewym końcu konsoli (na ekranie pionowym u góry po lewej). Otwiera panel z {info}, {paytable} i {settings} oraz dwoma suwakami głośności. Gdy panel jest otwarty, przycisk pokazuje X: naciśnij go ponownie, naciśnij w dowolnym innym miejscu lub naciśnij Esc, aby go zamknąć.',
 			],
 			info: ['Info', 'Otwiera te zasady gry.'],
 			settings: [
@@ -600,27 +608,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Saldo i wygrana',
-				'{balance} obok pasków menu pokazuje, ile masz. Gdy runda ma wygraną, obok pojawia się {win} i odlicza do sumy rundy.',
+				'Dwie podpisane tabliczki na prawo od przycisku menu: najpierw {balance}, potem {win} (na ekranie pionowym {win} jest u góry pośrodku, a {balance} na dole po lewej). {balance} pokazuje, ile masz. Tabliczka {win} jest zawsze widoczna: gdy runda wygrywa, kwota rośnie w miarę pokazywania wygranych, a tabliczka się podświetla; na początku następnej rundy wraca do zera.',
 			],
 			amount: [
 				'Kwota zakładu',
-				'Pole na konsoli pokazuje bieżący zakład; linia u jego dołu pokazuje, gdzie leży wśród poziomów zakładu. Naciśnij je, aby obok otworzyć menu zakładów i wybrać dowolny poziom bezpośrednio.',
+				'Tabliczka z napisem {bet} między przyciskami − i + (na ekranie pionowym na dole po prawej) pokazuje bieżący zakład; gdy wzmocnienie jest włączone, pokazuje zamiast tego koszt jednego obrotu, czyli zakład pomnożony przez krotność wzmocnienia. Naciśnij ją, aby otworzyć obok menu zakładów i wybrać dowolny poziom bezpośrednio.',
 			],
 			stepper: [
 				'Zmniejsz / zwiększ',
-				'Dwie strzałki po prawej od tego pola zmniejszają lub zwiększają zakład o jeden poziom na naciśnięcie.',
+				'Okrągłe przyciski − i + po obu stronach tej tabliczki (na ekranie pionowym po obu stronach przycisku Zakręć) zmniejszają lub zwiększają zakład o jeden poziom na naciśnięcie. W darmowych obrotach są ukryte.',
 			],
 			spin: [
 				'Zakręć',
-				'Duży okrągły przycisk przy prawym końcu konsoli. Rozpoczyna rundę za bieżący zakład; spacja działa tak samo. Gdy bębny się kręcą, jego strzałki się obracają — naciśnij go wtedy ponownie, aby zatrzymać je wcześniej.',
+				'Duży okrągły przycisk na prawo od przycisku + (na ekranie pionowym na środku rzędu przycisków). Rozpoczyna rundę za bieżący zakład; spacja działa tak samo. Gdy bębny się kręcą, jego strzałki się obracają — naciśnij go wtedy ponownie, aby zatrzymać je wcześniej.',
 			],
 			auto: [
 				'Autospin',
-				'Górny mały przycisk na prawym końcu konsoli. Otwiera panel wyboru liczby rund granych automatycznie: od {min} do {max} lub bez limitu (∞); wybierz liczbę, a potem naciśnij {start} lub Zakręć. W trakcie Zakręć odlicza pozostałe rundy. Naciśnij ponownie Autospin lub Zakręć, aby zakończyć.',
+				'Okrągły przycisk z okrągłą strzałką i znakiem odtwarzania, na prawo od Zakręć (na ekranie pionowym pierwszy przycisk w rzędzie, na lewo od −). Otwiera panel wyboru liczby rund rozgrywanych automatycznie: od {min} do {max} lub bez limitu (∞); wybierz liczbę, potem naciśnij {start} lub Zakręć. W trakcie jego tarcza jest przygaszona, a Zakręć odlicza pozostałe rundy. Naciśnij Autospin lub Zakręć ponownie, aby zatrzymać.',
 			],
 			turbo: [
 				'Turbo',
-				'Dolny mały przycisk na prawym końcu konsoli. Naciśnięcie włącza turbo (przycisk ciemnieje i ma złotą błyskawicę): krótsze obroty i prezentacje wygranych. Kolejne naciśnięcie je wyłącza.',
+				'Okrągły przycisk z błyskawicą na prawym końcu konsoli (na ekranie pionowym na prawo od +). Naciśnięcie włącza turbo (tarcza ciemnieje): krótsze obroty i prezentacje wygranych. Kolejne naciśnięcie je wyłącza.',
 			],
 		},
 		skipNote:
@@ -665,11 +673,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Пергаментная плитка на левом конце панели, с колбой. Открывает меню функций, где любую из двух функций бесплатных вращений можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
+				'Плоская табличка с надписью {buy} на левом конце панели, рядом с консолью (на вертикальном экране — вверху справа, рядом с {win}). Открывает меню функций, где любую из четырёх функций бесплатных вращений — QUALIFIER, ROUND OF 16, DRAW или SEMIFINAL — можно купить сразу за указанное кратное ставки, а одно из двух усилений, WARM UP или POWER SERVE, можно включить на каждое вращение, пока вы его не выключите. Стоимость показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда табличка приглушена, во время бесплатных вращений скрыта. Пока усиление включено, на табличке под надписью виден маленький значок ON; нажатие на неё по-прежнему открывает меню функций, где усиление выключается или меняется на другое.',
 			],
 			menu: [
 				'Меню',
-				'Три полоски в левой части консоли. Открывают панель с {info}, {paytable} и {settings}, а также двумя ползунками громкости. Пока панель открыта, полоски превращаются в X: нажмите на него ещё раз, нажмите в любом другом месте или нажмите Esc, чтобы закрыть её.',
+				'Круглая кнопка с тремя полосками на левом конце консоли (на вертикальном экране — вверху слева). Открывает панель с пунктами {info}, {paytable} и {settings} и двумя ползунками громкости. Пока панель открыта, на кнопке крестик: нажмите её снова, нажмите в любом другом месте или нажмите Esc, чтобы закрыть.',
 			],
 			info: ['Инфо', 'Открывает эти правила игры.'],
 			settings: [
@@ -686,27 +694,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Баланс и выигрыш',
-				'{balance} рядом с полосками меню показывает ваши средства. Когда в раунде есть выигрыш, рядом появляется {win} и отсчитывает сумму раунда.',
+				'Две подписанные таблички справа от кнопки меню: сначала {balance}, затем {win} (на вертикальном экране {win} — вверху по центру, {balance} — внизу слева). {balance} показывает, сколько у вас есть. Табличка {win} видна всегда: когда раунд выигрывает, сумма растёт по мере показа выигрышей, а табличка подсвечивается; с началом следующего раунда она снова на нуле.',
 			],
 			amount: [
 				'Размер ставки',
-				'Поле на консоли показывает текущую ставку; линия у его нижнего края показывает её место среди уровней ставки. Нажмите на него, чтобы рядом открылось меню ставок, и выберите любой уровень напрямую.',
+				'Табличка с надписью {bet} между кнопками − и + (на вертикальном экране — внизу справа) показывает текущую ставку; пока включено усиление, она показывает вместо этого стоимость одного вращения, то есть ставку, умноженную на кратность усиления. Нажмите на неё, чтобы открыть рядом меню ставок и сразу выбрать любой уровень.',
 			],
 			stepper: [
 				'Уменьшить / увеличить',
-				'Две стрелки справа от этого поля уменьшают или увеличивают ставку на один уровень за нажатие.',
+				'Круглые кнопки − и + по обе стороны этой таблички (на вертикальном экране — по обе стороны от кнопки «Вращение») уменьшают или увеличивают ставку на один уровень за нажатие. Во время бесплатных вращений они скрыты.',
 			],
 			spin: [
 				'Вращение',
-				'Большая круглая кнопка у правого края консоли. Запускает раунд с текущей ставкой; клавиша пробела делает то же самое. Пока барабаны крутятся, её стрелки вращаются — нажмите её ещё раз, чтобы остановить их раньше.',
+				'Большая круглая кнопка справа от кнопки + (на вертикальном экране — в середине ряда кнопок). Запускает раунд с текущей ставкой; клавиша пробела делает то же самое. Пока барабаны крутятся, её стрелки вращаются — нажмите её ещё раз, чтобы остановить их раньше.',
 			],
 			auto: [
 				'Автовращение',
-				'Верхняя маленькая кнопка на правом краю консоли. Открывает панель выбора числа раундов для автоматической игры: от {min} до {max} или без ограничения (∞); выберите число и нажмите {start} или «Вращение». Пока идёт автоигра, кнопка «Вращение» отсчитывает оставшиеся раунды. Нажмите «Автовращение» или «Вращение» ещё раз, чтобы остановить.',
+				'Круглая кнопка с круговой стрелкой и значком воспроизведения, справа от кнопки «Вращение» (на вертикальном экране — первая кнопка ряда, слева от −). Открывает панель выбора числа раундов для автоматической игры: от {min} до {max} или без ограничения (∞); выберите число и нажмите {start} или «Вращение». Пока идёт автоигра, кнопка приглушена, а кнопка «Вращение» отсчитывает оставшиеся раунды. Нажмите «Автовращение» или «Вращение» ещё раз, чтобы остановить.',
 			],
 			turbo: [
 				'Турбо',
-				'Нижняя маленькая кнопка на правом краю консоли. Нажатие включает турбо (кнопка темнеет, на ней золотая молния): вращения и показ выигрышей короче. Повторное нажатие выключает его.',
+				'Круглая кнопка с молнией на правом конце консоли (на вертикальном экране — справа от +). Нажатие включает турбо (кнопка темнеет): вращения и показ выигрышей короче. Повторное нажатие выключает его.',
 			],
 		},
 		skipNote: 'Пока подсчитывается крупный выигрыш, нажатие в любом месте сразу показывает итоговую сумму.',
@@ -750,11 +758,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucundaki, üzerinde bir şişe olan parşömen karo. Özellik menüsünü açar; iki ücretsiz dönüş özelliğinden herhangi biri bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
+				'Çubuğun sol ucunda, konsolun yanında duran ve üzerinde {buy} yazan düz plaka (dikey ekranlarda sağ üstte, {win} yanında). Özellik menüsünü açar; burada dört ücretsiz dönüş özelliğinden herhangi biri — QUALIFIER, ROUND OF 16, DRAW veya SEMIFINAL — bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir ve iki güçlendirmeden biri, WARM UP veya POWER SERVE, siz kapatana kadar her dönüşte geçerli olmak üzere açılabilir. Tutar onaydan önce gösterilir ve bahis o menüde hâlâ değiştirilebilir. Bir tur oynanırken plaka soluklaşır, ücretsiz dönüşlerde gizlenir. Bir güçlendirme açıkken plakada yazının altında küçük bir ON etiketi görünür; plakaya basmak yine özellik menüsünü açar ve güçlendirme orada kapatılır ya da diğeriyle değiştirilir.',
 			],
 			menu: [
 				'Menü',
-				'Konsolun solundaki üç çubuk. {info}, {paytable} ve {settings} ile iki ses kaydırıcısı içeren bir panel açar. Panel açıkken çubuklar X olur: kapatmak için ona yeniden basın, başka bir yere basın ya da Esc tuşuna basın.',
+				'Konsolun sol ucundaki üç çizgili yuvarlak düğme (dikey ekranlarda sol üstte). {info}, {paytable} ve {settings} ile iki ses kaydırıcısı içeren bir panel açar. Panel açıkken düğmede X görünür: kapatmak için yeniden basın, başka bir yere basın veya Esc tuşuna basın.',
 			],
 			info: ['Bilgi', 'Bu oyun kurallarını açar.'],
 			settings: ['Ayarlar', 'Ses kontrollerini açar: ana ses, müzik ve ses efektleri ayrı ayrı ayarlanır.'],
@@ -768,27 +776,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Bakiye ve kazanç',
-				'Menü çubuklarının yanındaki {balance} sahip olduğunuzu gösterir. Bir turda gösterilecek kazanç olduğunda yanında {win} belirir ve turun toplamına kadar sayar.',
+				'Menü düğmesinin sağındaki iki etiketli plaka: önce {balance}, sonra {win} (dikey ekranlarda {win} üstte ortada, {balance} sol altta). {balance} elinizdekini gösterir. {win} plakası her zaman görünür: bir tur kazandığında tutar kazançlar gösterildikçe artar ve plaka aydınlanır; sonraki tur başlayınca sıfıra döner.',
 			],
 			amount: [
 				'Bahis tutarı',
-				'Konsoldaki kutu mevcut bahsi gösterir; alt kenarındaki çizgi, bahis seviyeleri arasında nerede olduğunu gösterir. Yanında bahis menüsünü açıp herhangi bir seviyeyi doğrudan seçmek için ona basın.',
+				'− ve + düğmeleri arasındaki {bet} etiketli plaka (dikey ekranlarda sağ altta) geçerli bahsi gösterir; bir güçlendirme açıkken bunun yerine dönüş başına tutarı, yani bahsin güçlendirmenin katıyla çarpımını gösterir. Yanında bahis menüsünü açıp doğrudan bir seviye seçmek için ona basın.',
 			],
 			stepper: [
 				'Azalt / artır',
-				'Bu kutunun sağındaki iki ok, her basışta bahsi bir seviye azaltır veya artırır.',
+				'Bu plakanın iki yanındaki yuvarlak − ve + düğmeleri (dikey ekranlarda Döndür’ün iki yanında) her basışta bahsi bir seviye azaltır veya artırır. Ücretsiz dönüşlerde gizlenirler.',
 			],
 			spin: [
 				'Döndür',
-				'Konsolun sağ ucuna yakın büyük yuvarlak düğme. Mevcut bahisle bir tur başlatır; boşluk tuşu da aynı işi yapar. Makaralar dönerken okları da döner — makaraları erken durdurmak için o sırada yeniden basın.',
+				'+ düğmesinin sağındaki büyük yuvarlak düğme (dikey ekranlarda düğme sırasının ortasında). Mevcut bahisle bir tur başlatır; boşluk tuşu da aynı işi yapar. Makaralar dönerken okları da döner — makaraları erken durdurmak için o sırada yeniden basın.',
 			],
 			auto: [
 				'Otomatik döndürme',
-				'Konsolun sağ ucundaki üstteki küçük düğme. Kaç turun otomatik oynanacağını seçmek için bir panel açar: {min} ile {max} arası ya da sınırsız (∞); bir sayı seçip {start} veya Döndür\'e basın. Çalışırken Döndür kalan turları geri sayar. Durdurmak için Otomatik döndürme\'ye veya Döndür\'e yeniden basın.',
+				'Döndür’ün sağındaki, dairesel ok ve oynat işaretli yuvarlak düğme (dikey ekranlarda sıranın ilk düğmesi, −’nin solunda). Kaç turun otomatik oynanacağını seçtiğiniz bir panel açar: {min} ile {max} arası veya sınırsız (∞); bir sayı seçin, ardından {start} veya Döndür’e basın. Çalışırken yüzü soluklaşır ve Döndür kalan turları geri sayar. Durdurmak için Otomatik döndürme veya Döndür’e yeniden basın.',
 			],
 			turbo: [
 				'Turbo',
-				'Konsolun sağ ucundaki alttaki küçük düğme. Basınca turbo açılır (düğme koyulaşır, üzerinde altın bir şimşek olur): dönüşler ve kazanç gösterimleri kısalır. Yeniden basınca kapanır.',
+				'Konsolun sağ ucundaki şimşekli yuvarlak düğme (dikey ekranlarda +’nın sağında). Basınca turbo açılır (yüzü kararır): dönüşler ve kazanç gösterimleri kısalır. Yeniden basınca kapanır.',
 			],
 		},
 		skipNote: 'Büyük bir kazanç sayılırken herhangi bir yere dokunmak doğrudan son tutara geçer.',
@@ -831,11 +839,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Palkin vasemmassa päässä oleva pergamenttilaatta, jossa on pullo. Avaa ominaisuusvalikon, josta kumman tahansa kahdesta ilmaiskierrosominaisuudesta voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Laatta himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
+				'Litteä kyltti, jossa lukee {buy}, palkin vasemmassa päässä konsolin vieressä (pystynäytöllä oikealla ylhäällä, kyltin {win} vieressä). Avaa ominaisuusvalikon, josta minkä tahansa neljästä ilmaiskierrosominaisuudesta — QUALIFIER, ROUND OF 16, DRAW tai SEMIFINAL — voi ostaa suoraan ilmoitetulla panoksen kerrannaisella ja jossa voi kytkeä päälle toisen kahdesta tehosteesta, WARM UP tai POWER SERVE; se on voimassa jokaisella pyöräytyksellä, kunnes kytket sen pois. Hinta näytetään ennen vahvistusta, ja panosta voi vielä muuttaa siinä valikossa. Kyltti himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla. Kun tehoste on päällä, kyltissä näkyy tekstin alla pieni ON-merkki; kyltin painaminen avaa edelleen ominaisuusvalikon, jossa tehoste kytketään pois tai vaihdetaan toiseen.',
 			],
 			menu: [
 				'Valikko',
-				'Konsolin vasemman reunan kolme palkkia. Avaa paneelin, jossa ovat {info}, {paytable} ja {settings} sekä kaksi äänenvoimakkuuden liukusäädintä. Kun paneeli on auki, palkit näkyvät X:nä: sulje paneeli painamalla sitä uudelleen, painamalla muualle tai painamalla Esc.',
+				'Pyöreä kolmen viivan painike konsolin vasemmassa päässä (pystynäytöllä vasemmalla ylhäällä). Avaa paneelin, jossa ovat {info}, {paytable} ja {settings} sekä kaksi äänenvoimakkuuden liukusäädintä. Kun paneeli on auki, painikkeessa näkyy X: sulje se painamalla sitä uudelleen, painamalla muualla tai painamalla Esc.',
 			],
 			info: ['Info', 'Avaa nämä pelisäännöt.'],
 			settings: [
@@ -852,27 +860,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Saldo ja voitto',
-				'Valikkopalkkien vieressä oleva {balance} näyttää, mitä sinulla on. Kun kierroksella on näytettävä voitto, sen viereen ilmestyy {win}, joka laskee kierroksen kokonaissummaan.',
+				'Kaksi nimettyä kylttiä valikkopainikkeen oikealla puolella: ensin {balance}, sitten {win} (pystynäytöllä {win} on ylhäällä keskellä ja {balance} vasemmalla alhaalla). {balance} näyttää, mitä sinulla on. Kyltti {win} näkyy aina: kun kierros voittaa, summa kasvaa sitä mukaa kuin voitot näytetään ja kyltti syttyy; se palaa nollaan seuraavan kierroksen alkaessa.',
 			],
 			amount: [
 				'Panoksen määrä',
-				'Konsolin ruutu näyttää nykyisen panoksen; sen alareunan viiva näyttää, missä kohtaa panostasoja se on. Paina ruutua avataksesi panosvalikon sen viereen ja valitse mikä tahansa taso suoraan.',
+				'Kyltti {bet} painikkeiden − ja + välissä (pystynäytöllä oikealla alhaalla) näyttää nykyisen panoksen; kun tehoste on päällä, se näyttää sen sijaan yhden pyöräytyksen hinnan eli panoksen kerrottuna tehosteen kerrannaisella. Paina sitä avataksesi panosvalikon sen viereen ja valitaksesi minkä tahansa tason suoraan.',
 			],
 			stepper: [
 				'Pienennä / suurenna',
-				'Ruudun oikealla puolella olevat kaksi nuolta pienentävät tai suurentavat panosta yhden tason painallusta kohden.',
+				'Pyöreät painikkeet − ja + kyltin molemmin puolin (pystynäytöllä Pyöritä-painikkeen molemmin puolin) pienentävät tai suurentavat panosta yhden tason painallusta kohden. Ne ovat piilossa ilmaiskierroksilla.',
 			],
 			spin: [
 				'Pyöritä',
-				'Suuri pyöreä painike konsolin oikean reunan lähellä. Aloittaa kierroksen nykyisellä panoksella; välilyönti tekee saman. Sen nuolet pyörivät rullien liikkuessa — paina sitä silloin uudelleen pysäyttääksesi ne aikaisemmin.',
+				'Suuri pyöreä painike +-painikkeen oikealla puolella (pystynäytöllä painikerivin keskellä). Aloittaa kierroksen nykyisellä panoksella; välilyönti tekee saman. Sen nuolet pyörivät rullien liikkuessa — paina sitä silloin uudelleen pysäyttääksesi ne aikaisemmin.',
 			],
 			auto: [
 				'Automaattipyöritys',
-				'Konsolin oikean reunan ylempi pieni painike. Avaa paneelin, josta valitaan automaattisesti pelattavien kierrosten määrä: {min}–{max} tai rajaton (∞); valitse määrä ja paina sitten {start} tai Pyöritä. Ajon aikana Pyöritä laskee jäljellä olevat kierrokset. Pysäytä painamalla Automaattipyöritystä tai Pyöritä uudelleen.',
+				'Pyöreä painike, jossa on pyöreä nuoli ja toistomerkki, Pyöritä-painikkeen oikealla puolella (pystynäytöllä rivin ensimmäinen painike, −:n vasemmalla puolella). Avaa paneelin, jossa valitaan automaattisesti pelattavien kierrosten määrä: {min}–{max} tai rajaton (∞); valitse määrä ja paina sitten {start} tai Pyöritä. Sen ollessa käynnissä painike himmenee ja Pyöritä laskee jäljellä olevat kierrokset. Pysäytä painamalla Automaattipyöritystä tai Pyöritä uudelleen.',
 			],
 			turbo: [
 				'Turbo',
-				'Konsolin oikean reunan alempi pieni painike. Painallus kytkee turbon päälle (painike tummuu ja siihen tulee kultainen salama): lyhyemmät pyöräytykset ja voittoesitykset. Uusi painallus kytkee sen pois.',
+				'Pyöreä salamapainike konsolin oikeassa päässä (pystynäytöllä +-painikkeen oikealla puolella). Painallus kytkee turbon päälle (painike tummuu): lyhyemmät pyöräytykset ja voittoesitykset. Uusi painallus kytkee sen pois.',
 			],
 		},
 		skipNote: 'Kun suurta voittoa lasketaan, napautus mihin tahansa siirtyy suoraan loppusummaan.',
@@ -915,11 +923,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Ubin perkamen di ujung kiri bilah, bergambar labu kaca. Membuka menu fitur, tempat salah satu dari dua fitur putaran gratis dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Ubin ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
+				'Papan datar bertuliskan {buy} di ujung kiri bilah, di samping konsol (di layar tegak, di kanan atas, di samping {win}). Membuka menu fitur, tempat salah satu dari empat fitur putaran gratis — QUALIFIER, ROUND OF 16, DRAW, atau SEMIFINAL — dapat dibeli langsung seharga kelipatan taruhan Anda yang tertera, dan tempat salah satu dari dua penguat, WARM UP atau POWER SERVE, dapat dinyalakan untuk setiap putaran sampai Anda mematikannya. Biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih dapat diubah di menu itu. Papan ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis. Selama penguat menyala, papan menampilkan ubin kecil ON di bawah tulisannya; menekannya tetap membuka menu fitur, tempat penguat dimatikan atau ditukar dengan yang lain.',
 			],
 			menu: [
 				'Menu',
-				'Tiga garis di kiri konsol. Membuka panel berisi {info}, {paytable}, dan {settings}, serta dua penggeser volume. Selama panel terbuka, garis-garis itu menjadi X: tekan lagi, tekan di tempat lain, atau tekan Esc untuk menutupnya.',
+				'Tombol bulat bergaris tiga di ujung kiri konsol (di layar tegak, di kiri atas). Membuka panel berisi {info}, {paytable}, dan {settings}, serta dua penggeser volume. Selama panel terbuka, tombol menampilkan X: tekan lagi, tekan di tempat lain, atau tekan Esc untuk menutupnya.',
 			],
 			info: ['Info', 'Membuka aturan permainan ini.'],
 			settings: [
@@ -936,27 +944,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Saldo dan kemenangan',
-				'{balance}, di samping garis menu, menunjukkan yang Anda miliki. Saat ronde memiliki kemenangan, {win} muncul di sebelahnya dan menghitung naik hingga total ronde.',
+				'Dua papan berlabel di kanan tombol menu: pertama {balance}, lalu {win} (di layar tegak, {win} berada di tengah atas dan {balance} di kiri bawah). {balance} menunjukkan yang Anda miliki. Papan {win} selalu tampil: saat ronde menang, jumlahnya naik seiring kemenangan ditampilkan dan papannya menyala; kembali ke nol saat ronde berikutnya dimulai.',
 			],
 			amount: [
 				'Jumlah taruhan',
-				'Kotak di konsol menunjukkan taruhan saat ini; garis di dasarnya menunjukkan posisinya di antara tingkat taruhan. Tekan kotak itu untuk membuka menu taruhan di sampingnya dan memilih tingkat mana pun secara langsung.',
+				'Papan berlabel {bet} di antara tombol − dan + (di layar tegak, di kanan bawah) menunjukkan taruhan saat ini; selama penguat menyala, papan ini menunjukkan biaya per putaran, yaitu taruhan dikali kelipatan penguat itu. Tekan untuk membuka menu taruhan di sampingnya dan memilih tingkat mana pun secara langsung.',
 			],
 			stepper: [
 				'Kurangi / tambah',
-				'Dua panah di kanan kotak itu menurunkan atau menaikkan taruhan satu tingkat per tekanan.',
+				'Tombol bulat − dan + di kedua sisi papan itu (di layar tegak, di kedua sisi Putar) menurunkan atau menaikkan taruhan satu tingkat per tekanan. Keduanya disembunyikan selama putaran gratis.',
 			],
 			spin: [
 				'Putar',
-				'Tombol bundar besar di dekat ujung kanan konsol. Memulai ronde dengan taruhan saat ini; tombol spasi melakukan hal yang sama. Panahnya berputar selama gulungan bergerak — tekan lagi saat itu untuk menghentikannya lebih awal.',
+				'Tombol bulat besar di kanan tombol + (di layar tegak, di tengah baris tombol). Memulai ronde dengan taruhan saat ini; tombol spasi melakukan hal yang sama. Panahnya berputar selama gulungan bergerak — tekan lagi saat itu untuk menghentikannya lebih awal.',
 			],
 			auto: [
 				'Putar otomatis',
-				'Tombol kecil atas di ujung kanan konsol. Membuka panel untuk memilih berapa ronde yang dimainkan otomatis, dari {min} hingga {max} atau tanpa batas (∞); pilih jumlahnya, lalu tekan {start} atau Putar. Selama berjalan, Putar menghitung mundur ronde yang tersisa. Tekan Putar otomatis atau Putar lagi untuk berhenti.',
+				'Tombol bulat dengan panah melingkar dan tanda putar, di kanan Putar (di layar tegak, tombol pertama di baris, di kiri −). Membuka panel untuk memilih berapa ronde yang dimainkan otomatis, dari {min} hingga {max} atau tanpa batas (∞); pilih jumlahnya, lalu tekan {start} atau Putar. Selama berjalan, mukanya meredup dan Putar menghitung mundur ronde yang tersisa. Tekan Putar otomatis atau Putar lagi untuk berhenti.',
 			],
 			turbo: [
 				'Turbo',
-				'Tombol kecil bawah di ujung kanan konsol. Tekan untuk menyalakan turbo (tombol menjadi gelap dengan petir emas): putaran dan tampilan kemenangan lebih singkat. Tekan lagi untuk mematikannya.',
+				'Tombol bulat bergambar petir di ujung kanan konsol (di layar tegak, di kanan +). Tekan untuk menyalakan turbo (mukanya menjadi gelap): putaran dan tampilan kemenangan lebih singkat. Tekan lagi untuk mematikannya.',
 			],
 		},
 		skipNote: 'Saat kemenangan besar sedang dihitung, mengetuk di mana saja langsung menampilkan jumlah akhir.',
@@ -999,11 +1007,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Ô giấy da ở đầu trái thanh điều khiển, có hình bình thủy tinh. Mở menu tính năng, nơi có thể mua ngay một trong hai tính năng vòng quay miễn phí với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Ô này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
+				'Tấm bảng phẳng có dòng chữ {buy} ở đầu trái của thanh, bên cạnh bảng điều khiển (trên màn hình dọc, ở góc trên bên phải, cạnh {win}). Mở menu tính năng, nơi có thể mua ngay một trong bốn tính năng vòng quay miễn phí — QUALIFIER, ROUND OF 16, DRAW hoặc SEMIFINAL — với bội số tiền cược đã ghi, và có thể bật một trong hai chế độ tăng sức, WARM UP hoặc POWER SERVE, áp dụng cho mọi lượt quay cho đến khi bạn tắt. Chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược trong menu đó. Tấm bảng mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí. Khi một chế độ tăng sức đang bật, tấm bảng hiện một ô nhỏ ON bên dưới dòng chữ; nhấn vào vẫn mở menu tính năng, nơi chế độ tăng sức được tắt hoặc đổi sang chế độ còn lại.',
 			],
 			menu: [
 				'Menu',
-				'Ba vạch ở bên trái bảng điều khiển. Mở một bảng gồm {info}, {paytable} và {settings}, cùng hai thanh trượt âm lượng. Khi bảng đang mở, ba vạch thành dấu X: nhấn lại, nhấn vào chỗ khác hoặc nhấn Esc để đóng.',
+				'Nút tròn có ba vạch ở đầu trái bảng điều khiển (trên màn hình dọc, ở góc trên bên trái). Mở bảng gồm {info}, {paytable} và {settings}, cùng hai thanh trượt âm lượng. Khi bảng đang mở, nút hiển thị dấu X: nhấn lại, nhấn vào chỗ khác hoặc nhấn Esc để đóng.',
 			],
 			info: ['Thông tin', 'Mở luật chơi này.'],
 			settings: [
@@ -1020,27 +1028,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'Số dư và tiền thắng',
-				'{balance}, cạnh ba vạch menu, cho biết số tiền bạn có. Khi một ván có tiền thắng, {win} hiện bên cạnh và đếm lên đến tổng của ván.',
+				'Hai tấm bảng có nhãn ở bên phải nút menu: trước là {balance}, rồi đến {win} (trên màn hình dọc, {win} nằm ở giữa hàng trên và {balance} ở góc dưới bên trái). {balance} cho biết số tiền bạn có. Bảng {win} luôn hiển thị: khi một ván thắng, số tiền tăng dần trong lúc các khoản thắng được trình diễn và tấm bảng sáng lên; nó trở về 0 khi ván tiếp theo bắt đầu.',
 			],
 			amount: [
 				'Số tiền cược',
-				'Ô trên bảng điều khiển hiển thị mức cược hiện tại; vạch ở chân ô cho biết vị trí của nó giữa các mức cược. Nhấn vào ô để mở menu cược bên cạnh và chọn trực tiếp bất kỳ mức nào.',
+				'Tấm bảng có nhãn {bet} giữa hai nút − và + (trên màn hình dọc, ở góc dưới bên phải) cho biết mức cược hiện tại; khi một chế độ tăng sức đang bật, bảng hiển thị chi phí của mỗi lượt quay, tức là mức cược nhân với bội số của chế độ đó. Nhấn vào để mở menu cược bên cạnh và chọn trực tiếp bất kỳ mức nào.',
 			],
 			stepper: [
 				'Giảm / tăng',
-				'Hai mũi tên bên phải ô đó giảm hoặc tăng mức cược một bậc mỗi lần nhấn.',
+				'Hai nút tròn − và + ở hai bên tấm bảng đó (trên màn hình dọc, ở hai bên nút Quay) giảm hoặc tăng mức cược một bậc mỗi lần nhấn. Chúng bị ẩn trong vòng quay miễn phí.',
 			],
 			spin: [
 				'Quay',
-				'Nút tròn lớn gần đầu phải bảng điều khiển. Bắt đầu một ván với mức cược hiện tại; phím cách cũng vậy. Mũi tên của nút xoay khi các cuộn đang chạy — nhấn lại lúc đó để dừng chúng sớm.',
+				'Nút tròn lớn ở bên phải nút + (trên màn hình dọc, ở giữa hàng nút). Bắt đầu một ván với mức cược hiện tại; phím cách cũng vậy. Mũi tên của nút xoay khi các cuộn đang chạy — nhấn lại lúc đó để dừng chúng sớm.',
 			],
 			auto: [
 				'Quay tự động',
-				'Nút nhỏ phía trên ở đầu phải bảng điều khiển. Mở bảng chọn số ván chơi tự động, từ {min} đến {max} hoặc không giới hạn (∞); chọn số rồi nhấn {start} hoặc Quay. Khi đang chạy, nút Quay đếm ngược số ván còn lại. Nhấn Quay tự động hoặc Quay lần nữa để dừng.',
+				'Nút tròn có mũi tên vòng và dấu phát, ở bên phải nút Quay (trên màn hình dọc, nút đầu tiên của hàng, bên trái nút −). Mở bảng chọn số ván chơi tự động, từ {min} đến {max} hoặc không giới hạn (∞); chọn số rồi nhấn {start} hoặc Quay. Khi đang chạy, mặt nút mờ đi và nút Quay đếm ngược số ván còn lại. Nhấn Quay tự động hoặc Quay lần nữa để dừng.',
 			],
 			turbo: [
 				'Turbo',
-				'Nút nhỏ phía dưới ở đầu phải bảng điều khiển. Nhấn để bật turbo (nút chuyển tối với tia chớp vàng): vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần nữa để tắt.',
+				'Nút tròn có tia sét ở đầu phải bảng điều khiển (trên màn hình dọc, bên phải nút +). Nhấn để bật turbo (mặt nút tối lại): vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần nữa để tắt.',
 			],
 		},
 		skipNote: 'Khi một khoản thắng lớn đang được đếm, chạm vào bất kỳ đâu sẽ chuyển ngay đến số tiền cuối cùng.',
@@ -1083,11 +1091,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端にある、フラスコの描かれた羊皮紙のタイル。フィーチャーメニューを開き、2種類のフリースピン機能のどちらでも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
+				'バーの左端、コンソールの横にある平たいプレートで、{buy}と書かれています（縦画面では右上、{win}の隣）。フィーチャーメニューを開き、4種類のフリースピン機能（QUALIFIER、ROUND OF 16、DRAW、SEMIFINAL）のどれでも、表示されたベット倍率で直接購入できます。また、2種類の強化（WARM UP、POWER SERVE）のどちらかをオンにでき、オフにするまで毎回のスピンに適用されます。確定前に費用が表示され、そのメニューでベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。強化がオンの間は、プレートの文字の下に小さなONの札が表示されます。押すと同じくフィーチャーメニューが開き、そこで強化をオフにするか、もう一方に切り替えます。',
 			],
 			menu: [
 				'メニュー',
-				'コンソール左側の3本線。{info}、{paytable}、{settings}と2つの音量スライダーがあるパネルを開きます。パネルが開いている間は3本線が×になります。もう一度押すか、ほかの場所を押すか、Escキーで閉じます。',
+				'コンソール左端の三本線の丸いボタン（縦画面では左上）。{info}、{paytable}、{settings}と2つの音量スライダーがあるパネルを開きます。パネルが開いている間はボタンに×が表示されます。もう一度押すか、ほかの場所を押すか、Escキーで閉じます。',
 			],
 			info: ['情報', 'このゲームルールを開きます。'],
 			settings: ['設定', '音量設定を開きます。全体音量、音楽、効果音をそれぞれ個別に調整できます。'],
@@ -1098,27 +1106,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'残高と獲得',
-				'メニューの3本線の横の{balance}は所持額を示します。ラウンドに獲得があると、その横に{win}が表示され、ラウンドの合計まで数え上がります。',
+				'メニューボタンの右にある2枚のラベル付きプレート。先が{balance}、次が{win}です（縦画面では{win}が上段の中央、{balance}が左下）。{balance}は所持額を示します。{win}プレートは常に表示され、ラウンドで獲得があると、獲得の演出に合わせて金額が加算され、プレートが明るくなります。次のラウンドが始まると0に戻ります。',
 			],
 			amount: [
 				'ベット額',
-				'コンソールの枠は現在のベット額を示し、枠の下のラインはベット段階の中での位置を示します。押すと横にベットメニューが開き、どの段階でも直接選べます。',
+				'−と+のボタンの間にある{bet}と書かれたプレート（縦画面では右下）が現在のベット額を示します。強化がオンの間は、代わりに1スピンあたりの費用（ベット額×その強化の倍率）を示します。押すと横にベットメニューが開き、どの段階でも直接選べます。',
 			],
 			stepper: [
 				'減らす / 増やす',
-				'その枠の右の2つの矢印で、1回押すごとにベット額を1段階上げ下げします。',
+				'そのプレートの両側にある丸い−と+のボタン（縦画面ではスピンの両側）で、1回押すごとにベット額を1段階下げたり上げたりします。フリースピン中は非表示になります。',
 			],
 			spin: [
 				'スピン',
-				'コンソール右端近くの大きな丸いボタン。現在のベット額でラウンドを開始します。スペースキーでも同じです。リールが回っている間は矢印が回転し、そのときもう一度押すとリールを早く止めます。',
+				'+ボタンの右にある大きな丸いボタン（縦画面ではボタン列の中央）。現在のベット額でラウンドを開始します。スペースキーでも同じです。リールが回っている間は矢印が回転し、そのときもう一度押すとリールを早く止めます。',
 			],
 			auto: [
 				'オートスピン',
-				'コンソール右端の上の小さなボタン。自動で遊ぶラウンド数を選ぶパネルを開きます：{min}〜{max}、または無制限（∞）。数を選んで{start}かスピンを押します。実行中はスピンボタンが残りラウンド数をカウントダウンします。オートスピンかスピンをもう一度押すと停止します。',
+				'スピンの右にある、円形の矢印と再生マークの丸いボタン（縦画面では列の最初のボタン、−の左）。自動で遊ぶラウンド数を選ぶパネルを開きます：{min}〜{max}、または無制限（∞）。数を選んで{start}かスピンを押します。実行中はボタンが暗くなり、スピンボタンが残りラウンド数をカウントダウンします。オートスピンかスピンをもう一度押すと停止します。',
 			],
 			turbo: [
 				'ターボ',
-				'コンソール右端の下の小さなボタン。押すとターボがオンになり（ボタンが暗くなり金色の稲妻になります）、スピンと獲得演出が短くなります。もう一度押すとオフになります。',
+				'コンソール右端の稲妻の丸いボタン（縦画面では+の右）。押すとターボがオンになり（ボタンの面が暗く沈みます）、スピンと獲得演出が短くなります。もう一度押すとオフになります。',
 			],
 		},
 		skipNote: 'ビッグウィンのカウント中は、どこかをタップすると最終金額までスキップします。',
@@ -1161,11 +1169,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바 왼쪽 끝에 있는 플라스크가 그려진 양피지 타일. 기능 메뉴를 열며, 두 가지 무료 스핀 기능 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
+				'바의 왼쪽 끝, 콘솔 옆에 있는 납작한 판으로 {buy}라고 적혀 있습니다(세로 화면에서는 오른쪽 위, {win} 옆). 기능 메뉴를 열며, 네 가지 무료 스핀 기능(QUALIFIER, ROUND OF 16, DRAW, SEMIFINAL) 중 하나를 표시된 베팅 배수로 바로 구매할 수 있고, 두 가지 강화(WARM UP, POWER SERVE) 중 하나를 켜면 끌 때까지 매 스핀에 적용됩니다. 확인 전에 비용이 표시되며, 그 메뉴에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다. 강화가 켜져 있는 동안에는 판의 글자 아래에 작은 ON 표시가 나타나며, 판을 누르면 여전히 기능 메뉴가 열리고 그곳에서 강화를 끄거나 다른 강화로 바꿉니다.',
 			],
 			menu: [
 				'메뉴',
-				'콘솔 왼쪽의 세 줄. {info}, {paytable}, {settings}와 볼륨 슬라이더 두 개가 있는 패널을 엽니다. 패널이 열려 있는 동안 세 줄은 X로 바뀝니다. 다시 누르거나, 다른 곳을 누르거나, Esc를 눌러 닫습니다.',
+				'콘솔 왼쪽 끝에 있는 세 줄 모양의 둥근 버튼(세로 화면에서는 왼쪽 위). {info}, {paytable}, {settings}와 볼륨 슬라이더 두 개가 있는 패널을 엽니다. 패널이 열려 있는 동안 버튼에 X가 표시됩니다. 다시 누르거나, 다른 곳을 누르거나, Esc를 눌러 닫습니다.',
 			],
 			info: ['정보', '이 게임 규칙을 엽니다.'],
 			settings: ['설정', '볼륨 조절을 엽니다. 전체 볼륨, 음악, 효과음을 각각 따로 설정합니다.'],
@@ -1176,27 +1184,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'잔액과 당첨금',
-				'메뉴 세 줄 옆의 {balance}는 보유 금액을 보여 줍니다. 라운드에 당첨금이 있으면 옆에 {win}이 나타나 라운드 합계까지 올라갑니다.',
+				'메뉴 버튼 오른쪽에 있는 이름표가 붙은 판 두 개: 먼저 {balance}, 다음은 {win}입니다(세로 화면에서는 {win}이 위쪽 가운데, {balance}가 왼쪽 아래). {balance}는 보유 금액을 보여 줍니다. {win} 판은 항상 표시됩니다. 라운드가 당첨되면 당첨이 표시되는 동안 금액이 올라가고 판이 밝아집니다. 다음 라운드가 시작되면 0으로 돌아갑니다.',
 			],
 			amount: [
 				'베팅 금액',
-				'콘솔의 상자는 현재 베팅액을, 아래쪽 선은 베팅 단계 중 위치를 보여 줍니다. 누르면 옆에 베팅 메뉴가 열려 원하는 단계를 바로 고를 수 있습니다.',
+				'− 와 + 버튼 사이에 있는 {bet}이라고 적힌 판(세로 화면에서는 오른쪽 아래)이 현재 베팅액을 보여 줍니다. 강화가 켜져 있는 동안에는 대신 스핀당 비용(베팅액 × 그 강화의 배수)을 보여 줍니다. 누르면 옆에 베팅 메뉴가 열려 원하는 단계를 바로 고를 수 있습니다.',
 			],
 			stepper: [
 				'감소 / 증가',
-				'그 상자 오른쪽의 화살표 두 개로 한 번 누를 때마다 베팅액을 한 단계씩 내리거나 올립니다.',
+				'그 판 양쪽의 둥근 − 와 + 버튼(세로 화면에서는 스핀 양쪽)은 한 번 누를 때마다 베팅액을 한 단계씩 내리거나 올립니다. 무료 스핀 중에는 숨겨집니다.',
 			],
 			spin: [
 				'스핀',
-				'콘솔 오른쪽 끝 근처의 큰 둥근 버튼. 현재 베팅액으로 라운드를 시작합니다. 스페이스 바도 같습니다. 릴이 도는 동안 화살표가 회전하며, 그때 다시 누르면 릴을 일찍 멈춥니다.',
+				'+ 버튼 오른쪽의 큰 둥근 버튼(세로 화면에서는 버튼 줄 가운데). 현재 베팅액으로 라운드를 시작합니다. 스페이스 바도 같습니다. 릴이 도는 동안 화살표가 회전하며, 그때 다시 누르면 릴을 일찍 멈춥니다.',
 			],
 			auto: [
 				'자동 스핀',
-				'콘솔 오른쪽 끝의 위쪽 작은 버튼. 자동으로 플레이할 라운드 수를 고르는 패널을 엽니다: {min}~{max} 또는 무제한(∞). 수를 고른 뒤 {start} 또는 스핀을 누르세요. 진행 중에는 스핀 버튼이 남은 라운드를 카운트다운합니다. 자동 스핀이나 스핀을 다시 누르면 멈춥니다.',
+				'스핀 오른쪽에 있는 원형 화살표와 재생 표시의 둥근 버튼(세로 화면에서는 줄의 첫 번째 버튼, − 왼쪽). 자동으로 플레이할 라운드 수를 고르는 패널을 엽니다: {min}~{max} 또는 무제한(∞). 수를 고른 뒤 {start} 또는 스핀을 누르세요. 진행 중에는 버튼이 어두워지고 스핀 버튼이 남은 라운드를 카운트다운합니다. 자동 스핀이나 스핀을 다시 누르면 멈춥니다.',
 			],
 			turbo: [
 				'터보',
-				'콘솔 오른쪽 끝의 아래쪽 작은 버튼. 누르면 터보가 켜집니다(버튼이 어두워지고 금색 번개가 표시됨): 스핀과 당첨 연출이 짧아집니다. 다시 누르면 꺼집니다.',
+				'콘솔 오른쪽 끝의 번개 모양 둥근 버튼(세로 화면에서는 + 오른쪽). 누르면 터보가 켜집니다(버튼 면이 어둡게 가라앉음): 스핀과 당첨 연출이 짧아집니다. 다시 누르면 꺼집니다.',
 			],
 		},
 		skipNote: '빅 윈 금액이 올라가는 동안 아무 곳이나 탭하면 최종 금액으로 바로 넘어갑니다.',
@@ -1239,11 +1247,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'購買獎勵',
-				'下注列最左端畫著燒瓶的羊皮紙方塊。開啟特色功能選單，兩種免費遊戲功能都可按標示的押注倍數直接購買；確認前會先顯示費用，選單上方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
+				'下注列最左端、主控台旁的扁平牌子，上面寫著{buy}（直式畫面在右上，{win}旁邊）。開啟特色功能選單：四種免費遊戲功能（QUALIFIER、ROUND OF 16、DRAW、SEMIFINAL）都可按標示的押注倍數直接購買；兩種加強（WARM UP、POWER SERVE）可擇一開啟，開啟後每一手都適用，直到您關閉為止。確認前會先顯示費用，押注也仍可在該選單中調整。一手進行中會變淡，免費遊戲期間隱藏。加強開啟時，牌子的字下方會多一個小小的 ON 方塊；按下牌子仍會開啟特色功能選單，在那裡關閉加強或換成另一種。',
 			],
 			menu: [
 				'選單',
-				'主控台左側的三條橫線。開啟一個面板，內有{info}、{paytable}、{settings}與兩個音量滑桿。面板開著時三條線會變成 X：再按一次、按其他地方或按 Esc 即可關閉。',
+				'主控台左端有三條橫線的圓形按鈕（直式畫面在左上）。開啟一個面板，內有{info}、{paytable}、{settings}與兩個音量滑桿。面板開著時按鈕顯示 X：再按一次、按其他地方或按 Esc 即可關閉。',
 			],
 			info: ['資訊', '開啟本遊戲規則。'],
 			settings: ['設定', '開啟音量控制：主音量、音樂與音效可分別調整。'],
@@ -1254,27 +1262,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'餘額與贏分',
-				'選單橫線旁的{balance}顯示您目前的金額。一手有贏分時，旁邊會出現{win}，並跳數到該手的總贏分。',
+				'選單按鈕右邊兩塊有標題的牌子：先是{balance}，再來是{win}（直式畫面中{win}在上排中央，{balance}在左下）。{balance}顯示您目前的金額。{win}牌子一直顯示：一手有贏分時，金額會隨著贏分表演往上跳，牌子也會亮起；下一手開始時歸零。',
 			],
 			amount: [
 				'押注金額',
-				'主控台上的方框顯示目前押注；方框底部的線條顯示它在各押注級距中的位置。點一下會在旁邊開啟押注選單，可直接選擇任一級距。',
+				'− 與 + 按鈕之間標示{bet}的牌子（直式畫面在右下）顯示目前押注；加強開啟時，改為顯示每一手的費用，也就是押注乘上該加強的倍數。點一下會在旁邊開啟押注選單，可直接選擇任一級距。',
 			],
 			stepper: [
 				'減少／增加',
-				'方框右邊的兩個箭頭，每按一次將押注調低或調高一級。',
+				'該牌子兩側的圓形 − 與 + 按鈕（直式畫面在旋轉鈕兩側），每按一次將押注調低或調高一級。免費遊戲期間隱藏。',
 			],
 			spin: [
 				'旋轉',
-				'主控台右端附近的大圓鈕。以目前押注開始一手；空白鍵也有相同作用。輪轉動時它的箭頭會跟著轉，此時再按一次可提早讓輪停下。',
+				'+ 按鈕右邊的大圓鈕（直式畫面在按鈕列中央）。以目前押注開始一手；空白鍵也有相同作用。輪轉動時它的箭頭會跟著轉，此時再按一次可提早讓輪停下。',
 			],
 			auto: [
 				'自動旋轉',
-				'主控台右端上方的小圓鈕。開啟面板選擇自動進行的手數：{min} 到 {max} 手，或不限（∞）；選好後按{start}或旋轉鈕。進行中旋轉鈕會倒數剩餘手數。再按一次自動旋轉或旋轉鈕即可停止。',
+				'旋轉鈕右邊、有環形箭頭與播放符號的圓形按鈕（直式畫面為按鈕列的第一個，在 − 左邊）。開啟面板選擇自動進行的手數：{min} 到 {max} 手，或不限（∞）；選好後按{start}或旋轉鈕。進行中按鈕會變暗，旋轉鈕倒數剩餘手數。再按一次自動旋轉或旋轉鈕即可停止。',
 			],
 			turbo: [
 				'加速',
-				'主控台右端下方的小圓鈕。按一下開啟加速（按鈕變深色並顯示金色閃電）：旋轉與贏分演出變短。再按一次關閉。',
+				'主控台右端有閃電的圓形按鈕（直式畫面在 + 右邊）。按一下開啟加速（按鈕表面變暗下沉）：旋轉與贏分演出變短。再按一次關閉。',
 			],
 		},
 		skipNote: '大獎贏分跳數時，點畫面任一處即可直接顯示最終金額。',
@@ -1314,11 +1322,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'البلاطة الرَّقّية في الطرف الأيسر من الشريط، وعليها دورق. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من ميزتَي الدورات المجانية مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
+				'اللافتة المسطحة المكتوب عليها {buy} عند الطرف الأيسر من الشريط، بجوار لوحة التحكم (في الشاشات الطولية: أعلى اليمين، بجوار {win}). تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من ميزات الدورات المجانية الأربع — QUALIFIER أو ROUND OF 16 أو DRAW أو SEMIFINAL — مباشرة بالمضاعف المحدد من رهانك، ويمكن تشغيل أحد التعزيزين، WARM UP أو POWER SERVE، ليسري على كل دورة حتى توقفه. تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان في تلك القائمة. تَبهت اللافتة أثناء الجولة وتُخفى أثناء الدورات المجانية. أثناء تشغيل أحد التعزيزين يظهر على اللافتة تحت كتابتها مربع صغير عليه ON؛ والضغط عليها يفتح قائمة الميزات كالمعتاد، وفيها يُوقَف التعزيز أو يُستبدل بالآخر.',
 			],
 			menu: [
 				'القائمة',
-				'الخطوط الثلاثة في يسار لوحة التحكم. تفتح لوحة فيها {info} و{paytable} و{settings} ومنزلقان للصوت. أثناء فتح اللوحة تتحول الخطوط إلى X: اضغط عليها مجددًا أو اضغط في أي مكان آخر أو اضغط Esc لإغلاقها.',
+				'الزر الدائري ذو الخطوط الثلاثة عند الطرف الأيسر من لوحة التحكم (في الشاشات الطولية: أعلى اليسار). يفتح لوحة فيها {info} و{paytable} و{settings} ومنزلقان للصوت. ما دامت اللوحة مفتوحة يظهر على الزر X: اضغطه مجددًا أو اضغط في أي مكان آخر أو اضغط Esc لإغلاقها.',
 			],
 			info: ['معلومات', 'تفتح قواعد اللعبة هذه.'],
 			settings: ['الإعدادات', 'تفتح التحكم في مستوى الصوت: الصوت العام والموسيقى والمؤثرات الصوتية، كلٌّ على حدة.'],
@@ -1329,27 +1337,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'الرصيد والربح',
-				'يعرض {balance} بجوار خطوط القائمة ما لديك. عندما يكون للجولة ربح، يظهر {win} بجانبه ويعدّ تصاعديًا حتى مجموع الجولة.',
+				'لوحتان معنونتان على يمين زر القائمة: أولًا {balance}، ثم {win} (في الشاشات الطولية تكون {win} في منتصف الصف العلوي و{balance} في أسفل اليسار). يعرض {balance} ما لديك. لوحة {win} ظاهرة دائمًا: عندما تربح الجولة يرتفع المبلغ مع عرض الأرباح وتضيء اللوحة؛ وتعود إلى الصفر عند بدء الجولة التالية.',
 			],
 			amount: [
 				'قيمة الرهان',
-				'يعرض المربع على لوحة التحكم الرهان الحالي، ويُظهر الخط أسفله موضعه بين مستويات الرهان. اضغط عليه لتفتح قائمة الرهان بجانبه وتختار أي مستوى مباشرة.',
+				'اللوحة المعنونة {bet} بين الزرين − و+ (في الشاشات الطولية: أسفل اليمين) تعرض الرهان الحالي؛ وأثناء تشغيل أحد التعزيزين تعرض بدلًا منه تكلفة الدورة الواحدة، أي الرهان مضروبًا في مضاعف ذلك التعزيز. اضغط عليها لفتح قائمة الرهان بجوارها واختيار أي مستوى مباشرة.',
 			],
 			stepper: [
 				'تقليل / زيادة',
-				'يُنقص السهمان على يمين ذلك المربع الرهان أو يزيدانه مستوى واحدًا في كل ضغطة.',
+				'الزران الدائريان − و+ على جانبي تلك اللوحة (في الشاشات الطولية: على جانبي زر الدوران) يخفضان الرهان أو يرفعانه مستوى واحدًا مع كل ضغطة. يُخفيان أثناء الدورات المجانية.',
 			],
 			spin: [
 				'الدوران',
-				'الزر الدائري الكبير قرب الطرف الأيمن للوحة التحكم. يبدأ جولة بالرهان الحالي، ومفتاح المسافة يفعل الشيء نفسه. تدور أسهمه أثناء حركة البكرات، فاضغط عليه حينها لإيقافها مبكرًا.',
+				'الزر الدائري الكبير على يمين الزر + (في الشاشات الطولية: في منتصف صف الأزرار). يبدأ جولة بالرهان الحالي، ومفتاح المسافة يفعل الشيء نفسه. تدور أسهمه أثناء حركة البكرات، فاضغط عليه حينها لإيقافها مبكرًا.',
 			],
 			auto: [
 				'الدوران التلقائي',
-				'الزر الصغير العلوي في الطرف الأيمن للوحة التحكم. يفتح لوحة لاختيار عدد الجولات التي تُلعب تلقائيًا: من {min} إلى {max} أو بلا حد (∞)؛ اختر عددًا ثم اضغط {start} أو زر الدوران. أثناء التشغيل يعدّ زر الدوران الجولات المتبقية تنازليًا. اضغط الدوران التلقائي أو زر الدوران مجددًا للإيقاف.',
+				'الزر الدائري ذو السهم الدائري وعلامة التشغيل، على يمين زر الدوران (في الشاشات الطولية: أول زر في الصف، على يسار −). يفتح لوحة لاختيار عدد الجولات التي تُلعب تلقائيًا، من {min} إلى {max} أو بلا حد (∞)؛ اختر عددًا ثم اضغط {start} أو زر الدوران. أثناء التشغيل يخفت وجه الزر ويعدّ زر الدوران الجولات المتبقية تنازليًا. اضغط الدوران التلقائي أو زر الدوران مجددًا للإيقاف.',
 			],
 			turbo: [
 				'تيربو',
-				'الزر الصغير السفلي في الطرف الأيمن للوحة التحكم. اضغطه لتشغيل التيربو (يصبح الزر داكنًا وعليه برق ذهبي): دورات وعروض أرباح أقصر. اضغطه مجددًا لإيقافه.',
+				'الزر الدائري ذو البرق عند الطرف الأيمن من لوحة التحكم (في الشاشات الطولية: على يمين +). اضغطه لتشغيل التيربو (يغمق وجه الزر): دورات وعروض أرباح أقصر. اضغطه مجددًا لإيقافه.',
 			],
 		},
 		skipNote: 'أثناء احتساب ربح كبير، يؤدي الضغط في أي مكان إلى الانتقال مباشرة إلى المبلغ النهائي.',
@@ -1392,11 +1400,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ सिरे पर फ्लास्क वाली चर्मपत्र टाइल। फ़ीचर मेनू खोलती है, जहाँ दोनों फ्री स्पिन फ़ीचर में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
+				'बार के बाएँ छोर पर, कंसोल के पास चपटी पट्टिका, जिस पर {buy} लिखा है (लंबी स्क्रीन पर ऊपर दाईं ओर, {win} के पास)। फ़ीचर मेनू खोलती है, जहाँ चारों फ्री स्पिन फ़ीचर में से कोई भी — QUALIFIER, ROUND OF 16, DRAW या SEMIFINAL — आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है, और दो बूस्ट में से एक, WARM UP या POWER SERVE, चालू किया जा सकता है, जो बंद करने तक हर स्पिन पर लागू रहता है। पुष्टि से पहले कीमत दिखती है, और उस मेनू में दांव अब भी बदला जा सकता है। राउंड चलते समय पट्टिका धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है। बूस्ट चालू रहने पर पट्टिका पर लिखावट के नीचे एक छोटी ON टाइल दिखती है; उसे दबाने पर फिर भी फ़ीचर मेनू खुलता है, जहाँ बूस्ट बंद किया जाता है या दूसरे से बदला जाता है।',
 			],
 			menu: [
 				'मेनू',
-				'कंसोल के बाईं ओर की तीन लकीरें। {info}, {paytable} और {settings} तथा दो वॉल्यूम स्लाइडर वाला पैनल खोलती हैं। पैनल खुला रहने पर लकीरें X बन जाती हैं: बंद करने के लिए उसे फिर दबाएँ, कहीं और दबाएँ या Esc दबाएँ।',
+				'कंसोल के बाएँ छोर पर तीन रेखाओं वाला गोल बटन (लंबी स्क्रीन पर ऊपर बाईं ओर)। {info}, {paytable} और {settings} तथा दो वॉल्यूम स्लाइडर वाला पैनल खोलता है। पैनल खुला रहने तक बटन पर X दिखता है: बंद करने के लिए उसे फिर दबाएँ, कहीं और दबाएँ या Esc दबाएँ।',
 			],
 			info: ['जानकारी', 'ये खेल नियम खोलता है।'],
 			settings: ['सेटिंग्स', 'वॉल्यूम नियंत्रण खोलता है: मुख्य वॉल्यूम, संगीत और ध्वनि प्रभाव, हर एक अलग से।'],
@@ -1407,27 +1415,27 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			readout: [
 				'बैलेंस और जीत',
-				'मेनू लकीरों के पास {balance} दिखाता है कि आपके पास कितना है। जब किसी राउंड में जीत हो, तो उसके पास {win} दिखता है और राउंड के कुल तक गिनता है।',
+				'मेनू बटन के दाईं ओर दो नाम लिखी पट्टिकाएँ: पहले {balance}, फिर {win} (लंबी स्क्रीन पर {win} ऊपर की पंक्ति के बीच में और {balance} नीचे बाईं ओर)। {balance} दिखाता है कि आपके पास कितना है। {win} पट्टिका हमेशा दिखती है: राउंड जीतने पर जीत दिखाए जाने के साथ-साथ राशि बढ़ती है और पट्टिका रोशन हो जाती है; अगला राउंड शुरू होने पर यह शून्य पर लौट आती है।',
 			],
 			amount: [
 				'दांव राशि',
-				'कंसोल पर बना बॉक्स मौजूदा दांव दिखाता है; उसके नीचे की रेखा बताती है कि वह दांव स्तरों में कहाँ है। उसे दबाकर पास में दांव मेनू खोलें और कोई भी स्तर सीधे चुनें।',
+				'− और + बटनों के बीच {bet} लिखी पट्टिका (लंबी स्क्रीन पर नीचे दाईं ओर) मौजूदा दांव दिखाती है; बूस्ट चालू रहने पर यह इसकी जगह हर स्पिन की कीमत दिखाती है, यानी दांव गुणा उस बूस्ट का गुणक। उसके पास दांव मेनू खोलकर सीधे कोई भी स्तर चुनने के लिए उसे दबाएँ।',
 			],
 			stepper: [
 				'घटाएँ / बढ़ाएँ',
-				'उस बॉक्स के दाईं ओर के दो तीर हर बार दबाने पर दांव एक स्तर घटाते या बढ़ाते हैं।',
+				'उस पट्टिका के दोनों ओर के गोल − और + बटन (लंबी स्क्रीन पर स्पिन के दोनों ओर) हर दबाव पर दांव को एक स्तर घटाते या बढ़ाते हैं। फ्री स्पिन के दौरान ये छिपे रहते हैं।',
 			],
 			spin: [
 				'स्पिन',
-				'कंसोल के दाएँ सिरे के पास बड़ा गोल बटन। मौजूदा दांव पर राउंड शुरू करता है; स्पेस बार भी यही करता है। रील घूमते समय इसके तीर घूमते हैं — तब इसे फिर दबाकर रील जल्दी रोकें।',
+				'+ बटन के दाईं ओर बड़ा गोल बटन (लंबी स्क्रीन पर बटन पंक्ति के बीच में)। मौजूदा दांव पर राउंड शुरू करता है; स्पेस बार भी यही करता है। रील घूमते समय इसके तीर घूमते हैं — तब इसे फिर दबाकर रील जल्दी रोकें।',
 			],
 			auto: [
 				'ऑटो स्पिन',
-				'कंसोल के दाएँ सिरे पर ऊपर वाला छोटा बटन। अपने आप खेले जाने वाले राउंड चुनने का पैनल खोलता है: {min} से {max} तक या असीमित (∞); संख्या चुनकर {start} या स्पिन दबाएँ। चलते समय स्पिन बटन बचे राउंड उलटी गिनती में दिखाता है। रोकने के लिए ऑटो स्पिन या स्पिन फिर दबाएँ।',
+				'स्पिन के दाईं ओर गोल तीर और प्ले चिह्न वाला गोल बटन (लंबी स्क्रीन पर पंक्ति का पहला बटन, − के बाईं ओर)। अपने-आप खेले जाने वाले राउंड की संख्या चुनने का पैनल खोलता है: {min} से {max} तक या असीमित (∞); संख्या चुनें, फिर {start} या स्पिन दबाएँ। चलते समय इसका चेहरा धुंधला हो जाता है और स्पिन बचे राउंड गिनता है। रोकने के लिए ऑटो स्पिन या स्पिन फिर दबाएँ।',
 			],
 			turbo: [
 				'टर्बो',
-				'कंसोल के दाएँ सिरे पर नीचे वाला छोटा बटन। दबाने पर टर्बो चालू होता है (बटन गहरा हो जाता है और उस पर सुनहरी बिजली दिखती है): स्पिन और जीत की प्रस्तुति छोटी होती है। फिर दबाने पर बंद होता है।',
+				'कंसोल के दाएँ छोर पर बिजली के निशान वाला गोल बटन (लंबी स्क्रीन पर + के दाईं ओर)। दबाने पर टर्बो चालू होता है (बटन का चेहरा गहरा हो जाता है): स्पिन और जीत की प्रस्तुति छोटी होती है। फिर दबाने पर बंद होता है।',
 			],
 		},
 		skipNote: 'जब बड़ी जीत गिनी जा रही हो, कहीं भी टैप करने से सीधे अंतिम राशि दिखती है।',
