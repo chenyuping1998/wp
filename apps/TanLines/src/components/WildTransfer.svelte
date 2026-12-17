@@ -299,24 +299,19 @@
 							y={-h / 2 + 3}
 							width={w - 6}
 							height={h - 6}
-							backgroundColor={0x2f6b55}
+							backgroundColor={0xe9d3a6}
 							alpha={Math.min(1, fog * 1.4)}
 						/>
+						<!-- Tan Lines 12-17: one painted sand cloud with the spiked ball in it (fx_mist.png). It breathes and
+						     sways a little instead of spinning: Aurum's two counter-rotating mist copies would show the
+						     ball twice and turn it like a wheel. -->
 						<Sprite
 							key="fxMist"
 							anchor={0.5}
-							rotation={now / 4000 + cell.spin * 6.28}
-							width={mist * 1.18}
-							height={mist * 1.18}
+							rotation={0.06 * Math.sin(now / 420 + cell.spin * 6.28)}
+							width={mist * 1.12 * (1 + 0.04 * Math.sin(now / 260 + cell.spin * 3.1))}
+							height={mist * 1.12 * (1 + 0.05 * Math.sin(now / 300 + cell.spin * 4.7))}
 							alpha={fog}
-						/>
-						<Sprite
-							key="fxMist"
-							anchor={0.5}
-							rotation={-now / 5600 + cell.spin * 3.1 + 1.2}
-							width={mist * 0.92}
-							height={mist * 0.92}
-							alpha={fog * 0.9}
 						/>
 					{/if}
 					{#if glow > 0}

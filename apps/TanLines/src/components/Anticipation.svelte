@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Graphics, Sprite } from 'pixi-svelte';
+	import { Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
@@ -7,6 +7,10 @@
 	import { SYMBOL_SIZE, BOARD_SIZES } from '../game/constants';
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
+	import NineSlice from './NineSlice.svelte';
+
+	// the merge frame's nine-slice (WideReels BLOCK_ART / BLOCK_K): corner 60, 4 px keying margin, band 39 → 7 units
+	const TEASE_ART = { slice: 60, margin: 4, k: 7 / 39 };
 	import { isFullTier, tierIntensity, pulseRateMs, beamAt } from '../game/anticipationFocus';
 
 	type Props = {
@@ -89,55 +93,61 @@
 
 <BoardContainer>
 	<!--
-		Neon wash over the whole teasing column, brightest at the rails.
-
-		Was GoBananas' amber/brass (0xff9c2e / 0xffd75e / 0xffe98a / 0xffc65e) —
-		this file had never been edited since day one, so the jungle-palette sweeps
-		never reached it. Repainted in Hot Miami's own two signal colours: magenta
-		for the tube, white for its core (which is how a real neon tube reads:
-		saturated at the edge, blown out in the middle), and cyan only on the full
-		tier so the escalation carries a second hue as well as more light.
+		The teasing column, framed by painted art (Tan Lines 12-17, house rule A21: no code-drawn plates or strokes).
+		The sunflower merge frame (tanLinesHud/block_frame_merge.png, the same nine-slice WideReels uses) stands round
+		the column; an additive copy of it pulses over it so it reads as lit, and a soft warm glow fills the column.
+		Full tier (trigger already banked): the lit copy runs hotter and two volleyballs bob over the rails, converging
+		on the reel. The pulse rate, intensity and beam numbers stay in game/anticipationFocus.ts (check_anticipation.mjs).
 	-->
-	<Graphics
-		draw={(g) => {
-			const h = BOARD_SIZES.height;
-			g.clear();
-			g.roundRect(LEFT + 3, 3, SYMBOL_SIZE - 6, h - 6, 12);
-			g.fill({ color: 0xC9A227, alpha: (0.1 + 0.12 * pulse) * intensity });
-
-			// full-height frame: nested strokes so the edge reads as a lit tube
-			// Pixi 8 strokes: build path, then stroke. v7's lineStyle renders nothing.
-			g.roundRect(LEFT + 2, 2, SYMBOL_SIZE - 4, h - 4, 13);
-			g.stroke({ width: 7, color: 0xC9A227, alpha: (0.3 + 0.34 * pulse) * intensity });
-			g.roundRect(LEFT + 6, 6, SYMBOL_SIZE - 12, h - 12, 10);
-			g.stroke({ width: 3, color: 0xE8D48B, alpha: (0.45 + 0.4 * pulse) * intensity });
-			if (fullTier) {
-				// white core — the tier-2 tell that the trigger count is already met
-				g.roundRect(LEFT + 10, 10, SYMBOL_SIZE - 20, h - 20, 8);
-				g.stroke({ width: 1.4, color: 0xffffff, alpha: 0.25 + 0.4 * pulse });
-			}
-
-			// cell ticks down the column so the frame reads as slots, not a tube
-			for (let row = 1; row < BOARD_SIZES.height / SYMBOL_SIZE; row++) {
-				const y = row * SYMBOL_SIZE;
-				g.moveTo(LEFT + 14, y);
-				g.lineTo(LEFT + SYMBOL_SIZE - 14, y);
-			}
-			g.stroke({ width: 1.5, color: 0xE8D48B, alpha: (0.16 + 0.2 * pulse) * intensity });
-
-			// chevrons converging on the column from above and below — full tier only
-			if (fullTier) {
-				const chev = 14 + 6 * pulse;
-				g.moveTo(x - SYMBOL_SIZE * 0.12, -chev - 10);
-				g.lineTo(x, -chev);
-				g.lineTo(x + SYMBOL_SIZE * 0.12, -chev - 10);
-				g.moveTo(x - SYMBOL_SIZE * 0.12, h + chev + 10);
-				g.lineTo(x, h + chev);
-				g.lineTo(x + SYMBOL_SIZE * 0.12, h + chev + 10);
-				g.stroke({ width: 4, color: 0xE8D48B, alpha: 0.5 + 0.4 * pulse });
-			}
-		}}
+	<Sprite
+		key="fxGlow"
+		anchor={0.5}
+		{x}
+		y={BOARD_SIZES.height / 2}
+		width={SYMBOL_SIZE * 1.05}
+		height={BOARD_SIZES.height * 1.02}
+		tint={0xf6c445}
+		blendMode="add"
+		alpha={(0.1 + 0.12 * pulse) * intensity}
 	/>
+	<NineSlice
+		key="waBlockFrameMerge"
+		x={LEFT + 2}
+		y={2}
+		width={SYMBOL_SIZE - 4}
+		height={BOARD_SIZES.height - 4}
+		slice={TEASE_ART.slice}
+		margin={TEASE_ART.margin}
+		k={TEASE_ART.k}
+		alpha={Math.min(1, (0.6 + 0.4 * pulse) * intensity)}
+	/>
+	<NineSlice
+		key="waBlockFrameMerge"
+		x={LEFT + 2}
+		y={2}
+		width={SYMBOL_SIZE - 4}
+		height={BOARD_SIZES.height - 4}
+		slice={TEASE_ART.slice}
+		margin={TEASE_ART.margin}
+		k={TEASE_ART.k}
+		blendMode="add"
+		alpha={(fullTier ? 0.2 + 0.5 * pulse : 0.08 + 0.25 * pulse) * intensity}
+	/>
+	{#if fullTier}
+		{#each [-1, 1] as side (side)}
+			{@const off = SYMBOL_SIZE * (0.2 + 0.06 * pulse)}
+			<Sprite
+				key="waOrb"
+				anchor={0.5}
+				{x}
+				y={side < 0 ? -off : BOARD_SIZES.height + off}
+				width={SYMBOL_SIZE * 0.3}
+				height={SYMBOL_SIZE * 0.3}
+				rotation={side * pulse * 0.6}
+				alpha={0.6 + 0.4 * pulse}
+			/>
+		{/each}
+	{/if}
 
 	<!--
 		Travelling beam.
@@ -171,7 +181,7 @@
 			y={railY}
 			width={SYMBOL_SIZE * (fullTier ? 1.35 : 1.05)}
 			height={SYMBOL_SIZE * (fullTier ? 0.7 : 0.5)}
-			tint={0xC9A227}
+			tint={0xf6c445}
 			blendMode="add"
 			alpha={(0.22 + 0.3 * pulse) * intensity}
 		/>

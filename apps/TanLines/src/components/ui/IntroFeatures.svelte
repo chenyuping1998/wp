@@ -88,7 +88,7 @@
 			icons: [{ key: 'hmH2' }, { key: 'waWH2' }],
 			arrow: true,
 			title: G.beamsTitle,
-			body: tx('introWild', 'The Alchemist tries to turn each person symbol into WILD — each one succeeds or fails on its own. It can happen on any base spin and is tried on every free spin.'),
+			body: tx('introWild', 'A spike tries to turn each player symbol into WILD — each one succeeds or fails on its own. It can happen on any base spin and is tried on every free spin.'),
 		},
 		{
 			icons: [{ key: 'hmS' }, { key: 'tlScoreboard' }],

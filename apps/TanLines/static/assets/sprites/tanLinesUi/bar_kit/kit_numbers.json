@@ -1,0 +1,113 @@
+{
+ "plate": {
+  "size": [
+   839,
+   240
+  ],
+  "slice": {
+   "l": 61,
+   "r": 61,
+   "t": 61,
+   "b": 61
+  },
+  "field": {
+   "l": 22,
+   "r": 23,
+   "t": 22,
+   "b": 23
+  }
+ },
+ "round": {
+  "size": [
+   256,
+   256
+  ],
+  "face": 0.852
+ },
+ "spin": {
+  "size": [
+   512,
+   512
+  ],
+  "face": 0.668
+ },
+ "icons": [
+  "menu",
+  "close",
+  "info",
+  "paytable",
+  "auto",
+  "turbo",
+  "sound_on",
+  "sound_off",
+  "settings",
+  "plus",
+  "minus",
+  "spin",
+  "exit",
+  "stop",
+  "infinity",
+  "play",
+  "music",
+  "replay",
+  "turbo2"
+ ],
+ "popTile": {
+  "size": [
+   240,
+   103
+  ],
+  "slice": {
+   "l": 33,
+   "r": 33,
+   "t": 33,
+   "b": 33
+  },
+  "field": {
+   "l": 8,
+   "r": 8,
+   "t": 9,
+   "b": 9
+  }
+ },
+ "toggle": [
+  249,
+  96
+ ],
+ "slider": {
+  "track": [
+   761,
+   40
+  ],
+  "fill": [
+   761,
+   40
+  ],
+  "knob": [
+   72,
+   72
+  ]
+ },
+ "popCta": {
+  "size": [
+   320,
+   76
+  ],
+  "slice": {
+   "l": 27,
+   "r": 27,
+   "t": 27,
+   "b": 27
+  },
+  "field": {
+   "l": 3,
+   "r": 3,
+   "t": 3,
+   "b": 4
+  }
+ },
+ "divider": [
+  421,
+  15
+ ]
+}

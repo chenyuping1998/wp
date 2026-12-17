@@ -73,7 +73,7 @@ const buyDialog = (buy: FeatureBuy, cost: number, rtp: number) => {
 	const money = numberToCurrencyString(stateBet.betAmount * cost);
 	const amount = lang === 'ar' ? `\u2066${money}\u2069` : money;
 	if (stateUrlDerived.social()) {
-		return `Total amount: ${money}. Enter the ${buy.title} directly for ${cost}× your amount, at an RTP of ${vars.rtp}. ${summary} Landing ${vars.cells} or more Tower (Scatter) cells in normal play opens the same feature. Maximum win: ${vars.max}× your amount.`;
+		return `Total amount: ${money}. Enter the ${buy.title} directly for ${cost}× your amount, at an RTP of ${vars.rtp}. ${summary} Landing ${vars.cells} or more Lifeguard Tower (Scatter) cells in normal play opens the same feature. Maximum win: ${vars.max}× your amount.`;
 	}
 	const gap = lang === 'ja' || lang === 'zh' ? '' : ' ';
 	return `${gameText('buyTotal', { amount })}${gap}${gameText('buyDialog', { ...vars, summary })}`;
