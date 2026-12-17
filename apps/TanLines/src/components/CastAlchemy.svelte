@@ -123,7 +123,9 @@
 				}
 				if (drawnPlay) {
 					frame = drawnAt(drawnPlay.clip, drawnPlay.t);
-					opacity = drawnPlay.fadeIn ? Math.min(1, drawnPlay.t / CROSSFADE_S) : 1;
+					// the fade-in ends within the act's first drawing (the rig's own rest, a few px from wherever the idle
+					// is): 12-17 the 0.08 s fade ran on into the next drawings and the rig's ball and hands showed twice
+					opacity = drawnPlay.fadeIn ? Math.min(1, drawnPlay.t / Math.min(CROSSFADE_S, drawnPlay.clip.holds[0] || CROSSFADE_S)) : 1;
 				}
 			} else if (drawnTail) {
 				drawnTail.t += dt;

@@ -29,6 +29,8 @@ export type DrawnFrame = {
 	bottom: number;
 	/** the acting hand in rig units (x right, y down), where effects start */
 	hand?: { x: number; y: number };
+	/** false: this drawing is left out of the placement measure (the spike held under the fade-out, off the strip) */
+	measure?: boolean;
 };
 export type DrawnClip = {
 	frames: DrawnFrame[];
@@ -37,7 +39,7 @@ export type DrawnClip = {
 	loop: boolean;
 	/** the rig's keyed events this act stands in for (`cast_release`: the spike's ball leaves, the figure goes) */
 	events?: { t: number; name: string }[];
-	/** false: left out of the placement measure (an act that leaves the screen, e.g. the jump spike) */
+	/** false: the whole clip is left out of the placement measure (one drawing alone: DrawnFrame.measure) */
 	measure?: boolean;
 };
 export type DrawnSet = Partial<Record<string, DrawnClip>>;
@@ -62,7 +64,11 @@ export const drawnAt = (clip: DrawnClip, t: number): DrawnFrame => {
 
 /** ink box of every drawn clip of a figure in rig units (x right, y down), or null when nothing is drawn */
 export const drawnExtents = (who: CastWho) => {
-	const frames = Object.values(castDrawn(who)).flatMap((clip) => (clip && clip.measure !== false ? clip.frames : []));
+	// 12-17: every drawing that shows at full strength is measured. Leaving the whole trans_out out let the ace's
+	// take-off back-swing (m_f6_f7, f7) run past the screen edge on 16:10; only the spike under the fade is left out.
+	const frames = Object.values(castDrawn(who)).flatMap((clip) =>
+		clip && clip.measure !== false ? clip.frames.filter((f) => f.measure !== false) : [],
+	);
 	if (!frames.length) return null;
 	return frames.reduce(
 		(b, f) => ({ minX: Math.min(b.minX, f.left), maxX: Math.max(b.maxX, f.right), minY: Math.min(b.minY, f.top), maxY: Math.max(b.maxY, f.bottom) }),
