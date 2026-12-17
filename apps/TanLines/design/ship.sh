@@ -138,6 +138,8 @@ python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$R
 rm -rf "$REGRESS_TMP"
 
 say "3. rebuild the playtest stub data (reads step 2's output)"
+# the folder must exist before the stub is written: on the first packaging pass (12-17) it did not, and step 3 stopped
+mkdir -p $PLAYTEST
 if [[ -n "$SKIP_STUB" ]]; then print "   SKIP_STUB set — stub data left as is (books unchanged)"; else $PY design/build_playtest_stub_data.py $ROOT/upload/$NAME/math $PLAYTEST/stub-data.js; fi
 
 say "4. frontend build + guards"
