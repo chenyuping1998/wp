@@ -1,0 +1,6 @@
+背景分層交件
+
+00_base.jpg 是 1920×1080 乾淨底圖；可動物件均為獨立透明 PNG。
+同組分件須保持原畫布，不要個別自動裁切；位置、建議支點與前後順序見 delivery_manifest.json。
+火炬整組為 1024×1280；wave_loop 可橫向平鋪。發光遮罩用於 Add／Emission，實體底件保留。
+previews 是美術合成及接點檢查，不是遊戲執行截圖；最終 sceneLayout 與 Blender 動態依需求單由你接續。

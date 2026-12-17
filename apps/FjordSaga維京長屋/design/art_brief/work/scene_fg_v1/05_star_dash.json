@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-9af72d0c-ef44-4f3b-97aa-45401b65c3ac.png",
+  "canvas": [
+    74,
+    73
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    24,
+    29,
+    49,
+    47
+  ],
+  "status": "needs_visual_review",
+  "sha256": "c5d2367dd7983ea1ba413dc4eca7251841db8a76b273275fbc3fe0d56fe1a036",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\05_star_dash.png",
+    "removed_alpha_pixels": 349,
+    "bounds": [
+      24,
+      29,
+      49,
+      47
+    ],
+    "sha256": "c5d2367dd7983ea1ba413dc4eca7251841db8a76b273275fbc3fe0d56fe1a036"
+  }
+}

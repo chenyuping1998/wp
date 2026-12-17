@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-37f711d4-08ff-43cd-b891-3b6cec9f9734.png",
+  "canvas": [
+    108,
+    145
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\prop.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (prop) for FjordSaga維京長屋, Skald. Upright drinking horn with a gold metal rim, honey-colored mead at the top; base aligned to the original flask base. No hand. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep the object upright and its bottom at the reference flask bottom, within the same silhouette bounds. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. warm orange on the lower left-facing surfaces; muted cool daylight from above as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

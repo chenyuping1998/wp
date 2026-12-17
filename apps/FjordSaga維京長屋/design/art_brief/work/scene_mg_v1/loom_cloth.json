@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-2f5749c2-99c9-42b4-90b0-42069029a3b1.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    267,
+    419,
+    756,
+    769
+  ],
+  "status": "needs_visual_review",
+  "sha256": "f3b70f25a8ca41fa79bd2c6348239aba751089bbcb49833c8709e3e2490aa5de",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\loom_cloth.png",
+    "removed_alpha_pixels": 2738,
+    "bounds": [
+      267,
+      419,
+      756,
+      769
+    ],
+    "sha256": "f3b70f25a8ca41fa79bd2c6348239aba751089bbcb49833c8709e3e2490aa5de"
+  }
+}

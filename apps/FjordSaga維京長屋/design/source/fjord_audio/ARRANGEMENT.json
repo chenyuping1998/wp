@@ -1,0 +1,463 @@
+{
+ "version": 3,
+ "theme": "fjord",
+ "policy": "Music: original arrangements from CC0 real recordings (v2). Effects (v3): Kenney CC0 recordings as the object layer, transposed/EQ'd and layered with the theme recordings; jingles tuned to D.",
+ "polish": "Repeated-cue EQ/levels; bounded runtime voices; attack-free sustained counting loop; audio-clock releases and priority music duck.",
+ "key": "D minor / D Dorian",
+ "tempos": [
+  84,
+  108
+ ],
+ "meter": "4/4 (16 bars)",
+ "files": {
+  "bgm_base": {
+   "duration": 45.83428571428571,
+   "recordings": [
+    "bow",
+    "fire",
+    "frame",
+    "pluck",
+    "recorder",
+    "shaker",
+    "tek"
+   ],
+   "arrangement": "original; recorded samples only"
+  },
+  "bgm_feature": {
+   "duration": 35.675555555555555,
+   "recordings": [
+    "bow",
+    "choir",
+    "fire",
+    "frame",
+    "horn",
+    "pluck",
+    "recorder",
+    "shaker",
+    "tek"
+   ],
+   "arrangement": "original; recorded samples only"
+  },
+  "btn": {
+   "duration": 0.14,
+   "recordings": [
+    "k_click4",
+    "k_impactWood_light_002"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "coin_shimmer": {
+   "duration": 2.12,
+   "recordings": [
+    "bow",
+    "k_handleSmallLeather2",
+    "k_lum_coins-swept-into-a-purse"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "feature_bell": {
+   "duration": 2.7,
+   "recordings": [
+    "horn",
+    "k_impactBell_heavy_003",
+    "k_jingles_HIT15"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "fs_intro": {
+   "duration": 3.3441950113378685,
+   "recordings": [
+    "choir",
+    "frame",
+    "horn",
+    "k_doorOpen_2",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT11",
+    "k_jingles_HIT15"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "fs_outro": {
+   "duration": 3.292607709750567,
+   "recordings": [
+    "frame",
+    "horn",
+    "k_doorClose_1",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT09",
+    "k_jingles_HIT11"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "ladder_step": {
+   "duration": 1.5782086167800453,
+   "recordings": [
+    "horn",
+    "k_impactBell_heavy_003",
+    "k_impactPlate_light_003"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "line_win": {
+   "duration": 0.909501133786848,
+   "recordings": [
+    "k_handleSmallLeather2",
+    "k_jingles_HIT00"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "plus_spins": {
+   "duration": 1.1495011337868482,
+   "recordings": [
+    "k_impactPlate_light_004",
+    "k_jingles_HIT11"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "reel_stop": {
+   "duration": 0.23,
+   "recordings": [
+    "k_handleSmallLeather2",
+    "k_impactWood_medium_001",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "reel_stop_block": {
+   "duration": 0.56,
+   "recordings": [
+    "k_impactPlate_light_001",
+    "k_impactWood_heavy_002",
+    "k_impactWood_medium_001",
+    "thump"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "reel_tension": {
+   "duration": 2.52,
+   "recordings": [
+    "bow",
+    "k_impactWood_medium_001"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "scatter_1": {
+   "duration": 0.6797052154195011,
+   "recordings": [
+    "chime",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "scatter_2": {
+   "duration": 0.78,
+   "recordings": [
+    "chime",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "scatter_3": {
+   "duration": 0.85,
+   "recordings": [
+    "chime",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "scatter_4": {
+   "duration": 0.8829931972789116,
+   "recordings": [
+    "chime",
+    "k_impactBell_heavy_003",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "scatter_5": {
+   "duration": 0.9739002267573696,
+   "recordings": [
+    "chime",
+    "k_impactBell_heavy_003",
+    "k_lum_boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "spin": {
+   "duration": 0.52,
+   "recordings": [
+    "frame",
+    "k_cloth4",
+    "k_creak2"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "transition": {
+   "duration": 2.059297052154195,
+   "recordings": [
+    "cloth",
+    "k_cloth4",
+    "k_impactWood_heavy_004"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "vial_fill": {
+   "duration": 0.71,
+   "recordings": [
+    "cloth",
+    "k_metalPot2",
+    "pluck"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "wild_charge": {
+   "duration": 1.65,
+   "recordings": [
+    "bow",
+    "choir",
+    "frame",
+    "k_creak2"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "wild_release": {
+   "duration": 1.1334920634920636,
+   "recordings": [
+    "horn",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT03"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_cap": {
+   "duration": 3.7251927437641723,
+   "recordings": [
+    "choir",
+    "frame",
+    "horn",
+    "k_doorOpen_2",
+    "k_impactBell_heavy_003",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT11",
+    "k_jingles_HIT15",
+    "k_lum_coins-swept-into-a-purse"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_tier_big": {
+   "duration": 1.6,
+   "recordings": [
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT11"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_tier_super": {
+   "duration": 2.2,
+   "recordings": [
+    "frame",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT09",
+    "k_jingles_HIT11"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_tier_mega": {
+   "duration": 2.9,
+   "recordings": [
+    "frame",
+    "horn",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT10",
+    "k_jingles_HIT15",
+    "k_lum_coins-swept-into-a-purse"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_tier_epic": {
+   "duration": 3.6,
+   "recordings": [
+    "choir",
+    "frame",
+    "horn",
+    "k_impactBell_heavy_003",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT03",
+    "k_jingles_HIT11",
+    "k_jingles_HIT15",
+    "k_lum_coins-swept-into-a-purse"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "win_tier_max": {
+   "duration": 4.6,
+   "recordings": [
+    "choir",
+    "frame",
+    "horn",
+    "k_impactBell_heavy_003",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001",
+    "k_jingles_HIT09",
+    "k_jingles_HIT10",
+    "k_jingles_HIT11",
+    "k_jingles_HIT15",
+    "k_lum_coins-swept-into-a-purse"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "cast_release": {
+   "duration": 0.5,
+   "recordings": [
+    "cloth",
+    "k_cloth4",
+    "k_impactPlate_light_003"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "cast_impact": {
+   "duration": 0.62,
+   "recordings": [
+    "chime",
+    "k_impactPlate_light_003",
+    "k_impactPlate_medium_001"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "convert_charge": {
+   "duration": 0.3,
+   "recordings": [
+    "k_creak2",
+    "pluck"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "convert_gold": {
+   "duration": 0.78,
+   "recordings": [
+    "chime",
+    "k_impactBell_heavy_003",
+    "k_metalPot2"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "convert_seal": {
+   "duration": 0.42,
+   "recordings": [
+    "k_handleSmallLeather2",
+    "k_impactWood_heavy_004"
+   ],
+   "arrangement": "v3: Kenney CC0 object layer + theme recordings"
+  },
+  "theme_cast": {
+   "duration": 1.53,
+   "recordings": [
+    "lumina:close-lightning-thunder",
+    "lumina:electrical-arc-snap"
+   ],
+   "arrangement": "2026-11-28 Lumina SFX renders, layered for phone speakers"
+  },
+  "theme_banner": {
+   "duration": 0.52,
+   "recordings": [
+    "lumina:blacksmith-anvil-strike"
+   ],
+   "arrangement": "2026-11-28 Lumina SFX renders, layered for phone speakers"
+  },
+  "theme_big": {
+   "duration": 2.6,
+   "recordings": [
+    "lumina:campfire-crackle-loop",
+    "lumina:birch-kindling-splitting",
+    "lumina:birch-kindling-splitting"
+   ],
+   "arrangement": "2026-11-28 Lumina SFX renders, layered for phone speakers"
+  },
+  "amb_scene": {
+   "duration": 6.62,
+   "recordings": [
+    "lumina:campfire-crackle-loop",
+    "lumina:coastal-gale-loop",
+    "lumina:birch-kindling-splitting",
+    "lumina:birch-kindling-splitting"
+   ],
+   "arrangement": "2026-11-28 scene ambience bed, Lumina loops crossfaded circular"
+  },
+  "theme_link": {
+   "duration": 0.62,
+   "recordings": [
+    "lumina:electrical-arc-snap",
+    "lumina:spark-shower-across-steel-grating"
+   ],
+   "arrangement": "2026-11-28 Lumina SFX renders, layered for phone speakers"
+  }
+ },
+ "kenney": {
+  "jingle_family": "Hit jingles",
+  "palette": {
+   "btn": [
+    "impact-sounds/impactWood_light_002",
+    7
+   ],
+   "btn2": "ui-audio/click4",
+   "spin": "rpg-audio/cloth4",
+   "stop": [
+    "impact-sounds/impactWood_medium_001",
+    7
+   ],
+   "stop2": [
+    "rpg-audio/handleSmallLeather2",
+    0
+   ],
+   "block": [
+    "impact-sounds/impactWood_heavy_002",
+    5
+   ],
+   "block2": [
+    "impact-sounds/impactPlate_light_001",
+    -2
+   ],
+   "scatter": [
+    "lumina/boat-rub-rail-bumps-dock-then-recoils",
+    "lumina/boat-rub-rail-bumps-dock-then-recoils",
+    "lumina/boat-rub-rail-bumps-dock-then-recoils",
+    "lumina/boat-rub-rail-bumps-dock-then-recoils",
+    "lumina/boat-rub-rail-bumps-dock-then-recoils"
+   ],
+   "coin": "lumina/coins-swept-into-a-purse",
+   "coin2": "rpg-audio/handleSmallLeather2",
+   "stack": "impact-sounds/impactPlate_light_004",
+   "vial": "rpg-audio/metalPot2",
+   "hit": "impact-sounds/impactPlate_medium_001",
+   "accent": [
+    "impact-sounds/impactPlate_light_003",
+    2
+   ],
+   "bell": "impact-sounds/impactBell_heavy_003",
+   "rise": "rpg-audio/creak2",
+   "whoosh": "rpg-audio/cloth4",
+   "thud": [
+    "impact-sounds/impactWood_heavy_004",
+    5
+   ],
+   "door_in": "rpg-audio/doorOpen_2",
+   "door_out": "rpg-audio/doorClose_1"
+  },
+  "jingle_tonic_shift": {
+   "k_jingles_HIT00": 0,
+   "k_jingles_HIT03": -1,
+   "k_jingles_HIT09": 4,
+   "k_jingles_HIT10": 5,
+   "k_jingles_HIT11": 2,
+   "k_jingles_HIT15": 0
+  }
+ }
+}

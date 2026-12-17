@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-0b710bc0-f39f-4c63-a7b7-14b15b0b5826.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    86,
+    268,
+    906,
+    869
+  ],
+  "status": "needs_visual_review",
+  "sha256": "74548178bcb33cdfb4d723ccf7a5587e7850d5939838f178248c5d5af7b7b580",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\firewood.png",
+    "removed_alpha_pixels": 8159,
+    "bounds": [
+      86,
+      268,
+      906,
+      869
+    ],
+    "sha256": "74548178bcb33cdfb4d723ccf7a5587e7850d5939838f178248c5d5af7b7b580"
+  }
+}

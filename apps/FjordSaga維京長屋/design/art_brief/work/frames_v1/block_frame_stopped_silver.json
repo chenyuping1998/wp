@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-18b2a7b4-0d5e-40f3-868f-df6ee38ecdda.png",
+  "canvas": [
+    773,
+    773
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    773,
+    773
+  ],
+  "status": "needs_visual_review",
+  "sha256": "ba583f722c7f9017424668f9644f1e8b63071b46c9368ef0138f053c710e14e3",
+  "registration": {
+    "id": "FjordSaga_block_frame_stopped_silver",
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\block_frame_stopped_silver.png",
+    "canvas": [
+      773,
+      773
+    ],
+    "source_outer": [
+      5,
+      5,
+      768,
+      768
+    ],
+    "source_inner": [
+      41,
+      43,
+      731,
+      731
+    ],
+    "target_outer": [
+      5,
+      5,
+      769,
+      768
+    ],
+    "target_inner": [
+      43,
+      44,
+      730,
+      729
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "ba583f722c7f9017424668f9644f1e8b63071b46c9368ef0138f053c710e14e3"
+  }
+}

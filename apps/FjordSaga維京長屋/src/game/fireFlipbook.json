@@ -1,0 +1,96 @@
+{
+ "built": "2026-11-25",
+ "note": "design/qa_scene/make_fire.py",
+ "scenes": {
+  "mg": [
+   {
+    "name": "hearth_fire",
+    "replaces": [
+     "hearth_fire_a",
+     "hearth_fire_b",
+     "hearth_fire_c"
+    ],
+    "atlas": "fire/hearth_fire.webp",
+    "frames": 20,
+    "cols": 5,
+    "fps": 15,
+    "cell": [
+     248,
+     318
+    ],
+    "box": [
+     683.6,
+     695.0,
+     248.7,
+     318.5
+    ]
+   },
+   {
+    "name": "oil_lamp_flame",
+    "replaces": [
+     "oil_lamp_flame_a",
+     "oil_lamp_flame_b",
+     "oil_lamp_flame_c"
+    ],
+    "atlas": "fire/oil_lamp_flame.webp",
+    "frames": 20,
+    "cols": 5,
+    "fps": 15,
+    "cell": [
+     180,
+     260
+    ],
+    "box": [
+     1323.1,
+     237.9,
+     21.1,
+     30.5
+    ]
+   }
+  ],
+  "fg": [
+   {
+    "name": "torch_1_flame",
+    "replaces": [
+     "torch_1_flame_a",
+     "torch_1_flame_b",
+     "torch_1_flame_c"
+    ],
+    "atlas": "fire/torch_1_flame.webp",
+    "frames": 20,
+    "cols": 5,
+    "fps": 15,
+    "cell": [
+     184,
+     260
+    ],
+    "box": [
+     89.6,
+     671.8,
+     83.0,
+     117.5
+    ]
+   },
+   {
+    "name": "torch_2_flame",
+    "replaces": [
+     "torch_2_flame_b"
+    ],
+    "atlas": "fire/torch_2_flame.webp",
+    "frames": 20,
+    "cols": 5,
+    "fps": 15,
+    "cell": [
+     200,
+     260
+    ],
+    "box": [
+     1431.9,
+     716.7,
+     79.5,
+     103.5
+    ]
+   }
+  ]
+ }
+}

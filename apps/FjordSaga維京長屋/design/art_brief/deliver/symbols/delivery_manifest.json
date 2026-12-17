@@ -1,0 +1,627 @@
+{
+  "game": "FjordSaga維京長屋",
+  "status": "illustrated_layers_ready_for_user_animation",
+  "created_utc": "2026-11-16T02:03:08.764939+00:00",
+  "composites": 13,
+  "layers": 51,
+  "files": [
+    {
+      "file": "h1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4a9a00e0bb72f15e6794a282a2f2f449af99495bb680d55f3c023008b30c4403"
+    },
+    {
+      "file": "h2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f6365311b59d5ebf83ae1b833aac465dde195ab25a52a721df107663b2883534"
+    },
+    {
+      "file": "h3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "d53f5dee0f21986f94ea7aa65dbf8671d87ba820c8f6266e6051ea56949acfbb"
+    },
+    {
+      "file": "h4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "469675dd8a6460effdb04c135fa6944f40ee182f55579c6f574a4767aeef992a"
+    },
+    {
+      "file": "w_h1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f1ba815a70556f02f3f96814cae957104ec79831e9a01de7e39680152554861b"
+    },
+    {
+      "file": "w_h2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "d71bc608a9e465f1b4debf5e7b7d0a99577c968972738097ed30004d6a83844b"
+    },
+    {
+      "file": "w_h3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "19f9d665c2d9d9f66213a2c7c4b5203878b7c962d9061da76d2b739cab0c7c56"
+    },
+    {
+      "file": "w_h4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "7d3440d75c78b673304a5d292b29d692603fa605718bcf87ad7c6b537d4573e6"
+    },
+    {
+      "file": "l1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5e6e250082ac94fe61f9c81f8b299a81bca0f595f3e8620937fe364df89cbf8c"
+    },
+    {
+      "file": "l2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "322acfd06d3ec81ca9755468000bc7e0614168013b549d4c9a3f4a82a0092015"
+    },
+    {
+      "file": "l3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "654245ff9d01ad4806ae2c7c6892f998d4d16dea14a72b213f26dbb2ee3978b2"
+    },
+    {
+      "file": "l4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "57a8477fa508a7f9c7fa3bd086413a8874c5352663473867d22a33e6d2c0208c"
+    },
+    {
+      "file": "s.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "930158548033e0d0a2096f8ce8498caa85d7ffabb08b5b4b61fcbb8dc1939fa3"
+    },
+    {
+      "file": "h1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "2a224a03a6d0d09b730f4d0d55f2c87130a80deeb9cef713e66436f5cb520230"
+    },
+    {
+      "file": "h1_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "337c1e1f4e410416d4147f64d065251601711e7562cb4a7aea51469996fcc0ad"
+    },
+    {
+      "file": "h1_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5e8e388b277bf54d150bc8dfec962330b0b9736cba4e59e39aef5ffbf2c91965"
+    },
+    {
+      "file": "h1_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "cc7ab5ba4a066a3364ed389a589b695606d6ed6559e061aaee0c46d7a536b162"
+    },
+    {
+      "file": "h1_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "57424e4f44e2ec9af0e0efe0cac9274c1705f1ed7ff03fc36ad26dd9109c2867"
+    },
+    {
+      "file": "h1_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "be5144d2e2491fdedfc1adc3da0bdeb1459850c848ecb7b181cf16a2920ef309"
+    },
+    {
+      "file": "h2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8cba22e7fba3a5c7329d187a2ba03cd38f514cb64818446ae4b344e296359b9b"
+    },
+    {
+      "file": "h2_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "a6dee1778b98b9ee4e1cb6dc69246f28ab7bbeb49bfbe9aee526f6ab9428d6a2"
+    },
+    {
+      "file": "h2_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "b8b209b9b01e721525ef3b70b71eed3bc16d0a7f3d8ccfe02906494e47335e7e"
+    },
+    {
+      "file": "h2_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e6ab14048644c6880c74d38fd2a5023ba246d2c6fbc0a239aa28acf213a89eb6"
+    },
+    {
+      "file": "h2_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "6fad8fc7accc72fe6634fbd3e4f0422c2b2920c7158c095175af7bd9e378a408"
+    },
+    {
+      "file": "h2_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "5c4f1f1e54822e06771f00b389efa9ff19bca288ae958de941a5ef5eda113517"
+    },
+    {
+      "file": "h3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8209623d38cbd79bb457730ed5e8cf5d6e728389549e4728424d66fa48b236ce"
+    },
+    {
+      "file": "h3_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8b382396497c98b73dcfa712e6e804965f7239e24f7ea90ecd94af1f9da1ea8f"
+    },
+    {
+      "file": "h3_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f7f3418bf8d9e8bd27d3dc6e28f7a833515826f88314cf54def3c876c7075b59"
+    },
+    {
+      "file": "h3_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "46fedc118c89fbc77f3fdbfbd980ec9219d775f72eac4a090f20bf727ab6cc71"
+    },
+    {
+      "file": "h3_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "77048844b42d4a2f60310fcc6339fd0cad02f4be6655cdace0e39cbdda035b19"
+    },
+    {
+      "file": "h3_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "5c4f1f1e54822e06771f00b389efa9ff19bca288ae958de941a5ef5eda113517"
+    },
+    {
+      "file": "h4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5d4d6c3f98ca7320ee5a2954e37c4a4a16844e1b3cd314af50d48ce4efec24e5"
+    },
+    {
+      "file": "h4_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "117e05a8aa56bde2cace72e5829c11f3fce8be805d3431e64527eef3354c5721"
+    },
+    {
+      "file": "h4_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4ba69664b529b0ab73f5a51522f9c85addd963fd95c1c9e921d8c9fa2c34891c"
+    },
+    {
+      "file": "h4_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c4844f87b866c97b8efc7482116818bb4763f1e7094e4a83c0ab31ff3a057e16"
+    },
+    {
+      "file": "h4_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "533f556658fc144ef3e585b0dc67d7fa526c11ea415f7cf919545c93a5480e57"
+    },
+    {
+      "file": "h4_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "5c4f1f1e54822e06771f00b389efa9ff19bca288ae958de941a5ef5eda113517"
+    },
+    {
+      "file": "w_h1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e6eeba1ac3c0a78808f582e8a9acd1e34f832d12899f32bb50a3442613fd2d3c"
+    },
+    {
+      "file": "w_h1_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "75109dc5eaada8d55fa0e6aee9536e0fbb465270cb7fa52c68cc07dbb27b5dc6"
+    },
+    {
+      "file": "w_h2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e6eeba1ac3c0a78808f582e8a9acd1e34f832d12899f32bb50a3442613fd2d3c"
+    },
+    {
+      "file": "w_h2_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8e80e34211b9b5bc94e30e7e87510733380a0b01ba0e2cd9b0841dcd78fdd246"
+    },
+    {
+      "file": "w_h3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e6eeba1ac3c0a78808f582e8a9acd1e34f832d12899f32bb50a3442613fd2d3c"
+    },
+    {
+      "file": "w_h3_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "1d3fcdb98b1bdb775529e35532e5ebb143f2136ab078eaf8ec87f27b5fe7cf6b"
+    },
+    {
+      "file": "w_h4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e6eeba1ac3c0a78808f582e8a9acd1e34f832d12899f32bb50a3442613fd2d3c"
+    },
+    {
+      "file": "w_h4_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "72c4953bb60308966148cf088fe328336537b63130059e048dd59dc61abfe1d2"
+    },
+    {
+      "file": "l1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "01be721d8a2a03e92ed5b64f97e5ab3512e3eae214b5b52f3c6bca8858fb9d82"
+    },
+    {
+      "file": "l1_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e1ce4bcfb8bcb6461e385fb4d76805cee3b9d805f520cf75a60d066f0b17c061"
+    },
+    {
+      "file": "l2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "01be721d8a2a03e92ed5b64f97e5ab3512e3eae214b5b52f3c6bca8858fb9d82"
+    },
+    {
+      "file": "l2_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "de47d5e2a78f06750714bf8106eb9fc48289e68f128021864aad9870c1f78e6e"
+    },
+    {
+      "file": "l3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "01be721d8a2a03e92ed5b64f97e5ab3512e3eae214b5b52f3c6bca8858fb9d82"
+    },
+    {
+      "file": "l3_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fe465d7da2997d64697b3f4bc627b6372d537975992819168f5df6ee0e85a048"
+    },
+    {
+      "file": "l4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "01be721d8a2a03e92ed5b64f97e5ab3512e3eae214b5b52f3c6bca8858fb9d82"
+    },
+    {
+      "file": "l4_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "31156f1c20191be3a29f067da67fd3344dcb4091e2508fd9905fc2aa418131be"
+    },
+    {
+      "file": "s_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "24d57d1e1c107046da9f5be0a626d645c5ea2e4e0541ce9b9f62f412415ea03c"
+    },
+    {
+      "file": "s_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f0f605b285747e6e1d2ad49e35c7519d63b7410e08edfc7c420c29ca84a6410e"
+    },
+    {
+      "file": "s_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "2f332d84a52ac5158f6ac07c6817b87006703e13a0105339f6cb2c12785c1ca3"
+    },
+    {
+      "file": "scatter_aperture_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "7ac56df146279bfb791641d92ee3f666d9bf8ade03a17d4cd441dd857ad9b285"
+    },
+    {
+      "file": "wild_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f5f3a212fee8ca6bea9010c6f8519cb95e2d14bd3ec0b72cb4f810aecefe5f56"
+    },
+    {
+      "file": "wild_aperture_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "eebb92d7d7b888ac91c161a3ae9542d880b151f93ec06871f00fe3c9499666c6"
+    },
+    {
+      "file": "h2_hand_occlusion.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f0b7a48427b23326a44534e9f25ddc5053723afdcd48d4c4065e896ae9344b6f"
+    },
+    {
+      "file": "h3_hand_occlusion.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "085dba350755f26a25c2e9ed91145a18640b1e9a0fd30cf653ca68d99c99d3b3"
+    },
+    {
+      "file": "h4_hand_occlusion.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "088e82fa16e8d990f23c5c0bf1e994767848bc6a2df7fb330b313ac2a239db53"
+    },
+    {
+      "file": "s_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8d04345007a28cc33f394cb0dc4c6d49f6fbce7ef876866dcd03e9c301827c12"
+    },
+    {
+      "file": "s_sail.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "752107064456595984181bdd31bee5c92fcc2786fcc24f3d392f651588b5f032"
+    }
+  ],
+  "checks": [
+    "All required symbol layers present and 512x512",
+    "Transparent art inspected on bright/dark backgrounds",
+    "96px and 140px readability reviewed",
+    "Hand/prop recomposition checked; foreground hand layers supplied where needed",
+    "Gallery blink eye overlays reviewed",
+    "WILD and SCATTER text visually checked"
+  ],
+  "normal_wild_alpha_overlap": [
+    {
+      "symbol": "h1",
+      "alpha_silhouette_iou": 0.985284857322772
+    },
+    {
+      "symbol": "h2",
+      "alpha_silhouette_iou": 0.9930779112824001
+    },
+    {
+      "symbol": "h3",
+      "alpha_silhouette_iou": 0.9879585412163107
+    },
+    {
+      "symbol": "h4",
+      "alpha_silhouette_iou": 0.9910673076240316
+    }
+  ],
+  "assembly_notes": [
+    "All layers use unchanged 512x512 canvas coordinates; do not individually auto-trim imports.",
+    "For normal high symbols: plate -> body -> prop -> hand_occlusion (if present) -> frame. Or use complete subject -> frame.",
+    "The complete subject includes props. Use body when animating a separate prop, to avoid duplicate/ghost props.",
+    "Spray h4 headphones: prop_back -> body -> prop_front. Move prop_front and prop_back as one group.",
+    "For WILD: plate -> subject -> wild_frame; alternatively clip subject with wild_aperture_mask.",
+    "For scatter: plate -> subject -> s_frame; scatter_aperture_mask retains the badge aperture.",
+    "For Viking sail animation: s_body + s_sail replaces the complete s_subject. Sail is complete under the rigging overlap.",
+    "Gallery hN_eyes is a same-position closed-eye skin patch; overlay onto hN_subject or body for blink.",
+    "Masks are grayscale import masks, not painted color sprites. Other layers are true-alpha RGBA."
+  ],
+  "retained_sources": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\symbols_v1\\generated_sources",
+  "prompt_set": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\symbols_v1\\prompts",
+  "preview": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\symbols_v1\\actual_size_review.jpg",
+  "original_backup": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\symbols_before_delivery",
+  "generation": "Built-in image_gen; mechanical alignment/crop/layer export and compositing only."
+}

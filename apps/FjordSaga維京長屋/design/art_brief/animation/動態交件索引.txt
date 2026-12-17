@@ -1,0 +1,32 @@
+FjordSaga維京長屋
+
+背景／主遊戲
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_v2\mg\FjordSaga_mg.blend
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_v2\mg\background_loop_30fps.mp4
+
+背景／免費遊戲
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_v2\fg\FjordSaga_fg.blend
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_v2\fg\background_loop_30fps.mp4
+
+人物／主遊戲
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_cast_v2\mg\FjordSaga_mg_cast.blend
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_cast_v2\mg\all_original_clips_30fps.mp4
+
+人物／免費遊戲
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_cast_v2\fg\FjordSaga_fg_cast.blend
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_cast_v2\fg\all_original_clips_30fps.mp4
+
+獎圖分件／13 款
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_symbols_v1\FjordSaga_symbols.blend
+E:\stake\wp\apps\FjordSaga維京長屋\design\art_brief\animation\blender_symbols_v1\symbol_gestures_30fps.mp4
+
+已接入遊戲：135 件人物零件依原 atlas 座標重包；原 Spine JSON 和 atlas JSON 未改。
+背景以原生貼圖與 Blender 網格軌跡播放；遊戲不使用 640×360 的背景預覽影片。
+獎圖外框固定，動道具／布／表情／主體；每段動作收回原位，再長時間靜止。
+人物 Blender 檔是原 Spine 4.3 動作的分件四角烘焙版；遊戲仍使用原骨架。
+背景母檔 1920×1080，人物母檔 1024×1536，獎圖總覽母檔 1920×1080。
+背景預覽 640×360、人物預覽 384×576、獎圖總覽預覽 1280×720，皆為 30fps。
+原始圖與舊版本保留在 deliver/、work/、ref/；人物 blender_cast_v1 已標記淘汰，請使用 v2。
+本次不變更數學、遊戲事件流程、Spine 骨架與第三版 UI 按鈕。
+
+2026-11-17 追加：本次最新人物／獎圖／LOGO 請參閱「招牌動作與LOGO交件.txt」。

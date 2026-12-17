@@ -1,0 +1,255 @@
+{
+  "mg": [
+    {
+      "name": "wall_shield_1",
+      "x": 160.56,
+      "y": 319.84,
+      "width": 138.73,
+      "height": 140.32
+    },
+    {
+      "name": "wall_shield_2",
+      "x": 1300.65,
+      "y": 370.0,
+      "width": 138.71,
+      "height": 140.0
+    },
+    {
+      "name": "wall_shield_3",
+      "x": 1300.95,
+      "y": 529.85,
+      "width": 133.09,
+      "height": 135.15
+    },
+    {
+      "name": "dried_fish_bundle",
+      "x": 295.15,
+      "y": 203.03,
+      "width": 109.9,
+      "height": 188.42
+    },
+    {
+      "name": "herb_bundle",
+      "x": 34.97,
+      "y": 211.09,
+      "width": 90.27,
+      "height": 194.89
+    },
+    {
+      "name": "oil_lamp",
+      "x": 1244.82,
+      "y": 67.67,
+      "width": 170.35,
+      "height": 289.57
+    },
+    {
+      "name": "oil_lamp_flame_b",
+      "x": 1313.59,
+      "y": 245.24,
+      "width": 33.44,
+      "height": 49.62
+    },
+    {
+      "name": "oil_lamp_flame_c",
+      "x": 1313.59,
+      "y": 245.24,
+      "width": 33.44,
+      "height": 49.62
+    },
+    {
+      "name": "oil_lamp_flame_a",
+      "x": 1313.59,
+      "y": 241.92,
+      "width": 33.44,
+      "height": 52.95
+    },
+    {
+      "name": "raven_wing_far",
+      "x": 414.96,
+      "y": 90.69,
+      "width": 132.81,
+      "height": 118.91
+    },
+    {
+      "name": "raven_body",
+      "x": 400.0,
+      "y": 127.53,
+      "width": 113.66,
+      "height": 102.64
+    },
+    {
+      "name": "raven_head",
+      "x": 476.26,
+      "y": 86.99,
+      "width": 78.66,
+      "height": 100.0
+    },
+    {
+      "name": "raven_wing_near",
+      "x": 384.72,
+      "y": 84.6,
+      "width": 175.86,
+      "height": 162.56
+    },
+    {
+      "name": "loom_body",
+      "x": 60.0,
+      "y": 727.33,
+      "width": 240.0,
+      "height": 272.67
+    },
+    {
+      "name": "loom_cloth",
+      "x": 82.92,
+      "y": 822.97,
+      "width": 194.15,
+      "height": 133.68
+    },
+    {
+      "name": "loom_frame_front",
+      "x": 60.0,
+      "y": 727.33,
+      "width": 240.0,
+      "height": 272.67
+    },
+    {
+      "name": "firewood",
+      "x": 729.71,
+      "y": 899.82,
+      "width": 150.58,
+      "height": 110.37
+    },
+    {
+      "name": "hearth_fire_b",
+      "x": 681.55,
+      "y": 750.82,
+      "width": 256.57,
+      "height": 265.08
+    },
+    {
+      "name": "hearth_fire_c",
+      "x": 680.91,
+      "y": 750.82,
+      "width": 258.25,
+      "height": 265.08
+    },
+    {
+      "name": "hearth_fire_a",
+      "x": 698.83,
+      "y": 750.82,
+      "width": 220.57,
+      "height": 265.08
+    },
+    {
+      "name": "foreground_table",
+      "x": 1157.75,
+      "y": 825.0,
+      "width": 274.2,
+      "height": 230.0
+    }
+  ],
+  "fg": [
+    {
+      "name": "moon",
+      "x": 1450.0,
+      "y": 55.78,
+      "width": 130.0,
+      "height": 129.22
+    },
+    {
+      "name": "longship_body",
+      "x": 20.0,
+      "y": 531.09,
+      "width": 420.0,
+      "height": 342.35
+    },
+    {
+      "name": "longship_sail",
+      "x": 85.86,
+      "y": 587.29,
+      "width": 283.05,
+      "height": 173.62
+    },
+    {
+      "name": "longship_yard_front",
+      "x": 94.94,
+      "y": 565.51,
+      "width": 232.66,
+      "height": 44.78
+    },
+    {
+      "name": "torch_1_flame_b",
+      "x": 86.52,
+      "y": 702.52,
+      "width": 95.83,
+      "height": 93.55
+    },
+    {
+      "name": "torch_1_flame_c",
+      "x": 86.52,
+      "y": 703.08,
+      "width": 95.83,
+      "height": 93.0
+    },
+    {
+      "name": "torch_1_flame_a",
+      "x": 88.25,
+      "y": 693.32,
+      "width": 91.92,
+      "height": 102.75
+    },
+    {
+      "name": "torch_1_fixture",
+      "x": 88.45,
+      "y": 761.52,
+      "width": 88.1,
+      "height": 283.48
+    },
+    {
+      "name": "torch_2_flame_b",
+      "x": 1425.12,
+      "y": 732.33,
+      "width": 88.63,
+      "height": 87.36
+    },
+    {
+      "name": "torch_2_fixture",
+      "x": 1426.67,
+      "y": 774.86,
+      "width": 81.65,
+      "height": 270.14
+    },
+    {
+      "name": "sea_eagle_wing_l",
+      "x": 1038.04,
+      "y": 274.08,
+      "width": 270.06,
+      "height": 97.4
+    },
+    {
+      "name": "sea_eagle_wing_r",
+      "x": 1126.28,
+      "y": 226.31,
+      "width": 275.25,
+      "height": 134.91
+    },
+    {
+      "name": "sea_eagle_body",
+      "x": 1105.64,
+      "y": 269.64,
+      "width": 228.49,
+      "height": 115.36
+    }
+  ],
+  "ink": {
+    "left": 0.008634646519158122,
+    "top": 0.08781869688385269,
+    "right": 0.9913653534808419,
+    "bottom": 0.9121813031161473
+  },
+  "theme": "fjord",
+  "preferred": {
+    "mg": "right",
+    "fg": "left"
+  }
+}

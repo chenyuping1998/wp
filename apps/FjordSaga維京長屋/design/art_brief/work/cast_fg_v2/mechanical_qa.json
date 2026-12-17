@@ -1,0 +1,124 @@
+{
+  "generated": 22,
+  "required_base_parts": 22,
+  "missing": [],
+  "parts": [
+    {
+      "part": "arm_l_lower",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "arm_l_upper",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "arm_r_lower",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "arm_r_upper",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "foot_l",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "foot_r",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "hand_l_hip",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "hand_r_open",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "head_blink",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "head_focus",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "head_idle",
+      "errors": [],
+      "warnings": [
+        {
+          "interior_transparent_holes": [
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "part": "leg_l_lower",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "leg_l_upper",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "leg_r_lower",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "leg_r_upper",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "neck",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "pelvis",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "prop",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "robe_front",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "robe_l",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "robe_r",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "part": "torso",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "note": "Mechanical inspection only; visual art and joint validation still required."
+}

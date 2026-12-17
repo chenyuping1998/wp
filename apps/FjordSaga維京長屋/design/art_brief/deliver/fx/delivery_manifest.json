@@ -1,0 +1,40 @@
+{
+  "app": "FjordSaga維京長屋",
+  "category": "fx",
+  "images": 2,
+  "assets": [
+    {
+      "file": "fx_seal.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "fb77096cb3235d0fe07fa08d065a694b73de98b7495373a8784771087266bb1b",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\fx_v1\\registered\\fx_seal.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_seal.png"
+    },
+    {
+      "file": "fx_success_ring.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "85b1ea091659c94523d124388c744ca268d6d8eeb78dd752c1795b883efa44be",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\fx_v1\\registered\\fx_success_ring.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_success_ring.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

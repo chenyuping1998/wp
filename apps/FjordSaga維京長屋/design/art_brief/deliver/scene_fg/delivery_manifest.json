@@ -1,0 +1,537 @@
+{
+  "app": "FjordSaga維京長屋",
+  "category": "scene_fg",
+  "generation_tool": "built-in image_gen",
+  "image_files": 28,
+  "base_canvas": [
+    1920,
+    1080
+  ],
+  "assets": [
+    {
+      "file": "00_base.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_bounds": null,
+      "sha256": "529e1f8b7fb1235907c1be24e72fb36f915a4526b24e0d23c0a1b1add05852f5",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\00_base.png"
+    },
+    {
+      "file": "aurora_1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        14,
+        1021,
+        1024
+      ],
+      "sha256": "eb94d8909d15722a346e4d2b82dffe1a7ec53f2b34f00f554e8275268efec61a",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\aurora_1.png"
+    },
+    {
+      "file": "aurora_2.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        2,
+        1024,
+        1006
+      ],
+      "sha256": "94840102b90cf4ce567b17aa23fb00cd5584712feba61edd6852ae633aff782c",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\aurora_2.png"
+    },
+    {
+      "file": "aurora_3.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        16,
+        1024,
+        1024
+      ],
+      "sha256": "9b1fae59d06c2034e7cf1cf234ca79e78b994a36cb2fe0b8444393939b65a75c",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\aurora_3.png"
+    },
+    {
+      "file": "moon.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        83,
+        100,
+        914,
+        926
+      ],
+      "sha256": "bcba321557391d76c0cd06bb216e9666ac24b4cb6ed2b58ddc416b856ea51507",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\moon.png"
+    },
+    {
+      "file": "moon_light.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        83,
+        100,
+        914,
+        926
+      ],
+      "sha256": "4a91af8ed08c2bd5ad25059457a5148466376c3298ed5aa5d964063b9850cc3e",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\moon_light.png"
+    },
+    {
+      "file": "05_star_4pt.png",
+      "canvas": [
+        113,
+        118
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        36,
+        28,
+        77,
+        88
+      ],
+      "sha256": "88c98649d243f35a0f69ceaac95aee4c94d63a1df45803863f9ec461dfc9b95d",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\05_star_4pt.png"
+    },
+    {
+      "file": "05_star_8pt.png",
+      "canvas": [
+        113,
+        117
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        24,
+        23,
+        89,
+        92
+      ],
+      "sha256": "531c2cbde4402bc0a3d66c12f50fffabc39755e890c9299c26263f757a1c1e11",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\05_star_8pt.png"
+    },
+    {
+      "file": "05_star_dash.png",
+      "canvas": [
+        74,
+        73
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        24,
+        29,
+        49,
+        47
+      ],
+      "sha256": "c5d2367dd7983ea1ba413dc4eca7251841db8a76b273275fbc3fe0d56fe1a036",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\05_star_dash.png"
+    },
+    {
+      "file": "05_star_dot.png",
+      "canvas": [
+        42,
+        43
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        12,
+        12,
+        30,
+        30
+      ],
+      "sha256": "230df37a32781f29750caf6e51d499594c54be2ff1afbdbe72ca520195d8fed3",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\05_star_dot.png"
+    },
+    {
+      "file": "longship_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        36,
+        127,
+        1000,
+        899
+      ],
+      "sha256": "0427d2f782d223def8af6eecd0daefc09ec087c93a55927b3559cb55cb6a98c7",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\longship_body.png"
+    },
+    {
+      "file": "longship_sail.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        223,
+        281,
+        762,
+        615
+      ],
+      "sha256": "6df9e758a0f7f1eac8ab761d55f9ac357d5d74eeb87df69e74d5fffda7d944b5",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\longship_sail.png"
+    },
+    {
+      "file": "longship_yard_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        208,
+        206,
+        742,
+        295
+      ],
+      "sha256": "acb46663cdbb67b1a123d4c4e9b019d54abdac263390afad17f8f9ffda990bbf",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\longship_yard_front.png"
+    },
+    {
+      "file": "wave_loop.png",
+      "canvas": [
+        369,
+        190
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        369,
+        190
+      ],
+      "sha256": "d014a38173ebefe09645bff10009e9567d9a8d8a65c4d16d4976c75f97fa54c2",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\wave_loop.png"
+    },
+    {
+      "file": "torch_1_fixture.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        364,
+        302,
+        658,
+        1248
+      ],
+      "sha256": "3c15b1c93275f94e69ce38011746b28be4992f3d76857fd4498422497db546dd",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_1_fixture.png"
+    },
+    {
+      "file": "torch_1_flame_a.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        378,
+        80,
+        645,
+        390
+      ],
+      "sha256": "9d52c145adfe251ac02b1e13a5e0536950cd912027e938bb760eeabaf5967230",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_1_flame_a.png"
+    },
+    {
+      "file": "torch_1_flame_b.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        372,
+        113,
+        652,
+        390
+      ],
+      "sha256": "7ea63c82967d4cf33c6ab039856d299e4448ee9b2f56d9a35bc4a6c7d1a61064",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_1_flame_b.png"
+    },
+    {
+      "file": "torch_1_flame_c.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        372,
+        115,
+        652,
+        390
+      ],
+      "sha256": "34cc7fe83b1cd3ec4609997ae42ba013d4eefab1fbf9e7088bed54f2289c3ced",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_1_flame_c.png"
+    },
+    {
+      "file": "torch_2_fixture.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        363,
+        282,
+        658,
+        1258
+      ],
+      "sha256": "fde4694defe927e10eb5e8a5f9e0adc8c7d4a45090e961f56a165c820b9f6442",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_2_fixture.png"
+    },
+    {
+      "file": "torch_2_flame_a.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        378,
+        105,
+        645,
+        415
+      ],
+      "sha256": "9a868c771018c14397f738df3cc7dc26bed5294ea3090b6b8f929b8200dcd73b",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_2_flame_a.png"
+    },
+    {
+      "file": "torch_2_flame_b.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        372,
+        138,
+        652,
+        415
+      ],
+      "sha256": "4ed060f1d8bb55e79fe105ca5eb66e83a608fc022e2775f2880a659c60109974",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_2_flame_b.png"
+    },
+    {
+      "file": "torch_2_flame_c.png",
+      "canvas": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        372,
+        140,
+        652,
+        415
+      ],
+      "sha256": "6a83f1d4abfa5aeb5d190d33e6782e432b8d7f2d4aba32b7ac0fa929d73a5ce7",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_2_flame_c.png"
+    },
+    {
+      "file": "snowflake_s.png",
+      "canvas": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        1,
+        0,
+        31,
+        32
+      ],
+      "sha256": "a9fd9bba6c5ae6984d8764e9834bc46f8ec88a4bfd9ca231998276e5b8466ae0",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\snowflake_s.png"
+    },
+    {
+      "file": "snowflake_m.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        2,
+        1,
+        46,
+        48
+      ],
+      "sha256": "3adeaee27cfdebddd8d83e3e0e76c5b88a5426d03a071c151d73841e565a689b",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\snowflake_m.png"
+    },
+    {
+      "file": "snowflake_l.png",
+      "canvas": [
+        72,
+        72
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        5,
+        3,
+        68,
+        70
+      ],
+      "sha256": "750a7d8943a641bdc644551f866911d85f27a878d0ada44d975b795e7b5842b0",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\snowflake_l.png"
+    },
+    {
+      "file": "sea_eagle_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        315,
+        399,
+        710,
+        780
+      ],
+      "sha256": "ed761124450beddf5df2923ebf4e4d9877f15df93ac8440ce3a0f7356b2e1417",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\sea_eagle_body.png"
+    },
+    {
+      "file": "sea_eagle_wing_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        22,
+        425,
+        584,
+        673
+      ],
+      "sha256": "6eacde19567a9f2991998c1015db85c7b6c21650e0968ad6c2c5504c8bcc0914",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\sea_eagle_wing_l.png"
+    },
+    {
+      "file": "sea_eagle_wing_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        415,
+        212,
+        1004,
+        626
+      ],
+      "sha256": "b6a1a83f619af31454d02d53052f864555e6e4324a28c6a2006521ae1050b75d",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\sea_eagle_wing_r.png"
+    }
+  ],
+  "animated_groups": [
+    {
+      "app": "FjordSaga維京長屋",
+      "mode": "fg",
+      "name": "longship",
+      "parts": [
+        "longship_body",
+        "longship_sail",
+        "longship_yard_front"
+      ],
+      "moving": {
+        "longship_sail": {
+          "type": "shear",
+          "pin_y": 281,
+          "amp": 0.045,
+          "pivot": [
+            512,
+            281
+          ]
+        }
+      }
+    },
+    {
+      "app": "FjordSaga維京長屋",
+      "mode": "fg",
+      "name": "eagle",
+      "parts": [
+        "sea_eagle_wing_l",
+        "sea_eagle_wing_r",
+        "sea_eagle_body"
+      ],
+      "moving": {
+        "sea_eagle_wing_l": {
+          "type": "rotate",
+          "pivot": [
+            475,
+            555
+          ],
+          "amp": 6
+        },
+        "sea_eagle_wing_r": {
+          "type": "rotate",
+          "pivot": [
+            540,
+            520
+          ],
+          "amp": -6
+        }
+      }
+    }
+  ],
+  "coordinate_system": "Pixels, origin top-left. Keep native canvas registration. Blender pivot = (x-W/2,H/2-y) before unit scaling.",
+  "layer_order_notes": [
+    "All scene layers remain behind game cast. Fixed glass/bridge foreground masks only occlude moving backdrop props.",
+    "Portrait: plate -> subject clipped by aperture_mask -> frame_front; eyes overlay on subject before frame.",
+    "Plant: pot -> leaves -> pot_front.",
+    "Ship: body -> sail -> yard_front.",
+    "Loom: body -> cloth -> frame_front.",
+    "Torches: flame phase -> fixture; all four files share 1024x1280 canvas.",
+    "Billboard: body -> neon -> clamps_front.",
+    "Light-only masks use add/emission; original unlit fixtures stay visible.",
+    "Wave loop has byte-identical first/last RGBA columns; repeat horizontally without trim."
+  ],
+  "validation": {
+    "bright_dark_review": true,
+    "diagnostic_motion_samples": 2,
+    "poses_per_sampled_group": 3,
+    "actual_blender_animation": "Project owner, per brief",
+    "actual_runtime_scene_layout": "Project owner, per brief",
+    "cast_zone_pixels_overlapped_in_suggested_prop_layout": 0
+  },
+  "prompts": [
+    "E:\\stake\\tools\\art_brief_scene_base_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_extraction_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_final_object_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_flight_layer_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_more_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_pigeon_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_primary_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_repairs_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_secondary_parts_jobs.json"
+  ]
+}

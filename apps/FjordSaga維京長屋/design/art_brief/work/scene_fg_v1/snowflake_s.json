@@ -1,0 +1,17 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\snowflake.png"
+  ],
+  "canvas": [
+    32,
+    32
+  ],
+  "alpha_bounds": [
+    1,
+    0,
+    31,
+    32
+  ],
+  "sha256": "a9fd9bba6c5ae6984d8764e9834bc46f8ec88a4bfd9ca231998276e5b8466ae0",
+  "status": "needs_visual_review"
+}

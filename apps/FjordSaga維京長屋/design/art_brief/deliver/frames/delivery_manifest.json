@@ -1,0 +1,57 @@
+{
+  "app": "FjordSaga維京長屋",
+  "assets": [
+    {
+      "file": "board.png",
+      "canvas": [
+        1146,
+        1147
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        1142,
+        1143
+      ],
+      "sha256": "1f48cbe7668073796fb9e58d5ffb0fe626d32fec41f05ed9f72feeeccc941ad4",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\board.png"
+    },
+    {
+      "file": "block_frame_merge_jade.png",
+      "canvas": [
+        773,
+        773
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        769,
+        769
+      ],
+      "sha256": "fbc60316001c6e3527c6c5aaa404a55ce7551f6eaa065747919e99d5c43774c2",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\block_frame_merge_jade.png"
+    },
+    {
+      "file": "block_frame_stopped_silver.png",
+      "canvas": [
+        773,
+        773
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        4,
+        4,
+        769,
+        769
+      ],
+      "sha256": "ba583f722c7f9017424668f9644f1e8b63071b46c9368ef0138f053c710e14e3",
+      "working_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\block_frame_stopped_silver.png"
+    }
+  ],
+  "original_alpha_identical": true,
+  "geometry": "Native canvas, band and aperture match original exactly; existing nine-slice coordinates retained.",
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_frame_jobs.json"
+}

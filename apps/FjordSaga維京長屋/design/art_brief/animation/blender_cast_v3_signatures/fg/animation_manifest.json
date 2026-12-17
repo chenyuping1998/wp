@@ -1,0 +1,43 @@
+{
+  "theme": "fjord",
+  "app": "FjordSaga維京長屋",
+  "mode": "fg",
+  "who": "homunculus",
+  "duration": 2.8,
+  "idle_duration": 9.799999999999999,
+  "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\static\\assets\\castSpine43\\homunculus\\cast.json",
+  "runtime": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\static\\assets\\castSpine43\\homunculus\\cast-signature-v1.json",
+  "original_sha256": "f6fbf144526fe808c902a7aad1e82ed58c52efa78cf35fa4363a01e54e77be2b",
+  "original_clip_count": 12,
+  "signature": "符文托舉",
+  "blend": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_cast_v3_signatures\\fg\\fjord_fg_signature.blend",
+  "native_frames": 381,
+  "rendered_signature_frames": 85,
+  "fps": 30,
+  "preview_rest_seconds": 1.6,
+  "clips": [
+    {
+      "name": "signature",
+      "start": 1,
+      "end": 85
+    },
+    {
+      "name": "idle_refined",
+      "start": 86,
+      "end": 381
+    }
+  ],
+  "quad_error": 1.2207031265809576e-06,
+  "contact_error": 1.2789769243681803e-13,
+  "foot_drift": 0,
+  "preview_size": [
+    384,
+    576
+  ],
+  "source_size": [
+    1024,
+    1536
+  ],
+  "preview_mp4": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_cast_v3_signatures\\fg\\signature_30fps.mp4",
+  "exact_rendered_rest_return": true
+}

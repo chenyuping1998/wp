@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-05f4cd3f-3ea5-424e-8f4f-aa3353e42746.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    256,
+    54,
+    752,
+    974
+  ],
+  "status": "needs_visual_review",
+  "sha256": "77c856069d9bb1b7e139fd61b375301940e5bcabb96c58016967eea85bba1913",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\dried_fish_bundle.png",
+    "removed_alpha_pixels": 7630,
+    "bounds": [
+      256,
+      54,
+      752,
+      974
+    ],
+    "sha256": "77c856069d9bb1b7e139fd61b375301940e5bcabb96c58016967eea85bba1913"
+  }
+}

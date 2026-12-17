@@ -1,0 +1,16 @@
+{
+  "status": "needs_motion_review_after_contact_registration",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-efd05534-d759-4105-9c44-4fbcb3212edf.png",
+  "canvas": [
+    171,
+    167
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\hand_r_open.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (hand_r_open) for FjordSaga維京長屋, Skald. Only this open upward-facing palm: Elderly pale human hand, correct fingers. Match exact reference finger count, gesture and wrist location. The reference has a cream flask-shaped residue ABOVE the palm: REMOVE that residue completely, leaving transparent air above the open palm. This is an EMPTY hand with no held object. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. warm orange on the lower left-facing surfaces; muted cool daylight from above as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n",
+  "contact_translation": [
+    0,
+    -29
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rendered_frames": 31,
+  "held_rest_frames": 89,
+  "app": "FjordSaga維京長屋",
+  "scene": "FjordSaga_symbols",
+  "blend": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_symbols_v2\\FjordSaga_symbols.blend",
+  "frames": 120,
+  "fps": 30,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    1280,
+    720
+  ],
+  "symbols": 13,
+  "status": "Native shared-pivot gestures, 31 rendered frames plus 89 exact rest holds; packaged 30fps",
+  "preview_mp4": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_symbols_v2\\symbol_gestures_30fps.mp4"
+}

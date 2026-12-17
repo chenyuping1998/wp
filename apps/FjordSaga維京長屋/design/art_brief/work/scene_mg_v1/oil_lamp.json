@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-67af0bc6-9c39-499f-80f2-c2dffda7df97.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    250,
+    40,
+    772,
+    999
+  ],
+  "status": "needs_visual_review",
+  "sha256": "0cdfee91a3fd5c08f9a140e793200ff53d71f9ac0f9b043bfe77eae6561882f0",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\oil_lamp.png",
+    "removed_alpha_pixels": 5985,
+    "bounds": [
+      250,
+      40,
+      772,
+      999
+    ],
+    "sha256": "0cdfee91a3fd5c08f9a140e793200ff53d71f9ac0f9b043bfe77eae6561882f0"
+  }
+}

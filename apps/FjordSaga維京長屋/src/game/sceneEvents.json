@@ -1,0 +1,136 @@
+{
+ "theme": "fjord",
+ "scenes": {
+  "mg": [
+   {
+    "parts": [
+     "dried_fish_bundle"
+    ],
+    "pivot": {
+     "part": "dried_fish_bundle",
+     "uv": [
+      0.4922,
+      0.0527
+     ]
+    },
+    "every": [
+     9,
+     15
+    ],
+    "dur": 2.6,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.08,
+      "cycles": 2.5
+     }
+    }
+   },
+   {
+    "parts": [
+     "herb_bundle"
+    ],
+    "pivot": {
+     "part": "herb_bundle",
+     "uv": [
+      0.4966,
+      0.0469
+     ]
+    },
+    "every": [
+     10,
+     17
+    ],
+    "dur": 2.6,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": -0.08,
+      "cycles": 2.5
+     }
+    }
+   },
+   {
+    "parts": [
+     "wall_shield_2"
+    ],
+    "pivot": {
+     "part": "wall_shield_2",
+     "uv": [
+      0.4966,
+      0.0801
+     ]
+    },
+    "every": [
+     16,
+     26
+    ],
+    "dur": 1.8,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.03,
+      "cycles": 2
+     }
+    }
+   },
+   {
+    "parts": [
+     "loom_cloth"
+    ],
+    "pivot": {
+     "part": "loom_cloth",
+     "uv": [
+      0.4995,
+      0.4092
+     ]
+    },
+    "every": [
+     10,
+     16
+    ],
+    "dur": 3.0,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.02,
+      "cycles": 1.5
+     }
+    }
+   }
+  ],
+  "fg": [
+   {
+    "parts": [
+     "longship_body",
+     "longship_sail",
+     "longship_yard_front"
+    ],
+    "pivot": {
+     "part": "longship_body",
+     "uv": [
+      0.5059,
+      0.8779
+     ]
+    },
+    "every": [
+     8,
+     12
+    ],
+    "dur": 4.0,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.025,
+      "cycles": 1.5
+     },
+     "dy": {
+      "kind": "swing",
+      "amp": 5,
+      "cycles": 1.5
+     }
+    }
+   }
+  ]
+ }
+}

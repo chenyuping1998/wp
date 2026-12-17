@@ -1,0 +1,21 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-11d20600-9acd-4e4d-a0d2-7d528f59e93a.png",
+  "canvas": [
+    169,
+    324
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\leg_r_lower.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": false,
+  "export_matte": {
+    "background_rgb": [
+      252.0,
+      5.0,
+      250.0
+    ],
+    "distance_threshold": 200,
+    "method": "outer export-matte removal; solid painted garment interior retained; no painting"
+  },
+  "prompt": "Repaint ONE isolated production game sprite attachment (leg_r_lower) for FjordSaga維京長屋, Skald. Only this single lower leg / shin clothing segment: Muted charcoal-brown trousers wrapped with plain tan leg bindings. Do not add the neighboring leg, shoe or hip. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep original joint ends and fully painted hidden overlaps; no shortening, repositioning or extra pieces. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. warm orange on the lower left-facing surfaces; muted cool daylight from above as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

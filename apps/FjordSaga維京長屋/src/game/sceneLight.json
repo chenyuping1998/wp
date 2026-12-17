@@ -1,0 +1,75 @@
+{
+ "mg": {
+  "passes": [
+   {
+    "id": "hearth",
+    "mode": "flicker",
+    "box": [
+     0,
+     380,
+     1920,
+     700
+    ],
+    "strength": 0.42,
+    "tex": "light/hearth.webp",
+    "texB": "light/hearth_b.webp"
+   },
+   {
+    "id": "lamp",
+    "mode": "flicker",
+    "box": [
+     1300,
+     60,
+     620,
+     600
+    ],
+    "strength": 0.32,
+    "tex": "light/lamp.webp",
+    "texB": "light/lamp_b.webp"
+   }
+  ]
+ },
+ "fg": {
+  "passes": [
+   {
+    "id": "torch1",
+    "mode": "flicker",
+    "box": [
+     0,
+     600,
+     520,
+     480
+    ],
+    "strength": 0.45,
+    "tex": "light/torch1.webp",
+    "texB": "light/torch1_b.webp"
+   },
+   {
+    "id": "torch2",
+    "mode": "flicker",
+    "box": [
+     1360,
+     640,
+     400,
+     440
+    ],
+    "strength": 0.3,
+    "tex": "light/torch2.webp",
+    "texB": "light/torch2_b.webp"
+   },
+   {
+    "id": "aurora",
+    "mode": "breathe",
+    "box": [
+     0,
+     0,
+     640,
+     1080
+    ],
+    "strength": 0.26,
+    "tex": "light/aurora.webp",
+    "period": 8
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f6502c36-aab8-490e-8cda-2f69e3500b1c.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    84,
+    120,
+    954,
+    940
+  ],
+  "status": "needs_visual_review",
+  "sha256": "f5fc56450dce4628461a6ddcb2dbecf0d86727be17db4cbb62fa916d4b5eb25f",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\raven_complete.png",
+    "removed_alpha_pixels": 8033,
+    "bounds": [
+      84,
+      120,
+      954,
+      940
+    ],
+    "sha256": "f5fc56450dce4628461a6ddcb2dbecf0d86727be17db4cbb62fa916d4b5eb25f"
+  }
+}

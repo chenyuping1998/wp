@@ -1,0 +1,22 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\fire_b.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    147,
+    180,
+    876,
+    900
+  ],
+  "sha256": "9d4b0e79832708a273749e3fe2667c50a40d0c52e70c5c56384751e2bc564db1",
+  "status": "needs_visual_review",
+  "pivot": [
+    512,
+    900
+  ],
+  "animation": "Morph/crossfade between phases; identical base point."
+}

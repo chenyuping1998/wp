@@ -1,0 +1,24 @@
+{
+  "scene": "FjordSaga_fg",
+  "app": "FjordSaga維京長屋",
+  "mode": "fg",
+  "blend": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_v2\\fg\\FjordSaga_fg.blend",
+  "fps": 30,
+  "frames": 240,
+  "duration_seconds": 8,
+  "animated_planes": 21,
+  "groups": 13,
+  "packed_images": 22,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    640,
+    360
+  ],
+  "status": "Rendered and packaged: 240 decoded frames, 30fps MP4, preview GIF, 4-pose sheet",
+  "mean_frame_change": 0.17226775579187978,
+  "max_frame_change": 0.21678819444444444,
+  "preview_mp4": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_v2\\fg\\background_loop_30fps.mp4"
+}

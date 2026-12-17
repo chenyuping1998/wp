@@ -1,0 +1,247 @@
+{
+  "character": "fjord_mg",
+  "created_utc": "2026-11-16T00:31:02.925400+00:00",
+  "status": "artwork_ready_for_atlas_repack_and_user_review",
+  "base_parts": 23,
+  "files": [
+    {
+      "file": "arm_l_lower.png",
+      "canvas": [
+        192,
+        165
+      ],
+      "sha256": "1d83446e22d55f5080936d021e1d5ae0364cc72312e013d6b1bd7568c47bc941",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\arm_l_lower.png"
+    },
+    {
+      "file": "arm_l_upper.png",
+      "canvas": [
+        265,
+        274
+      ],
+      "sha256": "cdc8aaabca489581044e5017de9edd1ef91055bfe3e886678a50749171179d21",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\arm_l_upper.png"
+    },
+    {
+      "file": "arm_r_lower.png",
+      "canvas": [
+        121,
+        226
+      ],
+      "sha256": "2e2f839b3cd7c711de35f4b8acd44ceda7720e3f40da0b13454e368d5de4318e",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\arm_r_lower.png"
+    },
+    {
+      "file": "arm_r_upper.png",
+      "canvas": [
+        155,
+        223
+      ],
+      "sha256": "9c6865f0b36f6b54daceaad53f22628d80b1a189d2e5b5ff6e86915c553ba846",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\arm_r_upper.png"
+    },
+    {
+      "file": "beard_1.png",
+      "canvas": [
+        135,
+        322
+      ],
+      "sha256": "103ffad7efb9f7afb3d630af204199529f0097a5e7d3708bbaca47cdb2acd6ed",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\beard_1.png"
+    },
+    {
+      "file": "foot_l.png",
+      "canvas": [
+        168,
+        165
+      ],
+      "sha256": "829dcdf793b5e77f2c104a5f58a20902381c54a0b7e50978caf7efb679ce6e58",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\foot_l.png"
+    },
+    {
+      "file": "foot_r.png",
+      "canvas": [
+        198,
+        184
+      ],
+      "sha256": "a1ed9f50fc6553396a5c33cc0860b649036cffcdd071f9318a7384aefd9857a9",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\foot_r.png"
+    },
+    {
+      "file": "hand_l_hip.png",
+      "canvas": [
+        165,
+        107
+      ],
+      "sha256": "5972c0531c38e27e638fa8261b7bc743f8f6cff97f6df01d673cb23ff54a40c4",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\hand_l_hip.png"
+    },
+    {
+      "file": "hand_r_open.png",
+      "canvas": [
+        171,
+        167
+      ],
+      "sha256": "5368dc1fb786efbf1cbc27a8ca93805f0a988a53c528aeb0e5939398252f3d00",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\hand_r_open.png"
+    },
+    {
+      "file": "head_blink.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "d1dafb6a58388041c7f2262cfcc697c1b3675dee550b86259b282e59096b3f88",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\head_blink.png"
+    },
+    {
+      "file": "head_focus.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "2c232c1111be038d1b6d77bed5a536747b93ad9ff935cca849492fd7bfd306ab",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\head_focus.png"
+    },
+    {
+      "file": "head_idle.png",
+      "canvas": [
+        252,
+        228
+      ],
+      "sha256": "76f003acd22d7d95900d43e577c8a7ff05853fdaedf18c96149c444b956f67f1",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\head_idle.png"
+    },
+    {
+      "file": "leg_l_lower.png",
+      "canvas": [
+        176,
+        360
+      ],
+      "sha256": "8d719192b98139badc413b5852b6cc9891e722ce002efe5a2bec32311567af50",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\leg_l_lower.png"
+    },
+    {
+      "file": "leg_l_upper.png",
+      "canvas": [
+        208,
+        394
+      ],
+      "sha256": "e516e05cd884e0c1d7462cc17c48fc4ac3599bb510ead648873251771bde74c7",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\leg_l_upper.png"
+    },
+    {
+      "file": "leg_r_lower.png",
+      "canvas": [
+        169,
+        324
+      ],
+      "sha256": "e44f52e89f8bc4cefd415558e17ebdf56be07a547373037a14a3c8d788ca8a29",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\leg_r_lower.png"
+    },
+    {
+      "file": "leg_r_upper.png",
+      "canvas": [
+        152,
+        397
+      ],
+      "sha256": "d02dc4cf78c944b168b3f3e5d8a5e8147732bd9daa524fda7fa7bce93a647b59",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\leg_r_upper.png"
+    },
+    {
+      "file": "neck.png",
+      "canvas": [
+        195,
+        221
+      ],
+      "sha256": "616d5203c83acd56bacdc885c1a12a1d7c36e7298e016b718234d89186d52515",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\neck.png"
+    },
+    {
+      "file": "pelvis.png",
+      "canvas": [
+        58,
+        75
+      ],
+      "sha256": "c11c87012a3c1f8856160db05b12de94371f247c6495b04f50b05efd89f829fe",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\pelvis.png"
+    },
+    {
+      "file": "prop.png",
+      "canvas": [
+        108,
+        145
+      ],
+      "sha256": "dee4fb12603ea17972cc1f9c446762bc7405326ebd6bc778d462b0fe8a3d2372",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\prop.png"
+    },
+    {
+      "file": "robe_front.png",
+      "canvas": [
+        297,
+        539
+      ],
+      "sha256": "e9469c5a809dbffc46a40897290d71d588d13c4f03f6d0d575abd709f50a6cae",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\robe_front.png"
+    },
+    {
+      "file": "robe_l.png",
+      "canvas": [
+        355,
+        649
+      ],
+      "sha256": "456cde704cd2192e78ac176e9598ce343757a8c7091435101c54c08fc6b20bdd",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\robe_l.png"
+    },
+    {
+      "file": "robe_r.png",
+      "canvas": [
+        301,
+        629
+      ],
+      "sha256": "4c33d2fed29341f511d0e7aadcd23fded0af3ce7463fc798b5a87724e37f7786",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\robe_r.png"
+    },
+    {
+      "file": "torso.png",
+      "canvas": [
+        436,
+        340
+      ],
+      "sha256": "4e8080a34280ffb73b5e5e16841a7ac15cff5b0758d6b82e34a47226872cbdf6",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\torso.png"
+    },
+    {
+      "file": "full_idle.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "sha256": "20c5cb4ee2a1ccfb886f03af7000ae9c679b621c66ba58644c7cfdfb5494ab04",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\full_idle_native_complete.png"
+    }
+  ],
+  "checks": {
+    "exact_original_canvases": true,
+    "native_alpha": true,
+    "original_runtime_motion_export": {
+      "status": "complete",
+      "original_parts_used_as_fallback": [],
+      "new_parts": 23,
+      "total_parts": 23,
+      "pose_source": "production Spine 4.3 runtime",
+      "pose_fps": 30,
+      "pose_frames": 267
+    },
+    "visual_review": "Bright/dark part sheets, native idle composite, five sampled poses in every clip including raised-arm endpoints; no obvious exposed joint holes seen in these samples.",
+    "transparency_pockets": "Curator far eyeglass lens; shieldmaiden face/hair gap; marble sandal lace loop are intentional.",
+    "limitation": "Rendered with original runtime and original poses; final atlas repack and full in-game review are performed by project owner per art brief."
+  },
+  "motion_previews": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cast_mg_v2\\motion_review",
+  "layer_notes": [
+    "full_idle.png is native source scale on 1024x1536 canvas; origin (512,1456).",
+    "prop.png retains complete appearance for original rig. Where supplied, prop_body.png plus prop_glow.png recomposes prop.png exactly.",
+    "*_gold.png are aligned overlays of existing gold pigment, for lighting/animation; no base part coordinates changed."
+  ],
+  "generation": "Built-in image_gen; retained prompts and generated sources in working directory."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-225b3414-7c0d-4199-82f1-b704dcc6b590.png",
+  "canvas": [
+    195,
+    221
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\neck.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "One production skeletal animation sprite attachment, neck, for FjordSaga維京長屋. Pale elderly human neck and off-white linen inner collar, dark brown shaded inside collar. Keep reference canvas aspect ratio, exact occupied footprint, original position, tilt, attachment endpoints, hidden overlap and original outer contour proportions. Repair extraction damage: component must be continuous and fully painted throughout its interior, without transparent holes, jagged remnants or fragments. Ignore interior extraction cuts in reference, retain natural folds and complete covered joint ends. Dark brown #4b2512 uniform ink contours, flat solid colors and ONE sharp hard edge shadow per material, no gradients, texture, airbrush, glows or glossy rendering. Lighting: warm orange on the lower left-facing surfaces; muted cool daylight from above, in simple flat cel patches. ONLY this individual neck; no adjacent body parts, text, props, background, ground shadow or frame. Genuine transparent alpha.\n"
+}

@@ -1,0 +1,304 @@
+{
+  "app": "FjordSaga維京長屋",
+  "category": "hud",
+  "images": 24,
+  "assets": [
+    {
+      "file": "flask_body.png",
+      "canvas": [
+        412,
+        623
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "44b7728485598e7afb997c7e01e034804429808ecc6f9f4aefa38cd8cd1a4817",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\flask_body.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_body.png"
+    },
+    {
+      "file": "flask_liquid.png",
+      "canvas": [
+        381,
+        332
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "003804b72668a38cef83b5a2ea0995fccd128b9142eb6d009af216f1cdcce181",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\flask_liquid.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_liquid.png"
+    },
+    {
+      "file": "flask_flame.png",
+      "canvas": [
+        360,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "514e7640da1edc7efd3495e816ab42b6f5599b11c397ecef8f392ab6ba11eb9f",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\flask_flame.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_flame.png"
+    },
+    {
+      "file": "orb.png",
+      "canvas": [
+        96,
+        99
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "3ca652ccb9e768de3eeaedce78680619b6492b16f78a2a87799e2766dcb8e716",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\orb.png",
+      "static_relative_path": "sprites/wildAlchemyHud/orb.png"
+    },
+    {
+      "file": "fireball.png",
+      "canvas": [
+        300,
+        174
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a4beba64f1622ba74a9b7ce21806a6eab0a78de7dbce0fbb3438999b0c933535",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\fireball.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fireball.png"
+    },
+    {
+      "file": "ladder_unlit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "988a03c80b2161965c9e142a5a839c3b514c3c731b07053c16ab10577ce91bb6",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\ladder_unlit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_unlit.png"
+    },
+    {
+      "file": "ladder_lit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "3a66cab92f4300df9b0c78b79b591a0ec4c3f0e8f5c8c178ab62eb374986b181",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\ladder_lit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_lit.png"
+    },
+    {
+      "file": "ladder_current.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "217a7c25370c40b39abdea7f2a3fa712cecc3bedc7865fa54de7ebd294844c26",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\ladder_current.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_current.png"
+    },
+    {
+      "file": "fs_counter.png",
+      "canvas": [
+        724,
+        246
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "d8d731f748b0bbdbf99f06f3e6527d1fa866013ca14ea8c21917a949832bebc7",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\fs_counter.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fs_counter.png"
+    },
+    {
+      "file": "panel.png",
+      "canvas": [
+        1060,
+        673
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "655abf708a4f895011f4a963c01452386cf5975454586245fcf6e550f0830a92",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\panel.png",
+      "static_relative_path": "sprites/wildAlchemyHud/panel.png"
+    },
+    {
+      "file": "win_title_plate.png",
+      "canvas": [
+        1078,
+        361
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "1acd48e5666902f52a36589bc70f18b125d77d330b8cea722f89d3c84fe455f2",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_title_plate.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_title_plate.png"
+    },
+    {
+      "file": "coin.png",
+      "canvas": [
+        512,
+        384
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "019f10037e7a3a604125370d7e35ee0661cd4484daddbfb629276741ebbe2697",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\coin.png",
+      "static_relative_path": "sprites/coin/coin.png"
+    },
+    {
+      "file": "win_big_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "258ff987dc6b1e4e407f1fc3d8d6a9e216c2e163bcce2a9bc1c7bbf00eaf5a49",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_big_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_bg.jpg"
+    },
+    {
+      "file": "win_big_fg_l.png",
+      "canvas": [
+        244,
+        464
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "0383b496caa1a92d2a6c824530596fbe4f087193b57740bd83d96da1235b436b",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_l.png"
+    },
+    {
+      "file": "win_super_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "0d8ee90d6ee1b3ca39292a7d1f724fd0c0cadae1f4cb28f065ac62ea8fe65e20",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_super_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_bg.jpg"
+    },
+    {
+      "file": "win_super_fg_l.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "8754f2abef21204a57f01f7f63691554c7e603f844a9e54776716f9e61e6d063",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_l.png"
+    },
+    {
+      "file": "win_mega_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "5e8a826d05ee27f722a2fa758df27e48fd7a31ee728db0b34cc599d40e2f79f4",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_bg.jpg"
+    },
+    {
+      "file": "win_mega_fg_l.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "33ba82753c0554605f192de87d85e9d04afdff1da896a4153c8f7b7ca699d084",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_l.png"
+    },
+    {
+      "file": "win_epic_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "2791e8a2e38ab2b7cfe7306b8864520b9938e2957e7d84d99fd7c67b13b3cab0",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_bg.jpg"
+    },
+    {
+      "file": "win_epic_fg_l.png",
+      "canvas": [
+        217,
+        391
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a2cc3e88fa49255d7b909abfa9abb457ee0ae032a4ad82a6828e848fd61bc2d9",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_l.png"
+    },
+    {
+      "file": "win_big_fg_r.png",
+      "canvas": [
+        244,
+        463
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "2ec0e6ef31c1bb0e52aaa346f77692fa7b62a96fc5cf78c7197742271e86a0a7",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_r.png"
+    },
+    {
+      "file": "win_super_fg_r.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "b058c254299477f84099155014770c73a04327e293b985daaf300f2a14bf84d1",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_r.png"
+    },
+    {
+      "file": "win_mega_fg_r.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "7674c452ce3b907c29c08bf3a1ae3109b5997ab71d3c833aaa458cf4176c48a9",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_r.png"
+    },
+    {
+      "file": "win_epic_fg_r.png",
+      "canvas": [
+        215,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "ca6271c0bc365f8ff15c69bf08cf4252152f2debd98c7524d16216d43c7c75b1",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_r.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

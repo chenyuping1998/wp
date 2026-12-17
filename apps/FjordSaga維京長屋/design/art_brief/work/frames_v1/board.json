@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f2eb91e8-09e9-4a90-895b-b1376894e49d.png",
+  "canvas": [
+    1146,
+    1147
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    1146,
+    1147
+  ],
+  "status": "needs_visual_review",
+  "sha256": "1f48cbe7668073796fb9e58d5ffb0fe626d32fec41f05ed9f72feeeccc941ad4",
+  "registration": {
+    "id": "FjordSaga_board",
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\board.png",
+    "canvas": [
+      1146,
+      1147
+    ],
+    "source_outer": [
+      3,
+      3,
+      1144,
+      1144
+    ],
+    "source_inner": [
+      101,
+      106,
+      1045,
+      1045
+    ],
+    "target_outer": [
+      4,
+      5,
+      1141,
+      1142
+    ],
+    "target_inner": [
+      104,
+      107,
+      1042,
+      1041
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "1f48cbe7668073796fb9e58d5ffb0fe626d32fec41f05ed9f72feeeccc941ad4"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-562e9851-c023-4591-a8e1-50cd9dfe2b60.png",
+  "canvas": [
+    773,
+    773
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    773,
+    773
+  ],
+  "status": "needs_visual_review",
+  "sha256": "fbc60316001c6e3527c6c5aaa404a55ce7551f6eaa065747919e99d5c43774c2",
+  "registration": {
+    "id": "FjordSaga_block_frame_merge_jade",
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\frames_v1\\block_frame_merge_jade.png",
+    "canvas": [
+      773,
+      773
+    ],
+    "source_outer": [
+      3,
+      3,
+      770,
+      770
+    ],
+    "source_inner": [
+      45,
+      45,
+      728,
+      728
+    ],
+    "target_outer": [
+      4,
+      5,
+      768,
+      768
+    ],
+    "target_inner": [
+      43,
+      44,
+      730,
+      729
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "fbc60316001c6e3527c6c5aaa404a55ce7551f6eaa065747919e99d5c43774c2"
+  }
+}

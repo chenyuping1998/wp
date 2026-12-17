@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-23a6c64e-0b3c-4410-9522-4e428008b179.png",
+  "canvas": [
+    113,
+    162
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_fg_原始零件\\prop.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint ONE isolated production game sprite attachment (prop) for FjordSaga維京長屋, shieldmaiden. One small rounded stone with a single simple Fehu rune, grey stone and restrained green-lit carved rune. No hand, no detached halo. Upright, base aligned to flask base. Preserve original canvas aspect ratio, pose, tilt, scale, attachment location, original occupied footprint and transparent margins. Keep the object upright and its bottom at the reference flask bottom, within the same silhouette bounds. Repair extraction artifacts: continuous natural outer contour, completely painted interior, no transparent holes or jagged disconnected remnants. Dark brown #4b2512 uniform ink outlines; solid flat color areas and ONE hard edged cel shadow per material. cool green top light, moon white from upper right and warm orange reflected on lower left as small flat cel patches only. No gradients, airbrush, photoreal textures, glossy metal, glows, frame, ground, text or logos. Native transparent alpha background. Output only this single attachment.\n"
+}

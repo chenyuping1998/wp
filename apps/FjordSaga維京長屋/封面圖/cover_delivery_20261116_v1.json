@@ -1,0 +1,93 @@
+{
+  "app": "FjordSaga維京長屋",
+  "version": "20261116_v1",
+  "images": [
+    {
+      "file": "background_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "5e239f89aa3da7c02cd4b539b7e428935e7339fd1010aeeae65dc72603110fa4",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\background_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "background_square_20261116_v1.jpg",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "596a3ac422744cfeeb02adb1d81bd9d6105725f6fe9bda353345a988ac288770",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\background_square.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_16x9_20261116_v1.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "f61888cba4ade8a45acf95bbd89421811705711637f2093ed3317d00af98f922",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\characters_16x9.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "febba83e97a96f9a3c4f6c960a18d396a013cc7a436f2581bb0c568018cdd796",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\characters_square.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "cover_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "15f180d940751444df8a42973ca8e011a23cfde5a5b2419193f733f09842504e",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\cover_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "thumbnail_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "e094183ea8cf787bf1789a518a9e0b5bdd6be2f854642aba19d3bbae43539b7a",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\cover_v1\\registered\\thumbnail_square.png",
+      "static_relative_path": null
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "layers": "Matching true-alpha character pair plus independently generated bright background, supplied for both wide and square layouts. No baked-in text or UI.",
+  "validation": "Light/dark transparency, expressions/hands/props, 16:9 composition, square crop and descriptive brightness metrics reviewed.",
+  "master_sizes": {
+    "wide": [
+      1920,
+      1080
+    ],
+    "square": [
+      1024,
+      1024
+    ]
+  },
+  "platform_note": "High-resolution art masters; no unprovided numerical platform acceptance threshold is asserted."
+}

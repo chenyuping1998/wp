@@ -1,0 +1,223 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "wave_loop",
+      "layer_order": [
+        "wave_loop"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        369,
+        190
+      ],
+      "transform": {
+        "scale": 0.2631578947368421,
+        "x": 0,
+        "y": 888
+      },
+      "target_box": [
+        0,
+        888,
+        1620,
+        50
+      ],
+      "repeat_x_until": 1620,
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "aurora_1",
+      "layer_order": [
+        "aurora_1"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.6825938566552902,
+        "x": 195.7337883959044,
+        "y": -145.18771331058028
+      },
+      "target_box": [
+        60,
+        20,
+        980,
+        400
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "aurora_2",
+      "layer_order": [
+        "aurora_2"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 1.261467889908257,
+        "x": 287.7293577981651,
+        "y": -444.81651376146795
+      },
+      "target_box": [
+        400,
+        40,
+        1100,
+        320
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "aurora_3",
+      "layer_order": [
+        "aurora_3"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.935064935064935,
+        "x": 289.88311688311694,
+        "y": -170.15584415584414
+      },
+      "target_box": [
+        260,
+        130,
+        1050,
+        360
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "moon",
+      "layer_order": [
+        "moon"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.15643802647412755,
+        "x": 1437.0156438026474,
+        "y": 40.138387484957875
+      },
+      "target_box": [
+        1450,
+        55,
+        130,
+        130
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "ship",
+      "layer_order": [
+        "longship_body",
+        "longship_sail",
+        "longship_yard_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.43568464730290457,
+        "x": 4.315352697095435,
+        "y": 478.7551867219917
+      },
+      "target_box": [
+        20,
+        520,
+        420,
+        350
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "torch_1",
+      "layer_order": [
+        "torch_1_flame_a",
+        "torch_1_fixture"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1280
+      ],
+      "transform": {
+        "scale": 0.2996575342465753,
+        "x": -20.624999999999986,
+        "y": 671.027397260274
+      },
+      "target_box": [
+        70,
+        695,
+        125,
+        350
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "torch_2",
+      "layer_order": [
+        "torch_2_flame_b",
+        "torch_2_fixture"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1280
+      ],
+      "transform": {
+        "scale": 0.2767857142857143,
+        "x": 1326.200892857143,
+        "y": 696.8035714285714
+      },
+      "target_box": [
+        1410,
+        735,
+        115,
+        310
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "eagle",
+      "layer_order": [
+        "sea_eagle_wing_l",
+        "sea_eagle_wing_r",
+        "sea_eagle_body"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.2240325865580448,
+        "x": 1105.071283095723,
+        "y": 195.25458248472506
+      },
+      "target_box": [
+        1110,
+        235,
+        220,
+        135
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}

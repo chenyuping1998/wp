@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-56935551-f800-4396-ab1a-591a51366faf.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    107,
+    79,
+    925,
+    965
+  ],
+  "status": "needs_visual_review",
+  "sha256": "b65deddfb451aa4ba9e9e65c6e4d1a577444cf2265ea12e3fa6c5fff4a90413a",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\snowflake.png",
+    "removed_alpha_pixels": 60256,
+    "bounds": [
+      107,
+      79,
+      925,
+      965
+    ],
+    "sha256": "b65deddfb451aa4ba9e9e65c6e4d1a577444cf2265ea12e3fa6c5fff4a90413a"
+  }
+}

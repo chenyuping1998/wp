@@ -1,0 +1,32 @@
+{
+  "id": "fjord",
+  "name": "FJORD SAGA",
+  "role": "Viking elder",
+  "panel": "#241c16",
+  "card": "#392c20",
+  "accent": "#edc470",
+  "text": "#fff1d9",
+  "hero_ratio": 0.6666666666666666,
+  "symbol_names": {
+    "H1": "Seafarer",
+    "H2": "Seer",
+    "H3": "Skald",
+    "H4": "Smith",
+    "L1": "Fehu Rune",
+    "L2": "Tiwaz Rune",
+    "L3": "Algiz Rune",
+    "L4": "Raidho Rune",
+    "S": "Longship — Scatter"
+  },
+  "symbol_names_zh": {
+    "H1": "航海者",
+    "H2": "女先知",
+    "H3": "吟遊詩人",
+    "H4": "鐵匠",
+    "L1": "財富符文",
+    "L2": "戰神符文",
+    "L3": "守護符文",
+    "L4": "旅途符文",
+    "S": "維京長船 — Scatter"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "app": "FjordSaga維京長屋",
+  "category": "transition",
+  "images": 4,
+  "assets": [
+    {
+      "file": "transition-panel-b.png",
+      "canvas": [
+        1507,
+        938
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "00b70529b775d0df631f75323a81f79cb4d5c965cbd3c7a4309cf727bfb49ab7",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\transition_v1\\registered\\transition-panel-b.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-panel-b.png"
+    },
+    {
+      "file": "transition-drop-a.png",
+      "canvas": [
+        567,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "652ebfdce0929ef0afd31a13dbbebe9fcf6726ccf6073ca86ea8a6e9e3ddebf0",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\transition_v1\\registered\\transition-drop-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-drop-a.png"
+    },
+    {
+      "file": "transition-rays-a.png",
+      "canvas": [
+        1060,
+        1066
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "430adc03befc477759a34447083543909121fff98a87ed3c40c12069f9276e1f",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\transition_v1\\registered\\transition-rays-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-rays-a.png"
+    },
+    {
+      "file": "transition-sigil-a.png",
+      "canvas": [
+        1117,
+        1178
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "53ce69e56ea18285bb01ebe5d63b8114acea6950885070b5e4d76bca3294938b",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\transition_v1\\registered\\transition-sigil-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-sigil-a.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

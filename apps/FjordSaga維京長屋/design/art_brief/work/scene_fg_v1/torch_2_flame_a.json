@@ -1,0 +1,21 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\fire_a.png"
+  ],
+  "canvas": [
+    1024,
+    1280
+  ],
+  "alpha_bounds": [
+    378,
+    105,
+    645,
+    415
+  ],
+  "sha256": "9a868c771018c14397f738df3cc7dc26bed5294ea3090b6b8f929b8200dcd73b",
+  "status": "needs_visual_review",
+  "pivot": [
+    512,
+    415
+  ]
+}

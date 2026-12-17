@@ -1,0 +1,268 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "shield_1",
+      "layer_order": [
+        "wall_shield_1"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.1590909090909091,
+        "x": 149.10227272727272,
+        "y": 308.0681818181818
+      },
+      "target_box": [
+        160,
+        320,
+        140,
+        140
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "shield_2",
+      "layer_order": [
+        "wall_shield_2"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.16147635524798154,
+        "x": 1287.8892733564014,
+        "y": 356.7589388696655
+      },
+      "target_box": [
+        1300,
+        370,
+        140,
+        140
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "shield_3",
+      "layer_order": [
+        "wall_shield_3"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.14673913043478262,
+        "x": 1293.1766304347825,
+        "y": 521.0489130434783
+      },
+      "target_box": [
+        1300,
+        530,
+        135,
+        135
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "fish",
+      "layer_order": [
+        "dried_fish_bundle"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.20202020202020202,
+        "x": 248.2828282828283,
+        "y": 193.43434343434345
+      },
+      "target_box": [
+        300,
+        150,
+        100,
+        240
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "herbs",
+      "layer_order": [
+        "herb_bundle"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.20408163265306123,
+        "x": -23.673469387755105,
+        "y": 202.3469387755102
+      },
+      "target_box": [
+        40,
+        175,
+        80,
+        230
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "lamp",
+      "layer_order": [
+        "oil_lamp",
+        "oil_lamp_flame_a"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.29780564263322884,
+        "x": 1177.82131661442,
+        "y": 57.789968652037615
+      },
+      "target_box": [
+        1240,
+        70,
+        180,
+        285
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "raven",
+      "layer_order": [
+        "raven_wing_far",
+        "raven_body",
+        "raven_head",
+        "raven_wing_near"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.17221584385763491,
+        "x": 385.7060849598163,
+        "y": 68.11710677382318
+      },
+      "target_box": [
+        400,
+        85,
+        150,
+        145
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "loom",
+      "layer_order": [
+        "loom_body",
+        "loom_cloth",
+        "loom_frame_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.297029702970297,
+        "x": 27.92079207920792,
+        "y": 708.9108910891089
+      },
+      "target_box": [
+        60,
+        650,
+        240,
+        350
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "hearth_wood",
+      "layer_order": [
+        "firewood"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.18363939899833054,
+        "x": 713.9148580968281,
+        "y": 850.601001669449
+      },
+      "target_box": [
+        640,
+        900,
+        330,
+        110
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "hearth_fire",
+      "layer_order": [
+        "hearth_fire_a"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3333333333333333,
+        "x": 634.5,
+        "y": 695.0
+      },
+      "target_box": [
+        665,
+        755,
+        280,
+        240
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "table",
+      "layer_order": [
+        "foreground_table"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3006535947712418,
+        "x": 1141.2156862745098,
+        "y": 784.7124183006536
+      },
+      "target_box": [
+        1150,
+        825,
+        290,
+        230
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}

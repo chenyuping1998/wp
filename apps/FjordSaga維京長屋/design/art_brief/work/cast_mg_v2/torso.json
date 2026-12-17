@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-21a8cb5f-1c5e-40d4-9c5e-0dc8174d4a73.png",
+  "canvas": [
+    436,
+    340
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\torso.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint this single torso attachment for FjordSaga維京長屋. Exact input silhouette, orientation, shoulder sockets, neck opening, waist endpoints, scale and transparent canvas margins must remain fixed. Upper body of deep red wool coat with a simple grey-white fur shoulder collar, one round gold brooch, off-white linen V inner shirt and plain brown belt. Simple gold knotwork trim. No sleeves or arms. Flat illustration with uniform dark brown #4b2512 ink contours, solid local color fills plus ONE hard-edged shadow per material. No gradients, soft shading, glossy rendering, texture or glow. Lighting: warm orange on the lower left-facing surfaces; muted cool daylight from above, only flat hard bounded color shapes. ONLY this torso, no head, arms, hands, legs, surrounding clothing pieces, ground or text. Preserve complete hidden overlap at joints. Real transparent background. Keep the input canvas aspect ratio (436:340).\n"
+}

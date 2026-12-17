@@ -1,0 +1,1955 @@
+[
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://freesound.org/people/jmehlferber/sounds/370938/",
+  "author": "jmehlferber",
+  "license": "CC0-1.0",
+  "original_filename": "370938_6621799-hq.mp3",
+  "source_file": "raw/fire.mp3",
+  "sha256": "1618ec3144c17b6772ae047f531f0a19eee1333ad7e613e86acbab7b33e6d767"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Staccato/AltRecorder_Stac_D4_rr1_Main.wav",
+  "source_file": "raw/recorder.wav",
+  "sha256": "dd05bbd42645ee8b7ee298227a7778f5446b8de76614fdb6e05032f021c7d83d"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr1_Mid.wav",
+  "source_file": "raw/shaker.wav",
+  "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+  "source_file": "raw/tek.wav",
+  "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://freesound.org/people/jmehlferber/sounds/370938/",
+  "author": "jmehlferber",
+  "license": "CC0-1.0",
+  "original_filename": "370938_6621799-hq.mp3",
+  "source_file": "raw/fire.mp3",
+  "sha256": "1618ec3144c17b6772ae047f531f0a19eee1333ad7e613e86acbab7b33e6d767"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Staccato/AltRecorder_Stac_D4_rr1_Main.wav",
+  "source_file": "raw/recorder.wav",
+  "sha256": "dd05bbd42645ee8b7ee298227a7778f5446b8de76614fdb6e05032f021c7d83d"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr1_Mid.wav",
+  "source_file": "raw/shaker.wav",
+  "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf"
+ },
+ {
+  "output_filename": "bgm_feature.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+  "source_file": "raw/tek.wav",
+  "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+ },
+ {
+  "output_filename": "sfx/btn.wav",
+  "source_url": "https://kenney.nl/assets/ui-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "ui-audio/Audio/click4.ogg",
+  "source_file": "raw/kenney/click4.ogg",
+  "sha256": "9c02bbfc872b50eb8750adf4b7c343120f19f5d2f04ab06a7a8948368a77b872"
+ },
+ {
+  "output_filename": "sfx/btn.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_002.ogg",
+  "source_file": "raw/kenney/impactWood_light_002.ogg",
+  "sha256": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc"
+ },
+ {
+  "output_filename": "sfx/coin_shimmer.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "sfx/coin_shimmer.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "sfx/coin_shimmer.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "sfx/feature_bell.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/feature_bell.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/feature_bell.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorOpen_2.ogg",
+  "source_file": "raw/kenney/doorOpen_2.ogg",
+  "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/fs_intro.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorClose_1.ogg",
+  "source_file": "raw/kenney/doorClose_1.ogg",
+  "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT09.ogg",
+  "source_file": "raw/kenney/jingles_HIT09.ogg",
+  "sha256": "3114537d0d82f83c98037b4867c67dae4faa09e904405e511a9336088d022554"
+ },
+ {
+  "output_filename": "sfx/fs_outro.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/ladder_step.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/ladder_step.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/ladder_step.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/line_win.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "sfx/line_win.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT00.ogg",
+  "source_file": "raw/kenney/jingles_HIT00.ogg",
+  "sha256": "e23d8c9e971a4e34484bc834a3ec1d560811ec6f5edd5efa2c61e583c18c504a"
+ },
+ {
+  "output_filename": "sfx/plus_spins.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_004.ogg",
+  "source_file": "raw/kenney/impactPlate_light_004.ogg",
+  "sha256": "9cb33b0c0cce948313f078b60769d2f8e4075472494fc8f8129aa4a23c951897"
+ },
+ {
+  "output_filename": "sfx/plus_spins.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/reel_stop.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "sfx/reel_stop.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "source_file": "raw/kenney/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "sfx/reel_stop.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/reel_stop_block.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_001.ogg",
+  "source_file": "raw/kenney/impactPlate_light_001.ogg",
+  "sha256": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e"
+ },
+ {
+  "output_filename": "sfx/reel_stop_block.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_002.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_002.ogg",
+  "sha256": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4"
+ },
+ {
+  "output_filename": "sfx/reel_stop_block.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "source_file": "raw/kenney/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "sfx/reel_stop_block.wav",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "original_filename": "bfh1_hit_01.ogg",
+  "source_file": "raw/thump.ogg",
+  "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+ },
+ {
+  "output_filename": "sfx/reel_tension.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "sfx/reel_tension.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "source_file": "raw/kenney/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "sfx/scatter_1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/scatter_1.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/scatter_2.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/scatter_2.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/scatter_3.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/scatter_3.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/scatter_4.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/scatter_4.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/scatter_4.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/scatter_5.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/scatter_5.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/scatter_5.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "sfx/spin.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/spin.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "source_file": "raw/kenney/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "sfx/spin.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/creak2.ogg",
+  "source_file": "raw/kenney/creak2.ogg",
+  "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+ },
+ {
+  "output_filename": "sfx/transition.m4a",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "original_filename": "0013.mp3",
+  "source_file": "raw/cloth.mp3",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "sfx/transition.m4a",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "source_file": "raw/kenney/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "sfx/transition.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_004.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_004.ogg",
+  "sha256": "2c647ae6bd29c72ae2523f7e16e325d8d331b75cc99ab4f637c48a0e11c34677"
+ },
+ {
+  "output_filename": "sfx/vial_fill.wav",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "original_filename": "0013.mp3",
+  "source_file": "raw/cloth.mp3",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "sfx/vial_fill.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/metalPot2.ogg",
+  "source_file": "raw/kenney/metalPot2.ogg",
+  "sha256": "8e1f820d217d380fde10e969d109db34303e3f4d11c3951926eddef813d04ae2"
+ },
+ {
+  "output_filename": "sfx/vial_fill.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sfx/wild_charge.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "sfx/wild_charge.wav",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "sfx/wild_charge.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/wild_charge.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/creak2.ogg",
+  "source_file": "raw/kenney/creak2.ogg",
+  "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+ },
+ {
+  "output_filename": "sfx/wild_release.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/wild_release.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/wild_release.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/wild_release.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT03.ogg",
+  "source_file": "raw/kenney/jingles_HIT03.ogg",
+  "sha256": "889d4c2b76c7edd63138b3a976c3f7337aaba3de90019d19bca70ec958c93014"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorOpen_2.ogg",
+  "source_file": "raw/kenney/doorOpen_2.ogg",
+  "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/win_cap.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "sfx/win_tier_big.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_tier_big.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_tier_big.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/win_tier_super.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/win_tier_super.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_tier_super.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_tier_super.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT09.ogg",
+  "source_file": "raw/kenney/jingles_HIT09.ogg",
+  "sha256": "3114537d0d82f83c98037b4867c67dae4faa09e904405e511a9336088d022554"
+ },
+ {
+  "output_filename": "sfx/win_tier_super.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT10.ogg",
+  "source_file": "raw/kenney/jingles_HIT10.ogg",
+  "sha256": "8e246cd4099bb170dbd53a9c4c1e2113c57f4c5469abf4fcb7953cd6ae894bff"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/win_tier_mega.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT03.ogg",
+  "source_file": "raw/kenney/jingles_HIT03.ogg",
+  "sha256": "889d4c2b76c7edd63138b3a976c3f7337aaba3de90019d19bca70ec958c93014"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/win_tier_epic.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT09.ogg",
+  "source_file": "raw/kenney/jingles_HIT09.ogg",
+  "sha256": "3114537d0d82f83c98037b4867c67dae4faa09e904405e511a9336088d022554"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT10.ogg",
+  "source_file": "raw/kenney/jingles_HIT10.ogg",
+  "sha256": "8e246cd4099bb170dbd53a9c4c1e2113c57f4c5469abf4fcb7953cd6ae894bff"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "sfx/win_tier_max.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "sfx/cast_release.wav",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "original_filename": "0013.mp3",
+  "source_file": "raw/cloth.mp3",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "sfx/cast_release.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "source_file": "raw/kenney/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "sfx/cast_release.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/cast_impact.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/cast_impact.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "sfx/cast_impact.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "sfx/convert_charge.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/creak2.ogg",
+  "source_file": "raw/kenney/creak2.ogg",
+  "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+ },
+ {
+  "output_filename": "sfx/convert_charge.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sfx/convert_gold.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sfx/convert_gold.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "sfx/convert_gold.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/metalPot2.ogg",
+  "source_file": "raw/kenney/metalPot2.ogg",
+  "sha256": "8e1f820d217d380fde10e969d109db34303e3f4d11c3951926eddef813d04ae2"
+ },
+ {
+  "output_filename": "sfx/convert_seal.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "sfx/convert_seal.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_004.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_004.ogg",
+  "sha256": "2c647ae6bd29c72ae2523f7e16e325d8d331b75cc99ab4f637c48a0e11c34677"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "original_filename": "0013.mp3",
+  "source_file": "raw/cloth.mp3",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/ui-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "ui-audio/Audio/click4.ogg",
+  "source_file": "raw/kenney/click4.ogg",
+  "sha256": "9c02bbfc872b50eb8750adf4b7c343120f19f5d2f04ab06a7a8948368a77b872"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "source_file": "raw/kenney/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/creak2.ogg",
+  "source_file": "raw/kenney/creak2.ogg",
+  "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorClose_1.ogg",
+  "source_file": "raw/kenney/doorClose_1.ogg",
+  "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorOpen_2.ogg",
+  "source_file": "raw/kenney/doorOpen_2.ogg",
+  "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_001.ogg",
+  "source_file": "raw/kenney/impactPlate_light_001.ogg",
+  "sha256": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_004.ogg",
+  "source_file": "raw/kenney/impactPlate_light_004.ogg",
+  "sha256": "9cb33b0c0cce948313f078b60769d2f8e4075472494fc8f8129aa4a23c951897"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_002.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_002.ogg",
+  "sha256": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_004.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_004.ogg",
+  "sha256": "2c647ae6bd29c72ae2523f7e16e325d8d331b75cc99ab4f637c48a0e11c34677"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_002.ogg",
+  "source_file": "raw/kenney/impactWood_light_002.ogg",
+  "sha256": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "source_file": "raw/kenney/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT00.ogg",
+  "source_file": "raw/kenney/jingles_HIT00.ogg",
+  "sha256": "e23d8c9e971a4e34484bc834a3ec1d560811ec6f5edd5efa2c61e583c18c504a"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT03.ogg",
+  "source_file": "raw/kenney/jingles_HIT03.ogg",
+  "sha256": "889d4c2b76c7edd63138b3a976c3f7337aaba3de90019d19bca70ec958c93014"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT09.ogg",
+  "source_file": "raw/kenney/jingles_HIT09.ogg",
+  "sha256": "3114537d0d82f83c98037b4867c67dae4faa09e904405e511a9336088d022554"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT10.ogg",
+  "source_file": "raw/kenney/jingles_HIT10.ogg",
+  "sha256": "8e246cd4099bb170dbd53a9c4c1e2113c57f4c5469abf4fcb7953cd6ae894bff"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/metalPot2.ogg",
+  "source_file": "raw/kenney/metalPot2.ogg",
+  "sha256": "8e1f820d217d380fde10e969d109db34303e3f4d11c3951926eddef813d04ae2"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "preview.wav",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "original_filename": "bfh1_hit_01.ogg",
+  "source_file": "raw/thump.ogg",
+  "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "source_file": "raw/bow.wav",
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "source_file": "raw/chime.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+  "author": "ShangusBurger",
+  "license": "CC0-1.0",
+  "original_filename": "763911_11744683-hq.mp3",
+  "source_file": "raw/choir.mp3",
+  "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "original_filename": "0013.mp3",
+  "source_file": "raw/cloth.mp3",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_file": "raw/frame.wav",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "source_file": "raw/horn.wav",
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/ui-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "ui-audio/Audio/click4.ogg",
+  "source_file": "raw/kenney/click4.ogg",
+  "sha256": "9c02bbfc872b50eb8750adf4b7c343120f19f5d2f04ab06a7a8948368a77b872"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "source_file": "raw/kenney/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/creak2.ogg",
+  "source_file": "raw/kenney/creak2.ogg",
+  "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorClose_1.ogg",
+  "source_file": "raw/kenney/doorClose_1.ogg",
+  "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/doorOpen_2.ogg",
+  "source_file": "raw/kenney/doorOpen_2.ogg",
+  "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/handleSmallLeather2.ogg",
+  "source_file": "raw/kenney/handleSmallLeather2.ogg",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactBell_heavy_003.ogg",
+  "source_file": "raw/kenney/impactBell_heavy_003.ogg",
+  "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_001.ogg",
+  "source_file": "raw/kenney/impactPlate_light_001.ogg",
+  "sha256": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_003.ogg",
+  "source_file": "raw/kenney/impactPlate_light_003.ogg",
+  "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_light_004.ogg",
+  "source_file": "raw/kenney/impactPlate_light_004.ogg",
+  "sha256": "9cb33b0c0cce948313f078b60769d2f8e4075472494fc8f8129aa4a23c951897"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactPlate_medium_001.ogg",
+  "source_file": "raw/kenney/impactPlate_medium_001.ogg",
+  "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_002.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_002.ogg",
+  "sha256": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_004.ogg",
+  "source_file": "raw/kenney/impactWood_heavy_004.ogg",
+  "sha256": "2c647ae6bd29c72ae2523f7e16e325d8d331b75cc99ab4f637c48a0e11c34677"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_002.ogg",
+  "source_file": "raw/kenney/impactWood_light_002.ogg",
+  "sha256": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "source_file": "raw/kenney/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT00.ogg",
+  "source_file": "raw/kenney/jingles_HIT00.ogg",
+  "sha256": "e23d8c9e971a4e34484bc834a3ec1d560811ec6f5edd5efa2c61e583c18c504a"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT03.ogg",
+  "source_file": "raw/kenney/jingles_HIT03.ogg",
+  "sha256": "889d4c2b76c7edd63138b3a976c3f7337aaba3de90019d19bca70ec958c93014"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT09.ogg",
+  "source_file": "raw/kenney/jingles_HIT09.ogg",
+  "sha256": "3114537d0d82f83c98037b4867c67dae4faa09e904405e511a9336088d022554"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT10.ogg",
+  "source_file": "raw/kenney/jingles_HIT10.ogg",
+  "sha256": "8e246cd4099bb170dbd53a9c4c1e2113c57f4c5469abf4fcb7953cd6ae894bff"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT11.ogg",
+  "source_file": "raw/kenney/jingles_HIT11.ogg",
+  "sha256": "40d6f3fb92225d039a9196c5cda98c9366efdc837c10b9b6d01d94dfafae8ec9"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/music-jingles",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "music-jingles/Audio/Hit jingles/jingles_HIT15.ogg",
+  "source_file": "raw/kenney/jingles_HIT15.ogg",
+  "sha256": "e2929ad1acb0ff929f2367eb06d4a57d3c543be9f5a8b6a7fad7e44e440474e1"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe boat-rub-rail-bumps-dock-then-recoils",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-boat-rub-rail-bumps-dock-then-recoils.wav",
+  "source_file": "raw/kenney/lum_boat-rub-rail-bumps-dock-then-recoils.wav",
+  "sha256": "c75fbd9a38cd6d23764451dc2d4dbf2db21676ecf4a9503ed83d0add472f5ef3"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coins-swept-into-a-purse",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coins-swept-into-a-purse.wav",
+  "source_file": "raw/kenney/lum_coins-swept-into-a-purse.wav",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/metalPot2.ogg",
+  "source_file": "raw/kenney/metalPot2.ogg",
+  "sha256": "8e1f820d217d380fde10e969d109db34303e3f4d11c3951926eddef813d04ae2"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_file": "raw/pluck.wav",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "preview.mp3",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "original_filename": "bfh1_hit_01.ogg",
+  "source_file": "raw/thump.ogg",
+  "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+ },
+ {
+  "output_filename": "amb_scene.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe campfire-crackle-loop (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-campfire-crackle-loop.wav",
+  "source_file": "lumina/wa-campfire-crackle-loop.wav",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "amb_scene.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe coastal-gale-loop (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-coastal-gale-loop.wav",
+  "source_file": "lumina/wa-coastal-gale-loop.wav",
+  "sha256": "8605e9429113b4d759692745a1c8634e650d2bc924960dd935fcf99c701c16cd"
+ },
+ {
+  "output_filename": "amb_scene.m4a",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe birch-kindling-splitting (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-birch-kindling-splitting.wav",
+  "source_file": "lumina/wa-birch-kindling-splitting.wav",
+  "sha256": "9defc9212dae6da9b1676b6fdb65445fe467372ee7bac07bc2fa0b981d73430f"
+ },
+ {
+  "output_filename": "sfx/theme_cast.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe close-lightning-thunder (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-close-lightning-thunder.wav",
+  "source_file": "lumina/wa-close-lightning-thunder.wav",
+  "sha256": "2c5ec3fa9493b0aaa3ec9237dd188472e142955a42412257ac9758eaa2342751"
+ },
+ {
+  "output_filename": "sfx/theme_cast.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe electrical-arc-snap (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-electrical-arc-snap.wav",
+  "source_file": "lumina/wa-electrical-arc-snap.wav",
+  "sha256": "57dc52cfe871e0a581e4e499f9df71a1db54f01d69790fea9541187be878deef"
+ },
+ {
+  "output_filename": "sfx/theme_banner.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe blacksmith-anvil-strike (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-blacksmith-anvil-strike.wav",
+  "source_file": "lumina/wa-blacksmith-anvil-strike.wav",
+  "sha256": "6289ebe52baa5671c0ec1d41e09efea0584dea1cdad66ee269310e021b8fcd68"
+ },
+ {
+  "output_filename": "sfx/theme_link.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe electrical-arc-snap (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-electrical-arc-snap.wav",
+  "source_file": "lumina/wa-electrical-arc-snap.wav",
+  "sha256": "57dc52cfe871e0a581e4e499f9df71a1db54f01d69790fea9541187be878deef"
+ },
+ {
+  "output_filename": "sfx/theme_link.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe spark-shower-across-steel-grating (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-spark-shower-across-steel-grating.wav",
+  "source_file": "lumina/wa-spark-shower-across-steel-grating.wav",
+  "sha256": "79292ef4036de4e0853c9b0002c9d4442e1d2b086b4381a7ec6180055d682dd9"
+ },
+ {
+  "output_filename": "sfx/theme_big.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe campfire-crackle-loop (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-campfire-crackle-loop.wav",
+  "source_file": "lumina/wa-campfire-crackle-loop.wav",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "sfx/theme_big.wav",
+  "source_url": "https://github.com/LuminaBench/lumina-sfx",
+  "author": "Lumina SFX recipe birch-kindling-splitting (recordings CC0)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wa-birch-kindling-splitting.wav",
+  "source_file": "lumina/wa-birch-kindling-splitting.wav",
+  "sha256": "9defc9212dae6da9b1676b6fdb65445fe467372ee7bac07bc2fa0b981d73430f"
+ }
+]

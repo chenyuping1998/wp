@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-1c14c44d-2778-42c4-8c43-79c4e7e411dc.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    83,
+    100,
+    914,
+    926
+  ],
+  "status": "needs_visual_review",
+  "sha256": "bcba321557391d76c0cd06bb216e9666ac24b4cb6ed2b58ddc416b856ea51507",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\moon.png",
+    "removed_alpha_pixels": 315864,
+    "bounds": [
+      83,
+      100,
+      914,
+      926
+    ],
+    "sha256": "bcba321557391d76c0cd06bb216e9666ac24b4cb6ed2b58ddc416b856ea51507"
+  }
+}

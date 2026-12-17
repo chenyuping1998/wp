@@ -1,0 +1,21 @@
+{
+  "scene": "FjordSaga_fg",
+  "app": "FjordSaga維京長屋",
+  "mode": "fg",
+  "blend": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_v1\\fg\\FjordSaga_fg.blend",
+  "fps": 30,
+  "frames": 240,
+  "duration_seconds": 8,
+  "animated_planes": 15,
+  "groups": 9,
+  "packed_images": 16,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    640,
+    360
+  ],
+  "status": "240 Blender frames rendered; packaging pending"
+}

@@ -1,0 +1,25 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\torch_2_body.png"
+  ],
+  "canvas": [
+    1024,
+    1280
+  ],
+  "alpha_bounds": [
+    363,
+    282,
+    658,
+    1258
+  ],
+  "sha256": "fde4694defe927e10eb5e8a5f9e0adc8c7d4a45090e961f56a165c820b9f6442",
+  "status": "needs_visual_review",
+  "source_translation": [
+    0,
+    256
+  ],
+  "pivot": [
+    512,
+    1240
+  ]
+}

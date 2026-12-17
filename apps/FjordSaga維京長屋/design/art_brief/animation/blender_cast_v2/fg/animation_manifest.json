@@ -1,0 +1,83 @@
+{
+  "app": "FjordSaga維京長屋",
+  "mode": "fg",
+  "scene": "FjordSaga_fg_cast",
+  "blend": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_cast_v2\\fg\\FjordSaga_fg_cast.blend",
+  "frames": 438,
+  "fps": 30,
+  "clips": [
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 47
+    },
+    {
+      "name": "trans_in",
+      "start": 48,
+      "end": 63
+    },
+    {
+      "name": "trans_loop",
+      "start": 64,
+      "end": 94
+    },
+    {
+      "name": "trans_out",
+      "start": 95,
+      "end": 125
+    },
+    {
+      "name": "trans_back",
+      "start": 126,
+      "end": 172
+    },
+    {
+      "name": "trans_in_02",
+      "start": 173,
+      "end": 188
+    },
+    {
+      "name": "trans_loop_02",
+      "start": 189,
+      "end": 219
+    },
+    {
+      "name": "trans_out_02",
+      "start": 220,
+      "end": 250
+    },
+    {
+      "name": "win_01",
+      "start": 251,
+      "end": 297
+    },
+    {
+      "name": "win_02",
+      "start": 298,
+      "end": 344
+    },
+    {
+      "name": "win_025",
+      "start": 345,
+      "end": 391
+    },
+    {
+      "name": "win_03",
+      "start": 392,
+      "end": 438
+    }
+  ],
+  "parts": 22,
+  "max_affine_quad_error_world_units": 1.2207031265809576e-06,
+  "master_size": [
+    1024,
+    1536
+  ],
+  "preview_size": [
+    384,
+    576
+  ],
+  "status": "All original clips rendered and packaged",
+  "evaluated_quad_samples_passed": true,
+  "preview_mp4": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\animation\\blender_cast_v2\\fg\\all_original_clips_30fps.mp4"
+}

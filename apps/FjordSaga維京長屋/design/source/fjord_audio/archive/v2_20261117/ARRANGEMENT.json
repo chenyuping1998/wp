@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "theme": "fjord",
+  "policy": "Original arrangements from CC0 real recordings; no generated oscillator, noise or AI audio.",
+  "polish": "Repeated-cue EQ/levels; bounded runtime voices; attack-free sustained counting loop; audio-clock releases and priority music duck.",
+  "key": "D minor / D Dorian",
+  "tempos": [
+    84,
+    108
+  ],
+  "meter": "4/4 (16 bars)",
+  "files": {
+    "bgm_base": {
+      "duration": 45.83428571428571,
+      "recordings": [
+        "bow",
+        "fire",
+        "frame",
+        "pluck",
+        "recorder",
+        "shaker",
+        "tek"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "bgm_feature": {
+      "duration": 35.675555555555555,
+      "recordings": [
+        "bow",
+        "choir",
+        "fire",
+        "frame",
+        "horn",
+        "pluck",
+        "recorder",
+        "shaker",
+        "tek"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "btn": {
+      "duration": 0.14,
+      "recordings": [
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "coin_shimmer": {
+      "duration": 2.12,
+      "recordings": [
+        "bow"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "feature_bell": {
+      "duration": 2.7,
+      "recordings": [
+        "horn"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "fs_intro": {
+      "duration": 3.3441950113378685,
+      "recordings": [
+        "choir",
+        "frame",
+        "horn",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "fs_outro": {
+      "duration": 3.292607709750567,
+      "recordings": [
+        "frame",
+        "horn",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "ladder_step": {
+      "duration": 1.5782086167800453,
+      "recordings": [
+        "frame",
+        "horn"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "line_win": {
+      "duration": 0.909501133786848,
+      "recordings": [
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "plus_spins": {
+      "duration": 1.1495011337868482,
+      "recordings": [
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_stop": {
+      "duration": 0.23,
+      "recordings": [
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_stop_block": {
+      "duration": 0.56,
+      "recordings": [
+        "metal",
+        "thump",
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_tension": {
+      "duration": 2.52,
+      "recordings": [
+        "bow",
+        "frame"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_1": {
+      "duration": 0.6797052154195011,
+      "recordings": [
+        "chime",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_2": {
+      "duration": 0.78,
+      "recordings": [
+        "chime",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_3": {
+      "duration": 0.85,
+      "recordings": [
+        "chime",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_4": {
+      "duration": 0.8829931972789116,
+      "recordings": [
+        "chime",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_5": {
+      "duration": 0.9739002267573696,
+      "recordings": [
+        "chime",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "spin": {
+      "duration": 0.52,
+      "recordings": [
+        "frame",
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "transition": {
+      "duration": 2.059297052154195,
+      "recordings": [
+        "cloth",
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "vial_fill": {
+      "duration": 0.71,
+      "recordings": [
+        "cloth",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "wild_charge": {
+      "duration": 1.65,
+      "recordings": [
+        "bow",
+        "choir",
+        "cloth",
+        "frame"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "wild_release": {
+      "duration": 1.1334920634920636,
+      "recordings": [
+        "horn",
+        "wood1"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_cap": {
+      "duration": 3.7251927437641723,
+      "recordings": [
+        "choir",
+        "frame",
+        "horn",
+        "metal",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_big": {
+      "duration": 1.6,
+      "recordings": [
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_super": {
+      "duration": 2.2,
+      "recordings": [
+        "frame",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_mega": {
+      "duration": 2.9,
+      "recordings": [
+        "frame",
+        "horn",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_epic": {
+      "duration": 3.6,
+      "recordings": [
+        "choir",
+        "frame",
+        "horn",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_max": {
+      "duration": 4.6,
+      "recordings": [
+        "choir",
+        "frame",
+        "horn",
+        "pluck"
+      ],
+      "arrangement": "original; recorded samples only"
+    }
+  }
+}

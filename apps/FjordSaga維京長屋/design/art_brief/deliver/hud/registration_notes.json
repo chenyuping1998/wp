@@ -1,0 +1,206 @@
+{
+  "coin_atlas_registration": [
+    {
+      "frame": 1,
+      "source_box": [
+        22,
+        21,
+        332,
+        340
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 2,
+      "source_box": [
+        38,
+        22,
+        328,
+        341
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 3,
+      "source_box": [
+        80,
+        22,
+        292,
+        343
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 4,
+      "source_box": [
+        145,
+        20,
+        224,
+        343
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 5,
+      "source_box": [
+        66,
+        22,
+        279,
+        344
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 6,
+      "source_box": [
+        24,
+        23,
+        329,
+        346
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 7,
+      "source_box": [
+        20,
+        22,
+        340,
+        346
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 8,
+      "source_box": [
+        30,
+        23,
+        328,
+        345
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 9,
+      "source_box": [
+        70,
+        23,
+        294,
+        347
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 10,
+      "source_box": [
+        140,
+        23,
+        219,
+        346
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 11,
+      "source_box": [
+        37,
+        23,
+        308,
+        349
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 12,
+      "source_box": [
+        23,
+        24,
+        338,
+        349
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    }
+  ],
+  "win_big_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_super_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_mega_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_epic_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "meter_registration": {
+    "body_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_body_corrected.png",
+    "fill_source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_liquid_opaque.png",
+    "original_aperture_y": [
+      196,
+      443
+    ],
+    "registered_aperture_y": [
+      190,
+      506
+    ],
+    "liquid_offset": [
+      11.5,
+      189.5
+    ],
+    "aperture_bottom": 506.5,
+    "scope": "Faithful pixel registration and window alpha; no game-code change."
+  }
+}

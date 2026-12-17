@@ -1,0 +1,15 @@
+{
+  "_doc": "Native 1920x1080 Blender-evaluated mesh animation. SceneLife loads packed binary tracks and native PNGs; source .blend and rollback originals in design/art_brief.",
+  "mg": {
+    "base": "waSceneMgBase",
+    "edgeAnchor": false,
+    "layers": [],
+    "blender_track": "artBriefMotion/mg/scene.json"
+  },
+  "fg": {
+    "base": "waSceneFgBase",
+    "edgeAnchor": false,
+    "layers": [],
+    "blender_track": "artBriefMotion/fg/scene.json"
+  }
+}

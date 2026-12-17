@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-f080eadb-947c-4f77-8f91-55167e2491cc.png",
+  "canvas": [
+    58,
+    75
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_mg_原始零件\\pelvis.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "One production skeletal animation sprite attachment, pelvis, for FjordSaga維京長屋. Covered pelvis/waistband overlap piece made of Muted charcoal-brown trousers wrapped with plain tan leg bindings. This is the very small covered hip region, not a pair of complete legs. Keep reference canvas aspect ratio, exact occupied footprint, original position, tilt, attachment endpoints, hidden overlap and original outer contour proportions. Repair extraction damage: component must be continuous and fully painted throughout its interior, without transparent holes, jagged remnants or fragments. Ignore interior extraction cuts in reference, retain natural folds and complete covered joint ends. Dark brown #4b2512 uniform ink contours, flat solid colors and ONE sharp hard edge shadow per material, no gradients, texture, airbrush, glows or glossy rendering. Lighting: warm orange on the lower left-facing surfaces; muted cool daylight from above, in simple flat cel patches. ONLY this individual pelvis; no adjacent body parts, text, props, background, ground shadow or frame. Genuine transparent alpha.\n"
+}

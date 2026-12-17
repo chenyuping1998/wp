@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-0269aa65-c3d0-419b-a8d4-26c0903cefee.png",
+  "canvas": [
+    281,
+    243
+  ],
+  "reference": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\ref\\cast_fg_原始零件\\arm_l_upper.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint the ONE upper-arm sleeve attachment in reference for FjordSaga維京長屋, shieldmaiden. Required costume material: Sea teal wool sleeve, simplified grey chainmail near shoulder if applicable and gold knotwork cuff. This piece stops at the elbow: do not add a wrist, hand or wrist cuff. Preserve exact silhouette footprint, orientation, shoulder/elbow/wrist endpoints, full hidden overlap shapes, scale and transparent margins. Do not straighten or re-pose the bent sleeve. Clean dark brown #4b2512 outlines, solid flat colors with ONE hard edged cel shadow per material. cool green top light, moon white from upper right and warm orange reflected on lower left, expressed as simple flat patches. No gradients, airbrush, textures, glow, glossy material, text or brand. No hand, torso, head or adjacent parts. One continuous sleeve only, transparent alpha. Keep original canvas aspect ratio.\n"
+}

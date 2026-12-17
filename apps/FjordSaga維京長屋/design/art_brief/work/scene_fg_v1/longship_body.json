@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-be8f63da-472c-4fce-9cb3-113a89de034f.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    36,
+    127,
+    1000,
+    899
+  ],
+  "status": "needs_visual_review",
+  "sha256": "0427d2f782d223def8af6eecd0daefc09ec087c93a55927b3559cb55cb6a98c7",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\longship_body.png",
+    "removed_alpha_pixels": 15330,
+    "bounds": [
+      36,
+      127,
+      1000,
+      899
+    ],
+    "sha256": "0427d2f782d223def8af6eecd0daefc09ec087c93a55927b3559cb55cb6a98c7"
+  }
+}

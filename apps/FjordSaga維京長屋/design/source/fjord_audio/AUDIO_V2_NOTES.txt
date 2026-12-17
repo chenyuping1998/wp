@@ -1,0 +1,18 @@
+音效優化 v2 — 2026-11-17
+1. 常用按鈕／旋轉／點數／小獎降低亮度與音量，Spray 的金屬停輪高頻收斂。
+2. 同一畫面密集點數聲合併 24ms 內的重複請求，最多 3 個有效聲部；停輪與 Scatter 不合併、不改音高。
+3. 跑分床改為去起音的錄音 sustain 疊接，保持持續聲；隨數字結束在 90ms 淡出。
+4. 正常跑分結束保留大獎樂句收尾；按跳過時，大獎樂句在 45ms 淡出。
+5. 大獎與重要機制自動避讓背景音樂，普通旋轉不讓音樂反覆抽動；主／免費曲切換有 120ms 交疊。
+6. 三款原 BGM 音檔完全相同，原始 CC0 錄音與授權持續保留。
+
+試聽：twenty_spins.mp3（62秒，預設75%主音量×75%分類音量，含密集點數）
+試聽：wins_and_skip.mp3（29秒，五級大獎；24.55秒模擬中止跑分，後接普通旋轉）
+試聽：preview.mp3（依需求單順序的整套音效串聽）
+這些混音檔由實際聲部控制程式離線產生，並非實機錄音；本輪未做實體裝置主觀聽感驗收。
+
+重建音效：python design/build_fjord_audio.py
+重建混音試聽：python design/source/fjord_audio/qa/build_mix_previews.py
+播放邏輯檢查：node design/source/fjord_audio/qa/test_sampled_audio_lifecycle.mjs
+完整建置：node design/run_build.mjs
+回退參考：design/source/fjord_audio/archive/v1_20261116/

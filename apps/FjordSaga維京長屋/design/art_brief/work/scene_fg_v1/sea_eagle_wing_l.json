@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-4a5fa965-8ece-407f-94c7-09750f3ac0a4.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    22,
+    425,
+    584,
+    673
+  ],
+  "status": "needs_visual_review",
+  "sha256": "6eacde19567a9f2991998c1015db85c7b6c21650e0968ad6c2c5504c8bcc0914",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\sea_eagle_wing_l.png",
+    "removed_alpha_pixels": 2540,
+    "bounds": [
+      22,
+      425,
+      584,
+      673
+    ],
+    "sha256": "6eacde19567a9f2991998c1015db85c7b6c21650e0968ad6c2c5504c8bcc0914"
+  }
+}

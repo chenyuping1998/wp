@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-e64a6c1b-1da6-497e-b0a0-72b508fd870a.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    312,
+    48,
+    705,
+    993
+  ],
+  "status": "needs_visual_review",
+  "sha256": "2a2da04b94eb6754ad19ff0792864f2b2f1a2a5e338e6f2896aa2fe292638a35",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_mg_v1\\herb_bundle.png",
+    "removed_alpha_pixels": 5658,
+    "bounds": [
+      312,
+      48,
+      705,
+      993
+    ],
+    "sha256": "2a2da04b94eb6754ad19ff0792864f2b2f1a2a5e338e6f2896aa2fe292638a35"
+  }
+}

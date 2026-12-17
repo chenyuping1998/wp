@@ -1,0 +1,28 @@
+{
+  "app": "FjordSaga維京長屋",
+  "category": "brand",
+  "images": 1,
+  "assets": [
+    {
+      "file": "logo.png",
+      "canvas": [
+        1853,
+        706
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "c70fd5596fb1d977dffd43a2b6663f44375d55cbd5535fb99d30b49463308eff",
+      "source": "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\brand_v1\\registered\\logo.png",
+      "static_relative_path": "sprites/wildAlchemyScene/brand/logo.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

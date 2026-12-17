@@ -1,0 +1,26 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\FjordSaga維京長屋\\design\\art_brief\\work\\scene_fg_v1\\wave_tile.png"
+  ],
+  "canvas": [
+    369,
+    190
+  ],
+  "alpha_bounds": [
+    0,
+    0,
+    369,
+    190
+  ],
+  "sha256": "d014a38173ebefe09645bff10009e9567d9a8d8a65c4d16d4976c75f97fa54c2",
+  "status": "needs_visual_review",
+  "crop": [
+    350,
+    602,
+    719,
+    792
+  ],
+  "matched_edge_mse": 147.944231678774,
+  "edge_rgba_equal": true,
+  "note": "One painted wave period; final edge column wraps exactly to first. Repeat horizontally, no auto-trim."
+}
