@@ -4,7 +4,7 @@ import { canvasToMain, castTopStd, housingRect, portraitBand, portraitLeftSlot }
 
 /**
  * Where the free-game HUD sits, in MainContainer units — one place, read by
- * LadderHud.svelte (flask, points plate, ladder) and FreeSpinCounter.svelte.
+ * LadderHud.svelte (scoreboard — still called `flask` here —, points plate, ladder) and FreeSpinCounter.svelte.
  *
  * Landscape (the cast stands in the right side band):
  *   left of the housing, one column: flask → "n/12" plate → FREE SPINS plate →
@@ -42,9 +42,12 @@ export type HudLayout = {
 	ladder: { x: number; y: number; width: number; rungHeight: number; pitch: number };
 };
 
-const FLASK_W = 120;
-const FLASK_H = (FLASK_W * HUD_ART.flaskBody.h) / HUD_ART.flaskBody.w;
+/** the scoreboard (the `flask` box; Tan Lines replaced the flask) is sized by its height */
+const boardW = (h: number) => (h * HUD_ART.scoreboard.w) / HUD_ART.scoreboard.h;
+const FLASK_H = 250;
+const FLASK_W = boardW(FLASK_H);
 const PLATE_RATIO = HUD_ART.fsCounter.h / HUD_ART.fsCounter.w;
+const counterHOf = (w: number) => w * PLATE_RATIO;
 
 export const hudLayout = (context: Context): HudLayout => {
 	const board = context.stateGameDerived.boardLayout();
@@ -59,9 +62,10 @@ export const hudLayout = (context: Context): HudLayout => {
 		const b = canvasToMain(context, slot.x + slot.width / 2, slot.y + slot.height / 2);
 		const slotW = b.x - a.x;
 		const slotH = b.y - a.y;
-		const flaskW = 100;
-		const flaskH = (flaskW * HUD_ART.flaskBody.h) / HUD_ART.flaskBody.w;
 		const pointsW = 118;
+		// as tall as the ladder side, less the n/12 plate: the block keeps its height
+		const flaskH = LADDER_H + 10 - 8 - pointsW * PLATE_RATIO + counterHOf(LADDER_W + 30);
+		const flaskW = boardW(flaskH);
 		const colGap = 16;
 		const blockW = pointsW + colGap + LADDER_W + 15;
 		const counterW = LADDER_W + 30;
@@ -92,9 +96,9 @@ export const hudLayout = (context: Context): HudLayout => {
 		const b = canvasToMain(context, strip.right, strip.bottom);
 		const slotW = b.x - a.x;
 		const slotH = b.y - a.y;
-		const flaskW = 100;
-		const flaskH = (flaskW * HUD_ART.flaskBody.h) / HUD_ART.flaskBody.w;
 		const pointsW = 118;
+		const flaskH = LADDER_H - 8 - pointsW * PLATE_RATIO;
+		const flaskW = boardW(flaskH);
 		const gap = 16;
 		const counterW = 180;
 		const counterH = counterW * PLATE_RATIO;

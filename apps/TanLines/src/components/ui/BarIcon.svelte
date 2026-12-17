@@ -39,7 +39,7 @@
 	const WINE = '#a53e2b';
 	const BOX = '#1e140b';
 	const TRACK = '#4d3a26';
-	const FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
+	const FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
 	const FILL: Record<BuyIconFill, string> = { ink: INK, tile: PARCHMENT, accent: VERDIGRIS };
 
 	// the HUD's drawn icons the menu panel shows, through the asset registry so a

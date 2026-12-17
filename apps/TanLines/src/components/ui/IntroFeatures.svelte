@@ -91,7 +91,7 @@
 			body: tx('introWild', 'The Alchemist tries to turn each person symbol into WILD — each one succeeds or fails on its own. It can happen on any base spin and is tried on every free spin.'),
 		},
 		{
-			icons: [{ key: 'hmS' }, { key: 'waFlaskBody' }],
+			icons: [{ key: 'hmS' }, { key: 'tlScoreboard' }],
 			title: tx('freeSpins', 'FREE SPINS'),
 			body: tx('introFree', fill('{cells} or more visible Scatter cells award {fs} free spins. Each WILD cell is 1 point; every {pts} points climb the multiplier {ladder} and add {plus} spins.'), vars),
 		},
@@ -270,7 +270,7 @@
 		<div class="wa-wash"></div>
 
 		<div class="wa-stage" class:portrait class:compact bind:this={stage} style:transform={fit < 1 ? `scale(${fit})` : undefined}>
-			<img class="wa-logo" src={src('waLogo')} alt="AURUM TOWER" />
+			<img class="wa-logo" src={src('waLogo')} alt="TAN LINES" />
 
 			<div class="wa-vol">
 				<span class="wa-vol-label">{tx('introVolatility', 'VOLATILITY')}</span>

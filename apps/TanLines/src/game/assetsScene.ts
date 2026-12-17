@@ -66,12 +66,12 @@ export default {
 	waSceneFgRaven: scene(new URL('../../assets/sprites/wildAlchemyScene/fg/07_raven_on_perch.png', import.meta.url).href),
 
 	// ── frames ──────────────────────────────────────────────────────────────
-	waBoardFrame: scene(new URL('../../assets/sprites/wildAlchemyScene/frames/board.png', import.meta.url).href),
-	waBlockFrameMerge: scene(new URL('../../assets/sprites/wildAlchemyScene/frames/block_frame_merge_jade.png', import.meta.url).href),
+	waBoardFrame: scene(new URL('../../assets/sprites/tanLinesHud/board.png', import.meta.url).href),
+	waBlockFrameMerge: scene(new URL('../../assets/sprites/tanLinesHud/block_frame_merge.png', import.meta.url).href),
 	waBlockFrameStopped: scene(new URL('../../assets/sprites/wildAlchemyScene/frames/block_frame_stopped_silver.png', import.meta.url).href),
 
 	// ── brand ───────────────────────────────────────────────────────────────
-	waLogo: scene(new URL('../../assets/sprites/wildAlchemyScene/brand/logo.png', import.meta.url).href),
+	waLogo: scene(new URL('../../assets/sprites/tanLinesHud/logo.png', import.meta.url).href),
 
 	// ── MG↔FG transition ────────────────────────────────────────────────────
 	waTransDrop: scene(new URL('../../assets/sprites/wildAlchemyScene/transition/transition-drop-a.png', import.meta.url).href),

@@ -4,7 +4,15 @@
 		<meta charset="utf-8" />
 		<title>Tan Lines</title>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
-		<!-- This game uses Saira for stamped condensed lettering and for numbers (Orbitron retired 2026-10-12). -->
+		<!-- Tan Lines 12-17 (Stone picked A in the font question): Titan One for titles, numbers and buttons; Saira for
+		     running text (rules, paytable paragraphs). Both SIL OFL, self-hosted (static/fonts/*-OFL.txt). -->
+		<link
+			rel="preload"
+			href="%sveltekit.assets%/fonts/TitanOne.ttf"
+			as="font"
+			type="font/ttf"
+			crossorigin
+		/>
 		<link
 			rel="preload"
 			href="%sveltekit.assets%/fonts/Saira-latin.woff2"
@@ -40,6 +48,17 @@
 				SIL Open Font Licence, self-hosted; see static/fonts/Saira-OFL.txt.
 				33KB + 25KB.
 			*/
+			/* Titan One has one weight: never let the browser smear a fake bold over it (CSS 700/800 on titles). */
+			html {
+				font-synthesis-weight: none;
+			}
+			@font-face {
+				font-family: 'Titan One';
+				src: url('%sveltekit.assets%/fonts/TitanOne.ttf') format('truetype');
+				font-weight: 400;
+				font-style: normal;
+				font-display: block;
+			}
 			@font-face {
 				font-family: 'Saira';
 				src: url('%sveltekit.assets%/fonts/Saira-latin.woff2') format('woff2');

@@ -16,7 +16,9 @@ import { setFontKit, setLocalFonts } from 'pixi-svelte';
 // digits stay legible at bet-bar size and fit inside the 603x135 brass readout
 // plate without crowding — see design/font_candidates.png and font_incontext.png
 // for the comparison this was picked from.
-export const GAME_FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
+// 12-17 Tan Lines (Stone's font question, A): Titan One for every title, number and button; the history above is
+// the template's. Single weight: always request 400 (a synthesised bold turns its counters to mud).
+export const GAME_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
 
 // Titan One does the numeric work, but it is a rounded bubble face — the same
 // file the sibling GoBananas app ships — and this game is 80s Miami, whose type
@@ -31,12 +33,12 @@ export const GAME_FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
 // 2026-10-12: Orbitron retired. A square sci-fi face on a 1950s prison board
 // (audit) — numbers now take Saira at its real bold, the same stamped,
 // condensed family as every title and caption in this game.
-export const DISPLAY_FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
+export const DISPLAY_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
 
 // Orbitron ships as a variable font with a 400..900 weight axis, so unlike
 // Titan One a real bold is available rather than a synthesised one.
 // Saira is variable 300..700: 700 is its heaviest real cut.
-export const DISPLAY_FONT_WEIGHT = '700' as const;
+export const DISPLAY_FONT_WEIGHT = '400' as const;
 
 // Titan One is a single-weight family. Asking for 700 makes the browser
 // synthesise a bold by smearing the outline, which on a face this heavy just
@@ -81,8 +83,8 @@ export const BODY_FONT = '"Saira", "Trebuchet MS", "Segoe UI", Tahoma, Arial, sa
  * at the sizes the bet bar and the frame multipliers are read at, and a value
  * the player has to read is not the place to spend legibility on unity.
  */
-export const TITLE_FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
-export const TITLE_FONT_WEIGHT = '700' as const;
+export const TITLE_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
+export const TITLE_FONT_WEIGHT = '400' as const;
 
 /**
  * BAR_LABEL_FONT / BAR_VALUE_FONT — the bet bar, split the same way.
@@ -117,9 +119,9 @@ export const TITLE_FONT_WEIGHT = '700' as const;
  * these four names.
  */
 export const BAR_LABEL_FONT = TITLE_FONT;
-export const BAR_LABEL_FONT_WEIGHT = '700' as const;
+export const BAR_LABEL_FONT_WEIGHT = '400' as const;
 export const BAR_VALUE_FONT = DISPLAY_FONT;
-export const BAR_VALUE_FONT_WEIGHT = '700' as const;
+export const BAR_VALUE_FONT_WEIGHT = '400' as const;
 
 // The rules and paytable modals are DOM, not Pixi, so they take their type from
 // CSS. Mirroring both stacks into custom properties lets components/ui/Modals
@@ -145,6 +147,7 @@ setFontKit(null);
 // Saira is in this list for the same reason as the other two: LoadingScreen sets
 // its subtitle and its rotating tips in BODY_FONT, and those are pixi Texts.
 setLocalFonts([
+	'400 16px "Titan One"',
 	'400 16px "Saira"',
 	'700 16px "Saira"',
 ]);

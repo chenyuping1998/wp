@@ -15,7 +15,7 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Container, Rectangle, Sprite } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
 	import { stateUi, stateUrlDerived } from 'state-shared';
 	import { waitForTimeout } from 'utils-shared/wait';
@@ -33,9 +33,10 @@
 	import { HUD_ART } from '../game/assetsHud';
 	import { hudLayout } from '../game/hudLayout';
 
-	// The free-game HUD (SPEC §2.5): a distilling flask that fills with the
-	// points the WILD cells give (shows points mod 12), and the philosopher's
-	// ladder x2 / x3 / x5 / x8 / x12, read bottom-up. Every number is runtime
+	// The free-game HUD (SPEC §2.5): Tan Lines' match scoreboard, twelve lamps
+	// that light bottom-up with the points the WILD cells give (points mod 12;
+	// it was Aurum's flask, the beats below still say flask/flame), and the
+	// bracket ladder x2 / x3 / x5 / x8 / x12, read bottom-up. Every number is runtime
 	// text on a clean plate field — never baked, never on the illustration.
 	//
 	// Beats (all times from REF_TIMING, unchanged):
@@ -87,13 +88,23 @@
 
 	const layout = $derived(context.stateGameDerived.boardLayout());
 	const hud = $derived(hudLayout(context));
-	const artScale = $derived(hud.flask.width / HUD_ART.flaskBody.w);
+	const SB = HUD_ART.scoreboard;
+	// the burst fans from behind the board's upper third and clears its top by ~1/8 of its height: at 2.1 it covered
+	// the clock / game-name line top-left (12-17 check)
+	const BURST_W = 1.8;
+	const artScale = $derived(hud.flask.width / SB.w);
 	/** main units → board units (what BoardContainer children are drawn in) */
 	const toBoard = (x: number, y: number) => ({
 		x: (x - layout.x) / layout.scale + layout.width / 2,
 		y: (y - layout.y) / layout.scale + layout.height / 2,
 	});
-	const mouth = $derived({ x: hud.flask.x + hud.flask.width * HUD_ART.flaskMouthX, y: hud.flask.y + hud.flask.height * 0.08 });
+	/** lamp k counted from the bottom (0 = the first point), in scoreboard art units */
+	const lampAt = (k: number) => ({ x: SB.w * SB.lampCx, y: SB.h * SB.lamps[SB.lamps.length - 1 - Math.max(0, Math.min(SB.lamps.length - 1, k))] });
+	// the balls fly into the next lamp to light (vial only moves once they land)
+	const mouth = $derived.by(() => {
+		const l = lampAt(Math.min(vial, POINTS_PER_STEP - 1));
+		return { x: hud.flask.x + l.x * artScale, y: hud.flask.y + l.y * artScale };
+	});
 	const orbTarget = $derived(toBoard(mouth.x, mouth.y));
 	const rungCentre = (mult: number) => {
 		const i = Math.max(0, LADDER.indexOf(mult));
@@ -221,15 +232,6 @@
 		},
 	});
 
-	// liquid: clipped from the bottom; full = the meniscus at the liquid's top
-	const liquidTop = $derived.by(() => {
-		const { y, h } = HUD_ART.flaskLiquid;
-		const empty = HUD_ART.flaskApertureBottom;
-		const f = Math.max(0, Math.min(1, level / POINTS_PER_STEP));
-		const wobble = f > 0.02 && f < 0.98 ? Math.sin(clock * 2.4) * 2.5 : 0;
-		return Math.min(y + h, empty - f * (empty - y) + wobble);
-	});
-
 	const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 	const popScale = (age: number) => (age < 0.18 ? 0.6 + 0.55 * (age / 0.18) : 1.15 - 0.15 * Math.min(1, (age - 0.18) / 0.14));
 
@@ -237,48 +239,45 @@
 	// muted ochre on the unlit brown — all three read on their own ground. Flat
 	// colours only: the fill changes with the state, and pixi 8 converts a
 	// gradient ARRAY only at construction (a live update to one throws).
+	// Tan Lines plaques: coral (current), teal (lit), slate navy (unlit); white type, thin dark edge of each ground
 	const RUNG_TEXT = {
-		current: { fill: 0xfffbe8, stroke: 0x1f3f33 },
-		lit: { fill: 0xf1ead8, stroke: 0x1f3f33 },
-		unlit: { fill: 0xc9ac78, stroke: 0x2a1d12 },
+		current: { fill: 0xfffbe8, stroke: 0x8a2a1c },
+		lit: { fill: 0xfffbe8, stroke: 0x0f5550 },
+		unlit: { fill: 0xc9d3e2, stroke: 0x1d2b4a },
 	};
 </script>
 
 {#if show}
 	<MainContainer>
-		<!-- ── flask ─────────────────────────────────────────────────────────── -->
+		<!-- ── scoreboard (replaces the flask) ──────────────────────────────── -->
 		<Container x={hud.flask.x} y={hud.flask.y} scale={artScale}>
-			<Container>
-				<Sprite
-					key="waFlaskLiquid"
-					x={HUD_ART.flaskLiquid.x}
-					y={HUD_ART.flaskLiquid.y}
-					width={HUD_ART.flaskLiquid.w}
-					height={HUD_ART.flaskLiquid.h}
-				/>
-				<Rectangle
-					isMask
-					x={0}
-					y={liquidTop}
-					width={HUD_ART.flaskBody.w}
-					height={Math.max(0, HUD_ART.flaskLiquid.y + HUD_ART.flaskLiquid.h - liquidTop)}
-				/>
-			</Container>
-			<Sprite key="waFlaskBody" width={HUD_ART.flaskBody.w} height={HUD_ART.flaskBody.h} />
 			{#if flame > 0.02}
+				<!-- a step: ribbons and pennants burst from behind the board's top -->
 				<Sprite
-					key="waFlaskFlame"
-					anchor={{ x: 0.5, y: 1 }}
-					x={HUD_ART.flaskBody.w * HUD_ART.flaskMouthX}
-					y={18}
-					width={230 * flame * (1 + 0.04 * Math.sin(clock * 11))}
-					height={(230 * HUD_ART.flame.h) / HUD_ART.flame.w * flame * (1 + 0.06 * Math.sin(clock * 7.3))}
-					alpha={Math.min(1, flame * 1.3)}
+					key="tlScoreBurst"
+					anchor={{ x: 0.5, y: 0.9 }}
+					x={SB.w * 0.5}
+					y={SB.h * 0.22}
+					rotation={0.04 * Math.sin(clock * 3.1)}
+					width={SB.w * BURST_W * flame * (1 + 0.03 * Math.sin(clock * 7))}
+					height={((SB.w * BURST_W * HUD_ART.burst.h) / HUD_ART.burst.w) * flame * (1 + 0.05 * Math.sin(clock * 5.3))}
+					alpha={Math.min(1, flame * 1.4)}
 				/>
 			{/if}
+			<Sprite key="tlScoreboard" width={SB.w} height={SB.h} />
+			{#each SB.lamps as _, k (k)}
+				{@const on = Math.max(0, Math.min(1, level - k))}
+				{#if on > 0.01}
+					{@const l = lampAt(k)}
+					{@const chase = flame > 0.02 ? 1 - 0.45 * flame * (0.5 + 0.5 * Math.sin(clock * 12 - k * 0.9)) : 1}
+					{@const d = SB.w * SB.lampD * 1.24}
+					<Sprite key="tlLampLit" anchor={0.5} x={l.x} y={l.y} width={d} height={d} alpha={on * chase} />
+					<Sprite key="tlLampLit" anchor={0.5} x={l.x} y={l.y} width={d * 1.7} height={d * 1.7} blendMode="add" alpha={on * chase * 0.28} />
+				{/if}
+			{/each}
 		</Container>
 
-		<!-- n/12 on its own plate under the flask -->
+		<!-- n/12 on its own plate under the scoreboard -->
 		<Container x={hud.points.x} y={hud.points.y}>
 			<Sprite key="waFsCounter" width={hud.points.width} height={hud.points.height} />
 			<GoldText
@@ -381,10 +380,11 @@
 				<Sprite key="waWinTitlePlate" anchor={0.5} width={plateW} height={plateH} />
 				<GoldText
 					variant="ink"
+					y={plateH * (HUD_ART.titlePlate.fieldCy - 0.5)}
 					text={message.text}
 					fontSize={plateH * (message.big ? 0.36 : 0.24)}
 					maxWidth={plateW * HUD_ART.titlePlate.fieldW * 0.92}
-					fill={message.big ? 0xa53e2b : 0x3b2a1a}
+					fill={message.big ? 0xd14a38 : 0x1d2b4a}
 					fontFamily={message.big ? DISPLAY_FONT : TITLE_FONT}
 					fontWeight={message.big ? DISPLAY_FONT_WEIGHT : TITLE_FONT_WEIGHT}
 				/>

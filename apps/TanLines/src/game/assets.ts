@@ -102,16 +102,17 @@ export default {
 	},
 	hmW: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/w_h1.png', import.meta.url).href,
 		preload: true,
 	},
 	// One WILD card per person: a WILD is always a converted person, and the card
 	// is that person as a gilded statue (book cells carry `from`). `hmW` above is
-	// the Master Adept's card and doubles as the generic WILD in the pay table.
-	waWH1: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h1.png', import.meta.url).href, preload: true },
-	waWH2: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h2.png', import.meta.url).href, preload: true },
-	waWH3: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h3.png', import.meta.url).href, preload: true },
-	waWH4: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h4.png', import.meta.url).href, preload: true },
+	// the ace's (H1) card and doubles as the generic WILD in the pay table. 12-17 Tan Lines: the gilded cards
+	// from batch B2 (art/2026-12-17-batch1/tools/make_wilds.py), word plate repainted taller and WILD baked in Titan One.
+	waWH1: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/w_h1.png', import.meta.url).href, preload: true },
+	waWH2: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/w_h2.png', import.meta.url).href, preload: true },
+	waWH3: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/w_h3.png', import.meta.url).href, preload: true },
+	waWH4: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/w_h4.png', import.meta.url).href, preload: true },
 	// 12-17 (C7): the dark painted card under the bare letters and the Scatter (game/symbolCards.ts), plain and lit
 	tlCardLow: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/card_low.png', import.meta.url).href, preload: true },
 	tlCardLowLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/card_low_lit.png', import.meta.url).href, preload: true },

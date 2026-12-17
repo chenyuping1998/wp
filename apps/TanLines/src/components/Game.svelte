@@ -47,11 +47,12 @@
 	const context = getContext();
 
 	// The corner logo yields to the housing and the cast's head in a small
-	// popout (game/cornerLogo.ts). wildAlchemyScene/brand/logo.png is 1853x706
-	// with its ink edge to edge (4 px keying margin), so no nudge is needed.
+	// popout (game/cornerLogo.ts). tanLinesHud/logo.png is 1600x870 (12-17, logo C:
+	// the banner tied between two net posts), ink edge to edge, so no nudge is needed.
+	// Taller than Aurum's 1853x706, so a little narrower to keep about the same height.
 	const CORNER_LOGO = {
-		width: REM * 15,
-		height: REM * 15 * (706 / 1853),
+		width: REM * 12.5,
+		height: REM * 12.5 * (870 / 1600),
 		offsetX: 0,
 		inkLeft: 0.003,
 		inkBottom: 0.991,
@@ -67,7 +68,7 @@
 	fitBuyBonusLabel();
 
 	const portrait = $derived(portraitBand(context));
-	// logo ink, fractions of its 1853x706 canvas
+	// logo ink, fractions of its 1600x870 canvas
 	const LOGO_INK = { left: 0.003, top: 0.007, right: 0.997, bottom: 0.991 };
 	// short portrait (320x568): the free-game HUD takes the strip's top line
 	// right of the clock (hudLayout.portraitCompactStrip), so the name stands down
@@ -167,7 +168,7 @@
 			{#snippet gameName()}
 				<!-- app copy of UiGameName: the shared one is hard-coded white,
 				     unreadable on the parchment plate -->
-				<GameClock name={hideName ? '' : 'AURUM TOWER'} />
+				<GameClock name={hideName ? '' : 'TAN LINES'} />
 			{/snippet}
 			{#snippet logo()}
 				<!--
@@ -185,7 +186,7 @@
 					nothing is lost, the name is still on screen top-left.
 				-->
 				{#if context.stateLayoutDerived.canvasSizes().width >= 480}
-					<!-- The game's logo art (wildAlchemyScene/brand/logo.png, 1853×706),
+					<!-- The game's logo art (tanLinesHud/logo.png, 1600×870),
 					     not the name typed in the title font: a plain text title in the
 					     corner is one of the things review's "low quality assets" tag
 					     lists (2026-09-29 audit). -->

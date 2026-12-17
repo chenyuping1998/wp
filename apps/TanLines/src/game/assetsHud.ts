@@ -10,24 +10,26 @@
 
 export default {
 	// ── free-game HUD (LadderHud.svelte) ──────────────────────────────────────
-	waFlaskBody: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/flask_body.png', import.meta.url).href, preload: true },
-	waFlaskLiquid: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/flask_liquid.png', import.meta.url).href, preload: true },
-	waFlaskFlame: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/flask_flame.png', import.meta.url).href, preload: true },
-	waLadderUnlit: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/ladder_unlit.png', import.meta.url).href, preload: true },
-	waLadderLit: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/ladder_lit.png', import.meta.url).href, preload: true },
-	waLadderCurrent: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/ladder_current.png', import.meta.url).href, preload: true },
-	waOrb: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/orb.png', import.meta.url).href, preload: true },
-	waFireball: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/fireball.png', import.meta.url).href, preload: true },
-	waFsCounter: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/fs_counter.png', import.meta.url).href, preload: true },
+	// the free-game scoreboard (replaces the flask): twelve painted lamps light bottom-up as the points come in, a
+	// lit lens made from the painted one, and the ribbon/pennant burst over its top when a step is taken
+	tlScoreboard: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/scoreboard.png', import.meta.url).href, preload: true },
+	tlLampLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/lamp_lit.png', import.meta.url).href, preload: true },
+	tlScoreBurst: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/scoreboard_burst.png', import.meta.url).href, preload: true },
+	waLadderUnlit: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/ladder_unlit.png', import.meta.url).href, preload: true },
+	waLadderLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/ladder_lit.png', import.meta.url).href, preload: true },
+	waLadderCurrent: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/ladder_current.png', import.meta.url).href, preload: true },
+	waOrb: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/orb.png', import.meta.url).href, preload: true },
+	waFireball: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/fireball.png', import.meta.url).href, preload: true },
+	waFsCounter: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/fs_counter.png', import.meta.url).href, preload: true },
 	// FG intro / outro card (FreeSpinAnimation.svelte)
-	waPanel: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/panel.png', import.meta.url).href },
+	waPanel: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/panel.png', import.meta.url).href },
 
 	// ── bet bar (uiTheme.ts sprites / icons) ──────────────────────────────────
-	waUiBar: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/bar_plate.png', import.meta.url).href, preload: true },
-	waUiBuy: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/buy_plate.png', import.meta.url).href, preload: true },
-	waUiBuyLit: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/buy_plate_lit.png', import.meta.url).href, preload: true },
-	waUiSpin: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/spin_plate.png', import.meta.url).href, preload: true },
-	waUiButton: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/button_disc.png', import.meta.url).href, preload: true },
+	waUiBar: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/bar_plate.png', import.meta.url).href, preload: true },
+	waUiBuy: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/buy_plate.png', import.meta.url).href, preload: true },
+	waUiBuyLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/buy_plate_lit.png', import.meta.url).href, preload: true },
+	waUiSpin: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/spin_plate.png', import.meta.url).href, preload: true },
+	waUiButton: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/button_disc.png', import.meta.url).href, preload: true },
 	waIconMenu: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_menu.png', import.meta.url).href, preload: true },
 	waIconMenuExit: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_menuExit.png', import.meta.url).href, preload: true },
 	waIconSettings: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_settings.png', import.meta.url).href, preload: true },
@@ -52,31 +54,28 @@ export default {
 	waWinEpicBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_bg.jpg', import.meta.url).href },
 	waWinEpicFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_l.png', import.meta.url).href },
 	waWinEpicFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_r.png', import.meta.url).href },
-	waWinTitlePlate: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_title_plate.png', import.meta.url).href, preload: true },
+	waWinTitlePlate: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win_title_plate.png', import.meta.url).href, preload: true },
 } as const;
 
-/** Native sizes of the runtime sprites above, for aspect ratios. */
+/** Native sizes of the runtime sprites above, for aspect ratios. 12-17 Tan Lines: the batch-C parts
+ * (new-games/tan-lines/art/2026-12-17-batch1/tools/export_C.py, review/export_C.json); fields measured on the new
+ * art and kept a little inside it so text never touches a rim. The title plate's field sits low (a sunburst crest on top). */
 export const HUD_ART = {
-	flaskBody: { w: 412, h: 623 },
-	// flask_liquid sits at (11.5, 189.5) on the body (layout/hud.json
-	// offset_from_body_top_left 23,379 at half scale); its meniscus is its own
-	// top row, the body's aperture bottom is 1187-174=1013 → 506.5 on the body.
-	flaskLiquid: { w: 381, h: 332, x: 11.5, y: 189.5 },
-	flaskApertureBottom: 506.5,
-	// the flame's flat neck (bottom centre) sits on the mouth: x 510-109=401 of
-	// 824 → 0.4866 of the body's width, top edge y 0
-	flaskMouthX: 0.4866,
-	flame: { w: 360, h: 390 },
-	// plaques 420x89: gem left, number field x 181..805 / y 31..144 of 835x177
-	ladder: { w: 420, h: 89, fieldCx: 0.59, fieldW: 0.72, fieldH: 0.6 },
-	orb: { w: 96, h: 99 },
-	fireball: { w: 300, h: 174 },
-	// fs counter 724x246: dark field x 253..1196 / y 87..396 of 1447x491
-	fsCounter: { w: 724, h: 246, fieldW: 0.62, fieldH: 0.6, fieldCy: 0.49 },
-	// card 1060x673: cream field 70..1337 / 74..821 of 1409x895
-	panel: { w: 1060, h: 673, fieldW: 0.86, fieldH: 0.78 },
-	// title plate 1078x361: cream field 388..1767 / 205..514 of 2156x722
-	titlePlate: { w: 1078, h: 361, fieldW: 0.62, fieldH: 0.4 },
+	// scoreboard 247x760: twelve lamps on one vertical line (cx 0.502), centres top→bottom as fractions of the
+	// height, lens diameter as a fraction of the width; the lit lens sprite is 1.24 lens diameters square
+	scoreboard: { w: 247, h: 760, lampCx: 0.502, lampD: 0.1377, lamps: [0.2132, 0.2724, 0.3329, 0.3928, 0.4526, 0.5112, 0.5704, 0.6303, 0.6888, 0.7467, 0.8066, 0.8651] },
+	lampLit: { w: 42, h: 42 },
+	burst: { w: 420, h: 407 },
+	// plaques 420x97 (one canvas for all three): ball left, number field right of it
+	ladder: { w: 420, h: 97, fieldCx: 0.59, fieldW: 0.74, fieldH: 0.5 },
+	orb: { w: 126, h: 128 },
+	fireball: { w: 300, h: 108 },
+	// fs counter 724x182: navy field
+	fsCounter: { w: 724, h: 182, fieldW: 0.72, fieldH: 0.62, fieldCy: 0.505 },
+	// panel 1060x639: navy field inside a white-painted rim
+	panel: { w: 1060, h: 639, fieldW: 0.82, fieldH: 0.7 },
+	// title plate 1078x340: cream field below the sunburst crest (fieldCy 0.675)
+	titlePlate: { w: 1078, h: 340, fieldW: 0.68, fieldH: 0.42, fieldCy: 0.675 },
 } as const;
 
 /** Big-win FG pieces on the 1920x1080 scene (build_hud_assets.py output). */

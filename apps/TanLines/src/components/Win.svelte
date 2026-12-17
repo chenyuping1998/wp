@@ -242,11 +242,12 @@
 							<Sprite key="waWinTitlePlate" anchor={0.5} width={tb.plateW} height={tb.plateH} />
 							<GoldText
 								variant="ink"
+								y={tb.plateH * (HUD_ART.titlePlate.fieldCy - 0.5)}
 								text={canvasLine(gameText(TIER_TEXT[alias] ?? 'winBig'))}
 								fontSize={tb.plateH * 0.3}
 								maxWidth={tb.plateW * HUD_ART.titlePlate.fieldW * 0.94}
 								letterSpacing={3}
-								fill={0xa53e2b}
+								fill={0xd14a38}
 								fontFamily={TITLE_FONT}
 								fontWeight={TITLE_FONT_WEIGHT}
 							/>
@@ -280,6 +281,7 @@
 							<Sprite key="waWinTitlePlate" anchor={0.5} width={SYMBOL_SIZE * 4} height={(SYMBOL_SIZE * 4 * HUD_ART.titlePlate.h) / HUD_ART.titlePlate.w} />
 							<GoldText
 								variant="ink"
+								y={((SYMBOL_SIZE * 4 * HUD_ART.titlePlate.h) / HUD_ART.titlePlate.w) * (HUD_ART.titlePlate.fieldCy - 0.5)}
 								maxWidth={SYMBOL_SIZE * 4 * HUD_ART.titlePlate.fieldW}
 								text={bookEventAmountToCountUpString(countUpAmount, amount)}
 								fontSize={SYMBOL_SIZE * 0.6}

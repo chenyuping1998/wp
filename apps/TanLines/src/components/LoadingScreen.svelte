@@ -27,8 +27,8 @@
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 
 	// wildAlchemyScene/brand/logo.png's own proportions, so the mark is never stretched
-	const LOGO_W = 1853;
-	const LOGO_H = 706;
+	const LOGO_W = 1600;
+	const LOGO_H = 870;
 	const logoWidth = $derived(layout.height > layout.width ? layout.width * 0.78 : Math.min(layout.width * 0.36, layout.height * 0.62));
 	const barWidth = $derived(layout.height > layout.width ? layout.width * 0.7 : Math.min(layout.width * 0.42, 460));
 
