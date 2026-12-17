@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-5c021669-0ae6-4681-9ab3-b8e95e113944.png",
+  "canvas": [
+    773,
+    773
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    773,
+    773
+  ],
+  "status": "needs_visual_review",
+  "sha256": "55b34284030e7f0a8ec64eeea9cdaa7b2c7ba3388c2fa11cc1975ec45ed80e9a",
+  "registration": {
+    "id": "GalleryNight_block_frame_merge_jade",
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\frames_v1\\block_frame_merge_jade.png",
+    "canvas": [
+      773,
+      773
+    ],
+    "source_outer": [
+      4,
+      5,
+      769,
+      768
+    ],
+    "source_inner": [
+      45,
+      46,
+      728,
+      727
+    ],
+    "target_outer": [
+      4,
+      5,
+      768,
+      768
+    ],
+    "target_inner": [
+      43,
+      44,
+      730,
+      729
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "55b34284030e7f0a8ec64eeea9cdaa7b2c7ba3388c2fa11cc1975ec45ed80e9a"
+  }
+}

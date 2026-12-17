@@ -1,0 +1,18 @@
+{
+  "app": "GalleryNight夜博物館",
+  "scene": "GalleryNight_symbols",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_symbols_v1\\GalleryNight_symbols.blend",
+  "frames": 120,
+  "fps": 30,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    1280,
+    720
+  ],
+  "symbols": 13,
+  "status": "13 editable symbol gestures rendered and packaged",
+  "preview_mp4": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_symbols_v1\\symbol_gestures_30fps.mp4"
+}

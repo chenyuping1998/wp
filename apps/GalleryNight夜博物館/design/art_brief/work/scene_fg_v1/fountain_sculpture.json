@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-69332759-ba7a-4587-91a3-e256346ce42a.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    258,
+    87,
+    735,
+    954
+  ],
+  "status": "needs_visual_review",
+  "sha256": "c2faed29194222e0408ce5c766158e37c552b60b47067d932a198d36a378123a",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\fountain_sculpture.png",
+    "removed_alpha_pixels": 11696,
+    "bounds": [
+      258,
+      87,
+      735,
+      954
+    ],
+    "sha256": "c2faed29194222e0408ce5c766158e37c552b60b47067d932a198d36a378123a"
+  }
+}

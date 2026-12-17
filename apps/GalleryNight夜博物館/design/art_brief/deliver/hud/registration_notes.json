@@ -1,0 +1,208 @@
+{
+  "fs_counter_backing_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\generated_sources\\teal_backing_material.png",
+  "panel_backing_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\generated_sources\\teal_backing_material.png",
+  "coin_atlas_registration": [
+    {
+      "frame": 1,
+      "source_box": [
+        24,
+        17,
+        333,
+        334
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 2,
+      "source_box": [
+        34,
+        18,
+        321,
+        332
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 3,
+      "source_box": [
+        80,
+        18,
+        283,
+        334
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 4,
+      "source_box": [
+        139,
+        15,
+        216,
+        337
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 5,
+      "source_box": [
+        81,
+        19,
+        276,
+        335
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 6,
+      "source_box": [
+        32,
+        20,
+        322,
+        336
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 7,
+      "source_box": [
+        25,
+        19,
+        334,
+        334
+      ],
+      "native_bounds": [
+        8,
+        10,
+        120,
+        118
+      ]
+    },
+    {
+      "frame": 8,
+      "source_box": [
+        35,
+        20,
+        328,
+        334
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    },
+    {
+      "frame": 9,
+      "source_box": [
+        54,
+        20,
+        302,
+        336
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 10,
+      "source_box": [
+        136,
+        19,
+        217,
+        340
+      ],
+      "native_bounds": [
+        53,
+        10,
+        75,
+        118
+      ]
+    },
+    {
+      "frame": 11,
+      "source_box": [
+        55,
+        20,
+        279,
+        337
+      ],
+      "native_bounds": [
+        32,
+        10,
+        96,
+        118
+      ]
+    },
+    {
+      "frame": 12,
+      "source_box": [
+        24,
+        20,
+        334,
+        337
+      ],
+      "native_bounds": [
+        14,
+        10,
+        114,
+        118
+      ]
+    }
+  ],
+  "win_big_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_super_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_mega_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "win_epic_fg_r": "Faithful horizontal mirror of left decoration, resized only to original right native canvas.",
+  "meter_registration": {
+    "body_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_body_corrected.png",
+    "fill_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\generated_sources\\flask_liquid_opaque.png",
+    "original_aperture_y": [
+      218,
+      488
+    ],
+    "registered_aperture_y": [
+      190,
+      506
+    ],
+    "liquid_offset": [
+      11.5,
+      189.5
+    ],
+    "aperture_bottom": 506.5,
+    "scope": "Faithful pixel registration and window alpha; no game-code change."
+  }
+}

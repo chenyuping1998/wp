@@ -1,0 +1,17 @@
+{
+  "twenty_spins": {
+    "true_peak_db": -7.985304961993128,
+    "full_volume_true_peak_db": -2.98775549766113,
+    "duration": 62,
+    "sources": 194
+  },
+  "wins_and_skip": {
+    "true_peak_db": -6.385231492982053,
+    "full_volume_true_peak_db": -1.3876820286500546,
+    "duration": 29,
+    "sources": 20,
+    "post_skip_stinger_rms_db": -240.0
+  },
+  "music_unchanged": true,
+  "passed": true
+}

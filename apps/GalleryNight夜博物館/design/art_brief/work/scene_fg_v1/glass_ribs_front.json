@@ -1,0 +1,18 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\00_base.png"
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "alpha_bounds": [
+    0,
+    0,
+    1920,
+    215
+  ],
+  "sha256": "f7710f2f4482d24c9a6297b9e8bbc9b01e729f7677e4c7034c26f137128bef54",
+  "status": "needs_visual_review",
+  "note": "Faithful fixed architecture pixels. Place at native plate origin above moving moon/stars or train."
+}

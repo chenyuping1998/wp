@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-b10e0c44-4b4a-4dc6-ada0-cfea8bf1efa5.png",
+  "canvas": [
+    355,
+    649
+  ],
+  "reference": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\ref\\cast_mg_原始零件\\robe_l.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "One production skeletal animation sprite attachment, robe_l, for GalleryNight夜博物館. Dark green formal tailcoat long lower panel, elegant clean tailcoat hem, one gold narrow edge, same panel outline and covered attachment end. Keep reference canvas aspect ratio, exact occupied footprint, original position, tilt, attachment endpoints, hidden overlap and original outer contour proportions. Repair extraction damage: component must be continuous and fully painted throughout its interior, without transparent holes, jagged remnants or fragments. Ignore interior extraction cuts in reference, retain natural folds and complete covered joint ends. Dark brown #4b2512 uniform ink contours, flat solid colors and ONE sharp hard edge shadow per material, no gradients, texture, airbrush, glows or glossy rendering. Lighting: cold moonlight upper left and warm gold lantern illumination lower left, in simple flat cel patches. ONLY this individual robe_l; no adjacent body parts, text, props, background, ground shadow or frame. Genuine transparent alpha.\n"
+}

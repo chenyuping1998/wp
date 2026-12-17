@@ -1,0 +1,28 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-6934c82d-c18f-48a6-9281-6be7782fa6bd.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": true,
+  "alpha_bounds": [
+    52,
+    384,
+    970,
+    703
+  ],
+  "status": "needs_visual_review",
+  "sha256": "fcfbdf1cf41ff62bbeed42ed3a7ca6ce050e8e0f13f2e9bb7d0676748c340cf4",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\floor_gold_lines.png",
+    "removed_alpha_pixels": 235992,
+    "bounds": [
+      52,
+      384,
+      970,
+      703
+    ],
+    "sha256": "fcfbdf1cf41ff62bbeed42ed3a7ca6ce050e8e0f13f2e9bb7d0676748c340cf4"
+  }
+}

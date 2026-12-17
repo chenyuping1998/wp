@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-bb97cc9b-df6d-49ce-8a00-2885276541c1.png",
+  "canvas": [
+    1146,
+    1147
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    1146,
+    1147
+  ],
+  "status": "needs_visual_review",
+  "sha256": "75c04e1df1e5761211838ae166954d1f748b1d9ff8dda53bac726d990a156a45",
+  "registration": {
+    "id": "GalleryNight_board",
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\frames_v1\\board.png",
+    "canvas": [
+      1146,
+      1147
+    ],
+    "source_outer": [
+      3,
+      2,
+      1144,
+      1144
+    ],
+    "source_inner": [
+      103,
+      105,
+      1043,
+      1042
+    ],
+    "target_outer": [
+      4,
+      5,
+      1141,
+      1142
+    ],
+    "target_inner": [
+      104,
+      107,
+      1042,
+      1041
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "75c04e1df1e5761211838ae166954d1f748b1d9ff8dda53bac726d990a156a45"
+  }
+}

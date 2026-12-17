@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-cb5cea7f-8e7b-4370-8d49-457b8ac07552.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    222,
+    59,
+    803,
+    965
+  ],
+  "status": "needs_visual_review",
+  "sha256": "36756f0335325f9dbac9db6c477e4c9b31bc61eddaf8c9a9adc96fc65bbffd6c",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_blink_complete.png",
+    "removed_alpha_pixels": 3999,
+    "bounds": [
+      222,
+      59,
+      803,
+      965
+    ],
+    "sha256": "36756f0335325f9dbac9db6c477e4c9b31bc61eddaf8c9a9adc96fc65bbffd6c"
+  }
+}

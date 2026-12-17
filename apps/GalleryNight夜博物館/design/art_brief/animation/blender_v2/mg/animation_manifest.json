@@ -1,0 +1,24 @@
+{
+  "scene": "GalleryNight_mg",
+  "app": "GalleryNight夜博物館",
+  "mode": "mg",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_v2\\mg\\GalleryNight_mg.blend",
+  "fps": 30,
+  "frames": 240,
+  "duration_seconds": 8,
+  "animated_planes": 18,
+  "groups": 9,
+  "packed_images": 21,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    640,
+    360
+  ],
+  "status": "Rendered and packaged: 240 decoded frames, 30fps MP4, preview GIF, 4-pose sheet",
+  "mean_frame_change": 0.0125710001646521,
+  "max_frame_change": 0.02014033564814815,
+  "preview_mp4": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_v2\\mg\\background_loop_30fps.mp4"
+}

@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "theme": "gallery",
+  "policy": "Original arrangements from CC0 real recordings; no generated oscillator, noise or AI audio.",
+  "polish": "Repeated-cue EQ/levels; bounded runtime voices; attack-free sustained counting loop; audio-clock releases and priority music duck.",
+  "key": "D minor / D Dorian",
+  "tempos": [
+    84,
+    104
+  ],
+  "meter": "3/4 (24 bars)",
+  "files": {
+    "bgm_base": {
+      "duration": 51.54857142857143,
+      "recordings": [
+        "bass",
+        "harpsi",
+        "pizz",
+        "shaker"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "bgm_feature": {
+      "duration": 41.65845804988662,
+      "recordings": [
+        "bass",
+        "choir",
+        "harp",
+        "pizz",
+        "shaker",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "btn": {
+      "duration": 0.14,
+      "recordings": [
+        "wood2"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "coin_shimmer": {
+      "duration": 2.12,
+      "recordings": [
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "feature_bell": {
+      "duration": 2.7,
+      "recordings": [
+        "clock_bell",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "fs_intro": {
+      "duration": 3.3441950113378685,
+      "recordings": [
+        "harp",
+        "harpsi",
+        "thump"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "fs_outro": {
+      "duration": 3.292607709750567,
+      "recordings": [
+        "harp",
+        "harpsi",
+        "thump"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "ladder_step": {
+      "duration": 1.5782086167800453,
+      "recordings": [
+        "harpsi",
+        "wood2"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "line_win": {
+      "duration": 0.909501133786848,
+      "recordings": [
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "plus_spins": {
+      "duration": 1.1495011337868482,
+      "recordings": [
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_stop": {
+      "duration": 0.23,
+      "recordings": [
+        "wood2"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_stop_block": {
+      "duration": 0.56,
+      "recordings": [
+        "thump",
+        "wood2"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "reel_tension": {
+      "duration": 2.52,
+      "recordings": [
+        "thump",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_1": {
+      "duration": 0.6797052154195011,
+      "recordings": [
+        "chime",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_2": {
+      "duration": 0.78,
+      "recordings": [
+        "chime",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_3": {
+      "duration": 0.85,
+      "recordings": [
+        "chime",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_4": {
+      "duration": 0.8829931972789116,
+      "recordings": [
+        "chime",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "scatter_5": {
+      "duration": 0.9739002267573696,
+      "recordings": [
+        "chime",
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "spin": {
+      "duration": 0.52,
+      "recordings": [
+        "cloth",
+        "pizz"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "transition": {
+      "duration": 2.059297052154195,
+      "recordings": [
+        "cloth",
+        "stone_scrape"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "vial_fill": {
+      "duration": 0.71,
+      "recordings": [
+        "cloth",
+        "harp"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "wild_charge": {
+      "duration": 1.65,
+      "recordings": [
+        "cloth",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "wild_release": {
+      "duration": 1.1334920634920636,
+      "recordings": [
+        "harpsi",
+        "wood2"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_cap": {
+      "duration": 3.7251927437641723,
+      "recordings": [
+        "harp",
+        "harpsi",
+        "thump"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_big": {
+      "duration": 1.6,
+      "recordings": [
+        "harpsi"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_super": {
+      "duration": 2.2,
+      "recordings": [
+        "harpsi",
+        "thump"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_mega": {
+      "duration": 2.9,
+      "recordings": [
+        "harpsi",
+        "thump",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_epic": {
+      "duration": 3.6,
+      "recordings": [
+        "harpsi",
+        "thump",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    },
+    "win_tier_max": {
+      "duration": 4.6,
+      "recordings": [
+        "harpsi",
+        "thump",
+        "violin"
+      ],
+      "arrangement": "original; recorded samples only"
+    }
+  }
+}

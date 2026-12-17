@@ -1,0 +1,43 @@
+{
+  "theme": "gallery",
+  "app": "GalleryNight夜博物館",
+  "mode": "mg",
+  "who": "alchemist",
+  "duration": 3.0,
+  "idle_duration": 10.0,
+  "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\static\\assets\\castSpine43\\alchemist\\cast.json",
+  "runtime": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\static\\assets\\castSpine43\\alchemist\\cast-signature-v1.json",
+  "original_sha256": "b678e7e79e12d8b39abb3fbaa67d6aaec2b6d1b38d3d83affb1fc4464514631b",
+  "original_clip_count": 7,
+  "signature": "提燈巡照",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_cast_v3_signatures\\mg\\gallery_mg_signature.blend",
+  "native_frames": 392,
+  "rendered_signature_frames": 91,
+  "fps": 30,
+  "preview_rest_seconds": 1.6,
+  "clips": [
+    {
+      "name": "signature",
+      "start": 1,
+      "end": 91
+    },
+    {
+      "name": "idle_refined",
+      "start": 92,
+      "end": 392
+    }
+  ],
+  "quad_error": 1.2207031265809576e-06,
+  "contact_error": 1.2789769243681803e-13,
+  "foot_drift": 0,
+  "preview_size": [
+    384,
+    576
+  ],
+  "source_size": [
+    1024,
+    1536
+  ],
+  "preview_mp4": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_cast_v3_signatures\\mg\\signature_30fps.mp4",
+  "exact_rendered_rest_return": true
+}

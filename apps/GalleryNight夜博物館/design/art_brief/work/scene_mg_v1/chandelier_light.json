@@ -1,0 +1,23 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\chandelier.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    118,
+    382,
+    906,
+    541
+  ],
+  "sha256": "5f704a4f356cab2f980f5e719940c5225cd98c0f052e1d70ab718ebf3212f478",
+  "status": "needs_visual_review",
+  "blend_mode": "add",
+  "suggested_strength": [
+    0,
+    0.35
+  ],
+  "note": "Exact painted emissive-source pixels; underlying unlit fixture stays intact."
+}

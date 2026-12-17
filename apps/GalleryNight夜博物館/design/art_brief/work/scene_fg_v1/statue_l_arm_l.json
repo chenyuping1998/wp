@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-160eb044-f47f-4469-92ed-ee0ab61e8625.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    325,
+    185,
+    515,
+    675
+  ],
+  "status": "needs_visual_review",
+  "sha256": "4d2ea206155b351aa75b6f93fe7873caf6a74829dd82709841dc515cf0565098",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\statue_l_arm_l.png",
+    "removed_alpha_pixels": 2441,
+    "bounds": [
+      325,
+      185,
+      515,
+      675
+    ],
+    "sha256": "4d2ea206155b351aa75b6f93fe7873caf6a74829dd82709841dc515cf0565098"
+  }
+}

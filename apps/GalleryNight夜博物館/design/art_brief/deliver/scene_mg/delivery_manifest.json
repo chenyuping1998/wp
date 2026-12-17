@@ -1,0 +1,430 @@
+{
+  "app": "GalleryNight夜博物館",
+  "category": "scene_mg",
+  "generation_tool": "built-in image_gen",
+  "image_files": 22,
+  "base_canvas": [
+    1920,
+    1080
+  ],
+  "assets": [
+    {
+      "file": "00_base.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_bounds": null,
+      "sha256": "bcba74a15986260501e902ee78e213454ef3f83c874605a658012ef494c17f36",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\00_base.png"
+    },
+    {
+      "file": "portrait_l_plate.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        58,
+        0,
+        957,
+        1009
+      ],
+      "sha256": "7c8877cb3d605c5dd5b5fd862298a8f0de68caf844d3154d9d9b1eda7109932c",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_plate.png"
+    },
+    {
+      "file": "portrait_l_subject.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        305,
+        156,
+        709,
+        972
+      ],
+      "sha256": "25d7f6da6bead4b11bf2957b55c01440d306d142a018a69ac01b5bfe17cdf6ac",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_subject.png"
+    },
+    {
+      "file": "portrait_l_frame_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        58,
+        0,
+        957,
+        1009
+      ],
+      "sha256": "efce0682d9aca23f07f2a8be38f01f1b94dd1c9eb92813608be078432fce9777",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_frame_front.png"
+    },
+    {
+      "file": "portrait_l_aperture_mask.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        298,
+        142,
+        724,
+        882
+      ],
+      "sha256": "99b6ea1fb2e4569ee1019fda60072986ab644c97680adc3fd6a2dfa24e92a3d1",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_aperture_mask.png"
+    },
+    {
+      "file": "portrait_l_eyes.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        498,
+        261,
+        621,
+        338
+      ],
+      "sha256": "ef82adc051f193937e842c401b8cb93bb718ed142c2c6b338c1aff78c0a70f59",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_eyes.png"
+    },
+    {
+      "file": "portrait_r_plate.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        223,
+        65,
+        800,
+        957
+      ],
+      "sha256": "6316a22e8f982500c46795e52780dbb1a90ad42f3b4c7cd4bdd58675b37e3854",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_plate.png"
+    },
+    {
+      "file": "portrait_r_subject.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        282,
+        179,
+        747,
+        947
+      ],
+      "sha256": "66c89ebcf835bc05ef9c35b811a8d4dfeeef61c2f9ee93376d576b421b341de6",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_subject.png"
+    },
+    {
+      "file": "portrait_r_frame_front.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        223,
+        65,
+        800,
+        957
+      ],
+      "sha256": "7f71ea01f690bf5e95fecc22cc9078a81b86e06bdac838f7d8b8ae50d3e01edd",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_frame_front.png"
+    },
+    {
+      "file": "portrait_r_aperture_mask.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        314,
+        163,
+        708,
+        866
+      ],
+      "sha256": "ed7322fe2a1b26e0114a787a61efac35e2ac4f36a61d4cfcba5e7fd7066d3a8d",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_aperture_mask.png"
+    },
+    {
+      "file": "portrait_r_eyes.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        430,
+        265,
+        542,
+        337
+      ],
+      "sha256": "ffc74bd12f9bc56c09cac23f1931eb87d9ce9643eebbe59c45c85b373dff824a",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_eyes.png"
+    },
+    {
+      "file": "curtain_l.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        293,
+        65,
+        703,
+        971
+      ],
+      "sha256": "4e579257476a6dff52b2c4e80000dd0ab4e7d9ef74e3aaf448c85e2e3c42d367",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\curtain_l.png"
+    },
+    {
+      "file": "curtain_r.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        269,
+        28,
+        755,
+        998
+      ],
+      "sha256": "3b6f11ca25375e6faf806ef82c6b1360079c1b550be1316186e792eef9b3fdba",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\curtain_r.png"
+    },
+    {
+      "file": "moonlight_beam.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "sha256": "05f8df199f4a5a2c67fafeed4cce37379fca358540b335237e10dd49abfe924f",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\moonlight_beam.png"
+    },
+    {
+      "file": "chandelier.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        79,
+        38,
+        945,
+        1002
+      ],
+      "sha256": "0b9fbeae169ae4515bed4772ccaf88f490c064d2ea68341fe5d38192b7b116b0",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\chandelier.png"
+    },
+    {
+      "file": "chandelier_light.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        118,
+        382,
+        906,
+        541
+      ],
+      "sha256": "5f704a4f356cab2f980f5e719940c5225cd98c0f052e1d70ab718ebf3212f478",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\chandelier_light.png"
+    },
+    {
+      "file": "clock_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        339,
+        12,
+        686,
+        1012
+      ],
+      "sha256": "d7c06a8fa4c43a4f5f18258c75760213ae61e55c139f6fa994f561ed28cb2aeb",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\clock_body.png"
+    },
+    {
+      "file": "clock_pendulum.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        467,
+        441,
+        557,
+        747
+      ],
+      "sha256": "5fc49704e499389d013523ffa95aefaffea451d0c02738ef7cfcf7caf46161cd",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\clock_pendulum.png"
+    },
+    {
+      "file": "velvet_barrier.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        76,
+        179,
+        947,
+        847
+      ],
+      "sha256": "768188f13e519570f08031adafa30c25b612657a5568ad0f8e18e760d366f751",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\velvet_barrier.png"
+    },
+    {
+      "file": "flashlight_beam.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "sha256": "d2b94181f21b7958c69fbcc964aec4c06d3b91133a073cda054bbce9ade8a4a5",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\flashlight_beam.png"
+    },
+    {
+      "file": "small_bust_body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        378,
+        261,
+        646,
+        981
+      ],
+      "sha256": "5d51b091b49477aa7f601b4da63938264c9dd7049300b344d07872c030bc6d25",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\small_bust_body.png"
+    },
+    {
+      "file": "small_bust_head.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_bounds": [
+        134,
+        43,
+        875,
+        965
+      ],
+      "sha256": "07c4ae4d9eb3b6f33faec63bedbdd34f4a95d4bb16c7fe2e5b13f621db40c360",
+      "working_source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\small_bust_head.png"
+    }
+  ],
+  "animated_groups": [
+    {
+      "app": "GalleryNight夜博物館",
+      "mode": "mg",
+      "name": "clock",
+      "parts": [
+        "clock_body",
+        "clock_pendulum"
+      ],
+      "moving": {
+        "clock_pendulum": {
+          "type": "rotate",
+          "pivot": [
+            511,
+            447
+          ],
+          "amp": 6
+        }
+      }
+    },
+    {
+      "app": "GalleryNight夜博物館",
+      "mode": "mg",
+      "name": "bust",
+      "parts": [
+        "small_bust_head",
+        "small_bust_body"
+      ],
+      "moving": {
+        "small_bust_head": {
+          "type": "rotate",
+          "pivot": [
+            514,
+            270
+          ],
+          "amp": 4
+        }
+      }
+    }
+  ],
+  "coordinate_system": "Pixels, origin top-left. Keep native canvas registration. Blender pivot = (x-W/2,H/2-y) before unit scaling.",
+  "layer_order_notes": [
+    "All scene layers remain behind game cast. Fixed glass/bridge foreground masks only occlude moving backdrop props.",
+    "Portrait: plate -> subject clipped by aperture_mask -> frame_front; eyes overlay on subject before frame.",
+    "Plant: pot -> leaves -> pot_front.",
+    "Ship: body -> sail -> yard_front.",
+    "Loom: body -> cloth -> frame_front.",
+    "Torches: flame phase -> fixture; all four files share 1024x1280 canvas.",
+    "Billboard: body -> neon -> clamps_front.",
+    "Light-only masks use add/emission; original unlit fixtures stay visible.",
+    "Wave loop has byte-identical first/last RGBA columns; repeat horizontally without trim."
+  ],
+  "validation": {
+    "bright_dark_review": true,
+    "diagnostic_motion_samples": 2,
+    "poses_per_sampled_group": 3,
+    "actual_blender_animation": "Project owner, per brief",
+    "actual_runtime_scene_layout": "Project owner, per brief",
+    "cast_zone_pixels_overlapped_in_suggested_prop_layout": 0
+  },
+  "prompts": [
+    "E:\\stake\\tools\\art_brief_scene_base_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_extraction_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_final_object_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_flight_layer_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_more_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_pigeon_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_primary_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_repairs_jobs.json",
+    "E:\\stake\\tools\\art_brief_scene_secondary_parts_jobs.json"
+  ]
+}

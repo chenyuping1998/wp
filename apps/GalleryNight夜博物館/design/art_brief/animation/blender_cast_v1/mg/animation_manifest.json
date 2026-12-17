@@ -1,0 +1,58 @@
+{
+  "app": "GalleryNight夜博物館",
+  "mode": "mg",
+  "scene": "GalleryNight_mg_cast",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_cast_v1\\mg\\GalleryNight_mg_cast.blend",
+  "frames": 266,
+  "fps": 30,
+  "clips": [
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 47
+    },
+    {
+      "name": "trans_in",
+      "start": 48,
+      "end": 63
+    },
+    {
+      "name": "trans_loop",
+      "start": 64,
+      "end": 94
+    },
+    {
+      "name": "trans_out",
+      "start": 95,
+      "end": 125
+    },
+    {
+      "name": "trans_back",
+      "start": 126,
+      "end": 172
+    },
+    {
+      "name": "win_01",
+      "start": 173,
+      "end": 219
+    },
+    {
+      "name": "win_02",
+      "start": 220,
+      "end": 266
+    }
+  ],
+  "parts": 23,
+  "max_affine_quad_error_world_units": 1.831054687873035e-06,
+  "master_size": [
+    1024,
+    1536
+  ],
+  "preview_size": [
+    384,
+    576
+  ],
+  "status": "SUPERSEDED - failed affine shape-key QA; do not use",
+  "superseded_by": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_cast_v2\\mg\\GalleryNight_mg_cast.blend",
+  "reason": "Accumulated from_mix shape-key deltas; corrected and validated in blender_cast_v2."
+}

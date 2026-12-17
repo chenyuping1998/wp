@@ -1,0 +1,454 @@
+{
+  "character": "gallery_fg",
+  "created_utc": "2026-11-16T00:31:03.323399+00:00",
+  "status": "artwork_ready_for_atlas_repack_and_user_review",
+  "base_parts": 22,
+  "files": [
+    {
+      "file": "arm_l_lower.png",
+      "canvas": [
+        180,
+        213
+      ],
+      "sha256": "d53e9a15f27714fbbd48db360b10f681e70ef4b16d403c60c86c9b9ff22f55ea",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_l_lower.png"
+    },
+    {
+      "file": "arm_l_upper.png",
+      "canvas": [
+        281,
+        243
+      ],
+      "sha256": "90b70a869739ac4c48542a23289bbf170910a7a91ef8a52464321a0842c3d544",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_l_upper.png"
+    },
+    {
+      "file": "arm_r_lower.png",
+      "canvas": [
+        118,
+        198
+      ],
+      "sha256": "0f26cbdf9bea6bca7bd9a376d840ada38b7642f66946863311c81c7037bf7faf",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_r_lower.png"
+    },
+    {
+      "file": "arm_r_upper.png",
+      "canvas": [
+        179,
+        224
+      ],
+      "sha256": "6e520c0f6af796a58ddd17d3f67566ea418f7a447d3942713005e6775c495dd6",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_r_upper.png"
+    },
+    {
+      "file": "foot_l.png",
+      "canvas": [
+        168,
+        196
+      ],
+      "sha256": "1370472f22371798de1e163e2e75b30071c59ded4d44777215573cbeed9a099d",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\foot_l.png"
+    },
+    {
+      "file": "foot_r.png",
+      "canvas": [
+        176,
+        199
+      ],
+      "sha256": "bd515aa0be624debd7058cb435e0b0665d14091d4fbf849a950daa2dfca988f5",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\foot_r.png"
+    },
+    {
+      "file": "hand_l_hip.png",
+      "canvas": [
+        187,
+        100
+      ],
+      "sha256": "39cc408ffda6c08c90e1e4e3dd6b3a26bae1ec40814628646d3d8b6b6e69d2a6",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\hand_l_hip.png"
+    },
+    {
+      "file": "hand_r_open.png",
+      "canvas": [
+        167,
+        146
+      ],
+      "sha256": "41f9e8bddbd9e0f63616f3ac1bb53d4b765e64bf1f25cb3cb9dc00cb528cfbad",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\hand_r_open.png"
+    },
+    {
+      "file": "head_blink.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "fafdca89fa873bd77d1d54cc5270c2975b3474011c59e2193432dbbb17ff3185",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_blink.png"
+    },
+    {
+      "file": "head_focus.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "d591e9cd564d8036c554dbff220cf89e3121767efae504bde3a82f5c6ab3ed08",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_focus.png"
+    },
+    {
+      "file": "head_idle.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "6430e6a6df46fad66b9f95de8066d6600bcacecd6d13f0863ae0e0bbc36abcec",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_idle.png"
+    },
+    {
+      "file": "leg_l_lower.png",
+      "canvas": [
+        143,
+        172
+      ],
+      "sha256": "01e1f64f187c009b6ffaa13e2425ddbd8ad88ac918e8ef705a67dce9c07b80cc",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_l_lower.png"
+    },
+    {
+      "file": "leg_l_upper.png",
+      "canvas": [
+        237,
+        398
+      ],
+      "sha256": "715046d371e01a97f36a37753773f2c907142bebe929573247db64edffba54c7",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_l_upper.png"
+    },
+    {
+      "file": "leg_r_lower.png",
+      "canvas": [
+        158,
+        259
+      ],
+      "sha256": "962827ed0aaf1881cb6a85471c5e83343cf1e5acd3257664f6a235809ec51965",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_r_lower.png"
+    },
+    {
+      "file": "leg_r_upper.png",
+      "canvas": [
+        158,
+        295
+      ],
+      "sha256": "a4b17fd70970e74c1c3da2d6afaf4cff4b13d88e779ea913f91d525d73f95c93",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_r_upper.png"
+    },
+    {
+      "file": "neck.png",
+      "canvas": [
+        131,
+        191
+      ],
+      "sha256": "1f1b2d2bc6ec8a016d76ef5dbc1740e7252027b6dc4a011179a874059b22d56d",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\neck.png"
+    },
+    {
+      "file": "pelvis.png",
+      "canvas": [
+        270,
+        298
+      ],
+      "sha256": "3c2e28e8b4cffc4f3660fd85f6c9aa9fbe64e0dc67d03ceb28c9c6667f507967",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\pelvis.png"
+    },
+    {
+      "file": "prop.png",
+      "canvas": [
+        113,
+        162
+      ],
+      "sha256": "baaa560bc7d43c21e5a99f73613d00616dfe2d61cb09bb2afdbee7c932633205",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\prop.png"
+    },
+    {
+      "file": "robe_front.png",
+      "canvas": [
+        130,
+        292
+      ],
+      "sha256": "0c0f8305833af86aa6c025186f4670434f341126eaf073008ad7f815b63a819d",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_front.png"
+    },
+    {
+      "file": "robe_l.png",
+      "canvas": [
+        357,
+        661
+      ],
+      "sha256": "a64c00049284aca96d936834595a6b38e8b51fff366757b549c5ef66c9e19fc2",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_l.png"
+    },
+    {
+      "file": "robe_r.png",
+      "canvas": [
+        230,
+        605
+      ],
+      "sha256": "78f65a0902eb1f85015ea8d054126b26f62a578ec7a5d9531cdf989aaf0586d3",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_r.png"
+    },
+    {
+      "file": "torso.png",
+      "canvas": [
+        236,
+        317
+      ],
+      "sha256": "32e5208593ebd111b00942be3ddb2fdfb7326fdca3cd8f6e5d0acd808cd84b61",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\torso.png"
+    },
+    {
+      "file": "arm_l_lower_gold.png",
+      "canvas": [
+        180,
+        213
+      ],
+      "sha256": "9bb4eb721436f634de3d6697b7a59a90c13b1547e1c526f405ebc9acd8c2fcce",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_l_lower_gold.png"
+    },
+    {
+      "file": "arm_l_upper_gold.png",
+      "canvas": [
+        281,
+        243
+      ],
+      "sha256": "cd50bae5fe3d286f58cb6a0840d2f9a56d940368b3b3fe711fdd2cbe1763f2e2",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_l_upper_gold.png"
+    },
+    {
+      "file": "arm_r_lower_gold.png",
+      "canvas": [
+        118,
+        198
+      ],
+      "sha256": "e98fd38b58d5b95cd7a11e1c8ea49a4178e1e0b113db9795921d869ba9be3eef",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_r_lower_gold.png"
+    },
+    {
+      "file": "arm_r_upper_gold.png",
+      "canvas": [
+        179,
+        224
+      ],
+      "sha256": "6555617e6cde2019afee9ca43f4ef4601d7325749257ee12b4217a7ed60d4f21",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\arm_r_upper_gold.png"
+    },
+    {
+      "file": "foot_l_gold.png",
+      "canvas": [
+        168,
+        196
+      ],
+      "sha256": "e8bc4f4335b655c287d8e1c33dbd61fdc866611bf3f3dd70e1fc521070772589",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\foot_l_gold.png"
+    },
+    {
+      "file": "foot_r_gold.png",
+      "canvas": [
+        176,
+        199
+      ],
+      "sha256": "5988bc3402fefd74a0bde06af0d7a109473e96ac4abda440ac0934a4050c4332",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\foot_r_gold.png"
+    },
+    {
+      "file": "hand_l_hip_gold.png",
+      "canvas": [
+        187,
+        100
+      ],
+      "sha256": "868a30de2468773a681198378e0a7f571b281fa4ff68e73b7c6e52b69a4489ec",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\hand_l_hip_gold.png"
+    },
+    {
+      "file": "hand_r_open_gold.png",
+      "canvas": [
+        167,
+        146
+      ],
+      "sha256": "e77d6eb9e7d2a974a11bafa67b7f019ad1605ba00e0110d41db82e121d143e5c",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\hand_r_open_gold.png"
+    },
+    {
+      "file": "head_blink_gold.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "e1cc4e8391cb6888197586251dc5fa058f843b9b9b14954fd8cfc3d9b79060e4",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_blink_gold.png"
+    },
+    {
+      "file": "head_focus_gold.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "0479b37268dae1868fa000898c09a40396f19e1aeff9a5613e21fabcb567c0ba",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_focus_gold.png"
+    },
+    {
+      "file": "head_idle_gold.png",
+      "canvas": [
+        234,
+        231
+      ],
+      "sha256": "2ad55238c4e005f4b740435db2c3af7c0d91231ca954066fad9eb59031affb3d",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\head_idle_gold.png"
+    },
+    {
+      "file": "leg_l_lower_gold.png",
+      "canvas": [
+        143,
+        172
+      ],
+      "sha256": "bc534164b7d7e752d3aa49a76a9e6a7e852968c2b2eb8b28860f7175738ddf06",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_l_lower_gold.png"
+    },
+    {
+      "file": "leg_l_upper_gold.png",
+      "canvas": [
+        237,
+        398
+      ],
+      "sha256": "c7704c63f048eae9f5e4258bd172e154d6ab9cc2a4d5382a329e0af88924262d",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_l_upper_gold.png"
+    },
+    {
+      "file": "leg_r_lower_gold.png",
+      "canvas": [
+        158,
+        259
+      ],
+      "sha256": "ffeb092823a018249337a08831305552d21e0d82edd2bd4ea065338fdab39aee",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_r_lower_gold.png"
+    },
+    {
+      "file": "leg_r_upper_gold.png",
+      "canvas": [
+        158,
+        295
+      ],
+      "sha256": "539b84f15765d7e1911a2dfc8b37a5bad3bda1d798af9a0eb50453aa2006dc0e",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\leg_r_upper_gold.png"
+    },
+    {
+      "file": "neck_gold.png",
+      "canvas": [
+        131,
+        191
+      ],
+      "sha256": "46992bb76b9f0b694650519d8c041f8161732e3f7d0636b0a9a8229b33924537",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\neck_gold.png"
+    },
+    {
+      "file": "pelvis_gold.png",
+      "canvas": [
+        270,
+        298
+      ],
+      "sha256": "4851ff37e813a55265adba2293575a004b8fd38f3950d80551661df6589ff8a4",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\pelvis_gold.png"
+    },
+    {
+      "file": "prop_gold.png",
+      "canvas": [
+        113,
+        162
+      ],
+      "sha256": "d947053828b19d122eabc3a171021507908dc6926cd34e2e3d4dfebc1b1c3b48",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\prop_gold.png"
+    },
+    {
+      "file": "robe_front_gold.png",
+      "canvas": [
+        130,
+        292
+      ],
+      "sha256": "5ab1aed9d5969e22b9729242cbb3824b9674b6d623666a9a3b9280896b7750db",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_front_gold.png"
+    },
+    {
+      "file": "robe_l_gold.png",
+      "canvas": [
+        357,
+        661
+      ],
+      "sha256": "4c062c2a356f70354b8f871c4fc3f09cafb380910d710c9511bb6bb3baa066ff",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_l_gold.png"
+    },
+    {
+      "file": "robe_r_gold.png",
+      "canvas": [
+        230,
+        605
+      ],
+      "sha256": "fcd429a8fe16419f5d94eb0e434a57516d403bfb7c276808776a5719b6f5c166",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\robe_r_gold.png"
+    },
+    {
+      "file": "torso_gold.png",
+      "canvas": [
+        236,
+        317
+      ],
+      "sha256": "ccde5cf62914b3dd03721f4bc01daf4768ddb586989a37c3d801eedaeb937f56",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\torso_gold.png"
+    },
+    {
+      "file": "prop_glow.png",
+      "canvas": [
+        113,
+        162
+      ],
+      "sha256": "d7baf4720066867b9e76d482f545d6a63102bb1d5bcb4e55e15a236adca49781",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\prop_glow.png"
+    },
+    {
+      "file": "prop_body.png",
+      "canvas": [
+        113,
+        162
+      ],
+      "sha256": "793516e74066abc5ff6a81be46f7c6cce4e55b4f4196d1e2889a24fcfc658333",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\prop_body.png"
+    },
+    {
+      "file": "full_idle.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "sha256": "92288e41ac3fbb62e76ac05db867ef8b14c3075dd67e727693d3dfc6b455a10a",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\full_idle_native_complete.png"
+    }
+  ],
+  "checks": {
+    "exact_original_canvases": true,
+    "native_alpha": true,
+    "original_runtime_motion_export": {
+      "status": "complete",
+      "original_parts_used_as_fallback": [],
+      "new_parts": 22,
+      "total_parts": 22,
+      "pose_source": "production Spine 4.3 runtime",
+      "pose_fps": 30,
+      "pose_frames": 439
+    },
+    "visual_review": "Bright/dark part sheets, native idle composite, five sampled poses in every clip including raised-arm endpoints; no obvious exposed joint holes seen in these samples.",
+    "transparency_pockets": "Curator far eyeglass lens; shieldmaiden face/hair gap; marble sandal lace loop are intentional.",
+    "limitation": "Rendered with original runtime and original poses; final atlas repack and full in-game review are performed by project owner per art brief."
+  },
+  "motion_previews": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_fg_v2\\motion_review",
+  "layer_notes": [
+    "full_idle.png is native source scale on 1024x1536 canvas; origin (512,1456).",
+    "prop.png retains complete appearance for original rig. Where supplied, prop_body.png plus prop_glow.png recomposes prop.png exactly.",
+    "*_gold.png are aligned overlays of existing gold pigment, for lighting/animation; no base part coordinates changed."
+  ],
+  "generation": "Built-in image_gen; retained prompts and generated sources in working directory."
+}

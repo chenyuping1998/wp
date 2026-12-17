@@ -1,0 +1,40 @@
+{
+  "app": "GalleryNight夜博物館",
+  "category": "fx",
+  "images": 2,
+  "assets": [
+    {
+      "file": "fx_seal.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "24cf453707cc5baa54645d07d2195418ab62ed506a287d8f9aaa05cfb85ffef8",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\fx_v1\\registered\\fx_seal.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_seal.png"
+    },
+    {
+      "file": "fx_success_ring.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "e6b44083b14f9458368b90406daa1014c1b7fbaddb9fe19c7996cf8bfb3f1d68",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\fx_v1\\registered\\fx_success_ring.png",
+      "static_relative_path": "sprites/wildAlchemyFx/fx_success_ring.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

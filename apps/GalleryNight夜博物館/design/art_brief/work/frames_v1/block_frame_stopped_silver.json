@@ -1,0 +1,51 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-974db0e7-ffe2-4f98-962a-6a3249c58b69.png",
+  "canvas": [
+    773,
+    773
+  ],
+  "native_alpha": true,
+  "aspect_preserved_contain": false,
+  "alpha_bounds": [
+    0,
+    0,
+    773,
+    773
+  ],
+  "status": "needs_visual_review",
+  "sha256": "c3106e3d979bb0595abbd48a06b40a033e5412f187d679a3bd63440a37475457",
+  "registration": {
+    "id": "GalleryNight_block_frame_stopped_silver",
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\frames_v1\\block_frame_stopped_silver.png",
+    "canvas": [
+      773,
+      773
+    ],
+    "source_outer": [
+      4,
+      4,
+      769,
+      769
+    ],
+    "source_inner": [
+      44,
+      45,
+      729,
+      728
+    ],
+    "target_outer": [
+      5,
+      5,
+      769,
+      768
+    ],
+    "target_inner": [
+      43,
+      44,
+      730,
+      729
+    ],
+    "alpha_exactly_matches_original": true,
+    "sha256": "c3106e3d979bb0595abbd48a06b40a033e5412f187d679a3bd63440a37475457"
+  }
+}

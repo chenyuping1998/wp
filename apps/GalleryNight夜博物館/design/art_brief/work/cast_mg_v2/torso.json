@@ -1,0 +1,12 @@
+{
+  "status": "needs_visual_review",
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-41e28539-5ef9-4034-988a-79e714e668fd.png",
+  "canvas": [
+    436,
+    340
+  ],
+  "reference": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\ref\\cast_mg_原始零件\\torso.png",
+  "registered_alpha_bounds": true,
+  "native_alpha": true,
+  "prompt": "Repaint this single torso attachment for GalleryNight夜博物館. Exact input silhouette, orientation, shoulder sockets, neck opening, waist endpoints, scale and transparent canvas margins must remain fixed. Upper body of dark green formal long coat, gold lapels and gold waistcoat, white shirt with a red bow tie, dark belt. No sleeves or arms. Flat illustration with uniform dark brown #4b2512 ink contours, solid local color fills plus ONE hard-edged shadow per material. No gradients, soft shading, glossy rendering, texture or glow. Lighting: cold moonlight upper left and warm gold lantern illumination lower left, only flat hard bounded color shapes. ONLY this torso, no head, arms, hands, legs, surrounding clothing pieces, ground or text. Preserve complete hidden overlap at joints. Real transparent background. Keep the input canvas aspect ratio (436:340).\n"
+}

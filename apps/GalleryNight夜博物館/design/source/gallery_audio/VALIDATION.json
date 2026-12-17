@@ -1,0 +1,335 @@
+{
+  "theme": "gallery",
+  "bytes": 5614471,
+  "files": {
+    "btn": {
+      "duration": 0.14,
+      "true_peak_db": -8.8757848608334,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -35.75154332523633,
+      "sources": 1
+    },
+    "cast_impact": {
+      "duration": 0.62,
+      "true_peak_db": -3.9013834017162874,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -20.512522457080156,
+      "sources": 3
+    },
+    "cast_release": {
+      "duration": 0.5,
+      "true_peak_db": -4.994849459807698,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -26.580842360943503,
+      "sources": 3
+    },
+    "coin_shimmer": {
+      "duration": 2.12,
+      "true_peak_db": -4.177280910162129,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -29.809866106272157,
+      "sources": 3,
+      "loop_jump": 0.0,
+      "loop_end": 2.0
+    },
+    "convert_charge": {
+      "duration": 0.3,
+      "true_peak_db": -6.872729926374155,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.983462715103173,
+      "sources": 2
+    },
+    "convert_gold": {
+      "duration": 0.78,
+      "true_peak_db": -3.9949811653569163,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -17.317532958883003,
+      "sources": 3
+    },
+    "convert_seal": {
+      "duration": 0.42,
+      "true_peak_db": -4.867161177644785,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.676180038529722,
+      "sources": 2
+    },
+    "ladder_step": {
+      "duration": 1.5782086167800453,
+      "true_peak_db": -5.8824401246828595,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.969457355341316,
+      "sources": 2
+    },
+    "line_win": {
+      "duration": 0.56,
+      "true_peak_db": -5.994950657365634,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -14.274470690257113,
+      "sources": 4
+    },
+    "plus_spins": {
+      "duration": 1.1495011337868482,
+      "true_peak_db": -5.973920631984423,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.5318929634075,
+      "sources": 2
+    },
+    "reel_stop": {
+      "duration": 0.23,
+      "true_peak_db": -4.994849459807698,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -26.445657862503804,
+      "sources": 2
+    },
+    "reel_stop_block": {
+      "duration": 0.56,
+      "true_peak_db": -3.9949811653569163,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.613224043402553,
+      "sources": 4
+    },
+    "scatter_1": {
+      "duration": 0.6797052154195011,
+      "true_peak_db": -5.940427385966407,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -26.097714993795712,
+      "sources": 2
+    },
+    "scatter_2": {
+      "duration": 0.78,
+      "true_peak_db": -4.270285890059697,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -24.29262877946585,
+      "sources": 2
+    },
+    "scatter_3": {
+      "duration": 0.85,
+      "true_peak_db": -2.919868989979746,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.561332536831976,
+      "sources": 2
+    },
+    "scatter_4": {
+      "duration": 0.8829931972789116,
+      "true_peak_db": -1.78322035923317,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -20.641854484899625,
+      "sources": 3
+    },
+    "scatter_5": {
+      "duration": 0.9739002267573696,
+      "true_peak_db": -1.5005359722265912,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -19.31792899913312,
+      "sources": 3
+    },
+    "spin": {
+      "duration": 0.52,
+      "true_peak_db": -5.9407998048688,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -34.19600527145169,
+      "sources": 2
+    },
+    "theme_banner": {
+      "duration": 1.3999773242630384,
+      "true_peak_db": -2.917298551528922,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.259899688241383,
+      "sources": 1
+    },
+    "theme_drape_close": {
+      "duration": 0.75,
+      "true_peak_db": -2.453844035184028,
+      "tail_dbfs": -80.61433245483337,
+      "rms_dbfs": -25.363219484060103,
+      "sources": 4
+    },
+    "theme_drape_open": {
+      "duration": 0.55,
+      "true_peak_db": -2.4950148325878536,
+      "tail_dbfs": -53.767532441762114,
+      "rms_dbfs": -26.20291997052054,
+      "sources": 2
+    },
+    "theme_exit": {
+      "duration": 1.1,
+      "true_peak_db": -2.994834433637406,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -27.03564755243983,
+      "sources": 1
+    },
+    "theme_link": {
+      "duration": 0.5,
+      "true_peak_db": -2.976084654965041,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -19.766131216522705,
+      "sources": 2
+    },
+    "theme_pay_collect": {
+      "duration": 0.21900226757369615,
+      "true_peak_db": -3.50441904690888,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -17.48249743011691,
+      "sources": 2
+    },
+    "theme_pay_hit_a": {
+      "duration": 0.22299319727891156,
+      "true_peak_db": -3.691452335149311,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -15.82729998804476,
+      "sources": 2
+    },
+    "theme_pay_hit_b": {
+      "duration": 0.20600907029478457,
+      "true_peak_db": -3.67795628230366,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -17.38897269773404,
+      "sources": 2
+    },
+    "theme_pay_multiplier": {
+      "duration": 0.2850113378684807,
+      "true_peak_db": -3.6818187462486662,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -16.38912658871514,
+      "sources": 2
+    },
+    "theme_pay_stop": {
+      "duration": 0.18099773242630385,
+      "true_peak_db": -4.364858003804516,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.519554593167044,
+      "sources": 2
+    },
+    "vial_fill": {
+      "duration": 0.71,
+      "true_peak_db": -6.995022942432928,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -27.347944782002006,
+      "sources": 3
+    },
+    "wild_charge": {
+      "duration": 1.65,
+      "true_peak_db": -5.962358557089981,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -25.97647101167261,
+      "sources": 3
+    },
+    "wild_release": {
+      "duration": 1.1334920634920636,
+      "true_peak_db": -7.995255284634793,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -28.786652371983475,
+      "sources": 4
+    },
+    "feature_bell": {
+      "duration": 2.716734693877551,
+      "true_peak_db": -7.1961870558817935,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -27.378496264068435,
+      "sources": 3
+    },
+    "fs_intro": {
+      "duration": 3.3668934240362813,
+      "true_peak_db": -7.819691782772173,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -26.60754627692222,
+      "sources": 7
+    },
+    "fs_outro": {
+      "duration": 3.297233560090703,
+      "true_peak_db": -7.226889549294792,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -28.26950185546757,
+      "sources": 7
+    },
+    "reel_tension": {
+      "duration": 2.5309750566893423,
+      "true_peak_db": -17.628728766605917,
+      "tail_dbfs": -108.78669157064789,
+      "rms_dbfs": -31.429996847817982,
+      "sources": 2,
+      "loop_jump": 0.0009142080671153963,
+      "loop_end": 2.4
+    },
+    "transition": {
+      "duration": 2.066575963718821,
+      "true_peak_db": -5.372603288889044,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -29.304862712865962,
+      "sources": 4
+    },
+    "win_cap": {
+      "duration": 3.7384126984126986,
+      "true_peak_db": -4.411146103173917,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -23.17332377785401,
+      "sources": 9
+    },
+    "win_tier_big": {
+      "duration": 1.6021768707482993,
+      "true_peak_db": -4.552240073439664,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.51957967624216,
+      "sources": 3
+    },
+    "win_tier_epic": {
+      "duration": 3.622312925170068,
+      "true_peak_db": -2.1254981449044426,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -19.593846343239093,
+      "sources": 9
+    },
+    "win_tier_max": {
+      "duration": 4.620770975056689,
+      "true_peak_db": -1.4833613542167403,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -18.682158909479554,
+      "sources": 10
+    },
+    "win_tier_mega": {
+      "duration": 2.9024943310657596,
+      "true_peak_db": -2.900912150444486,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -20.56130552251396,
+      "sources": 7
+    },
+    "win_tier_super": {
+      "duration": 2.2058956916099772,
+      "true_peak_db": -4.429333020614771,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -21.55302162714213,
+      "sources": 5
+    },
+    "amb_scene": {
+      "duration": 4.133151927437642,
+      "true_peak_db": -13.06927457694367,
+      "tail_dbfs": -111.0511888065235,
+      "rms_dbfs": -30.22413292856035,
+      "sources": 1,
+      "loop_jump": 0.010712392628192902,
+      "loop_end": 4.0
+    },
+    "bgm_base": {
+      "duration": 51.57151927437642,
+      "true_peak_db": -3.627862193477354,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.89450671922966,
+      "sources": 7,
+      "loop_jump": 0.03273411840200424,
+      "loop_end": 51.42857142857143,
+      "integrated_lufs": -20.16
+    },
+    "bgm_feature": {
+      "duration": 41.67981859410431,
+      "true_peak_db": -4.069922056904419,
+      "tail_dbfs": -240.0,
+      "rms_dbfs": -22.778400504374353,
+      "sources": 8,
+      "loop_jump": 0.023073744028806686,
+      "loop_end": 41.53845804988662,
+      "integrated_lufs": -20.15
+    }
+  },
+  "problems": [],
+  "passed": true
+}

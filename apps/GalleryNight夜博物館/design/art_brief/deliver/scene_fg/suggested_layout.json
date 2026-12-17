@@ -1,0 +1,176 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "moon",
+      "layer_order": [
+        "moon"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.09626955475330927,
+        "x": 1112.0096269554754,
+        "y": 10.854392298435616
+      },
+      "target_box": [
+        1120,
+        20,
+        80,
+        80
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "ivy",
+      "layer_order": [
+        "ivy"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.4012345679012346,
+        "x": -82.80864197530863,
+        "y": 170.55555555555557
+      },
+      "target_box": [
+        50,
+        140,
+        130,
+        435
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "banner",
+      "layer_order": [
+        "06_pennant"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        596,
+        579
+      ],
+      "transform": {
+        "scale": 0.45977011494252873,
+        "x": 1202.9885057471265,
+        "y": 230.7471264367816
+      },
+      "target_box": [
+        1260,
+        225,
+        160,
+        260
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "statue_l",
+      "layer_order": [
+        "statue_l_head",
+        "statue_l_arm_r",
+        "statue_l_body",
+        "statue_l_arm_l"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.4536290322580645,
+        "x": 104.80342741935485,
+        "y": 392.2883064516129
+      },
+      "target_box": [
+        240,
+        400,
+        210,
+        450
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "statue_r",
+      "layer_order": [
+        "statue_r_head",
+        "statue_r_arm_l",
+        "statue_r_body",
+        "statue_r_arm_r"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.5263157894736842,
+        "x": 1223.6842105263158,
+        "y": 500.00000000000006
+      },
+      "target_box": [
+        1320,
+        490,
+        270,
+        540
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "fountain",
+      "layer_order": [
+        "fountain_sculpture"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3117782909930716,
+        "x": 5.3579676674364975,
+        "y": 602.5635103926097
+      },
+      "target_box": [
+        75,
+        630,
+        170,
+        270
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "floor_light",
+      "layer_order": [
+        "floor_gold_lines"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3448275862068966,
+        "x": 693.7931034482758,
+        "y": 797.5862068965517
+      },
+      "target_box": [
+        370,
+        930,
+        1000,
+        110
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}

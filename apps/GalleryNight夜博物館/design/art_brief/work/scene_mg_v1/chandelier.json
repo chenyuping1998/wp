@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-a2df4405-a930-4be5-9600-a7f5706436b5.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    79,
+    38,
+    945,
+    1002
+  ],
+  "status": "needs_visual_review",
+  "sha256": "0b9fbeae169ae4515bed4772ccaf88f490c064d2ea68341fe5d38192b7b116b0",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\chandelier.png",
+    "removed_alpha_pixels": 25959,
+    "bounds": [
+      79,
+      38,
+      945,
+      1002
+    ],
+    "sha256": "0b9fbeae169ae4515bed4772ccaf88f490c064d2ea68341fe5d38192b7b116b0"
+  }
+}

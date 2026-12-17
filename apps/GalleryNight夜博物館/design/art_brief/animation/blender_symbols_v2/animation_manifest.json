@@ -1,0 +1,20 @@
+{
+  "rendered_frames": 31,
+  "held_rest_frames": 89,
+  "app": "GalleryNight夜博物館",
+  "scene": "GalleryNight_symbols",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_symbols_v2\\GalleryNight_symbols.blend",
+  "frames": 120,
+  "fps": 30,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    1280,
+    720
+  ],
+  "symbols": 13,
+  "status": "Native shared-pivot gestures, 31 rendered frames plus 89 exact rest holds; packaged 30fps",
+  "preview_mp4": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_symbols_v2\\symbol_gestures_30fps.mp4"
+}

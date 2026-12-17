@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-69f25b98-464f-48b2-b728-1550429a4be2.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    76,
+    179,
+    947,
+    847
+  ],
+  "status": "needs_visual_review",
+  "sha256": "768188f13e519570f08031adafa30c25b612657a5568ad0f8e18e760d366f751",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\velvet_barrier.png",
+    "removed_alpha_pixels": 9849,
+    "bounds": [
+      76,
+      179,
+      947,
+      847
+    ],
+    "sha256": "768188f13e519570f08031adafa30c25b612657a5568ad0f8e18e760d366f751"
+  }
+}

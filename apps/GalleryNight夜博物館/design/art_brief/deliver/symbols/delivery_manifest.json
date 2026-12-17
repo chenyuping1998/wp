@@ -1,0 +1,636 @@
+{
+  "game": "GalleryNight夜博物館",
+  "status": "illustrated_layers_ready_for_user_animation",
+  "created_utc": "2026-11-16T02:03:09.040932+00:00",
+  "composites": 13,
+  "layers": 52,
+  "files": [
+    {
+      "file": "h1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "09eec57c9621565c1403279b7317b5d17ff099d8709ae478c86d9f936b3acf56"
+    },
+    {
+      "file": "h2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fb7f3cb2436590c9075d2906604b15a423f1ba4d67e41bb55cdf1c9c04a62a75"
+    },
+    {
+      "file": "h3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "113a840ec7ffa887dee95d1e980e7d2e9fe211d00f9b8a58b2479832bf10360f"
+    },
+    {
+      "file": "h4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "bc5c5b3df8c4b5dbda4f4aec3a4ca1349eb7a9d54c55734798c9c475c6089ad8"
+    },
+    {
+      "file": "w_h1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9d5fb55b292601b28270323247befa4cd38535231e6a144f90c5231d0860e982"
+    },
+    {
+      "file": "w_h2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8322648c518c5d164f3d391b360acc3898cdba0047fe40e5a4dac41f7b8bc409"
+    },
+    {
+      "file": "w_h3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "96b6a6f3c7e9af65956abce8975aa1fcd7200e3200729595827e7ad9e28492c7"
+    },
+    {
+      "file": "w_h4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8b640f533c0f935d5bc1a905b458978f56860ce8ad7be29d4eb5b0ba8f3e6e19"
+    },
+    {
+      "file": "l1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "db286ff56c1cca3fa5ec0063cbff1ccb6529ec2653e120278d200e7feef0219a"
+    },
+    {
+      "file": "l2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "7069e22974198f4e13b7ca9ceba26446c030efcdc1ea616118df9f622353cc57"
+    },
+    {
+      "file": "l3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "1ad3a13b0d77a7b1ff0f1d409d46ebfdce69ff9543b104817434137c3a9669c5"
+    },
+    {
+      "file": "l4.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5e31258fe122205e49c318353c36fd8475c8bc7ec4622e0545b22ec5c9651375"
+    },
+    {
+      "file": "s.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4b5df4fec3e5aecfe583ad91b6e89a54eedb079f8c01d4e01248f06f7e1b8f3d"
+    },
+    {
+      "file": "h1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "1e16e65d619771fa95cd4d068eaee526fb947a8933c1e393a4543051c697eae3"
+    },
+    {
+      "file": "h1_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "36e149f7b1d5d75fcc026da624a2d714e0e0b809cbd227405c4b45a261ba94fc"
+    },
+    {
+      "file": "h1_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9984582e5d2f778e415d2dfb814dfe54091860f7491731be6c8409938c72c326"
+    },
+    {
+      "file": "h1_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "42fa208eaec7f5fa0f5e61e2676c3ee431100d0dbd1f414b73be5dbc19e84ab1"
+    },
+    {
+      "file": "h1_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "afd94bf662ebbe73eddbd026bef9dc1498dfd9ce3998c14b86e8a7f908cf123d"
+    },
+    {
+      "file": "h1_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "bba285a0362a82b7b9007657d50d1434c01d48448acad3de176bb7a466495bbd"
+    },
+    {
+      "file": "h2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "246db7afc1b2f386a6a1a9cf24dc84f48abd572f5841ebd489c57904c1bd8532"
+    },
+    {
+      "file": "h2_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9005735895caedc50992327c8d5e9ba8f812180dce8b0aea864ed42a8c65a380"
+    },
+    {
+      "file": "h2_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "79964b8032fa332cbbce158e619cddc6f511e43210712fbc866de4eed63ae1a2"
+    },
+    {
+      "file": "h2_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f6ef5f411a73d18b23f8224e3f4386f8f0c7f6f4e1a08161aca56f69a65ba548"
+    },
+    {
+      "file": "h2_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "709533bbb6661a84a7d12f82e3bc743d2abcb1e7a6fca53dfe8586096ff98439"
+    },
+    {
+      "file": "h2_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "fca0708025355dec3e9d1a2f4496b5f519d9add654e45f7bbe76d4eab036a275"
+    },
+    {
+      "file": "h3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "eed066d1bfd148625c0541c9a980ba9e17e5f5427a54a20c9fbe928310c5c943"
+    },
+    {
+      "file": "h3_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "17ad223b7a9014ac7ed84500ef00720d8f27c84fa8a9a0d02a3b436d16233977"
+    },
+    {
+      "file": "h3_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9c992ecd6436e1ee6974f4a96b66d8a77cc1cfee4d3a5a6d640e2240f592b431"
+    },
+    {
+      "file": "h3_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "ef4137ccb8b4d6422f4c838669fd6e0b6c889048148e3dd662b86b9666559ed3"
+    },
+    {
+      "file": "h3_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "b1286069ecaf3a0f2b98dba1d09d14feac1e4715c3d564e1843e2f38bb3cf582"
+    },
+    {
+      "file": "h3_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "bf431986ff70e6c51639e2aa0af309978ed4072926a46badbeda0df0dec3bb3b"
+    },
+    {
+      "file": "h4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "49c5f5991a46fb5be76426d967c55b658fc19e2663e44113e6ce8b3285988dd0"
+    },
+    {
+      "file": "h4_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "b66bffcb192a2428d9c103a6086a88b6e6b579a768cabecc2d38b4da148fd983"
+    },
+    {
+      "file": "h4_body.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c6bfc58e245def953d4a917ebf81da3fdd39e4ffdb95849fe7173d72f9dddb0e"
+    },
+    {
+      "file": "h4_prop.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "3e68713155016bc566e43a2b6e2c6a93f28e9b716f6390c324d40ad6273a3a3b"
+    },
+    {
+      "file": "h4_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "6bf71661de20d1fc581f8b48eb3a2ce87937a65723c0e6e915f46e3567960fbd"
+    },
+    {
+      "file": "h4_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "c0914665e9543f0b97cae9d655a3a9ba706e9818e62e38eda1933a5a367c2c28"
+    },
+    {
+      "file": "w_h1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "0a2e0e6a9151ff5962461a694e938143c2253fb7b99b3cea8a459425b4a4fefb"
+    },
+    {
+      "file": "w_h1_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4f88bb5566ca01248cb486be0ca19650421fe18abde737509e76dab3751cafc7"
+    },
+    {
+      "file": "w_h2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "0a2e0e6a9151ff5962461a694e938143c2253fb7b99b3cea8a459425b4a4fefb"
+    },
+    {
+      "file": "w_h2_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "f071f00fec1fd33c5381ae0ba3278ba3fa513fcfd0eab5052d08a15c97a72097"
+    },
+    {
+      "file": "w_h3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "0a2e0e6a9151ff5962461a694e938143c2253fb7b99b3cea8a459425b4a4fefb"
+    },
+    {
+      "file": "w_h3_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9cc8705e6368c661664fe9d702015c94dbb147fb78587689e6f8ff26a881826c"
+    },
+    {
+      "file": "w_h4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "0a2e0e6a9151ff5962461a694e938143c2253fb7b99b3cea8a459425b4a4fefb"
+    },
+    {
+      "file": "w_h4_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "88bf9ba1fd280e2df35baed9273b342c2aa67a3d09c041cb1422eb61dab604fa"
+    },
+    {
+      "file": "l1_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fbdd824a651c75313889bac8e8220ff7bb2ad89d79b3d9900e51a944748ee81f"
+    },
+    {
+      "file": "l1_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "9af600a0091bca55c66b3656c3f25e1e101a00b07528946db8d4d3b56bdc2394"
+    },
+    {
+      "file": "l2_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fbdd824a651c75313889bac8e8220ff7bb2ad89d79b3d9900e51a944748ee81f"
+    },
+    {
+      "file": "l2_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5ab23c36fec772f7c0dab36bf2ff2f634484417c6b9fda1fd402ac665ed454a9"
+    },
+    {
+      "file": "l3_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fbdd824a651c75313889bac8e8220ff7bb2ad89d79b3d9900e51a944748ee81f"
+    },
+    {
+      "file": "l3_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c57f4ac84a988d7025cb2ccc6bafef1bdc9e6beccf59e440777dc2bed083cba3"
+    },
+    {
+      "file": "l4_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fbdd824a651c75313889bac8e8220ff7bb2ad89d79b3d9900e51a944748ee81f"
+    },
+    {
+      "file": "l4_glyph.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "34467b9171cf9f1f28fd3c49330c1daa886badebe8149ab23aba8882ab0d45d8"
+    },
+    {
+      "file": "s_plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e5dad242f35211d621c99d714076c02a96a072a874869be62794c8fdd067ac0f"
+    },
+    {
+      "file": "s_subject.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "8f5b06d2b230484848fc4b3c9f583a1340d570c6dfbf4b6d968c8a5fa29a0ed8"
+    },
+    {
+      "file": "s_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c3605fce639e12b92494c46cde0c4103a7b78e98c9f6ba6cae331720e2811327"
+    },
+    {
+      "file": "scatter_aperture_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "0fc8e869c0cd7ac2b23ab8199f40f3f7a65ae92da9fb2c373b7304ae2de63149"
+    },
+    {
+      "file": "wild_frame.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5b2d759cd7ae58509558acb925efd66a37e5d772f238d38260609456be978869"
+    },
+    {
+      "file": "wild_aperture_mask.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "sha256": "cceafa2d8a943ca307db08aafaf088197ac5093248ba4e667f5dd7478255baf0"
+    },
+    {
+      "file": "h1_hand_occlusion.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "6f664da7c8841282eb6b54583e1a3f1fba4a3a57ce76a37cc38348ad351a46b0"
+    },
+    {
+      "file": "h2_hand_occlusion.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "94a6d5cc67f61cc17087df4db49eba4bd887ac745499d2da1253829bd861b4f0"
+    },
+    {
+      "file": "h1_eyes.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "0057f571c455d1649d224bc8a29eb581b518e63acc2f5f73b57bf1762cf8af70"
+    },
+    {
+      "file": "h2_eyes.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fd0bf4a3ac0dde9bc5cd72228723ac750713030db5253c9fd8fe03aa0972f324"
+    },
+    {
+      "file": "h3_eyes.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "b310ad2d692f86e78898dbec2f7d18b44fe057eeffcd3cdbd69b1b2bbaf89a2e"
+    },
+    {
+      "file": "h4_eyes.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "19b3327c3e6eb964fc2dd72a935fc3d611e7c89b89ebd112b5abbb9b17301506"
+    }
+  ],
+  "checks": [
+    "All required symbol layers present and 512x512",
+    "Transparent art inspected on bright/dark backgrounds",
+    "96px and 140px readability reviewed",
+    "Hand/prop recomposition checked; foreground hand layers supplied where needed",
+    "Gallery blink eye overlays reviewed",
+    "WILD and SCATTER text visually checked"
+  ],
+  "normal_wild_alpha_overlap": [
+    {
+      "symbol": "h1",
+      "alpha_silhouette_iou": 0.9800373174650059
+    },
+    {
+      "symbol": "h2",
+      "alpha_silhouette_iou": 0.9862584930147339
+    },
+    {
+      "symbol": "h3",
+      "alpha_silhouette_iou": 0.9926165751964307
+    },
+    {
+      "symbol": "h4",
+      "alpha_silhouette_iou": 0.9900776561701293
+    }
+  ],
+  "assembly_notes": [
+    "All layers use unchanged 512x512 canvas coordinates; do not individually auto-trim imports.",
+    "For normal high symbols: plate -> body -> prop -> hand_occlusion (if present) -> frame. Or use complete subject -> frame.",
+    "The complete subject includes props. Use body when animating a separate prop, to avoid duplicate/ghost props.",
+    "Spray h4 headphones: prop_back -> body -> prop_front. Move prop_front and prop_back as one group.",
+    "For WILD: plate -> subject -> wild_frame; alternatively clip subject with wild_aperture_mask.",
+    "For scatter: plate -> subject -> s_frame; scatter_aperture_mask retains the badge aperture.",
+    "For Viking sail animation: s_body + s_sail replaces the complete s_subject. Sail is complete under the rigging overlap.",
+    "Gallery hN_eyes is a same-position closed-eye skin patch; overlay onto hN_subject or body for blink.",
+    "Masks are grayscale import masks, not painted color sprites. Other layers are true-alpha RGBA."
+  ],
+  "retained_sources": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\symbols_v1\\generated_sources",
+  "prompt_set": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\symbols_v1\\prompts",
+  "preview": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\symbols_v1\\actual_size_review.jpg",
+  "original_backup": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\ref\\symbols_before_delivery",
+  "generation": "Built-in image_gen; mechanical alignment/crop/layer export and compositing only."
+}

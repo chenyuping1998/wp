@@ -1,0 +1,88 @@
+{
+  "app": "GalleryNight夜博物館",
+  "category": "transition",
+  "images": 6,
+  "assets": [
+    {
+      "file": "transition-panel-b.png",
+      "canvas": [
+        1507,
+        938
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "6e74015e2be51302c9550cadc8e3d1214d8917800c963039a0b51d2688ec32b8",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-panel-b.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-panel-b.png"
+    },
+    {
+      "file": "transition-drop-a.png",
+      "canvas": [
+        567,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "747e9ff96ba50cb266ee90a3784b0eed03130bb6e767555486cecafebf2f704b",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-drop-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-drop-a.png"
+    },
+    {
+      "file": "transition-rays-a.png",
+      "canvas": [
+        1060,
+        1066
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "8f5957cbe3dc461a426f5ec38a0fbd2175591d5983470ea5a31c9815fbac7634",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-rays-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-rays-a.png"
+    },
+    {
+      "file": "transition-sigil-a.png",
+      "canvas": [
+        1117,
+        1178
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "68d68b64cff373e23798954fe0f16c877525a5b2c05b83e4b52f340d4046c2b2",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-sigil-a.png",
+      "static_relative_path": "sprites/wildAlchemyScene/transition/transition-sigil-a.png"
+    },
+    {
+      "file": "transition-curtain_l.png",
+      "canvas": [
+        1507,
+        938
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "d6fcfce7db1c19cb116f623fbea84f2cc49dc0c58fae555ee75fa46a1551286c",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-curtain_l.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "transition-curtain_r.png",
+      "canvas": [
+        1507,
+        938
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "fc34a86a0daf6cee04a6fc4a19dd87a8c0e30e848d03a5e4e6e2db4bb5e85b69",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\transition_v1\\registered\\transition-curtain_r.png",
+      "static_relative_path": null
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

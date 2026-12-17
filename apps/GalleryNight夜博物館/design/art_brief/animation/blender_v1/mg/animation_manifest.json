@@ -1,0 +1,21 @@
+{
+  "scene": "GalleryNight_mg",
+  "app": "GalleryNight夜博物館",
+  "mode": "mg",
+  "blend": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\animation\\blender_v1\\mg\\GalleryNight_mg.blend",
+  "fps": 30,
+  "frames": 240,
+  "duration_seconds": 8,
+  "animated_planes": 18,
+  "groups": 9,
+  "packed_images": 21,
+  "master_size": [
+    1920,
+    1080
+  ],
+  "preview_size": [
+    640,
+    360
+  ],
+  "status": "240 Blender frames rendered; packaging pending"
+}

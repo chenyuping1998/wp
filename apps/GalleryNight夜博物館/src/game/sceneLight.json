@@ -1,0 +1,81 @@
+{
+ "mg": {
+  "passes": [
+   {
+    "id": "moon",
+    "mode": "breathe",
+    "box": [
+     0,
+     0,
+     640,
+     1080
+    ],
+    "strength": 0.5,
+    "tex": "light/moon.webp",
+    "period": 10
+   },
+   {
+    "id": "chandelier",
+    "mode": "breathe",
+    "box": [
+     1300,
+     0,
+     620,
+     760
+    ],
+    "strength": 0.25,
+    "tex": "light/chandelier.webp",
+    "period": 7.5
+   },
+   {
+    "id": "sweep",
+    "mode": "sweep",
+    "box": [
+     0,
+     300,
+     640,
+     700
+    ],
+    "strength": 0.38,
+    "tex": "light/sweep.webp",
+    "every": [
+     13,
+     22
+    ],
+    "dur": 3.4,
+    "size": [
+     380,
+     330
+    ],
+    "path": [
+     -120,
+     620,
+     640
+    ],
+    "tint": 15134719
+   }
+  ],
+  "hide": [
+   "moonlight_beam",
+   "curtain_l",
+   "curtain_r"
+  ]
+ },
+ "fg": {
+  "passes": [
+   {
+    "id": "moon",
+    "mode": "breathe",
+    "box": [
+     0,
+     0,
+     640,
+     1080
+    ],
+    "strength": 0.26,
+    "tex": "light/moon.webp",
+    "period": 12
+   }
+  ]
+ }
+}

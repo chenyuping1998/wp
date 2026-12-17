@@ -1,0 +1,30 @@
+{
+  "bgm_base": {
+    "start": 0,
+    "end": 51.42857142857143,
+    "frames": 2268000,
+    "sample_rate": 44100,
+    "postroll": 0.12
+  },
+  "bgm_feature": {
+    "start": 0,
+    "end": 41.53845804988662,
+    "frames": 1831846,
+    "sample_rate": 44100,
+    "postroll": 0.12
+  },
+  "coin_shimmer": {
+    "start": 0,
+    "end": 2.0,
+    "frames": 88200,
+    "sample_rate": 44100,
+    "postroll": 0.12
+  },
+  "reel_tension": {
+    "start": 0,
+    "end": 2.4,
+    "frames": 105840,
+    "sample_rate": 44100,
+    "postroll": 0.12
+  }
+}

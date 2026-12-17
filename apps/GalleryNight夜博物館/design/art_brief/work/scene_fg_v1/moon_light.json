@@ -1,0 +1,23 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_fg_v1\\moon.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    83,
+    100,
+    914,
+    926
+  ],
+  "sha256": "4a91af8ed08c2bd5ad25059457a5148466376c3298ed5aa5d964063b9850cc3e",
+  "status": "needs_visual_review",
+  "blend_mode": "add",
+  "suggested_strength": [
+    0,
+    0.35
+  ],
+  "note": "Exact painted emissive-source pixels; underlying unlit fixture stays intact."
+}

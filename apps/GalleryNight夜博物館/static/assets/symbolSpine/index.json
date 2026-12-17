@@ -1,0 +1,140 @@
+{
+ "built": "2026-11-23",
+ "theme": "gallery",
+ "symbols": {
+  "h1": {
+   "file": "h1.json",
+   "kind": "high",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": [
+    "h1_prop.png"
+   ]
+  },
+  "l1": {
+   "file": "l1.json",
+   "kind": "low",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "w_h1": {
+   "file": "w_h1.json",
+   "kind": "wild",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "h2": {
+   "file": "h2.json",
+   "kind": "high",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "l2": {
+   "file": "l2.json",
+   "kind": "low",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "w_h2": {
+   "file": "w_h2.json",
+   "kind": "wild",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "h3": {
+   "file": "h3.json",
+   "kind": "high",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "l3": {
+   "file": "l3.json",
+   "kind": "low",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "w_h3": {
+   "file": "w_h3.json",
+   "kind": "wild",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "h4": {
+   "file": "h4.json",
+   "kind": "high",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": [
+    "h4_prop.png"
+   ]
+  },
+  "l4": {
+   "file": "l4.json",
+   "kind": "low",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "w_h4": {
+   "file": "w_h4.json",
+   "kind": "wild",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  },
+  "s": {
+   "file": "s.json",
+   "kind": "scatter",
+   "clips": {
+    "win": 0.97,
+    "idle": 1.2,
+    "land": 0.24
+   },
+   "soft": []
+  }
+ }
+}

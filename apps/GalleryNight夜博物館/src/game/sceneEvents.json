@@ -1,0 +1,309 @@
+{
+ "theme": "gallery",
+ "scenes": {
+  "mg": [
+   {
+    "parts": [
+     "chandelier",
+     "chandelier_light"
+    ],
+    "pivot": {
+     "part": "chandelier",
+     "uv": [
+      0.5,
+      0.0371
+     ]
+    },
+    "every": [
+     4,
+     7
+    ],
+    "dur": 3.5,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.095,
+      "cycles": 2
+     }
+    }
+   },
+   {
+    "parts": [
+     "portrait_l_subject",
+     "portrait_l_eyes"
+    ],
+    "pivot": {
+     "part": "portrait_l_subject",
+     "uv": [
+      0.4951,
+      0.8613
+     ]
+    },
+    "every": [
+     3,
+     6
+    ],
+    "dur": 2.6,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.18,
+      "cycles": 1.25
+     },
+     "dx": {
+      "kind": "swing",
+      "amp": 10,
+      "cycles": 1.25
+     }
+    }
+   },
+   {
+    "parts": [
+     "portrait_r_subject",
+     "portrait_r_eyes"
+    ],
+    "pivot": {
+     "part": "portrait_r_subject",
+     "uv": [
+      0.499,
+      0.8457
+     ]
+    },
+    "every": [
+     4,
+     7
+    ],
+    "dur": 2.9,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": -0.18,
+      "cycles": 1.25
+     },
+     "dx": {
+      "kind": "swing",
+      "amp": -10,
+      "cycles": 1.25
+     }
+    }
+   },
+   {
+    "parts": [
+     "portrait_l_eyes"
+    ],
+    "pivot": {
+     "part": "portrait_l_eyes",
+     "uv": [
+      0.5464,
+      0.2925
+     ]
+    },
+    "every": [
+     2,
+     4
+    ],
+    "dur": 0.25,
+    "channels": {
+     "reveal": {
+      "kind": "hold",
+      "amp": 1
+     }
+    }
+   },
+   {
+    "parts": [
+     "portrait_r_eyes"
+    ],
+    "pivot": {
+     "part": "portrait_r_eyes",
+     "uv": [
+      0.4746,
+      0.2939
+     ]
+    },
+    "every": [
+     3.5,
+     5.5
+    ],
+    "dur": 0.29,
+    "channels": {
+     "reveal": {
+      "kind": "hold",
+      "amp": 1
+     }
+    }
+   },
+   {
+    "parts": [
+     "small_bust_head"
+    ],
+    "pivot": {
+     "part": "small_bust_head",
+     "uv": [
+      0.502,
+      0.2676
+     ]
+    },
+    "every": [
+     4,
+     8
+    ],
+    "dur": 2.6,
+    "channels": {
+     "rot": {
+      "kind": "hold",
+      "amp": 0.17
+     }
+    }
+   },
+   {
+    "parts": [
+     "clock_pendulum"
+    ],
+    "pivot": {
+     "part": "clock_pendulum",
+     "uv": [
+      0.5,
+      0.4307
+     ]
+    },
+    "every": [
+     5,
+     9
+    ],
+    "dur": 2.25,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.16,
+      "cycles": 2.35
+     }
+    }
+   }
+  ],
+  "fg": [
+   {
+    "parts": [
+     "statue_l_head"
+    ],
+    "pivot": {
+     "part": "statue_l_head",
+     "uv": [
+      0.479,
+      0.2822
+     ]
+    },
+    "every": [
+     4,
+     7
+    ],
+    "dur": 2.5,
+    "channels": {
+     "rot": {
+      "kind": "hold",
+      "amp": 0.2
+     }
+    },
+    "group": "left_statue"
+   },
+   {
+    "parts": [
+     "statue_r_head"
+    ],
+    "pivot": {
+     "part": "statue_r_head",
+     "uv": [
+      0.5117,
+      0.209
+     ]
+    },
+    "every": [
+     5,
+     9
+    ],
+    "dur": 2.7,
+    "channels": {
+     "rot": {
+      "kind": "hold",
+      "amp": -0.2
+     }
+    },
+    "group": "right_statue"
+   },
+   {
+    "parts": [
+     "statue_l_arm_r"
+    ],
+    "pivot": {
+     "part": "statue_l_arm_r",
+     "uv": [
+      0.6147,
+      0.1816
+     ]
+    },
+    "every": [
+     6,
+     10
+    ],
+    "dur": 2.4,
+    "channels": {
+     "rot": {
+      "kind": "hold",
+      "amp": -0.17
+     }
+    },
+    "group": "left_statue",
+    "delay": 0.42
+   },
+   {
+    "parts": [
+     "statue_r_arm_l"
+    ],
+    "pivot": {
+     "part": "statue_r_arm_l",
+     "uv": [
+      0.314,
+      0.1777
+     ]
+    },
+    "every": [
+     6,
+     11
+    ],
+    "dur": 2.6,
+    "channels": {
+     "rot": {
+      "kind": "hold",
+      "amp": 0.17
+     }
+    },
+    "group": "right_statue",
+    "delay": 0.53
+   },
+   {
+    "parts": [
+     "06_pennant"
+    ],
+    "pivot": {
+     "part": "06_pennant",
+     "uv": [
+      0.2081,
+      0.5043
+     ]
+    },
+    "every": [
+     7,
+     12
+    ],
+    "dur": 1.6,
+    "channels": {
+     "rot": {
+      "kind": "swing",
+      "amp": 0.07,
+      "cycles": 3
+     }
+    }
+   }
+  ]
+ }
+}

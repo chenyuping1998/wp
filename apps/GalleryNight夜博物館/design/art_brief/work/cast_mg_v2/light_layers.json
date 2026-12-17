@@ -1,0 +1,17 @@
+{
+  "kind": "lantern",
+  "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_mg_v2\\prop_glow.png",
+  "canvas": [
+    108,
+    145
+  ],
+  "alpha_bounds": [
+    19,
+    77,
+    87,
+    115
+  ],
+  "method": "exact source-pixel layer separation; unchanged coordinates",
+  "body_file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cast_mg_v2\\prop_body.png",
+  "reconstruction_max_difference": 0
+}

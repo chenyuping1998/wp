@@ -1,0 +1,15 @@
+{
+  "source_files": [],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    298,
+    142,
+    724,
+    882
+  ],
+  "sha256": "99b6ea1fb2e4569ee1019fda60072986ab644c97680adc3fd6a2dfa24e92a3d1",
+  "note": "Geometry-only compositing mask; clip subject to this for framed painting."
+}

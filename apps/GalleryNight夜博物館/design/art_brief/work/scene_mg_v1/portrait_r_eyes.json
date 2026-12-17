@@ -1,0 +1,38 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_r_blink_complete.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    430,
+    265,
+    542,
+    337
+  ],
+  "sha256": "ffc74bd12f9bc56c09cac23f1931eb87d9ce9643eebbe59c45c85b373dff824a",
+  "note": "Closed-eye source pixels in two softly matted eye-socket regions, exact original canvas registration.",
+  "crop": [
+    430,
+    270,
+    540,
+    334
+  ],
+  "socket_masks": [
+    [
+      478,
+      275,
+      531,
+      326
+    ],
+    [
+      440,
+      275,
+      477,
+      319
+    ]
+  ],
+  "matte_feather_px": 4
+}

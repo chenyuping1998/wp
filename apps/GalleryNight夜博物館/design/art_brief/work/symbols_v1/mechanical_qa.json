@@ -1,0 +1,122 @@
+{
+  "required_layers": 38,
+  "missing": [],
+  "errors": [],
+  "alpha_cleanup": [
+    {
+      "file": "h1_body.png",
+      "tiny_or_distant_alpha_pixels_removed": 1331
+    },
+    {
+      "file": "h1_eyes.png",
+      "tiny_or_distant_alpha_pixels_removed": 49
+    },
+    {
+      "file": "h1_prop.png",
+      "tiny_or_distant_alpha_pixels_removed": 1462
+    },
+    {
+      "file": "h1_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1413
+    },
+    {
+      "file": "h2_body.png",
+      "tiny_or_distant_alpha_pixels_removed": 1638
+    },
+    {
+      "file": "h2_eyes.png",
+      "tiny_or_distant_alpha_pixels_removed": 1
+    },
+    {
+      "file": "h2_prop.png",
+      "tiny_or_distant_alpha_pixels_removed": 633
+    },
+    {
+      "file": "h2_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1452
+    },
+    {
+      "file": "h3_body.png",
+      "tiny_or_distant_alpha_pixels_removed": 1397
+    },
+    {
+      "file": "h3_eyes.png",
+      "tiny_or_distant_alpha_pixels_removed": 9
+    },
+    {
+      "file": "h3_prop.png",
+      "tiny_or_distant_alpha_pixels_removed": 425
+    },
+    {
+      "file": "h3_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1231
+    },
+    {
+      "file": "h4_body.png",
+      "tiny_or_distant_alpha_pixels_removed": 1422
+    },
+    {
+      "file": "h4_prop.png",
+      "tiny_or_distant_alpha_pixels_removed": 882
+    },
+    {
+      "file": "h4_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1230
+    },
+    {
+      "file": "l1_glyph.png",
+      "tiny_or_distant_alpha_pixels_removed": 2535
+    },
+    {
+      "file": "l2_glyph.png",
+      "tiny_or_distant_alpha_pixels_removed": 1421
+    },
+    {
+      "file": "l3_glyph.png",
+      "tiny_or_distant_alpha_pixels_removed": 2563
+    },
+    {
+      "file": "l4_glyph.png",
+      "tiny_or_distant_alpha_pixels_removed": 1353
+    },
+    {
+      "file": "s_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 538
+    },
+    {
+      "file": "w_h1_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1575
+    },
+    {
+      "file": "w_h2_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1607
+    },
+    {
+      "file": "w_h3_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1482
+    },
+    {
+      "file": "w_h4_subject.png",
+      "tiny_or_distant_alpha_pixels_removed": 1479
+    }
+  ],
+  "wild_alignment": [
+    {
+      "symbol": "h1",
+      "alpha_silhouette_iou": 0.9800373174650059
+    },
+    {
+      "symbol": "h2",
+      "alpha_silhouette_iou": 0.9862584930147339
+    },
+    {
+      "symbol": "h3",
+      "alpha_silhouette_iou": 0.9926165751964307
+    },
+    {
+      "symbol": "h4",
+      "alpha_silhouette_iou": 0.9900776561701293
+    }
+  ],
+  "note": "Visual review of subjects, hand/prop assembly, blink overlays and 96/140px readability is required in addition to these checks."
+}

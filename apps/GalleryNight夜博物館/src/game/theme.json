@@ -1,0 +1,32 @@
+{
+  "id": "gallery",
+  "name": "GALLERY NIGHT",
+  "role": "Curator",
+  "panel": "#142c33",
+  "card": "#1e3d45",
+  "accent": "#e2bd62",
+  "text": "#eef3ec",
+  "hero_ratio": 0.6666666666666666,
+  "symbol_names": {
+    "H1": "Noble Portrait",
+    "H2": "Rose Portrait",
+    "H3": "Scholar Portrait",
+    "H4": "Captain Portrait",
+    "L1": "Palette",
+    "L2": "Brush",
+    "L3": "Sculpture",
+    "L4": "Key",
+    "S": "Moonlit Museum — Scatter"
+  },
+  "symbol_names_zh": {
+    "H1": "貴族肖像",
+    "H2": "玫瑰肖像",
+    "H3": "學者肖像",
+    "H4": "船長肖像",
+    "L1": "調色盤",
+    "L2": "畫筆",
+    "L3": "雕像",
+    "L4": "鑰匙",
+    "S": "月夜博物館 — Scatter"
+  }
+}

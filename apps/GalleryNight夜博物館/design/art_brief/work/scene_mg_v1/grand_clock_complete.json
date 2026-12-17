@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\cheny\\.codex\\generated_images\\01a1dce8-1d00-79e1-899a-d819775da5d7\\exec-cb361911-cea8-444a-9943-bee2b489e474.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "native_alpha": true,
+  "alpha_bounds": [
+    340,
+    14,
+    684,
+    1010
+  ],
+  "status": "needs_visual_review",
+  "sha256": "11cea4f8a41840bca4b2d392740eaa0fa912c75e65dcf97a9a9394ec9c74d2e6",
+  "alpha_hygiene": {
+    "file": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\grand_clock_complete.png",
+    "removed_alpha_pixels": 4288,
+    "bounds": [
+      340,
+      14,
+      684,
+      1010
+    ],
+    "sha256": "11cea4f8a41840bca4b2d392740eaa0fa912c75e65dcf97a9a9394ec9c74d2e6"
+  }
+}

@@ -1,0 +1,3 @@
+試作版本，shape key 累積造成變形，已淘汰。
+請使用 blender_cast_v2，同模式內的 .blend、影片與影格。
+E:\stake\wp\apps\GalleryNight夜博物館\design\art_brief\animation\blender_cast_v2\mg\GalleryNight_mg_cast.blend

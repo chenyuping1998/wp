@@ -1,0 +1,767 @@
+[
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "source_file": "raw/bass.wav",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+    "source_file": "raw/pizz.wav",
+    "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr1_Mid.wav",
+    "source_file": "raw/shaker.wav",
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "source_file": "raw/bass.wav",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://freesound.org/people/ShangusBurger/sounds/763911/",
+    "author": "ShangusBurger",
+    "license": "CC0-1.0",
+    "original_filename": "763911_11744683-hq.mp3",
+    "source_file": "raw/choir.mp3",
+    "sha256": "8a94d0257ff2676e793b97a698f1cae4e99a1b016a6e8b914f6edadfeab7cad1"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+    "source_file": "raw/pizz.wav",
+    "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr1_Mid.wav",
+    "source_file": "raw/shaker.wav",
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/btn.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "sfx/coin_shimmer.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/coin_shimmer.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/feature_bell.wav",
+    "source_url": "https://freesound.org/people/Fission9/sounds/459811/",
+    "author": "Fission9",
+    "license": "CC0-1.0",
+    "original_filename": "459811_9395330-hq.mp3",
+    "source_file": "raw/clock_bell.mp3",
+    "sha256": "0ce44dda771277397f4f9e09d387c812e5ab50ad21a9bcc9edda04d0a4288882"
+  },
+  {
+    "output_filename": "sfx/feature_bell.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/fs_intro.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/fs_outro.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/ladder_step.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/ladder_step.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "sfx/line_win.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/plus_spins.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/reel_stop.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "sfx/reel_tension.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/reel_tension.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/scatter_1.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_1.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/scatter_2.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_2.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/scatter_3.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_3.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/scatter_4.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_4.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/scatter_5.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "sfx/scatter_5.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/spin.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/spin.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+    "source_file": "raw/pizz.wav",
+    "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+  },
+  {
+    "output_filename": "sfx/transition.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/transition.wav",
+    "source_url": "https://bigsoundbank.com/knife-blade-scraped-on-a-stone-3-s0329.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0329.mp3",
+    "source_file": "raw/stone_scrape.mp3",
+    "sha256": "55a22b77d768124b7ac331e981c1174793068805154a4a85992f8d458c82a37b"
+  },
+  {
+    "output_filename": "sfx/vial_fill.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/vial_fill.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/wild_charge.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "sfx/wild_charge.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/wild_release.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/wild_release.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_cap.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/win_tier_big.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_tier_super.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_tier_super.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/win_tier_epic.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://freesound.org/people/Fission9/sounds/459811/",
+    "author": "Fission9",
+    "license": "CC0-1.0",
+    "original_filename": "459811_9395330-hq.mp3",
+    "source_file": "raw/clock_bell.mp3",
+    "sha256": "0ce44dda771277397f4f9e09d387c812e5ab50ad21a9bcc9edda04d0a4288882"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+    "source_file": "raw/pizz.wav",
+    "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+  },
+  {
+    "output_filename": "preview.wav",
+    "source_url": "https://bigsoundbank.com/knife-blade-scraped-on-a-stone-3-s0329.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0329.mp3",
+    "source_file": "raw/stone_scrape.mp3",
+    "sha256": "55a22b77d768124b7ac331e981c1174793068805154a4a85992f8d458c82a37b"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "source_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0013.mp3",
+    "source_file": "raw/cloth.mp3",
+    "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+    "source_file": "raw/violin.wav",
+    "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://freesound.org/people/Fission9/sounds/459811/",
+    "author": "Fission9",
+    "license": "CC0-1.0",
+    "original_filename": "459811_9395330-hq.mp3",
+    "source_file": "raw/clock_bell.mp3",
+    "sha256": "0ce44dda771277397f4f9e09d387c812e5ab50ad21a9bcc9edda04d0a4288882"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "source_file": "raw/harpsi.wav",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "source_file": "raw/harp.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_hit_01.ogg",
+    "source_file": "raw/thump.ogg",
+    "sha256": "56c627582671ee7f7910d87dee7a0a77814143e06b430cd10cd9e674ec1990d5"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+    "source_file": "raw/chime.wav",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://github.com/sgossner/VSCO-2-CE",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+    "source_file": "raw/pizz.wav",
+    "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+  },
+  {
+    "output_filename": "preview.mp3",
+    "source_url": "https://bigsoundbank.com/knife-blade-scraped-on-a-stone-3-s0329.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "original_filename": "0329.mp3",
+    "source_file": "raw/stone_scrape.mp3",
+    "sha256": "55a22b77d768124b7ac331e981c1174793068805154a4a85992f8d458c82a37b"
+  }
+]

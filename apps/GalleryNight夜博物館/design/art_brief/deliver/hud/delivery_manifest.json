@@ -1,0 +1,304 @@
+{
+  "app": "GalleryNight夜博物館",
+  "category": "hud",
+  "images": 24,
+  "assets": [
+    {
+      "file": "flask_body.png",
+      "canvas": [
+        412,
+        623
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "67ab3a3b4bdb05b00b00753926b158a3c7e0620d6f725c2b0cd4212777ded640",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\flask_body.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_body.png"
+    },
+    {
+      "file": "flask_liquid.png",
+      "canvas": [
+        381,
+        332
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a00385dea160a8d5bb60485317d3262e7949f99c1040680c2cd01fe0dd093188",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\flask_liquid.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_liquid.png"
+    },
+    {
+      "file": "flask_flame.png",
+      "canvas": [
+        360,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "df3c1015e8251990a245fd28938f8482b03533682ba0f85cb672123450eb6aa9",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\flask_flame.png",
+      "static_relative_path": "sprites/wildAlchemyHud/flask_flame.png"
+    },
+    {
+      "file": "orb.png",
+      "canvas": [
+        96,
+        99
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "87ffc468a4c5387c1d047943b4ad38148702f93b385168f1cf8a9419db643ad8",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\orb.png",
+      "static_relative_path": "sprites/wildAlchemyHud/orb.png"
+    },
+    {
+      "file": "fireball.png",
+      "canvas": [
+        300,
+        174
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "2c5e7e0312b7335063247eb91649bb485f57813a6c6841a15153124ff90926d8",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\fireball.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fireball.png"
+    },
+    {
+      "file": "ladder_unlit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a5d2bea9e855719010438aefc56bf19feb57bd2c1f84bbe7e5106b8d3908f1de",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\ladder_unlit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_unlit.png"
+    },
+    {
+      "file": "ladder_lit.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "347110641602b780568efd3c59f0a30ef48d465d8a57ba286e2ca23618ddf90e",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\ladder_lit.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_lit.png"
+    },
+    {
+      "file": "ladder_current.png",
+      "canvas": [
+        420,
+        89
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "08d4de34fc3018f4af12df237adc965a96c6efc8749ce778c4c99f819fc35f0f",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\ladder_current.png",
+      "static_relative_path": "sprites/wildAlchemyHud/ladder_current.png"
+    },
+    {
+      "file": "fs_counter.png",
+      "canvas": [
+        724,
+        246
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "c549897613c96bd738d22de2aeda4e0aa4ab3b4c2eceef9b6b65472408b252be",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\fs_counter.png",
+      "static_relative_path": "sprites/wildAlchemyHud/fs_counter.png"
+    },
+    {
+      "file": "panel.png",
+      "canvas": [
+        1060,
+        673
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "41fe6491cdd8bfe787e3da382f227091b521239167b8f5542c42ea4823ba7f6e",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\panel.png",
+      "static_relative_path": "sprites/wildAlchemyHud/panel.png"
+    },
+    {
+      "file": "win_title_plate.png",
+      "canvas": [
+        1078,
+        361
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "39b5c3e6bc0a1401673015d210c89e404fb4f768f0447958dab6afea99e35c80",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_title_plate.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_title_plate.png"
+    },
+    {
+      "file": "coin.png",
+      "canvas": [
+        512,
+        384
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "fd7d48af5c159658d149bc6ec4bd1fa0b38a7c4e58950b047222c3ccb7d9cff2",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\coin.png",
+      "static_relative_path": "sprites/coin/coin.png"
+    },
+    {
+      "file": "win_big_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "b1323389e73f278de08766dc2fe67d0eaf4370a7a2c39485b0ea1b842681bdfa",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_big_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_bg.jpg"
+    },
+    {
+      "file": "win_big_fg_l.png",
+      "canvas": [
+        244,
+        464
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "8d4deeb67290fdafe4c05d45298ab671203a6a29ee8caa0c4753a72295c80332",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_l.png"
+    },
+    {
+      "file": "win_super_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "a002287976ba3c7826c6293ae1197f34add0fea2c8a9c1b02a3e23be8a868304",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_super_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_bg.jpg"
+    },
+    {
+      "file": "win_super_fg_l.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "03e12bed6e5f4e589d462fa4f5bddc237a7d8284913f64c6966072b1f5817940",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_l.png"
+    },
+    {
+      "file": "win_mega_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "ab5a1d1aa478b0bde773b1a66794d690c66e1cb3f32174a8113aadb5b15257ab",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_bg.jpg"
+    },
+    {
+      "file": "win_mega_fg_l.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "4643360cab43372ca2f258875e2574b4cc47fc3baf9a00a2a504d12a09444d4a",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_l.png"
+    },
+    {
+      "file": "win_epic_bg.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "a44e945c91417717edbe615ee0e8c5d7b8f22ee65e458bbb170cd643c4c34c90",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_bg.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_bg.jpg"
+    },
+    {
+      "file": "win_epic_fg_l.png",
+      "canvas": [
+        217,
+        391
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "fbde6521f34c2281d2f4c7f33747bd26ba2335fdb8f20b5d9b436414c55d67a8",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_l.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_l.png"
+    },
+    {
+      "file": "win_big_fg_r.png",
+      "canvas": [
+        244,
+        463
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "3892037e5b113b71d309a188f068a91f4cecf90a0bd9034ede0005d5f1dec367",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_big_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_big_fg_r.png"
+    },
+    {
+      "file": "win_super_fg_r.png",
+      "canvas": [
+        174,
+        479
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "ba604f421316e99a89e92267d3315b7dcb06359bead726563bc9fc9729070624",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_super_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_super_fg_r.png"
+    },
+    {
+      "file": "win_mega_fg_r.png",
+      "canvas": [
+        262,
+        366
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "e5a45e742f7338ba5e0796928c624d3fc90da20f300f34fda2c3d1350d5f9de2",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_mega_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_mega_fg_r.png"
+    },
+    {
+      "file": "win_epic_fg_r.png",
+      "canvas": [
+        215,
+        390
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "33a3855a0efd257991eecd1a504bf86b041e172e25edb6acefe2d833f908ac93",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\hud_v1\\registered\\win_epic_fg_r.png",
+      "static_relative_path": "sprites/wildAlchemyHud/win_epic_fg_r.png"
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "validation_scope": "Native dimensions/formats, light/dark alpha review, 4 meter levels, 12 coin frames, and reference-coordinate diagnostic reassemblies. Final game runtime and Blender animation are not certified by these previews.",
+  "reviewed_bright_dark": true,
+  "owner_followup": [
+    "Atlas repack for delivered cast parts",
+    "sceneLayout rewrite for delivered background parts",
+    "Blender animation per art brief"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "app": "GalleryNight夜博物館",
+  "version": "20261116_v1",
+  "images": [
+    {
+      "file": "background_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "f947e50f6815130b5cf08a5e8d80150fc0393df99aa3b56ece16a9da3c196831",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\background_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "background_square_20261116_v1.jpg",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "6226c0a61952417da4df60925003d123370afb9b2b7374d6bff93d494f07a42c",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\background_square.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_16x9_20261116_v1.png",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "2a4d8b6b1649e899c81b790d8163ba3c306e18b9e655dd335ceabd86ca02d721",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\characters_16x9.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "characters_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "sha256": "a8b5fd11b914ccbe94a304874e130643f54fa6db3ad41a4a3aa3d11509b16dda",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\characters_square.png",
+      "static_relative_path": null
+    },
+    {
+      "file": "cover_16x9_20261116_v1.jpg",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "sha256": "c533fe8f96a713959abac422f1bbc586f994749e97527f1f5be4f30467e27e79",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\cover_16x9.jpg",
+      "static_relative_path": null
+    },
+    {
+      "file": "thumbnail_square_20261116_v1.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "sha256": "d4c782e9241674c5cee7ba7bfa5d589ca8cd930abedd1929de11e8edde6c457a",
+      "source": "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\cover_v1\\registered\\thumbnail_square.png",
+      "static_relative_path": null
+    }
+  ],
+  "generation_tool": "built-in image_gen",
+  "prompts": "E:\\stake\\tools\\art_brief_prompt_archive.json",
+  "layers": "Matching true-alpha character pair plus independently generated bright background, supplied for both wide and square layouts. No baked-in text or UI.",
+  "validation": "Light/dark transparency, expressions/hands/props, 16:9 composition, square crop and descriptive brightness metrics reviewed.",
+  "master_sizes": {
+    "wide": [
+      1920,
+      1080
+    ],
+    "square": [
+      1024,
+      1024
+    ]
+  },
+  "platform_note": "High-resolution art masters; no unprovided numerical platform acceptance threshold is asserted."
+}

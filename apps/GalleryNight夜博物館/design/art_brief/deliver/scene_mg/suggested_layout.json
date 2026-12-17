@@ -1,0 +1,222 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "scope": "Art composition proposal; not a runtime screenshot. No game code modified.",
+  "groups": [
+    {
+      "group": "curtain_l",
+      "layer_order": [
+        "curtain_l"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.36585365853658536,
+        "x": -87.1951219512195,
+        "y": 79.75609756097563
+      },
+      "target_box": [
+        20,
+        65,
+        150,
+        370
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "curtain_r",
+      "layer_order": [
+        "curtain_r"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.30864197530864196,
+        "x": 121.97530864197532,
+        "y": 126.9753086419753
+      },
+      "target_box": [
+        205,
+        65,
+        150,
+        370
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "moonlight",
+      "layer_order": [
+        "moonlight_beam"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.6799163179916318,
+        "x": 83.0020920502092,
+        "y": 198.72384937238496
+      },
+      "target_box": [
+        100,
+        180,
+        650,
+        700
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "portrait_l",
+      "layer_order": [
+        "portrait_l_plate",
+        "portrait_l_subject",
+        "portrait_l_frame_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3528114663726571,
+        "x": 94.18412348401326,
+        "y": 499.5369349503859
+      },
+      "target_box": [
+        170,
+        520,
+        210,
+        320
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "portrait_r",
+      "layer_order": [
+        "portrait_r_plate",
+        "portrait_r_subject",
+        "portrait_r_frame_front"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3292894280762565,
+        "x": 1176.5684575389948,
+        "y": 259.8700173310225
+      },
+      "target_box": [
+        1250,
+        275,
+        190,
+        300
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "chandelier",
+      "layer_order": [
+        "chandelier"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.30057803468208094,
+        "x": 1126.2543352601156,
+        "y": 13.820809248554921
+      },
+      "target_box": [
+        1150,
+        25,
+        260,
+        290
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "clock",
+      "layer_order": [
+        "clock_body",
+        "clock_pendulum"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3901734104046243,
+        "x": 1167.7312138728323,
+        "y": 595.5346820809248
+      },
+      "target_box": [
+        1300,
+        580,
+        135,
+        410
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "bust",
+      "layer_order": [
+        "small_bust_head",
+        "small_bust_body"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.3315508021390374,
+        "x": -49.58823529411764,
+        "y": 674.7486631016043
+      },
+      "target_box": [
+        45,
+        690,
+        150,
+        310
+      ],
+      "cast_zone_overlap_pixels": 0
+    },
+    {
+      "group": "barrier",
+      "layer_order": [
+        "velvet_barrier"
+      ],
+      "all_layers_ready": true,
+      "source_canvas": [
+        1024,
+        1024
+      ],
+      "transform": {
+        "scale": 0.2619760479041916,
+        "x": 285.8682634730539,
+        "y": 828.1062874251497
+      },
+      "target_box": [
+        220,
+        875,
+        400,
+        175
+      ],
+      "cast_zone_overlap_pixels": 0
+    }
+  ]
+}

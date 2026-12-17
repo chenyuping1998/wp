@@ -1,0 +1,206 @@
+{
+  "mg": [
+    {
+      "name": "portrait_l_plate",
+      "x": 114.65,
+      "y": 499.54,
+      "width": 317.18,
+      "height": 355.99
+    },
+    {
+      "name": "portrait_l_subject",
+      "x": 201.79,
+      "y": 554.58,
+      "width": 142.54,
+      "height": 256.14
+    },
+    {
+      "name": "portrait_l_eyes",
+      "x": 269.88,
+      "y": 591.62,
+      "width": 43.4,
+      "height": 27.17
+    },
+    {
+      "name": "portrait_l_frame_front",
+      "x": 114.65,
+      "y": 499.54,
+      "width": 317.18,
+      "height": 355.99
+    },
+    {
+      "name": "portrait_r_plate",
+      "x": 1250.0,
+      "y": 281.27,
+      "width": 190.0,
+      "height": 293.73
+    },
+    {
+      "name": "portrait_r_subject",
+      "x": 1279.97,
+      "y": 318.81,
+      "width": 129.74,
+      "height": 226.22
+    },
+    {
+      "name": "portrait_r_eyes",
+      "x": 1318.16,
+      "y": 347.13,
+      "width": 36.88,
+      "height": 23.71
+    },
+    {
+      "name": "portrait_r_frame_front",
+      "x": 1250.0,
+      "y": 281.27,
+      "width": 190.0,
+      "height": 293.73
+    },
+    {
+      "name": "chandelier",
+      "x": 1150.0,
+      "y": 25.24,
+      "width": 260.3,
+      "height": 289.76
+    },
+    {
+      "name": "chandelier_light",
+      "x": 1161.72,
+      "y": 128.64,
+      "width": 236.86,
+      "height": 47.79
+    },
+    {
+      "name": "clock_body",
+      "x": 1300.0,
+      "y": 600.22,
+      "width": 135.39,
+      "height": 390.17
+    },
+    {
+      "name": "clock_pendulum",
+      "x": 1337.8,
+      "y": 765.74,
+      "width": 59.39,
+      "height": 122.49
+    },
+    {
+      "name": "small_bust_head",
+      "x": -20.91,
+      "y": 680.41,
+      "width": 266.38,
+      "height": 322.06
+    },
+    {
+      "name": "small_bust_body",
+      "x": 75.74,
+      "y": 761.28,
+      "width": 88.86,
+      "height": 238.72
+    },
+    {
+      "name": "velvet_barrier",
+      "x": 305.78,
+      "y": 875.0,
+      "width": 228.18,
+      "height": 175.0
+    }
+  ],
+  "fg": [
+    {
+      "name": "moon",
+      "x": 1120.0,
+      "y": 20.48,
+      "width": 80.0,
+      "height": 79.52
+    },
+    {
+      "name": "ivy",
+      "x": 50.0,
+      "y": 174.97,
+      "width": 130.4,
+      "height": 400.03
+    },
+    {
+      "name": "06_pennant",
+      "x": 1249.77,
+      "y": 230.75,
+      "width": 180.46,
+      "height": 267.59
+    },
+    {
+      "name": "statue_l_head",
+      "x": 288.37,
+      "y": 399.58,
+      "width": 78.21,
+      "height": 124.34
+    },
+    {
+      "name": "statue_l_arm_r",
+      "x": 341.77,
+      "y": 476.19,
+      "width": 96.4,
+      "height": 87.13
+    },
+    {
+      "name": "statue_l_body",
+      "x": 260.4,
+      "y": 466.68,
+      "width": 131.1,
+      "height": 383.32
+    },
+    {
+      "name": "statue_l_arm_l",
+      "x": 249.66,
+      "y": 475.84,
+      "width": 89.64,
+      "height": 223.35
+    },
+    {
+      "name": "statue_r_head",
+      "x": 1462.27,
+      "y": 510.23,
+      "width": 76.45,
+      "height": 103.57
+    },
+    {
+      "name": "statue_r_arm_l",
+      "x": 1315.49,
+      "y": 591.13,
+      "width": 151.22,
+      "height": 155.78
+    },
+    {
+      "name": "statue_r_body",
+      "x": 1404.21,
+      "y": 581.58,
+      "width": 172.11,
+      "height": 448.42
+    },
+    {
+      "name": "statue_r_arm_r",
+      "x": 1463.35,
+      "y": 590.32,
+      "width": 127.32,
+      "height": 289.5
+    },
+    {
+      "name": "fountain_sculpture",
+      "x": 85.8,
+      "y": 629.69,
+      "width": 148.72,
+      "height": 270.31
+    }
+  ],
+  "ink": {
+    "left": 0.008634646519158122,
+    "top": 0.07790368271954674,
+    "right": 0.9913653534808419,
+    "bottom": 0.9206798866855525
+  },
+  "theme": "gallery",
+  "preferred": {
+    "mg": "right",
+    "fg": "right"
+  }
+}

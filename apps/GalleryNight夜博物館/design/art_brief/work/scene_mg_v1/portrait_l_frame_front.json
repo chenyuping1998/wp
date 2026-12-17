@@ -1,0 +1,17 @@
+{
+  "source_files": [
+    "E:\\stake\\wp\\apps\\GalleryNight夜博物館\\design\\art_brief\\work\\scene_mg_v1\\portrait_l_plate.png"
+  ],
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_bounds": [
+    58,
+    0,
+    957,
+    1009
+  ],
+  "sha256": "efce0682d9aca23f07f2a8be38f01f1b94dd1c9eb92813608be078432fce9777",
+  "note": "Exact gold frame pixels outside painted aperture."
+}
