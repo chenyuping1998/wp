@@ -4,6 +4,7 @@
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
 	import { Text } from 'pixi-svelte';
+	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 
 	import { getContext } from '../game/context';
 	import { canvasLine, gameText, trackingFor } from '../game/i18nText';
@@ -50,6 +51,27 @@
 	// intro's prompt sat flush on the edge with its lower half cut off.
 	const BOTTOM_MARGIN = 22;
 
+	// 12-17 self-check (Fishnet Fatale v11 #1/#5): one line in sixteen languages, and the long ones (Polish 44
+	// characters, Turkish, Russian) ran off a 390 px phone. Kept on one line (a second line would land on the big-win
+	// amount or the bar) and shrunk only when it does not fit into 92% of the width less 24; the rest keep 28.
+	const FONT_SIZE = 28;
+	const style = $derived({
+		fontFamily: TITLE_FONT,
+		fontWeight: TITLE_FONT_WEIGHT,
+		letterSpacing: trackingFor(4),
+		// Same treatment as GameClock.svelte: the game's dark-brown ink with a
+		// thin paper-tone edge, so the prompt reads on the parchment loading
+		// screen (the old pale bone fill on a dark keyline barely separated
+		// from the paper). Over the free-game panels' dark scrim the tone flips.
+		fill: tone === 'ink' ? INK : BONE,
+		stroke: { color: tone === 'ink' ? PAPER_EDGE : INK, width: tone === 'ink' ? 3 : 4 },
+	});
+	const fontSize = $derived.by(() => {
+		const room = context.stateLayoutDerived.mainLayout().width * 0.92 - 24;
+		const measured = CanvasTextMetrics.measureText(label, new TextStyle({ ...style, fontSize: FONT_SIZE })).width;
+		return measured > room && room > 0 ? Math.floor(((FONT_SIZE * room) / measured) * 2) / 2 : FONT_SIZE;
+	});
+
 	const yPosition = $derived.by(() => {
 		if (props.position !== 'betweenBoardAndBottom') {
 			return context.stateLayoutDerived.mainLayout().height - BOTTOM_MARGIN;
@@ -68,18 +90,7 @@
 		x={context.stateLayoutDerived.mainLayout().width * 0.5}
 		y={yPosition}
 		alpha={pulse}
-		style={{
-			fontFamily: TITLE_FONT,
-			fontSize: 28,
-			fontWeight: TITLE_FONT_WEIGHT,
-			letterSpacing: trackingFor(4),
-			// Same treatment as GameClock.svelte: the game's dark-brown ink with a
-			// thin paper-tone edge, so the prompt reads on the parchment loading
-			// screen (the old pale bone fill on a dark keyline barely separated
-			// from the paper). Over the free-game panels' dark scrim the tone flips.
-			fill: tone === 'ink' ? INK : BONE,
-			stroke: { color: tone === 'ink' ? PAPER_EDGE : INK, width: tone === 'ink' ? 3 : 4 },
-		}}
+		style={{ ...style, fontSize }}
 	/>
 </MainContainer>
 {/if}

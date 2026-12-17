@@ -23,6 +23,11 @@
 		 * one strip of big cards, and the final blocks ride in on it and land.
 		 */
 		| { type: 'blocksArrive'; bars: RevealBar[]; board: RawSymbol[][]; plan: MergePlan; tag: string }
+		/**
+		 * The RGS refused the play (ERR_IPB, ERR_GLE) after blocksLeave: the board that was on screen is settled back
+		 * (actor.ts), so the blocks that were riding it off come back where they were.
+		 */
+		| { type: 'blocksRestore' }
 		| { type: 'blocksClear' };
 </script>
 
@@ -280,6 +285,12 @@
 				show = false;
 				blocks = [];
 			}
+		},
+		blocksRestore: () => {
+			arrive = null;
+			stopTicker();
+			blocks = blocks.map(({ anchor: _anchor, ...block }) => block);
+			show = blocks.length > 0;
 		},
 		blocksClear: () => {
 			arrive = null;

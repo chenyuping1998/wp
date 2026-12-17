@@ -1,1 +1,1 @@
-WildAlchemy 2026-11-13 math v3 + Stake approval notes: win sounds v2 (longer, layered win ladder; 60 ms fade on stop) + cast motion v5 (looser cloth/beard, planted boots, livelier idle/wins) (front v7 candidate)
+TanLines 2026-12-17 math v1: drawn cast acts, refused-play notices (ERR_IPB/ERR_GLE) keep the board, social wording from the jurisdiction, continue prompt fits narrow phones

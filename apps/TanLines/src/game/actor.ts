@@ -9,6 +9,18 @@ import { playBet, convertTorResumableBet, stopWinLineReplay } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
+import type { RawSymbol } from './types';
+
+// 12-17 self-check (from Fishnet Fatale v11): a play the RGS refuses (ERR_IPB after another tab spent the balance,
+// ERR_GLE) ends in a notice the player closes and plays on from. By then the board has already left (the request goes
+// out with the board-out), and settle() with no board left the grid empty until the next spin, so the board on screen
+// when the spin was pressed is kept and settled back, with the big blocks that were riding it off.
+let boardBeforeSpin: RawSymbol[][] | undefined;
+const restoreBoardBeforeSpin = () => {
+	stateGameDerived.enhancedBoard.settle(boardBeforeSpin);
+	if (boardBeforeSpin) eventEmitter.broadcast({ type: 'blocksRestore' });
+	boardBeforeSpin = undefined;
+};
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -21,6 +33,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (lastRevealEvent) stateGameDerived.enhancedBoard.settle(lastRevealEvent.board);
 	},
 	onNewGameStart: async () => {
+		boardBeforeSpin = stateGame.board.map((reel) => reel.reelState.symbols.map((symbol) => symbol.rawSymbol as RawSymbol));
 		// FIRST, before anything else and before the early returns below: the idle
 		// win-line replay is showing last round's lines on a loop, and the reels
 		// are about to move. playBet stops it too, but playBet does not run until
@@ -86,7 +99,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			isTurboBeforeAllOverride: forceNormalPreSpin ? false : undefined,
 		});
 	},
-	onNewGameError: () => stateGameDerived.enhancedBoard.settle(),
+	onNewGameError: restoreBoardBeforeSpin,
 	onPlayGame: async (bet) => {
 		await playBet(bet);
 	},
