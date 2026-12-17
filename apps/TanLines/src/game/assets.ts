@@ -24,22 +24,22 @@ export default {
 	// tinted and drawn additively
 	fxGlow: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_glow.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_glow.png', import.meta.url).href,
 		preload: true,
 	},
 	fxStar: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_star.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_star.png', import.meta.url).href,
 		preload: true,
 	},
 	fxStreak: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_streak.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_streak.png', import.meta.url).href,
 		preload: true,
 	},
 	fxVignette: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_vignette.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_vignette.png', import.meta.url).href,
 		preload: true,
 	},
 	// WILD conversion (art/game-ready-1110 keyed fx picks: mist a, seal b,
@@ -47,17 +47,17 @@ export default {
 	// gold flame ring round a new WILD
 	fxMist: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_mist.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_mist.png', import.meta.url).href,
 		preload: true,
 	},
 	fxSeal: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_seal.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_seal.png', import.meta.url).href,
 		preload: true,
 	},
 	fxSuccessRing: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/fx_success_ring.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/fx/fx_success_ring.png', import.meta.url).href,
 		preload: true,
 	},
 	// ── symbols (sprites/wildAlchemy/symbols) ───────────────────────────────

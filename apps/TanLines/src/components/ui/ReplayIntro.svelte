@@ -4,7 +4,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
-	import { WILD_ALCHEMY_BET_MODE_META, FEATURE_BUYS } from '../../game/betModeMeta';
+	import { TAN_LINES_BET_MODE_META, MODE_NAME } from '../../game/betModeMeta';
 	import { gameText } from '../../game/i18nText';
 
 	// Replay start card.
@@ -61,12 +61,12 @@
 	// exactly what a third handwritten list of the same three names gets you.
 	const MODE_LABELS: Record<string, string> = {
 		BASE: pick('modeBase', 'Base Game'),
-		...Object.fromEntries(FEATURE_BUYS.map((buy) => [buy.mode, buy.title])),
+		...MODE_NAME,
 	};
 
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
 	const modeLabel = $derived(MODE_LABELS[modeKey] ?? modeKey);
-	const costMultiplier = $derived(WILD_ALCHEMY_BET_MODE_META[modeKey]?.costMultiplier ?? 1);
+	const costMultiplier = $derived(TAN_LINES_BET_MODE_META[modeKey]?.costMultiplier ?? 1);
 
 	// stateBet.betAmount is the base stake the replay was recorded at; the total
 	// cost is that stake times the mode's cost multiplier.

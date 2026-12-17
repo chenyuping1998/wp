@@ -137,12 +137,12 @@ type BookEventWildTransfer = {
 
 /**
  * Free game: every WILD cell on the final board becomes a point. `points` is
- * the running total (the vial shows points mod 12); `positions` are the WILD
+ * the running total, including the points a buy starts with (the scoreboard shows points mod 12); `positions` are the WILD
  * cells, reel-major, for the orbs that fly to the vial.
  */
-type BookEventBloodPoints = {
+type BookEventRallyPoints = {
 	index: number;
-	type: 'bloodPoints';
+	type: 'rallyPoints';
 	added: number;
 	points: number;
 	positions: Position[];
@@ -171,7 +171,7 @@ export type BookEvent =
 	| BookEventUpdateGlobalMult
 	| BookEventWincap
 	| BookEventWildTransfer
-	| BookEventBloodPoints
+	| BookEventRallyPoints
 	| BookEventFinalWin
 	| BookEventSetWin
 	| BookEventFreeSpinEnd

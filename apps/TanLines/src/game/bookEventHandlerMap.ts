@@ -16,6 +16,7 @@ import { boardSeed, seededRandom, pickSeeded } from './seeded';
 import { planMerge } from './mergePath';
 import { featureScaled } from './timeScale';
 import config from './config';
+import { FEATURE_RULES } from './featureRules';
 
 /**
  * Every beat here is timed from the reference game's own settings
@@ -24,7 +25,7 @@ import config from './config';
  *
  *   base:  reveal -> [wildTransfer] -> [winInfo -> setWin] -> setTotalWin
  *          -> [freeSpinTrigger -> updateGlobalMult]
- *   free:  updateFreeSpin -> reveal -> [wildTransfer] -> [bloodPoints]
+ *   free:  updateFreeSpin -> reveal -> [wildTransfer] -> [rallyPoints]
  *          -> [updateGlobalMult -> freeSpinRetrigger]* -> [winInfo -> setWin]
  *          -> setTotalWin ... freeSpinEnd -> finalWin
  *
@@ -35,7 +36,7 @@ import config from './config';
  * raises its hand 0.4 s into the spin — before anything has landed.
  */
 
-const LADDER = [1, 2, 3, 5, 8, 12];
+const LADDER = FEATURE_RULES.ladder;
 
 // Turbo does not shorten presentation in this game (timeScale.ts: the
 // reference's turbo only changes the reel stop interval and round delays).
@@ -245,7 +246,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await pause(sec(REF_TIMING.wildOut[stateGame.gameType === 'freegame' ? 'freegame' : 'basegame']));
 	},
 
-	bloodPoints: async (bookEvent: BookEventOfType<'bloodPoints'>) => {
+	rallyPoints: async (bookEvent: BookEventOfType<'rallyPoints'>) => {
 		stateGame.ladder.points = bookEvent.points;
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
 		await eventEmitter.broadcastAsync({
@@ -318,7 +319,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 
-	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
+	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>, { bookEvents }: BookEventContext) => {
 		cue('trigger');
 		lastWinLines = [];
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
@@ -346,9 +347,19 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'freeSpinIntroShow' });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'jng_intro_fs' });
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });
+		// Where the ladder opens: the feature's first updateGlobalMult (×1 for a
+		// natural trigger and QUALIFIER, further up for the dearer buys). DRAW
+		// draws it, so its card spins through the ladder before it lands there.
+		// Read from the book, never from the mode name, so a resume or a replay
+		// shows the same opening.
+		const opening = bookEvents.find(
+			(event) => event.type === 'updateGlobalMult' && event.index > bookEvent.index,
+		) as BookEventOfType<'updateGlobalMult'> | undefined;
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinIntroUpdate',
 			totalFreeSpins: bookEvent.totalFs,
+			startMult: opening?.globalMult ?? 1,
+			draw: `${stateBet.activeBetModeKey ?? ''}`.toUpperCase() === 'DRAW',
 		});
 		eventEmitter.broadcast({ type: 'freeSpinIntroHide' });
 		eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
@@ -466,7 +477,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const lastUpdateFreeSpinEvent = findLastBookEvent('updateFreeSpin' as const);
 		const lastSetTotalWinEvent = findLastBookEvent('setTotalWin' as const);
 		const lastGlobalMult = findLastBookEvent('updateGlobalMult' as const);
-		const lastPoints = findLastBookEvent('bloodPoints' as const);
+		const lastPoints = findLastBookEvent('rallyPoints' as const);
 
 		if (lastFreeSpinTriggerEvent) await playBookEvent(lastFreeSpinTriggerEvent, { bookEvents });
 		if (lastUpdateFreeSpinEvent) playBookEvent(lastUpdateFreeSpinEvent, { bookEvents });
@@ -480,8 +491,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// Rebuild the ladder a resumed round left off at.
 		const mult = lastGlobalMult?.globalMult ?? 1;
+		const step = Math.max(0, LADDER.indexOf(mult));
 		stateGame.ladder = {
-			points: lastPoints?.points ?? 0,
+			// a buy that opened up the ladder banked the points of the steps below
+			points: lastPoints?.points ?? step * FEATURE_RULES.pointsPerStep,
 			step: Math.max(0, LADDER.indexOf(mult)),
 			mult,
 		};

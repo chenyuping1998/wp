@@ -25,6 +25,8 @@
 	import BoardContainer from './BoardContainer.svelte';
 	import WinLineRunner from './WinLineRunner.svelte';
 	import GoldText from './GoldText.svelte';
+	import BarSlice from './ui/BarSlice.svelte';
+	import { BAR_KIT } from '../game/barKit';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, REEL_PADDING, BOARD_DIMENSIONS } from '../game/constants';
@@ -354,15 +356,9 @@
 			-->
 			{#each visibleLines.filter((line) => line.win && line.plate) as line (`v${line.lineIndex}`)}
 				<Container x={line.plate!.x} y={line.plate!.y} zIndex={20}>
-					<Graphics
-						draw={(g) => {
-							g.clear();
-							g.roundRect(-PLATE.w / 2, -PLATE.h / 2, PLATE.w, PLATE.h, PLATE.r);
-							g.fill({ color: 0x140a24, alpha: 0.88 });
-							g.roundRect(-PLATE.w / 2, -PLATE.h / 2, PLATE.w, PLATE.h, PLATE.r);
-							g.stroke({ width: 2, color: line.color, alpha: 0.95 });
-						}}
-					/>
+					<!-- the bar's painted readout plate (house rule A21, 12-17), its cream rim
+					     tinted with the line's own colour: it was a code-drawn round rect -->
+					<BarSlice part={BAR_KIT.plate} x={-PLATE.w / 2} y={-PLATE.h / 2} width={PLATE.w} height={PLATE.h} k={PLATE.h / BAR_KIT.plate.size[1]} tint={line.color} />
 					<GoldText
 						text={scorePhase === 'mult' && (line.multiplier ?? 1) > 1 ? `×${line.multiplier}` : bookEventAmountToCurrencyString(scorePhase === 'base' ? line.winWithoutMult! : line.win!)}
 						fontSize={26}

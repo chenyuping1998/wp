@@ -1,436 +1,509 @@
 <script lang="ts">
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateModal, stateMetaDerived, stateBet } from 'state-shared';
+	import { stateModal, stateMetaDerived, stateBet, stateUrlDerived } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import { stateBonus } from 'components-ui-html/src/stateBonus.svelte';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 
 	import assets from '../../game/assets';
+	import config from '../../game/config';
 	import { popupGhost } from './popupGhost';
 	import BetStepper from './BetStepper.svelte';
-	import { gameRulesText } from '../../game/rulesText';
 	import { rulesLang } from '../../game/rulesCommon';
-	import { stateUrlDerived } from 'state-shared';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
-	import { FEATURE_RULES } from '../../game/featureRules';
+	import { FEATURE_RULES, drawSteps, formatNumberIn } from '../../game/featureRules';
+	import {
+		ANTE_NAME,
+		ANTE_ORDER,
+		BUY_NAME,
+		anteSummary,
+		buyStart,
+		rtpIn,
+		type AnteKey,
+		type BuyKey,
+	} from '../../game/betModeMeta';
 
 	/**
-	 * The feature-buy menu, overriding the shared one: one CARD per buy mode
-	 * (FREE GAME 100×, SUPER FREE GAME 250×) — the feature scene behind it, the
-	 * Scatter count that opens it and the WILD card it plays for drawn rather
-	 * than described, and the price. The card wears the parchment frame
-	 * (waPanel) over a sepia field; colours come from game/palette.ts.
+	 * The feature menu, overriding the shared one (layout after Fishnet Fatale's ticket menu, the newest sibling with
+	 * several buys and two switches; Stone 12-17 scope, ART_BRIEF batch E):
+	 *
+	 *   - one TICKET per buy, cheapest first: its own painted card scene across the top (QUALIFIER morning court,
+	 *     ROUND OF 16 afternoon, DRAW the draw drum, SEMIFINAL night final), the opening it buys (spins and
+	 *     multiplier; DRAW the mystery range), the price as a multiple and as money, BUY, its RTP;
+	 *   - under them, the two switches for base spins, WARM UP and POWER SERVE: on until turned off, one at a time.
+	 *
+	 * Every figure is read from config (featureRules / betModeMeta); the copy is the player's language in real-money
+	 * play (i18nText, 16 locales), socialTerms' vetted English in social play. Numbers sit on plain navy or cream
+	 * fields, never on the painted scene (house rule E1). Colours: the beach palette (navy, teal, coral, cream, sand).
 	 */
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
-	// Read at render time, like the other panels: social() reads the page URL.
 	const T = $derived(getSocialTerms());
-	const buyList = $derived(
-		stateMetaDerived.betModeMetaList().filter((item) => item.type === 'buy'),
+	const social = $derived(stateUrlDerived.social());
+	const lang = $derived(rulesLang());
+	const rtl = $derived(lang === 'ar' ? 'rtl' : undefined);
+
+	const buyList = $derived(stateMetaDerived.betModeMetaList().filter((item) => item.type === 'buy'));
+	const anteList = $derived(
+		ANTE_ORDER.map((key) => ({
+			key,
+			meta: stateMetaDerived.betModeMetaList().find((mode) => mode.mode === key.toUpperCase() && mode.type === 'activate'),
+		})).filter((ante) => ante.meta),
 	);
 
-	// The menu's own copy: the player's language in real-money play
-	// (game/i18nText.ts, 16 locales), socialTerms' vetted English in social play.
-	const social = $derived(stateUrlDerived.social());
 	const L = $derived({
 		title: social ? T.featureMenuTitle : gameText('buyMenuTitle'),
 		lede: social ? T.featureMenuLede : gameText('buyMenuLede', { n: buyList.length }),
 		short: social ? T.insufficientForMode : gameText('buyShort'),
+		spins: gameText('freeSpins'),
+		boost: gameText('anteMenuTitle'),
+		on: gameText('turnOn'),
+		off: gameText('turnOff'),
 	});
-	const rtl = $derived(rulesLang() === 'ar' ? 'rtl' : undefined);
 
 	const src = (key: string) => (assets as unknown as Record<string, { src?: string }>)[key]?.src ?? '';
+	/** each buy's painted card scene (art batch E, export_E.py); the night plate stands in until it is in */
+	const SCENE: Record<BuyKey, string> = {
+		bonus: 'tlBuyQualifier',
+		round16: 'tlBuyRound16',
+		draw: 'tlBuyDraw',
+		semifinal: 'tlBuySemifinal',
+	};
+	const sceneOf = (key: BuyKey) => src(SCENE[key]) || src(key === 'semifinal' ? 'waSceneFgBase' : 'waSceneMgBase');
 
-	/** Per-tier art, keyed by the maths mode so it cannot drift from betModeMeta. */
-	const G = $derived(gameRulesText(rulesLang(), T, stateUrlDerived.social()));
-	const TIER_ART = $derived<Record<string, { backdrop: string; crop: string; accent: string; glow: string; lights: number; givesLabel: string; scatters: number; rank: number }>>({
-		BONUS: { backdrop: src('waSceneFgBase'), crop: '50% 0%', accent: '#c8973a', glow: 'rgba(200,151,58,.55)', lights: 1, givesLabel: G.tiers[0], scatters: FEATURE_RULES.triggerCells, rank: 1 },
-		SUPER_BONUS: { backdrop: src('waWinSuperBg'), crop: '50% 45%', accent: '#ead2a0', glow: 'rgba(63,138,110,.6)', lights: 2, givesLabel: G.tiers[1], scatters: 0, rank: 2 },
-	});
+	/** what the buy opens with: spins and multiplier, or DRAW's range */
+	const opening = (key: BuyKey) => {
+		const start = buyStart(key);
+		if (start) return { spins: String(start.spins), mult: `×${start.mult}`, line: gameText('startsAt', { m: start.mult }) };
+		const steps = drawSteps();
+		return {
+			spins: `${steps[0].spins}–${steps.at(-1)!.spins}`,
+			mult: `×${steps[0].mult}–×${steps.at(-1)!.mult}`,
+			line: gameText('drawStart'),
+		};
+	};
 
+	// 1,000×, not 1000×: the multiple grouped the player's way, Latin digits
+	const fmtX = (n: number) => formatNumberIn(lang, n);
 	const costOf = (multiplier: number) => stateBet.betAmount * multiplier;
-	const affordable = (multiplier: number) =>
-		stateBet.betAmount > 0 && stateBet.balanceAmount >= costOf(multiplier);
+	const affordable = (multiplier: number) => stateBet.betAmount > 0 && stateBet.balanceAmount >= costOf(multiplier);
 
 	const choose = (mode: string) => {
 		stateBonus.selectedBetModeKey = mode;
-		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
 	};
+
+	// WARM UP / POWER SERVE are 'activate' modes: one stays on until it is turned off; turning one on (through the
+	// confirm card) replaces the other, since the bet has one active mode.
+	const isOn = (key: AnteKey) => `${stateBet.activeBetModeKey ?? ''}`.toUpperCase() === key.toUpperCase();
+	const toggleAnte = (key: AnteKey) => {
+		eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		if (isOn(key)) {
+			stateBet.activeBetModeKey = 'BASE';
+			stateModal.modal = null;
+			return;
+		}
+		stateBonus.selectedBetModeKey = key.toUpperCase();
+		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
+	};
+	// the top tier wears coral (the reserved accent for the dearest buy)
+	const TOP: BuyKey = 'semifinal';
+	const ladderTop = FEATURE_RULES.ladder.at(-1);
 </script>
 
 {#if stateModal.modal?.name === 'buyBonus'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="hm-buy" use:popupGhost dir={rtl}>
+		<div class="tl-buy" use:popupGhost dir={rtl} style:--frame={`url("${src('waPanel')}")`}>
 			<header>
 				<h2>{L.title}</h2>
 				<p class="lede">{L.lede}</p>
 				<div class="amount"><BetStepper /></div>
 			</header>
 
-			<div class="cards">
+			<div class="tickets">
 				{#each buyList as betMode (betMode.mode)}
-					{@const art = TIER_ART[betMode.mode]}
-					{@const cost = costOf(betMode.costMultiplier)}
+					{@const key = betMode.mode.toLowerCase() as BuyKey}
+					{@const open = opening(key)}
 					{@const canBuy = affordable(betMode.costMultiplier)}
-					<section
-						class="card"
-						style:--card-frame={`url("${src('waPanel')}")`}
-						class:top={art?.rank === 2}
-						style:--accent={art?.accent ?? '#c8973a'}
-						style:--glow={art?.glow ?? 'rgba(200,151,58,0.5)'}
-					>
-						<!-- the tier's own scene, dimmed so the type stays legible over it:
-						     FREE GAME the tower-top sky it opens on (waSceneFgBase), SUPER
-						     FREE GAME the SUPER WIN scene (waWinSuperBg) — two different
-						     pictures so the cards never read as one card printed twice -->
-						{#if art?.backdrop}
-							<div
-								class="backdrop"
-								style:background-image={`url(${art.backdrop})`}
-								style:background-position={art.crop}
-							></div>
-						{/if}
-						<div class="shine" style:animation-delay={`${(art?.rank ?? 1) * 0.7}s`}></div>
-
-						<div class="art">
-							<!-- what OPENS the tier, drawn rather than described -->
-							<div class="scatters">
-								{#each Array(art?.scatters ?? 3) as _, index (index)}
-									<img
-										class="scatter"
-										style:animation-delay={`${index * 0.18}s`}
-										src={src('hmS')}
-										alt=""
-									/>
-								{/each}
+					<section class="ticket" class:top={key === TOP} class:mystery={key === 'draw'}>
+						<div class="scene" style:background-image={`url("${sceneOf(key)}")`}>
+							<!-- the opening, on its own navy stub (never on the painting) -->
+							<div class="stub">
+								<strong>{open.spins}</strong>
+								<span>{L.spins}</span>
 							</div>
-							<!-- and what the tier GIVES you -->
-							<div class="frames">
-								{#each Array(art?.lights ?? 1) as _, index (index)}
-									<img class="frame" style:animation-delay={`${index * 0.12}s`} src={src('hmW')} alt="" />
-								{/each}
+							<div class="mult">{open.mult}</div>
+						</div>
+						<div class="body">
+							<h3>{BUY_NAME[key]}</h3>
+							<p class="line">{open.line}</p>
+							<div class="price">
+								<span class="x">{fmtX(betMode.costMultiplier)}×</span>
+								<span class="money">{numberToCurrencyString(costOf(betMode.costMultiplier))}</span>
 							</div>
+							<button type="button" disabled={!canBuy} onclick={() => choose(betMode.mode)}>{betMode.text.button}</button>
+							<p class="foot">{canBuy ? `RTP ${rtpIn(lang, config.betModes[key].rtp)}` : L.short}</p>
 						</div>
-
-						<h3>{betMode.text.title}</h3>
-						<p class="gives">{art?.givesLabel}</p>
-
-						<div class="price">
-							<span class="mult">{betMode.costMultiplier}×</span>
-							<span class="money">{numberToCurrencyString(cost)}</span>
-						</div>
-
-						<button type="button" disabled={!canBuy} onclick={() => choose(betMode.mode)}>
-							{betMode.text.button}
-						</button>
-						{#if !canBuy}
-							<p class="short">{L.short}</p>
-						{/if}
 					</section>
 				{/each}
 			</div>
+
+			{#if anteList.length}
+				<div class="antes">
+					<h4>{L.boost}</h4>
+					{#each anteList as ante (ante.key)}
+						{@const on = isOn(ante.key)}
+						<section class="ante" class:on>
+							<div class="text">
+								<h3>{ANTE_NAME[ante.key]}</h3>
+								<p>{anteSummary(ante.key, lang)}</p>
+							</div>
+							<div class="cost">
+								<b>{fmtX(config.betModes[ante.key].cost)}×</b>
+								<span>RTP {rtpIn(lang, config.betModes[ante.key].rtp)}</span>
+							</div>
+							<button type="button" class="toggle" class:on onclick={() => toggleAnte(ante.key)}>{on ? L.off : L.on}</button>
+						</section>
+					{/each}
+				</div>
+			{/if}
+
+			<footer><strong>{gameText('introMaxWin', { max: fmtX(config.betModes.base.max_win) })}</strong> · ×{FEATURE_RULES.ladder[0]} → ×{ladderTop}</footer>
 		</div>
 	</Popup>
 {/if}
 
 <style lang="scss">
-	.hm-buy {
+	.tl-buy {
 		/*
-		 * Sit above Popup's full-screen click-to-close layer, which is z-index 2
-		 * INSIDE the same stacking context. Without this the panel renders under
-		 * it: everything is visible, nothing is clickable, and a click on a card
-		 * closes the menu instead of buying — which is exactly how this shipped and
-		 * was reported as "the buy bonus can't be clicked".
-		 *
-		 * z-index only applies to a positioned element, so `position: relative` is
-		 * load-bearing here, not decoration. ModalPayTable carries the same pair
-		 * with the same comment; this one was written without it.
+		 * Sit above Popup's full-screen click-to-close layer (z-index 2 inside the same stacking context): without
+		 * position + z-index the panel renders under it and a click on a card closes the menu instead of buying.
 		 */
 		position: relative;
 		z-index: 100;
-		width: min(94vw, 61rem);
-		max-height: 88vh;
+		width: min(96vw, 66rem);
+		max-height: 90vh;
 		overflow-y: auto;
-		padding: 1.1rem 1.1rem 1.4rem;
-		color: var(--capo-bone);
+		padding: 1.2rem 1.3rem 1rem;
+		color: #faf7f0;
 		font-family: var(--gb-body-font);
+		/* the painted panel (tanLinesHud/panel.png, 1060x639: navy field in a white-painted rim), 9-sliced */
+		border-style: solid;
+		border-width: 1.6rem;
+		border-image: var(--frame) 110 fill stretch;
 	}
 
 	header {
 		text-align: center;
-		margin-bottom: 0.9rem;
+		margin-bottom: 0.8rem;
 
 		h2 {
 			font-family: var(--hm-title-font);
-			font-size: 1.5rem;
-			letter-spacing: 0.06em;
-			margin: 0 0 0.2rem;
-			color: var(--capo-gold);
+			font-weight: 400;
+			font-size: 1.6rem;
+			letter-spacing: 0.05em;
+			margin: 0 0 0.15rem;
+			color: #1d2b4a;
 		}
 
 		.lede {
-			margin: 0 auto 0.7rem;
-			max-width: 34rem;
-			font-size: 0.82rem;
+			margin: 0 auto 0.6rem;
+			max-width: 36rem;
+			font-size: 0.8rem;
 			line-height: 1.35;
-			opacity: 0.85;
+			color: #24365c;
 		}
 
 		.amount {
 			display: flex;
 			justify-content: center;
 		}
+
+		/* the shared stepper on the cream panel: navy figures, navy-and-yellow buttons */
+		.amount :global(.amount) {
+			color: #1d2b4a;
+			text-shadow: none;
+		}
+		.amount :global(.sign) {
+			border-color: #1d2b4a;
+			background: #f6c445;
+			box-shadow: 0 3px 0 #b8862a;
+		}
+		.amount :global(.sign:hover:not(:disabled)) {
+			background: #ffd65e;
+			border-color: #1d2b4a;
+		}
+		.amount :global(.bar) {
+			background: #1d2b4a;
+		}
 	}
 
-	.cards {
+	.tickets {
 		display: grid;
-		/* two buys (FREE GAME, SUPER FREE GAME): two columns, centred — a third
-		   empty column left the pair hugging the left of the panel */
-		grid-template-columns: repeat(2, minmax(0, 19rem));
-		justify-content: center;
-		gap: 0.8rem;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
 
-		/* One column once two cards would be narrower than their own art. The
-		   shared menu's cards were reported unreadable on Mobile S, so the floor
-		   here is a column count rather than a font size. */
-		@media (max-width: 46rem) {
+		@media (max-width: 62rem) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		@media (max-width: 30rem) {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.card {
-		position: relative;
-		overflow: hidden;
+	.ticket {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		padding: 0.9rem 0.8rem 1rem;
-		/*
-			The drawn Art Deco frame, 9-sliced.
+		min-width: 0;
+		overflow: hidden;
+		border-radius: 0.7rem;
+		border: 3px solid #faf7f0;
+		background: #24365c;
+		box-shadow: 0 4px 0 #0f1a30;
 
-			This was a 1.5px CSS hairline on a rounded rect — the one panel in the
-			game with no artwork on it, and the one where the player commits money.
-			The card is responsive (two columns, one on narrow screens, and its
-			height follows the copy), so the frame is a border-image: the 96px
-			corners never distort and the edges stretch between them.
-
-			background-clip: padding-box keeps the card's own gradient inside the
-			frame instead of running under it and darkening the metal.
-		*/
-		border-style: solid;
-		border-width: 1.7rem;
-		/* waPanel (ui-modal-b, 1060×673 runtime): parchment frame with verdigris
-		   corner leaves; 58 source px takes the whole frame band and its corners */
-		border-image: var(--card-frame) 58 stretch;
-		background: linear-gradient(180deg, rgba(var(--capo-ink-rgb), 0.9), rgba(var(--capo-ink-deep-rgb), 0.96));
-		background-clip: padding-box;
-		box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-		animation: cardPulse 3.2s ease-in-out infinite;
-
-		/* The tier no longer separates itself by border colour — every card wears
-		   the same frame. The top tier keeps its glow, and the accent still marks
-		   the title and the button. */
 		&.top {
-			box-shadow:
-				0 0 26px var(--glow),
-				0 8px 26px rgba(0, 0, 0, 0.5);
+			border-color: #f0604d;
+			box-shadow: 0 4px 0 #7a2a20;
 		}
 	}
 
-	/* the tier's scene, behind the icons only: it fades out above the title so
-	   the copy and every number (cost multiple, amount) sit on the plain sepia
-	   field, never on the illustration (house rule E1) */
-	.backdrop {
-		position: absolute;
-		inset: 0;
+	.scene {
+		position: relative;
+		height: 7.2rem;
 		background-size: cover;
 		background-position: center;
-		opacity: 0.3;
-		filter: saturate(1.15);
-		-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 42%);
-		mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 42%);
+		border-bottom: 3px solid #faf7f0;
+
+		.stub {
+			position: absolute;
+			left: 0.45rem;
+			bottom: 0.45rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 0.2rem 0.5rem 0.25rem;
+			border-radius: 0.45rem;
+			background: #1d2b4a;
+			border: 2px solid #2fb3a8;
+
+			strong {
+				font-family: var(--hm-number-font);
+				font-weight: 400;
+				font-size: 1.35rem;
+				line-height: 1;
+				color: #faf7f0;
+			}
+			span {
+				font-size: 0.55rem;
+				letter-spacing: 0.06em;
+				color: #9fe3dc;
+			}
+		}
+
+		.mult {
+			position: absolute;
+			right: 0.45rem;
+			top: 0.45rem;
+			padding: 0.15rem 0.5rem;
+			border-radius: 0.45rem;
+			background: #f6c445;
+			border: 2px solid #1d2b4a;
+			font-family: var(--hm-number-font);
+			font-size: 1.05rem;
+			color: #1d2b4a;
+		}
 	}
 
-	/* preview motion: a slow shine crossing the card, staggered per tier so the
-	   cards do not sweep in lockstep */
-	.shine {
-		position: absolute;
-		top: -60%;
-		left: -55%;
-		width: 45%;
-		height: 220%;
-		transform: rotate(18deg);
-		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-		animation: shine 5.6s ease-in-out infinite;
-		pointer-events: none;
+	.ticket.mystery .scene .mult {
+		background: #2fb3a8;
+		color: #faf7f0;
 	}
 
-	.art {
-		position: relative;
-		width: 100%;
+	.body {
+		flex: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.35rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.scatters {
-		display: flex;
-		justify-content: center;
-		gap: 0.15rem;
-	}
-
-	.scatter {
-		width: 2.1rem;
-		height: 2.1rem;
-		filter: drop-shadow(0 0 6px var(--glow));
-		animation: bob 2.4s ease-in-out infinite;
-	}
-
-	.frames {
-		display: flex;
-		justify-content: center;
-		gap: 0.1rem;
-		min-height: 1.5rem;
-	}
-
-	.frame {
-		/* The WILD card sprite is a framed card, so it needs size and glow to
-		   read as gold at card scale — at 1.45rem it looked like an empty box. */
-		width: 2rem;
-		height: 2rem;
-		opacity: 0.95;
-		filter: drop-shadow(0 0 5px rgba(var(--capo-gold-rgb), 0.75));
-		animation: framePulse 2.8s ease-in-out infinite;
-	}
-
-	h3 {
-		position: relative;
-		margin: 0.1rem 0 0.15rem;
-		font-family: var(--hm-title-font);
-		font-size: 1.02rem;
-		letter-spacing: 0.05em;
-		color: var(--accent);
+		padding: 0.55rem 0.6rem 0.5rem;
 		text-align: center;
-	}
 
-	.gives {
-		position: relative;
-		margin: 0 0 0.55rem;
-		padding: 0 0.35rem;
-		font-size: 0.74rem;
-		min-height: 1.6em;
-		text-align: center;
-		opacity: 0.82;
+		h3 {
+			margin: 0;
+			font-family: var(--hm-title-font);
+			font-weight: 400;
+			font-size: 1.1rem;
+			letter-spacing: 0.04em;
+			color: #faf7f0;
+			white-space: nowrap;
+		}
+
+		.line {
+			margin: 0.1rem 0 0.45rem;
+			font-size: 0.7rem;
+			letter-spacing: 0.04em;
+			color: #9fe3dc;
+		}
 	}
 
 	.price {
-		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.5rem;
 
-		.mult {
-			font-family: var(--hm-title-font);
+		.x {
+			font-family: var(--hm-number-font);
 			font-size: 1.55rem;
 			line-height: 1;
-			color: #fff;
-			text-shadow: 0 0 12px var(--glow);
+			color: #f6c445;
 		}
-
 		.money {
+			margin-top: 0.1rem;
 			font-size: 0.8rem;
-			opacity: 0.85;
+			white-space: nowrap;
+			opacity: 0.9;
 		}
-	}
-
-	.card.top .price .mult {
-		font-size: 1.9rem;
 	}
 
 	button {
-		position: relative;
 		width: 100%;
-		padding: 0.5rem 0.4rem;
-		border: 0;
-		border-radius: 0.5rem;
+		padding: 0.45rem 0.4rem;
+		border: 2px solid #faf7f0;
+		border-radius: 0.55rem;
 		cursor: pointer;
 		font-family: var(--hm-title-font);
-		font-size: 0.85rem;
+		font-weight: 400;
+		font-size: 0.9rem;
 		letter-spacing: 0.04em;
-		color: var(--capo-ink-deep);
-		background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000));
-		box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+		color: #faf7f0;
+		background: #f0604d;
+		box-shadow: 0 3px 0 #7a2a20;
 
+		/* hover lights the button's own plate (never grey) */
+		&:hover:not(:disabled) {
+			background: #ff7a63;
+		}
 		&:disabled {
 			cursor: not-allowed;
-			filter: grayscale(0.8) brightness(0.7);
+			background: #5d6f8f;
+			box-shadow: 0 3px 0 #2a3756;
 		}
 	}
 
-	.short {
-		position: relative;
-		margin: 0.35rem 0 0;
-		font-size: 0.68rem;
+	.foot {
+		margin: 0.4rem 0 0;
+		font-size: 0.62rem;
+		letter-spacing: 0.04em;
+		opacity: 0.8;
+	}
+
+	.antes {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+		margin-top: 0.9rem;
+
+		h4 {
+			grid-column: 1 / -1;
+			margin: 0;
+			font-family: var(--hm-title-font);
+			font-weight: 400;
+			font-size: 0.95rem;
+			letter-spacing: 0.05em;
+			color: #1d2b4a;
+			text-align: center;
+		}
+
+		@media (max-width: 40rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.ante {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		align-items: center;
+		gap: 0.7rem;
+		padding: 0.55rem 0.75rem;
+		border-radius: 0.6rem;
+		border: 2px solid #8fa3c4;
+		background: #24365c;
+
+		&.on {
+			border-color: #2fb3a8;
+			background: #1f4a5a;
+		}
+
+		h3 {
+			margin: 0;
+			font-family: var(--hm-title-font);
+			font-weight: 400;
+			font-size: 0.95rem;
+			color: #faf7f0;
+		}
+		p {
+			margin: 0.1rem 0 0;
+			font-size: 0.68rem;
+			line-height: 1.3;
+			opacity: 0.88;
+		}
+
+		.cost {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			white-space: nowrap;
+
+			b {
+				font-family: var(--hm-number-font);
+				font-weight: 400;
+				font-size: 1.1rem;
+				color: #f6c445;
+			}
+			span {
+				font-size: 0.6rem;
+				opacity: 0.8;
+			}
+		}
+
+		.toggle {
+			width: auto;
+			min-width: 6.5rem;
+			background: #2fb3a8;
+			box-shadow: 0 3px 0 #17605a;
+
+			&:hover {
+				background: #45cbbf;
+			}
+			&.on {
+				background: #1d2b4a;
+				box-shadow: 0 3px 0 #0b1426;
+			}
+		}
+
+		@media (max-width: 40rem) {
+			grid-template-columns: 1fr auto;
+
+			.toggle {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+
+	footer {
+		margin-top: 0.8rem;
 		text-align: center;
-		color: var(--capo-gold-light);
-	}
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		color: #24365c;
 
-	@keyframes shine {
-		0%,
-		62% {
-			transform: translateX(0) rotate(18deg);
-		}
-		100% {
-			transform: translateX(320%) rotate(18deg);
-		}
-	}
-
-	@keyframes bob {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(-0.16rem);
-		}
-	}
-
-	@keyframes framePulse {
-		0%,
-		100% {
-			opacity: 0.78;
-			filter: drop-shadow(0 0 4px rgba(var(--capo-gold-rgb), 0.6));
-		}
-		50% {
-			opacity: 1;
-			filter: drop-shadow(0 0 11px rgba(var(--capo-gold-rgb), 0.95));
-		}
-	}
-
-	@keyframes cardPulse {
-		0%,
-		100% {
-			border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-		}
-		50% {
-			border-color: color-mix(in srgb, var(--accent) 85%, transparent);
-		}
-	}
-
-	/* Motion here is decoration, not information: anyone who has asked their
-	   system to stop animating gets the cards without it. */
-	@media (prefers-reduced-motion: reduce) {
-		.card,
-		.shine,
-		.scatter,
-		.frame {
-			animation: none;
+		strong {
+			font-family: var(--hm-number-font);
+			font-weight: 400;
+			color: #1d2b4a;
 		}
 	}
 </style>

@@ -2,7 +2,15 @@
 	export type EmitterEventFreeSpinIntro =
 		| { type: 'freeSpinIntroShow' }
 		| { type: 'freeSpinIntroHide' }
-		| { type: 'freeSpinIntroUpdate'; totalFreeSpins: number; extraSpins?: number };
+		| {
+				type: 'freeSpinIntroUpdate';
+				totalFreeSpins: number;
+				extraSpins?: number;
+				/** the ladder multiplier the feature opens on (from the book's first updateGlobalMult) */
+				startMult?: number;
+				/** DRAW: spin through the ladder before landing on startMult */
+				draw?: boolean;
+		  };
 </script>
 
 <script lang="ts">
@@ -22,11 +30,22 @@
 	import FreeSpinAnimation, { SIGN_DROP_MS } from './FreeSpinAnimation.svelte';
 	import FxBurst from './FxBurst.svelte';
 	import GoldText from './GoldText.svelte';
+	import { FEATURE_RULES } from '../game/featureRules';
 
 	const context = getContext();
 
 	let show = $state(false);
 	let freeSpinsFromEvent = $state(0);
+	/** the multiplier the feature opens on; above ×1 the card says so under the count */
+	let startMult = $state(1);
+	/**
+	 * DRAW (SPEC §1, mystery buy): before the count slams, the big slot spins
+	 * through the ladder (×1 … ×12), slowing down, and lands on the drawn step.
+	 * `drawing` holds the slot on the roulette; `drawShown` is the step on show.
+	 */
+	let drawing = $state(false);
+	let drawShown = $state(1);
+	let drawPulse = $state(0);
 	let oncomplete = $state(() => {});
 
 	// The description panel is for the moment a feature OPENS, not for every time
@@ -150,6 +169,35 @@
 		};
 	});
 
+	/**
+	 * The draw: ticks through the ladder, each tick a little slower (about 2.4 s
+	 * in all, turbo-scaled), at least two full laps, ending on `target`; then a
+	 * burst and a short hold on the drawn step before the count slams in.
+	 */
+	const runDraw = async (target: number) => {
+		const ladder = FEATURE_RULES.ladder;
+		const end = Math.max(0, ladder.indexOf(target));
+		const ticks = ladder.length * 2 + end + 1;
+		drawing = true;
+		animT = -1;
+		for (let i = 0; i < ticks; i++) {
+			drawShown = ladder[i % ladder.length];
+			drawPulse = 1;
+			context.eventEmitter.broadcast({ type: 'soundOnce', name: i === ticks - 1 ? 'sfx_multiplier_landing' : 'sfx_reel_stop' });
+			const p = i / (ticks - 1);
+			await new Promise((resolve) => setTimeout(resolve, (55 + 260 * p * p * p) / featureTimeScale()));
+		}
+		burstShown = true;
+		await new Promise((resolve) => setTimeout(resolve, 900 / featureTimeScale()));
+		drawing = false;
+	};
+	$effect(() => {
+		if (drawPulse <= 0) return;
+		const id = requestAnimationFrame(() => (drawPulse = Math.max(0, drawPulse - 0.12)));
+		return () => cancelAnimationFrame(id);
+	});
+	const startLine = $derived(canvasLine(gameText('startsAt', { m: startMult })));
+
 	// how long a retrigger's +N plaque stays up before the feature resumes
 	const RETRIGGER_HOLD_MS = 2000;
 
@@ -169,6 +217,8 @@
 			// fires first and cannot tell them apart.
 			stateGame.featureSplashShow = false;
 			freeSpinsFromEvent = emitterEvent.extraSpins ?? emitterEvent.totalFreeSpins;
+			if (isEntry) startMult = emitterEvent.startMult ?? 1;
+			if (isEntry && emitterEvent.draw) await runDraw(startMult);
 			// Arm the resolver BEFORE the slam starts (the oncomplete race: an
 			// animation that finishes between the two statements finds the old,
 			// no-op callback and the feature waits forever).
@@ -225,21 +275,35 @@
 				fontFamily={TITLE_FONT}
 				fontWeight={TITLE_FONT_WEIGHT}
 			/>
-			<Container
-				y={sizes.height * 0.06}
-				scale={numberPose.scale}
-				rotation={numberPose.rotation}
-				alpha={numberPose.alpha}
-			>
-				<GoldText
-					variant="ink"
-					text={freeSpinsFromEvent}
-					fontSize={sizes.height * 0.34}
-					fill={0xa53e2b}
-					fontFamily={DISPLAY_FONT}
-					fontWeight={DISPLAY_FONT_WEIGHT}
-				/>
-			</Container>
+			{#if drawing}
+				<!-- DRAW: the slot spins through the ladder before the count -->
+				<Container y={sizes.height * 0.04} scale={1 + 0.12 * drawPulse}>
+					<GoldText
+						variant="ink"
+						text={`×${drawShown}`}
+						fontSize={sizes.height * 0.34}
+						fill={0x1f8f87}
+						fontFamily={DISPLAY_FONT}
+						fontWeight={DISPLAY_FONT_WEIGHT}
+					/>
+				</Container>
+			{:else}
+				<Container
+					y={sizes.height * (startMult > 1 && isEntry ? 0.02 : 0.06)}
+					scale={numberPose.scale}
+					rotation={numberPose.rotation}
+					alpha={numberPose.alpha}
+				>
+					<GoldText
+						variant="ink"
+						text={freeSpinsFromEvent}
+						fontSize={sizes.height * (startMult > 1 && isEntry ? 0.3 : 0.34)}
+						fill={0xa53e2b}
+						fontFamily={DISPLAY_FONT}
+						fontWeight={DISPLAY_FONT_WEIGHT}
+					/>
+				</Container>
+			{/if}
 			{#if burstShown}
 				<FxBurst
 					y={sizes.height * 0.06}
@@ -249,14 +313,29 @@
 			{/if}
 			<GoldText
 				variant="ink"
-				y={sizes.height * 0.3}
+				y={sizes.height * (startMult > 1 && isEntry ? 0.23 : 0.3)}
 				text={subtitle}
 				fontSize={Math.min(sizes.height * 0.09, (sizes.width * 1.1) / subtitle.length)}
 				maxWidth={sizes.width * 0.9}
 				letterSpacing={3}
 				fontFamily={TITLE_FONT}
 				fontWeight={TITLE_FONT_WEIGHT}
+				alpha={drawing ? 0 : 1}
 			/>
+			{#if startMult > 1 && isEntry && !drawing}
+				<!-- the dearer buys (and DRAW once it lands) open up the ladder -->
+				<GoldText
+					variant="ink"
+					y={sizes.height * 0.36}
+					text={startLine}
+					fontSize={Math.min(sizes.height * 0.075, (sizes.width * 1.1) / startLine.length)}
+					maxWidth={sizes.width * 0.9}
+					letterSpacing={2}
+					fill={0x1f8f87}
+					fontFamily={TITLE_FONT}
+					fontWeight={TITLE_FONT_WEIGHT}
+				/>
+			{/if}
 		{/snippet}
 		</FreeSpinAnimation>
 

@@ -120,6 +120,8 @@ export type CommonText = {
 	baseGame: string;
 	everySpin: string;
 	buyFor: (cost: number | string) => string;
+	/** a switch's price in the mode table: paid on every spin (WARM UP, POWER SERVE) */
+	perSpin: (cost: number | string) => string;
 	maxWinCell: (maxWin: string) => string;
 	modesNote: string;
 	wildTitle: string;
@@ -199,6 +201,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	baseGame: 'Base game',
 	everySpin: 'Every spin',
 	buyFor: (cost) => `${T.entryVerb} for ${cost}× ${T.bet}`,
+	perSpin: (cost) => `Every spin, ${cost}× ${T.bet}`,
 	maxWinCell: (maxWin) => `${maxWin}× ${T.bet}`,
 	modesNote: `Max win is a multiple of the ${T.baseBet}, not of a feature's entry ${T.cost}. When a round reaches the cap it ends immediately and the capped amount is ${T.paid}.`,
 	wildTitle: 'Wild',
@@ -287,6 +290,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Basisspiel',
 		everySpin: 'Jeder Spin',
 		buyFor: (cost) => `Kauf für ${cost}× Einsatz`,
+		perSpin: (cost) => `Jeder Spin, ${cost}× Einsatz`,
 		maxWinCell: (maxWin) => `${maxWin}× Einsatz`,
 		modesNote:
 			'Der Maximalgewinn ist ein Vielfaches des Grundeinsatzes, nicht des Einstiegspreises eines Features. Erreicht eine Runde die Obergrenze, endet sie sofort und der begrenzte Betrag wird ausgezahlt.',
@@ -370,6 +374,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Juego base',
 		everySpin: 'Cada giro',
 		buyFor: (cost) => `Compra por ${cost}× la apuesta`,
+		perSpin: (cost) => `Cada giro, ${cost}× la apuesta`,
 		maxWinCell: (maxWin) => `${maxWin}× la apuesta`,
 		modesNote:
 			'La ganancia máxima es un múltiplo de la apuesta base, no del coste de entrada de una función. Cuando una ronda alcanza el límite, termina de inmediato y se paga el importe limitado.',
@@ -454,6 +459,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Jeu de base',
 		everySpin: 'Chaque tour',
 		buyFor: (cost) => `Achat pour ${cost}× la mise`,
+		perSpin: (cost) => `Chaque tour, ${cost}× la mise`,
 		maxWinCell: (maxWin) => `${maxWin}× la mise`,
 		modesNote:
 			'Le gain maximal est un multiple de la mise de base, et non du coût d’entrée d’une fonction. Lorsqu’une partie atteint ce plafond, elle se termine immédiatement et le montant plafonné est payé.',
@@ -538,6 +544,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Jogo base',
 		everySpin: 'Toda rodada',
 		buyFor: (cost) => `Compre por ${cost}× a aposta`,
+		perSpin: (cost) => `Toda rodada, ${cost}× a aposta`,
 		maxWinCell: (maxWin) => `${maxWin}× a aposta`,
 		modesNote:
 			'O ganho máximo é um múltiplo da aposta base, não do custo de entrada de um recurso. Quando uma rodada atinge o limite, ela termina na hora e o valor limitado é pago.',
@@ -623,6 +630,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Gra podstawowa',
 		everySpin: 'Każdy obrót',
 		buyFor: (cost) => `Kup za ${cost}× zakład`,
+		perSpin: (cost) => `Każdy obrót, ${cost}× zakład`,
 		maxWinCell: (maxWin) => `${maxWin}× zakład`,
 		modesNote:
 			'Maksymalna wygrana to wielokrotność zakładu podstawowego, a nie kosztu wejścia do funkcji. Gdy runda osiągnie limit, kończy się natychmiast i wypłacana jest kwota limitu.',
@@ -707,6 +715,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Основная игра',
 		everySpin: 'Каждое вращение',
 		buyFor: (cost) => `Покупка за ${cost}× ставки`,
+		perSpin: (cost) => `Каждое вращение, ${cost}× ставки`,
 		maxWinCell: (maxWin) => `${maxWin}× ставки`,
 		modesNote:
 			'Максимальный выигрыш кратен базовой ставке, а не стоимости входа в функцию. Когда раунд достигает лимита, он сразу завершается и выплачивается сумма лимита.',
@@ -788,6 +797,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Ana oyun',
 		everySpin: 'Her dönüş',
 		buyFor: (cost) => `${cost}× bahis karşılığı satın al`,
+		perSpin: (cost) => `Her dönüş, ${cost}× bahis`,
 		maxWinCell: (maxWin) => `${maxWin}× bahis`,
 		modesNote:
 			'Maksimum kazanç, bir özelliğin giriş maliyetinin değil, temel bahsin katıdır. Bir tur bu sınıra ulaştığında hemen sona erer ve sınırlanan tutar ödenir.',
@@ -871,6 +881,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Peruspeli',
 		everySpin: 'Jokainen kierros',
 		buyFor: (cost) => `Osta hintaan ${cost}× panos`,
+		perSpin: (cost) => `Jokainen kierros, ${cost}× panos`,
 		maxWinCell: (maxWin) => `${maxWin}× panos`,
 		modesNote:
 			'Maksimivoitto on peruspanoksen kerrannainen, ei ominaisuuden sisäänpääsyhinnan. Kun kierros saavuttaa rajan, se päättyy heti ja rajan mukainen summa maksetaan.',
@@ -954,6 +965,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Permainan dasar',
 		everySpin: 'Setiap putaran',
 		buyFor: (cost) => `Beli seharga ${cost}× taruhan`,
+		perSpin: (cost) => `Setiap putaran, ${cost}× taruhan`,
 		maxWinCell: (maxWin) => `${maxWin}× taruhan`,
 		modesNote:
 			'Kemenangan maksimum adalah kelipatan taruhan dasar, bukan biaya masuk fitur. Saat sebuah ronde mencapai batas, ronde langsung berakhir dan jumlah batas tersebut dibayarkan.',
@@ -1037,6 +1049,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'Trò chơi chính',
 		everySpin: 'Mọi lượt quay',
 		buyFor: (cost) => `Mua với ${cost}× mức cược`,
+		perSpin: (cost) => `Mọi lượt quay, ${cost}× mức cược`,
 		maxWinCell: (maxWin) => `${maxWin}× mức cược`,
 		modesNote:
 			'Thắng tối đa là bội số của mức cược cơ bản, không phải của chi phí vào tính năng. Khi một lượt chạm mức trần, lượt đó kết thúc ngay và số tiền trần được trả.',
@@ -1114,6 +1127,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'ベースゲーム',
 		everySpin: '毎スピン',
 		buyFor: (cost) => `ベットの${cost}倍で購入`,
+		perSpin: (cost) => `毎スピン、ベットの${cost}倍`,
 		maxWinCell: (maxWin) => `ベットの${maxWin}倍`,
 		modesNote:
 			'最大配当はベースベットの倍数であり、フィーチャーの購入費用の倍数ではありません。ラウンドが上限に達すると直ちに終了し、上限額が支払われます。',
@@ -1191,6 +1205,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: '기본 게임',
 		everySpin: '매 스핀',
 		buyFor: (cost) => `베팅의 ${cost}배로 구매`,
+		perSpin: (cost) => `매 스핀, 베팅의 ${cost}배`,
 		maxWinCell: (maxWin) => `베팅의 ${maxWin}배`,
 		modesNote:
 			'최대 당첨은 기능 진입 비용이 아닌 기본 베팅의 배수입니다. 라운드가 상한에 도달하면 즉시 종료되고 상한 금액이 지급됩니다.',
@@ -1268,6 +1283,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: '一般遊戲',
 		everySpin: '每一手',
 		buyFor: (cost) => `以 ${cost} 倍押注購買`,
+		perSpin: (cost) => `每一手，押注的 ${cost} 倍`,
 		maxWinCell: (maxWin) => `押注的 ${maxWin} 倍`,
 		modesNote: '最高贏分是基本押注的倍數，而不是特色功能購買費用的倍數。一手達到上限時會立即結束，並支付上限金額。',
 		wildTitle: '百搭',
@@ -1342,6 +1358,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'اللعبة الأساسية',
 		everySpin: 'كل دورة',
 		buyFor: (cost) => `شراء مقابل ${cost}× الرهان`,
+		perSpin: (cost) => `كل دورة، ${cost}× الرهان`,
 		maxWinCell: (maxWin) => `${maxWin}× الرهان`,
 		modesNote:
 			'أقصى ربح هو مضاعف للرهان الأساسي، وليس لتكلفة الدخول إلى الميزة. عندما تصل الجولة إلى الحد الأقصى تنتهي فورًا ويُدفع المبلغ المحدد.',
@@ -1419,6 +1436,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		baseGame: 'बेस गेम',
 		everySpin: 'हर स्पिन',
 		buyFor: (cost) => `${cost}× दांव पर खरीदें`,
+		perSpin: (cost) => `हर स्पिन, ${cost}× दांव`,
 		maxWinCell: (maxWin) => `${maxWin}× दांव`,
 		modesNote:
 			'अधिकतम जीत बेस दांव का गुणक है, किसी फ़ीचर की प्रवेश लागत का नहीं। जब कोई राउंड सीमा तक पहुँचता है तो वह तुरंत समाप्त हो जाता है और सीमित राशि का भुगतान होता है।',

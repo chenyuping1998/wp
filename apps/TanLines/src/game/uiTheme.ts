@@ -11,7 +11,7 @@ import { setUiTheme } from 'components-ui-pixi';
 import MummyBar from '../components/ui/MummyBar.svelte';
 import { UI_BASE_FONT_SIZE } from 'components-ui-pixi/src/constants';
 import barMessages from 'components-ui-pixi/src/i18n/messagesMap';
-import { WILD_ALCHEMY_BET_MODE_META } from './betModeMeta';
+import { TAN_LINES_BET_MODE_META } from './betModeMeta';
 
 // Tan Lines' bet bar (12-17). The bar itself is painted and drawn by MummyBar (uiTheme.customLayout below) from
 // game/barKit.ts — every plate, disc, icon and word colour is in that one table. What this block sets is what the
@@ -268,8 +268,8 @@ const buyCaptions = (): string[] => {
 	const lang = stateUrlDerived.lang();
 	const table = (barMessages as Record<string, Record<string, string>>)[lang] ?? {};
 	const buy = stateUrlDerived.social() ? 'PLAY BONUS' : (table['BUY BONUS'] ?? 'BUY BONUS');
-	// DISABLE only ever shows for an 'activate' mode (an ante); this game has none
-	const hasActivate = Object.values(WILD_ALCHEMY_BET_MODE_META).some((m) => m.type === 'activate');
+	// DISABLE only ever shows for an 'activate' mode (an ante: WARM UP, POWER SERVE)
+	const hasActivate = Object.values(TAN_LINES_BET_MODE_META).some((m) => m.type === 'activate');
 	return hasActivate ? [buy, table['DISABLE'] ?? 'DISABLE'] : [buy];
 };
 

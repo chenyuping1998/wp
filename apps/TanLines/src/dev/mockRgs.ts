@@ -18,8 +18,10 @@
  *
  *   http://localhost:3069/?mock=1&sessionID=dev&rgs_url=mock.local&currency=USD&device=desktop
  *
- * Add &book=bonusBigTotal (or any key in devBooks.json) to force one shape; the
- * default cycles through everything in order.
+ * Add &book=draw3 (or any key in devBooks.json, design/lift_dev_books.py) to
+ * force one shape; the default cycles through the base shapes in order. A round
+ * played in another mode (a buy, WARM UP, POWER SERVE) is served from that
+ * mode's own books (mode_<mode>), so every bet mode plays a real book of its own.
  */
 
 const API_AMOUNT_MULTIPLIER = 1_000_000;
@@ -99,7 +101,7 @@ export const installMockRgs = async () => {
 
 	// Order matters: a base win first, so the very first spin exercises the path
 	// that has been failing, then the feature shapes.
-	const ORDER = ['baseWin', 'baseTransfer', 'baseBlock', 'baseNoWin', 'baseTrigger', 'bonus', 'superBonus'];
+	const ORDER = ['baseWin', 'baseTransfer', 'baseBlock', 'baseBlockWild', 'baseNoWin', 'baseTrigger'];
 	const forced = params.get('book');
 	const sequence: DevBook[] = forced
 		? (books[forced] ?? [])
@@ -111,7 +113,9 @@ export const installMockRgs = async () => {
 	}
 
 	let index = 0;
+	const modeIndex: Record<string, number> = {};
 	let balance = 1000;
+	const config = (await import('../game/config')).default as { betModes: Record<string, { cost: number }> };
 
 	const json = (body: unknown) =>
 		new Response(JSON.stringify(body), {
@@ -162,20 +166,30 @@ export const installMockRgs = async () => {
 		if (url.endsWith('/wallet/play')) {
 			const body = init?.body ? JSON.parse(String(init.body)) : {};
 			const amount = (body.amount ?? API_AMOUNT_MULTIPLIER) / API_AMOUNT_MULTIPLIER;
-			const book = sequence[index % sequence.length];
-			index += 1;
-			// Math books quote wins in hundredths of the base stake (40 = 0.40x).
+			const mode = `${body.mode ?? 'base'}`.toLowerCase();
+			// a round in another mode plays that mode's own books unless a book is forced
+			const own = !forced && mode !== 'base' ? books[`mode_${mode}`] : undefined;
+			let book: DevBook;
+			if (own?.length) {
+				const at = modeIndex[mode] ?? 0;
+				book = own[at % own.length];
+				modeIndex[mode] = at + 1;
+			} else {
+				book = sequence[index % sequence.length];
+				index += 1;
+			}
+			// Math books quote wins in hundredths of the BASE stake (40 = 0.40x);
+			// `amount` is what the round cost (base stake × the mode's cost).
 			const payoutRatio = book.payoutMultiplier / 100;
-			balance = balance - amount + amount * payoutRatio;
-			console.log(
-				`[mockRgs] serving book id=${book.id} payout=${payoutRatio}x (${index}/${sequence.length})`,
-			);
+			const baseStake = amount / (config.betModes[mode]?.cost ?? 1);
+			balance = balance - amount + baseStake * payoutRatio;
+			console.log(`[mockRgs] ${mode}: serving book id=${book.id} payout=${payoutRatio}x`);
 			return json({
 				balance: balanceBody(),
 				round: {
 					betID: 1000 + index,
 					amount: amount * API_AMOUNT_MULTIPLIER,
-					payout: amount * payoutRatio * API_AMOUNT_MULTIPLIER,
+					payout: baseStake * payoutRatio * API_AMOUNT_MULTIPLIER,
 					payoutMultiplier: payoutRatio,
 					active: true,
 					state: book.state,

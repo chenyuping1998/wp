@@ -1,5 +1,6 @@
 import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 import { SECOND } from 'constants-shared/time';
+import config from './config';
 
 // Five levels from the math (game_config.get_win_level, SPEC §2.7): the shared
 // big-win thresholds of the reference family, in bet multiples.
@@ -79,7 +80,8 @@ export type WinLevelData = WinLevelMap[WinLevel];
 export type WinLevelAlias = WinLevelData['alias'];
 
 /** The max-win cap in bet multiples (config.betModes[*].max_win is the same for every mode). */
-export const MAX_WIN_MULTIPLE = 20000;
+/** the maths' win cap, in bet multiples (25,000× in every mode, config.ts) */
+export const MAX_WIN_MULTIPLE = config.betModes.base.max_win;
 
 /**
  * A level-5 win that reaches the cap is MAX WIN. The math only emits 1-5, so

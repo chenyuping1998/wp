@@ -139,7 +139,7 @@ const BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT = [
 	'updateFreeSpin',
 	'setTotalWin',
 	'updateGlobalMult',
-	'bloodPoints',
+	'rallyPoints',
 ];
 
 export const convertTorResumableBet = (betToResume: Bet) => {

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { Container, Text, Sprite } from 'pixi-svelte';
+	import BarSlice from './ui/BarSlice.svelte';
+	import { BAR_KIT } from '../game/barKit';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
@@ -31,6 +33,8 @@
 	const LOGO_H = 870;
 	const logoWidth = $derived(layout.height > layout.width ? layout.width * 0.78 : Math.min(layout.width * 0.36, layout.height * 0.62));
 	const barWidth = $derived(layout.height > layout.width ? layout.width * 0.7 : Math.min(layout.width * 0.42, 460));
+	/** the slider's height on the loading screen (the painted pill is 761x40) */
+	const BAR_H = 18;
 
 	// No figure here: the cast is a Spine rig that plays beside the board
 	// (Cast.svelte) and is still being revised; a baked still would be an older
@@ -137,28 +141,20 @@
 
 		<Container x={layout.width * 0.5} y={barY}>
 			<!--
-				The bar in the plates' own inks: a walnut channel with an alchemy-gold
-				fill and a paler head. Drawn rather than tinted from art so it is
-				correct at any width.
+				The bar: the menu's painted volume slider from the bar kit (house rule A21,
+				12-17): its teal fill grows along the navy groove; 3-sliced so the round
+				ends never stretch, the fill never narrower than its two round ends. It was
+				a code-drawn walnut channel with a gold fill.
 			-->
-			<Graphics
-				draw={(g) => {
-					const w = barWidth;
-					const h = 10;
-					g.clear();
-					g.roundRect(-w / 2, -h / 2, w, h, h / 2);
-					g.fill({ color: 0x3b2a1e, alpha: 0.95 });
-					g.stroke({ width: 2, color: 0x2a1d14, alpha: 0.9 });
-					const fill = (w - 6) * (animatedProgress / 100);
-					if (fill > 2) {
-						g.roundRect(-w / 2 + 3, -h / 2 + 3, fill, h - 6, (h - 6) / 2);
-						g.fill({ color: 0xd19b3e, alpha: 0.95 });
-						// the leading 40% is paler, so the bar has a direction
-						const head = Math.min(fill, fill * 0.4);
-						g.roundRect(-w / 2 + 3 + fill - head, -h / 2 + 3, head, h - 6, (h - 6) / 2);
-						g.fill({ color: 0xf0d58a, alpha: 0.9 });
-					}
-				}}
+			<BarSlice part={BAR_KIT.slider.track} x={-barWidth / 2} y={-BAR_H / 2} width={barWidth} height={BAR_H} k={BAR_H / BAR_KIT.slider.track.size[1]} />
+			<BarSlice
+				part={BAR_KIT.slider.fill}
+				x={-barWidth / 2}
+				y={-BAR_H / 2}
+				width={Math.max(BAR_H, (barWidth * animatedProgress) / 100)}
+				height={BAR_H}
+				k={BAR_H / BAR_KIT.slider.fill.size[1]}
+				visible={animatedProgress > 0}
 			/>
 
 			{#if !context.stateApp.loaded}

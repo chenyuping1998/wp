@@ -7,6 +7,7 @@
 
 	import config from '../../game/config';
 	import { FEATURE_RULES } from '../../game/featureRules';
+	import { ANTE_ORDER, ANTE_NAME, BUY_ORDER, BUY_NAME, buySummary, anteSummary } from '../../game/betModeMeta';
 	import { popupGhost } from './popupGhost';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import {
@@ -106,10 +107,9 @@
 	const num = (value: number) => (lang === 'en' ? value.toLocaleString() : numberIn(lang, value));
 	const rtpRangePct = rtpLow === rtpHigh ? pct(rtpLow) : `${pct(rtpLow)}\u2013${pct(rtpHigh)}`;
 	const lineCount = Object.keys(config.paylines).length;
-	// Fallback only if the config is missing; the maths cap is 20,000x.
-	const maxWin = config.betModes?.base?.max_win ?? 20000;
+	const maxWin = config.betModes.base.max_win;
 	const buyCost = config.betModes?.bonus?.cost;
-	// FREE GAME's spin count, from the one module that states the feature's rules.
+	// the natural trigger's (and QUALIFIER's) spin count, from the one module that states the feature's rules
 	const baseFreeSpins = FEATURE_RULES.freeSpins;
 	const reelCount = config.numReels;
 	const rowCount = config.numRows?.[0] ?? 6;
@@ -134,13 +134,15 @@
 	// leaving them scattered through the sections, and taking the numbers from
 	// config means they cannot drift away from what the game actually pays.
 	type BetMode = { cost?: number; rtp?: number; max_win?: number };
-	const buyFor = (cost: number | undefined) =>
-		C.buyFor(lang === 'en' || cost === undefined ? String(cost) : num(cost));
+	// 1,000×, not 1000×: the price grouped like every other figure in the table
+	const costText = (cost: number) => (lang === 'en' ? cost.toLocaleString('en-US') : num(cost));
+	const buyFor = (cost: number) => C.buyFor(costText(cost));
 	const modeRows = (
 		[
 			[C.baseGame, 'base', C.everySpin],
-			['FREE GAME', 'bonus', buyFor(config.betModes.bonus.cost)],
-			['SUPER FREE GAME', 'super_bonus', buyFor(config.betModes.super_bonus.cost)],
+			// the two switches cost their multiple on every spin; the four buys are one-off entries
+			...ANTE_ORDER.map((key) => [ANTE_NAME[key], key, C.perSpin(costText(config.betModes[key].cost))] as const),
+			...BUY_ORDER.map((key) => [BUY_NAME[key], key, buyFor(config.betModes[key].cost)] as const),
 		] as const
 	).map(([label, key, entry]) => {
 		const mode = config.betModes?.[key] as BetMode | undefined;
@@ -231,11 +233,13 @@
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{C.scatterTitle}</h3>
 				<p>{@html G.scatter(baseFreeSpins)}</p>
+				<!-- the four buys, each in one sentence from the same copy as its confirm
+				     dialog (betModeMeta.buySummary: every figure from config) -->
 				<ul class="wp-controls">
-					{#each G.tiers as text, i}
+					{#each BUY_ORDER as key (key)}
 						<li class="no-icon"><div>
-							<span class="wp-control-name">{i === 0 ? 'FREE GAME' : 'SUPER FREE GAME'}</span>
-							<span class="wp-control-text">{text}</span>
+							<span class="wp-control-name">{BUY_NAME[key]}</span>
+							<span class="wp-control-text">{buySummary(key, lang)}</span>
 						</div></li>
 					{/each}
 				</ul>
@@ -253,6 +257,15 @@
 				<section class="wp-card">
 					<h3><span class="wp-accent-bar"></span>{C.entryTitle}</h3>
 					<p>{C.entry(vars)}</p>
+					<!-- the two switches: on until turned off, paid on every spin -->
+					<ul class="wp-controls">
+						{#each ANTE_ORDER as key (key)}
+							<li class="no-icon"><div>
+								<span class="wp-control-name">{ANTE_NAME[key]}</span>
+								<span class="wp-control-text">{anteSummary(key, lang)} {C.perSpin(costText(config.betModes[key].cost))}.</span>
+							</div></li>
+						{/each}
+					</ul>
 				</section>
 			{/if}
 

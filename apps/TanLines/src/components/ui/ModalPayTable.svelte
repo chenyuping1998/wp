@@ -52,8 +52,7 @@
 	// keep high -> low ordering for readability
 	const ORDER = ['W', 'H1', 'H2', 'H3', 'H4', 'L1', 'L2', 'L3', 'L4', 'S'];
 
-	// Fallback only if the config is missing; the maths cap is 20,000x.
-	const maxWin = config.betModes?.base?.max_win ?? 20000;
+	const maxWin = config.betModes.base.max_win;
 
 	const imgSrc = (name: string) => {
 		const key = SYMBOL_ASSET[name];
@@ -71,7 +70,7 @@
 	const lang = rulesLang();
 	const C = commonText(lang, T, stateUrlDerived.social());
 	const G = gameRulesText(lang, T, stateUrlDerived.social());
-	// English keeps exactly the formatting it had (0.4, 20,000).
+	// English keeps exactly the formatting it had (0.4, 25,000).
 	const num = (value: number) => (lang === 'en' ? value.toLocaleString() : numberIn(lang, value));
 	const payValue = (value: number) => (lang === 'en' ? String(value) : numberIn(lang, value));
 

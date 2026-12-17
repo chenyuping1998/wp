@@ -1,9 +1,9 @@
-// Generated from math-sdk games/wild_alchemy/library/configs/config_fe_wild_alchemy.json
+// Generated from math-sdk games/tan_lines/library/configs/config_fe_tan_lines.json
 // Regenerate with design/sync_math_config.py after re-running the math.
 export default {
 	"providerName": "igs",
-	"gameName": "wild_alchemy",
-	"gameID": "WildAlchemy",
+	"gameName": "tan_lines",
+	"gameID": "TanLines",
 	"rtp": 0.9602,
 	"numReels": 6,
 	"numRows": [
@@ -20,21 +20,49 @@ export default {
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.9602,
-			"max_win": 20000.0
+			"max_win": 25000.0
+		},
+		"ante": {
+			"cost": 3.0,
+			"feature": true,
+			"buyBonus": false,
+			"rtp": 0.9603,
+			"max_win": 25000.0
+		},
+		"power": {
+			"cost": 6.0,
+			"feature": true,
+			"buyBonus": false,
+			"rtp": 0.9604,
+			"max_win": 25000.0
 		},
 		"bonus": {
 			"cost": 100.0,
 			"feature": false,
 			"buyBonus": true,
 			"rtp": 0.9605,
-			"max_win": 20000.0
+			"max_win": 25000.0
 		},
-		"super_bonus": {
+		"round16": {
 			"cost": 250.0,
 			"feature": false,
 			"buyBonus": true,
+			"rtp": 0.9606,
+			"max_win": 25000.0
+		},
+		"draw": {
+			"cost": 500.0,
+			"feature": false,
+			"buyBonus": true,
+			"rtp": 0.9607,
+			"max_win": 25000.0
+		},
+		"semifinal": {
+			"cost": 1000.0,
+			"feature": false,
+			"buyBonus": true,
 			"rtp": 0.9608,
-			"max_win": 20000.0
+			"max_win": 25000.0
 		}
 	},
 	"paylines": {
@@ -2918,5 +2946,32 @@ export default {
 				}
 			]
 		]
+	},
+	"feature": {
+		"triggerCells": 5,
+		"freeSpins": 6,
+		"pointsPerStep": 12,
+		"spinsPerStep": 3,
+		"ladder": [
+			1,
+			2,
+			3,
+			5,
+			8,
+			12
+		],
+		"buyStartStep": {
+			"bonus": 0,
+			"round16": 1,
+			"semifinal": 3
+		},
+		"drawOdds": {
+			"0": 30.0,
+			"1": 30.0,
+			"2": 20.0,
+			"3": 12.0,
+			"4": 6.0,
+			"5": 2.01
+		}
 	}
 } as const;

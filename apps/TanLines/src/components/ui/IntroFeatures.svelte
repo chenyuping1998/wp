@@ -10,6 +10,7 @@
 	import assets from '../../game/assets';
 	import sceneLayout from '../../game/sceneLayout.json';
 	import { FEATURE_RULES, MAX_BLOCK } from '../../game/featureRules';
+	import { buyStart, type BuyKey } from '../../game/betModeMeta';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
 	import { gameRulesText } from '../../game/rulesText';
@@ -49,9 +50,10 @@
 	const src = (key: string) => (assets as unknown as Registry)[key]?.src ?? '';
 
 	// grouped the player's way (20.000 in de); Latin digits, no Lingui needed
-	const maxWin = lang === 'en' ? (config.betModes?.base?.max_win ?? 20000).toLocaleString('en-US') : numberIn(lang, config.betModes?.base?.max_win ?? 20000);
+	const maxWin = lang === 'en' ? config.betModes.base.max_win.toLocaleString('en-US') : numberIn(lang, config.betModes.base.max_win);
 	const lineCount = Object.keys(config.paylines).length;
-	const buyCost = (key: 'bonus' | 'super_bonus') => config.betModes[key].cost;
+	// 1,000×, not 1000×: grouped the player's way like every other figure here
+	const buyCost = (key: BuyKey) => (lang === 'en' ? config.betModes[key].cost.toLocaleString('en-US') : numberIn(lang, config.betModes[key].cost));
 	const ladder = FEATURE_RULES.ladder
 		.slice(1)
 		.map((m) => `×${m}`)
@@ -65,14 +67,17 @@
 		plus: FEATURE_RULES.spinsPerStep,
 		ladder,
 		b1: buyCost('bonus'),
-		b2: buyCost('super_bonus'),
-		sm: FEATURE_RULES.superStartMult,
-		ss: FEATURE_RULES.superSpins,
+		b2: buyCost('round16'),
+		b3: buyCost('draw'),
+		b4: buyCost('semifinal'),
+		m2: buyStart('round16')!.mult,
+		m4: buyStart('semifinal')!.mult,
+		top: FEATURE_RULES.ladder.at(-1)!,
 	};
 	const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name as keyof typeof vars]) : m));
 
-	// Four of five. A judgement, not a computed figure: a 20,000× cap with the
-	// top hit near 1 in 13.3 million in the base game (math 2026-11-09 run).
+	// Four of five. A judgement, not a computed figure: a 25,000× cap (math
+	// tan_lines v1, 12-16) on a 6×6 board with an SD of about 26 in base play.
 	const VOLATILITY = 4;
 	const VOLATILITY_MAX = 5;
 
@@ -101,7 +106,7 @@
 			// has no locale yet while this card is up (it threw in zh, 2026-11-11)
 			plate: tx('introBuyTitle', T.buyBonusName.toUpperCase()),
 			title: tx('introBuyTitle', T.buyBonusName.toUpperCase()),
-			body: tx('introBuy', fill(`FREE GAME for {b1}× your ${T.bet}, or SUPER FREE GAME for {b2}× — it starts at ×{sm} with {ss} spins.`), vars),
+			body: tx('introBuy', fill('QUALIFIER {b1}× · ROUND OF 16 {b2}× from ×{m2} · SEMIFINAL {b4}× from ×{m4} · DRAW {b3}×, a mystery start up to ×{top}.'), vars),
 		},
 	];
 
