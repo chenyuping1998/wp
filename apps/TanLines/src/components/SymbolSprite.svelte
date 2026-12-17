@@ -12,6 +12,7 @@
 	import { getSymbolLandMotion, LAND_MS } from '../game/symbolLandMotion';
 	import { idlePhase, idleScale } from '../game/idleBreathe';
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
+	import { cardKey, CARD_SHARE } from '../game/symbolCards';
 
 	type Props = {
 		x?: number;
@@ -112,6 +113,10 @@
 	const width = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const height = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
 	const blur = $derived(Math.max(0, Math.min(1, props.blur ?? 0)));
+	// 12-17 (C7): the cell's painted card (game/symbolCards.ts) under a bare letter or the Scatter. It drops with the
+	// landing and dims with the board, never sways or acts: the letter idles on it.
+	const card = $derived(cardKey(props.symbolName));
+	const CARD = SYMBOL_SIZE * CARD_SHARE;
 	const focusScale = $derived(props.focus?.scale ?? 1);
 
 	// ── idle breath ────────────────────────────────────────────────────────────
@@ -227,6 +232,12 @@
 		y={(props.y ?? 0) + landing.dy * SYMBOL_SIZE * weight}
 		rotation={landing.rotation * weight}
 	>
+		<!-- 12-17: always-mounted container so the card stays UNDER the art (Fishnet FG book 13267) -->
+		<Container>
+			{#if card}
+				<Sprite anchor={0.5} key={card} width={CARD * at(landing.scaleX)} height={CARD * at(landing.scaleY)} />
+			{/if}
+		</Container>
 		<!-- dust, shockwave, converging stars: drawn behind the symbol -->
 		{#each landing.overlays.filter((o) => o.behind) as overlay, i (i)}
 			<Sprite
@@ -304,6 +315,11 @@
 		anticipation lift stay on the Container so they apply to whichever of the
 		two it drew.
 	-->
+	<Container>
+		{#if card}
+			<Sprite x={props.x} y={props.y} anchor={0.5} key={card} width={CARD * focusScale} height={CARD * focusScale} alpha={dimAlpha} tint={dimTint} />
+		{/if}
+	</Container>
 	<Container
 		x={(props.x ?? 0) + (idling ? idle.dx * SYMBOL_SIZE : 0)}
 		y={(props.y ?? 0) + (idling ? idle.dy * SYMBOL_SIZE : 0)}

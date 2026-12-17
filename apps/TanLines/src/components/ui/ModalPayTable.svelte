@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { cardKey } from '../../game/symbolCards';
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateUrlDerived } from 'state-shared';
@@ -11,7 +12,7 @@
 	import { gameRulesText } from '../../game/rulesText';
 	import { FEATURE_RULES } from '../../game/featureRules';
 
-	type PayRow = { name: string; img: string; label: string; pays: { count: number; value: number }[] };
+	type PayRow = { name: string; img: string; card: string; label: string; pays: { count: number; value: number }[] };
 
 	const SYMBOL_ASSET: Record<string, keyof typeof assets> = {
 		H1: 'hmH1',
@@ -99,7 +100,10 @@
 			const [count, value] = Object.entries(entry)[0];
 			return { count: Number(count), value: Number(value) };
 		});
-		return { name, img: imgSrc(name), label: G.symbols[name as keyof typeof G.symbols] ?? name, pays };
+		// 12-17 (C7): a bare letter or the Scatter on its painted board card, as on the board (game/symbolCards.ts)
+		const key = cardKey(name);
+		const card = key ? ((assets as Record<string, { src?: string }>)[key]?.src ?? '') : '';
+		return { name, img: imgSrc(name), card, label: G.symbols[name as keyof typeof G.symbols] ?? name, pays };
 	});
 </script>
 
@@ -114,7 +118,7 @@
 					<div class="wp-row" style="animation-delay: {i * 50}ms">
 						<div class="wp-symbol">
 							{#if row.img}
-								<div class="wp-symbol-glow">
+								<div class="wp-symbol-glow" class:carded={!!row.card} style:background-image={row.card ? `url(${row.card})` : undefined}>
 									<img src={row.img} alt={row.label} />
 								</div>
 							{/if}
@@ -387,6 +391,13 @@
 			opacity: 0;
 			transition: opacity 0.3s ease;
 		}
+	}
+
+	/* 12-17: the board card behind a letter / the Scatter, at the board's share (0.94 of the cell) */
+	.wp-symbol-glow.carded {
+		background-size: 94% 94%;
+		background-position: center;
+		background-repeat: no-repeat;
 	}
 
 	.wp-row:hover .wp-symbol-glow {

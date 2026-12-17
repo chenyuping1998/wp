@@ -1,4 +1,7 @@
-/** Settled-board motion. Rigid props keep their shape; acts use their real pivot.
+/** Settled-board motion. 12-17 Tan Lines (house-rules C7): the lows move the bare letter on a still card within
+ * Bounty's amounts (squash <= 6 %, turn <= 4.3 deg, hop <= 4 %, squeeze <= 9 %, every 5-8 s); the person and WILD cards
+ * are whole opaque paintings, so they only rock a little (the acts are the C1b frame acts).
+ * Rigid props keep their shape; acts use their real pivot.
  * All periods divide the shared 520s clock, including at wrap-around. */
 export type IdleFrame = {
   dx: number;
@@ -34,27 +37,27 @@ export const IDLE_SPECS: Record<string, Spec> = {
     cycleMs: 6500,
     actMs: 1200,
     frame: (u, l) =>
-      pivot(0.024 * Math.sin(TAU * l) + 0.105 * ring(u, 3), -0.31),
-  }, // keys hang from their ring
+      pivot(0.012 * Math.sin(TAU * l) + 0.04 * ring(u, 3), 0.4),
+  }, // card rocks on its foot (12-17: whole opaque card, C7 calm; the act is C1b frames)
   H2: {
     loopMs: 4000,
     cycleMs: 5200,
     actMs: 850,
     frame: (u, l) => ({
-      ...pivot(0.018 * Math.sin(TAU * l) + 0.085 * ring(u, 6), -0.18),
-      dx: 0.036 * ring(u, 4),
+      ...pivot(0.01 * Math.sin(TAU * l) + 0.035 * ring(u, 4), 0.4),
+      dy: -0.02 * bell(u),
     }),
-  }, // short metal rattle
+  }, // a little hop (12-17: whole card, C7 calm)
   H3: {
     loopMs: 5200,
     cycleMs: 8000,
     actMs: 1000,
     frame: (u, l) => ({
       ...pivot(0.04 * ring(u, 3), 0.24),
-      dx: 0.041 * bell(u),
+      dx: 0.02 * bell(u),
       dy: -0.004 * Math.sin(TAU * l) - 0.009 * ring(u, 4),
     }),
-  }, // heavy tin tips on its base
+  }, // leans on its base (12-17: halved)
   H4: {
     loopMs: 4000,
     cycleMs: 6500,
@@ -64,32 +67,33 @@ export const IDLE_SPECS: Record<string, Spec> = {
       ...pivot(0.022 * ring(u, 3), 0.22),
       dy: -0.003 * Math.sin(TAU * l),
     }),
-  }, // hot mug, steam curls
+  }, // slow rock
   W: {
     loopMs: 4000,
     cycleMs: 4000,
     actMs: 900,
     frame: (u, l) => ({
-      ...pivot(0.09 * ring(u, 2), 0.18),
-      dy: -0.036 * bell(u) + 0.003 * Math.sin(TAU * l),
+      ...pivot(0.04 * ring(u, 2), 0.3),
+      dy: -0.025 * bell(u) + 0.003 * Math.sin(TAU * l),
     }),
-  }, // cap lifts at its brim
+  }, // gold card lifts (12-17: C7 calm)
   S: {
     loopMs: 5200,
     cycleMs: 8000,
     actMs: 1050,
     frame: (u, l) => ({
-      dx: 0.037 * ring(u, 8),
-      scaleX: 1 + 0.004 * Math.sin(TAU * l),
+      rotation: 0.05 * ring(u, 3),
+      scaleX: 1 + 0.05 * bell(u) + 0.004 * Math.sin(TAU * l),
+      scaleY: 1 + 0.05 * bell(u) + 0.004 * Math.sin(TAU * l),
     }),
-  }, // cell gate rattles sideways
+  }, // starburst swells and twists on its card
   L1: {
     loopMs: 4000,
     cycleMs: 6500,
     actMs: 900,
     frame: (u, l) => ({
       rotation: 0.025 * ring(u, 4),
-      scaleX: 1 - 0.065 * bell(u) + 0.008 * Math.sin(TAU * l),
+      scaleX: 1 - 0.055 * bell(u) + 0.008 * Math.sin(TAU * l),
       dy: -0.009 * ring(u, 2),
     }),
   },
@@ -110,7 +114,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     cycleMs: 6500,
     actMs: 1100,
     frame: (u, l) => ({
-      rotation: 0.11 * ring(u, 2),
+      rotation: 0.07 * ring(u, 2),
       scaleX: 1 - 0.06 * bell(u) + 0.005 * Math.sin(TAU * l),
     }),
   },
@@ -119,7 +123,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     cycleMs: 8000,
     actMs: 1000,
     frame: (u, l) => ({
-      ...pivot(-0.085 * ring(u, 3), 0.2),
+      ...pivot(-0.07 * ring(u, 3), 0.2),
       dy: -0.012 * bell(u),
       scaleY: 1 + 0.006 * Math.sin(TAU * l),
     }),

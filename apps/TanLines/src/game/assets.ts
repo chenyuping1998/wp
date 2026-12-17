@@ -62,42 +62,42 @@ export default {
 	// ── symbols (sprites/wildAlchemy/symbols) ───────────────────────────────
 	hmH1: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/h1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/h1.png', import.meta.url).href,
 		preload: true,
 	},
 	hmH2: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/h2.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/h2.png', import.meta.url).href,
 		preload: true,
 	},
 	hmH3: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/h3.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/h3.png', import.meta.url).href,
 		preload: true,
 	},
 	hmH4: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/h4.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/h4.png', import.meta.url).href,
 		preload: true,
 	},
 	hmL1: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/l1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/l1.png', import.meta.url).href,
 		preload: true,
 	},
 	hmL2: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/l2.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/l2.png', import.meta.url).href,
 		preload: true,
 	},
 	hmL3: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/l3.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/l3.png', import.meta.url).href,
 		preload: true,
 	},
 	hmL4: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/l4.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/l4.png', import.meta.url).href,
 		preload: true,
 	},
 	hmW: {
@@ -112,9 +112,12 @@ export default {
 	waWH2: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h2.png', import.meta.url).href, preload: true },
 	waWH3: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h3.png', import.meta.url).href, preload: true },
 	waWH4: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemy/symbols/w_h4.png', import.meta.url).href, preload: true },
+	// 12-17 (C7): the dark painted card under the bare letters and the Scatter (game/symbolCards.ts), plain and lit
+	tlCardLow: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/card_low.png', import.meta.url).href, preload: true },
+	tlCardLowLit: { type: 'sprite', src: new URL('../../assets/sprites/tanLines/symbols/card_low_lit.png', import.meta.url).href, preload: true },
 	hmS: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemy/symbols/s.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/tanLines/symbols/s.png', import.meta.url).href,
 		preload: true,
 	},
 

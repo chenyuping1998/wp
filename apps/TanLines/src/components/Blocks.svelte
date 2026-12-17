@@ -32,6 +32,7 @@
 	import { Container, Rectangle, Sprite } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
+	import { cardKey } from '../game/symbolCards';
 	import BoardMask from './BoardMask.svelte';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, symbolInfoOf } from '../game/constants';
@@ -79,6 +80,9 @@
 	const assetKeyOf = (symbol: RawSymbol) => symbolInfoOf(symbol).static.assetKey;
 	// a big WILD overflows its block a little, like the 1x1 WILD overflows its cell
 	const fitOf = (symbol: RawSymbol) => (symbol.name === 'W' ? 1.03 : 0.985);
+	// 12-17 (C7): a big low (a bare letter) or Scatter sits on the painted low card, as its 1x1 does. Always mounted and
+	// switched by `visible` so it can never be appended above the letter.
+	const blockCard = (symbol: RawSymbol) => cardKey(symbol.name);
 
 	const reelsAtRest = (list: Block[]) =>
 		list.every((block) =>
@@ -313,6 +317,15 @@
 					</Container>
 					<Container x={block.reel * SYMBOL_SIZE} y={block.row * SYMBOL_SIZE + dy}>
 						<Sprite
+							key={blockCard(block.symbol) ?? 'tlCardLow'}
+							visible={!!blockCard(block.symbol)}
+							anchor={0.5}
+							x={span * 0.5}
+							y={span * 0.5}
+							width={span * 0.985}
+							height={span * 0.985}
+						/>
+						<Sprite
 							key={assetKeyOf(block.symbol)}
 							anchor={0.5}
 							x={span * 0.5}
@@ -332,6 +345,15 @@
 			</Container>
 			<Container label="wide-reel-cards">
 				{#each arriving?.cards ?? [] as card (card.key)}
+					<Sprite
+						key={blockCard(card.symbol) ?? 'tlCardLow'}
+						visible={!!blockCard(card.symbol)}
+						anchor={0.5}
+						x={card.x + card.size * 0.5}
+						y={card.y + card.size * 0.5}
+						width={card.size * 0.985}
+						height={card.size * 0.985}
+					/>
 					<Sprite
 						key={assetKeyOf(card.symbol)}
 						anchor={0.5}

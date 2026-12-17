@@ -10,6 +10,7 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { getSymbolWinMotion, HOLD_MS } from '../game/symbolWinMotion';
 	import SymbolArt from './SymbolArt.svelte';
+	import { cardKey, CARD_SHARE } from '../game/symbolCards';
 
 	type Props = {
 		x?: number;
@@ -208,7 +209,8 @@
 	// starts to look like a second Neon Frame, and the brackets keep the symbol's
 	// own silhouette readable at 132px.
 	const ARM = SYMBOL_SIZE * 0.2;
-	const RADIUS = SYMBOL_SIZE * 0.08;
+
+	const winCard = $derived(cardKey(props.symbolName, true));
 
 	const corners = [
 		[-1, -1],
@@ -230,16 +232,11 @@
   Spine skeletons.
 -->
 <Container x={props.x} y={props.y}>
-	<!-- Cell wash, BEHIND the symbol: the cell lighting up, not a light on it -->
-	<Graphics
-		draw={(g) => {
-			g.clear();
-			g.roundRect(-HALF, -HALF, HALF * 2, HALF * 2, RADIUS);
-			g.fill({ color: MARK, alpha: 0.06 + 0.1 * pulse });
-			g.roundRect(-HALF, -HALF, HALF * 2, HALF * 2, RADIUS);
-			g.stroke({ width: 2, color: MARK, alpha: 0.22 + 0.3 * pulse });
-		}}
-	/>
+	<!-- 12-17 (C7, A21): the cell lights as its painted card, brighter (game/symbolCards.ts), BEHIND the symbol. The
+	     code-drawn wash this replaced was a rounded rectangle; the person and WILD cards are opaque and cover the cell. -->
+	{#if winCard}
+		<Sprite key={winCard} anchor={0.5} width={SYMBOL_SIZE * CARD_SHARE} height={SYMBOL_SIZE * CARD_SHARE} />
+	{/if}
 	<!--
 		The symbol itself moves; the bracket and the wash do not. Keeping the
 		marker still is what lets the motion read as the symbol reacting rather
