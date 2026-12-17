@@ -1,5 +1,5 @@
 {
-	"_doc": "Tan Lines backdrop composition (batch D, 12-17; art/2026-12-17-batch1/tools/export_D.py). Plate coordinates on the 1920x1080 canvas. The board covers plate x 535-1385 in every landscape window (it is height-limited, the plate is height-fitted); the visible left strip starts at x 28 (16:9) / 121 (16:10) / 261 (4:3), the right strip ends at 1892 / 1800 / 1659; the cast stands at ~1460-1770 from y ~170 down. Portrait shows x 717-1201: sky y 15-282 above the board (logo left, cast right; FG: the HUD block left), sand y 717-885 below it. FG keeps the left strip clear (the ladder column, 12-17 option B): its only life there is the floodlight glow at the far edge. under: drawn below the cast-band wash (anything that passes behind the cast is knocked back with the plate). wash: the wash colour of the scene. Object PNGs are 1.5x their plate size; s scales the native PNG. ax/ay = anchor (the pivot for swing/flutter). only: 'land' | 'port'. Motions: components/SceneLife.svelte (drift = clouds, fly = gull, burst = fireworks, crowd = stand cheering, halo = floodlight).",
+	"_doc": "Tan Lines backdrop composition (batch D, 12-17; art/2026-12-17-batch1/tools/export_D.py). Plate coordinates on the 1920x1080 canvas. The board covers plate x 535-1385 in every landscape window (it is height-limited, the plate is height-fitted); the visible left strip starts at x 28 (16:9) / 121 (16:10) / 261 (4:3), the right strip ends at 1892 / 1800 / 1659; the cast stands at ~1460-1770 from y ~170 down. Portrait shows x 717-1201: sky y 15-282 above the board (logo left, cast right; FG: the HUD block left), sand y 717-885 below it. FG keeps the left strip clear (the ladder column, 12-17 option B): its only life there is the floodlight glow at the far edge. under: drawn below the cast-band wash (anything that passes behind the cast is knocked back with the plate). wash: the wash colour of the scene. Object PNGs are 1.5x their plate size; s scales the native PNG. ax/ay = anchor (the pivot for swing/flutter). only: 'land' | 'port'. Motions: components/SceneLife.svelte (drift = clouds, fly = gull, burst = fireworks, crowd = stand cheering, halo = floodlight). maxCrop: the layer is left out where the cover fit crops more than that off its side (4:3: the left pennant would show cut at the edge, the moon sits behind the logo).",
 	"mg": {
 		"base": "waSceneMgBase",
 		"edgeAnchor": false,
@@ -181,7 +181,8 @@
 				"ax": 0.5,
 				"ay": 1,
 				"s": 0.6,
-				"only": "land"
+				"only": "land",
+				"maxCrop": 200
 			},
 			{
 				"key": "tlSceneMgFlagCoral",
@@ -195,7 +196,8 @@
 					"type": "flutter",
 					"period": 0.9,
 					"phase": 0.2
-				}
+				},
+				"maxCrop": 200
 			},
 			{
 				"key": "tlSceneMgPole",
@@ -379,7 +381,8 @@
 					"type": "glow",
 					"period": 5,
 					"tint": 16774104
-				}
+				},
+				"maxCrop": 200
 			},
 			{
 				"key": "tlSceneFgStar4",
@@ -528,10 +531,10 @@
 					],
 					"zones": [
 						[
-							760,
-							30,
-							1160,
-							120
+							970,
+							20,
+							1050,
+							70
 						]
 					],
 					"count": 1,
@@ -540,8 +543,8 @@
 						6
 					],
 					"s": [
-						0.32,
-						0.45
+						0.22,
+						0.3
 					],
 					"dur": 2.6
 				}

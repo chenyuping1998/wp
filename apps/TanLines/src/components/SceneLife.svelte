@@ -78,7 +78,10 @@
 	};
 	// under: drawn below the cast-band wash (the backdrop behind the cast is
 	// knocked back with the plate). fx: mirrored.
-	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; under?: boolean; fx?: boolean; motion?: Motion };
+	// maxCrop: left out when the cover fit crops more than this (plate px) off
+	// its side — a narrow (4:3) screen, where the object would sit cut at the
+	// edge or behind the logo.
+	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; under?: boolean; fx?: boolean; maxCrop?: number; motion?: Motion };
 	// wash: the cast-band wash colour (default paper)
 	type Scene = { base: string; edgeAnchor?: boolean; wash?: number; layers: Layer[] };
 	const SCENES = layout as unknown as Record<SceneName, Scene>;
@@ -215,6 +218,7 @@
 		scene.layers.forEach((layer, index) => {
 			const only = layer.only ?? 'both';
 			if (only !== 'both' && only !== orient) return;
+			if (layer.maxCrop !== undefined && ((layer.x ?? 0) < 960 ? crop.l : crop.r) > layer.maxCrop) return;
 			const m = layer.motion;
 			const kind = m?.type ?? 'static';
 			const seed = index * 7.13 + (props.scene === 'fg' ? 101 : 0);
