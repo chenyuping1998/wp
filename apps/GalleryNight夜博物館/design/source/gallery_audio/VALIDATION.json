@@ -222,108 +222,108 @@
       "sources": 4
     },
     "feature_bell": {
-      "duration": 2.716734693877551,
+      "duration": 2.7,
       "true_peak_db": -7.1961870558817935,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -27.378496264068435,
+      "rms_dbfs": -27.351661291748407,
       "sources": 3
     },
     "fs_intro": {
-      "duration": 3.3668934240362813,
+      "duration": 3.3439909297052153,
       "true_peak_db": -7.819691782772173,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -26.60754627692222,
+      "rms_dbfs": -26.577903705047333,
       "sources": 7
     },
     "fs_outro": {
-      "duration": 3.297233560090703,
+      "duration": 3.2919954648526075,
       "true_peak_db": -7.226889549294792,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -28.26950185546757,
+      "rms_dbfs": -28.26259705087514,
       "sources": 7
     },
     "reel_tension": {
-      "duration": 2.5309750566893423,
+      "duration": 2.52,
       "true_peak_db": -17.628728766605917,
-      "tail_dbfs": -108.78669157064789,
-      "rms_dbfs": -31.429996847817982,
+      "tail_dbfs": -83.41873114259693,
+      "rms_dbfs": -31.411123472753584,
       "sources": 2,
       "loop_jump": 0.0009142080671153963,
       "loop_end": 2.4
     },
     "transition": {
-      "duration": 2.066575963718821,
+      "duration": 2.059002267573696,
       "true_peak_db": -5.372603288889044,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -29.304862712865962,
+      "rms_dbfs": -29.288917567662235,
       "sources": 4
     },
     "win_cap": {
-      "duration": 3.7384126984126986,
+      "duration": 3.7250113378684806,
       "true_peak_db": -4.411146103173917,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -23.17332377785401,
+      "rms_dbfs": -23.15772695686119,
       "sources": 9
     },
     "win_tier_big": {
-      "duration": 1.6021768707482993,
+      "duration": 1.6,
       "true_peak_db": -4.552240073439664,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -22.51957967624216,
+      "rms_dbfs": -22.513675043419063,
       "sources": 3
     },
     "win_tier_epic": {
-      "duration": 3.622312925170068,
+      "duration": 3.6,
       "true_peak_db": -2.1254981449044426,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -19.593846343239093,
+      "rms_dbfs": -19.56701177375855,
       "sources": 9
     },
     "win_tier_max": {
-      "duration": 4.620770975056689,
+      "duration": 4.6,
       "true_peak_db": -1.4833613542167403,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -18.682158909479554,
+      "rms_dbfs": -18.66259250148246,
       "sources": 10
     },
     "win_tier_mega": {
-      "duration": 2.9024943310657596,
+      "duration": 2.9,
       "true_peak_db": -2.900912150444486,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -20.56130552251396,
+      "rms_dbfs": -20.557571528545665,
       "sources": 7
     },
     "win_tier_super": {
-      "duration": 2.2058956916099772,
+      "duration": 2.2,
       "true_peak_db": -4.429333020614771,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -21.55302162714213,
+      "rms_dbfs": -21.54139847627836,
       "sources": 5
     },
     "amb_scene": {
-      "duration": 4.133151927437642,
+      "duration": 4.12,
       "true_peak_db": -13.06927457694367,
-      "tail_dbfs": -111.0511888065235,
-      "rms_dbfs": -30.22413292856035,
+      "tail_dbfs": -76.13640972701093,
+      "rms_dbfs": -30.21029209930885,
       "sources": 1,
       "loop_jump": 0.010712392628192902,
       "loop_end": 4.0
     },
     "bgm_base": {
-      "duration": 51.57151927437642,
+      "duration": 51.54857142857143,
       "true_peak_db": -3.627862193477354,
       "tail_dbfs": -240.0,
-      "rms_dbfs": -22.89450671922966,
+      "rms_dbfs": -22.892573424379776,
       "sources": 7,
       "loop_jump": 0.03273411840200424,
       "loop_end": 51.42857142857143,
-      "integrated_lufs": -20.16
+      "integrated_lufs": -20.15
     },
     "bgm_feature": {
-      "duration": 41.67981859410431,
+      "duration": 41.65845804988662,
       "true_peak_db": -4.069922056904419,
-      "tail_dbfs": -240.0,
-      "rms_dbfs": -22.778400504374353,
+      "tail_dbfs": -127.0645837515138,
+      "rms_dbfs": -22.776173941106606,
       "sources": 8,
       "loop_jump": 0.023073744028806686,
       "loop_end": 41.53845804988662,
