@@ -157,7 +157,7 @@
 	let idleWindowPrev = -1, idleWindowOk = false;
 	const idleActT = $derived.by(() => {
 		const spec = IDLE_SPECS[props.symbolName ?? ''];
-		const ms = idling && props.cell && spec && idle.actU >= 0 ? idle.actU * spec.actMs : -1;
+		const ms = idling && props.cell && spec?.frames && idle.actU >= 0 ? idle.actU * spec.actMs : -1;
 		if (ms >= 0 && idleWindowPrev < 0) idleWindowOk = ms < 100 && untrack(() => stateXstateDerived.isIdle());
 		idleWindowPrev = ms;
 		return ms >= 0 && idleWindowOk ? ms : -1;

@@ -20,6 +20,8 @@ type Spec = {
   actMs: number;
   frame: (u: number, l: number) => Partial<IdleFrame>;
   overlay?: boolean;
+  /** the act window plays the symbol's hand-drawn act (game/symbolFrameAct.ts, C1b): SymbolSprite draws it */
+  frames?: boolean;
 };
 const TAU = Math.PI * 2;
 const bell = (u: number) => (u < 0 ? 0 : Math.sin(Math.PI * u) ** 2);
@@ -33,6 +35,7 @@ const pivot = (r: number, py: number) => ({
 });
 export const IDLE_SPECS: Record<string, Spec> = {
   H1: {
+    frames: true,
     loopMs: 3250,
     cycleMs: 6500,
     actMs: 1200,
@@ -40,6 +43,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
       pivot(0.012 * Math.sin(TAU * l) + 0.04 * ring(u, 3), 0.4),
   }, // card rocks on its foot (12-17: whole opaque card, C7 calm; the act is C1b frames)
   H2: {
+    frames: true,
     loopMs: 4000,
     cycleMs: 5200,
     actMs: 850,
@@ -49,6 +53,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     }),
   }, // a little hop (12-17: whole card, C7 calm)
   H3: {
+    frames: true,
     loopMs: 5200,
     cycleMs: 8000,
     actMs: 1000,
@@ -59,6 +64,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     }),
   }, // leans on its base (12-17: halved)
   H4: {
+    frames: true,
     loopMs: 4000,
     cycleMs: 6500,
     actMs: 1400,
@@ -69,6 +75,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     }),
   }, // slow rock
   W: {
+    frames: true,
     loopMs: 4000,
     cycleMs: 4000,
     actMs: 900,
@@ -78,6 +85,7 @@ export const IDLE_SPECS: Record<string, Spec> = {
     }),
   }, // gold card lifts (12-17: C7 calm)
   S: {
+    frames: true,
     loopMs: 5200,
     cycleMs: 8000,
     actMs: 1050,
