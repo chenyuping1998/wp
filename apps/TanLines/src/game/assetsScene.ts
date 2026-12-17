@@ -47,7 +47,6 @@ export default {
 	// ── frames ──────────────────────────────────────────────────────────────
 	waBoardFrame: scene(new URL('../../assets/sprites/tanLinesHud/board.png', import.meta.url).href),
 	waBlockFrameMerge: scene(new URL('../../assets/sprites/tanLinesHud/block_frame_merge.png', import.meta.url).href),
-	waBlockFrameStopped: scene(new URL('../../assets/sprites/wildAlchemyScene/frames/block_frame_stopped_silver.png', import.meta.url).href),
 
 	// ── brand ───────────────────────────────────────────────────────────────
 	waLogo: scene(new URL('../../assets/sprites/tanLinesHud/logo.png', import.meta.url).href),

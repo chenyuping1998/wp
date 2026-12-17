@@ -23,14 +23,9 @@ export default {
 	// FG intro / outro card (FreeSpinAnimation.svelte)
 	waPanel: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/panel.png', import.meta.url).href },
 
-	// ── old bet bar art still read elsewhere: the buy plate (IntroFeatures' buy panel), the spin roundel and four
-	// menu icons (BarIcon, the rules page's controls guide). The bar itself draws game/barKit.ts (12-17).
+	// ── the buy plate is still read by IntroFeatures' buy panel. The bar and the rules page's controls guide
+	// (BarIcon) draw game/barKit.ts (12-17).
 	waUiBuy: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/buy_plate.png', import.meta.url).href, preload: true },
-	waUiSpin: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/spin_plate.png', import.meta.url).href, preload: true },
-	waIconSettings: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_settings.png', import.meta.url).href, preload: true },
-	waIconInfo: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_info.png', import.meta.url).href, preload: true },
-	waIconPayTable: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_payTable.png', import.meta.url).href, preload: true },
-	waIconSoundOn: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_soundOn.png', import.meta.url).href, preload: true },
 
 	// ── big-win scenes (Win.svelte / BigWinFx): one beach plate per tier and that tier's player — wind-up and strike
 	// frames and her own ball (art batch E 12-17, tools/export_E.py; players Stone 12-17)
