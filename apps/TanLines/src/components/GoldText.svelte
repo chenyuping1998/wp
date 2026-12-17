@@ -93,7 +93,9 @@
 			onresize={(sizes) => (measuredWidth = sizes.width)}
 			style={{
 				...base,
-				fill: props.fill ?? [0xf6ecd2, 0xe2b866, 0xc8973a],
+				// one colour. pixi 8.8 reads a number array as 0-1 RGB, so the old default [0xf6ecd2, 0xe2b866, 0xc8973a]
+				// clamped to pure white: white is what every caller without a fill has always shown (12-17 made explicit)
+				fill: Array.isArray(props.fill) ? props.fill[0] : (props.fill ?? 0xffffff),
 				stroke: { color: props.stroke ?? 0x3b2a1a, width: Math.max(2, props.fontSize * 0.09) },
 				dropShadow: { color: 0x1a120a, blur: Math.max(3, props.fontSize * 0.1), distance: Math.max(1.5, props.fontSize * 0.04), angle: Math.PI / 6, alpha: 0.9 },
 			}}
@@ -102,7 +104,7 @@
 			anchor={props.anchor ?? 0.5}
 			y={-bevel * 0.55}
 			text={String(props.text)}
-			style={{ ...base, fill: [0xffffff, 0xfff6dc, 0xfff6dc], stroke: { color: 0x000000, width: 0 } }}
+			style={{ ...base, fill: 0xffffff, stroke: { color: 0x000000, width: 0 } }}
 			alpha={0.25}
 		/>
 	{/if}
