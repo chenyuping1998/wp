@@ -398,7 +398,8 @@
 
 			flash.alpha = pose.flash;
 
-			sheen.visible = pose.sheen >= 0;
+			// the white sweep over a winning symbol was removed (2026-11-14); the acts move the symbol itself
+			sheen.visible = false;
 			if (sheen.visible) {
 				sheenPositions.set(positions);
 				sheenGeometry.getBuffer('aPosition').update();

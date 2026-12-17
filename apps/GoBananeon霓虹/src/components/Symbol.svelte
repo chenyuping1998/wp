@@ -5,6 +5,9 @@
 	import SymbolSprite from './SymbolSprite.svelte';
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import SymbolMeshWin from './SymbolMeshWin.svelte';
+	import SymbolFlipWin, { hasFlipWin } from './SymbolFlipWin.svelte';
+	import { getContextApp } from 'pixi-svelte';
+	import SymbolWinOverlay from './SymbolWinOverlay.svelte';
 	import { MESH_WINS, MESH_LANDS, S_LANDS, MESH_IDLES } from '../game/meshWin';
 	import { idleCells } from '../game/idleDirector';
 	import { untrack } from 'svelte';
@@ -41,7 +44,11 @@
 	const isWin = $derived(props.state === 'win');
 	// Symbols whose win is a deforming mesh (game/meshWin/*), the GoBananubis
 	// method. The rest keep GB100's win moves (SymbolWinAnim) until they get one.
-	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// A Blender-rendered act built from the symbol's own art (wp/tools/blender-fx/acts_neon.py / acts_alchemy.py)
+	// takes over from the mesh act whenever its atlas is loaded; the mesh act stays as the fallback.
+	const flipApp = getContextApp();
+	const isFlipWin = $derived(isWin && hasFlipWin(flipApp.stateApp.loadedAssets, props.rawSymbol.name));
+	const isMeshWin = $derived(isWin && !isFlipWin && props.rawSymbol.name in MESH_WINS);
 	// The dynamite's landing is a mesh too (meshWin/landB.ts): the bundle hits
 	// and squashes, the fuse whips and fizzes. SymbolMeshWin plays any spec;
 	// this one reports the land complete instead of a win.
@@ -64,6 +71,7 @@
 	// the sprite, exactly as the bomb's landing does, and hands back to the
 	// sprite at rest.
 	let idleAct = $state<number | null>(null);
+	let idleKey = $state('');
 	let idleId = 0;
 	let idleTimer: ReturnType<typeof setTimeout> | undefined;
 	const canIdle = $derived(
@@ -90,6 +98,7 @@
 				if (untrack(() => idleAct) !== null) return false;
 				const mine = ++idleId;
 				idleAct = mine;
+				idleKey = name;
 				// a backstop: the act reports its own end (oncomplete below)
 				clearTimeout(idleTimer);
 				idleTimer = setTimeout(() => {
@@ -104,6 +113,35 @@
 		};
 	});
 	const endIdle = () => (idleAct = null);
+	/** play one of this cell's own acts now (false if it is already acting) */
+	const startOwn = (key: string) => {
+		if (idleAct !== null || !(key in MESH_IDLES)) return false;
+		const mine = ++idleId;
+		idleAct = mine;
+		idleKey = key;
+		clearTimeout(idleTimer);
+		idleTimer = setTimeout(() => {
+			if (idleAct === mine) idleAct = null;
+		}, MESH_IDLES[key].durationMs + 400);
+		return true;
+	};
+	// THE SCATTER AFTER IT LANDS (meshWin/idles.ts 'S:after' / 'S:wait'; user 2026-11-15). As soon as a Scatter
+	// has settled it acts once, then a few more times while it stays on the board, each rest longer than the
+	// last, and then it is the director's like any other cell. Never under a win presentation.
+	const S_WAITS = [3200, 4600, 6500];
+	$effect(() => {
+		if (!canIdle || props.rawSymbol.name !== 'S') return;
+		let timer: ReturnType<typeof setTimeout>;
+		let n = -1;
+		const next = () => {
+			const key = n < 0 ? 'S:after' : 'S:wait';
+			if (!idleCells.isPresenting() && startOwn(key)) n++;
+			if (n < S_WAITS.length) timer = setTimeout(next, n < 0 ? 600 : S_WAITS[n]);
+		};
+		timer = setTimeout(next, 220);
+		return () => clearTimeout(timer);
+	});
+
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
@@ -117,6 +155,8 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if isFlipWin}
+		<SymbolFlipWin symbolName={props.rawSymbol.name} {oncomplete} />
 	{:else if isMeshWin}
 		<SymbolMeshWin
 			{symbolInfo}
@@ -127,12 +167,14 @@
 			y={0}
 			{oncomplete}
 		/>
+		<!-- the Blender overlay of what the act produces (waves, mist, fizz, vapour, arcs), on top of it -->
+		<SymbolWinOverlay symbolName={props.rawSymbol.name} />
 	{:else if isSprite && idleAct !== null && canIdle}
 		{#key idleAct}
 			<SymbolMeshWin
 				{symbolInfo}
 				symbolName={props.rawSymbol.name}
-				spec={MESH_IDLES[props.rawSymbol.name]}
+				spec={MESH_IDLES[idleKey] ?? MESH_IDLES[props.rawSymbol.name]}
 				showWinFrame={false}
 				x={0}
 				y={0}

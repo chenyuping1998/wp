@@ -1,0 +1,413 @@
+{
+  "kick": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+    "raw_file": "raw/kick.wav",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  "hat": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+    "raw_file": "raw/hat.wav",
+    "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+  },
+  "snare": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_f1.wav",
+    "raw_file": "raw/snare.wav",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2"
+  },
+  "keys": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+    "raw_file": "raw/keys.wav",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+  },
+  "marimba": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "raw_file": "raw/marimba.wav",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  "plucked": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+    "raw_file": "raw/plucked.wav",
+    "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+  },
+  "glass": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_glass_hit_01.ogg",
+    "raw_file": "raw/glass.ogg",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49"
+  },
+  "shards": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_glass_breaking_02.ogg",
+    "raw_file": "raw/shards.ogg",
+    "sha256": "35dcb1dc69338bad745e1cd56c676d04e4afb6687b9aa6d05ba83a255252747b"
+  },
+  "wood1": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_01.ogg",
+    "raw_file": "raw/wood1.ogg",
+    "sha256": "841caeb101eeaebcb88afed9cd64db0de1b00c7f3b06835daefaabc95b970337"
+  },
+  "wood2": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_02.ogg",
+    "raw_file": "raw/wood2.ogg",
+    "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+  },
+  "wood3": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_wood_hit_03.ogg",
+    "raw_file": "raw/wood3.ogg",
+    "sha256": "3b9f304e4de3a54624cfa9e2b2326cfe4c202d3e368dd899e7dacb0d0be78f57"
+  },
+  "bubble": {
+    "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+    "download_url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
+    "author": "Kenney (Kenney Vleugels)",
+    "license": "CC0-1.0",
+    "original_filename": "Audio/slime_000.ogg",
+    "raw_file": "raw/bubble.ogg",
+    "sha256": "480ee82b690136ea9db6966a3c3033356b8274752795c4e37afd6b6defcfacff"
+  },
+  "thrust": {
+    "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+    "download_url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
+    "author": "Kenney (Kenney Vleugels)",
+    "license": "CC0-1.0",
+    "original_filename": "Audio/thrusterFire_001.ogg",
+    "raw_file": "raw/thrust.ogg",
+    "sha256": "924636edc923fe4aab5829b69dc5dc1c5d659dec5739865434dabee752a3bb79"
+  },
+  "bass": {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "download_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "original_filename": "Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl3.wav",
+    "raw_file": "raw/bass.wav",
+    "sha256": "4f171206fec4a1e5ba8da274886f20f268775820fe821db7fb85a94c4bc7e79c"
+  },
+  "metal1": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_01.ogg",
+    "raw_file": "raw/metal1.ogg",
+    "sha256": "fcb2e28730c725b794af2e48c784ca933396cf5792f9e24869ed969ae4d888ed"
+  },
+  "metal2": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_02.ogg",
+    "raw_file": "raw/metal2.ogg",
+    "sha256": "e368991507cfb1ad84743fa64289bd8731acd1b8fa256db1612a30cd0c7d2725"
+  },
+  "metal3": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_03.ogg",
+    "raw_file": "raw/metal3.ogg",
+    "sha256": "9ae472059557118675f843f5a0a16eea20331d1d1ee2a60a1b4757580579f00f"
+  },
+  "metal4": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_04.ogg",
+    "raw_file": "raw/metal4.ogg",
+    "sha256": "9888a711535c4474f8599dbb427f591858ecf1a2fd77d1ed86e4234631d82e92"
+  },
+  "metal5": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_05.ogg",
+    "raw_file": "raw/metal5.ogg",
+    "sha256": "393a4e3c38aa1e3144fcc9972f68f25e38d1852e4793bbd9d0d88a467f319b6b"
+  },
+  "metal6": {
+    "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "download_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "original_filename": "bfh1_metal_hit_06.ogg",
+    "raw_file": "raw/metal6.ogg",
+    "sha256": "f571aff29262c66954900922cd70d1de25e0acd924c5d71c4536137d3659993b"
+  },
+  "lumina-charge": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/capacitor-charge-up.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.45,
+      "punch": 0.38,
+      "size": 0.48,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 0
+    },
+    "raw_file": "raw/lumina-charge.wav",
+    "sha256": "ebbbc729818b43021f289b5360bfe141b089a95e36e57e6ca458f70f44306178"
+  },
+  "lumina-beam-cut": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/beam-cutter-strike.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.19,
+      "punch": 0.63,
+      "size": 0.35,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 3
+    },
+    "raw_file": "raw/lumina-beam-cut.wav",
+    "sha256": "ce1246e3347e1da2dd3fe876e5b1b39976440b4deb788573e80a6174d34e5e00"
+  },
+  "lumina-arc-snap": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/electrical-arc-snap.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.20,
+      "punch": 0.40,
+      "size": 0.40,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": -3
+    },
+    "raw_file": "raw/lumina-arc-snap.wav",
+    "sha256": "77824c702c9ede03dba7c9c6a7df2cdf66fbb4c2dda79415642d76134203b753"
+  },
+  "lumina-fire": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/ion-blaster-shot.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.21,
+      "punch": 0.65,
+      "size": 0.44,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 2
+    },
+    "raw_file": "raw/lumina-fire.wav",
+    "sha256": "496bafbbb908c66e167315aa7b915da5ec36bf588c3cabdf26d0b26a9306ec6b"
+  },
+  "lumina-overload": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/prism-repeater-clear-energy-discharge.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.29,
+      "punch": 0.73,
+      "size": 0.56,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": -2
+    },
+    "raw_file": "raw/lumina-overload.wav",
+    "sha256": "02f856c82daf296f5e5565c886bbb8b42e9046b427633b05980ca32999ac6088"
+  },
+  "lumina-impact": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/bright-energy-impact-on-armor.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.26,
+      "punch": 0.58,
+      "size": 0.42,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 1
+    },
+    "raw_file": "raw/lumina-impact.wav",
+    "sha256": "0beffb6a8cd5d916c94dc3aea39672fd17c275430a8afc698b661b35156786e7",
+    "recordings": [
+      {
+        "title": "Metal Hit Clang",
+        "author": "dslrguide",
+        "url": "https://freesound.org/people/dslrguide/sounds/321481/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  },
+  "lumina-wild": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/energy-shield-overload-collapse.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.51,
+      "punch": 0.64,
+      "size": 0.58,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": -1
+    },
+    "raw_file": "raw/lumina-wild.wav",
+    "sha256": "d3539ea805233ab46565fcc26cac1879d5595c80d0c6b3bd2bffc97ca520801b",
+    "recordings": [
+      {
+        "title": "Squeaking tram departing.wav",
+        "author": "dersinnsspace",
+        "url": "https://freesound.org/people/dersinnsspace/sounds/417657/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      },
+      {
+        "title": "Light Switch ON / OFF",
+        "author": "FillSoko",
+        "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  },
+  "lumina-factor": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/crystal-pickup-tick.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 0.15,
+      "punch": 0.38,
+      "size": 0.38,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 0
+    },
+    "raw_file": "raw/lumina-factor.wav",
+    "sha256": "f09fd2e4dc9f760beb3e31914bf962c36ec5ca93de39e7499d23534f6c5b1264"
+  },
+  "lumina-dive": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/bubbles-rising-beside-a-submerged-wall-water-surging-in.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 1.22,
+      "punch": 0.37,
+      "size": 0.48,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 0
+    },
+    "raw_file": "raw/lumina-dive.wav",
+    "sha256": "09163a7c61638254c3540870733ac81bd3bc5ddfcfe216a4d8459aef7a71b22a",
+    "recordings": [
+      {
+        "title": "140816_Brela_HarborSub2.wav",
+        "author": "blaukreuz",
+        "url": "https://freesound.org/people/blaukreuz/sounds/249755/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      },
+      {
+        "title": "Aquatic sound of some bubble in a swimming pool (underwater recording)",
+        "author": "felix.blume",
+        "url": "https://freesound.org/people/felix.blume/sounds/208816/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      },
+      {
+        "title": "Water Splash",
+        "author": "felix.blume",
+        "url": "https://freesound.org/people/felix.blume/sounds/434978/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  },
+  "lumina-surface": {
+    "source_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/recipes/bubbles-rising-beside-a-submerged-wall-water-receding.ts",
+    "author": "LuminaBench contributors",
+    "license": "Lumina Open Game Audio License 1.0",
+    "license_url": "https://github.com/LuminaBench/lumina-sfx/blob/9ee6301/LICENSE",
+    "render": {
+      "fitSeconds": 1.24,
+      "punch": 0.37,
+      "size": 0.48,
+      "space": "dry",
+      "wetness": 0,
+      "pitchShift": 0
+    },
+    "raw_file": "raw/lumina-surface.wav",
+    "sha256": "bf28cc794d767936f9011fbd53c9d1e9af7aa956aee3713cc073a140ccb25d8f",
+    "recordings": [
+      {
+        "title": "140816_Brela_HarborSub2.wav",
+        "author": "blaukreuz",
+        "url": "https://freesound.org/people/blaukreuz/sounds/249755/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      },
+      {
+        "title": "Aquatic sound of some bubble in a swimming pool (underwater recording)",
+        "author": "felix.blume",
+        "url": "https://freesound.org/people/felix.blume/sounds/208816/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      },
+      {
+        "title": "Water Splash",
+        "author": "felix.blume",
+        "url": "https://freesound.org/people/felix.blume/sounds/434978/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  }
+}

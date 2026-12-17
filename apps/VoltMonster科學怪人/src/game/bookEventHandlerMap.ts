@@ -187,7 +187,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Free game and turbo use the short timing. WinLines owns the symbol win
 		// animations too — it fires them reel by reel and dedupes shared cells.
 		const isFreeGame = stateGame.gameType === 'freegame';
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame, audible: true });
 
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 

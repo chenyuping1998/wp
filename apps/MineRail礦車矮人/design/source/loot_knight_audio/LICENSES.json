@@ -1,0 +1,776 @@
+[
+  {
+    "output_filename": "sfx/board_number.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/btn.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/cast_catch.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/handleSmallLeather.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96"
+  },
+  {
+    "output_filename": "sfx/cast_catch.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/metalClick.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3"
+  },
+  {
+    "output_filename": "sfx/cast_cheer.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactBell_heavy_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4"
+  },
+  {
+    "output_filename": "sfx/cast_cheer.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/drawKnife2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "d5df6a4130cbb016f97b4883769a418917b9629cb4c21717030b186e0c73281a"
+  },
+  {
+    "output_filename": "sfx/cast_clang.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_light_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+  },
+  {
+    "output_filename": "sfx/cast_clang.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_light_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8"
+  },
+  {
+    "output_filename": "sfx/cast_jump.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/beltHandle1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0"
+  },
+  {
+    "output_filename": "sfx/cast_jump.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+  },
+  {
+    "output_filename": "sfx/cast_kneel.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_light_003.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "92d5db6bfc672d9dc1b4f390b2900504f013187fa36335472554fafefa9050b1"
+  },
+  {
+    "output_filename": "sfx/cast_kneel.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_light_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e"
+  },
+  {
+    "output_filename": "sfx/cast_kneel.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactSoft_heavy_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "d130ae541951243d3f6ed963d0057450a445ffe117fbf9a084d34eb1635cb563"
+  },
+  {
+    "output_filename": "sfx/cast_land.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/footstep_concrete_003.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b"
+  },
+  {
+    "output_filename": "sfx/cast_land.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_medium_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548"
+  },
+  {
+    "output_filename": "sfx/cast_land.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_light_000.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c"
+  },
+  {
+    "output_filename": "sfx/cast_land.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/beltHandle2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "f3b692d5c83263c25bce779805b212dbab515d18a603c695fc6a1e8650cf5366"
+  },
+  {
+    "output_filename": "sfx/cast_magic.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+  },
+  {
+    "output_filename": "sfx/cast_nod.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/footstep_wood_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "9ff095b05cee5eec40b081defe3f0eef7232bb16d4865ce03b9f6dbab875cfdd"
+  },
+  {
+    "output_filename": "sfx/cast_nod.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/beltHandle1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0"
+  },
+  {
+    "output_filename": "sfx/cast_nod.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth4.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+  },
+  {
+    "output_filename": "sfx/cast_pump.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_medium_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+  },
+  {
+    "output_filename": "sfx/cast_pump.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/beltHandle2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "f3b692d5c83263c25bce779805b212dbab515d18a603c695fc6a1e8650cf5366"
+  },
+  {
+    "output_filename": "sfx/cast_ready.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth3.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "a48632d17a4f1416541d261a32a31612e01267144c407fa3ecab3ff410f0085b"
+  },
+  {
+    "output_filename": "sfx/cast_ready.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/metalLatch.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708"
+  },
+  {
+    "output_filename": "sfx/cast_staff.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_light_000.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d"
+  },
+  {
+    "output_filename": "sfx/cast_staff.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlank_medium_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "f6a14da45994229676b4f29e6a35f504b5c2ec2b8166fb1a3b1aa004bc6911ef"
+  },
+  {
+    "output_filename": "sfx/cast_staff.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactWood_heavy_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+  },
+  {
+    "output_filename": "sfx/cast_swing.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+  },
+  {
+    "output_filename": "sfx/cast_swing.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/knifeSlice.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f"
+  },
+  {
+    "output_filename": "sfx/cast_toss.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/cloth1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+  },
+  {
+    "output_filename": "sfx/cast_toss.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/knifeSlice2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def"
+  },
+  {
+    "output_filename": "sfx/clapper_1.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/clapper_1.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/clapper_2.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/clapper_2.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/clapper_3.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/clapper_3.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/clapper_4.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/clapper_4.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/clapper_5.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/clapper_5.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/door_slide.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/creak2.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+  },
+  {
+    "output_filename": "sfx/door_slide.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/doorOpen_1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b"
+  },
+  {
+    "output_filename": "sfx/duel_expand.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/duel_fall.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_light_004.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979"
+  },
+  {
+    "output_filename": "sfx/duel_fall.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_heavy_002.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "b0cab75d1befa32b4cf215d8ee7e1c400a39182e8b105963b8e310f825b198a1"
+  },
+  {
+    "output_filename": "sfx/duel_fall.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_light_003.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "dbfb7c1d002576696df3e9a43d6639ee3f342068398b5e7b55bc2389d20508a9"
+  },
+  {
+    "output_filename": "sfx/duel_fall.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactSoft_heavy_004.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "e008f0b6b14f62339c8fe9f9b45cbd6317ba4f66604c4899053b8017020a36f0"
+  },
+  {
+    "output_filename": "sfx/duel_flash.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/duel_multiplier.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/duel_winner.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/feature_bell.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/fs_intro.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/fs_outro.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/line_win.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/meter_fill.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/multiplier_stamp.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/plus_spins.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/poster_tear.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/reel_stop_block.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+  },
+  {
+    "output_filename": "sfx/scatter_1.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/scatter_2.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/scatter_3.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/scatter_4.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/scatter_5.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/score_preview.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+  },
+  {
+    "output_filename": "sfx/score_preview_big.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/slash_cut.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/slash_multiplier.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/slash_startle.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/slash_unlock.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/spin.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/sword_cut.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactMetal_heavy_001.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "83554049f81f4db9209379e103c30bfa63f65c42189a03f300b045c2c82e23ae"
+  },
+  {
+    "output_filename": "sfx/sword_cut.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/knifeSlice.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f"
+  },
+  {
+    "output_filename": "sfx/sword_draw.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/drawKnife1.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "276403e72c3b71c47bc24db3083970c23f8e5551ffa78f436f83483c56f3f0bb"
+  },
+  {
+    "output_filename": "sfx/sword_draw.wav",
+    "source_url": "https://kenney.nl/assets/rpg-audio",
+    "source_file": "kenney/rpg-audio/Audio/drawKnife3.ogg",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "CC0-1.0",
+    "sha256": "a11ae62fb1a628425769d11a9de394980ad8909c31f4c9a4316f226963e21caf"
+  },
+  {
+    "output_filename": "sfx/volley_expand.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/volley_multiplier.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/wild_charge.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/wild_pop.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/wild_release.wav",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/win_tier_big.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/win_tier_big.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/win_tier_max.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "sfx/win_tier_mega.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/win_tier_super.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "bgm_base.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "bgm_feature.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "bgm_slash.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+  },
+  {
+    "output_filename": "bgm_slash.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+  },
+  {
+    "output_filename": "bgm_slash.m4a",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_expand.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactWood_medium_003.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_blast.wav",
+    "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+    "source_file": "kenney/sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "cdda50600a4928f2f1b8371224d53c171ac799c1cf2c30b11999508985250b3b"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_blast.wav",
+    "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+    "source_file": "kenney/sci-fi-sounds/Audio/explosionCrunch_003.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "8c7197bb3a1c504690319c3abe0e62a5423ee246dd70caab57963d0b7aa8144f"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_blast.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactWood_medium_003.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_badge.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactWood_medium_003.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+  },
+  {
+    "output_filename": "sfx/minerail_duel_badge.wav",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "source_file": "kenney/impact-sounds/Audio/impactPlate_light_002.ogg",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8"
+  }
+]

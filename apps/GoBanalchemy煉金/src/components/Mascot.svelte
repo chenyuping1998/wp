@@ -13,7 +13,8 @@
 </script>
 
 <script lang="ts">
-	import { Container, Graphics, SpineProvider, SpineTrack, Text } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, SpineProvider, SpineTrack, Text, getContextApp } from 'pixi-svelte';
+	import { Rectangle, Texture } from 'pixi.js';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 
@@ -362,10 +363,31 @@
 	// was dropped.
 	let animationName = $state('idle');
 	let loop = $state(true);
-	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance'];
+	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance', 'cast'];
 	// The small reactions (flinch, alert, glance, nod) may interrupt each other
 	// and idle; they never cut into the big three, which each mean something.
 	const INTERRUPTIBLE = ['idle', 'nod', 'glance', 'alert', 'flinch'];
+	// ── THE BREW (render_brew.py): 24 frames of the game's own potion_vapor swirling round him, in two layers, as the
+	// reel blast charges (2026-11-15). His moves are the original ones (user, 2026-11-15: 改回原版).
+	const brewApp = getContextApp();
+	const brewSheets = $derived.by(() => (['brewBack', 'brewFront'] as const).map((key) => {
+		const sheet = brewApp.stateApp.loadedAssets?.[key] as Texture | undefined;
+		if (!sheet) return [] as Texture[];
+		return Array.from({ length: 24 }, (_, i) => new Texture({ source: sheet.source, frame: new Rectangle((i % 6) * 270, Math.floor(i / 6) * 288, 270, 288) }));
+	}));
+	let brewAt = -1, brewRaf = 0;
+	let brewFrame = $state(-1);
+	const startBrew = () => {
+		if (!placement) return;
+		brewAt = performance.now(); cancelAnimationFrame(brewRaf);
+		const loop = (now: number) => {
+			const f = Math.floor(((now - brewAt) / 1000) * 24);
+			brewFrame = f < 24 ? f : -1;
+			if (f < 24) brewRaf = requestAnimationFrame(loop);
+		};
+		brewRaf = requestAnimationFrame(loop);
+	};
+	onDestroy(() => cancelAnimationFrame(brewRaf));
 	const react = (name: string) => {
 		if (!INTERRUPTIBLE.includes(animationName)) return;
 		play(name, false);
@@ -485,7 +507,9 @@
 		// otherwise cut the celebration short with a shrug, and the free game is
 		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
 		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
+		winLinesShow: ({ live }) => {
+			// only the round's OWN win: the idle replay re-broadcasts this every few seconds (user report 2026-11-15)
+			if (!live) return;
 			if (context.stateGame.gameType !== 'basegame') return;
 			if (animationName !== 'idle') return;
 			play('nod', false);
@@ -494,7 +518,12 @@
 		// Every detonation. The animation's own 380ms lead-in is ReelBlast's
 		// CHARGE beat, so the startled hop lands on the bang. Not during the chest beat,
 		// the cheer or the throw.
-		reelBlast: () => react('flinch'),
+		// he CASTS the blast: vapour swirls up round him and shoots off his hand into the reel (ReelBlast carries it
+		// across the board), on the blast's charge beat. Kept when the rest of his moves went back to the original.
+		reelBlast: () => {
+			startBrew();
+			react('cast');
+		},
 
 		// The fuses catching reel by reel: he takes notice and leans in.
 		fullBoardTease: () => react('alert'),
@@ -502,6 +531,10 @@
 </script>
 
 {#if placement}
+	<!-- the brew: frame x -560..340, y 0..960 in skeleton units (feet at 0), behind and in front of him -->
+	{#if brewFrame >= 0 && brewSheets[0].length && placement}
+		<BaseSprite texture={brewSheets[0][brewFrame]} x={placement.x - 560 * placement.scale} y={placement.y - 960 * placement.scale} width={900 * placement.scale} height={960 * placement.scale} zIndex={-1.01} />
+	{/if}
 	<SpineProvider key="gbMonkey" x={placement.x} y={placement.y} scale={placement.scale} zIndex={-1}>
 		<SpineTrack
 			trackIndex={0}
@@ -538,6 +571,9 @@
 		     the 4.8s flutter. It keys only the painted `lids` slot. -->
 		<SpineTrack trackIndex={2} animationName="blink" loop />
 	</SpineProvider>
+	{#if brewFrame >= 0 && brewSheets[1].length && placement}
+		<BaseSprite texture={brewSheets[1][brewFrame]} x={placement.x - 560 * placement.scale} y={placement.y - 960 * placement.scale} width={900 * placement.scale} height={960 * placement.scale} zIndex={-0.99} />
+	{/if}
 
 	<!--
 		After the spine, so the hits land in front of him rather than inside him.

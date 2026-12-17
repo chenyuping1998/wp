@@ -3,64 +3,52 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, LEGAL_NOTICE } from 'state-shared';
 
-	import { base } from '$app/paths';
 
 	import config from '../../game/config';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import assets from '../../game/assets';
+	import BarIcon from './BarIcon.svelte';
+	import NeonInfoShell from './NeonInfoShell.svelte';
 	import { GO_BANANAS_BET_MODE_META } from '../../game/betModeMeta';
 
 	// Shared with the pay table — the two panels describe the same game and must
 	// use the same words for it. See socialTerms.ts.
 	const T = getSocialTerms();
 
-	// Controls guide. Each row shows the actual button art from the bet bar, so a
-	// player matches what they read to what they see rather than decoding a name.
-	// Icons come from static/, not the pixi asset pipeline — this panel is DOM.
-	const ICONS = `${base}/assets/sprites/goBananasUiIcons`;
-	// `icons` is a list because a control can be a pair — the stepper is two keys,
-	// and showing only one of them would misrepresent it. Buy Bonus has none: on
-	// the bar it is a labelled plate rather than a glyph, so there is no icon that
-	// would actually match what the player sees.
-	const controls = [
+	// Controls guide, in the order the controls sit on the bet bar (v3 bar,
+	// MummyBar.svelte). Each row shows the control as the bar draws it
+	// (BarIcon.svelte), so a player matches what they read to what they see.
+	type Control = { icon: 'buy' | 'menu' | 'bet' | 'spin' | 'auto' | 'turbo'; name: string; text: string };
+	const controls: Control[] = [
 		{
-			icons: ['spin'],
-			name: 'Spin',
-			text: `Starts a round for the current ${T.bet}. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early.`,
-		},
-		{
-			icons: ['decrease', 'increase'],
-			name: 'Decrease / increase',
-			text: `Steps the ${T.bet} up or down through the available ${T.betLevels}.`,
-		},
-		{
-			icons: [],
+			icon: 'buy',
 			name: T.buyBonusName,
 			text: `Opens the feature menu, where Hold and Spin or any of the three Free Spins rounds can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm.`,
 		},
 		{
-			icons: ['autoSpin'],
-			name: 'Auto Spin',
-			text: 'Plays a chosen number of rounds automatically. Open it to set the count and any stop conditions; press it again to stop early.',
-		},
-		{
-			icons: ['turbo'],
-			name: 'Turbo',
-			text: 'Shortens the spin and win presentations. Lit means turbo is on.',
-		},
-		{
-			icons: ['menu'],
+			icon: 'menu',
 			name: 'Menu',
-			text: `Opens the ${T.payTable}, these rules, and the sound and settings controls.`,
+			text: `Game info, ${T.payTable}, settings, and sound and music volume.`,
 		},
 		{
-			icons: ['payTable'],
-			get name() { return T.payTableCaps; },
-			text: `Lists every symbol and what it ${T.pays} for 3, 4 and 5 of a kind, and how the ${T.ways} are counted.`,
+			icon: 'bet',
+			name: `${T.bet === 'bet' ? 'Bet' : 'Amount'} and balance`,
+			text: `The arrows change the ${T.bet} one step per press; press the amount to pick from the full list. Your balance and last win are shown beside it.`,
 		},
 		{
-			icons: ['soundOn'],
-			name: 'Sound',
-			text: 'Mutes and unmutes the game. Volume is adjusted under Settings.',
+			icon: 'spin',
+			name: 'Spin',
+			text: 'Starts a round (or press the space bar). Press again while the reels turn to speed the round up.',
+		},
+		{
+			icon: 'auto',
+			name: 'Auto Spin',
+			text: 'Choose a number of rounds, then press Spin. Press Auto Spin again to stop.',
+		},
+		{
+			icon: 'turbo',
+			name: 'Turbo',
+			text: 'Faster spins and win presentations. On when the button is black with a gold bolt.',
 		},
 	];
 
@@ -162,15 +150,34 @@
 			text: key === 'BASE' ? `The standard game. A Neon Bomb blasts its reel into one symbol — the highest already on it — and Scatters trigger Free Spins.` : (meta?.text.dialog ?? ''),
 		};
 	});
+
+	// ── pictures: the game's own symbols, nothing drawn for this page ─────────
+	const src = (key: keyof typeof assets) => (assets[key] as { src?: string } | undefined)?.src ?? '';
+
+	const chapters = [
+		{ id: 'play', label: 'How to play' },
+		{ id: 'controls', label: 'Controls' },
+		{ id: 'modes', label: 'Modes' },
+		{ id: 'bomb', label: 'Neon Bomb' },
+		{ id: 'meter', label: 'Blast meter' },
+		{ id: 'symbols', label: 'Wild & Scatter' },
+		{ id: 'hold', label: 'Hold and Spin' },
+		{ id: 'features', label: 'Free Spins rounds' },
+		{ id: 'maxwin', label: 'Max Win' },
+	];
 </script>
 
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-rules">
-			<h2>GO BANANEON — GAME RULES</h2>
-
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>How to play</h3>
+		<NeonInfoShell title="GAME RULES" kicker="GO BANANEON · HOUSE RULES OF THE CLUB" {chapters}>
+			<section class="fi-card" data-chapter="play">
+				<h3>How to play</h3>
+				<div class="fi-cells">
+					<div class="fi-cell"><small>Board</small><b>{rowCount}&times;{reelCount}</b></div>
+					<div class="fi-cell"><small>{T.ways}</small><b>{waysCount.toLocaleString()}</b></div>
+					<div class="fi-cell"><small>RTP</small><b>{rtpPct}</b></div>
+					<div class="fi-cell gold"><small>Max win</small><b>{maxWin.toLocaleString()}&times;</b></div>
+				</div>
 				<p>
 					<!-- Written rows-first ("4x5"), which is how this board is referred
 					     to in the project. config stores it the other way round, as
@@ -190,49 +197,34 @@
 			<!-- Certification asked for a user interaction guide in the game
 			     information. Kept as a definition list of the actual on-screen
 			     controls, in the order they sit on the bar. -->
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Controls</h3>
-				<ul class="wp-controls">
+			<section class="fi-card" data-chapter="controls">
+				<h3>Controls</h3>
+				<ul class="controls">
 					{#each controls as control (control.name)}
-						<li class:no-icon={control.icons.length === 0}>
-							{#if control.icons.length}
-								<span class="wp-control-icons">
-									{#each control.icons as name (name)}
-										<img src={`${ICONS}/${name}.png`} alt="" aria-hidden="true" />
-									{/each}
-								</span>
-							{/if}
+						<li>
+							<span class="bar-icon"><BarIcon kind={control.icon} /></span>
 							<div>
-								<span class="wp-control-name">{control.name}</span>
-								<span class="wp-control-text">{control.text}</span>
+								<span class="control-name">{control.name}</span>
+								<span class="control-text">{control.text}</span>
 							</div>
 						</li>
 					{/each}
 				</ul>
-				<p class="wp-modes-note">
+				<p class="fi-note">
 					Where a win presentation is playing, tapping anywhere skips to the end of it.
 				</p>
 			</section>
 
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
+			<section class="fi-card" data-chapter="modes">
+				<h3>RTP &amp; Max Win by mode</h3>
 				<!--
 					Scroll wrapper, and the unit lifted out of every row into the header.
-
 					Three of this table's four columns are white-space: nowrap, so they
-					cannot shrink: "Hold and Spin", the RTP value and "10,000× amount" need
-					roughly 270px between them before the "How to enter" column gets a
-					single pixel. The modal is width: min(36rem, 90vw), which on a
-					360px-wide phone leaves 268px inside the padding — so the table was
-					already over budget on a layout this game supports, and social play
-					was worse than real-money play because "amount" is longer than "bet".
-
-					Removing the per-row unit saves the widest of the three and is a
-					content improvement on its own: the note directly under the table
-					already says what the multiple is of, so it was being said six times.
+					cannot shrink; on a 360px-wide phone the table is over budget, and a
+					table that scrolls sideways is readable where a clipped one is not.
 				-->
-				<div class="wp-modes-scroll">
-					<table class="wp-modes">
+				<div class="modes-scroll">
+					<table class="modes">
 						<thead>
 							<tr>
 								<th scope="col">Mode</th>
@@ -253,17 +245,13 @@
 						</tbody>
 					</table>
 				</div>
-				<p class="wp-modes-note">
+				<p class="fi-note">
 					Max win is a multiple of the {T.totalBet}. When a round reaches the cap it ends
 					immediately and the capped amount is {T.paid}.
 				</p>
-			</section>
-
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Game modes</h3>
-				<dl class="wp-modelist">
+				<dl class="modelist">
 					{#each modeDescriptions as mode (mode.key)}
-						<dt>{mode.name} <span class="wp-modecost">{costLabel}: {mode.cost}</span></dt>
+						<dt>{mode.name} <span class="fi-chip">{costLabel}: {mode.cost}</span></dt>
 						<dd>{mode.text}</dd>
 					{/each}
 				</dl>
@@ -272,24 +260,40 @@
 			<!-- The signature mechanic gets its own section above Wild and Scatter,
 			     because it is the thing the game is built around and the only rule
 			     a player of other ways games will not already know. -->
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Neon Bomb &mdash; blasting reels</h3>
-				<p>
-					A Neon Bomb can land on any reel, and <strong>at most one per reel</strong>. After the
-					reels stop it detonates: every position on that reel becomes
-					<strong>one and the same symbol</strong> &mdash; the
-					<strong>highest-value symbol already standing on it</strong>. A reel of four
-					matching symbols contributes 4 to the {T.ways}, and because {T.ways} multiply
-					across reels, it can turn a board with no combination at all into a winning one.
-				</p>
+			<section class="fi-card" data-chapter="bomb">
+				<h3>Neon Bomb &mdash; blasting reels</h3>
+				<div class="fi-split">
+					<img class="fi-art sym" src={src('gbB')} alt="" />
+					<p>
+						A Neon Bomb can land on any reel, and <strong>at most one per reel</strong>. After the
+						reels stop it detonates: every position on that reel becomes
+						<strong>one and the same symbol</strong> &mdash; the
+						<strong>highest-value symbol already standing on it</strong>. A reel of four
+						matching symbols contributes 4 to the {T.ways}, and because {T.ways} multiply
+						across reels, it can turn a board with no combination at all into a winning one.
+					</p>
+				</div>
 				<p>
 					The Neon Bomb is consumed by its own blast and does not {T.pay}. A Scatter caught in
 					a blast is left untouched.
 				</p>
 			</section>
 
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>The blast meter &mdash; Free Spins</h3>
+			<section class="fi-card" data-chapter="meter">
+				<h3>The blast meter &mdash; Free Spins</h3>
+				<!-- the meter as it is: five steps, each one reel wider -->
+				<ol class="blast">
+					{#each Array(reelCount) as _, i (i)}
+						<li>
+							<span class="blast-board">
+								{#each Array(reelCount) as _, reel (reel)}
+									<i class:on={reel <= i}></i>
+								{/each}
+							</span>
+							<small>{i + 1 === reelCount ? `All ${reelCount} reels` : i === 0 ? '1 reel' : `${i + 1} reels`}</small>
+						</li>
+					{/each}
+				</ol>
 				<p>
 					In Free Spins every Neon Bomb that lands is <strong>collected</strong>, and the meter
 					widens the blast as it fills. The blast covers
@@ -302,23 +306,25 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Wild</h3>
-				<p>
-					The Neon Gorilla Wild substitutes for every symbol except the Scatter and the Neon Bomb.
-					It does not {T.pay} as a symbol of its own. A Wild caught in a blast is replaced along
-					with everything else on that reel.
-				</p>
-			</section>
-
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Scatter</h3>
-				<p>
-					The Golden Bananas Scatter appears on all five reels. It does not {T.pay} on its own
-					and does not need to form a combination &mdash; its only job is to open the feature.
-					Landing 3, 4 or 5 Scatters in a single spin awards {scatterSpins} Free Spins
-					respectively.
-				</p>
+			<section class="fi-card" data-chapter="symbols">
+				<h3>Wild &amp; Scatter</h3>
+				<div class="fi-split">
+					<img class="fi-art sym" src={src('gbW')} alt="" />
+					<p>
+						The Neon Gorilla <strong>Wild</strong> substitutes for every symbol except the Scatter
+						and the Neon Bomb. It does not {T.pay} as a symbol of its own. A Wild caught in a
+						blast is replaced along with everything else on that reel.
+					</p>
+				</div>
+				<div class="fi-split">
+					<img class="fi-art sym" src={src('gbS')} alt="" />
+					<p>
+						The Golden Bananas <strong>Scatter</strong> appears on all five reels. It does not
+						{T.pay} on its own and does not need to form a combination &mdash; its only job is to
+						open the feature. Landing 3, 4 or 5 Scatters in a single spin awards {scatterSpins}
+						Free Spins respectively.
+					</p>
+				</div>
 			</section>
 
 			<!-- Own section rather than a closing sentence inside Free Spins: the
@@ -326,8 +332,8 @@
 			     and certification asked for it to be clarified. Reviewers scan
 			     headings. Verified against the maths — the freegame strip FR0 carries
 			     no Scatter at all, so no book in any mode can emit a retrigger. -->
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Retriggers</h3>
+			<section class="fi-card">
+				<h3>Retriggers</h3>
 				<p>
 					<strong>Free Spins cannot be retriggered.</strong> Scatters do not appear on the reels
 					during the feature, so no additional free spins can be awarded once it starts: the
@@ -336,35 +342,38 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Hold and Spin</h3>
-				<p>
-					A separate prize board {T.bought} from the {T.betMenu} for {config.betModes?.holdandspin
-						?.cost}&times; your {T.totalBet}. It does not use {T.ways} or Neon Bomb. You start
-					with 3 respins. Every Coin that lands sticks to the board and resets the respins back
-					to 3. When no respins remain, all stuck Coin values are added up and {T.paid} out.
-					Maximum win: {config.betModes?.holdandspin?.max_win?.toLocaleString()}&times; the
-					{T.totalBet}.
-				</p>
+			<section class="fi-card" data-chapter="hold">
+				<h3>Hold and Spin</h3>
+				<div class="fi-split">
+					<img class="fi-art sym" src={src('gbP')} alt="" />
+					<p>
+						A separate prize board {T.bought} from the {T.betMenu} for {config.betModes?.holdandspin
+							?.cost}&times; your {T.totalBet}. It does not use {T.ways} or Neon Bomb. You start
+						with 3 respins. Every Coin that lands sticks to the board and resets the respins back
+						to 3. When no respins remain, all stuck Coin values are added up and {T.paid} out.
+						Maximum win: {config.betModes?.holdandspin?.max_win?.toLocaleString()}&times; the
+						{T.totalBet}.
+					</p>
+				</div>
 			</section>
 
 			{#if buyTiers.length}
-				<section class="wp-card">
-					<h3><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
+				<section class="fi-card" data-chapter="features">
+					<h3>{T.buyBonusName}</h3>
 					<p>
 						Instead of waiting for Scatters, you can {T.buy} direct entry into Free Spins. Three
-						rounds are available. All three play the same number of spins; each higher tier
+						rounds are available. All three play the same number of spins; what each higher tier
 						adds is a <strong>blast meter that starts further along</strong>:
 					</p>
-					<ul class="wp-tiers">
+					<div class="fi-cells tiers">
 						{#each buyTiers as tier (tier.key)}
-							<li>
-								<strong>{tier.cost}&times; {T.bet}</strong> &mdash; {tier.spins} Free Spins, first
-								blast covers {tier.startReels}
-								{tier.startReels === 1 ? 'reel' : 'reels'}
-							</li>
+							<div class="fi-cell">
+								<small>{tier.spins} Free Spins</small>
+								<b>{tier.cost}&times; {T.bet}</b>
+								<small>First blast: {tier.startReels} {tier.startReels === 1 ? 'reel' : 'reels'}</small>
+							</div>
 						{/each}
-					</ul>
+					</div>
 					<p>
 						Every round runs at the same {rtpPct} RTP as base play. The meter keeps filling from
 						there, exactly as in Free Spins won with Scatters.
@@ -376,9 +385,17 @@
 			     stating one figure as though it were the game's. It is not: Hold and
 			     Spin caps lower than everything else (config.betModes.holdandspin
 			     .max_win). Both numbers are read from the config so neither can
-			     drift from what the game actually pays. -->
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Max Win</h3>
+			     drift from what the game actually awards. -->
+			<section class="fi-card" data-chapter="maxwin">
+				<h3>Max Win</h3>
+				<div class="fi-cells">
+					<div class="fi-cell gold">
+						<small>Base game and Free Spins</small><b>{maxWin.toLocaleString()}&times;</b>
+					</div>
+					<div class="fi-cell">
+						<small>Hold and Spin</small><b>{config.betModes?.holdandspin?.max_win?.toLocaleString()}&times;</b>
+					</div>
+				</div>
 				<p>
 					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet}.
 					Once the cap is reached the round ends immediately and the maximum win is awarded.
@@ -391,318 +408,215 @@
 				</p>
 			</section>
 
-			<div class="wp-divider"></div>
 			<!--
 				The legal notice is SHARED — state-shared/src/legal.ts — because it is
 				the same paragraph in every game and the wording has already had to be
 				corrected once across every app that kept its own copy. Render the
 				constant; never retype the text here.
 			-->
-			<p class="wp-foot">{LEGAL_NOTICE}</p>
-		</div>
+			<p class="fi-foot">{LEGAL_NOTICE}</p>
+		</NeonInfoShell>
 	</Popup>
 {/if}
 
 <style lang="scss">
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes cardFadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(10px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	@keyframes accentPulse {
-		0%, 100% { opacity: 0.7; box-shadow: 0 0 6px rgba(255, 215, 94, 0.3); }
-		50% { opacity: 1; box-shadow: 0 0 12px rgba(255, 215, 94, 0.55); }
-	}
-
-	.wp-rules {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
-		position: relative;
-		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		color: #fff;
-		text-align: left;
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		/* custom scrollbar */
-		&::-webkit-scrollbar {
-			width: 5px;
-		}
-		&::-webkit-scrollbar-track {
-			background: rgba(255, 255, 255, 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, #ffd75e 0%, #ffe98a 100%);
-			border-radius: 4px;
-		}
-
-		h2 {
-			margin: 0 0 0.35rem;
-			text-align: center;
-			font-size: 1.65rem;
-			font-weight: 800;
-			letter-spacing: 0.08em;
-			background: linear-gradient(135deg, #ffe98a 0%, #ffd75e 50%, #9ec44a 100%);
-			background-size: 200% auto;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
-			animation: shimmer 4s linear infinite;
-			filter: drop-shadow(0 0 18px rgba(255, 215, 94, 0.4));
-		}
-	}
+	/* The frame, the cards and the shared pieces (.fi-*) are NeonInfoShell's.
+	   Only what this page alone draws is here. */
 
 	/* Controls guide — each row pairs the button's own art with what it does, so
 	   the guide can be matched against the bar by sight rather than by name. */
-	.wp-controls {
+	.controls {
 		list-style: none;
-		margin: 0.5rem 0 0;
+		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-	}
-
-	.wp-controls li {
 		display: grid;
-		/* wide enough for the two-key stepper; a single icon sits left-aligned in
-		   the same column so every row's text starts on one line */
-		grid-template-columns: 4.6rem 1fr;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 0.45rem;
+	}
+
+	.controls li {
+		display: grid;
+		grid-template-columns: 2.4rem 1fr;
 		align-items: start;
-		gap: 0.7rem;
+		gap: 0.65rem;
+		padding: 0.5rem 0.6rem;
+		border-radius: 8px;
+		background: #06070a;
+		border: 1px solid #474239;
 	}
 
-	/* Buy Bonus is a labelled plate on the bar, not a glyph — with no icon to
-	   show, the text takes the whole row rather than leaving a gap. */
-	.wp-controls li.no-icon {
-		grid-template-columns: 1fr;
+	.bar-icon {
+		width: 2.3rem;
+		height: 2.3rem;
+		flex: none;
 	}
 
-	.wp-control-icons {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.wp-controls img {
-		width: 2.1rem;
-		height: 2.1rem;
-		object-fit: contain;
-		/* nudge down so the glyph optically centres on the first line of text */
-		margin-top: -0.15rem;
-	}
-
-	.wp-control-name {
+	.control-name {
 		display: block;
-		color: #fff3bd;
+		color: #f3d278;
 		font-weight: 700;
 		font-size: 0.86rem;
 		line-height: 1.3;
 	}
 
-	.wp-control-text {
+	.control-text {
 		display: block;
+		margin-top: 0.1rem;
 		font-size: 0.8rem;
-		line-height: 1.35;
-		opacity: 0.88;
+		line-height: 1.4;
+		color: #d8d4cc;
+	}
+
+	.controls + :global(.fi-note) {
+		margin-top: 0.55rem;
 	}
 
 	/* Mode comparison table — RTP and max win per mode, as certification asks
 	   these be clearly stated for every mode. Values come from the maths config
-	   (see modeRows), so the table cannot drift from what the game pays. */
-	/* The backstop. Even with the unit gone the four columns can run out of room
-	   on the narrowest supported layout, and a table that scrolls sideways is
-	   readable where a clipped one is not. */
-	.wp-modes-scroll {
+	   (see modeRows), so the table cannot drift from what the game awards. */
+	.modes-scroll {
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
+		border-radius: 8px;
+		background: #06070a;
+		border: 1px solid #474239;
 	}
 
-	.wp-modes {
+	.modes {
 		width: 100%;
 		border-collapse: collapse;
 		font-size: 0.82rem;
-		margin-top: 0.35rem;
 	}
 
-	.wp-modes th,
-	.wp-modes td {
-		padding: 0.42rem 0.5rem;
+	.modes th,
+	.modes td {
+		padding: 0.48rem 0.6rem;
 		text-align: left;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+		border-bottom: 1px solid #474239;
 	}
 
-	.wp-modes thead th {
-		color: rgba(255, 215, 94, 0.9);
+	.modes thead th {
+		color: #b5b5b5;
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		font-size: 0.72rem;
-		border-bottom-color: rgba(255, 215, 94, 0.35);
+		letter-spacing: 0.06em;
+		font-size: 0.68rem;
+		border-bottom: 2px solid #e23fb8;
 	}
 
-	.wp-modes tbody th {
-		color: #fff3bd;
+	.modes tbody th {
+		color: #f3d278;
 		font-weight: 700;
 		white-space: nowrap;
+	}
+
+	.modes tbody td {
+		color: #d8d4cc;
 	}
 
 	/* RTP and max win are the two numbers being certified — keep them legible
 	   rather than letting them sit in body-copy grey */
-	.wp-modes tbody td:nth-child(3),
-	.wp-modes tbody td:nth-child(4) {
-		color: #ffffff;
-		font-weight: 600;
+	.modes tbody td:nth-child(3),
+	.modes tbody td:nth-child(4) {
+		color: #fff;
+		font-weight: 700;
 		white-space: nowrap;
 	}
 
-	.wp-modes tbody tr:last-child th,
-	.wp-modes tbody tr:last-child td {
+	.modes tbody tr:last-child th,
+	.modes tbody tr:last-child td {
 		border-bottom: none;
 	}
 
-	.wp-modes-note {
+	.modes-scroll + :global(.fi-note) {
 		margin-top: 0.5rem;
-		font-size: 0.76rem;
-		opacity: 0.75;
 	}
 
-	/* The three buy tiers. A list rather than a table: each row is one short
-	   sentence, and a four-column table for three rows of prose reads as
-	   scaffolding around nothing. */
-	.wp-tiers {
-		margin: 0.6rem 0 0.6rem;
-		padding-left: 1.1rem;
+	/* what each mode is, under the table that prices it */
+	.modelist {
+		margin: 0.7rem 0 0;
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.modelist dt {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		color: #f3d278;
+		font-weight: 700;
+		font-size: 0.88rem;
+	}
+
+	.modelist dt :global(.fi-chip) {
+		font-size: 0.7rem;
+		padding: 0.12rem 0.45rem;
+	}
+
+	.modelist dd {
+		margin: 0.15rem 0 0;
+		padding-bottom: 0.45rem;
+		border-bottom: 1px solid #474239;
+		font-size: 0.82rem;
+		line-height: 1.5;
+		color: #d8d4cc;
+	}
+
+	.modelist dd:last-child {
+		padding-bottom: 0;
+		border-bottom: none;
+	}
+
+	/* The blast meter drawn as what it does: five little boards, each with one
+	   more reel lit than the last. */
+	.blast {
+		list-style: none;
+		margin: 0.1rem 0 0.6rem;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr));
+		gap: 0.45rem;
+	}
+
+	.blast li {
 		display: flex;
 		flex-direction: column;
+		align-items: center;
 		gap: 0.35rem;
+		padding: 0.55rem 0.4rem 0.45rem;
+		border-radius: 8px;
+		background: #06070a;
+		border: 1px solid #474239;
 	}
 
-	.wp-tiers li {
-		font-size: 0.85rem;
-		line-height: 1.45;
+	.blast-board {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 0.62rem;
+		gap: 3px;
+		height: 2.1rem;
 	}
 
-	.wp-card {
-		padding: 0.85rem 1rem;
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.03);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		border: 1px solid rgba(255, 255, 255, 0.05);
-		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		&:nth-child(2) { animation-delay: 0.05s; }
-		&:nth-child(3) { animation-delay: 0.1s; }
-		&:nth-child(4) { animation-delay: 0.15s; }
-		&:nth-child(5) { animation-delay: 0.2s; }
-		&:nth-child(6) { animation-delay: 0.25s; }
-		&:nth-child(7) { animation-delay: 0.3s; }
-		&:nth-child(8) { animation-delay: 0.35s; }
-		&:nth-child(9) { animation-delay: 0.4s; }
-		&:nth-child(10) { animation-delay: 0.45s; }
-		&:nth-child(11) { animation-delay: 0.5s; }
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.06);
-			border-color: rgba(255, 215, 94, 0.18);
-			box-shadow: 0 0 16px rgba(255, 215, 94, 0.1);
-		}
-
-		h3 {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			margin: 0 0 0.35rem;
-			font-size: 1.05rem;
-			font-weight: 700;
-			color: #ffd75e;
-		}
-
-		p {
-			margin: 0;
-			font-size: 0.88rem;
-			line-height: 1.55;
-			opacity: 0.88;
-			padding-left: 0.9rem;
-		}
+	.blast-board i {
+		border-radius: 3px;
+		background: #2e2f32;
 	}
 
-	.wp-accent-bar {
-		display: inline-block;
-		width: 3px;
-		height: 1.1em;
-		border-radius: 2px;
-		background: linear-gradient(180deg, #ffd75e, #9ec44a);
-		flex-shrink: 0;
-		animation: accentPulse 3s ease-in-out infinite;
+	.blast-board i.on {
+		background: #e23fb8;
+		box-shadow: 0 0 6px #e23fb8aa;
 	}
 
-	.wp-divider {
-		width: 60%;
-		height: 1px;
-		margin: 0.25rem auto;
-		background: linear-gradient(90deg, transparent, rgba(255, 215, 94, 0.3), rgba(255, 233, 138, 0.2), transparent);
+	.blast small {
+		font: 800 0.64rem/1.2 'Segoe UI', Tahoma, Arial, sans-serif;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #b5b5b5;
 	}
 
-	.wp-modelist {
-		margin: 0;
-	}
-	.wp-modelist dt {
-		margin-top: 0.7em;
-		font-weight: 700;
-	}
-	.wp-modelist dt:first-child {
-		margin-top: 0;
-	}
-	.wp-modelist dd {
-		margin: 0.2em 0 0;
-	}
-	.wp-modecost {
-		margin-left: 0.4em;
-		font-weight: 600;
-		opacity: 0.8;
-		white-space: nowrap;
-	}
-	.wp-foot {
-		margin: 0;
-		font-size: 0.75rem;
-		opacity: 0.5;
-		text-align: center;
-		line-height: 1.45;
-		letter-spacing: 0.02em;
+	/* the three bought rounds: the smaller caption under the figure too */
+	:global(.fi-cells.tiers .fi-cell b) {
+		font-size: 1.05rem;
 	}
 </style>

@@ -2,7 +2,7 @@
 	import { stateBet, stateReplay, stateUrlDerived } from 'state-shared';
 	import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
 	import { GO_BANANAS_BET_MODE_META } from '../../game/betModeMeta';
 
@@ -115,7 +115,7 @@
 			</div>
 			<div class="row highlight">
 				<dt>{L.totalWin}</dt>
-				<dd class="win big">{numberToCurrencyString(totalWin)}</dd>
+				<dd class="win big">{numberToCurrencyString(totalWin, WIN_MAX_FRACTION_DIGITS)}</dd>
 			</div>
 		</dl>
 

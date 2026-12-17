@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>轉輪效果第一版預覽（Silver Ricochet 節奏）</title>
+<style>
+	html,body{margin:0;height:100%;background:#0b0d16;color:#cfd3e6;font:14px/1.4 system-ui,"Microsoft JhengHei",sans-serif}
+	#wrap{display:flex;flex-direction:column;height:100%}
+	#bar{display:flex;gap:16px;align-items:center;padding:8px 14px;background:#141828;flex-wrap:wrap}
+	#bar b{color:#fff}
+	canvas{flex:1;min-height:0;width:100%;display:block;touch-action:none}
+	label{cursor:pointer;user-select:none}
+	.k{color:#8890b0}
+</style>
+</head>
+<body>
+<div id="wrap">
+	<div id="bar">
+		<b>轉輪效果 v1</b><span class="k">來源：Pupool Play《Silver Ricochet》</span>
+		<label><input type="checkbox" id="slow"> 慢動作 ×0.25</label>
+		<label>模擬網路延遲 <select id="lat"><option value="150">150ms</option><option value="400" selected>400ms</option><option value="900">900ms</option></select></label>
+		<label><input type="checkbox" id="antic"> 第 3 軸起期待</label>
+		<span class="k">空白鍵＝spin；右下 ⚡ 切 Turbo（0/1/2）</span>
+		<span id="log" class="k"></span>
+	</div>
+	<canvas id="c"></canvas>
+</div>
+<script>
+// ===== 規格（與 reelFxV1.ts 相同） =====
+const TIME_SCALE=[1,.5,.32], MS_PER_CELL=[34,20,20];
+const V1={startStaggerMs:70,accelMs:442,accelBack:1.25,stopFirstMs:260,stopGapMs:235,overshootSize:.06,overshootOutMs:170,overshootReturnMs:300,anticExtraMs:1400};
+const W=1422,H=800,COLS=5,ROWS=3,CELL=150,CW=150;
+const BOARD={x:(W-COLS*CW)/2-60,y:120,w:COLS*CW,h:ROWS*CELL};
+const SYMS=[['A','#e9435a'],['K','#3d8bfd'],['Q','#2fbf71'],['J','#f3a712'],['★','#b05cff'],['♦','#00c2c7'],['W','#ffffff']];
+const rnd=n=>Math.floor(Math.random()*n);
+const backOut=t=>{const s=1.70158;t-=1;return t*t*((s+1)*t+s)+1};
+const easeOutCubic=t=>1-(1-t)**3;
+const sineOut=x=>Math.sin(x*Math.PI/2), smooth=x=>x*x*(3-2*x);
+
+// ===== 時鐘（可慢動作） =====
+let clock=0,lastReal=performance.now();
+const now=()=>clock;
+
+// ===== 轉輪 =====
+const reels=[...Array(COLS)].map((_,i)=>({i,strip:[...Array(40)].map(()=>rnd(6)),final:[rnd(6),rnd(6),rnd(6)],
+	state:'idle',y:0,phase:0,t0:0,v:0,ramp:0,landAt:0,landY:0,off:0}));
+let turbo=0, spinning=false, resultAt=0, pressAt=-1e9, morphAt=-1e9, iconFrom='spin', iconTo='spin', spinDown=false;
+function rampArea(s){return (s+1)/4-s/3}
+function posAt(r,t){ // 自啟動起的位移（px，正值往下）
+	if(t<r.t0) return 0;
+	const T=r.ramp, s=V1.accelBack, A=rampArea(s), dt=t-r.t0;
+	if(dt<T){const k=dt/T;return r.v*T*((s+1)*k**4/4-s*k**3/3);}
+	return r.v*T*A+r.v*(dt-T)+r.phase;
+}
+function press(){
+	if(spinning) return;
+	spinning=true; pressAt=now(); morph('stop');
+	const sc=TIME_SCALE[turbo], v=CELL/MS_PER_CELL[turbo];
+	reels.forEach(r=>{r.state='spin';r.v=v;r.ramp=V1.accelMs*sc;r.t0=pressAt+(turbo?0:V1.startStaggerMs*r.i);r.phase=0;r.final=[rnd(7),rnd(6),rnd(6)];});
+	resultAt=pressAt+(+document.getElementById('lat').value);
+	setTimeout(onResult,0);
+}
+function onResult(){
+	const wait=()=>{ if(now()<resultAt) return requestAnimationFrame(wait);
+		const sc=TIME_SCALE[turbo], antic=document.getElementById('antic').checked&&turbo<2;
+		let prev=-1e9;
+		reels.forEach(r=>{
+			let L=resultAt+(V1.stopFirstMs+V1.stopGapMs*r.i)*sc;
+			if(antic&&r.i>=2) L+=(r.i-1)*V1.anticExtraMs*sc;
+			L=Math.max(L,r.t0+r.ramp+40,prev+V1.stopGapMs*sc*(r.i?1:0)); prev=L;
+			// 讓落地那一刻剛好對齊整格（全速＋模糊中，補一點相位看不出來）
+			const y=posAt(r,L); r.phase+=Math.ceil(y/CELL)*CELL-y; r.landAt=L; r.antic=antic&&r.i>=2;
+		});
+		log(`拿到結果 +${Math.round(resultAt-pressAt)}ms，落地 `+reels.map(r=>Math.round(r.landAt-pressAt)).join(' / ')+' ms');
+	}; wait();
+}
+function morph(to){iconFrom=iconTo;iconTo=to;morphAt=now();}
+function overshoot(r,dt){ // 落地後的偏移（px）
+	const D=CELL*V1.overshootSize, T=V1.overshootOutMs, v=r.v, a=2*(D-v*T)/(T*T);
+	if(dt<T) return v*dt+.5*a*dt*dt;
+	const k=Math.min(1,(dt-T)/V1.overshootReturnMs); return D*(1-backOut(k));
+}
+function update(){
+	const t=now();
+	let allDone=spinning;
+	for(const r of reels){
+		if(r.state==='spin'){
+			if(r.landAt&&t>=r.landAt){r.state='land';}
+			else {r.y=posAt(r,t);allDone=false;continue}
+		}
+		if(r.state==='land'){
+			const dt=t-r.landAt; r.off=overshoot(r,dt);
+			if(dt>=V1.overshootOutMs+V1.overshootReturnMs){r.state='idle';r.off=0;r.landAt=0;}
+			else allDone=false;
+		}
+	}
+	if(spinning&&allDone){spinning=false;morph('spin');}
+}
+
+// ===== 小方鈕按壓（pressMotion 同曲線） =====
+const btns={
+	spin:{x:1235,y:600,r:78},
+	minus:{x:1135,y:705,w:56,h:56,label:'−',s:1,down:false,from:1,to:1,at:-1e9},
+	plus:{x:1335,y:705,w:56,h:56,label:'+',s:1,down:false,from:1,to:1,at:-1e9},
+	turbo:{x:1345,y:505,w:56,h:56,label:'⚡',s:1,down:false,from:1,to:1,at:-1e9},
+};
+let bet=1;
+function pressBtn(b,down){ if(b.down===down) return; b.down=down; b.from=b.s; b.to=down?.9:1; b.at=now(); }
+function btnScale(b){ const d=b.to===.9?55:155, k=Math.min(1,(now()-b.at)/d);
+	const u=b.to===.9?1-(1-k)**3:1+2.2*(k-1)**3+1.2*(k-1)**2; b.s=b.from+(b.to-b.from)*u; return b.s; }
+
+// ===== 繪圖 =====
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+let view={s:1,ox:0,oy:0};
+function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const s=Math.min(cv.width/W,cv.height/H);view={s,ox:(cv.width-W*s)/2,oy:(cv.height-H*s)/2};}
+addEventListener('resize',resize);
+function sym(id,x,y,blur){
+	const [ch,col]=SYMS[id];
+	g.save();g.translate(x,y);
+	if(blur){g.globalAlpha=.55;g.scale(1,1.35);}
+	g.fillStyle='#1d2236';g.beginPath();g.roundRect(-62,-62,124,124,18);g.fill();
+	g.fillStyle=col;g.font='bold 70px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,0,4);
+	g.restore();
+}
+function draw(){
+	const t=now(), since=t-pressAt;
+	g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b0d16';g.fillRect(0,0,cv.width,cv.height);
+	g.setTransform(view.s,0,0,view.s,view.ox,view.oy);
+	// spinBreath：整個畫面 1.006
+	const bk=since<=0||since>=300?0:(since<33.3?sineOut(since/33.3):1-sineOut((since-33.3)/266.7));
+	g.translate(W/2,H/2);g.scale(1+.006*bk,1+.006*bk);g.translate(-W/2,-H/2);
+	// 背景
+	const grd=g.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#16204a');grd.addColorStop(1,'#0c1024');g.fillStyle=grd;g.fillRect(0,0,W,H);
+	// Logo（1.0346）
+	g.save();g.translate(BOARD.x+BOARD.w/2,62);const ls=1+.0346*bk;g.scale(ls,ls);g.fillStyle='#ffd460';g.font='900 52px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('REEL FX v1',0,0);g.restore();
+	// 盤面
+	g.save();g.beginPath();g.rect(BOARD.x,BOARD.y,BOARD.w,BOARD.h);g.clip();
+	g.fillStyle='#111528';g.fillRect(BOARD.x,BOARD.y,BOARD.w,BOARD.h);
+	for(const r of reels){
+		const cx=BOARD.x+r.i*CW+CW/2;
+		if(r.state==='spin'){
+			const y=r.y, base=Math.floor(y/CELL), frac=y-base*CELL;
+			const k=t<r.t0?0:Math.min(1,(t-r.t0)/r.ramp); const blur=(2.25*k**3-1.25*k**2)>=.3; // 轉速 ≥ 全速 30%
+			for(let row=-1;row<=ROWS;row++){ const id=r.strip[((row-base)%40+40)%40]; sym(id,cx,BOARD.y+row*CELL+CELL/2+frac,blur); }
+		}else{
+			const off=r.off;
+			const above=r.strip[(40-((Math.floor(r.y/CELL)+1)%40))%40];
+			sym(above,cx,BOARD.y-CELL/2+off,false);
+			r.final.forEach((id,row)=>sym(id,cx,BOARD.y+row*CELL+CELL/2+off,false));
+		}
+		// 期待框
+		if(r.antic&&r.state==='spin'&&r.landAt&&reels[r.i-1].state!=='spin'){g.strokeStyle='#ffd460';g.lineWidth=6;g.strokeRect(cx-CW/2+4,BOARD.y+4,CW-8,BOARD.h-8);}
+	}
+	// 逐欄光柱
+	const S=[133,67,0,33,167],E=[720,653,553,620,720];
+	g.globalCompositeOperation='lighter';
+	for(let i=0;i<COLS;i++){const s=S[i],e=E[i],p=s+170;let a=0;if(since>s&&since<e)a=since<p?smooth((since-s)/170):smooth(1-(since-p)/(e-p));
+		if(a>0){const cx=BOARD.x+i*CW+CW/2,w=CW*1.2,h=CELL*4.6;const lg=g.createLinearGradient(cx-w/2,0,cx+w/2,0);lg.addColorStop(0,'rgba(255,212,96,0)');lg.addColorStop(.5,`rgba(255,212,96,${.72*a})`);lg.addColorStop(1,'rgba(255,212,96,0)');g.fillStyle=lg;g.fillRect(cx-w/2,BOARD.y+BOARD.h/2-h/2,w,h);}}
+	g.globalCompositeOperation='source-over';g.restore();
+	// 盤框＋閃光
+	let fa=0;if(since>0){if(since<50)fa=since/50*.7;else if(since<117)fa=.7;else{const a=(since-117)/283;fa=a>=1?0:(1-a)**1.9*.7}}
+	g.lineWidth=16;g.strokeStyle='#8a5a2b';g.strokeRect(BOARD.x-8,BOARD.y-8,BOARD.w+16,BOARD.h+16);
+	if(fa>0){g.globalCompositeOperation='lighter';g.strokeStyle=`rgba(255,255,255,${fa})`;g.strokeRect(BOARD.x-8,BOARD.y-8,BOARD.w+16,BOARD.h+16);g.globalCompositeOperation='source-over';}
+	// spin 鈕（按住往下 3px，沒有縮放）
+	const sb=btns.spin, dy=spinDown?3:0;
+	g.fillStyle='#0f0f0d';g.beginPath();g.arc(sb.x,sb.y+6,sb.r+10,0,7);g.fill();
+	g.fillStyle='#f4f4f4';g.beginPath();g.arc(sb.x,sb.y+dy,sb.r,0,7);g.fill();
+	const mk=Math.min(1,(t-morphAt)/340), mix=easeOutCubic(mk);
+	drawIcon(iconFrom,sb.x,sb.y+dy,mix*Math.PI,1-mix*.7,1-mix);
+	drawIcon(iconTo,sb.x,sb.y+dy,(mix-1)*Math.PI/2,.3+mix*.7,mix);
+	// 小方鈕
+	for(const k of ['minus','plus','turbo']){const b=btns[k],s=btnScale(b),sink=-(1-s)*28;
+		g.save();g.translate(b.x,b.y-sink);g.scale(s,s);g.fillStyle=k==='turbo'&&turbo?'#ffd460':'#262b40';g.beginPath();g.roundRect(-b.w/2,-b.h/2,b.w,b.h,12);g.fill();
+		g.fillStyle=k==='turbo'&&turbo?'#111':'#fff';g.font='bold 32px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(k==='turbo'?(turbo?'⚡'.repeat(turbo):'⚡'):b.label,0,2);g.restore();}
+	g.fillStyle='#fff';g.font='bold 30px system-ui';g.textAlign='center';g.fillText('$'+bet.toFixed(2),1235,714);
+	g.fillStyle='#8890b0';g.font='18px system-ui';g.fillText('BET',1235,682);
+}
+function drawIcon(kind,x,y,rot,s,a){ if(a<=0.01) return; g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.globalAlpha=a;g.fillStyle='#111';g.strokeStyle='#111';
+	if(kind==='stop'){g.beginPath();g.roundRect(-26,-26,52,52,9);g.fill();}
+	else{g.lineWidth=13;for(const o of [0,Math.PI]){g.beginPath();g.arc(0,0,36,o+.35,o+Math.PI-.5);g.stroke();const e=o+Math.PI-.5;g.beginPath();g.moveTo(Math.cos(e)*52,Math.sin(e)*52);g.lineTo(Math.cos(e)*20,Math.sin(e)*20);g.lineTo(Math.cos(e+.45)*36,Math.sin(e+.45)*36);g.fill();}}
+	g.restore();}
+
+// ===== 輸入 =====
+function toLocal(e){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;return{x:((e.clientX-r.left)*d-view.ox)/view.s,y:((e.clientY-r.top)*d-view.oy)/view.s}}
+function hit(p){ if(Math.hypot(p.x-btns.spin.x,p.y-btns.spin.y)<btns.spin.r) return 'spin';
+	for(const k of ['minus','plus','turbo']){const b=btns[k];if(Math.abs(p.x-b.x)<b.w/2&&Math.abs(p.y-b.y)<b.h/2)return k} return null;}
+let held=null;
+cv.addEventListener('pointerdown',e=>{held=hit(toLocal(e));if(held==='spin')spinDown=true;else if(held)pressBtn(btns[held],true);});
+addEventListener('pointerup',e=>{const k=held;held=null;if(!k)return;
+	if(k==='spin'){spinDown=false;if(hit(toLocal(e))==='spin')press();return}
+	pressBtn(btns[k],false);if(hit(toLocal(e))!==k)return;
+	if(k==='plus')bet=Math.min(100,bet*2);if(k==='minus')bet=Math.max(.1,bet/2);if(k==='turbo'&&!spinning)turbo=(turbo+1)%3;});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();spinDown=true}});
+addEventListener('keyup',e=>{if(e.code==='Space'){spinDown=false;press()}});
+function log(s){document.getElementById('log').textContent=s}
+
+// ===== 主迴圈 =====
+function frame(){const r=performance.now(),dt=r-lastReal;lastReal=r;clock+=dt*(document.getElementById('slow').checked?.25:1);update();draw();requestAnimationFrame(frame)}
+resize();frame();
+</script>
+</body>
+</html>

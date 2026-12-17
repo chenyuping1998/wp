@@ -1,0 +1,343 @@
+{
+  "original_bytes": 17377560,
+  "runtime_bytes": 12310288,
+  "saved_bytes": 5067272,
+  "frames": [
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f2.webp",
+      "sha256": "0970d06d8e14f408a74dc26512c5f2da791d7302071a3f92e9065bf597f4f0bf",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f3.webp",
+      "sha256": "d2379dcc89992c3cb02d94de5b8edd2ed294c6eeb2653d688a960c60e13335ce",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f4.webp",
+      "sha256": "4f7b2e97071bae146dfbeee756c5107668c15e4693eeb223b4f1faab3be02185",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f5.webp",
+      "sha256": "46f76396e90e54f899fa0d4f2f054736e8694a1d8fdce2a62c7f33dea0e39b1a",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f6.webp",
+      "sha256": "2ee04558afb1267b1048b63d278472d54b3a9043057cce32c5c377bfa30da374",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH1f7.webp",
+      "sha256": "416a06e5641512c80a46e7ed99cce673a58f2a060f1c75cbdbb8bf15f2878e30",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H1/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f2.webp",
+      "sha256": "e47ee2564d047a2b63f6157e6396eff19f8912d33b0baa12e127a4c73bb03c79",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f3.webp",
+      "sha256": "1055a5fb30902bd5fd6187a509e193a655fd9f29c63337c42c522428e9797c7f",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f4.webp",
+      "sha256": "b43538173444786822bb3fbc065d3def36d79ad4091857272aa6233f0e8b02a2",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f5.webp",
+      "sha256": "a892bd5c86ff66a1475cb6241a54b833e4571540f366d46cec4ddd517a3e180d",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f6.webp",
+      "sha256": "dd6395f99e9a15d5820ddc865dd4b3bbbf49545b996f006efad37cbf12179b11",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH2f7.webp",
+      "sha256": "8ead8ef5b0ad930d8dcd3481634a0bb4d51fad887a26697672ab78898baf1ad2",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H2/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f2.webp",
+      "sha256": "4148a08498a47051d1816a50fe8edb4994d22f0cf7264cefb51338a83054ba91",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f3.webp",
+      "sha256": "0bd52d741447624a3a837079a41d9792d021c63c7494e990bdded7ee938f6f17",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f4.webp",
+      "sha256": "bcd3928acb69f326d3258857aeaca23b4b1ee34164abd9aa63455674d0d76233",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f5.webp",
+      "sha256": "a5b31d4101d6a528a4da4606b3719517325d9b5d9df7ddb5b24ea5d57fe46d89",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f6.webp",
+      "sha256": "c2ac4397a23a4dcffaacbc545ad5fac02ac14022b45c282abaad846c8e557525",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH3f7.webp",
+      "sha256": "2e831a74f4ad6c7e936fd53397dffe2541d368c8aeb484c467f355121f5861fa",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H3/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f2.webp",
+      "sha256": "8a8dbad5132f22a14eb63346ce41f9cbf2715516ec2022a84da784656447c3cd",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f3.webp",
+      "sha256": "e81b1a88e7c4573528e0430d5383ff536d31d7669fb11f4f777221bd924f6ee8",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f4.webp",
+      "sha256": "f09e141e2257d343a04c80c1f11a164b19c2a014a8812375fb4bb66964a041b2",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f5.webp",
+      "sha256": "b88d1000c37c6d73429495ab99044f0020262d9193847a8bbe06ce673be819f1",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f6.webp",
+      "sha256": "7ce2d3abc45263a2f9541a9701bb4fa19e7250591ead151bfc25c6e3d60c226f",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttH4f7.webp",
+      "sha256": "ed023cbcb95c3c93b39d5a22f7e2b1e34fb97ef5bcb30927350aeba134063ffa",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/H4/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf2.webp",
+      "sha256": "8ab893d17ea235a129766066db304b4fa4c511aa4fb4ef4848257106e4454249",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf3.webp",
+      "sha256": "afff4e0d9c98925e0facb1c2e91dd8dbebd04c145f740c9c44af947bf9239292",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf4.webp",
+      "sha256": "97c0125b465fa9c8e90d96ab4c02aa4750e9e7fc575828172ccb7016d4b35e54",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf5.webp",
+      "sha256": "6aa26123251b632ed08d4a0c026dceca0b57df6d57c7131c5a21c3e6922fcca6",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf6.webp",
+      "sha256": "63dcfa5bd4c00c3650a7d56778af236b030f24c7a33ff6ac23c3c4b63f79eedd",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttCf7.webp",
+      "sha256": "972ba2524b25b60e84024a7c6d366232dedea82120ec065becb99807a38733f9",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/C/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf2.webp",
+      "sha256": "8329ee142347fee2bd0cd8fd0d67d61262fc343d72a641184b22db21eaced85a",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf3.webp",
+      "sha256": "9d66af95dcb1e5b00b1fcea7d0e6f92456a79544e283b00ecb0f1a238ca0ddee",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf4.webp",
+      "sha256": "27935c80f719a4d97c84abd6b069f0dfcab0129674a5d9fc5751aa0ee254087d",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf5.webp",
+      "sha256": "4f933a84e2880f5b8ddc137930677f2a723af2e10010f133c4ac40b796dddc0a",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf6.webp",
+      "sha256": "c7f1d67f207835d341d32e27b7a8781b8de4f1c43947ea35ea3956bfe52863e3",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttWf7.webp",
+      "sha256": "9443172eb5c60c021c04859ce10bf83d16c7758a1b70ea44b6ca43aa8e9f3ec2",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/W/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf2.webp",
+      "sha256": "6b480a7d6d65ef9f492419c2d22dd9c747d478e256304596a3b85998a9737c95",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf3.webp",
+      "sha256": "b266a8022010621548cb46e9cc33c517c25483feb09406161e281ffc59958a63",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf4.webp",
+      "sha256": "2f3111e58e684b2fa0c52dfe5cc3028011193afc3baa7cb9ae863899f70e0ce6",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf5.webp",
+      "sha256": "ff5b445bf51dc400f307d91fe2edbd3194c10855865c3c7e07a4c6450abd5795",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf6.webp",
+      "sha256": "2dba3e8bc9b4ab0b9c076676cfb7b8777936177607e82305c7309747ad1dd1cd",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttPOTf7.webp",
+      "sha256": "b2155bec23ed8e75ed0bd13a90071dcdfc489ba22c6579c25e04fa74ae918865",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/POT/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-2.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf2.webp",
+      "sha256": "3fd515aa4ce2ce2cb1c2e460733bba12afd00ce8a01fe098157f4a20f5f66a29",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-3.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf3.webp",
+      "sha256": "e3b97745150acd6e48c0f5a1cca7686a6b2db08e9fc6805aee077b638c991ee8",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-4.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf4.webp",
+      "sha256": "26d57a9ed38003fd93e2b7c6d7cf58dc026cef470e61c7c0b018be2df39365df",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-5.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf5.webp",
+      "sha256": "f654ea27264231f6476979c742553d4e14143120eda6b8aafe37753214e6f134",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-6.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf6.webp",
+      "sha256": "17fadfe51a32bf1e6f64f5cf4a1ec831a99415879457acbf2efb9760a49b7059",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    },
+    {
+      "source": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/frame-7.webp",
+      "runtime": "wp-banandit/apps/TunnelTeller/static/assets/symbolFrames/ttSf7.webp",
+      "sha256": "56a70f3dde9422b952d41729c3a922df1f52566c0031dda60cc9adb1fbd5aba7",
+      "pixel_identical_to_png": true,
+      "export_proof": "new-games/tunnel-teller/art/2026-11-29-symbol-frames/processed/S/manifest.json"
+    }
+  ]
+}

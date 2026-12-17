@@ -19,7 +19,6 @@
 	// draws it. Rendered inside Board's BoardContainer, so it is already in board
 	// coordinates.
 	const SCRIM = 0x05070a;
-	const SCRIM_ALPHA = 0.62;
 
 	// same formula as getSymbolX in utils.ts
 	const cellX = (reel: number) => SYMBOL_SIZE * (reel + REEL_PADDING) - SYMBOL_SIZE / 2;
@@ -38,7 +37,7 @@
 				g.rect(cellX(reel), cellY(row), SYMBOL_SIZE, SYMBOL_SIZE);
 			}
 		}
-		g.fill({ color: SCRIM, alpha: SCRIM_ALPHA });
+		g.fill({ color: SCRIM, alpha: stateGame.winDimAlpha });
 	};
 </script>
 

@@ -67,7 +67,34 @@ const WRIST = {
   alert: (D) => K([[0, 0], [0.15, 0], [0.3, -8, 'backOut'], [0.6, -8], [0.8, 0, 'sineInOut']], D),
   // pointed at the board
   glance: (D) => K([[0, 0], [0.35, 16, 'cubicOut'], [0.85, 16], [1.15, 0, 'sineInOut']], D),
+  // ── the acting library (2026-11-22): the body comes from build_cast_mesh.py;
+  // the flag acts with it at the wrist, a beat behind, then the pennant on physics
+  lookout: (D) => K([[0, 0], [0.5, 14, 'sineInOut'], [1.95, 12], [2.5, 0, 'sineInOut']], D),
+  peek: (D) => K([[0, 0], [0.3, 10, 'sineInOut'], [0.85, 10], [1.25, 0, 'sineInOut']], D),
+  weightShift: (D) => K([[0, 0], [0.6, -5, 'sineInOut'], [1.25, -5], [1.85, 5, 'sineInOut'], [2.2, 5], [2.6, 0, 'sineInOut']], D),
+  headBob: (D) => {
+    const on = K([[0, 0], [0.2, 1, 'sineOut'], [D - 0.3, 1], [D, 0, 'sineInOut']], D);
+    return (t) => on(t) * 8 * Math.sin((Math.PI * (t - 0.1)) / 0.5);
+  },
+  dance: () => (t) => 12 * Math.sin((2 * Math.PI * (t - 0.08)) / 1),
+  stretch: (D) => K([[0, 0], [0.95, -10, 'sineInOut'], [1.9, -9], [2.45, 0, 'sineInOut']], D),
+  nodOff: (D) => K([[0, 0], [1.4, 18, 'sineInOut'], [2.12, 20], [2.24, -10, 'backOut'], [2.6, -6], [3.0, 0, 'sineInOut']], D),
+  hopHop: (D) => K([[0, 0], [0.15, 6, 'sineOut'], [0.34, -14, 'backOut'], [0.52, -4], [0.8, -16, 'backOut'], [0.98, -4], [1.38, 0, 'sineInOut']], D),
+  wiggle: (D) => {
+    const on = K([[0, 0], [0.25, 1, 'sineOut'], [D - 0.35, 1], [D, 0, 'sineInOut']], D);
+    return (t) => on(t) * 10 * Math.sin((2 * Math.PI * (t - 0.1)) / 0.5);
+  },
+  // the flag up, proud
+  taDa: (D) => K([[0, 0], [0.22, 10, 'sineOut'], [0.5, -18, 'backOut'], [1.25, -14], [1.68, 0, 'sineInOut']], D),
+  // it dips with the bow
+  bow: (D) => K([[0, 0], [0.65, 22, 'sineInOut'], [1.35, 20], [1.9, 0, 'sineInOut']], D),
+  // it droops with the sigh
+  sigh: (D) => K([[0, 0], [0.7, -3, 'sineInOut'], [1.15, 16, 'sineIn'], [1.8, 15], [2.4, 0, 'sineInOut']], D),
+  shakeHead: () => (t) => 12 * Math.exp(-1.5 * Math.max(0, t - 0.2)) * smooth((t - 0.12) / 0.1) * smooth((1.3 - t) / 0.25) * Math.sin((2 * Math.PI * (t - 0.2)) / 0.34),
+  // pointed at the held reel
+  anticipation: (D) => (t) => 10 + 2 * Math.sin((2 * Math.PI * t) / D),
 };
+const LOOP_CLIPS = new Set(['idle', 'dance', 'anticipation']);
 
 const PENNANT_LIM = 22;
 const to43 = (j) => {
@@ -109,7 +136,8 @@ const sig = (antic, action, over, lag = 0) => {
 		bk('root', 'scalex', D, (t) => 1 + 0.025 * crouch(t) - 0.015 * kick(t), false, 0.0005),
 		bk('armL', 'rotate', D, sig(-4, 3, 1)),
 		// the forearm a beat behind the arm, the head behind both
-		bk('foreL', 'rotate', D, sig(-9, 5, 2, 15)),
+		// x0.4 (2026-11-22): at -9 deg the mesh round his elbow folded over (audit_rig, 33 triangles); the big swing is the wrist's
+		bk('foreL', 'rotate', D, sig(-3.6, 2, 0.8, 15)),
 		bk('head', 'rotate', D, sig(-2, 4, 1.5, 30)),
 	];
 	const anim = { bones: {}, slots: { figure: { attachment: [{ time: 0, name: 'figure' }, { time: SIGNAL_HIT, name: 'figure_grin' }, { time: D - 0.15, name: 'figure' }] } } };
@@ -126,7 +154,7 @@ const report = [];
 
 for (const [name, wrist] of Object.entries(WRIST)) {
   const D = dur(name);
-  const loop = name === 'idle';
+  const loop = LOOP_CLIPS.has(name);
   const w = wrist(D);
   const hand = bk('handL', 'rotate', D, w, loop);
   // write the hand into the 4.3 copy alongside the body, then let physics
@@ -169,7 +197,7 @@ for (const [name, wrist] of Object.entries(WRIST)) {
 fs.writeFileSync(path.join(OUT, 'monkey.json'), JSON.stringify(out));
 
 const final43 = to43(out);
-for (const r of checkSkeleton(final43, { loops: ['idle', 'flutter'], only: Object.keys(WRIST) })) {
+for (const r of checkSkeleton(final43, { loops: [...LOOP_CLIPS, 'flutter'], only: Object.keys(WRIST) })) {
   const bad = r.issues.filter((i) => i.severity !== 'info');
   report.push(`${r.name}: score ${r.score}${bad.length ? ', ' + bad.map((i) => `${i.severity} ${i.code}${i.bone ? ` ${i.bone}` : ''}`).join('; ') : ', no warnings'}`);
 }

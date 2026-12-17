@@ -60,6 +60,10 @@
 		oncomplete?: () => void;
 		/** play at normal speed whatever the bet speed (the landings) */
 		fixedSpeed?: boolean;
+		startedAt?: number;
+		hitAt?: number;
+		/** Directed win speed, fixed for this performance. */
+		motionRate?: number;
 		/** every frame's pose, for things drawn over the mesh that ride it */
 		onpose?: (rig: Rig, pose: Pose) => void;
 	};
@@ -117,13 +121,15 @@
 	const root = new Container();
 
 	onMount(() => {
-		const speed = props.fixedSpeed ? 1 : stateBetDerived.timeScale();
-		const started = performance.now();
+		const speed = props.fixedSpeed ? 1 : props.motionRate ?? stateBetDerived.timeScale();
+		const started = props.startedAt ?? performance.now();
+		let showedHit = false;
+		const remaining = (ms: number) => Math.max(0, started + ms / speed - performance.now());
 		root.label = `meshWin ${spec.symbol} reel ${props.reel ?? '?'}`;
 		// completion and the landing are on TIMERS, not the frame loop: rAF stops
 		// in a hidden tab, and the board awaits the completion to move on
-		const done = setTimeout(() => props.oncomplete?.(), spec.durationMs / speed);
-		const land = setTimeout(() => (dust = !props.spec), spec.landMs / speed);
+		const done = setTimeout(() => props.oncomplete?.(), remaining(spec.durationMs));
+		const land = setTimeout(() => (dust = !props.spec), remaining(spec.landMs));
 		const clearTimers = () => {
 			clearTimeout(done);
 			clearTimeout(land);
@@ -188,13 +194,21 @@
 		parent.parent.addChild(root);
 
 		const tick = () => {
-			const t = Math.max(0, performance.now() - started) * speed;
+			const now = performance.now();
+			let t = Math.max(0, now - started) * speed;
+			if (props.startedAt !== undefined) {
+				if (props.hitAt === undefined) t = Math.min(t, spec.hitMs - 1);
+				else {
+					t = spec.hitMs + (showedHit ? Math.max(0, now - props.hitAt) * speed : 0);
+					showedHit = true;
+				}
+			}
 			const pose = spec.pose(rig, t);
 			skin(rig, pose, spec.feetY, positions);
 			geometry.getBuffer('aPosition').update();
 			root.scale.set(fit * pose.plateHit);
 			props.onpose?.(rig, pose);
-			if (inkFx) drawInkFx(inkFx, spec.symbol, t, spec.feetY, pose.rigid);
+			if (inkFx) drawInkFx(inkFx, spec.symbol, spec.effectTime?.(t) ?? t, spec.feetY, pose.rigid);
 			if (spinner && spec.spinner && hubVertex >= 0) {
 				const r = pose.rigid;
 				const off = (spinner as Sprite & { hubOff?: number[] }).hubOff ?? [0, 0];

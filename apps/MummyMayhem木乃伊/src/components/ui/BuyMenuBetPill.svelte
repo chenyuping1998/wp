@@ -83,6 +83,7 @@
 		padding: 6px 10px 6px 20px;
 		border-radius: 999px;
 		background: rgba(23, 35, 41, 0.94);
+		border: 1px solid #ecc25499;
 		box-shadow: 0 6px 18px #0009;
 		font-family: var(--bar-font);
 		animation: in 120ms ease-out;
@@ -104,6 +105,14 @@
 	.readout.bet {
 		align-items: center;
 		padding: 0 4px;
+	}
+	/* 2026-11-15: the bet must read at a glance — bigger, in the bar's accent */
+	.readout.bet .value {
+		font-size: 26px;
+		color: #ecc254;
+	}
+	.readout.bet .label {
+		color: #fff;
 	}
 	.label {
 		font-size: 11px;

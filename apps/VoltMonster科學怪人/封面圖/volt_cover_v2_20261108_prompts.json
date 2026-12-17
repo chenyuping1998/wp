@@ -1,0 +1,53 @@
+{
+  "tool": "built-in image_gen",
+  "referenceCharacter": "E:/stake/wp/apps/VoltMonster科學怪人/design/source/volt_delivery/mascot/full_body.png",
+  "referenceBackground": "E:/stake/wp/apps/VoltMonster科學怪人/封面圖/volt_bg_v1_20261108.png",
+  "prompts": {
+    "fg": "Use case: identity-preserve / stylized-concept. Create a new standalone promotional cover CHARACTER CUTOUT for the game Volt Monster, using image 1 as the exact character identity and costume reference, not as a background. Landscape 16:9 canvas, ideally 1920x1080. Genuine transparent alpha everywhere outside the character, including between fingers, arms and legs; remove the reference's dark backdrop and colored haze completely. No opaque background, no fake checkerboard, no floor, no cast shadow, no text, logo, UI or watermark. Keep precisely the same lovable green Frankenstein monster: tall rectangular head, messy swept black hair, large brown friendly eyes, thick eyebrows, forehead copper stitches, two chunky copper neck bolts, huge goofy toothy grin, torn slate-grey short sleeve jacket with copper buttons and tiny yellow-black hazard patch, ripped cream shirt showing belly, stitched slate shorts, yellow-white striped socks and oversized riveted steel work boots with hazard stripes. Full body including both complete hands, all fingers, hair and both soles; 6% transparent margin at top and bottom. New confident cheerful cover pose: slight three-quarter body turn, looking directly at viewer, one open hand extended invitingly toward viewer and other hand relaxed near hip, broad playful grin. Keep arms readable and avoid the torso hiding a hand. Place the whole figure centered around 65% of canvas width, height about 88% of canvas, leaving the left 40% transparent for later cover layout. Crisp high-quality painterly hand-illustrated casual game art, bold readable silhouette, soft cel shading, glossy metal highlights and painted texture, never horror or photoreal. Cool electric-cyan key and rim light from upper LEFT; warm copper bounce from RIGHT. Green skin, copper, slate steel, hazard yellow, cyan; no violet. The character must remain immediately recognizable as the exact reference monster. Deliver only the isolated character on true transparency.",
+    "bg": "Use case: stylized-concept. Create a NEW alternate standalone COVER BACKGROUND for Volt Monster, using the attached earlier cover background solely as style, material and palette reference. Landscape 16:9, ideally 1920x1080, fully opaque. A bright, crisp, inviting mad-science laboratory inside a grand old castle tower. Recompose the scene: a large arched window in the upper LEFT reveals brilliant electric-cyan storm clouds and one broad white-cyan lightning bolt; chunky riveted steel architecture and slate stone arches; beautiful copper pipes and a large copper electrical machine on the far RIGHT with cyan glass chambers and a couple of bold hazard-yellow bands; a few readable glass flasks and simple laboratory props along the side walls. Keep the middle and middle-right foreground floor open and calm for placing a full-body monster separately, with no pedestal or figure-shaped placeholder; clear depth and large broad shapes readable at 200px. No people, no characters or silhouettes, no slot board, symbols, buttons or other UI, no title, labels, letters, digits, logos or watermark. Painterly hand-illustrated polished casual game art with the same steel, copper and cyan materials as the reference, soft cel shading, rich painted texture, sharp clean object contours, no depth-of-field blur or fog. Match the separate character's lighting: cool cyan key from upper LEFT/window and warm copper bounce from RIGHT/machine. Bright midtones, luminous cyan and warm copper highlights, friendly and funny rather than scary; dark slate reserved for limited architectural shadows, never a mostly black background. No violet, no skulls, no loose sparkle dots or star particles. Preserve a usable cover composition with room to add a character and typography later; draw NO typography now."
+  },
+  "sources": {
+    "fg": "C:\\Users\\cheny\\.codex\\generated_images\\01a1b879-e2ad-7ba3-a045-40c653d314e8\\exec-763bd1c2-2c82-4fce-933e-6a7bcdcdb678.png",
+    "bg": "C:\\Users\\cheny\\.codex\\generated_images\\01a1b879-e2ad-7ba3-a045-40c653d314e8\\exec-f51febb9-01b7-4c67-966c-47ad3999d661.png"
+  },
+  "outputs": {
+    "character": "volt_character_v2_20261108.png",
+    "background": "volt_bg_v2_20261108.png"
+  },
+  "validation": {
+    "character": {
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "transparentPixelFraction": 0.76966,
+      "alphaBounds": [
+        38,
+        1,
+        1874,
+        1080
+      ],
+      "savedPath": "E:\\stake\\wp\\apps\\VoltMonster科學怪人\\封面圖\\volt_character_v2_20261108.png"
+    },
+    "background": {
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "transparentPixelFraction": 0.0,
+      "alphaBounds": null,
+      "savedPath": "E:\\stake\\wp\\apps\\VoltMonster科學怪人\\封面圖\\volt_bg_v2_20261108.png"
+    }
+  },
+  "processing": "Only normalized both matched 16:9 canvases to 1920x1080 using Lanczos; preserved foreground alpha. Generated originals retained."
+}

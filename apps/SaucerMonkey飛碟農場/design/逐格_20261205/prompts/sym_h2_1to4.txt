@@ -1,0 +1,14 @@
+Production slot-game animation key drawings. Original 1950s B-movie sci-fi screenprint poster style, matching the reference illustration exactly in line quality and palette. Indigo #141A33 thick even ink contours, cream #F6F0DC, blue #2C3A66, red #E8433A. Coarse halftone shadow only. Controlled flat cel shading, confident hand-designed shapes, minimal scratch texture. Moonlit upper-left light. No photorealism, no glossy 3D, no airbrush. No words, letters or numbers anywhere. Gold ONLY for the golden saucer.
+
+Layout: imagine the 1792x1024 canvas split into 4 equal vertical columns. ONE drawing of the object per column, centred in its column, never touching another drawing or the canvas edge. All drawings at the SAME scale, the same fixed straight-on camera, the same baseline. At rest the object is about 260 px wide and never wider than 400 px in any drawing; it may grow taller (up to 700 px) because the canvas is 1024 px high. Only the pose / shape changes between columns. This is a small game symbol (it is shown about 120 px wide), so every step must be BIG and EXAGGERATED: shrunk to game size, each drawing must still be obviously different from the one before (squash and stretch of 15-30%, tilts of 15-30 degrees, parts that grow or fly open). Do NOT move the whole object up or down or sideways inside its column (the game moves it); draw only squash, stretch, tilt and the parts that change.
+
+Subject: the space helmet EXACTLY as the reference image (same shapes, same colours, same line weight, same proportions in the rest drawing). The silver neck ring at the bottom stays the same size and shape in every drawing. All parts stay connected to the object.
+
+The whole background is ONE flat, even, pure magenta #ff00ff (no gradient, no shadow, no floor, no texture).
+No frame numbers, labels, borders, divider lines, motion lines, speed lines, blur, glow, sparkles, stars or effects of any kind (the game adds those).
+
+This is the first sheet of an 8-drawing one-shot action (anticipation -> biggest pose -> overshoot -> rest). Draw these, left to right, one per column:
+1 REST: exactly the reference fishbowl space helmet with spring antenna.
+2 SQUASH: the glass dome squashed 22% flatter and wider, antenna spring compressed short, red ball low.
+3 STRETCH: the dome stretched 22% taller and narrower, antenna spring starting to extend.
+4 BOING: antenna spring fully extended to 2x its length, red ball high, dome slightly taller.

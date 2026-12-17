@@ -59,6 +59,8 @@
 	import { HIGH_JUMP, highJump } from '../game/meshWin/highJump';
 	import { getContext } from '../game/context';
 	import { winTimeScale } from '../game/timeScale';
+	import { drawVoltWinDetail } from '../game/meshWin/voltWinDetail';
+	import { makeVoltObjectActor } from '../game/meshWin/voltObjectActor';
 	import ImpactDust from './ImpactDust.svelte';
 
 	type Props = {
@@ -206,6 +208,7 @@
 			shadow.alpha = 0;
 		}
 		const subject = new Mesh({ geometry, texture: subjectTex });
+		const objectActor = makeVoltObjectActor(subjectTex,spec.symbol);
 		const flash = new Mesh({ geometry, texture: flashTex });
 		flash.blendMode = 'add';
 		flash.tint = spec.flashTint ?? GOLD;
@@ -272,6 +275,11 @@
 			: [plate, shadow, halo, subject, flash, sheen, beam];
 		for (const layer of [...layers, ...particleSprites, ...sparks.map((k) => k.s)])
 			if (layer) content.addChild(layer);
+		if(objectActor){
+			subject.visible=false;flash.visible=false;sheen.visible=false;
+			if(shadow)shadow.visible=false;
+			content.addChild(objectActor.root);
+		}
 		// parts that travel on their own (the letters' scarab and its ball),
 		// drawn over the subject (meshRig MeshWinSpec.props)
 		const travellers = (spec.props ?? []).map((pr) => {
@@ -289,44 +297,18 @@
 		voltDetail.label = `Volt ${spec.symbol} instrument animation`;
 		content.addChild(voltDetail);
 		const posedPoint = (x:number,y:number):[number,number] => {
+			if(objectActor)return[x,y];
 			const col=Math.max(0,Math.min(48,Math.round(x/256*48))),row=Math.max(0,Math.min(48,Math.round(y/256*48)));
 			const index=(row*49+col)*2;
 			return[x+positions[index]-rig.rest[index],y+positions[index+1]-rig.rest[index+1]];
-		};
-		const drawVoltDetail=(t:number)=>{
-			voltDetail.clear();
-			const envelope=Math.sin(Math.PI*Math.min(1,t/spec.durationMs))**2;
-			if(spec.symbol==='H4')for(let bar=0;bar<3;bar++){
-				const x=130+bar*15.5,y=115,charge=Math.max(0,Math.min(1,(t-160-bar*120)/120));
-				voltDetail.poly([posedPoint(x,y),posedPoint(x+12,y),posedPoint(x+12,y+28),posedPoint(x,y+28)].flat())
-					.fill({color:0x12292d,alpha:envelope*(1-charge)*.78});
-				if(charge>0)voltDetail.poly([posedPoint(x,y),posedPoint(x+12,y),posedPoint(x+12,y+28),posedPoint(x,y+28)].flat())
-					.fill({color:0x9affee,alpha:envelope*.16*charge});
-			}
-			if(spec.symbol==='S')for(let arc=0;arc<5;arc++){
-				const a=arc*Math.PI*2/5+t/2300,start=posedPoint(128,105);
-				voltDetail.moveTo(...start);
-				for(let k=1;k<=6;k++){
-					const r=k*11,angle=a+Math.sin(k*2.7+t/210)*.09;
-					voltDetail.lineTo(...posedPoint(128+Math.cos(angle)*r,105+Math.sin(angle)*r));
-				}
-				voltDetail.stroke({width:1.5,color:0xe6b9ff,alpha:envelope*.42});
-			}
-			if(spec.symbol==='W'||spec.symbol==='H2'){
-				const contacts=spec.symbol==='W'?[[84,99,-1],[172,99,1]]:[[138,160,1]];
-				for(const [cx,cy,side]of contacts){
-					voltDetail.moveTo(...posedPoint(cx,cy));
-					for(let k=1;k<=4;k++)voltDetail.lineTo(...posedPoint(cx+side*k*4,cy+Math.sin(k*2.6+t/90)*3));
-					voltDetail.stroke({width:1.4,color:0xcaffee,alpha:envelope*.65});
-				}
-			}
 		};
 		root.addChild(content);
 		root.position.set(props.x ?? 0, props.y ?? 0);
 		// A performing high swells and turns past its cell's edges, so it goes on
 		// TOP of the cells round it. Everything else stays under the pay frame,
 		// which the markup draws.
-		if (jumper) parent.parent.addChild(root);
+		const breakout = !props.spec && /^(H[1-4]|W|S)$/.test(spec.symbol);
+		if (jumper || breakout) parent.parent.addChild(root);
 		else parent.parent.addChildAt(root, 0);
 		let wasLanded = 0;
 
@@ -392,9 +374,9 @@
 		const tick = () => {
 			const t = Math.max(0, performance.now() - started - delay / speed) * speed;
 			const pose = spec.pose(rig, t);
-			skin(rig, pose, spec.feetY, positions);
-			geometry.getBuffer('aPosition').update();
-			drawVoltDetail(t);
+			if(!objectActor){skin(rig, pose, spec.feetY, positions);geometry.getBuffer('aPosition').update();}
+			objectActor?.tick(t,spec.durationMs);
+			drawVoltWinDetail(voltDetail,spec.symbol,t,spec.durationMs,posedPoint);
 			for (const { pr, s } of travellers) {
 				if (!s) continue;
 				const b = pr.at(t);
@@ -436,7 +418,7 @@
 
 			flash.alpha = pose.flash;
 
-			sheen.visible = pose.sheen >= 0;
+			sheen.visible = false; // the white sweep was removed (2026-11-15), as in Fang
 			if (sheen.visible) {
 				sheenPositions.set(positions);
 				sheenGeometry.getBuffer('aPosition').update();

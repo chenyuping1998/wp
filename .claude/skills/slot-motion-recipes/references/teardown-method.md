@@ -94,3 +94,11 @@ __pp.record()   // 之後轉幾手（demo 假幣），再讀 __pp.log
 
 研究資料放 `E:\stake\archive\research\<game>\`（raw / merged / spine / spine-index.json）；
 可移植的結論補進本 skill 的 SKILL.md（新手法）或新增一份 `references/<game>-teardown.md`（數據）。
+
+## 6. Stake Engine 遊戲（非 PP）的轉輪／按鈕手感
+
+2026-12-11 Silver Ricochet：Stake 遊戲頁切試玩，讀 `iframe.src`（`*.live.engine.io/...&demo=true`），直接開。
+前端跟我們的 web-sdk 同底，spin options 鍵名一樣，搜常數就找得到。面板只有 4～6fps，所以用**虛擬時鐘**
+（performance.now／rAF／setTimeout 換成每格 +16.667ms）讓遊戲在 60fps 遊戲時間下跑，再逐格記錄容器 y。
+腳本：`E:\stake\archive\research\silver-ricochet\measure\vclock_probe.js`；筆記：同資料夾 `轉輪與按鈕節奏.md`；
+產出的範本：`wp/tools/reel-fx-v1/`。

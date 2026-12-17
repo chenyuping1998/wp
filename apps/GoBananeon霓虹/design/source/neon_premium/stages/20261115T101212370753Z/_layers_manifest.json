@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "symbols": {
+    "h1": {
+      "artSha256": "42c723088ff982e468fdb19638bc14b38ae709414ccbcc393ffe4bda00f4001e",
+      "glowSha256": "981af796b923eb8b9234c7f39c9c63f2fd6961d08aebf22b584f376476a417b5",
+      "sheenSha256": "5c94e516bbc8a604bb44bf0cfe8bb7a0eadae3ef1e889b64cd5f97b950feaf77",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\h1.png",
+        "sourceSha256": "42c723088ff982e468fdb19638bc14b38ae709414ccbcc393ffe4bda00f4001e",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          2,
+          103,
+          1252,
+          1114
+        ],
+        "transparentFraction": 0.29825133734728293
+      }
+    },
+    "h2": {
+      "artSha256": "fac9555ecc1feb6250c68c6b640a4ae697d8480eceadf7ef80eb670023341c04",
+      "glowSha256": "31063707138c3f956da6fdef043d071897b3d01cb7388f8f90ce226c593c6bd3",
+      "sheenSha256": "e8b99e99931f80b2b294437d1e8d5f461eb78d7aab72a5cc48a7f5e2dbc555d3",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\h2.png",
+        "sourceSha256": "fac9555ecc1feb6250c68c6b640a4ae697d8480eceadf7ef80eb670023341c04",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          82,
+          48,
+          1194,
+          1201
+        ],
+        "transparentFraction": 0.3592656608899369
+      }
+    },
+    "h3": {
+      "artSha256": "d5016cffd21e3e0e0b1b6f6c5a0cff386bcf9c027e369650a79f5cac342a069b",
+      "glowSha256": "928833bd6dfd421bf4bb1b4ed78e736198ecc4c381bd078bf7f58b4d3b8e827c",
+      "sheenSha256": "d36eb810d2ea1e245c7f9e3077edc44e69eb8725decde6e22470e66cbc0e8d6c",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\h3.png",
+        "sourceSha256": "d5016cffd21e3e0e0b1b6f6c5a0cff386bcf9c027e369650a79f5cac342a069b",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          136,
+          23,
+          1214,
+          1224
+        ],
+        "transparentFraction": 0.5182815309987306
+      },
+      "legacyFiles": {
+        "h3_subject.png": "d5016cffd21e3e0e0b1b6f6c5a0cff386bcf9c027e369650a79f5cac342a069b",
+        "h3_plate.png": "d6ed27a2b5980b3c26d4bd1e591e7c806228d6a42ad8867f86cf39051d622bdd",
+        "h3_shadow.png": "4c2ef0ea3d695fbbc6c923d4ab99376951e0daeedfb7052a2a7e73bedbcaa302"
+      }
+    },
+    "h4": {
+      "artSha256": "ff6683db510d9f2ccff488bae309664c9889c8b3c40906514f5a704126e8f9f0",
+      "glowSha256": "f89557e92fc9aa19e3041f67ca7f26d72e9e1348f733d955220288fc0bb622bd",
+      "sheenSha256": "ea2e5f435920140925af73d4152fa4f4fc89d357c3c4b441efac9d2b30751d54",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\h4.png",
+        "sourceSha256": "ff6683db510d9f2ccff488bae309664c9889c8b3c40906514f5a704126e8f9f0",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          24,
+          62,
+          1234,
+          1170
+        ],
+        "transparentFraction": 0.4638846282009213
+      }
+    },
+    "l1": {
+      "artSha256": "3ef157f4d47aba1bf13ee250022f4c355c2f9563e673cbea702c29f86bd5668f",
+      "glowSha256": "7903a80ab2f45f0d41a10d9b519624381f9b4be771eae79ff7d7df62b9ffaac4",
+      "sheenSha256": "abf62f50ac0ccd16ea2952c30d1ce06b7c5ae14228a58586afd1f86edbaa2445",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\l1.png",
+        "sourceSha256": "3ef157f4d47aba1bf13ee250022f4c355c2f9563e673cbea702c29f86bd5668f",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          279,
+          298,
+          745,
+          792
+        ],
+        "transparentFraction": 0.8345041275024414
+      }
+    },
+    "l2": {
+      "artSha256": "4bdbf6d6834380fe0d3c7cbf7f80140cdfa700fafc161ad9862dc40d722d549d",
+      "glowSha256": "c960c30f70890b4e8545278939f35a5b1317711b147c5f5d409f971d8474ee0a",
+      "sheenSha256": "024533e48923e0ceaa36090c5e464423a7b4fc485bd5ab3d1893a0c7a6a8462d",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\l2.png",
+        "sourceSha256": "4bdbf6d6834380fe0d3c7cbf7f80140cdfa700fafc161ad9862dc40d722d549d",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          306,
+          292,
+          733,
+          797
+        ],
+        "transparentFraction": 0.8193960189819336
+      }
+    },
+    "l3": {
+      "artSha256": "2d44048bcbc711199b613b8d67f3e999bd19c124fca20195c047c846bdeaa0d5",
+      "glowSha256": "187f8184fe9c14b8c38b7b76674cbde0f95f246308df09521c6295a1c9f6f9b8",
+      "sheenSha256": "17c208dbbacd4022a9962ed046f88be7928914e471d902835897129b2c3af1b5",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\l3.png",
+        "sourceSha256": "2d44048bcbc711199b613b8d67f3e999bd19c124fca20195c047c846bdeaa0d5",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          283,
+          292,
+          741,
+          872
+        ],
+        "transparentFraction": 0.8025808334350586
+      }
+    },
+    "l4": {
+      "artSha256": "b13e773de0f9e08fd187e5a6e04516e18931ce1fb312eb94c509c76cb465c93b",
+      "glowSha256": "d80f611f03c504558684e739a117f37c996e46e852dce8eb8098230b61f1b94b",
+      "sheenSha256": "562a91472cc14709f3add96cd34b0f53a520febac32535700de842efde68ad7b",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\l4.png",
+        "sourceSha256": "b13e773de0f9e08fd187e5a6e04516e18931ce1fb312eb94c509c76cb465c93b",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          376,
+          298,
+          630,
+          872
+        ],
+        "transparentFraction": 0.885523796081543
+      }
+    },
+    "l5": {
+      "artSha256": "3fa857343fdc3a7fd1d39039fd1cbca13d1b8c164e18ce7ccf17f68f69afc49b",
+      "glowSha256": "a864c657516bc98342b34c2545ce33df7e7a10cfd6e71ed5cdbcc180fe7abe27",
+      "sheenSha256": "2880ac7f2a3902aa23ac17ed55a4b90b0505328162587ce7266e02ca9e24c382",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\l5.png",
+        "sourceSha256": "3fa857343fdc3a7fd1d39039fd1cbca13d1b8c164e18ce7ccf17f68f69afc49b",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          247,
+          363,
+          771,
+          764
+        ],
+        "transparentFraction": 0.8271112442016602
+      }
+    },
+    "w": {
+      "artSha256": "0ab69820fe4625525ca28a4a552cc52465d3efcd6b1f77ec3105c6471abf39df",
+      "glowSha256": "61bee64fcb9b0820cdd194eca7078a435bd216cd0f6c711429ec875c1d4c4aca",
+      "sheenSha256": "f816c9110bb1ee9c3cbc8c0ed7621a5c5093ea25a1614ddfb8d9c8b46d67447d",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\w.png",
+        "sourceSha256": "0ab69820fe4625525ca28a4a552cc52465d3efcd6b1f77ec3105c6471abf39df",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          10,
+          21,
+          1245,
+          1233
+        ],
+        "transparentFraction": 0.27393361975331254
+      }
+    },
+    "s": {
+      "artSha256": "a855c84359d1ccbec82db533e40c0d61419a4d4517c390bb9844031ce4de5b19",
+      "glowSha256": "d22e134fc9a7325070a84e76ddd6b5bc0fa2af0d5ccf38622da19b770eea03c1",
+      "sheenSha256": "39147e13d630fb6a4e9475da937af007c529731be3c272c87e7c53385197b0ef",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_polished\\symbols\\s.png",
+        "sourceSha256": "a855c84359d1ccbec82db533e40c0d61419a4d4517c390bb9844031ce4de5b19",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          33,
+          48,
+          1236,
+          1205
+        ],
+        "transparentFraction": 0.38729653625145943
+      }
+    },
+    "b": {
+      "artSha256": "499c61fc7fb673066d3780dbd134738d1a7d6c9404bab4efc2c6c1e6f5718522",
+      "glowSha256": "9062b99e56c3a57c566f38de6441060f6aa93df7695ffbf543d0e989bdcb441a",
+      "sheenSha256": "a274ae7e44d890013a32bdd3e4cab829ec4149557e0d18a7b60b39a68c8a3513",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_premium\\symbols\\b.png",
+        "sourceSha256": "499c61fc7fb673066d3780dbd134738d1a7d6c9404bab4efc2c6c1e6f5718522",
+        "canvas": [
+          1254,
+          1254
+        ],
+        "opaqueBounds": [
+          84,
+          20,
+          1231,
+          1201
+        ],
+        "transparentFraction": 0.458582297413826
+      },
+      "aliases": {
+        "bomb_prop.png": "499c61fc7fb673066d3780dbd134738d1a7d6c9404bab4efc2c6c1e6f5718522",
+        "dynamite.png": "499c61fc7fb673066d3780dbd134738d1a7d6c9404bab4efc2c6c1e6f5718522"
+      }
+    },
+    "p": {
+      "artSha256": "cb2915d8fd41577dc8ed34ee1d50a6f606b7f1ab68c07d07787ee101213ee2ea",
+      "glowSha256": "bdf2a011326e3dcfcaaf9af614861bab425fefaaea4a9d1f0047801675b07cd2",
+      "sheenSha256": "8a59b6bee6f2f549ab18d989b325a82cc6ff09eee0afcb5e2a6328d8ec40117c",
+      "maskMode": "source-alpha",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_premium\\symbols\\p.png",
+        "sourceSha256": "cb2915d8fd41577dc8ed34ee1d50a6f606b7f1ab68c07d07787ee101213ee2ea",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          58,
+          58,
+          966,
+          980
+        ],
+        "transparentFraction": 0.37122249603271484
+      }
+    },
+    "x": {
+      "artSha256": "9145e0559b6fed302a52b5ceab14c6d972a099741f1736013909751a99e87583",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "input": {
+        "source": "E:\\stake\\wp\\apps\\GoBananeon霓虹\\design\\source\\neon_premium\\symbols\\x.png",
+        "sourceSha256": "9145e0559b6fed302a52b5ceab14c6d972a099741f1736013909751a99e87583",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "opaqueBounds": [
+          262,
+          274,
+          762,
+          786
+        ],
+        "transparentFraction": 0.8755474090576172
+      }
+    }
+  },
+  "generatorSha256": "bbc0058acec1f667be2b096434642aeec874f423d58f4a124df0a256228dc50a",
+  "rigFingerprint": "cc3dc022566500f3727549e0c0e3195ee9d10b925e9795c05f5099c703fcaf57"
+}

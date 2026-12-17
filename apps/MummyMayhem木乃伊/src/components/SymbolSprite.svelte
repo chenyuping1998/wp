@@ -37,12 +37,8 @@
 
 	// ── landing ────────────────────────────────────────────────────────────────
 	//
-	// Each symbol lands as the thing it is — the lantern swings, the cart thuds
-	// twice, the stone letters drop flat — from game/landMotion.ts, where the
-	// gate can prove no two are alike and every one ends at rest. It used to be
-	// ONE shared squash for all of them, which is the "everything moves the same"
-	// a reviewer meets first. `impact` (the tier) scales every deviation; the
-	// timing does not, so every reel still settles together.
+	// A small reveal pop, compact squash and ivory-gold flash. The reel supplies
+	// the rebound; the symbol's tier scales the accent around its fixed centre.
 	let land = $state<LandFrame>(REST);
 	let raf = 0;
 	let doneTimer: ReturnType<typeof setTimeout> | undefined;
@@ -107,7 +103,7 @@
 	//
 	// About 1% of scale, each cell on its own phase so the board never pulses as
 	// one block. Not while the reel moves (it would fight the blur) and not while
-	// landing (the landing owns the symbol for those 240ms).
+	// landing (the landing owns the symbol for those 300ms).
 	const idling = $derived(!props.landing && blur <= 0.01 && !!props.cell);
 	const breath = $derived(idling && props.cell ? idleScale(idleClock.t, idlePhase(props.cell.reel, props.cell.row)) : 1);
 	$effect(() => {

@@ -12,7 +12,12 @@
 		| { type: 'mascotThrow' }
 		// The goggle tease. Fired at the top of a round that is GOING to trigger
 		// the feature — see playBet in src/game/utils.ts, which owns the coin flip.
-		| { type: 'mascotGoggleTease' };
+		| { type: 'mascotGoggleTease' }
+		// A win is about to score (WinWays, 2026-12-05): `at` is the first
+		// scoring beat (performance.now() ms), when the winning symbols send
+		// their signal rings. In the base game the captain zaps the board so his
+		// remote fires on that beat — the rings are his signal arriving.
+		| { type: 'mascotZap'; at: number; total: number };
 </script>
 
 <script lang="ts">
@@ -20,11 +25,12 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { DropShadowFilter } from 'pixi-filters';
 
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import laughTiming from '../game/laughTiming.json';
+	import { mascotMix } from '../game/mascotMotion';
 
 	const context = getContext();
 
@@ -394,164 +400,268 @@
 		}
 	};
 
-	// idle loops; cheer, chestbeat and nod are one-shots that return to it.
-	// Transitions run off the track's own complete callback rather than timers, so
-	// a one-shot cannot be cut short or leave him stuck in a pose because a frame
-	// was dropped.
+	// THE PERFORMANCE (2026-11-22, after Stake's "character animations feel
+	// clunky … refined easing curves, crossfades and secondary motion"; Volt
+	// Monster's state machine on this rig). The skeleton carries a library of
+	// moves (wp/tools/build_cast_mesh.py for the body, design/swing/ for the
+	// hands, the costume on baked physics); what makes them read as a character
+	// rather than a clip player is decided here:
+	//  - idle is short; every 4–8 s ONE idle break plays (user, 2026-11-22: more often), drawn
+	//    from a bag so the same one never comes twice running, and he stands
+	//    again. Nobody has spun for a while: he gets bored (stretch, nods off).
+	//  - a win is answered by its size, and not the same way twice in a row. The
+	//    idle REPLAY of the last win (utils.ts, replay: true) is not a win and is
+	//    ignored, or he would celebrate the same spin every couple of seconds.
+	//  - the held reel is a loop (he leans in), entered through a peek; a tease
+	//    that comes to nothing gets a sigh or a shake of the head.
+	//  - a big win: the jump (or the laugh), the groove for as long as the count
+	//    runs, a bow when the plaque closes.
+	//  - every change cross-fades, timed by where he is going (mascotMix): snap
+	//    into a hit, ease back out into the idle.
 	let animationName = $state('idle');
 	let loop = $state(true);
-	// 'control' (flying the saucer through a collection) raises and lowers a
-	// whole arm, so it eases in and out over a little longer than a reaction
-	let mix = $state(0.16);
-	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance', 'ping'];
-	// The small reactions (flinch, alert, glance, nod) may interrupt each other
-	// and idle; they never cut into the big three, which each mean something.
-	const INTERRUPTIBLE = ['idle', 'nod', 'glance', 'alert', 'flinch', 'ping'];
-	const react = (name: string) => {
-		if (!INTERRUPTIBLE.includes(animationName)) return;
-		play(name, false);
+	let mix = $state(0.22);
+	const LOOPS = new Set(['idle', 'anticipation', 'dance', 'control']);
+	const stopImpacts = () => {
+		cancelAnimationFrame(impactRaf);
+		impactClock = -1;
 	};
-
-	// GLANCE: idle variety. The idle loop plays for as long as the player sits
-	// there; every so often he looks over at the board and back. Sooner in the
-	// free game, and sooner still as the Chef meter climbs, so the tension shows
-	// on him too.
-	let glanceTimer = 0;
-	const scheduleGlance = () => {
-		clearTimeout(glanceTimer);
-		const fg = context.stateGame.gameType === 'freegame';
+	// a reaction in this set is not cut short by a lesser one
+	const LOCKED = new Set(['cheer', 'chestbeat', 'throwit', 'taDa', 'dance', 'bow']);
+	// the small things he does on his own: anything may take over from these
+	const QUIET = new Set(['idle', 'anticipation', 'ping', 'zap', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead']);
+	const between = (a: number, b: number) => a + Math.random() * (b - a);
+	/** draw without replacement; a fresh bag never opens on the move that closed the last */
+	function bag<T>(items: T[]) {
+		let left: T[] = [];
+		let last: T | undefined;
+		return () => {
+			if (!left.length) left = items.filter((item) => item !== last);
+			last = left.splice(Math.floor(Math.random() * left.length), 1)[0];
+			return last;
+		};
+	}
+	const idleBreak = bag(['glance', 'lookout', 'weightShift', 'headBob', 'peek', 'glance', 'weightShift', 'lookout']);
+	const boredBreak = bag(['stretch', 'nodOff', 'headBob', 'weightShift']);
+	const smallWin = bag(['nod', 'nod', 'glance', 'headBob']);
+	const mediumWin = bag(['hopHop', 'wiggle', 'headBob', 'hopHop']);
+	// 'cheer' is his call to the saucer, remote thrust at the sky
+	const largeWin = bag(['cheer', 'taDa', 'hopHop', 'cheer', 'wiggle']);
+	const letDown = bag(['sigh', 'shakeHead', 'sigh']);
+	let lastSpin = Date.now();
+	let lastAction = Date.now();
+	let lastReact = 0;
+	let nextBreak = Date.now() + between(8000, 12000);
+	let celebrating = false;
+	// the base-game win: the zap is timed to the first scoring beat, and a
+	// bigger win's reaction follows it (settle)
+	let afterZap: string | null = null;
+	let zapTimer = 0;
+	/** the button lights this long into 'zap' (design/arms/build_saucer_acting.mjs) */
+	const ZAP_PRESS_MS = 570;
+	// sooner in the free game, and sooner still as the meter climbs
+	const breakGap = () => {
+		if (context.stateGame.gameType !== 'freegame') return between(4000, 8000);
 		const level = 1 + context.stateGame.banditMeter.level;
-		const base = fg ? Math.max(3500, 7000 - level * 700) : 8000;
-		glanceTimer = setTimeout(() => {
-			if (placement && animationName === 'idle') play('glance', false);
-			scheduleGlance();
-		}, base + Math.random() * base * 0.6) as unknown as number;
+		const base = Math.max(2800, 5500 - level * 500);
+		return between(base, base * 1.5);
 	};
-	scheduleGlance();
-	onDestroy(() => clearTimeout(glanceTimer));
+	const watching = () => context.stateGame.board.some((reel) => reel.reelState.anticipating);
 
-	const play = (name: string, loops: boolean) => {
-		mix = name === 'control' || animationName === 'control' ? 0.3 : 0.16;
+	/** play a move; a lesser move never cuts into a LOCKED one unless forced */
+	const play = (name: string, options: { force?: boolean } = {}) => {
+		if (LOCKED.has(animationName) && animationName !== name && !options.force) return false;
+		// The HA!s belong to the laugh, not to a clock: anything that takes him
+		// out of 'chestbeat' takes the captions with it.
+		if (name !== 'chestbeat') stopImpacts();
+		mix = mascotMix(name);
 		animationName = name;
-		loop = loops;
+		loop = LOOPS.has(name);
+		lastAction = Date.now();
+		if (name === 'idle') nextBreak = lastAction + breakGap();
+		return true;
+	};
+	/** where a one-shot goes when it ends */
+	const settle = () => {
+		// the zap hands over to the win's size reaction, if it earned one
+		if (afterZap && animationName === 'zap' && !celebrating) {
+			const next = afterZap;
+			afterZap = null;
+			play(next, { force: true });
+			return;
+		}
+		afterZap = null;
+		if (celebrating) play('dance', { force: true });
+		else play(watching() ? 'anticipation' : 'idle', { force: true });
 	};
 
-	// He makes a noise for two things, and stays quiet for everything else.
-	//
-	// The nod is silent because it fires on most paying base spins, and a
-	// character who vocalises that often is not alive, he is a notification
-	// sound. The big-win cheer is silent for the opposite reason: that moment
-	// already has a blast, a coin shimmer and a plaque counting up, and one more
-	// voice in it was noise on top of a pile of noise rather than a reaction to
-	// anything. He still jumps — the animation is the reaction.
-	//
-	// What is left are the two moments that are otherwise quiet enough to hear
-	// him: squaring up for a four-scatter trigger, and the effort of the throw.
+	const breakTimer = setInterval(() => {
+		if (!placement || animationName !== 'idle' || Date.now() < nextBreak) return;
+		play(Date.now() - lastSpin > 30000 ? boredBreak() : idleBreak());
+	}, 500);
+	onDestroy(() => clearInterval(breakTimer));
+	onDestroy(() => clearTimeout(zapTimer));
+
+	// The cast swap (inside a transition's cover) remounts the skeleton from
+	// its first frame; a caption clock carried across would no longer match it.
+	// Only cast.key is a dependency. play() READS animationName (its lock check)
+	// and the game type (breakGap); tracked here, every move he started re-ran
+	// this effect and snapped him straight back to idle — he never visibly
+	// moved (2026-11-22). untrack keeps those reads out of the effect.
+	$effect(() => {
+		cast.key;
+		untrack(() => {
+			stopImpacts();
+			celebrating = false;
+			play('idle', { force: true });
+		});
+	});
+
+	// He makes a noise for two things, and stays quiet for everything else:
+	// squaring up for the trigger (the laugh) and the effort of the throw. A
+	// character who vocalises on every win is a notification sound.
 	const say = (name: 'roar' | 'effort') => {
 		context.eventEmitter.broadcast({ type: 'soundMascotVoice', name });
 	};
 
-	// The chest beat, with its roar and its six impacts. A function rather than
-	// inline in the handler because two things raise it: the free-game trigger,
-	// and the top three big-win tiers.
+	// The laugh, with its voice and its HA!s: the free-game trigger, the top
+	// big-win tiers and the collection.
 	const beatChest = () => {
-		play('chestbeat', false);
-		// one clip covering all six strikes, so the grunts cannot drift out of
-		// sync with them
+		// Already laughing: setting the same clip does not restart the Spine
+		// track, so restarting the caption clock here would run it ahead of the face.
+		if (animationName === 'chestbeat') return;
+		play('chestbeat', { force: true });
 		say('roar');
-		// no point running a clock for something with nowhere to be drawn
 		if (placement) startImpacts();
 	};
 
 	context.eventEmitter.subscribeOnMount({
 		winUpdate: ({ winLevelData }) => {
-			// Only for a win the game is itself making a fuss about. Reacting to
-			// every paying spin would have him bouncing through most of an 18-spin
-			// feature, and a mascot who celebrates everything is celebrating
-			// nothing.
+			// a big win: big / superwin jump, mega and up laugh; then the groove
+			// (settle) for as long as the coin loop runs, and a bow when it stops
 			if (winLevelData.type !== 'big') return;
-			// HE ESCALATES WITH THE TIER. Every big win used to get the same cheer,
-			// so a 20x big win and the 10,000x cap drew the identical reaction from
-			// him — alongside identical audio, which soundWinTier now also fixes.
-			//
-			//   big, superwin      cheer — the jump, arms up
-			//   mega, epic, max    the chest beat, with its roar and impacts
-			//
-			// The chest beat is the biggest thing he does, and it already means the
-			// feature trigger. Sharing it with the top tiers is deliberate rather
-			// than an accident of reuse: both say "this is the big one", and a
-			// separate animation for it is not something this rig has the arm range
-			// to make read differently (see 'brace', and why it was dropped).
-			//
-			// Each ends standing, and that is the whole of it. There used to be a
-			// looping 'celebrate' held while the plaque was up; the plaque waits for
-			// the player, so that ran unbounded and read as something jammed.
+			clearTimeout(zapTimer);
+			afterZap = null;
+			celebrating = true;
 			const alias = winLevelData.alias;
 			if (alias === 'mega' || alias === 'epic' || alias === 'max') beatChest();
-			else play('cheer', false);
+			else play('cheer', { force: true });
 		},
-		// The gorilla, for the biggest way into the feature. Deliberately not the
-		// same gesture as the win: using one celebration for "you are going in" and
-		// "you won" makes both of them mean less.
+		soundStop: ({ name }) => {
+			if (name !== 'sfx_bigwin_coinloop' || !celebrating) return;
+			celebrating = false;
+			if (animationName === 'dance') play('bow', { force: true });
+		},
 		mascotChestBeat: () => beatChest(),
-		// 2026-10-23: through the whole collection he is FLYING the saucer —
-		// the captain with his remote up and lit, the kid with his torch on it
-		// and a wave — so it reads as his doing; one cue per collector, the
-		// loop just carries on
+		// through the whole collection he is FLYING the saucer (2026-10-23):
+		// the captain's remote up and lit, the kid's torch on it
 		mascotCollect: () => {
-			if (animationName !== 'control') play('control', true);
+			if (animationName !== 'control') play('control', { force: true });
 		},
 		mascotCollectEnd: () => {
-			if (animationName === 'control') play('nod', false);
+			if (animationName === 'control') play('nod', { force: true });
 		},
 
-		// Interrupts whatever he was doing, unlike the others. A transition is the
-		// scene being torn down; finishing a shrug first would put the wind-up
-		// after the dynamite should already be in the air.
-		// The glow is pinned to the goggles' REST position, so it is only correct
-		// while the head is where the idle put it. That is the only state it fires
-		// in anyway — the tease runs during the spin — but a big win landing on the
-		// spin before would start a cheer, and the visor would be left glowing in
-		// mid-air where his head used to be.
-		// 2026-11-06: the tell is acted, not lit. The three translucent boxes
-		// drawn over his helmet read as a rough glow (and sat at the REST pose
-		// while the idle breathed under them) — he now pricks up instead: the
-		// 'alert' reaction, with a little sensor blip.
+		// the tell is acted, not lit (2026-11-06): he pricks up, a sensor blip
 		mascotGoggleTease: () => {
-			if (!placement) return;
-			if (animationName !== 'idle') return;
-			react('alert');
+			if (!placement || animationName !== 'idle') return;
+			play('alert');
 			context.eventEmitter.broadcast({ type: 'soundTeaseBlip' });
 		},
 
 		mascotThrow: () => {
-			play('throwit', false);
+			play('throwit', { force: true });
 			// on the release, not on the wind-up
 			clearTimeout(voiceTimer);
 			voiceTimer = setTimeout(() => say('effort'), 520) as unknown as number;
 		},
 
-		// An ordinary base-game win. This is the common case by a wide margin, so
-		// it is the smallest thing he does — see the 'nod' animation, which is
-		// deliberately almost nothing.
-		//
-		// Only from idle. A win line resolving during a big-win presentation would
-		// otherwise cut the celebration short with a shrug, and the free game is
-		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
-		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
-			if (animationName !== 'idle') return;
-			// in the free game the kid's arms stay put (user, 2026-10-23): a win
-			// lights the aerial on his pot and sends out its comic radio waves
-			// ('ping', design/arms/build_saucer_acting.mjs) — small and quick,
-			// so it can answer every paying spin without becoming noise
-			if (context.stateGame.gameType === 'freegame') play('ping', false);
-			else play('nod', false);
+		// An ordinary win, answered by its size (amounts are hundredths of the
+		// bet). In the free game the kid's pot aerial pings on every paying spin
+		// ('ping': small and quick, the score's own effect) and only a win worth
+		// noticing, at most every 4 s, gets a bigger move.
+		winLinesShow: ({ wins, replay }) => {
+			// the base game is answered by mascotZap (timed to the beat)
+			if (context.stateGame.gameType !== 'freegame') return;
+			if (replay || celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
+			const total = wins.reduce((sum, w) => sum + w.win, 0);
+			const now = Date.now();
+			if (total < 100 || now - lastReact < 4000) {
+				play('ping');
+				return;
+			}
+			lastReact = now;
+			if (total >= 500) play(largeWin());
+			else if (total >= 150) play(mediumWin());
+			else play(smallWin());
 		},
 
-		// A rung up the Chef meter: he takes notice and leans in.
-		banditLevelUp: () => react('alert'),
+		// THE CAPTAIN SENDS THE SIGNAL (2026-12-05, Stake: "The character could
+		// be more interactive"). He aims the remote at the board and presses on
+		// the first scoring beat; the winning symbols' rings and the neon trace
+		// (WinLight) are his signal landing. Most small wins get the zap alone;
+		// a bigger one carries on into its size reaction after it.
+		mascotZap: ({ at, total }) => {
+			if (context.stateGame.gameType === 'freegame') return;
+			if (celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
+			lastReact = Date.now();
+			const small = total < 150;
+			if (small && Math.random() < 0.25) {
+				play(smallWin());
+				return;
+			}
+			afterZap = total >= 500 ? largeWin() : small ? null : mediumWin();
+			clearTimeout(zapTimer);
+			const wait = Math.max(0, at - ZAP_PRESS_MS - performance.now());
+			zapTimer = setTimeout(() => {
+				if (celebrating || !QUIET.has(animationName)) { afterZap = null; return; }
+				play('zap', { force: animationName === 'anticipation' });
+			}, wait) as unknown as number;
+		},
+
+		// A rung up the meter: he takes notice and leans in.
+		banditLevelUp: () => {
+			if (QUIET.has(animationName)) play('alert');
+		},
+
+		// Now and then he leans in as the reels start. Not every spin: a tic
+		// repeated every two seconds is worse than none.
+		soundPressBet: () => {
+			lastSpin = Date.now();
+			clearTimeout(zapTimer);
+			afterZap = null;
+			if (animationName === 'idle' && Date.now() - lastAction > 3500 && Math.random() < 0.4) play('peek');
+		},
 	});
+
+	// The held reel: a peek, then the lean-in loop (settle) for as long as it
+	// is held. When it lets go without the feature he is let down — not every
+	// time, a reaction to every near miss would nag.
+	let wasAnticipating = false;
+	let letDownTimer = 0;
+	onDestroy(() => clearTimeout(letDownTimer));
+	const scattersInView = () =>
+		context.stateGame.board.reduce(
+			(n, reel) => n + reel.reelState.symbols.filter((sym, row) => row >= 1 && row <= reel.reelState.symbols.length - 2 && sym.rawSymbol.name === 'S').length,
+			0,
+		);
+	$effect(() => {
+		// the board's anticipation is the only dependency (see the cast effect)
+		const anticipating = watching();
+		untrack(() => react(anticipating));
+	});
+	function react(anticipating: boolean) {
+		if (anticipating && !wasAnticipating && placement && QUIET.has(animationName)) play('peek');
+		if (!anticipating && wasAnticipating && (animationName === 'anticipation' || animationName === 'peek')) {
+			clearTimeout(letDownTimer);
+			letDownTimer = setTimeout(() => {
+				if (animationName !== 'anticipation' && animationName !== 'peek') return;
+				if (scattersInView() < 3 && Math.random() < 0.7) play(letDown(), { force: true });
+				else play('idle', { force: true });
+			}, 250) as unknown as number;
+		}
+		wasAnticipating = anticipating;
+	}
 </script>
 
 {#if placement}
@@ -587,9 +697,9 @@
 			listener={{
 				complete: (entry) => {
 					const finished = entry.animation?.name;
-					// idle loops, so complete fires on every pass — only the
-					// one-shots have anywhere to go from here.
-					if (finished && ONE_SHOTS.includes(finished)) play('idle', true);
+					// loops complete on every pass; only a one-shot that is still
+					// the current move has anywhere to go from here
+					if (finished && finished === animationName && !LOOPS.has(finished)) settle();
 				},
 			}}
 		/>

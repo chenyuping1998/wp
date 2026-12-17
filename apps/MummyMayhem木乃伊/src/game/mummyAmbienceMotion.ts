@@ -6,8 +6,19 @@ import fields from './tombSurfaceFields';
 export function surfaceGrid(){return partGrid({key:'far',x:0,y:0,w:1920,h:1080,ax:0,ay:0},fields.cols,fields.rows);}
 export function surfaceVertices(mode:'base'|'feature'|'hold',t:number,winAge:number,uvs:Float32Array,out:Float32Array){
  for(let i=0;i<out.length;i+=2){out[i]=uvs[i]*1920;out[i+1]=uvs[i+1]*1080;}
- if(mode==='base')return;
- for(const f of fields.modes[mode]){
+ for(const f of (fields.modes as Record<string,SurfaceField[]>)[mode]??[]){
+  if(f.kind==='act'){
+   // a carved figure's own gesture: once every `every` ms, `osc` eased swings of `deg`, then still again
+   const local=((t+f.at!)%f.every!),u=local/f.len!;
+   if(u>=1)continue;
+   const angle=f.deg!*Math.PI/180*Math.sin(Math.PI*u)**2*Math.sin(Math.PI*2*f.osc!*u)*smoothstep(t/2500);
+   const c=Math.cos(angle),s=Math.sin(angle);
+   for(const [index,weight] of f.weights){
+    const i=index*2,dx=uvs[i]*1920-f.pivot[0],dy=uvs[i+1]*1080-f.pivot[1];
+    out[i]+=weight*(dx*(c-1)-dy*s);out[i+1]+=weight*(dx*s+dy*(c-1));
+   }
+   continue;
+  }
   const w=tombWind(t,f.pivot[0],winAge),angle=w*f.amp*2.3*Math.PI/180;
   for(const [index,weight] of f.weights){
    const i=index*2,x=uvs[i]*1920,y=uvs[i+1]*1080,dx=x-f.pivot[0],dy=y-f.pivot[1];
@@ -22,6 +33,7 @@ export function surfaceVertices(mode:'base'|'feature'|'hold',t:number,winAge:num
   }
  }
 }
+type SurfaceField={name:string;rect:number[];pivot:number[];kind:string;amp:number;weights:number[][];every?:number;at?:number;len?:number;osc?:number;deg?:number};
 export const GUST_PERIOD=11000;
 export function tombWind(t:number,x:number,winAge=-1){
  const delay=x/1920*1100,local=t-900-delay;
@@ -56,5 +68,36 @@ export function flameVertices(p:BgPart,t:number,winAge:number,uvs:Float32Array,o
  for(let i=0;i<out.length;i+=2){const u=uvs[i],v=uvs[i+1],free=Math.max(0,(p.ay-v)/p.ay)**1.7;
   out[i]=u*p.w+free*(wind*10+Math.sin(t*.0041-v*5+seed)*6);
   out[i+1]=v*p.h-free*(3.5+3*f+2*Math.sin(t*.006-v*7+seed));
+ }
+}
+
+/** The Blender cloth for one piece of linen (linenCloth.ts), decoded to offsets per frame, in plate px. */
+export type LinenCloth = { cols: number; rows: number; fps: number; frames: number; delay: number; offsets: Float32Array };
+export async function decodeLinenCloth(d: import('./linenCloth').LinenClothData): Promise<LinenCloth | null> {
+ if (typeof DecompressionStream === 'undefined') return null;
+ const bytes = Uint8Array.from(atob(d.z), (c) => c.charCodeAt(0));
+ const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const diff = new Int8Array(await new Response(stream).arrayBuffer());
+ const n = (d.cols + 1) * (d.rows + 1) * 2, offsets = new Float32Array(diff.length);
+ for (let i = 0; i < diff.length; i++) offsets[i] = (i >= n ? offsets[i - n] : 0) + diff[i] / 2;
+ return { cols: d.cols, rows: d.rows, fps: d.fps, frames: d.frames, delay: d.delay, offsets };
+}
+/** Linen moved by the baked cloth, on the same gust clock as tombWind (so the flames lean with the same draught),
+ * plus the brief stir a win sends through the tomb. */
+export function clothVertices(p:BgPart,c:LinenCloth,t:number,winAge:number,uvs:Float32Array,out:Float32Array){
+ const delayMs=(p.x+p.w/2)/1920*1100,loop=c.frames/c.fps;
+ const phase=(((t-900-delayMs)/1000-c.delay)%loop+loop)%loop,fpos=phase*c.fps,f0=Math.floor(fpos)%c.frames,f1=(f0+1)%c.frames,k=fpos-Math.floor(fpos);
+ const n=(c.cols+1)*(c.rows+1)*2,A=f0*n,B=f1*n,fade=smoothstep(t/1500),cw=c.cols+1;
+ const reaction=winAge<delayMs?0:Math.sin(Math.PI*Math.min(1,(winAge-delayMs)/2400))**2*.22,long=p.h>p.w*1.3;
+ const stir=Math.min(long?24:12,p.h*(long?.09:.07))*reaction;
+ for(let i=0;i<out.length;i+=2){const u=uvs[i],v=uvs[i+1];
+  const gx=u*c.cols,gy=v*c.rows,x0=Math.min(c.cols-1,Math.floor(gx)),y0=Math.min(c.rows-1,Math.floor(gy)),ax=gx-x0,ay=gy-y0;
+  let dx=0,dy=0;
+  for(const [cx,cy,w] of [[x0,y0,(1-ax)*(1-ay)],[x0+1,y0,ax*(1-ay)],[x0,y0+1,(1-ax)*ay],[x0+1,y0+1,ax*ay]] as const){
+   const j=(cy*cw+cx)*2;dx+=w*(c.offsets[A+j]*(1-k)+c.offsets[B+j]*k);dy+=w*(c.offsets[A+j+1]*(1-k)+c.offsets[B+j+1]*k);
+  }
+  const free=smoothstep((v-.12)/.88)*(long?1:Math.sin(Math.PI*u)**2);
+  out[i]=u*p.w+fade*dx+stir*free*Math.sin(t/950-v*5.8);
+  out[i+1]=v*p.h+fade*dy;
  }
 }

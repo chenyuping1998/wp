@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Sprite, getContextApp } from 'pixi-svelte';
+	import { Rectangle, Texture } from 'pixi.js';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { musicAt } from '../game/beatClock';
 
@@ -17,6 +18,15 @@
 
 	const props: Props = $props();
 	const radius = $derived(props.radius ?? 520);
+	// the themed layer behind the plaque, rendered in Blender (render_feature_fx.py bigwin), 24 looping frames
+	const fxApp = getContextApp();
+	const fxFrames = $derived.by(() => {
+		const sheet = fxApp.stateApp.loadedAssets?.fxBigWin as Texture | undefined;
+		if (!sheet) return [] as Texture[];
+		return Array.from({ length: 24 }, (_, i) => new Texture({ source: sheet.source, frame: new Rectangle((i % 6) * 320, Math.floor(i / 6) * 320, 320, 320) }));
+	});
+	let fxClock = $state(0);
+	$effect(() => { const t0 = performance.now(); const id = setInterval(() => (fxClock = (performance.now() - t0) / 1000), 50); return () => clearInterval(id); });
 	const intensity = $derived(props.intensity ?? 1);
 
 	let clock = $state(0);
@@ -67,4 +77,5 @@
 	<Sprite key="fxGlow" anchor={0.5} x={-radius * 0.72} y={-radius * 0.12} tint={0x59e3ff} blendMode="add" width={radius * 0.7} height={radius * 0.7} alpha={0.16} />
 	<Sprite key="fxGlow" anchor={0.5} x={radius * 0.72} y={radius * 0.12} tint={0xff3fd0} blendMode="add" width={radius * 0.7} height={radius * 0.7} alpha={0.16} />
 	<Graphics draw={drawMarquee} />
+	{#if fxFrames.length}<BaseSprite texture={fxFrames[Math.floor(fxClock * 20) % 24]} anchor={0.5} width={radius * 2.6} height={radius * 2.6} alpha={Math.min(1, 0.5 + 0.25 * (props.intensity ?? 1))} blendMode="add" />{/if}
 </Container>

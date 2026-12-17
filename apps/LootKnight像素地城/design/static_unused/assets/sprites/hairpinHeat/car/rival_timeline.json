@@ -1,0 +1,31 @@
+{
+ "restHeight": 308,
+ "restWidth": 314,
+ "restHeightInCells": 1.2,
+ "launchSequence": [
+  0,
+  1,
+  2,
+  3,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "launchHolds60fps": [
+  8,
+  10,
+  5,
+  5,
+  4,
+  4,
+  6,
+  7,
+  5
+ ],
+ "moveStartsAtStep": 6,
+ "smokeStartsAtStep": 6,
+ "driveLoopTicks60fps": 4,
+ "note": "launch drawing 7 (car_launch_07) is the same pose as car_drive_00; after the last launch step the drive loop plays while the car translates"
+}

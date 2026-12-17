@@ -29,6 +29,7 @@
 	import ResumeBet from './ResumeBet.svelte';
 	import Sound from './Sound.svelte';
 	import Background from './Background.svelte';
+	import MummySandstorm from './MummySandstorm.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import BoardFrame from './BoardFrame.svelte';
 	import Mascot from './Mascot.svelte';
@@ -118,6 +119,8 @@
 			height={context.stateLayoutDerived.canvasSizes().height}
 			alpha={0.9}
 		/>
+		<!-- Fine sand stays in front of the background's depth-of-field pass. -->
+		<MummySandstorm />
 	</Container>
 
 	{#if context.stateLayout.showLoadingScreen}

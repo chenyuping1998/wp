@@ -52,6 +52,30 @@ def flick(t, t0, hz, decay):
     return math.exp(-decay * s) * math.sin(2 * math.pi * hz * s)
 
 
+def hump2(t, a, ln):
+    """sin^2: a swell that starts and ends at rest (no velocity jump)"""
+    u = (t - a) / ln
+    return 0.0 if u <= 0 or u >= 1 else math.sin(math.pi * u) ** 2
+
+
+def flow(t, pts):
+    """Catmull-Rom through (time, value) keys: the motion keeps moving through
+    the middle keys (no dead stop at each one, unlike key()), flat at both ends"""
+    if t <= pts[0][0]:
+        return pts[0][1]
+    if t >= pts[-1][0]:
+        return pts[-1][1]
+    for i in range(len(pts) - 1):
+        (t0, v0), (t1, v1) = pts[i], pts[i + 1]
+        if t <= t1:
+            h = t1 - t0
+            m0 = 0.0 if i == 0 else (v1 - pts[i - 1][1]) / (t1 - pts[i - 1][0]) * h
+            m1 = 0.0 if i + 2 >= len(pts) else (pts[i + 2][1] - v0) / (pts[i + 2][0] - t0) * h
+            u = (t - t0) / h
+            return (2 * u ** 3 - 3 * u ** 2 + 1) * v0 + (u ** 3 - 2 * u ** 2 + u) * m0 + (-2 * u ** 3 + 3 * u ** 2) * v1 + (u ** 3 - u ** 2) * m1
+    return pts[-1][1]
+
+
 def key(t, pts):
     """piecewise smoothstep through (time, value) keys"""
     if t <= pts[0][0]:
@@ -337,6 +361,180 @@ def motions(s, cast, theme):
         put(d, 'torso', rot=toward * -1 * g)
         return d
 
+    # ── the acting library (2026-11-22, Stake: "character animations feel clunky
+    # … refined easing curves, crossfades and secondary motion"; ported in
+    # spirit from Volt Monster's 24+ moves). The joints of a single-drawing
+    # mesh have little room, so the size of every move is carried by the ROOT
+    # (a lean about the feet, a hop, a squash: the figure moves, the drawing
+    # does not bend) and the joints only add the overlap: torso a beat after
+    # the root, head a beat after the torso, the costume after that. Every
+    # curve keeps moving through its middle keys (flow), every swell starts
+    # and ends at rest (hump2), and every clip starts and ends on the drawing
+    # so Mascot.svelte can cross-fade into and out of any of them.
+    T = -toward          # + turns the top of him toward the board (Spine CCW)
+    BEAT = 0.5           # the base game's 120 bpm (musicClock)
+
+    def costume(d, t, amp, period, lag=0.15):
+        for i, a in enumerate(s['apps']):
+            put(d, a['name'], rot=a['flip'] * amp * math.sin(2 * math.pi * (t - lag * (i + 1)) / period))
+
+    def lookout(t):
+        d = base()
+        pts = [(0, 0), (0.5, 1), (1.95, 1), (2.5, 0)]
+        scan = math.sin(2 * math.pi * (t - 0.55) / 1.4) * hump2(t, 0.55, 1.4)
+        # leans TOWARD the board: x ROOT_GAIN it must stay behind the frame's edge (check_reach)
+        put(d, 'root', rot=T * 1.5 * flow(t, pts), tx=toward * 4 * flow(t, pts))
+        put(d, 'torso', rot=T * 1.2 * flow(t - 0.05, pts))
+        put(d, 'head', rot=T * (4.5 * flow(t - 0.1, pts) + 2.5 * scan))
+        apps_kick(d, t, 0.5, 4)
+        apps_kick(d, t, 2.05, 3)
+        return d
+
+    def peek(t):
+        d = base()
+        pts = [(0, 0), (0.28, 1), (0.85, 1), (1.25, 0)]
+        squash(d, 0.15 * hump2(t, 0.0, 0.3))
+        # toward the board: kept behind the frame's edge (check_reach)
+        put(d, 'root', rot=T * 1.75 * flow(t, pts), tx=toward * 5 * flow(t, pts))
+        put(d, 'torso', rot=T * 1.3 * flow(t - 0.05, pts))
+        put(d, 'head', rot=T * 4 * flow(t - 0.1, pts))
+        apps_kick(d, t, 0.3, 4)
+        return d
+
+    def weight_shift(t):
+        d = base()
+        pts = [(0, 0), (0.55, 1), (1.2, 1), (1.8, -0.7), (2.15, -0.7), (2.6, 0)]
+        put(d, 'root', rot=1.8 * flow(t, pts), tx=-5 * flow(t, pts), ty=-2 * abs(flow(t, pts)))
+        put(d, 'torso', rot=-0.9 * flow(t - 0.06, pts))
+        put(d, 'head', rot=-1.4 * flow(t - 0.13, pts))
+        apps_kick(d, t, 0.6, 3)
+        apps_kick(d, t, 1.85, 3)
+        return d
+
+    def head_bob(t, D=2.0, loop=False):
+        """bobbing to the music: a dip on every beat, the head nodding after it"""
+        d = base()
+        on = 1.0 if loop else smooth(t / 0.2) * smooth((D - t) / 0.3)
+        ph = t / BEAT
+        dip = math.sin(math.pi * ph) ** 2
+        squash(d, 0.25 * dip * on)
+        put(d, 'root', ty=-5 * dip * on)
+        put(d, 'torso', rot=T * 1.2 * math.sin(math.pi * (ph - 0.1)) * on)
+        put(d, 'head', rot=T * 3 * math.sin(math.pi * (ph - 0.2)) ** 2 * on)
+        costume(d, t, 3 * on, 2 * BEAT)
+        return d
+
+    def dance(t, D=2.0):
+        """the big win's groove, a loop: sway on the bar, a hop on beats 2 and 4"""
+        d = head_bob(t, D, loop=True)
+        hop = hump2(t, BEAT, 0.42) + hump2(t, 3 * BEAT, 0.42)
+        squash(d, -0.35 * hop)
+        put(d, 'root', rot=2.2 * math.sin(2 * math.pi * t / (2 * BEAT)), ty=9 * hop)
+        put(d, 'head', rot=-1.2 * math.sin(2 * math.pi * (t - 0.12) / (2 * BEAT)))
+        return d
+
+    def stretch(t):
+        d = base()
+        k = flow(t, [(0, 0), (0.3, 0.35), (0.95, -0.9), (1.9, -0.85), (2.45, 0.12), (2.7, 0)])
+        squash(d, k)
+        put(d, 'root', ty=8 * max(0.0, -k))
+        put(d, 'torso', sy=1 + 0.02 * max(0.0, -k))
+        put(d, 'head', rot=-T * 3 * flow(t - 0.1, [(0, 0), (0.3, -0.2), (0.95, 1), (1.9, 1), (2.5, 0)]))
+        apps_kick(d, t, 2.35, 4)
+        return d
+
+    def nod_off(t):
+        """bored: the head droops, eyes shut — and he jerks awake"""
+        d = base()
+        droop = flow(t, [(0, 0), (0.4, 0.15), (1.3, 0.7), (2.0, 1), (2.15, 1)]) * (1 - smooth((t - 2.15) / 0.12))
+        squash(d, 0.2 * droop)
+        put(d, 'root', ty=-4 * droop + 8 * hump2(t, 2.15, 0.35))
+        put(d, 'torso', sy=1 - 0.02 * droop)
+        put(d, 'head', rot=T * 6 * droop - T * 3 * flick(t, 2.15, 2.0, 4))
+        apps_kick(d, t, 2.17, 8)
+        return d
+
+    def hop_hop(t):
+        d = base()
+        squash(d, 0.6 * hump2(t, 0.0, 0.2) - 0.5 * hump2(t, 0.2, 0.22) + 0.7 * hump2(t, 0.47, 0.16)
+               - 0.4 * hump2(t, 0.64, 0.2) + 0.6 * hump2(t, 0.9, 0.18))
+        put(d, 'root', ty=22 * hump2(t, 0.17, 0.32) + 15 * hump2(t, 0.62, 0.3))
+        put(d, 'torso', rot=T * 1.2 * (hump2(t, 0.2, 0.3) - hump2(t, 0.64, 0.3)))
+        put(d, 'head', rot=-T * 2.5 * (hump2(t, 0.24, 0.3) + 0.7 * hump2(t, 0.68, 0.28)) + T * 3 * (hump2(t, 0.5, 0.2) + 0.7 * hump2(t, 0.94, 0.2)))
+        apps_kick(d, t, 0.5, 7)
+        apps_kick(d, t, 0.94, 5)
+        return d
+
+    def wiggle(t, D=2.0):
+        d = base()
+        on = smooth(t / 0.25) * smooth((D - t) / 0.35)
+        w = lambda lag: math.sin(2 * math.pi * (t - lag) / BEAT)
+        put(d, 'root', rot=2.2 * w(0) * on, tx=-3 * w(0) * on, ty=-3 * math.sin(2 * math.pi * t / BEAT) ** 2 * on)
+        put(d, 'torso', rot=1.0 * w(0.06) * on)
+        put(d, 'head', rot=-1.5 * w(0.12) * on)
+        costume(d, t, 4 * on, BEAT)
+        return d
+
+    def ta_da(t):
+        d = base()
+        # the stretch is spent in the air: held under the proud lean, a
+        # non-uniform root scale shears the kid's cut elbow open (check_seams)
+        squash(d, flow(t, [(0, 0), (0.22, 0.7), (0.42, -0.6), (0.56, -0.08), (1.25, 0), (1.55, 0.25), (1.9, 0)]))
+        proud = [(0, 0), (0.5, 0), (0.75, 1), (1.25, 1), (1.65, 0)]
+        put(d, 'root', rot=-T * 1.8 * flow(t, proud), ty=20 * hump2(t, 0.3, 0.32) + 4 * key(t, [(0.55, 0), (0.7, 1), (1.25, 1), (1.55, 0)]))
+        # the proud lean is the root's alone: a torso turn under the stretch shears
+        # the kid's cut elbow open (check_seams)
+        put(d, 'head', rot=-T * 4 * flow(t - 0.1, proud) + T * 2 * hump2(t, 0.05, 0.3))
+        # the costume's kick kept small: the caddie's tail and towel swing apart and
+        # stretch the cloth between them (check_cast_flow, 2026-11-22)
+        apps_kick(d, t, 0.62, 4.5)
+        apps_kick(d, t, 1.55, 3)
+        return d
+
+    def bow(t):
+        """a bow to the player once the big win has counted: he bends from the feet
+        and the hips, the head going furthest and coming up last"""
+        d = base()
+        pts = [(0, 0), (0.15, -0.15), (0.6, 1), (1.35, 1), (1.9, 0)]
+        squash(d, 0.2 * hump2(t, 0.4, 0.4))
+        # x ROOT_GAIN: kept under the board's edge for the kid's torch (check_reach)
+        put(d, 'root', rot=T * 2.9 * flow(t, pts), tx=toward * 3 * flow(t, pts))
+        put(d, 'torso', rot=T * 2.5 * flow(t - 0.06, pts))
+        put(d, 'head', rot=T * 5 * flow(t - 0.13, pts))
+        apps_kick(d, t, 0.62, 3)
+        apps_kick(d, t, 1.45, 2.5)
+        return d
+
+    def sigh(t):
+        """let down: a breath in, and out it all goes"""
+        d = base()
+        k = flow(t, [(0, 0), (0.7, -0.35), (1.15, 0.45), (1.8, 0.4), (2.4, 0)])
+        squash(d, k)
+        put(d, 'root', ty=flow(t, [(0, 0), (0.7, 3), (1.15, -6), (1.8, -5), (2.4, 0)]))
+        put(d, 'torso', rot=T * 1.5 * max(0.0, k) / 0.45, sy=1 - 0.025 * max(0.0, k) / 0.45)
+        put(d, 'head', rot=T * flow(t - 0.1, [(0, 0), (0.7, -1.5), (1.15, 5), (1.8, 4.5), (2.4, 0)]))
+        apps_kick(d, t, 1.17, 4)
+        return d
+
+    def shake_head(t):
+        d = base()
+        u = t - 0.15
+        amp = 5 * math.exp(-1.5 * max(0.0, u)) * smooth(u / 0.08) * smooth((1.35 - t) / 0.25)
+        put(d, 'head', rot=amp * math.sin(2 * math.pi * u / 0.34))
+        put(d, 'torso', rot=-0.35 * amp * math.sin(2 * math.pi * (u - 0.05) / 0.34))
+        put(d, 'root', ty=-2 * hump2(t, 0.1, 1.3))
+        costume(d, t, 0.6 * amp, 0.34, 0.06)
+        return d
+
+    def anticipation(t, D=2.4):
+        """the held reel, a loop: he leans in toward it, breathing faster"""
+        d = base()
+        put(d, 'root', rot=T * 1.8, tx=toward * 6, ty=-2)
+        put(d, 'torso', rot=T * 0.8, sy=1 + 0.012 * math.sin(2 * math.pi * 2 * t / D))
+        put(d, 'head', rot=T * (3.5 + 0.8 * math.sin(2 * math.pi * t / D)))
+        costume(d, t, 2, D, 0.3)
+        return d
+
     def flutter(t):
         """the second track: the appendages sway once, then hang still"""
         d = base()
@@ -345,16 +543,69 @@ def motions(s, cast, theme):
             put(d, a['name'], rot=a['flip'] * 3.0 * math.sin(2 * math.pi * u / 2.4) * hump(u, 0, 2.4))
         return d
 
-    return {
+    # BIGGER, NOT BROKEN (2026-11-22, user: 人物動作幅度可以再大一點，但不能破圖). Only what
+    # cannot tear the drawing grows: the ROOT's lean, sway and hop (the whole figure moves
+    # rigidly about its feet) and the head's turn (still clamped to its measured limit and
+    # tear-checked below). The torso, the arms and the root's squash stay as they were:
+    # those are what open the cut joints (Saucer's elbows, the golfer's IK arms).
+    ROOT_GAIN, HEAD_GAIN = s.get('root_gain', 1.7), s.get('head_gain', 1.35)
+    BIGGER = {'lookout', 'peek', 'weightShift', 'headBob', 'dance', 'stretch', 'nodOff', 'hopHop', 'wiggle', 'taDa',
+              'bow', 'sigh', 'shakeHead', 'anticipation', 'nod', 'glance', 'alert', 'flinch'}
+
+    def bigger(fn):
+        def g(t):
+            d = fn(t)
+            if 'root' in d:
+                r0, tx, ty, sx, sy = d['root']
+                d['root'] = (r0 * ROOT_GAIN, tx * ROOT_GAIN, ty * ROOT_GAIN, sx, sy)
+            if 'head' in d:
+                r0, tx, ty, sx, sy = d['head']
+                d['head'] = (r0 * HEAD_GAIN, tx, ty, sx, sy)
+            return d
+        return g
+
+    clips = {
         'idle': (4.8, idle), 'cheer': (1.7, cheer), 'chestbeat': (laugh_end + 0.35, chestbeat), 'nod': (0.8, nod),
         'throwit': (1.0, throwit), 'flinch': (0.6, flinch), 'alert': (0.8, alert), 'glance': (1.2, glance),
         'flutter': (7.2, flutter),
+        # 2026-11-22 acting library
+        'lookout': (2.6, lookout), 'peek': (1.3, peek), 'weightShift': (2.6, weight_shift),
+        'headBob': (2.0, head_bob), 'dance': (2.0, dance), 'stretch': (2.7, stretch), 'nodOff': (3.0, nod_off),
+        'hopHop': (1.4, hop_hop), 'wiggle': (2.0, wiggle), 'taDa': (1.9, ta_da), 'bow': (2.0, bow),
+        'sigh': (2.4, sigh), 'shakeHead': (1.5, shake_head), 'anticipation': (2.4, anticipation),
     }
+    return {k: (dur, bigger(fn) if k in BIGGER else fn) for k, (dur, fn) in clips.items()}
+
+
+# faces of the 2026-11-22 acting library (time, cel); the clip ends on 'neutral'
+LIBRARY_FACES = {
+    'lookout': [(2.1, 'blink'), (2.24, 'neutral')],
+    'peek': [(0.95, 'blink'), (1.08, 'neutral')],
+    'weightShift': [(1.3, 'blink'), (1.44, 'neutral')],
+    'headBob': [(0.1, 'grin')],
+    'dance': [(0.0, 'grin'), (0.98, 'laugh_settle'), (1.5, 'grin')],
+    'stretch': [(0.45, 'blink'), (2.0, 'grin'), (2.5, 'neutral')],
+    'nodOff': [(0.5, 'blink'), (2.15, 'shock'), (2.6, 'blink'), (2.74, 'neutral')],
+    'hopHop': [(0.12, 'grin'), (0.32, 'laugh_peak'), (0.6, 'grin'), (0.8, 'laugh_peak'), (1.1, 'grin')],
+    'wiggle': [(0.12, 'grin'), (1.0, 'laugh_settle'), (1.6, 'grin')],
+    'taDa': [(0.15, 'grin'), (0.5, 'laugh_peak'), (1.3, 'laugh_settle'), (1.7, 'grin')],
+    'bow': [(0.45, 'blink'), (1.4, 'grin')],
+    'sigh': [(0.6, 'blink'), (1.75, 'neutral')],
+    'shakeHead': [(0.1, 'blink'), (0.95, 'neutral')],
+    'anticipation': [(1.7, 'blink'), (1.84, 'neutral')],
+}
+LIBRARY_LOOPS = ('dance', 'anticipation')
 
 
 def face_keys(name, dur, teeth=False, teeth_hold=False):
     seq = [(0, 'neutral')]
-    if name == 'idle':
+    if name in LIBRARY_FACES:
+        lib = LIBRARY_FACES[name]
+        seq = ([] if lib[0][0] == 0 else seq) + list(lib)
+        if name in LIBRARY_LOOPS:
+            # a loop wraps onto its own first face, not onto a neutral frame
+            return [{'time': round(t, 4), 'name': 'figure' if e == 'neutral' else 'figure_' + e} for t, e in seq]
+    elif name == 'idle':
         seq += [(2.1, 'blink'), (2.24, 'neutral'), (4.0, 'blink'), (4.15, 'neutral')]
     elif name == 'chestbeat':
         beats = [(LAUGH['startMs'] + i * LAUGH['gapMs']) / 1000 for i in range(LAUGH['beats'])]
@@ -600,15 +851,28 @@ def build(game, cast):
             Wm[i, idx[b]] = v
     T = np.array(tris).reshape(-1, 3)
     cu = (np.array(uvs).reshape(-1, 2)[T].mean(1) * [W - 1, H - 1]).astype(int)
-    inked_t = alpha[cu[:, 1], cu[:, 0]] > 128
+    a_c = alpha[cu[:, 1], cu[:, 0]]
+    inked_t = a_c > 128
+    # 2026-11-22: the semi-transparent edge of the silhouette counts too, for FLIPS only
+    # (audit_rig.mjs found 7-12 of them folding over at the golfer's head in turns the
+    # inked-only check passed: visible as a crease on the outline). They may stretch,
+    # they may not turn over.
+    TE = T[~inked_t]   # audit_rig counts every uncovered triangle, transparent ones included
     T = T[inked_t]
     setup = np.array([to_spine(piv[n]) for n in order], float)
 
-    def area(P):
-        a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+    def area(P, tri=None):
+        tri = T if tri is None else tri
+        a, b, c = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]
         return (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
 
     A0 = area(rest)
+    A0E = area(rest, TE)
+    keepE = np.abs(A0E) > 1e-6
+    TE, A0E = TE[keepE], A0E[keepE]
+
+    def edge_min(P):
+        return float((area(P, TE) / A0E).min()) if len(TE) else 1.0
 
     def skin(pose):
         mats = {}
@@ -632,8 +896,11 @@ def build(game, cast):
         return out
 
     def worst(pose):
-        r = area(skin(pose)) / A0
-        return r.min(), r.max()
+        P = skin(pose)
+        r = area(P) / A0
+        e = edge_min(P)
+        # an edge triangle only fails by folding (<= 0.1 of its area); then it is the worst
+        return (min(r.min(), e) if e <= 0.1 else r.min()), r.max()
 
     def ok(lo, hi):
         return lo >= 0.58 and hi <= 1.5
@@ -687,11 +954,16 @@ def build(game, cast):
             return pose
 
         def dev_of(pose):
-            r = area(skin(pose)) / A0
+            P = skin(pose)
+            r = area(P) / A0
             # a flipped triangle still ranks by how far it flipped, so turning a
             # bone down shows as progress before it unflips
             dev = np.where(r > 1e-3, np.maximum(1 / np.maximum(r, 1e-3), r), 1000 * (1 + 1e-3 - r))
-            return float(dev.max()), r.min(), r.max()
+            e = edge_min(P)
+            d = float(dev.max())
+            if e <= 0.1:
+                d = max(d, 1000 * (1.1 - e))
+            return d, (min(r.min(), e) if e <= 0.1 else r.min()), r.max()
 
         for it in range(80):
             fn = scaled(fn0, kb)
@@ -736,6 +1008,31 @@ def build(game, cast):
                 ch['rotate'].append({'time': round(t, 4), 'value': round(r0, 3)})
                 ch['translate'].append({'time': round(t, 4), 'x': round(tx, 3), 'y': round(ty, 3)})
                 ch['scale'].append({'time': round(t, 4), 'x': round(sx, 4), 'y': round(sy, 4)})
+        # curves (2026-11-22): the samples are 1/30s apart; give each segment the
+        # Catmull-Rom Bezier through its neighbours instead of a straight line,
+        # so the velocity is continuous between keys (wrapping at a loop's seam)
+        is_loop = name in ('idle',) + LIBRARY_LOOPS
+
+        def curve_through(keys, fields):
+            m = len(keys) - 1
+            for i in range(m):
+                t0, t1 = keys[i]['time'], keys[i + 1]['time']
+                h = t1 - t0
+                c = []
+                for f in fields:
+                    def v(j):
+                        if is_loop:
+                            return keys[j % m][f]
+                        return keys[max(0, min(m, j))][f]
+                    m0 = (v(i + 1) - v(i - 1)) / 2
+                    m1 = (v(i + 2) - v(i)) / 2
+                    c += [round(t0 + h / 3, 4), round(keys[i][f] + m0 / 3, 4), round(t1 - h / 3, 4), round(keys[i + 1][f] - m1 / 3, 4)]
+                keys[i]['curve'] = c
+
+        for chs in tl.values():
+            curve_through(chs['rotate'], ['value'])
+            curve_through(chs['translate'], ['x', 'y'])
+            curve_through(chs['scale'], ['x', 'y'])
         # drop channels that never leave rest
         out = {}
         for b, chs in tl.items():

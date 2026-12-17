@@ -69,7 +69,7 @@
 		{#each stops as stop, i}
 			<li>
 				<div class="course-art"><span>{String(i + 1).padStart(2, '0')}</span><img src={assets[stop.key].src} alt="" /></div>
-				<div><h3>{stop.title}</h3><p>{stop.text}</p></div>
+				<div><h3 style="color: #284d38 !important">{stop.title}</h3><p>{stop.text}</p></div>
 			</li>
 		{/each}
 	</ol>
@@ -197,7 +197,7 @@
 		width: 1.25rem;
 		height: 1.25rem;
 		border-radius: 50%;
-		background: #e5432f;
+		background: #c2311f;
 		color: #fff6df;
 		font: 400 0.66rem var(--gb-display-font, sans-serif);
 	}
@@ -214,6 +214,7 @@
 	.course-art { position: relative; }
 	.course-art img { display: block; width: 72px; height: 72px; object-fit: contain; }
 	.course-art span { position: absolute; left: -3px; top: -2px; background: #284d38; color: #fff3ce; border-radius: 50%; padding: 4px; font: 700 .6rem sans-serif; }
+	/* 12-11：Modals.svelte 的 platform skin 把彈窗裡所有 h1-h4 強制成奶油色（!important）。Svelte 5 的 :where() 範圍讓這裡的選擇器權重輸給它，所以字色改寫在標籤的 style 上 */
 	h3 { margin: 0 0 .25rem; font-size: .95rem; color: #284d38; }
 	p { margin: 0; color: #344c3e; font-size: .78rem; line-height: 1.5; }
 	@media (max-width: 400px) {

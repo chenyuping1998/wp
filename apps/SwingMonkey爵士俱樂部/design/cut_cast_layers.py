@@ -119,16 +119,30 @@ def main(cast, src=None, out=None):
     cuts = CUTS[cast]
     if MIRROR:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
-        cuts = [(swap(n), z, [(CANVAS[0] - x, y) for x, y in poly], kind) for n, z, poly, kind in cuts]
+        def flip(poly):
+            return [(CANVAS[0] - x, y) for x, y in poly]
+        cuts = [
+            (swap(n), z, flip(poly), {**kind, "exclude": [flip(h) for h in kind.get("exclude", [])]} if isinstance(kind, dict) else kind)
+            for n, z, poly, kind in cuts
+        ]
     px = np.array(im)
     alpha = px[..., 3] > ALPHA_FLOOR
     rgb = px[..., :3]
 
     owner = np.full(alpha.shape, -1, int)
+    intentional_cutouts = np.zeros(alpha.shape, bool)
     pieces = []
     for i, (name, z, poly, kind) in enumerate(cuts):
         m = Image.new("L", CANVAS, 0)
-        ImageDraw.Draw(m).polygon(poly, fill=255)
+        draw = ImageDraw.Draw(m)
+        draw.polygon(poly, fill=255)
+        if isinstance(kind, dict):
+            excluded = Image.new("L", CANVAS, 0)
+            for hole in kind.get("exclude", []):
+                draw.polygon([tuple(p) for p in hole], fill=0)
+                ImageDraw.Draw(excluded).polygon([tuple(p) for p in hole], fill=255)
+            intentional_cutouts |= np.asarray(excluded) > 0
+            kind = kind.get("colour")
         mask = (np.array(m) > 0) & alpha & (owner < 0) & colour_ok(kind, rgb)
         owner[mask] = i
         pieces.append((name, z))
@@ -150,7 +164,7 @@ def main(cast, src=None, out=None):
             for idx, size in enumerate(sizes, start=1):
                 if size >= keep:
                     continue
-                isl = lab == idx
+                isl = (lab == idx) & ~intentional_cutouts
                 other = (owner >= 0) & (owner != k)
                 _, (iy, ix) = ndimage.distance_transform_edt(~other, return_indices=True)
                 owner[isl] = owner[iy[isl], ix[isl]]

@@ -2,7 +2,7 @@ import type { Graphics } from 'pixi.js';
 import { JAZZ_HITS } from './phrase';
 
 /** Ink gestures follow each instrument's physical source, in its 256px canvas. */
-export const drawInstrumentAccents = (g: Graphics, symbol: string, t: number) => {
+export const drawInstrumentAccents = (g: Graphics, symbol: string, t: number, showStrike: boolean) => {
 	const hits = JAZZ_HITS[symbol] ?? [];
 	for (let i = 0; i < hits.length; i++) {
 		const p = (t - hits[i]) / 280;
@@ -10,16 +10,33 @@ export const drawInstrumentAccents = (g: Graphics, symbol: string, t: number) =>
 		const alpha = Math.min(1, p * 8) * (1 - p) ** 1.5;
 		const color = symbol === 'S' ? 0xf2b632 : 0xd9342b;
 		if (symbol === 'H3') {
-			// Rings spread over the drum head, alternating with the two sticks.
-			g.ellipse(i % 2 ? 169 : 133, 134, 14 + p * 38, 4 + p * 10)
-				.stroke({ width: 1.6, color, alpha: alpha * 0.8 });
+			const x = i % 2 ? 169 : 133;
+			// The contact mark comes first. The shallower ring then travels across the skin.
+			if (showStrike && p < 0.25) {
+				const alpha = (1 - p * 4) * Math.min(1, p * 16);
+				for (const direction of [-1, 0, 1]) {
+					g.moveTo(x + direction * 7, 131)
+						.lineTo(x + direction * (11 + p * 24), 123 - p * 22)
+						.stroke({ width: 1.8, color, alpha });
+				}
+			}
+			if (p > 0.08) {
+				g.ellipse(x, 134, 10 + p * 34, 3 + p * 8)
+					.stroke({ width: 1.4, color, alpha: alpha * 0.68 });
+			}
 		} else if (symbol === 'H2' || symbol === 'H4') {
 			const bass = symbol === 'H2';
 			const [ax, ay, bx, by] = bass ? [112, 46, 140, 158] : [92, 180, 190, 64];
 			const shake = Math.sin(p * Math.PI * 12) * 5 * (1 - p);
 			g.moveTo(ax, ay).quadraticCurveTo((ax + bx) / 2 + shake, (ay + by) / 2 + shake, bx, by)
 				.stroke({ width: 1.2, color: 0xf3e9d2, alpha: alpha * 0.85 });
-			if (!bass) g.circle(86, 176, 32 + p * 20).stroke({ width: 1.5, color, alpha: alpha * 0.65 });
+			if (!bass) {
+				const radius = 24 + p * 18;
+				const angle = i % 2 ? 1.15 : 2.35;
+				g.moveTo(86 + Math.cos(angle) * radius, 176 + Math.sin(angle) * radius)
+					.arc(86, 176, radius, angle, angle + 0.92)
+					.stroke({ width: 1.7, color, alpha: alpha * 0.78 });
+			}
 		} else if (symbol === 'H1') {
 			// Bell pressure leaves in curved sound marks rather than drum impacts.
 			for (let arc = 0; arc < 2; arc++) {

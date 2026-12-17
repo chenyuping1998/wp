@@ -1,4 +1,5 @@
 <script lang="ts">
+	import NeonRain from './NeonRain.svelte';
 	import { Rectangle, Sprite } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { SECOND } from 'constants-shared/time';
@@ -66,6 +67,8 @@
 	<Sprite key="gbBgBase" {...parallax} />
 	<BgProps spec={BG_BASE} {...parallax} {timeMs} />
 	<ClubStage mode="base" {...parallax} {timeMs} {music} canvasWidth={canvas.width} canvasHeight={canvas.height} />
+	<!-- rain over the street (Blender, NeonRain) -->
+	<NeonRain {...parallax} {timeMs} />
 </FadeContainer>
 
 <!-- Rooftop: 128 BPM accents across the terrace and skyline. -->

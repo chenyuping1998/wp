@@ -13,10 +13,9 @@
 	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
+	import { BOARD_FRAME_SCALE } from '../game/constants';
 
 	const context = getContext();
-	// frame art is 1280×1280 with the board occupying the centered 1000×1000
-	const FRAME_SCALE = 1280 / 1000;
 
 	// mode ambience: the frame breathes gold in the free game and cool
 	// moonlight in hold and spin; the base game stays clean
@@ -96,8 +95,8 @@
 	anchor={0.5}
 	x={context.stateGameDerived.boardLayout().x + impact.x}
 	y={context.stateGameDerived.boardLayout().y + impact.y}
-	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
-	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
+	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * BOARD_FRAME_SCALE}
+	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * BOARD_FRAME_SCALE}
 />
 
 <Sprite
@@ -105,6 +104,6 @@
 	anchor={0.5}
 	x={context.stateGameDerived.boardLayout().x + impact.x}
 	y={context.stateGameDerived.boardLayout().y + impact.y}
-	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
-	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * FRAME_SCALE}
+	width={context.stateGameDerived.boardLayout().width * context.stateGameDerived.boardLayout().scale * BOARD_FRAME_SCALE}
+	height={context.stateGameDerived.boardLayout().height * context.stateGameDerived.boardLayout().scale * BOARD_FRAME_SCALE}
 />

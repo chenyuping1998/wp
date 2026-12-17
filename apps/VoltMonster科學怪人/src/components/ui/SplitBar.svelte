@@ -52,6 +52,7 @@
 
 	import { getContext } from '../../game/context';
 	import { BAR_FONT } from '../../game/fonts';
+	import BetMenuAnchor from './BetMenuAnchor.svelte';
 
 	const props: LayoutUiProps = $props();
 	const context = getContext();
@@ -93,7 +94,7 @@
 		TURBO: { x: -134, y: -372 },
 		AUTO: { x: -22, y: -330 },
 		SMALL_R: 38,
-		AUTOPANEL: { x: -540, y: -726 },
+		AUTOPANEL: { x: -540, y: -794 },
 		LBL: 20,
 		VAL: 32,
 		PAD: 20,
@@ -113,7 +114,7 @@
 		TURBO: { x: -156, y: -478 },
 		AUTO: { x: -26, y: -432 },
 		SMALL_R: 46,
-		AUTOPANEL: { x: -520, y: -830 },
+		AUTOPANEL: { x: -520, y: -898 },
 		LBL: 26,
 		VAL: 40,
 		PAD: 22,
@@ -294,6 +295,7 @@
 		stateUi.autoSpinsText = o;
 	};
 	const startAuto = () => {
+		if (!idle || replay || stateBet.isSpaceHold || autoRunning) return;
 		if (cannotAfford && explains) {
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
 			return;
@@ -351,11 +353,25 @@
 		{ k: 'payTable' as const, label: i18nDerived.payTable(), glyph: '≡' },
 		{ k: 'settings' as const, label: i18nDerived.settings(), glyph: '⚙' },
 	]);
-	const setVolume = (which: 'sfx' | 'music', localX: number) => {
-		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
+	// Stake review 2026-11: "the music continues to play even after it has been
+	// disabled". The slider only tracked the pointer while it stayed over its row,
+	// so a quick flick to the left stopped at 5–10 instead of 0 and the music kept
+	// playing quietly. Now: the drag follows the pointer anywhere (globalpointermove),
+	// the bottom few percent snap to a true 0, and tapping the icon is an explicit
+	// on/off that remembers the level it switches back to.
+	const SNAP_TO_OFF = 4;
+	const lastOn = { sfx: 75, music: 75 };
+	const setLevel = (which: 'sfx' | 'music', v: number) => {
+		if (v > 0) lastOn[which] = v;
 		if (which === 'sfx') stateSound.volumeValueSoundEffect = v;
 		else stateSound.volumeValueMusic = v;
 	};
+	const setVolume = (which: 'sfx' | 'music', localX: number) => {
+		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
+		setLevel(which, v <= SNAP_TO_OFF ? 0 : v);
+	};
+	const toggleMute = (which: 'sfx' | 'music', current: number) =>
+		setLevel(which, current > 0 ? 0 : lastOn[which] || 75);
 
 	// ── spin icon rotation: turns while the reels run, rests upright after ────
 	let spinAngle = $state(0);
@@ -503,9 +519,11 @@
 	}}
 />
 
-<!-- a click anywhere else closes the menu / autoplay panel -->
+<!-- The conditional backdrop mounts after the persistent bar in Pixi. Keep
+     it behind the controls so it cannot swallow autoplay selections / start. -->
 {#if stateUi.menuOpen || autoPanel}
 	<Rectangle
+		zIndex={-1}
 		eventMode="static"
 		alpha={0.001}
 		anchor={0.5}
@@ -636,19 +654,22 @@
 				/>
 			</Container>
 
-			<!-- balance plate, right of the buy tile -->
+			<!-- balance plate, right of the buy tile. Not in a replay: Stake review
+			     2026-11 asked for the balance to be removed there, not dashed out. -->
+			{#if !replay}
 			<Container x={G.BAL.x} y={G.BAL.y}>
 				<Graphics draw={(g: PixiGraphics) => drawReadoutPlate(g, G.BAL.w, G.BAL.h)} />
 				<Text x={G.PAD} y={G.BAL.h * 0.3} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.balance()} style={shadowed(G.LBL, GOLD, '800')} />
 				<Container x={G.PAD} y={G.BAL.h * 0.66} scale={balanceScale}>
 					<Text
 						anchor={{ x: 0, y: 0.5 }}
-						text={replay ? '—' : balanceText}
+						text={balanceText}
 						style={shadowed(G.VAL, WHITE)}
 						onresize={({ width }) => (balanceWidth = width)}
 					/>
 				</Container>
 			</Container>
+			{/if}
 		</Container>
 
 		<!-- ══ CENTRE: the win plate, always there (0 between wins) ═════════════ -->
@@ -669,6 +690,7 @@
 		<Container x={rightX} y={floorY}>
 			<!-- the stake plate, the level line along its foot; press it for the list -->
 			<Container
+				label="Volt BET anchor"
 				x={G.BET.x}
 				y={G.BET.y}
 				eventMode="static"
@@ -678,6 +700,7 @@
 				onpointerout={out}
 				onpointerup={openBetMenu}
 			>
+				<BetMenuAnchor />
 				<Graphics draw={(g: PixiGraphics) => drawReadoutPlate(g, G.BET.w, G.BET.h, hover === 'bet' && idle && !replay)} />
 				<Text x={G.PAD} y={G.BET.h * 0.3} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.betAmount()} style={shadowed(G.LBL, GOLD, '800')} />
 				<Container x={G.PAD} y={G.BET.h * 0.64} scale={betScale}>
@@ -917,7 +940,7 @@
 
 			<!-- autoplay rounds panel, above the spin cluster -->
 			{#if autoPanel}
-				{@const P = { ...G.AUTOPANEL, w: 488, h: 288 }}
+				{@const P = { ...G.AUTOPANEL, w: 488, h: 356 }}
 				<Container x={P.x} y={P.y} eventMode="static" alpha={panelFade}>
 					<Graphics
 						draw={(g: PixiGraphics) => {
@@ -951,6 +974,15 @@
 							<Text x={74} y={28} anchor={0.5} text={o} style={text(22, sel ? INK : WHITE)} />
 						</Container>
 					{/each}
+					<Container label="Autoplay start" x={16} y={284} eventMode="static" cursor="pointer"
+						onpointerover={over('autoStart')} onpointerout={out} onpointerup={startAuto}>
+						<Graphics draw={(g: PixiGraphics) => {
+							g.clear();
+							g.roundRect(0, 0, P.w - 32, 56, 8).fill({ color: hover === 'autoStart' ? WHITE : GOLD });
+						}} />
+						<Text x={(P.w - 32) / 2} y={28} anchor={0.5}
+							text={stateI18nDerived.translate('START AUTOPLAY')} style={text(22, INK)} />
+					</Container>
 				</Container>
 			{/if}
 		</Container>
@@ -991,17 +1023,34 @@
 						eventMode="static"
 						cursor="pointer"
 						onpointerdown={(e) => {
+							const x = e.getLocalPosition(e.currentTarget).x;
+							// the icon column is an on/off switch, the track is the level
+							if (x < SLIDER.x0 - 16) {
+								toggleMute(sl.k, sl.value);
+								return;
+							}
 							dragging = sl.k;
-							setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
+							setVolume(sl.k, x);
 						}}
-						onpointermove={(e) => {
+						onglobalpointermove={(e) => {
 							if (dragging === sl.k) setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
 						}}
 						onpointerup={() => (dragging = null)}
 						onpointerupoutside={() => (dragging = null)}
 					>
 						<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={WHITE} />
-						<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, WHITE)} />
+						<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, WHITE)} alpha={sl.value > 0 ? 1 : 0.45} />
+						{#if sl.value === 0}
+							<!-- strike-through: the switch reads OFF at a glance -->
+							<Graphics
+								draw={(g: PixiGraphics) => {
+									g.clear();
+									g.moveTo(28, MENU.row / 2 + 14);
+									g.lineTo(60, MENU.row / 2 - 14);
+									g.stroke({ width: 4, color: GOLD, cap: 'round' });
+								}}
+							/>
+						{/if}
 						<Graphics
 							draw={(g: PixiGraphics) => {
 								g.clear();

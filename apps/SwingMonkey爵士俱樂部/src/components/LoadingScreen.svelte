@@ -9,6 +9,7 @@
 	import PressToContinue from './PressToContinue.svelte';
 	import FeatureIntro from './FeatureIntro.svelte';
 	import JazzWordmark from './JazzWordmark.svelte';
+	import ClubProps from './ClubProps.svelte';
 
 	type Props = {
 		onloaded: () => void;
@@ -57,6 +58,16 @@
 			width={1920 * bgCover}
 			height={1080 * bgCover}
 		/>
+		<!-- the club's props are drawn, not painted (ClubProps): their atlas arrives with the load -->
+		{#if context.stateApp.loaded}
+			<ClubProps
+				still
+				x={context.stateLayoutDerived.mainLayout().width * 0.5 - 960 * bgCover}
+				y={context.stateLayoutDerived.mainLayout().height * 0.5 - 540 * bgCover}
+				width={1920 * bgCover}
+				height={1080 * bgCover}
+			/>
+		{/if}
 
 		<!-- Pale wash preserves the light comic palette behind the sign. -->
 		<Graphics

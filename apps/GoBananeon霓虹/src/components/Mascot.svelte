@@ -16,7 +16,9 @@
 </script>
 
 <script lang="ts">
-	import { Container, Graphics, SpineProvider, SpineTrack } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Sprite, SpineProvider, SpineTrack } from 'pixi-svelte';
+	import { castAura, castSmoke } from '../game/castFx';
+	import { blastLook, type BlastLook } from '../game/blastTimeline';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 
 	import { onDestroy, onMount } from 'svelte';
@@ -332,13 +334,16 @@
 	// was dropped.
 	let idleName = $state('club_idle');
 	let animationName = $state('club_idle');
+	let previousAnimation = $state('');
+	let lastReaction = '', smallNod = false;
 	let loop = $state(true);
 	const clubRate = $derived((context.stateGame.gameType === 'basegame' && stateBet.activeBetModeKey !== HOLD_AND_SPIN_MODE_KEY ? 105 : 128) / 125);
 	const idleRate = $derived(animationName === 'club_idle' || (animationName === 'idle' && idleName === 'club_idle') ? clubRate : 1);
-	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance', 'iron_punch', 'dj_scratch'];
+	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance', 'iron_punch', 'dj_scratch', 'look_around', 'weight_shift', 'disappoint', 'groove', 'cast', 'jump_fist', 'proud_nod', 'stretch', 'disco_point', 'headbang', 'dj_drop', 'shoulder_bounce'];
 	// The small reactions (flinch, alert, glance, nod) may interrupt each other
 	// and idle; they never cut into the big three, which each mean something.
-	const INTERRUPTIBLE = ['idle', 'club_idle', 'idle_original', 'iron_idle_weave', 'iron_idle_bounce', 'nod', 'glance', 'alert', 'flinch'];
+	const INTERRUPTIBLE = ['idle', 'club_idle', 'idle_original', 'iron_idle_weave', 'iron_idle_bounce', 'nod', 'glance', 'alert', 'flinch', 'look_around', 'weight_shift', 'anticipate', 'disappoint', 'stretch', 'shoulder_bounce', 'proud_nod'];
+	const IDLE_NAME = () => idleName;
 	const react = (name: string) => {
 		if (!INTERRUPTIBLE.includes(animationName)) return;
 		play(name, false);
@@ -355,6 +360,7 @@
 		if (name === 'dj_scratch' && animationName !== 'dj_scratch') {
 			context.eventEmitter.broadcast({ type: 'soundDjScratch' });
 		}
+		previousAnimation = animationName;
 		animationName = name;
 		loop = loops;
 	};
@@ -401,6 +407,17 @@
 	//
 	// What is left are the two moments that are otherwise quiet enough to hear
 	// him: squaring up for a four-scatter trigger, and the effort of the throw.
+	// ── the cast aura (castFx.ts), in the blast's palette
+	let castAt = -1, castRaf = 0;
+	let castT = $state(-1), castLook = $state<BlastLook | null>(null);
+	const startCast = (look: BlastLook) => {
+		if (!placement) return;
+		castLook = look; castAt = performance.now(); cancelAnimationFrame(castRaf);
+		const loop = (now: number) => { const t = now - castAt; castT = t < 420 ? t : -1; if (t < 420) castRaf = requestAnimationFrame(loop); };
+		castRaf = requestAnimationFrame(loop);
+	};
+	onDestroy(() => cancelAnimationFrame(castRaf));
+	const aura = $derived(castT >= 0 ? castAura(castT, { x: RELEASE.x, y: RELEASE.y }) : []);
 	const say = (name: 'roar' | 'effort') => {
 		context.eventEmitter.broadcast({ type: 'soundMascotVoice', name });
 	};
@@ -416,6 +433,43 @@
 		// no point running a clock for something with nowhere to be drawn
 		if (placement) startImpacts();
 	};
+
+
+	// ── character acting (2026-11-15, tools/monkey_moves.py): the tease, the let-down, graded wins, crossfades
+	// The mix depends on what he is leaving and what he is going into: reactions cut in fast (a nod that fades in
+	// late has missed its moment), idle breaks and the let-down melt in and out slowly, the tease eases in.
+	const mixFor = (from: string, to: string) => {
+		if (to === 'flinch') return 0.07;
+		if (to === 'throwit') return 0.09;
+		if (to === 'cast') return 0.1;
+		if (to === 'nod' || to === 'alert') return 0.12;
+		if (to === 'anticipate') return 0.22;
+		if (to === 'disappoint' || from === 'disappoint') return 0.3;
+		if (['look_around', 'weight_shift', 'stretch', 'shoulder_bounce'].includes(to) || ['look_around', 'weight_shift', 'stretch', 'shoulder_bounce'].includes(from)) return 0.32;
+		if (['groove', 'disco_point', 'headbang', 'jump_fist', 'dj_drop'].includes(to)) return 0.14;
+		if (from === 'anticipate') return 0.18;
+		return 0.16;
+	};
+	const mixDurationNow = $derived(mixFor(previousAnimation, animationName));
+	// Leaning in while a reel teases, a slump if it comes to nothing. "Nothing" = the tease ended and no feature
+	// trigger (the throw / chest beat) followed within ~0.8 s.
+	const teasing = $derived(context.stateGame.board.some((reel) => reel.reelState.anticipating));
+	let triggered = false, letDownTimer = 0;
+	$effect(() => {
+		if (teasing) {
+			triggered = false; clearTimeout(letDownTimer);
+			if (INTERRUPTIBLE.includes(animationName) && placement) play('anticipate', true);
+		} else if (animationName === 'anticipate') {
+			play(IDLE_NAME(), true);
+			clearTimeout(letDownTimer);
+			letDownTimer = setTimeout(() => {
+				if (!triggered && context.stateGame.gameType === 'basegame' && INTERRUPTIBLE.includes(animationName)) play('disappoint', false);
+			}, 800) as unknown as number;
+		}
+	});
+	onDestroy(() => clearTimeout(letDownTimer));
+	// a medium base-game win (5x the bet or more, short of a big win) gets more than the nod
+	const winMultiple = (wins: { win?: number }[]) => wins.reduce((sum, w) => sum + (w.win ?? 0), 0) / Math.max(1e-9, stateBet.betAmount);
 
 	context.eventEmitter.subscribeOnMount({
 		boardHide: () => { stageVisible = false; if (directedGesture) play(idleName, true); },
@@ -460,7 +514,7 @@
 		// The gorilla, for the biggest way into the feature. Deliberately not the
 		// same gesture as the win: using one celebration for "you are going in" and
 		// "you won" makes both of them mean less.
-		mascotChestBeat: () => beatChest(),
+		mascotChestBeat: () => { triggered = true; beatChest(); },
 
 		// Interrupts whatever he was doing, unlike the others. A transition is the
 		// scene being torn down; finishing a shrug first would put the wind-up
@@ -477,6 +531,7 @@
 		},
 
 		mascotThrow: () => {
+			triggered = true;
 			play('throwit', false);
 			// on the release, not on the wind-up
 			clearTimeout(voiceTimer);
@@ -491,16 +546,33 @@
 		// otherwise cut the celebration short with a shrug, and the free game is
 		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
 		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
+		winLinesShow: ({ wins, live }) => {
+			// Only the round's OWN win. Between spins the board keeps replaying the last win (utils.ts
+			// runWinLineReplay), which rebroadcasts this every few seconds: reacting to those had him nodding /
+			// chuckling over and over, a repeating shake (user report 2026-11-15).
+			if (!live) return;
 			if (context.stateGame.gameType !== 'basegame') return;
 			if (animationName !== idleName) return;
-			play('nod', false);
+			// bigger wins: a dance move, never the same one twice running; small wins alternate two nods
+			if (winMultiple(wins) >= 5) {
+				const pool = ['groove', 'disco_point', 'headbang', 'jump_fist', 'dj_drop'].filter((n) => n !== lastReaction);
+				lastReaction = pool[Math.floor(Math.random() * pool.length)];
+				play(lastReaction, false);
+			} else {
+				smallNod = !smallNod;
+				play(smallNod ? 'nod' : 'proud_nod', false);
+			}
 		},
 
 		// Every detonation. The animation's own 380ms lead-in is ReelBlast's
 		// CHARGE beat, so the startled hop lands on the bang. Not during the chest beat,
 		// the cheer or the throw.
-		reelBlast: () => react('flinch'),
+		// He CASTS the blast instead of flinching at it (game/castFx.ts): the blast's own energy gathers round him and
+		// streams off his hand into the bomb (ReelBlast draws the stream across the board).
+		reelBlast: ({ level, full }) => {
+			startCast(blastLook(level, full));
+			if (INTERRUPTIBLE.includes(animationName)) play('cast', false);
+		},
 
 		// The fuses catching reel by reel: he takes notice and leans in.
 		fullBoardTease: () => react('alert'),
@@ -508,6 +580,13 @@
 </script>
 
 {#if placement}
+	<!-- the cast aura: orbiters behind him, then (after the rig) in front of him -->
+	{#if castLook}
+		{#each aura.filter((a) => a.z <= 0) as a, i (i)}
+			<BaseSprite texture={castSmoke()} anchor={0.5} x={placement.x + a.x * placement.scale} y={placement.y - a.y * placement.scale} width={a.size * placement.scale} height={a.size * placement.scale} rotation={a.rot} tint={castLook.sheath} alpha={a.alpha * 0.6} zIndex={-1.01} />
+			<Sprite key="fxGlow" anchor={0.5} x={placement.x + a.x * placement.scale} y={placement.y - a.y * placement.scale} width={a.size * 0.8 * placement.scale} height={a.size * 0.8 * placement.scale} tint={castLook.outer} alpha={a.alpha * 0.45} blendMode="add" zIndex={-1.01} />
+		{/each}
+	{/if}
 	<SpineProvider
 		key="gbMonkey"
 		x={placement.x}
@@ -530,7 +609,7 @@
 				 * a third of a second has missed the thing it was reacting to — so it
 				 * is just long enough to cover the pop.
 				 */
-				mixDuration: animationName === 'flinch' ? 0.07 : animationName === 'throwit' ? 0.09 : animationName === 'dj_scratch' || animationName === idleName ? 0.2 : 0.14,
+				mixDuration: animationName === 'dj_scratch' || (animationName === idleName && previousAnimation !== 'anticipate') ? 0.2 : mixDurationNow,
 			}}
 			listener={{
 				complete: (entry) => {
@@ -548,6 +627,12 @@
 		<!-- seats the groove on the BGM's beat and holds it there (game/beatClock) -->
 		<MascotBeatLock scene={clubRate === 105 / 125 ? 'base' : 'freespin'} />
 	</SpineProvider>
+	{#if castLook}
+		{#each aura.filter((a) => a.z > 0) as a, i (i)}
+			<BaseSprite texture={castSmoke()} anchor={0.5} x={placement.x + a.x * placement.scale} y={placement.y - a.y * placement.scale} width={a.size * placement.scale} height={a.size * placement.scale} rotation={a.rot} tint={castLook.sheath} alpha={a.alpha * 0.6} zIndex={-0.99} />
+			<Sprite key="fxGlow" anchor={0.5} x={placement.x + a.x * placement.scale} y={placement.y - a.y * placement.scale} width={a.size * 0.8 * placement.scale} height={a.size * 0.8 * placement.scale} tint={castLook.outer} alpha={a.alpha * 0.45} blendMode="add" zIndex={-0.99} />
+		{/each}
+	{/if}
 
 	<!--
 		After the spine, so the hits land in front of him rather than inside him.

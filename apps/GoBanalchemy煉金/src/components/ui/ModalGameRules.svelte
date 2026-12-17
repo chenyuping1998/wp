@@ -7,67 +7,47 @@
 	import { base } from '$app/paths';
 
 	import config from '../../game/config';
-	import assets from '../../game/assets';
-	import { uiTheme } from 'components-ui-pixi';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import BarIcon from './BarIcon.svelte';
 
 	// Shared with the pay table — the two panels describe the same game and must
 	// use the same words for it. See socialTerms.ts.
 	const T = getSocialTerms();
 
-	// Controls guide. Each row shows the actual button art from the bet bar, so a
-	// player matches what they read to what they see rather than decoding a name.
-	// Icons come from static/, not the pixi asset pipeline — this panel is DOM.
-	const ICONS = `${base}/assets/sprites/goBananasUiIcons`;
-	// `icons` is a list because a control can be a pair — the stepper is two keys,
-	// and showing only one of them would misrepresent it. Buy Bonus has none: on
-	// the bar it is a labelled plate rather than a glyph, so there is no icon that
-	// would actually match what the player sees.
-	const controlIcon = (name: string) => {
-		const key = uiTheme.icons[name] as keyof typeof assets | undefined;
-		const icon = key ? assets[key] as {src?:string} : undefined;
-		return icon?.src ?? `${ICONS}/${name}.png`;
-	};
-	const controls = [
+	// Controls guide, in the order the controls sit on the bet bar (v3 bar,
+	// MummyBar.svelte). Each row shows the control as the bar draws it
+	// (BarIcon.svelte), so a player matches what they read to what they see.
+	type Control = { icon: 'buy' | 'menu' | 'bet' | 'spin' | 'auto' | 'turbo'; name: string; text: string };
+	const controls: Control[] = [
 		{
-			icons: ['spin'],
-			name: 'Spin',
-			text: `Starts a round for the current ${T.bet}. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early.`,
-		},
-		{
-			icons: ['decrease', 'increase'],
-			name: 'Decrease / increase',
-			text: `Steps the ${T.bet} up or down through the available ${T.betLevels}.`,
-		},
-		{
-			icons: [],
+			icon: 'buy',
 			name: T.buyBonusName,
 			text: `Opens the feature menu, where Hold and Spin or any of the three Free Spins rounds can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm.`,
 		},
 		{
-			icons: ['autoSpin'],
-			name: 'Auto Spin',
-			text: 'Plays a chosen number of rounds automatically. Open it to set the count and any stop conditions; press it again to stop early.',
-		},
-		{
-			icons: ['turbo'],
-			name: 'Turbo',
-			text: 'Shortens the spin and win presentations. Lit means turbo is on.',
-		},
-		{
-			icons: ['menu'],
+			icon: 'menu',
 			name: 'Menu',
-			text: `Opens the ${T.payTable}, these rules, and the sound and settings controls.`,
+			text: `Game info, ${T.payTable}, settings, and sound and music volume.`,
 		},
 		{
-			icons: ['payTable'],
-			get name() { return T.payTableCaps; },
-			text: `Lists every symbol and what it ${T.pays} for 3, 4 and 5 of a kind, and how the ${T.ways} are counted.`,
+			icon: 'bet',
+			name: `${T.bet === 'bet' ? 'Bet' : 'Amount'} and balance`,
+			text: `The arrows change the ${T.bet} one step per press; press the amount to pick from the full list. Your balance and last win are shown beside it.`,
 		},
 		{
-			icons: ['soundOn'],
-			name: 'Sound',
-			text: 'Mutes and unmutes the game. Volume is adjusted under Settings.',
+			icon: 'spin',
+			name: 'Spin',
+			text: 'Starts a round (or press the space bar). Press again while the reels turn to speed the round up.',
+		},
+		{
+			icon: 'auto',
+			name: 'Auto Spin',
+			text: 'Choose a number of rounds, then press Spin. Press Auto Spin again to stop.',
+		},
+		{
+			icon: 'turbo',
+			name: 'Turbo',
+			text: 'Faster spins and win presentations. On when the button is black with a gold bolt.',
 		},
 	];
 
@@ -398,14 +378,8 @@
 				<h3>Controls</h3>
 				<ul class="al-controls">
 					{#each controls as control (control.name)}
-						<li class:no-icon={control.icons.length === 0}>
-							{#if control.icons.length}
-								<span class="al-control-icons">
-									{#each control.icons as name (name)}
-										<img src={controlIcon(name)} alt="" aria-hidden="true" />
-									{/each}
-								</span>
-							{/if}
+						<li>
+							<span class="al-control-icons"><span class="al-bar-icon"><BarIcon kind={control.icon} /></span></span>
 							<div>
 								<span class="al-control-name">{control.name}</span>
 								<span class="al-control-text">{control.text}</span>
@@ -772,25 +746,22 @@
 
 		li {
 			display: grid;
-			grid-template-columns: 4.4rem 1fr;
+			grid-template-columns: 2.8rem 1fr;
 			gap: 0.6rem;
 			align-items: start;
 		}
 
-		li.no-icon {
-			grid-template-columns: 1fr;
-		}
-
-		img {
-			width: 2rem;
-			height: 2rem;
-			object-fit: contain;
-		}
 	}
 
 	.al-control-icons {
 		display: flex;
 		gap: 0.35rem;
+	}
+
+	.al-bar-icon {
+		width: 2.3rem;
+		height: 2.3rem;
+		flex: none;
 	}
 
 	.al-control-name {

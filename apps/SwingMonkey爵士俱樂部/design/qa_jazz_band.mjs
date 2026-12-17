@@ -9,6 +9,15 @@ const jb = await import('../src/game/jazzBand.ts');
 const { JAZZ_HITS } = await import('../src/game/meshWin/phrase.ts');
 const t0 = performance.now();
 const ctx = { state: 'running', outputLatency: 0.02, baseLatency: 0.005, get currentTime() { return (performance.now() - t0) / 1000 + 3.217; } };
+const elapsedAt = (plan, hit) => {
+	let lo = 0, hi = plan.totalMs;
+	for (let i = 0; i < 40; i++) {
+		const mid = (lo + hi) / 2;
+		if (plan.authored(mid) < hit) lo = mid;
+		else hi = mid;
+	}
+	return hi;
+};
 for (const [bpm, swing] of [[128, 0.64], [160, 0.6]]) {
 	mc.setMusicClock({ ctx, start: 1.0, bpm, swing });
 	const beat = 60 / bpm;
@@ -25,7 +34,17 @@ for (const [bpm, swing] of [[128, 0.64], [160, 0.6]]) {
 			assert.ok(beats.some((b) => Math.abs(((pos - b) % 1 + 1) % 1) < 1e-6 || Math.abs(((pos - b) % 1 + 1) % 1 - 1) < 1e-6), `${symbol} note off the grid`);
 			assert.ok(n.rate > 0.7 && n.rate < 2.3, `${symbol} rate ${n.rate}`);
 		}
-		const firstHitReal = (() => { let lo = 0, hi = plan.totalMs; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (plan.authored(m) < JAZZ_HITS[symbol][0]) lo = m; else hi = m; } return hi; })();
+		const hits = JAZZ_HITS[symbol].map((authored, i) => {
+			const elapsed = elapsedAt(plan, authored);
+			const epsilon = 0.001;
+			const left = (plan.authored(elapsed) - plan.authored(elapsed - epsilon)) / epsilon;
+			const right = (plan.authored(elapsed + epsilon) - plan.authored(elapsed)) / epsilon;
+			assert.ok(Math.abs(left - right) < 0.003, symbol + ' speed jumps at ' + authored);
+			const note = plan.notes[i];
+			if (note) assert.ok(Math.abs(started + elapsed - mc.heardPerf(note.at)) < 1, symbol + ' animation misses the note');
+			return elapsed;
+		});
+		const firstHitReal = hits[0];
 		console.log(`${bpm}bpm ${symbol}: total ${plan.totalMs.toFixed(0)}ms (authored 1440), first hit at ${firstHitReal.toFixed(0)}ms, notes ${plan.notes.map((n) => n.rate.toFixed(3)).join(' ')}`);
 	}
 	for (let i = 0; i < 5; i++) assert.ok(mc.chordToneRate(i) > 0.7 && mc.chordToneRate(i) < 2.6);

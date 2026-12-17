@@ -1,0 +1,2098 @@
+[
+ {
+  "output_filename": "ui_hover.wav",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "ui_hover.wav",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "ui_press.wav",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "ui_press.wav",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "ui_press_spin.wav",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "ui_press_spin.wav",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "reel_stop_1.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "reel_stop_1.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "reel_stop_1.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "reel_stop_2.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "reel_stop_2.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "reel_stop_2.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "reel_stop_3.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "reel_stop_3.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "reel_stop_3.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "reel_stop_4.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "reel_stop_4.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "reel_stop_4.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "reel_stop_5.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "reel_stop_5.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "reel_stop_5.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "coin_land_a.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "coin_land_a.m4a",
+  "source_file": "lumina/tk-coinchime.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "8e89d1e7a091b35789a26ddc9bf740327b1a52e4a5f32ffa07840d2c28c26e36"
+ },
+ {
+  "output_filename": "coin_land_a.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "coin_in_a.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "coin_in_a.m4a",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "coin_land_b.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "coin_land_b.m4a",
+  "source_file": "lumina/tk-coinchime.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "8e89d1e7a091b35789a26ddc9bf740327b1a52e4a5f32ffa07840d2c28c26e36"
+ },
+ {
+  "output_filename": "coin_land_b.m4a",
+  "source_file": "raw/impactMetal_light_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+ },
+ {
+  "output_filename": "coin_in_b.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "coin_in_b.m4a",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "coin_land_c.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "coin_land_c.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "coin_land_c.m4a",
+  "source_file": "lumina/tk-coinchime.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "8e89d1e7a091b35789a26ddc9bf740327b1a52e4a5f32ffa07840d2c28c26e36"
+ },
+ {
+  "output_filename": "coin_in_c.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "coin_in_c.m4a",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "coin_drop.m4a",
+  "source_file": "raw/chips-stack-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "12bf175b9afcea112175b241ad3336c6244ac5fdcdff8b5942ecc03f2225e0c4"
+ },
+ {
+  "output_filename": "coin_drop.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "coin_upgrade.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "coin_upgrade.m4a",
+  "source_file": "lumina/tk-coinchime.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "8e89d1e7a091b35789a26ddc9bf740327b1a52e4a5f32ffa07840d2c28c26e36"
+ },
+ {
+  "output_filename": "coin_upgrade.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "ore_land.m4a",
+  "source_file": "lumina/tk-coinchime.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "8e89d1e7a091b35789a26ddc9bf740327b1a52e4a5f32ffa07840d2c28c26e36"
+ },
+ {
+  "output_filename": "ore_land.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "ore_land.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "ore_flip.m4a",
+  "source_file": "lumina/tk-countbatch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "db1257692f9396894637f703d13515091c19ecbfc1f0df67c3841500590f8be1"
+ },
+ {
+  "output_filename": "ore_flip.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "ore_prize.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "ore_prize.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "ore_prize.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_land.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "sack_land.m4a",
+  "source_file": "raw/Darbuka_1_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "9775c01e17a2713c239c552b63c3b6e9068f782c70128737390f8508f14cffb0"
+ },
+ {
+  "output_filename": "sack_land.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_land.m4a",
+  "source_file": "lumina/tk-pouch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "9d33b86a469eee2153e2fe7c2b99cfeb958e556a17492c9ca54a56c66bb4b056"
+ },
+ {
+  "output_filename": "sack_land_bonus.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "sack_land_bonus.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "sack_land_bonus.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_land_bonus.m4a",
+  "source_file": "lumina/tk-pouch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "9d33b86a469eee2153e2fe7c2b99cfeb958e556a17492c9ca54a56c66bb4b056"
+ },
+ {
+  "output_filename": "sack_land_bonus.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "sack_forecast.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_forecast.m4a",
+  "source_file": "lumina/tk-pouch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "9d33b86a469eee2153e2fe7c2b99cfeb958e556a17492c9ca54a56c66bb4b056"
+ },
+ {
+  "output_filename": "sack_cinch.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "sack_cinch.m4a",
+  "source_file": "raw/0013.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "sack_cinch.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_collect.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "sack_collect.m4a",
+  "source_file": "lumina/tk-purse.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "dynamite_land_1.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "dynamite_land_1.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "dynamite_land_1.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "dynamite_land_1.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "dynamite_land_1.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "dynamite_land_2.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "dynamite_land_2.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "dynamite_land_2.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "dynamite_land_2.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "dynamite_land_2.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "dynamite_land_3.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "dynamite_land_3.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "dynamite_land_3.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "dynamite_land_3.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "dynamite_land_3.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "fuse_light.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "fuse_light.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "tease_loop.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "tease_loop.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "tease_loop.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "spark_fly.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "spark_fly.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "spark_hit.m4a",
+  "source_file": "lumina/tk-boom.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "37b65f62b8835a642805f818202fb69431873ffb937cf6bf35f30d85bb5a6f43"
+ },
+ {
+  "output_filename": "spark_hit.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "spark_hit.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "spark_hit.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "lumina/tk-boom.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "37b65f62b8835a642805f818202fb69431873ffb937cf6bf35f30d85bb5a6f43"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "rock_blast.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "bonus_trigger.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "key_fly.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "key_fly.m4a",
+  "source_file": "raw/0013.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "line_win.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "line_win.m4a",
+  "source_file": "raw/chip-lay-1.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/0013.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "lumina/tk-wipe.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a4311ff96fd9b3e23808736ab2fe3741393d01025adbc7e83bfaa7ed9072c466"
+ },
+ {
+  "output_filename": "transition_in.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "transition_out.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "transition_out.m4a",
+  "source_file": "raw/0013.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "transition_out.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "transition_out.m4a",
+  "source_file": "lumina/tk-wipe.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a4311ff96fd9b3e23808736ab2fe3741393d01025adbc7e83bfaa7ed9072c466"
+ },
+ {
+  "output_filename": "transition_out.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "panel_bonus_in.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "raw/KSHarp_D4_mf1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "panel_settle_in.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "panel_loop.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "panel_loop.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "panel_loop.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "panel_out.m4a",
+  "source_file": "lumina/tk-wipe.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a4311ff96fd9b3e23808736ab2fe3741393d01025adbc7e83bfaa7ed9072c466"
+ },
+ {
+  "output_filename": "panel_out.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "bonus_end_flash.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "bonus_end_flash.m4a",
+  "source_file": "raw/KSHarp_D4_mf1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "bonus_end_flash.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "teller_land.m4a",
+  "source_file": "raw/Darbuka_1_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "9775c01e17a2713c239c552b63c3b6e9068f782c70128737390f8508f14cffb0"
+ },
+ {
+  "output_filename": "teller_land.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "teller_land.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "teller_collect.m4a",
+  "source_file": "lumina/tk-countbatch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "db1257692f9396894637f703d13515091c19ecbfc1f0df67c3841500590f8be1"
+ },
+ {
+  "output_filename": "teller_collect.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "teller_collect.m4a",
+  "source_file": "lumina/tk-purse.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "upper_stop.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "upper_stop.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "upper_good_key.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "upper_good_key.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "upper_good_key.m4a",
+  "source_file": "raw/impactMetal_light_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+ },
+ {
+  "output_filename": "upper_good_sack.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "upper_good_sack.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "upper_good_sack.m4a",
+  "source_file": "lumina/tk-pouch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "9d33b86a469eee2153e2fe7c2b99cfeb958e556a17492c9ca54a56c66bb4b056"
+ },
+ {
+  "output_filename": "upper_good_teller.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "upper_good_teller.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "upper_out.m4a",
+  "source_file": "raw/0013.mp3",
+  "source_url": "https://bigsoundbank.com/cloth-s0013.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0-1.0",
+  "sha256": "93ce221ab889ca535e21b948efe1646a58ef0e9d28ae2974a418cd455f647a63"
+ },
+ {
+  "output_filename": "upper_out.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "upper_out.m4a",
+  "source_file": "lumina/tk-wipe.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a4311ff96fd9b3e23808736ab2fe3741393d01025adbc7e83bfaa7ed9072c466"
+ },
+ {
+  "output_filename": "vault_open.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "vault_open.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "vault_open.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "vault_open.m4a",
+  "source_file": "raw/impactWood_medium_002.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+ },
+ {
+  "output_filename": "vault_collect.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "vault_collect.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "vault_collect.m4a",
+  "source_file": "lumina/tk-purse.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "666a4e4579de5395567f9cb0e595aba15fbf18b6d84cf4471c47722f2a4b36aa"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "win_start_2.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "win_start_3.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "lumina/tk-boom.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "37b65f62b8835a642805f818202fb69431873ffb937cf6bf35f30d85bb5a6f43"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "win_start_4.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "lumina/tk-boom.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "37b65f62b8835a642805f818202fb69431873ffb937cf6bf35f30d85bb5a6f43"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "win_start_5.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "win_loop_2.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "win_loop_2.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "win_loop_2.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_loop_2.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_loop_2.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_loop_3.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_loop_4.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/chips-collide-2.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_loop_5.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "lumina/tk-coinpile.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "a112523a3faeaa2222f5f55f1eeee6f3a7b78ca7b4b28c8ef8a6e4b2933f3e9a"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/KSHarp_D4_mf1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "win_end.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "lumina/tk-boom.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "37b65f62b8835a642805f818202fb69431873ffb937cf6bf35f30d85bb5a6f43"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "raw/sus_C4_r01_main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "max_win.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/KSHarp_D4_mf1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/AltRecorder_Sus_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "a6e2944f433b427574a3c7078ebae2a39991a74f5906f2dead3a35b11262f0a4"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/HDrumS_Hit_v3_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/Darbuka_5_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ab61a720980c838d84909626ad4aa5216ef80d76e3a29f38df9fb03ea8e2b142"
+ },
+ {
+  "output_filename": "bgm_base.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/Darbuka_1_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "9775c01e17a2713c239c552b63c3b6e9068f782c70128737390f8508f14cffb0"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/AltRecorder_Stac_D4_rr1_Main.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "dd05bbd42645ee8b7ee298227a7778f5446b8de76614fdb6e05032f021c7d83d"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/KSHarp_D4_mf1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/Fing_Cymb.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/Darbuka_4_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "6d6c6cb0898490532dadba6ec4a7f2440f8de6c94192f77af53a86878f0c562c"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/Darbuka_5_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "ab61a720980c838d84909626ad4aa5216ef80d76e3a29f38df9fb03ea8e2b142"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/Timpani1_Hit_v3_rr3_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "bgm_bonus.m4a",
+  "source_file": "raw/impactWood_heavy_001.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+ },
+ {
+  "output_filename": "amb_street.m4a",
+  "source_file": "lumina/tk-insects.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "b647bd15bd961f0572aea59882c8c861aabbcce211f31ec86a5333c16a162ccd"
+ },
+ {
+  "output_filename": "amb_street.m4a",
+  "source_file": "raw/impactWood_light_000.ogg",
+  "source_url": "https://kenney.nl",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "sha256": "eb45e35b4bed784d3f120de4afec4b0d6ac09d9e143cce8cfcb7d739e1b1f3c3"
+ },
+ {
+  "output_filename": "amb_house.m4a",
+  "source_file": "lumina/tk-countbatch.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "db1257692f9396894637f703d13515091c19ecbfc1f0df67c3841500590f8be1"
+ },
+ {
+  "output_filename": "amb_house.m4a",
+  "source_file": "lumina/tk-hearth.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665"
+ },
+ {
+  "output_filename": "amb_house.m4a",
+  "source_file": "lumina/tk-insects.wav",
+  "source_url": "wp/library/sounds/lumina-sfx (recipe render; CC0 recordings, see the render credits)",
+  "author": "Lumina SFX recipes",
+  "license": "CC0 recordings / MIT engine",
+  "sha256": "b647bd15bd961f0572aea59882c8c861aabbcce211f31ec86a5333c16a162ccd"
+ }
+]

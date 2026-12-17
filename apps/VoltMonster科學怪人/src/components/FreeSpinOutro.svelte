@@ -69,18 +69,18 @@
 					{#snippet children({ sizes })}
 						<Text
 							anchor={0.5}
-							y={-sizes.height * 0.26}
+							y={-sizes.height * 0.25}
 							text={title}
 							style={{
 								fontFamily: GAME_FONT,
-								fontSize: Math.min(sizes.width * 0.12, (sizes.width * 1.5) / title.length),
+								fontSize: Math.min(sizes.height * 0.27, (sizes.width * 1.3) / title.length),
 								fontWeight: GAME_FONT_WEIGHT,
 								letterSpacing: 6,
 								fill: verticalFill(
-									[0xfff3bd, 0xffd75e, 0xc9821a],
-									Math.min(sizes.width * 0.12, (sizes.width * 1.5) / title.length),
+									[0xf3fffc, 0x8bffe6, 0x2cbfaa],
+									Math.min(sizes.height * 0.27, (sizes.width * 1.3) / title.length),
 								),
-								stroke: 0x54330a,
+								stroke: 0x12313a,
 								strokeThickness: 6,
 								dropShadow: true,
 								dropShadowColor: 0x000000,
@@ -89,10 +89,12 @@
 							}}
 						/>
 						<GoldText
-							y={sizes.height * 0.12}
-							fontSize={sizes.width * 0.15}
+							y={sizes.height * 0.19}
+							fontSize={sizes.height * 0.42}
 							text={bookEventAmountToCountUpString(countUpAmount, amount)}
-							maxWidth={sizes.width * 0.9}
+							maxWidth={sizes.width * 0.86}
+							fill={[0xf3fffc,0x8bffe6,0x2cbfaa]}
+							stroke={0x12313a}
 						/>
 					{/snippet}
 				</FreeSpinAnimation>

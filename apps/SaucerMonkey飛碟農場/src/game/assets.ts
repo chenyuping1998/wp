@@ -121,6 +121,36 @@ export default {
 	gbL4Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l4_shadow.png',import.meta.url).href,preload:true},
 	gbL5Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l5_shadow.png',import.meta.url).href,preload:true},
 
+	// the loading poster's character (2026-11-22, LoadingPoster.svelte)
+	loadingPosterHero: { type: 'sprite', src: new URL('../../assets/sprites/saucerLoading/poster_hero.webp', import.meta.url).href, preload: true },
+	// the Blender symbol acts (2026-11-22, wp/tools/blender-fx/acts_putt_saucer.py)
+	symWinH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h1_win.webp', import.meta.url).href, preload: true },
+	symIdleH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h1_idle.webp', import.meta.url).href, preload: true },
+	symWinH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h2_win.webp', import.meta.url).href, preload: true },
+	symIdleH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h2_idle.webp', import.meta.url).href, preload: true },
+	symWinH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h3_win.webp', import.meta.url).href, preload: true },
+	symIdleH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h3_idle.webp', import.meta.url).href, preload: true },
+	symWinH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_win.webp', import.meta.url).href, preload: true },
+	symIdleH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_idle.webp', import.meta.url).href, preload: true },
+	symWinW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_win.webp', import.meta.url).href, preload: true },
+	symIdleW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_idle.webp', import.meta.url).href, preload: true },
+	symWinS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_win.webp', import.meta.url).href, preload: true },
+	symIdleS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_idle.webp', import.meta.url).href, preload: true },
+	// drawn acts (2026-12-05, design/逐格_20261205/process.py): drawings 2-7, 3x2 cells of 384px
+	symCelH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/h1_cel.webp', import.meta.url).href, preload: true },
+	symCelH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/h2_cel.webp', import.meta.url).href, preload: true },
+	symCelH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/h3_cel.webp', import.meta.url).href, preload: true },
+	symCelH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/h4_cel.webp', import.meta.url).href, preload: true },
+	symCelW: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/w_cel.webp', import.meta.url).href, preload: true },
+	symCelS: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/s_cel.webp', import.meta.url).href, preload: true },
+	symCelP: { type: 'sprite', src: new URL('../../assets/sprites/symbolCels/p_cel.webp', import.meta.url).href, preload: true },
+	// the ways win light (wp/library/wins/ways; game/winLight.ts, 2026-11-22)
+	signalRing: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/signal.webp', import.meta.url).href, preload: true },
+	signalShock: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/shock.webp', import.meta.url).href, preload: true },
+	signalNeon: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/neon_beam.webp', import.meta.url).href, preload: true },
+	signalNeonGlow: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/neon_beam_glow.webp', import.meta.url).href, preload: true },
+	signalNeonHead: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/neon_head.webp', import.meta.url).href, preload: true },
+	signalNeonHeadGlow: { type: 'sprite', src: new URL('../../assets/sprites/winSignal/neon_head_glow.webp', import.meta.url).href, preload: true },
 	gbSymbolPaper: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/sushiV8/symbol_paper.png', import.meta.url).href,

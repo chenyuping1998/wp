@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type EmitterEventWinWays =
-		| { type: 'winLinesShow'; wins: WinWayData[]; fast?: boolean }
+		| { type: 'winLinesShow'; wins: WinWayData[]; total?: number; fast?: boolean; replay?: boolean }
 		| { type: 'winLinesHide' }
 		| { type: 'winLinesClear' };
 
@@ -17,7 +17,10 @@
 </script>
 
 <script lang="ts">
-	import { Container } from 'pixi-svelte';
+	import { Container, getContextApp } from 'pixi-svelte';
+	import { Tween } from 'svelte/motion';
+	import { cubicOut } from 'svelte/easing';
+	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { stateBet } from 'state-shared';
 	import { waitForTimeout } from 'utils-shared/wait';
 
@@ -30,40 +33,20 @@
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { getSymbolInfo } from '../game/utils';
-	import { SYMBOL_SIZE, BOARD_DIMENSIONS, BOARD_SIZES, LOW_LETTER_SCALE, LOW_LETTER_DY } from '../game/constants';
+	import { SYMBOL_SIZE, BOARD_DIMENSIONS, BOARD_SIZES, LOW_LETTER_SCALE, LOW_LETTER_DY, REEL_PADDING } from '../game/constants';
 	import type { SymbolName } from '../game/types';
-	import { MESH_WIN_LONGEST_MS } from '../game/meshWin';
+	import { MESH_WINS, MESH_WIN_LONGEST_MS } from '../game/meshWin';
 	import { stateBetDerived } from 'state-shared';
+	import WinLight from './WinLight.svelte';
+	import { FLIP_HIT_MS, FLIP_WIN_MS, hasFlipWin } from './SymbolFlipWin.svelte';
+	import { CEL_HIT_MS, CEL_WIN_MS, hasCelAct } from './SymbolCelAct.svelte';
+	import { addWinLight, fadeWinLight, type Cell, type LightItem } from '../game/winLight';
+	import { gridMs, msToMusicGrid } from '../game/musicClock';
 
 	const context = getContext();
-
-	// WHY THIS IS NOT A LINE PRESENTATION
-	//
-	// Gen-1 and gen-2 drew a coloured polyline per payline and ran a grenade along
-	// it. A ways game has no line to run along: a symbol pays wherever it lands on
-	// its reel, and a single win can involve eight scattered cells with no path
-	// between them. Drawing one would invent a shape the maths does not have.
-	//
-	// So this follows what ways games actually do — Megaways, Nolimit, Pragmatic
-	// all present the same way, and players arrive already knowing how to read it:
-	//
-	//   1. the board dims
-	//   2. the winning cells stay bright, with a frame around each
-	//   3. a badge states how many WAYS paid
-	//
-	// The dimming is drawn as rectangles over the NON-winning cells rather than as
-	// a scrim with holes cut in it. A 4x5 board is 20 cells, so the rect list is
-	// trivial, and it avoids pixi v8's mask/hole API entirely — inverse masks are
-	// the kind of thing that works until a version bump.
-
-	const REVEAL_STAGGER = { normal: 90, fast: 40 };
-	const HOLD_AFTER_MS = 220;
-
-	// A symbol's win act runs ~1.2-1.5s (game/meshWin). The reveal itself is far
-	// shorter, so without a hold the next spin wipes the symbols mid-leap, the
-	// painting snapping back onto its card. The hold covers the longest act on
-	// the board (GoBananasBoat's rule), at the round's speed.
-	const WIN_ANIM_VISIBLE_MS = MESH_WIN_LONGEST_MS;
+	const app = getContextApp();
+	const scorePunch = new Tween(1);
+	let score = $state<number | null>(null);
 
 
 	let wins = $state<WinWayData[]>([]);
@@ -102,7 +85,7 @@
 	// A slim hand-inked score slip sits in the frame's lower margin. It gives
 	// the paying symbol and ways a clean reading surface without covering art.
 	const drawWaysPlate = (g: PixiGraphics) => {
-		const w = SYMBOL_SIZE * 2.35, h = SYMBOL_SIZE * 0.26;
+		const w = SYMBOL_SIZE * 3.85, h = SYMBOL_SIZE * 0.30;
 		const PAPER = 0xfff4dc, INK = 0x152d37, ACCENT = 0xe76437;
 		g.clear();
 		g.poly([-w / 2 + 6, -h / 2, w / 2 - 5, -h / 2 + 1,
@@ -113,6 +96,27 @@
 		g.circle(-w / 2 + 18, 0, 5).fill(ACCENT); g.circle(w / 2 - 18, 0, 5).fill(ACCENT); g.circle(-w / 2 + 18, 0, 1.5).fill(PAPER); g.circle(w / 2 - 18, 0, 1.5).fill(PAPER);
 	};
 	const LOW_LETTER: Record<string, string> = { L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' };
+
+	// THE WIN LIGHT (2026-11-22, Stake: "the line win animations are too
+	// simple"; game/winLight.ts). Reel by reel with the wake: the winning cells
+	// light from behind, and a bead of light runs from every winning cell to the
+	// same symbol's cells on the next reel. (No column of light up the whole
+	// reel: it lit losing cells too and read as odd — user, 2026-11-22.) While the plate cycles through the paying symbols, each
+	// symbol's own way is run again and a streak opens under its count.
+	const PLATE_Y = BOARD_SIZES.height + SYMBOL_SIZE * 0.12;
+	const inView = (p: Cell) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y;
+	/** beads along one symbol's way, a reel every `step` ms from `t0` */
+	const wayBeads = (positions: Cell[], t0: number, step: number, dur: number): LightItem[] => {
+		const cells = positions.filter(inView);
+		const reels = [...new Set(cells.map((p) => p.reel))].sort((a, b) => a - b);
+		const out: LightItem[] = [];
+		reels.forEach((reel, i) => {
+			const next = reels[i + 1];
+			if (next !== reel + 1) return;
+			for (const a of cells.filter((p) => p.reel === reel)) for (const b of cells.filter((p) => p.reel === next)) out.push({ kind: 'bead', from: a, to: b, at: t0 + i * step + 30, dur });
+		});
+		return out;
+	};
 
 	// ONE AT A TIME, HIGHEST FIRST.
 	//
@@ -141,6 +145,17 @@
 
 	const current = $derived(rows.length ? rows[cycle % rows.length] : undefined);
 
+	// each turn of the plate runs that symbol's own way again (the first turn
+	// is the reveal itself)
+	$effect(() => {
+		const c = current;
+		if (!show || !c || rows.length < 2 || cycle === 0) return;
+		const w = wins.find((x) => `${x.symbol}-${x.kind}` === c.key);
+		if (!w) return;
+		const now = performance.now();
+		addWinLight(...wayBeads(w.positions, now, 110, 300));
+	});
+
 	// Every winning cell across every winning symbol, deduped — two symbols can
 	// share a cell only via a Wild, but that is enough to double-draw a frame.
 	const litCells = $derived.by(() => {
@@ -155,73 +170,118 @@
 		return set;
 	});
 
-	// --- symbol animations, fired reel by reel in the wake -------------------
-	// A cell can belong to more than one winning symbol; animating it twice
-	// re-assigns symbolState='win' without retriggering, and the game hangs
-	// waiting for a completion that never fires. Dedupe per reveal.
-	let animatedKeys = new Set<string>();
-	const posKey = (p: { reel: number; row: number }) => `${p.reel},${p.row}`;
-
-	// Bumped by every show, hide and clear, so a volley cancelled midway cannot
-	// keep animating a board that has already started spinning again.
+	// One timeline owns the starts and the hits. Different symbols on one reel
+	// prepare for different lengths, then meet at that reel's shared beat.
+	type Actor = { cell: Cell; symbol: string; lead: number; duration: number };
 	let generation = 0;
-
-	const animatePositions = (positions: { reel: number; row: number }[]) => {
-		const fresh = positions.filter(
-			(p) =>
-				p.row >= 1 &&
-				p.row <= BOARD_DIMENSIONS.y &&
-				!animatedKeys.has(posKey(p)),
-		);
-		if (fresh.length === 0) return;
-		for (const p of fresh) animatedKeys.add(posKey(p));
-		context.eventEmitter.broadcast({ type: 'boardWithAnimateSymbols', symbolPositions: fresh });
+	const posKey = (p: Cell) => p.reel + ',' + p.row;
+	const actorAt = (cell: Cell): Actor => {
+		const symbol = stateGame.board[cell.reel]?.reelState.symbols[cell.row]?.rawSymbol.name ?? '';
+		// the drawn act (SymbolCelAct, 2026-12-05) wins over the Blender one
+		if (hasCelAct(app.stateApp.loadedAssets, symbol)) return { cell, symbol, lead: CEL_HIT_MS, duration: CEL_WIN_MS };
+		if (hasFlipWin(app.stateApp.loadedAssets, symbol)) {
+			return { cell, symbol, lead: FLIP_HIT_MS[symbol] ?? 460, duration: FLIP_WIN_MS };
+		}
+		const spec = MESH_WINS[symbol];
+		return { cell, symbol, lead: spec?.hitMs ?? 460, duration: spec?.durationMs ?? MESH_WIN_LONGEST_MS };
 	};
 
 	context.eventEmitter.subscribeOnMount({
-		winLinesShow: async ({ wins: incoming, fast }) => {
+		winLinesShow: async ({ wins: incoming, total, fast = false, replay }) => {
 			const mine = ++generation;
-			animatedKeys = new Set();
 			revealedReels = 0;
+			score = null;
+			stateGame.winActStarts = {}; stateGame.winActHits = {};
+			stateGame.winMotionRates = {};
 
-			const usable = incoming.filter((w) => w.positions.length > 0);
-			if (usable.length === 0) return;
-
+			const usable = incoming.map(win => ({
+				...win,
+				positions: win.positions.filter(p => inView(p) && p.reel >= 0 && p.reel < BOARD_DIMENSIONS.x),
+			})).filter(win => win.positions.length > 0);
+			if (!usable.length) return;
 			wins = usable;
 			show = true;
 			context.eventEmitter.broadcast({ type: 'boardShow' });
 
-			const stagger = fast || stateBet.isTurbo ? REVEAL_STAGGER.fast : REVEAL_STAGGER.normal;
+			const speed = stateBetDerived.timeScale();
+			const subdivision = fast || stateBet.isTurbo ? 8 : 4;
+			const step = gridMs(subdivision, stateGame.gameType === 'freegame');
+			const cells = new Map<string, Cell>();
+			for (const win of usable) for (const cell of win.positions) cells.set(posKey(cell), cell);
+			const actors = [...cells.values()].map(actorAt);
+			const reels = [...new Set(actors.map(actor => actor.cell.reel))].sort((a, b) => a - b);
+			const first = reels[0], last = reels[reels.length - 1];
+			const lead = Math.max(...actors.map(actor => actor.lead / speed - (actor.cell.reel - first) * step));
+			const firstHit = Math.ceil((lead + 60 / speed) / step) * step;
+			const beatAt = (reel: number) => firstHit + (reel - first) * step;
+			const startAt = (actor: Actor) => beatAt(actor.cell.reel) - actor.lead / speed;
 
-			// Widest win decides how far the wake travels; reels beyond it hold
-			// nothing, so stopping there keeps a 3-of-a-kind from waiting out two
-			// empty steps.
-			const lastReel = Math.max(...usable.flatMap((w) => w.positions.map((p) => p.reel)));
+			let started = performance.now() + msToMusicGrid(subdivision);
+			const waitUntil = async (at: number) => {
+				const left = started + at - performance.now();
+				if (left > 0) await waitForTimeout(left);
+				if (mine !== generation) return false;
+				const late = performance.now() - started - at;
+				if (late > 100) started += late;
+				return true;
+			};
+			const cues = [
+				...actors.map(actor => ({ at: startAt(actor), actor, reel: actor.cell.reel })),
+				...reels.map(reel => ({ at: beatAt(reel), actor: null, reel })),
+			].sort((a, b) => a.at - b.at);
+			const complete = Math.max(...actors.map(actor => startAt(actor) + actor.duration / speed), beatAt(last) + 360 / speed);
+			addWinLight(...usable.flatMap(w => wayBeads(w.positions, started + firstHit - step, step, step)));
+			// the captain fires his remote on the first beat (Mascot.svelte)
+			if (!replay) context.eventEmitter.broadcast({ type: 'mascotZap', at: started + firstHit, total: usable.reduce((sum, win) => sum + win.win, 0) });
 
-			for (let reel = 0; reel <= lastReel; reel++) {
-				revealedReels = reel + 1;
-				animatePositions(usable.flatMap((w) => w.positions.filter((p) => p.reel === reel)));
-				await waitForTimeout(stagger);
-				if (mine !== generation) return;
+			for (const cue of cues) {
+				if (!await waitUntil(cue.at)) return;
+				if (cue.actor) {
+					const cell = cue.actor.cell;
+					const key = posKey(cell);
+					stateGame.winActStarts[key] = started + cue.at;
+					stateGame.winMotionRates[key] = speed;
+					context.eventEmitter.broadcast({ type: 'boardWithAnimateSymbols', symbolPositions: [cell] });
+					continue;
+				}
+
+				const now = performance.now();
+				const paying = actors.filter(actor => actor.cell.reel === cue.reel);
+				for (const {cell} of paying) stateGame.winActHits[posKey(cell)] = now;
+				revealedReels = cue.reel + 1;
+				addWinLight(...paying.flatMap(({ cell }) => [
+					{ kind: 'glow' as const, cell, at: now, until: now + 600000 },
+					{
+						kind: 'impact' as const,
+						x: SYMBOL_SIZE * (cell.reel + REEL_PADDING), y: SYMBOL_SIZE * (cell.row - 0.19),
+						at: now, width: SYMBOL_SIZE * 0.85, dur: 340 / Math.sqrt(speed),
+						alpha: 0.88 / Math.sqrt(paying.length),
+					},
+				]));
+				const final = cue.reel === last;
+				if (final) {
+					score = total ?? usable.reduce((sum, win) => sum + win.win, 0);
+					scorePunch.set(1.2, { duration: 0 });
+					scorePunch.set(1, { duration: 210 / Math.sqrt(speed), easing: cubicOut });
+					addWinLight({ kind: 'flare', x: BOARD_SIZES.width / 2, y: PLATE_Y + SYMBOL_SIZE * 0.14,
+						width: SYMBOL_SIZE * 4.1, at: now });
+				}
+				if (!replay) {
+					const signature = paying.map(actor => actor.symbol).sort().find(symbol => /^H[1-4]$/.test(symbol));
+					app.stateApp.pixiApplication?.ticker.addOnce(() => {
+						if (mine !== generation || document.hidden) return;
+						context.eventEmitter.broadcast({ type: 'soundSaucerScoreBeat', symbol: signature, reel: cue.reel, final });
+					}, undefined, -10);
+				}
 			}
-
-			// Safety net, and it runs BEFORE the hold. Anything the wake missed —
-			// a dropped frame, a position on a reel past lastReel — gets the whole
-			// hold to play in rather than starting its 1.4s spine at the moment the
-			// round moves on. animatedKeys makes it a no-op for everything already lit.
-			animatePositions(usable.flatMap((w) => w.positions));
-
-			// Turbo opts out of the extended hold: there the player asked for speed
-			// and a clipped win animation is the trade they made.
-			const elapsed = (lastReel + 1) * stagger;
-			const hold = stateBet.isTurbo
-				? HOLD_AFTER_MS
-				: Math.max(HOLD_AFTER_MS, WIN_ANIM_VISIBLE_MS / stateBetDerived.timeScale() - elapsed);
-			await waitForTimeout(hold);
-			if (mine !== generation) return;
+			await waitUntil(complete);
 		},
 		winLinesHide: () => {
 			generation += 1;
+			score = null;
+			stateGame.winActStarts = {}; stateGame.winActHits = {};
+			stateGame.winMotionRates = {};
+			fadeWinLight();
 			show = false;
 			wins = [];
 			revealedReels = 0;
@@ -237,12 +297,20 @@
 		// win presentation which kept appearing on the following spin.
 		boardWinAnimCancel: () => {
 			generation += 1;
+			score = null;
+			stateGame.winActStarts = {}; stateGame.winActHits = {};
+			stateGame.winMotionRates = {};
+			fadeWinLight();
 			show = false;
 			wins = [];
 			revealedReels = 0;
 		},
 		winLinesClear: () => {
 			generation += 1;
+			score = null;
+			stateGame.winActStarts = {}; stateGame.winActHits = {};
+			stateGame.winMotionRates = {};
+			fadeWinLight();
 			wins = [];
 			revealedReels = 0;
 		},
@@ -264,6 +332,13 @@
 	});
 </script>
 
+<!-- beads and flares (game/winLight.ts); the backlights are in Board.svelte -->
+<BoardContainer>
+	<Container zIndex={10}>
+		<WinLight layer="over" tint={0xa8ffc4} />
+	</Container>
+</BoardContainer>
+
 {#if show && wins.length > 0}
 	<BoardContainer>
 		<Container zIndex={10}>
@@ -276,7 +351,7 @@
 				<Sprite
 					anchor={{ x: 1, y: 0.5 }}
 					key={current.assetKey}
-					x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07}
+					x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.96}
 					{y}
 					width={ICON}
 					height={ICON}
@@ -284,7 +359,7 @@
 				{#if current.letter}
 					<Text
 						anchor={0.5}
-						x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07 - ICON / 2}
+						x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.96 - ICON / 2}
 						y={y + ICON * LOW_LETTER_DY}
 						text={current.letter}
 						style={{
@@ -298,12 +373,18 @@
 				<GoldText
 					text={`${current.ways.toLocaleString()} ${current.ways === 1 ? 'WAY' : 'WAYS'}`}
 					fontSize={SYMBOL_SIZE * 0.22}
-					x={BOARD_SIZES.width / 2 + SYMBOL_SIZE * 0.07}
+					x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.85}
 					{y}
 					anchor={{ x: 0, y: 0.5 }}
-					maxWidth={BOARD_SIZES.width * 0.4}
+					maxWidth={SYMBOL_SIZE * 0.94}
 					letterSpacing={1}
 				/>
+				{#if score !== null}
+					<Container label="ways amount" x={BOARD_SIZES.width / 2 + SYMBOL_SIZE * 1.55} {y} scale={scorePunch.current}>
+						<GoldText text={bookEventAmountToCurrencyString(score)} fontSize={SYMBOL_SIZE * 0.22}
+							anchor={{ x: 1, y: 0.5 }} maxWidth={SYMBOL_SIZE * 1.42} />
+					</Container>
+				{/if}
 			{/if}
 		</Container>
 	</BoardContainer>

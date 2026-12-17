@@ -1,0 +1,41 @@
+{
+  "mode": "Built-in ImageGen; shared logo composited onto each tile",
+  "square": {
+    "refs": [
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/knight-outfit-concept-v1.png",
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/team-crest-ref.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: ads-marketing. Original premium 16-bit fantasy RPG game-box illustration for Hero Squad. Large intentional pixel clusters with hard stepped edges, selective deep navy outlines, warm light from upper left, emerald and aqua shadows, clear saturated local colors and a bright pale honey sunrise. The world is a sunlit mountain fortress and adventurer's road, with turquoise waterfalls, small red pennants, lush moss and caramel sandstone. Strong depth but keep ample bright readable midtones, especially at thumbnail size. Preserve the approved adult heroes' facial identity and costume silhouettes from the attached references. No letters, text, numbers, logos, UI, frame, watermark, glow haze, watermark, or gore; typography is applied separately. Exact square canvas, 1:1. Depict exactly ONE character in the entire scene, the adult silver-armored moustached knight with teal plume and cape, in a confident dynamic three-quarter pose at center, advancing toward the viewer, sword angled back toward upper left and his teal pointed shield bearing the ivory four-point star presented to the lower right. Put his face between 22% and 45% of image height, readable at tiny icon scale. Behind him on a sandstone arch to one side put a small, clearly carved, inanimate round guild emblem showing sword, staff and bow like the second reference, implying the three roles. No other people, faces, portraits, figures, humanoid statues, silhouettes, animals or monsters. Fortress gate, golden daylight and clear teal water form the backdrop. Keep the lower 23% of the image as relatively quiet shaded teal/moss paving and cloth for a separately placed logo, while the rest of the image stays bright; no blank strip. Tight strong silhouette with safe edges."
+  },
+  "portrait": {
+    "refs": [
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/knight-outfit-concept-v1.png",
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/mage-idle-concept-v1.png",
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/archer-idle-concept-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: ads-marketing. Original premium 16-bit fantasy RPG game-box illustration for Hero Squad. Large intentional pixel clusters with hard stepped edges, selective deep navy outlines, warm light from upper left, emerald and aqua shadows, clear saturated local colors and a bright pale honey sunrise. The world is a sunlit mountain fortress and adventurer's road, with turquoise waterfalls, small red pennants, lush moss and caramel sandstone. Strong depth but keep ample bright readable midtones, especially at thumbnail size. Preserve the approved adult heroes' facial identity and costume silhouettes from the attached references. No letters, text, numbers, logos, UI, frame, watermark, glow haze, watermark, or gore; typography is applied separately. Vertical 3:4 game tile composition, all subjects protected within the middle 84% of width in case of slight trim. Exactly THREE distinct adult human heroes with no extra figures. Cinematic triangular arrangement with the silver knight centered at the front, close enough to see silver armor, moustache, teal plume and star shield; the white-haired plum-hooded mage behind to the left with upright amber staff and the moss-green hooded elf archer behind to the right with curved bow and ochre scarf. Keep the three faces separate and easy to count. Sunlit sandstone cliffs, ivy, stepped turquoise waterfalls and an airy gold sky behind them. Allow enough headroom for the staff. Silhouettes fill the canvas without clipping the heads or main props. Place the faces approximately at 28–46% height. Leave the bottom 22% visually quiet, using a darker teal/moss foreground, for a separate logo. Render continuous scenery to all edges, no blank areas."
+  },
+  "landscape": {
+    "refs": [
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/knight-outfit-concept-v1.png",
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/mage-idle-concept-v1.png",
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/archer-idle-concept-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: ads-marketing. Original premium 16-bit fantasy RPG game-box illustration for Hero Squad. Large intentional pixel clusters with hard stepped edges, selective deep navy outlines, warm light from upper left, emerald and aqua shadows, clear saturated local colors and a bright pale honey sunrise. The world is a sunlit mountain fortress and adventurer's road, with turquoise waterfalls, small red pennants, lush moss and caramel sandstone. Strong depth but keep ample bright readable midtones, especially at thumbnail size. Preserve the approved adult heroes' facial identity and costume silhouettes from the attached references. No letters, text, numbers, logos, UI, frame, watermark, glow haze, watermark, or gore; typography is applied separately. Wide landscape 16:9 canvas. Exactly THREE adult heroes grouped in a silhouette with readable faces on the RIGHT 60%: proud silver knight in foreground at center-right with star shield and teal cape, plum-robed fair-haired mage with amber staff behind him toward the center, moss-cloaked copper-haired archer at far right with a curved bow. No other characters. All heads and identifying props safely inside the canvas. The LEFT 39% is a visually quiet section of the same scene designed for a separate large logo, with dark teal-green midtone pine silhouettes, quiet sandstone and bands of distant sunlight, no sharp or bright feature exactly behind the logo. The bright fortress arch and golden sun sit above and behind the three heroes, with bright cyan waterfalls and warm rock to make the thumbnail feel inviting. Keep a broad layered scenic horizon, dynamic cloth movement, safe title area and true 16:9 game-tile framing."
+  },
+  "background": {
+    "refs": [],
+    "transparent_background": false,
+    "prompt": "Use case: stylized-concept. Standalone text-free background plate for the same original Hero Squad cover campaign, wide 16:9, a fully illuminated 16-bit pixel art fantasy mountain fortress at honey-gold sunrise. Bright sandstone arch, hanging red pennants, dense moss, pine canopies and gently terraced turquoise waterfalls behind an open stone bridge and trail. Warm sun from upper left, verdant teal midtones, clear warm sky. Large crisp pixel clusters, dark selective ink edges, no blur. Keep the center and lower foreground open with a quiet darker teal stone and shrub area on the left that can support promotional type and a clear stage on the right for hero sprites. Edge to edge landscape. No people, no creatures, no statues, no characters, no emblem, no text, no logos, no UI, no border."
+  },
+  "logo": {
+    "refs": [
+      "E:/stake/wp/apps/HeroSquad英雄小隊/design/source/hero-squad/team-crest-ref.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: logo-brand. Create one custom isolated game logo, exact text HERO SQUAD (uppercase, precisely spelled), as a wide single-line original 16-bit fantasy RPG wordmark for an adventure guild. Chunky blocky uppercase display lettering, clear A counter, bright cream and pale metal-gold face in broad pixel clusters with a crisp dark deep navy outer keyline and a thin brass trim. Teal shadow directly behind the letters, contained with no soft glow. A compact round guild crest sits above the wordmark, deep teal field, brass rim, centered silver sword crossed with a wooden curled staff and a recurve bow, based on attached reference. Small enough that the readable wordmark remains the main subject. Strong even letters, very large HERO SQUAD, clear visible space between HERO and SQUAD, no extra text, no scenery, no panel. True transparent background and transparent outer margins. Centered wide composition with every edge intact. Suitable at 140 px width."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "board": [
+    [
+      "H1",
+      "H2",
+      "L1",
+      "H4"
+    ],
+    [
+      "W",
+      "H1",
+      "H2",
+      "L1"
+    ],
+    [
+      "H2",
+      "L1",
+      "H1",
+      "H4"
+    ],
+    [
+      "L1",
+      "H1",
+      "H2",
+      "H4"
+    ],
+    [
+      "H2",
+      "L1",
+      "H1",
+      "H4"
+    ]
+  ],
+  "wins": [
+    {
+      "symbol": "H1",
+      "kind": 5,
+      "ways": 2,
+      "win": 1200,
+      "positions": [
+        {
+          "reel": 0,
+          "row": 1
+        },
+        {
+          "reel": 1,
+          "row": 1
+        },
+        {
+          "reel": 1,
+          "row": 2
+        },
+        {
+          "reel": 2,
+          "row": 3
+        },
+        {
+          "reel": 3,
+          "row": 2
+        },
+        {
+          "reel": 4,
+          "row": 3
+        }
+      ],
+      "symbolCount": 6
+    },
+    {
+      "symbol": "H2",
+      "kind": 5,
+      "ways": 2,
+      "win": 800,
+      "positions": [
+        {
+          "reel": 0,
+          "row": 2
+        },
+        {
+          "reel": 1,
+          "row": 1
+        },
+        {
+          "reel": 1,
+          "row": 3
+        },
+        {
+          "reel": 2,
+          "row": 1
+        },
+        {
+          "reel": 3,
+          "row": 3
+        },
+        {
+          "reel": 4,
+          "row": 1
+        }
+      ],
+      "symbolCount": 6
+    },
+    {
+      "symbol": "L1",
+      "kind": 5,
+      "ways": 2,
+      "win": 240,
+      "positions": [
+        {
+          "reel": 0,
+          "row": 3
+        },
+        {
+          "reel": 1,
+          "row": 1
+        },
+        {
+          "reel": 1,
+          "row": 4
+        },
+        {
+          "reel": 2,
+          "row": 2
+        },
+        {
+          "reel": 3,
+          "row": 1
+        },
+        {
+          "reel": 4,
+          "row": 2
+        }
+      ],
+      "symbolCount": 6
+    }
+  ],
+  "amount": 2240
+}

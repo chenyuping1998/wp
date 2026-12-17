@@ -1,0 +1,146 @@
+[
+  {
+    "output_filename": "score_lock.wav",
+    "sha256": "b3c9e41df37111f86f741e43727ffd871a50318e1bc51752a9ae0b448bf8050c",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/impactMetal_004.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+        "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+        "author": "Versilian Studios LLC / VCSL contributors",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/sci-fi-sounds/Audio/computerNoise_002.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "score_tick.wav",
+    "sha256": "463f683ceb5e4a179fc8437d9d6530d1ccf76b0d33b4cd3f92be1f08e67d37f3",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/computerNoise_002.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/sci-fi-sounds/Audio/impactMetal_004.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "reel_stop.wav",
+    "sha256": "cd2a975316aa48f8b670fc9b002b6f6ec7a6b376cb5ea15259841cf1f793962f",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/impactMetal_001.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "cc0-raw/VCSL/Darbuka_3_hit_vl2_rr1.wav",
+        "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_3_hit_vl2_rr1.wav",
+        "author": "Versilian Studios LLC / VCSL contributors",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/sci-fi-sounds/Audio/impactMetal_004.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "sym_h1.wav",
+    "sha256": "c72c0b9f3ba3c02ed48bd8572a2270c0e0207d2c55883fff7356015aaa634916",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/laserRetro_001.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/sci-fi-sounds/Audio/impactMetal_004.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "sym_h2.wav",
+    "sha256": "b6e19afb6ab8b3055e73e6e50891359aff192621adf0ec8ae22dbe022325a48a",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/computerNoise_002.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "cc0-raw/VCSL/Fing_Cymb.wav",
+        "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+        "author": "Versilian Studios LLC / VCSL contributors",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "sym_h3.wav",
+    "sha256": "ffce9e4d226e5ccc3b2c65c502c78f3d0eef47b312cf9ac371d1e3b001eab40a",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/forceField_001.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/interface-sounds/Audio/pluck_001.ogg",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kenney/sci-fi-sounds/Audio/computerNoise_002.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  {
+    "output_filename": "sym_h4.wav",
+    "sha256": "4a6910ace344d5865a8df9d29ba0c6ec6700d214c1f063eae969457daabae550",
+    "sources": [
+      {
+        "file": "kenney/sci-fi-sounds/Audio/computerNoise_000.ogg",
+        "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+        "author": "Kenney",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "cc0-raw/VCSL/Tamb1_Hit_v2_rr1_Mid.wav",
+        "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+        "author": "Versilian Studios LLC / VCSL contributors",
+        "license": "CC0-1.0"
+      }
+    ]
+  }
+]

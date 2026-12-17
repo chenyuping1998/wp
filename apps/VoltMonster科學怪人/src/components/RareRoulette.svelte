@@ -22,9 +22,17 @@
 	// The book carries the whole path ("UP", "UP", 150); this only plays it.
 	//
 	// Volt coil hardware: design/source/volt_delivery/tesla_wheel.
+	//
+	// Blender passes over that hardware (wp/tools/blender-fx/render_wheel.py, pack_wheel.py):
+	//  - a lamp riding with the needle relights the disc under it (12 frames across one segment, rotated by whole
+	//    segments, since the disc repeats every twelfth of a turn)
+	//  - the needle smears with its own speed (three trails, cross-faded in by angular velocity)
+	//  - arcs crawl along the copper coil (one quadrant used four times, out of phase), stronger while it spins
+	//  - each stop discharges from the coil into the winning wedge
+	//  - LEVEL UP turns the disc over like a coin to show the next level's face, instead of a scale pop
 	import { MainContainer } from 'components-layout';
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { BaseSprite, Container, Graphics, Text, Sprite, getContextApp } from 'pixi-svelte';
+	import { Rectangle, Texture, type Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBet } from 'state-shared';
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
@@ -35,7 +43,31 @@
 	import type { WheelCue } from './Sound.svelte';
 
 	const context = getContext();
+	const pixiApp = getContextApp();
 	const SEG = (Math.PI * 2) / 12;
+
+	// ── Blender passes: frames cut once from the atlases
+	const cutFrames = (key: string, cols: number, w: number, h: number, n: number) => {
+		const sheet = pixiApp.stateApp.loadedAssets?.[key] as Texture | undefined;
+		if (!sheet) return [] as Texture[];
+		return Array.from({ length: n }, (_, i) => new Texture({ source: sheet.source, frame: new Rectangle((i % cols) * w, Math.floor(i / cols) * h, w, h) }));
+	};
+	const fx = $derived.by(() => ({
+		relight: cutFrames('wheelRelight', 4, 384, 384, 12),
+		arcs: cutFrames('wheelArcs', 6, 300, 300, 24),
+		strike: cutFrames('wheelStrike', 8, 200, 200, 16),
+		blur: cutFrames('wheelNeedleBlur', 3, 400, 400, 3),
+		flip: [1, 2, 3].map((lv) => cutFrames(`wheelFlip${lv}`, 6, 360, 360, 18)),
+	}));
+	let speed = $state(0); // needle, radians per second
+	let fxClock = $state(0); // ms, drives the coil arcs
+	let strikeAt = $state(-1); // fxClock when the last discharge started
+	let flipFrame = $state(-1); // -1 off, else 0..17 of the turn from `level` to `level + 1`
+	const arcFrame = (q: number) => (Math.floor(fxClock / 50) + q * 6) % 24;
+	const arcAlpha = $derived(Math.min(0.95, 0.28 + speed / 22));
+	const strikeFrame = $derived(strikeAt < 0 ? -1 : Math.floor((fxClock - strikeAt) / (1000 / 24)));
+	// which smear (or none) and how strongly, from the angular speed
+	const blurPick = $derived(speed < 4 ? null : speed < 9 ? { i: 0, a: (speed - 4) / 5 } : speed < 16 ? { i: 1, a: 1 } : { i: 2, a: 1 });
 	const BOUNCE_SEG = 0.297; // 東海龍王 stateParameter.BounceOffset, in segments
 
 	let show = $state(false);
@@ -66,6 +98,7 @@
 		const t0 = performance.now();
 		const loop = (now: number) => {
 			rayAngle = ((now - t0) / 40000) * Math.PI * 2;
+			fxClock = now - t0;
 			if (show) rayRaf = requestAnimationFrame(loop);
 		};
 		rayRaf = requestAnimationFrame(loop);
@@ -73,6 +106,7 @@
 	const cue = (c: WheelCue, extra: { level?: number; n?: number } = {}) =>
 		context.eventEmitter.broadcast({ type: 'soundWheel', cue: c, ...extra });
 	let lastSeg = 0;
+	let lastTick = 0;
 	// 1 -> 1.5 in 0.07s -> 1 (slot-motion-recipes §2.5), not awaited
 	const pulse = (set: (v: number) => void, peak = 1.5) => {
 		void animate(70, (t) => set(1 + (peak - 1) * t)).then(() => animate(180, (t) => set(peak - (peak - 1) * easeOut(t))));
@@ -127,7 +161,10 @@
 			// slow start, then decelerate — the shape of a speed curve that ramps
 			// in 0.25s and then bleeds off
 			const k = t < accelShare ? 0.5 * (t / accelShare) ** 2 * accelShare : accelShare * 0.5 + easeOut((t - accelShare) / (1 - accelShare)) * (1 - accelShare * 0.5);
-			needle = start + (total + over) * k;
+			const now = performance.now(), next = start + (total + over) * k;
+			if (lastTick) speed = speed * 0.6 + 0.4 * (Math.abs(next - needle) / Math.max(1, now - lastTick)) * 1000;
+			lastTick = now;
+			needle = next;
 			const seg = Math.floor(needle / SEG + 0.5);
 			if (seg !== lastSeg) {
 				lastSeg = seg;
@@ -135,6 +172,8 @@
 			}
 		});
 		cue('sunStop');
+		speed = 0;
+		lastTick = 0;
 		await animate(ms.bounce, (t) => {
 			needle = start + total + over * (1 - easeOut(t));
 		});
@@ -187,6 +226,7 @@
 				const index = rouletteIndex(level, stop);
 				await spinTo(index, ms, step * 7 + finalLevel * 3 + (typeof stop === 'number' ? stop : 1));
 				litIndex = index;
+				strikeAt = fxClock;
 				await animate(ms.winPulse, (t) => (litPulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 4)));
 				if (stop === 'UP' && step < path.length - 1) {
 					await waitForTimeout(ms.levelWait);
@@ -195,15 +235,29 @@
 					void animate(ms.levelPop * 0.3, (t) => (levelUp = easeOutBack(t)));
 					const share = 0.42 / 1.17;
 					let swapped = false;
+					const canFlip = fx.flip[level - 1]?.length === 18;
 					await animate(ms.levelPop, (t) => {
-						if (t >= 0.11 && !swapped) {
-							swapped = true;
-							level += 1;
+						if (canFlip) {
+							// the disc turns over in the first 60% of the beat; the new level takes over when it lands
+							const f = Math.min(1, t / 0.6);
+							flipFrame = f < 1 ? Math.floor(f * 17) : -1;
+							if (f >= 1 && !swapped) {
+								swapped = true;
+								level += 1;
+								strikeAt = fxClock;
+							}
+						} else {
+							if (t >= 0.11 && !swapped) {
+								swapped = true;
+								level += 1;
+							}
+							const p = Math.min(1, t / share);
+							pop = p < 0.3 ? 1 + 0.25 * (p / 0.3) : 1.25 - 0.25 * ((p - 0.3) / 0.7);
 						}
-						const p = Math.min(1, t / share);
-						pop = p < 0.3 ? 1 + 0.25 * (p / 0.3) : 1.25 - 0.25 * ((p - 0.3) / 0.7);
 						popFlash = Math.max(0, 1 - t * 1.6);
 					});
+					flipFrame = -1;
+					if (!swapped) level += 1;
 					pop = 1;
 					popFlash = 0;
 					await waitForTimeout(ms.levelHold);
@@ -223,6 +277,7 @@
 			context.eventEmitter.broadcast({ type: 'soundMusicDuck', on: false });
 			await animate(ms.out, (t) => (fade = 1 - t));
 			show = false;
+			strikeAt = -1;
 			cancelAnimationFrame(rayRaf);
 		},
 	});
@@ -243,7 +298,7 @@
 				y: CY + Math.sin(a) * r * 0.74,
 				rot: a + Math.PI / 2,
 				text: v === 'UP' ? 'LEVEL\nUP' : multLabel(v),
-				alpha: fade * (litIndex !== null && litIndex !== i ? 0.45 : 1),
+				alpha: flipFrame >= 0 ? 0 : fade * (litIndex !== null && litIndex !== i ? 0.45 : 1),
 			};
 		});
 	});
@@ -269,18 +324,25 @@
    <Container x={CX} y={CY} scale={pop*enter} alpha={fade}>
     <Sprite key="mummyRays" anchor={.5} width={R*4.8} height={R*2.7} rotation={rayAngle} alpha={.35} blendMode="add" />
     <Sprite key="fxGlow" anchor={.5} width={R*3.5} height={R*3.5} tint={ROULETTE_COLORS[level].rim} alpha={.25+popFlash*.4} blendMode="add" />
+    {#if flipFrame>=0 && fx.flip[level-1]?.length}
+     <BaseSprite texture={fx.flip[level-1][flipFrame]} anchor={.5} width={R*2.4} height={R*2.4} />
+    {:else}
     <Sprite key={discKey} anchor={.5} width={R*2} height={R*2} alpha={litIndex===null?1:.5} />
+    {/if}
     {#if litIndex!==null}
      <Container>
       <Graphics isMask draw={(g:PixiGraphics)=>{g.clear();const a=-Math.PI/2+litIndex!*SEG;g.moveTo(0,0).arc(0,0,R,a-SEG/2,a+SEG/2).closePath().fill(0xffffff);}} />
       <Sprite key={discKey} anchor={.5} width={R*2} height={R*2} />
      </Container>
     {/if}
+    <!-- 2026-11-15: the additive light over the disc (needle relight, arcs, strike, white wedge) was taken out: it
+         washed out the multipliers. The lit segment still shows at full strength against the dimmed disc. -->
     <Sprite key="mummySunRing" anchor={.5} width={R*2.35} height={R*2.35} />
-    {#if litIndex!==null}
-     <Graphics draw={(g:PixiGraphics)=>{g.clear();const a=-Math.PI/2+litIndex!*SEG;g.moveTo(0,0).arc(0,0,R*.98,a-SEG*.47,a+SEG*.47).closePath().fill({color:0xffffff,alpha:.12+.09*Math.sin(rayAngle*20)**2});}} blendMode="add" />
+    <Sprite key="mummySunNeedle" anchor={{x:.5,y:620/760}} x={0} y={0} width={R*.33} height={R*.91} rotation={needle} alpha={blurPick&&fx.blur.length?1-blurPick.a:1} />
+    {#if blurPick && fx.blur.length}
+     <!-- the smear is drawn round the pivot, 2 x 620/760 of the needle's height across -->
+     <BaseSprite texture={fx.blur[blurPick.i]} anchor={.5} width={R*.91*1240/760} height={R*.91*1240/760} rotation={needle} alpha={blurPick.a} />
     {/if}
-    <Sprite key="mummySunNeedle" anchor={{x:.5,y:620/760}} x={0} y={0} width={R*.33} height={R*.91} rotation={needle} />
     <Sprite key="mummySunHub" anchor={.5} width={R*.33} height={R*.33} />
    </Container>
 			{#each labels as s (s.key)}

@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, Sprite, getContextApp } from 'pixi-svelte';
+	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
+	import SymbolFrameAct from './SymbolFrameAct.svelte';
+	import { hasFrameAct } from '../game/symbolFrameAct';
 	import SackBadge, { ballFrame, ballStretch } from './SackBadge.svelte';
 	import type { PointFrame, Pose, Rig } from '../game/meshWin/meshRig';
 	import { collectedCellAlpha } from '../game/collectionPresentation.svelte';
@@ -42,6 +45,17 @@
 	// card stays still and the painting — or the royal's letter — leaps off it.
 	// Anything without a rig keeps GB100's whole-tile win move (SymbolWinAnim).
 	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// The high symbols' Blender acts (2026-11-22, SymbolFlipWin): when the atlas
+	// is loaded the win and the idle act play from it; the mesh is the fallback.
+	const app = getContextApp();
+	const isFlipWin = $derived(isWin && hasFlipWin(app.stateApp.loadedAssets, props.rawSymbol.name));
+	// The drawn acts (2026-12-05, game/symbolFrameAct.ts) come first: eight
+	// hand-drawn cels for the landing (2x), the idle and the win of H1-H4, W, S
+	// and the prize ball. The Blender and mesh acts stay as the fallback.
+	const frameAct = $derived(hasFrameAct(app.stateApp.loadedAssets, props.rawSymbol.name));
+	const isFrameWin = $derived(isWin && frameAct);
+	const isFrameLand = $derived(props.state === 'land' && frameAct);
+	const flipIdle = $derived(hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name));
 	const lowLetter = $derived(({ L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' } as Record<string, string>)[props.rawSymbol.name]);
 	// The paintings land through their mesh (meshWin/lands.ts): the body
 	// squashes on its card and the loose part reacts. SymbolMeshWin plays any
@@ -52,8 +66,8 @@
 	// cell sits settled and in view it is on the idle director's register
 	// (game/idleDirector.ts), and when it is picked it plays a small act through
 	// its own mesh in place of the sprite. Anything that moves the cell — a spin,
-	// a landing, a win — takes it off the register at once. A cup carrying a
-	// prize stays still: its badge does not ride the mesh.
+	// a landing, a win — takes it off the register at once. A prize ball's badge
+	// receives the same mesh pose, so its value follows the gentle idle roll.
 	let idleAct = $state<{ id: number } | null>(null);
 	let idleId = 0;
 
@@ -84,7 +98,6 @@
 		isSprite &&
 			props.state === 'static' &&
 			(props.blur ?? 0) <= 0.01 &&
-			!props.rawSymbol.prize &&
 			props.row !== undefined &&
 			props.row >= 1 &&
 			props.row <= BOARD_DIMENSIONS.y &&
@@ -106,19 +119,42 @@
 		});
 	});
 
+	// EVERY SYMBOL REACTS TO ITS STOP (2026-11-22, user: 停輪時每個圖案做動作，即使沒得分 —
+	// so a reviewer sees the board come alive on every spin, not only on a win). As a
+	// cell's landing hands back to the still sprite it plays its idle act at once
+	// (SymbolFlipWin's Blender idle for the high symbols, the mesh idle for the rest),
+	// a little later row by row so a reel reads as a ripple, not a stamp. A win on the
+	// cell takes over at once (idleable goes false and clears the act).
+	let lastState: SymbolState | undefined;
+	$effect(() => {
+		const s = props.state;
+		const was = lastState;
+		lastState = s;
+		if (was !== 'land' || s !== 'static') return;
+		// a drawn landing already was this symbol's reaction: no second act on top
+		if (frameAct) return;
+		const timer = setTimeout(() => {
+			if (idleable && !idleAct) idleAct = { id: ++idleId };
+		}, 40 + (props.row ?? 0) * 55);
+		return () => clearTimeout(timer);
+	});
+
 	// While the ball plays through its mesh, the value printed on it follows.
 	let ballPose = $state<PointFrame | null>(null);
 	const onballpose = $derived(
 		props.rawSymbol.prize ? (rig: Rig, pose: Pose) => (ballPose = ballFrame(rig, pose)) : undefined,
 	);
-	const meshOn = $derived(isMeshLand || !!(teaseAct && teaseable) || !!(idleAct && idleable) || isMeshWin);
+	const frameOn = $derived(isFrameLand || !!(idleAct && idleable && frameAct));
+	const meshOn = $derived(frameOn || isMeshLand || !!(teaseAct && teaseable) || !!(idleAct && idleable) || isMeshWin);
 	// a spinning reel stretches the sprite (SymbolSprite's motion blur)
 	const spinBlur = $derived(props.state === 'spin' ? (props.blur ?? 1) : 0);
 	const ballAt = $derived(meshOn ? ballPose : spinBlur > 0.01 && isSprite ? ballStretch(1 + 0.3 * spinBlur) : null);
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
-	{#if isMeshLand}
+	{#if isFrameLand}
+		<SymbolFrameAct {symbolInfo} symbolName={props.rawSymbol.name} mode="land" {oncomplete} onbadge={(f) => (ballPose = f)} />
+	{:else if isMeshLand}
 		<SymbolMeshWin
 			{symbolInfo}
 			symbolName={props.rawSymbol.name}
@@ -143,6 +179,14 @@
 				oncomplete={teaseDone}
 			/>
 		{/key}
+	{:else if idleAct && idleable && frameAct}
+		{#key idleAct.id}
+			<SymbolFrameAct {symbolInfo} symbolName={props.rawSymbol.name} mode="idle" oncomplete={() => (idleAct = null)} onbadge={(f) => (ballPose = f)} />
+		{/key}
+	{:else if idleAct && idleable && flipIdle}
+		{#key idleAct.id}
+			<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} idle oncomplete={() => (idleAct = null)} />
+		{/key}
 	{:else if idleAct && idleable}
 
 		{#key idleAct.id}
@@ -154,14 +198,39 @@
 				x={0}
 				y={0}
 				oncomplete={() => (idleAct = null)}
+				onpose={onballpose}
 			/>
 		{/key}
+	{:else if isFrameWin}
+		<SymbolFrameAct
+			{symbolInfo}
+			symbolName={props.rawSymbol.name}
+			mode="win"
+			motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]}
+			startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]}
+			showWinFrame={props.rawSymbol.name !== 'S'}
+			{oncomplete}
+		/>
+	{:else if isFlipWin}
+		<SymbolFlipWin
+			{symbolInfo}
+			symbolName={props.rawSymbol.name}
+			motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]}
+			startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]}
+			showWinFrame={props.rawSymbol.name !== 'S'}
+			{oncomplete}
+		/>
 	{:else if isMeshWin}
 
 		<SymbolMeshWin
 			{symbolInfo}
 			symbolName={props.rawSymbol.name}
 			reel={props.reelIndex}
+			motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]}
+			startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]}
 			showWinFrame={props.rawSymbol.name !== 'S'}
 			x={0}
 			y={0}

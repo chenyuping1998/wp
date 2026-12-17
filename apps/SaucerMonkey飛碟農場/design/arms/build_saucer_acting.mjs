@@ -84,6 +84,10 @@ const PHYS = {
 	},
 };
 
+// a clip whose own head turn leaves the loose part less room (check_cast_flow:
+// the kid's net folds against his head at the end of the stretch)
+const CLIP_LIM = { fg: { stretch: { net: 0.45 } } };
+
 function to43(j) {
 	const c = structuredClone(j);
 	c.skeleton.spine = '4.3.13';
@@ -92,6 +96,7 @@ function to43(j) {
 	return c;
 }
 
+const LOOP_CLIPS = new Set(['idle', 'control', 'dance', 'anticipation']);
 const smooth01 = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 const keysOf = (bone, D, f, loop, tol = 0.08) =>
 	bake(fn(D, f, loop), { tolerance: tol, fps: 30, maxSegment: 0.2 }).map((k) => ({ ...(k.time ? { time: k.time } : {}), value: k.value, ...(k.curve ? { curve: k.curve } : {}) }));
@@ -104,7 +109,7 @@ function followThrough(j, cast, names) {
 	for (const name of names) {
 		const a = j.animations[name];
 		const D = dur(a);
-		const loop = name === 'idle' || name === 'control';
+		const loop = LOOP_CLIPS.has(name);
 		const scratch = to43(j);
 		for (const b of apps) delete scratch.animations[name].bones?.[b];
 		upsertPhysics(scratch, apps.map((bone) => ({ name: `phys-${bone}`, bone, rotate: 1, mix: 1, ...P[bone].phys })));
@@ -113,7 +118,8 @@ function followThrough(j, cast, names) {
 		// own steady state rather than from rest
 		const smp = sampleAnimation(data, name, { rate: 240, seconds: D, loop, warmUp: loop ? D : 0 });
 		for (const bone of apps) {
-			const { lim, sway } = P[bone];
+			const { sway } = P[bone];
+			const lim = P[bone].lim.map((x) => x * (CLIP_LIM[cast]?.[name]?.[bone] ?? 1));
 			const setup = data.findBone(bone).setupPose.rotation;
 			let v = smp.bones.get(bone).localRot.map((r) => ((r - setup + 540) % 360) - 180);
 			const n = v.length - 1;
@@ -200,13 +206,30 @@ const CAPTAIN = {
 		// the free spins: he aims at the board and fires — the saucer
 		// (TransitionAnimation) comes in on the press (0.58s)
 		throwit: (D) => ({
-			foreL: K([[0, 0], [0.24, 14, 'sineOut'], [0.48, -52, 'backOut'], [0.54, -46], [0.6, -55, 'quadOut'], [0.92, -50], [1.25, 0, 'sineInOut']], D),
+			foreL: K([[0, 0], [0.24, 8, 'sineOut'], [0.48, -52, 'backOut'], [0.54, -46], [0.6, -55, 'quadOut'], [0.92, -50], [1.25, 0, 'sineInOut']], D),
 			handL: K([[0, 0], [0.24, 12, 'sineOut'], [0.48, 36, 'backOut'], [0.56, 24, 'quadOut'], [0.66, 32], [1.25, 0, 'sineInOut']], D),
 			foreR: K([[0, 0], [0.28, -12, 'sineOut'], [0.6, 24, 'backOut'], [0.92, 18], [1.25, 0, 'sineInOut']], D),
 			handR: K([[0, 0], [0.6, -12, 'backOut'], [1.25, 0, 'sineInOut']], D),
 			lightL: lights(D, flash(0.56, 0.14, 1, 0.22)),
 			signalL: lights(D, flash(0.58, 0.3, 1, 0.2)),
 			faces: [[0, 'figure'], [0.5, 'figure_grin'], [1.15, 'figure']],
+		}),
+		// A WIN IN THE BASE GAME (2026-12-05, Stake: "The character could be
+		// more interactive"): he points the remote at the board and presses —
+		// the button and the aerial flash on the first scoring beat, when the
+		// winning symbols send their signal rings (Mascot.svelte plays it as the
+		// win starts; WinWays' first beat comes ~0.5s later). Body from throwit
+		// (bodyFrom: his lean at the board); the arm is a quicker, smaller aim,
+		// wound up like throwit's (+8: the borrowed body opens the elbow at rest).
+		zap: (D) => ({
+			bodyFrom: 'throwit',
+			foreL: K([[0, 0], [0.24, 8, 'sineOut'], [0.44, -46, 'backOut'], [0.53, -41], [0.58, -49, 'quadOut'], [0.76, -44], [1.15, 0, 'sineInOut']], D),
+			handL: K([[0, 0], [0.24, 12, 'sineOut'], [0.44, 30, 'backOut'], [0.55, 20, 'quadOut'], [0.61, 28], [0.8, 24], [1.15, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [0.3, -12, 'sineOut'], [0.62, 18, 'backOut'], [0.86, 14], [1.2, 0, 'sineInOut']], D),
+			handR: K([[0, 0], [0.62, -10, 'backOut'], [1.2, 0, 'sineInOut']], D),
+			lightL: lights(D, flash(0.57, 0.1, 1, 0.2)),
+			signalL: lights(D, flash(0.59, 0.24, 1, 0.24)),
+			faces: [[0, 'figure'], [0.46, 'figure_grin'], [1.1, 'figure']],
 		}),
 		// startled: both hands jump, a twitch on the button
 		flinch: (D) => ({
@@ -239,6 +262,127 @@ const CAPTAIN = {
 			signalL: (t) => 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin((2 * Math.PI * t * 6) / D), 2),
 			body: { head: (t) => 3 + 1.2 * Math.sin((2 * Math.PI * t * 2) / D), torso: (t) => 1 + 0.6 * Math.sin((2 * Math.PI * t) / D) },
 			faces: [[0, 'figure_grin']],
+		}),
+		// ── the acting library (2026-11-22): the body comes from
+		// build_cast_mesh.py's new moves; here the remote and the free hand act
+		// with it, each gesture a beat after the body (anticipation -> action ->
+		// hold -> home), the button lighting on the accents
+		lookout: (D) => ({
+			// small forearm turns open the elbow seam on this rig (check_seams): the
+			// subtle clips aim with the wrist alone
+			foreL: () => 0,
+			handL: K([[0, 0], [0.55, 26, 'sineInOut'], [1.25, 34, 'sineInOut'], [1.95, 28], [2.5, 0, 'sineInOut']], D),
+			foreR: () => 0, handR: () => 0,
+			lightL: lights(D, flash(1.25, 0.05, 0.7, 0.14)),
+		}),
+		peek: (D) => ({
+			foreL: () => 0,
+			handL: K([[0, 0], [0.3, 20, 'sineInOut'], [0.85, 18], [1.25, 0, 'sineInOut']], D),
+			foreR: () => 0, handR: () => 0, lightL: () => 0,
+		}),
+		weightShift: (D) => ({
+			foreL: K([[0, 0], [0.6, -5, 'sineInOut'], [1.25, -5], [1.85, 4, 'sineInOut'], [2.2, 4], [2.6, 0, 'sineInOut']], D),
+			handL: () => 0,
+			foreR: K([[0, 0], [0.65, 4, 'sineInOut'], [1.25, 4], [1.9, -3, 'sineInOut'], [2.2, -3], [2.6, 0, 'sineInOut']], D),
+			handR: () => 0, lightL: () => 0,
+		}),
+		headBob: (D) => {
+			const on = K([[0, 0], [0.2, 1, 'sineOut'], [D - 0.3, 1], [D, 0, 'sineInOut']], D);
+			return {
+				foreL: () => 0,
+				handL: (t) => on(t) * -9 * Math.sin(Math.PI * (t - 0.1) / 0.5) ** 2,
+				foreR: (t) => on(t) * 5 * Math.sin(Math.PI * (t - 0.06) / 0.5),
+				handR: () => 0,
+				lightL: lights(D, flash(0.6, 0.04, 0.5, 0.1), flash(1.6, 0.04, 0.5, 0.1)),
+			};
+		},
+		// the big win's groove, a loop: remote raised and bopping, the free
+		// hand swinging out on the bar, the button and aerial on the beats
+		dance: (D) => ({
+			loop: true,
+			foreL: (t) => -42 + 8 * Math.sin((2 * Math.PI * t) / 1),
+			handL: (t) => -16 + 10 * Math.sin((2 * Math.PI * (t - 0.06)) / 0.5),
+			foreR: (t) => 30 + 12 * Math.sin((2 * Math.PI * (t - 0.12)) / 1),
+			handR: (t) => -12 + 6 * Math.sin((2 * Math.PI * (t - 0.18)) / 1),
+			lightL: (t) => Math.pow(Math.max(0, Math.cos((2 * Math.PI * t) / 0.5)), 6),
+			signalL: (t) => Math.pow(Math.max(0, Math.cos((2 * Math.PI * (t - 0.5)) / 1)), 4),
+		}),
+		stretch: (D) => ({
+			foreL: K([[0, 0], [0.3, 6, 'sineOut'], [0.95, -50, 'sineInOut'], [1.9, -47], [2.45, 0, 'sineInOut']], D),
+			handL: K([[0, 0], [0.95, -18, 'sineInOut'], [1.9, -15], [2.45, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [0.35, -4, 'sineOut'], [1.0, 40, 'sineInOut'], [1.9, 37], [2.5, 0, 'sineInOut']], D),
+			handR: K([[0, 0], [1.0, -16, 'sineInOut'], [1.9, -13], [2.5, 0, 'sineInOut']], D),
+			lightL: () => 0,
+		}),
+		// bored: the remote sags as he nods off — and when he jerks awake his
+		// thumb hits the button (a ping he did not mean)
+		nodOff: (D) => ({
+			foreL: K([[0, 0], [1.4, 8, 'sineInOut'], [2.12, 10], [2.24, -30, 'backOut'], [2.55, -24], [3.0, 0, 'sineInOut']], D),
+			handL: K([[0, 0], [1.4, 8, 'sineInOut'], [2.12, 10], [2.2, -18, 'quadOut'], [2.32, -8], [3.0, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [1.4, -3, 'sineInOut'], [2.12, -3], [2.24, 20, 'backOut'], [2.6, 14], [3.0, 0, 'sineInOut']], D),
+			handR: () => 0,
+			lightL: lights(D, flash(2.2, 0.08, 1, 0.2)),
+			signalL: lights(D, flash(2.22, 0.14, 1, 0.2)),
+		}),
+		hopHop: (D) => ({
+			foreL: K([[0, 0], [0.15, 10, 'sineOut'], [0.34, -60, 'backOut'], [0.52, -44], [0.8, -62, 'backOut'], [0.98, -46], [1.38, 0, 'sineInOut']], D),
+			handL: K([[0, 0], [0.34, -22, 'backOut'], [0.52, -12], [0.8, -24, 'backOut'], [0.98, -12], [1.38, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [0.18, -6, 'sineOut'], [0.36, 30, 'backOut'], [0.56, 20], [0.82, 34, 'backOut'], [1.0, 22], [1.4, 0, 'sineInOut']], D),
+			handR: K([[0, 0], [0.36, -14, 'backOut'], [0.82, -16, 'backOut'], [1.4, 0, 'sineInOut']], D),
+			lightL: lights(D, flash(0.36, 0.05, 0.9), flash(0.82, 0.05, 0.9)),
+		}),
+		wiggle: (D) => {
+			const on = K([[0, 0], [0.25, 1, 'sineOut'], [D - 0.35, 1], [D, 0, 'sineInOut']], D);
+			return {
+				foreL: (t) => on(t) * (-24 + 10 * Math.sin((2 * Math.PI * (t - 0.05)) / 0.5)),
+				handL: (t) => on(t) * 12 * Math.sin((2 * Math.PI * (t - 0.12)) / 0.5),
+				foreR: (t) => on(t) * (10 + 14 * Math.sin((2 * Math.PI * (t - 0.08)) / 0.5)),
+				handR: (t) => on(t) * -8 * Math.sin((2 * Math.PI * (t - 0.15)) / 0.5),
+				lightL: () => 0,
+			};
+		},
+		// ta-da: remote thrust up, free hand flung out, held proud
+		taDa: (D) => ({
+			foreL: K([[0, 0], [0.22, 14, 'sineOut'], [0.5, -80, 'backOut'], [1.25, -76], [1.68, 0, 'sineInOut']], D),
+			handL: K([[0, 0], [0.22, 12, 'sineOut'], [0.5, -24, 'backOut'], [1.25, -20], [1.68, 0, 'sineInOut']], D),
+			// the free hand flung out exactly as in cheer (its pre-dip keeps the
+			// wrist seam closed through the small angles)
+			foreR: K([[0, 0], [0.2, -10, 'sineOut'], [0.5, 66, 'backOut'], [1.25, 58], [1.72, 0, 'sineInOut']], D),
+			handR: K([[0, 0], [0.2, 8, 'sineOut'], [0.5, -26, 'backOut'], [0.62, -18], [1.25, -14], [1.72, 0, 'sineInOut']], D),
+			lightL: lights(D, flash(0.55, 0.12, 1, 0.2)),
+			signalL: lights(D, flash(0.57, 0.4, 1, 0.25)),
+		}),
+		// a bow: the remote swept out in a flourish, the free hand in
+		bow: (D) => ({
+			foreL: () => 0,
+			handL: K([[0, 0], [0.65, 26, 'sineInOut'], [1.35, 24], [1.9, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [0.65, -8, 'sineInOut'], [1.35, -7], [1.95, 0, 'sineInOut']], D),
+			handR: () => 0, lightL: () => 0,
+		}),
+		sigh: (D) => ({
+			foreL: () => 0,
+			handL: K([[0, 0], [1.15, 8, 'sineIn'], [1.8, 7], [2.4, 0, 'sineInOut']], D),
+			foreR: K([[0, 0], [0.7, 3, 'sineInOut'], [1.15, -4, 'sineIn'], [1.8, -4], [2.4, 0, 'sineInOut']], D),
+			handR: () => 0, lightL: () => 0,
+		}),
+		// "nope": the remote wags like a finger
+		shakeHead: (D) => {
+			const up = K([[0, 0], [0.18, -32, 'backOut'], [1.05, -30], [1.45, 0, 'sineInOut']], D);
+			const amp = (t) => 14 * Math.exp(-1.5 * Math.max(0, t - 0.2)) * Math.min(1, Math.max(0, (t - 0.12) / 0.1)) * Math.min(1, Math.max(0, (1.3 - t) / 0.25));
+			return {
+				foreL: up,
+				handL: (t) => amp(t) * Math.sin((2 * Math.PI * (t - 0.2)) / 0.34) + up(t) * -0.3,
+				foreR: () => 0, handR: () => 0, lightL: () => 0,
+			};
+		},
+		// the held reel, a loop: remote up and aimed at it, thumb working
+		anticipation: (D) => ({
+			loop: true,
+			foreL: (t) => -36 + 2 * Math.sin((2 * Math.PI * t) / D),
+			handL: (t) => 26 + 3 * Math.sin((2 * Math.PI * 3 * t) / D) - 6 * Math.max(0, Math.sin((2 * Math.PI * (t - 1.1)) / D)) ** 8,
+			foreR: (t) => 5 + 2 * Math.sin((2 * Math.PI * (t - 0.4)) / D),
+			handR: () => 0,
+			lightL: (t) => 0.15 + 0.6 * Math.max(0, Math.sin((2 * Math.PI * (t - 1.1)) / D)) ** 8,
 		}),
 		// he points the remote at the board, holds it there, lowers it
 		glance: (D) => ({
@@ -328,6 +472,38 @@ const KID = {
 		}),
 		// a look at the board, torch flicked on for it
 		glance: (D) => ({ lightL: lights(D, flash(0.32, 0.4, 0.8, 0.2)) }),
+		// ── the acting library (2026-11-22): his body moves, his arms stay as
+		// drawn (user, 2026-10-23); the torch and the pot's bulb keep time
+		lookout: (D) => ({ lightL: K([[0, 0], [0.5, 0], [0.56, 0.85, 'quadOut'], [1.9, 0.85], [2.1, 0, 'sineIn']], D) }),
+		peek: (D) => ({ lightL: lights(D, flash(0.3, 0.3, 0.8, 0.2)) }),
+		weightShift: (D) => ({ lightL: lights(D, flash(1.85, 0.03, 0.5, 0.08)) }),
+		headBob: (D) => ({ lightA: (t) => (t > 0.2 && t < D - 0.3 && (t / 0.5) % 1 < 0.35 ? 1 : 0.25) }),
+		dance: (D) => ({
+			loop: true,
+			lightA: (t) => ((t / 0.5) % 1 < 0.4 ? 1 : 0.3),
+			lightL: (t) => 0.4 + 0.6 * Math.pow(Math.max(0, Math.cos((2 * Math.PI * t) / 1)), 4),
+			signalA: () => 1,
+			signalScale: (t) => { const f = (t / 0.5) % 1; return 0.8 + 0.4 * (f < 0.35 ? Math.sin((Math.PI / 2) * (f / 0.35)) : 1 - 0.5 * ((f - 0.35) / 0.65)); },
+			faces: [[0, 'figure_grin']],
+		}),
+		stretch: (D) => ({ lightA: blink(1.0, 2, 0.4, 0.5) }),
+		nodOff: (D) => ({ lightL: K([[0, 0], [0.2, 0.6], [1.6, 0.2], [2.1, 0], [2.16, 1, 'quadOut'], [2.4, 0.9], [2.7, 0, 'sineIn']], D), lightA: blink(2.16, 2, 0.2) }),
+		hopHop: (D) => ({ lightL: lights(D, flash(0.34, 0.08, 1), flash(0.8, 0.08, 1)), lightA: blink(0.34, 3, 0.24, 0.6) }),
+		wiggle: (D) => ({ lightA: (t) => (t > 0.25 && t < D - 0.35 && (t / 0.5) % 1 < 0.4 ? 1 : 0.25) }),
+		taDa: (D) => ({
+			lightL: K([[0, 0], [0.45, 0], [0.5, 1, 'quadOut'], [1.3, 1], [1.5, 0, 'sineIn']], D),
+			lightA: blink(0.5, 3, 0.26, 0.7),
+			signalA: K([[0, 0], [0.48, 0], [0.52, 1, 'quadOut'], [1.3, 1], [1.45, 0, 'sineIn']], D),
+			signalScale: wavePulse(0.52, 3, 0.26),
+		}),
+		bow: (D) => ({ lightL: lights(D, flash(1.4, 0.1, 0.8, 0.2)) }),
+		sigh: (D) => ({ lightL: K([[0, 0], [0.2, 0.5], [1.1, 0.5], [1.14, 0], [1.2, 0.35], [1.26, 0], [1.4, 0]], D) }),
+		shakeHead: (D) => ({ lightL: K([[0, 0], [0.15, 0], [0.17, 0.8], [0.3, 0], [0.47, 0.8], [0.6, 0]], D) }),
+		anticipation: (D) => ({
+			loop: true,
+			lightL: (t) => 0.35 + 0.25 * Math.sin((2 * Math.PI * 2 * t) / D),
+			lightA: (t) => (Math.sin((2 * Math.PI * 4 * t) / D) > 0.2 ? 1 : 0.3),
+		}),
 	},
 };
 const smoothBump = (t, a, b) => {
@@ -338,12 +514,36 @@ const smoothBump = (t, a, b) => {
 };
 
 // clips whose length changes here (throwit gets room to lower the arm)
-const LENGTH = { throwit: 1.25, control: 2.4, ping: 1.6 };
+const LENGTH = { throwit: 1.25, control: 2.4, ping: 1.6, zap: 1.25 };
 
 function dur(a) {
 	let d = 0;
 	for (const g of [a.bones, a.slots]) for (const tl of Object.values(g ?? {})) for (const keys of Object.values(tl)) for (const k of keys) d = Math.max(d, k.time ?? 0);
 	return d;
+}
+
+/** build_cast_mesh.py writes the body as linear keys every 1/30s. In a LOOP
+ *  the kit (rightly) flags every key's velocity change, so a loop's body is
+ *  re-baked here as Bezier curves through the same samples (Catmull-Rom,
+ *  wrapping round the seam). Only untouched generator keys are re-baked, so a
+ *  second run of this script leaves them alone. */
+const BODY_BONES = new Set(['root', 'hip', 'torso', 'head', 'legL', 'shinL', 'legR', 'shinR', 'armL', 'armR']);
+function resmoothLoop(a, D) {
+	const n = Math.round(D * 30);
+	for (const [bone, tl] of Object.entries(a.bones ?? {})) {
+		if (!BODY_BONES.has(bone)) continue;
+		const out = {};
+		for (const [name, keys] of Object.entries(tl)) {
+			const chans = name === 'rotate' ? [['rotate', 'value', 0]] : name === 'translate' ? [['translatex', 'x', 0], ['translatey', 'y', 0]] : name === 'scale' ? [['scalex', 'x', 1], ['scaley', 'y', 1]] : null;
+			const raw = keys.length === n + 1 && keys.every((k) => !k.curve);
+			if (!chans || !raw) { out[name] = keys; continue; }
+			for (const [tln, field, def] of chans) {
+				const vals = keys.map((k) => k[field] ?? def);
+				out[tln] = bake(sampled(vals, D, true), { tolerance: TOL[tln], fps: 30, maxSegment: 0.2 }).map((k) => ({ ...(k.time ? { time: k.time } : {}), value: k.value, ...(k.curve ? { curve: k.curve } : {}) }));
+			}
+		}
+		a.bones[bone] = out;
+	}
 }
 
 function build(cast) {
@@ -363,6 +563,12 @@ function build(cast) {
 		const a = (j.animations[name] ??= { bones: {}, slots: {} });
 		const D = Math.max(LENGTH[name] ?? 0, dur(a));
 		const c = make(D);
+		// a clip made here can borrow its body from a generator clip (zap: throwit)
+		if (c.bodyFrom) {
+			const src = j.animations[c.bodyFrom];
+			if (!src) throw new Error(`${name}: bodyFrom ${c.bodyFrom} missing`);
+			for (const b of BODY_BONES) if (src.bones?.[b]) a.bones[b] = structuredClone(src.bones[b]);
+		}
 		const loop = !!c.loop;
 		a.bones ??= {};
 		for (const side of C.sides) {
@@ -411,6 +617,7 @@ function build(cast) {
 	// the sway is in the idle itself
 	if (!j.bones.some((b) => b.name === 'beat')) j.bones.push({ name: 'beat', parent: 'root' });
 	j.animations.flutter = { bones: { beat: { rotate: [{ value: 0 }, { time: 7.2, value: 0 }] } } };
+	for (const name of LOOP_CLIPS) if (name !== 'idle' && j.animations[name]) resmoothLoop(j.animations[name], dur(j.animations[name]));
 	const ft = followThrough(j, cast, Object.keys(j.animations).filter((n) => n !== 'flutter'));
 	if (process.argv.includes('--verbose')) console.log(ft.join(String.fromCharCode(10)));
 	fs.writeFileSync(file, JSON.stringify(j));
@@ -420,7 +627,7 @@ function build(cast) {
 	c43.skeleton.spine = '4.3.13';
 	c43.constraints = (c43.ik ?? []).map(({ order: _o, ...k }) => ({ type: 'ik', ...k }));
 	delete c43.ik;
-	const reps = checkSkeleton(c43, { loops: ['idle', 'flutter'], only: Object.keys(C.clips) });
+	const reps = checkSkeleton(c43, { loops: [...LOOP_CLIPS, 'flutter'], only: Object.keys(C.clips) });
 	for (const r of reps) {
 		const bad = r.issues.filter((i) => i.severity !== 'info');
 		console.log(`${cast} ${r.name}: score ${r.score}${bad.length ? ' — ' + bad.map((i) => `${i.severity} ${i.code}${i.bone ? ' ' + i.bone : ''}${i.time !== undefined ? '@' + i.time.toFixed(2) : ''}`).join('; ') : ''}`);

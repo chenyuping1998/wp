@@ -148,7 +148,7 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-lines-title">{waysCount.toLocaleString()} {T.waysUpper}</h3>
+			<h3 class="wp-lines-title" style="color: #bd2d25 !important; -webkit-text-fill-color: #d9342b !important">{waysCount.toLocaleString()} {T.waysUpper}</h3>
 			<p class="wp-note">
 				<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
 				     already starts with "start from", and the two collided. -->
@@ -543,13 +543,13 @@
 	.wp-cell.split { box-shadow: inset 0 0 0 2px #161412; }
 	.wp-symbol-glow::after { display: none; }
 	.wp-row:hover .wp-symbol-glow img { filter: none; transform: none; }
-	.wp-lines-title, .wp-ways-sum b, .wp-pay-chip em, .wp-special { color: #d9342b; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+	.wp-lines-title, .wp-ways-sum b, .wp-pay-chip em, .wp-special { color: #bd2d25; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 	.wp-symbol-name { color: #161412; }
 	.wp-pay-chip, .wp-row:hover .wp-pay-chip { background: #f3e9d2; border: 1px solid #4a4038; box-shadow: none; }
 	.wp-pay-chip b { color: #4a4038; }
 
 	.wp-special {
-		color: #d9342b;
+		color: #bd2d25;
 		font-weight: 700;
 		text-shadow: none;
 	}

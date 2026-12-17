@@ -501,6 +501,8 @@ export const panelParts = (inner: Rect, fade = 16): PartSpec[] => [
 // what a symbol provides
 
 export type MeshWinSpec = {
+	/** The source act's time, shared by its retimed mesh and authored ink. */
+	effectTime?: (time: number) => number;
 	/** the symbol id in the maths */
 	symbol: string;
 	/** asset key prefix: `${key}Plate`, `${key}Subject`, `${key}Shadow`,

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="icon" type="image/webp" href="%sveltekit.assets%/assets/game-art/symbol-wild-v2.webp" />
+  <link rel="preload" href="%sveltekit.assets%/fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="%sveltekit.assets%/fonts/TitanOne.ttf" as="font" type="font/ttf" crossorigin />
+  <style>
+   @font-face {
+    font-family: Nunito;
+    src: url('%sveltekit.assets%/fonts/Nunito.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 200 1000;
+    font-display: swap;
+   }
+   @font-face {
+    font-family: 'Titan One';
+    src: url('%sveltekit.assets%/fonts/TitanOne.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+   }
+   html, body { margin: 0; height: 100%; overflow: hidden; background: #071820; }
+  </style>
+  %sveltekit.head%
+ </head>
+ <body>
+  <div>%sveltekit.body%</div>
+ </body>
+</html>

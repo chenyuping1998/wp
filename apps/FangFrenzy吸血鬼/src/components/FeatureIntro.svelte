@@ -1,353 +1,105 @@
 <script lang="ts">
-	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
-	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { MainContainer } from 'components-layout';
+ import { onMount } from 'svelte';
+ import { Container, Graphics, Text } from 'pixi-svelte';
+ import type { Graphics as PixiGraphics } from 'pixi.js';
+ import { MainContainer } from 'components-layout';
+ import { getContext } from '../game/context';
+ import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
+ import config from '../game/config';
+ import { INTRO_REVEAL_MS, introPoseAt, revealAt } from '../game/introMotion';
+ import FangIntroIllustration from './FangIntroIllustration.svelte';
 
-	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
-	import { getContext } from '../game/context';
-	import config from '../game/config';
-
-	// The three-panel feature card shown once loading reaches 100%.
-	//
-	// The middle slot is the headline and it is the Bat Wheel, not the trigger:
-	// the climbing multiplier is the thing a player of another lines game would not
-	// already know. The trigger sits left because it is the familiar half, and the
-	// Moon Wheel sits right because its max is the figure players scan for last.
-	//
-	// Copy is English-only, matching this app's loading tips. TripleWitching
-	// localises its equivalent card through game/i18nText; GoBananas has never
-	// localised its loading copy, and half-localising it would be worse than
-	// either end. Every string avoids the social restricted list by hand —
-	// design/check_social_words only scans literal markup, and everything here
-	// lives in the script block where it cannot see it.
-
-	const context = getContext();
-
-	// MUMMY_ART_REQUIREMENTS §0.3: tomb teal, sandstone, bandage cream and the
-	// three inlay colours; sun gold belongs to the Scatter and the Moon Wheel only
-	const GOLD = 0xffc23a;
-	const TURQ = 0x2ec4b6;
-	const SAND = 0xd9b77a;
-	const CARMINE = 0xc8443a;
-	const PANEL_INK = 0x0e2a33;
-	const CELL_OFF = 0x1b4651;
-	const BODY_FILL = 0xf2e8d0;
-
-	const layout = $derived(context.stateLayoutDerived.mainLayout());
-
-	// Three columns need width. On portrait and square boxes they are too narrow
-	// to hold a sentence, so the panels stack into rows and the art moves beside
-	// the text instead of above it.
-	const stacked = $derived(layout.width / layout.height < 1.2);
-
-	const AREA = $derived({
-		top: layout.height * 0.34,
-		bottom: layout.height * 0.84,
-		left: layout.width * 0.13,
-		right: layout.width * 0.87,
-	});
-
-	// ── illustrations ─────────────────────────────────────────────────────────
-
-	/** 5x5 grid with four cells lit — the Scatter count that opens the feature. */
-	const drawScatterGrid = (g: PixiGraphics, w: number, h: number) => {
-		g.clear();
-		const cell = Math.min(w / 6.2, h / 6.2);
-		const gap = cell * 0.16;
-		const span = 5 * (cell + gap) - gap;
-		const x0 = (w - span) / 2;
-		const y0 = (h - span) / 2;
-		// which cells hold a Scatter — spread out, never adjacent, because that is
-		// how they actually land and a clustered four reads as a cluster mechanic
-		const lit = new Set(['0,1', '1,3', '3,0', '4,2']);
-		for (let c = 0; c < 5; c++) {
-			for (let r = 0; r < 5; r++) {
-				const x = x0 + c * (cell + gap);
-				const y = y0 + r * (cell + gap);
-				const on = lit.has(`${c},${r}`);
-				g.roundRect(x, y, cell, cell, cell * 0.16);
-				g.fill({ color: on ? GOLD : CELL_OFF, alpha: on ? 0.85 : 0.6 });
-				g.roundRect(x, y, cell, cell, cell * 0.16);
-				g.stroke({ width: 1.5, color: on ? GOLD : SAND, alpha: on ? 0.95 : 0.35 });
-			}
-		}
-	};
-
-	// Production mummy textures: design/source/mummy_delivery.
-	/** The Bat Wheel: a half arch of seven tiles on a plate, the top tile lit. */
-	const drawArch = (g: PixiGraphics, w: number, h: number) => {
-		g.clear();
-		const cx = w * 0.5;
-		const cy = h * 0.9;
-		const rOut = Math.min(w * 0.46, h * 0.8);
-		const rIn = rOut * 0.69;
-		const n = 7;
-		const step = Math.PI / n;
-		for (let i = 0; i < n; i++) {
-			const a0 = Math.PI - i * step - 0.02;
-			const a1 = Math.PI - (i + 1) * step + 0.02;
-			const lit = i === 3;
-			g.moveTo(cx + Math.cos(a0) * rOut, cy - Math.sin(a0) * rOut);
-			g.arc(cx, cy, rOut, -a0, -a1, false);
-			g.lineTo(cx + Math.cos(a1) * rIn, cy - Math.sin(a1) * rIn);
-			g.arc(cx, cy, rIn, -a1, -a0, true);
-			g.closePath();
-			g.fill({ color: lit ? TURQ : CELL_OFF, alpha: 0.92 });
-		}
-		g.arc(cx, cy, rOut, Math.PI, 0);
-		g.stroke({ width: 2, color: SAND, alpha: 0.7 });
-		g.circle(cx, cy, rIn * 0.78);
-		g.fill({ color: PANEL_INK, alpha: 1 });
-		g.circle(cx, cy, rIn * 0.78);
-		g.stroke({ width: 2.5, color: TURQ, alpha: 0.9 });
-		// the fixed pointer over the lit tile
-		g.moveTo(cx, cy - rOut + 2);
-		g.lineTo(cx - rOut * 0.08, cy - rOut - rOut * 0.16);
-		g.lineTo(cx + rOut * 0.08, cy - rOut - rOut * 0.16);
-		g.closePath();
-		g.fill({ color: CARMINE, alpha: 0.95 });
-	};
-
-	/** The Moon Wheel: twelve wedges, LEVEL UP on top, the needle from the hub. */
-	const drawSun = (g: PixiGraphics, w: number, h: number) => {
-		g.clear();
-		const cx = w * 0.5;
-		const cy = h * 0.52;
-		const r = Math.min(w, h) * 0.4;
-		const seg = (Math.PI * 2) / 12;
-		for (let i = 0; i < 12; i++) {
-			const a0 = -Math.PI / 2 + (i - 0.5) * seg;
-			g.moveTo(cx, cy);
-			g.arc(cx, cy, r, a0, a0 + seg);
-			g.closePath();
-			g.fill({ color: i === 0 ? TURQ : i === 6 ? GOLD : i % 2 ? PANEL_INK : CELL_OFF, alpha: 0.92 });
-		}
-		g.circle(cx, cy, r * 1.06);
-		g.stroke({ width: 3, color: GOLD, alpha: 0.85 });
-		const na = -Math.PI / 2 + seg * 0.15;
-		g.moveTo(cx + Math.cos(na) * r * 0.78, cy + Math.sin(na) * r * 0.78);
-		g.lineTo(cx + Math.cos(na + Math.PI / 2) * r * 0.07, cy + Math.sin(na + Math.PI / 2) * r * 0.07);
-		g.lineTo(cx + Math.cos(na - Math.PI / 2) * r * 0.07, cy + Math.sin(na - Math.PI / 2) * r * 0.07);
-		g.closePath();
-		g.fill({ color: CARMINE, alpha: 0.95 });
-		g.circle(cx, cy, r * 0.14);
-		g.fill({ color: GOLD, alpha: 1 });
-	};
-
-	type Panel = {
-		accent: number;
-		title: string;
-		body: string;
-		figure: string;
-		art: (g: PixiGraphics, w: number, h: number) => void;
-		/** square symbol art, centred in the slot */
-		symbolKey?: string;
-		/** 1:5 panel art, sized off the slot height and pushed to the left of it */
-		panelKey?: string;
-		hero?: boolean;
-	};
-
-	// Bodies are one short sentence each — the copy is a caption for the art,
-	// not the rules screen, which is one tap away and carries the full wording.
-	const cfg = config as unknown as {
-		scatterSpins?: Record<string, number>;
-		fgWheelValues: number[];
-		rouletteSegments: Record<number, (number | 'UP')[]>;
-	};
-	const spins = Object.values(cfg.scatterSpins ?? { 3: 10, 4: 12, 5: 15 }).join(', ');
-	const wheelTop = Math.max(...cfg.fgWheelValues);
-	const sunTop = Math.max(
-		...Object.values(cfg.rouletteSegments).flatMap((s) => s.filter((v): v is number => v !== 'UP')),
-	);
-
-	const panels: Panel[] = [
-		{
-			accent: SAND,
-			title: 'FREE SPINS',
-			body: `Land 3, 4 or 5 Scatters anywhere to open ${spins} Free Spins.`,
-			figure: '3-5',
-			art: drawScatterGrid,
-			symbolKey: 'gbS',
-		},
-		{
-			accent: TURQ,
-			title: 'BAT WHEEL',
-			body: 'Every winning free spin turns it. The multiplier only climbs and stays for the whole feature.',
-			figure: `${wheelTop}X`,
-			art: drawArch,
-			hero: true,
-		},
-		{
-			accent: GOLD,
-			title: 'MOON WHEEL',
-			body: 'Can appear at the end of any base round. LEVEL UP climbs through four wheels.',
-			figure: `${sunTop.toLocaleString()}X`,
-			art: drawSun,
-		},
-	];
-
-	// ── geometry ──────────────────────────────────────────────────────────────
-	const boxes = $derived.by(() => {
-		const areaW = AREA.right - AREA.left;
-		const areaH = AREA.bottom - AREA.top;
-		if (stacked) {
-			const gap = areaH * 0.04;
-			const h = (areaH - gap * 2) / 3;
-			return panels.map((_, i) => ({ x: AREA.left, y: AREA.top + i * (h + gap), w: areaW, h }));
-		}
-		const gap = areaW * 0.028;
-		const w = (areaW - gap * 2) / 3;
-		return panels.map((panel, i) => {
-			// the hero stands a little proud of its neighbours, top and bottom
-			const grow = panel.hero ? areaH * 0.05 : 0;
-			return { x: AREA.left + i * (w + gap), y: AREA.top - grow, w, h: areaH + grow * 2 };
-		});
-	});
-
-	const chamfer = (g: PixiGraphics, x: number, y: number, w: number, h: number, c: number) => {
-		g.moveTo(x + c, y);
-		g.lineTo(x + w - c, y);
-		g.lineTo(x + w, y + c);
-		g.lineTo(x + w, y + h - c);
-		g.lineTo(x + w - c, y + h);
-		g.lineTo(x + c, y + h);
-		g.lineTo(x, y + h - c);
-		g.lineTo(x, y + c);
-		g.closePath();
-	};
-
-	const drawPanelChrome = (g: PixiGraphics) => {
-		g.clear();
-		boxes.forEach((box, i) => {
-			const accent = panels[i].accent;
-			const c = Math.min(box.w, box.h) * 0.07;
-			chamfer(g, box.x, box.y, box.w, box.h, c);
-			g.fill({ color: PANEL_INK, alpha: 0.94 });
-			chamfer(g, box.x, box.y, box.w, box.h, c);
-			g.stroke({ width: 3, color: accent, alpha: 0.85 });
-			g.roundRect(box.x + box.w * 0.07, box.y + box.h * 0.045, box.w * 0.86, 4, 2);
-			g.fill({ color: accent, alpha: 0.9 });
-		});
-	};
-
-	// Wide: art above centred text in all three cards (the hero used to sit side
-	// by side for GoBoomana's 1:5 Wild panel art; the Scarab arch is wide, so it
-	// takes the same shape as its neighbours and only stands a little taller).
-	// Stacked: art beside the text.
-	const slots = $derived(
-		boxes.map((box, i) => {
-			if (stacked) {
-				const artW = box.w * (stacked ? 0.28 : 0.32);
-				const textX = box.x + box.w * (stacked ? 0.34 : 0.4);
-				return {
-					art: { x: box.x + box.w * 0.03, y: box.y + box.h * 0.14, w: artW, h: box.h * 0.72 },
-					text: { x: textX, w: box.x + box.w * 0.95 - textX, titleY: box.y + box.h * 0.2 },
-					centred: false,
-				};
-			}
-			return {
-				art: { x: box.x + box.w * 0.1, y: box.y + box.h * 0.07, w: box.w * 0.8, h: box.h * 0.3 },
-				text: { x: box.x + box.w * 0.08, w: box.w * 0.84, titleY: box.y + box.h * 0.5 },
-				centred: true,
-			};
-		}),
-	);
-
-	const titleSize = $derived(Math.round(stacked ? layout.width * 0.03 : layout.width * 0.02));
-	const bodySize = $derived(Math.round(stacked ? layout.width * 0.023 : layout.width * 0.0135));
-	const figureSize = $derived(Math.round(layout.width * 0.028));
-
-	// How far below the title the body starts, MEASURED rather than assumed.
-	//
-	// This was a constant number of title lines, and it was wrong twice in a row:
-	// at two lines it wasted a line under the short titles, and at one line
-	// "GROWING WILDS" — which fits one line in the wide centred panels but wraps
-	// in the hero's narrower side-by-side column — printed the body straight
-	// through its second line. There is no constant that is right for both, so
-	// each panel now reserves exactly what its own title occupies at its own
-	// column width.
-	const titleHeights = $derived(
-		panels.map((panel, i) => {
-			const slot = slots[i];
-			const measured = CanvasTextMetrics.measureText(
-				panel.title,
-				new TextStyle({
-					fontFamily: GAME_FONT,
-					fontSize: titleSize,
-					fontWeight: GAME_FONT_WEIGHT,
-					letterSpacing: 1,
-					wordWrap: true,
-					wordWrapWidth: slot.text.w,
-					align: slot.centred ? 'center' : 'left',
-				}),
-			).height;
-			// floor at one line, in case this measures before the display face loads
-			const floor = titleSize * 1.2;
-			return Math.max(measured, floor) + bodySize * 0.5;
-		}),
-	);
+ const props: { ondone?: () => void; reducedMotion?: boolean } = $props();
+ const context = getContext();
+ const layout = $derived(context.stateLayoutDerived.mainLayout());
+ const stacked = $derived(layout.width / layout.height < 1.2);
+ let elapsed = $state(0);
+ const pose = $derived(introPoseAt(elapsed, props.reducedMotion));
+ const wheelTop = Math.max(...config.fgWheelValues);
+ const moonTop = Math.max(...Object.values(config.rouletteSegments).flat().filter((v): v is number => typeof v === 'number'));
+ const spins = Object.values(config.scatterSpins).join(', ');
+ const panels = [
+  { title: 'FREE SPINS', figure: '3-5', accent: 0xcfe3e8, body: `Land 3, 4 or 5 Scatters for ${spins} Free Spins.` },
+  { title: 'BAT WHEEL', figure: `${wheelTop}X`, accent: 0x7fe0d8, body: 'Every winning Free Spin turns the wheel. Your multiplier only climbs and stays all feature.' },
+  { title: 'MOON WHEEL', figure: `${moonTop.toLocaleString()}X`, accent: 0xffd34e, body: 'May appear after a base round. LEVEL UP climbs through four moon phases.' },
+ ];
+ onMount(() => {
+  const start = performance.now();
+  let done = false;
+  const advance = () => {
+   const age = performance.now() - start;
+   if ((!document.hidden || !done) && !props.reducedMotion) elapsed = age;
+   if (!done && (props.reducedMotion || age >= INTRO_REVEAL_MS)) { done = true; props.ondone?.(); }
+  };
+  advance();
+  const timer = setInterval(advance, 16);   // 60 Hz: the reveal is time-based, 30 Hz updates read as stepping
+  return () => clearInterval(timer);
+ });
+ const boxes = $derived.by(() => {
+  const left = layout.width * (stacked ? 0.075 : 0.14);
+  const width = layout.width - left * 2;
+  const top = layout.height * (stacked ? 0.255 : 0.25);
+  const height = layout.height * (stacked ? 0.60 : 0.61);
+  const gap = stacked ? layout.height * 0.018 : width * 0.052;
+  return panels.map((_, i) => stacked
+   ? { x: left, y: top + i * (height + gap) / 3, w: width, h: (height - gap * 2) / 3 }
+   : { x: left + i * (width + gap) / 3, y: top, w: (width - gap * 2) / 3, h: height });
+ });
+ const reveals = $derived(panels.map((_, i) => revealAt(elapsed, i, props.reducedMotion)));
+ const titleSize = $derived(layout.width * (stacked ? 0.029 : 0.0175));
+ const bodySize = $derived(layout.width * (stacked ? 0.0225 : 0.013));
+ const figureSize = $derived(layout.width * (stacked ? 0.030 : 0.026));
+ const slots = $derived(boxes.map((b) => stacked ? {
+  art: { x: b.w * 0.025, y: b.h * 0.08, w: b.w * 0.30, h: b.h * 0.82 },
+  textX: b.w * 0.36, textW: b.w * 0.59, titleY: b.h * 0.18,
+  figureY: b.h * 0.18, bodyY: b.h * 0.43,
+ } : {
+  art: { x: b.w * 0.06, y: b.h * 0.18, w: b.w * 0.88, h: b.h * 0.40 },
+  textX: b.w / 2, textW: b.w * 0.82, titleY: b.h * 0.08,
+  figureY: b.h * 0.64, bodyY: b.h * 0.76,
+ }));
+ function drawBanner(g: PixiGraphics, i: number) {
+  g.clear();
+  const b = boxes[i], r = reveals[i], h = b.h * r.open;
+  if (h < 1) return;
+  const c = b.w * 0.05;
+  g.poly([0, 0, b.w, 0, b.w, h - c, b.w - c, h, b.w / 2, h - c * 0.55, c, h, 0, h - c]);
+  g.fill({ color: i === 1 ? 0x27172f : 0x20172f, alpha: 0.96 });
+  g.stroke({ color: panels[i].accent, alpha: 0.62, width: 2 });
+  g.moveTo(5, 5).lineTo(b.w - 5, 5).stroke({ color: 0xb3203a, width: 5 });
+  g.roundRect(-b.w * 0.035, -5, b.w * 1.07, 9, 4).fill({ color: 0x8b859e });
+  g.roundRect(-b.w * 0.035, -5, b.w * 1.07, 3, 1).fill({ color: 0xd8dce9 });
+  for (const x of [-b.w * 0.05, b.w * 1.05]) {
+   g.poly([x, -11, x + 9, 0, x, 11, x - 9, 0]).fill({ color: 0xbbb8ce });
+  }
+  if (r.open >= 0.99) {
+   const active = i === 0 ? pose.phase >= 0 && pose.phase < 1600 : i === 1 ? pose.batSpinning || pose.batHit > 0 : pose.moonSpinning || pose.moonBanner > 0;
+   g.moveTo(b.w * 0.15, h - 14).lineTo(b.w * 0.85, h - 14);
+   g.stroke({ color: panels[i].accent, width: active ? 3 : 1, alpha: active ? 0.9 : 0.3 });
+  }
+ }
 </script>
 
 <MainContainer>
-	<Graphics draw={drawPanelChrome} />
-
-	{#each panels as panel, i (i)}
-		{@const box = boxes[i]}
-		{@const slot = slots[i]}
-		<Container x={slot.art.x} y={slot.art.y}>
-			<Sprite key={i===0?"gbS":i===1?"mummyPlate":"mummySunDisc1"} x={slot.art.w/2} y={slot.art.h/2} anchor={.5} width={Math.min(slot.art.w,slot.art.h)*.9} height={Math.min(slot.art.w,slot.art.h)*.9} />
-		</Container>
-
-		<!-- The figure sits ABOVE the title in the wide columns. Stacked (portrait,
-		     square), the rows are too short for that: it was pushed up onto the
-		     accent rule at the top of the card and read as struck through. There
-		     it goes on the title's own line, right-aligned in the text column. -->
-		<Text
-			text={panel.figure}
-			anchor={stacked ? { x: 1, y: 0 } : { x: slot.centred ? 0.5 : 0, y: 1 }}
-			x={stacked ? slot.text.x + slot.text.w : slot.centred ? box.x + box.w / 2 : slot.text.x}
-			y={stacked ? slot.text.titleY : slot.text.titleY - titleSize * 0.85}
-			style={{
-				fontFamily: GAME_FONT,
-				fontSize: figureSize,
-				fontWeight: GAME_FONT_WEIGHT,
-				fill: panel.accent,
-			}}
-		/>
-
-		<Text
-			text={panel.title}
-			anchor={{ x: slot.centred ? 0.5 : 0, y: 0 }}
-			x={slot.centred ? box.x + box.w / 2 : slot.text.x}
-			y={slot.text.titleY}
-			style={{
-				fontFamily: GAME_FONT,
-				fontSize: titleSize,
-				fontWeight: GAME_FONT_WEIGHT,
-				letterSpacing: 1,
-				fill: panel.accent,
-				align: slot.centred ? 'center' : 'left',
-				wordWrap: true,
-				wordWrapWidth: slot.text.w,
-			}}
-		/>
-
-		<Text
-			text={panel.body}
-			anchor={{ x: slot.centred ? 0.5 : 0, y: 0 }}
-			x={slot.centred ? box.x + box.w / 2 : slot.text.x}
-			y={slot.text.titleY + titleHeights[i]}
-			style={{
-				fontFamily: BODY_FONT,
-				fontSize: bodySize,
-				fontWeight: '600',
-				fill: BODY_FILL,
-				align: slot.centred ? 'center' : 'left',
-				wordWrap: true,
-				wordWrapWidth: slot.text.w,
-				lineHeight: bodySize * 1.42,
-			}}
-		/>
-	{/each}
+ {#each panels as panel, i (i)}
+  {@const b = boxes[i]}
+  {@const r = reveals[i]}
+  {@const s = slots[i]}
+  {#if r.visible}
+   <Container x={b.x} y={b.y + r.drop * layout.height}>
+    <Graphics draw={(g) => drawBanner(g, i)} />
+    <Container alpha={r.art} x={s.art.x} y={s.art.y}>
+     {#if r.art > 0}
+      <FangIntroIllustration index={i} width={s.art.w} height={s.art.h} {elapsed} reducedMotion={props.reducedMotion ?? false} />
+     {/if}
+    </Container>
+    <Text text={panel.title} alpha={r.text} anchor={{ x: stacked ? 0 : 0.5, y: 0 }} x={s.textX} y={s.titleY}
+     style={{ fontFamily: GAME_FONT, fontWeight: GAME_FONT_WEIGHT, fontSize: titleSize, letterSpacing: 1, fill: panel.accent }} />
+    <Text text={panel.figure} alpha={r.text} anchor={{ x: stacked ? 1 : 0.5, y: 0 }} x={stacked ? b.w * 0.95 : s.textX} y={s.figureY}
+     style={{ fontFamily: GAME_FONT, fontWeight: GAME_FONT_WEIGHT, fontSize: figureSize, fill: panel.accent }} />
+    <Text text={panel.body} alpha={r.text} anchor={{ x: stacked ? 0 : 0.5, y: 0 }} x={s.textX} y={s.bodyY}
+     style={{ fontFamily: BODY_FONT, fontWeight: '600', fontSize: bodySize, fill: 0xe6deee, align: stacked ? 'left' : 'center', wordWrap: true, wordWrapWidth: s.textW, lineHeight: bodySize * 1.4 }} />
+   </Container>
+  {/if}
+ {/each}
 </MainContainer>

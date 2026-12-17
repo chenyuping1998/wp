@@ -64,9 +64,11 @@
 	// (3 → 2 → 1, snapping back to 3 whenever a coin lands)
 	const remaining = $derived(Math.max(0, total - (current - 1)));
 	const title = $derived(isSuperspin ? gameText('respins') : gameText('freeSpins'));
-	const titleSize = $derived(
-		Math.min(panelSizes.width * 0.115, (panelSizes.width * 1.35) / Math.max(1, title.length)),
-	);
+	// THE DARK WINDOW of the plaque, measured on fs_counter_panel.webp: x 10.2-89.6 %, y 33.9-65.7 %.
+	// Title and count are both sized and placed inside it, clear of the copper frame.
+	const WIN_Y0 = 0.339, WIN_Y1 = 0.657;
+	const winH = $derived(panelSizes.height * (WIN_Y1 - WIN_Y0));
+	const titleSize = $derived(Math.min(winH * 0.3, (panelSizes.width * 1.15) / Math.max(1, title.length)));
 
 	context.eventEmitter.subscribeOnMount({
 		freeSpinCounterShow: () => (show = true),
@@ -150,7 +152,7 @@
 		<Text
 			anchor={0.5}
 			x={panelSizes.width * 0.5}
-			y={panelSizes.height * 0.33}
+			y={panelSizes.height * WIN_Y0 + winH * 0.25}
 			text={title}
 			style={{
 				fontFamily: GAME_FONT,
@@ -172,9 +174,9 @@
 			<!-- big remaining-respins number (the hold'n'spin heartbeat) -->
 			<GoldText
 				x={panelSizes.width * 0.5}
-				y={panelSizes.height * 0.55}
+				y={panelSizes.height * WIN_Y0 + winH * 0.68}
 				text={remaining}
-				fontSize={panelSizes.width * 0.3}
+				fontSize={winH * 0.48}
 				fill={[0xfff6e0, 0xffc45a, 0xc07a14]}
 				stroke={0x2a2016}
 			/>
@@ -183,10 +185,10 @@
 			<!-- free game: current spin of total -->
 			<GoldText
 				x={panelSizes.width * 0.5}
-				y={panelSizes.height * 0.6}
+				y={panelSizes.height * WIN_Y0 + winH * 0.68}
 				text={`${Math.min(current, total)} / ${total}`}
-				fontSize={panelSizes.width * 0.17}
-				maxWidth={panelSizes.width * 0.72}
+				fontSize={winH * 0.44}
+				maxWidth={panelSizes.width * 0.7}
 				fill={[0xfff6e0, 0xffc45a, 0xc07a14]}
 				stroke={0x2a2016}
 			/>

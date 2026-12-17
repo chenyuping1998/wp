@@ -11,14 +11,15 @@
  const {eventEmitter}=getContextEventEmitter<EmitterEventModal>();
  const open=$derived(stateModal.modal?.name==='betAmountMenu');
  const amounts=$derived([...new Set(stateConfig.betAmountOptions.length?stateConfig.betAmountOptions:stateConfig.betMenuOptions)].filter(v=>v>0).sort((a,b)=>a-b));
- let panel:HTMLDivElement,grid:HTMLDivElement;
+ let panel=$state<HTMLDivElement>(),grid=$state<HTMLDivElement>();
  let box=$state({left:12,top:12,width:360,height:420});
  const close=()=>stateModal.modal=null;
- const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight});};
+ const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight},panel?.offsetHeight);};
  const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});};
- $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();});}});
+ $effect(()=>{if(open){measure();void tick().then(()=>{measure();const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected&&grid){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();});}});
+ $effect(()=>{if(!open||!panel)return;const observer=new ResizeObserver(measure);observer.observe(panel);return()=>observer.disconnect();});
  const keys=(e:KeyboardEvent)=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){
-  const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
+  const buttons=[...panel!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
  }};
 </script>

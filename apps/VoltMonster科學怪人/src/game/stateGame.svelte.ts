@@ -145,6 +145,10 @@ export const stateGame = $state({
 	// inside Board, because the dimming has to sit BETWEEN the resting tiles and
 	// the winning ones — see WinScrim for why that could not stay in WinWays.
 	winLitCells: null as string[] | null,
+	// The one settled tile playing its idle act right now (IdleSheen picks it, Symbol plays it), or null.
+	idleAct: null as { reel: number; row: number; key: number } | null,
+	// ms since the current win lines started; -1 when none are showing (WinLines owns it)
+	winClock: -1,
 
 
 	// hold and spin: coins stuck to the board, evaluated at the end of the round

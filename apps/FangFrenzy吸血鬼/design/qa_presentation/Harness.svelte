@@ -8,13 +8,22 @@ const {app,assets}:{app:any;assets:any}=$props();setContextApp({stateApp:{pixiAp
 let showCount=$state(true),countAnimation=$state<CountClip>('wave'),countTime=$state<number|undefined>(undefined),countKey=$state(0);
 let transitionPose=$state<number|null>(null);let inspect=$state(true),previewPhase=$state<number|null>(null);const focusNames=['H1','H2','H3','H4','W','S','L1','L2','L3','L4','L5'];
 let mode=$state<'base'|'feature'|'hold'>('base'),transition=$state(false),act=$state<Record<string,number>>({}),burst=$state(false);let id=0;
-const names=[['H4','H1','H3','L1','S'],['H2','H4','L3','S','L1'],['H1','L2','H4','H3','W'],['L3','W','H2','H4','L2'],['S','H3','L5','H2','H4']];
-const diagonal={lineIndex:16,symbol:'H4',kind:5,win:800,positions:[0,1,2,3,4].map(reel=>({reel,row:reel+1})),symbolCount:5};
-async function play(){showCount=false;inspect=false;previewPhase=null;transitionPose=null;await tick();act={};eventEmitter.broadcast({type:'winLinesClear'});eventEmitter.broadcast({type:'winLinesShow',wins:[diagonal]});}
+const names=[['H4','H1','H3','L1','S'],['H2','H4','L3','S','L1'],['H1','H4','H4','H3','W'],['L3','W','H2','H4','L2'],['S','H3','L5','H2','H4']];
+const diagonal={lineIndex:14,symbol:'H4',kind:5,win:800,positions:[0,1,2,3,4].map(reel=>({reel,row:reel+1})),symbolCount:5};
+const shortLine={lineIndex:28,symbol:'H4',kind:3,win:200,positions:[1,2,2].map((row,reel)=>({reel,row})),symbolCount:3};
+let linePass=0;
+async function play(multiple=false){
+ const pass=++linePass;
+ showCount=false;inspect=false;previewPhase=null;transitionPose=null;await tick();
+ if(pass!==linePass)return;
+ act={};
+ await eventEmitter.broadcastAsync({type:'winLinesShow',wins:multiple?[shortLine,diagonal]:[diagonal]});
+ if(pass===linePass)eventEmitter.broadcast({type:'winLinesHide'});
+}
 function all(){showCount=false;inspect=true;previewPhase=null;transitionPose=null;act=Object.fromEntries(names.flatMap((col,r)=>col.map((_,i)=>[r+','+(i+1),++id])));for(const n of focusNames)act={...act,['focus,'+n]:++id};}
 function change(){if(transition)return;transitionPose=null;transition=true;}
 eventEmitter.subscribeOnMount({boardWithAnimateSymbols:({symbolPositions}:any)=>{for(const p of symbolPositions)act={...act,[p.reel+','+p.row]:++id};}});
-onMount(()=>{const buttons={play,all,character:()=>{showCount=true;transitionPose=null;countTime=undefined;countKey++;},change,clear:()=>eventEmitter.broadcast({type:'winLinesClear'}),turbo:()=>stateBet.isTurbo=!stateBet.isTurbo,burst:()=>burst=true};const handler=(e:Event)=>buttons[(e as CustomEvent).detail as keyof typeof buttons]?.();const pose=(e:Event)=>{inspect=true;const value=String((e as CustomEvent).detail);if(value==='play'){if(showCount){countTime=undefined;countKey++;}else all();return;}if(showCount&&!value.startsWith('t:')){countTime=Number(value)*COUNT_CLIPS[countAnimation];return;}transitionPose=value.startsWith('t:')?Number(value.slice(2)):null;previewPhase=transitionPose!==null?0:Number(value);};const chooseCount=(e:Event)=>{showCount=true;transitionPose=null;countAnimation=(e as CustomEvent).detail;countTime=undefined;countKey++;const poseField=document.querySelector<HTMLSelectElement>('#pose');if(poseField)poseField.value='play';};window.addEventListener('fang-count-clip',chooseCount);window.addEventListener('fang-preview-phase',pose);window.addEventListener('fang-preview',handler);return()=>{window.removeEventListener('fang-preview',handler);window.removeEventListener('fang-preview-phase',pose);window.removeEventListener('fang-count-clip',chooseCount);};});
+onMount(()=>{const buttons={play:()=>play(),multi:()=>play(true),all,character:()=>{showCount=true;transitionPose=null;countTime=undefined;countKey++;},change,clear:()=>{linePass++;eventEmitter.broadcast({type:'winLinesClear'});},turbo:()=>stateBet.isTurbo=!stateBet.isTurbo,burst:()=>burst=true};const handler=(e:Event)=>buttons[(e as CustomEvent).detail as keyof typeof buttons]?.();const pose=(e:Event)=>{inspect=true;const value=String((e as CustomEvent).detail);if(value==='play'){if(showCount){countTime=undefined;countKey++;}else all();return;}if(showCount&&!value.startsWith('t:')){countTime=Number(value)*COUNT_CLIPS[countAnimation];return;}transitionPose=value.startsWith('t:')?Number(value.slice(2)):null;previewPhase=transitionPose!==null?0:Number(value);};const chooseCount=(e:Event)=>{showCount=true;transitionPose=null;countAnimation=(e as CustomEvent).detail;countTime=undefined;countKey++;const poseField=document.querySelector<HTMLSelectElement>('#pose');if(poseField)poseField.value='play';};window.addEventListener('fang-count-clip',chooseCount);window.addEventListener('fang-preview-phase',pose);window.addEventListener('fang-preview',handler);return()=>{window.removeEventListener('fang-preview',handler);window.removeEventListener('fang-preview-phase',pose);window.removeEventListener('fang-count-clip',chooseCount);};});
 </script>
 <FangScene {mode} x={0} y={0} width={dimensions.width} height={dimensions.height} active={true}/>
 {#if showCount}

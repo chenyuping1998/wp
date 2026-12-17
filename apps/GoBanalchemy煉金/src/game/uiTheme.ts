@@ -1,3 +1,4 @@
+import MummyBar from '../components/ui/MummyBar.svelte';
 import { GAME_FONT, GAME_FONT_WEIGHT } from './fonts';
 import { setUiTheme, uiTheme } from 'components-ui-pixi';
 import { stateConfig } from 'state-shared';
@@ -452,3 +453,10 @@ setUiTheme({
  spinButtonGlow: false,
  sprites: { ...uiTheme.sprites, bar: 'gbFeatureBar', button: 'gbFeatureButton', buttonActive: 'gbFeatureButtonActive', bet: 'gbFeatureSpin', base_ticker: 'gbFeatureTicker' },
 });
+
+// ── v3 bet bar (MummyBar, ported from MummyMayhem 2026-11-11) ──────────────
+// uiTheme.customLayout replaces the package's layout in every orientation;
+// barHeight tells the board how much of the box the bar takes. Everything
+// above stays set (the modals still read the palette) but the strip itself is
+// MummyBar's own drawing.
+setUiTheme({ customLayout: MummyBar, barHeight: 190, betBarLayout: 'compactBottom' });

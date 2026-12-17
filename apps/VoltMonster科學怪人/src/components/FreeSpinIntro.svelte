@@ -45,19 +45,19 @@
 		{#snippet children({ sizes })}
 			<Text
 				anchor={0.5}
-				y={-sizes.height * 0.26}
+				y={-sizes.height * 0.3}
 				text={title}
 				style={{
 					fontFamily: GAME_FONT,
-					fontSize: Math.min(sizes.width * 0.13, (sizes.width * 1.5) / title.length),
+					fontSize: Math.min(sizes.height * 0.22, (sizes.width * 1.3) / title.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 6,
 					// the mine's palette; see FreeSpinCounter for the note
 					fill: verticalFill(
-						[0xfff6e0, 0xffc45a, 0xc07a14],
-						Math.min(sizes.width * 0.13, (sizes.width * 1.5) / title.length),
+						[0xf3fffc, 0x8bffe6, 0x2cbfaa],
+						Math.min(sizes.height * 0.22, (sizes.width * 1.3) / title.length),
 					),
-					stroke: 0x2a2016,
+					stroke: 0x12313a,
 					strokeThickness: 6,
 					dropShadow: true,
 					dropShadowColor: 0x000000,
@@ -66,19 +66,19 @@
 				}}
 			/>
 			<GoldText
-				y={sizes.height * 0.08}
+				y={sizes.height * 0.03}
 				text={freeSpinsFromEvent}
-				fontSize={sizes.width * 0.24}
-				fill={[0xfff6e0, 0xffc45a, 0xc07a14]}
-				stroke={0x2a2016}
+				fontSize={sizes.height * 0.36}
+				fill={[0xf3fffc, 0x8bffe6, 0x2cbfaa]}
+				stroke={0x12313a}
 			/>
 			<Text
 				anchor={0.5}
-				y={sizes.height * 0.32}
+				y={sizes.height * 0.34}
 				text={subtitle}
 				style={{
 					fontFamily: GAME_FONT,
-					fontSize: Math.min(sizes.width * 0.05, (sizes.width * 1.1) / subtitle.length),
+					fontSize: Math.min(sizes.height * 0.12, (sizes.width * 1.0) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 4,
 					fill: 0xf3e6c8,

@@ -1,5 +1,65 @@
 # SaucerMonkey飛碟農場 交接
 
+## 2026-12-05 收圖：獎圖逐格已接進遊戲（Claude，人物圖還沒到）
+
+- 收到 14 張獎圖圖（sym_*），人物 15 張（cast_*）**還沒有**。
+- `design/逐格_20261205/process.py`：切格 → 以底部不動部位（腳點＋ECC）對位到 `sushiSymbols/<code>.png` → 不動區用原圖 → 出 `static/assets/sprites/symbolCels/<code>_cel.webp`（3×2、每格 384＝圖 1.5 倍視窗，第 2–7 張）。總覽條在 D:/stake-tmp/saucer_cels（暫存）。skill 內的 process_symbol 對位會跑掉，別換回去。
+- `src/components/SymbolCelAct.svelte`：停格表 [4,6,5,6,14,7,7]（60fps），第 5 張＝打點（CEL_HIT_MS），跳起／放大回彈／落地壓扁由程式加，只播一次；CEL_WIN_MS 1100。
+- Symbol.svelte：中獎優先走逐格（isCelWin），沒有圖集才回 Blender／網格。乳牛 P 不得分 → 停輪反應（stop:true 的 idleAct）演一次 MOO，hop=0 讓價格牌對得上；之後待機挑到仍走網格小動作。
+- WinWays actorAt：有 cel 用 CEL_HIT_MS／CEL_WIN_MS。
+- pnpm build（含守門）通過；未上機。
+
+## 2026-12-05 逐格第一批生圖單（Claude，等使用者生圖）
+
+使用者：「獎圖動態、人物動作都用逐格影片來做，讓動態大一點」→ 問過可否用現有圖做，使用者選「等我生圖」。
+- 生圖單在 `design/逐格_20261205/`（README.md、prompts/ 29 張、refs/、order.json；`build_order.py` 重產）。獎圖 H1–H4、S、P 各兩張四格（第 1–8 張），W 圓牌兩張三格（第 2–7 張）；人物 mg zap／cheer／throwit、fg ping／taDa 各三張三格的 8 張關鍵格。
+- 生圖結果放 `design/逐格_20261205/out/<名稱>.png`。收圖後：獎圖用 skill frame-animation 的 symbol_frames.py；人物用 castDrawn 接法（骨架照跑、畫面換手繪），關鍵格看過再出中間格單。
+- 做法與坑：`wp/.claude/skills/frame-animation`。
+
+## 2026-12-05 審查評語：人物互動／獎圖中獎動畫（Claude）
+
+評語："The character could be more interactive."、"The symbol win animations could be improved." 使用者選「照建議做」：電波環＋落地衝擊環＋霓虹細線取代跟 Putt 共用的 ways 光效，艦長得分時拿遙控器對準盤面。
+
+- **素材**：`design/build_saucer_winsignal.py` → `static/assets/sprites/winSignal/`（signal.webp＝Effekseer NextSoft01 Sonic_wave_ring005 繞圓、shock.webp＝AndrewFM01 Shock_wave_ring002 繞圓變細，兩邊羽化；neon_beam/head＋glow 從 wp/library/wins/lines/styles/neon 拷來，neon_node 沒用）。出處記在 `design/CREDITS_EFFEKSEER.md`、`wp/library/LIBRARIES.md`。舊的 `static/assets/sprites/winWays/` 已刪（Putt 那份還在、仍在用）。
+- **光效**：`src/game/winLight.ts`、`src/components/WinLight.svelte` 重寫，item kind 名稱不變（WinWays/Win 時間表不用改）：glow＝每個中獎圖案在打擊拍發出兩圈電波環（under 層，間隔 170ms、各 720ms）；impact＝落地地面扁衝擊環（移到 under 層）；bead＝霓虹細線逐格畫過去、到達後保留 1.4s；flare/score＝金額下霓虹底線由中間往兩邊畫。都畫在中獎圖案下面，圖案動作仍是主角。
+- **人物互動**：艦長新動作 `zap`（`design/arms/build_saucer_acting.mjs`，`bodyFrom: 'throwit'` 借身體前傾，遙控器 0.57s 亮、天線 0.59s）。WinWays 算好第一個打擊拍後送 `mascotZap {at,total}`（重播不送），Mascot 提前 570ms 播 zap，讓按鈕剛好在電波環發出時亮；小獎 75% zap、25% 原本小反應袋，中/大獎 zap 結束後接原反應（`afterZap`，在 settle 接手）；大獎（winUpdate big）或按 Spin 會取消排隊。FG 小猴維持 ping。mascotMotion 加 zap 混合 0.14s。
+- 驗證：zap smooth 100、check_seams 0、audit_rig 0、check_reach -326（同 throwit）、check_cast_flow 全過；`pnpm build` 全部守門通過（`design/build_20261205_signal.log`）。坑：zap 前臂起手若比 throwit 快（0.2s 到 8°），借來的身體會在 0.07s 開出手肘縫，要跟 throwit 一樣 0.24s。
+- **未上機**：光效強度（under 層 strength 0.7、霓虹寬度 0.2 格）、zap 跟第一拍對不對得上、牽引光束（LaserMain02）先不做，都要使用者看過再決定。
+
+## 2026-11-22 審查評語：獎圖靜態／人物生硬／連線太簡單（Claude，照 Volt 做法）
+
+- **人物（評語：待機／期待／中獎切換生硬、要 easing／交叉淡入／次級動作）**：共用 `wp/tools/build_cast_mesh.py` 新增 14 支動作（lookout、peek、weightShift、headBob、dance〔循環〕、stretch、nodOff、hopHop、wiggle、taDa、bow、sigh、shakeHead、anticipation〔循環〕）。單張圖網格關節空間小，幅度放在 root（以腳為支點傾身、跳、擠壓），軀幹晚 0.05s、頭晚 0.1s、配件再晚（錯時＝次級動作）；曲線改 `flow`（Catmull-Rom，中間鍵不死停）與 `hump2`（sin²，起訖速度 0）。產生器輸出的 30fps 鍵現在都帶 Catmull-Rom 貝茲曲線（循環在接縫處繞回）。每支動作仍由產生器的蒙皮檢查自動縮到不撕圖。
+- **狀態機**（`src/components/Mascot.svelte`，照 Volt）：待機 9–16 秒抽一次待機變化（袋子抽、不連續重複），40 秒沒轉就換無聊動作（伸懶腰、打瞌睡）；中獎依金額分小／中／大三袋；期待＝peek→anticipation 循環，期待落空 70% 機率嘆氣或搖頭；大獎＝跳（或大笑）→ 計數期間 dance 循環 → 結束鞠躬；轉動開始偶爾 peek。`src/game/mascotMotion.ts` 依目標動作給混合時間（進打擊點 0.1s、回待機 0.38s）。**待機重播（replay）不再觸發反應**（Volt 當時的舊病：同一筆中獎每兩秒反應一次）。
+- **連線（評語：太簡單）**：`src/game/winLight.ts`＋`src/components/WinLight.svelte`，用庫存 `wp/library/wins/ways` 的 Blender 光效（`static/assets/sprites/winWays/`）：中獎格背光（掛在 Board.svelte 的 WinScrim 後面＝壓暗的格子上、中獎獎圖下）、格到下一軸同符號格的光點導引、金額下的光痕。
+- **獎圖（評語：Static symbols）**：H1–H4、W、S 改用 Blender 物件演出（`wp/tools/blender-fx/acts_putt_saucer.py`，render_acts.py 載入；中獎 36 格 1.5s、待機 24 格 1s，320px，win VIEW 1.5 可出格、idle 1.25）→ `static/assets/sprites/symbolActs/*_win.webp`／`*_idle.webp`，`src/components/SymbolFlipWin.svelte` 播放（完成走計時器、吃 Turbo／編舞速率、格間補間、畫中獎框）。`Symbol.svelte` 有圖集就用、沒有退回網格；落地、Scatter 期待、P、低獎仍是網格。
+- 備份：`design/source/_before_20261122/`（四個骨架、Mascot、WinWays）。
+- 驗證：`pnpm build` 全部守門通過（`design/build_20261122_motion.log`；型別錯誤數低於基準）、check_cast_flow／check_seams／check_reach 全過、獎圖逐格總表看過。Blender 一鍵重跑：`python wp/tools/blender-fx/build_putt_saucer_acts.py`。
+- **未上機**：動作節奏、光效強度、出格大小需要上機看。
+- 本款特有：艦長遙控器／空手、小猴手電筒與鍋蓋燈號在 `design/arms/build_saucer_acting.mjs` 的新 clips（小猴手臂維持不動）。小角度（2–10°）轉艦長前臂會在手肘外側露縫（check_seams），細膩動作改只轉手腕；taDa 的伸展只在空中（伸展＋後仰會把小猴切口剪開）；小猴伸懶腰收尾時背網物理上限 ×0.45（CLIP_LIM）。循環動作的身體鍵若是產生器原始線性鍵會重烤成貝茲（resmoothLoop）。連線原本另有逐軸升起的牽引光柱，使用者覺得整軸亮光很怪，同日拿掉（連 pillar 圖集一起移除）；字牌輪播每換一個符號，該符號的路徑光點重跑一次、字牌下光痕。WinWays 的 winLinesShow 型別加 `replay`，utils.ts 待機重播帶 `replay: true`。
+- 獎圖演出：雷射槍蓄力、後座、三圈光環射出、槍口冒煙；太空頭盔跳、天線彈、燈泡發出電波；錫箔帽接收電波（往帽尖收）、錫箔顫、轉一圈；汽水被搖、氣泡變多、從吸管噴出再落下；W 眨眼、天線彈＋電波、臉轉向玩家；飛碟艙蓋掀起、邊燈追逐、放下牽引光束再收回。
+- 重建順序：`python ../../tools/build_cast_mesh.py Saucer` → `node design/arms/build_saucer_acting.mjs` → `check_reach.mjs`／`check_seams.mjs`（art:build 已含）。
+
+### 同日第二輪（使用者：光太重、要圖案本身動作大、停輪每個圖案都要動、讀取頁照吸血鬼）
+- **獎圖幅度加大**：acts_putt_saucer.py 的共用抬升 DEP/SCL 加大（最高 0.48、放大 1.18）、所有傾轉 ×1.4（ROT_GAIN）；待機小戲每張加一個小跳（IDLE_DEP/IDLE_SCL）並加大招牌動作（風車轉半圈、恐龍連咬兩下、球桿跳高、檸檬片轉一圈、帽子掀一下、天線彈…）。用 `python wp/tools/blender-fx/build_putt_saucer_acts.py <暫存資料夾>` 重算。
+- **停輪反應**：Symbol.svelte 在格子從 land 回到 static 時立刻播該格的待機小戲（高獎用 Blender idle、其他用網格 idle），每列晚 55ms 像漣漪；有中獎就由中獎演出接手。
+- **讀取頁照 FangFrenzy**：`LoadingPoster.svelte`（背景＋`game/loadingVeil.ts` 暈影，取代米白薄霧；主遊戲人物 `static/assets/sprites/<款>Loading/poster_hero.webp`＝cast mg normalized.png 加印刷錯版影子，站右側淡入上升＋呼吸）、`LoadingGauge.svelte`（主題讀取計，用獎圖自己的精靈圖）、`LoadingScreen.svelte`（字標、規格行、讀取計、提示輪播；讀完仍是 FeatureIntro → PressToContinue → 原本的轉場）。
+- 本款：整軸牽引光柱拿掉（使用者覺得整軸亮光很怪）；背光 strength 0.7、光點保留。海報背景畫月暈呼吸＋遠方飛碟信號燈閃（海報像素座標）。讀取計＝金飛碟懸停、牽引光束把乳牛（P 獎圖）吸上去，滿格吸進艙。人物站 0.75W（避開讀取計、月亮在天線右上）。舊 LoadingScreen 備份在 design/source/_before_20261122/。
+
+### 同日第三輪（使用者：高爾夫的揮桿不見了、人物動作再頻繁一點）
+- （高爾夫）推桿不見的原因：收集時 bookEvent 先觸發大笑（chestbeat，LOCKED），緊接著 BanditCollect 的 mascotCollect 想播推桿（cheer）被鎖擋掉；一般中獎袋裡也沒有推桿。修：mascotCollect 強制播推桿（收集本來就是他把球推進腳下球洞）；cheer 加進中、大獎反應袋（各兩份），待機袋也加兩次「練習推桿」。
+- 頻率（兩款）：待機變化 9–16s → 4–8s（FG 下限 2.8s、隨計量表升級更短）、無聊門檻 40s → 30s、轉動開始 peek 機率 0.2 → 0.4（閒置 3.5s 後）、FG 中獎反應門檻 2× → 1×、間隔 8s → 4s。飛碟 cheer（遙控器叫飛碟）加進大獎袋。
+- pnpm build 兩款通過（design/build_20261122_pass3.log）；未上機。
+
+### 同日第四輪（使用者：還是沒看到人物動作）
+- **根因**：Mascot.svelte「換角色時重設待機」的 `$effect` 裡呼叫 `play('idle')`，而 play() 會讀 `animationName`（鎖定檢查）和 gameType → 變成這個 effect 的依賴；人物每開始一個動作，effect 就重跑把他拉回 idle，所以畫面上從來沒動過（守門腳本全綠）。修：`cast.key; untrack(() => play('idle'))`；期待的 effect 也只讓 `watching()` 當依賴。兩款都修。
+- **實機驗證**（本機假 RGS 試玩殼 build-playtest，`design/prepare_local_review.py`；飛碟新增 launch.json `saucerplay` port 4197）：在頁面記錄人物 Spine 軌道名稱——高爾夫 idle→cheer（練習推桿）→idle→lookout→weightShift→peek（轉動開始）→nod（中獎）；飛碟 weightShift→alert→peek→chestbeat（收集）。停輪那 3 秒內同時最多約 9 格 Blender 小戲＋11 格網格小戲在播（停輪反應有作用）。
+
+### 同日第五輪（使用者：人物動作幅度再大一點，但不能破圖）
+- **只放大不會撕圖的部分**：build_cast_mesh.py 新動作＋nod/glance/alert/flinch 的 root 傾身／位移／跳 ×1.7（spec 可設 root_gain）、頭 ×1.35（head_gain，仍夾在量到的上限內）；軀幹、手臂、root 擠壓不放大（那些會剪開切件關節）。朝盤面傾的 lookout／peek／bow 用較小底數，讓 check_reach 不越框。
+- **破圖檢查加嚴**：產生器的蒙皮檢查原本只看實色三角形，audit_rig 抓到高爾夫猴頭部輪廓（含透明區）有 7–12 個翻面 → 產生器改成**所有三角形不得翻面**（實色的仍要 0.58–1.5），頭部上限自動收到不翻面（高爾夫猴往盤面 2°）。golfer 腳本寫死的推桿／比距離頭部角度壓到 2.6°；球童 signal 前臂 ×0.4（原本 33 個翻面，改前就有）；taDa 配件甩動收小（球童尾巴毛巾拉開到 167%）；飛碟 taDa 拿掉軀幹轉動、艦長 throwit 前臂預備 14°→8°（縫隙）。
+- 高爾夫猴手部 IK 加 `ride`：library 動作的手跟著 root 傾身走，不會黏在原位。
+- 結果：兩款 audit_rig 翻面 0、check_cast_flow 全過、飛碟 check_seams 0／check_reach 無越框、離線逐格圖目視無撕裂；pnpm build 兩款通過（design/build_20261122_pass5.log）。
+
 ## 2026-11-06（第三輪）背景乳牛走來走去（Claude）
 
 - 使用者：「讓獎圖的那隻牛在背景有幾隻牛走來走去」→ 選「切說明圖乳牛來做」。獎圖 P 是胸像沒有腳，所以取三格說明 `design/source/saucer/intro/intro_collect.png` 中間那隻全身側面乳牛。

@@ -32,10 +32,10 @@ import { L1, L2, L3, L4, L5 } from './lowLetters';
 
 const bone = (rig: Rig, pose: Pose, name: string) => pose.bones[rig.bones.findIndex((b) => b.name === name)];
 
-const idle = (spec: MeshWinSpec, ms: number, act: (rig: Rig, pose: Pose, t: number) => void): MeshWinSpec =>
+const idle = (spec: MeshWinSpec, ms: number, act: (rig: Rig, pose: Pose, t: number) => void, tag = 'idle'): MeshWinSpec =>
 	settled({
 		...spec,
-		symbol: `${spec.symbol}:idle`,
+		symbol: `${spec.symbol}:${tag}`,
 		durationMs: ms,
 		// no landing dust: nothing lands
 		landMs: 99999,
@@ -101,6 +101,33 @@ export const IDLES: Record<string, MeshWinSpec> = {
 		bunch.dy = -2 * bump(t, 200, 900);
 		bone(rig, pose, 'upper').angle = 1.6 * Math.max(0, flick(t, 300, 1.6, 2.4));
 	}),
+	// THE SCATTER AFTER IT LANDS (user 2026-11-15: 「sc 就算沒中，他出現之後還是要有一些動作才有趣」).
+	// Not picked by the director (no weight): Symbol.svelte plays 'S:after' once the seal has settled, then
+	// 'S:wait' a few times with growing rests. The seal itself stays put (the medal never turns here, as in its
+	// win); the bunch acts inside the inner rim, within the measured limits (bunch 3, upper 3).
+	'S:after': idle(S, 1600, (rig, pose, t) => {
+		// the bunch is charged by the seal: it rises out of the ring and hangs, turning a little as if weighed,
+		// the top banana fanning open; then it settles back with a soft squash
+		bone(rig, pose, 'medal').angle = 0;
+		const bunch = bone(rig, pose, 'bunch');
+		const air = track(t, [[0, 0], [100, 0], [380, 1, 'out'], [950, 1], [1180, 0, 'in']]);
+		const hover = bump(t, 380, 950);
+		bunch.dy = -2.8 * air - 0.8 * hover * Math.sin((2 * Math.PI * (t - 380)) / 570);
+		bunch.along = track(t, [[0, 1], [100, 0.96, 'out'], [260, 1.025, 'out'], [420, 1], [1180, 1], [1240, 0.955, 'out'], [1400, 1.01], [1520, 1]]);
+		bunch.across = track(t, [[0, 1], [100, 1.035, 'out'], [260, 0.985, 'out'], [420, 1], [1180, 1], [1240, 1.04, 'out'], [1520, 1]]);
+		bunch.angle = 1.8 * track(t, [[0, 0], [380, 0], [600, 1], [840, -0.7], [1050, 0], [1250, 0]]);
+		bone(rig, pose, 'upper').angle = 2.2 * track(t, [[0, 0], [260, 0], [460, 1, 'out'], [950, 0.8], [1180, -0.5], [1380, 0.15], [1560, 0]]);
+	}, 'after'),
+	'S:wait': idle(S, 1200, (rig, pose, t) => {
+		// while it waits: a small lift and bob, the top banana opening a little
+		bone(rig, pose, 'medal').angle = 0;
+		const bunch = bone(rig, pose, 'bunch');
+		bunch.dy = -1.8 * bump(t, 120, 900);
+		bunch.along = 1 + 0.02 * bump(t, 120, 380) - 0.03 * bump(t, 860, 1060);
+		bunch.across = 1 - 0.012 * bump(t, 120, 380) + 0.025 * bump(t, 860, 1060);
+		bunch.angle = 1.1 * Math.sin((2 * Math.PI * Math.max(0, t - 200)) / 700) * bump(t, 200, 950);
+		bone(rig, pose, 'upper').angle = 1.6 * Math.max(0, flick(t, 260, 1.6, 2.4));
+	}, 'wait'),
 	// the letters: rarely, and small
 	L1: idle(L1, 1100, (rig, pose, t) => {
 		const jack = flick(t, 80, 2.2, 2.5);

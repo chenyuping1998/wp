@@ -4,7 +4,7 @@
 // ~107 bpm grid — hits 280 ms apart, JAZZ_HITS in meshWin/phrase.ts — and each
 // win played a whole pre-mixed phrase file over a 154 bpm bed. Now the act is
 // re-timed onto the band's swung grid: the authored hits are kept as the
-// act's keyframes, and a piecewise-linear time warp moves each one onto a
+// act's keyframes, and a continuous-speed time warp moves each one onto a
 // beat position of the running music (JAZZ_BEATS below). The notes the
 // instrument plays are scheduled on the SAME context times and pitched to
 // the chord the band is on at that moment, so the sax honks a chord tone on
@@ -17,6 +17,7 @@
 // speed), and the notes go at the authored hits.
 
 import { JAZZ_HITS } from './meshWin/phrase';
+import { motionSegments, sampleMotion } from './motionCurve';
 import {
 	beatAtOrAfter,
 	chordAt,
@@ -127,19 +128,9 @@ export const planPhrase = (symbol: string, durationMs: number, speed: number, st
 	hits.forEach((h, i) => anchors.push([hitsReal[i], h]));
 	const last = anchors[anchors.length - 1];
 	anchors.push([last[0] + (durationMs - last[1]), durationMs]);
-	const authored = (r: number) => {
-		if (r <= 0) return 0;
-		for (let k = 1; k < anchors.length; k++) {
-			const [r1, t1] = anchors[k];
-			if (r <= r1) {
-				const [r0, t0] = anchors[k - 1];
-				return t0 + ((t1 - t0) * (r - r0)) / Math.max(1e-6, r1 - r0);
-			}
-		}
-		return durationMs;
-	};
+	const segments = motionSegments(anchors);
 	return {
-		authored,
+		authored: (r) => sampleMotion(segments, r),
 		totalMs: anchors[anchors.length - 1][0],
 		notes: INSTRUMENTS.includes(symbol)
 			? notesFor(symbol, hitsCtx, hitsCtx.map((t) => Math.max(0, heardPerf(t) - performance.now())))

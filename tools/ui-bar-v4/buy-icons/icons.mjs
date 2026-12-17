@@ -1,6 +1,15 @@
 // Buy-tile glyphs, viewBox -50..50. fill: 'ink' (black) or 'tile' (cut-out in the tile's yellow).
 // Shapes: {d, fill} filled path | {c:[cx,cy,r], fill} circle | {s:d, w, fill} round-capped stroke.
 export const ICONS = {
+ abyss: [ // Abyss Queen: her trident - spear-headed centre prong, two barbed side prongs on a crescent yoke, shaft and pommel
+  { d: 'M-4.5 -16 L-4.5 -33 L-9.5 -33 L0 -47 L9.5 -33 L4.5 -33 L4.5 -16 Z', fill: 'ink' },
+  { d: 'M-27 -10 L-27 -31 L-32.5 -31 L-22.5 -45 L-13.5 -31 L-18.5 -31 L-18.5 -10 Z', fill: 'ink' },
+  { d: 'M27 -10 L27 -31 L32.5 -31 L22.5 -45 L13.5 -31 L18.5 -31 L18.5 -10 Z', fill: 'ink' },
+  { d: 'M-31 -16 L31 -16 L31 -9 Q0 4 -31 -9 Z', fill: 'ink' },
+  { d: 'M-5 -6 L5 -6 L5 36 L-5 36 Z', fill: 'ink' },
+  { c: [0, 40, 7], fill: 'ink' },
+  { c: [0, -9.5, 3], fill: 'tile' },
+ ],
  mummy: [ // bandaged mummy-cat head: two ears, wraps across the face, one big eye peeking through
   { d: 'M-30 -14 L-27 -44 L-8 -27 L8 -27 L27 -44 L30 -14 C34 4 30 30 0 36 C-30 30 -34 4 -30 -14 Z', fill: 'ink' },
   { s: 'M-36 -19 L36 -29 M-36 -2 L-4 -6 M24 -10 L36 -12 M-36 15 L36 9 M-26 30 L26 24', w: 3.4, fill: 'tile' },
@@ -43,5 +52,30 @@ export const ICONS = {
   { c: [0, -33, 4.2], fill: 'tile' },
   { c: [-9.5, -3, 6], fill: 'tile' }, { c: [9.5, -3, 6], fill: 'tile' },
   { c: [-8.5, -2, 2.6], fill: 'ink' }, { c: [10.5, -2, 2.6], fill: 'ink' },
+ ],
+ neon: [ // Go Bananeon: the H1 boombox - carry handle, two speaker cones, cassette slot. Never a bolt: Turbo wears one.
+  { s: 'M-22 -19 L-22 -29 Q-22 -33 -18 -33 L18 -33 Q22 -33 22 -29 L22 -19', w: 6, fill: 'ink' },
+  { d: 'M-34 -19 L34 -19 Q40 -19 40 -13 L40 27 Q40 33 34 33 L-34 33 Q-40 33 -40 27 L-40 -13 Q-40 -19 -34 -19 Z', fill: 'ink' },
+  { c: [-21, 13, 13], fill: 'tile' }, { c: [21, 13, 13], fill: 'tile' },
+  { c: [-21, 13, 5.5], fill: 'ink' }, { c: [21, 13, 5.5], fill: 'ink' },
+  { d: 'M-12 -13 L12 -13 L12 -5 L-12 -5 Z', fill: 'tile' },
+  { c: [-31, -10, 3], fill: 'tile' }, { c: [31, -10, 3], fill: 'tile' },
+ ],
+ alchemy: [ // Go Banalchemy: round-bottom flask - lipped neck, liquid line, rising bubbles
+  { d: 'M-14 -40 L14 -40 Q16 -40 16 -38 L16 -34 Q16 -32 14 -32 L-14 -32 Q-16 -32 -16 -34 L-16 -38 Q-16 -40 -14 -40 Z', fill: 'ink' },
+  { d: 'M-8 -34 L8 -34 L8 -8 L-8 -8 Z', fill: 'ink' },
+  { c: [0, 12, 26], fill: 'ink' },
+  { s: 'M-19 4 Q-10 0 0 4 Q10 8 19 4', w: 3.4, fill: 'tile' },
+  { c: [-8, 19, 5], fill: 'tile' }, { c: [8, 25, 3.6], fill: 'tile' }, { c: [4, 13, 3], fill: 'tile' },
+  { c: [0, -20, 3], fill: 'tile' },
+ ],
+ medusa: [ // Medusa Gaze: snake-haired head in her gold-frame sunglasses, grinning
+  { s: 'M-20 -12 C-34 -14 -42 -24 -36 -34 M-10 -20 C-18 -32 -14 -40 -6 -42 M4 -21 C8 -32 16 -38 24 -36 M17 -13 C30 -18 40 -26 38 -36', w: 6, fill: 'ink' },
+  { c: [-36, -35, 5.5], fill: 'ink' }, { c: [-6, -42, 5.5], fill: 'ink' }, { c: [24, -37, 5.5], fill: 'ink' }, { c: [38, -37, 5.5], fill: 'ink' },
+  { d: 'M0 -22 C16 -22 25 -10 25 6 C25 24 14 35 0 35 C-14 35 -25 24 -25 6 C-25 -10 -16 -22 0 -22 Z', fill: 'ink' },
+  { c: [-10, 2, 8], fill: 'tile' }, { c: [10, 2, 8], fill: 'tile' },
+  { s: 'M-3 0 L3 0', w: 3.4, fill: 'tile' },
+  { c: [-10, 2, 4.5], fill: 'ink' }, { c: [10, 2, 4.5], fill: 'ink' },
+  { s: 'M-9 19 Q0 26 9 19', w: 3.4, fill: 'tile' },
  ],
 };

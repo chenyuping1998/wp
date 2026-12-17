@@ -1,9 +1,9 @@
 {
-  "providerName": "reference_demo",
+  "providerName": "stake_engine",
   "gameName": "blood_moon_count",
   "gameID": "血月伯爵",
-  "status": "reference-demo",
-  "rtp": null,
+  "status": "balanced",
+  "rtp": 0.96,
   "numReels": 6,
   "numRows": [
     6,
@@ -18,29 +18,29 @@
       "cost": 1,
       "feature": false,
       "buyBonus": false,
-      "rtp": null,
-      "max_win": null
+      "rtp": 0.96,
+      "max_win": 10000
     },
     "chance_fg": {
       "cost": 50,
       "feature": true,
       "buyBonus": true,
-      "rtp": null,
-      "max_win": null
+      "rtp": 0.96,
+      "max_win": 10000
     },
     "fg": {
       "cost": 100,
       "feature": true,
       "buyBonus": true,
-      "rtp": null,
-      "max_win": null
+      "rtp": 0.96,
+      "max_win": 10000
     },
     "super_fg": {
       "cost": 200,
       "feature": true,
       "buyBonus": true,
-      "rtp": null,
-      "max_win": null
+      "rtp": 0.96,
+      "max_win": 10000
     }
   },
   "paylines": {
@@ -561,7 +561,7 @@
     "7": {
       "paytable": [
         {
-          "3": 0.05
+          "3": 0.1
         },
         {
           "4": 0.1

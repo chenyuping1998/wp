@@ -21,7 +21,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateMetaDerived, stateBet, stateUrlDerived } from 'state-shared';
 	import { stateBonus } from 'components-ui-html/src/stateBonus.svelte';
-	import BetMenuAmountToggle from 'components-ui-html/src/components/BetMenuAmountToggle.svelte';
+	import BuyMenuBetPill from './BuyMenuBetPill.svelte';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -142,14 +142,13 @@
 					<h2>{social ? 'FEATURES' : 'BUY FEATURE'}</h2>
 					<div class="sub">CHOOSE YOUR CHARGE</div>
 				</div>
-				<div class="amount"><BetMenuAmountToggle /></div>
 			</div>
 
 			<div class="cards">
 				{#each modes as mode (mode.mode)}
 					{@const card = CARDS[mode.mode]}
 					{#if card}
-						<section class="card" class:hot={card.hot} style:--accent={card.accent}>
+						<section class="card" class:hot={card.hot}>
 							<div class="scene" style:background-image={`url('${card.scene}')`} style:background-position={card.focus ?? 'center'}>
 								<div class="light"></div>
 								<div class="heroes">
@@ -181,18 +180,24 @@
 								<ul>
 									{#each card.points as p (p)}<li>{p}</li>{/each}
 								</ul>
-								<div class="cost">{mode.costMultiplier}<small>×</small></div>
+								<!-- what it takes, in money, as the biggest figure on the card; the
+								     multiple sits under it (2026-11-16, as on the sibling games) -->
+								<div class="cost">
+									<span class="price-label">{social ? 'PLAY AMOUNT' : 'FEATURE PRICE'}</span>
+									<strong class="price-amount">{numberToCurrencyString(stateBet.betAmount * mode.costMultiplier)}</strong>
+									<span class="price-factor">{mode.costMultiplier}× {social ? 'BASE PLAY AMOUNT' : 'BASE BET'}</span>
+								</div>
 								<button class="buy" onclick={() => choose(mode.mode)}>
 									{mode.text.button}
-									<span>{numberToCurrencyString(stateBet.betAmount * mode.costMultiplier)}</span>
 								</button>
 							</div>
 						</section>
 					{/if}
 				{/each}
 			</div>
-			<div class="foot">All features play at {(config.rtp * 100).toFixed(0)}% RTP · Max win 10,000×</div>
+			<div class="foot">All features play at {(config.rtp * 100).toFixed(2)}% RTP · Max win {(config.betModes.base?.max_win ?? 10000).toLocaleString()}×</div>
 		</div>
+		<BuyMenuBetPill />
 	</Popup>
 {/if}
 
@@ -205,7 +210,8 @@
 		position: relative;
 		z-index: 3;
 		width: min(1040px, calc(100dvw - 16px));
-		max-height: calc(100dvh - 16px);
+		/* room under it for the bet pill */
+		max-height: calc(100dvh - 92px);
 		overflow-x: hidden;
 		overflow-y: auto;
 		padding: 24px 24px 20px;
@@ -271,11 +277,6 @@
 		font-size: 13px;
 		letter-spacing: 3px;
 	}
-	.amount {
-		display: flex;
-		justify-content: center;
-	}
-
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -856,6 +857,125 @@
 		}
 		.buy span {
 			font-size: 10px;
+		}
+	}
+
+	/* ── ONE PALETTE WITH THE BAR (2026-11-16) ──────────────────────────────────
+	   The menu was the club's cyan / magenta / violet / yellow, one per card,
+	   over navy — a different product from the bar it opens from, which is
+	   graphite, white and one gold (MummyBar: POPUP, CELL, GOLD). The pictures
+	   keep the neon; the chrome is the bar's. Last in the sheet on purpose, so
+	   it also outranks the size-specific blocks above. */
+	.menu {
+		--brass: #a48747;
+		--muted: #b5b5b5;
+		--accent: #ecc254;
+		--accentHi: #f3d278;
+		--accentLo: #d9b047;
+		--ink: #0a0804;
+		--card: #232427;
+		--cell: #06070a;
+		--cellEdge: #474239;
+		background: #2e2f32;
+		border: 1px solid var(--brass);
+		box-shadow: 0 16px 48px #0009;
+		color: #fff;
+	}
+	.menu::before,
+	.menu::after {
+		display: none;
+	}
+	.menu h2,
+	.menu h3 {
+		color: #fff !important;
+		text-shadow: none;
+	}
+	.card {
+		--glow: color-mix(in srgb, var(--accent) 30%, transparent);
+		background: var(--card);
+		border: 1px solid #ffffff1f;
+		box-shadow: 0 6px 18px #0008;
+	}
+	/* the recommended card: the bar's gold as its border, nothing pulsing */
+	.card.hot {
+		animation: none;
+		border-color: var(--accent);
+	}
+	.scene::after {
+		background: linear-gradient(180deg, #0000 55%, var(--card) 100%);
+	}
+	.tag {
+		color: #fff;
+		background: #000a;
+		border: 1px solid #ffffff33;
+	}
+	.card.hot .tag {
+		color: var(--ink);
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+	ul {
+		color: #d4d4d4;
+	}
+	.cost {
+		padding: 8px 6px;
+		border: 1px solid var(--cellEdge);
+		border-radius: 8px;
+		background: var(--cell);
+		font-size: 0;
+		line-height: 1;
+		text-shadow: none;
+		font-variant-numeric: tabular-nums;
+	}
+	.menu .price-label {
+		display: block;
+		color: #d4d4d4;
+		font: 700 11px/1.3 'Segoe UI', Tahoma, Arial, sans-serif;
+		letter-spacing: 0.7px;
+	}
+	.menu .price-amount {
+		display: block;
+		margin: 3px 0;
+		color: var(--accent);
+		font: 800 clamp(24px, 2.6vw, 34px) / 1.15 'Segoe UI', Tahoma, Arial, sans-serif;
+		overflow-wrap: anywhere;
+	}
+	.menu .price-factor {
+		display: block;
+		color: #d4d4d4;
+		font: 700 12px/1.3 'Segoe UI', Tahoma, Arial, sans-serif;
+	}
+	.buy {
+		color: var(--ink);
+		background: var(--accent);
+		box-shadow: none;
+	}
+	@media (hover: hover) {
+		.buy:hover {
+			filter: none;
+			background: var(--accentHi);
+			transform: translateY(-1px);
+			box-shadow: none;
+		}
+	}
+	.buy:active {
+		background: var(--accentLo);
+		box-shadow: none;
+		transform: translateY(1px);
+	}
+	/* short screens: the price keeps its place, its caption gives way first */
+	@media (max-height: 820px) {
+		.cost {
+			padding: 5px 4px;
+		}
+		.menu .price-amount {
+			font-size: 24px;
+			margin: 1px 0;
+		}
+	}
+	@media (max-height: 640px) {
+		.menu .price-label {
+			display: none;
 		}
 	}
 </style>

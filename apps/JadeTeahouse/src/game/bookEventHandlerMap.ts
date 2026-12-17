@@ -91,8 +91,8 @@ const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) =>
 	// OVER the running bed, one per tier and each bigger than the last. It never
 	// touches the bed, which is the whole reason it can exist where per-tier
 	// music could not.
+	// (2026-11-23) the fanfare now plays per tier as the count climbs (Win.svelte landTier), not once up front
 	if (winLevelData?.type === 'big') {
-		eventEmitter.broadcast({ type: 'soundWinTier', tier: winLevelData.alias });
 		eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
 	}
 };

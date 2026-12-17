@@ -333,7 +333,7 @@
 </script>
 
 {#if import.meta.env.DEV}
-	<main>
+	<main class="art-review">
 		<p class="eyebrow">GO BANALCHEMY · LOCAL ART REVIEW</p>
 		<h1>煉金獎圖・動畫・聲音檢視</h1>
 		<p>固定底板，檢視圖案內部的網格演出。切換藥霧轉場，確認單輪至全盤的反應節奏。</p>
@@ -395,7 +395,9 @@
 {:else}<p>Art review is available in local development.</p>{/if}
 
 <style>
-	:global(body) {
+	/* scoped to this page: a bare :global(body) ships in the game bundle too, and
+	   overflow-y:auto there gave the live game a scrollbar (2026-11-11) */
+	:global(body:has(main.art-review)) {
 		margin: 0;
 		overflow-y: auto !important;
 		background: #0b1418;

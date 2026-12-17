@@ -26,12 +26,15 @@ const strongLeap = (t: number, height: number, symbol: string) => {
 	// One continuous arc rather than a 430ms freeze at the apex. Heavy props
 	// stay grounded; the golfer gets a springier celebration.
 	const apex = symbol === 'H2' ? 400 : symbol === 'H4' ? 510 : 460;
+	// Heavy props have a low, broad lift; creatures spring quickly. Giving
+	// every painting the same jump erased the weight of the bag and the drink.
+	const weight = symbol === 'H3' ? 0.35 : symbol === 'H4' ? 0.18 : symbol === 'H1' ? 0.55 : 1;
 	const up = track(t, [[0, 0], [T.crouch, 0], [apex, 1], [T.land, 0, 'in']]);
 	// 2026-10-23 (spine-generator's smoothness check): every move starts and
 	// stops at rest (hump) except the two landings, which hit (impact) — a
 	// hard squash the moment it touches, sprung back at the measured 4Hz
 	const hop2 = hump(t, T.land + 20, T.hop2 + 20);
-	const air = Math.max(0, Math.min(1, up + 0.14 * hop2));
+	const air = Math.max(0, Math.min(1, up + 0.14 * hop2)) * weight;
 	const squash =
 		0.1 * hump(t, 0, T.crouch + 100) +
 		0.13 * impact(t, T.land) +
@@ -42,7 +45,7 @@ const strongLeap = (t: number, height: number, symbol: string) => {
 			sx: 1 + squash * 0.8 - stretch * 0.55,
 			sy: 1 - squash + stretch,
 			rot: 2.6 * flick(t, T.land, 2.6, 5.5),
-			pop: 1 + 0.12 * up + 0.015 * hop2,
+			pop: 1 + (0.045 + 0.075 * weight) * up + 0.015 * weight * hop2,
 			dx: 0,
 			// it sinks into the crouch before it goes
 			dy: -height * air + 4 * hump(t, 0, T.crouch + 80),
@@ -105,6 +108,9 @@ const designs: Design[] = [
 			B('clubs').angle = track(t, [[0, 0], [200, -8], [410, 11], [650, -7], [850, 3], [T.land, 0]]) + 5 * flick(t, T.land, 3, 6);
 			// the heads jump in the bag as it lands
 			B('clubs').along = 1 + 0.12 * Math.max(0, flick(t, T.land - 20, 3.4, 6));
+			// The clubs slide upward on each direction change before dropping
+			// back into the bag; the towel keeps its own delayed pendulum.
+			B('clubs').dy = -4 * hump(t, 250, 490) - 2.5 * hump(t, 530, 800);
 			B('towel').angle = track(t, [[0, 0], [280, 5], [490, -7], [730, 6], [980, -3], [1280, 0]]);
 		},
 	},
@@ -120,6 +126,7 @@ const designs: Design[] = [
 			pose.rigid.dx += track(t, [[0, 0], [T.crouch, -3], [T.rise + 140, 9], [T.fall, 3], [T.land, 0]]);
 			B('lemon').angle = -10 * flick(t, T.rise - 20, 2, 3) + 4 * flick(t, T.land, 3, 5);
 			B('straw').angle = 10.5 * flick(t, T.rise + 60, 2.4, 3.2) + 7 * flick(t, T.land, 3, 5);
+			B('lemon').dy = -2.4 * hump(t, 300, 620);
 		},
 	},
 	{

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Sprite, getContextApp } from 'pixi-svelte';
+	import { Rectangle, Texture } from 'pixi.js';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 
 	import FxBurst from './FxBurst.svelte';
@@ -17,6 +18,15 @@
 
 	const props: Props = $props();
 	const radius = $derived(props.radius ?? 520);
+	// the themed layer behind the plaque, rendered in Blender (render_feature_fx.py bigwin), 24 looping frames
+	const fxApp = getContextApp();
+	const fxFrames = $derived.by(() => {
+		const sheet = fxApp.stateApp.loadedAssets?.fxBigWin as Texture | undefined;
+		if (!sheet) return [] as Texture[];
+		return Array.from({ length: 24 }, (_, i) => new Texture({ source: sheet.source, frame: new Rectangle((i % 6) * 320, Math.floor(i / 6) * 320, 320, 320) }));
+	});
+	let fxClock = $state(0);
+	$effect(() => { const t0 = performance.now(); const id = setInterval(() => (fxClock = (performance.now() - t0) / 1000), 50); return () => clearInterval(id); });
 	const intensity = $derived(props.intensity ?? 1);
 
 	let rotation = $state(0);
@@ -110,4 +120,5 @@
 	{#each bursts as burst (burst.id)}
 		<FxBurst x={burst.x} y={burst.y} scale={burst.scale} />
 	{/each}
+	{#if fxFrames.length}<BaseSprite texture={fxFrames[Math.floor(fxClock * 20) % 24]} anchor={0.5} width={radius * 2.6} height={radius * 2.6} alpha={Math.min(1, 0.5 + 0.25 * (props.intensity ?? 1))} blendMode="add" />{/if}
 </Container>

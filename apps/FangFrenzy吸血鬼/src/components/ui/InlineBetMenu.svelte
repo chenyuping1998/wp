@@ -11,14 +11,15 @@
  const {eventEmitter}=getContextEventEmitter<EmitterEventModal>();
  const open=$derived(stateModal.modal?.name==='betAmountMenu');
  const amounts=$derived([...new Set(stateConfig.betAmountOptions.length?stateConfig.betAmountOptions:stateConfig.betMenuOptions)].filter(v=>v>0).sort((a,b)=>a-b));
- let panel:HTMLDivElement,grid:HTMLDivElement;
+ let panel=$state<HTMLDivElement>(),grid=$state<HTMLDivElement>();
  let box=$state({left:12,top:12,width:360,height:420});
  const close=()=>stateModal.modal=null;
- const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight});};
- const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});};
- $effect(()=>{if(open){measure();void tick().then(()=>{const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();});}});
+ const measure=()=>{if(typeof window==='undefined')return;const a=inlineBetAnchor.measure?.()??{left:window.innerWidth*.5,top:window.innerHeight-90,width:80,height:60};box=inlineBetLayout(a,{width:window.innerWidth,height:window.innerHeight},panel?.offsetHeight);};
+ const choose=(value:number)=>{markBetChanged();stateBetDerived.setBetAmount(value);eventEmitter.broadcast({type:'soundPressGeneral'});(eventEmitter.broadcast as unknown as (e:{type:string})=>void)({type:'soundBet'});};
+ $effect(()=>{if(open){measure();void tick().then(()=>{measure();const selected=grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected&&grid){grid.scrollTop=selected.offsetTop-grid.clientHeight*.5+selected.clientHeight*.5;selected.focus({preventScroll:true});}else panel?.focus();});}});
+ $effect(()=>{if(!open||!panel)return;const observer=new ResizeObserver(measure);observer.observe(panel);return()=>observer.disconnect();});
  const keys=(e:KeyboardEvent)=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){
-  const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
+  const buttons=[...panel!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
  }};
 </script>
@@ -40,12 +41,12 @@
 <style>
  .bet-layer{position:fixed;inset:0;pointer-events:none;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#fff}
  .bet-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:auto}
- .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:16px;border:1px solid #a48747;border-radius:12px;background:#2e2f32;box-shadow:0 12px 40px #0009;overflow:hidden}
+ .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:16px;border:1px solid #8b7d9f;border-radius:12px;background:#2d213d;box-shadow:0 12px 40px #0009;overflow:hidden}
  header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font:800 21px/1.2 'Nunito','Segoe UI',Arial,sans-serif}.bet-close{border:0;color:#fff;background:transparent;font:400 28px/1 Arial;cursor:pointer;min-width:36px;min-height:36px}
- .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;color:#d4d4d4}.bet-current strong{font-size:21px;color:#ecc254;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;color:#cfcbc0;margin:-4px 0 10px}
- .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ecc254 #202124;padding:2px 6px 2px 2px}
- .bet-amount-grid button{border:1px solid #3a3b3f;border-radius:8px;background:#06070a;color:#fff;min-height:52px;padding:12px 6px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
- .bet-amount-grid button.selected{background:#ecc254;border-color:#ecc254;color:#0a0804}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #fff;outline-offset:-3px}
- @media(hover:hover){.bet-amount-grid button:hover{border-color:#ecc254;background:#1a1c22}.bet-amount-grid button.selected:hover{background:#f3d278;color:#0a0804}}
- footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;letter-spacing:.5px;color:#cacaca}.bet-done{border:0;border-radius:8px;padding:10px 24px;background:#ecc254;color:#0a0804;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
+ .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;color:#d4d4d4}.bet-current strong{font-size:21px;color:#cfe3e8;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;color:#cfcbc0;margin:-4px 0 10px}
+ .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#cfe3e8 #231a3a;padding:2px 6px 2px 2px}
+ .bet-amount-grid button{border:1px solid #3a3b3f;border-radius:8px;background:#1b1228;color:#fff;min-height:52px;padding:12px 6px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
+ .bet-amount-grid button.selected{background:#cfe3e8;border-color:#cfe3e8;color:#231a3a}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+ @media(hover:hover){.bet-amount-grid button:hover{border-color:#cfe3e8;background:#1a1c22}.bet-amount-grid button.selected:hover{background:#e6edf6;color:#231a3a}}
+ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;letter-spacing:.5px;color:#cacaca}.bet-done{border:0;border-radius:8px;padding:10px 24px;background:#cfe3e8;color:#231a3a;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
 </style>

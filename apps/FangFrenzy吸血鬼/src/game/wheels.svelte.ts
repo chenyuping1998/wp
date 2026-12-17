@@ -19,7 +19,7 @@ export const ROULETTE_SEGMENTS = (config as unknown as { rouletteSegments: Recor
 	.rouletteSegments;
 
 export const FG_WHEEL_MS = {
-	normal: { dim: 300, rise: 300, buttonTimeout: 5000, burst: 300, spin: 3900, settle: 360, fly: 300, flash: 300, hold: 900, sink: 300 },
+	normal: { dim: 300, rise: 300, buttonTimeout: 3000, burst: 300, spin: 3900, settle: 360, fly: 300, flash: 300, hold: 900, sink: 300 },
 	// Turbo shortens the entry, but retains a readable final braking run.
 	turbo: { dim: 120, rise: 200, buttonTimeout: 0, burst: 160, spin: 2900, settle: 340, fly: 280, flash: 300, hold: 500, sink: 250 },
 };
@@ -31,10 +31,10 @@ export const ROULETTE_MS = {
 
 /** Level colours, from the reference art: green, blue, red, purple. */
 export const ROULETTE_COLORS: Record<number, { base: number; dark: number; rim: number; text: number }> = {
-	1: { base: 0x1f7a4d, dark: 0x0f4a2e, rim: 0x5fe0a0, text: 0xf4ffd8 },
-	2: { base: 0x1f5d9e, dark: 0x0f335e, rim: 0x6cc4ff, text: 0xe8f6ff },
-	3: { base: 0x9e2a24, dark: 0x5e1410, rim: 0xff8a5c, text: 0xfff0e0 },
-	4: { base: 0x6a2c9e, dark: 0x3a145e, rim: 0xd38cff, text: 0xffe9ff },
+	1: { base: 0x577e93, dark: 0x231a3a, rim: 0x9bcbd7, text: 0xe8f6ff },
+	2: { base: 0x5a2a82, dark: 0x2a183d, rim: 0xac7bd3, text: 0xeee1f5 },
+	3: { base: 0xb3203a, dark: 0x41182d, rim: 0xe67391, text: 0xffe8ef },
+	4: { base: 0x9b7127, dark: 0x3e2b24, rim: 0xffd34e, text: 0xfff3c1 },
 };
 
 export const wheelState = $state({ held: 1 });
@@ -66,9 +66,19 @@ export function buildFgStrip(value: number, previous: number, length = 48) {
 	}
 	const resultIndex = length - 6;
 	strip[resultIndex] = value;
-	// never print the same value twice in a row
+	// never print the same value twice in a row. The result tile is fixed, so a
+	// clash with it is resolved on its neighbour instead (the old pass skipped
+	// the result index and left e.g. "8X 8X" under the pointer), and a nudged
+	// tile is stepped until it differs from both sides.
 	for (let i = 1; i < strip.length; i++) {
-		if (strip[i] === strip[i - 1] && i !== resultIndex) strip[i] = sorted[(sorted.indexOf(strip[i]) + 1) % sorted.length];
+		const j = i === resultIndex ? i - 1 : i;
+		if (strip[i] !== strip[i - 1]) continue;
+		const left = strip[j - 1];
+		const right = strip[j + 1];
+		let k = sorted.indexOf(strip[j]);
+		do k = (k + 1) % sorted.length;
+		while (sorted[k] === left || sorted[k] === right);
+		strip[j] = sorted[k];
 	}
 	return { strip, resultIndex };
 }

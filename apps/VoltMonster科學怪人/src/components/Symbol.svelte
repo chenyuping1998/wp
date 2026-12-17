@@ -5,6 +5,8 @@
 	import SymbolSprite from './SymbolSprite.svelte';
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import SymbolMeshWin from './SymbolMeshWin.svelte';
+	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
+	import { getContextApp } from 'pixi-svelte';
 	import { MESH_WINS, MESH_LANDS, S_LANDS } from '../game/meshWin';
 	import { untrack } from 'svelte';
 	import { getSymbolInfo } from '../game/utils';
@@ -40,7 +42,18 @@
 	const isWin = $derived(props.state === 'win');
 	// Symbols whose win is a deforming mesh (game/meshWin/*), the GoBananubis
 	// method. The rest keep GB100's win moves (SymbolWinAnim) until they get one.
-	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// A Blender-rendered act (the monster electrocuted, the potion poured out...) wins over the mesh move
+	// whenever its atlas is loaded; wp/tools/blender-fx/render_acts.py.
+	const app = getContextApp();
+	const isFlipWin = $derived(isWin && hasFlipWin(app.stateApp.loadedAssets, props.rawSymbol.name));
+	// Between spins IdleSheen may hand this tile its idle act: played over nothing else, then the tile is still again.
+	const idleAct = $derived.by(() => {
+		const act = stateGame.idleAct;
+		if (!act || props.state !== 'static' || act.reel !== props.reelIndex || act.row !== props.row) return null;
+		return hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name) ? act.key : null;
+	});
+	const endIdleAct = (key: number) => { if (stateGame.idleAct?.key === key) stateGame.idleAct = null; };
+	const isMeshWin = $derived(isWin && !isFlipWin && props.rawSymbol.name in MESH_WINS);
 	// The dynamite's landing is a mesh too (meshWin/landB.ts): the bundle hits
 	// and squashes, the fuse whips and fizzes. SymbolMeshWin plays any spec;
 	// this one reports the land complete instead of a win.
@@ -69,6 +82,12 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if idleAct !== null}
+		{#key idleAct}
+			<SymbolFlipWin symbolName={props.rawSymbol.name} idle oncomplete={() => endIdleAct(idleAct)} />
+		{/key}
+	{:else if isFlipWin}
+		<SymbolFlipWin symbolName={props.rawSymbol.name} {oncomplete} />
 	{:else if isMeshWin}
 		<SymbolMeshWin
 			{symbolInfo}

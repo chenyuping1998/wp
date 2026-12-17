@@ -125,9 +125,9 @@
   sfx_btn_general:'btn',sfx_btn_spin:'spin',
   sfx_reel_stop_1:'reel_stop_1',sfx_reel_stop_2:'reel_stop_2',sfx_reel_stop_3:'reel_stop_3',sfx_reel_stop_4:'reel_stop_4',sfx_reel_stop_5:'reel_stop_5',
   sfx_scatter_stop_1:'scatter_1',sfx_scatter_stop_2:'scatter_2',sfx_scatter_stop_3:'scatter_3',sfx_scatter_stop_4:'scatter_4',sfx_scatter_stop_5:'scatter_5',
-  sfx_multiplier_landing:'cat_land',sfx_winlevel_small:'win_small',sfx_scatter_win:'win_small',sfx_scatter_win_v2:'win_medium',sfx_superfreespin:'win_medium',
+  sfx_winlevel_small:'win_small',sfx_scatter_win:'win_small',sfx_scatter_win_v2:'win_medium',sfx_superfreespin:'win_medium',
   sfx_youwon_panel:'win_panel',sfx_winlevel_end:'win_cap',jng_intro_fs:'fg_intro',
-  sfx_wild_explode:'coin_land',sfx_multiplier_update:'coin_reset',sfx_anticipation_start:'btn',sfx_symbols_landing:'coin_land',sfx_royals_landing:'reel_stop_1',
+  sfx_wild_explode:'coin_land',sfx_multiplier_update:'coin_reset',sfx_anticipation_start:'btn',
  };
  type Playing={src:AudioBufferSourceNode;gain:GainNode};
  let ctx:AudioContext|null=null,master:GainNode|null=null,sfxBus:GainNode|null=null,musicBus:GainNode|null=null;
@@ -167,7 +167,11 @@
   soundPressGeneral:()=>void playCnSfx('btn',.5),soundPressBet:spin,
   soundBetMode:({betModeKey})=>void playBgm(betModeKey==='HOLDANDSPIN'?'freespin':'base'),
   soundMusic:({name})=>{if(name==='bgm_main')void playBgm('base');else if(name==='bgm_freespin')void playBgm('freespin');},
-  soundOnce:({name})=>{if(name==='sfx_btn_spin'){spin();return;}const n=spriteMap[name];if(n)void playCnSfx(n);},
+  soundOnce:({name})=>{
+   if(name==='sfx_btn_spin'){spin();return;}
+   const n=spriteMap[name];
+   if(n)void playCnSfx(n,name.startsWith('sfx_reel_stop_') ? 0.25 : 1);
+  },
   soundLoop:({name})=>{if(name==='sfx_bigwin_coinloop'&&!rollup){rollup=true;void playCnSfx('coin_shimmer',.4);void playCnLoop('win_rollup_loop',.55);}},
   soundStop:({name})=>{if(name==='sfx_bigwin_coinloop')endRollup();else if(name==='sfx_anticipation')stopCnLoop('reel_tension');else if(name==='bgm_main'||name==='bgm_freespin')stopBgm();},
   soundFade:({name})=>{if(name==='sfx_anticipation')stopCnLoop('reel_tension');},

@@ -1,0 +1,38 @@
+{
+ "pillar": {
+  "frames": 20,
+  "cols": 10,
+  "rows": 2,
+  "width": 128,
+  "height": 512,
+  "fps": 30,
+  "loop": false
+ },
+ "bloom": {
+  "frames": 18,
+  "cols": 6,
+  "rows": 3,
+  "width": 256,
+  "height": 256,
+  "fps": 30,
+  "loop": false
+ },
+ "pulse": {
+  "frames": 16,
+  "cols": 4,
+  "rows": 4,
+  "width": 256,
+  "height": 64,
+  "fps": 24,
+  "loop": true
+ },
+ "flare": {
+  "frames": 18,
+  "cols": 3,
+  "rows": 6,
+  "width": 512,
+  "height": 128,
+  "fps": 30,
+  "loop": false
+ }
+}

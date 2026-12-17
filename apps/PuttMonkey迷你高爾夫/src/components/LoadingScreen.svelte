@@ -1,124 +1,89 @@
 <script lang="ts">
-	import BgMotion from './BgMotion.svelte';
-	import { everyFrame } from '../game/frameLoop';
-	import { Graphics, Sprite } from 'pixi-svelte';
+	// THE LOADING PAGE (2026-11-22, user: 讀取頁參考吸血鬼的形式 — FangFrenzy's
+	// LoadingScreen): a poster instead of a pale wash (LoadingPoster: the course,
+	// the windmill turning, a veil, the golfer beside it), the wordmark on top, the
+	// grid and the cap under it, a themed loader (LoadingGauge: the ball rolls to
+	// the cup) and a line of play tips. Once loaded: the feature cards, press to
+	// continue, and the game's own transition as before.
+	import { onMount } from 'svelte';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
-
+	import { BODY_FONT } from '../game/fonts';
 	import { getContext } from '../game/context';
+	import config from '../game/config';
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import FeatureIntro from './FeatureIntro.svelte';
+	import LoadingPoster from './LoadingPoster.svelte';
+	import LoadingGauge from './LoadingGauge.svelte';
 
-	type Props = {
-		onloaded: () => void;
-	};
-
+	type Props = { onloaded: () => void };
 	const props: Props = $props();
 	const context = getContext();
+	const layout = $derived(context.stateLayoutDerived.mainLayout());
+	const portrait = $derived(layout.width / layout.height < 1.2);
 
 	let loadingType = $state<'start' | 'transition'>('start');
+	const ways = config.numRows.reduce((a, b) => a * b, 1);
+	const maxWin = config.betModes.base.max_win;
+	const TIPS = [
+		'EVERY GOLFER ON THE BOARD COLLECTS EVERY BALL',
+		'GOLDEN FLAGS START THE FREE SPINS',
+		'IN FREE SPINS, 4 / 8 / 12 GOLFERS ADD 10 MORE SPINS',
+		'EACH STEP UP TURNS 10, J AND Q INTO BALLS',
+		`${ways.toLocaleString()} WAYS, LEFT TO RIGHT`,
+	];
 
-	// Animate progress bar smoothly
-	let animatedProgress = $state(0);
+	let tick = $state(0), reducedMotion = $state(false), progress = $state(0);
+	onMount(() => {
+		const media = matchMedia('(prefers-reduced-motion: reduce)');
+		reducedMotion = media.matches;
+		const change = () => { reducedMotion = media.matches; };
+		media.addEventListener('change', change);
+		const timer = setInterval(() => { tick += 1; }, 40);
+		return () => { clearInterval(timer); media.removeEventListener('change', change); };
+	});
 	$effect(() => {
 		const target = context.stateApp.loaded ? 100 : 80;
-		const interval = everyFrame(() => {
-			if (animatedProgress < target) {
-				animatedProgress = Math.min(animatedProgress + 1.3, target);
-			} else {
-				interval();
-			}
-		});
-		return () => interval();
+		const timer = setInterval(() => {
+			progress = Math.min(target, progress + 2);
+			if (progress >= target) clearInterval(timer);
+		}, 25);
+		return () => clearInterval(timer);
 	});
-
-	// The same bilingual painted sign stays on both loading and feature pages.
-	const logoWidth = $derived(Math.min(context.stateLayoutDerived.mainLayout().width * 0.82, 680));
-
-	// the 16:9 plate fills the screen at its own aspect, cropped about the centre
-	// (see Background.svelte) — sized straight to the layout it was squeezed in
-	// portrait
-	const bgCover = $derived(
-		Math.max(context.stateLayoutDerived.mainLayout().width / 1920, context.stateLayoutDerived.mainLayout().height / 1080),
-	);
+	const tipTime = $derived(tick * 40);
+	const tipIndex = $derived(Math.floor(tipTime / 3400) % TIPS.length);
+	const tipAlpha = $derived(reducedMotion ? 1 : Math.min(1, (tipTime % 3400) / 300, (3400 - (tipTime % 3400)) / 300));
+	const logoWidth = $derived(Math.min(layout.width * (portrait ? 0.86 : 0.56), 640));
+	const textStyle = (size: number) => ({
+		fontFamily: BODY_FONT, fontSize: size, fontWeight: '700' as const, letterSpacing: 2, fill: 0xfff4dc,
+		stroke: { color: 0x1b2a22, width: 4, join: 'round' as const }, align: 'center' as const,
+		wordWrap: true, wordWrapWidth: layout.width * 0.75,
+	});
 </script>
 
-<!-- Go Bananas jungle-commando branded loading screen -->
 <FadeContainer show={loadingType === 'start'}>
-	<MainContainer>
-		<!-- Background image (山水 theme) -->
-		<Sprite
-			key="gbBgBase"
-			anchor={0.5}
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.5}
-			width={1920 * bgCover}
-			height={1080 * bgCover}
-		/>
-		<!-- the plate's sails and rays are cut out of it now: put them back, turning -->
-		<BgMotion
-			kind="base"
-			x={context.stateLayoutDerived.mainLayout().width * 0.5 - 960 * bgCover}
-			y={context.stateLayoutDerived.mainLayout().height * 0.5 - 540 * bgCover}
-			width={1920 * bgCover}
-			height={1080 * bgCover}
-		/>
-
-		<!-- Pale wash preserves the light comic palette behind the sign. -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				g.beginFill(0xfaf6e9, 0.24);
-				g.drawRect(0, 0, w, h);
-				g.endFill();
-
-				g.beginFill(0xfaf6e9, 0.16);
-				g.drawRect(0, h * 0.72, w, h * 0.28);
-				g.endFill();
-			}}
-		/>
-
-		{#if !context.stateApp.loaded}
-		<Sprite key="v8LogoBoard" anchor={0.5}
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.16}
-			width={logoWidth} height={logoWidth * 0.375} />
-		{/if}
-	</MainContainer>
+	<LoadingPoster heroAspect={0.6106} showHero={!context.stateApp.loaded} {reducedMotion} />
+	{#if !context.stateApp.loaded}
+		<MainContainer>
+			<Sprite key="v8LogoBoard" anchor={0.5} x={layout.width * 0.5} y={layout.height * (portrait ? 0.14 : 0.15)} width={logoWidth} height={logoWidth * 0.375} />
+			<Text text={`${config.numReels}×${config.numRows[0]} · ${ways.toLocaleString()} WAYS · MAX WIN ${maxWin.toLocaleString()}×`} anchor={0.5}
+				x={layout.width * 0.5} y={layout.height * (portrait ? 0.14 : 0.15) + logoWidth * 0.21} style={textStyle(portrait ? 17 : 15)} />
+		</MainContainer>
+	{/if}
 </FadeContainer>
 
-<!--
-	Loading bar, house style (Hacksaw transcription §1, 2026-10-06): one thin
-	bar under the title in the game's one accent on a black track, and nothing
-	else — no percentage, no tips carousel, no strapline. The backdrop above is
-	the base plate darkened, which is the same art as the cover.
-	Hacksaw: 400x25 at 1920 wide, about 145px under the logo at 1080 high.
--->
 <FadeContainer show={loadingType === 'start' && !context.stateApp.loaded}>
 	<MainContainer>
-		<Graphics
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.16 + logoWidth * 0.24}
-			draw={(g) => {
-				const barWidth = Math.min(400, context.stateLayoutDerived.mainLayout().width * 0.6);
-				const barHeight = Math.max(8, barWidth / 16);
-				g.clear();
-				g.rect(-barWidth / 2, -barHeight / 2, barWidth, barHeight);
-				g.fill({ color: 0x2c5c4d, alpha: 1 });
-				const fillWidth = (barWidth * animatedProgress) / 100;
-				if (fillWidth > 0) {
-					g.rect(-barWidth / 2, -barHeight / 2, fillWidth, barHeight);
-					g.fill({ color: 0xc5994b, alpha: 1 });
-				}
-			}}
-		/>
+		<Container x={layout.width * 0.5} y={layout.height * (portrait ? 0.5 : 0.62)}>
+			<LoadingGauge theme="putt" label="LINING UP THE PUTT" {progress} {reducedMotion} x={0} y={0} />
+			<Text text={TIPS[tipIndex]} anchor={0.5} y={104} alpha={tipAlpha} style={textStyle(14)} />
+		</Container>
 	</MainContainer>
 </FadeContainer>
 
-<!-- feature card: takes the screen once the bar fills -->
+<!-- feature card: takes the screen once loaded -->
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
 	<FeatureIntro />
 </FadeContainer>
@@ -129,18 +94,9 @@
 </FadeContainer>
 
 <!--
-	Transition between the loading screen and the game.
-
-	The handover fires on `oncover` as well as `oncomplete`: `oncover` is the
-	frame the blast has gone fully white, so the loading screen is torn down and
-	the game put up behind a screen showing nothing but flash. Handing over only
-	on `oncomplete` meant the flash cleared to reveal the loading screen for a
-	beat before the game appeared.
-
-	`onloaded` unmounts this whole component, which takes the animation with it,
-	so in practice `oncomplete` never fires — the flash vanishes along with the
-	loading screen and the game is already behind it. It stays wired as a safety
-	net for the day the handover stops unmounting.
+	Transition between the loading screen and the game: the handover fires on
+	`oncover` (the frame the blast is fully white) as well as `oncomplete`, so the
+	loading screen is never revealed again behind a clearing flash.
 -->
 <FadeContainer show={loadingType === 'transition'}>
 	<TransitionAnimation oncover={props.onloaded} oncomplete={props.onloaded} />

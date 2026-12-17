@@ -1,5 +1,5 @@
 // Dumps the cast figure's REAL posed geometry (spine-core, physics included,
-// `flutter` on track 1 as Mascot.svelte plays it) for design/render_cast_frames.py
+// action-owned costume follow-through) for design/render_cast_frames.py
 // to rasterize — the only way to SEE seams and tears offline, which
 // check_cast_flow's area numbers cannot show.
 //
@@ -34,7 +34,6 @@ const state = new core.AnimationState(new core.AnimationStateData(data));
 const setup = anim === 'setup';
 if (!setup) {
 	state.setAnimation(0, anim, anim === 'idle');
-	state.setAnimation(1, 'flutter', true);
 }
 s.setToSetupPose();
 s.updateWorldTransform(core.Physics.reset);

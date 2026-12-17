@@ -54,6 +54,13 @@ setUiTheme({
 	// does not belong beside the control pressed every few seconds.
 	buyBonusOnRail: false,
 
+	// 2026-12-12 club backdrop: the band corner (bass + drum kit) stands in the
+	// left band and the mirror ball hangs above it. The record sits smaller in the
+	// gap between them, right of the bass neck, so both stay in sight.
+	buyBonusRailScale: 1.7,
+	buyBonusYFraction: 0.355,
+	buyBonusRailOffsetX: 50,
+
 	// 20% smaller than the template default. The whole control, not just the
 	// picture: box, hit area, plate and label together.
 	buyBonusButtonScale: 0.9,
@@ -487,3 +494,7 @@ if (skin === 'print') {
 // <ModalMessage /> in ui/Modals.svelte — without that the press would raise a
 // modal this app does not render.
 stateConfig.explainInsufficientBalance = true;
+
+// 12-11：選單改成 Gumbo Gusher 式小面板（MenuPanel.svelte，造型在該檔 LOOK）
+import MenuPanel from '../components/ui/MenuPanel.svelte';
+setUiTheme({ customMenu: MenuPanel });

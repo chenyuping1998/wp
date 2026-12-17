@@ -13,6 +13,7 @@
 | 各款 CC0 原始錄音 | `wp/library/sounds/cc0-raw/` | 121 個原始錄音，從各款 `design/source/*_audio` 收來、已去重（`build_raw_pool.py`） | CC0，可出貨 | 真樂器單音（VCSL、VSCO-2-CE）、75 支碎裂撞擊、實錄 foley |
 | Lumina SFX | `wp/library/sounds/lumina-sfx/` | 2,882 個**程式化音效配方**（TypeScript）＋離線渲染引擎（Node 22），要渲染才有 WAV／Opus | 引擎 MIT；音效庫是 Lumina Open Game Audio License 1.0：**渲染出來的音效可放進遊戲出貨**、不用署名；**不能把整包或一批渲染音檔當音效包再散布**；443 段錄音素材全是 CC0 | 爆炸／雷電／撞擊／whoosh／轉場、介面 tactile、天氣環境音；能調 punch／size／space／pitch 做出不同款不同音色 |
 | Effekseer | `wp/library/Effekseer/` | 粒子特效引擎原始碼（C++/C#）＋範例 `.efkproj`＋177 張範例貼圖 PNG | 本體 MIT；範例貼圖 CC0（希望標註 Effekseer 與投稿者），**貼圖可出貨** | 只拿**貼圖**：魔法陣、冰柱、雷電、水晶、火焰、風線、光弧、集中線……在 pixi 用 Sprite／FxSheet 重做動作 |
+| **pixelfx** | `wp/library/pixelfx/` | 244 種像素特效與角色招式，每種一支 JS；`tools/render.mjs <分類>/<名稱> --sheet` 輸出透明圖集＋Aseprite JSON；吃 `palette` 換色；附 Claude skill 做新特效 | MIT（Patch、Hugo Duprez），**可出貨**；`gallery/fonts` 的 Patch Pixel 字型不在 MIT 內、不能用 | 像素風款的主力特效：火、爆炸、打擊、刀光、寶箱、升級、轉場、小生物（Loot Knight 第一個用，清單見 `proposals/LootKnight像素地城/LOOTKNIGHT_素材庫盤點.md`） |
 | Ink Studio | `wp/library/ink-studio/` | JavaScript 工具包（Node CLI＋WebGL2／WebGPU 瀏覽器渲染），無相依套件 | MIT，程式碼可用（要保留授權聲明） | **50 種全螢幕轉場 shader**、光暈／重打光／水面倒影等特效配方、粒子與風場；本體是 SDF 雕刻＋像素風高斯點雲 |
 | Hacksaw 角色動態參考包 | `E:\stake\hacksaw-character-motion\` | Claude skill＋Python 工具＋Spine 3.8/4.x 播放器＋235 隻角色動作包 | **研究用、不出貨**（`rig/PROVENANCE.md`）；其中 #7 香蕉猴骨架是自家的、可出貨 | 選角色姿勢、寫角色美術需求單、量動作節奏表、看原版動作套在我們的圖上 |
 | PP Sweet Loot 拆解 | `wp/.claude/skills/slot-motion-recipes/` | skill 文件＋逐格表圖庫＋拆解腳本 | 研究用（量出的數字可用，素材不出貨） | 獎圖待機／中獎／破框、人物 Spine、背景、過場的節奏與做法 |
@@ -30,6 +31,7 @@
   - 塗鴉猴：NextSoft `Shock_wave001`（放射集中線）、AndrewFM `actionlines`（轉輪速度線）
   - 夜博物館：NextSoft `MagicCircle1`、`Shock_wave_ring001`，Pierre `Glass`（金箔）、Pierre02 `Line1`（轉輪光痕）
   - 維京：NextSoft `Icicle001`、`Thunder10`、`Crystal001`，Pierre02 `Line_2`（風線）、Pierre01 `Fire`（卡通火舌）
+  - 飛碟：NextSoft `Sonic_wave_ring005`（繞圓成中獎電波環）、AndrewFM `Shock_wave_ring002`（繞圓成落地衝擊環）；另用自家 neon 連線風格（`build_saucer_winsignal.py`）
 - **陷阱**：Pierre01 `Wind.png` 是旋渦不是風；LA 格式的圖亮度在 L、透明在 A，要相乘。
 
 ### Ink Studio（`wp/library/ink-studio/`，2026-11-27 拉）

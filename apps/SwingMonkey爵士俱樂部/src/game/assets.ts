@@ -1,4 +1,50 @@
+const jazzSymbolAct = (atlas: string, skeleton: string) => ({
+	type: 'spine' as const,
+	src: { atlas, skeleton, scale: 1 },
+	preload: true,
+});
+
 export default {
+	// the drawn symbol acts (game/symbolFrameAct.ts, design/逐格_20261205)
+	symFrameH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h1.webp', import.meta.url).href, preload: true },
+	symFrameH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h2.webp', import.meta.url).href, preload: true },
+	symFrameH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h3.webp', import.meta.url).href, preload: true },
+	symFrameH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h4.webp', import.meta.url).href, preload: true },
+	symFrameW: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/w.webp', import.meta.url).href, preload: true },
+	symFrameS: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/s.webp', import.meta.url).href, preload: true },
+	// the bandleader's hand-drawn cheer and finale (components/CastDrawn.svelte)
+	castDrawnRest: { type: 'sprite', src: new URL('../../assets/sprites/castDrawn/rest.webp', import.meta.url).href, preload: true },
+	castDrawn_cheer: { type: 'sprite', src: new URL('../../assets/sprites/castDrawn/cheer.webp', import.meta.url).href, preload: true },
+	castDrawn_jazzFinale: { type: 'sprite', src: new URL('../../assets/sprites/castDrawn/jazzFinale.webp', import.meta.url).href, preload: true },
+	// the club's moving props, band and mirror-ball cels (components/ClubProps.svelte)
+	clubBase: { type: 'sprite', src: new URL('../../assets/sprites/clubProps/club_base.webp', import.meta.url).href, preload: true },
+	clubFeature: { type: 'sprite', src: new URL('../../assets/sprites/clubProps/club_feature.webp', import.meta.url).href, preload: true },
+	symFrameP: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/p.webp', import.meta.url).href, preload: true },
+	gbH1Act: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/h1_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/h1_acts.json', import.meta.url).href,
+	),
+	gbH2Act: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/h2_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/h2_acts.json', import.meta.url).href,
+	),
+	gbH3Act: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/h3_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/h3_acts.json', import.meta.url).href,
+	),
+	gbH4Act: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/h4_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/h4_acts.json', import.meta.url).href,
+	),
+	gbWAct: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/w_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/w_acts.json', import.meta.url).href,
+	),
+	gbSAct: jazzSymbolAct(
+		new URL('../../assets/sprites/sushiSymbols/s_acts.atlas', import.meta.url).href,
+		new URL('../../assets/sprites/sushiSymbols/s_acts.json', import.meta.url).href,
+	),
+
 	v8Ray:{type:'sprite',src:new URL('../../assets/sprites/sushiV8/ray.png',import.meta.url).href,preload:true},
 	v8Particle0:{type:'sprite',src:new URL('../../assets/sprites/sushiV8/particle_0.png',import.meta.url).href,preload:true},
 	v8Particle1:{type:'sprite',src:new URL('../../assets/sprites/sushiV8/particle_1.png',import.meta.url).href,preload:true},

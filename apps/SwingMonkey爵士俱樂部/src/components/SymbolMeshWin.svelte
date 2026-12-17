@@ -31,7 +31,7 @@
 	 * No light: a screenprint has none (ART_BRIEF.md §0).
 	 */
 	import { Mesh, MeshGeometry, Sprite, Container, Rectangle, Text, Texture, Matrix, Graphics as InkGraphics } from 'pixi.js';
-	import { Graphics, getContextApp, getContextParent } from 'pixi-svelte';
+	import { Graphics, getContextApp, getContextParent, SpineProvider, type LoadedSpine } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBetDerived } from 'state-shared';
 	import { onMount } from 'svelte';
@@ -45,6 +45,7 @@
 	import { drawInstrumentAccents } from '../game/meshWin/instrumentAccents';
 	import { writePerformanceAffine } from '../game/meshWin/performanceAffine';
 	import ImpactDust from './ImpactDust.svelte';
+	import SymbolSpineClock from './SymbolSpineClock.svelte';
 	import { getContext } from '../game/context';
 	import { planPhrase, claimPhrase } from '../game/jazzBand';
 
@@ -71,6 +72,11 @@
 	const parent = getContextParent();
 	const context = getContext();
 	const spec = props.spec ?? MESH_WINS[props.symbolName];
+	const actAsset = 'gb' + spec.symbol + 'Act';
+	const hasWinSpine = $derived(
+		!props.spec && !!(app.stateApp.loadedAssets?.[actAsset] as LoadedSpine | undefined)?.findAnimation('win'),
+	);
+	let seekWinSpine: ((seconds: number) => void) | undefined;
 
 	const SHADOW_ALPHA = 0.35, SHADOW_SPREAD = 0.12, SHADOW_DROP = 3;
 	// SymbolWinAnim's frame: an ink-red keyline under a paper one
@@ -147,7 +153,11 @@
 		};
 		// completion and the landing are on TIMERS, not the frame loop: rAF stops
 		// in a hidden tab, and the board awaits the completion to move on
-		const done = setTimeout(() => props.oncomplete?.(), plan ? plan.totalMs : spec.durationMs / speed);
+		let drawFinalFrame: (() => void) | undefined;
+		const done = setTimeout(() => {
+			drawFinalFrame?.();
+			props.oncomplete?.();
+		}, plan ? plan.totalMs : spec.durationMs / speed);
 		const land = setTimeout(() => (dust = !props.spec && !playingInstrument), realAt(spec.landMs));
 		const clearTimers = () => {
 			clearTimeout(done);
@@ -181,7 +191,7 @@
 		// Printed ink notes answer the actual instrument hits. They live in the
 		// subject canvas, so every winning copy follows its own cell; idle and land
 		// acts do not emit them. Keep them outside the instrument's main silhouette.
-		const beats = props.spec ? [] : (JAZZ_HITS[spec.symbol] ?? []);
+		const beats = props.spec || hasWinSpine ? [] : (JAZZ_HITS[spec.symbol] ?? []);
 		const origin = noteOrigins[spec.symbol] ?? [128, 90];
 		const notes = beats.map((_, i) => {
 			const note = new Text({
@@ -200,9 +210,9 @@
 		parent.parent.addChild(root);
 
 		let finalFrameDrawn = false;
-		const tick = () => {
+		const draw = (t: number) => {
 			if (finalFrameDrawn) return;
-			const t = Math.min(spec.durationMs, actAt(performance.now() - started));
+			seekWinSpine?.(t / 1000);
 			const pose = spec.pose(rig, t);
 			skin(rig, pose, spec.feetY, positions);
 			geometry.getBuffer('aPosition').update();
@@ -211,7 +221,7 @@
 			effectMatrix.set(affine[0], affine[1], affine[2], affine[3], affine[4], affine[5]);
 			effects.setFromMatrix(effectMatrix);
 			ink.clear();
-			if (!props.spec) drawInstrumentAccents(ink, spec.symbol, t);
+			if (!props.spec) drawInstrumentAccents(ink, spec.symbol, t, !hasWinSpine);
 			notes.forEach((note, i) => {
 				const age = noteProgress(t, beats[i], spec.durationMs);
 				if (age === null) { note.alpha = 0; return; }
@@ -234,6 +244,8 @@
 			}
 			finalFrameDrawn = t >= spec.durationMs;
 		};
+		const tick = () => draw(Math.min(spec.durationMs, actAt(performance.now() - started)));
+		drawFinalFrame = () => draw(spec.durationMs);
 		tick();
 		const ticker = app.stateApp.pixiApplication?.ticker;
 		ticker?.add(tick);
@@ -249,6 +261,12 @@
 		};
 	});
 </script>
+
+{#if hasWinSpine}
+	<SpineProvider key={actAsset} height={SYMBOL_SIZE * props.symbolInfo.sizeRatios.height} x={props.x ?? 0} y={props.y ?? 0} zIndex={1}>
+		<SymbolSpineClock clip="win" connect={(next) => (seekWinSpine = next)} />
+	</SpineProvider>
+{/if}
 
 {#if props.showWinFrame ?? true}
 	<!-- the pay frame round the cell: still, like the card under it -->

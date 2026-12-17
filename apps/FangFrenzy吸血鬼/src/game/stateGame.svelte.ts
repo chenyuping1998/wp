@@ -1,4 +1,5 @@
 import _ from 'lodash';
+import { musicClock } from './musicClock';
 import type { Tween } from 'svelte/motion';
 
 import { stateBet } from 'state-shared';
@@ -59,6 +60,34 @@ const REEL_STOP_SOUNDS = [
 	'sfx_reel_stop_5',
 ] as const;
 
+/**
+ * 2026-12-12 (user: the sounds must sit on the beat — reel stops, wins, the count's moves): the reels STOP on the
+ * BGM's eighth notes. The engine's stop schedule (utils-slots reelStopSchedule) lands reel k at firstMs + k·gapMs
+ * after the slide starts; the reveal handler starts the slide on an eighth (bookEventHandlerMap toGrid), the gap is
+ * one eighth of the music that is playing (a third of the 6/8 dotted-quarter pulse: .20 s base, .167 s free
+ * spins, .187 s hold & spin) and the reel speed is set so one cell takes a sixth of that gap — the engine rounds the
+ * travel to whole cells, and whole cells are then whole sixths of an eighth, so the rounding never pulls a stop off
+ * the grid. The stop click (sfx_reel_stop_n) plays from onReelStopping, so picture and sound hit the beat together.
+ * Without music (no audio yet) the base timings are left alone; turbo (SPIN_OPTIONS_FAST) is never scheduled.
+ */
+const onTheBeat = <T extends { reelSpinSpeed: number }>(base: T) => {
+	const beat = musicClock.beat();
+	if (!beat) return base;
+	const gapMs = (beat / 3) * 1000;
+	// 12-12 with reel FX v1: its table (first stop 260 ms, then every 235 ms) moves onto the grid — the first stop at
+	// the first eighth after 260 ms (two eighths: .40 s base), then one per eighth; the v1 speed (34 ms a cell) is
+	// almost exactly a sixth of the base eighth already
+	const first = (reelFxV1Schedule(base)?.firstMs ?? gapMs * 3);
+	const speed = SYMBOL_SIZE / (gapMs / 6);
+	return {
+		...base,
+		reelSpinSpeed: speed,
+		...('reelSpinSpeedBeforeBounce' in base ? { reelSpinSpeedBeforeBounce: speed } : {}),
+		reelStopSchedule: { firstMs: Math.ceil(first / gapMs) * gapMs, gapMs },
+	};
+};
+const reelFxV1Schedule = (o: object) => (o as { reelStopSchedule?: { firstMs: number; gapMs: number } }).reelStopSchedule;
+
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 	const reel = createReelForSpinning({
 		reelIndex,
@@ -109,13 +138,14 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		// 'fast' and every other mode obeys it. The hold-and-spin round does not —
 		// it is a reveal the player is meant to read cell by cell, and at turbo
 		// speed the three respins were over before that was possible.
-		if (stateGame.gameType === 'holdandspin') return SPIN_OPTIONS_HOLDANDSPIN;
+		if (stateGame.gameType === 'holdandspin') return onTheBeat(SPIN_OPTIONS_HOLDANDSPIN);
 		// Also before spinType, and for the same reason. The free game asks for a
 		// NORMAL spin even in turbo (see the reveal handler), so keying its profile
 		// off spinType would have handed it the base-game timings — turbo would
 		// have had no effect in the feature at all rather than too much.
+		// turbo keeps reel FX v1's own quick table (half the base gaps), off the beat
 		if (stateGame.gameType === 'freegame' && stateBet.isTurbo) return SPIN_OPTIONS_TURBO_FREEGAME;
-		if (reel.reelState.spinType !== 'fast') return SPIN_OPTIONS_DEFAULT;
+		if (reel.reelState.spinType !== 'fast') return onTheBeat(SPIN_OPTIONS_DEFAULT);
 		return SPIN_OPTIONS_FAST;
 	};
 
@@ -145,6 +175,8 @@ export const stateGame = $state({
 	// inside Board, because the dimming has to sit BETWEEN the resting tiles and
 	// the winning ones — see WinScrim for why that could not stay in WinWays.
 	winLitCells: null as string[] | null,
+	// The one settled tile playing its idle act right now (IdleSheen picks it, Symbol plays it), or null.
+	idleAct: null as { reel: number; row: number; key: number } | null,
 
 
 	// hold and spin: coins stuck to the board, evaluated at the end of the round

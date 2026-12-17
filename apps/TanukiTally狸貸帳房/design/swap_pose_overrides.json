@@ -1,0 +1,4 @@
+{
+ "static/assets/castSpine43/miner/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big moves (src/game/castDrawn.ts + castDrawnData.ts, 2026-12-02): the rig's parts are hidden while a drawing is registered for the clip"},
+ "static/assets/castSpine43/teller/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big moves (src/game/castDrawn.ts + castDrawnData.ts, 2026-12-02): the rig's parts are hidden while a drawing is registered for the clip"}
+}

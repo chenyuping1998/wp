@@ -48,6 +48,8 @@ for (const [name, spec] of Object.entries(MESH_ALL)) {
 	const loop = loops.has(spec.symbol);
 	// each part followed by a point 20px out along its own axis
 	const tracks = rig.bones.map((b) => ({ name: b.name, x: [], y: [] }));
+	const spinner = spec.spinner ? { name: 'separate-rotor', x: [], y: [] } : null;
+	if (spinner) tracks.push(spinner);
 	for (let i = 0; i <= n; i++) {
 		const pose = spec.pose(rig, (i / RATE) * 1000);
 		rig.bones.forEach((b, k) => {
@@ -55,6 +57,11 @@ for (const [name, spec] of Object.entries(MESH_ALL)) {
 			tracks[k].x.push(f.x);
 			tracks[k].y.push(f.y);
 		});
+		if (spinner) {
+			const angle = (spec.spinner.turn((i / RATE) * 1000) + pose.rigid.rot) * Math.PI / 180;
+			spinner.x.push(pose.rigid.dx + Math.cos(angle) * 65);
+			spinner.y.push(pose.rigid.dy + Math.sin(angle) * 65);
+		}
 	}
 	const events = [spec.landMs, spec.hitMs, ...(spec.events ?? [])].filter((t) => t >= 0 && t < spec.durationMs).map((t) => t / 1000);
 	const issues = [];

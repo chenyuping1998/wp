@@ -127,6 +127,26 @@ export default {
 	gbL4Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l4_shadow.png',import.meta.url).href,preload:true},
 	gbL5Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l5_shadow.png',import.meta.url).href,preload:true},
 
+	// the loading poster's character (2026-11-22, LoadingPoster.svelte)
+	loadingPosterHero: { type: 'sprite', src: new URL('../../assets/sprites/puttLoading/poster_hero.webp', import.meta.url).href, preload: true },
+	// the drawn symbol acts (2026-12-05, game/symbolFrameAct.ts; design/圖騰逐格_20261205). They replace the
+	// Blender acts of 2026-11-22 (symWin*/symIdle*, kept in design/source/_before_20261205/symbolActs).
+	symFrameH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h1.webp', import.meta.url).href, preload: true },
+	symFrameH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h2.webp', import.meta.url).href, preload: true },
+	symFrameH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h3.webp', import.meta.url).href, preload: true },
+	symFrameH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/h4.webp', import.meta.url).href, preload: true },
+	symFrameW: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/w.webp', import.meta.url).href, preload: true },
+	symFrameS: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/s.webp', import.meta.url).href, preload: true },
+	symFrameP: { type: 'sprite', src: new URL('../../assets/sprites/symbolFrames/p.webp', import.meta.url).href, preload: true },
+	// the ways win light (wp/library/wins/ways; game/winLight.ts, 2026-11-22)
+	waysPillarCore: { type: 'sprite', src: new URL('../../assets/sprites/winWays/pillar_core.webp', import.meta.url).href, preload: true },
+	waysPillarGlow: { type: 'sprite', src: new URL('../../assets/sprites/winWays/pillar_glow.webp', import.meta.url).href, preload: true },
+	waysBloomCore: { type: 'sprite', src: new URL('../../assets/sprites/winWays/bloom_core.webp', import.meta.url).href, preload: true },
+	waysBloomGlow: { type: 'sprite', src: new URL('../../assets/sprites/winWays/bloom_glow.webp', import.meta.url).href, preload: true },
+	waysPulseCore: { type: 'sprite', src: new URL('../../assets/sprites/winWays/pulse_core.webp', import.meta.url).href, preload: true },
+	waysPulseGlow: { type: 'sprite', src: new URL('../../assets/sprites/winWays/pulse_glow.webp', import.meta.url).href, preload: true },
+	waysFlareCore: { type: 'sprite', src: new URL('../../assets/sprites/winWays/flare_core.webp', import.meta.url).href, preload: true },
+	waysFlareGlow: { type: 'sprite', src: new URL('../../assets/sprites/winWays/flare_glow.webp', import.meta.url).href, preload: true },
 	gbSymbolPaper: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/sushiV8/symbol_paper.png', import.meta.url).href,
@@ -536,14 +556,9 @@ export default {
 	// The two cast figures on one skeleton: the Chef (base game) and the
 	// Lookout (free spins). Cut by design/cut_cast_layers.py, rigged by
 	// design/generate_monkey_spine.mjs with CAST=mg / CAST=fg.
-	gbBandit: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/sushiMaster/monkey.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/sushiMaster/monkey.json', import.meta.url).href,
-			scale: 1,
-		},
-	},
+	// gbBandit (the golfer, sushiMaster) is no longer loaded: since 2026-12-04 he
+	// plays from baked frames (components/GolferFrames.svelte, design/frames/).
+	// The skeleton stays in static/ as the source the frames are baked from.
 	gbLookout: {
 		type: 'spine',
 		src: {

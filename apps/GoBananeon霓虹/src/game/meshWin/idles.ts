@@ -21,14 +21,14 @@
  * frame (`quiet`) — it plays under the board's mask, where additive light
  * draws nothing, and it must read as life, not as a win the player did not get.
  */
-import { bump, flick, restPose, type MeshWinSpec, type Pose, type Rig } from './meshRig';
+import { bump, flick, restPose, track, type MeshWinSpec, type Pose, type Rig } from './meshRig';
 import { H1, H2, H3, H4, W, S, L1, L2, L3, L4, L5 } from './neonSymbols';
 
 const bone = (rig: Rig, pose: Pose, name: string) => pose.bones[rig.bones.findIndex((b) => b.name === name)];
 
-const idle = (spec: MeshWinSpec, ms: number, act: (rig: Rig, pose: Pose, t: number) => void): MeshWinSpec => ({
+const idle = (spec: MeshWinSpec, ms: number, act: (rig: Rig, pose: Pose, t: number) => void, tag = 'idle'): MeshWinSpec => ({
 	...spec,
-	symbol: `${spec.symbol}:idle`,
+	symbol: `${spec.symbol}:${tag}`,
 	durationMs: ms,
 	// no dust, no burst: both fire past the end, and the component clears its
 	// timers when the act unmounts
@@ -109,6 +109,32 @@ export const MESH_IDLES: Record<string, MeshWinSpec> = {
 		bunch.angle = 1.4 * flick(t, 60, 2.2, 3);
 		bone(rig, pose, 'stem').angle = 5 * flick(t, 120, 4, 4.5);
 	}),
+	// THE SCATTER AFTER IT LANDS (user 2026-11-15: 「sc 就算沒中，他出現之後還是要有一些動作才有趣」).
+	// Not picked by the director (no weight): Symbol.svelte plays 'S:after' once as soon as the Scatter has
+	// settled on its stopped reel, then 'S:wait' a few times with growing rests while it stays there, and then
+	// leaves it to the director. Inside the rig's limits (neonSymbols.ts S: bunch 3, stem 8).
+	'S:after': idle(S, 1500, (rig, pose, t) => {
+		// "I'm here": a crouch, a hop, a squashy landing, then two sways to the club's beat, the stem
+		// flicking a beat behind each, and still
+		const bunch = bone(rig, pose, 'bunch');
+		const air = track(t, [[0, 0], [90, 0], [300, 1, 'out'], [420, 1], [560, 0, 'in']]);
+		bunch.dy = -3.2 * air;
+		bunch.along = track(t, [[0, 1], [90, 0.955, 'out'], [220, 1.03, 'out'], [420, 1], [560, 1], [610, 0.95, 'out'], [760, 1.015], [880, 1]]);
+		bunch.across = track(t, [[0, 1], [90, 1.04, 'out'], [220, 0.98, 'out'], [420, 1], [560, 1], [610, 1.045, 'out'], [880, 1]]);
+		const sway = track(t, [[0, 0], [620, 0], [800, 1], [1000, -1], [1200, 0.35], [1400, 0]]);
+		bunch.angle = 2.4 * sway;
+		bone(rig, pose, 'stem').angle = 5 * track(t, [[0, 0], [200, 0], [330, 1, 'out'], [560, -0.6], [700, 0], [860, 0.9], [1060, -0.8], [1260, 0.3], [1460, 0]]);
+	}, 'after'),
+	'S:wait': idle(S, 1050, (rig, pose, t) => {
+		// waiting for the next one: two bounces on the beat, squash and stretch, the stem answering
+		const beat = thump(t, 180) + thump(t, 560);
+		const bunch = bone(rig, pose, 'bunch');
+		bunch.along = 1 - 0.035 * beat;
+		bunch.across = 1 + 0.025 * beat;
+		bunch.dy = -1.6 * (bump(t, 260, 470) + bump(t, 640, 860));
+		bunch.angle = 1.2 * (bump(t, 200, 560) - bump(t, 560, 940));
+		bone(rig, pose, 'stem').angle = 4 * (flick(t, 230, 3.5, 5) + flick(t, 610, 3.5, 5));
+	}, 'wait'),
 	...Object.fromEntries(
 		[L1, L2, L3, L4, L5].map((spec, i) => [
 			spec.symbol,

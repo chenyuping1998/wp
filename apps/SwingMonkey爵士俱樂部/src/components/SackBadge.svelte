@@ -18,6 +18,7 @@
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { NUMBER_FONT } from '../game/fonts';
 	import { SYMBOL_SIZE } from '../game/constants';
+	import type { PointFrame } from '../game/symbolFrameAct';
 
 	// Print the value on the record's centre label, the label painted in the
 	// value's tier colour. The label, measured on sushiSymbols/p.png (512 art,
@@ -39,6 +40,12 @@
 		spin?: number;
 		/** 0..1, the spin marks' opacity (eased in and out by the caller) */
 		spinAlpha?: number;
+		/**
+		 * the drawn act's label (game/symbolFrameAct.ts badgeAt): where the
+		 * record's label is in the drawing showing, in the 256 canvas that spans
+		 * the art, and how much it is squashed, so the value rides the hop
+		 */
+		frame?: PointFrame;
 	};
 	const props: Props = $props();
 	const value = $derived(String(props.prize));
@@ -50,6 +57,10 @@
 	// the black disc, measured the same way: about (260, 252.8), semi-axes
 	// 230.9 × 170.3, major axis 40.9° clockwise
 	const DISC = { x: (260 - 256) * U, y: (252.8 - 256) * U, r: 230.9 * U, k: 170.3 / 230.9, rot: (40.9 * Math.PI) / 180 };
+	// the drawn label's move: its centre's shift, and a squash about the label
+	const drawnDx = $derived(props.frame ? ((props.frame.x - 128) / 256) * art : 0);
+	const drawnDy = $derived(props.frame ? ((props.frame.y - 128) / 256) * art : 0);
+	const drawnScale = $derived({ x: props.frame?.sx ?? 1, y: props.frame?.sy ?? 1 });
 	const spinning = $derived(props.spin !== undefined && (props.spinAlpha ?? 1) > 0.01);
 	const arc = (g: import('pixi.js').Graphics, r: number, a0: number, span: number) => {
 		const n = 10;
@@ -62,6 +73,7 @@
 </script>
 
 <Container x={props.x ?? 0} y={props.y ?? 0} scale={props.scale ?? 1} alpha={props.alpha ?? 1}>
+<Container x={LABEL.x + drawnDx} y={LABEL.y + drawnDy} pivot={{ x: LABEL.x, y: LABEL.y }} scale={drawnScale}>
 	{#if spinning}
 		<!-- groove glints on the vinyl, turning with it (in the disc's plane) -->
 		<Container x={DISC.x} y={DISC.y} rotation={DISC.rot} alpha={props.spinAlpha ?? 1}>
@@ -132,4 +144,5 @@
 			style={{ fontFamily: NUMBER_FONT, fontSize: 19, fontWeight: '700', fill: 0xfff8e6, stroke: { color: tier.ink, width: 3, join: 'round' } }}
 		/>
 	</Container>
+</Container>
 </Container>

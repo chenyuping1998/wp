@@ -1,0 +1,13 @@
+Production slot-game animation key drawings. Original 1950s B-movie sci-fi screenprint poster style, matching the reference illustration exactly in line quality and palette. Indigo #141A33 thick even ink contours, cream #F6F0DC, blue #2C3A66, red #E8433A. Coarse halftone shadow only. Controlled flat cel shading, confident hand-designed shapes, minimal scratch texture. Moonlit upper-left light. No photorealism, no glossy 3D, no airbrush. No words, letters or numbers anywhere. Gold ONLY for the golden saucer.
+
+Layout: the 1792x1024 canvas split into 3 equal columns, ONE complete round badge per column, centred, the same size in every column (the red ring about 520 px across), never touching another badge or the edge.
+
+Subject: the monkey captain badge EXACTLY as the reference image: the red ring frame, the glass fishbowl helmet with spring antenna, the silver collar with red button, the cocky brown monkey face. The red ring frame and the silver collar are IDENTICAL in every column (same size, same place) — only the monkey's head, face, the glass dome and the antenna move. Exaggerate: shrunk to 120 px each drawing must read differently.
+
+The whole background is ONE flat, even, pure magenta #ff00ff (no gradient, no shadow, no floor, no texture).
+No frame numbers, labels, borders, divider lines, motion lines, speed lines, blur, glow, sparkles, stars or effects of any kind (the game adds those).
+
+This is the first sheet of a one-shot action. Draw these, left to right:
+2 PULL BACK: the monkey head pulls back and down 8% inside the helmet, eyes squinting, sly grin.
+3 LEAN IN: head leaning forward and to the RIGHT, eyes wide, antenna bent back.
+4 BUILD: head 12% bigger, eyebrows up, mouth opening into a grin.

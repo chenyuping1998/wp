@@ -20,6 +20,7 @@
 
 	type Props = {
 		specs: BgPropSpec[];
+		clock: number;
 		/** the plate's asset key: every prop draws from it */
 		plate: string;
 		/** the background sprite's box this frame */
@@ -56,7 +57,6 @@
 			const rig = buildRig(spec.rig);
 			return { spec, rig, positions: new Float32Array(rig.rest), geometry: null as MeshGeometry | null };
 		});
-		const started = performance.now();
 		let built = false;
 
 		const tick = () => {
@@ -71,7 +71,7 @@
 				built = true;
 			}
 			const now = performance.now();
-			const env = { t: now - started, gustT: gustAt < 0 ? -1 : now - gustAt };
+			const env = { t: props.clock * 1000, gustT: gustAt < 0 ? -1 : now - gustAt };
 			for (const r of rigs) {
 				skin(r.rig, r.spec.drive(r.rig, env), r.spec.feetY, r.positions);
 				r.geometry!.getBuffer('aPosition').update();

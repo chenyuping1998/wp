@@ -50,9 +50,10 @@
 	let landedAt = 0;
 	let now = $state(0);
 	let raf = 0;
+	// runs for as long as the plaque is up: the title breathes the whole time (2026-11-23)
 	const tick = (time: number) => {
 		now = time;
-		if (!landed || time - landedAt < 1600) raf = requestAnimationFrame(tick);
+		raf = requestAnimationFrame(tick);
 	};
 	$effect(() => {
 		raf = requestAnimationFrame(tick);
@@ -62,6 +63,23 @@
 	const halo = $derived(landed ? 0.4 + 0.6 * Math.exp(-sinceLanded / 300) : 0.3);
 	const rays = $derived(landed ? 0.25 + 0.75 * Math.exp(-sinceLanded / 700) : 1);
 	let burst = $state(false);
+
+	// THE PLAQUE'S BEATS (2026-11-23, slot-motion-recipes §2.5/§5): the TOTAL WIN title is pressed on as the plaque
+	// opens (1.4 -> 1 over 0.33 s), then breathes 1 <-> 1.04; the total gives one 1 -> 1.3 -> 1 pulse as it lands
+	let openedAt = $state(performance.now());
+	const ease = (u: number) => { const v = Math.max(0, Math.min(1, u)); return 1 - (1 - v) ** 3; };
+	const titleScale = $derived.by(() => {
+		const t = now - openedAt;
+		if (t < 0) return 1.4;
+		if (t < 330) return 1.4 - 0.4 * ease(t / 330);
+		return 1 + 0.04 * Math.sin((2 * Math.PI * (t - 330)) / 1600) * Math.min(1, (t - 330) / 400);
+	});
+	const amountPulse = $derived.by(() => {
+		if (!landed) return 1;
+		const t = sinceLanded;
+		if (t > 420) return 1;
+		return t < 70 ? 1 + 0.3 * (t / 70) : 1 + 0.3 * (1 - (t - 70) / 350) ** 2;
+	});
 
 	const onCountUpComplete = () => {
 		// under autoplay the total moves on by itself after a beat
@@ -83,6 +101,7 @@
 		freeSpinOutroCountUp: async (emitterEvent) => {
 			landed = false;
 			burst = false;
+			openedAt = performance.now();
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
 			await waitForResolve((resolve) => (oncomplete = resolve));
@@ -108,10 +127,12 @@
 					{#snippet children({ sizes })}
 						<!-- Transparent title lettering and the count each use the paper center. -->
 						{@const ts = Math.min((sizes.width * 0.82) / 924, (sizes.height * 0.22) / 117)}
-						<Sprite key="v8TitleTotal" anchor={.5} y={-sizes.height * 0.3} width={1600 * ts} height={500 * ts}/>
+						<Container y={-sizes.height * 0.3} scale={titleScale}>
+							<Sprite key="v8TitleTotal" anchor={.5} width={1600 * ts} height={500 * ts}/>
+						</Container>
 						{@const amountText = bookEventAmountToCountUpString(countUpAmount, amount)}
 						{@const amountSize = Math.min(sizes.height * 0.42, sizes.width * 0.15, (sizes.width * 1.3) / Math.max(1, amountText.length))}
-						<Container y={sizes.height * 0.2}>
+						<Container y={sizes.height * 0.2} scale={amountPulse}>
 							<InkNumber text={amountText} fontSize={amountSize} maxWidth={sizes.width*.85}/>
 						</Container>
 						{#if burst}

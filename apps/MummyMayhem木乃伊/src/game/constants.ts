@@ -81,25 +81,27 @@ const LOW_SYMBOL_SIZE = 1;
 const SPECIAL_SYMBOL_SIZE = 0.88;
 
 const SPIN_OPTIONS_SHARED = {
-	reelBounceBackSpeed: 0.15,
-	reelSpinSpeedBeforeBounce: 4,
-	reelPaddingMultiplierNormal: 1.2,
+	// Raygun reference: a crisp impact, a small mechanical settle, then light.
+	landOnImpact: true,
+	reelBounceBackSpeed: 0.11,
+	reelSpinSpeedBeforeBounce: 4.8,
+	reelPaddingMultiplierNormal: 1.25,
 	reelPaddingMultiplierAnticipated: 10,
-	reelSpinDelay: 145,
+	reelSpinDelay: 55,
 };
 
 export const SPIN_OPTIONS_DEFAULT = {
 	...SPIN_OPTIONS_SHARED,
-	reelPreSpinSpeed: 2,
-	reelSpinSpeed: 3,
-	reelBounceSizeMulti: 0.3,
+	reelPreSpinSpeed: 3.8,
+	reelSpinSpeed: 4.4,
+	reelBounceSizeMulti: 0.075,
 };
 
 export const SPIN_OPTIONS_FAST = {
 	...SPIN_OPTIONS_SHARED,
 	reelPreSpinSpeed: 5,
 	reelSpinSpeed: 5,
-	reelBounceSizeMulti: 0.05,
+	reelBounceSizeMulti: 0.035,
 };
 
 // Turbo inside the free game. Quicker than the base pace, but still a spin.
@@ -111,11 +113,9 @@ export const SPIN_OPTIONS_FAST = {
 // No sweep, no reel-by-reel stops, nothing to watch. A losing free spin was over
 // before the eye could find the board, which is most of an 18-spin feature.
 //
-// The free game now spins NORMALLY under turbo (reveal passes isTurboOverride)
-// and takes these timings instead. Roughly a third quicker than the base game
-// rather than instant: reelSpinDelay 90 against 145 keeps the reels landing one
-// after another, which is the part that reads as a spin at all. The stop button
-// still cuts it short for anyone who does want it gone.
+// The free game spins normally under turbo (reveal passes isTurboOverride).
+// This profile accelerates its travel and settle while retaining sequential
+// stops. The stop button can still cut the reveal short.
 export const SPIN_OPTIONS_TURBO_FREEGAME = {
 	...SPIN_OPTIONS_SHARED,
 	reelPreSpinSpeed: 3.2,
@@ -123,7 +123,7 @@ export const SPIN_OPTIONS_TURBO_FREEGAME = {
 	reelSpinSpeedBeforeBounce: 5.5,
 	reelBounceBackSpeed: 0.2,
 	reelSpinDelay: 90,
-	reelBounceSizeMulti: 0.18,
+	reelBounceSizeMulti: 0.065,
 };
 
 // Superspin (the 50x hold-and-spin) gets its own profile, and it is the only
@@ -151,12 +151,12 @@ export const HOLD_AND_SPIN_MODE_KEY = 'HOLDANDSPIN';
 export const SPIN_OPTIONS_HOLDANDSPIN = {
 	...SPIN_OPTIONS_SHARED,
 	reelSpinDelay: 300,
-	reelBounceBackSpeed: 0.11,
+	reelBounceBackSpeed: 0.1,
 	reelSpinSpeedBeforeBounce: 3,
 	reelPreSpinSpeed: 1.6,
 	reelSpinSpeed: 2.2,
-	// a heavier settle: the coins should look like they dropped into place
-	reelBounceSizeMulti: 0.36,
+	// Keep the slower coin reveal, with the same compact stop as the base game.
+	reelBounceSizeMulti: 0.095,
 };
 
 export const MOTION_BLUR_VELOCITY = 31;

@@ -1,4 +1,5 @@
 import _ from 'lodash';
+import { triggerSpinBreath } from './spinBreath.svelte';
 
 import { stateBet } from 'state-shared';
 import { checkIsMultipleRevealEvents } from 'utils-book';
@@ -21,6 +22,8 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (reveal) stateGameDerived.enhancedBoard.settle(reveal.board);
 	},
 	onNewGameStart: async () => {
+		// reel FX v1 (12-12): the board breathes, the frame flashes, the moonbeams fall, the camera pushes in
+		triggerSpinBreath();
 		stateBet.winBookEventAmount = 0;
 		// Cancel any win-symbol animation still resolving from the previous round.
 		// Those promises run for up to 2.6s and end by writing symbolState, so

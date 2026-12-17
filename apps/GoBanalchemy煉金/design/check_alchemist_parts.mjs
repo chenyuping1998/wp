@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
 	dir = path.join(app, 'static/assets/spines/goBananasMonkey');
 const store = path.resolve(app, '../../node_modules/.pnpm'),
-	pkg = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@'));
+	pkg = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@4.2.'));
 const {
 	TextureAtlas,
 	AtlasAttachmentLoader,

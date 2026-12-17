@@ -1,4 +1,9 @@
 <script lang="ts">
+	import { anchorToPivot } from 'pixi-svelte';
+	import { SpinBoardLight } from 'components-pixi';
+	import { frameFlashAlpha, sprayBoardScale, sprayColumnAlpha, sprayPushScale, sprayReelImpacts, spraySpinElapsed } from 'utils-slots';
+	import { BOARD_DIMENSIONS as REEL_COLUMNS, BOARD_SIZES as REEL_AREA } from '../game/constants';
+	import SpinFxBoardContainer from './BoardContainer.svelte';
 	import '../game/gpuAddBlend';
 	import BuyPlateMesh from './BuyPlateMesh.svelte';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
@@ -52,6 +57,16 @@
 	import SignalScene from './SignalScene.svelte';
 
 	const context = getContext();
+	const spinBoard = $derived(context.stateGameDerived.boardLayout());
+	const spinCamera = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout();
+		const pivot = anchorToPivot({ anchor: main.anchor, sizes: { width: main.width, height: main.height } });
+		return {
+			x: main.x + (spinBoard.x - pivot.x) * main.scale,
+			y: main.y + (spinBoard.y - pivot.y) * main.scale,
+		};
+	});
+
 
 	// A touch of depth-of-field on the scene so the reels read as the subject.
 	// Screenprint backgrounds are flat colour masses, so the blur stays light;
@@ -91,7 +106,7 @@
 
 	<Container>
 		<Container filters={backgroundBlur}>
-			<Background />
+			<Container x={spinCamera.x} y={spinCamera.y} pivot={spinCamera} scale={sprayPushScale()}><Background /></Container>
 		</Container>
 		<!-- corner vignette seats the blurred scene behind the board -->
 		<Sprite
@@ -119,14 +134,19 @@
 		<Container>
 
 		<MainContainer>
+		<Container x={spinBoard.x} y={spinBoard.y} pivot={{ x: spinBoard.x, y: spinBoard.y }} scale={sprayBoardScale()}>
 			<!-- Before the frame, so if a narrow layout ever brings the two close
 			     the housing is the thing that stays in front. -->
 			<Mascot />
 			<BoardFrame />
-		</MainContainer>
+		
+		</Container>
+</MainContainer>
 
 		<MainContainer>
+		<Container x={spinBoard.x} y={spinBoard.y} pivot={{ x: spinBoard.x, y: spinBoard.y }} scale={sprayBoardScale()}>
 			<Board />
+			<SpinFxBoardContainer><SpinBoardLight width={REEL_AREA.width} height={REEL_AREA.height} columns={REEL_COLUMNS.x} color={0xf4c673} impacts={sprayReelImpacts()} elapsed={spraySpinElapsed()} flashAlpha={frameFlashAlpha(spraySpinElapsed())} columnAlpha={sprayColumnAlpha} /></SpinFxBoardContainer>
 			<ReelDust />
 			<BoardRhythm />
 			<BanditCollect />
@@ -135,7 +155,9 @@
 			<WinWays />
 			<!-- comic sound-effect words over the board (game/comicPop.ts) -->
 			<ComicPop />
-		</MainContainer>
+		
+		</Container>
+</MainContainer>
 
 		</Container>
 

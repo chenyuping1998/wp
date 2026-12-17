@@ -46,7 +46,7 @@
   {#if enabled}<Sound />{/if}
  </App>
  <Modals>{#snippet version()}UI / Audio V2{/snippet}</Modals>
- <nav aria-label="本機表現預覽">
+ <nav class="polish-review" aria-label="本機表現預覽">
   <strong>煉金｜轉輪、音效、背景預覽</strong>
   <button disabled={!ready||busy} onclick={()=>spin()}>一般旋轉</button>
   <button disabled={!ready||busy} onclick={()=>spin(true)}>快速旋轉</button>
@@ -61,7 +61,7 @@
  </nav>
 {/if}
 <style>
- :global(body){margin:0;background:#0a1119;font-family:system-ui,sans-serif}
+ :global(body:has(nav.polish-review)){margin:0;background:#0a1119;font-family:system-ui,sans-serif}
  nav{position:fixed;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px;background:#0a1119e8;color:#e4eef6;border:1px solid #355467;border-radius:10px;z-index:100}
  button{background:#21394c;color:#e7f5ff;border:1px solid #587487;border-radius:6px;padding:8px 11px;cursor:pointer}
  button:disabled{opacity:.4;cursor:default} output{font-size:12px;color:#b2d6cf}

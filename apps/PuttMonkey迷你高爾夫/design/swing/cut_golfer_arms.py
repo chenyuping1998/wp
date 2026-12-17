@@ -217,8 +217,12 @@ def main():
     def capped(piece, reg, j, r):
         return piece | (reg & disc(j, r))
 
-    foL_c = capped(capped(foL, regL & ~club, J['elbowL'], ELBOW_CAP), regL & ~club, J['wristL'], WRIST_CAP)
-    foR_c = capped(capped(foR, regR, J['elbowR'], ELBOW_CAP), regR, J['wristR'], WRIST_CAP)
+    # 2026-11-22 (big gestures: the elbow bends past 120 deg, the wrist turns the
+    # hand up): the caps are no longer a disc grabbed out of the drawing — that
+    # took a lump of the upper arm's fur at the elbow and a crescent of palm at
+    # the wrist, both of which stuck out of a bent joint. The forearm keeps only
+    # its own pixels; its round ends are added after (round_ends below).
+    foL_c, foR_c = foL, foR
 
     # the grip inside the fist, swept from the visible grip's cross-section
     grip_rgba = sweep_grip(N, regL & shaft_band & ~fist)
@@ -267,8 +271,9 @@ def main():
         a = m.astype(float)
         ink_band = m & dilate(body, 3)
         if name not in on_top:
-            # only across the arm, not where the cap meets its silhouette
-            ink_band |= m & dilate(joint & erode(arm, 4), 3)
+            # the forearm's cut lines stay uninked: its mirrored round ends
+            # carry the fur on round the joint (2026-11-22)
+            pass
         else:
             # feather: alpha ramps up over 6px from the flat cut
             near = np.zeros(m.shape)
@@ -281,6 +286,92 @@ def main():
         return img
 
     pieces = {n: finish(n) for n in masks}
+
+    # ── the forearm's round ends (2026-11-22) ────────────────────────────────
+    # A disc at the elbow and at the wrist, the size of the forearm's own
+    # cross-section there, filled with the forearm's fur MIRRORED across the cut
+    # (so the strokes and the outline carry on round the end) and inked on its
+    # outer arc. Under the sleeve / hand at rest; a bent joint shows a round
+    # elbow and a round wrist, never a cut.
+    yy_, xx_ = np.mgrid[0:H, 0:W]
+
+    def half_width(piece, j, a, b):
+        d = np.array(b, float) - np.array(a, float); d /= np.linalg.norm(d)
+        nrm = np.array([-d[1], d[0]])
+        hit = []
+        for o in range(-90, 91):
+            for back in (4, 6, 8):
+                x, y = (np.array(j, float) + d * back + nrm * o).round().astype(int)
+                if 0 <= x < W and 0 <= y < H and piece[y, x]:
+                    hit.append(o); break
+        return (max(hit) - min(hit)) / 2 if hit else 20, (max(hit) + min(hit)) / 2 if hit else 0, nrm, d
+
+    def propagate(out, filled, todo, iters=80):
+        """paint `todo` from its filled neighbours outward (nearest-colour growth)"""
+        rgb = out[..., :3].copy()
+        f = filled.copy()
+        t = todo & ~f
+        for _ in range(iters):
+            if not t.any():
+                break
+            acc = np.zeros_like(rgb)
+            n = np.zeros(f.shape)
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+                sf = np.roll(np.roll(f, dy, 0), dx, 1)
+                acc += np.roll(np.roll(rgb, dy, 0), dx, 1) * sf[..., None]
+                n += sf
+            upd = t & (n > 0)
+            rgb[upd] = acc[upd] / n[upd, None]
+            f |= upd
+            t &= ~upd
+        out[..., :3] = rgb
+        out[f & todo, 3] = 255
+        return out
+
+    def round_end(img, piece, j, a, b, outward, extra=1.5):
+        hw, mid, nrm, d = half_width(piece, j, a, b)
+        c = np.array(j, float) + nrm * mid          # the cross-section's centre on the cut
+        r = hw + extra
+        rr = (xx_ - c[0]) ** 2 + (yy_ - c[1]) ** 2
+        disk = rr <= r * r
+        along = (xx_ - j[0]) * d[0] + (yy_ - j[1]) * d[1]
+        # a little before the cut as well: the forearm's own top edge is not
+        # exactly the cut line, and whatever it leaves short is part of the end
+        beyond = along * outward > -6
+        out = img.copy()
+        rgb = out[..., :3]
+        lum = rgb.mean(-1)
+        skin = (rgb[..., 0] > 195) & (lum > 140) & (rgb[..., 0] > rgb[..., 2] + 60)
+        fur = (out[..., 3] > 128) & ~skin & (lum >= 70)
+        # the palm that came with the forearm at the wrist: fur, so a turned hand
+        # shows a furry wrist, not a crescent of palm
+        near = disk | (rr <= (r + 8) ** 2)
+        reskin = (out[..., 3] > 128) & skin & near
+        out[reskin, 3] = 0
+        target = (disk & beyond & (out[..., 3] < 128)) | reskin
+        ys, xs = np.nonzero(target)
+        if len(ys):
+            dist = (xs - j[0]) * d[0] + (ys - j[1]) * d[1]
+            mx = np.clip((xs - 2 * dist * d[0]).round().astype(int), 0, W - 1)
+            my = np.clip((ys - 2 * dist * d[1]).round().astype(int), 0, H - 1)
+            ok = fur[my, mx]
+            out[ys[ok], xs[ok], :3] = img[my[ok], mx[ok], :3]
+            out[ys[ok], xs[ok], 3] = 255
+            out = propagate(out, (out[..., 3] > 128) & ~target | (target & (out[..., 3] > 128)), target)
+        # the outer arc inked, 3px, like every outline of the drawing
+        rim = disk & beyond & (rr > (r - 3.2) ** 2) & ~(img[..., 3] > 128)
+        out[rim, :3] = INK
+        out[rim, 3] = 255
+        return out
+
+    for side, s_, e_, w_ in (('L', 'shoulderL', 'elbowL', 'wristL'), ('R', 'shoulderR', 'elbowR', 'wristR')):
+        name = f'fore{side}'
+        img = pieces[name]
+        piece = img[..., 3] > 128
+        img = round_end(img, piece, J[e_], J[e_], J[w_], -1)   # the elbow end, toward the shoulder
+        # the wrist end a little fuller: the hand's feathered top must always lie on fur
+        img = round_end(img, piece, J[w_], J[e_], J[w_], +1, 5.5)   # the wrist end, toward the hand
+        pieces[name] = img
     pieces['club'] = club_img
     boxes = {}
     for name, img in pieces.items():

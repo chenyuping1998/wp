@@ -1,0 +1,16 @@
+h4.png
+size:1024,1024
+filter:Linear,Linear
+pma:false
+fx_glow
+bounds:2,2,256,256
+bat_body
+bounds:260,2,256,256
+bat_wing_l
+bounds:518,2,256,256
+bat_wing_r
+bounds:2,260,256,256
+bat_blink
+bounds:260,260,256,256
+fx_mote
+bounds:518,260,32,32

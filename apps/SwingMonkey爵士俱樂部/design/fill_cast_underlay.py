@@ -31,8 +31,8 @@ APP = Path(__file__).resolve().parents[1]
 COVER = ("left_arm_0_upper_arm", "left_arm_2_hand", "right_arm_0_upper_arm", "right_arm_2_hand")
 
 
-def main(cast: str) -> None:
-    src = APP / "design/source" / cast
+def main(cast: str, source_dir: str | None = None) -> None:
+    src = Path(source_dir) if source_dir else APP / "design/source" / cast
     rig = json.loads((src / "rig.json").read_text(encoding="utf-8"))
     cfg = rig.get("underlay")
     if not cfg:
@@ -70,6 +70,11 @@ def main(cast: str) -> None:
     moved = 0
     arms = {n: canvas(n) for n in COVER if n in layer}
     if stray_px:
+        tail_box = np.zeros((H, W), bool)
+        for stroke in cfg.get("hidden", []):
+            if stroke.get("box"):
+                x0, y0, x1, y1 = stroke["box"]
+                tail_box[y0:y1, x0:x1] = True
         lab, n = ndimage.label(seen)
         if n > 1:
             sizes = ndimage.sum(seen, lab, range(1, n + 1))
@@ -78,6 +83,8 @@ def main(cast: str) -> None:
                 if idx == main_id or sizes[idx - 1] > cfg.get("strayMax", 400):
                     continue
                 comp = lab == idx
+                if (comp & tail_box).any():
+                    continue
                 near = ndimage.binary_dilation(comp, iterations=stray_px)
                 best = max(arms, key=lambda a: int((near & (arms[a][..., 3] > 24)).sum()))
                 if not (near & (arms[best][..., 3] > 24)).any():
@@ -160,16 +167,35 @@ def main(cast: str) -> None:
             d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=255)
         # a few px past the cover too: the glove's own ink is drawn ACROSS the
         # tail there, and left on the tail it shows as a dark wedge once the hand moves
-        tail = (np.array(m) > 0) & ndimage.binary_dilation(covered, iterations=stroke.get("over", 0))
+        ribbon = np.array(m) > 0
+        over = stroke.get("over", 0)
+        cover = ndimage.binary_dilation(covered, iterations=over) if over else covered
+        tail = ribbon & cover
+        colour = np.array(stroke.get("fill", cfg["fur"]), np.uint8)
         # `box`: inside it the stretch is redrawn whole, one clean stroke, and
         # whatever the cut left there (slivers of the glove's ink) goes
         if stroke.get("box"):
             bx0, by0, bx1, by1 = stroke["box"]
             inbox = np.zeros((H, W), bool)
             inbox[by0:by1, bx0:bx1] = True
-            out[inbox & ~covered & ~(np.array(m) > 0)] = 0
-            tail = tail | ((np.array(m) > 0) & inbox)
-        out[tail, :3] = np.array(stroke.get("fill", cfg["fur"]), np.uint8)
+            if stroke.get("blend"):
+                fade = np.clip(ndimage.distance_transform_edt(inbox) / stroke["blend"], 0, 1)
+                fade[tail] = 1
+                old = out[..., 3] / 255 * (1 - fade)
+                new = ribbon * fade
+                opacity = old + new
+                touched = fade > 0
+                visible = touched & (opacity > 0)
+                out[visible, :3] = np.rint(
+                    (out[visible, :3] * old[visible, None] + colour * new[visible, None])
+                    / opacity[visible, None]
+                ).astype(np.uint8)
+                out[touched, 3] = np.rint(opacity[touched] * 255).astype(np.uint8)
+                keep |= new >= 0.5
+                continue
+            out[inbox & ~covered & ~ribbon] = 0
+            tail |= ribbon & inbox
+        out[tail, :3] = colour
         out[tail, 3] = 255
         keep |= tail
 
@@ -189,4 +215,4 @@ def main(cast: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

@@ -63,21 +63,21 @@
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
 	<Sprite key="gbBgBase" {...parallax} />
 	<!-- the corn, trees, clouds and saucer, moving (game/meshWin/bgProps.ts) -->
-	<BgProps specs={BG_BASE_PROPS} plate="gbBgBase" {...parallax} />
+	<BgProps {clock} specs={BG_BASE_PROPS} plate="gbBgBase" {...parallax} />
 	<!-- stars, windows, a shooting star (BgNight.svelte) -->
-	<BgNight scene="base" {...parallax} />
+	<BgNight {clock} scene="base" {...parallax} />
 	<!-- cows wandering the field (BgCows.svelte), under the mist -->
 	<BgCows {...parallax} />
 	<!-- mist, bats, a big win's abduction (BgEvents.svelte) -->
-	<BgEvents scene="base" {...parallax} />
+	<BgEvents {clock} scene="base" {...parallax} />
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
 	<Sprite key="gbBgFeature" {...parallax} />
-	<BgProps specs={BG_FEATURE_PROPS} plate="gbBgFeature" {...parallax} />
-	<BgNight scene="feature" {...parallax} />
+	<BgProps {clock} specs={BG_FEATURE_PROPS} plate="gbBgFeature" {...parallax} />
+	<BgNight {clock} scene="feature" {...parallax} />
 	<BgCows {...parallax} />
-	<BgEvents scene="feature" {...parallax} />
+	<BgEvents {clock} scene="feature" {...parallax} />
 </FadeContainer>
 
 <BowlingScoreboards {parallax} />

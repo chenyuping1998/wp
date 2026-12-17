@@ -1,8 +1,7 @@
 {
-  "stage": "E:\\stake\\wp\\apps\\GoBananeon\u9713\u8679\\design\\source\\neon_premium\\stages\\20261024T005441217812Z",
-  "backup": "E:\\stake\\wp\\apps\\GoBananeon\u9713\u8679\\design\\source\\neon_premium\\backups\\20261024T005441217812Z",
+  "stage": "E:\\stake\\wp\\apps\\GoBananeon\u9713\u8679\\design\\source\\neon_premium\\stages\\20261115T101212370753Z",
+  "backup": "E:\\stake\\wp\\apps\\GoBananeon\u9713\u8679\\design\\source\\neon_premium\\backups\\20261115T101212370753Z",
   "symbols": [
-    "b",
     "h1",
     "h2",
     "h3",
@@ -12,9 +11,7 @@
     "l3",
     "l4",
     "l5",
-    "p",
     "s",
-    "w",
-    "x"
+    "w"
   ]
 }

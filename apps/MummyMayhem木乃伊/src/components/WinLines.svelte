@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type EmitterEventWinLines =
-		| { type: 'winLinesShow'; wins: WinLineData[]; fast?: boolean }
+		| { type: 'winLinesShow'; wins: WinLineData[]; fast?: boolean; audible?: boolean }
 		| { type: 'winLinesHide' }
 		| { type: 'winLinesClear' };
 
@@ -17,6 +17,8 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
+	import WinGlow from './WinGlow.svelte';
+	import WinBeams from './WinBeams.svelte';
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBet } from 'state-shared';
@@ -174,9 +176,10 @@
 	const linePoints = (w: WinLineData) => {
 		const rows = paylines[String(w.lineIndex)];
 		if (!rows) return [];
-		const upto = Math.min(rows.length, Math.max(revealedReels, 1));
+		const lastPaid = Math.max(...w.positions.map((q) => q.reel)) + 1;
+		const upto = Math.min(rows.length, lastPaid, Math.max(revealedReels, 1));
 		const pts = rows.slice(0, upto).map((row, reel) => ({ x: cx(reel), y: cy(row) }));
-		if (upto < rows.length && upto >= 1) {
+		if (upto < Math.min(rows.length, lastPaid) && upto >= 1) {
 			// half a step towards the next reel, so the line visibly travels
 			pts.push({ x: (cx(upto - 1) + cx(upto)) / 2, y: (cy(rows[upto - 1]) + cy(rows[upto])) / 2 });
 		}
@@ -204,54 +207,23 @@
 	const pathLength = (pts: { x: number; y: number }[]) =>
 		pts.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
 
+	// THE LINE ITSELF is light now: a Blender-rendered beam laid along the paying
+	// path in tomb gold, a strike on each cell as it is reached and a live
+	// contact left there (WinBeams.svelte, wp/tools/winline-fx). This component
+	// still decides what is shown: how far each line has grown, which cells lit.
+	const beamLines = $derived(wins.map(linePoints).filter((pts) => pts.length >= 2));
+	const beamNodes = $derived([...litCells].map((cell) => {
+		const [reel, row] = cell.split(',').map(Number);
+		return { key: cell, x: cx(reel), y: -SYMBOL_SIZE + (row + 0.5) * SYMBOL_SIZE };
+	}));
+	// A dark sheath under the light keeps it readable across the pale stone tiles.
 	const drawLines = (g: PixiGraphics) => {
 		g.clear();
 		const thin = (wins.length >= 6 ? 0.75 : 1) * K;
-		const stroke = (pts: { x: number; y: number }[], width: number, color: number, alpha: number) => {
+		for (const pts of beamLines) {
 			g.moveTo(pts[0].x, pts[0].y);
 			for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x, pts[i].y);
-			g.stroke({ width: width * thin, color, alpha, cap: 'round', join: 'round' });
-		};
-		const lines = wins.map(linePoints).filter((pts) => pts.length >= 2);
-		// glow under everything, then each bandage on top
-		for (const pts of lines) {
-			stroke(pts, 42, TURQ, 0.1);
-			stroke(pts, 28, TURQ, 0.22);
-		}
-		for (const pts of lines) {
-			stroke(pts, 21, SCORCH, 0.9);
-			stroke(pts, 16, CREAM, 1);
-			// the wraps: short diagonal creases across the strip
-			const half = 7.5 * thin;
-			for (const q of along(pts, 17 * thin, 8 * thin)) {
-				const nx = -q.uy, ny = q.ux;
-				const ax = q.ux * 0.55, ay = q.uy * 0.55; // the crease leans along the strip
-				g.moveTo(q.x - (nx + ax) * half, q.y - (ny + ay) * half);
-				g.lineTo(q.x + (nx + ax) * half, q.y + (ny + ay) * half);
-			}
-			g.stroke({ width: 2.2 * thin, color: WRAP, alpha: 0.9, cap: 'round' });
-			// the glint: one bright run along the strip, once
-			if (glint >= 0) {
-				const len = pathLength(pts);
-				const head = glint * 900 * K;
-				if (head - 60 * K < len) {
-					const seg = along(pts, 4 * thin, Math.max(0, head - 60 * K)).filter((q) => q.s <= head);
-					if (seg.length >= 2) stroke(seg, 7, 0xffffff, 0.75);
-				}
-			}
-		}
-		// a bead on every winning cell the wake has reached
-		for (const cell of litCells) {
-			const [reel, row] = cell.split(',').map(Number);
-			const x = cx(reel);
-			const y = -SYMBOL_SIZE + (row + 0.5) * SYMBOL_SIZE;
-			g.circle(x, y, 11 * K);
-			g.fill({ color: SAND });
-			g.stroke({ width: 2.5 * K, color: SCORCH });
-			g.circle(x, y, 5.5 * K);
-			g.fill({ color: TURQ });
-			g.circle(x - 1.8 * K, y - 1.8 * K, 1.8 * K);
-			g.fill({ color: 0xffffff, alpha: 0.8 });
+			g.stroke({ width: 15 * thin, color: SCORCH, alpha: 0.6, cap: 'round', join: 'round' });
 		}
 	};
 
@@ -272,12 +244,14 @@
 
 {#if show && wins.length > 0}
 	<BoardContainer>
-		<Container zIndex={10}>
+		<Container zIndex={10} sortableChildren>
+			<WinGlow layer="gloss" />
 			<Graphics draw={drawLines} />
+			<WinBeams lines={beamLines} nodes={beamNodes} tint={0xffc448} cell={SYMBOL_SIZE} zIndex={1} />
 			{#if revealedReels > 0}
 				{#each labels as label (`${label.x},${label.y}`)}
 					{@const key = `${label.x},${label.y}`}
-					<Container x={label.x} y={label.y}>
+					<Container x={label.x} y={label.y} zIndex={5}>
 						<Graphics draw={(g: PixiGraphics) => drawCartouche(g, labelWidths[key] ?? SYMBOL_SIZE * 0.5)} />
 						<Text
 							text={bookEventAmountToCurrencyString(label.win)}

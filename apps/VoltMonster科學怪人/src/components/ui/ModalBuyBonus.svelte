@@ -132,7 +132,7 @@
 				{#each group.list as mode (mode.mode)}
 					{@const card = CARDS[mode.mode]}
 					{#if card}
-						<section class="card" class:hot={card.hot} style:--accent={card.accent}>
+						<section class="card" class:hot={card.hot}>
 							<div class="scene">
 								<div class="light"></div>
 								<BuyEmblem kind={card.emblem} accent={card.accent} />
@@ -178,9 +178,19 @@
 	/* z-index 3: above the Popup's click-to-close layer (2), so a click on a
 	   card is not a click outside it. The Popup draws its own close button. */
 	.menu {
-		/* Riveted copper frame on deep slate (VOLT_ART_REQUIREMENTS §0.3). */
-		--brass: #C47A3A;
-		--muted: #b9c7d0;
+		/* One palette with the UI bar: the bar's console grey and gold (SplitBar, ModalBuyBonusConfirm).
+		   2026-11-15: five per-card accents, a copper frame and gradient buttons
+		   read as a different product from the bar; the card art carries the colour. */
+		--panel: #2e2f32;
+		--edge: #a48747;
+		--card: #232427;
+		--cell: #06070a;
+		--cellEdge: #474239;
+		--accent: #ecc254;
+		--accentHi: #f3d278;
+		--accentLo: #d9b047;
+		--ink: #0a0804;
+		--muted: #b5b5b5;
 		position: relative;
 		z-index: 3;
 		width: min(1040px, calc(100dvw - 16px));
@@ -191,16 +201,13 @@
 		overflow-y: auto;
 		padding: 24px 24px 20px;
 		box-sizing: border-box;
-		background: linear-gradient(180deg, #2E3640 0%, #1B2430 100%);
-		border: 2px solid var(--brass);
-		border-radius: 14px;
-		box-shadow:
-			0 0 0 4px #0008,
-			0 24px 60px #000c,
-			inset 0 0 40px #0009;
-		color: #f2e8d0;
+		background: var(--panel);
+		border: 1px solid var(--edge);
+		border-radius: 12px;
+		box-shadow: 0 16px 48px #0009;
+		color: #fff;
 		text-align: center;
-		font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+		font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
 	}
 	/* rivets on the frame */
 	.menu::before,
@@ -211,7 +218,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #f2e8d0, #7a5530 70%);
+		display: none;
 	}
 	.menu::before {
 		left: 10px;
@@ -231,20 +238,16 @@
 		justify-content: center;
 		gap: 10px 28px;
 	}
-	.menu h2 {
-		color: #f2e8d0 !important;
-	}
+	.menu h2,
 	.menu h3 {
-		color: var(--accent) !important;
+		color: #fff !important;
+		text-shadow: none !important;
 	}
 	h2 {
 		margin: 0;
-		font: 400 34px var(--gb-display-font, 'Titan One');
-		letter-spacing: 2px;
-		color: #f2e8d0;
-		text-shadow:
-			0 3px 0 #1B2430,
-			0 0 18px #4FF0C855;
+		font: 800 28px/1.2 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: #fff;
 	}
 	.sub {
 		margin: 2px 0 0;
@@ -265,15 +268,15 @@
 		margin-top: 18px;
 	}
 	.card {
-		--glow: color-mix(in srgb, var(--accent) 45%, transparent);
+		--glow: color-mix(in srgb, var(--accent) 30%, transparent);
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
 		border-radius: 12px;
 		overflow: hidden;
-		background: linear-gradient(180deg, #273441, #1B2430);
-		border: 2px solid color-mix(in srgb, var(--accent) 70%, #000);
-		box-shadow: 0 8px 22px #000a;
+		background: var(--card);
+		border: 1px solid #ffffff1f;
+		box-shadow: 0 6px 18px #0008;
 		transition:
 			transform 0.18s ease,
 			box-shadow 0.18s ease;
@@ -289,15 +292,9 @@
 				0 0 22px var(--glow);
 		}
 	}
+	/* the recommended cards: the bar's accent as the border, nothing else */
 	.card.hot {
-		animation: hot 1.6s ease-in-out infinite;
-	}
-	@keyframes hot {
-		50% {
-			box-shadow:
-				0 8px 22px #000a,
-				0 0 26px var(--glow);
-		}
+		border-color: var(--accent);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.card,
@@ -315,16 +312,13 @@
 		position: relative;
 		aspect-ratio: 16 / 12;
 		max-height: 180px;
-		background:
-			repeating-linear-gradient(90deg, #0000 0 38px, #0004 38px 40px) bottom / 100% 16% no-repeat,
-			linear-gradient(#7a5530, #5a3d22) bottom / 100% 16% no-repeat,
-			radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--accent) 34%, #10303a) 0%, #10303a 55%, #0a2027 100%);
+		background: var(--cell);
 	}
 	.scene::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, #0000 55%, #1B2430 100%);
+		background: linear-gradient(180deg, #0000 60%, var(--card) 100%);
 	}
 	.light {
 		position: absolute;
@@ -334,7 +328,7 @@
 		aspect-ratio: 1;
 		transform: translate(-50%, -50%);
 		border-radius: 50%;
-		background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+		display: none;
 		z-index: 1;
 	}
 	/* the emblem is a 4:3 drawing, centred and as tall as the scene, so a short
@@ -356,10 +350,16 @@
 		z-index: 3;
 		padding: 3px 9px;
 		border-radius: 20px;
-		font: 400 11px var(--gb-display-font, 'Titan One');
-		letter-spacing: 1.5px;
-		color: #1B2430;
+		font: 800 11px 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 1px;
+		color: #fff;
+		background: #000a;
+		border: 1px solid #ffffff33;
+	}
+	.card.hot .tag {
+		color: var(--ink);
 		background: var(--accent);
+		border-color: var(--accent);
 	}
 
 	.body {
@@ -373,10 +373,9 @@
 		place-items: center;
 		min-height: 42px;
 		margin: 0 0 8px;
-		font: 400 19px/1.1 var(--gb-display-font, 'Titan One');
-		letter-spacing: 1px;
-		color: var(--accent);
-		text-shadow: 0 2px 0 #000;
+		font: 800 19px/1.15 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: #fff;
 	}
 	.meter {
 		display: flex;
@@ -418,10 +417,8 @@
 		width: 20px;
 		height: 20px;
 		border-radius: 50%;
-		background: radial-gradient(circle at 38% 32%, #f0c08a, #b8743c 55%, #6e3f1c);
-		box-shadow:
-			inset 0 0 0 3px #4FF0C8,
-			0 2px 3px #000a;
+		background: var(--accent);
+		box-shadow: inset 0 0 0 4px var(--cell);
 	}
 	.meterlabel {
 		margin-bottom: 8px;
@@ -436,7 +433,7 @@
 		font-size: 13px;
 		line-height: 1.55;
 		text-align: left;
-		color: #d6e2df;
+		color: #d4d4d4;
 	}
 	li::before {
 		content: '◆';
@@ -449,33 +446,25 @@
 	.cost {
 		margin-top: auto;
 		padding: 10px 6px;
-		border: 1px solid #86a6a6;
+		border: 1px solid var(--cellEdge);
 		border-radius: 8px;
-		background: #15202b;
+		background: var(--cell);
 		font-variant-numeric: tabular-nums;
 	}
-	.menu .price-label {display:block;color:#c1d8d5;font:700 11px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:1px;}
-	.menu .price-amount {display:block;margin:4px 0;color:#fff !important;font:800 clamp(24px,2.8vw,36px)/1.15 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere;}
-	.menu .price-factor {display:block;color:#e3c58d;font:700 12px/1.3 'Segoe UI',Arial,sans-serif;}
-	@media (max-height:640px) and (min-width:521px) {.cost{padding:6px 4px}.menu .price-amount{font-size:24px}}
+	.menu .price-label {display:block;color:#d4d4d4;font:700 11px/1.3 'Nunito','Segoe UI',Arial,sans-serif;letter-spacing:.7px;}
+	.menu .price-amount {display:block;margin:4px 0;color:var(--accent) !important;font:900 clamp(28px,3vw,38px)/1.15 'Nunito','Segoe UI',Arial,sans-serif;overflow-wrap:anywhere;}
+	.menu .price-factor {display:block;color:#d4d4d4;font:700 12px/1.3 'Nunito','Segoe UI',Arial,sans-serif;}
+	@media (max-height:640px) and (min-width:521px) {.cost{padding:6px 4px}.menu .price-amount{font-size:26px}}
 	.buy {
 		margin-top: 8px;
 		padding: 11px 8px;
 		border: 0;
 		border-radius: 8px;
 		cursor: pointer;
-		font: 400 15px var(--gb-display-font, 'Titan One');
-		letter-spacing: 1px;
-		color: #1a0f05;
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--accent) 80%, #fff),
-			var(--accent) 55%,
-			color-mix(in srgb, var(--accent) 70%, #000)
-		);
-		box-shadow:
-			0 3px 0 color-mix(in srgb, var(--accent) 40%, #000),
-			inset 0 1px 0 #fff8;
+		font: 900 16px/1.2 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: var(--ink);
+		background: var(--accent);
 	}
 	/* the button answers the pointer: it brightens, lifts, glows in the
 	   card's colour and a streak of light runs across it. Pointer devices only,
@@ -495,20 +484,15 @@
 		bottom: 0;
 		left: -60%;
 		width: 45%;
-		background: linear-gradient(100deg, transparent, #fff9 50%, transparent);
+		background: linear-gradient(100deg, transparent, #fff6 50%, transparent);
 		transform: skewX(-20deg);
 		opacity: 0;
 		pointer-events: none;
 	}
 	@media (hover: hover) {
 		.buy:hover {
-			filter: brightness(1.18) saturate(1.1);
-			transform: translateY(-2px);
-			box-shadow:
-				0 5px 0 color-mix(in srgb, var(--accent) 40%, #000),
-				0 0 18px 2px var(--glow),
-				0 0 34px var(--glow),
-				inset 0 1px 0 #fffc;
+			background: var(--accentHi);
+			transform: translateY(-1px);
 		}
 		.buy:hover::after {
 			opacity: 1;
@@ -528,8 +512,8 @@
 		outline-offset: 2px;
 	}
 	.buy:active {
-		transform: translateY(2px);
-		box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 40%, #000);
+		transform: translateY(1px);
+		background: var(--accentLo);
 	}
 	.buy span {
 		display: block;

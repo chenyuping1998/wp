@@ -3,6 +3,7 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 
 	import { stateGame } from '../game/stateGame.svelte';
+	import WinGlow from './WinGlow.svelte';
 	import { SYMBOL_SIZE, REEL_PADDING, BOARD_DIMENSIONS } from '../game/constants';
 
 	// THE WIN DIMMING, DRAWN BETWEEN THE TWO BOARD LAYERS.
@@ -43,3 +44,5 @@
 </script>
 
 <Graphics {draw} />
+<!-- light behind the winning tiles, over the dimmed ones -->
+<WinGlow />

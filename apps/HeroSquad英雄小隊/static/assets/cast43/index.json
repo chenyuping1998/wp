@@ -1,0 +1,16 @@
+{
+ "figures": {
+  "driver": {
+   "rig": "driver/cast.json",
+   "atlas": "driver/cast_atlas.json",
+   "prefix": "hh43mg_",
+   "sha1": "eaff097b6f11fa62cc23eb7a2905583a649ee986"
+  },
+  "rival": {
+   "rig": "rival/cast.json",
+   "atlas": "rival/cast_atlas.json",
+   "prefix": "hh43fg_",
+   "sha1": "aae93d51aacfdb97152c7cdd6d08b2119033fe8d"
+  }
+ }
+}

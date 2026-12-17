@@ -1,5 +1,8 @@
 <script lang="ts">
 	import '../game/gpuAddBlend';
+	import FangMoonSweep from './FangMoonSweep.svelte';
+	import { boardCentreOnCanvas, cameraPushScale, spinBreathElapsed } from '../game/spinBreath.svelte';
+	import { breathScale } from '../game/reelFxV1';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { onMount } from 'svelte';
 	import {onDestroy} from 'svelte';
@@ -108,8 +111,11 @@
 	<EnablePixiExtension />
 
 	<Container {...quakeCamera}>
+		<!-- reel FX v1 (12-12): the camera pushes in toward the board centre at the spin press -->
+		<Container x={boardCentreOnCanvas().x} y={boardCentreOnCanvas().y} pivot={boardCentreOnCanvas()} scale={cameraPushScale()}>
 		<Container filters={backgroundBlur}>
 			<Background />
+		</Container>
 		</Container>
 		<!-- corner vignette seats the blurred scene behind the board -->
 		<Sprite
@@ -132,11 +138,12 @@
 		<Sound />
 
 		<Container {...quakeCamera}>
+		<!-- reel FX v1 (12-12): board, frame and the Count breathe and push in together at the spin press -->
+		<Container x={boardCentreOnCanvas().x} y={boardCentreOnCanvas().y} pivot={boardCentreOnCanvas()} scale={cameraPushScale() * breathScale(spinBreathElapsed())}>
 		<MainContainer>
-			<!-- Before the frame, so if a narrow layout ever brings the two close
-			     the housing is the thing that stays in front. -->
-			<Mascot />
 			<BoardFrame />
+			<!-- The Count can gesture across the edge of the frame. The reels still sit above him. -->
+			<Mascot />
 		</MainContainer>
 
 		<MainContainer>
@@ -147,7 +154,9 @@
 			<ScatterBurst />
 			<WinLines />
 			<FgArcWheel />
+			<FangMoonSweep />
 		</MainContainer>
+		</Container>
 
 		</Container>
 

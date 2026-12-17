@@ -4,13 +4,15 @@
 	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
-	import { onMount } from 'svelte';
+	import { onMount, onDestroy } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import config from '../game/config';
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import FeatureIntro from './FeatureIntro.svelte';
+	import LoadingPoster from './LoadingPoster.svelte';
+	import LoadingGauge from './LoadingGauge.svelte';
 
 	type Props = {
 		onloaded: () => void;
@@ -18,6 +20,15 @@
 
 	const props: Props = $props();
 	const context = getContext();
+	let handoffFrame = 0, handedOff = false;
+	const finishHandoff = () => { if (!handedOff) { handedOff = true; props.onloaded(); } };
+	const coverHandoff = () => {
+		// Paint the opaque discharge before unmounting the loading screen.
+		handoffFrame = requestAnimationFrame(() => {
+			if (!handedOff) handoffFrame = requestAnimationFrame(finishHandoff);
+		});
+	};
+	onDestroy(() => { handedOff = true; if (handoffFrame) cancelAnimationFrame(handoffFrame); });
 
 	// Read from config, never typed into the string. This line is the first thing
 	// a player reads about the game, and gen-2 shipped it saying "5X5, 15 LINES —
@@ -91,6 +102,9 @@
 
 	// The two halves of the wordmark. Gen-2's accent was "100", the number its
 	// mechanic was named after; Delta's is the generation name itself.
+	// the prompt waits for the feature cards to finish unrolling; a tap still skips
+	let introDone = $state(false);
+
 	const TITLE_MAIN = 'VOLT';
 	const TITLE_ACCENT = 'MONSTER';
 
@@ -195,32 +209,8 @@
 
 <!-- Volt Monster loading screen (clean lab plate with independent Volt objects) -->
 <FadeContainer show={loadingType === 'start'}>
+	<LoadingPoster heroAspect={0.8560} showHero={!context.stateApp.loaded} />
 	<MainContainer>
-		<!-- Background image (山水 theme) -->
-		<Sprite
-			key="gbBgBase"
-			anchor={0.5}
-			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.5}
-			width={1920 * bgCover}
-			height={1080 * bgCover}
-		/>
-
-		<!-- Dark overlay for readability -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				g.beginFill(0x101c2b, 0.62);
-				g.drawRect(0, 0, w, h);
-				g.endFill();
-
-				g.beginFill(0x000000, 0.22);
-				g.drawRect(0, h * 0.72, w, h * 0.28);
-				g.endFill();
-			}}
-		/>
 
 		<!--
 			NO WARM GLOW UNDER THE TITLE.
@@ -299,7 +289,7 @@
 			-->
 			<Text
 				anchor={0.5}
-				y={-34}
+				y={-112}
 				text={`${reelCount}X${rowCount}, ${lineCount} LINES — MAX WIN ${maxWin.toLocaleString()}X`}
 				style={{
 					fontFamily: BODY_FONT,
@@ -310,57 +300,22 @@
 				}}
 			/>
 
-			<!-- Progress bar -->
-			<Graphics
-				draw={(g) => {
-					const barWidth = 240;
-					const barHeight = 4;
-					g.clear();
-					// Background track
-					g.roundRect(-barWidth / 2, -barHeight / 2, barWidth, barHeight, 2);
-					g.fill({ color: 0x0b2229, alpha: 0.82 });
-					// Progress fill: turquoise, the title's accent
-					const fillWidth = (barWidth * animatedProgress) / 100;
-					if (fillWidth > 0) {
-						g.roundRect(-barWidth / 2, -barHeight / 2, fillWidth, barHeight, 2);
-						g.fill({ color: 0x2ec4b6, alpha: 0.94 });
-					}
-				}}
-			/>
-
-			<!--
-				Progress readout. The whole column is now gated on `!loaded`, so this
-				no longer needs its own guard and the tip no longer has to move up into
-				the space it leaves — the feature card takes the screen the moment
-				loading finishes.
-			-->
-			<Text
-				anchor={0.5}
-				y={20}
-				text={`LOADING ${Math.round(animatedProgress)}%`}
-				style={{
-					fontFamily: BODY_FONT,
-					fontSize: 13,
-					fontWeight: '600',
-					// lifted off the previous muted tan, which was dim at 13px against
-					// the dark vignette
-					fill: 0xe8d3b6,
-					letterSpacing: 2,
-				}}
-			/>
+			<!-- the loader as a piece of the theme (LoadingGauge) -->
+			<LoadingGauge theme="volt" label="CHARGING THE LAB" progress={animatedProgress} x={0} y={0} />
 
 			<!-- rotating gameplay tip -->
 			<Text
 				anchor={0.5}
-				y={48}
+				y={132}
 				alpha={tipAlpha}
 				text={TIPS[tipIndex]}
 				style={{
 					fontFamily: BODY_FONT,
-					fontSize: 13,
-					fontWeight: '600',
-					fill: 0xd9b77a,
+					fontSize: 14,
+					fontWeight: '700',
+					fill: 0xf2e8d0,
 					letterSpacing: 2,
+					dropShadow: { color: 0x000000, alpha: 0.7, blur: 4, angle: Math.PI / 2, distance: 2 },
 				}}
 			/>
 		</Container>
@@ -369,12 +324,12 @@
 
 <!-- feature card: takes the screen once the bar fills -->
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
-	<FeatureIntro />
+	<FeatureIntro ondone={() => (introDone = true)} />
 </FadeContainer>
 
 <!-- press to continue -->
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
-	<PressToContinue onpress={() => (loadingType = 'transition')} />
+	<PressToContinue showLabel={introDone} onpress={() => (loadingType = 'transition')} />
 </FadeContainer>
 
 <!--
@@ -392,5 +347,5 @@
 	net for the day the handover stops unmounting.
 -->
 <FadeContainer show={loadingType === 'transition'}>
-	<TransitionAnimation oncover={props.onloaded} oncomplete={props.onloaded} />
+	<TransitionAnimation oncover={coverHandoff} oncomplete={finishHandoff} />
 </FadeContainer>

@@ -1,0 +1,14 @@
+s.png
+size:1024,1024
+filter:Linear,Linear
+pma:false
+fx_rays
+bounds:2,2,512,512
+fx_glow
+bounds:516,2,256,256
+fx_ring
+bounds:2,516,256,256
+scatter_moon
+bounds:260,516,162,190
+scatter_wing
+bounds:424,516,128,128

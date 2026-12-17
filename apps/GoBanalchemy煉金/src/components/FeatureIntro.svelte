@@ -2,7 +2,7 @@
 	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
 	import FeatureSymbolMesh from './FeatureSymbolMesh.svelte';
 	import { MESH_LANDS, type MeshWinSpec } from '../game/meshWin';
-	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
+	import { CanvasTextMetrics, TextStyle, FillGradient } from 'pixi.js';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { MainContainer } from 'components-layout';
 
@@ -247,15 +247,42 @@
 		g.closePath();
 	};
 
+
+	// the card's face: its accent faintly at the top, falling to the panel ink (cached per accent: a FillGradient
+	// owns a texture)
+	const faces = new Map<number, FillGradient>();
+	const mixRgb = (a: number, b: number, t: number) =>
+		[16, 8, 0].reduce((acc, s) => acc | (Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t) << s), 0);
+	const cardFace = (accent: number) => {
+		let f = faces.get(accent);
+		if (!f) {
+			f = new FillGradient({ start: { x: 0, y: 0 }, end: { x: 0, y: 1 }, textureSpace: 'local' });
+			f.addColorStop(0, mixRgb(PANEL_INK, accent, 0.2));
+			f.addColorStop(0.4, PANEL_INK);
+			f.addColorStop(1, mixRgb(PANEL_INK, 0x000000, 0.35));
+			faces.set(accent, f);
+		}
+		return f;
+	};
+
 	const drawPanelChrome = (g: PixiGraphics) => {
 		g.clear();
 		boxes.forEach((box, i) => {
 			const accent = panels[i].accent;
 			const c = Math.min(box.w, box.h) * 0.07;
+			// (2026-11-15, user: the loading page looked flat and grey) a glass card instead of a flat slab: a soft
+			// halo of its own colour round it, a face lit faintly in that colour at the top and falling to ink, a
+			// thin inner highlight, then the crisp edge
+			for (const [grow, width, alpha] of [[7, 10, 0.07], [3.5, 5, 0.13]] as const) {
+				chamfer(g, box.x - grow, box.y - grow, box.w + grow * 2, box.h + grow * 2, c + grow * 0.6);
+				g.stroke({ width, color: accent, alpha });
+			}
 			chamfer(g, box.x, box.y, box.w, box.h, c);
-			g.fill({ color: PANEL_INK, alpha: 0.94 });
+			g.fill({ fill: cardFace(accent), alpha: 0.93 });
+			chamfer(g, box.x + 4, box.y + 4, box.w - 8, box.h - 8, c * 0.85);
+			g.stroke({ width: 1, color: 0xffffff, alpha: 0.1 });
 			chamfer(g, box.x, box.y, box.w, box.h, c);
-			g.stroke({ width: 3, color: accent, alpha: 0.85 });
+			g.stroke({ width: 2.5, color: accent, alpha: 0.9 });
 			g.roundRect(box.x + box.w * 0.07, box.y + box.h * 0.045, box.w * 0.86, 4, 2);
 			g.fill({ color: accent, alpha: 0.9 });
 		});

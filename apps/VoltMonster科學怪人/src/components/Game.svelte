@@ -4,16 +4,12 @@
 	import { onMount } from 'svelte';
 	import {onDestroy} from 'svelte';
 	import {multiplierImpactAt,multiplierImpactProfile} from '../game/scarabPresentation';
-	import { Tween } from 'svelte/motion';
-	import { cubicInOut } from 'svelte/easing';
-	import { SECOND } from 'constants-shared/time';
 
-	import { BlurFilter } from 'pixi.js';
 	import { EnablePixiExtension } from 'components-pixi';
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
 	import { App, Container, Sprite, Text, REM } from 'pixi-svelte';
-	import { stateModal, stateBet } from 'state-shared';
+	import { stateModal } from 'state-shared';
 
 	import { UI, UiGameName } from 'components-ui-pixi';
 	import { GameVersion } from 'components-ui-html';
@@ -22,7 +18,6 @@
 	import { stateReplay } from 'state-shared';
 
 	import { getContext } from '../game/context';
-	import { HOLD_AND_SPIN_MODE_KEY } from '../game/constants';
 	// side-effect import: paints the shared bet bar in the game's palette
 	import '../game/uiTheme';
 	import EnableGameActor from './EnableGameActor.svelte';
@@ -65,34 +60,6 @@
 		return { pivot: { x: width / 2, y: height / 2 }, x: width / 2+hit.x, y: height / 2+hit.y, scale: overscan };
 	});
 
-	// A touch of depth-of-field on the scene so the reels read as the subject,
-	// BY MODE (2026-09-27). It was 4 everywhere, which smeared the painted plates
-	// ("why is the background always blurry, it cannot be as sharp as
-	// Deadwood"), then 1.0 everywhere; the user then asked for it per mode:
-	//   base game      0.6  a calm tunnel — the least the range allows
-	//   free spins     1.0  the busiest plate of the family: gold veins,
-	//                       crystals, smoke and debris round the board
-	//   hold and spin  0.6  the vault is as calm as the base tunnel (the user
-	//                       named base and FG only; this follows base)
-	// One filter, eased to the new strength over the same second the plates
-	// crossfade in (Background.svelte), so the switch is not a jump in focus.
-	const BLUR_BASE = 0.6;
-	const BLUR_FEATURE = 1.0;
-	const blur = new BlurFilter({ strength: BLUR_BASE, quality: 3, resolution: 'inherit', antialias: 'inherit' });
-	const backgroundBlur = [blur];
-	const blurTarget = $derived(
-		context.stateGame.gameType === 'freegame' && stateBet.activeBetModeKey !== HOLD_AND_SPIN_MODE_KEY
-			? BLUR_FEATURE
-			: BLUR_BASE,
-	);
-	const blurTween = new Tween(BLUR_BASE, { duration: SECOND, easing: cubicInOut });
-	$effect(() => {
-		blurTween.set(blurTarget);
-	});
-	$effect(() => {
-		blur.strength = blurTween.current;
-	});
-
 	onMount(() => (context.stateLayout.showLoadingScreen = true));
 
 	context.eventEmitter.subscribeOnMount({
@@ -108,15 +75,14 @@
 	<EnablePixiExtension />
 
 	<Container {...quakeCamera}>
-		<Container filters={backgroundBlur}>
-			<Background />
-		</Container>
-		<!-- corner vignette seats the blurred scene behind the board -->
+		<!-- Keep all scene layers and animated props sharp; no depth-of-field filter. -->
+		<Background />
+		<!-- Corner vignette keeps the board readable without softening the scene. -->
 		<Sprite
 			key="fxVignette"
 			width={context.stateLayoutDerived.canvasSizes().width}
 			height={context.stateLayoutDerived.canvasSizes().height}
-			alpha={0.9}
+			alpha={0.62}
 		/>
 	</Container>
 

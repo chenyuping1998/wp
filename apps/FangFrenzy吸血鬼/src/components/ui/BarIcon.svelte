@@ -9,9 +9,10 @@
 	type Kind = 'buy' | 'menu' | 'bet' | 'spin' | 'auto' | 'turbo';
 	const { kind }: { kind: Kind } = $props();
 
-	const GOLD = '#ecc254';
-	const INK = '#0a0804';
-	const CONSOLE = '#172329';
+	// the bar's own colours (SplitBar GOLD / INK / CONSOLE): this game's "gold" is moon silver
+	const GOLD = '#cfe3e8';
+	const INK = '#140d22';
+	const CONSOLE = '#231a3a';
 
 	// one refresh arrow: hairline tail thickening to a broad head (MummyBar crescent)
 	const crescent = (r: number, a0: number, a1: number, wMax: number) => {

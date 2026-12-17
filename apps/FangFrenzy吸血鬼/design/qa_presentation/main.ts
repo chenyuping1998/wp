@@ -21,7 +21,7 @@ await Promise.all(Object.entries(gameAssets).map(async ([key, asset]) => {
  if (key.startsWith('fangWin') && asset.type === 'spine' && typeof asset.src === 'object' && 'atlas' in asset.src && 'skeleton' in asset.src) {
   const [atlas, json] = await Promise.all([Assets.load(staticAsset(asset.src.atlas)), Assets.load(staticAsset(asset.src.skeleton))]);
   (assets as Record<string,unknown>)[key] = new Spine.SkeletonJson(new Spine.AtlasAttachmentLoader(atlas)).readSkeletonData(json);
- } else if (/^fang(?:Haze|MoonShafts|Candles|FeatureMoon|FeatureLantern|HoldSconce|HoldOrb)/.test(key) && typeof asset.src === 'string') {
+ } else if (typeof asset.src === 'string' && (['fxGlow', 'winFxBloom', 'winFxAmountFlare'].includes(key) || /^fang(?:Haze|MoonShafts|Candles|FeatureMoon|FeatureLantern|HoldSconce|HoldOrb)/.test(key) || asset.src.includes('/fangPolished/'))) {
   (assets as Record<string,unknown>)[key] = await Assets.load(staticAsset(asset.src));
  }
 }));

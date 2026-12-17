@@ -164,7 +164,7 @@
 			<h2>DINER MONKEY — GAME RULES</h2>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>How to play</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>How to play</h3>
 				<p>
 					<!-- Reels × rows ("5×4"), the order players and the industry use,
 					     so it says five reels of four, not four reels of five. -->
@@ -183,7 +183,7 @@
 			     information. Kept as a definition list of the actual on-screen
 			     controls, in the order they sit on the bar. -->
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Controls</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Controls</h3>
 				<ul class="wp-controls">
 					{#each controls as control (control.name)}
 						<li class:no-icon={control.icons.length === 0 && !control.sign && !control.readout}>
@@ -213,7 +213,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>RTP &amp; Max Win by mode</h3>
 				<!--
 					Scroll wrapper, and the unit lifted out of every row into the header.
 
@@ -271,7 +271,7 @@
 			     because it is the thing the game is built around and the only rule
 			     a player of other ways games will not already know. -->
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Order Trays &amp; the Chef</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Order Trays &amp; the Chef</h3>
 				<p>
 					<strong>Order Trays</strong> land carrying a value printed on its order ticket. Base game values are
 					{config.jadeCupValues.base.join('×, ')}×; Free Spins also allow
@@ -288,7 +288,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>The Chef meter &mdash; Free Spins</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>The Chef meter &mdash; Free Spins</h3>
 				<p>
 					In Free Spins every Chef that lands is counted, whether or not there is a Order Tray to
 					collect. Each time the count reaches the next mark, <strong>{meter.spinsAdded} extra Free
@@ -307,7 +307,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Wild</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Wild</h3>
 				<p>
 					The Chef Wild substitutes for every symbol except the Scatter and the Order Tray. It
 					does not {T.pay} as a symbol of its own.
@@ -315,7 +315,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Scatter</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Scatter</h3>
 				<p>
 					The Service Bell Scatter appears on all five reels in the base game. It does not {T.pay} on its
 					own and does not need to form a combination &mdash; its only job is to open the feature.
@@ -325,7 +325,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Retriggers</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Retriggers</h3>
 				<p>
 					<strong>Scatters cannot retrigger Free Spins.</strong> Scatters do not appear on the
 					reels during the feature. Extra spins come only from the Chef meter, as described
@@ -343,7 +343,7 @@
 
 			{#if buyTiers.length}
 				<section class="wp-card">
-					<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
+					<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>{T.buyBonusName}</h3>
 					<p>
 						Instead of waiting for Scatters, you can {T.buy} direct entry into Free Spins. Two
 						rounds are available, both with the same number of spins:
@@ -368,7 +368,7 @@
 			{/if}
 
 			<section class="wp-card">
-				<h3 style="color: #e2342b !important"><span class="wp-accent-bar"></span>Max Win</h3>
+				<h3 style="color: #cb2f27 !important"><span class="wp-accent-bar"></span>Max Win</h3>
 				<p>
 					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet}
 					in every mode. Once the cap is reached the round ends immediately and the maximum win
@@ -703,7 +703,7 @@
 	.wp-rules h2 { background: none; -webkit-text-fill-color: #2e2c33; color: #2e2c33; animation: none; filter: none; }
 	.wp-rules::-webkit-scrollbar-thumb { background: #2e2c33; }
 	.wp-card, .wp-card:hover { background: #fbf5e6; border: 2px solid #2e2c33; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-	.wp-card h3, .wp-modes thead th { color: #e2342b; }
+	.wp-card h3, .wp-modes thead th { color: #cb2f27; }
 	.wp-accent-bar, .wp-divider { background: #e2342b; animation: none; box-shadow: none; }
 	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td:nth-child(3), .wp-modes tbody td:nth-child(4) { color: #1b1b1b; }
 	.wp-modes th, .wp-modes td { border-bottom-color: #2e2c33; }

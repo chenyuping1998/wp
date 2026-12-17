@@ -198,7 +198,16 @@
 	// box, so both shrink together when they would.
 	const readoutRoom = $derived(BETBOX.x - 28 - BAL_X);
 	const readoutScale = $derived(
-		Math.min(1, readoutRoom / Math.max(1, balanceWidth + (stateBet.winBookEventAmount > 0 ? 26 + winWidth : 0))),
+		Math.min(
+			1,
+			readoutRoom /
+				Math.max(
+					1,
+					replay
+						? winWidth
+						: balanceWidth + (stateBet.winBookEventAmount > 0 ? 26 + winWidth : 0),
+				),
+		),
 	);
 
 	// bet level track: where the stake sits on the server's ladder
@@ -346,11 +355,25 @@
 		{ k: 'payTable' as const, label: i18nDerived.payTable(), glyph: '≡' },
 		{ k: 'settings' as const, label: i18nDerived.settings(), glyph: '⚙' },
 	]);
-	const setVolume = (which: 'sfx' | 'music', localX: number) => {
-		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
+	// Stake review 2026-11: "the music continues to play even after it has been
+	// disabled". The slider only tracked the pointer while it stayed over its row,
+	// so a quick flick to the left stopped at 5–10 instead of 0 and the music kept
+	// playing quietly. Now: the drag follows the pointer anywhere (globalpointermove),
+	// the bottom few percent snap to a true 0, and tapping the icon is an explicit
+	// on/off that remembers the level it switches back to.
+	const SNAP_TO_OFF = 4;
+	const lastOn = { sfx: 75, music: 75 };
+	const setLevel = (which: 'sfx' | 'music', v: number) => {
+		if (v > 0) lastOn[which] = v;
 		if (which === 'sfx') stateSound.volumeValueSoundEffect = v;
 		else stateSound.volumeValueMusic = v;
 	};
+	const setVolume = (which: 'sfx' | 'music', localX: number) => {
+		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
+		setLevel(which, v <= SNAP_TO_OFF ? 0 : v);
+	};
+	const toggleMute = (which: 'sfx' | 'music', current: number) =>
+		setLevel(which, current > 0 ? 0 : lastOn[which] || 75);
 
 	// ── spin icon rotation: turns while the reels run, rests upright after ────
 	let spinAngle = $state(0);
@@ -610,19 +633,23 @@
 		</Container>
 
 		<!-- balance, and the win beside it while one is showing -->
+		<!-- A replay has no balance: Stake review 2026-11 asked for it to be gone,
+		     not dashed out, so the label goes too and the win takes its place. -->
 		<Container x={BAL_X} y={MID} scale={readoutScale}>
-			<Text y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.balance()} style={text(22, GOLD, '700')} />
-			<Text
-				y={12}
-				anchor={{ x: 0, y: 0.5 }}
-				text={replay ? '—' : balanceText}
-				style={text(38, WHITE)}
-				onresize={({ width }) => (balanceWidth = width)}
-			/>
-			{#if showWin}
-				<Text x={balanceWidth + 26} y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.win()} style={text(22, GOLD, '700')} />
+			{#if !replay}
+				<Text y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.balance()} style={text(22, GOLD, '700')} />
 				<Text
-					x={balanceWidth + 26}
+					y={12}
+					anchor={{ x: 0, y: 0.5 }}
+					text={balanceText}
+					style={text(38, WHITE)}
+					onresize={({ width }) => (balanceWidth = width)}
+				/>
+			{/if}
+			{#if showWin}
+				<Text x={replay ? 0 : balanceWidth + 26} y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.win()} style={text(22, GOLD, '700')} />
+				<Text
+					x={replay ? 0 : balanceWidth + 26}
 					y={12}
 					anchor={{ x: 0, y: 0.5 }}
 					text={winText}
@@ -950,17 +977,34 @@
 						eventMode="static"
 						cursor="pointer"
 						onpointerdown={(e) => {
+							const x = e.getLocalPosition(e.currentTarget).x;
+							// the icon column is an on/off switch, the track is the level
+							if (x < SLIDER.x0 - 16) {
+								toggleMute(sl.k, sl.value);
+								return;
+							}
 							dragging = sl.k;
-							setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
+							setVolume(sl.k, x);
 						}}
-						onpointermove={(e) => {
+						onglobalpointermove={(e) => {
 							if (dragging === sl.k) setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
 						}}
 						onpointerup={() => (dragging = null)}
 						onpointerupoutside={() => (dragging = null)}
 					>
 						<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={WHITE} />
-						<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, WHITE)} />
+						<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, WHITE)} alpha={sl.value > 0 ? 1 : 0.45} />
+						{#if sl.value === 0}
+							<!-- strike-through: the switch reads OFF at a glance -->
+							<Graphics
+								draw={(g: PixiGraphics) => {
+									g.clear();
+									g.moveTo(28, MENU.row / 2 + 14);
+									g.lineTo(60, MENU.row / 2 - 14);
+									g.stroke({ width: 4, color: GOLD, cap: 'round' });
+								}}
+							/>
+						{/if}
 						<Graphics
 							draw={(g: PixiGraphics) => {
 								g.clear();

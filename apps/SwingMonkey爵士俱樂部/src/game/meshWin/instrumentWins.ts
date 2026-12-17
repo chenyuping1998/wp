@@ -153,7 +153,7 @@ export const H1 = spec(
 		bell.across = 1 + 0.06 * blow;
 		// the note is blown up out of the bell, sways, and drops back
 		const note = bone(rig, pose, 'note');
-		note.dy = -7 * blow;
+		note.dy = -8 * blow;
 		note.dx = 2 * blow;
 		note.angle = 10 * sum(SAX_HONKS, (h) => flick(t, h + 2 * PP_FRAME, 2.6, 4)) * live(t);
 		note.along = 1 + 0.08 * sum(SAX_HONKS, (h) => flick(t, h + 60, 4, 7));
@@ -196,13 +196,13 @@ export const H2 = spec(
 	{ box: { pos: 1, neg: 1 }, scroll: { pos: 4, neg: 4 }, strings: { pos: 1, neg: 1 }, pluck: { pos: 12, neg: 12 } },
 	(rig, pose, t) => {
 		// Pull, release, shiver: fixed endpoints keep the nut and bridge planted.
-		const shiver = sum(BASS_PLUCKS, h => -2.1 * pull(t, h) + 4.5 * flick(t, h, 12, 6));
+		const shiver = sum(BASS_PLUCKS, h => -2.5 * pull(t, h) + 4.8 * flick(t, h, 12, 6));
 		const strings = bone(rig, pose, 'strings');
 		strings.dx = BASS_ACROSS[0] * shiver;
 		strings.dy = BASS_ACROSS[1] * shiver;
 		// the pulled-string mark: drawn back, then snaps past and settles
 		const pluck = bone(rig, pose, 'pluck');
-		pluck.angle = 9 * sum(BASS_PLUCKS, h => pull(t, h)) - 6 * sum(BASS_PLUCKS, h => flick(t, h + PP_FRAME, 6, 9));
+		pluck.angle = 10 * sum(BASS_PLUCKS, h => pull(t, h)) - 6 * sum(BASS_PLUCKS, h => flick(t, h + PP_FRAME, 6, 9));
 		pluck.along = 1 + 0.12 * sum(BASS_PLUCKS, h => pull(t, h));
 		// the wooden body breathes with each note, the scroll nods after it
 		const box = bone(rig, pose, 'box');
@@ -238,8 +238,8 @@ export const H3 = spec(
 	],
 	{ head: { pos: 1, neg: 1 }, stickL: { pos: 1, neg: 10 }, stickR: { pos: 10, neg: 1 }, spray: { pos: 1, neg: 1 } },
 	(rig, pose, t) => {
-		bone(rig, pose, 'stickL').angle = strike(t, LEFT_HITS, -8);
-		bone(rig, pose, 'stickR').angle = strike(t, RIGHT_HITS, 9);
+		bone(rig, pose, 'stickL').angle = strike(t, LEFT_HITS, -8.55);
+		bone(rig, pose, 'stickR').angle = strike(t, RIGHT_HITS, 9.2);
 		const hitL = sum(LEFT_HITS, h => answer(t, h)), hitR = sum(RIGHT_HITS, h => answer(t, h));
 		const head = bone(rig, pose, 'head');
 		head.dy = 2 * (hitL + hitR);
@@ -283,7 +283,7 @@ export const H4 = spec(
 		skin.across = 1 - 0.02 * ring;
 		// the strum marks flash out from the strings
 		const strum = bone(rig, pose, 'strum');
-		strum.dx = sum(BANJO_STRUMS, h => ppTrack(t, [[h - 3 * PP_FRAME, 0], [h - PP_FRAME, -1.8], [h + PP_FRAME, 2.3, 'leave'], [h + 4 * PP_FRAME, 0, 'settle']]));
+		strum.dx = sum(BANJO_STRUMS, h => ppTrack(t, [[h - 3 * PP_FRAME, 0], [h - PP_FRAME, -2.1], [h + PP_FRAME, 2.8, 'leave'], [h + 4 * PP_FRAME, 0, 'settle']]));
 		strum.dy = -strum.dx * 0.6;
 		strum.along = strum.across = 1 + 0.3 * sum(BANJO_STRUMS, (h) => bump(t, h - 10, h + 200));
 		bone(rig, pose, 'neck').angle = -3 * sum(BANJO_STRUMS, (h) => flick(t, h + 30, 3.5, 6));

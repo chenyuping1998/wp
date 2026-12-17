@@ -1,0 +1,646 @@
+{
+ "fidget_m1": {
+  "a": "rest",
+  "b": "fidget2",
+  "gap": "rest pose -> looks down at the abacus hanging at her waist",
+  "crop": [
+   195,
+   138,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 216
+ },
+ "fidget_m2": {
+  "a": "fidget2",
+  "b": "fidget3",
+  "gap": "looking down -> lifts the abacus with both hands to her belly",
+  "crop": [
+   249,
+   138,
+   685,
+   800
+  ],
+  "k": 1.33027,
+  "ox": 8,
+  "oy": 82
+ },
+ "fidget_m3": {
+  "a": "fidget3",
+  "b": "fidget4",
+  "gap": "holding the abacus -> first flick of a bead with the hand on the viewer's left",
+  "crop": [
+   238,
+   141,
+   685,
+   800
+  ],
+  "k": 1.33557,
+  "ox": 0,
+  "oy": 83
+ },
+ "fidget_m4": {
+  "a": "fidget4",
+  "b": "fidget5",
+  "gap": "first flick -> second flick",
+  "crop": [
+   228,
+   137,
+   690,
+   800
+  ],
+  "k": 1.29221,
+  "ox": 0,
+  "oy": 106
+ },
+ "fidget_m5": {
+  "a": "fidget5",
+  "b": "fidget6",
+  "gap": "second flick -> third flick with a smug squint",
+  "crop": [
+   228,
+   137,
+   690,
+   800
+  ],
+  "k": 1.29221,
+  "ox": 0,
+  "oy": 106
+ },
+ "fidget_m6": {
+  "a": "fidget6",
+  "b": "fidget7",
+  "gap": "smug squint -> hangs the abacus back at her waist",
+  "crop": [
+   237,
+   140,
+   686,
+   800
+  ],
+  "k": 1.32962,
+  "ox": 0,
+  "oy": 85
+ },
+ "fidget_m7": {
+  "a": "fidget7",
+  "b": "rest",
+  "gap": "hanging it back -> rest pose (arms back at her sides)",
+  "crop": [
+   195,
+   140,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 218
+ },
+ "gaze_m1": {
+  "a": "rest",
+  "b": "gaze2",
+  "gap": "rest pose -> turns her head left toward the board, surprised small mouth",
+  "crop": [
+   195,
+   135,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 213
+ },
+ "gaze_m2": {
+  "a": "gaze2",
+  "b": "gaze3",
+  "gap": "head turned -> pulls the hand on the viewer's left back by her ear, body leaning back (anticipation)",
+  "crop": [
+   198,
+   135,
+   699,
+   800
+  ],
+  "k": 1.19162,
+  "ox": 0,
+  "oy": 171
+ },
+ "gaze_m3": {
+  "a": "gaze3",
+  "b": "gaze4",
+  "gap": "pulled back -> arm snapping out to point; this is the fastest gap: draw the arm about halfway out, body tipping forward",
+  "crop": [
+   121,
+   141,
+   695,
+   800
+  ],
+  "k": 1.04007,
+  "ox": 0,
+  "oy": 278
+ },
+ "gaze_m4": {
+  "a": "gaze4",
+  "b": "gaze5",
+  "gap": "pointing -> pointing held, mouth open in a cheer",
+  "crop": [
+   121,
+   135,
+   716,
+   800
+  ],
+  "k": 1.00336,
+  "ox": 0,
+  "oy": 296
+ },
+ "gaze_m5": {
+  "a": "gaze5",
+  "b": "gaze6",
+  "gap": "pointing -> pulls the hand back into a small fist by her chest",
+  "crop": [
+   140,
+   135,
+   716,
+   800
+  ],
+  "k": 1.03646,
+  "ox": 0,
+  "oy": 274
+ },
+ "gaze_m6": {
+  "a": "gaze6",
+  "b": "gaze7",
+  "gap": "fist by chest -> settling, arms coming down",
+  "crop": [
+   214,
+   135,
+   707,
+   800
+  ],
+  "k": 1.21095,
+  "ox": 0,
+  "oy": 158
+ },
+ "gaze_m7": {
+  "a": "gaze7",
+  "b": "rest",
+  "gap": "settling -> rest pose",
+  "crop": [
+   195,
+   135,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 213
+ },
+ "win_m1": {
+  "a": "rest",
+  "b": "win2",
+  "gap": "rest pose -> squatting low with fists by the chest (anticipation)",
+  "crop": [
+   194,
+   140,
+   724,
+   800
+  ],
+  "k": 1.12642,
+  "ox": 0,
+  "oy": 220
+ },
+ "win_m2": {
+  "a": "win2",
+  "b": "win3",
+  "gap": "squat -> takes off, legs stretching, arms swinging up",
+  "crop": [
+   194,
+   101,
+   696,
+   800
+  ],
+  "k": 1.18924,
+  "ox": 0,
+  "oy": 132
+ },
+ "win_m3": {
+  "a": "win3",
+  "b": "win4",
+  "gap": "take-off -> rising to the highest point, both arms up in a V, mouth wide open",
+  "crop": [
+   197,
+   37,
+   704,
+   800
+  ],
+  "k": 1.15418,
+  "ox": 6,
+  "oy": 82
+ },
+ "win_m4": {
+  "a": "win4",
+  "b": "win5",
+  "gap": "peak -> starting to fall, arms still up",
+  "crop": [
+   180,
+   37,
+   704,
+   800
+  ],
+  "k": 1.13931,
+  "ox": 0,
+  "oy": 94
+ },
+ "win_m5": {
+  "a": "win5",
+  "b": "win6",
+  "gap": "falling -> landing squashed low, knees bent wide",
+  "crop": [
+   180,
+   59,
+   704,
+   800
+  ],
+  "k": 1.13931,
+  "ox": 0,
+  "oy": 119
+ },
+ "win_m6": {
+  "a": "win6",
+  "b": "win7",
+  "gap": "landing squash -> bouncing back up to standing",
+  "crop": [
+   209,
+   137,
+   708,
+   800
+  ],
+  "k": 1.19639,
+  "ox": 0,
+  "oy": 170
+ },
+ "win_m7": {
+  "a": "win7",
+  "b": "win8",
+  "gap": "bounce -> standing cheer with both fists raised",
+  "crop": [
+   211,
+   126,
+   729,
+   800
+  ],
+  "k": 1.15251,
+  "ox": 0,
+  "oy": 186
+ },
+ "react_m1": {
+  "a": "rest",
+  "b": "react2",
+  "gap": "rest pose -> body starting to squash down a little",
+  "crop": [
+   195,
+   140,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 218
+ },
+ "react_m2": {
+  "a": "react2",
+  "b": "react3",
+  "gap": "squashed down -> springing up, the fist on the viewer's left starting to rise",
+  "crop": [
+   228,
+   127,
+   703,
+   800
+  ],
+  "k": 1.25684,
+  "ox": 0,
+  "oy": 117
+ },
+ "react_m3": {
+  "a": "react3",
+  "b": "react4",
+  "gap": "springing up -> fist rising toward its highest point beside her head, tail lifting",
+  "crop": [
+   228,
+   116,
+   709,
+   800
+  ],
+  "k": 1.24116,
+  "ox": 0,
+  "oy": 114
+ },
+ "react_m4": {
+  "a": "react4",
+  "b": "react5",
+  "gap": "fist at the peak -> settling down, fist lowering, tail starting to swing",
+  "crop": [
+   193,
+   116,
+   719,
+   800
+  ],
+  "k": 1.13498,
+  "ox": 0,
+  "oy": 187
+ },
+ "react_m5": {
+  "a": "react5",
+  "b": "react6",
+  "gap": "settling -> a firm nod (head halfway down)",
+  "crop": [
+   193,
+   166,
+   719,
+   800
+  ],
+  "k": 1.13498,
+  "ox": 0,
+  "oy": 243
+ },
+ "react_m6": {
+  "a": "react6",
+  "b": "react7",
+  "gap": "nod -> straightening up",
+  "crop": [
+   215,
+   137,
+   699,
+   800
+  ],
+  "k": 1.23347,
+  "ox": 0,
+  "oy": 145
+ },
+ "react_m7": {
+  "a": "react7",
+  "b": "rest",
+  "gap": "straightening up -> rest pose",
+  "crop": [
+   195,
+   137,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 215
+ },
+ "dud_m1": {
+  "a": "rest",
+  "b": "dud2",
+  "gap": "rest pose -> freezing, eyes opening wide",
+  "crop": [
+   195,
+   136,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 214
+ },
+ "dud_m2": {
+  "a": "dud2",
+  "b": "dud3",
+  "gap": "eyes wide -> ears starting to droop",
+  "crop": [
+   212,
+   136,
+   700,
+   800
+  ],
+  "k": 1.22336,
+  "ox": 0,
+  "oy": 151
+ },
+ "dud_m3": {
+  "a": "dud3",
+  "b": "dud4",
+  "gap": "ears drooping -> shoulders rising into a shrug, palms turning up, tail lowering",
+  "crop": [
+   130,
+   173,
+   694,
+   800
+  ],
+  "k": 1.05851,
+  "ox": 0,
+  "oy": 299
+ },
+ "dud_m4": {
+  "a": "dud4",
+  "b": "dud5",
+  "gap": "shrug with palms up -> sighing, palms coming down, belly deflating",
+  "crop": [
+   130,
+   152,
+   704,
+   800
+  ],
+  "k": 1.04007,
+  "ox": 0,
+  "oy": 289
+ },
+ "dud_m5": {
+  "a": "dud5",
+  "b": "dud6",
+  "gap": "sigh -> shaking her head (head halfway turned)",
+  "crop": [
+   206,
+   137,
+   704,
+   800
+  ],
+  "k": 1.1988,
+  "ox": 0,
+  "oy": 168
+ },
+ "dud_m6": {
+  "a": "dud6",
+  "b": "dud7",
+  "gap": "head shake -> straightening up",
+  "crop": [
+   219,
+   137,
+   700,
+   800
+  ],
+  "k": 1.24116,
+  "ox": 0,
+  "oy": 140
+ },
+ "dud_m7": {
+  "a": "dud7",
+  "b": "rest",
+  "gap": "straightening up -> rest pose",
+  "crop": [
+   195,
+   138,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 216
+ },
+ "loop_m1": {
+  "a": "loop1",
+  "b": "loop2",
+  "gap": "centre -> swaying toward the viewer's left, tail swinging the other way",
+  "crop": [
+   192,
+   127,
+   698,
+   800
+  ],
+  "k": 1.17984,
+  "ox": 0,
+  "oy": 169
+ },
+ "loop_m2": {
+  "a": "loop2",
+  "b": "loop3",
+  "gap": "swayed left -> coming back to centre",
+  "crop": [
+   192,
+   129,
+   703,
+   800
+  ],
+  "k": 1.1683,
+  "ox": 0,
+  "oy": 179
+ },
+ "loop_m3": {
+  "a": "loop3",
+  "b": "loop4",
+  "gap": "centre -> swaying toward the viewer's right",
+  "crop": [
+   204,
+   127,
+   703,
+   800
+  ],
+  "k": 1.19639,
+  "ox": 0,
+  "oy": 158
+ },
+ "loop_m4": {
+  "a": "loop4",
+  "b": "loop5",
+  "gap": "swayed right -> coming back to centre, shoulders starting a shimmy",
+  "crop": [
+   204,
+   127,
+   733,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 203
+ },
+ "loop_m5": {
+  "a": "loop5",
+  "b": "loop6",
+  "gap": "shimmy -> centre",
+  "crop": [
+   194,
+   128,
+   733,
+   800
+  ],
+  "k": 1.10761,
+  "ox": 0,
+  "oy": 219
+ },
+ "loop_m6": {
+  "a": "loop6",
+  "b": "loop1",
+  "gap": "centre -> back to the first drawing of the loop (nearly the same pose: a very small step)",
+  "crop": [
+   194,
+   127,
+   722,
+   800
+  ],
+  "k": 1.13068,
+  "ox": 0,
+  "oy": 202
+ },
+ "end_m1": {
+  "a": "end1",
+  "b": "end2",
+  "gap": "arms raised -> arms halfway down",
+  "crop": [
+   197,
+   127,
+   698,
+   800
+  ],
+  "k": 1.19162,
+  "ox": 0,
+  "oy": 161
+ },
+ "end_m2": {
+  "a": "end2",
+  "b": "end3",
+  "gap": "arms coming down -> hands reaching for her belly",
+  "crop": [
+   197,
+   132,
+   703,
+   800
+  ],
+  "k": 1.17984,
+  "ox": 0,
+  "oy": 175
+ },
+ "end_m3": {
+  "a": "end3",
+  "b": "end4",
+  "gap": "patting her belly -> settling into a smug proud grin, mouth closing",
+  "crop": [
+   217,
+   136,
+   703,
+   800
+  ],
+  "k": 1.2284,
+  "ox": 0,
+  "oy": 147
+ },
+ "end_m4": {
+  "a": "end4",
+  "b": "end5",
+  "gap": "smug grin -> straightening up",
+  "crop": [
+   209,
+   136,
+   708,
+   800
+  ],
+  "k": 1.19639,
+  "ox": 0,
+  "oy": 169
+ },
+ "end_m5": {
+  "a": "end5",
+  "b": "rest",
+  "gap": "straightening up -> rest pose",
+  "crop": [
+   195,
+   140,
+   724,
+   800
+  ],
+  "k": 1.12854,
+  "ox": 0,
+  "oy": 218
+ }
+}

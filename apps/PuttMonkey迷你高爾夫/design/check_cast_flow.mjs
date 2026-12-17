@@ -3,8 +3,8 @@
 //
 // Runs the REAL Spine runtime — spine-core, the one spine-pixi-v8 renders with —
 // including the physics constraints, which nothing offline can predict: every
-// animation on track 0 with `flutter` looping on track 1, as Mascot.svelte plays
-// them, stepped at 60fps through the clip and a second of settling. Every
+// animation on track 0, with its own costume follow-through, as Mascot.svelte
+// plays them, stepped at 60fps through the clip and a second of settling. Every
 // visible triangle of every mesh (its centre on ink in the atlas) must keep its
 // sign, stay >= 50% of its setup area and grow <= 1.6x — GoBananubis's rule
 // (check_anubis_rig.mjs), where a physics swing crushed a lapel to 31% with
@@ -19,6 +19,7 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { mascotMix } from '../src/game/mascotMotion.ts';
 
 const args = process.argv.slice(2);
 const dumpAt = args.indexOf('--dump');
@@ -120,7 +121,6 @@ for (const [cast, dir] of [['mg', 'sushiMaster'], ['fg', 'sushiApprentice']]) {
 		const s = new core.Skeleton(data);
 		const state = new core.AnimationState(new core.AnimationStateData(data));
 		state.setAnimation(0, name, name === 'idle');
-		state.setAnimation(1, 'flutter', true);
 		s.setToSetupPose();
 		s.updateWorldTransform(core.Physics.reset);
 		const dur = data.findAnimation(name).duration + 1;
@@ -167,6 +167,37 @@ for (const [cast, dir] of [['mg', 'sushiMaster'], ['fg', 'sushiApprentice']]) {
 			console.log(`  !! ${line} — does not visibly move`);
 			failures++;
 		} else console.log(`  ok ${line}`);
+	}
+	// Exercise actual blended transitions, including an interrupted celebration.
+	// Safe individual clips do not guarantee safe outgoing + incoming poses.
+	for (const sequence of [
+		[['idle', 0.9], ['anticipation', 1.25], ['cheer', data.findAnimation('cheer').duration], ['idle', 0.8]],
+		[['idle', 0.7], ['cheer', 0.7], ['idle', 0.8], ['anticipation', 0.5], ['nod', 0.8], ['idle', 0.8]],
+	]) {
+		const s = new core.Skeleton(data);
+		const state = new core.AnimationState(new core.AnimationStateData(data));
+		let low = Infinity, high = 0, flips = 0, maxStep = 0;
+		let previous = null;
+		for (const [name, seconds] of sequence) {
+			const entry = state.setAnimation(0, name, name === 'idle' || name === 'anticipation');
+			entry.mixDuration = mascotMix(name);
+			for (let frame = 0; frame < Math.ceil(seconds * 60); frame++) {
+				state.update(1 / 60); state.apply(s); s.update(1 / 60); s.updateWorldTransform(core.Physics.update);
+				const current = meshInfo.map((info, m) => {
+					const world = worldOf(info, s);
+					for (const tri of info.keep) {
+						const ratio = area(world, info.tris, tri) / restArea[m][tri / 3];
+						low = Math.min(low, ratio); high = Math.max(high, ratio); if (ratio <= 0) flips++;
+					}
+					if (previous) for (let v = 0; v < world.length; v += 2) maxStep = Math.max(maxStep, Math.hypot(world[v] - previous[m][v], world[v + 1] - previous[m][v + 1]));
+					return world;
+				});
+				previous = current;
+			}
+		}
+		const bad = flips || low < 0.5 || high > 1.6 || maxStep > 30;
+		if (bad) failures++;
+		console.log(`  ${bad ? '!!' : 'ok'} mixed ${sequence.map(s => s[0]).join(' → ')}: area ${(low * 100).toFixed(1)}%..${(high * 100).toFixed(1)}%, ${flips} flips, max step ${maxStep.toFixed(2)}px/60fps`);
 	}
 }
 

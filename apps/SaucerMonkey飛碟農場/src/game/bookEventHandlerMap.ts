@@ -67,6 +67,7 @@ export type WinLineDatum = {
 	symbolCount: number;
 };
 let lastWinLines: WinLineDatum[] = [];
+let presentedWays: { amount: number; nextIndex: number } | null = null;
 export const getLastWinLines = () => lastWinLines;
 export const clearLastWinLines = () => {
 	lastWinLines = [];
@@ -125,6 +126,7 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		presentedWays = null;
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -154,8 +156,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 	},
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
-
 		// One entry per winning SYMBOL, not per line — a ways game has no lines to
 		// enumerate. `positions` already lists every cell that took part, which is
 		// what gets lit; `ways` is the headline number.
@@ -173,7 +173,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// between symbols, which would otherwise hang waiting for a second
 		// completion).
 		const isFreeGame = stateGame.gameType === 'freegame';
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total: bookEvent.totalWin, fast: isFreeGame });
+		presentedWays = { amount: bookEvent.totalWin, nextIndex: bookEvent.index + 1 };
 
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 
@@ -395,6 +396,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
 		eventEmitter.broadcast({ type: 'bowlingFrameScore', amount: bookEvent.amount, big: winLevelData?.type === 'big' });
+		const alreadyPresented = presentedWays?.nextIndex === bookEvent.index && presentedWays.amount === bookEvent.amount;
+		presentedWays = null;
+		if (alreadyPresented && winLevelData.type !== 'big') return;
 
 		eventEmitter.broadcast({ type: 'winShow' });
 		winLevelSoundsPlay({ winLevelData, tierFanfare: false });

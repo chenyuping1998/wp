@@ -6,13 +6,14 @@
 import { settled, type MeshWinSpec } from './meshRig';
 import { H1_WIN, H2, H3, H4, W, S } from './puttWins';
 import { L1, L2, L3, L4, L5 } from './puttFlags';
+import { choreographWin } from './choreography';
 
 // Each symbol acts through its OWN rig, traced on Jade Teahouse's paintings
 // (2026-10-09): the card stays still and the painting (or the letter) leaps off
 // it. Every win blends home at the end, so the swap back to the static sprite
 // is seamless (meshRig.settled).
 export const MESH_WINS: Record<string, MeshWinSpec> = Object.fromEntries(
-	[H1_WIN, H2, H3, H4, W, S, L1, L2, L3, L4, L5].map((spec) => [spec.symbol, settled(spec)]),
+	[H1_WIN, H2, H3, H4, W, S, L1, L2, L3, L4, L5].map((spec) => [spec.symbol, choreographWin(settled(spec))]),
 );
 
 /** the longest win act at normal speed: WinWays holds the board this long */

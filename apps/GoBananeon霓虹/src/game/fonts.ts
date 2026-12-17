@@ -49,4 +49,13 @@ setFontKit(null);
 // advances when it builds a Text, so a face still downloading at that moment
 // gets the first frame laid out on the fallback's metrics and never re-measured.
 // Module scope, so this runs well before InitialiseApplication mounts.
-setLocalFonts([`${GAME_FONT_WEIGHT} 16px "Titan One"`]);
+setLocalFonts([
+	`${GAME_FONT_WEIGHT} 16px "Titan One"`,
+	// the bet bar (MummyBar, v3): the weights it actually draws, so each is resident
+	'700 16px "Nunito"',
+	'800 16px "Nunito"',
+	'900 16px "Nunito"',
+]);
+
+// The v3 bet bar's face (MummyBar, ported from MummyMayhem 2026-11-11).
+export const BAR_FONT = '"Nunito", "Arial Rounded MT Bold", "Segoe UI", Arial, sans-serif';

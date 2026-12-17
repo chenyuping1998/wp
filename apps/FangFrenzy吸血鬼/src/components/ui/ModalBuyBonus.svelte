@@ -1,9 +1,12 @@
 <script lang="ts">
 	/**
-	 * The feature-buy menu, FangFrenzy's own (DeadwoodExpress's layout, this
-	 * game's tomb palette): one card per buy, each with an emblem on a lit
-	 * scene, a title, what it does, the price in big figures and one full-width
-	 * button.
+	 * The feature-buy menu, FangFrenzy's own (DeadwoodExpress's layout, the castle's night purple and moon silver):
+	 * one card per buy, each with an emblem on a lit scene, a title, what it does, the price in big figures and one
+	 * full-width button.
+	 *
+	 * 12-12 polish (user: the buy bonus interface needs more polish): the activation that is running says ACTIVE and
+	 * cannot be bought twice; a card the balance cannot cover greys its button and says why; every card shows its
+	 * own RTP and maximum win under the price; the cards rise in one after another (not under reduced motion).
 	 *
 	 * Replaces the shared ModalBuyBonus, whose cards are text over a flat
 	 * panel — the only free-text comment a sibling game's review left was "Bonus
@@ -31,10 +34,8 @@
 
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
-	// The cards are drawn in code in the game's own palette until the card art
-	// lands: tomb teal, sandstone, bandage cream, one accent per card
-	// (MUMMY_ART_REQUIREMENTS §0.3; sun gold only on the Moon Boost card).
-	// Production mummy textures: design/source/mummy_delivery.
+	// One accent per card over the shared night-purple palette (moon gold only on the Moon Boost card); the emblems
+	// are the BuyEmblem illustrations (design/build_fang_buy_art_v2.py).
 	type Card = {
 		/** the meta's titles say BUY (FREE SPINS...), which the button already
 		 *  says; the card is named by what it is */
@@ -51,7 +52,7 @@
 	const CARDS: Record<string, Card> = {
 		HOLDANDSPIN: {
 			title: 'HOLD AND SPIN',
-			accent: '#d39257',
+			accent: '#cfe3e8',
 			tag: 'COINS',
 			emblem: 'coins',
 			meter: { pips: 3, label: '3 RESPINS' },
@@ -62,7 +63,7 @@
 		},
 		BONUS: {
 			title: 'FREE SPINS',
-			accent: '#2ec4b6',
+			accent: '#7fe0d8',
 			tag: 'FREE SPINS',
 			emblem: 'arch',
 			meter: { pips: 0, label: 'BAT WHEEL' },
@@ -71,7 +72,7 @@
 		},
 		SCARAB5: {
 			title: 'BAT SPIN',
-			accent: '#5b8fe0',
+			accent: '#ac7bd3',
 			tag: 'ACTIVATE',
 			emblem: 'scarab',
 			meter: { pips: 0, label: 'BAT WHEEL ON EVERY WIN' },
@@ -79,7 +80,7 @@
 		},
 		SCARAB10: {
 			title: 'BAT SURE WIN',
-			accent: '#e0604f',
+			accent: '#d34d70',
 			tag: 'ACTIVATE',
 			emblem: 'sure',
 			meter: { pips: 0, label: 'A LINE WIN EVERY SPIN' },
@@ -88,7 +89,7 @@
 		},
 		SUNBOOST: {
 			title: 'MOON BOOST',
-			accent: '#ffc23a',
+			accent: '#ffd34e',
 			tag: 'ACTIVATE',
 			emblem: 'sun',
 			meter: { pips: 0, label: 'MOON WHEEL MORE OFTEN' },
@@ -108,6 +109,11 @@
 	const social = $derived(stateUrlDerived.social());
 
 	const close = () => (stateModal.modal = null);
+	const isOn = (mode: string) => `${stateBet.activeBetModeKey ?? ''}`.toUpperCase() === mode;
+	const affordable = (multiplier: number) => stateBet.betAmount > 0 && stateBet.balanceAmount >= stateBet.betAmount * multiplier;
+	type ModeMath = { rtp?: number; max_win?: number };
+	const mathOf = (mode: string) => (config.betModes as Record<string, ModeMath | undefined>)[mode.toLowerCase()];
+	const pctOf = (rtp?: number) => `${((rtp ?? config.rtp) * 100).toFixed(2)}%`;
 	const choose = (mode: string) => {
 		stateBonus.selectedBetModeKey = mode;
 		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
@@ -131,10 +137,12 @@
 				{#if group.list.length}
 				{#if group.label}<div class="group">{group.label}</div>{/if}
 			<div class="cards">
-				{#each group.list as mode (mode.mode)}
+				{#each group.list as mode, index (mode.mode)}
 					{@const card = CARDS[mode.mode]}
+					{@const on = isOn(mode.mode)}
+					{@const canBuy = affordable(mode.costMultiplier)}
 					{#if card}
-						<section class="card" class:hot={card.hot} style:--accent={card.accent}>
+						<section class="card" class:hot={card.hot} class:on style:--i={index}>
 							<div class="scene">
 								<div class="light"></div>
 								<BuyEmblem kind={card.emblem} accent={card.accent} />
@@ -155,10 +163,16 @@
 									<span class="price-label">{social ? 'PLAY AMOUNT' : group.key === 'activate' ? 'PRICE PER SPIN' : 'FEATURE PRICE'}</span>
 									<strong class="price-amount">{numberToCurrencyString(stateBet.betAmount * mode.costMultiplier)}</strong>
 									<span class="price-factor">{mode.costMultiplier}× {social ? 'BASE PLAY AMOUNT' : 'BASE BET'}</span>
+									<span class="price-meta">RTP {pctOf(mathOf(mode.mode)?.rtp)} · MAX {(mathOf(mode.mode)?.max_win ?? config.betModes.base.max_win).toLocaleString('en-US')}×</span>
 								</div>
-								<button class="buy" onclick={() => choose(mode.mode)}>
-									{mode.text.button}
+								<button class="buy" disabled={on || !canBuy} onclick={() => choose(mode.mode)}>
+									{on ? 'ACTIVE' : mode.text.button}
 								</button>
+								{#if on}
+									<p class="state">Switch it off with the feature button</p>
+								{:else if !canBuy}
+									<p class="state">{social ? 'Not enough balance for this feature' : 'Balance too low for this feature'}</p>
+								{/if}
 							</div>
 						</section>
 					{/if}
@@ -180,9 +194,19 @@
 	/* z-index 3: above the Popup's click-to-close layer (2), so a click on a
 	   card is not a click outside it. The Popup draws its own close button. */
 	.menu {
-		/* sandstone frame on tomb teal (MUMMY_ART_REQUIREMENTS §0.3) */
-		--brass: #d9b77a;
-		--muted: #a9c3c0;
+		/* One palette with the UI bar: the bar's night purple and silver (SplitBar, ModalBuyBonusConfirm).
+		   2026-11-15: five per-card accents, a copper frame and gradient buttons
+		   read as a different product from the bar; the card art carries the colour. */
+		--panel: #2d213d;
+		--edge: #8b7d9f;
+		--card: #231a33;
+		--cell: #1b1228;
+		--cellEdge: #3d3050;
+		--accent: #cfe3e8;
+		--accentHi: #e6edf6;
+		--accentLo: #b3c8ce;
+		--ink: #231a3a;
+		--muted: #b5b5b5;
 		position: relative;
 		z-index: 3;
 		width: min(1040px, calc(100dvw - 16px));
@@ -193,16 +217,13 @@
 		overflow-y: auto;
 		padding: 24px 24px 20px;
 		box-sizing: border-box;
-		background: linear-gradient(180deg, #123a45 0%, #0b2229 100%);
-		border: 2px solid var(--brass);
-		border-radius: 14px;
-		box-shadow:
-			0 0 0 4px #0008,
-			0 24px 60px #000c,
-			inset 0 0 40px #0009;
-		color: #f2e8d0;
+		background: var(--panel);
+		border: 1px solid var(--edge);
+		border-radius: 12px;
+		box-shadow: 0 16px 48px #0009;
+		color: #fff;
 		text-align: center;
-		font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+		font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
 	}
 	/* rivets on the frame */
 	.menu::before,
@@ -213,7 +234,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #f2e8d0, #7a5530 70%);
+		display: none;
 	}
 	.menu::before {
 		left: 10px;
@@ -233,20 +254,16 @@
 		justify-content: center;
 		gap: 10px 28px;
 	}
-	.menu h2 {
-		color: #f2e8d0 !important;
-	}
+	.menu h2,
 	.menu h3 {
-		color: var(--accent) !important;
+		color: #fff !important;
+		text-shadow: none !important;
 	}
 	h2 {
 		margin: 0;
-		font: 400 34px var(--gb-display-font, 'Titan One');
-		letter-spacing: 2px;
-		color: #f2e8d0;
-		text-shadow:
-			0 3px 0 #0b2229,
-			0 0 18px #2ec4b655;
+		font: 800 28px/1.2 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: #fff;
 	}
 	.sub {
 		margin: 2px 0 0;
@@ -267,15 +284,15 @@
 		margin-top: 18px;
 	}
 	.card {
-		--glow: color-mix(in srgb, var(--accent) 45%, transparent);
+		--glow: color-mix(in srgb, var(--accent) 30%, transparent);
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
 		border-radius: 12px;
 		overflow: hidden;
-		background: linear-gradient(180deg, #0f2e37, #0b2229);
-		border: 2px solid color-mix(in srgb, var(--accent) 70%, #000);
-		box-shadow: 0 8px 22px #000a;
+		background: var(--card);
+		border: 1px solid #ffffff1f;
+		box-shadow: 0 6px 18px #0008;
 		transition:
 			transform 0.18s ease,
 			box-shadow 0.18s ease;
@@ -291,15 +308,59 @@
 				0 0 22px var(--glow);
 		}
 	}
+	/* the recommended cards: the bar's accent as the border, nothing else */
 	.card.hot {
-		animation: hot 1.6s ease-in-out infinite;
+		border-color: var(--accent);
 	}
-	@keyframes hot {
-		50% {
-			box-shadow:
-				0 8px 22px #000a,
-				0 0 26px var(--glow);
+	/* the activation that is running: lit edge and a soft moon glow (12-12) */
+	.card.on {
+		border-color: var(--accentHi);
+		box-shadow:
+			0 6px 18px #0008,
+			0 0 0 1px var(--accentHi),
+			0 0 24px var(--glow);
+	}
+	/* the cards rise in one after another (12-12); reduced motion keeps them still (rule below) */
+	.card {
+		/* backwards, not both: a held last frame would override the hover lift's transform */
+		animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+	}
+	@keyframes cardIn {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
 		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	.menu .price-meta {
+		display: block;
+		margin-top: 6px;
+		padding-top: 6px;
+		border-top: 1px solid var(--cellEdge);
+		color: var(--accentLo);
+		font: 700 11px/1.3 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+	}
+	.state {
+		margin: 6px 0 0;
+		text-align: center;
+		font: 700 11px/1.3 'Nunito', 'Segoe UI', Arial, sans-serif;
+		color: var(--accentLo);
+	}
+	.buy:disabled {
+		cursor: not-allowed;
+		filter: grayscale(0.7) brightness(0.75);
+		transform: none;
+	}
+	.card.on .buy:disabled {
+		filter: none;
+		background: var(--cell);
+		color: var(--accentHi);
+		box-shadow: inset 0 0 0 1px var(--accentHi);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.card,
@@ -311,22 +372,19 @@
 		}
 	}
 
-	/* a lit tomb wall: the card's colour glowing on tomb teal, with a band of
+	/* a lit laboratory wall: the card's colour glowing on slate, with a band of
 	   sandstone courses along the floor */
 	.scene {
 		position: relative;
 		aspect-ratio: 16 / 12;
 		max-height: 180px;
-		background:
-			repeating-linear-gradient(90deg, #0000 0 38px, #0004 38px 40px) bottom / 100% 16% no-repeat,
-			linear-gradient(#7a5530, #5a3d22) bottom / 100% 16% no-repeat,
-			radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--accent) 34%, #10303a) 0%, #10303a 55%, #0a2027 100%);
+		background: var(--cell);
 	}
 	.scene::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, #0000 55%, #0b2229 100%);
+		background: linear-gradient(180deg, #0000 60%, var(--card) 100%);
 	}
 	.light {
 		position: absolute;
@@ -336,7 +394,7 @@
 		aspect-ratio: 1;
 		transform: translate(-50%, -50%);
 		border-radius: 50%;
-		background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+		display: none;
 		z-index: 1;
 	}
 	/* the emblem is a 4:3 drawing, centred and as tall as the scene, so a short
@@ -358,10 +416,16 @@
 		z-index: 3;
 		padding: 3px 9px;
 		border-radius: 20px;
-		font: 400 11px var(--gb-display-font, 'Titan One');
-		letter-spacing: 1.5px;
-		color: #0b2229;
+		font: 800 11px 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 1px;
+		color: #fff;
+		background: #000a;
+		border: 1px solid #ffffff33;
+	}
+	.card.hot .tag {
+		color: var(--ink);
 		background: var(--accent);
+		border-color: var(--accent);
 	}
 
 	.body {
@@ -375,10 +439,9 @@
 		place-items: center;
 		min-height: 42px;
 		margin: 0 0 8px;
-		font: 400 19px/1.1 var(--gb-display-font, 'Titan One');
-		letter-spacing: 1px;
-		color: var(--accent);
-		text-shadow: 0 2px 0 #000;
+		font: 800 19px/1.15 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: #fff;
 	}
 	.meter {
 		display: flex;
@@ -420,10 +483,8 @@
 		width: 20px;
 		height: 20px;
 		border-radius: 50%;
-		background: radial-gradient(circle at 38% 32%, #f0c08a, #b8743c 55%, #6e3f1c);
-		box-shadow:
-			inset 0 0 0 3px #2ec4b6,
-			0 2px 3px #000a;
+		background: var(--accent);
+		box-shadow: inset 0 0 0 4px var(--cell);
 	}
 	.meterlabel {
 		margin-bottom: 8px;
@@ -438,7 +499,7 @@
 		font-size: 13px;
 		line-height: 1.55;
 		text-align: left;
-		color: #d6e2df;
+		color: #d4d4d4;
 	}
 	li::before {
 		content: '◆';
@@ -451,33 +512,25 @@
 	.cost {
 		margin-top: auto;
 		padding: 10px 6px;
-		border: 1px solid #86a6a6;
+		border: 1px solid var(--cellEdge);
 		border-radius: 8px;
-		background: #04171c;
+		background: var(--cell);
 		font-variant-numeric: tabular-nums;
 	}
-	.menu .price-label {display:block;color:#c1d8d5;font:700 11px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:1px;}
-	.menu .price-amount {display:block;margin:4px 0;color:#fff !important;font:800 clamp(24px,2.8vw,36px)/1.15 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere;}
-	.menu .price-factor {display:block;color:#e3c58d;font:700 12px/1.3 'Segoe UI',Arial,sans-serif;}
-	@media (max-height:640px) and (min-width:521px) {.cost{padding:6px 4px}.menu .price-amount{font-size:24px}}
+	.menu .price-label {display:block;color:#d4d4d4;font:700 11px/1.3 'Nunito','Segoe UI',Arial,sans-serif;letter-spacing:.7px;}
+	.menu .price-amount {display:block;margin:4px 0;color:var(--accent) !important;font:900 clamp(28px,3vw,38px)/1.15 'Nunito','Segoe UI',Arial,sans-serif;overflow-wrap:anywhere;}
+	.menu .price-factor {display:block;color:#d4d4d4;font:700 12px/1.3 'Nunito','Segoe UI',Arial,sans-serif;}
+	@media (max-height:640px) and (min-width:521px) {.cost{padding:6px 4px}.menu .price-amount{font-size:26px}}
 	.buy {
 		margin-top: 8px;
 		padding: 11px 8px;
 		border: 0;
 		border-radius: 8px;
 		cursor: pointer;
-		font: 400 15px var(--gb-display-font, 'Titan One');
-		letter-spacing: 1px;
-		color: #1a0f05;
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--accent) 80%, #fff),
-			var(--accent) 55%,
-			color-mix(in srgb, var(--accent) 70%, #000)
-		);
-		box-shadow:
-			0 3px 0 color-mix(in srgb, var(--accent) 40%, #000),
-			inset 0 1px 0 #fff8;
+		font: 900 16px/1.2 'Nunito', 'Segoe UI', Arial, sans-serif;
+		letter-spacing: 0.5px;
+		color: var(--ink);
+		background: var(--accent);
 	}
 	/* the button answers the pointer: it brightens, lifts, glows in the
 	   card's colour and a streak of light runs across it. Pointer devices only,
@@ -497,22 +550,17 @@
 		bottom: 0;
 		left: -60%;
 		width: 45%;
-		background: linear-gradient(100deg, transparent, #fff9 50%, transparent);
+		background: linear-gradient(100deg, transparent, #fff6 50%, transparent);
 		transform: skewX(-20deg);
 		opacity: 0;
 		pointer-events: none;
 	}
 	@media (hover: hover) {
-		.buy:hover {
-			filter: brightness(1.18) saturate(1.1);
-			transform: translateY(-2px);
-			box-shadow:
-				0 5px 0 color-mix(in srgb, var(--accent) 40%, #000),
-				0 0 18px 2px var(--glow),
-				0 0 34px var(--glow),
-				inset 0 1px 0 #fffc;
+		.buy:not(:disabled):hover {
+			background: var(--accentHi);
+			transform: translateY(-1px);
 		}
-		.buy:hover::after {
+		.buy:not(:disabled):hover::after {
 			opacity: 1;
 			animation: shine 0.7s ease-out;
 		}
@@ -529,9 +577,9 @@
 		outline: 2px solid #fff;
 		outline-offset: 2px;
 	}
-	.buy:active {
-		transform: translateY(2px);
-		box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 40%, #000);
+	.buy:not(:disabled):active {
+		transform: translateY(1px);
+		background: var(--accentLo);
 	}
 	.buy span {
 		display: block;

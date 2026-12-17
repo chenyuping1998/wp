@@ -27,8 +27,38 @@
 	import LightRays from './LightRays.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
+	import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
+	import { winLevelMap, type WinLevel } from '../game/winLevelMap';
 
 	const context = getContext();
+
+	// -- the tier ladder (2026-11-23, user: more motion on the big wins; Saucer's ladder of 11-06) --
+	// A big win no longer opens on its final plaque. The count climbs BIG -> SUPER -> MEGA -> EPIC -> MAX, one equal
+	// slice of the count-up per tier, and each tier LANDS: the plaque is pulled back and slammed forward, the carved
+	// title is pressed on again and the tea flies off it, the board shakes and that tier's fanfare plays over the bed
+	// (soundWinTier, which bookEventHandlerMap no longer fires for the final tier up front). Inside each slice the
+	// number runs between the maths' own thresholds (math-sdk get_win_level "standard", x bet), so the plaque never
+	// names a tier the number has not reached. Skipping jumps to the final tier with one slam.
+	const LADDER_X: Partial<Record<number, number>> = { 6: 15, 7: 30, 8: 50, 9: 100 };
+	const tierSteps = (finalLevel: number) => {
+		const out: number[] = [];
+		for (let l = 6; l <= finalLevel; l++) out.push(l);
+		return out.length ? out : [finalLevel];
+	};
+	/** the amount shown at linear count-up progress p, and which step of the ladder it is on */
+	const climb = (p: number, finalAmount: number, ladder: number[]) => {
+		const n = ladder.length;
+		if (n <= 1 || p >= 1) return { shown: finalAmount * Math.min(1, Math.max(0, p)), step: p >= 1 ? Math.max(0, n - 1) : 0 };
+		const seg = Math.min(n - 1, Math.floor(Math.max(0, p) * n));
+		const local = Math.max(0, p) * n - seg;
+		const thr = (level: number) => Math.min(finalAmount, (LADDER_X[level] ?? Infinity) * BOOK_AMOUNT_MULTIPLIER);
+		const from = seg === 0 ? 0 : thr(ladder[seg]);
+		const to = seg === n - 1 ? finalAmount : Math.max(from, thr(ladder[seg + 1]));
+		return { shown: from + (to - from) * local, step: seg };
+	};
+	let steps = $state<number[]>([]);
+	let landedStep = -1;
+	let tierAlias = $state('big');
 
 	// screenprint tier plaques (design/build_screenprint_ui.py) — 1000×560: a
 	// coloured title band (the tier NAME is runtime type, below) over a paper
@@ -84,7 +114,7 @@
 
 	// camera shake as the presentation slams in
 	let shake = $state({ x: 0, y: 0 });
-	const startShake = () => {
+	const startShake = (gain = 1) => {
 		const start = Date.now();
 		const id = everyFrame(() => {
 			const p = (Date.now() - start) / 700;
@@ -93,7 +123,7 @@
 				id();
 				return;
 			}
-			const amp = 11 * (1 - p) ** 2;
+			const amp = 11 * gain * (1 - p) ** 2;
 			shake = { x: (Math.random() - 0.5) * 2 * amp, y: (Math.random() - 0.5) * 2 * amp };
 		});
 	};
@@ -120,13 +150,17 @@
 	let fxNow = $state(-1);
 	let fxRaf = 0;
 
-	const startBannerFx = () => {
+	// 'enter' brings the plaque in; 'upgrade' is the re-slam on each tier it climbs
+	let fxKind = $state<'enter' | 'upgrade'>('enter');
+	const startBannerFx = (kind: 'enter' | 'upgrade' = 'enter') => {
 		cancelAnimationFrame(fxRaf);
+		fxKind = kind;
 		const start = performance.now();
 		let landed = false;
+		const blastAt = kind === 'enter' ? 380 : 40;
 		const tick = (now: number) => {
 			fxNow = (now - start) / 1000;
-			if (!landed && now - start >= 380) { landed = true; context.eventEmitter.broadcast({ type: 'soundBigWinBlast' }); }
+			if (!landed && now - start >= blastAt) { landed = true; context.eventEmitter.broadcast({ type: 'soundBigWinBlast' }); }
 			fxRaf = requestAnimationFrame(tick);
 		};
 		fxRaf = requestAnimationFrame(tick);
@@ -137,6 +171,20 @@
 	};
 	onDestroy(stopBannerFx);
 
+	// one tier of the ladder lands
+	const landTier = (stepIndex: number, kind: 'enter' | 'upgrade') => {
+		landedStep = stepIndex;
+		const data = winLevelMap[steps[stepIndex] as WinLevel];
+		if (!data) return;
+		tierAlias = data.alias;
+		landBurst = false;
+		landFired = false;
+		startShake(kind === 'enter' ? 1 : 0.7);
+		startImpact();
+		startBannerFx(kind);
+		context.eventEmitter.broadcast({ type: 'soundWinTier', tier: data.alias });
+	};
+
 	// The title slams onto the plaque just after the plaque lands (380ms), with
 	// leaves thrown off it; the payoff - flare and a second burst - is held for
 	// the moment the amount stops counting.
@@ -144,15 +192,27 @@
 	let landFired = false;
 	let doneBurst = $state(false);
 	let doneAt = $state(-1);
+	// the hold (slot-motion-recipes §2.5): once landed the title breathes 1 <-> 1.06 and the plaque only 1 <-> 1.015,
+	// out of phase, so the plaque is never a still picture while the count runs
+	const settledFor = $derived(fxNow < 0 ? 0 : Math.max(0, fxNow - (fxKind === 'enter' ? 0.62 : 0.45)));
+	const breathe = (amp: number, lag: number) => 1 + amp * Math.sin(2 * Math.PI * (settledFor - lag) / 1.6) * Math.min(1, settledFor / 0.4);
 	const wordmarkScale = $derived.by(() => {
 		if (fxNow < 0) return 1;
-		const k = (fxNow - 0.34) / 0.26;
-		if (k <= 0) return 0;
-		if (k >= 1) return 1;
+		// on an upgrade the new title is pressed on at once, like a seal
+		const k = fxKind === 'enter' ? (fxNow - 0.34) / 0.26 : (fxNow - 0.06) / 0.2;
+		if (k <= 0) return fxKind === 'enter' ? 0 : 1.25;
+		if (k >= 1) return breathe(0.06, 0.1);
 		return 1.7 - 0.7 * (1 - (1 - k) ** 3);
 	});
+	// the amount gives one 1 -> 1.3 -> 1 pulse the moment it stops counting
+	const amountPulse = $derived.by(() => {
+		if (doneAt < 0 || fxNow < 0) return 1;
+		const t = fxNow - doneAt;
+		if (t < 0 || t > 0.42) return 1;
+		return t < 0.07 ? 1 + 0.3 * (t / 0.07) : 1 + 0.3 * (1 - (t - 0.07) / 0.35) ** 2;
+	});
 	$effect(() => {
-		if (fxNow >= 0.42 && !landFired) {
+		if (fxNow >= (fxKind === 'enter' ? 0.42 : 0.08) && !landFired) {
 			landFired = true;
 			landBurst = true;
 		}
@@ -172,12 +232,19 @@
 
 	const bannerPose = $derived.by(() => {
 		if (fxNow < 0) return { x: 0, y: 0, scale: 1, rotation: 0 };
+		if (fxKind === 'upgrade') {
+			// pulled back a touch (the wind-up), then slammed forward past full size and settled (0.42 s)
+			const p = Math.min(1, fxNow / 0.42);
+			const q = p - 0.16;
+			const scale = p < 0.16 ? 1 - 0.07 * Math.sin((Math.PI / 2) * (p / 0.16)) : 1 + 0.15 * Math.exp(-7 * q) * Math.cos(10 * q);
+			return { x: 0, y: 0, scale: scale * breathe(0.015, 0), rotation: p < 0.16 ? 0.01 : -0.03 * Math.exp(-8 * q) };
+		}
 		const p = Math.min(1, fxNow / .58);
 		const eased = 1 - (1 - p) ** 3;
 		return {
 			x: -SYMBOL_SIZE * .4 * (1 - eased),
 			y: -SYMBOL_SIZE * .23 * (1 - eased),
-			scale: .72 + .28 * eased + .045 * Math.sin(Math.PI * p),
+			scale: (.72 + .28 * eased + .045 * Math.sin(Math.PI * p)) * breathe(0.015, 0),
 			rotation: -.09 * (1 - eased),
 		};
 	});
@@ -196,9 +263,8 @@
 			doneBurst = false;
 			doneAt = -1;
 			if (emitterEvent.winLevelData.type === 'big') {
-				startShake();
-				startImpact();
-				startBannerFx();
+				steps = tierSteps(emitterEvent.winLevelData.level);
+				landTier(0, 'enter');
 			}
 			await waitForResolve((resolve) => (oncomplete = resolve));
 		},
@@ -237,7 +303,7 @@
 				<WinCoins emit={!countUpCompleted} levelAlias={winLevelData?.alias} />
 
 				{#if isBigWin}
-					{@const fx = TIER_FX[winLevelData.alias] ?? TIER_FX.big}
+					{@const fx = TIER_FX[tierAlias] ?? TIER_FX.big}
 					<MainContainer>
 						<BigWinFx
 							x={context.stateGameDerived.boardLayout().x + shake.x * 0.4}
@@ -249,7 +315,7 @@
 
 				{#if isBigWin}
 					{@const bwFx = SYMBOL_SIZE * 5.2}
-					{@const rayColors = TIER_RAYS[winLevelData?.alias ?? 'big'] ?? TIER_RAYS.big}
+					{@const rayColors = TIER_RAYS[tierAlias] ?? TIER_RAYS.big}
 					<MainContainer>
 						<!-- behind the plaque, over the scrim: never under a mask or filter -->
 						<Container x={context.stateGameDerived.boardLayout().x} y={context.stateGameDerived.boardLayout().y}>
@@ -267,11 +333,14 @@
 						scale={punch}
 					>
 						{#if isBigWin}
-							{@const alias = winLevelData.alias}
-							{@const fx = TIER_FX[alias] ?? TIER_FX.big}
+							{@const at = climb(amount > 0 ? countUpAmount / amount : 1, amount, steps)}
+							{@const alias = winLevelMap[(steps[at.step] ?? winLevelData.level) as WinLevel]?.alias ?? winLevelData.alias}
 							{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
 							{@const bw = SYMBOL_SIZE * 5.2}
 							{@const bh = bw * BANNER_RATIO}
+							{#key at.step}
+								<OnMount onmount={() => { if (at.step > landedStep) landTier(at.step, 'upgrade'); }} />
+							{/key}
 							<Container x={bannerPose.x} y={bannerPose.y} scale={bannerPose.scale} rotation={bannerPose.rotation}>
 								<Sprite key={bannerKey} anchor={.5} width={bw} height={bh}/>
 								<!-- tier ornaments (design/build_splash_parts.py): a 1000x800 canvas, the
@@ -285,8 +354,8 @@
 									<FxBurst flavour="tea" y={-bh * 0.19} scale={1.8} oncomplete={() => (landBurst = false)} />
 								{/if}
 								<!-- amount rolls inside the plaque's paper well, in ink -->
-								<Container y={bh * 0.19}>
-									<InkNumber text={bookEventAmountToCountUpString(countUpAmount,amount)} fontSize={bh * 0.2} maxWidth={bw * 0.64}/>
+								<Container y={bh * 0.19} scale={amountPulse}>
+									<InkNumber text={bookEventAmountToCountUpString(at.shown, amount)} fontSize={bh * 0.2} maxWidth={bw * 0.64}/>
 								</Container>
 								{#if doneBurst}
 									<FxBurst flavour="tea" y={bh * 0.19} scale={2} oncomplete={() => (doneBurst = false)} />

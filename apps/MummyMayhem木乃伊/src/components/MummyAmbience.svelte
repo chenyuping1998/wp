@@ -21,7 +21,7 @@
  const parts=$derived(BG_MOTION_PARTS[mode]);
  const sx=$derived(width/1920), sy=$derived(height/1080);
  let clock=$state(0);
- onMount(()=>{const start=performance.now();const timer=setInterval(()=>clock=(performance.now()-start)/1000,33);return()=>clearInterval(timer);});
+ onMount(()=>{const start=performance.now();const timer=setInterval(()=>clock=(performance.now()-start)/1000,16);return()=>clearInterval(timer);});
 
  // smooth irregular noise in -1..1: three sines on incommensurate periods
  const drift=(t:number,seed:number,p=[7.3,11.9,18.7])=>

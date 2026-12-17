@@ -36,6 +36,8 @@
 	const step = (dir: 1 | -1) => {
 		if (dir > 0 ? upDisabled : downDisabled) return;
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		// the UI package's emitter type only lists its own events; it is the game's bus (Sound.svelte hears it)
+		(eventEmitter.broadcast as unknown as (e: { type: string }) => void)({ type: 'soundBet' });
 		markBetChanged();
 		if (options.length) {
 			const next =
@@ -82,7 +84,8 @@
 		box-sizing: border-box;
 		padding: 6px 10px 6px 20px;
 		border-radius: 999px;
-		background: rgba(23, 35, 41, 0.94);
+		background: rgba(35, 26, 58, 0.95);
+		border: 1px solid #cfe3e899;
 		box-shadow: 0 6px 18px #0009;
 		font-family: var(--bar-font);
 		animation: in 120ms ease-out;
@@ -105,10 +108,18 @@
 		align-items: center;
 		padding: 0 4px;
 	}
+	/* 2026-11-15: the bet must read at a glance — bigger, in the bar's accent */
+	.readout.bet .value {
+		font-size: 26px;
+		color: #cfe3e8;
+	}
+	.readout.bet .label {
+		color: #fff;
+	}
 	.label {
 		font-size: 11px;
 		font-weight: 700;
-		color: #ecc254;
+		color: #cfe3e8;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
@@ -131,7 +142,7 @@
 	.fill {
 		display: block;
 		height: 100%;
-		background: #ecc254;
+		background: #cfe3e8;
 	}
 	/* 44 px targets; the reference's chevrons go light grey under the cursor
 	   and dark for the moment they are held — colour only, never a scale */
@@ -177,7 +188,7 @@
 		opacity: 0.35;
 	}
 	.chev:focus-visible {
-		outline: 2px solid #ecc254;
+		outline: 2px solid #cfe3e8;
 		outline-offset: -2px;
 	}
 </style>

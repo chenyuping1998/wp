@@ -1,0 +1,23 @@
+{
+ "shafts": {
+  "cols": 8,
+  "rows": 4,
+  "frameW": 258,
+  "frameH": 298,
+  "frames": 32
+ },
+ "candles_l": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 300,
+  "frameH": 290,
+  "frames": 24
+ },
+ "candles_r": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 300,
+  "frameH": 290,
+  "frames": 24
+ }
+}

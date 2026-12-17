@@ -4,6 +4,7 @@
 
 	import { stateGame } from '../game/stateGame.svelte';
 	import { SYMBOL_SIZE, REEL_PADDING, BOARD_DIMENSIONS } from '../game/constants';
+	import { drawWinHalo } from '../game/voltPresentation';
 
 	// THE WIN DIMMING, DRAWN BETWEEN THE TWO BOARD LAYERS.
 	//
@@ -40,6 +41,23 @@
 		}
 		g.fill({ color: SCRIM, alpha: SCRIM_ALPHA });
 	};
+
+	// THE LIGHT BEHIND THE WINNERS. Same layer as the dimming, drawn after it: it
+	// sits under the winning tiles (they are on the animating layer above) and
+	// spills onto the dimmed neighbours, so a win reads as a tile that is lit
+	// from behind rather than a tile with a frame drawn round it. It breathes on
+	// the win gesture's three beats (stateGame.winClock, set by WinLines).
+	const WAKE_MS = 90;
+	const drawHalo = (g: PixiGraphics) => {
+		g.clear();
+		const lit = stateGame.winLitCells, clock = stateGame.winClock;
+		if (!lit || clock < 0) return;
+		for (const cell of lit) {
+			const [reel, row] = cell.split(',').map(Number);
+			drawWinHalo(g, cellX(reel) + SYMBOL_SIZE / 2, cellY(row) + SYMBOL_SIZE / 2, SYMBOL_SIZE, clock - reel * WAKE_MS);
+		}
+	};
 </script>
 
 <Graphics {draw} />
+<Graphics draw={drawHalo} />

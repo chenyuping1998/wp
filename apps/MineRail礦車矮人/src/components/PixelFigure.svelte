@@ -1,0 +1,354 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { ColorMatrixFilter, Texture } from 'pixi.js';
+	import { BaseSprite, Container, Graphics, getContextApp } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { getContext } from '../game/context';
+	import {
+		CAST_ART_FACTOR,
+		CAST_BIG_FPS,
+		CAST_FLOURISH,
+		CAST_SIGH,
+		CAST_WATCH,
+		castIdle,
+		castBigDrawingAt,
+		castBigHolds,
+		castBigSequence,
+		castReact,
+	} from '../game/castBigTimeline';
+
+	/**
+	 * Loot Knight's side figure.
+	 * 12-05 rewrite ("動態要更順"):
+	 * - the clock is the display's own frame (rAF), so a 2-frame hold shows 2 frames; it used to be a
+	 *   15 Hz setInterval that skipped short holds and showed the idle on uneven 67 / 133 ms steps;
+	 * - one size for every sheet: the idle grid is 112×160 art px, the castbig sheets carry the same grid at
+	 *   `meta.artFactor` (3), so one art pixel is the same size on screen in all of them;
+	 * - the idle restarts at its first drawing when an action ends.
+	 * 12-05 second pass ("轉輪啟動時騎士的動作太短像抽動", "人物動作不夠大"):
+	 * - `watch` (the reels spin) goes into a ready pose (castbig/<who>_watch), breathes on it while the reels run
+	 *   and goes back to rest on the next cue (the stop, a win), never cut;
+	 * - small reactions and celebrations have separate sheets and timing.
+	 * An action is a list of steps (sheet, drawing, hold); a cue that comes while the figure is ready plays the
+	 * watch exit first.
+	 */
+	type Action = 'idle' | 'react' | 'celebrate' | 'watch' | 'sigh';
+	type Props = {
+		who: 'driver' | 'rival';
+		x: number;
+		y: number;
+		height: number;
+		width?: number;
+		action: Action;
+		seq: number;
+		rate?: number;
+		repeat?: number;
+		alpha?: number;
+		facing?: 'left' | 'right';
+		/** the board-side figure (Cast): plays its foley on the drawn keys and draws its contact shadow, landing
+		 *  squash and dust. Off for the cards' copies. */
+		fx?: boolean;
+		carSignal?: { drawing: number; flash: boolean };
+	};
+	type Sheet = 'idle' | 'still' | 'celebrate' | 'small' | 'watch' | 'lose' | 'getup' | 'flourish';
+	type Step = { sheet: Sheet; drawing: number; hold: number };
+
+	/**
+	 * 12-12 "人物動作跟音效再優化": the drawn keys get their sound and their weight. A cue fires when the step that
+	 * shows that drawing starts (sheet + drawing, by the sheet's drawing count so a short sheet never fires a long
+	 * sheet's table); `land` adds the squash and the dust on that drawing (its strength). The boss swaps the steel
+	 * for her staff and the sword's ring for a spell.
+	 */
+	type CueName =
+		| 'cast_swing' | 'cast_jump' | 'cast_cheer' | 'cast_land' | 'cast_clang' | 'cast_pump' | 'cast_ready'
+		| 'cast_nod' | 'cast_kneel' | 'cast_toss' | 'cast_catch' | 'cast_staff' | 'cast_magic';
+	type Cue = { name: CueName; volume: number; land?: number; onlyWatch?: boolean };
+	const CUES: Partial<Record<Sheet, { drawings: number; at: Record<number, Cue> }>> = {
+		// rest, m, dip (2), m, the wide stance (4) … ready (8): only on the way in
+		watch: { drawings: 12, at: { 2: { name: 'cast_ready', volume: 0.4, onlyWatch: true }, 4: { name: 'cast_nod', volume: 0.3, onlyWatch: true, land: 0.35 } } },
+		// crouch, the swing round (4), the fist pump / staff slam (10)
+		small: { drawings: 15, at: { 4: { name: 'cast_swing', volume: 0.45 }, 10: { name: 'cast_pump', volume: 0.65, land: 0.5 } } },
+		// crouch, take-off (4), the jump's top (6), landing (8), sword on shield (10), the swing toward the board (12)
+		celebrate: {
+			drawings: 30,
+			at: {
+				4: { name: 'cast_jump', volume: 0.55 },
+				6: { name: 'cast_cheer', volume: 0.7 },
+				8: { name: 'cast_land', volume: 0.85, land: 1 },
+				10: { name: 'cast_clang', volume: 0.6 },
+				12: { name: 'cast_swing', volume: 0.45 },
+			},
+		},
+		// the shock (4), the knee (10)
+		lose: { drawings: 15, at: { 4: { name: 'cast_nod', volume: 0.4 }, 10: { name: 'cast_kneel', volume: 0.7, land: 0.7 } } },
+		// push up (4), the sword pulled out (6), the shield slap (8)
+		getup: { drawings: 12, at: { 4: { name: 'cast_nod', volume: 0.3 }, 6: { name: 'cast_ready', volume: 0.45 }, 8: { name: 'cast_clang', volume: 0.45 } } },
+		// the toss (4), the catch behind the back (10): quiet, it plays while idle
+		flourish: { drawings: 15, at: { 4: { name: 'cast_toss', volume: 0.32 }, 10: { name: 'cast_catch', volume: 0.42 } } },
+	};
+	const RIVAL_SWAP: Partial<Record<CueName, CueName>> = { cast_clang: 'cast_staff', cast_cheer: 'cast_magic', cast_land: 'cast_staff', cast_catch: 'cast_staff' };
+	/** celebrate drawings where the figure is off the ground (the contact shadow shrinks) */
+	const AIRBORNE: Record<number, number> = { 4: 0.8, 5: 0.7, 6: 0.6, 7: 0.75 };
+
+	const props: Props = $props();
+	const app = getContextApp();
+	const keys = {
+		driver: {
+			idle: 'lkKnightIdle', still: 'hhDriver', celebrate: 'hhCastBigDriver', small: 'lkKnightSmall', watch: 'lkKnightWatch',
+			lose: 'hhCastLoseDriver', getup: 'lkKnightGetup', flourish: 'lkKnightFlourish',
+		},
+		rival: {
+			idle: 'lkBossIdle', still: 'hhRival', celebrate: 'hhCastBigRival', small: 'lkBossSmall', watch: 'lkBossWatch',
+			lose: 'hhCastLoseRival', getup: 'lkBossGetup', flourish: 'lkBossFlourish',
+		},
+	} as const;
+	/** the idle grid's height in art px (design/build_loot_knight_art.py figures) */
+	const GRID_H = 160;
+	/** atlas px per art px of the castbig sheets (their JSON meta.artFactor; round 2 stores 1) */
+	const BIG_FACTOR = CAST_ART_FACTOR;
+	/** the idle sheet (people/<who>_idle) is stored at art size */
+	const IDLE_FACTOR = 1;
+	const assets = $derived((app.stateApp.loadedAssets ?? {}) as Record<string, Texture | Texture[]>);
+	let time = $state(performance.now());
+	let started = $state(performance.now());
+	/** the action shown before the current cue (a cue after `watch` plays its exit first) */
+	let from: Action = 'idle';
+	let fromAction = $state<Action>('idle');
+
+	const frames = (sheet: Sheet): Texture[] => {
+		const list = assets[keys[props.who][sheet]];
+		return Array.isArray(list) ? list : [];
+	};
+	const steps = (sheet: Sheet, s: { sequence: readonly number[]; holds: readonly number[] }): Step[] =>
+		s.sequence.map((drawing, i) => ({ sheet, drawing, hold: s.holds[i] ?? 0 }));
+
+	$effect(() => {
+		props.seq;
+		const now = props.action;
+		fromAction = from;
+		from = now;
+		started = performance.now();
+	});
+
+	onMount(() => {
+		let raf = 0;
+		const tick = (now: number) => {
+			time = now;
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	});
+
+	const watchTable = $derived(CAST_WATCH[frames('watch').length]);
+
+	/** the cue's steps: the watch exit when it comes out of the ready pose, then the action's own */
+	const plan = $derived.by((): Step[] => {
+		const out: Step[] = [];
+		if (fromAction === 'watch' && props.action !== 'watch' && watchTable) out.push(...steps('watch', watchTable.exit));
+		const big = frames('celebrate').length;
+		// (a second `watch` while ready, the scatter tease, keeps breathing on the pose)
+		if (props.action === 'watch' && watchTable) {
+			if (fromAction !== 'watch') out.push(...steps('watch', watchTable.enter));
+		}
+		else if (props.action === 'react' && frames('small').length) out.push(...steps('small', castReact(frames('small').length)));
+		else if (props.action === 'celebrate' && big)
+			out.push(...steps('celebrate', { sequence: castBigSequence(props.who, big), holds: castBigHolds(props.who, big) }));
+		// 12-12 a lost tease: down onto one knee with a sigh, then back up (lose 15 + getup 12, the getup's first
+		// drawing is the lose's last)
+		else if (props.action === 'sigh' && frames('lose').length >= 15) {
+			// Mine Rail (12-14): the dwarf's sigh ends standing; the knight's getup plays only when its sheet has one
+			out.push(...steps('lose', CAST_SIGH.lose));
+			if (frames('getup').length >= 12) out.push(...steps('getup', CAST_SIGH.getup));
+		}
+		return out;
+	});
+
+	const sum = (holds: readonly number[]) => holds.reduce((a, b) => a + b, 0);
+	const pick = (sheet: Sheet, drawing: number) => {
+		const list = frames(sheet);
+		return list.length ? (list[drawing % list.length] ?? null) : null;
+	};
+
+	/** the drawing on screen and whether it comes from a castbig sheet */
+	type Shown = { texture: Texture | null; big: boolean; key?: string; sheet?: Sheet; drawing?: number };
+	const shown = $derived.by((): Shown => {
+		if (props.carSignal) {
+			const launch = assets.mrDwarfLaunch;
+			const texture = Array.isArray(launch) ? launch[props.carSignal.drawing] : undefined;
+			if (texture) return { texture, big: true };
+		}
+		const frames60 = (Math.max(0, time - started) * (props.rate ?? 1) * CAST_BIG_FPS) / 1000;
+		const holds = plan.map((s) => s.hold);
+		const length = sum(holds);
+		const gap = (props.repeat ?? 0) * CAST_BIG_FPS;
+		const local = props.repeat && length ? frames60 % (length + gap) : frames60;
+		if (local < length) {
+			const index = castBigDrawingAt(holds, local);
+			const step = plan[index];
+			const texture = step && pick(step.sheet, step.drawing);
+			if (texture) return { texture, big: step.sheet !== 'idle', key: `p${started}:${index}`, sheet: step.sheet, drawing: step.drawing };
+		}
+		const after = local - length;
+		// ready: breathe on the ready pose until the next cue
+		if (props.action === 'watch' && watchTable) {
+			const loop = watchTable.loop;
+			const step = castBigDrawingAt(loop.holds, after % sum(loop.holds));
+			const texture = pick('watch', loop.sequence[step] ?? 0);
+			if (texture) return { texture, big: true };
+		}
+		// idle (from its first drawing once an action is over; on the wall clock when nothing has played)
+		const idleAt = plan.length || props.action !== 'idle' ? after : (time * CAST_BIG_FPS) / 1000;
+		const idle = frames('idle');
+		const table = castIdle(idle.length);
+		const idleLen = sum(table.holds);
+		const inCycle = Math.max(0, idleAt);
+		// 12-12: every CAST_FLOURISH.every idle cycles the figure plays its little show (the sword tossed and
+		// caught / the staff twirled), then the idle starts again
+		const flourish = frames('flourish');
+		if (flourish.length >= 15) {
+			const showLen = sum(CAST_FLOURISH.holds);
+			const period = idleLen * CAST_FLOURISH.every + showLen;
+			const at = inCycle % period;
+			if (at >= idleLen * CAST_FLOURISH.every) {
+				const step = castBigDrawingAt(CAST_FLOURISH.holds, at - idleLen * CAST_FLOURISH.every);
+				const drawing = CAST_FLOURISH.sequence[step] ?? 0;
+				const texture = flourish[drawing];
+				if (texture) return { texture, big: true, key: `f${Math.floor(inCycle / period)}:${step}`, sheet: 'flourish', drawing };
+			}
+			if (idle.length) {
+				const step = castBigDrawingAt(table.holds, at % idleLen);
+				return { texture: idle[(table.sequence[step] ?? 0) % idle.length] ?? idle[0], big: false };
+			}
+		}
+		if (idle.length) {
+			const step = castBigDrawingAt(table.holds, inCycle % idleLen);
+			return { texture: idle[(table.sequence[step] ?? 0) % idle.length] ?? idle[0], big: false };
+		}
+		return { texture: null, big: false };
+	});
+
+	const texture = $derived(shown.texture ?? (assets[keys[props.who].still] as Texture | undefined) ?? Texture.EMPTY);
+	const whistleFlash = new ColorMatrixFilter();
+	whistleFlash.matrix = [0.75, 0, 0, 0, 0.25, 0, 0.75, 0, 0, 0.25, 0, 0, 0.75, 0, 0.25, 0, 0, 0, 1, 0];
+	const whistleFilters = [whistleFlash];
+	const noFilters: ColorMatrixFilter[] = [];
+
+	/** screen units per art pixel: the idle grid fills `height`, clamped by `width` */
+	const artPx = $derived.by(() => {
+		const byHeight = props.height / GRID_H;
+		const idleW = (frames('idle')[0]?.orig.width ?? 112) / IDLE_FACTOR;
+		return props.width ? Math.min(byHeight, props.width / idleW) : byHeight;
+	});
+	const drawScale = $derived(shown.big ? artPx / BIG_FACTOR : artPx / IDLE_FACTOR);
+
+	// ── 12-12 foley + weight (fx) ──
+	const context = props.fx ? getContext() : null;
+	let lastKey: string | undefined;
+	let primed = false;
+	/** the last landing: when (ms) and how hard (0..1) */
+	let landing = $state({ at: -1e9, size: 0 });
+	/** the steps of a run (`p<start>` = the cue's plan, `f<cycle>` = an idle flourish) */
+	const runSteps = (run: string): { sheet: Sheet; drawing: number }[] =>
+		run.startsWith('p') ? plan : CAST_FLOURISH.sequence.map((drawing) => ({ sheet: 'flourish' as const, drawing }));
+	const fire = (sheet: Sheet, drawing: number) => {
+		const table = CUES[sheet];
+		if (!table || frames(sheet).length !== table.drawings) return;
+		const cue = table.at[drawing];
+		if (!cue || (cue.onlyWatch && props.action !== 'watch')) return;
+		const name = props.who === 'rival' ? (RIVAL_SWAP[cue.name] ?? cue.name) : cue.name;
+		context?.eventEmitter.broadcast({ type: 'soundCue', name, volume: cue.volume });
+		if (cue.land) landing = { at: performance.now(), size: cue.land };
+	};
+	$effect(() => {
+		const { key } = shown;
+		if (!props.fx) return;
+		// never sound a step the figure was already on when it mounted
+		if (!primed) {
+			primed = true;
+			lastKey = key;
+			return;
+		}
+		if (key === lastKey) return;
+		const [run, index] = key ? key.split(':') : ['', ''];
+		const [lastRun, lastIndex] = lastKey ? lastKey.split(':') : ['', ''];
+		lastKey = key;
+		if (!key) return;
+		// a dropped frame can pass over a short hold: sound every step since the last one shown in the same run
+		// (a hidden tab that comes back far into a run sounds only where it is, not a pile-up)
+		let from = run === lastRun ? Number(lastIndex) + 1 : 0;
+		if (Number(index) - from > 3) from = Number(index);
+		const steps = runSteps(run);
+		for (let i = Math.max(0, Math.min(from, Number(index))); i <= Number(index); i++) {
+			const step = steps[i];
+			if (step) fire(step.sheet, step.drawing);
+		}
+	});
+
+	/** 0..1 of the landing still to go, in three steps (pixel art: the squash snaps, it does not ease) */
+	const LAND_MS = 150;
+	const landLeft = $derived(Math.max(0, 1 - (time - landing.at) / LAND_MS));
+	const squash = $derived(props.fx ? Math.ceil(landLeft * 3) / 3 * landing.size : 0);
+	const DUST_MS = 420;
+	const dustT = $derived((time - landing.at) / DUST_MS);
+	/** six puffs either side of the boots: dx, rise (art px over the life), size */
+	const PUFFS = [
+		[-1, 7, 3], [-1, 12, 2], [-1, 17, 2],
+		[1, 8, 3], [1, 13, 2], [1, 18, 2],
+	] as const;
+	const air = $derived(shown.sheet === 'celebrate' && shown.drawing !== undefined ? (AIRBORNE[shown.drawing] ?? 1) : 1);
+
+	const drawShadow = (g: PixiGraphics) => {
+		g.clear();
+		if (!props.fx) return;
+		const px = artPx;
+		const w = 30 * air;
+		// a stepped ellipse, one art pixel per row
+		const rows = [0.55, 0.9, 1, 0.9, 0.55];
+		rows.forEach((k, i) => {
+			const rw = Math.round(w * k);
+			g.rect(Math.round((-rw / 2) * px), Math.round((i - 3) * px), Math.round(rw * px), Math.ceil(px));
+		});
+		g.fill({ color: 0x07080f, alpha: 0.34 * air });
+	};
+	const drawDust = (g: PixiGraphics) => {
+		g.clear();
+		if (!props.fx || dustT < 0 || dustT >= 1) return;
+		const px = artPx;
+		const spread = 1 - (1 - dustT) * (1 - dustT);
+		const alpha = 0.55 * (1 - dustT) * landing.size;
+		for (const [side, reach, size] of PUFFS) {
+			const x = side * (10 + reach * landing.size * spread);
+			const y = -1 - 4 * spread * (reach / 18);
+			const s = Math.max(1, Math.round(size * (1 - dustT * 0.5)));
+			g.rect(Math.round(x * px - (s * px) / 2), Math.round(y * px - s * px), Math.round(s * px), Math.round(s * px));
+		}
+		g.fill({ color: 0x8d90a6, alpha });
+	};
+</script>
+
+<Container x={Math.round(props.x)} y={Math.round(props.y)} alpha={props.alpha ?? 1}>
+	{#if props.fx}
+		<Graphics draw={drawShadow} />
+	{/if}
+</Container>
+<Container
+	x={Math.round(props.x)}
+	y={Math.round(props.y)}
+	alpha={props.alpha ?? 1}
+	scale={{ x: (props.facing === 'right' ? -1 : 1) * (1 + 0.03 * squash), y: 1 - 0.05 * squash }}
+	filters={props.carSignal?.flash ? whistleFilters : noFilters}
+>
+	<BaseSprite
+		{texture}
+		roundPixels
+		anchor={texture.defaultAnchor ?? { x: 0.5, y: 0.95 }}
+		width={texture.orig.width * drawScale}
+		height={texture.orig.height * drawScale}
+	/>
+</Container>
+{#if props.fx}
+	<Container x={Math.round(props.x)} y={Math.round(props.y)} alpha={props.alpha ?? 1}>
+		<Graphics draw={drawDust} />
+	</Container>
+{/if}

@@ -20,6 +20,8 @@
 	import { OnMount } from 'components-shared';
 
 	import WinCoins from './WinCoins.svelte';
+	import WinLight from './WinLight.svelte';
+	import { addWinLight } from '../game/winLight';
 	import FxBurst from './FxBurst.svelte';
 	import GoldText from './GoldText.svelte';
 	import PressToContinue from './PressToContinue.svelte';
@@ -183,6 +185,11 @@
 		winUpdate: async (emitterEvent) => {
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
+			if (amount > 0) {
+				const big = emitterEvent.winLevelData.type === 'big';
+				addWinLight({ kind: 'score', x: 0, y: SYMBOL_SIZE * (big ? 0.25 : 0.34),
+					width: SYMBOL_SIZE * (big ? 4.4 : 3.2), at: performance.now() + (big ? 150 : 80) });
+			}
 			if (emitterEvent.winLevelData.type === 'big') {
 				steps = tierSteps(emitterEvent.winLevelData.level);
 				landTier(0, 'enter');
@@ -253,12 +260,14 @@
 										stroke: { color: 0xfcf9ef, width: 3, join: 'round' as const },
 									}}
 								/>
+								<WinLight layer="score" tint={0xb7ffba} strength={0.64} />
 								<!-- amount rolls inside the plaque's paper well, in ink -->
 								<Container y={bh * 0.19}>
 									<InkNumber text={bookEventAmountToCountUpString(at.shown, amount)} fontSize={bh * 0.2} maxWidth={bw * 0.46}/>
 								</Container>
 							</Container>
 						{:else}
+							<WinLight layer="score" tint={0xb7ffba} strength={0.72} />
 							<!-- small wins: just the rolling amount over the board -->
 							<GoldText
 								maxWidth={context.stateLayoutDerived.canvasSizes().width /

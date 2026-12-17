@@ -153,6 +153,34 @@ export default {
 	gbL4Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l4_shadow.png',import.meta.url).href,preload:true},
 	gbL5Shadow: {type:'sprite',src:new URL('../../assets/sprites/jadeMesh/l5_shadow.png',import.meta.url).href,preload:true},
 
+	// the gold-ink brush the ways win is written with (2026-11-23, WinInk.svelte; design/build_win_brush.py)
+	jadeWinBrush: { type: 'sprite', src: new URL('../../assets/sprites/jadeWin/brush.png', import.meta.url).href, preload: true },
+	// the loading poster's Tea Master (2026-11-23, LoadingPoster.svelte)
+	loadingPosterHero: { type: 'sprite', src: new URL('../../assets/sprites/jadeLoading/poster_hero.webp', import.meta.url).href, preload: true },
+	// the Blender symbol acts (2026-11-23, wp/tools/blender-fx/acts_jade.py)
+	symWinH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h1_win.webp', import.meta.url).href, preload: true },
+	symIdleH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h1_idle.webp', import.meta.url).href, preload: true },
+	symWinH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h2_win.webp', import.meta.url).href, preload: true },
+	symIdleH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h2_idle.webp', import.meta.url).href, preload: true },
+	symWinH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h3_win.webp', import.meta.url).href, preload: true },
+	symIdleH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h3_idle.webp', import.meta.url).href, preload: true },
+	symWinH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_win.webp', import.meta.url).href, preload: true },
+	symIdleH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_idle.webp', import.meta.url).href, preload: true },
+	symWinW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_win.webp', import.meta.url).href, preload: true },
+	symIdleW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_idle.webp', import.meta.url).href, preload: true },
+	// the royals' Blender acts (2026-11-23, acts_jade.py jade_low): the letter springs off its plate like a seal block
+	symWinL1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l1_win.webp', import.meta.url).href, preload: true },
+	symIdleL1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l1_idle.webp', import.meta.url).href, preload: true },
+	symWinL2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l2_win.webp', import.meta.url).href, preload: true },
+	symIdleL2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l2_idle.webp', import.meta.url).href, preload: true },
+	symWinL3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l3_win.webp', import.meta.url).href, preload: true },
+	symIdleL3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l3_idle.webp', import.meta.url).href, preload: true },
+	symWinL4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l4_win.webp', import.meta.url).href, preload: true },
+	symIdleL4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l4_idle.webp', import.meta.url).href, preload: true },
+	symWinL5: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l5_win.webp', import.meta.url).href, preload: true },
+	symIdleL5: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l5_idle.webp', import.meta.url).href, preload: true },
+	symWinS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_win.webp', import.meta.url).href, preload: true },
+	symIdleS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_idle.webp', import.meta.url).href, preload: true },
 	gbSymbolPaper: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/sushiSymbols/l1.png', import.meta.url).href,

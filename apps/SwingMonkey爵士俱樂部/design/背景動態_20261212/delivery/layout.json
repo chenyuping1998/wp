@@ -1,0 +1,201 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "layer_order_back_to_front": [
+    "tieback",
+    "palm",
+    "sconce",
+    "band",
+    "speaker",
+    "speaker_cone",
+    "table",
+    "table_lamp_shade",
+    "table_glass",
+    "table_liquid",
+    "mirror_mount",
+    "mirror_chain",
+    "mirrorball",
+    "fan_blades",
+    "fan_motor",
+    "spot_mount",
+    "spot_head",
+    "neon_sax",
+    "neon_note1",
+    "neon_note2",
+    "neon_note3"
+  ],
+  "bounds": {
+    "tieback": [
+      82,
+      311,
+      165,
+      386
+    ],
+    "palm": [
+      1750,
+      410,
+      1920,
+      729
+    ],
+    "sconce": [
+      1816,
+      278,
+      1855,
+      325
+    ],
+    "band": [
+      68,
+      367,
+      341,
+      730
+    ],
+    "speaker": [
+      333,
+      562,
+      449,
+      729
+    ],
+    "speaker_cone": [
+      364,
+      602,
+      421,
+      659
+    ],
+    "table": [
+      67,
+      745,
+      245,
+      835
+    ],
+    "table_lamp_shade": [
+      99,
+      700,
+      157,
+      745
+    ],
+    "table_glass": [
+      177,
+      730,
+      217,
+      782
+    ],
+    "table_liquid": [
+      186,
+      750,
+      205,
+      761
+    ],
+    "mirror_mount": [
+      190,
+      8,
+      268,
+      39
+    ],
+    "mirror_chain": [
+      217,
+      32,
+      241,
+      86
+    ],
+    "mirrorball": [
+      137,
+      83,
+      322,
+      272
+    ],
+    "fan_blades": [
+      1669,
+      1,
+      1841,
+      173
+    ],
+    "fan_motor": [
+      1733,
+      65,
+      1778,
+      110
+    ],
+    "spot_mount": [
+      1515,
+      185,
+      1606,
+      233
+    ],
+    "spot_head": [
+      1497,
+      233,
+      1606,
+      313
+    ],
+    "neon_sax": [
+      1594,
+      129,
+      1700,
+      259
+    ],
+    "neon_note1": [
+      1697,
+      180,
+      1724,
+      214
+    ],
+    "neon_note2": [
+      1745,
+      211,
+      1779,
+      251
+    ],
+    "neon_note3": [
+      1800,
+      178,
+      1833,
+      215
+    ]
+  },
+  "band_crop_xywh": [
+    0,
+    64,
+    448,
+    688
+  ],
+  "mirrorball_crop_xywh": [
+    122,
+    69,
+    214,
+    214
+  ],
+  "pivots_xy": {
+    "mirrorball_hanger": [
+      229,
+      37
+    ],
+    "mirrorball_center": [
+      229,
+      176
+    ],
+    "fan": [
+      1755,
+      87
+    ],
+    "speaker_cone": [
+      392,
+      630
+    ],
+    "followspot": [
+      1590,
+      278
+    ],
+    "cymbal": [
+      199,
+      563
+    ]
+  },
+  "frames_per_mode": {
+    "band_idle": 12,
+    "band_win": 15,
+    "band_big": 16,
+    "mirrorball": 12
+  }
+}

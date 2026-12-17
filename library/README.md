@@ -33,7 +33,7 @@ python library/build_library.py
 
 **Line 風格**：把 `wins/lines/styles/<風格>/` 的圖註冊進 assets.ts，`WinBeams` 傳 `style={{ beam, head, node, beamGlow?, headGlow?, nodeGlow?, tintGlow? }}`（值是素材鍵；只有霓虹 `tintGlow: true`）。線頭在連線延伸時自動貼在最前端；接點 0.8 s 演完就收。建議 `width` 0.24–0.3（線要細）。重算：`tools/winline-fx/render_line_styles_v3.py` → `pack_line_styles.py --v2`。
 
-**Ways 連線**：把 `wins/ways/*.webp` 註冊成 `waysPillarCore`／`waysPillarGlow`…（`WAYS_FX_KEYS`），拷 `WinWaysFx.svelte`，掛兩個：`layer="under"`（在獎圖下面，中獎格背光）和 `layer="over"`（光柱、路徑光點、金額光痕）。每筆 ways 中獎推一個 `{ cells, startedAt }`。**2026-11-22 起高爾夫猴／飛碟猴改用由遊戲時間表驅動的版本**：`apps/PuttMonkey迷你高爾夫/src/game/winLight.ts`＋`components/WinLight.svelte`（背光掛在 Board 的 WinScrim 後面、光點／光柱／光痕在 WinWays；時間點由 WinWays 依各組的實際打擊時間給），有逐組編舞的 ways 遊戲優先抄這個；兩款都還沒上機看過節奏。
+**Ways 連線**：把 `wins/ways/*.webp` 註冊成 `waysPillarCore`／`waysPillarGlow`…（`WAYS_FX_KEYS`），拷 `WinWaysFx.svelte`，掛兩個：`layer="under"`（在獎圖下面，中獎格背光）和 `layer="over"`（光柱、路徑光點、金額光痕）。每筆 ways 中獎推一個 `{ cells, startedAt }`。**2026-11-22 起高爾夫猴改用由遊戲時間表驅動的版本（飛碟 2026-12-05 起改用自己的電波環＋霓虹線，不再用這套）**：`apps/PuttMonkey迷你高爾夫/src/game/winLight.ts`＋`components/WinLight.svelte`（背光掛在 Board 的 WinScrim 後面、光點／光柱／光痕在 WinWays；時間點由 WinWays 依各組的實際打擊時間給），有逐組編舞的 ways 遊戲優先抄這個；兩款都還沒上機看過節奏。
 
 **審查常見評語 → 用哪個工具**
 

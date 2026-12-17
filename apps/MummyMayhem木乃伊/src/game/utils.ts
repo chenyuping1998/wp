@@ -43,15 +43,22 @@ export const stopWinLineReplay = () => {
 	eventEmitter.broadcast({ type: 'winLinesHide' });
 };
 
+// How many single lines take a turn before the cycle starts over.
+const REPLAY_SOLO_LINES = 8;
+const REPLAY_SOLO_GAP_MS = 320;
+
 const runWinLineReplay = async () => {
 	const wins = getLastWinLines();
 	if (wins.length === 0) return;
 	const token = replayToken;
-	// eslint-disable-next-line no-constant-condition
-	while (true) {
-		await waitForTimeout(REPLAY_GAP_MS);
+	// First every line together, then each line on its own with its own amount,
+	// then round again. One line at a time is how a player actually reads what
+	// paid; all of them at once only says that something did.
+	const passes = wins.length > 1 ? [wins, ...wins.slice(0, REPLAY_SOLO_LINES).map((win) => [win])] : [wins];
+	for (let pass = 0; ; pass = (pass + 1) % passes.length) {
+		await waitForTimeout(pass === 0 ? REPLAY_GAP_MS : REPLAY_SOLO_GAP_MS);
 		if (token !== replayToken) return;
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins, fast: true });
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: passes[pass], fast: true });
 		if (token !== replayToken) return;
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 	}

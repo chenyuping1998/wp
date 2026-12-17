@@ -34,6 +34,18 @@ export const VOLT_PROPS:Record<VoltScene,VoltProp[]>={
 };
 export function propMotion(p:VoltProp,elapsed:number){
  const phase=elapsed/p.period*Math.PI*2+(p.phase??0);
- return{angle:p.motion==='rotate'?phase*(p.direction??1):p.motion==='swing'?Math.sin(phase)*Math.PI/90:0,
-  light:.55+.45*(.5+.5*Math.sin(phase)),cycle:(elapsed/p.period+(p.phase??0)/(Math.PI*2))%1};
+ // Small secondary frequencies keep the suspension from moving like a metronome.
+ const sway=.72*Math.sin(phase)+.19*Math.sin(phase*1.73+.4)+.09*Math.sin(phase*.47-1.1);
+ return{angle:p.id==='valve'?.24*Math.sin(phase)+.045*Math.sin(phase*2):p.motion==='rotate'?phase*(p.direction??1):p.motion==='swing'?sway*Math.PI/72:0,
+  light:.68+.21*Math.sin(phase)+.07*Math.sin(phase*2.37),cycle:(elapsed/p.period+(p.phase??0)/(Math.PI*2))%1};
+}
+export function cableDisplacement(p:VoltProp,t:number,u:number){
+ const pin=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.12)/.76)))**2;
+ return (Math.sin(t/p.period*Math.PI*2+(p.phase??0))+.23*Math.sin(t/p.period*9.1+u*2))*p.h*.032*pin;
+}
+/** A bolted ceiling plate stays fixed; the chain and shade lean beneath it. */
+export function lampPoint(p:VoltProp,t:number,x:number,y:number):[number,number]{
+ const v=y/p.h,weight=Math.max(0,Math.min(1,(v-.085)/.16)),a=propMotion(p,t).angle*weight;
+ const dx=x-p.w*.5,dy=y-p.h*.035;
+ return[p.w*.5+dx*Math.cos(a)-dy*Math.sin(a),p.h*.035+dx*Math.sin(a)+dy*Math.cos(a)];
 }

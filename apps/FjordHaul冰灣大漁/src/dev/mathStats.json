@@ -1,0 +1,77 @@
+{
+  "seed": 71827,
+  "reports": {
+    "base": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 14.35089,
+      "hitRate": 0.241734711,
+      "freeRate": 0.00812162065,
+      "extraRate": 0.0056720219,
+      "capRate": 5e-7
+    },
+    "activate5": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 3.583528,
+      "hitRate": 0.310357584,
+      "freeRate": 0.1055396809,
+      "extraRate": 0.0723076613,
+      "capRate": 0.0000025
+    },
+    "activate10": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 2.244179,
+      "hitRate": 0.38549619425,
+      "freeRate": 0.20150256285,
+      "extraRate": 0.1353166819,
+      "capRate": 0.000005
+    },
+    "bonus200": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 1.7867910500000002,
+      "hitRate": 0.99914886365,
+      "freeRate": 1,
+      "extraRate": 0.79255320195,
+      "capRate": 0.0001
+    },
+    "bonus300": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 3.0216919333333334,
+      "hitRate": 1,
+      "freeRate": 1,
+      "extraRate": 0,
+      "capRate": 0.00015
+    },
+    "bonus50": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 2.6994292,
+      "hitRate": 1,
+      "freeRate": 1,
+      "extraRate": 0.3637314084,
+      "capRate": 0.000025
+    },
+    "char5": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 3.580672,
+      "hitRate": 0.32708201815,
+      "freeRate": 0.10447500975,
+      "extraRate": 0.07307678575,
+      "capRate": 0.0000025
+    },
+    "auger10": {
+      "books": 10000,
+      "rtp": 0.96,
+      "sampleRtp": 2.947646,
+      "hitRate": 1,
+      "freeRate": 0.02834085915,
+      "extraRate": 0.0193607347,
+      "capRate": 0.000005
+    }
+  }
+}

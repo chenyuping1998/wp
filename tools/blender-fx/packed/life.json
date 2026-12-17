@@ -1,0 +1,50 @@
+{
+ "scarab": {
+  "frames": 24,
+  "cols": 6,
+  "rows": 4,
+  "width": 192,
+  "height": 192,
+  "fps": 24
+ },
+ "fish": {
+  "frames": 24,
+  "cols": 6,
+  "rows": 4,
+  "width": 224,
+  "height": 128,
+  "fps": 24
+ },
+ "jelly": {
+  "frames": 32,
+  "cols": 8,
+  "rows": 4,
+  "width": 160,
+  "height": 256,
+  "fps": 20
+ },
+ "moth": {
+  "frames": 12,
+  "cols": 4,
+  "rows": 3,
+  "width": 128,
+  "height": 128,
+  "fps": 30
+ },
+ "sheen": {
+  "frames": 24,
+  "cols": 6,
+  "rows": 4,
+  "width": 256,
+  "height": 256,
+  "fps": 40
+ },
+ "dust": {
+  "frames": 20,
+  "cols": 5,
+  "rows": 4,
+  "width": 384,
+  "height": 192,
+  "fps": 30
+ }
+}

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { loadingVeil } from '../game/loadingVeil';
+	import LoadingHero from './LoadingHero.svelte';
+	import LoadingGauge from './LoadingGauge.svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
@@ -215,24 +218,16 @@
 		<BgProps spec={BG_CLOTH} {...loadingPlate} />
 		<BgBubbles potions={BG_POTIONS.base} {...loadingPlate} />
 
-		<!-- Dark overlay for readability -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				// 0.42, not 0.68: the room should be SEEN behind the title (user,
-				// 2026-10-16: 背景要清晰可見); the title has its own dark outline
-				// and the column below keeps the darker band
-				g.beginFill(0x061b22, 0.42);
-				g.drawRect(0, 0, w, h);
-				g.endFill();
-
-				g.beginFill(0x000000, 0.22);
-				g.drawRect(0, h * 0.72, w, h * 0.28);
-				g.endFill();
-			}}
+		<!-- (2026-11-15) a lit stage, not a grey veil: clear in the middle, the corners into the room's deep tone,
+		     soft bands under the title and the foot (game/loadingVeil.ts) -->
+		<BaseSprite
+			texture={loadingVeil({ deep: '#061b22', band: '#04141a' }, context.stateLayoutDerived.mainLayout().width / Math.max(1, context.stateLayoutDerived.mainLayout().height))}
+			x={0}
+			y={0}
+			width={context.stateLayoutDerived.mainLayout().width}
+			height={context.stateLayoutDerived.mainLayout().height}
 		/>
+		<LoadingHero aspect={0.6011} show={!context.stateApp.loaded} />
 
 		<!--
 			NO WARM GLOW UNDER THE TITLE.
@@ -309,7 +304,7 @@
 			-->
 			<Text
 				anchor={0.5}
-				y={-34}
+				y={-108}
 				text={`${rowCount}X${reelCount}, ${waysCount.toLocaleString()} WAYS — MAX WIN ${maxWin.toLocaleString()}X`}
 				style={{
 					fontFamily: BODY_FONT,
@@ -320,51 +315,13 @@
 				}}
 			/>
 
-			<!-- Progress bar -->
-			<Graphics
-				draw={(g) => {
-					const barWidth = 240;
-					const barHeight = 4;
-					g.clear();
-					// Background track
-					g.beginFill(0x38221c, 0.82);
-					g.drawRoundedRect(-barWidth / 2, -barHeight / 2, barWidth, barHeight, 2);
-					g.endFill();
-					// Progress fill
-					const fillWidth = (barWidth * animatedProgress) / 100;
-					if (fillWidth > 0) {
-						g.beginFill(0xffd43b, 0.94);
-						g.drawRoundedRect(-barWidth / 2, -barHeight / 2, fillWidth, barHeight, 2);
-						g.endFill();
-					}
-				}}
-			/>
-
-			<!--
-				Progress readout. The whole column is now gated on `!loaded`, so this
-				no longer needs its own guard and the tip no longer has to move up into
-				the space it leaves — the feature card takes the screen the moment
-				loading finishes.
-			-->
-			<Text
-				anchor={0.5}
-				y={20}
-				text={`LOADING ${Math.round(animatedProgress)}%`}
-				style={{
-					fontFamily: BODY_FONT,
-					fontSize: 13,
-					fontWeight: '600',
-					// lifted off the previous muted tan, which was dim at 13px against
-					// the dark vignette
-					fill: 0xe8d3b6,
-					letterSpacing: 2,
-				}}
-			/>
+			<!-- the loader as a piece of the theme (LoadingGauge, 2026-11-15, after Volt Monster) -->
+			<LoadingGauge theme="alchemy" label="BREWING" progress={animatedProgress} x={0} y={0} />
 
 			<!-- rotating gameplay tip -->
 			<Text
 				anchor={0.5}
-				y={48}
+				y={78}
 				alpha={tipAlpha}
 				text={TIPS[tipIndex]}
 				style={{

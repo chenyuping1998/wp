@@ -5,6 +5,9 @@
 	import SymbolSprite from './SymbolSprite.svelte';
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import SymbolMeshWin from './SymbolMeshWin.svelte';
+	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
+	import { getContextApp } from 'pixi-svelte';
+	import FangSymbolWin, { fangWinKey, hasFangSpineIdle } from './FangSymbolWin.svelte';
 	import { MESH_WINS, MESH_LANDS, S_LANDS } from '../game/meshWin';
 	import { untrack } from 'svelte';
 	import { getSymbolInfo } from '../game/utils';
@@ -40,7 +43,20 @@
 	const isWin = $derived(props.state === 'win');
 	// Symbols whose win is a deforming mesh (game/meshWin/*), the GoBananubis
 	// method. The rest keep GB100's win moves (SymbolWinAnim) until they get one.
-	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// A Blender-rendered act (the coffin's bat, the goblet's splash...) wins over the mesh move whenever its atlas
+	// is loaded; wp/tools/blender-fx/acts_fang.py.
+	const app = getContextApp();
+	const isSpineWin = $derived(isWin && !!app.stateApp.loadedAssets?.[fangWinKey(props.rawSymbol.name)]);
+	const isFlipWin = $derived(isWin && hasFlipWin(app.stateApp.loadedAssets, props.rawSymbol.name));
+	const isSpineIdle = $derived(hasFangSpineIdle(app.stateApp.loadedAssets, props.rawSymbol.name));
+	// Between spins IdleSheen may hand this tile its idle act: played over nothing else, then the tile is still again.
+	const idleAct = $derived.by(() => {
+		const act = stateGame.idleAct;
+		if (!act || props.state !== 'static' || act.reel !== props.reelIndex || act.row !== props.row) return null;
+		return isSpineIdle || hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name) ? act.key : null;
+	});
+	const endIdleAct = (key: number) => { if (stateGame.idleAct?.key === key) stateGame.idleAct = null; };
+	const isMeshWin = $derived(isWin && !isFlipWin && props.rawSymbol.name in MESH_WINS);
 	// The dynamite's landing is a mesh too (meshWin/landB.ts): the bundle hits
 	// and squashes, the fuse whips and fizzes. SymbolMeshWin plays any spec;
 	// this one reports the land complete instead of a win.
@@ -59,7 +75,13 @@
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
-	{#if isMeshLand}
+	{#if isSpineWin}
+		<FangSymbolWin {symbolInfo} symbolName={props.rawSymbol.name} {oncomplete} />
+	{:else if isFlipWin}
+		<SymbolFlipWin symbolName={props.rawSymbol.name} {oncomplete} />
+	{:else if (isWin && /^(H[1-4]|L[1-5]|W|S)$/.test(props.rawSymbol.name)) || (props.state === 'land' && props.rawSymbol.name === 'S')}
+		<FangSymbolWin {symbolInfo} symbolName={props.rawSymbol.name} landing={props.state === 'land'} {oncomplete}/>
+	{:else if isMeshLand}
 		<SymbolMeshWin
 			{symbolInfo}
 			symbolName={props.rawSymbol.name}
@@ -69,6 +91,14 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if idleAct !== null}
+		{#key idleAct}
+			{#if isSpineIdle}
+				<FangSymbolWin {symbolInfo} symbolName={props.rawSymbol.name} idle oncomplete={() => endIdleAct(idleAct)} />
+			{:else}
+				<SymbolFlipWin symbolName={props.rawSymbol.name} idle oncomplete={() => endIdleAct(idleAct)} />
+			{/if}
+		{/key}
 	{:else if isMeshWin}
 		<SymbolMeshWin
 			{symbolInfo}

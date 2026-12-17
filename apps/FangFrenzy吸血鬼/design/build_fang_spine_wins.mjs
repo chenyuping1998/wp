@@ -15,11 +15,11 @@ import { core42 } from '../../../tools/mascot-rig/lib/kit.ts';
 
 const require = createRequire(new URL('../../../../tools/gen/package.json', import.meta.url));
 const { PNG } = require('pngjs');
-const { Resvg } = require('@resvg/resvg-js');
 const kit = await core42();
 const root = join(import.meta.dirname, '..');
 const runtime = join(root, 'static/assets/spines/fangWins');
 const art = join(root, 'static/assets/sprites');
+const polished = join(art, 'fangPolished');
 const write = (file, image) => writeFileSync(file, PNG.sync.write(image));
 
 // The editor draws its procedural textures into ImageData. Supply that same
@@ -45,12 +45,6 @@ function readPart(dir, name) {
 		'-c', 'from PIL import Image; import sys; Image.open(sys.argv[1]).convert("RGBA").save(sys.stdout.buffer, "PNG")',
 		join(dir, `${name}.webp`),
 	]));
-}
-
-function resizePart(dir, name, width, height) {
-	const source = readFileSync(join(dir, `${name}.png`)).toString('base64');
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><image href="data:image/png;base64,${source}" width="${width}" height="${height}" preserveAspectRatio="none"/></svg>`;
-	return PNG.sync.read(new Resvg(svg).render().asPng());
 }
 
 function whiteSilhouette(part) {
@@ -121,11 +115,23 @@ function refineGlyph(json, id) {
 	win.bones = {};
 	const tilt = Number(id[1]) % 2 ? -1 : 1;
 	setWinMotion(json, 'itemBase', {
-		y: [[0, 0], [.15, -2], [.4, 20], [.67, 17], [1.03, -2], [1.19, 2], [1.5, 0]],
-		rotate: [[0, 0], [.15, tilt], [.4, -5 * tilt], [.67, -2.8 * tilt], [1.03, tilt], [1.5, 0]],
-		scaleX: [[0, 1], [.15, 1.03], [.4, 1.09], [.67, 1.05], [1.03, 1.01], [1.5, 1]],
-		scaleY: [[0, 1], [.15, .97], [.4, 1.09], [.67, 1.05], [1.03, .99], [1.5, 1]],
+		y: [[0, 0], [.14, -5], [.39, 31], [.58, 27], [.94, -4], [1.13, 7], [1.5, 0]],
+		rotate: [[0, 0], [.14, 2 * tilt], [.4, -8 * tilt], [.65, -3.5 * tilt], [.97, 3 * tilt], [1.5, 0]],
+		scaleX: [[0, 1], [.14, 1.04], [.39, 1.14], [.62, 1.08], [.97, 1.04], [1.5, 1]],
+		scaleY: [[0, 1], [.14, .94], [.39, 1.16], [.62, 1.08], [.97, .94], [1.15, 1.03], [1.5, 1]],
 	});
+}
+
+function refineCoffin(json) {
+	// The heavy base recoils when the lid opens, then lands with a short second beat.
+	setWinMotion(json, 'itemBase', {
+		x: [[0, 0], [.17, -9], [.33, 9], [.53, -8], [.72, -13], [1.02, 6], [1.23, -3], [1.5, 0]],
+		y: [[0, 0], [.18, -8], [.42, 15], [.62, 35], [.79, 29], [1.04, -7], [1.2, 6], [1.5, 0]],
+		rotate: [[0, 0], [.19, 6], [.38, -4], [.66, 10], [.86, 4], [1.06, -4], [1.5, 0]],
+		scaleX: [[0, 1], [.18, .97], [.47, 1.13], [.66, 1.14], [1.05, 1.1], [1.5, 1]],
+		scaleY: [[0, 1], [.18, .93], [.54, 1.15], [.73, 1.11], [1.05, .93], [1.5, 1]],
+	});
+	smoothWinMotion(json, 'lid_pivot', ['rotate']);
 }
 
 function refineBat(json) {
@@ -133,13 +139,13 @@ function refineBat(json) {
 	win.bones = {};
 	delete win.drawOrder;
 	setWinMotion(json, 'bat', {
-		x: [[0, 0], [.16, -8], [.44, 48], [.60, 31], [.89, -40], [1.09, -27], [1.32, 4], [1.5, 0]],
-		y: [[0, 0], [.14, -5], [.35, 31], [.51, 40], [.67, 14], [.87, -12], [1.03, 8], [1.24, 5], [1.5, 0]],
-		rotate: [[0, 0], [.15, -7], [.35, -17], [.51, 4], [.76, 24], [.96, 9], [1.18, -7], [1.5, 0]],
-		scaleX: [[0, 1], [.15, .96], [.38, 1.07], [.64, .82], [.95, 1.05], [1.5, 1]],
-		scaleY: [[0, 1], [.15, .95], [.38, 1.06], [.64, .9], [.95, 1.05], [1.5, 1]],
+		x: [[0, 0], [.16, -13], [.44, 64], [.60, 38], [.89, -57], [1.09, -35], [1.32, 6], [1.5, 0]],
+		y: [[0, 0], [.14, -9], [.35, 43], [.51, 56], [.67, 22], [.87, -16], [1.03, 17], [1.24, 6], [1.5, 0]],
+		rotate: [[0, 0], [.15, -10], [.35, -23], [.51, 6], [.76, 31], [.96, 13], [1.18, -9], [1.5, 0]],
+		scaleX: [[0, 1], [.15, .94], [.38, 1.15], [.64, .78], [.95, 1.09], [1.5, 1]],
+		scaleY: [[0, 1], [.15, .90], [.38, 1.15], [.64, .88], [.95, 1.08], [1.5, 1]],
 	});
-	const flap = [[0, 0], [.1, -15], [.24, 29], [.41, -22], [.54, 23], [.72, -17], [.86, 24], [1.01, -14], [1.17, 12], [1.34, -5], [1.5, 0]];
+	const flap = [[0, 0], [.1, -19], [.24, 37], [.41, -27], [.54, 29], [.72, -23], [.86, 31], [1.01, -17], [1.17, 15], [1.34, -6], [1.5, 0]];
 	setWinMotion(json, 'wingL_pivot', {
 		rotate: flap,
 		scaleX: [[0, 1], [.24, .87], [.42, 1], [.74, .88], [1.01, .98], [1.5, 1]],
@@ -151,6 +157,13 @@ function refineBat(json) {
 }
 
 function refineGoblet(json) {
+	setWinMotion(json, 'itemBase', {
+		x: [[0, 0], [.16, -8], [.35, 16], [.61, -12], [.92, 6], [1.2, -3], [1.5, 0]],
+		y: [[0, 0], [.16, -6], [.40, 28], [.62, 19], [.83, 13], [1.08, -5], [1.23, 5], [1.5, 0]],
+		rotate: [[0, 0], [.16, -7], [.38, 12], [.64, -9], [.91, 4], [1.18, -2], [1.5, 0]],
+		scaleX: [[0, 1], [.16, .98], [.43, 1.12], [.74, 1.1], [1.08, 1.06], [1.5, 1]],
+		scaleY: [[0, 1], [.16, .95], [.43, 1.13], [.74, 1.09], [1.08, .96], [1.5, 1]],
+	});
 	// The umbrella settles on 360 degrees, matching the setup orientation
 	// without winding backwards through a complete turn on the last frame.
 	setWinMotion(json, 'umbrella_pivot', {
@@ -164,11 +177,16 @@ function refineGoblet(json) {
 
 function refineGarlic(json, textures) {
 	scaleAmplitude(json, 'win', 0.59, ['cloveL_pivot', 'cloveR_pivot']);
-	smoothWinMotion(json, 'itemBase', ['y']);
+	setWinMotion(json, 'itemBase', {
+		y: [[0, 0], [.10, -11], [.34, 52], [.45, 40], [.64, -9], [.81, 18], [.99, -3], [1.16, 4], [1.5, 0]],
+		rotate: [[0, 0], [.1, -4], [.34, 7], [.62, -6], [.84, 4], [1.11, -2], [1.5, 0]],
+		scaleX: [[0, 1], [.10, 1.15], [.33, 1.03], [.62, 1.18], [.84, 1.02], [1.5, 1]],
+		scaleY: [[0, 1], [.10, .85], [.33, 1.19], [.62, .87], [.84, 1.09], [1.5, 1]],
+	});
 	setWinMotion(json, 'sprout_pivot', {
 		rotate: [[0, 0], [.19, -12], [.35, 20], [.51, -15], [.65, 10], [.8, -6], [.96, 3.5], [1.14, -1.4], [1.5, 0]],
 	});
-	textures.set('garlic_blink', readPart(join(art, 'fangActingV2'), 'garlic_blink'));
+	textures.set('garlic_blink', readPart(polished, 'garlic_blink'));
 	addRegion(json, { slot: 'subject', name: 'garlic_blink', width: 256, height: 256 });
 	for (const [time, name] of [[0, 'garlic_body'], [.07, 'garlic_blink'], [.134, 'garlic_body'], [1.11, 'garlic_blink'], [1.184, 'garlic_body']]) {
 		setAttachmentKey(json, 'win', 'subject', time, name);
@@ -192,16 +210,21 @@ function refineWild(json, textures) {
 		['subject', 'wild_head_laugh', 20],
 	];
 	for (const [slot, name, y] of parts) {
-		textures.set(name, readPart(join(art, 'fangActingV2'), name));
+		textures.set(name, readPart(polished, name));
 		addRegion(json, { slot, name, y, width: 256, height: 256 });
 	}
 	const front = ['wildCostume', 'subject'];
 	reorderSlots(json, [...front, ...json.slots.map((slot) => slot.name).filter((name) => !front.includes(name))]);
+	setWinMotion(json, 'itemBase', {
+		y: [[0, 0], [.17, -9], [.40, 42], [.67, 32], [.89, 36], [1.13, -5], [1.29, 7], [1.5, 0]],
+		scaleX: [[0, 1], [.17, .96], [.41, 1.18], [.74, 1.12], [1.14, 1.08], [1.5, 1]],
+		scaleY: [[0, 1], [.17, .9], [.41, 1.19], [.74, 1.13], [1.14, .95], [1.5, 1]],
+	});
 	setWinMotion(json, 'wildChest', {
-		rotate: [[0, 0], [.19, -3], [.39, 4], [.56, -2], [.74, 2.6], [.9, -.8], [1.15, .8], [1.5, 0]],
+		rotate: [[0, 0], [.19, -6], [.39, 9], [.56, -4], [.74, 6], [.9, -2], [1.15, 1.8], [1.5, 0]],
 	});
 	setWinMotion(json, 'wildHead', {
-		rotate: [[0, 0], [.16, -6], [.31, 7], [.47, 1], [.62, 5], [.81, 1], [.98, 3], [1.19, -.8], [1.5, 0]],
+		rotate: [[0, 0], [.16, -11], [.31, 13], [.47, 2], [.62, 9], [.81, 3], [.98, 6], [1.19, -2], [1.5, 0]],
 		y: [[0, 0], [.16, -3], [.31, 3], [.54, .3], [.68, 2.1], [.86, .4], [1.5, 0]],
 	});
 	for (const [time, name] of [[0, 'wild_head'], [.149, 'wild_head_blink'], [.228, 'wild_head'], [.33, 'wild_head_laugh'], [1.055, 'wild_head_blink'], [1.134, 'wild_head']]) {
@@ -215,9 +238,8 @@ function refineWild(json, textures) {
 
 function refineScatter(json, textures) {
 	removeBone(json, 'subject', 'delete');
-	const intro = join(art, 'fangIntro');
-	textures.set('scatter_wing', resizePart(intro, 'wing_left_v1', 128, 128));
-	textures.set('scatter_moon', resizePart(intro, 'moon_body_v1', 162, 190));
+	textures.set('scatter_wing', readPart(polished, 'wing_left_v1'));
+	textures.set('scatter_moon', readPart(polished, 'moon_body_v1'));
 
 	// These canvas-space placements match the game's original static badge.
 	for (const [slot, bone, x, centerX, mirror] of [
@@ -233,16 +255,16 @@ function refineScatter(json, textures) {
 	addRegion(json, { slot: 'subject', name: 'scatter_moon', width: 162, height: 190 });
 
 	setWinMotion(json, 'itemBase', {
-		y: [[0, 0], [.14, -7], [.46, 23], [.67, 19], [.86, 16], [1.15, 3], [1.31, -1], [1.5, 0]],
-		rotate: [[0, 0], [.23, -4], [.57, 3.5], [.91, -2], [1.5, 0]],
-		scaleX: [[0, 1], [.16, .99], [.48, 1.045], [1.5, 1]],
-		scaleY: [[0, 1], [.16, .95], [.48, 1.065], [1.5, 1]],
+		y: [[0, 0], [.14, -10], [.46, 48], [.67, 41], [.86, 26], [1.12, -4], [1.3, 6], [1.5, 0]],
+		rotate: [[0, 0], [.23, -6], [.57, 6], [.91, -3], [1.5, 0]],
+		scaleX: [[0, 1], [.16, .97], [.48, 1.11], [1.5, 1]],
+		scaleY: [[0, 1], [.16, .92], [.48, 1.13], [1.14, .95], [1.5, 1]],
 	});
 	setWinMotion(json, 'moonMedallion', {
 		rotate: [[0, 0], [.18, -4], [.48, 5.5], [.75, -2], [1.04, 1.6], [1.5, 0]],
 		scaleX: [[0, 1], [.29, .91], [.57, 1.055], [.83, .98], [1.5, 1]],
 	});
-	const winFlaps = [[0, 0], [.17, 19], [.40, -26], [.62, 12], [.82, -15], [1.03, 8], [1.24, -3.5], [1.5, 0]];
+	const winFlaps = [[0, 0], [.17, 26], [.40, -35], [.62, 18], [.82, -21], [1.03, 12], [1.24, -5], [1.5, 0]];
 	const landFlaps = [[0, 0], [.10, 19], [.27, -13], [.44, 6], [.6, -2.5], [.75, 0]];
 	const idleFlaps = [[0, 0], [.20, -6], [.42, 8], [.63, -3.5], [1, 0]];
 	for (const [bone, direction, lag] of [['leftWingHinge', 1, 0], ['rightWingHinge', -1, .028]]) {
@@ -390,14 +412,12 @@ for (const [id, color] of Object.entries(glyphColors)) {
 for (const [id, { length, effects }] of Object.entries(performances)) {
 	const pilot = join(root, 'design/spine-pilot', id);
 	const images = join(pilot, 'images');
+	const regionArt = (region) => readPart(existsSync(join(polished, region + '.png')) ? polished : images, region);
 	const json = JSON.parse(readFileSync(join(pilot, `${id}.json`), 'utf8'));
 	const textures = new Map();
 	for (const layer of fxList(json)) removeFx(json, layer.id);
 	if (id.startsWith('l')) refineGlyph(json, id);
-	if (id === 'h1') {
-		smoothWinMotion(json, 'itemBase', ['x', 'y']);
-		smoothWinMotion(json, 'lid_pivot', ['rotate']);
-	}
+	if (id === 'h1') refineCoffin(json);
 	if (id === 'h2') refineGoblet(json);
 	if (id === 'h3') refineGarlic(json, textures);
 	if (id === 'h4') refineBat(json);
@@ -409,13 +429,13 @@ for (const [id, { length, effects }] of Object.entries(performances)) {
 	for (const effect of effects) addWinEffect(json, ...effect);
 	if (id === 'w' || id === 's') placeBacklightsBehindArt(json);
 	for (const { path, kind, from } of fxTextures(json)) {
-		textures.set(path, from ? whiteSilhouette(textures.get(from) ?? readPart(images, from)) : effectImage(kind));
+		textures.set(path, from ? whiteSilhouette(textures.get(from) ?? regionArt(from)) : effectImage(kind));
 	}
 	for (const skin of json.skins) {
 		for (const attachments of Object.values(skin.attachments)) {
 			for (const [name, attachment] of Object.entries(attachments)) {
 				const region = attachment.path ?? name;
-				if (!textures.has(region)) textures.set(region, readPart(images, region));
+				if (!textures.has(region)) textures.set(region, regionArt(region));
 			}
 		}
 	}
@@ -445,3 +465,6 @@ for (const [id, { length, effects }] of Object.entries(performances)) {
 }
 
 write(join(root, 'static/assets/sprites/fangBackground/haze.png'), effectImage('fx_smoke'));
+
+// 12-12: the three-beat whole-card win on top of every rig (design/fang_win_beats.mjs)
+await import("./fang_win_beats.mjs");

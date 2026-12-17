@@ -1,0 +1,240 @@
+{
+ "bar_plate": [
+  1296,
+  248
+ ],
+ "bar_plate_slice": [
+  176,
+  80
+ ],
+ "spin_plate": [
+  392,
+  392
+ ],
+ "spin_plate_lit": [
+  392,
+  392
+ ],
+ "button_disc": [
+  160,
+  160
+ ],
+ "button_disc_lit": [
+  160,
+  160
+ ],
+ "buy_plate": [
+  584,
+  584
+ ],
+ "buy_plate_lit": [
+  584,
+  584
+ ],
+ "tag_plate": [
+  384,
+  132
+ ],
+ "amount_plate": [
+  624,
+  168
+ ],
+ "icons/autoSpin": [
+  308,
+  308
+ ],
+ "icons/decrease": [
+  308,
+  308
+ ],
+ "icons/increase": [
+  308,
+  308
+ ],
+ "icons/fullscreen": [
+  308,
+  308
+ ],
+ "icons/history": [
+  308,
+  308
+ ],
+ "icons/home": [
+  308,
+  308
+ ],
+ "icons/info": [
+  308,
+  308
+ ],
+ "icons/menu": [
+  308,
+  308
+ ],
+ "icons/menuExit": [
+  308,
+  308
+ ],
+ "icons/payTable": [
+  308,
+  308
+ ],
+ "icons/replay": [
+  308,
+  308
+ ],
+ "icons/settings": [
+  308,
+  308
+ ],
+ "icons/soundOn": [
+  308,
+  308
+ ],
+ "icons/soundOff": [
+  308,
+  308
+ ],
+ "icons/turbo": [
+  308,
+  308
+ ],
+ "icons/turbo2": [
+  308,
+  308
+ ],
+ "icons/crest": [
+  308,
+  308
+ ],
+ "icons/portal": [
+  308,
+  308
+ ],
+ "icons/dragon": [
+  308,
+  308
+ ],
+ "icons/autoSpin_light": [
+  308,
+  308
+ ],
+ "icons/decrease_light": [
+  308,
+  308
+ ],
+ "icons/increase_light": [
+  308,
+  308
+ ],
+ "icons/fullscreen_light": [
+  308,
+  308
+ ],
+ "icons/history_light": [
+  308,
+  308
+ ],
+ "icons/home_light": [
+  308,
+  308
+ ],
+ "icons/info_light": [
+  308,
+  308
+ ],
+ "icons/menu_light": [
+  308,
+  308
+ ],
+ "icons/menuExit_light": [
+  308,
+  308
+ ],
+ "icons/payTable_light": [
+  308,
+  308
+ ],
+ "icons/replay_light": [
+  308,
+  308
+ ],
+ "icons/settings_light": [
+  308,
+  308
+ ],
+ "icons/soundOn_light": [
+  308,
+  308
+ ],
+ "icons/soundOff_light": [
+  308,
+  308
+ ],
+ "icons/turbo_light": [
+  308,
+  308
+ ],
+ "icons/turbo2_light": [
+  308,
+  308
+ ],
+ "icons/crest_light": [
+  308,
+  308
+ ],
+ "icons/portal_light": [
+  308,
+  308
+ ],
+ "icons/dragon_light": [
+  308,
+  308
+ ],
+ "card_gems": [
+  144,
+  48
+ ],
+ "frame_card": [
+  316,
+  320
+ ],
+ "frame_card_lit": [
+  312,
+  320
+ ],
+ "card_slice": 48,
+ "panel": [
+  1320,
+  605
+ ],
+ "panel_slice": 120,
+ "card_dark": [
+  96,
+  96
+ ],
+ "card_dark_top": [
+  96,
+  96
+ ],
+ "card_dark_lit": [
+  96,
+  96
+ ],
+ "btn_stone": [
+  96,
+  96
+ ],
+ "btn_stone_lit": [
+  96,
+  96
+ ],
+ "btn_gold": [
+  96,
+  96
+ ],
+ "btn_gold_lit": [
+  96,
+  96
+ ]
+}

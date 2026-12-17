@@ -24,27 +24,16 @@ import {
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelIndex?: number }) => {
-	if (rawSymbol.name === 'S') {
-		eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
-		eventEmitter.broadcast({
-			type: 'soundOnce',
-			name: SCATTER_LAND_SOUND_MAP[scatterLandIndex()],
-		});
-	}
-
-	if (rawSymbol.name === 'W') {
-		// No suppression here, unlike gen-2. A sticky expanded wild filled its whole
-		// reel with W on every reveal, so the landing pluck had to be silenced or it
-		// fired five times for symbols that were already there. A SPLIT reel is not
-		// like that: the symbols on it are ordinary symbols that genuinely land, and
-		// only their COUNT toward the ways is doubled. So a Wild landing on a split
-		// reel is a real landing and should be heard.
-		eventEmitter.broadcast({
-			type: 'soundOnce',
-			name: 'sfx_multiplier_landing',
-		});
-	}
+const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; symbolIndex: number }) => {
+	// landOnImpact fires before padding is removed. Only rows 1..5 belong to
+	// the visible result; the rest of the travelling strip must remain silent.
+	if (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y || rawSymbol.name !== 'S') return;
+	// Scatter alone gets an accent. High pays and Wild keep the quiet reel click.
+	eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
+	eventEmitter.broadcast({
+		type: 'soundOnce',
+		name: SCATTER_LAND_SOUND_MAP[scatterLandIndex()],
+	});
 };
 
 // Listed rather than built with a template literal: `sfx_reel_stop_${n}` widens
@@ -66,13 +55,7 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
 		onReelStopping: () => {
-			// Every reel stops audibly, including split ones — see the note in
-			// onSymbolLand. Gen-2 silenced locked reels because they were a wall of
-			// Wild that had not moved; a split reel spins and lands like any other.
-			//
-			// Each reel plays its own stop, pitched a step higher than the last
-			// (see SPRITE_TO_CN in Sound.svelte). This used to be hardcoded to _1,
-			// so all five reels landed on one identical click and _2.._5 were dead.
+			// A quiet mechanical click per reel; only a visible Scatter adds a chime.
 			eventEmitter.broadcast({
 				type: 'soundOnce',
 				name: REEL_STOP_SOUNDS[reelIndex] ?? 'sfx_reel_stop_1',
@@ -101,7 +84,7 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.12 });
 			}
 		},
-		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
+		onSymbolLand: ({ rawSymbol, symbolIndex }) => onSymbolLand({ rawSymbol, symbolIndex }),
 	});
 
 	reel.reelState.spinOptions = () => {
@@ -145,6 +128,9 @@ export const stateGame = $state({
 	// inside Board, because the dimming has to sit BETWEEN the resting tiles and
 	// the winning ones — see WinScrim for why that could not stay in WinWays.
 	winLitCells: null as string[] | null,
+	// The one settled tile playing its idle act right now (IdleSheen picks it, Symbol plays it), or null.
+	// row is the padded row, as in reelState.symbols.
+	idleAct: null as { reel: number; row: number; key: number } | null,
 
 
 	// hold and spin: coins stuck to the board, evaluated at the end of the round

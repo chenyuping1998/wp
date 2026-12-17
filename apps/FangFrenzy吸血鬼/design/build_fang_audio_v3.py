@@ -15,7 +15,7 @@ The Count's "voice" cues are foley stingers (cape, wings, pizzicato laugh), not 
 Writes static/assets/audio/fang3/*.ogg, design/source/fang_audio_v3/{SOURCES,LICENSES,manifest}.json.
 """
 from pathlib import Path
-import json, shutil, hashlib, subprocess, math
+import json, shutil, hashlib, subprocess, math, sys
 import numpy as np
 from scipy import signal
 import soundfile as sf
@@ -64,6 +64,16 @@ INSTR = {
     'kchip': ('kenney/casino-audio/Audio/chip-lay-2.ogg', None),
     'kcollide': ('kenney/casino-audio/Audio/chips-collide-2.ogg', None),
     'glassbreak': ('cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg', None),
+    # 2026-12-12 (user: keep improving the Count's acting and sounds): foley for every hit of his moves
+    'vclap1': ('cc0-raw/VCSL/Clap_rr1.wav', None),
+    'vclap2': ('cc0-raw/VCSL/Clap_rr2.wav', None),
+    'kstep1': ('kenney/impact-sounds/Audio/footstep_concrete_000.ogg', None),
+    'kstep2': ('kenney/impact-sounds/Audio/footstep_concrete_002.ogg', None),
+    'kstep3': ('kenney/impact-sounds/Audio/footstep_concrete_004.ogg', None),
+    'kknock': ('kenney/impact-sounds/Audio/impactWood_medium_001.ogg', None),
+    'kknock2': ('kenney/impact-sounds/Audio/impactWood_medium_003.ogg', None),
+    'kglass0': ('kenney/impact-sounds/Audio/impactGlass_light_000.ogg', None),
+    'kcloth4': ('kenney/rpg-audio/Audio/cloth4.ogg', None),
 }
 LUMINA = {k: f'lumina/fang-{v}.wav' for k, v in {
     'thunder': 'thunder', 'wind': 'wind', 'creak': 'coffin-creak', 'chain': 'chain', 'chainpull': 'chain-pull',
@@ -169,7 +179,10 @@ PHONE_TARGET = {'reel_stop': -27, 'scatter': -20.5, 'win_small': -21.5, 'win_med
                 'win_mega': -22.5, 'win_epic': -22.5, 'win_max': -22.5, 'bigwin_hit': -22.5, 'win_cap': -22, 'sun_win': -23,
                 'fg_trigger': -22.5, 'sun_stop': -27, 'scarab_stop': -27, 'spin': -30, 'btn': -37,
                 # 2026-11-29 additions: symbol acts, the Count, chips
-                'act_h3': -22, 'act_h2': -21, 'count_hiss': -25, 'count_tremble': -29, 'ui_chip': -37}
+                'act_h3': -22, 'act_h2': -21, 'count_hiss': -25, 'count_tremble': -29, 'ui_chip': -37,
+                'line_draw': -25,
+                # 2026-12-12 the Count's foley: steps and knocks are wood/stone thumps with nothing over 1 kHz until lifted
+                'count_clap': -27, 'count_slap': -28, 'count_knock': -29, 'count_step': -33, 'count_stomp': -30, 'count_tap': -30, 'count_rub': -33}
 
 def phone_db(x):
     hi = signal.sosfilt(signal.butter(4, 1000, fs=SR, btype='highpass', output='sos'), x.mean(1))
@@ -279,7 +292,7 @@ def cues():
         W(f'scatter_{i}', m.x, -7 + .4 * i)
     W('win_small', Mix(.6).put('glass1', 0, .4, .4).put('harpsi', .02, .3, .5, n=69).put('harpsi', .1, .3, .45, n=74).x, -9)
     W('win_medium', arp(Mix(1.0).put('glass2', 0, .4, .5), [62, 65, 69, 74], .02, .07, .3, 'pluck', .6).x, -8)
-    W('line_draw', Mix(.5).put('bow', 0, .3, .5, n=74, offset=.05).put('vpizz', 0, .2, .3, n=86).x, -14)
+    line_draw()
     W('cat_land', Mix(.4).put('wings', 0, .4, .35, offset=.1).put('wood3', .05, .3, .2).x, -10)
     W('scarab_rise', arp(Mix(1.0).put('chainpull', 0, .4, .9), [57, 62, 65, 69], .1, .12, .25, 'pluck', .5).x, -8)
     W('scarab_press', Mix(.45).put('metal2', 0, .45, .35).put('timp', 0, .3, .4, n=45).put('harpsi', 0, .25, .3, n=81).x, -8)
@@ -401,13 +414,44 @@ def extra_cues():
     W('ui_chip', Mix(.3).put('kchip', 0, .6, .28).x, -10)
     W('ui_buy', Mix(1.0).put('kcollide', 0, .55, .5).put('kchips', .08, .4, .5).put('chime', .1, .3, .85, n=86).x, -8)
 
+def count_foley():
+    """2026-12-12: one cue per hit of the Count's moves (Mascot.svelte plays them at the times in src/game/countFoley.ts,
+    shifted with the move so they stay on the beat). Two takes where a hit repeats, so a clap run is not one sample."""
+    W = write
+    W('count_clap_1', Mix(.4).put('vclap1', 0, .8, .35, rate=.94).put('kcloth4', .004, .12, .12, rate=1.6).x, -7)
+    W('count_clap_2', Mix(.4).put('vclap2', 0, .8, .35, rate=.97).put('kcloth4', .004, .1, .12, rate=1.75).x, -7.5)
+    W('count_knock', Mix(.35).put('kknock', 0, .8, .3, rate=1.35).put('kknock2', .006, .25, .2, rate=1.7).put('kwoodl', .002, .45, .12, rate=2.1).x, -7)
+    W('count_slap', Mix(.4).put('vclap2', 0, .7, .3, rate=.78).put('kcloth4', 0, .35, .25, rate=1.1).x, -8)
+    W('count_step_1', Mix(.4).put('kstep1', 0, .8, .35, rate=.92).put('kwoodl2', .003, .2, .06, rate=2.6).x, -10)
+    W('count_step_2', Mix(.4).put('kstep2', 0, .8, .35, rate=.9).put('kwoodl2', .003, .18, .06, rate=2.4).x, -10)
+    W('count_stomp', Mix(.6).put('kstep3', 0, .9, .4, rate=.82).put('kwoodh', .004, .3, .4, rate=.75).put('timp', .006, .18, .5, n=38).put('kwoodl', .003, .3, .1, rate=1.9).x, -7)
+    W('count_tap', Mix(.45).put('vpizz', 0, .7, .4, n=74).put('kwoodl2', .002, .12, .08, rate=2.2).x, -9)
+    W('count_clink', Mix(1.1).put('kglass0', 0, .75, .5, rate=1.08).put('fcymb', .004, .22, .9, rate=1.35).put('chime', .01, .12, 1.0, n=93).x, -8)
+    W('count_rub', Mix(.3).put('kcloth4', 0, .7, .26, rate=1.35).x, -13)
+
+def line_draw():
+    # A distinct attack at each lit reel, using VCSL's harp and finger cymbal.
+    cue = Mix(.24).put('harp', 0, .72, .20, n=74)
+    cue.put('harpsi', .003, .23, .11, n=86).put('fcymb', .005, .13, .13, rate=1.12)
+    write('line_draw', cue.x, -7)
+
 def main():
     global SOURCES
     SOURCES = gather()
-    if OUT.exists(): shutil.rmtree(OUT)
-    for w in ('base', 'freespin', 'hold'): bgm(w)
-    cues()
-    extra_cues()
+    if sys.argv[1:] == ['--count-foley']:
+        MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if not row['file'].startswith('count_') or row['file'] in ('count_hiss.ogg', 'count_cape.ogg', 'count_bats.ogg', 'count_tremble.ogg'))
+        LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if not any(row['output_filename'] == f'fang3/count_{n}' for n in ('clap_1.ogg', 'clap_2.ogg', 'knock.ogg', 'slap.ogg', 'step_1.ogg', 'step_2.ogg', 'stomp.ogg', 'tap.ogg', 'clink.ogg', 'rub.ogg')))
+        count_foley()
+    elif sys.argv[1:] == ['--line-draw']:
+        MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if row['file'] != 'line_draw.ogg')
+        LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if row['output_filename'] != 'fang3/line_draw.ogg')
+        line_draw()
+    else:
+        if OUT.exists(): shutil.rmtree(OUT)
+        for w in ('base', 'freespin', 'hold'): bgm(w)
+        cues()
+        extra_cues()
+        count_foley()
     (SRC / 'manifest.json').write_text(json.dumps(MANIFEST, indent=1), encoding='utf-8')
     (SRC / 'LICENSES.json').write_text(json.dumps(LICENSES, indent=1), encoding='utf-8')
     total = sum(p.stat().st_size for p in OUT.iterdir())

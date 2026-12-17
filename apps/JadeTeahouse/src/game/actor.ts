@@ -1,3 +1,4 @@
+import { startSpraySpinPush } from 'utils-slots';
 import _ from 'lodash';
 
 import { stateBet } from 'state-shared';
@@ -18,6 +19,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		if (board) stateGameDerived.enhancedBoard.settle(board);
 	},
 	onNewGameStart: async () => {
+		startSpraySpinPush(stateBet.isTurbo);
 		stateBet.winBookEventAmount = 0;
 		// Cancel any win-symbol animation still resolving from the previous round.
 		// Those promises run for up to 2.6s and end by writing symbolState, so

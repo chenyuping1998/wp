@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, Sprite, getContextApp } from 'pixi-svelte';
+	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
+	import SymbolCelAct, { hasCelAct } from './SymbolCelAct.svelte';
 	import SackBadge, { tagFrame, tagStretch } from './SackBadge.svelte';
 	import type { PointFrame, Pose, Rig } from '../game/meshWin/meshRig';
 	import { collectedCellAlpha } from '../game/collectionPresentation.svelte';
@@ -42,6 +44,14 @@
 	// card stays still and the painting — or the royal's letter — leaps off it.
 	// Anything without a rig keeps GB100's whole-tile win move (SymbolWinAnim).
 	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// The high symbols' Blender acts (2026-11-22, SymbolFlipWin): when the atlas
+	// is loaded the win and the idle act play from it; the mesh is the fallback.
+	const app = getContextApp();
+	const isFlipWin = $derived(isWin && hasFlipWin(app.stateApp.loadedAssets, props.rawSymbol.name));
+	// The drawn acts (2026-12-05, SymbolCelAct, user: 獎圖動態用逐格、動態大一點) take
+	// the win over from the Blender / mesh ones when their atlas is loaded.
+	const isCelWin = $derived(isWin && hasCelAct(app.stateApp.loadedAssets, props.rawSymbol.name));
+	const flipIdle = $derived(hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name));
 	const lowLetter = $derived(({ L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' } as Record<string, string>)[props.rawSymbol.name]);
 	// The paintings land through their mesh (meshWin/lands.ts): the body
 	// squashes on its card and the loose part reacts. SymbolMeshWin plays any
@@ -54,7 +64,7 @@
 	// its own mesh in place of the sprite. Anything that moves the cell — a spin,
 	// a landing, a win — takes it off the register at once. The prize cow idles
 	// too: her value tag rides the mesh's tag bone (SackBadge.tagFrame).
-	let idleAct = $state<{ id: number } | null>(null);
+	let idleAct = $state<{ id: number; stop?: boolean } | null>(null);
 	let idleId = 0;
 	const idleable = $derived(
 		isSprite &&
@@ -80,12 +90,33 @@
 		});
 	});
 
+	// EVERY SYMBOL REACTS TO ITS STOP (2026-11-22, user: 停輪時每個圖案做動作，即使沒得分 —
+	// so a reviewer sees the board come alive on every spin, not only on a win). As a
+	// cell's landing hands back to the still sprite it plays its idle act at once
+	// (SymbolFlipWin's Blender idle for the high symbols, the mesh idle for the rest),
+	// a little later row by row so a reel reads as a ripple, not a stamp. A win on the
+	// cell takes over at once (idleable goes false and clears the act).
+	let lastState: SymbolState | undefined;
+	$effect(() => {
+		const s = props.state;
+		const was = lastState;
+		lastState = s;
+		if (was !== 'land' || s !== 'static') return;
+		const timer = setTimeout(() => {
+			if (idleable && !idleAct) idleAct = { id: ++idleId, stop: true };
+		}, 40 + (props.row ?? 0) * 55);
+		return () => clearTimeout(timer);
+	});
+
 	// While the cow plays through her mesh, the tag drawn over her follows it.
 	let tagPose = $state<PointFrame | null>(null);
 	const ontagpose = $derived(
 		props.rawSymbol.prize ? (rig: Rig, pose: Pose) => (tagPose = tagFrame(rig, pose)) : undefined,
 	);
-	const meshOn = $derived(isMeshLand || !!(idleAct && idleable) || isMeshWin);
+	// The cow never pays, so her drawn act (the MOO) is her stop reaction instead;
+	// the idle director's later picks keep the small mesh idle (a drawn loop boils).
+	const celStop = $derived(!!(idleAct?.stop && idleable) && props.rawSymbol.name === 'P' && hasCelAct(app.stateApp.loadedAssets, 'P'));
+	const meshOn = $derived(isMeshLand || (!!(idleAct && idleable) && !celStop) || (isMeshWin && !isCelWin));
 	// a spinning reel stretches the sprite (SymbolSprite's motion blur)
 	const spinBlur = $derived(props.state === 'spin' ? (props.blur ?? 1) : 0);
 	const tagAt = $derived(meshOn ? tagPose : spinBlur > 0.01 && isSprite ? tagStretch(1 + 0.3 * spinBlur) : null);
@@ -104,6 +135,15 @@
 			{oncomplete}
 			onpose={ontagpose}
 		/>
+	{:else if celStop && idleAct}
+		{#key idleAct.id}
+			<!-- her tag stays on the collar: the drawings keep it from the game art, so no hop -->
+			<SymbolCelAct {symbolInfo} symbolName={props.rawSymbol.name} idle hop={0} oncomplete={() => (idleAct = null)} />
+		{/key}
+	{:else if idleAct && idleable && flipIdle}
+		{#key idleAct.id}
+			<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} idle oncomplete={() => (idleAct = null)} />
+		{/key}
 	{:else if idleAct && idleable}
 		{#if lowLetter}
 			<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
@@ -121,6 +161,12 @@
 				onpose={ontagpose}
 			/>
 		{/key}
+	{:else if isCelWin}
+		<SymbolCelAct {symbolInfo} symbolName={props.rawSymbol.name} motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]} startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]} showWinFrame={props.rawSymbol.name !== 'S'} {oncomplete} />
+	{:else if isFlipWin}
+		<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]} startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]} showWinFrame={props.rawSymbol.name !== 'S'} {oncomplete} />
 	{:else if isMeshWin}
 		{#if lowLetter}
 			<!-- the royal's label stays put; only its letter leaps -->
@@ -131,6 +177,9 @@
 			symbolName={props.rawSymbol.name}
 			letter={lowLetter}
 			reel={props.reelIndex}
+			motionRate={stateGame.winMotionRates[`${props.reelIndex},${props.row}`]}
+			startedAt={stateGame.winActStarts[`${props.reelIndex},${props.row}`]}
+			hitAt={stateGame.winActHits[`${props.reelIndex},${props.row}`]}
 			showWinFrame={props.rawSymbol.name !== 'S'}
 			x={0}
 			y={0}

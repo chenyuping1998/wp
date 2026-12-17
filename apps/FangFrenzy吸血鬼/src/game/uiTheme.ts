@@ -420,10 +420,10 @@ stateConfig.explainInsufficientBalance = true;
 // 190 so the board's foot clears the centre WIN readout.
 setUiTheme({
  customLayout:SplitBar,barHeight:190,betBarLayout:'compactBottom',
- buttonFill:0x2e3640,buttonFillLight:0x4ff0c8,buttonFillActive:0x235b55,
- buttonFillDisabled:0x2e3640,buttonBorder:0xc47a3a,buttonIconFill:0xf0f6f5,
- buttonIconStroke:0x1b2430,betFill:0x1b2430,betBorder:0xc47a3a,
- panelFill:0x1b2430,panelBorder:0xc47a3a,labelFill:0x4ff0c8,
- balanceLabelFill:0xd9e3e8,valueFill:0xf4f8fa,valueStroke:0x1b2430,valueShadow:0x101820,
- winAccent:{border:0x4ff0c8,label:0x4ff0c8},betAccent:{border:0xc47a3a,label:0xf5c518},
+ buttonFill:0x231a3a,buttonFillLight:0x7fe0d8,buttonFillActive:0x7f243e,
+ buttonFillDisabled:0x2a2538,buttonBorder:0xcfe3e8,buttonIconFill:0xf0f2f8,
+ buttonIconStroke:0x140d22,betFill:0x231a3a,betBorder:0x8b759e,
+ panelFill:0x231a3a,panelBorder:0x8b759e,labelFill:0xcfe3e8,
+ balanceLabelFill:0xcfe3e8,valueFill:0xf0f2f8,valueStroke:0x140d22,valueShadow:0x140d22,
+ winAccent:{border:0x7fe0d8,label:0x7fe0d8},betAccent:{border:0xb3203a,label:0xcfe3e8},
 });

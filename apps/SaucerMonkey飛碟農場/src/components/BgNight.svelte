@@ -21,14 +21,14 @@
 	 */
 	import { Container, Graphics, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import { MOON, NIGHT_BOXES, STARS } from '../game/bgNight';
-	import { mothershipDy } from '../game/meshWin/bgProps';
+	import { mothershipCharge } from '../game/bgEvents';
 
 	type Props = {
 		scene: 'base' | 'feature';
+		clock: number;
 		/** the background sprite's box this frame */
 		x: number;
 		y: number;
@@ -38,22 +38,12 @@
 	const props: Props = $props();
 	const context = getContext();
 
-	let t = $state(0);
+	const t = $derived(props.clock);
 	let winAt = -1e9;
 	context.eventEmitter.subscribeOnMount({
 		winLinesShow: () => {
 			winAt = t;
 		},
-	});
-	onMount(() => {
-		let raf = 0;
-		const start = performance.now();
-		const tick = (now: number) => {
-			t = (now - start) / 1000;
-			raf = requestAnimationFrame(tick);
-		};
-		raf = requestAnimationFrame(tick);
-		return () => cancelAnimationFrame(raf);
 	});
 
 	const sx = $derived(props.width / 1920);
@@ -142,16 +132,10 @@
 	<Sprite key="night_light_barn" {...box('light_barn')} blendMode="add" alpha={flicker(0.3)} />
 	<Sprite key="night_light_village" {...box('light_village')} blendMode="add" alpha={flicker(2.1)} />
 
-	{#if props.scene === 'base'}
-		<!-- (no glow on the little saucer: it hovers as a mesh, and a still
-		     glow over a moving hull showed it twice) -->
-	{:else}
-		{@const bob = mothershipDy(t * 1000) * sy}
-		<!-- the ports chase round the hull: three overlapping pulses -->
-		<!-- the ports ride the hull's hover (bgProps mothershipDy) -->
-		<Sprite key="night_ship_lights" {...box('ship_lights')} y={box('ship_lights').y + bob} blendMode="add" alpha={0.45 + 0.4 * Math.sin(t * 4.2) ** 2 + 0.3 * stir} />
-		<Sprite key="night_ship_beam" {...box('ship_beam')} blendMode="add" alpha={0.3 + 0.18 * Math.sin(t * 2.3) + 0.08 * Math.sin(t * 9.1) + 0.3 * stir} />
-		<Sprite key="night_ship_circle" {...box('ship_circle')} blendMode="add" alpha={0.25 + 0.25 * Math.sin(t * 1.6) ** 2 + 0.3 * stir} />
+	{#if props.scene === 'feature'}
+		{@const charge = mothershipCharge(t)}
+		<Sprite key="night_ship_beam" {...box('ship_beam')} blendMode="add" alpha={0.10 + 0.33 * charge} />
+		<Sprite key="night_ship_circle" {...box('ship_circle')} blendMode="add" alpha={0.08 + 0.26 * mothershipCharge(t - 0.65)} />
 	{/if}
 
 </Container>

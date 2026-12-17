@@ -14,6 +14,15 @@ import type { Position } from './types';
 import { BOARD_DIMENSIONS, HOLD_AND_SPIN_MODE_KEY } from './constants';
 import config from './config';
 import { wheelState } from './wheels.svelte';
+import { musicClock } from './musicClock';
+
+// On the BGM's grid (game/musicClock.ts, 2026-11-28): wins wait for the next point of the music's pulse so the hit
+// lands with the beat. Turbo never waits; without music the wait is 0.
+const toGrid = async (pulses: number) => {
+	if (stateBet.isTurbo) return;
+	const wait = musicClock.untilNext(pulses);
+	if (wait > 0) await waitForTimeout(wait * 1000);
+};
 
 // The math emits anticipation[reel] = (scatters landed before that reel) - 1, so
 // a value of 1 means the tease starts on the *second* scatter. Free spins need
@@ -65,7 +74,7 @@ export const clearLastWinLines = () => {
 	lastWinLines = [];
 };
 
-const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) => {
+const winLevelSoundsPlay = ({ winLevelData, climb = false }: { winLevelData: WinLevelData; climb?: boolean }) => {
 	if (winLevelData?.alias === 'max') eventEmitter.broadcastAsync({ type: 'uiHide' });
 	if (winLevelData?.sound?.sfx) {
 		eventEmitter.broadcast({ type: 'soundOnce', name: winLevelData.sound.sfx });
@@ -87,7 +96,8 @@ const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) =>
 	if (winLevelData?.type === 'big') {
 		// Blast accent as the big/super/mega/epic win presentation slams in
 		eventEmitter.broadcast({ type: 'soundBigWinBlast' });
-		eventEmitter.broadcast({ type: 'soundWinTier', tier: winLevelData.alias });
+		// a climbing plaque (Win.svelte) opens on BIG and plays each higher tier's fanfare as it steps up
+		eventEmitter.broadcast({ type: 'soundWinTier', tier: climb ? 'big' : winLevelData.alias });
 		eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
 	}
 };
@@ -160,6 +170,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			eventEmitter.broadcast({ type: 'fgWheelSet', value: 1 });
 		}
 
+		// 12-12: the reels start their stop on an eighth note, so with the beat schedule (stateGame onTheBeat) every
+		// reel lands on one
+		await toGrid(1 / 3);
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: { ...bookEvent, anticipation: gateAnticipation(bookEvent.anticipation) },
 			paddingBoard: config.paddingReels[bookEvent.gameType],
@@ -172,9 +185,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 	},
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
-		eventEmitter.broadcast({ type: 'soundWheel', cue: 'lineDraw' });
-
+		// the line win starts on the next eighth note of the 6/8 BGM (a third of a pulse: <= .2 s in the base game)
+		await toGrid(1 / 3);
 		const winLineData = bookEvent.wins.map((win) => ({
 			lineIndex: win.meta.lineIndex,
 			symbol: win.symbol,
@@ -187,7 +199,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Free game and turbo use the short timing. WinLines owns the symbol win
 		// animations too — it fires them reel by reel and dedupes shared cells.
 		const isFreeGame = stateGame.gameType === 'freegame';
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
+		// audible: this is the real result. The idle replay re-broadcasts the same lines without it,
+		// and the mascot must not react to those.
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame, audible: true });
 
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 
@@ -407,8 +421,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
 		lastWinLevel = bookEvent.winLevel as WinLevel;
 
+		// the banner slams in on the next pulse (dotted quarter) of the BGM; the roll-up loop is two base bars long
+		// and starts with it, so its sixteenths run with the music
+		await toGrid(1);
 		eventEmitter.broadcast({ type: 'winShow' });
-		winLevelSoundsPlay({ winLevelData });
+		winLevelSoundsPlay({ winLevelData, climb: true });
 		await eventEmitter.broadcastAsync({
 			type: 'winUpdate',
 			amount: bookEvent.amount,

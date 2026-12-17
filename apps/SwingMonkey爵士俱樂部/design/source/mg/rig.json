@@ -102,7 +102,7 @@
  "legsUnderTrunk": true,
  "legBlend": {
   "from": 606,
-  "over": 90
+  "over": 115
  },
  "gussetCx": 230,
  "joints": {
@@ -149,15 +149,15 @@
  },
  "sleeveHem": false,
  "gusset": {
-  "from": 0.9,
-  "to": 1.4,
-  "max": 0
+  "from": 0.5,
+  "to": 1.18,
+  "max": 0.34
  },
  "underlay": {
-  "band": 12,
+  "band": 15,
   "edge": 3,
   "smooth": 3,
-  "headBand": 12,
+  "headBand": 17,
   "legBand": 12,
   "stray": 6,
   "strayMax": 400,
@@ -175,7 +175,55 @@
    16,
    12
   ],
-  "hidden": []
+  "hidden": [
+   {
+    "_": "tail behind the right glove",
+    "path": [
+     [
+      344,
+      593
+     ],
+     [
+      361,
+      603
+     ],
+     [
+      382,
+      605
+     ],
+     [
+      404,
+      602
+     ],
+     [
+      428,
+      598
+     ],
+     [
+      451,
+      592
+     ],
+     [
+      469,
+      584
+     ]
+    ],
+    "width": 27,
+    "fill": [
+     73,
+     40,
+     23
+    ],
+    "over": 3,
+    "box": [
+     353,
+     565,
+     471,
+     626
+    ],
+    "blend": 11
+   }
+  ]
  },
  "flow": [
   {
@@ -386,5 +434,6 @@
     "base": 2.5
    }
   }
- ]
+ ],
+ "continuousLimbs": true
 }

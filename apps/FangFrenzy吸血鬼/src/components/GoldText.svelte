@@ -59,8 +59,8 @@
 		text={String(props.text)}
 		style={{
 			...base,
-			fill: props.stroke ?? 0x3a2205,
-			stroke: props.stroke ?? 0x3a2205,
+			fill: props.stroke ?? 0x231a3a,
+			stroke: props.stroke ?? 0x231a3a,
 			strokeThickness: Math.max(2, props.fontSize * 0.13),
 		}}
 		alpha={0.85}
@@ -72,8 +72,8 @@
 		onresize={(sizes) => (measuredWidth = sizes.width)}
 		style={{
 			...base,
-			fill: verticalFill(props.fill ?? [0xfff3bd, 0xffd75e, 0xc9821a], props.fontSize),
-			stroke: props.stroke ?? 0x54330a,
+			fill: verticalFill(props.fill ?? [0xf0f2f8, 0xcfe3e8, 0x8c83a3], props.fontSize),
+			stroke: props.stroke ?? 0x27172f,
 			strokeThickness: Math.max(2, props.fontSize * 0.1),
 			dropShadow: true,
 			dropShadowColor: 0x000000,

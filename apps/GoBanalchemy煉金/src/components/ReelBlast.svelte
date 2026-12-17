@@ -63,9 +63,31 @@
 		clock = -1;
 	};
 	onDestroy(clear);
+	// THE BREW (2026-11-15): the alchemist beside the board casts the blast. His vapour (Mascot: the Blender brew
+	// round him, render_brew.py) shoots off his hand, and here the same potion_vapor puffs carry it across the board
+	// into each reel that blows, arriving on the charge beat. Board-local start point = his published hand point.
+	let jetFrom = $state<{ x: number; y: number } | null>(null);
+	const JET = { start: 230, travel: 150, stagger: 22, puffs: 5 };
+	const jetPuffs = $derived.by(() => {
+		if (!jetFrom || clock < 0 || clock > timing.charge + 420) return [];
+		const out: { key: string; x: number; y: number; size: number; alpha: number; rotation: number }[] = [];
+		for (const reel of reels) for (let k = 0; k < JET.puffs; k++) {
+			const u = Math.max(0, Math.min(1, (clock - JET.start - k * JET.stagger) / JET.travel));
+			if (u <= 0) continue;
+			const e = u ** 1.6, tx = getSymbolX(reel), ty = HEIGHT * (0.38 + 0.06 * k);
+			const after = Math.max(0, clock - timing.charge - 80 - k * 20);
+			out.push({ key: `${reel}-${k}`, x: jetFrom.x + (tx - jetFrom.x) * e, y: jetFrom.y + (ty - jetFrom.y) * e - Math.sin(Math.PI * e) * SYMBOL_SIZE * 0.5,
+				size: SYMBOL_SIZE * (0.75 + 0.7 * e), alpha: 0.82 * Math.max(0, 1 - after / 260), rotation: k * 1.3 + e * 2.2 });
+		}
+		return out;
+	});
 	context.eventEmitter.subscribeOnMount({
 		reelBlast: async ({ reels: covered, symbols, full }) => {
 			const mine = ++generation;
+			{
+				const origin = context.stateGame.mascotThrowOrigin, b = context.stateGameDerived.boardLayout();
+				jetFrom = origin ? { x: (origin.x - b.x) / b.scale + b.pivot.x, y: (origin.y - b.y) / b.scale + b.pivot.y } : null;
+			}
 			cancelAnimationFrame(raf);
 			reels = covered;
 			reagents = covered.flatMap((reel) => {
@@ -140,6 +162,9 @@
 		{/if}
 	</Container>
 	<Graphics {draw} />
+	{#each jetPuffs as j (j.key)}
+		<Sprite key="gbPotionVapor" anchor={0.5} x={j.x} y={j.y} width={j.size} height={j.size} rotation={j.rotation} alpha={j.alpha} />
+	{/each}
 	{#each clouds as { p, pose }}
 		{#if pose.alpha > 0.001}
 			<Sprite

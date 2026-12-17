@@ -185,7 +185,7 @@ const letter = (rig: Rig, pose: Pose, t: number, k: number, puffs: number[]) => 
 
 const base = (index: number, symbol: string, durationMs: number) => ({
 	symbol, key: `gbL${index}`, sprite: `gbL${index}`,
-	art: `sushiSymbols/l${index}.png`,
+	art: `sushiSymbols/l${index}_flag_v2.png`,
 	feetY: 220, durationMs, landMs: 99999, hitMs: 150,
 	rig: RIGS[index],
 	limits: Object.fromEntries([...NAMES.map((n) => [n, { pos: LIMIT, neg: LIMIT }]), ...GLYPHS[index].map((_, j) => [`glyph${j}`, { pos: GLYPH_LIM, neg: GLYPH_LIM }])]),
@@ -287,6 +287,7 @@ const putt = (t: number) => {
 const flag = (index: number): MeshWinSpec => ({
 	...base(index, `L${index}`, 1400),
 	sprite: `gbL${index}NoBall`,
+	art: `sushiSymbols/l${index}_flag_noball.png`,
 	roller: { key: 'gbFlagBall', size: BALL_SIZE, at: putt },
 	landMs: PUTT.cheer + HOP.land,
 	// sharp on purpose: the putt struck, the crouch the ball sets off, the

@@ -55,8 +55,8 @@
 			fontSize: 28,
 			fontWeight: GAME_FONT_WEIGHT,
 			letterSpacing: 4,
-			fill: 0xf5e3c3,
-			stroke: { color: 0x2c1c08, width: 4 },
+			fill: 0xcfe3e8,
+			stroke: { color: 0x231a3a, width: 4 },
 			dropShadow: { color: 0x000000, blur: 8, distance: 2, alpha: 1, angle: Math.PI / 2 },
 		}}
 	/>

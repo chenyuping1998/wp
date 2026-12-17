@@ -1,0 +1,242 @@
+{
+ "fire": {
+  "name": "火焰拖尾",
+  "glow": "colour",
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "water": {
+  "name": "水流",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "ice": {
+  "name": "冰晶",
+  "glow": "colour",
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "chain": {
+  "name": "鎖鏈",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "coins": {
+  "name": "金幣串",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "rope": {
+  "name": "麻繩",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "vine": {
+  "name": "藤蔓長葉",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "petals": {
+  "name": "花瓣飄流",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "sand": {
+  "name": "沙流",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "neon": {
+  "name": "霓虹燈管",
+  "glow": "tint",
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "ink": {
+  "name": "水墨筆觸",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ },
+ "chalk": {
+  "name": "粉筆手繪",
+  "glow": null,
+  "beam": {
+   "n": 16,
+   "cols": 4,
+   "w": 512,
+   "h": 128,
+   "fps": 24,
+   "loop": true
+  },
+  "node": {
+   "n": 18,
+   "cols": 6,
+   "w": 192,
+   "h": 192,
+   "fps": 30,
+   "loop": false
+  }
+ }
+}

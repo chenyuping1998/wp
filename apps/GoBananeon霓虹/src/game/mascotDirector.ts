@@ -1,5 +1,5 @@
 /** Occasional accents on top of the character's continuous club idle. */
-export type MascotIdleGesture = 'glance' | 'nod' | 'dj_scratch';
+export type MascotIdleGesture = 'glance' | 'nod' | 'dj_scratch' | 'look_around' | 'weight_shift' | 'stretch' | 'shoulder_bounce';
 
 export type MascotDirectorStatus = {
 	/** False for manual art review, disabled sound/performance modes, etc. */
@@ -29,6 +29,10 @@ const DEFAULT_DURATION: Record<MascotIdleGesture, number> = {
 	glance: 1_200,
 	nod: 1_000,
 	dj_scratch: 3_200,
+	look_around: 3_200,
+	weight_shift: 2_800,
+	stretch: 2_900,
+	shoulder_bounce: 2_700,
 };
 
 /**
@@ -136,7 +140,9 @@ export class MascotIdleDirector {
 			this.djAt = scheduledAt + this.delay(DJ_RANGE);
 			this.minorAt = scheduledAt + this.delay(MINOR_RANGE);
 		} else if (now >= this.minorAt) {
-			gesture = this.unitRandom() < 0.5 ? 'glance' : 'nod';
+			// four small breaks, picked evenly (2026-11-15: look_around and weight_shift added for variety)
+			const minors: MascotIdleGesture[] = ['glance', 'nod', 'look_around', 'weight_shift', 'stretch', 'shoulder_bounce'];
+			gesture = minors[Math.min(minors.length - 1, Math.floor(this.unitRandom() * minors.length))];
 			const scheduledAt = this.minorAt;
 			this.minorAt = scheduledAt + this.delay(MINOR_RANGE);
 			// Leave the upcoming full performance its own space rather than

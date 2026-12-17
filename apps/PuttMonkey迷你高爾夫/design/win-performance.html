@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Putt Monkey · 得分完整演出</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#203c30;color:#fff4dc;font:15px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto}h1{margin:0;font-size:30px}p{color:#cedcbb;margin:8px 0 18px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}button,select{font:inherit;padding:8px 12px;border:1px solid #b4c29d;border-radius:6px;background:#fff4dc;color:#203c30;cursor:pointer}input{flex:1;min-width:160px;accent-color:#dfbf67}#board canvas{width:100%;height:auto;display:block}#phase{color:#f2d274;min-height:26px}#time-label{font-variant-numeric:tabular-nums}.beats{display:flex;gap:8px;flex-wrap:wrap}.beats button{padding:5px 10px;font-size:13px}a{color:#f2d274}.tag{font-size:12px;letter-spacing:.14em;color:#dfbf67}@media(max-width:600px){body{padding:12px}h1{font-size:23px}}
+</style>
+<main>
+<div class="tag">PUTT MONKEY / WIN PERFORMANCE</div><h1>聚焦、接力、得分、收勢</h1>
+<p>以真實獎圖網格與遊戲共用時序播放。多組得分依序演出，共用 Wild 也會在各組正確交棒。</p>
+<div class="tools"><label>樣本 <select id="sample"><option value="multi">三組得分・共用 Wild</option><option value="single">單組風車得分</option><option value="flags">字母旗進洞</option></select></label><label>節奏 <select id="pace"><option value="normal">正常</option><option value="fast">快速</option><option value="turbo">Turbo</option></select></label><button id="restart">重播整段</button></div>
+<div class="tools"><button id="play">暫停</button><button id="step">下一格</button><label>播放速度 <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label><input id="seek" aria-label="演出時間" type="range" min="0" value="0"><span id="time-label"></span></div>
+<div class="beats"><button data-beat="focus">聚焦</button><button data-beat="trace">接力主拍</button><button data-beat="score">得分揭曉</button><button data-beat="release">完整收勢</button><button data-beat="next">下一組</button><button data-beat="summary">合計</button></div>
+<p id="phase" aria-live="off"></p><div id="board"></div>
+<p>本機演出樣本，每次測試下注為 $1。連線展開所有相鄰得分格之間的有效分支，獎圖主動作與球抵達共用同一時間點。此頁沒有連線至金流或遊戲伺服器。</p>
+<a href="/design/symbol-review.html">檢視個別獎圖與人物動作</a>
+</main><script type="module" src="./winPerformanceReview.ts"></script></html>

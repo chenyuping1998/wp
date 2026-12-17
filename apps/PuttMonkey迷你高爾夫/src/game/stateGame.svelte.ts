@@ -1,3 +1,4 @@
+import { reelLandOptions, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
@@ -74,11 +75,13 @@ const REEL_STOP_SOUNDS = [
 ] as const;
 
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
+	const last = reelIndex === BOARD_DIMENSIONS.x - 1;
 	const reel = createReelForSpinning({
 		reelIndex,
 		symbolHeight: SYMBOL_SIZE,
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
+		heavyLanding: () => last,
 		// the stop button cuts a tease short like any other spin
 		getAnticipationIsStoppable: () => true,
 		onReelStopping: () => {
@@ -102,15 +105,16 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			// rather than a sprite appearing. Skipped in turbo, where five recoils
 			// inside half a second would just be noise.
 			// Same reasoning as the reel-stop click above.
-			if (!stateBet.isTurbo || stateGame.gameType === 'freegame') {
+			if (last) strikeSprayReel(reelIndex, 1, 0.7);
+			if (last || !stateBet.isTurbo || stateGame.gameType === 'freegame') {
 				// a little heavier reel by reel, toward the last one (2026-11-06)
-				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.1 + 0.025 * reelIndex });
+				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: last ? 0.7 : 0.1 + 0.025 * reelIndex });
 			}
 		},
 		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
 	});
 
-	reel.reelState.spinOptions = () => {
+	const baseSpinOptions = () => {
 		// Checked BEFORE spinType: the free game asks for a
 		// NORMAL spin even in turbo (see the reveal handler), so keying its profile
 		// off spinType would have handed it the base-game timings — turbo would
@@ -119,6 +123,19 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		if (stateGame.gameType === 'freegame' && stateBet.isTurbo) return turbo2 ? SPIN_OPTIONS_TURBO_FREEGAME_T2 : SPIN_OPTIONS_TURBO_FREEGAME;
 		if (reel.reelState.spinType !== 'fast') return SPIN_OPTIONS_DEFAULT;
 		return turbo2 ? SPIN_OPTIONS_FAST_T2 : SPIN_OPTIONS_FAST;
+	};
+
+	reel.reelState.spinOptions = () => {
+		const options = baseSpinOptions();
+		const { spinType } = reel.reelState;
+		const tier = spraySpinTier(spinType === 'fast', stateBet.turboLevel);
+		const landingTier = spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
+		// Anticipation keeps its authored pace. Feature reels that deliberately
+		// run at normal speed in Turbo keep their own cadence and land quickly.
+		if (spinType === 'anticipated' || (stateGame.gameType === 'freegame' && stateBet.isTurbo && spinType === 'normal')) {
+			return { ...options, reelLandOvershoot: reelLandOptions(landingTier) };
+		}
+		return { ...options, ...spraySpinOptions(SYMBOL_SIZE, tier) };
 	};
 
 	return reel;
@@ -151,6 +168,10 @@ export const stateGame = $state({
 	// inside Board, because the dimming has to sit BETWEEN the resting tiles and
 	// the winning ones — see WinScrim for why that could not stay in WinWays.
 	winLitCells: null as string[] | null,
+	winActStarts: {} as Record<string, number>,
+	winActHits: {} as Record<string, number>,
+	winDimAlpha: 0.62,
+	winMotionRates: {} as Record<string, number>,
 
 
 	// Where the mascot's hand is at the moment he lets go of a grenade, in

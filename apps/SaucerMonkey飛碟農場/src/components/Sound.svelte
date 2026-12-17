@@ -41,6 +41,7 @@
 		// a new spin is starting: whatever the last spin's win and collection
 		// left ringing fades out now (bookEventHandlerMap reveal)
 		| { type: 'soundSpinCut' }
+		| { type: 'soundSaucerScoreBeat'; symbol?: string; reel: number; final: boolean }
 		// a winning symbol's act (SymbolMeshWin): leaving the card, landing back, and its own signature
 		| { type: 'soundSymbolAct'; cue: 'rise' | 'land' | 'H1' | 'H2' | 'H3' | 'H4' | 'W' | 'S' }
 		// the captain's trigger tell (Mascot mascotGoggleTease)
@@ -48,6 +49,7 @@
 </script>
 
 <script lang="ts">
+	import { setMusicClock } from '../game/musicClock';
 	import { onMount } from 'svelte';
 
 	import { waitForTimeout } from 'utils-shared/wait';
@@ -111,6 +113,8 @@
 		| 'voice_hup'
 		| 'act_rise'
 		| 'act_land'
+		| 'score_lock'
+		| 'score_tick'
 		| 'sym_h1'
 		| 'sym_h2'
 		| 'sym_h3'
@@ -170,6 +174,8 @@
 		// design/generate_saucer_punch_audio.py (2026-11-06)
 		act_rise: 'saucer/act_rise.wav',
 		act_land: 'saucer/act_land.wav',
+		score_lock: 'saucer/score_lock.wav',
+		score_tick: 'saucer/score_tick.wav',
 		sym_h1: 'saucer/sym_h1.wav',
 		sym_h2: 'saucer/sym_h2.wav',
 		sym_h3: 'saucer/sym_h3.wav',
@@ -325,6 +331,7 @@
 	// trigger bell, the door) are not on the list.
 	const CUT_FADE_MS = 160;
 	const SPIN_SCOPED: CnSfxName[] = [
+		'score_lock', 'score_tick', 'sym_h1', 'sym_h2', 'sym_h3', 'sym_h4',
 		'collect_grab', 'coin_in', 'collect_stamp', 'bandit_land', 'sack_land', 'tumbler_up',
 		'voice_laugh', 'voice_hup', 'bill_counter', 'cash_register', 'fs_intro',
 		'win_small', 'win_mid', 'win_big', 'win_super', 'win_mega', 'win_epic', 'win_max', 'win_cap',
@@ -408,6 +415,60 @@
 		if (audioCtx.state === 'suspended' && !document.hidden) audioCtx.resume().catch(() => {});
 		return audioCtx;
 	};
+
+	const scoreCues = ['score_lock', 'score_tick', 'sym_h1', 'sym_h2', 'sym_h3', 'sym_h4'] as const;
+	type ScoreCue = (typeof scoreCues)[number];
+	const scoreBuffers = new Map<ScoreCue, AudioBuffer>();
+	const scoreVoices = new Set<AudioBufferSourceNode>();
+	let scoreBus: GainNode | null = null;
+	const prewarmScore = (ctx: AudioContext) => {
+		for (const name of scoreCues) {
+			fetch(base + '/assets/audio/' + CN_SFX_FILES[name])
+				.then(res => res.arrayBuffer())
+				.then(data => ctx.decodeAudioData(data))
+				.then(buffer => { if (ctx === audioCtx) scoreBuffers.set(name, buffer); })
+				.catch(() => {});
+		}
+	};
+	const stopScoreVoices = () => {
+		for (const voice of scoreVoices) {
+			voice.stop();
+			voice.disconnect();
+		}
+		scoreVoices.clear();
+	};
+	function playScoreBeat(name: ScoreCue, scale: number, rate = 1) {
+		if (document.hidden) return;
+		const ctx = getAudioCtx();
+		const buffer = scoreBuffers.get(name);
+		if (ctx?.state !== 'running' || !buffer) {
+			playCnSfx(name, scale, rate);
+			return;
+		}
+		if (!scoreBus) {
+			scoreBus = ctx.createGain();
+			scoreBus.connect(ctx.destination);
+		}
+		scoreBus.gain.value = stateSoundDerived.volumeSoundEffect();
+		const gain = ctx.createGain();
+		gain.gain.value = scale;
+		gain.connect(scoreBus);
+		const source = ctx.createBufferSource();
+		source.buffer = buffer;
+		source.playbackRate.value = rate;
+		source.connect(gain);
+		scoreVoices.add(source);
+		source.onended = () => {
+			source.disconnect();
+			gain.disconnect();
+			scoreVoices.delete(source);
+		};
+		source.start();
+	}
+	$effect(() => {
+		const volume = stateSoundDerived.volumeSoundEffect();
+		if (scoreBus) scoreBus.gain.value = volume;
+	});
 
 	async function playCnLoop(name: CnSfxName, volumeScale = 1) {
 		const ctx = getAudioCtx();
@@ -548,6 +609,7 @@
 		const ctx = getAudioCtx();
 		if (!ctx) return;
 		if (currentBgm === type && bgmNode) return;
+		setMusicClock(null);
 		const request = ++bgmRequest;
 		if (bgmNode) { bgmNode.stop(); bgmNode.disconnect(); bgmNode = null; }
 		if (bgmGain) { bgmGain.disconnect(); bgmGain = null; }
@@ -568,12 +630,15 @@
 		src.buffer = buffer;
 		src.loop = true;
 		src.connect(gain).connect(ctx.destination);
-		src.start();
+		const start = ctx.currentTime + 0.02;
+		src.start(start);
+		setMusicClock({ context: ctx, start, bpm: type === 'base' ? 112 : 140 });
 		bgmGain = gain;
 		bgmNode = src;
 	}
 
 	function stopBgm() {
+		setMusicClock(null);
 		bgmRequest++;
 		if (bgmNode) { bgmNode.stop(); bgmNode.disconnect(); bgmNode = null; }
 		if (bgmGain) { bgmGain.disconnect(); bgmGain = null; }
@@ -668,7 +733,9 @@
 		soundOnce: ({ name, forcePlay }) => {
 			void forcePlay;
 			const mapped = SPRITE_TO_CN[name];
-			if (mapped) playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
+			if (!mapped) return;
+			const play = name.startsWith('sfx_reel_stop_') ? playCnSfxLayered : playCnSfx;
+			play(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
 		},
 		soundFreeGameBell: () => playCnSfx('alarm_bell'),
 		soundBigWinBlast: () => playCnSfx('bigwin_slam'),
@@ -700,7 +767,15 @@
 		// Quiet intake pips rise slightly while the cow's moo stays in front.
 		soundCoinIn: ({ index }) => playCnSfxLayered('coin_in', 0.25, Math.min(1.18, 1 + 0.025 * index)),
 		soundCollectStamp: () => playCnSfx('collect_stamp', 0.9),
-		soundSpinCut: () => cutSpinSounds(),
+		soundSpinCut: () => { cutSpinSounds(); stopScoreVoices(); },
+		soundSaucerScoreBeat: ({ symbol, reel, final }) => {
+			if (final) playScoreBeat('score_lock', 0.98);
+			else if (symbol === 'H1') playScoreBeat('sym_h1', 0.72, 1 + reel * 0.025);
+			else if (symbol === 'H2') playScoreBeat('sym_h2', 0.69, 1 + reel * 0.025);
+			else if (symbol === 'H3') playScoreBeat('sym_h3', 0.73, 1 + reel * 0.025);
+			else if (symbol === 'H4') playScoreBeat('sym_h4', 0.67, 1 + reel * 0.025);
+			else playScoreBeat('score_tick', 0.71, 1 + reel * 0.07);
+		},
 		// One act per winning cell, fired reel by reel in WinWays' wake, so a five-reel win is heard as a
 		// run of rises then a run of landings — the rhythm of the wave. The same cue inside 70ms is one
 		// sound (a column of four lands as one tock); the more that stack in a burst, the quieter each.
@@ -783,9 +858,12 @@
 		// (an Audio element created lazily would stall on its first fetch).
 		(Object.keys(CN_SFX_FILES) as CnSfxName[]).forEach(getCnSfx);
 
+		const ctx = getAudioCtx();
+		if (ctx) prewarmScore(ctx);
 		const unlock = () => { getAudioCtx(); };
 		const visibility = () => {
 			if (document.hidden) {
+				stopScoreVoices();
 				for (const audio of [...Object.values(cnSfxAudio), ...layeredLive, ...ambientLive]) audio?.pause();
 				layeredLive.clear();
 				ambientLive.clear();
@@ -818,6 +896,9 @@
 			}
 			// Web Audio loops outlive the DOM unless they are stopped explicitly.
 			for (const name of Object.keys(loopNodes) as CnSfxName[]) stopCnLoop(name);
+			stopScoreVoices();
+			scoreBus?.disconnect();
+			scoreBus = null;
 			audioCtx?.close().catch(() => {});
 			audioCtx = null;
 		};

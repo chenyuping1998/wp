@@ -34,11 +34,11 @@ const strongLeap = (t: number, height: number) => {
 	};
 };
 const designs: Design[] = [
-	{ symbol: 'W', feet: 244, body: [128, 129], height: 28, accents: [
+	{ symbol: 'W', feet: 244, body: [128, 129], height: 34, accents: [
 		{ name: 'hat', at: [111, 55], size: [79, 35], pivot: [128, 83] },
 		{ name: 'bow', at: [132, 208], size: [48, 26], pivot: [128, 186] },
 	] },
-	{ symbol: 'S', feet: 243, body: [128, 135], height: 24, accents: [
+	{ symbol: 'S', feet: 243, body: [128, 135], height: 29, accents: [
 		{ name: 'microphone', at: [128, 86], size: [62, 76], pivot: [128, 150] },
 		{ name: 'noteL', at: [49, 65], size: [25, 39], pivot: [93, 124] },
 		{ name: 'noteR', at: [210, 91], size: [27, 39], pivot: [168, 129] },
@@ -81,10 +81,10 @@ const make = (d: Design): MeshWinSpec => ({
 		switch (d.symbol) {
 			case 'W': {
 				// two swung beats in the air: lean in, lean back late, land, rock
-				pose.rigid.rot += track(t, [[0, 0], [T.crouch, -2], [T.rise + 60, 7, 'out'], [T.rise + 300, -5], [T.fall + 60, 3], [T.land, 0], [T.done - 60, 0, 'inOut']]);
+				pose.rigid.rot += track(t, [[0, 0], [T.crouch, -3], [T.rise + 60, 11, 'out'], [T.rise + 300, -8], [T.fall + 60, 4], [T.land, 0], [T.done - 60, 0, 'inOut']]);
 				// the hat tip: up off the head at the top of the jump, back down on the landing
 				const tip = track(t, [[0, 0], [T.rise - 40, 0], [T.rise + 120, 1, 'out'], [T.fall - 40, 1], [T.land - 20, 0, 'in']]);
-				acc('hat').dy = -6 * tip;
+				acc('hat').dy = -7 * tip;
 				acc('hat').angle = -4.5 * tip;
 				// the bow tie flutters while he is up
 				acc('bow').angle = 4.5 * Math.sin((2 * Math.PI * t) / 190) * bump(t, T.rise - 60, T.land + 40);
@@ -92,7 +92,7 @@ const make = (d: Design): MeshWinSpec => ({
 			}
 			case 'S': {
 				// the crooner's sway: one way going up, the other coming down
-				pose.rigid.rot += track(t, [[0, 0], [T.crouch, 1.5], [T.rise + 80, -6, 'out'], [T.fall, 5], [T.land, -1.5], [T.hop2 + 60, 0, 'inOut']]);
+				pose.rigid.rot += track(t, [[0, 0], [T.crouch, 2.5], [T.rise + 80, -9, 'out'], [T.fall, 8], [T.land, -2.5], [T.hop2 + 60, 0, 'inOut']]);
 				pose.rigid.dy -= 3 * live;
 				// the notes are blown up out of the mic and float back
 				const blow = track(t, [[0, 0], [T.crouch + 40, 0], [T.rise + 120, 1, 'out'], [T.fall + 60, 0.7], [T.done - 40, 0, 'inOut']]);

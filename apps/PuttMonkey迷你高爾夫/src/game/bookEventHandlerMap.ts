@@ -4,7 +4,6 @@ import { recordBookEvent, checkIsMultipleRevealEvents, type BookEventHandlerMap 
 import { stateBet, stateUi } from 'state-shared';
 import { SECOND } from 'constants-shared/time';
 import { waitForTimeout } from 'utils-shared/wait';
-import { msToNextGrid } from './musicClock';
 
 import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
@@ -68,6 +67,10 @@ export type WinLineDatum = {
 	symbolCount: number;
 };
 let lastWinLines: WinLineDatum[] = [];
+// The choreography already reveals and totals ordinary ways awards. Hand that
+// exact adjacent setWin straight to the HUD; a second zero-to-total overlay
+// would restart the ending. Collections and big-win plaques keep their acts.
+let presentedWays: { amount: number; nextIndex: number } | null = null;
 export const getLastWinLines = () => lastWinLines;
 export const clearLastWinLines = () => {
 	lastWinLines = [];
@@ -127,6 +130,7 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		presentedWays = null;
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -159,13 +163,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 	},
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
-		// On the beat (2026-11-06): the win starts on the music's next sixteenth —
-		// never more than one step (125 ms at 120 bpm) — so the hit and the notes
-		// that run across the reels after it (WinWays) fall on the grid.
-		const toGrid = msToNextGrid(4);
-		if (toGrid > 0) await waitForTimeout(toGrid);
 		eventEmitter.broadcast({ type: 'soundGroove', reason: 'win', on: true });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
 
 		// One entry per winning SYMBOL, not per line — a ways game has no lines to
 		// enumerate. `positions` already lists every cell that took part, which is
@@ -179,12 +177,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			symbolCount: win.positions.length,
 		}));
 
-		// Free game and turbo use the short timing. WinWays owns the symbol win
-		// animations too — it fires them reel by reel (and dedupes positions shared
-		// between symbols, which would otherwise hang waiting for a second
-		// completion).
+		// WinWays reads each award in order. The paintings prepare ahead of the
+		// route; their main action and the pitched note meet on the music grid.
+		// Fast modes play complete acts faster and use the finer subdivision.
 		const isFreeGame = stateGame.gameType === 'freegame';
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
+		presentedWays = { amount: winLineData.reduce((sum, w) => sum + w.win, 0), nextIndex: bookEvent.index + 1 };
 
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		eventEmitter.broadcast({ type: 'soundGroove', reason: 'win', on: false });
@@ -407,6 +405,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
 		eventEmitter.broadcast({ type: 'bowlingFrameScore', amount: bookEvent.amount, big: winLevelData?.type === 'big' });
+		const alreadyPresented = presentedWays?.nextIndex === bookEvent.index && presentedWays.amount === bookEvent.amount;
+		presentedWays = null;
+		if (alreadyPresented && winLevelData.type !== 'big') return;
 
 		eventEmitter.broadcast({ type: 'winShow' });
 		winLevelSoundsPlay({ winLevelData });

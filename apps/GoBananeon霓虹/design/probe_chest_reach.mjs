@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = path.resolve(root, '../../node_modules/.pnpm');
-const coreDir = fs.readdirSync(store).find((name) => name.startsWith('@esotericsoftware+spine-core@'));
+const coreDir = fs.readdirSync(store).find((name) => name.startsWith('@esotericsoftware+spine-core@4.2.'));
 const { TextureAtlas, AtlasAttachmentLoader, SkeletonJson, Skeleton, AnimationStateData, AnimationState, Physics } = await import(pathToFileURL(path.join(store, coreDir, 'node_modules/@esotericsoftware/spine-core/dist/index.js')).href);
 const dir = path.join(root, 'static/assets/spines/goBananasMonkey');
 const data = new SkeletonJson(new AtlasAttachmentLoader(new TextureAtlas(fs.readFileSync(path.join(dir,'monkey.atlas'),'utf8')))).readSkeletonData(fs.readFileSync(path.join(dir,'monkey.json'),'utf8'));

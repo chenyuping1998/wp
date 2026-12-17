@@ -37,6 +37,7 @@
 // unrotated in setup pose, so each attachment is simply its piece's centre
 // relative to its bone, and an animation rotating a bone pivots the art about the
 // real joint.
+import assert from 'node:assert/strict';
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -64,6 +65,11 @@ const CAST = process.env.CAST || 'mg';
 const SRC = process.env.CAST_SOURCE_DIR || path.join(appRoot, 'design/source', CAST);
 const RIGPTS = JSON.parse(fs.readFileSync(path.join(SRC, 'rig.json'), 'utf8'));
 const OUT = process.env.CAST_OUTPUT_DIR || path.join(appRoot, 'static/assets/spines', RIGPTS.out);
+// For texture and skinning repairs, reuse the approved animation file and
+// refuse to carry its keys onto a rig with different setup transforms.
+const previous = process.env.CAST_MOTION_SOURCE
+	? JSON.parse(fs.readFileSync(process.env.CAST_MOTION_SOURCE, 'utf8'))
+	: null;
 fs.mkdirSync(OUT, { recursive: true });
 
 // One image that is not a body part: the dynamite he throws. Packed into this
@@ -336,8 +342,48 @@ for (const b of RIG) {
 // Slots in the PSD's own stacking order, so the character assembles exactly as
 // the artist stacked it. Anything else and the coat ends up behind the trunk.
 const drawOrder = [...meta.layers].sort((a, b) => a.z - b.z);
+const continuousLimbs = RIGPTS.continuousLimbs
+	? ['left', 'right'].flatMap((side, i) => {
+		const lr = i === 0 ? 'L' : 'R';
+		return [
+			{ arm: true, bone: 'arm'+lr, pieces: [side+'_arm_2_hand', side+'_arm_0_upper_arm'] },
+			{ arm: false, bone: 'leg'+lr, pieces: [side+'_leg_0_thigh', side+'_leg_1_calf', side+'_leg_2_foot'] },
+		];
+	}).map(group => ({ ...group, slot: group.pieces.at(-1) }))
+	: [];
+const joinedPieces = new Set(continuousLimbs.flatMap(group => group.pieces));
+const joinLayers = ({ pieces, slot }) => {
+	const layers = pieces.map(piece);
+	const x = Math.min(...layers.map(layer => layer.x));
+	const y = Math.min(...layers.map(layer => layer.y));
+	const w = Math.max(...layers.map(layer => layer.x + layer.w)) - x;
+	const h = Math.max(...layers.map(layer => layer.y + layer.h)) - y;
+	const rgba = new PNG({ width: w, height: h });
+	for (const layer of layers) {
+		const image = PNG.sync.read(fs.readFileSync(path.join(SRC, layer.file)));
+		for (let row = 0; row < layer.h; row++) {
+			for (let col = 0; col < layer.w; col++) {
+				const src = (row * layer.w + col) * 4;
+				const dst = ((row + layer.y - y) * w + col + layer.x - x) * 4;
+				const a = image.data[src + 3] / 255;
+				if (!a) continue;
+				const behind = (rgba.data[dst + 3] / 255) * (1 - a);
+				const alpha = a + behind;
+				for (let c = 0; c < 3; c++)
+					rgba.data[dst + c] = Math.round((image.data[src + c] * a + rgba.data[dst + c] * behind) / alpha);
+				rgba.data[dst + 3] = Math.round(alpha * 255);
+			}
+		}
+	}
+	return { name: slot, x, y, w, h, rgba };
+};
+const joinedLayers = continuousLimbs.map(joinLayers);
+const usedLayers = [
+	...drawOrder.filter(l => !joinedPieces.has(l.name) && boneOf[l.name]),
+	...joinedLayers,
+];
 const slots = drawOrder
-	.filter((l) => boneOf[l.name])
+	.filter((l) => boneOf[l.name] && (!joinedPieces.has(l.name) || continuousLimbs.some(group => group.slot === l.name)))
 	.map((l) => ({ name: l.name, bone: boneOf[l.name],
 		attachment: l.name === 'head_2_face' ? 'head_2_face_rest' : l.name }));
 
@@ -497,8 +543,10 @@ const withGusset = (x, y, weights) => {
 		const d = (x - g.cx) * g.side;
 		if (d <= g.from) continue;
 		const across = smoothW((d - g.from) / (g.to - g.from));
+		// The neck is carried by the collar mesh, not pulled by the sleeve.
+		const shoulder = smoothW((y - (g.jy - 46)) / 58);
 		const down = 1 - smoothW((y - (g.jy + 50)) / 130);
-		const w = g.max * across * down;
+		const w = g.max * across * shoulder * down;
 		if (w <= 0) continue;
 		for (const k of Object.keys(out)) out[k] *= 1 - w;
 		out[g.arm] = (out[g.arm] ?? 0) + w;
@@ -584,6 +632,43 @@ for (const c of CLOTH.filter((c) => c.body === 'torso')) {
 	});
 }
 
+// The shoulder, sleeve and wrist (or trousers and shoe) use one texture and
+// one mesh. Move the existing bones underneath it without exposing cut lines.
+for (const [i, group] of continuousLimbs.entries()) {
+	for (const name of group.pieces) delete attachments[name];
+	const layer = joinedLayers[i];
+	const bone = group.bone;
+	const at = (name) => RIG.find(joint => joint.name === name).at;
+	const start = at(bone);
+	let weights;
+	if (group.arm) {
+		const fore = bone + '_fore';
+		const elbow = at(fore);
+		const dx = elbow[0] - start[0], dy = elbow[1] - start[1];
+		const length = Math.hypot(dx, dy);
+		weights = (x, y) => {
+			const limb = smoothW((Math.hypot(x - start[0], y - start[1]) - CLOTH_HOLD) / CLOTH_BLEND);
+			const head = neckHeadWeight(y);
+			const along = ((x - elbow[0]) * dx + (y - elbow[1]) * dy) / length;
+			const elbowBlend = smoothW((along + 26) / 56);
+			return { torso: (1 - limb) * (1 - head), head: (1 - limb) * head, [bone]: limb * (1 - elbowBlend), [fore]: limb * elbowBlend };
+		};
+	} else {
+		const calf = bone + '_calf', foot = bone + '_foot';
+		const kneeY = at(calf)[1], ankleY = at(foot)[1];
+		const top = RIGPTS.legBlend;
+		weights = (_x, y) => {
+			const torso = 1 - smoothW((y - top.from) / top.over);
+			const knee = smoothW((y - kneeY + 16) / 36);
+			const ankle = smoothW((y - ankleY + 10) / 24);
+			return { torso, [bone]: (1 - torso) * (1 - knee), [calf]: (1 - torso) * knee * (1 - ankle), [foot]: (1 - torso) * knee * ankle };
+		};
+	}
+	attachments[group.slot] = {
+		[group.slot]: meshAttachment(layer, Math.ceil(layer.w / 9), Math.ceil(layer.h / 9), weights),
+	};
+}
+
 // The copy points at the ORIGINAL's atlas region via `path`, so it costs a slot
 // and nothing else — no second region, no extra pixels in the page.
 for (const name of FRONT_COPIES) {
@@ -630,7 +715,7 @@ const placed = [];
 		const img = PNG.sync.read(fs.readFileSync(prop.file));
 		return { name: prop.name, file: prop.file, w: img.width, h: img.height, external: true };
 	});
-	const sorted = [...drawOrder.filter((l) => boneOf[l.name]), ...propImages, ...faceImages].sort(
+	const sorted = [...usedLayers, ...propImages, ...faceImages].sort(
 		(a, b) => b.h - a.h,
 	);
 	let x = PAD, y = PAD, shelf = 0;
@@ -653,7 +738,7 @@ const placed = [];
 const page = new PNG({ width: PAGE_W, height: PAGE_H });
 page.data.fill(0);
 for (const p of placed) {
-	const img = PNG.sync.read(fs.readFileSync(p.external ? p.file : path.join(SRC, p.file)));
+	const img = p.rgba ?? PNG.sync.read(fs.readFileSync(p.external ? p.file : path.join(SRC, p.file)));
 	for (let yy = 0; yy < p.h; yy++)
 		for (let xx = 0; xx < p.w; xx++) {
 			const s = (yy * img.width + xx) * 4;
@@ -2275,7 +2360,7 @@ applyRecordedLaugh(allAnims, CAST);
 const skeleton = {
 	skeleton: {
 		hash: 'gb-monkey',
-		spine: '4.1.20',
+		spine: '4.2.74',
 		// The whole character measured from the origin between the feet.
 		x: -ROOT.x,
 		y: 0,
@@ -2300,6 +2385,18 @@ const skeleton = {
 // laid on after the passes above: it is written at their factors already and
 // carries its own face and physics keys (add_bow_clip.mjs does the same)
 skeleton.animations.bow = bowClip(skeleton.animations.cheer.physics, CAST === 'mg');
+if (previous) {
+	for (const key of ['skeleton', 'bones', 'physics'])
+		assert.deepEqual(skeleton[key], previous[key], 'Cannot preserve motion after changing ' + key);
+	const slotNames = new Set(slots.map(slot => slot.name));
+	for (const [name, animation] of Object.entries(previous.animations)) {
+		for (const slot of Object.keys(animation.slots ?? {}))
+			assert.ok(slotNames.has(slot), name + ' refers to removed slot ' + slot);
+		assert.ok(!animation.drawOrder?.length && !animation.draworder?.length,
+			name + ' has draw-order keys that must be checked against the repacked slots');
+	}
+	skeleton.animations = previous.animations;
+}
 fs.writeFileSync(path.join(OUT, 'monkey.json'), JSON.stringify(skeleton, null, 2) + '\n');
 
 // The hand's position at RELEASE_AT, in skeleton units. TransitionAnimation

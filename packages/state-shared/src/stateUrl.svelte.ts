@@ -54,7 +54,12 @@ const currency = () => getUrlSearchParam('currency') || '';
 
 // params for replay
 const replay = () => getUrlSearchParam('replay') === 'true';
-const amount = () => Number(getUrlSearchParam('amount')) || 0;
+const amount = () => {
+	const value = Number(getUrlSearchParam('amount'));
+	if (stateConfig.replayAmountFallback > 0)
+		return Number.isFinite(value) && value > 0 ? value : stateConfig.replayAmountFallback;
+	return value || 0;
+};
 const game = () => getUrlSearchParam('game') || '';
 const version = () => getUrlSearchParam('version') || '';
 const mode = () => getUrlSearchParam('mode') || '';

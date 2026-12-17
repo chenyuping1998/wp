@@ -148,7 +148,7 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-lines-title">{waysCount.toLocaleString()} {T.waysUpper}</h3>
+			<h3 class="wp-lines-title" style="color: #b82a18 !important; -webkit-text-fill-color: #b82a18 !important">{waysCount.toLocaleString()} {T.waysUpper}</h3>
 			<p class="wp-note">
 				<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
 				     already starts with "start from", and the two collided. -->
@@ -533,7 +533,7 @@
 
 	/* Screenprint modal: keep pay values legible without gradients or halos. */
 	.wp-paytable { background: #f4eacb; border: 5px solid #3e7a45; color: #1b2a22; }
-	.wp-paytable h2 { background: none; -webkit-text-fill-color: #3e7a45; color: #3e7a45; animation: none; filter: none; }
+	.wp-paytable h2 { background: none; -webkit-text-fill-color: #3e7a45; color: #2f5e36; animation: none; filter: none; }
 	.wp-paytable::-webkit-scrollbar-thumb { background: #3e7a45; }
 	.wp-row, .wp-row:hover, .wp-ways-example { background: #f4eacb; border: 2px solid #3e7a45; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; }
 	.wp-cell { background: #d9d7c8; }
@@ -541,13 +541,13 @@
 	.wp-cell.split { box-shadow: inset 0 0 0 2px #1b2a22; }
 	.wp-symbol-glow::after { display: none; }
 	.wp-row:hover .wp-symbol-glow img { filter: none; transform: none; }
-	.wp-lines-title, .wp-ways-sum b, .wp-pay-chip em, .wp-special { color: #e5432f; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+	.wp-lines-title, .wp-ways-sum b, .wp-pay-chip em, .wp-special { color: #b82a18; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 	.wp-symbol-name { color: #1b2a22; }
 	.wp-pay-chip, .wp-row:hover .wp-pay-chip { background: #f4eacb; border: 1px solid #3e7a45; box-shadow: none; }
-	.wp-pay-chip b { color: #3e7a45; }
+	.wp-pay-chip b { color: #2f5e36; }
 
 	.wp-special {
-		color: #e5432f;
+		color: #b82a18;
 		font-weight: 700;
 		text-shadow: none;
 	}

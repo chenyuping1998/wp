@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071921">
+    <style>@font-face { font-family: Nunito; src: url('%sveltekit.assets%/fonts/Nunito.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }</style>
+    <link rel="stylesheet" href="%sveltekit.assets%/assets/game-art/type.css">
+    <link rel="stylesheet" href="%sveltekit.assets%/assets/boot.css">
+    %sveltekit.head%
+  </head>
+  <body data-booting>
+    <div id="boot-screen" data-phase="loading" role="status" aria-live="polite" lang="en">
+      <div class="boot-scene" aria-hidden="true"></div>
+      <div class="boot-vignette" aria-hidden="true"></div>
+      <img class="boot-captain" src="%sveltekit.assets%/assets/brine-captain.png" alt="" draggable="false">
+      <div class="boot-logo">
+        <svg class="boot-orbits" viewBox="0 0 400 200" aria-hidden="true">
+          <circle class="ping" cx="200" cy="100" r="92"/>
+          <circle class="ping" cx="200" cy="100" r="92"/>
+          <ellipse class="ring back" cx="200" cy="100" rx="186" ry="54" transform="rotate(-9 200 100)"/>
+          <ellipse class="ring" cx="200" cy="100" rx="176" ry="70" transform="rotate(14 200 100)"/>
+          <path id="boot-orbit-a" d="M14 100a186 54 0 1 0 372 0a186 54 0 1 0 -372 0" fill="none" transform="rotate(-9 200 100)"/>
+          <path id="boot-orbit-b" d="M24 100a176 70 0 1 1 352 0a176 70 0 1 1 -352 0" fill="none" transform="rotate(14 200 100)"/>
+          <circle class="bead" r="7"><animateMotion dur="5.6s" repeatCount="indefinite"><mpath href="#boot-orbit-a"/></animateMotion></circle>
+          <circle class="bead warm" r="5.5"><animateMotion dur="4.3s" begin="-1.7s" repeatCount="indefinite"><mpath href="#boot-orbit-b"/></animateMotion></circle>
+          <circle class="bead" r="4"><animateMotion dur="4.3s" begin="-3.6s" repeatCount="indefinite"><mpath href="#boot-orbit-b"/></animateMotion></circle>
+        </svg>
+        <img src="%sveltekit.assets%/assets/game-art/laser-shrimp-wordmark.webp" alt="Laser Shrimp" width="720" height="261" draggable="false">
+      </div>
+      <div class="boot-meter">
+        <div class="boot-dial" id="boot-dial">
+          <img src="%sveltekit.assets%/assets/game-art/symbol-energy.webp" alt="" draggable="false">
+          <b id="boot-percent">0%</b>
+        </div>
+        <span>CHARGING BLASTERS</span>
+        <div class="boot-charge-track" aria-hidden="true"><i></i></div>
+        <progress id="boot-progress" value="0" max="1" aria-label="Loading game assets"></progress>
+      </div>
+      <div class="boot-cards">
+        <article class="boot-card twin">
+          <div class="boot-demo" aria-hidden="true">
+            <img class="cell" src="%sveltekit.assets%/assets/game-art/symbol-energy.webp" alt="">
+            <i class="beam a"></i><i class="beam b"></i>
+            <img class="target" src="%sveltekit.assets%/assets/game-art/symbol-crystal.webp" alt="">
+          </div>
+          <div>
+            <h2>TWIN BLASTERS</h2>
+            <p>An <b>Energy Cell</b> fires both blasters. Two or more cells add an <b>echo shot</b> at the first target.</p>
+          </div>
+        </article>
+        <article class="boot-card overcharge">
+          <div class="boot-demo" aria-hidden="true">
+            <i class="flash"></i>
+            <img class="before" src="%sveltekit.assets%/assets/game-art/symbol-shell.webp" alt="">
+            <img class="after" src="%sveltekit.assets%/assets/game-art/symbol-wild.webp" alt="">
+            <span class="tag x2">×2</span><span class="tag x4">×4</span>
+          </div>
+          <div>
+            <h2>OVERCHARGE</h2>
+            <p>A hit adds <b>×2</b>. A second hit on the same symbol makes a <b>×4 Wild</b>, then up to <b data-boot="max-factor">×16</b>.</p>
+          </div>
+        </article>
+        <article class="boot-card free">
+          <div class="boot-demo" aria-hidden="true">
+            <div class="beacons">
+              <img src="%sveltekit.assets%/assets/game-art/symbol-beacon.webp" alt="">
+              <img src="%sveltekit.assets%/assets/game-art/symbol-beacon.webp" alt="">
+              <img src="%sveltekit.assets%/assets/game-art/symbol-beacon.webp" alt="">
+              <img src="%sveltekit.assets%/assets/game-art/symbol-beacon.webp" alt="">
+            </div>
+            <span class="award"><span data-boot="spins">7</span> FREE SPINS</span>
+          </div>
+          <div>
+            <h2>FREE SPINS</h2>
+            <p><b>4 Beacons</b> award <b data-boot="spins">7</b> Free Spins. Wilds lock in place. Every <b>3 Beacons</b> add <b>2</b> more spins.</p>
+          </div>
+        </article>
+      </div>
+      <button class="boot-start" id="boot-start" type="button" aria-label="Start game" disabled>
+        <img src="%sveltekit.assets%/assets/game-art/emblem-score.webp" alt="" draggable="false">
+      </button>
+      <p class="boot-hint">PRESS ANYWHERE TO CONTINUE</p>
+    </div>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

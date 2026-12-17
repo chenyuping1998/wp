@@ -48,9 +48,8 @@
 		{ x: 1861, y: 384, seed: 5.3 },
 	];
 
-	// idle: one turn in ~16s; a full gust adds ~3.5 turns a minute's worth
-	// a turn every 7s at rest, so the mill is plainly working (was 16s)
-	const SAIL_IDLE = (Math.PI * 2) / 7;
+	// At rest the sails take ten seconds to make a turn.
+	const SAIL_IDLE = (Math.PI * 2) / 10;
 	const SAIL_GUST = (Math.PI * 2) / 3.2;
 
 	let t = $state(0);
@@ -95,16 +94,17 @@
 		const dip = Math.max(0, Math.sin(t * 0.83 + seed * 2.3) - 0.92) * 6;
 		return 0.62 + 0.14 * a - 0.25 * dip;
 	};
-	// the lava breathes slowly and flares with the gusts' timing offset
-	const lava = $derived(0.55 + 0.3 * Math.sin(t * 1.9) ** 2 + 0.1 * Math.sin(t * 6.1));
+	// The crater brightens before an ember drifts away, with a lull after.
+	const flare = $derived(Math.max(0, Math.sin((t + 0.6) * 0.9)) ** 5);
+	const lava = $derived(0.46 + 0.36 * flare + 0.035 * Math.sin(t * 6.1));
 
 	// A few gulls cross the sky every so often. They are here for the PORTRAIT
 	// and narrow layouts: the background is cover-cropped about its centre, and
 	// a phone sees only plate x ~650-1270 — the windmill, sun, palms, umbrellas
 	// and volcano are all off screen there, and the sky band is all that is
 	// left. Ink "m" strokes, the print's own idiom for a bird.
-	const FLOCK_EVERY = 13;
-	const FLOCK_CROSS = 15;
+	const FLOCK_EVERY = 17;
+	const FLOCK_CROSS = 9;
 	const FLOCK = [
 		{ dx: 0, dy: 0, phase: 0, w: 22 },
 		{ dx: -58, dy: 20, phase: 1.9, w: 18 },
@@ -116,19 +116,39 @@
 		const local = (t + 6) % FLOCK_EVERY;
 		if (local > FLOCK_CROSS) return;
 		const u = local / FLOCK_CROSS;
-		// flies left to right, drifting up a little and bobbing
-		const cx = -140 + u * (BG_CANVAS[0] + 280);
-		const cy = 150 - u * 40;
+		const trip = Math.floor((t + 6) / FLOCK_EVERY);
+		const dir = trip % 2 === 0 ? 1 : -1;
+		const wind = windAt({ t: t * 1000, gustT: gustAt < 0 ? -1 : performance.now() - gustAt }, 960, 5600, 0);
+		const cx = BG_CANVAS[0] / 2 + dir * (u - 0.5) * (BG_CANVAS[0] + 320);
+		const cy = 142 - 48 * u + 24 * Math.sin(u * Math.PI);
 		for (const b of FLOCK) {
-			const flap = Math.sin(t * 8.5 + b.phase);
-			const p = at(cx + b.dx, cy + b.dy + Math.sin(t * 1.3 + b.phase) * 6);
+			// Short strokes to gain height, then a glide through the breeze.
+			const wingBeat = (Math.sin(t * 2.4 + b.phase) + 1) / 2;
+			const flap = Math.sin(t * 12 + b.phase) * wingBeat ** 2;
+			const p = at(cx + dir * b.dx, cy + b.dy + Math.sin(t * 1.3 + b.phase) * 6 - wind * 8);
 			const w = b.w * sx;
-			const lift = flap * w * 0.5;
+			const lift = flap * w * 0.58;
 			g.moveTo(p.x - w, p.y - lift);
-			g.quadraticCurveTo(p.x - w * 0.45, p.y - w * 0.35 - lift * 0.4, p.x, p.y);
-			g.quadraticCurveTo(p.x + w * 0.45, p.y - w * 0.35 - lift * 0.4, p.x + w, p.y - lift);
+			g.quadraticCurveTo(p.x - w * 0.42, p.y - w * 0.38 - lift * 0.45, p.x, p.y);
+			g.quadraticCurveTo(p.x + w * 0.48, p.y - w * 0.24 - lift * 0.45, p.x + w, p.y - lift * 0.8);
 		}
 		g.stroke({ width: Math.max(1.5, 3.2 * sx), color: ink, cap: 'round', join: 'round' });
+	};
+
+	const putt = $derived.by(() => {
+		const u = ((t + 8) % 19) / 2.8;
+		const travel = 1 - (1 - Math.min(1, u)) ** 2;
+		const roll = Math.max(0, (u - 0.38) / 0.62);
+		const bounce = 36 * Math.sin(Math.PI * Math.min(1, u / 0.38));
+		const ground = at(1568 + travel * 236, 676 - travel * 18);
+		return { ...ground, lift: bounce * sy, travel, roll, visible: u < 1 };
+	});
+	const drawBallShadow = (g: import('pixi.js').Graphics) => {
+		g.clear();
+		if (!putt.visible) return;
+		const alpha = Math.min(1, putt.travel * 7) * (1 - putt.roll ** 8);
+		g.ellipse(putt.x + 3 * sx, putt.y + 7 * sy, 11 * sx, 3.5 * sy)
+			.fill({ color: 0x243724, alpha: alpha * 0.31 });
 	};
 
 	const EMBERS = Array.from({ length: 9 }, (_, i) => ({
@@ -140,13 +160,22 @@
 	const ember = (e: (typeof EMBERS)[number]) => {
 		const p = (t * e.speed + e.phase) % 1;
 		const pos = at(CRATER.x + e.spread + p * (18 + e.spread * 0.8), CRATER.y - 6 - p * 120);
-		return { ...pos, alpha: Math.sin(p * Math.PI) * 0.9, size: e.size * (1 - p * 0.5) * sx };
+		return { ...pos, alpha: Math.sin(p * Math.PI) * (0.26 + 0.45 * flare), size: e.size * (1 - p * 0.5) * sx };
 	};
 </script>
 
 <Container>
 	<!-- the gulls: drawn every frame, empty between crossings -->
 	<Graphics draw={drawFlock} />
+
+	{#if props.kind === 'base'}
+		<Graphics draw={drawBallShadow} />
+		{#if putt.visible}
+			{@const alpha = Math.min(1, putt.travel * 7) * (1 - putt.roll ** 8)}
+			<Sprite key="gbFlagBall" anchor={0.5} x={putt.x} y={putt.y - putt.lift} width={40 * sx} height={40 * sy}
+				rotation={putt.travel * 14} {alpha} />
+		{/if}
+	{/if}
 
 	{#if props.kind === 'base'}
 		{@const sun = at(SUN.x, SUN.y)}

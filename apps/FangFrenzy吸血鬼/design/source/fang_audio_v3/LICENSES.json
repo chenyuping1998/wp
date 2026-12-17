@@ -568,22 +568,6 @@
   "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
  },
  {
-  "output_filename": "fang3/line_draw.ogg",
-  "source_url": "https://github.com/sgossner/VCSL",
-  "author": "Versilian Studios LLC / VCSL contributors",
-  "license": "CC0-1.0",
-  "original_filename": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
-  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0"
- },
- {
-  "output_filename": "fang3/line_draw.ogg",
-  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
-  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
-  "license": "CC0-1.0",
-  "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
-  "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
- },
- {
   "output_filename": "fang3/cat_land.ogg",
   "source_url": "https://github.com/luminabench/lumina-sfx",
   "author": "Lumina SFX (recipe crow-leaves-a-fence-post)",
@@ -2150,5 +2134,213 @@
   "license": "CC0-1.0",
   "original_filename": "casino-audio/Audio/chips-collide-2.ogg",
   "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+ },
+ {
+  "output_filename": "fang3/line_draw.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Finger Cymbals/Fing_Cymb.wav",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "fang3/line_draw.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+  "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+ },
+ {
+  "output_filename": "fang3/line_draw.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+  "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+ },
+ {
+  "output_filename": "fang3/count_clap_1.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "fang3/count_clap_1.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Claps/Clap_rr1.wav",
+  "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f"
+ },
+ {
+  "output_filename": "fang3/count_clap_2.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "fang3/count_clap_2.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Claps/Clap_rr2.wav",
+  "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a"
+ },
+ {
+  "output_filename": "fang3/count_knock.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "output_filename": "fang3/count_knock.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_003.ogg",
+  "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+ },
+ {
+  "output_filename": "fang3/count_knock.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_001.ogg",
+  "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f"
+ },
+ {
+  "output_filename": "fang3/count_slap.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
+  "output_filename": "fang3/count_slap.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Claps/Clap_rr2.wav",
+  "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a"
+ },
+ {
+  "output_filename": "fang3/count_step_1.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_000.ogg",
+  "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe"
+ },
+ {
+  "output_filename": "fang3/count_step_1.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_003.ogg",
+  "sha256": "cdfbe8af2fe7ff9ee28f337a0a989deee0f327620da456c8413644880e9d0004"
+ },
+ {
+  "output_filename": "fang3/count_step_2.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_002.ogg",
+  "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13"
+ },
+ {
+  "output_filename": "fang3/count_step_2.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_003.ogg",
+  "sha256": "cdfbe8af2fe7ff9ee28f337a0a989deee0f327620da456c8413644880e9d0004"
+ },
+ {
+  "output_filename": "fang3/count_stomp.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_004.ogg",
+  "sha256": "24dd8db2413e5b81ad181e1205c12a1c7801da5f85715d471b92a4b2f632e45e"
+ },
+ {
+  "output_filename": "fang3/count_stomp.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_heavy_002.ogg",
+  "sha256": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4"
+ },
+ {
+  "output_filename": "fang3/count_stomp.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_001.ogg",
+  "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f"
+ },
+ {
+  "output_filename": "fang3/count_stomp.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556"
+ },
+ {
+  "output_filename": "fang3/count_tap.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_light_003.ogg",
+  "sha256": "cdfbe8af2fe7ff9ee28f337a0a989deee0f327620da456c8413644880e9d0004"
+ },
+ {
+  "output_filename": "fang3/count_tap.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav",
+  "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a"
+ },
+ {
+  "output_filename": "fang3/count_clink.ogg",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+  "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c"
+ },
+ {
+  "output_filename": "fang3/count_clink.ogg",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Finger Cymbals/Fing_Cymb.wav",
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+ },
+ {
+  "output_filename": "fang3/count_clink.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactGlass_light_000.ogg",
+  "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f"
+ },
+ {
+  "output_filename": "fang3/count_rub.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
  }
 ]

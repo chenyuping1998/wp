@@ -505,3 +505,7 @@ stateConfig.explainInsufficientBalance = true;
 
 // The abducted-cow Buy Bonus (2026-10-17), over every skin above.
 applyBuyBonusCow();
+
+// 12-11：選單改成 Gumbo Gusher 式小面板（MenuPanel.svelte，造型在該檔 LOOK）
+import MenuPanel from '../components/ui/MenuPanel.svelte';
+setUiTheme({ customMenu: MenuPanel });

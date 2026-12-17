@@ -277,6 +277,16 @@ celebration** — there is nothing to smooth when the board is behind a scrim.
 **Module-scope `$state` in `.svelte.ts`** is the established pattern for shared
 state; keep new state files consistent with `stateBet.svelte.ts`.
 
+**A helper called inside `$effect` adds every `$state` it READS to that effect.**
+Putt/Saucer Monkey 2026-11-22: a cast-swap effect did `cast.key; play('idle')`,
+and `play()` read `animationName` (its lock check) and the game type. So every
+move the mascot started re-ran the effect and snapped him straight back to idle —
+he never visibly moved, every guard passed, and only a runtime log of the Spine
+track names showed it. When an effect calls into state-machine code, keep the
+intended dependency outside and wrap the call: `cast.key; untrack(() => play('idle'))`.
+Check by logging the track/animation names over time in the page
+(`globalThis.__PIXI_APP__`, walk the stage), not by reading the code.
+
 ## Verifying a change
 
 A green build tells you it compiles. It tells you nothing about whether a thing

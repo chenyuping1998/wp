@@ -310,6 +310,96 @@
   "sha256": "35dcb1dc69338bad745e1cd56c676d04e4afb6687b9aa6d05ba83a255252747b"
  },
  {
+  "id": "vclap1",
+  "file": "Clap_rr1.wav",
+  "midi": null,
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Claps/Clap_rr1.wav",
+  "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f"
+ },
+ {
+  "id": "vclap2",
+  "file": "Clap_rr2.wav",
+  "midi": null,
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "original_filename": "Idiophones/Struck Idiophones/Claps/Clap_rr2.wav",
+  "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a"
+ },
+ {
+  "id": "kstep1",
+  "file": "footstep_concrete_000.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_000.ogg",
+  "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe"
+ },
+ {
+  "id": "kstep2",
+  "file": "footstep_concrete_002.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_002.ogg",
+  "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13"
+ },
+ {
+  "id": "kstep3",
+  "file": "footstep_concrete_004.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/footstep_concrete_004.ogg",
+  "sha256": "24dd8db2413e5b81ad181e1205c12a1c7801da5f85715d471b92a4b2f632e45e"
+ },
+ {
+  "id": "kknock",
+  "file": "impactWood_medium_001.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_001.ogg",
+  "sha256": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73"
+ },
+ {
+  "id": "kknock2",
+  "file": "impactWood_medium_003.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactWood_medium_003.ogg",
+  "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+ },
+ {
+  "id": "kglass0",
+  "file": "impactGlass_light_000.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "impact-sounds/Audio/impactGlass_light_000.ogg",
+  "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f"
+ },
+ {
+  "id": "kcloth4",
+  "file": "cloth4.ogg",
+  "midi": null,
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "original_filename": "rpg-audio/Audio/cloth4.ogg",
+  "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+ },
+ {
   "id": "thunder",
   "file": "../lumina/fang-thunder.wav",
   "midi": null,

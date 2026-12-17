@@ -19,6 +19,7 @@
 	import { getContext } from '../game/context';
 	import BoardContainer from './BoardContainer.svelte';
 	import WinScrim from './WinScrim.svelte';
+	import WinLight from './WinLight.svelte';
 	import BoardMask from './BoardMask.svelte';
 	import BoardBase from './BoardBase.svelte';
 
@@ -127,6 +128,8 @@
 	<!-- between the resting tiles and the winning ones: see WinScrim -->
 	<BoardContainer>
 		<WinScrim />
+		<!-- the winning cells' backlight (game/winLight.ts): on the dimmed losers, under the winners -->
+		<WinLight layer="under" tint={0x9cf7a8} strength={0.7} />
 	</BoardContainer>
 
 	<BoardContext animate={true}>

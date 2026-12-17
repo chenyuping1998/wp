@@ -21,7 +21,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateMetaDerived, stateBet, stateUrlDerived } from 'state-shared';
 	import { stateBonus } from 'components-ui-html/src/stateBonus.svelte';
-	import BetMenuAmountToggle from 'components-ui-html/src/components/BetMenuAmountToggle.svelte';
+	import BuyMenuBetPill from './BuyMenuBetPill.svelte';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -162,7 +162,6 @@
 					<h2>{social ? 'FEATURES' : 'BUY FEATURE'}</h2>
 					<div class="sub">CHOOSE YOUR FORMULA</div>
 				</div>
-				<div class="amount"><BetMenuAmountToggle /></div>
 			</div>
 
 			<div class="cards">
@@ -213,6 +212,7 @@
 			</div>
 			<div class="foot">All features play at {(config.rtp * 100).toFixed(0)}% RTP · Max win 10,000×</div>
 		</div>
+		<BuyMenuBetPill />
 	</Popup>
 {/if}
 
@@ -225,7 +225,8 @@
 		position: relative;
 		z-index: 3;
 		width: min(1040px, calc(100dvw - 16px));
-		max-height: calc(100dvh - 16px);
+		/* room under it for the bet pill */
+		max-height: calc(100dvh - 92px);
 		overflow-x: hidden;
 		overflow-y: auto;
 		padding: 24px 24px 20px;
@@ -291,11 +292,6 @@
 		font-size: 13px;
 		letter-spacing: 3px;
 	}
-	.amount {
-		display: flex;
-		justify-content: center;
-	}
-
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);

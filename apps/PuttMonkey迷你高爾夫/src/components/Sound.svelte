@@ -31,8 +31,9 @@
 		// the transition's sliding shop door (design/generate_door_audio.py)
 		| { type: 'soundDoorSlide' }
 		| { type: 'soundDoorClack' }
-		| { type: 'soundGolfRoll' }
+		| { type: 'soundGolfRoll'; rate?: number }
 		| { type: 'soundGolfCup' }
+		| { type: 'soundPuttSymbolHit'; symbol: string }
 		| { type: 'soundDoorOpen' }
 		| { type: 'soundMascotVoice'; name: MascotVoice }
 		| { type: 'soundReelTensionStart' }
@@ -46,7 +47,7 @@
 		// happening — the reels turning, a tease, a win — and settles at rest
 		| { type: 'soundGroove'; reason: 'spin' | 'win' | 'plaque'; on: boolean }
 		// one note per reel as the win lights up across the board, on the grid
-		| { type: 'soundWinWake'; index: number }
+		| { type: 'soundWinWake'; index: number; onGrid?: boolean }
 		// the count-up bed under a rolling win amount, in phase with the music
 		| { type: 'soundCountUp'; on: boolean; big?: boolean; done?: boolean };
 </script>
@@ -97,6 +98,10 @@
 		| 'door_slide'
 		| 'door_clack'
 		| 'golf_roll'
+		| 'motion_h1'
+		| 'motion_h2'
+		| 'motion_h3'
+		| 'motion_h4'
 		| 'golf_cup'
 		| 'ambient_far'
 		| 'door_open'
@@ -151,6 +156,10 @@
 		door_slide: 'putt/door_slide.wav',
 		door_clack: 'putt/door_clack.wav',
 		golf_roll: 'putt/golf_roll.wav',
+		motion_h1: 'putt/motion_h1.wav',
+		motion_h2: 'putt/motion_h2.wav',
+		motion_h3: 'putt/motion_h3.wav',
+		motion_h4: 'putt/motion_h4.wav',
 		golf_cup: 'putt/golf_cup.wav',
 		ambient_far: 'putt/ambient_far.wav',
 		door_open: 'putt/door_open.wav',
@@ -428,7 +437,8 @@
 		'collect_grab', 'coin_in', 'collect_stamp', 'bandit_land', 'sack_land', 'tumbler_up',
 		'voice_laugh', 'voice_hup', 'bill_counter', 'cash_register', 'fs_intro',
 		'win_small', 'win_mid', 'win_big', 'win_super', 'win_mega', 'win_epic', 'win_max', 'win_cap',
-		'win_wake', 'count_end', 'putt_sink', 'putt_tap',
+		'motion_h1', 'motion_h2', 'motion_h3', 'motion_h4',
+		'win_wake', 'count_end', 'putt_sink', 'putt_tap', 'golf_roll', 'golf_cup',
 	];
 	const layeredLive = new Set<HTMLAudioElement>();
 	const cutGeneration = new WeakMap<HTMLAudioElement, number>();
@@ -912,7 +922,9 @@
 		soundSpinCut: () => cutSpinSounds(),
 		soundGroove: ({ reason, on }) => setGroove(reason, on),
 		// up the pentatonic scale reel by reel, snapped to the sixteenth grid
-		soundWinWake: ({ index }) => playCnSfxOnGrid('win_wake', 0.58, pentaRate(index)),
+		soundWinWake: ({ index, onGrid }) => onGrid === false
+			? playCnSfxLayered('win_wake', 0.68, pentaRate(index))
+			: playCnSfxOnGrid('win_wake', 0.58, pentaRate(index)),
 		soundCountUp: ({ on, big, done }) => {
 			if (on) {
 				if (countUpOn) return;
@@ -923,11 +935,17 @@
 		soundShutterDown: () => playCnSfx('shutter_down', 0.85),
 		soundDoorSlide: () => playCnSfx('door_slide', 0.8),
 		soundDoorClack: () => playCnSfx('door_clack', 1),
-		soundGolfRoll: () => {
+		soundGolfRoll: ({ rate }) => {
 			ambienceSuppressedUntil = performance.now() + 3000;
-			playCnSfx('golf_roll', 0.72);
+			playCnSfx('golf_roll', 0.72, Math.min(2, rate ?? 1));
 		},
-		soundGolfCup: () => playCnSfx('golf_cup', 0.85),
+		soundPuttSymbolHit: ({ symbol }) => {
+			if (symbol === 'H1') playCnSfx('motion_h1', 0.69);
+			else if (symbol === 'H2') playCnSfx('motion_h2', 0.67);
+			else if (symbol === 'H3') playCnSfx('motion_h3', 0.66);
+			else if (symbol === 'H4') playCnSfx('motion_h4', 0.65);
+		},
+		soundGolfCup: () => playCnSfx('golf_cup', 0.98),
 		soundDoorOpen: () => playCnSfx('door_open', 0.7),
 		soundWinTier: ({ tier }) => {
 			if (tier === 'big') playCnSfx('win_big', 0.8);

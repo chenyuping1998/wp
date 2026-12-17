@@ -43,6 +43,8 @@ export const idleCells = {
 		};
 	},
 	/** a win presentation is on the board: nobody idles under it */
+	/** is a win presentation on the board? (the Scatter's own waiting acts hold off under it) */
+	isPresenting: () => presenting,
 	setPresenting(on: boolean) {
 		presenting = on;
 		changedAt = now();

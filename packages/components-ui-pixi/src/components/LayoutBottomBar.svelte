@@ -632,7 +632,7 @@
 		-->
 		{#if !uiTheme.buyBonusOnRail && !stateUi.menuOpen && !(uiTheme.buyBonusHideInFreeSpins && stateUi.freeSpinCounterShow)}
 			<Container
-				x={uiTheme.railWidth * 0.5}
+				x={uiTheme.railWidth * 0.5 + uiTheme.buyBonusRailOffsetX}
 				y={box.height * uiTheme.buyBonusYFraction}
 				scale={uiTheme.buyBonusRailScale}
 			>
@@ -662,6 +662,14 @@
 		onpointerup={() => (stateUi.menuOpen = false)}
 	/>
 
+	{#if uiTheme.customMenu}
+		<MainContainer standard>
+			<uiTheme.customMenu x={MENU_X} bottom={barTop} close={() => (stateUi.menuOpen = false)} />
+			<Container x={MENU_X} y={barMid} scale={0.4}>
+				{@render props.buttonMenuClose({ anchor: 0.5 })}
+			</Container>
+		</MainContainer>
+	{:else}
 	<MainContainer standard>
 		<Container x={MENU_X} y={menuItemY(0)} scale={0.4}>
 			{@render props.buttonSoundSwitch({ anchor: 0.5 })}
@@ -713,4 +721,5 @@
 			{@render props.buttonMenuClose({ anchor: 0.5 })}
 		</Container>
 	</MainContainer>
+	{/if}
 {/if}

@@ -9,6 +9,7 @@
 		| {
 				type: 'boardWithAnimateSymbols';
 				symbolPositions: Position[];
+				minVisibleMs?: number;
 		  };
 </script>
 
@@ -67,7 +68,7 @@
 		boardWinAnimCancel: () => {
 			animCancelToken += 1;
 		},
-		boardWithAnimateSymbols: async ({ symbolPositions }) => {
+		boardWithAnimateSymbols: async ({ symbolPositions, minVisibleMs }) => {
 			const mine = animCancelToken;
 			const getPromises = () =>
 				symbolPositions.map(async (position) => {
@@ -99,7 +100,8 @@
 						return;
 					}
 					const elapsed = performance.now() - startedAt;
-					if (elapsed < WIN_ANIM_MIN_MS) await waitForTimeout(WIN_ANIM_MIN_MS - elapsed);
+					const minimum = minVisibleMs ?? WIN_ANIM_MIN_MS;
+					if (elapsed < minimum) await waitForTimeout(minimum - elapsed);
 					// Checked again after the floor: that wait is up to 900ms on its own,
 					// and it is the one most likely to still be pending when Spin is hit.
 					if (mine !== animCancelToken) {

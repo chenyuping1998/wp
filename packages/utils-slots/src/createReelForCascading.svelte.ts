@@ -56,6 +56,9 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 	// constants
 	const reelLength = reelOptions.initialSymbols.length;
 	const reelLengthInBoard = reelLength - 2;
+	const offscreenY = reelOptions.offscreenPaddingRows === undefined
+		? undefined
+		: (reelLengthInBoard + reelOptions.offscreenPaddingRows) * reelOptions.symbolHeight;
 
 	// interruptible
 	const interruptible = createInterruptible();
@@ -102,7 +105,8 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 
 		await moveAllSymbolsWith(async (reelSymbol) => {
 			const oldSymbolY = reelSymbol.symbolY.current;
-			const newSymbolY = getSymbolY(reelSymbol.symbolIndexOfBoard + reelLength);
+			const targetY = getSymbolY(reelSymbol.symbolIndexOfBoard + reelLength);
+			const newSymbolY = offscreenY === undefined ? targetY : Math.max(oldSymbolY, Math.min(targetY, offscreenY));
 			const distance = newSymbolY - oldSymbolY;
 			const duration = distance / reelState.spinOptions().symbolFallOutSpeed;
 			const delay =
@@ -111,7 +115,7 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 
 			await waitForTimeout(delay);
 			reelSymbol.symbolState = 'spin' as TSymbolState;
-			await reelSymbol.symbolY.set(newSymbolY, { duration });
+			await reelSymbol.symbolY.set(newSymbolY, { duration, easing: reelOptions.fallOutEasing });
 		});
 
 		reelState.motion = 'hanging';
@@ -121,7 +125,9 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		updateSymbols(targetSymbols);
 
 		await moveAllSymbolsWith(async (reelSymbol) => {
-			const newSymbolY = getSymbolY(reelSymbol.symbolIndexOfBoard - reelLength + 0.5);
+			const newSymbolY = offscreenY === undefined
+				? getSymbolY(reelSymbol.symbolIndexOfBoard - reelLength + 0.5)
+				: getSymbolY(reelSymbol.symbolIndexOfBoard) - offscreenY;
 			const duration = 0;
 
 			await reelSymbol.symbolY.set(newSymbolY, { duration });
@@ -135,8 +141,13 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 
 		// Q: When to skip the waitToStartFallingIn?
 		// A: When stop button is clicked(isTurbo) and is noStop is false
+		const fastDelay = reelState.spinType === 'fast'
+			? (reelOptions.fastFallInStep?.() ?? 0) * reelOptions.reelIndex
+			: 0;
 		if (noStop) {
 			await waitToStartFallingIn();
+		} else if (fastDelay > 0) {
+			await interruptible.add(() => waitForTimeout(fastDelay));
 		} else if (stateBet.isTurbo) {
 			// skip
 		} else {
@@ -155,20 +166,31 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 			const bounceDistance =
 				reelOptions.symbolHeight * reelState.spinOptions().symbolFallInBounceSizeMulti;
 			const bounceDuration = bounceDistance / reelState.spinOptions().symbolFallInBounceSpeed;
-			const landDuration = (distance - bounceDistance) / reelState.spinOptions().symbolFallInSpeed;
-
-			await reelSymbol.symbolY.set(newSymbolY - bounceDistance, {
+			const approachDistance = reelOptions.prepareContact ? reelOptions.symbolHeight * .11 : 0;
+			const contactY = newSymbolY - bounceDistance;
+			const landDuration = (distance - bounceDistance - approachDistance) / reelState.spinOptions().symbolFallInSpeed;
+			await reelSymbol.symbolY.set(contactY - approachDistance, {
 				duration: landDuration,
 				delay,
+				easing: reelOptions.fallInEasing,
 			});
+			const reelContact = reelSymbol.symbolIndexOfBoard === reelLengthInBoard - 1;
+			const contact = reelOptions.prepareContact?.(reelContact, reelState.spinType);
+			const contactAt = typeof contact === 'number' ? contact : await contact;
+			if (contactAt !== undefined) {
+				const remaining = Math.max(0, contactAt - performance.now());
+				void reelSymbol.symbolY.set(contactY, { duration: remaining });
+				await waitForTimeout(remaining);
+				await reelSymbol.symbolY.set(contactY, { duration: 0 });
+			}
 			reelSymbol.symbolState = 'land' as TSymbolState;
 			reelOptions.onSymbolLand({ rawSymbol: reelSymbol.rawSymbol, symbolIndex: reelSymbol.symbolIndexOfBoard });
-			if (reelSymbol.symbolIndexOfBoard === reelLengthInBoard - 1) {
+			if (reelContact) {
 				onSpinFinishing();
 			}
 			await reelSymbol.symbolY.set(newSymbolY, {
 				duration: bounceDuration,
-				easing: backOut,
+				easing: reelOptions.settleEasing ?? backOut,
 			});
 		});
 

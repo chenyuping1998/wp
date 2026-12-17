@@ -1,7 +1,7 @@
 {
  "passed": true,
- "files": 87,
- "total_runtime_bytes": 3843663,
+ "files": 97,
+ "total_runtime_bytes": 3955860,
  "errors": [],
  "rows": [
   {
@@ -105,12 +105,6 @@
    "seconds": 1.0,
    "true_peak": -8.29,
    "phone_db": -22.3
-  },
-  {
-   "file": "line_draw.ogg",
-   "seconds": 0.5,
-   "true_peak": -13.97,
-   "phone_db": -27.8
   },
   {
    "file": "cat_land.ogg",
@@ -525,6 +519,72 @@
    "seconds": 1.0,
    "true_peak": -7.93,
    "phone_db": -17.2
+  },
+  {
+   "file": "line_draw.ogg",
+   "seconds": 0.24,
+   "true_peak": -4.69,
+   "phone_db": -25.7
+  },
+  {
+   "file": "count_clap_1.ogg",
+   "seconds": 0.4,
+   "true_peak": -5.15,
+   "phone_db": -27.7
+  },
+  {
+   "file": "count_clap_2.ogg",
+   "seconds": 0.4,
+   "true_peak": -5.24,
+   "phone_db": -27.9
+  },
+  {
+   "file": "count_knock.ogg",
+   "seconds": 0.35,
+   "true_peak": -2.46,
+   "phone_db": -31.2
+  },
+  {
+   "file": "count_slap.ogg",
+   "seconds": 0.4,
+   "true_peak": -7.42,
+   "phone_db": -28.6
+  },
+  {
+   "file": "count_step_1.ogg",
+   "seconds": 0.4,
+   "true_peak": -2.6,
+   "phone_db": -33.8
+  },
+  {
+   "file": "count_step_2.ogg",
+   "seconds": 0.4,
+   "true_peak": -2.81,
+   "phone_db": -34.6
+  },
+  {
+   "file": "count_stomp.ogg",
+   "seconds": 0.6,
+   "true_peak": -2.49,
+   "phone_db": -31.4
+  },
+  {
+   "file": "count_tap.ogg",
+   "seconds": 0.45,
+   "true_peak": -5.57,
+   "phone_db": -31.1
+  },
+  {
+   "file": "count_clink.ogg",
+   "seconds": 1.1,
+   "true_peak": -7.87,
+   "phone_db": -22.7
+  },
+  {
+   "file": "count_rub.ogg",
+   "seconds": 0.3,
+   "true_peak": -11.36,
+   "phone_db": -33.5
   }
  ]
 }

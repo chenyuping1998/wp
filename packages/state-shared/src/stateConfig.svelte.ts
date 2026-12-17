@@ -15,6 +15,9 @@ export const stateConfig = $state({
 	explainInsufficientBalance: false,
 	/** Opt in when a game also accepts the RGS jurisdiction as its social flag. */
 	useRgsSocialCasino: false,
+	/** Optional base amount in API micro-units for malformed/missing replay URLs (Tunnel Teller family).
+	 *  Zero keeps the original behaviour for every game that has not opted in. */
+	replayAmountFallback: 0,
 
 	jurisdiction: {
 		socialCasino: false,

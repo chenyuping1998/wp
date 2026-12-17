@@ -77,6 +77,9 @@
 		oncomplete?: () => void;
 		/** play at normal speed whatever the bet speed (the landings) */
 		fixedSpeed?: boolean;
+		startedAt?: number;
+		hitAt?: number;
+		motionRate?: number;
 		/** every frame's pose, for things drawn over the mesh that ride it */
 		onpose?: (rig: Rig, pose: Pose) => void;
 	};
@@ -136,17 +139,19 @@
 	const root = new Container();
 
 	onMount(() => {
-		const speed = props.fixedSpeed ? 1 : stateBetDerived.timeScale();
-		const started = performance.now();
+		const speed = props.fixedSpeed ? 1 : props.motionRate ?? stateBetDerived.timeScale();
+		const started = props.startedAt ?? performance.now();
+		let showedHit = false;
+		const remaining = (ms: number) => Math.max(0, started + ms / speed - performance.now());
 		root.label = `meshWin ${spec.symbol} reel ${props.reel ?? '?'}`;
 		// completion and the landing are on TIMERS, not the frame loop: rAF stops
 		// in a hidden tab, and the board awaits the completion to move on
-		const done = setTimeout(() => props.oncomplete?.(), spec.durationMs / speed);
-		const land = setTimeout(() => (dust = !props.spec), spec.landMs / speed);
+		const done = setTimeout(() => props.oncomplete?.(), remaining(spec.durationMs));
+		const land = setTimeout(() => (dust = !props.spec), remaining(spec.landMs));
 		// the act's sound, on its beats (2026-11-06): the whoosh as it leaves the card, its own signature
 		// on the hit, the tock as it lands. Win acts only — not the idle acts or the board landings.
 		const cues: number[] = [];
-		if (!props.spec) {
+		if (!props.spec && props.startedAt === undefined) {
 			const emit = (cue: EmitterEventSoundAct['cue']) => context.eventEmitter.broadcast({ type: 'soundSymbolAct', cue });
 			const at = (ms: number, cue: EmitterEventSoundAct['cue']) => cues.push(setTimeout(() => emit(cue), ms / speed) as unknown as number);
 			at(Math.max(0, spec.hitMs - 240), 'rise');
@@ -219,7 +224,15 @@
 		parent.parent.addChild(root);
 
 		const tick = () => {
-			const t = Math.max(0, performance.now() - started) * speed;
+			const now = performance.now();
+			let t = Math.max(0, now - started) * speed;
+			if (props.startedAt !== undefined) {
+				if (props.hitAt === undefined) t = Math.min(t, spec.hitMs - 1);
+				else {
+					t = spec.hitMs + (showedHit ? Math.max(0, now - props.hitAt) * speed : 0);
+					showedHit = true;
+				}
+			}
 			const pose = spec.pose(rig, t);
 			skin(rig, pose, spec.feetY, positions);
 			geometry.getBuffer('aPosition').update();

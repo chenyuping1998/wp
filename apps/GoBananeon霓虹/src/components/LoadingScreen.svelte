@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { BODY_FONT } from '../game/fonts';
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { loadingVeil } from '../game/loadingVeil';
+	import LoadingHero from './LoadingHero.svelte';
+	import LoadingGauge from './LoadingGauge.svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
@@ -48,9 +51,9 @@
 	// line is more obvious than the plain letter.
 	const TIPS = [
 		'3, 4 OR 5 SCATTERS AWARD 8, 10 OR 12 FREE SPINS',
-		'A PULSE BOMB FILLS ITS WHOLE REEL WITH ONE SYMBOL',
+		'A NEON BOMB FILLS ITS WHOLE REEL WITH ONE SYMBOL',
 		'THE FILL IS THE BEST SYMBOL ALREADY ON THAT REEL',
-		'IN FREE SPINS EVERY PULSE BOMB WIDENS THE NEXT BLAST',
+		'IN FREE SPINS EVERY NEON BOMB WIDENS THE NEXT BLAST',
 		'FIVE REELS OF ONE SYMBOL IS 1,024 WAYS AT ONCE',
 		'SYMBOLS COUNT ANYWHERE ON A REEL — THERE ARE NO LINES',
 		'HOLD AND SPIN: EVERY COIN RESETS THE RESPINS TO 3',
@@ -104,7 +107,8 @@
 	//
 	// Raised from 46 rather than shrinking BOOMANA to match: the headline should
 	// not get smaller just because the two halves agree.
-	const TITLE_SIZE = 58;
+	// 58 read as a caption over the cards (2026-11-16); the name is the biggest thing on the screen
+	const TITLE_SIZE = 84;
 
 	// Colours. The first pass put a red blur under gold lettering, which is what
 	// made the whole headline look soft: a coloured glow behind warm type on a warm
@@ -162,9 +166,19 @@
 	// the 16:9 plate fills the screen at its own aspect, cropped about the centre
 	// (see Background.svelte) — sized straight to the layout it was squeezed in
 	// portrait
-	const bgCover = $derived(
-		Math.max(context.stateLayoutDerived.mainLayout().width / 1920, context.stateLayoutDerived.mainLayout().height / 1080),
-	);
+	//
+	// THE WHOLE VISIBLE CANVAS, not the 16:9 main frame (2026-11-16). The plate
+	// and the veil were sized to mainLayout, so on any screen that is not 16:9
+	// the game's own, unveiled background showed past them: a hard brighter band
+	// above and below on a 4:3 or portrait screen, down both sides on an
+	// ultrawide. Same fix as LoadingPoster in the sibling games.
+	const main = $derived(context.stateLayoutDerived.mainLayout());
+	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const visW = $derived(canvas.width / main.scale);
+	const visH = $derived(canvas.height / main.scale);
+	const visL = $derived(main.width / 2 - visW / 2);
+	const visT = $derived(main.height / 2 - visH / 2);
+	const bgCover = $derived(Math.max(visW / 1920, visH / 1080));
 </script>
 
 <!-- Go Bananas jungle-commando branded loading screen -->
@@ -180,21 +194,16 @@
 			height={1080 * bgCover}
 		/>
 
-		<!-- Dark overlay for readability -->
-		<Graphics
-			draw={(g) => {
-				const w = context.stateLayoutDerived.mainLayout().width;
-				const h = context.stateLayoutDerived.mainLayout().height;
-				g.clear();
-				g.beginFill(0x0a0620, 0.68);
-				g.drawRect(0, 0, w, h);
-				g.endFill();
-
-				g.beginFill(0x000000, 0.22);
-				g.drawRect(0, h * 0.72, w, h * 0.28);
-				g.endFill();
-			}}
+		<!-- (2026-11-15) a lit stage, not a grey veil: clear in the middle, the corners into the room's deep tone,
+		     soft bands under the title and the foot (game/loadingVeil.ts) -->
+		<BaseSprite
+			texture={loadingVeil({ deep: '#0a0620', band: '#070414' }, visW / Math.max(1, visH))}
+			x={visL}
+			y={visT}
+			width={visW}
+			height={visH}
 		/>
+		<LoadingHero aspect={1.0158} show={!context.stateApp.loaded} />
 
 		<!--
 			NO WARM GLOW UNDER THE TITLE.
@@ -230,16 +239,16 @@
 		-->
 		<Container
 			x={context.stateLayoutDerived.mainLayout().width * 0.5}
-			y={context.stateLayoutDerived.mainLayout().height * 0.155}
+			y={context.stateLayoutDerived.mainLayout().height * 0.15}
 		>
 			<TextMesh
 				text={TITLE}
 				fontSize={TITLE_SIZE}
 				letterSpacing={6}
-				fill={[TITLE_FILL, TITLE_FILL, TITLE_FILL]}
+				fill={[0xffb3ee, TITLE_FILL, 0xd62fb6]}
 				stroke={OUTLINE}
-				strokeWidth={7}
-				shadow={{ blur: 6, distance: 4 }}
+				strokeWidth={9}
+				shadow={{ blur: 8, distance: 5 }}
 				maxWidth={context.stateLayoutDerived.mainLayout().width * 0.92}
 				at={{ retrig: titleKickAt }}
 				act={TITLE_IDLE_ACT}
@@ -271,7 +280,7 @@
 			-->
 			<Text
 				anchor={0.5}
-				y={-34}
+				y={-84}
 				text={`${rowCount}X${reelCount}, ${waysCount.toLocaleString()} WAYS — MAX WIN ${maxWin.toLocaleString()}X`}
 				style={{
 					fontFamily: BODY_FONT,
@@ -282,51 +291,13 @@
 				}}
 			/>
 
-			<!-- Progress bar -->
-			<Graphics
-				draw={(g) => {
-					const barWidth = 240;
-					const barHeight = 4;
-					g.clear();
-					// Background track
-					g.beginFill(0x1a1040, 0.82);
-					g.drawRoundedRect(-barWidth / 2, -barHeight / 2, barWidth, barHeight, 2);
-					g.endFill();
-					// Progress fill
-					const fillWidth = (barWidth * animatedProgress) / 100;
-					if (fillWidth > 0) {
-						g.beginFill(0x59e3ff, 0.94);
-						g.drawRoundedRect(-barWidth / 2, -barHeight / 2, fillWidth, barHeight, 2);
-						g.endFill();
-					}
-				}}
-			/>
-
-			<!--
-				Progress readout. The whole column is now gated on `!loaded`, so this
-				no longer needs its own guard and the tip no longer has to move up into
-				the space it leaves — the feature card takes the screen the moment
-				loading finishes.
-			-->
-			<Text
-				anchor={0.5}
-				y={20}
-				text={`LOADING ${Math.round(animatedProgress)}%`}
-				style={{
-					fontFamily: BODY_FONT,
-					fontSize: 13,
-					fontWeight: '600',
-					// lifted off the previous muted tan, which was dim at 13px against
-					// the dark vignette
-					fill: 0xd8d0ff,
-					letterSpacing: 2,
-				}}
-			/>
+			<!-- the loader as a piece of the theme (LoadingGauge, 2026-11-15, after Volt Monster) -->
+			<LoadingGauge theme="neon" label="WARMING UP THE CLUB" progress={animatedProgress} x={0} y={0} />
 
 			<!-- rotating gameplay tip -->
 			<Text
 				anchor={0.5}
-				y={48}
+				y={74}
 				alpha={tipAlpha}
 				text={TIPS[tipIndex]}
 				style={{

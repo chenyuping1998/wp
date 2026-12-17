@@ -1,0 +1,12 @@
+l5.png
+size:1024,1024
+filter:Linear,Linear
+pma:false
+fx_glow
+bounds:2,2,256,256
+l5_letter_fxflash
+bounds:260,2,256,256
+l5_plate
+bounds:518,2,256,256
+l5_letter
+bounds:2,260,256,256

@@ -20,8 +20,15 @@
 	// Presentation only: the book's multiplierWheel event decided the value.
 	//
 	// Production mummy textures: design/source/mummy_delivery.
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	//
+	// Blender passes over the Volt arch (wp/tools/blender-fx/render_wheel.py arch_*, pack_wheel.py):
+	//  - a lamp travels the channel, relighting the stone, rivets and copper; it sways while the button waits,
+	//    races with the strip, and parks over the result under the pointer
+	//  - arcs crawl along the channel, stronger with the strip's speed (one 45 degree sector used four times)
+	//  - the neon tubes flicker on as the arch rises
+	//  - the result tile crackles when the strip stops; a ring of discharge bursts round the plate on impact
+	import { BaseSprite, Container, Graphics, Text, Sprite, getContextApp } from 'pixi-svelte';
+	import { Rectangle, Texture, type Graphics as PixiGraphics } from 'pixi.js';
 	import { stateBet } from 'state-shared';
 	import { OnHotkey } from 'components-shared';
 	import { waitForTimeout } from 'utils-shared/wait';
@@ -66,6 +73,45 @@
 	let waitingPress: (() => void) | null = null;
 	let pressTimer:ReturnType<typeof setTimeout>|undefined;
 	let impactPop=$state(.1);
+
+	// ── Blender passes
+	const pixiApp = getContextApp();
+	const cutFrames = (key: string, cols: number, w: number, h: number, n: number) => {
+		const sheet = pixiApp.stateApp.loadedAssets?.[key] as Texture | undefined;
+		if (!sheet) return [] as Texture[];
+		return Array.from({ length: n }, (_, i) => new Texture({ source: sheet.source, frame: new Rectangle((i % cols) * w, Math.floor(i / cols) * h, w, h) }));
+	};
+	const fx = $derived.by(() => ({
+		relight: cutFrames('archRelight', 6, 400, 215, 24),
+		arcs: cutFrames('archArcs', 6, 304, 175, 24),
+		tile: cutFrames('archTile', 8, 240, 160, 16),
+		plate: cutFrames('archPlate', 8, 256, 256, 16),
+	}));
+	const ARCH_K = (R_OUT * 2.16) / 1600; // board px per arch art px; the art's centre is (CX, CY)
+	let fxClock = $state(0), stripSpeed = $state(0), lampFrame = $state(11.5), lampPark = $state(false);
+	let tileAt = $state(-1), plateAt = $state(-1), tubeFlicker = $state(0);
+	let lastOffset = 0, lastOffsetAt = 0, lampTravel = 0;
+	const trackSpeed = () => {
+		const now = performance.now();
+		if (lastOffsetAt) stripSpeed = stripSpeed * 0.6 + 0.4 * (Math.abs(offset - lastOffset) / Math.max(1, now - lastOffsetAt)) * 1000;
+		lastOffset = offset; lastOffsetAt = now;
+	};
+	let fxRaf = 0, fxPrev = 0, fxOn = false;
+	const fxLoop = (now: number) => {
+		const dt = fxPrev ? Math.min(100, now - fxPrev) : 16; fxPrev = now;
+		fxClock += dt;
+		if (lampPark) lampFrame += (11.5 - lampFrame) * Math.min(1, dt / 160);
+		else {
+			// a sway while waiting, a race with the strip while it runs (a triangle wave across the 24 lamp frames)
+			lampTravel += dt * (0.0045 + stripSpeed * 0.012);
+			const tri = 1 - Math.abs(((lampTravel / 23) % 2) - 1);
+			lampFrame = tri * 23;
+		}
+		if (fxOn) fxRaf = requestAnimationFrame(fxLoop); else { fxRaf = 0; fxPrev = 0; }
+	};
+	const startFx = () => { fxOn = true; if (!fxRaf) { fxPrev = 0; fxRaf = requestAnimationFrame(fxLoop); } };
+	const tileFrame = $derived(tileAt < 0 ? -1 : Math.floor((fxClock - tileAt) / (1000 / 24)));
+	const plateFrame = $derived(plateAt < 0 ? -1 : Math.floor((fxClock - plateAt) / (1000 / 24)));
 
 	// In free spins always; in the base game only while a Scarab activation is on
 	// (SCARAB5 / SCARAB10 turn the wheel on a paying base spin).
@@ -142,7 +188,7 @@
 		};
 		pulseRaf = requestAnimationFrame(loop);
 	};
-	onDestroy(()=>{cancelAnimationFrame(pulseRaf);clearTimeout(pressTimer);press();});
+	onDestroy(()=>{cancelAnimationFrame(pulseRaf);cancelAnimationFrame(fxRaf);clearTimeout(pressTimer);press();});
 
 	context.eventEmitter.subscribeOnMount({
 		fgWheelSet: ({ value }) => {
@@ -165,10 +211,15 @@
 			stateGame.winLitCells = [];
 			context.eventEmitter.broadcast({ type: 'mascotWheelLook' });
 			cue('scarabRise');
+			lampPark = false; tileAt = -1; plateAt = -1; stripSpeed = 0; lastOffsetAt = 0;
+			startFx();
 			await animate(ms.rise, (t) => {
 				open = easeOut(t);
 				stripAlpha = t;
+				// a tube striking up: dark, a stutter of flashes, then steady
+				tubeFlicker = t < 0.35 ? 0 : t < 0.8 ? (Math.sin(t * 90) > 0.2 ? 0.9 : 0.15) : 0.55 + 0.45 * (1 - (t - 0.8) / 0.2);
 			});
+			tubeFlicker = 0.55;
 
 			// 3. the one button: pressed, or pressed for the player on autoplay /
 			//    turbo / after a few seconds, so the round never waits forever
@@ -195,13 +246,18 @@
 			lastSeg = 0;
 			await animate(ms.spin, (t) => {
 				offset = (target + overshoot) * scarabSpinProgress(t);
+				trackSpeed();
 				tickPast(offset);
 			});
 			await animate(ms.settle, (t) => {
 				offset = target + overshoot * (1 - easeInOut(t));
+				trackSpeed();
 			});
 			offset = target;
+			stripSpeed = 0;
+			lampPark = true;
 			cue('scarabStop');
+			tileAt = fxClock;
 			await animate(200, (t) => (settled = t));
 
 			// 5. the stopped value lifts and flies into the centre plate
@@ -213,6 +269,7 @@
 			wheelState.held = value;
 			const impact=multiplierImpactProfile(value);impactPop=impact.platePop;
 			context.eventEmitter.broadcast({type:'fgWheelImpact',value});
+			plateAt = fxClock;
 			cue('scarabMult', value >= 32 ? 3 : value >= 12 ? 2 : 1);
 			if (value >= 12) context.eventEmitter.broadcast({ type: 'mascotWheelCheer' });
 			await animate(Math.max(ms.flash,impact.duration), (t) => (flash = Math.sin(t * Math.PI)));
@@ -227,6 +284,7 @@
 				pointerAlpha = 1 - t;
 			});
 			settled = 0;
+			tileAt = -1; plateAt = -1; lampPark = false; fxOn = false;
 			stateGame.winLitCells = null;
 		},
 	});
@@ -296,7 +354,8 @@
 {#if visible}
 	<BoardContainer>
 		<Container zIndex={20} x={CX} y={CY} pivot={{ x: CX, y: CY }} {scale}>
-			<Sprite key="fxGlow" x={CX} y={CY} anchor={.5} width={R_PLATE*3} height={R_PLATE*3} tint={0x4ff0c8} blendMode="add" alpha={flash*.35} />
+   <!-- 2026-11-15: the additive white light over the arch (flash, lamp relight, tubes, arcs, result-tile and plate
+        glows) was taken out: it washed out the multipliers. -->
    <Sprite key="mummyArch" x={CX} y={CY} anchor={{x:.5,y:1}} width={R_OUT*2.16} height={R_OUT*1.16} alpha={open} />
    <Graphics draw={drawSegments}/>
    <Sprite key="mummyPlate" x={CX} y={CY} anchor={.5} width={R_PLATE*2.12} height={R_PLATE*2.12} />

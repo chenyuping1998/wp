@@ -398,7 +398,7 @@
 			// The mesh keeps its original high-resolution texture; light must not wash it out.
 			flash.alpha = Math.min(0.38, pose.flash * 0.72);
 
-			sheen.visible = pose.sheen >= 0;
+			sheen.visible = false; // the white sweep was removed (2026-11-15), as in the Mummy family
 			if (sheen.visible) {
 				sheenPositions.set(positions);
 				sheenGeometry.getBuffer('aPosition').update();

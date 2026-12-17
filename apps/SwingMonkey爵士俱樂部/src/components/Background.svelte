@@ -1,70 +1,67 @@
 <script lang="ts">
 	import { Rectangle, Sprite } from 'pixi-svelte';
-	import BgProps from './BgProps.svelte';
-	import { BG_PROPS } from '../game/meshWin';
+	import ClubProps from './ClubProps.svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { SECOND } from 'constants-shared/time';
-	import { onMount } from 'svelte';
 
+	import { BOARD_FRAME_SCALE } from '../game/constants';
 	import { getContext } from '../game/context';
+	import { BG_CANVAS } from '../game/meshWin/bgProps';
 	import StageSpotlight from './StageSpotlight.svelte';
 
 	const context = getContext();
 	const showBaseBackground = $derived(context.stateGame.gameType === 'basegame');
 	const showFeatureBackground = $derived(context.stateGame.gameType === 'freegame');
 
-	let clock = $state(0);
-
-	// Slow drift over a small overscan so the flat poster plate is not dead still.
-	// COVER, not stretch: the plates are 16:9 and keep their aspect on every
-	// layout, cropped about the centre; the drift only uses the overscan margin.
-	//
-	// Local velvet folds and the art-aligned light/reflection layer share this
-	// plate transform, so they remain attached during drift and mode changes.
-	const OVERSCAN = 1.06;
-	const PLATE = [1920, 1080];
-	const parallax = $derived.by(() => {
-		const { width, height } = context.stateLayoutDerived.canvasSizes();
-		const cover = Math.max(width / PLATE[0], height / PLATE[1]);
-		const w = PLATE[0] * cover * OVERSCAN;
-		const h = PLATE[1] * cover * OVERSCAN;
-		const driftX = (width * (OVERSCAN - 1)) / 2;
-		const driftY = (height * (OVERSCAN - 1)) / 2;
+	const viewport = $derived(context.stateLayoutDerived.canvasSizes());
+	const plate = $derived.by(() => {
+		const [artWidth, artHeight] = BG_CANVAS;
+		const { width, height } = viewport;
+		const scale = Math.max(width / artWidth, height / artHeight) * 1.06;
+		const w = artWidth * scale;
+		const h = artHeight * scale;
 		return {
 			width: w,
 			height: h,
-			x: (width - w) / 2 + Math.sin(clock * 0.115) * driftX,
-			y: (height - h) / 2 + Math.sin(clock * 0.079 + 1.1) * driftY,
+			x: (width - w) / 2,
+			y: (height - h) / 2,
 		};
 	});
 
-	// requestAnimationFrame, not setInterval: the review checker flags interval
-	// animation, and rAF stops with the tab instead of piling up.
-	onMount(() => {
-		let raf = 0;
-		let last = performance.now();
-		const tick = (now: number) => {
-			clock += Math.min(now - last, 100) / 1000;
-			last = now;
-			raf = requestAnimationFrame(tick);
-		};
-		raf = requestAnimationFrame(tick);
-		return () => cancelAnimationFrame(raf);
+	// On narrow screens the housing can span the canvas. Use its exposed outer
+	// corners above and below it while keeping the central strip clear.
+	const edges = $derived.by(() => {
+		const layout = context.stateLayoutDerived.mainLayout();
+		const board = context.stateGameDerived.boardLayout();
+		const scale = board.scale * layout.scale * BOARD_FRAME_SCALE;
+		const gutter = Math.max(0, (viewport.width - board.width * scale) / 2);
+		const width = Math.max(gutter, Math.min(144, viewport.width * 0.20));
+		const centerY = (board.y - layout.height / 2) * layout.scale + viewport.height / 2;
+		const halfHeight = board.height * scale / 2;
+		const top = Math.min(viewport.height, Math.max(0, centerY - halfHeight));
+		const bottom = Math.min(viewport.height, Math.max(0, centerY + halfHeight));
+		const left = [
+			{ x: 0, y: 0, width: gutter, height: viewport.height },
+			{ x: gutter, y: 0, width: width - gutter, height: top },
+			{ x: gutter, y: bottom, width: width - gutter, height: viewport.height - bottom },
+		].filter((rect) => rect.width >= 1 && rect.height >= 1);
+		const right = left.map((rect) => ({ ...rect, x: viewport.width - rect.x - rect.width }));
+		return { width, gutter, top, left, right };
 	});
 </script>
 
 <!-- paper colour under everything, so a crop edge is never black -->
-<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0xf3e9d2} zIndex={-3} />
+<Rectangle {...viewport} backgroundColor={0xf3e9d2} zIndex={-3} />
 
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
-	<Sprite key="gbBgBase" {...parallax} />
-	<!-- the things in it that hang or stand, moving (game/meshWin/bgProps.ts) -->
-	<BgProps specs={BG_PROPS} plate="gbBgBase" {...parallax} />
+	<Sprite key="gbBgBase" {...plate} />
+	<!-- the redrawn club (2026-12-12): the props that move, on the clean plate -->
+	<ClubProps {...plate} />
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
-	<Sprite key="gbBgFeature" {...parallax} />
-	<BgProps specs={BG_PROPS} plate="gbBgFeature" {...parallax} />
+	<Sprite key="gbBgFeature" {...plate} />
+	<ClubProps {...plate} feature />
 </FadeContainer>
 
-<StageSpotlight {parallax} />
+<StageSpotlight {plate} {viewport} {edges} />

@@ -66,9 +66,19 @@ export function buildFgStrip(value: number, previous: number, length = 48) {
 	}
 	const resultIndex = length - 6;
 	strip[resultIndex] = value;
-	// never print the same value twice in a row
+	// never print the same value twice in a row. The result tile is fixed, so a
+	// clash with it is resolved on its neighbour instead (the old pass skipped
+	// the result index and left e.g. "8X 8X" under the pointer), and a nudged
+	// tile is stepped until it differs from both sides.
 	for (let i = 1; i < strip.length; i++) {
-		if (strip[i] === strip[i - 1] && i !== resultIndex) strip[i] = sorted[(sorted.indexOf(strip[i]) + 1) % sorted.length];
+		const j = i === resultIndex ? i - 1 : i;
+		if (strip[i] !== strip[i - 1]) continue;
+		const left = strip[j - 1];
+		const right = strip[j + 1];
+		let k = sorted.indexOf(strip[j]);
+		do k = (k + 1) % sorted.length;
+		while (sorted[k] === left || sorted[k] === right);
+		strip[j] = sorted[k];
 	}
 	return { strip, resultIndex };
 }

@@ -166,3 +166,32 @@ E:\stake\tools\node-v22.23.1-win-x64\corepack.cmd pnpm preview:build
 ## 2026-11-06 開場只有背景（Claude）
 
 - 使用者回報進遊戲只剩背景。試玩殼重現：`ReferenceError: Cannot access … before initialization`。原因是 11-01「倒茶」收分：`BanditCollect.svelte` 的 `POUR_ON`/`POUR_OFF` 在元件初始化時呼叫 `tiltAt`，而它用的 `easeInOutSine` 宣告在檔案後面（TDZ），整個 Svelte 樹中斷。修法：緩動函式移到 `tiltAt` 前面。build 通過；**守門腳本抓不到這類錯誤**，改元件時初始化期間呼叫的函式都要寫在前面。修正後未在試玩殼確認（窗格隱藏），使用者自行上傳測。
+
+## 2026-11-23 動態與動畫優化（Claude，比照高爾夫／飛碟 11-22）
+- **獎圖**：H1–H4、W、S 改 Blender 物件演出（`wp/tools/blender-fx/acts_jade.py`；一鍵重跑 `python wp/tools/blender-fx/build_putt_saucer_acts.py <暫存> --only jade`）→ `static/assets/sprites/symbolActs/`，`SymbolFlipWin.svelte` 播放（茶樓不畫中獎框）。茶壺：壺蓋被蒸氣頂起、壺身前傾從壺嘴倒茶；蓋碗：掀蓋滑開冒熱氣、落回顫動；蒸籠：籠蓋拍開又拍回、蒸氣湧出、包子彈跳；茶盤：三杯接力跳＋各冒熱氣；W 金猴圓章：像金幣翻一圈（看得到厚度）、轉回正面時金光一閃；S 燈籠：掛鉤擺盪、流蘇慢半拍、燈內一亮。待機小戲＝同一件事縮小＋小跳。落地、P、低獎仍是網格。
+- **停輪反應**：Symbol.svelte 在 land→static 時播該格待機小戲（每列晚 55ms）。
+- **人物**：`design/acting_library.mjs` 追加 13 支動作到兩隻角色（不重跑產生器）：lookout、peek、weightShift、headBob、dance〔循環〕、nodOff、hopHop、wiggle、taDa、bow（茶師鞠躬）、sigh、shakeHead、anticipation〔循環〕。幅度放在 root 傾身／hip 跳與晃，軀幹、頭錯時跟上，手臂守 MAX_SHOULDER 26／MAX_ELBOW 22 且不舉高；腰帶／玉珮／緞帶／衣襬由骨架自己的物理跟隨。30fps 取樣＋Catmull-Rom 貝茲。wiggle 改一小節一擺（2 Hz 時衣襬物理被拉到 188%）；anticipation 前傾收到 1.1°（學徒髮簪物理會拖臉）。
+- **狀態機**（Mascot.svelte，同高爾夫）：待機 4–8s 抽變化（含鞠躬）、30s 無聊、分級中獎、期待 peek→循環、落空嘆氣／搖頭、大獎 cheer／大笑→dance→bow、進場 1.4s 鞠躬、mascotMix 依目標混合；effect 內呼叫 play 一律 untrack。待機重播加 `replay: true`，人物不再對重播反應。
+- **連線**：不加光效（使用者在高爾夫嫌光太重），中獎靠獎圖本身的動作。
+- 備份：design/source/_before_20261123/（兩個骨架、Mascot、Symbol、WinWays）。
+- Blender metaball 坑（三款共用）：同名前綴的 metaball 會合成同一個面、共用第一個的材質（茶變蒸氣白、描邊消失）→ render_acts.py 的 Balls 每個用不同名字；描邊那層要在深度壓扁墊後面，否則大一圈的球會凸到前面變黑。高爾夫、飛碟同時重算。
+- 驗證：check_cast_flow 全過、audit_rig 兩隻 0、pnpm build 通過（design/build_20261123_motion.log）；試玩殼（launch.json `jadeplay` 已改指本 session scratchpad，stub-data 用 math-sdk env 的 python 跑 design/build_playtest_stub_data.py）記錄到進場 bow、轉動 peek，停輪時最多約 8 張高獎同時演 Blender 小戲。高爾夫、飛碟同日重算後也重新 build 通過。
+
+## 2026-11-23 讀取頁改吸血鬼式海報（Claude，同高爾夫／飛碟）
+- `LoadingPoster.svelte`：茶樓大廳背景＋loadingVeil 暖墨暈影（`{deep:'#2a1a0c', band:'#20140a', k:0.6}`，中間留亮）＋四盞燈籠柔光呼吸（只有柔光，不畫星點）＋茶師傅站右側升起/呼吸、載完淡出。人物圖 `static/assets/sprites/jadeLoading/poster_hero.webp` 是從出貨骨架的待機姿勢渲染（帶墨影）。
+- `LoadingGauge.svelte` 新增 `jade` 主題：gbH1 茶壺隨進度前傾、壺嘴倒茶進 gbP 玉杯，下面細茶色進度條；100% 茶壺扶正、杯子冒熱氣。
+- `LoadingScreen.svelte`：標籤 BREWING THE TEA、四句提示（茶師傅收玉杯／燈籠觸發 FS／4·8·12 茶師傅＋10 轉／升階把 10·J·Q 變玉杯）。`src/game/loadingVeil.ts` 從高爾夫複製。
+- 備份 design/source/_before_20261123/LoadingScreen.svelte。
+- 驗證：靜態檢查全過、pnpm build 通過（vite 後 minify 那步曾被中斷 0xC0000142，單獨重跑 `node ../../tools/minify_spine_json.mjs` 正常）。試玩殼拍到海報背景、燈籠、字標、茶師傅、茶壺讀取計，再淡入三格捲軸。注意：pixi 要等全部 preload 素材進來才開畫布，本機讀取頁只在淡出那幾百毫秒看得到，上機網路慢時才會停留。
+
+## 2026-11-23 動態加強第二輪（Claude；使用者選：連線層次、人物動作、獎圖演出、大獎與 FG 過場）
+- **連線（ways）**：新 `WinInk.svelte`（掛在 WinWays 內）。不加光：用「泥金細筆＋墨線勾邊」把底下輪播牌正在講的那個獎圖的 WAY 寫出來——起筆在第一軸左側、跟著逐軸揭示前進（不會超過還沒亮的軸）、經過每個中獎格時加壓變粗、軸上有多格時另寫一筆細分枝、最後一軸後往上提筆飛白；寫完略淡讓獎圖演出透出，牌子換下一個獎圖時舊筆淡掉、新筆重寫。筆刷質感 `design/build_win_brush.py` → `static/assets/sprites/jadeWin/brush.png`（`jadeWinBrush`）。底下的牌：落下 0.33s 1→1.12→1、每次換獎圖圖示＋文字 0.25s 脈衝、木牌只 1→1.02，文字加上該獎圖的金額（`N WAYS  $x`）。
+- **獎圖**：低獎 A K Q J 10 也改 Blender 演出（`acts_jade.py` 的 `jade_low`；字母當印章木塊：底板受壓→字母彈出轉一圈看得到刻邊厚度→落回擠壓、底下濺出墨點→小跳傾斜→回原位；待機＝按壓＋小跳傾斜）。字母來源用 `jadeMesh/l*_subject.png`。一鍵 `python wp/tools/blender-fx/build_putt_saucer_acts.py <暫存> --only jade` 現在出 11 個獎圖（win＋idle）。Symbol.svelte 不用改（有圖集就自動用，停輪反應也一併換成 Blender 待機）。
+- **人物**：`design/acting_library.mjs` 第二批 6 支（不舉手）：chuckle 竊笑、doubleTake 二次回頭、rubHands 搓手、proudNod 挺胸點頭、breathe 深呼吸、shuffle 踏步換腳；新增 `FACE_SEQ` 讓表情跟著身體變（轉頭時眨眼、打瞌睡半閉眼→閉眼→驚醒、竊笑在大笑 1/2/3 間開合、嘆氣先吸氣再半閉眼）。Mascot 袋子：待機加 shuffle/breathe/doubleTake/rubHands，小獎加 proudNod/chuckle，中獎加 chuckle/rubHands，計量升階一半機率搓手。mascotMix 補混合時間。逐格檢查 `node design/render_acting_sheet.mjs <out.png> sushiMaster <move...>`。
+- **大獎**：移植飛碟 11-06 的逐級升階——數字依數學門檻（15/30/50/100×、封頂）爬 BIG→SUPER→MEGA→EPIC→MAX，每到一級牌子後拉再重砸、字標重新蓋上並濺茶、震動、播該級號角（bookEventHandlerMap 不再一開始就播最終級號角）；落地後字標 1↔1.06、牌子 1↔1.015 錯相呼吸；金額數完 1→1.3→1 脈衝。FG 結算：TOTAL WIN 字標蓋上（1.4→1）後呼吸、總額落定時脈衝。FG 開場（倒茶＋蓋章）維持 10-17 版。
+- 備份：design/source/_before_20261123/（acting_library_v1、兩個骨架 _v2、Win/WinWays/Mascot _v2、bookEventHandlerMap_v1、FreeSpinOutro）。
+
+## 2026-11-23 第三輪：2D Spine 感（Claude；使用者：獎圖與人物要做出 2D Spine 的效果、停輪沒得分也要擺大一點）
+- **獎圖**：`acts_jade.py` 新增 `jd_deform`——每個獎圖的零件動作做完後，整張畫再過一條「骨架鏈」：底部固定、越往上越彎也越晚（follow-through），加上以底部為軸的擠壓伸展（保體積）。燈籠是吊著的，鏈從掛鉤往下。勝利：預備壓扁→拉長→三次衰減擺動；待機（＝每格停輪反應，不論有沒有中）：落地壓扁 0.86→回彈 1.09→頂端 ±8° 的衰減擺動。金猴圓章（硬金幣）只用 0.45–0.6 倍。低獎字母改成 24×24 網格一起彎；字母待機的深度不得低於 0（否則跑到底板後面不見）。舊版 `design/source/_before_20261123/acts_jade_v2.py`。
+- **人物**：新 `design/spine_squash_pass.mjs`（在 acting_library 之後跑，冪等：讀 `design/source/cast_prepass/<cast>.json`，第一次自動備份；改了 acting_library 要刪掉那份再跑）。用 spine-core 對每支動作 30fps 取樣，依 hip 上下速度/加速度/高度與身體轉速自動算 torso 擠壓伸展（起跳前蹲扁、上升拉長、落地壓扁、轉身快拉長，scaleX＝1/√scaleY），待機加胸口呼吸 ±2.2%、期待循環 ±1.4%；頭部加 3 格延遲跟隨；root 傾身 ×1.2、頭 ×1.2。手臂、腿、pour/throwit/flutter 不動。flinch 擠壓減半（不然軀幹網格被壓到 46%）。check_cast_flow 全過、audit_rig 兩隻 0。
+- **第四輪（使用者：獎圖動作再大一點）**：`acts_jade.py` 鏈擺動 ×1.6、擠壓伸展 ×1.35、各圖零件動作 ×1.3（`JELLY_BEND_GAIN / JELLY_SQ_GAIN / PART_GAIN`）。擺幅超出 1.25 格的待機畫格 → 茶樓待機也改 1.5 格（build 腳本 `idle_view`、SymbolFlipWin `VIEW = 1.5`）。茶壺茶柱在畫格底邊前收細，不會被切成直線。所有 win/idle 畫格逐張檢查不碰邊。舊版 `design/source/_before_20261123/acts_jade_v3.py`。

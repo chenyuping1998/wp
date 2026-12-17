@@ -1,4 +1,27 @@
 export default {
+	// anticipation column and big-win backdrop in this game's theme, rendered in Blender (render_feature_fx.py)
+	// symbol win overlays rendered in Blender (render_overlay_fx.py), drawn over the mesh acts
+	symOverlayH1: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_h1.webp', import.meta.url).href, preload: true },
+	symOverlayH2: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_h2.webp', import.meta.url).href, preload: true },
+	symOverlayH3: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_h3.webp', import.meta.url).href, preload: true },
+	symOverlayH4: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_h4.webp', import.meta.url).href, preload: true },
+	symOverlayW: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_w.webp', import.meta.url).href, preload: true },
+	symOverlayS: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/overlay_s.webp', import.meta.url).href, preload: true },
+	// symbol win acts built in Blender from the symbol layers (render_acts.py GoBananeon / GoBanalchemy)
+	symWinH1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h1_win.webp', import.meta.url).href, preload: true },
+	symWinH2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h2_win.webp', import.meta.url).href, preload: true },
+	symWinH3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h3_win.webp', import.meta.url).href, preload: true },
+	symWinH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_win.webp', import.meta.url).href, preload: true },
+	symWinW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_win.webp', import.meta.url).href, preload: true },
+	symWinS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_win.webp', import.meta.url).href, preload: true },
+	symWinL1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l1_win.webp', import.meta.url).href, preload: true },
+	symWinL2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l2_win.webp', import.meta.url).href, preload: true },
+	symWinL3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l3_win.webp', import.meta.url).href, preload: true },
+	symWinL4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l4_win.webp', import.meta.url).href, preload: true },
+	symWinL5: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l5_win.webp', import.meta.url).href, preload: true },
+	fxTease: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/fx_tease.webp', import.meta.url).href, preload: true },
+	neonRain: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/rain.webp', import.meta.url).href, preload: true },
+	fxBigWin: { type: 'sprite', src: new URL('../../assets/sprites/blenderFx/fx_bigwin.webp', import.meta.url).href, preload: true },
 	explosion: {
 		type: 'spine',
 		src: {
@@ -534,6 +557,7 @@ export default {
 	},
 	// Expanding wild: monkey eats a banana and grows to fill the reel
 	// Go Bananas jungle backgrounds (SVG-generated ??see design/generate_art.mjs)
+	loadingHero: { type: 'sprite', src: new URL('../../assets/sprites/neonLoading/poster_hero.webp', import.meta.url).href, preload: true },
 	gbBgBase: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/goBananasBackground/bg_base.png', import.meta.url).href,

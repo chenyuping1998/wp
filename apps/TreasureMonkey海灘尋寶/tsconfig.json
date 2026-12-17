@@ -1,6 +1,0 @@
-{
-	"extends": "./.svelte-kit/tsconfig.json",
-	"compilerOptions": { "strict": true, "allowJs": true, "checkJs": false, "resolveJsonModule": true, "esModuleInterop": true, "skipLibCheck": true, "allowImportingTsExtensions": true },
-	"include": ["src/**/*.ts", "src/**/*.svelte"],
-	"exclude": ["dist", "build", "node_modules", "design", "static", "src/stories"]
-}

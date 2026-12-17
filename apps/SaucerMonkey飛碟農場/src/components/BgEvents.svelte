@@ -13,7 +13,6 @@
 	 */
 	import { Container, Graphics, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import { mothershipDy } from '../game/meshWin/bgProps';
@@ -23,6 +22,7 @@
 
 	type Props = {
 		scene: 'base' | 'feature';
+		clock: number;
 		/** the background sprite's box this frame */
 		x: number;
 		y: number;
@@ -32,10 +32,10 @@
 	const props: Props = $props();
 	const context = getContext();
 
-	let t = $state(0);
+	const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const t = $derived(reduced ? 0 : props.clock);
 	let bigAt = $state(-1e9);
 	let handled = false;
-	const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const mine = () => context.stateGame.gameType === (props.scene === 'base' ? 'basegame' : 'freegame');
 	context.eventEmitter.subscribeOnMount({
 		winShow: () => (handled = false),
@@ -46,25 +46,16 @@
 			bigAt = t;
 		},
 	});
-	onMount(() => {
-		let raf = 0;
-		const start = performance.now();
-		const tick = (now: number) => {
-			t = reduced ? 0 : (now - start) / 1000;
-			raf = requestAnimationFrame(tick);
-		};
-		raf = requestAnimationFrame(tick);
-		return () => cancelAnimationFrame(raf);
-	});
 
 	const u = $derived(t - bigAt);
-	const craft = $derived(craftAt(u));
+	const portrait = $derived(context.stateLayoutDerived.canvasSizes().height > context.stateLayoutDerived.canvasSizes().width);
+	const craft = $derived(craftAt(u, portrait ? 1080 : 1690));
 	const cow = $derived(cowAt(u, craft));
 
 	const drawGround = (g: PixiGraphics) => {
 		g.clear();
 		drawMist(g, t);
-		if (props.scene === 'feature') drawMothership(g, t, mothershipDy(t * 1000));
+		if (props.scene === 'feature') drawMothership(g, t, mothershipDy(props.clock * 1000));
 	};
 	const drawSky = (g: PixiGraphics) => {
 		g.clear();

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "血月伯爵",
-  "status": "reference-demo",
+  "status": "balanced",
   "sourceGame": "GoBoomana",
   "board": {
     "columns": 6,
@@ -455,7 +455,7 @@
       100
     ],
     "7": [
-      5,
+      10,
       10,
       20,
       50
@@ -486,18 +486,25 @@
   },
   "modes": {
     "base": {
-      "cost": 1
+      "cost": 1,
+      "rtp": 0.96
     },
     "chance_fg": {
-      "cost": 50
+      "cost": 50,
+      "rtp": 0.96
     },
     "fg": {
-      "cost": 100
+      "cost": 100,
+      "rtp": 0.96
     },
     "super_fg": {
-      "cost": 200
+      "cost": 200,
+      "rtp": 0.96
     }
   },
+  "rtp": 0.96,
+  "wincap": 10000,
+  "chanceFgEntry": 0.5,
   "freeGame": {
     "startSpins": 6,
     "pointsPerStage": 12,
@@ -511,49 +518,11 @@
       12
     ],
     "usesPostSpinStageForPayout": true,
-    "addsSpinsAfterMultiplierCap": true
-  },
-  "demoProbabilities": {
-    "barSizeWeights": [
-      76,
-      20,
-      2,
-      1,
-      0.7,
-      0.3
-    ],
-    "baseSymbolWeights": [
-      5,
-      5,
-      5,
-      5,
-      20,
-      20,
-      20,
-      20,
-      0.7
-    ],
-    "freeSymbolWeights": [
-      10,
-      10,
-      10,
-      10,
-      15,
-      15,
-      15,
-      15,
-      0.7
-    ],
-    "baseWildTrigger": 0.28,
-    "baseTileSuccess": 0.15,
-    "freeTileSuccess": 0.055,
-    "superTileSuccess": 0.09,
-    "chanceFgEntry": 0.5,
-    "wildVariantSelection": "uniform independent demo choice; original condition unknown"
+    "addsSpinsAfterMultiplierCap": true,
+    "superFg": "same free game, higher WILD conversion chance"
   },
   "limitations": [
     "BONUS 8 is excluded",
-    "Original probabilities are unknown",
-    "0.05x payouts are retained; current Stake SDK 0.1x preflight may fail"
+    "Original strips/probabilities unknown: board model ported from SprayMonkey"
   ]
 }

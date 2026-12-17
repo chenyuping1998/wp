@@ -14,7 +14,8 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Graphics, Container } from 'pixi-svelte';
+	import { BaseSprite, Graphics, Container, Sprite } from 'pixi-svelte';
+	import { CAST, castEase, castSmoke } from '../game/castFx';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { waitForTimeout } from 'utils-shared/wait';
 
@@ -229,6 +230,24 @@
 	// where the bomb(s) are, captured when the blast starts - by the swap the
 	// board no longer has them. In board coordinates, centre of the cell.
 	let origins = $state<{ x: number; y: number }[]>([]);
+	// THE CAST (castFx.ts): the energy off the gorilla's hand, carried across the board into each bomb, landing on
+	// the charge beat, in this blast's palette. Board-local start = his published hand point.
+	let castFrom = $state<{ x: number; y: number } | null>(null);
+	const castStream = $derived.by(() => {
+		if (!castFrom || !look || clock < CAST.launch - 70 || clock > CAST.arrive + CAST.fade) return [];
+		const out: { key: string; x: number; y: number; size: number; alpha: number; rot: number }[] = [];
+		origins.forEach((o, oi) => {
+			for (let k = 0; k < 5; k++) {
+				const u = Math.max(0, Math.min(1, (clock - (CAST.launch - 70) - k * 16) / (CAST.arrive - CAST.launch + 70)));
+				if (u <= 0) continue;
+				const e = castEase(u) * 0.35 + u * u * 0.65;
+				const after = Math.max(0, clock - CAST.arrive - k * 14);
+				out.push({ key: `${oi}-${k}`, x: castFrom!.x + (o.x - castFrom!.x) * e, y: castFrom!.y + (o.y - castFrom!.y) * e - Math.sin(Math.PI * e) * SYMBOL_SIZE * 0.4,
+					size: SYMBOL_SIZE * (0.55 + 0.45 * e) * (1 - 0.12 * k), alpha: Math.max(0, 1 - after / CAST.fade), rot: k + e * 2 });
+			}
+		});
+		return out;
+	});
 	const findDynamite = (covered: number[]) => {
 		const found: { x: number; y: number }[] = [];
 		for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) {
@@ -571,6 +590,10 @@
 	context.eventEmitter.subscribeOnMount({
 		reelBlast: async ({ reels: covered, symbols, full: isFull, level }) => {
 			const mine = ++generation;
+			{
+				const from = stateGame.mascotThrowOrigin, b = context.stateGameDerived.boardLayout();
+				castFrom = from ? { x: (from.x - b.x) / b.scale + b.pivot.x, y: (from.y - b.y) / b.scale + b.pivot.y } : null;
+			}
 			reels = covered;
 			origins = findDynamite(covered);
 			// sized before the clock starts, because draw() reads these
@@ -670,6 +693,12 @@
 		<Graphics {draw} />
 		<!-- the sprites over it: real-art shards, the soft pillar, the source
 		     lock and the copies flying into the refilled cells -->
+		{#if look}
+			{#each castStream as c (c.key)}
+				<BaseSprite texture={castSmoke()} anchor={0.5} x={c.x} y={c.y} width={c.size} height={c.size} rotation={c.rot} tint={look.sheath} alpha={c.alpha * 0.6} />
+				<Sprite key="fxGlow" anchor={0.5} x={c.x} y={c.y} width={c.size * 0.9} height={c.size * 0.9} tint={look.bolt} alpha={c.alpha * 0.55} blendMode="add" />
+			{/each}
+		{/if}
 		<BlastFx {plan} {clock} {beats} />
 	</Container>
 </BoardContainer>

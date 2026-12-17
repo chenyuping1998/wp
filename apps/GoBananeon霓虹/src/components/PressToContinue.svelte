@@ -33,7 +33,8 @@
 
 	const yPosition = $derived.by(() => {
 		if (props.position !== 'betweenBoardAndBottom') {
-			return context.stateLayoutDerived.mainLayout().height;
+			// a margin: it sat on the bottom edge of the canvas, its shadow cut off
+			return context.stateLayoutDerived.mainLayout().height - 22;
 		}
 		const board = context.stateGameDerived.boardLayout();
 		const main = context.stateLayoutDerived.mainLayout();

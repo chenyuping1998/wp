@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {fangArtVertex} from '../src/game/fangArtMotion.ts';
-import {fangLinePoints,pointOnTrail,fangWinHoldMs,fangTransitionPose} from '../src/game/fangPresentation.ts';
+import {fangLinePoints,pointOnTrail,fangWinHoldMs,fangTransitionPose,roundPayline} from '../src/game/fangPresentation.ts';
 const positions=[{reel:2,row:5},{reel:0,row:1},{reel:1,row:3},{reel:-1,row:1},{reel:3,row:6}];
 const paid=fangLinePoints(positions,5,118,.5,5);
 assert.equal(paid.length,3);assert.equal(paid.at(-1).x,295);
@@ -9,6 +9,11 @@ assert.equal(fangLinePoints([...positions,{reel:0,row:1}],5,118,.5,5).length,3);
 assert.deepEqual(pointOnTrail(paid,0),{...paid[0],angle:Math.atan2(236,118)});
 assert.equal(pointOnTrail(paid,1).x,paid.at(-1).x);
 assert.equal(pointOnTrail([],0),null);
+const elbow = [{x:0,y:0},{x:40,y:30},{x:80,y:0}];
+const round = roundPayline(elbow,8);
+assert.deepEqual([round[0],round.at(-1)],[elbow[0],elbow.at(-1)]);
+assert.ok(round.every((p,i)=>p.y<30&&(!i||p.x>round[i-1].x)));
+assert.deepEqual(roundPayline([elbow[0],elbow[1],elbow[1]],8),elbow.slice(0,2));
 for(const speed of [1,1.35,2])for(const stagger of [40,90])assert.ok(stagger+fangWinHoldMs(1500,speed,stagger)>=1500/speed);
 for(const width of [390,1280,2560]){
  const start=fangTransitionPose(0,width),end=fangTransitionPose(1,width);

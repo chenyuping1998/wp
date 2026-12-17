@@ -625,6 +625,19 @@ export const uiTheme = $state({
 	// owns how it fits each one. Undefined for every game that does not set it,
 	// which keeps the built-in layouts exactly as they were.
 	customLayout: undefined as Component<LayoutUiProps> | undefined,
+	// With customLayout: the game's bar also serves a replay the game has NOT taken
+	// over (stateReplay.enabled false), instead of the template's centred WIN/BET
+	// stack; the component then hides its own bet controls in 'replay' mode.
+	// False for every game that does not set it. (Ported from wp-alchemy for
+	// Spray Monkey, 2026-11-14.)
+	customLayoutOwnsReplay: false,
+
+	// compactBottom: a menu panel supplied by the game, drawn in place of the
+	// default column of round buttons while stateUi.menuOpen. It gets the menu
+	// button's x and the strip's top edge (main-layout units) and closes itself
+	// through `close`. Undefined keeps the built-in menu. (12-11, Gumbo Gusher-style
+	// panel for Saucer/Putt/Swing; each game's look stays in its own app.)
+	customMenu: undefined as Component<{ x: number; bottom: number; close: () => void }> | undefined,
 
 	// Portrait spin row: menu and Buy Bonus sit this far either side of centre
 	// (main-layout units). 470 was sized for the original round buttons; a larger
@@ -845,6 +858,10 @@ export const uiTheme = $state({
 	// fraction of the standard box height. A game with a cast member standing in
 	// the left band moves it down over the figure's legs instead of its chest.
 	buyBonusYFraction: 0.46,
+	// compactBottom only: sideways nudge of that plate off the left band's centre
+	// line, in layout units (+ = towards the board). Lets a game clear a painted
+	// prop in the band without moving the whole column.
+	buyBonusRailOffsetX: 0,
 });
 
 export type UiTheme = typeof uiTheme;

@@ -127,6 +127,7 @@
 	<!-- between the resting tiles and the winning ones: see WinScrim -->
 	<BoardContainer>
 		<WinScrim />
+		<!-- IdleSheen (a white highlight sweeping resting symbols) removed 2026-11-14 at the user's request -->
 	</BoardContainer>
 
 	<BoardContext animate={true}>

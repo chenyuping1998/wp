@@ -81,24 +81,24 @@ export const drawBats = (g: Graphics, t: number) => {
 export type Craft = { x: number; y: number; tilt: number; visible: boolean };
 export type CowPose = { x: number; y: number; rot: number; scale: number; visible: boolean };
 // over the lower half of the moon, and high enough that the beam ends above the mascot's helmet on desktop
-const HOVER: [number, number] = [1690, 172];
+const HOVER_Y = 172;
 const BELLY = 52; // from the craft sprite's centre to its belly, plate px
 
 /** u: seconds since the big win */
-export const craftAt = (u: number): Craft => {
+export const craftAt = (u: number, hoverX = 1690): Craft => {
 	if (u < 0 || u > ABDUCTION_S) return { x: 0, y: 0, tilt: 0, visible: false };
 	const bob = 5 * Math.sin(u * 4.4);
 	if (u < 1) {
 		// swooping in from the right, banked, settling level
 		const k = out3(u);
-		return { x: 2120 + (HOVER[0] - 2120) * k, y: 330 + (HOVER[1] - 330) * k + bob * k, tilt: -0.32 * (1 - k) + 0.05 * Math.sin(k * Math.PI), visible: true };
+		return { x: hoverX + 430 * (1 - k), y: 330 + (HOVER_Y - 330) * k + bob * k, tilt: -0.32 * (1 - k) + 0.05 * Math.sin(k * Math.PI), visible: true };
 	}
-	if (u < 3.05) return { x: HOVER[0], y: HOVER[1] + bob, tilt: 0.03 * Math.sin(u * 3), visible: true };
+	if (u < 3.05) return { x: hoverX, y: HOVER_Y + bob, tilt: 0.03 * Math.sin(u * 3), visible: true };
 	// a dip, then gone up and away to the left
 	const v = (u - 3.05) / 0.9;
 	const dip = Math.sin(Math.PI * clamp(v / 0.3)) * 12 * (v < 0.3 ? 1 : 0);
 	const go = in2((v - 0.25) / 0.75);
-	return { x: HOVER[0] - 340 * go, y: HOVER[1] + bob + dip - 460 * go, tilt: 0.28 * go, visible: v < 1 };
+	return { x: hoverX - 340 * go, y: HOVER_Y + bob + dip - 460 * go, tilt: 0.28 * go, visible: v < 1 };
 };
 export const beamLength = (u: number) => (u < 0 || u > 2.95 ? 0 : 128 * (u < 2.7 ? 1 : 1 - ease((u - 2.7) / 0.25)));
 export const cowAt = (u: number, craft: Craft): CowPose => {
@@ -145,31 +145,43 @@ export const drawAbductionFx = (g: Graphics, u: number, craft: Craft) => {
 const PORTS: [number, number, number, number][] = [[617, 155, 27, 8], [763, 185, 24, 7], [1162, 185, 24, 7], [1309, 153, 27, 8], [1135, 107, 33, 10], [795, 109, 33, 10]];
 const CIRCLE = { x: 970, y: 468, rx: 290, ry: 43 };
 const BEAM = { x: 957, top: 200, bottom: 452, wTop: 40, wBot: 108 };
+// The ports charge first, then the beam falls and the ground answers.
+const MACHINE_CYCLE = 7.2;
+const machineTime = (t: number) => ((t % MACHINE_CYCLE) + MACHINE_CYCLE) % MACHINE_CYCLE;
+export const mothershipCharge = (t: number) => {
+	const u = machineTime(t);
+	return ease((u - 0.55) / 1.1) * (1 - ease((u - 3.25) / 1.5));
+};
+
 /** dy: the hull's hover now (bgProps mothershipDy), so the lit ports ride it */
 export const drawMothership = (g: Graphics, t: number, dy: number) => {
 	// the chase: the painted ports are all lit, so the chase is made by putting the ports OUT — the dark ones
 	// are the hull's purple over the glass — with one lit hard (a cream core) and the one behind it dimming
-	const step = t / 0.18;
+	const local = machineTime(t);
+	const charge = mothershipCharge(t);
+	const step = local / 0.27;
 	PORTS.forEach(([x, y, rx, ry], i) => {
 		const behind = (((step - i) % PORTS.length) + PORTS.length) % PORTS.length;
-		const k = behind < 1 ? 1 : behind < 2 ? 0.45 : 0;
+		const k = charge * (1 - ease(behind / 2));
 		if (k < 1) g.ellipse(x, y + dy, rx * 0.92, ry * 0.92).fill({ color: 0x2c1d4e, alpha: 0.55 * (1 - k) });
-		if (k > 0.9) {
-			g.ellipse(x, y + dy, rx * 1.05, ry * 1.05).stroke({ width: 3, color: CREAM });
-			g.ellipse(x, y + dy - ry * 0.1, rx * 0.55, ry * 0.45).fill(CREAM);
+		if (k > 0.12) {
+			g.ellipse(x, y + dy, rx * 1.05, ry * 1.05).stroke({ width: 2, color: CREAM, alpha: k * 0.75 });
+			g.ellipse(x, y + dy - ry * 0.1, rx * 0.55, ry * 0.45).fill({ color: CREAM, alpha: k });
 		}
 	});
-	// scan lines climbing the beam
-	for (let i = 0; i < 4; i++) {
-		const v = 1 - ((t * 0.55 + i / 4) % 1), y = BEAM.top + dy * (1 - v) + (BEAM.bottom - BEAM.top) * v, half = BEAM.wTop + (BEAM.wBot - BEAM.wTop) * v;
-		g.moveTo(BEAM.x - half + 6, y).lineTo(BEAM.x + half - 6, y).stroke({ width: 3, color: CREAM, alpha: 0.35 + 0.4 * (1 - v) });
+	// Scans descend from the hull with the charge.
+	for (let i = 0; i < 3 && charge > 0; i++) {
+		const v = (local * 0.75 + i / 3) % 1, y = BEAM.top + dy * (1 - v) + (BEAM.bottom - BEAM.top) * v, half = BEAM.wTop + (BEAM.wBot - BEAM.wTop) * v;
+		g.moveTo(BEAM.x - half + 6, y).lineTo(BEAM.x + half - 6, y).stroke({ width: 3, color: CREAM, alpha: charge * 0.47 * Math.sin(Math.PI * v) });
 	}
 	// a lit ring running out across the crop circle, dashed like the print's own rings, every 2.4 s
-	const u = (t % 2.4) / 2.4, r = 0.12 + 0.88 * u, width = 5 * (1 - u) + 0.5;
+	const u = (local - 2.0) / 1.5;
+	if (u <= 0 || u >= 1) return;
+	const r = 0.12 + 0.88 * out3(u), width = 3 * (1 - u) + 0.5;
 	for (let i = 0; i < 18; i++) {
 		const a0 = (i / 18) * Math.PI * 2 + t * 0.3, a1 = a0 + (Math.PI * 2 / 18) * 0.6;
 		g.moveTo(CIRCLE.x + Math.cos(a0) * CIRCLE.rx * r, CIRCLE.y + Math.sin(a0) * CIRCLE.ry * r);
 		for (let k = 1; k <= 4; k++) { const a = a0 + ((a1 - a0) * k) / 4; g.lineTo(CIRCLE.x + Math.cos(a) * CIRCLE.rx * r, CIRCLE.y + Math.sin(a) * CIRCLE.ry * r); }
-		g.stroke({ width: width + 1, color: CREAM, alpha: 0.95 });
+		g.stroke({ width: width + 1, color: CREAM, alpha: 0.68 * Math.sin(Math.PI * u) });
 	}
 };

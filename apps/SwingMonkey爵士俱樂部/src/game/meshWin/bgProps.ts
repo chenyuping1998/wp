@@ -349,12 +349,9 @@ const drape = (name: string, rect: Rect, shape: Point[], period: number, phase: 
 	);
 };
 
-/** the club: the curtain's tassel, the cymbal, the palm and the valances */
-const BG_TASSEL = sway('tassel', [1100, 338, 1216, 572], [1158, 342], oct(1116, 356, 1200, 553), 'hang', 4100, 0.4, 2);
-const BG_CYMBAL = sway('cymbal', [222, 398, 426, 482], [323, 442], oct(234, 412, 412, 470), 'spin', 2600, 1.1, 1.6);
+/** The club props visible beside the reels. */
 const BG_CLUB_PALM = sway('clubPalm', [1745, 228, 1920, 558], [1850, 545], oct(1763, 244, 1920, 544), 'stand', 4700, 2.3, 0.7);
-const BG_VALANCEL = drape('valanceL', [195, 0, 482, 116], oct(206, 0, 469, 103), 4600, 0.8, 4.2);
-const BG_VALANCEC = drape('valanceC', [810, 0, 1142, 126], oct(825, 0, 1125, 113), 5100, 2.4, 4.2);
+const BG_VALANCEL = drape('valanceL', [195, 0, 482, 116], oct(206, 0, 469, 103), 4600, 0.8, 6.0);
 
 /** Broad velvet folds, with all four edges pinned to the original plate. */
 const velvet = (name: string, rect: Rect, phase: number) => {
@@ -370,17 +367,19 @@ const velvet = (name: string, rect: Rect, phase: number) => {
 		const pose = restPose(rig);
 		for (let i = 0; i < 3; i++) {
 			const b = bone(rig, pose, `${name}${i}`);
-			const wave = Math.sin(env.t / 1800 - i * 0.8 + phase);
-			const answer = gust(env, 0.65, 0.9) * 2 + (env.beat ?? 0) * (i % 2 ? -1 : 1);
-			b.dx = 5.5 * wave + 2 * answer;
-			b.dy = 1.8 * Math.sin(env.t / 2200 - i * 0.65 + phase);
+			const wave = Math.sin(env.t / 1120 - i * 0.85 + phase);
+			const answer = 6 * gust(env, 0.58, 0.9) + 3 * (env.beat ?? 0) * (i % 2 ? -1 : 1);
+			b.dx = 12 * wave + answer;
+			b.dy = 4.2 * Math.sin(env.t / 1540 - i * 0.7 + phase);
 		}
 		return pose;
 	}, 5);
 };
 const BG_VELVET_R = velvet('velvetR', [1230, 25, 1650, 700], 0.6);
-const BG_VELVET_L = velvet('velvetL', [222, 130, 328, 390], 2.1);
-export const BG_PROPS: BgPropSpec[] = [BG_VELVET_R, BG_VELVET_L, BG_TASSEL, BG_CYMBAL, BG_CLUB_PALM, BG_VALANCEL, BG_VALANCEC];
+const BG_VELVET_L = velvet('velvetL', [173, 117, 453, 398], 2.1);
+// The cymbal's sway is gone (2026-12-05): the band corner is drawn now (was components/BandAct.svelte; 2026-12-12 replaced by ClubProps.svelte) and the plate
+// under it has no kit left to sway.
+export const BG_PROPS: BgPropSpec[] = [BG_VELVET_R, BG_VELVET_L, BG_CLUB_PALM, BG_VALANCEL];
 
 // set from the measured limits
 const SWAY_DEG = 1.6;

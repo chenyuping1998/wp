@@ -1,0 +1,23 @@
+{
+  "name": "fjord-haul",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 3096",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3096",
+    "test": "node --test test/round.test.js",
+    "math:build": "node math/build.mjs",
+    "math:verify": "node math/verify.mjs"
+  },
+  "devDependencies": {
+    "config-svelte": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "5.0.3"
+  },
+  "dependencies": {
+    "svelte": "5.20.5",
+    "vite": "6.2.0",
+    "@sveltejs/kit": "2.17.3"
+  }
+}

@@ -126,6 +126,18 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
+// The ways and collection payouts can each have a setWin in the same spin.
+// Save the cast's reaction for the highest payout, or for the feature entrance.
+const isCastWinCue = (win: BookEventOfType<'setWin'>, bookEvents: BookEvent[]) => {
+	for (let i = bookEvents.indexOf(win) + 1; i < bookEvents.length; i++) {
+		const next = bookEvents[i];
+		if (next.type === 'reveal' || next.type === 'freeSpinEnd') break;
+		if (next.type === 'freeSpinTrigger') return false;
+		if (next.type === 'setWin' && next.amount > 0 && next.winLevel >= win.winLevel) return false;
+	}
+	return win.amount > 0;
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
@@ -291,7 +303,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	// carries the spin's total.
 	collect: async (bookEvent: BookEventOfType<'collect'>) => {
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
+		eventEmitter.broadcast({ type: 'backgroundWin', amount: bookEvent.amount });
 		await eventEmitter.broadcastAsync({
 			type: 'banditCollect',
 			// reveal positions carry a padding row on top; the math's do not
@@ -400,9 +412,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await eventEmitter.broadcastAsync({ type: 'drawerUnfold' });
 		eventEmitter.broadcast({ type: 'drawerButtonHide' });
 	},
-	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
+	setWin: async (bookEvent: BookEventOfType<'setWin'>, { bookEvents }) => {
 		const winLevelData = winLevelMap[bookEvent.winLevel as WinLevel];
 		eventEmitter.broadcast({ type: 'backgroundWin', amount: bookEvent.amount });
+		if (isCastWinCue(bookEvent, bookEvents)) {
+			eventEmitter.broadcast({ type: 'mascotWin', winLevelData });
+		}
 
 		eventEmitter.broadcast({ type: 'winShow' });
 		winLevelSoundsPlay({ winLevelData, tierFanfare: false });

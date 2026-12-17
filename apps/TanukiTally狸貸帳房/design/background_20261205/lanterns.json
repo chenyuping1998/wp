@@ -1,0 +1,50 @@
+{
+ "tkLantern1": {
+  "pivot": [
+   67.8,
+   397.3
+  ],
+  "len": 168.8,
+  "aspect": 1.6333
+ },
+ "tkLantern2": {
+  "pivot": [
+   133.2,
+   423.7
+  ],
+  "len": 151.6,
+  "aspect": 1.5349
+ },
+ "tkLantern3": {
+  "pivot": [
+   196.4,
+   447.8
+  ],
+  "len": 135.5,
+  "aspect": 1.439
+ },
+ "tkLantern4": {
+  "pivot": [
+   234.3,
+   325.0
+  ],
+  "len": 68.9,
+  "aspect": 1.4286
+ },
+ "tkLantern5": {
+  "pivot": [
+   283.6,
+   353.7
+  ],
+  "len": 59.7,
+  "aspect": 1.4444
+ },
+ "tkLantern6": {
+  "pivot": [
+   321.5,
+   373.2
+  ],
+  "len": 56.3,
+  "aspect": 1.6333
+ }
+}

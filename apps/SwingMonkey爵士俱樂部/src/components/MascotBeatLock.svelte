@@ -13,10 +13,9 @@
 	 *   - jazzGroove runs at the band's tempo with each downstroke (the peak of
 	 *     its authored beat) on a heard beat.
 	 *
-	 * A NEW entry is seated straight onto the grid while it is still inside its
-	 * 0.16 s mix-in (the seat is hidden by the crossfade); after that only its
-	 * speed is nudged (at most ±25%). Anything else (cheer, chestbeat, bow, …) is
-	 * left alone, and with no music running nothing is touched.
+	 * The idle loop can take its bar phase during mix-in. A conducting phrase
+	 * always starts on its first pose, so it keeps the wind-up and first step.
+	 * Changes in playback speed are eased as the band and pose fall into phase.
 	 */
 	import { getContextSpine } from 'pixi-svelte';
 	import { onMount } from 'svelte';
@@ -30,16 +29,21 @@
 	const GROOVE_PEAK = GROOVE_BEAT / 4;
 	const GAIN = 1.2; // speed correction per second of phase error
 	const MAX_NUDGE = 0.25;
+	const SPEED_EASE_SECONDS = 0.10;
 
 	const seated = new WeakSet<object>();
 	const wrap = (v: number, span: number) => ((v % span) + span) % span;
 
-	const lock = () => {
-		const beats = beatsHeard();
-		if (beats < 0) return;
+	const lock = (dt: number) => {
 		const entry = spine.state.tracks[0];
 		const name = entry?.animation?.name;
-		if (!entry || !name) return;
+		if (!entry || (name !== 'jazzIdle' && name !== 'jazzGroove')) return;
+		const blend = 1 - Math.exp(-dt / SPEED_EASE_SECONDS);
+		const beats = beatsHeard();
+		if (beats < 0) {
+			entry.timeScale += (1 - entry.timeScale) * blend;
+			return;
+		}
 		const beatS = 60 / musicBpm();
 		let tempo: number, span: number, want: number;
 		if (name === 'jazzIdle') {
@@ -48,28 +52,29 @@
 			tempo = length / (n * beatS);
 			span = length;
 			want = (wrap(beats, n) / n) * length;
-		} else if (name === 'jazzGroove') {
+		} else {
 			tempo = GROOVE_BEAT / beatS;
 			span = GROOVE_BEAT;
 			want = GROOVE_PEAK + wrap(beats, 1) * GROOVE_BEAT;
-		} else return;
-		const now = wrap(entry.trackTime, span);
-		const error = wrap(want - now + span / 2, span) - span / 2;
+		}
 		if (!seated.has(entry)) {
 			seated.add(entry);
-			if (entry.trackTime < 0.2) {
-				entry.trackTime = Math.max(0, entry.trackTime + error);
-				entry.timeScale = tempo;
-				return;
+			if (name === 'jazzIdle' && entry.mixingFrom && entry.mixTime < Math.min(0.035, entry.mixDuration * 0.25)) {
+				entry.trackTime = want;
 			}
 		}
-		entry.timeScale = tempo * (1 + Math.max(-MAX_NUDGE, Math.min(MAX_NUDGE, GAIN * error)));
+		const now = wrap(entry.trackTime, span);
+		const error = wrap(want - now + span / 2, span) - span / 2;
+		const target = tempo * (1 + Math.max(-MAX_NUDGE, Math.min(MAX_NUDGE, GAIN * error)));
+		entry.timeScale += (target - entry.timeScale) * blend;
 	};
 
 	onMount(() => {
 		let raf = 0;
-		const tick = () => {
-			lock();
+		let last = performance.now();
+		const tick = (now: number) => {
+			lock(Math.min(0.05, Math.max(0, (now - last) / 1000)));
+			last = now;
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);

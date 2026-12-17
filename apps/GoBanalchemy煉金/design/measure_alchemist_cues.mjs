@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = path.resolve(app, '../../node_modules/.pnpm');
-const core = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@'));
+// the skeleton is Spine 4.2: take that runtime (the store now also holds 4.1 and 4.3, and 4.1 sorted first)
+const core = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@4.2.'));
 const {
 	TextureAtlas,
 	AtlasAttachmentLoader,

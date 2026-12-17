@@ -398,7 +398,7 @@
 
 			flash.alpha = pose.flash;
 
-			sheen.visible = pose.sheen >= 0;
+			sheen.visible = false; // the white sweep was removed (2026-11-15), as in Fang
 			if (sheen.visible) {
 				sheenPositions.set(positions);
 				sheenGeometry.getBuffer('aPosition').update();

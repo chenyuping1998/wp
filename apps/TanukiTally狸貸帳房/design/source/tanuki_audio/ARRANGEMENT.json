@@ -1,0 +1,667 @@
+{
+ "theme": "Edo counting house at night",
+ "key": "G yo (G A C D E)",
+ "policy": "original arrangement from recordings only (VCSL / VSCO-2-CE CC0, Kenney CC0, bigsoundbank CC0, Lumina recipe renders of CC0 recordings); no oscillators",
+ "tempos": {
+  "base": 96,
+  "bonus": 126
+ },
+ "files": {
+  "ui_hover": {
+   "seconds": 0.06,
+   "loop": false,
+   "recordings": [
+    "lay",
+    "woodL"
+   ]
+  },
+  "ui_press": {
+   "seconds": 0.14,
+   "loop": false,
+   "recordings": [
+    "lay",
+    "woodL"
+   ]
+  },
+  "ui_press_spin": {
+   "seconds": 0.32,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "woodM"
+   ]
+  },
+  "reel_stop_1": {
+   "seconds": 0.22,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "shime",
+    "woodM"
+   ]
+  },
+  "reel_stop_2": {
+   "seconds": 0.22,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "shime",
+    "woodM"
+   ]
+  },
+  "reel_stop_3": {
+   "seconds": 0.22,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "shime",
+    "woodM"
+   ]
+  },
+  "reel_stop_4": {
+   "seconds": 0.22,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "shime",
+    "woodM"
+   ]
+  },
+  "reel_stop_5": {
+   "seconds": 0.22,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "shime",
+    "woodM"
+   ]
+  },
+  "coin_land_a": {
+   "seconds": 0.3,
+   "loop": false,
+   "recordings": [
+    "chips",
+    "coinchime",
+    "woodL"
+   ]
+  },
+  "coin_in_a": {
+   "seconds": 0.25,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "lay"
+   ]
+  },
+  "coin_land_b": {
+   "seconds": 0.3,
+   "loop": false,
+   "recordings": [
+    "chips",
+    "coinchime",
+    "metal"
+   ]
+  },
+  "coin_in_b": {
+   "seconds": 0.25,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "lay"
+   ]
+  },
+  "coin_land_c": {
+   "seconds": 0.3,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "chips",
+    "coinchime"
+   ]
+  },
+  "coin_in_c": {
+   "seconds": 0.25,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "lay"
+   ]
+  },
+  "coin_drop": {
+   "seconds": 0.3,
+   "loop": false,
+   "recordings": [
+    "stack",
+    "woodL"
+   ]
+  },
+  "coin_upgrade": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinchime",
+    "koto"
+   ]
+  },
+  "ore_land": {
+   "seconds": 0.28,
+   "loop": false,
+   "recordings": [
+    "coinchime",
+    "koto",
+    "woodL"
+   ]
+  },
+  "ore_flip": {
+   "seconds": 0.75,
+   "loop": false,
+   "recordings": [
+    "abacus",
+    "koto"
+   ]
+  },
+  "ore_prize": {
+   "seconds": 1.09,
+   "loop": false,
+   "recordings": [
+    "coinpile",
+    "kane",
+    "koto"
+   ]
+  },
+  "sack_land": {
+   "seconds": 0.52,
+   "loop": false,
+   "recordings": [
+    "chips",
+    "dum",
+    "koto",
+    "pouch"
+   ]
+  },
+  "sack_land_bonus": {
+   "seconds": 1.6,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinpile",
+    "koto",
+    "pouch",
+    "timp"
+   ]
+  },
+  "sack_forecast": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "pouch"
+   ]
+  },
+  "sack_cinch": {
+   "seconds": 0.7,
+   "loop": false,
+   "recordings": [
+    "chips",
+    "cloth",
+    "koto"
+   ]
+  },
+  "sack_collect": {
+   "seconds": 0.6,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "purse"
+   ]
+  },
+  "dynamite_land_1": {
+   "seconds": 0.9,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "hearth",
+    "kane",
+    "timp",
+    "woodM"
+   ]
+  },
+  "dynamite_land_2": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "hearth",
+    "kane",
+    "timp",
+    "woodM"
+   ]
+  },
+  "dynamite_land_3": {
+   "seconds": 1.3,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "hearth",
+    "kane",
+    "timp",
+    "woodM"
+   ]
+  },
+  "fuse_light": {
+   "seconds": 1.3,
+   "loop": false,
+   "recordings": [
+    "hearth",
+    "woodL"
+   ]
+  },
+  "tease_loop": {
+   "seconds": 2.0,
+   "loop": true,
+   "recordings": [
+    "koto",
+    "shaku",
+    "shime"
+   ]
+  },
+  "spark_fly": {
+   "seconds": 0.84,
+   "loop": false,
+   "recordings": [
+    "hearth",
+    "shaku"
+   ]
+  },
+  "spark_hit": {
+   "seconds": 1.5,
+   "loop": false,
+   "recordings": [
+    "boom",
+    "chime",
+    "hearth",
+    "timp"
+   ]
+  },
+  "rock_blast": {
+   "seconds": 2.0,
+   "loop": false,
+   "recordings": [
+    "boom",
+    "chime",
+    "hearth",
+    "kane",
+    "odaiko",
+    "shaku",
+    "timp"
+   ]
+  },
+  "bonus_trigger": {
+   "seconds": 3.17,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "timp",
+    "woodM"
+   ]
+  },
+  "key_fly": {
+   "seconds": 0.85,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "cloth"
+   ]
+  },
+  "line_win": {
+   "seconds": 0.9,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "lay"
+   ]
+  },
+  "transition_in": {
+   "seconds": 6.5,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "cloth",
+    "kane",
+    "odaiko",
+    "shaku",
+    "shime",
+    "timp",
+    "wipe",
+    "woodH"
+   ]
+  },
+  "transition_out": {
+   "seconds": 3.77,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "cloth",
+    "koto",
+    "wipe",
+    "woodM"
+   ]
+  },
+  "panel_bonus_in": {
+   "seconds": 3.86,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "woodH"
+   ]
+  },
+  "panel_settle_in": {
+   "seconds": 3.53,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinpile",
+    "harp",
+    "kane",
+    "koto",
+    "timp"
+   ]
+  },
+  "panel_loop": {
+   "seconds": 2.11,
+   "loop": true,
+   "recordings": [
+    "bass",
+    "koto",
+    "shime"
+   ]
+  },
+  "panel_out": {
+   "seconds": 0.59,
+   "loop": false,
+   "recordings": [
+    "wipe",
+    "woodM"
+   ]
+  },
+  "bonus_end_flash": {
+   "seconds": 1.46,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "harp",
+    "kane"
+   ]
+  },
+  "teller_land": {
+   "seconds": 1.6,
+   "loop": false,
+   "recordings": [
+    "dum",
+    "koto",
+    "woodL"
+   ]
+  },
+  "teller_collect": {
+   "seconds": 1.5,
+   "loop": false,
+   "recordings": [
+    "abacus",
+    "koto",
+    "purse"
+   ]
+  },
+  "upper_stop": {
+   "seconds": 0.38,
+   "loop": false,
+   "recordings": [
+    "koto",
+    "woodM"
+   ]
+  },
+  "upper_good_key": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "koto",
+    "metal"
+   ]
+  },
+  "upper_good_sack": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "koto",
+    "pouch"
+   ]
+  },
+  "upper_good_teller": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "koto"
+   ]
+  },
+  "upper_out": {
+   "seconds": 1.55,
+   "loop": false,
+   "recordings": [
+    "cloth",
+    "koto",
+    "wipe"
+   ]
+  },
+  "vault_open": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinpile",
+    "woodH",
+    "woodM"
+   ]
+  },
+  "vault_collect": {
+   "seconds": 1.0,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinpile",
+    "purse"
+   ]
+  },
+  "win_start_2": {
+   "seconds": 3.09,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "timp",
+    "woodH"
+   ]
+  },
+  "win_start_3": {
+   "seconds": 3.09,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "timp",
+    "woodH"
+   ]
+  },
+  "win_start_4": {
+   "seconds": 3.09,
+   "loop": false,
+   "recordings": [
+    "boom",
+    "chime",
+    "coinpile",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "timp",
+    "woodH"
+   ]
+  },
+  "win_start_5": {
+   "seconds": 3.34,
+   "loop": false,
+   "recordings": [
+    "boom",
+    "chime",
+    "coinpile",
+    "hearth",
+    "kane",
+    "koto",
+    "odaiko",
+    "shaku",
+    "timp",
+    "woodH"
+   ]
+  },
+  "win_loop_2": {
+   "seconds": 3.48,
+   "loop": true,
+   "recordings": [
+    "bass",
+    "chips",
+    "kane",
+    "koto",
+    "shime"
+   ]
+  },
+  "win_loop_3": {
+   "seconds": 3.48,
+   "loop": true,
+   "recordings": [
+    "bass",
+    "chips",
+    "kane",
+    "koto",
+    "odaiko",
+    "shime"
+   ]
+  },
+  "win_loop_4": {
+   "seconds": 6.96,
+   "loop": true,
+   "recordings": [
+    "bass",
+    "chips",
+    "kane",
+    "koto",
+    "odaiko",
+    "shime"
+   ]
+  },
+  "win_loop_5": {
+   "seconds": 6.96,
+   "loop": true,
+   "recordings": [
+    "bass",
+    "chips",
+    "kane",
+    "koto",
+    "odaiko",
+    "shime"
+   ]
+  },
+  "win_end": {
+   "seconds": 2.61,
+   "loop": false,
+   "recordings": [
+    "chime",
+    "coinpile",
+    "harp",
+    "kane",
+    "odaiko",
+    "timp",
+    "woodH"
+   ]
+  },
+  "max_win": {
+   "seconds": 2.0,
+   "loop": false,
+   "recordings": [
+    "boom",
+    "chime",
+    "hearth",
+    "kane",
+    "odaiko",
+    "timp"
+   ]
+  },
+  "bgm_base": {
+   "seconds": 61.0,
+   "loop_seconds": 60.0,
+   "pad": 0.5,
+   "recordings": [
+    "bass",
+    "harp",
+    "kane",
+    "koto",
+    "shaku",
+    "shime",
+    "tap",
+    "woodH"
+   ]
+  },
+  "bgm_bonus": {
+   "seconds": 46.714,
+   "loop_seconds": 45.7143,
+   "pad": 0.5,
+   "recordings": [
+    "bass",
+    "dum",
+    "fue",
+    "harp",
+    "kane",
+    "koto",
+    "odaiko",
+    "rim",
+    "tap",
+    "timp",
+    "woodH"
+   ]
+  },
+  "amb_street": {
+   "seconds": 43.0,
+   "loop_seconds": 42.0,
+   "pad": 0.5,
+   "recordings": [
+    "insects",
+    "woodL"
+   ]
+  },
+  "amb_house": {
+   "seconds": 43.0,
+   "loop_seconds": 42.0,
+   "pad": 0.5,
+   "recordings": [
+    "abacus",
+    "hearth",
+    "insects"
+   ]
+  }
+ }
+}

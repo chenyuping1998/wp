@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, Sprite, getContextApp } from 'pixi-svelte';
+	import ImpactDustFlip from './ImpactDustFlip.svelte';
+	import { SYMBOL_SIZE } from '../game/constants';
 
 	// Reel-stop impact: a low, wide cone of sandy dust hugging the floor. Reads
 	// as weight landing, not as a celebration — hence the flat fan and the
@@ -13,6 +15,8 @@
 
 	const props: Props = $props();
 
+	// The Blender sand fan when it is loaded (ImpactDustFlip); the dots below are only the fallback.
+	const flip = !!(getContextApp().stateApp.loadedAssets as Record<string, unknown> | undefined)?.fxDust;
 	const DURATION = 360;
 	const DUST_COLORS = [0xd9c9a0, 0xe8dcb8, 0xc2ae82];
 
@@ -42,6 +46,7 @@
 			}
 			raf = requestAnimationFrame(tick);
 		};
+		if (flip) return;
 		raf = requestAnimationFrame(tick);
 		return () => cancelAnimationFrame(raf);
 	});
@@ -61,7 +66,9 @@
 </script>
 
 <Container x={props.x ?? 0} y={props.y ?? 0}>
-	{#if t < 1}
+	{#if flip}
+		<ImpactDustFlip width={SYMBOL_SIZE * 1.3} oncomplete={props.oncomplete} />
+	{:else if t < 1}
 		<!-- squashed floor flash -->
 		<Sprite
 			key="fxGlow"

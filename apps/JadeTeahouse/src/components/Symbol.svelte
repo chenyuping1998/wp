@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, Sprite, getContextApp } from 'pixi-svelte';
+	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
 	import SackBadge from './SackBadge.svelte';
 
 	import SymbolSpine from './SymbolSpine.svelte';
@@ -40,6 +41,11 @@
 	// card stays still and the painting — or the royal's letter — leaps off it.
 	// Anything without a rig keeps GB100's whole-tile win move (SymbolWinAnim).
 	const isMeshWin = $derived(isWin && props.rawSymbol.name in MESH_WINS);
+	// The high symbols' Blender acts (2026-11-23, SymbolFlipWin): when the atlas
+	// is loaded the win and the idle act play from it; the mesh is the fallback.
+	const app = getContextApp();
+	const isFlipWin = $derived(isWin && hasFlipWin(app.stateApp.loadedAssets, props.rawSymbol.name));
+	const flipIdle = $derived(hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name));
 	const lowLetter = $derived(({ L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' } as Record<string, string>)[props.rawSymbol.name]);
 	// The paintings land through their mesh (meshWin/lands.ts): the body
 	// squashes on its card and the loose part reacts. SymbolMeshWin plays any
@@ -79,6 +85,24 @@
 		});
 	});
 
+	// EVERY SYMBOL REACTS TO ITS STOP (2026-11-22, user: 停輪時每個圖案做動作，即使沒得分 —
+	// so a reviewer sees the board come alive on every spin, not only on a win). As a
+	// cell's landing hands back to the still sprite it plays its idle act at once
+	// (SymbolFlipWin's Blender idle for the high symbols, the mesh idle for the rest),
+	// a little later row by row so a reel reads as a ripple, not a stamp. A win on the
+	// cell takes over at once (idleable goes false and clears the act).
+	let lastState: SymbolState | undefined;
+	$effect(() => {
+		const s = props.state;
+		const was = lastState;
+		lastState = s;
+		if (was !== 'land' || s !== 'static') return;
+		const timer = setTimeout(() => {
+			if (idleable && !idleAct) idleAct = { id: ++idleId };
+		}, 40 + (props.row ?? 0) * 55);
+		return () => clearTimeout(timer);
+	});
+
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
@@ -93,6 +117,10 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if idleAct && idleable && flipIdle}
+		{#key idleAct.id}
+			<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} idle oncomplete={() => (idleAct = null)} />
+		{/key}
 	{:else if idleAct && idleable}
 		{#if lowLetter}
 			<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
@@ -109,6 +137,8 @@
 				oncomplete={() => (idleAct = null)}
 			/>
 		{/key}
+	{:else if isFlipWin}
+		<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} showWinFrame={false} {oncomplete} />
 	{:else if isMeshWin}
 		{#if lowLetter}
 			<!-- the royal's label stays put; only its letter leaps -->

@@ -6,6 +6,7 @@
 	import config from '../../game/config';
 	import assets from '../../game/assets';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import NeonInfoShell from './NeonInfoShell.svelte';
 
 	// Social play forbids betting terminology, and this panel is titled with it.
 	// Shared with the game rules page so the two cannot describe the same rule in
@@ -137,418 +138,271 @@
 		});
 		return { name, img: imgSrc(name), label: SYMBOL_LABEL[name] ?? name, pays };
 	});
+
+	const chapters = [
+		{ id: 'symbols', label: 'Symbols' },
+		{ id: 'ways', label: T.ways },
+	];
 </script>
 
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-paytable">
-			<h2>{T.payTableUpper}</h2>
-			<p class="wp-note">
-				{T.paysStart} shown as a multiple of {T.totalBet}, per winning way. Wins
-				{T.winsDirection} on adjacent reels, in any position &mdash; there are no fixed lines.
-			</p>
+		<NeonInfoShell title={T.payTableUpper} kicker="GO BANANEON · WHAT THE CLUB HANDS OUT" {chapters}>
+			<section class="fi-card" data-chapter="symbols">
+				<h3>Symbols</h3>
+				<p class="fi-note">
+					{T.paysStart} shown as a multiple of {T.totalBet}, per winning way. Wins
+					{T.winsDirection} on adjacent reels, in any position &mdash; there are no fixed lines.
+				</p>
 
-			<div class="wp-grid">
-				{#each rows as row, i (row.name)}
-					<div class="wp-row" style="animation-delay: {i * 50}ms">
-						<div class="wp-symbol">
+				<div class="grid">
+					{#each rows as row (row.name)}
+						<div
+							class="row"
+							class:wide={row.name === 'W' || row.name === 'S' || row.name === 'B'}
+							class:gold={row.name === 'S'}
+						>
 							{#if row.img}
-								<div class="wp-symbol-glow">
-									<img src={row.img} alt={row.label} />
+								<img src={row.img} alt={row.label} />
+							{/if}
+							<div class="info">
+								<span class="name">{row.label}</span>
+								<div class="pays">
+									{#if row.name === 'S'}
+										<span class="special"
+											>{T.doesNotPay} &mdash; 3, 4 or 5 Scatters award 8, 10 or 12 Free Spins</span
+										>
+									{:else if row.name === 'W'}
+										<span class="special">Substitutes for every symbol except Scatter and Neon Bomb</span>
+									{:else if row.name === 'B'}
+										<span class="special">Fills its whole reel with the highest-value symbol on it</span>
+									{:else if row.pays.length}
+										{#each row.pays as pay (pay.count)}
+											<span class="pay"><b>{pay.count}</b><em>{pay.value}&times;</em></span>
+										{/each}
+									{/if}
 								</div>
-							{/if}
-							<span class="wp-symbol-name">{row.label}</span>
+							</div>
 						</div>
-						<div class="wp-pays">
-							{#if row.name === 'S'}
-								<span class="wp-special"
-									>{T.doesNotPay} &mdash; 3, 4 or 5 Scatters award 8, 10 or 12 Free Spins</span
-								>
-							{:else if row.pays.length}
-								{#each row.pays as pay (pay.count)}
-									<span class="wp-pay-chip"><b>{pay.count}</b> &times; <em>{pay.value}</em></span>
+					{/each}
+				</div>
+			</section>
+
+			<section class="fi-card" data-chapter="ways">
+				<h3>{waysCount.toLocaleString()} {T.waysUpper}</h3>
+				<p>
+					<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
+					     already starts with "start from", and the two collided. -->
+					A symbol counts wherever it lands. Wins {T.winsDirection}, beginning on reel 1, and the
+					number of {T.ways} is the count on each reel <strong>multiplied together</strong>.
+				</p>
+
+				<div class="examples">
+					{#each examples as ex (ex.title)}
+						<figure class="example">
+							<div class="board" style="grid-template-columns: repeat({REELS}, 1fr)">
+								{#each Array(ROWS) as _, row (row)}
+									{#each Array(REELS) as _, reel (reel)}
+										<span
+											class="cell"
+											class:lit={isLit(ex.lit, reel, row)}
+											class:split={ex.split.includes(reel)}
+										></span>
+									{/each}
 								{/each}
-							{/if}
-						</div>
-					</div>
-				{/each}
-			</div>
+							</div>
+							<figcaption>
+								<span class="example-title">{ex.title}</span>
+								<span class="example-sum">{ex.sum} = <b>{ex.ways}</b> {T.ways}</span>
+							</figcaption>
+						</figure>
+					{/each}
+				</div>
 
-			<h3 class="wp-lines-title">{waysCount.toLocaleString()} {T.waysUpper}</h3>
-			<p class="wp-note">
-				<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
-				     already starts with "start from", and the two collided. -->
-				A symbol counts wherever it lands. Wins {T.winsDirection}, beginning on reel 1, and the
-				number of {T.ways} is the count on each reel <strong>multiplied together</strong>.
-			</p>
+				<p>
+					Each <strong>Neon Bomb</strong> chooses the highest-value symbol already on its own reel
+					and fills that reel with it, so every row counts. Because {T.ways} multiply across reels,
+					a blasted reel can turn a board with no combination at all into a winning one. In Free
+					Spins the blast widens, carrying its chosen symbol onto neighbouring reels. Where blasts
+					overlap, the higher-value source symbol wins. A blast can cover all five reels.
+				</p>
+			</section>
 
-			<div class="wp-ways-examples">
-				{#each examples as ex (ex.title)}
-					<figure class="wp-ways-example">
-						<div class="wp-line-grid">
-							{#each Array(ROWS) as _, row (row)}
-								{#each Array(REELS) as _, reel (reel)}
-									<span
-										class="wp-cell"
-										class:lit={isLit(ex.lit, reel, row)}
-										class:split={ex.split.includes(reel)}
-									></span>
-								{/each}
-							{/each}
-						</div>
-						<figcaption>
-							<span class="wp-ways-title">{ex.title}</span>
-							<span class="wp-ways-sum">{ex.sum} = <b>{ex.ways}</b> {T.ways}</span>
-						</figcaption>
-					</figure>
-				{/each}
-			</div>
-
-			<p class="wp-note">
-				Each <strong>Neon Bomb</strong> chooses the highest-value symbol already on its own reel
-				and fills that reel with it, so every row counts. Because {T.ways} multiply across reels,
-				a blasted reel can turn a board with no combination at all into a winning one. In Free
-				Spins the blast widens, carrying its chosen symbol onto neighbouring reels. Where blasts
-				overlap, the higher-value source symbol wins. A blast can cover all five reels.
-			</p>
-
-			<p class="wp-note">
+			<p class="fi-foot">
 				Wild substitutes for all symbols except Scatter and Neon Bomb, and does not {T.pay} as a
 				symbol of its own. Only the highest win per symbol is {T.paid}. Max win is capped at
 				{maxWin.toLocaleString()}&times;
 				{T.totalBet}.
 			</p>
-		</div>
+		</NeonInfoShell>
 	</Popup>
 {/if}
 
 <style lang="scss">
-	/* ─── entrance animation ─── */
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
+	/* The frame, the cards and the shared pieces (.fi-*) are NeonInfoShell's.
+	   Only what this page alone draws is here. */
 
-	@keyframes rowSlideIn {
-		from {
-			opacity: 0;
-			transform: translateX(-12px);
-		}
-		to {
-			opacity: 1;
-			transform: translateX(0);
-		}
-	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	.wp-paytable {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
-		position: relative;
-		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		gap: 0.85rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		color: #fff;
-		text-align: center;
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		/* custom scrollbar */
-		&::-webkit-scrollbar {
-			width: 5px;
-		}
-		&::-webkit-scrollbar-track {
-			background: rgba(255, 255, 255, 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, #ffd75e 0%, #ffe98a 100%);
-			border-radius: 4px;
-		}
-
-		h2 {
-			margin: 0 0 0.25rem;
-			font-size: 1.75rem;
-			font-weight: 800;
-			letter-spacing: 0.1em;
-			background: linear-gradient(135deg, #ffe98a 0%, #ffd75e 50%, #9ec44a 100%);
-			background-size: 200% auto;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
-			animation: shimmer 4s linear infinite;
-			filter: drop-shadow(0 0 18px rgba(255, 215, 94, 0.4));
-		}
-	}
-
-	.wp-note {
-		margin: 0;
-		font-size: 0.82rem;
-		opacity: 0.7;
-		line-height: 1.5;
-		letter-spacing: 0.02em;
-	}
-
-	.wp-grid {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-	}
-
-	/* ─── payline diagrams: 15 mini 5x5 boards, lit cells in reel gold ─── */
-	.wp-lines-title {
-		margin: 0.5rem 0 0;
-		font-size: 1.05rem;
-		font-weight: 800;
-		letter-spacing: 0.14em;
-		color: #ffd75e;
-	}
-
-	.wp-lines {
+	.grid {
 		display: grid;
-		/* auto-fit keeps the sheet readable from phone to desktop without
-		   hard-coding a column count */
-		grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+		gap: 0.45rem;
+		margin-top: 0.65rem;
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 3.2rem 1fr;
+		align-items: center;
 		gap: 0.55rem;
-	}
-
-	/* Two worked ways examples, side by side so the blast's effect is a
-	   comparison rather than a claim. Wider than the old payline thumbnails
-	   because each carries a caption with the arithmetic. */
-	.wp-ways-examples {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 0.7rem 0 0.2rem;
-	}
-
-	.wp-ways-example {
-		flex: 1 1 9rem;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.4rem;
-		padding: 0.6rem 0.5rem 0.5rem;
-		border-radius: 0.6rem;
-		background: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-
-		figcaption {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 0.15rem;
-			text-align: center;
-		}
-	}
-
-	/* The grid's 5 columns are the REELS and stay correct at any row count —
-	   20 cells flow into 5 columns as 4 rows. Only the width needs overriding:
-	   4.2rem was sized for the old payline thumbnails, and these are figures
-	   the player is meant to read. */
-	.wp-ways-example .wp-line-grid {
-		max-width: 7rem;
-	}
-
-	.wp-ways-title {
-		font-size: 0.72rem;
-		opacity: 0.75;
-	}
-
-	.wp-ways-sum {
-		font-size: 0.82rem;
-
-		b {
-			color: #ffd75e;
-		}
-	}
-
-	/* A blasted reel's cells: outlined rather than filled, so the filled reel reads
-	   as a property of the cell instead of a second win. */
-	.wp-cell.split {
-		box-shadow: inset 0 0 0 1px rgba(255, 215, 94, 0.65);
-	}
-
-	.wp-line {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.28rem;
-		padding: 0.45rem 0.3rem 0.35rem;
-		border-radius: 0.6rem;
-		background: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-		transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.1);
-			border-color: rgba(255, 215, 94, 0.24);
-		}
-	}
-
-	.wp-line-grid {
-		display: grid;
-		grid-template-columns: repeat(5, 1fr);
-		gap: 2px;
-		width: 100%;
-		max-width: 4.2rem;
-	}
-
-	.wp-cell {
-		aspect-ratio: 1;
-		border-radius: 2px;
-		background: rgba(255, 255, 255, 0.07);
-
-		&.lit {
-			background: linear-gradient(160deg, #ffe98a, #ffc93c);
-			box-shadow: 0 0 6px rgba(255, 215, 94, 0.65);
-		}
-	}
-
-	.wp-line-id {
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		color: rgba(255, 215, 94, 0.85);
-	}
-
-	.wp-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.55rem 0.8rem;
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.04);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		border: 1px solid rgba(255, 255, 255, 0.06);
-		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		&:hover {
-			background: rgba(255, 215, 94, 0.1);
-			border-color: rgba(255, 215, 94, 0.22);
-			box-shadow: 0 0 20px rgba(255, 215, 94, 0.14),
-			            inset 0 0 20px rgba(255, 215, 94, 0.05);
-			transform: translateX(4px);
-		}
-	}
-
-	.wp-symbol {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		min-width: 9.5rem;
-	}
-
-	.wp-symbol-glow {
-		position: relative;
-		width: 3.2rem;
-		height: 3.2rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		min-width: 0;
+		padding: 0.5rem 0.55rem;
+		border-radius: 8px;
+		background: #06070a;
+		border: 1px solid #474239;
 
 		img {
-			width: 3rem;
-			height: 3rem;
+			width: 3.2rem;
+			height: 3.2rem;
 			object-fit: contain;
-			transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-			            filter 0.3s ease;
-			position: relative;
-			z-index: 1;
 		}
 
-		/* glow ring on hover */
-		&::after {
-			content: '';
-			position: absolute;
-			inset: -3px;
-			border-radius: 50%;
-			background: radial-gradient(circle, rgba(255, 215, 94, 0.3) 0%, transparent 70%);
-			opacity: 0;
-			transition: opacity 0.3s ease;
+		/* the Wild opens the list and the two specials close it, on a full row each */
+		&.wide {
+			grid-column: 1 / -1;
+			grid-template-columns: 4.4rem 1fr;
+			border-color: #a48747;
+
+			img {
+				width: 4.4rem;
+				height: 4.4rem;
+			}
 		}
 	}
 
-	.wp-row:hover .wp-symbol-glow {
-		img {
-			transform: scale(1.12);
-			filter: drop-shadow(0 0 8px rgba(255, 233, 138, 0.6));
-		}
-		&::after {
-			opacity: 1;
-		}
-	}
-
-	.wp-symbol-name {
-		font-size: 0.95rem;
-		font-weight: 700;
-		letter-spacing: 0.03em;
-		color: rgba(255, 255, 255, 0.92);
-	}
-
-	.wp-pays {
+	.info {
 		display: flex;
-		gap: 0.5rem;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		font-size: 0.92rem;
+		flex-direction: column;
+		gap: 0.3rem;
+		min-width: 0;
 	}
 
-	.wp-pay-chip {
+	.name {
+		font: 400 0.98rem/1.2 var(--gb-display-font);
+		letter-spacing: 0.03em;
+		color: #f5efe0;
+	}
+
+	/* gold is the Scatter's alone in this game */
+	.row.gold .name {
+		color: #ecc254;
+	}
+
+	.pays {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+
+	/* count on a magenta tab, what it awards beside it */
+	.pay {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
-		padding: 0.2rem 0.55rem;
-		border-radius: 0.5rem;
-		background: rgba(255, 233, 138, 0.07);
-		border: 1px solid rgba(255, 233, 138, 0.12);
-		transition: all 0.25s ease;
+		align-items: stretch;
+		border-radius: 6px;
+		overflow: hidden;
+		border: 1px solid #474239;
+		font: 800 0.76rem/1 'Segoe UI', Tahoma, Arial, sans-serif;
 
 		b {
-			color: #ffe98a;
+			display: flex;
+			align-items: center;
+			padding: 0.26rem 0.34rem;
+			background: #e23fb8;
+			color: #06070a;
 			font-weight: 800;
 		}
 
 		em {
+			display: flex;
+			align-items: center;
+			padding: 0.26rem 0.38rem;
+			background: #2e2f32;
+			color: #fff;
 			font-style: normal;
-			font-weight: 600;
-			background: linear-gradient(135deg, #ffe98a, #d8a334);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			background-clip: text;
+			white-space: nowrap;
 		}
 	}
 
-	.wp-row:hover .wp-pay-chip {
-		background: rgba(255, 233, 138, 0.12);
-		border-color: rgba(255, 233, 138, 0.2);
-		box-shadow: 0 0 8px rgba(255, 233, 138, 0.12);
+	.special {
+		font-size: 0.84rem;
+		line-height: 1.4;
+		color: #ece8df;
 	}
 
-	.wp-special {
-		color: #ffd75e;
+	/* Two worked ways examples, side by side so the blast's effect is a
+	   comparison rather than a claim. */
+	.examples {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0.65rem 0;
+	}
+
+	.example {
+		flex: 1 1 11rem;
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin: 0;
+		padding: 0.6rem 0.7rem;
+		border-radius: 8px;
+		background: #06070a;
+		border: 1px solid #474239;
+
+		figcaption {
+			display: flex;
+			flex-direction: column;
+			gap: 0.2rem;
+			min-width: 0;
+		}
+	}
+
+	/* The grid's columns are the REELS and stay correct at any row count. */
+	.board {
+		flex: none;
+		display: grid;
+		gap: 3px;
+		width: 5.6rem;
+	}
+
+	.cell {
+		aspect-ratio: 1;
+		border-radius: 3px;
+		background: #2e2f32;
+
+		/* A blasted reel's cells: outlined, so the filled reel reads as a
+		   property of the reel rather than as a second win. */
+		&.split {
+			box-shadow: inset 0 0 0 1px #e23fb8;
+		}
+
+		&.lit {
+			background: #ecc254;
+		}
+	}
+
+	.example-title {
+		font-size: 0.76rem;
+		line-height: 1.3;
+		color: #b5b5b5;
+	}
+
+	.example-sum {
+		font-size: 0.9rem;
 		font-weight: 700;
-		text-shadow: 0 0 12px rgba(255, 122, 217, 0.4);
+		color: #fff;
+
+		b {
+			color: #ecc254;
+		}
 	}
 </style>

@@ -8,17 +8,20 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { Container, Sprite } from 'pixi-svelte';
 	import BannerMesh from './BannerMesh.svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
 	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
-	import { bookEventAmountToCountUpString } from 'utils-shared/amount';
+	import { bookEventAmountToCountUpString, bookEventAmountToBetAmountMultiplier } from 'utils-shared/amount';
+	import TierWatch from './TierWatch.svelte';
+	import { musicClock } from '../game/musicClock';
 	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
 	import { OnMount } from 'components-shared';
 
 	import WinCoins from './WinCoins.svelte';
 	import BigWinFx from './BigWinFx.svelte';
+	import WinAmountFlare from './WinAmountFlare.svelte';
 	import FxBurst from './FxBurst.svelte';
 	import GoldText from './GoldText.svelte';
 	import PressToContinue from './PressToContinue.svelte';
@@ -27,7 +30,7 @@
 
 	const context = getContext();
 
-	// brass tier plaques (design/generate_win_banners.mjs) — 1000×560, the
+	// Silver and velvet gothic plaques — 1280×720, the
 	// amount rolls inside the dark centre well
 	const BANNER_KEY: Record<string, string> = {
 		big: 'gbWinBannerBig',
@@ -39,14 +42,38 @@
 	const BANNER_RATIO = 560 / 1000;
 	// presentation intensity scales with the tier
 	const TIER_FX: Record<string, { mult: number; glowTint: number }> = {
-		big: { mult: 1, glowTint: 0x9ec44a },
-		superwin: { mult: 1.15, glowTint: 0xffd75e },
-		mega: { mult: 1.3, glowTint: 0xffa347 },
-		epic: { mult: 1.5, glowTint: 0xff7a4a },
-		max: { mult: 1.8, glowTint: 0xff8ede },
+		big: { mult: 1, glowTint: 0x7fe0d8 },
+		superwin: { mult: 1.15, glowTint: 0xac7bd3 },
+		mega: { mult: 1.3, glowTint: 0xd34d70 },
+		epic: { mult: 1.5, glowTint: 0xcfe3e8 },
+		max: { mult: 1.8, glowTint: 0x7fe0d8 },
 	};
 
-	let show = $state(false);
+	// ── the climb (2026-11-29): a big win opens on BIG and the plaque steps up SUPER → MEGA → EPIC as the rolling
+	// number passes each tier's floor (the math's standard win levels: 15 / 30 / 50 / 100 × the bet), each step with
+	// its own slam, burst and fanfare on the BGM's next eighth note. MAX lands when the count does. Skipping the
+	// count jumps straight to the paid tier in one step.
+	const CLIMB = ['big', 'superwin', 'mega', 'epic'];
+	const FLOOR: Record<string, number> = { big: 15, superwin: 30, mega: 50, epic: 100 };
+	const climbAlias = (shown: number, done: boolean, data: WinLevelData) => {
+		const top = CLIMB.indexOf(data.alias === 'max' ? 'epic' : data.alias);
+		if (top < 0) return data.alias;
+		const x = bookEventAmountToBetAmountMultiplier(shown);
+		let k = 0;
+		while (k < top && x >= FLOOR[CLIMB[k + 1]]) k++;
+		return done ? (data.alias === 'max' ? 'max' : CLIMB[top]) : CLIMB[k];
+	};
+	const onTierStep = (alias: string) => {
+		startShake();
+		startImpact();
+		burstShown = true;
+		context.eventEmitter.broadcast({ type: 'soundWinTier', tier: alias, delay: musicClock.untilNext(1 / 3) });
+	};
+
+	let reduced=$state(false);onMount(()=>{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;});
+ let shakeTimer:ReturnType<typeof setInterval>|undefined,impactTimer:ReturnType<typeof setInterval>|undefined;
+ const clearImpact=()=>{clearInterval(shakeTimer);clearInterval(impactTimer);shake={x:0,y:0};flash=0;punch=1;};
+ let show = $state(false);
 	let amount = $state(0);
 	let winLevelData = $state<WinLevelData>();
 	let oncomplete = $state(() => {});
@@ -55,12 +82,13 @@
 	// camera shake as the presentation slams in
 	let shake = $state({ x: 0, y: 0 });
 	const startShake = () => {
+ clearInterval(shakeTimer);if(reduced)return;
 		const start = Date.now();
-		const id = setInterval(() => {
+		shakeTimer = setInterval(() => {
 			const p = (Date.now() - start) / 700;
 			if (p >= 1) {
 				shake = { x: 0, y: 0 };
-				clearInterval(id);
+				clearInterval(shakeTimer);
 				return;
 			}
 			const amp = 11 * (1 - p) ** 2;
@@ -72,50 +100,37 @@
 	let flash = $state(0);
 	let punch = $state(1);
 	const startImpact = () => {
+ clearInterval(impactTimer);if(reduced)return;
 		const start = Date.now();
-		const id = setInterval(() => {
+		impactTimer = setInterval(() => {
 			const p = (Date.now() - start) / 280;
 			if (p >= 1) {
 				flash = 0;
 				punch = 1;
-				clearInterval(id);
+				clearInterval(impactTimer);
 				return;
 			}
-			flash = Math.max(0, 0.8 * (1 - p * 1.4));
+			flash = Math.max(0, 0.24 * (1 - p * 1.4));
 			punch = 1 + 0.14 * (1 - p) ** 2;
 		}, 16);
 	};
 
 	// ── plaque FX clock: entrance overshoot, breathing glow, periodic blink,
-	// rim twinkles and repeating bursts on the top tiers ──────────────────────
+	// bat flights on the top tiers ──────────────────────
 	let fxNow = $state(-1);
 	let fxRaf = 0;
-	let twinkles = $state<{ id: number; born: number; angle: number }[]>([]);
-	let nextTwinkleAt = 0;
-	let nextTwinkleId = 0;
 	let burstShown = $state(false);
 	let nextBurstAt = 0;
 
 	const startBannerFx = () => {
 		cancelAnimationFrame(fxRaf);
-		twinkles = [];
-		nextTwinkleAt = 0;
+
 		nextBurstAt = 0;
 		burstShown = true;
 		const start = performance.now();
 		const tick = (now: number) => {
 			fxNow = (now - start) / 1000;
 			const mult = winLevelData ? (TIER_FX[winLevelData.alias]?.mult ?? 1) : 1;
-			if (fxNow >= nextTwinkleAt) {
-				twinkles = [
-					...twinkles.filter(({ born }) => fxNow - born < 0.7),
-					{ id: nextTwinkleId++, born: fxNow, angle: Math.random() * Math.PI * 2 },
-				];
-				nextTwinkleAt = fxNow + (0.34 - 0.1 * mult) + Math.random() * 0.2;
-			} else {
-				const alive = twinkles.filter(({ born }) => fxNow - born < 0.7);
-				if (alive.length !== twinkles.length) twinkles = alive;
-			}
 			// epic/max keep erupting while the presentation holds
 			if (mult >= 1.5 && fxNow >= nextBurstAt) {
 				burstShown = true;
@@ -128,12 +143,12 @@
 	const stopBannerFx = () => {
 		cancelAnimationFrame(fxRaf);
 		fxNow = -1;
-		twinkles = [];
+
 	};
-	onDestroy(stopBannerFx);
+	onDestroy(()=>{stopBannerFx();clearImpact();});
 
 	const bannerPose = $derived.by(() => {
-		if (fxNow < 0) return { scale: 1, glow: 0.4, blink: 0 };
+		if (fxNow < 0||reduced) return { scale: 1, glow: 0.25, blink: 0 };
 		const t = fxNow;
 		// entrance: overshoot slam matching the hit-stop flash
 		const scale =
@@ -157,7 +172,8 @@
 		winShow: () => (show = true),
 		winHide: () => {
 			show = false;
-			stopBannerFx();
+ clearImpact();
+ stopBannerFx();
 		},
 		winUpdate: async (emitterEvent) => {
 			amount = emitterEvent.amount;
@@ -211,11 +227,12 @@
 						scale={punch}
 					>
 						{#if isBigWin}
-							{@const alias = winLevelData.alias}
+							{@const alias = climbAlias(countUpAmount, countUpCompleted, winLevelData)}
 							{@const fx = TIER_FX[alias] ?? TIER_FX.big}
 							{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
 							{@const bw = SYMBOL_SIZE * 5.2}
 							{@const bh = bw * BANNER_RATIO}
+							<TierWatch value={alias} onstep={onTierStep} />
 							<Container scale={bannerPose.scale}>
 								<!-- breathing glow bed behind the plaque -->
 								<Sprite
@@ -230,24 +247,11 @@
 								<!-- the plaque as a mesh: jelly on the slam, the title bulging with
 								     each flare, a squash when the count lands (meshWin/banner.ts).
 								     Its additive flare copy rides the same geometry. -->
-								<BannerMesh key={bannerKey} width={bw} height={bh} blink={bannerPose.blink} landed={countUpCompleted} />
-								<!-- twinkles running the riveted rim -->
-								{#each twinkles as tw (tw.id)}
-									{@const p = Math.min(1, (fxNow - tw.born) / 0.7)}
-									<Sprite
-										key="fxStar"
-										anchor={0.5}
-										x={Math.cos(tw.angle) * bw * 0.46}
-										y={Math.sin(tw.angle) * bh * 0.44}
-										rotation={p * 2}
-										tint={0xffffff}
-										blendMode="add"
-										width={SYMBOL_SIZE * 0.5 * Math.sin(p * Math.PI)}
-										height={SYMBOL_SIZE * 0.5 * Math.sin(p * Math.PI)}
-										alpha={Math.sin(p * Math.PI)}
-									/>
-								{/each}
+								{#key bannerKey}
+									<BannerMesh key={bannerKey} width={bw} height={bh} blink={bannerPose.blink} landed={countUpCompleted} />
+								{/key}
 								<!-- amount rolls inside the plaque's dark centre well -->
+								<WinAmountFlare y={bh * 0.23} width={bw * 0.82} />
 								<GoldText
 									y={bh * 0.23}
 									maxWidth={bw * 0.68}
@@ -273,7 +277,7 @@
 				<WinCoins emit={!countUpCompleted} levelAlias={winLevelData?.alias} />
 
 				{#if flash > 0}
-					<CanvasSizeRectangle backgroundColor={0xffffff} backgroundAlpha={flash} />
+					<CanvasSizeRectangle backgroundColor={0x7fe0d8} backgroundAlpha={flash} />
 				{/if}
 
 				<PressToContinue

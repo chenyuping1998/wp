@@ -16,10 +16,14 @@
   <div class="eyebrow">PUTT MONKEY / MOTION REVIEW</div>
   <h1>每一張獎圖，都有自己的動作</h1>
   <p>直接播放遊戲使用的網格與動畫，可暫停、逐格拖曳及檢視加速表現。</p>
-  <div class="controls"><button id="play">暫停</button><label>速度 <select id="speed"><option value="1">正常</option><option value="0.5">0.5× 慢動作</option><option value="2">2× 加速</option></select></label><input id="time" aria-label="動畫時間" type="range" min="0" max="1440" value="0" /><span id="status">0 ms</span></div>
+  <div class="controls"><button id="play">暫停</button><button id="step">下一格</button><label>速度 <select id="speed"><option value="1">正常</option><option value="0.5">0.5× 慢動作</option><option value="2">2× 加速</option></select></label><input id="time" aria-label="動畫時間" type="range" min="0" max="2600" value="0" /><span id="status">0 ms</span></div>
   <div id="symbols"></div>
-  <h2 style="margin-top:32px">Game info · 新版圖文導覽</h2>
-  <div id="guide" style="max-width:520px;margin:20px auto"></div>
+  <h2 style="margin-top:32px">完整得分演出</h2>
+  <p><a style="color:#f2d274" href="/design/win-performance.html">觀看聚焦 → 獎圖接力 → 得分揭曉 → 收勢 → 合計，可逐格檢視多組得分與 Turbo。</a></p>
+  <h2>人物狀態 · 待機 → 聽牌 → 慶祝 → 待機</h2>
+  <p>兩位角色使用遊戲的骨架、呼吸與配件延遲動作。上方的暫停、速度與下一格也適用人物。</p>
+  <div class="controls"><label>人物動作 <select id="castClip"><option value="auto">狀態切換循環</option><option value="idle">待機</option><option value="anticipation">聽牌</option><option value="cheer">慶祝／推桿</option><option value="nod">得分回應</option><option value="chestbeat">大獎笑聲</option><option value="glance">觀察棋盤</option></select></label><button id="castReplay">重播人物動作</button></div>
+  <div id="cast" style="max-width:700px;margin:20px auto"></div>
 </main>
 <script type="module" src="./symbolReview.ts"></script>
 </html>

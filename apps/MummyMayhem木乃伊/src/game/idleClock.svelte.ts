@@ -16,6 +16,8 @@ export const idleClock = $state({ t: 0 });
 const WRAP_MS = IDLE_PERIOD_MS * 1000;
 
 let subscribers = 0;
+/** How many symbols are at rest right now (IdleSheen waits for a whole board of them). */
+export const idleCount = () => subscribers;
 let raf = 0;
 
 const tick = (now: number) => {

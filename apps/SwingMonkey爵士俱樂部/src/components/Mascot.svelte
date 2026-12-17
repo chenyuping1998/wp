@@ -1,9 +1,12 @@
 <script lang="ts" module>
+	import type { WinLevelData } from '../game/winLevelMap';
+
 	// Raised by the book handler, not derived here: whether a trigger counted as
 	// four scatters is something only the book knows, and a component that had to
 	// go and find that out would be reaching across the game to do it.
 	export type EmitterEventMascot =
 		| { type: 'mascotChestBeat' }
+		| { type: 'mascotWin'; winLevelData: WinLevelData }
 		// Raised by the transition as it begins, so the wind-up happens before the
 		// dynamite exists. See THROW_RELEASE_MS there. (No longer raised: the
 		// free-spin trigger takes a bow instead, 2026-10-18.)
@@ -26,8 +29,10 @@
 
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { BOARD_FRAME_SCALE } from '../game/constants';
 	import laughTiming from '../game/laughTiming.json';
 	import MascotBeatLock from './MascotBeatLock.svelte';
+	import CastDrawn from './CastDrawn.svelte';
 
 	const context = getContext();
 
@@ -94,9 +99,8 @@
 	const placement = $derived.by(() => {
 		const layout = context.stateLayoutDerived.mainLayout();
 		const board = context.stateGameDerived.boardLayout();
-		// BoardFrame draws the housing at 1.28x the board (its FRAME_SCALE).
-		const frameHalfWidth = (board.width * board.scale * 1.28) / 2;
-		const frameHalfHeight = (board.height * board.scale * 1.28) / 2;
+		const frameHalfWidth = (board.width * board.scale * BOARD_FRAME_SCALE) / 2;
+		const frameHalfHeight = (board.height * board.scale * BOARD_FRAME_SCALE) / 2;
 
 		// The bet bar's height in this layout's units, recovered from where
 		// boardLayout has already centred the board above it, rather than by
@@ -409,10 +413,11 @@
 	// was dropped.
 	let animationName = $state('idle');
 	let loop = $state(true);
+	let reactedToWin = false;
+	let lastRegularWinAt = -Infinity;
 	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'bow', 'flinch', 'alert', 'glance', 'jazzGroove', 'jazzListen', 'jazzFinale'];
-	// The small reactions (flinch, alert, glance, nod) may interrupt each other
-	// and idle; they never cut into the big three, which each mean something.
-	const INTERRUPTIBLE = ['idle', 'nod', 'glance', 'alert', 'flinch', 'jazzListen'];
+	// Meter upgrades can interrupt a look or anticipation, while win phrases finish on their own.
+	const INTERRUPTIBLE = ['idle', 'glance', 'alert', 'flinch', 'jazzListen'];
 	const react = (name: string) => {
 		if (!INTERRUPTIBLE.includes(animationName)) return;
 		play(name, false);
@@ -444,6 +449,8 @@
 		stopImpacts();
 		animationName = 'idle';
 		loop = true;
+		reactedToWin = false;
+		lastRegularWinAt = -Infinity;
 	});
 
 	const play = (name: string, loops: boolean) => {
@@ -498,31 +505,23 @@
 		},
 		soundSpinCut: () => {
 			clearTimeout(voiceTimer);
-			if (animationName === 'jazzGroove' || animationName === 'jazzListen') play('idle', true);
+			reactedToWin = false;
+			if (animationName === 'jazzListen') play('idle', true);
 		},
-		winUpdate: ({ winLevelData }) => {
-			// Only for a win the game is itself making a fuss about. Reacting to
-			// every paying spin would have him bouncing through most of an 18-spin
-			// feature, and a mascot who celebrates everything is celebrating
-			// nothing.
-			if (winLevelData.type !== 'big') return;
-			// HE ESCALATES WITH THE TIER. Every big win used to get the same cheer,
-			// so a 20x big win and the 10,000x cap drew the identical reaction from
-			// him — alongside identical audio, which soundWinTier now also fixes.
-			//
-			//   big, superwin      cheer — the jump, arms up
-			//   mega, epic, max    the chest beat, with its roar and impacts
-			//
-			// The chest beat is the biggest thing he does, and it already means the
-			// feature trigger. Sharing it with the top tiers is deliberate rather
-			// than an accident of reuse: both say "this is the big one", and a
-			// separate animation for it is not something this rig has the arm range
-			// to make read differently (see 'brace', and why it was dropped).
-			//
-			// Each ends standing, and that is the whole of it. There used to be a
-			// looping 'celebrate' held while the plaque was up; the plaque waits for
-			// the player, so that ran unbounded and read as something jammed.
+		mascotWin: ({ winLevelData }) => {
+			if (reactedToWin) return;
+			reactedToWin = true;
 			const alias = winLevelData.alias;
+			if (winLevelData.type !== 'big') {
+				const now = performance.now();
+				const gap = context.stateGame.gameType === 'freegame' ? 8000 : 6000;
+				if (winLevelData.level < 3 || !placement || !INTERRUPTIBLE.includes(animationName) || now - lastRegularWinAt < gap) return;
+				lastRegularWinAt = now;
+				play(alias === 'substantial' ? 'jazzGroove' : 'nod', false);
+				return;
+			}
+
+			lastRegularWinAt = performance.now();
 			if (alias === 'mega' || alias === 'epic' || alias === 'max') beatChest();
 			else if (alias === 'superwin') play('jazzFinale', false);
 			else play('cheer', false);
@@ -558,19 +557,6 @@
 			// on the release, not on the wind-up
 			clearTimeout(voiceTimer);
 			voiceTimer = setTimeout(() => say('effort'), 520) as unknown as number;
-		},
-
-		// Ordinary wins get a brief swung conducting phrase. Upper-tier gestures
-		// stay reserved for the banner presentation.
-		//
-		// Only from idle. A win line resolving during a big-win presentation would
-		// otherwise cut the celebration short with a shrug, and the free game is
-		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
-		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
-			if (context.stateGame.gameType !== 'basegame') return;
-			if (animationName !== 'idle') return;
-			play('jazzGroove', false);
 		},
 
 		// A rung up the Chef meter: he takes notice and leans in.
@@ -613,7 +599,7 @@
 					const finished = entry.animation?.name;
 					// idle loops, so complete fires on every pass — only the
 					// one-shots have anywhere to go from here.
-					if (finished && ONE_SHOTS.includes(finished)) play('idle', true);
+					if (finished === animationName && ONE_SHOTS.includes(finished)) play('idle', true);
 				},
 			}}
 		/>
@@ -624,6 +610,10 @@
 		<SpineTrack trackIndex={1} animationName="flutter" loop />
 		<!-- idle sway and conducting on the band's beat (2026-11-06) -->
 		<MascotBeatLock />
+		<!-- the bandleader's cheer and finale are hand-drawn (2026-12-05) -->
+		{#if cast.key === 'gbBandit'}
+			<CastDrawn />
+		{/if}
 	</SpineProvider>
 	</Container>
 	</Container>

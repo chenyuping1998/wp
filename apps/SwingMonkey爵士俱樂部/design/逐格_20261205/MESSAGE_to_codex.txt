@@ -1,0 +1,30 @@
+摳爹：Swing Monkey（爵士俱樂部）逐格關鍵格，共 23 項：獎圖七款各 2 張、背景樂器角落 2 張＋空景 1 張（圖片編輯）、人物兩個大反應各 3 張。
+
+資料夾：E:\stake\wp\apps\SwingMonkey爵士俱樂部\design\逐格_20261205
+每一項的提示詞在同名 .txt，整份貼上，不要改寫。
+交原始輸出：不要去背、不要裁切、不要縮放、不要拆層；檔名照下面，放回同一個資料夾。
+同一組的第二張以後（5to8、9to12）再附同一組第一張（1to4）的結果當參考圖（a 配 a、b 配 b）；每項各出 2 張（-a、-b）。
+
+1. sym-h1-sax-blast-1to4：新圖，參考 ref-h1.png → 存 sym-h1-sax-blast-1to4-a.png、sym-h1-sax-blast-1to4-b.png
+2. sym-h1-sax-blast-5to8：新圖，參考 ref-h1.png → 存 sym-h1-sax-blast-5to8-a.png、sym-h1-sax-blast-5to8-b.png
+3. sym-h2-bass-twang-1to4：新圖，參考 ref-h2.png → 存 sym-h2-bass-twang-1to4-a.png、sym-h2-bass-twang-1to4-b.png
+4. sym-h2-bass-twang-5to8：新圖，參考 ref-h2.png → 存 sym-h2-bass-twang-5to8-a.png、sym-h2-bass-twang-5to8-b.png
+5. sym-h3-snare-rap-1to4：新圖，參考 ref-h3.png → 存 sym-h3-snare-rap-1to4-a.png、sym-h3-snare-rap-1to4-b.png
+6. sym-h3-snare-rap-5to8：新圖，參考 ref-h3.png → 存 sym-h3-snare-rap-5to8-a.png、sym-h3-snare-rap-5to8-b.png
+7. sym-h4-banjo-strum-1to4：新圖，參考 ref-h4.png → 存 sym-h4-banjo-strum-1to4-a.png、sym-h4-banjo-strum-1to4-b.png
+8. sym-h4-banjo-strum-5to8：新圖，參考 ref-h4.png → 存 sym-h4-banjo-strum-5to8-a.png、sym-h4-banjo-strum-5to8-b.png
+9. sym-w-monkey-hat-tip-1to4：新圖，參考 ref-w.png → 存 sym-w-monkey-hat-tip-1to4-a.png、sym-w-monkey-hat-tip-1to4-b.png
+10. sym-w-monkey-hat-tip-5to8：新圖，參考 ref-w.png → 存 sym-w-monkey-hat-tip-5to8-a.png、sym-w-monkey-hat-tip-5to8-b.png
+11. sym-s-mic-croon-1to4：新圖，參考 ref-s.png → 存 sym-s-mic-croon-1to4-a.png、sym-s-mic-croon-1to4-b.png
+12. sym-s-mic-croon-5to8：新圖，參考 ref-s.png → 存 sym-s-mic-croon-5to8-a.png、sym-s-mic-croon-5to8-b.png
+13. sym-p-record-hop-1to4：新圖，參考 ref-p.png → 存 sym-p-record-hop-1to4-a.png、sym-p-record-hop-1to4-b.png
+14. sym-p-record-hop-5to8：新圖，參考 ref-p.png → 存 sym-p-record-hop-5to8-a.png、sym-p-record-hop-5to8-b.png
+15. band-band-swing-1to4：新圖，參考 ref-band.png、ref-backdrop.png → 存 band-band-swing-1to4-a.png、band-band-swing-1to4-b.png
+16. band-band-swing-5to8：新圖，參考 ref-band.png、ref-backdrop.png → 存 band-band-swing-5to8-a.png、band-band-swing-5to8-b.png
+17. band-plate：圖片編輯 ref-backdrop.png，參考 ref-backdrop.png → 存 band-plate-a.png、band-plate-b.png
+18. cast-cheer-1to4：新圖，參考 ref-cast-rest.png → 存 cast-cheer-1to4-a.png、cast-cheer-1to4-b.png
+19. cast-cheer-5to8：新圖，參考 ref-cast-rest.png → 存 cast-cheer-5to8-a.png、cast-cheer-5to8-b.png
+20. cast-cheer-9to12：新圖，參考 ref-cast-rest.png → 存 cast-cheer-9to12-a.png、cast-cheer-9to12-b.png
+21. cast-finale-1to4：新圖，參考 ref-cast-rest.png → 存 cast-finale-1to4-a.png、cast-finale-1to4-b.png
+22. cast-finale-5to8：新圖，參考 ref-cast-rest.png → 存 cast-finale-5to8-a.png、cast-finale-5to8-b.png
+23. cast-finale-9to12：新圖，參考 ref-cast-rest.png → 存 cast-finale-9to12-a.png、cast-finale-9to12-b.png

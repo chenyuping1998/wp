@@ -1,0 +1,88 @@
+{
+ "feature_lantern_l": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 280,
+  "frameH": 280,
+  "frames": 24,
+  "box": [
+   20,
+   300,
+   280,
+   280
+  ]
+ },
+ "feature_lantern_r": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 280,
+  "frameH": 280,
+  "frames": 24,
+  "box": [
+   1372,
+   300,
+   280,
+   280
+  ]
+ },
+ "hold_sconce_l": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 290,
+  "frameH": 290,
+  "frames": 24,
+  "box": [
+   0,
+   170,
+   290,
+   290
+  ]
+ },
+ "hold_sconce_m": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 290,
+  "frameH": 290,
+  "frames": 24,
+  "box": [
+   185,
+   40,
+   290,
+   290
+  ]
+ },
+ "hold_sconce_r": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 272,
+  "frameH": 290,
+  "frames": 24,
+  "box": [
+   1400,
+   170,
+   272,
+   290
+  ]
+ },
+ "hold_orb": {
+  "cols": 6,
+  "rows": 4,
+  "frameW": 212,
+  "frameH": 230,
+  "frames": 24,
+  "box": [
+   1460,
+   470,
+   212,
+   230
+  ]
+ },
+ "feature_moon": {
+  "box": [
+   2,
+   0,
+   1670,
+   940
+  ]
+ }
+}

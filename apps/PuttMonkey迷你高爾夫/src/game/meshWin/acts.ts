@@ -15,7 +15,7 @@
  *               it flies (BanditCollect.svelte)
  */
 import { bump, flick, hump, ramp, restPose, settled, smoothstep, springDecay, track, turnAbout, withFollow, type MeshWinSpec, type Pose, type Rig } from './meshRig';
-import { H1, H2, H3, H4, W, S, P, FOLLOW } from './puttWins';
+import { H1, H1_WIN, H2, H3, H4, W, S, P, FOLLOW } from './puttWins';
 import { L_IDLES } from './puttFlags';
 
 // 2026-10-23: long enough for the measured spring (4Hz, damping 0.45) to die
@@ -111,7 +111,7 @@ const idle = (spec: Base, ms: number, act?: (rig: Rig, pose: Pose, t: number) =>
 				});
 			return pose;
 		},
-	}, (FOLLOW[spec.symbol] ?? []).map((f) => ({ ...f, share: IDLE_SHARE }))));
+	}, (FOLLOW[spec.symbol] ?? []).filter(f => spec.rig.parts.some(p => p.name === f.part)).map((f) => ({ ...f, share: IDLE_SHARE }))));
 };
 /** on a still board the follow is a whisper under the idle's own move */
 const IDLE_SHARE = 0.2;
@@ -164,8 +164,17 @@ export const MESH_LANDS: Record<string, MeshWinSpec> = {
 };
 
 export const IDLES: Record<string, MeshWinSpec> = {
-	H1: idle(H1, 1300), H2: idle(H2, 1400), H3: idle(H3, 1300), H4: idle(H4, 1200),
-	W: idle(W, 1600), S: idle(S, 1300), P: idle(P_BASE, 1200),
+	H1: {
+		...idle(H1_WIN, 2600),
+		spinner: { ...H1_WIN.spinner!, turn: t => track(t, [[0, 0], [450, 30], [1950, 330], [2450, 360], [2600, 360]]) },
+	},
+	H2: idle(H2, 1400), H3: idle(H3, 1300), H4: idle(H4, 1200),
+	W: idle(W, 1600), S: idle(S, 1300),
+	P: idle(P_BASE, 1600, (_rig, pose, t) => {
+		// A ball with no loose bones previously had a completely motionless idle.
+		const roll = track(t, [[0, 0], [520, 7], [1080, -4], [1500, 0], [1600, 0]]);
+		pose.rigid = turnAbout({ ...pose.rigid, rot: roll, dx: roll * 0.18 }, [128, 128], P_BASE.feetY);
+	}),
 	// the pennants' idle is their own light breeze (puttFlags.ts): the
 	// generic idle turns each part by turns, which folds the cloth
 	L1: L_IDLES[0], L2: L_IDLES[1], L3: L_IDLES[2], L4: L_IDLES[3], L5: L_IDLES[4],

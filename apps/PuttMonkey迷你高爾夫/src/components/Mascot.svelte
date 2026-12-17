@@ -18,11 +18,13 @@
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { DropShadowFilter } from 'pixi-filters';
 
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import laughTiming from '../game/laughTiming.json';
+	import { mascotMix } from '../game/mascotMotion';
+	import GolferFrames from './GolferFrames.svelte';
 
 	const context = getContext();
 
@@ -392,133 +394,186 @@
 		}
 	};
 
-	// idle loops; cheer, chestbeat and nod are one-shots that return to it.
-	// Transitions run off the track's own complete callback rather than timers, so
-	// a one-shot cannot be cut short or leave him stuck in a pose because a frame
-	// was dropped.
+	// THE PERFORMANCE (2026-11-22, after Stake's "character animations feel
+	// clunky … refined easing curves, crossfades and secondary motion"; Volt
+	// Monster's state machine on this rig). The skeleton carries a library of
+	// moves (wp/tools/build_cast_mesh.py for the body, design/swing/ for the
+	// hands, the costume on baked physics); what makes them read as a character
+	// rather than a clip player is decided here:
+	//  - idle is short; every 4–8 s ONE idle break plays (user, 2026-11-22: more often), drawn
+	//    from a bag so the same one never comes twice running, and he stands
+	//    again. Nobody has spun for a while: he gets bored (stretch, nods off).
+	//  - a win is answered by its size, and not the same way twice in a row. The
+	//    idle REPLAY of the last win (utils.ts, replay: true) is not a win and is
+	//    ignored, or he would celebrate the same spin every couple of seconds.
+	//  - the held reel is a loop (he leans in), entered through a peek; a tease
+	//    that comes to nothing gets a sigh or a shake of the head.
+	//  - a big win: the jump (or the laugh), the groove for as long as the count
+	//    runs, a bow when the plaque closes.
+	//  - every change cross-fades, timed by where he is going (mascotMix): snap
+	//    into a hit, ease back out into the idle.
 	let animationName = $state('idle');
 	let loop = $state(true);
-	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'flinch', 'alert', 'glance'];
-	// The small reactions (flinch, alert, glance, nod) may interrupt each other
-	// and idle; they never cut into the big three, which each mean something.
-	const INTERRUPTIBLE = ['idle', 'nod', 'glance', 'alert', 'flinch'];
-	const react = (name: string) => {
-		if (!INTERRUPTIBLE.includes(animationName)) return;
-		play(name, false);
+	let mixDuration = $state(0.22);
+	const LOOPS = new Set(['idle', 'anticipation', 'dance']);
+	// a reaction in this set is not cut short by a lesser one
+	const LOCKED = new Set(['cheer', 'chestbeat', 'throwit', 'taDa', 'dance', 'bow']);
+	// the small things he does on his own: anything may take over from these
+	const QUIET = new Set(['idle', 'anticipation', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead']);
+	const between = (a: number, b: number) => a + Math.random() * (b - a);
+	/** draw without replacement; a fresh bag never opens on the move that closed the last */
+	function bag<T>(items: T[]) {
+		let left: T[] = [];
+		let last: T | undefined;
+		return () => {
+			if (!left.length) left = items.filter((item) => item !== last);
+			last = left.splice(Math.floor(Math.random() * left.length), 1)[0];
+			return last;
+		};
+	}
+	// 'cheer' is his putt (design/swing/build_golfer_swing.mjs): now and then he practises it
+	// 'cheer' is his putt: the user wants it often (2026-11-22) — and no raised-arm
+	// gestures, they read as broken
+	const idleBreak = bag(['cheer', 'glance', 'lookout', 'cheer', 'weightShift', 'headBob', 'cheer', 'peek']);
+	const boredBreak = bag(['stretch', 'nodOff', 'headBob', 'weightShift']);
+	const smallWin = bag(['nod', 'cheer', 'glance', 'nod', 'cheer']);
+	const mediumWin = bag(['cheer', 'hopHop', 'cheer', 'wiggle', 'cheer']);
+	const largeWin = bag(['cheer', 'taDa', 'cheer', 'hopHop']);
+	const letDown = bag(['sigh', 'shakeHead', 'sigh']);
+	let lastSpin = Date.now();
+	let lastAction = Date.now();
+	let lastReact = 0;
+	let nextBreak = Date.now() + between(8000, 12000);
+	let celebrating = false;
+	// sooner in the free game, and sooner still as the meter climbs
+	const breakGap = () => {
+		if (context.stateGame.gameType !== 'freegame') return between(4000, 8000);
+		const level = 1 + context.stateGame.banditMeter.level;
+		const base = Math.max(2800, 5500 - level * 500);
+		return between(base, base * 1.5);
+	};
+	const watching = () => context.stateGame.board.some((reel) => reel.reelState.anticipating);
+
+	const GOLFER_ONLY: Record<string, string> = {};
+	/** play a move; a lesser move never cuts into a LOCKED one unless forced */
+	// 2026-12-04 review: "the main character is breaking mid-animations". His
+	// hands are cut pieces on IK; cutting a move while they are away from rest
+	// (mid-putt, mid-hop) whipped the putter across the frame in one frame.
+	// A request that can wait (queue) waits for such a move to finish instead,
+	// and anything that does cut in fades out of it slowly (mascotMix's OUT table).
+	const HANDS_BUSY = new Set(['cheer', 'throwit', 'hopHop', 'taDa']);
+	let queued: string | null = null;
+	// the clip Spine is actually showing: several play() calls in one tick
+	// (the collect's laugh then putt) leave only the last for SpineTrack
+	let shown = 'idle';
+	const play = (wanted: string, options: { force?: boolean; queue?: boolean } = {}) => {
+		const name = wanted in GOLFER_ONLY && cast.key !== 'gbBandit' ? GOLFER_ONLY[wanted] : wanted;
+		if (options.queue && HANDS_BUSY.has(animationName) && animationName !== name) {
+			queued = name;
+			return false;
+		}
+		if (LOCKED.has(animationName) && animationName !== name && !options.force) return false;
+		// The HA!s belong to the laugh, not to a clock: anything that takes him
+		// out of 'chestbeat' takes the captions with it.
+		if (name !== 'chestbeat') stopImpacts();
+		mixDuration = mascotMix(name, shown);
+		animationName = name;
+		queueMicrotask(() => (shown = animationName));
+		loop = LOOPS.has(name);
+		lastAction = Date.now();
+		if (name === 'idle') nextBreak = lastAction + breakGap();
+		return true;
+	};
+	/** where a one-shot goes when it ends */
+	const settle = () => {
+		if (queued) {
+			const next = queued;
+			queued = null;
+			play(next, { force: true });
+			return;
+		}
+		if (celebrating) play('dance', { force: true });
+		else play(watching() ? 'anticipation' : 'idle', { force: true });
 	};
 
-	// GLANCE: idle variety. The idle loop plays for as long as the player sits
-	// there; every so often he looks over at the board and back. Sooner in the
-	// free game, and sooner still as the Chef meter climbs, so the tension shows
-	// on him too.
-	let glanceTimer = 0;
-	const scheduleGlance = () => {
-		clearTimeout(glanceTimer);
-		const fg = context.stateGame.gameType === 'freegame';
-		const level = 1 + context.stateGame.banditMeter.level;
-		const base = fg ? Math.max(3500, 7000 - level * 700) : 8000;
-		glanceTimer = setTimeout(() => {
-			if (placement && animationName === 'idle') play('glance', false);
-			scheduleGlance();
-		}, base + Math.random() * base * 0.6) as unknown as number;
-	};
-	scheduleGlance();
-	onDestroy(() => clearTimeout(glanceTimer));
+	// he greets the player with a putt once he is on screen
+	const hello = setTimeout(() => { if (placement && animationName === 'idle') play('cheer'); }, 1400);
+	onDestroy(() => clearTimeout(hello));
+	const breakTimer = setInterval(() => {
+		if (!placement || animationName !== 'idle' || Date.now() < nextBreak) return;
+		play(Date.now() - lastSpin > 30000 ? boredBreak() : idleBreak());
+	}, 500);
+	onDestroy(() => clearInterval(breakTimer));
 
 	// The cast swap (inside a transition's cover) remounts the skeleton from
 	// its first frame; a caption clock carried across would no longer match it.
+	// Only cast.key is a dependency. play() READS animationName (its lock check)
+	// and the game type (breakGap); tracked here, every move he started re-ran
+	// this effect and snapped him straight back to idle — he never visibly
+	// moved (2026-11-22). untrack keeps those reads out of the effect.
 	$effect(() => {
 		cast.key;
-		stopImpacts();
-		animationName = 'idle';
-		loop = true;
+		untrack(() => {
+			stopImpacts();
+			celebrating = false;
+			queued = null;
+			play('idle', { force: true });
+		});
 	});
 
-	const play = (name: string, loops: boolean) => {
-		// The HA!s belong to the laugh, not to a clock: anything that takes him
-		// out of 'chestbeat' (a big-win cheer on the same spin, the clip ending,
-		// the cast swap) takes the captions with it, so no HA! outlives the face.
-		if (name !== 'chestbeat') stopImpacts();
-		animationName = name;
-		loop = loops;
-	};
-
-	// He makes a noise for two things, and stays quiet for everything else.
-	//
-	// The nod is silent because it fires on most paying base spins, and a
-	// character who vocalises that often is not alive, he is a notification
-	// sound. The big-win cheer is silent for the opposite reason: that moment
-	// already has a blast, a coin shimmer and a plaque counting up, and one more
-	// voice in it was noise on top of a pile of noise rather than a reaction to
-	// anything. He still jumps — the animation is the reaction.
-	//
-	// What is left are the two moments that are otherwise quiet enough to hear
-	// him: squaring up for a four-scatter trigger, and the effort of the throw.
+	// He makes a noise for two things, and stays quiet for everything else:
+	// squaring up for the trigger (the laugh) and the effort of the throw. A
+	// character who vocalises on every win is a notification sound.
 	const say = (name: 'roar' | 'effort') => {
 		context.eventEmitter.broadcast({ type: 'soundMascotVoice', name });
 	};
 
-	// The chest beat, with its roar and its six impacts. A function rather than
-	// inline in the handler because two things raise it: the free-game trigger,
-	// and the top three big-win tiers.
+	// The laugh, with its voice and its HA!s: the free-game trigger, the top
+	// big-win tiers and the collection.
 	const beatChest = () => {
 		// Already laughing: setting the same clip does not restart the Spine
 		// track, so restarting the caption clock here would run it ahead of the
-		// face (HA!s still popping after the laugh has settled).
+		// face.
 		if (animationName === 'chestbeat') return;
-		play('chestbeat', false);
-		// one clip covering every HA, so the voice cannot drift out of sync
-		// with them; it starts voiceDelayMs in, where laughTiming puts the
-		// first HA (design/install_laugh_voice.py), after a short breath
+		play('chestbeat', { force: true });
+		// the golfer's frames only start the laugh where his current move may
+		// hand over (golferPlayer.ts): the voice and HA!s wait for the face
+		if (cast.key !== 'gbBandit') laughFx();
+	};
+	const laughFx = () => {
 		clearTimeout(voiceTimer);
 		const delay = (laughTiming as { voiceDelayMs?: number }).voiceDelayMs ?? 0;
 		if (delay > 0) voiceTimer = setTimeout(() => say('roar'), delay) as unknown as number;
 		else say('roar');
-		// no point running a clock for something with nowhere to be drawn
 		if (placement) startImpacts();
 	};
 
 	context.eventEmitter.subscribeOnMount({
 		winUpdate: ({ winLevelData }) => {
-			// Only for a win the game is itself making a fuss about. Reacting to
-			// every paying spin would have him bouncing through most of an 18-spin
-			// feature, and a mascot who celebrates everything is celebrating
-			// nothing.
+			// a big win: big / superwin jump, mega and up laugh; then the groove
+			// (settle) for as long as the coin loop runs, and a bow when it stops
 			if (winLevelData.type !== 'big') return;
-			// HE ESCALATES WITH THE TIER. Every big win used to get the same cheer,
-			// so a 20x big win and the 10,000x cap drew the identical reaction from
-			// him — alongside identical audio, which soundWinTier now also fixes.
-			//
-			//   big, superwin      cheer — the jump, arms up
-			//   mega, epic, max    the chest beat, with its roar and impacts
-			//
-			// The chest beat is the biggest thing he does, and it already means the
-			// feature trigger. Sharing it with the top tiers is deliberate rather
-			// than an accident of reuse: both say "this is the big one", and a
-			// separate animation for it is not something this rig has the arm range
-			// to make read differently (see 'brace', and why it was dropped).
-			//
-			// Each ends standing, and that is the whole of it. There used to be a
-			// looping 'celebrate' held while the plaque was up; the plaque waits for
-			// the player, so that ran unbounded and read as something jammed.
+			celebrating = true;
 			const alias = winLevelData.alias;
 			if (alias === 'mega' || alias === 'epic' || alias === 'max') beatChest();
-			else play('cheer', false);
+			// after the putt or hop he may still be in (queue), not through it
+			else play('cheer', { force: true, queue: true });
 		},
-		// The gorilla, for the biggest way into the feature. Deliberately not the
-		// same gesture as the win: using one celebration for "you are going in" and
-		// "you won" makes both of them mean less.
+		soundStop: ({ name }) => {
+			if (name !== 'sfx_bigwin_coinloop' || !celebrating) return;
+			celebrating = false;
+			if (animationName === 'dance') play('bow', { force: true });
+		},
 		mascotChestBeat: () => beatChest(),
-		mascotCollect: () => play('cheer', false),
+		// the collection is his putting: the balls roll into the cup at his feet,
+		// so the putt takes over from the laugh the collect beat opens with
+		// (it used to be blocked by the laugh's lock — 2026-11-22)
+		mascotCollect: () => {
+			play('cheer', { force: true });
+		},
 
-		// Interrupts whatever he was doing, unlike the others. A transition is the
-		// scene being torn down; finishing a shrug first would put the wind-up
-		// after the dynamite should already be in the air.
 		// The glow is pinned to the goggles' REST position, so it is only correct
-		// while the head is where the idle put it. That is the only state it fires
-		// in anyway — the tease runs during the spin — but a big win landing on the
-		// spin before would start a cheer, and the visor would be left glowing in
-		// mid-air where his head used to be.
+		// while the head is where the idle put it.
 		mascotGoggleTease: () => {
 			if (!placement) return;
 			if (animationName !== 'idle') return;
@@ -526,29 +581,68 @@
 		},
 
 		mascotThrow: () => {
-			play('throwit', false);
+			play('throwit', { force: true });
 			// on the release, not on the wind-up
 			clearTimeout(voiceTimer);
 			voiceTimer = setTimeout(() => say('effort'), 520) as unknown as number;
 		},
 
-		// An ordinary base-game win. This is the common case by a wide margin, so
-		// it is the smallest thing he does — see the 'nod' animation, which is
-		// deliberately almost nothing.
-		//
-		// Only from idle. A win line resolving during a big-win presentation would
-		// otherwise cut the celebration short with a shrug, and the free game is
-		// excluded entirely: at up to 18 spins, most of them paying, a reaction per
-		// win would be near-continuous and would stop meaning anything.
-		winLinesShow: () => {
-			if (context.stateGame.gameType !== 'basegame') return;
-			if (animationName !== 'idle') return;
-			play('nod', false);
+		// An ordinary win, answered by its size (amounts are hundredths of the
+		// bet). In the free game only a win worth noticing, at most every 4 s:
+		// at up to 18 spins, most of them paying, more would be near-continuous.
+		winLinesShow: ({ wins, replay }) => {
+			if (replay || celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
+			const total = wins.reduce((sum, w) => sum + w.win, 0);
+			const now = Date.now();
+			if (context.stateGame.gameType === 'freegame' && (total < 100 || now - lastReact < 4000)) return;
+			lastReact = now;
+			if (total >= 500) play(largeWin());
+			else if (total >= 150) play(mediumWin());
+			else play(smallWin());
 		},
 
-		// A rung up the Chef meter: he takes notice and leans in.
-		banditLevelUp: () => react('alert'),
+		// A rung up the meter: he takes notice and leans in.
+		banditLevelUp: () => {
+			if (QUIET.has(animationName)) play('alert');
+		},
+
+		// Now and then he leans in as the reels start. Not every spin: a tic
+		// repeated every two seconds is worse than none.
+		soundGroove: ({ reason, on }) => {
+			if (reason !== 'spin' || !on) return;
+			lastSpin = Date.now();
+			if (animationName === 'idle' && Date.now() - lastAction > 3500 && Math.random() < 0.4) play('peek');
+		},
 	});
+
+	// The held reel: a peek, then the lean-in loop (settle) for as long as it
+	// is held. When it lets go without the feature he is let down — not every
+	// time, a reaction to every near miss would nag.
+	let wasAnticipating = false;
+	let letDownTimer = 0;
+	onDestroy(() => clearTimeout(letDownTimer));
+	const scattersInView = () =>
+		context.stateGame.board.reduce(
+			(n, reel) => n + reel.reelState.symbols.filter((sym, row) => row >= 1 && row <= reel.reelState.symbols.length - 2 && sym.rawSymbol.name === 'S').length,
+			0,
+		);
+	$effect(() => {
+		// the board's anticipation is the only dependency (see the cast effect)
+		const anticipating = watching();
+		untrack(() => react(anticipating));
+	});
+	function react(anticipating: boolean) {
+		if (anticipating && !wasAnticipating && placement && QUIET.has(animationName)) play('peek');
+		if (!anticipating && wasAnticipating && (animationName === 'anticipation' || animationName === 'peek')) {
+			clearTimeout(letDownTimer);
+			letDownTimer = setTimeout(() => {
+				if (animationName !== 'anticipation' && animationName !== 'peek') return;
+				if (scattersInView() < 3 && Math.random() < 0.7) play(letDown(), { force: true });
+				else play('idle', { force: true });
+			}, 250) as unknown as number;
+		}
+		wasAnticipating = anticipating;
+	}
 </script>
 
 {#if placement}
@@ -559,6 +653,16 @@
 	     the paper instead (design/print_finish.py) and the ink shadow below
 	     separates the figure. -->
 	<Container zIndex={-1} filters={castShadow}>
+	{#if cast.key === 'gbBandit'}
+	<!-- the golfer from baked frames (2026-12-04, review: "breaking mid-animations") -->
+	<Container x={placement.x} y={placement.y} scale={placement.scale}>
+		<GolferFrames
+			{animationName}
+			onstart={(move) => { if (move === 'chestbeat' && animationName === 'chestbeat') laughFx(); }}
+			oncomplete={(move) => { if (move === animationName && !LOOPS.has(move)) settle(); }}
+		/>
+	</Container>
+	{:else}
 	<SpineProvider
 		key={cast.key}
 		x={placement.x}
@@ -579,23 +683,21 @@
 				 * a third of a second has missed the thing it was reacting to — so it
 				 * is just long enough to cover the pop.
 				 */
-				mixDuration: 0.16,
+				mixDuration,
 			}}
 			listener={{
 				complete: (entry) => {
 					const finished = entry.animation?.name;
-					// idle loops, so complete fires on every pass — only the
-					// one-shots have anywhere to go from here.
-					if (finished && ONE_SHOTS.includes(finished)) play('idle', true);
+					// loops complete on every pass; only a one-shot that is still
+					// the current move has anywhere to go from here
+					if (finished && finished === animationName && !LOOPS.has(finished)) settle();
 				},
 			}}
 		/>
-		<!-- TRACK 1, ALWAYS: the banana chewing and the pocket tube rocking
-		     (`flutter`, design/generate_monkey_spine.mjs). It keys only those two
-		     bones, so it layers over whatever track 0 plays; the physics on the
-		     banana, the helmet and the tube adds the follow-through. -->
-		<SpineTrack trackIndex={1} animationName="flutter" loop />
+		<!-- Costume follow-through is authored on track 0 with the action.
+		     A permanent flutter track would override those keys. -->
 	</SpineProvider>
+	{/if}
 	</Container>
 	</Container>
 	{/key}

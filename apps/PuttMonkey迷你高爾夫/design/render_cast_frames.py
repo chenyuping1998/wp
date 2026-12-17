@@ -75,6 +75,12 @@ def draw(fr):
 
 
 rows = (len(frames) + cols - 1) // cols
+if out.lower().endswith('.gif'):
+    images = [Image.fromarray(draw(fr), "RGBA").convert("RGB") for fr in frames]
+    durations = [max(10, round((frames[i+1]['t']-fr['t'])*1000)) if i+1<len(frames) else 500 for i,fr in enumerate(frames)]
+    images[0].save(out, save_all=True, append_images=images[1:], duration=durations, loop=0, optimize=False)
+    print("wrote", out, len(frames), "frames", W, "x", H)
+    sys.exit(0)
 sheet = Image.new("RGBA", (W * cols, H * rows), (40, 40, 40, 255))
 for i, fr in enumerate(frames):
     sheet.paste(Image.fromarray(draw(fr), "RGBA"), ((i % cols) * W, (i // cols) * H))

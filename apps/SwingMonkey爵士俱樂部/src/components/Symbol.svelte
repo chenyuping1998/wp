@@ -1,11 +1,14 @@
 <script lang="ts">
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, getContextApp, Sprite, type LoadedSpine } from 'pixi-svelte';
 	import SackBadge from './SackBadge.svelte';
 
 	import SymbolSpine from './SymbolSpine.svelte';
+	import SymbolSpineAct from './SymbolSpineAct.svelte';
 	import SymbolSprite from './SymbolSprite.svelte';
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import SymbolMeshWin from './SymbolMeshWin.svelte';
+	import SymbolFrameAct from './SymbolFrameAct.svelte';
+	import { hasFrameAct, type PointFrame } from '../game/symbolFrameAct';
 	import { IDLES, MESH_LANDS, MESH_WINS } from '../game/meshWin';
 	import { idleCells } from '../game/idleDirector';
 	import { BOARD_DIMENSIONS } from '../game/constants';
@@ -33,6 +36,7 @@
 
 	const props: Props = $props();
 	const context = getContext();
+	const app = getContextApp();
 	const symbolInfo = $derived(getSymbolInfo({ rawSymbol: props.rawSymbol, state: props.state }));
 	const isSprite = $derived(symbolInfo.type === 'sprite');
 	const isWin = $derived(props.state === 'win');
@@ -45,6 +49,19 @@
 	// squashes on its card and the loose part reacts. SymbolMeshWin plays any
 	// spec; this one reports the land complete instead of a win.
 	const isMeshLand = $derived(props.state === 'land' && props.rawSymbol.name in MESH_LANDS);
+	const actAsset = $derived(`gb${props.rawSymbol.name}Act`);
+	const actData = $derived(app.stateApp.loadedAssets?.[actAsset] as LoadedSpine | undefined);
+	const landClip = $derived(actData?.findAnimation('land'));
+	const idleClip = $derived(actData?.findAnimation('idle'));
+	const artHeight = $derived(SYMBOL_SIZE * symbolInfo.sizeRatios.height);
+	// THE DRAWN ACTS (2026-12-05, game/symbolFrameAct.ts): the high symbols, W, S
+	// and P land, idle and win as eight hand drawings, ahead of the Spine and
+	// mesh acts. The record's label rides its drawings (SackBadge frame).
+	const frameAct = $derived(isSprite && hasFrameAct(app.stateApp.loadedAssets, props.rawSymbol.name));
+	const isFrameLand = $derived(frameAct && props.state === 'land');
+	const isFrameWin = $derived(frameAct && isWin);
+	let badgeFrame = $state<PointFrame | undefined>(undefined);
+	const onbadge = (frame: PointFrame) => (badgeFrame = frame);
 
 	// THE IDLE ACT (game/meshWin/idles.ts, GoBananasBoat's method): while this
 	// cell sits settled and in view it is on the idle director's register
@@ -58,11 +75,11 @@
 		isSprite &&
 			props.state === 'static' &&
 			(props.blur ?? 0) <= 0.01 &&
-			!props.rawSymbol.prize &&
+			(!props.rawSymbol.prize || frameAct) &&
 			props.row !== undefined &&
 			props.row >= 1 &&
 			props.row <= BOARD_DIMENSIONS.y &&
-			props.rawSymbol.name in IDLES,
+			(props.rawSymbol.name in IDLES || frameAct),
 	);
 	$effect(() => {
 		if (!idleable) {
@@ -82,7 +99,13 @@
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
-	{#if isMeshLand}
+	{#if isFrameLand}
+		<SymbolFrameAct symbolName={props.rawSymbol.name} {symbolInfo} mode="land" {oncomplete} {onbadge} />
+	{:else if props.state === 'land' && landClip}
+		{#key actAsset}
+			<SymbolSpineAct asset={actAsset} clip="land" height={artHeight} duration={landClip.duration} {oncomplete} />
+		{/key}
+	{:else if isMeshLand}
 		<SymbolMeshWin
 			{symbolInfo}
 			symbolName={props.rawSymbol.name}
@@ -98,17 +121,32 @@
 			<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
 		{/if}
 		{#key idleAct.id}
-			<SymbolMeshWin
-				{symbolInfo}
-				symbolName={props.rawSymbol.name}
-				spec={IDLES[props.rawSymbol.name]}
-				letter={lowLetter}
-				showWinFrame={false}
-				x={0}
-				y={0}
-				oncomplete={() => (idleAct = null)}
-			/>
+			{#if frameAct}
+				<SymbolFrameAct symbolName={props.rawSymbol.name} {symbolInfo} mode="idle" {onbadge} oncomplete={() => (idleAct = null)} />
+			{:else if idleClip}
+				<SymbolSpineAct asset={actAsset} clip="idle" height={artHeight} duration={idleClip.duration} oncomplete={() => (idleAct = null)} />
+			{:else}
+				<SymbolMeshWin
+					{symbolInfo}
+					symbolName={props.rawSymbol.name}
+					spec={IDLES[props.rawSymbol.name]}
+					letter={lowLetter}
+					showWinFrame={false}
+					x={0}
+					y={0}
+					oncomplete={() => (idleAct = null)}
+				/>
+			{/if}
 		{/key}
+	{:else if isFrameWin}
+		<SymbolFrameAct
+			symbolName={props.rawSymbol.name}
+			{symbolInfo}
+			mode="win"
+			showWinFrame={props.rawSymbol.name !== 'S'}
+			{oncomplete}
+			{onbadge}
+		/>
 	{:else if isMeshWin}
 		{#if lowLetter}
 			<!-- the royal's label stays put; only its letter leaps -->
@@ -156,7 +194,7 @@
 	{/if}
 {/snippet}
 
-<Container x={props.x ?? 0} y={props.y ?? 0}>
+<Container x={props.x ?? 0} y={props.y ?? 0} sortableChildren>
 	{#if !lowLetter}
 		<!-- Shared menu-slip frame remains present in spin/land/win/static states. -->
 		<Sprite key={props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper'} anchor={0.5} width={SYMBOL_SIZE} height={SYMBOL_SIZE} />
@@ -166,5 +204,5 @@
 
 {#if props.rawSymbol.prize}
 	<!-- Keep the value registered to the prize art's own blank label. -->
-	<SackBadge prize={props.rawSymbol.prize} x={props.x ?? 0} y={props.y ?? 0} />
+	<SackBadge prize={props.rawSymbol.prize} x={props.x ?? 0} y={props.y ?? 0} frame={badgeFrame} />
 {/if}

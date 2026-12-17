@@ -1,5 +1,5 @@
 <script lang="ts">
- import {Rectangle,Sprite} from 'pixi-svelte';
+ import {Rectangle} from 'pixi-svelte';
  import {FadeContainer} from 'components-pixi';
  import {SECOND} from 'constants-shared/time';
  import {stateBet} from 'state-shared';
@@ -7,6 +7,8 @@
  import {HOLD_AND_SPIN_MODE_KEY} from '../game/constants';
  import TombAtmosphere from './TombAtmosphere.svelte';
  import TombPlate from './TombPlate.svelte';
+ import TombTravelers from './TombTravelers.svelte';
+ import MummySunShaft from './MummySunShaft.svelte';
  const context=getContext();
  const hold=$derived(stateBet.activeBetModeKey===HOLD_AND_SPIN_MODE_KEY);
  const base=$derived(context.stateGame.gameType==='basegame'&&!hold);
@@ -16,11 +18,11 @@
 </script>
 <Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x0b0a08} zIndex={-3}/>
 <FadeContainer show={base} duration={SECOND} zIndex={-2}>
- <Sprite key="gbBgBase" {...plate}/><TombAtmosphere mode="base" {...plate} active={base}/>
+ <TombPlate mode="base" textureKey="gbBgBase" {...plate} active={base}/><TombAtmosphere mode="base" {...plate} active={base}/><TombTravelers mode="base" {...plate} active={base}/>
 </FadeContainer>
 <FadeContainer show={feature} duration={SECOND} zIndex={-1}>
- <TombPlate mode="feature" textureKey="gbBgFeature" {...plate} active={feature}/><TombAtmosphere mode="feature" {...plate} active={feature}/>
+ <TombPlate mode="feature" textureKey="gbBgFeature" {...plate} active={feature}/><TombAtmosphere mode="feature" {...plate} active={feature}/><MummySunShaft {...plate} active={feature}/><TombTravelers mode="feature" {...plate} active={feature}/>
 </FadeContainer>
 <FadeContainer show={hold} duration={SECOND} zIndex={-1}>
- <TombPlate mode="hold" textureKey="gbBgHoldAndSpin" {...plate} active={hold}/><TombAtmosphere mode="hold" {...plate} active={hold}/>
+ <TombPlate mode="hold" textureKey="gbBgHoldAndSpin" {...plate} active={hold}/><TombAtmosphere mode="hold" {...plate} active={hold}/><TombTravelers mode="hold" {...plate} active={hold}/>
 </FadeContainer>

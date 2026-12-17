@@ -19,3 +19,5 @@ export {
 };
 
 export type { ButtonProps, AmountProps };
+
+export { default as SpinBoardLight } from './src/components/SpinBoardLight.svelte';

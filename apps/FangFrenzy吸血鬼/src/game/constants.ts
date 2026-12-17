@@ -1,5 +1,6 @@
 import _ from 'lodash';
 
+import { reelFxV1SpinOptions } from './reelFxV1';
 import type { RawSymbol, SymbolState } from './types';
 
 // Board scale. Everything inside BoardContainer (frame, splits, win highlights,
@@ -88,19 +89,18 @@ const SPIN_OPTIONS_SHARED = {
 	reelSpinDelay: 145,
 };
 
-export const SPIN_OPTIONS_DEFAULT = {
-	...SPIN_OPTIONS_SHARED,
-	reelPreSpinSpeed: 2,
-	reelSpinSpeed: 3,
-	reelBounceSizeMulti: 0.3,
-};
+// 12-12 (user: give it Spray Monkey's reel effect): reel FX v1 (wp/tools/reel-fx-v1, Silver Ricochet's feel) — a
+// back.in start that pulls up a quarter cell, the stops on a time table and a landing that overshoots and springs
+// back. The base stop table is then put on the BGM's eighth notes (stateGame onTheBeat). Set false for the old feel.
+export const REEL_FX_V1_ON = true;
 
-export const SPIN_OPTIONS_FAST = {
-	...SPIN_OPTIONS_SHARED,
-	reelPreSpinSpeed: 5,
-	reelSpinSpeed: 5,
-	reelBounceSizeMulti: 0.05,
-};
+export const SPIN_OPTIONS_DEFAULT = REEL_FX_V1_ON
+	? { ...SPIN_OPTIONS_SHARED, ...reelFxV1SpinOptions(SYMBOL_SIZE, 0) }
+	: { ...SPIN_OPTIONS_SHARED, reelPreSpinSpeed: 2, reelSpinSpeed: 3, reelBounceSizeMulti: 0.3 };
+
+export const SPIN_OPTIONS_FAST = REEL_FX_V1_ON
+	? { ...SPIN_OPTIONS_SHARED, ...reelFxV1SpinOptions(SYMBOL_SIZE, 1) }
+	: { ...SPIN_OPTIONS_SHARED, reelPreSpinSpeed: 5, reelSpinSpeed: 5, reelBounceSizeMulti: 0.05 };
 
 // Turbo inside the free game. Quicker than the base pace, but still a spin.
 //
@@ -116,15 +116,17 @@ export const SPIN_OPTIONS_FAST = {
 // rather than instant: reelSpinDelay 90 against 145 keeps the reels landing one
 // after another, which is the part that reads as a spin at all. The stop button
 // still cuts it short for anyone who does want it gone.
-export const SPIN_OPTIONS_TURBO_FREEGAME = {
-	...SPIN_OPTIONS_SHARED,
-	reelPreSpinSpeed: 3.2,
-	reelSpinSpeed: 4.6,
-	reelSpinSpeedBeforeBounce: 5.5,
-	reelBounceBackSpeed: 0.2,
-	reelSpinDelay: 90,
-	reelBounceSizeMulti: 0.18,
-};
+export const SPIN_OPTIONS_TURBO_FREEGAME = REEL_FX_V1_ON
+	? { ...SPIN_OPTIONS_SHARED, ...reelFxV1SpinOptions(SYMBOL_SIZE, 1) }
+	: {
+			...SPIN_OPTIONS_SHARED,
+			reelPreSpinSpeed: 3.2,
+			reelSpinSpeed: 4.6,
+			reelSpinSpeedBeforeBounce: 5.5,
+			reelBounceBackSpeed: 0.2,
+			reelSpinDelay: 90,
+			reelBounceSizeMulti: 0.18,
+		};
 
 // Superspin (the 50x hold-and-spin) gets its own profile, and it is the only
 // mode that never takes a fast one — see stateGame.spinOptions.
@@ -175,13 +177,13 @@ export const MOTION_BLUR_VELOCITY = 31;
 // cannot change colour at the moment it sticks.
 export const BIG_PRIZE_FROM = 10 * 100;
 export const isBigPrize = (prize: number) => prize >= BIG_PRIZE_FROM;
-export const BIG_PRIZE_FILL = [0xfff0c0, 0xffa93a, 0xd44a12];
-export const BIG_PRIZE_STROKE = 0x5a1f06;
+export const BIG_PRIZE_FILL = [0xe6ffff, 0x7fe0d8, 0x4f9aaf];
+export const BIG_PRIZE_STROKE = 0x231a3a;
 
 // The board's own cell colour, sampled from frame_bg.png (#1c270d at centre).
 // Held hold and spin cells are filled with this so they read as an ordinary empty
 // cell rather than a coloured plate laid over the reel.
-export const BOARD_CELL_COLOR = 0x1e290e;
+export const BOARD_CELL_COLOR = 0x231a3a;
 
 
 

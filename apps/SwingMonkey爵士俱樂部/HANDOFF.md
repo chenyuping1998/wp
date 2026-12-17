@@ -186,3 +186,19 @@ E:\stake\tools\node-v22.23.1-win-x64\corepack.cmd pnpm build
 - **大獎逐級升階**（照飛碟）：BIG→…→最終等級，每級重砸＋換牌＋換號角；計數長度每級取整拍數、從下一拍開始，所以每次升級都落在拍上；金額每拍 1→1.06 脈衝；計數時有疊鈸循環，數完一聲銅管收尾。FG 結算牌仍由 bookEventHandlerMap 放號角。
 - **人物鎖拍** `MascotBeatLock.svelte`：jazzIdle 拉成偶數拍並鎖在小節上；jazzGroove 指揮以樂團速度播、下拍對齊聽到的拍點。舞台聚光燈在中獎/期待時於第 1、3 拍輕微呼吸；BoardRhythm 期待邊線與中獎角標隨拍閃。
 - `pnpm build` 通過（`design/build_20261106_rhythm_final.log`，型別 13 項，低於基準 14）。**未上機、沒人耳聽過**：音色、混音、搖擺感與拍點對齊（輸出延遲換算）都要實機確認。
+
+## 2026-12-05 獎圖、背景、人物改手繪逐格 — 生圖單已出，等圖（Claude）
+- 使用者：「爵士那一款的背景跟獎圖也使用逐格做動態加強，人物也是」。照 frame-animation skill，做法同 PuttMonkey 12-05（`apps/PuttMonkey迷你高爾夫/design/圖騰逐格_20261205/`：process.py、export_game_frames.py、SymbolFrameAct.svelte 可直接搬）。
+- 生圖單：`design/逐格_20261205/`（`build_order.py` 產生參考圖、23 份提示詞、`MESSAGE_to_codex.txt`）。
+  - 獎圖七款各 8 張（第 1、8 張＝現有圖）：H1 薩克斯風扭腰爆音、H2 低音提琴撥弦彎成 C 字、H3 小鼓鼓棒打邊擊、H4 斑鳩琴刷弦琴頸像橡皮甩、W 猴子脫帽、S 金麥克風搖擺高歌、P 唱片壓扁彈跳（中心標籤保持空白朝前，給倍數）。
+  - 背景：左側樂器角落（低音提琴＋高腳凳＋爵士鼓，背景圖 0,100–450,760）8 張「沒人演奏、樂器自己跟拍跳」＋一張「拿掉這些樂器」的空景圖片編輯（移動的畫格要疊在空景上）。只做左側（背景動態放兩側）；目前 BG_CYMBAL 網格鈸會被取代。bg_feature 與 bg_base 有最多 26 階色差，空景收圖後要各自對色。
+  - 人物（只有主遊戲 sushiMaster；FG 的 sushiApprentice 仍 Spine）：Tunnel castDrawn 做法，骨架照跑、cheer（1.70s）與 jazzFinale（1.80s）兩個大反應換手繪，各 12 張（第 1、12 張＝骨架休息姿勢）。參考圖 `ref-cast-rest.png` 由 `design/逐格_20261205/cast/tools/`（從 Putt 複製的 bake/render，appRoot 已改）算出：idle@0、0.6 倍算繪為準時要重算。
+- 收圖後：獎圖照 Putt 的 process.py（不動部位對位；整個在動的 P 用同張位置 sheet_place）；人物用 frame_anim.py split（錨點 base_mid）＋castDrawn 接法；背景用 symbol_frames 對位＋空景。
+
+## 2026-12-05 逐格已接進遊戲（獎圖七款＋左側樂隊角落＋主遊戲人物大反應）
+- 獎圖：`design/逐格_20261205/process_symbols.py`（H1/H2/H3 用不動部位對位；P、W、H4、S 用同張位置 sheet_place；`PICK` 釘選 H1a H2b H3a H4a Wb Sb Pb；H3、S 用 `MARGIN=240` 重跑，否則第 5 格頂端被切）→ `export_symbol_frames.py`（每張自算 off；P 的徽章追蹤奶油色中心標籤，靜止量到 275.3,235.3 對上 SackBadge 的 274.4,235.2）。出 `static/assets/sprites/symbolFrames/*.webp`＋`src/game/symbolFrames.json`。
+  - 遊戲：`game/symbolFrameAct.ts`＋`components/SymbolFrameAct.svelte`。Symbol.svelte 裡逐格優先於 Spine/網格：落地 2 倍速、待機（idle director，含帶倍數的 P）、中獎。中獎照舊 `planPhrase` 排樂句、第一份樂器照播音符，第 4 格（大動作）落在樂句第一拍上（最多等 900ms）。`SackBadge` 新增 `frame` 讓倍數跟著唱片彈跳/壓扁。
+- 樂隊角落：`process_band.py`：空景 ECC 對位到原背景、只在樂器周圍羽化混入；bg_feature 是 bg_base 的線性調色（每通道 gain+offset，殘差約 2 階）所以 FG 空景同樣套色；空景殘留的琴頭用 inpaint 補掉；接地陰影烘進背景。樂隊位置用手量（琴頭頂 112、鼓架右緣 412、地板 745），差異遮罩會漏琴頭、把音箱算進去。原圖留在 `design/逐格_20261205/orig_bg_*.png`，重跑一律從原圖開始。
+  - 遊戲：`components/BandAct.svelte`，第 1 格常駐、中獎時（winLinesShow audible）與安靜時 16–26 秒一次播 2–7 格，對齊下一拍；FG 用 tint 0xffecd9。`BG_CYMBAL` 網格已移除。載入畫面也掛了靜止樂隊（載入完才掛）。
+- 人物：`process_cast.py`（每張 sheet 依自己的休息圖定比例；中間張取平均；腳在格內的位移＋地線高度保留跳躍）→ `static/assets/sprites/castDrawn/`＋`src/game/castDrawnData.json`。`components/CastDrawn.svelte` 掛在 Mascot 的 SpineProvider 裡（只有 gbBandit）：cheer/jazzFinale 播放時 `spine.renderable=false`、依 trackTime 換手繪格，第 1、12 格就是骨架休息算繪圖。從非 idle 混入時等混完才換。
+- 新增約 2.4MB（獎圖 1.2MB、人物 0.9MB、樂隊 0.3MB）。build 過（`design/build_20261205_frames.log`），**沒有上機看過**。

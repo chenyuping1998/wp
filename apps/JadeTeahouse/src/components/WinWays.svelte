@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type EmitterEventWinWays =
-		| { type: 'winLinesShow'; wins: WinWayData[]; fast?: boolean }
+		| { type: 'winLinesShow'; wins: WinWayData[]; fast?: boolean; replay?: boolean }
 		| { type: 'winLinesHide' }
 		| { type: 'winLinesClear' };
 
@@ -26,12 +26,16 @@
 
 	import BoardContainer from './BoardContainer.svelte';
 	import GoldText from './GoldText.svelte';
+	import WinInk from './WinInk.svelte';
+	import { everyFrame } from '../game/frameLoop';
+	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { getSymbolInfo } from '../game/utils';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, BOARD_SIZES } from '../game/constants';
 	import type { SymbolName } from '../game/types';
 	import { MESH_WIN_LONGEST_MS } from '../game/meshWin';
+	import { FLIP_WIN_MS } from './SymbolFlipWin.svelte';
 	import { stateBetDerived } from 'state-shared';
 
 	const context = getContext();
@@ -62,7 +66,8 @@
 	// shorter, so without a hold the next spin wipes the symbols mid-leap, the
 	// painting snapping back onto its card. The hold covers the longest act on
 	// the board (GoBananasBoat's rule), at the round's speed.
-	const WIN_ANIM_VISIBLE_MS = MESH_WIN_LONGEST_MS;
+	// the Blender acts run 1.5 s (SymbolFlipWin)
+	const WIN_ANIM_VISIBLE_MS = Math.max(MESH_WIN_LONGEST_MS, FLIP_WIN_MS);
 
 
 	let wins = $state<WinWayData[]>([]);
@@ -94,6 +99,8 @@
 				// win is labelled with an empty square
 				letter: LOW_LETTER[w.symbol],
 				ways: w.ways,
+				win: w.win,
+				positions: w.positions,
 			})),
 	);
 
@@ -101,6 +108,8 @@
 	// A slim hand-inked score slip sits in the frame's lower margin. It gives
 	// the paying symbol and ways a clean reading surface without covering art.
 	const LOW_LETTER: Record<string, string> = { L1: 'A', L2: 'K', L3: 'Q', L4: 'J', L5: '10' };
+	// the icon + "N WAYS  amount" pair is longer on its right, so the pair sits a little left of centre
+	const LINE_SHIFT = SYMBOL_SIZE * 0.55;
 
 	// ONE AT A TIME, HIGHEST FIRST.
 	//
@@ -128,6 +137,32 @@
 	});
 
 	const current = $derived(rows.length ? rows[cycle % rows.length] : undefined);
+	// the symbol whose WAY the gold brush writes (WinInk): the same one the badge names, so the stroke and the
+	// slip under the board always talk about the same win; a new show (a replay pass) writes it afresh
+	let showId = $state(0);
+	const ink = $derived(current ? { key: `${showId}:${current.key}`, positions: current.positions } : undefined);
+
+	// THE SLIP'S TIMING (slot-motion-recipes §2.5): it drops in on the first reel (a 0.33 s 1 -> 1.12 -> 1
+	// settle, falling 10 px), and every time it turns to the next symbol the icon and the line give one 0.25 s
+	// pulse while the old reading fades out under the new — the strip itself barely moves (the plank 1 -> 1.02).
+	let now = $state(performance.now());
+	let shownAt = $state(0);
+	let turnedAt = $state(0);
+	$effect(() => {
+		if (!show) return;
+		return everyFrame(() => (now = performance.now()));
+	});
+	$effect(() => {
+		cycle;
+		turnedAt = performance.now();
+	});
+	const ease = (u: number) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
+	const pop = (t: number, ms: number, peak: number) => (t < 0 || t > ms ? 1 : t < ms * 0.3 ? 1 + (peak - 1) * ease(t / (ms * 0.3)) : 1 + (peak - 1) * (1 - ease((t - ms * 0.3) / (ms * 0.7))));
+	const slipIn = $derived(ease((now - shownAt) / 220));
+	const slipScale = $derived(pop(now - shownAt, 330, 1.12));
+	const plankScale = $derived(pop(now - turnedAt, 250, 1.02));
+	const lineScale = $derived(pop(now - turnedAt, 250, 1.12));
+	const lineAlpha = $derived(ease((now - turnedAt) / 160));
 
 	// Every winning cell across every winning symbol, deduped — two symbols can
 	// share a cell only via a Wild, but that is enough to double-draw a frame.
@@ -176,6 +211,8 @@
 			if (usable.length === 0) return;
 
 			wins = usable;
+			showId += 1;
+			shownAt = performance.now();
 			show = true;
 			context.eventEmitter.broadcast({ type: 'boardShow' });
 
@@ -255,27 +292,32 @@
 {#if show && wins.length > 0}
 	<BoardContainer>
 		<Container zIndex={10}>
+			<WinInk win={ink} reach={revealedReels} />
 			{#if revealedReels > 0 && current}
-				{@const y = BOARD_SIZES.height + SYMBOL_SIZE * 0.12}
+				{@const y0 = BOARD_SIZES.height + SYMBOL_SIZE * 0.12}
+				{@const y = y0 - 10 * (1 - slipIn)}
 				<!-- the logo signboard's top plank (sushiV8/ways_plate.png, 9:1), not
 				     the flat print-style strip it was drawn as -->
-				<Sprite key="v8WaysPlate" anchor={0.5} x={BOARD_SIZES.width / 2} {y} width={SYMBOL_SIZE * 3.24} height={SYMBOL_SIZE * 0.36} />
+				<Container x={BOARD_SIZES.width / 2} {y} scale={slipScale * plankScale} alpha={slipIn}>
+					<Sprite key="v8WaysPlate" anchor={0.5} x={0} y={0} width={SYMBOL_SIZE * 3.6} height={SYMBOL_SIZE * 0.36} />
+				</Container>
+				<Container x={BOARD_SIZES.width / 2} {y} scale={slipScale * lineScale} alpha={slipIn * lineAlpha}>
 				<!-- icon then count, as one centred pair: the icon is anchored on its
 				     right edge and the text on its left, so the pair stays balanced
 				     about the board's centre however long the number is. -->
 				<Sprite
 					anchor={{ x: 1, y: 0.5 }}
 					key={current.assetKey}
-					x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07}
-					{y}
+					x={-SYMBOL_SIZE * 0.07 - LINE_SHIFT}
+					y={0}
 					width={ICON}
 					height={ICON}
 				/>
 				{#if current.letter}
 					<Text
 						anchor={0.5}
-						x={BOARD_SIZES.width / 2 - SYMBOL_SIZE * 0.07 - ICON / 2}
-						{y}
+						x={-SYMBOL_SIZE * 0.07 - LINE_SHIFT - ICON / 2}
+						y={0}
 						text={current.letter}
 						style={{
 							fontFamily: GAME_FONT,
@@ -286,14 +328,15 @@
 					/>
 				{/if}
 				<GoldText
-					text={`${current.ways.toLocaleString()} ${current.ways === 1 ? 'WAY' : 'WAYS'}`}
+					text={`${current.ways.toLocaleString()} ${current.ways === 1 ? 'WAY' : 'WAYS'}  ${bookEventAmountToCurrencyString(current.win)}`}
 					fontSize={SYMBOL_SIZE * 0.22}
-					x={BOARD_SIZES.width / 2 + SYMBOL_SIZE * 0.07}
-					{y}
+					x={SYMBOL_SIZE * 0.07 - LINE_SHIFT}
+					y={0}
 					anchor={{ x: 0, y: 0.5 }}
-					maxWidth={BOARD_SIZES.width * 0.4}
+					maxWidth={BOARD_SIZES.width * 0.36}
 					letterSpacing={1}
 				/>
+				</Container>
 			{/if}
 		</Container>
 	</BoardContainer>

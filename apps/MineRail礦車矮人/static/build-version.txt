@@ -1,0 +1,1 @@
+HairpinHeat 2026-11-25 pre-package (math hairpin_heat 11-23 final; frontend not yet staged or uploaded)

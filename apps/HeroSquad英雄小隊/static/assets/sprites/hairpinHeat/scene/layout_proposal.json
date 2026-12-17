@@ -1,0 +1,1187 @@
+{
+ "canvas": [
+  1920,
+  1080
+ ],
+ "board": [
+  400,
+  172,
+  1520,
+  907
+ ],
+ "frame_ink": [
+  348,
+  123,
+  1572,
+  956
+ ],
+ "cast_zone": [
+  1440,
+  0,
+  1920,
+  1080
+ ],
+ "motion_kinds": {
+  "飄": "float (slow bob + drift)",
+  "擺": "sway (small rotation / shear about its top or foot)",
+  "橫移": "slow horizontal drift, wraps"
+ },
+ "scenes": {
+  "mg": [
+   {
+    "file": "scene/mg/pennants_00.png",
+    "center": [
+     936,
+     56
+    ],
+    "scale": 0.6561,
+    "size_px": [
+     1001,
+     113
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     960,
+     52,
+     1.0
+    ]
+   },
+   {
+    "file": "scene/mg/pennants_01.png",
+    "center": [
+     936,
+     1021
+    ],
+    "scale": 0.6561,
+    "size_px": [
+     1001,
+     115
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     960,
+     1028,
+     1.0
+    ]
+   },
+   {
+    "file": "scene/mg/flag_00.png",
+    "center": [
+     60,
+     150
+    ],
+    "scale": 0.8038,
+    "size_px": [
+     199,
+     247
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/flag_01.png",
+    "center": [
+     200,
+     140
+    ],
+    "scale": 0.689,
+    "size_px": [
+     170,
+     212
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/flag_02.png",
+    "center": [
+     300,
+     150
+    ],
+    "scale": 0.3767,
+    "size_px": [
+     93,
+     116
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     300,
+     150,
+     0.5167
+    ]
+   },
+   {
+    "file": "scene/mg/awning_00.png",
+    "center": [
+     110,
+     540
+    ],
+    "scale": 0.3445,
+    "size_px": [
+     253,
+     43
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/awning_01.png",
+    "center": [
+     270,
+     560
+    ],
+    "scale": 0.2093,
+    "size_px": [
+     154,
+     26
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     270,
+     560,
+     0.2871
+    ]
+   },
+   {
+    "file": "scene/mg/boat_00.png",
+    "center": [
+     1300,
+     640
+    ],
+    "scale": 0.4019,
+    "size_px": [
+     168,
+     156
+    ],
+    "motion": "橫移",
+    "overlaps_frame": true,
+    "overlaps_cast": false,
+    "no_valid_spot": "its place in the base plate is under the board frame or in the cast quarter; position left at the intended spot, frontend to decide"
+   },
+   {
+    "file": "scene/mg/boat_01.png",
+    "center": [
+     1000,
+     650
+    ],
+    "scale": 0.3445,
+    "size_px": [
+     103,
+     107
+    ],
+    "motion": "橫移",
+    "overlaps_frame": true,
+    "overlaps_cast": false,
+    "no_valid_spot": "its place in the base plate is under the board frame or in the cast quarter; position left at the intended spot, frontend to decide"
+   },
+   {
+    "file": "scene/mg/boat_02.png",
+    "center": [
+     1650,
+     640
+    ],
+    "scale": 0.4593,
+    "size_px": [
+     94,
+     102
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": true,
+    "no_valid_spot": "its place in the base plate is under the board frame or in the cast quarter; position left at the intended spot, frontend to decide"
+   },
+   {
+    "file": "scene/mg/cloud_00.png",
+    "center": [
+     268,
+     59
+    ],
+    "scale": 0.689,
+    "size_px": [
+     537,
+     119
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     220,
+     50,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/mg/cloud_01.png",
+    "center": [
+     721,
+     53
+    ],
+    "scale": 0.6316,
+    "size_px": [
+     419,
+     66
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     720,
+     55,
+     0.6316
+    ]
+   },
+   {
+    "file": "scene/mg/cloud_02.png",
+    "center": [
+     1241,
+     41
+    ],
+    "scale": 0.5742,
+    "size_px": [
+     315,
+     67
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1240,
+     40,
+     0.5742
+    ]
+   },
+   {
+    "file": "scene/mg/cloud_03.png",
+    "center": [
+     1336,
+     34
+    ],
+    "scale": 0.689,
+    "size_px": [
+     200,
+     70
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1700,
+     30,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/mg/gull_00.png",
+    "center": [
+     159,
+     160
+    ],
+    "scale": 1.1483,
+    "size_px": [
+     318,
+     82
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     150,
+     160,
+     1.1483
+    ]
+   },
+   {
+    "file": "scene/mg/gull_01.png",
+    "center": [
+     272,
+     199
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     144,
+     104
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     300,
+     200,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/mg/gull_02.png",
+    "center": [
+     1250,
+     70
+    ],
+    "scale": 0.8038,
+    "size_px": [
+     166,
+     53
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/gull_03.png",
+    "center": [
+     901,
+     61
+    ],
+    "scale": 0.8038,
+    "size_px": [
+     124,
+     76
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     900,
+     60,
+     0.8038
+    ]
+   },
+   {
+    "file": "scene/mg/gull_04.png",
+    "center": [
+     1371,
+     64
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     135,
+     114
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1650,
+     200,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/mg/crowd_00.png",
+    "center": [
+     390,
+     985
+    ],
+    "scale": 0.3767,
+    "size_px": [
+     564,
+     55
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     390,
+     985,
+     0.5167
+    ]
+   },
+   {
+    "file": "scene/mg/crowd_01.png",
+    "center": [
+     390,
+     1040
+    ],
+    "scale": 0.5167,
+    "size_px": [
+     776,
+     76
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/wave_00.png",
+    "center": [
+     60,
+     610
+    ],
+    "scale": 0.689,
+    "size_px": [
+     141,
+     129
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/wave_01.png",
+    "center": [
+     130,
+     600
+    ],
+    "scale": 0.689,
+    "size_px": [
+     116,
+     140
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/wave_02.png",
+    "center": [
+     210,
+     615
+    ],
+    "scale": 0.689,
+    "size_px": [
+     139,
+     128
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/wave_03.png",
+    "center": [
+     290,
+     605
+    ],
+    "scale": 0.6201,
+    "size_px": [
+     111,
+     122
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     290,
+     605,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/mg/wave_04.png",
+    "center": [
+     80,
+     690
+    ],
+    "scale": 0.689,
+    "size_px": [
+     139,
+     128
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/wave_05.png",
+    "center": [
+     250,
+     690
+    ],
+    "scale": 0.689,
+    "size_px": [
+     127,
+     137
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/palm_00.png",
+    "center": [
+     90,
+     860
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     462,
+     190
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/mg/palm_01.png",
+    "center": [
+     230,
+     930
+    ],
+    "scale": 0.4272,
+    "size_px": [
+     226,
+     90
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     230,
+     930,
+     0.8038
+    ]
+   },
+   {
+    "file": "scene/mg/palm_02.png",
+    "center": [
+     60,
+     980
+    ],
+    "scale": 0.689,
+    "size_px": [
+     350,
+     136
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   }
+  ],
+  "fg": [
+   {
+    "file": "scene/fg/cloud_00.png",
+    "center": [
+     173,
+     70
+    ],
+    "scale": 0.689,
+    "size_px": [
+     347,
+     141
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     220,
+     60,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/fg/cloud_01.png",
+    "center": [
+     761,
+     49
+    ],
+    "scale": 0.689,
+    "size_px": [
+     227,
+     99
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     760,
+     50,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/fg/cloud_02.png",
+    "center": [
+     1248,
+     53
+    ],
+    "scale": 0.689,
+    "size_px": [
+     257,
+     106
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1250,
+     45,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/fg/cloud_03.png",
+    "center": [
+     1365,
+     58
+    ],
+    "scale": 0.689,
+    "size_px": [
+     147,
+     78
+    ],
+    "motion": "橫移",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1720,
+     60,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/fg/bird_00.png",
+    "center": [
+     180,
+     179
+    ],
+    "scale": 1.1483,
+    "size_px": [
+     169,
+     160
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     180,
+     180,
+     1.1483
+    ]
+   },
+   {
+    "file": "scene/fg/bird_01.png",
+    "center": [
+     283,
+     141
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     127,
+     84
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     300,
+     140,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/fg/bird_02.png",
+    "center": [
+     951,
+     68
+    ],
+    "scale": 0.8038,
+    "size_px": [
+     104,
+     82
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     950,
+     70,
+     0.8038
+    ]
+   },
+   {
+    "file": "scene/fg/bird_03.png",
+    "center": [
+     1151,
+     69
+    ],
+    "scale": 0.8038,
+    "size_px": [
+     103,
+     108
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1150,
+     85,
+     0.8038
+    ]
+   },
+   {
+    "file": "scene/fg/bird_04.png",
+    "center": [
+     1376,
+     73
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     121,
+     98
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1680,
+     190,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/fg/flag_00.png",
+    "center": [
+     60,
+     760
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     126,
+     198
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/fg/flag_01.png",
+    "center": [
+     160,
+     800
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     125,
+     198
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/fg/flag_02.png",
+    "center": [
+     260,
+     840
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     126,
+     198
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/fg/flag_03.png",
+    "center": [
+     300,
+     1000
+    ],
+    "scale": 0.6697,
+    "size_px": [
+     93,
+     145
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     300,
+     1000,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/fg/pine_00.png",
+    "center": [
+     170,
+     300
+    ],
+    "scale": 0.6103,
+    "size_px": [
+     339,
+     193
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     170,
+     300,
+     1.0335
+    ]
+   },
+   {
+    "file": "scene/fg/pine_01.png",
+    "center": [
+     1800,
+     380
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     424,
+     240
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": true,
+    "no_valid_spot": "its place in the base plate is under the board frame or in the cast quarter; position left at the intended spot, frontend to decide"
+   },
+   {
+    "file": "scene/fg/pine_02.png",
+    "center": [
+     160,
+     1000
+    ],
+    "scale": 0.689,
+    "size_px": [
+     356,
+     223
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   }
+  ],
+  "sfg": [
+   {
+    "file": "scene/sfg/pennants_00.png",
+    "center": [
+     721,
+     59
+    ],
+    "scale": 0.8,
+    "size_px": [
+     1234,
+     119
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     720,
+     50,
+     0.8
+    ]
+   },
+   {
+    "file": "scene/sfg/pennants_01.png",
+    "center": [
+     718,
+     77
+    ],
+    "scale": 0.6,
+    "size_px": [
+     926,
+     92
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     720,
+     85,
+     0.6
+    ]
+   },
+   {
+    "file": "scene/sfg/pennants_02.png",
+    "center": [
+     194,
+     103
+    ],
+    "scale": 0.2526,
+    "size_px": [
+     390,
+     38
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     175,
+     300,
+     0.2526
+    ]
+   },
+   {
+    "file": "scene/sfg/balloon_00.png",
+    "center": [
+     78,
+     419
+    ],
+    "scale": 1.1483,
+    "size_px": [
+     124,
+     271
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     80,
+     420,
+     1.1483
+    ]
+   },
+   {
+    "file": "scene/sfg/balloon_01.png",
+    "center": [
+     191,
+     381
+    ],
+    "scale": 1.0335,
+    "size_px": [
+     111,
+     244
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     190,
+     380,
+     1.0335
+    ]
+   },
+   {
+    "file": "scene/sfg/balloon_02.png",
+    "center": [
+     285,
+     459
+    ],
+    "scale": 1.1483,
+    "size_px": [
+     123,
+     271
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     290,
+     460,
+     1.1483
+    ]
+   },
+   {
+    "file": "scene/sfg/balloon_03.png",
+    "center": [
+     109,
+     560
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     98,
+     217
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     110,
+     560,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/sfg/balloon_04.png",
+    "center": [
+     251,
+     589
+    ],
+    "scale": 1.0335,
+    "size_px": [
+     111,
+     244
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     250,
+     590,
+     1.0335
+    ]
+   },
+   {
+    "file": "scene/sfg/streamer_00.png",
+    "center": [
+     61,
+     248
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     91,
+     209
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     60,
+     250,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/sfg/streamer_01.png",
+    "center": [
+     301,
+     231
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     92,
+     207
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     310,
+     230,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/sfg/streamer_02.png",
+    "center": [
+     311,
+     1001
+    ],
+    "scale": 0.689,
+    "size_px": [
+     70,
+     155
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1700,
+     1000,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/sfg/streamer_03.png",
+    "center": [
+     311,
+     981
+    ],
+    "scale": 0.689,
+    "size_px": [
+     71,
+     156
+    ],
+    "motion": "飄",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     1840,
+     980,
+     0.689
+    ]
+   },
+   {
+    "file": "scene/sfg/crowd_00.png",
+    "center": [
+     190,
+     1010
+    ],
+    "scale": 0.4593,
+    "size_px": [
+     384,
+     41
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/sfg/flag_00.png",
+    "center": [
+     80,
+     960
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     165,
+     205
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/sfg/flag_01.png",
+    "center": [
+     200,
+     990
+    ],
+    "scale": 0.9186,
+    "size_px": [
+     169,
+     205
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   },
+   {
+    "file": "scene/sfg/flag_02.png",
+    "center": [
+     310,
+     960
+    ],
+    "scale": 0.3954,
+    "size_px": [
+     74,
+     88
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false,
+    "moved_from": [
+     310,
+     960,
+     0.9186
+    ]
+   },
+   {
+    "file": "scene/sfg/crowd_01.png",
+    "center": [
+     190,
+     1050
+    ],
+    "scale": 0.4593,
+    "size_px": [
+     384,
+     41
+    ],
+    "motion": "擺",
+    "overlaps_frame": false,
+    "overlaps_cast": false
+   }
+  ]
+ },
+ "conflicts": [
+  "scene/mg/boat_00.png",
+  "scene/mg/boat_01.png",
+  "scene/mg/boat_02.png",
+  "scene/fg/pine_01.png"
+ ]
+}

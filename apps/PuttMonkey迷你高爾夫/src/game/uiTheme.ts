@@ -521,3 +521,7 @@ if (skin === 'print') {
 // <ModalMessage /> in ui/Modals.svelte — without that the press would raise a
 // modal this app does not render.
 stateConfig.explainInsufficientBalance = true;
+
+// 12-11：選單改成 Gumbo Gusher 式小面板（MenuPanel.svelte，造型在該檔 LOOK）
+import MenuPanel from '../components/ui/MenuPanel.svelte';
+setUiTheme({ customMenu: MenuPanel });

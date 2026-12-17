@@ -1,0 +1,29 @@
+Input image (edit this image): loop_m1-input.png
+Edo-period multicolour woodblock print (nishiki-e) style, original characters. Bold black key-block
+outlines with brush-like thick-to-thin strokes, flat colour areas printed from 3-5 colour blocks,
+at most two tones per shape, Prussian blue, vermilion, yellow ochre and pale sumi grey accents.
+Humorous, theatrical poses like Edo caricature prints. Light from the upper left. No 3D rendering,
+no glossy gradients, no glow, no sparkles, no text. The character wears no purple or magenta.
+
+CHARACTER (same in every image; use the approved model sheet as reference): "Oine", a short, chubby,
+cute fox shopkeeper, about 2.5 heads tall: big round head, round belly, short arms and legs, a huge fluffy
+tail as big as her body. Round face, big dark eyes with a small highlight, small nose, short muzzle,
+fluffy cream cheek fur, big pointed ears with dark insides. Fur fox orange #d0843c, cream belly, cheeks and
+tail tip, dark brown paws like short socks. Short indigo hanten jacket with an original white pattern,
+sleeves to the elbow, an obi pushed round by her belly, a small abacus and a coin purse hanging at the
+waist, a white tenugui headscarf with vermilion dots tied on the head with one ear poking out above it.
+Bare fox feet. She stands three-quarter front, face turned to the viewer's LEFT (toward the slot board).
+Her action hand is the one on the viewer's LEFT. Never draw sparks, coins or effects in her hand.
+
+IMAGE EDIT. The input image shows two neighbouring key drawings of the same fox, earlier one first, in the
+left and right columns; the MIDDLE column is empty magenta. Draw exactly ONE fox in the empty MIDDLE column: the pose exactly halfway
+between the two. Every body part, the arms, paws, head turn, ears, the headscarf ends, the tail, the abacus
+and the coin purse sit halfway between where they are in the two drawings; parts that do not move stay where
+they are. Same face, same clothes, same line weight, same proportions, same camera, the same place in the
+cell and the feet on the same ground line (for a jump, the height off the ground is halfway too).
+Do not change, redraw or move the two drawings on the sides. Keep the background flat pure magenta #ff00ff.
+No labels, frame numbers, borders, motion lines, blur or effects.
+
+THIS MOVE: win_big_loop: cheering dance loop, arms raised the whole time, feet on the ground. This is the in-between of key drawing 1 and 2 of 6: centre -> swaying toward the viewer's left, tail swinging the other way.
+
+Negative: photorealistic, 3d render, cgi, airbrush, neon, lens flare, sparkle, star particles, text, letters, watermark, signature, purple clothing, extra limbs, different character, a second fox in the middle, ghosting, double exposure, grid lines.

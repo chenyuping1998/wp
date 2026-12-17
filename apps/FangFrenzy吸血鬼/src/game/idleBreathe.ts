@@ -22,10 +22,13 @@
  */
 
 /** Scale deviation at the peak of the breath. ~1%, as the precedent says. */
-export const IDLE_AMPLITUDE = 0.002;
+export const IDLE_AMPLITUDE = 0.012;
+
+/** How long one cell's swell lasts inside its period, ms: slow in, slow out. */
+export const IDLE_PULSE_MS = 1500;
 
 /** One full breath, ms. Slow enough to read as breathing rather than flicker. */
-export const IDLE_PERIOD_MS = 12000;
+export const IDLE_PERIOD_MS = 9000;
 
 const PHASES: number[][] = Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => ((r * 5 + c * 8) % 25) * Math.PI * 2 / 25));
 
@@ -45,4 +48,4 @@ export const idlePhase = (reel: number, row: number) => {
 
 /** The breath. `t` is ms on a clock every cell shares (idleClock). */
 export const idleScale = (t: number, phase: number) =>
-	1 + IDLE_AMPLITUDE * Math.sin(Math.PI * Math.min(1, ((t + phase / (Math.PI * 2) * IDLE_PERIOD_MS) % IDLE_PERIOD_MS) / 800)) ** 2;
+	1 + IDLE_AMPLITUDE * Math.sin(Math.PI * Math.min(1, ((t + phase / (Math.PI * 2) * IDLE_PERIOD_MS) % IDLE_PERIOD_MS) / IDLE_PULSE_MS)) ** 2;

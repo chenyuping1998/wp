@@ -11,7 +11,7 @@ licenses = json.loads((SRC / 'LICENSES.json').read_text(encoding='utf-8'))
 sources = {s['id']: s for s in json.loads((SRC / 'SOURCES.json').read_text(encoding='utf-8'))}
 ALLOWED = {'CC0-1.0', 'LuminaOGAL-1.0'}
 # one-shots a player must hear on a phone: >1 kHz band, loudest 300 ms (dBFS)
-PHONE_FLOOR = {'win_rollup': -34, 'reel_stop': -30, 'scatter': -24, 'win_': -26, 'bigwin_hit': -26, 'fg_trigger': -26, 'btn': -40, 'spin': -33}
+PHONE_FLOOR = {'win_rollup': -34, 'reel_stop': -30, 'scatter': -24, 'win_': -26, 'bigwin_hit': -26, 'fg_trigger': -26, 'btn': -40, 'spin': -33, 'line_draw': -27}
 errors, rows = [], []
 licensed = {l['output_filename'] for l in licenses}
 for l in licenses:

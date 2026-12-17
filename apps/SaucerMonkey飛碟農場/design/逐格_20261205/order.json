@@ -1,0 +1,235 @@
+[
+ {
+  "name": "sym_h1_1to4",
+  "refs": [
+   "refs/h1.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h1_5to8",
+  "refs": [
+   "refs/h1.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h2_1to4",
+  "refs": [
+   "refs/h2.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h2_5to8",
+  "refs": [
+   "refs/h2.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h3_1to4",
+  "refs": [
+   "refs/h3.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h3_5to8",
+  "refs": [
+   "refs/h3.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h4_1to4",
+  "refs": [
+   "refs/h4.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_h4_5to8",
+  "refs": [
+   "refs/h4.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_s_1to4",
+  "refs": [
+   "refs/s.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_s_5to8",
+  "refs": [
+   "refs/s.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_p_1to4",
+  "refs": [
+   "refs/p.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_p_5to8",
+  "refs": [
+   "refs/p.png"
+  ],
+  "kind": "symbol"
+ },
+ {
+  "name": "sym_w_2to4",
+  "refs": [
+   "refs/w.png"
+  ],
+  "kind": "symbol-card"
+ },
+ {
+  "name": "sym_w_5to7",
+  "refs": [
+   "refs/w.png"
+  ],
+  "kind": "symbol-card"
+ },
+ {
+  "name": "cast_mg_zap_1to3",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "zap",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_mg_zap_4to6",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "zap",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_mg_zap_7to8",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "zap",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_mg_cheer_1to3",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "cheer",
+  "secs": 1.7
+ },
+ {
+  "name": "cast_mg_cheer_4to6",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "cheer",
+  "secs": 1.7
+ },
+ {
+  "name": "cast_mg_cheer_7to8",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "cheer",
+  "secs": 1.7
+ },
+ {
+  "name": "cast_mg_throwit_1to3",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "throwit",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_mg_throwit_4to6",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "throwit",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_mg_throwit_7to8",
+  "refs": [
+   "refs/cast_mg.png"
+  ],
+  "kind": "cast",
+  "clip": "throwit",
+  "secs": 1.25
+ },
+ {
+  "name": "cast_fg_ping_1to3",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "ping",
+  "secs": 1.6
+ },
+ {
+  "name": "cast_fg_ping_4to6",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "ping",
+  "secs": 1.6
+ },
+ {
+  "name": "cast_fg_ping_7to8",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "ping",
+  "secs": 1.6
+ },
+ {
+  "name": "cast_fg_taDa_1to3",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "taDa",
+  "secs": 1.9
+ },
+ {
+  "name": "cast_fg_taDa_4to6",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "taDa",
+  "secs": 1.9
+ },
+ {
+  "name": "cast_fg_taDa_7to8",
+  "refs": [
+   "refs/cast_fg.png"
+  ],
+  "kind": "cast",
+  "clip": "taDa",
+  "secs": 1.9
+ }
+]

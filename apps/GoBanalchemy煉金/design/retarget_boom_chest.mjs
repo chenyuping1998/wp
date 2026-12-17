@@ -16,7 +16,7 @@ export async function retargetChest(app) {
 		file = path.join(dir, 'monkey.json');
 	const rig = JSON.parse(fs.readFileSync(file, 'utf8')),
 		store = path.resolve(app, '../../node_modules/.pnpm'),
-		pkg = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@'));
+		pkg = fs.readdirSync(store).find((n) => n.startsWith('@esotericsoftware+spine-core@4.2.'));
 	const {
 		TextureAtlas,
 		AtlasAttachmentLoader,

@@ -1,11 +1,12 @@
 import _ from 'lodash';
 import { Tween } from 'svelte/motion';
-import { sineOut, backIn, linear } from 'svelte/easing';
+import { sineOut, backIn, backOut, linear } from 'svelte/easing';
 
 import { stateBet } from 'state-shared';
 import { waitForTimeout } from 'utils-shared/wait';
 import { createInterruptible } from 'utils-shared/interruptible';
 
+import { reelOvershootMotion } from './sprayReelFx';
 import type { SpinningReelCreateOptions, SpinningReelSpinOptions, SpinType } from './types';
 
 export type SpinningReelMotion = 'spinning' | 'bouncing' | 'stopped';
@@ -46,6 +47,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const updateAllReelSymbolState = (value: SpinningReelSymbolState) => {
 		reelState.symbols.forEach((reelSymbol) => {
+			if (value === 'land' && reelSymbol.symbolIndex < 0) return;
 			reelSymbol.symbolState = value as TSymbolState;
 			if (value === 'land') {
 				reelOptions.onSymbolLand({
@@ -83,6 +85,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const reelState = $state({
 		symbols: createReelSymbols(reelOptions.initialSymbols),
 		motion: 'stopped' as SpinningReelMotion,
+		fakeSpin: false,
 		spinType: 'normal' as SpinType,
 		anticipating: false,
 		readyToSpin: () => {},
@@ -106,6 +109,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	let onSpinFinishing: () => void = () => {};
 	let noStop = false;
 	let paddingSize = 0;
+	let lastSlideSpeed = 0;
 
 	const getPaddingRawSymbol = ({
 		paddingRawReel,
@@ -164,8 +168,30 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		const currentY = reelY.current;
 		const distance = Math.abs(targetY - currentY);
 		const duration = distance / speed; // (speed unit: pixel / ms)
+		lastSlideSpeed = speed;
 
 		await reelY.set(targetY, { duration, easing });
+	};
+
+	// Reel FX v1 start: ramp the SPEED with back.in instead of a fixed-distance
+	// position tween. Position is the integral of the speed curve, normalised so
+	// the tween ends exactly where a reel at full speed would be - no jump when the
+	// linear slide takes over. Returns false when there is not enough strip above
+	// the window for the ramp (the caller then uses the original slide).
+	const rampStart = async (ramp: { durationMs: number; back?: number }) => {
+		const v = reelState.spinOptions().reelSpinSpeed;
+		const s = ramp.back ?? 1.25;
+		const area = (s + 1) / 4 - s / 3; // integral of back.in over 0..1
+		const distance = v * ramp.durationMs * area;
+		const available = defaultY - reelY.current;
+		if (area <= 0 || distance <= 0 || distance > available) return false;
+		await reelY.set(reelY.current + distance, {
+			duration: ramp.durationMs,
+			easing: (t: number) => ((s + 1) * t ** 4) / 4 / area - (s * t ** 3) / 3 / area,
+		});
+		lastSlideSpeed = v;
+		await slideY({ reelY: defaultY, speed: v, easing: linear });
+		return true;
 	};
 
 	const placeY = (targetY: number) => reelY.set(targetY, { duration: 0 });
@@ -178,6 +204,31 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			speed: reelState.spinOptions().reelBounceBackSpeed,
 			easing: sineOut,
 		});
+		setSymbolsWithReelSymbols(targetSymbols);
+	};
+
+	// Target strips already carry one hidden row. Add enough extra material
+	// above it to cover the mask at full compression.
+	const removePaddingAndOvershoot = async (
+		overshoot: NonNullable<SpinningReelSpinOptions['reelLandOvershoot']>,
+		onPeak: () => void,
+	) => {
+		const speed = lastSlideSpeed || reelState.spinOptions().reelSpinSpeed;
+		const { end, peakMs, peakY, bufferRows } = reelOvershootMotion(reelOptions.symbolHeight, speed, overshoot);
+		const extra = Math.max(0, bufferRows - 1);
+		const buffers = Array.from({ length: extra }, (_, i) => {
+			const symbolIndex = i - extra;
+			return createReelSymbol({
+				rawSymbol: getPaddingRawSymbol({ paddingRawReel, index: targetPaddingPosition + symbolIndex }),
+				symbolIndex,
+			});
+		});
+		reelState.symbols = [...targetSymbols, ...buffers];
+		placeY(defaultY);
+		await reelY.set(defaultY + peakY, { duration: peakMs, easing: (t) => 1 - (1 - t) ** 2 });
+		onPeak();
+		await reelY.set(defaultY + end, { duration: overshoot.outMs - peakMs, easing: (t) => t * t });
+		await reelY.set(defaultY, { duration: overshoot.returnMs, easing: backOut });
 		setSymbolsWithReelSymbols(targetSymbols);
 	};
 
@@ -206,12 +257,17 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		preSpinPaddingRawReel: TRawSymbol[];
 	}) => {
 		let started = false;
+		reelState.fakeSpin = isPreSpinning;
 		while (isPreSpinning) {
 			const speed = started
 				? reelState.spinOptions().reelSpinSpeed
 				: reelState.spinOptions().reelPreSpinSpeed;
 			const easing = started || isTurboBeforeAll ? linear : backIn;
-			await slideY({ reelY: defaultY, speed, easing });
+			const ramp = reelState.spinOptions().reelStartRamp;
+			if (started || !ramp || !(await rampStart(ramp))) {
+				await slideY({ reelY: defaultY, speed, easing });
+			}
+			if (!isPreSpinning) break;
 			await preSpinPadding({ preSpinPaddingRawReel });
 			if (!started) {
 				reelState.motion = 'spinning';
@@ -282,28 +338,49 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		}
 
 		reelState.motion = 'bouncing';
-		onSpinFinishing();
-		// The impact is the START of the bounce, not the end of it. With
-		// `landOnImpact` the symbols squash as the reel hits, in the same frame as
-		// the reel-stop click that onSpinFinishing just played; without it they
-		// wait out the whole bounce-back first (236ms on a 118px cell) and the
-		// sound leads the picture by a quarter of a second.
-		//
-		// `removePaddingAndBounceBack` has already swapped in the final symbols, so
-		// what is being animated here is the board that landed, not the strip.
-		if (reelState.spinOptions().landOnImpact) updateAllReelSymbolState('land');
-		await removePaddingAndBounceBack();
+		const { landOnImpact, reelLandOvershoot } = reelState.spinOptions();
+		const hit = () => {
+			onSpinFinishing();
+			if (landOnImpact) updateAllReelSymbolState('land');
+		};
+		if (reelLandOvershoot) {
+			reelState.symbols = [...targetSymbols];
+			const heavy = reelOptions.heavyLanding?.();
+			if (!heavy) hit();
+			await removePaddingAndOvershoot(reelLandOvershoot, () => {
+				if (heavy) hit();
+				if (!landOnImpact) updateAllReelSymbolState('land');
+			});
+		} else {
+			hit();
+			await removePaddingAndBounceBack();
+			if (!landOnImpact) updateAllReelSymbolState('land');
+		}
 		reelState.motion = 'stopped';
-		// Not repeated when it has already been done: 'land' resolves back to
-		// 'static' after the landing motion, so setting it a second time here
-		// would run the whole squash again from the top.
-		if (!reelState.spinOptions().landOnImpact) updateAllReelSymbolState('land');
+	};
+
+	// With reelLandOvershoot the reel arrives AT rest and the overshoot does the
+	// rest; the old bounceSize placement would add a second, unrelated bounce.
+	const getBounceSize = () =>
+		reelState.spinOptions().reelLandOvershoot
+			? 0
+			: reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
+
+	// With reelStopSchedule the padding was sized so that ONE constant-speed slide
+	// takes the scheduled time; the two-stage slide below assumes padding of at
+	// least basePaddingSize and would run backwards on a short schedule.
+	const scheduledSlide = async () => {
+		await slideY({
+			reelY: defaultY + getBounceSize(),
+			speed: reelState.spinOptions().reelSpinSpeed,
+		});
 	};
 
 	const fastSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
-				const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
+				if (reelState.spinOptions().reelStopSchedule) return scheduledSlide();
+				const bounceSize = getBounceSize();
 
 				await slideY({
 					reelY: defaultY + bounceSize,
@@ -315,7 +392,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const normalSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
-				const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
+				if (reelState.spinOptions().reelStopSchedule) return scheduledSlide();
+				const bounceSize = getBounceSize();
 
 				await slideY({
 					reelY: defaultY * basePaddingSize(),
@@ -331,7 +409,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const anticipatedSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
-				const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
+				const bounceSize = getBounceSize();
 
 				await slideY({
 					reelY: defaultY * basePaddingSize(),
@@ -393,11 +471,28 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 		paddingSize = GET_PADDING_SIZE_MAP[prepareToSpinOptions.spinType];
 
+		// Reel FX v1: a time table instead of accumulated distance. The scheduled
+		// slide travels (reelLength + padding) cells at reelSpinSpeed, so padding is
+		// whatever is left of the scheduled time after the reel's own length.
+		const schedule = reelState.spinOptions().reelStopSchedule;
+		if (schedule && prepareToSpinOptions.spinType !== 'anticipated') {
+			const cellsPerMs = reelState.spinOptions().reelSpinSpeed / reelOptions.symbolHeight;
+			const scheduled =
+				cellsPerMs * (schedule.firstMs + schedule.gapMs * reelOptions.reelIndex) -
+				getReelLength();
+			const afterPrevious =
+				reelOptions.reelIndex > 0
+					? prepareToSpinOptions.previousPaddingSize + cellsPerMs * schedule.gapMs
+					: 0;
+			paddingSize = Math.max(0, Math.round(Math.max(scheduled, afterPrevious)));
+		}
+
 		return paddingSize;
 	};
 
 	const spin = async () => {
 		isPreSpinning = false;
+		reelState.fakeSpin = false;
 
 		await SPIN_MAP[reelState.spinType]();
 
@@ -405,6 +500,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	};
 
 	const setSymbolsWithReelSymbols = (reelSymbols?: ReelSymbol[]) => {
+		reelState.fakeSpin = false;
 		reelState.motion = 'stopped';
 		placeY(defaultY);
 		if (reelSymbols) {

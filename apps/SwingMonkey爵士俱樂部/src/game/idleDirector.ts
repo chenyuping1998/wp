@@ -16,7 +16,7 @@
 type Cell = { name: string; play: () => boolean };
 
 const QUIET_MS = 1600;
-const GAP_MS: [number, number] = [1900, 4200];
+const GAP_MS: [number, number] = [1750, 3200];
 const ECHO_CHANCE = 0.35;
 const ECHO_MS: [number, number] = [260, 520];
 

@@ -1,0 +1,29 @@
+{
+ "tkBonusLanternL": {
+  "plate": "ttBgBonus",
+  "pivot": [
+   301,
+   0
+  ],
+  "len": 288,
+  "aspect": 1.3846
+ },
+ "tkBonusLanternR": {
+  "plate": "ttBgBonus",
+  "pivot": [
+   1740,
+   166
+  ],
+  "len": 127,
+  "aspect": 1.1339
+ },
+ "tkBonusLanternP": {
+  "plate": "ttBgBonusPortrait",
+  "pivot": [
+   161,
+   228
+  ],
+  "len": 405,
+  "aspect": 2.6299
+ }
+}

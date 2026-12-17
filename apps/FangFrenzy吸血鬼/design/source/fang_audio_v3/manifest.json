@@ -241,18 +241,6 @@
   "source_file": "design/source/fang_audio_v3/masters/win_medium.wav"
  },
  {
-  "file": "line_draw.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.5,
-  "recordings": [
-   "bow",
-   "vpizz"
-  ],
-  "sha256": "86bbf1912a7189118506af095ddb4f31a8687368832172264c478ca964648615",
-  "source_file": "design/source/fang_audio_v3/masters/line_draw.wav"
- },
- {
   "file": "cat_land.ogg",
   "loop": false,
   "bgm": false,
@@ -1137,5 +1125,141 @@
   ],
   "sha256": "4df41c17aa8ffe9545df1399fc886da579ec1a5f7ff270f914f8782ed97d6838",
   "source_file": "design/source/fang_audio_v3/masters/ui_buy.wav"
+ },
+ {
+  "file": "line_draw.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.24,
+  "recordings": [
+   "fcymb",
+   "harp",
+   "harpsi"
+  ],
+  "sha256": "5de5e11f3c43a6a5f5660a52e8e6abcce32748a06a75d13911036653a3170622",
+  "source_file": "design/source/fang_audio_v3/masters/line_draw.wav"
+ },
+ {
+  "file": "count_clap_1.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.4,
+  "recordings": [
+   "kcloth4",
+   "vclap1"
+  ],
+  "sha256": "00eab105588c37336bc13d931bb714d7f086e42dafc794094d26c31c8e7aa778",
+  "source_file": "design/source/fang_audio_v3/masters/count_clap_1.wav"
+ },
+ {
+  "file": "count_clap_2.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.4,
+  "recordings": [
+   "kcloth4",
+   "vclap2"
+  ],
+  "sha256": "35305db88f0f4df14005a0c5c0129c7b72fb42afb2b2170e5fbadfb9e479f290",
+  "source_file": "design/source/fang_audio_v3/masters/count_clap_2.wav"
+ },
+ {
+  "file": "count_knock.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.35,
+  "recordings": [
+   "kknock",
+   "kknock2",
+   "kwoodl"
+  ],
+  "sha256": "6fd124ec3ff42f2768e81df45253cdecb460f06e0ba26488268982ac5a3d8d8f",
+  "source_file": "design/source/fang_audio_v3/masters/count_knock.wav"
+ },
+ {
+  "file": "count_slap.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.4,
+  "recordings": [
+   "kcloth4",
+   "vclap2"
+  ],
+  "sha256": "42b2a1584f8af8e46876c03f56f63214bd1429cb35af20f764385d6a627fc777",
+  "source_file": "design/source/fang_audio_v3/masters/count_slap.wav"
+ },
+ {
+  "file": "count_step_1.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.4,
+  "recordings": [
+   "kstep1",
+   "kwoodl2"
+  ],
+  "sha256": "36eff081cfe722f8fd17c61b8bdb94755f52ba6293209e102a63483ae99f60e1",
+  "source_file": "design/source/fang_audio_v3/masters/count_step_1.wav"
+ },
+ {
+  "file": "count_step_2.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.4,
+  "recordings": [
+   "kstep2",
+   "kwoodl2"
+  ],
+  "sha256": "b2191c9b98f781c80747adbd007c2febc1cd7f22f67d4f8d8774371ea0dfd5d0",
+  "source_file": "design/source/fang_audio_v3/masters/count_step_2.wav"
+ },
+ {
+  "file": "count_stomp.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.6,
+  "recordings": [
+   "kstep3",
+   "kwoodh",
+   "kwoodl",
+   "timp"
+  ],
+  "sha256": "243f02c45aadb42916f554ada2ce0d276f7f33e3d383f4712375c334c37bba97",
+  "source_file": "design/source/fang_audio_v3/masters/count_stomp.wav"
+ },
+ {
+  "file": "count_tap.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.45,
+  "recordings": [
+   "kwoodl2",
+   "vpizz"
+  ],
+  "sha256": "eb80b523fb0e1305e4af76d6561ecc32f2281f9fc4e6f635184e1e13f1b29320",
+  "source_file": "design/source/fang_audio_v3/masters/count_tap.wav"
+ },
+ {
+  "file": "count_clink.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.1,
+  "recordings": [
+   "chime",
+   "fcymb",
+   "kglass0"
+  ],
+  "sha256": "5e9439dd318cf262ba2b905aa1c8f1fddf94f6a467a73d3352a69d8fc88552c1",
+  "source_file": "design/source/fang_audio_v3/masters/count_clink.wav"
+ },
+ {
+  "file": "count_rub.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.3,
+  "recordings": [
+   "kcloth4"
+  ],
+  "sha256": "c9e80ac93bdb9c7cefa4a542b01e37621aa54576c45aaeb9c7e299220c8e288e",
+  "source_file": "design/source/fang_audio_v3/masters/count_rub.wav"
  }
 ]

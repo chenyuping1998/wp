@@ -853,8 +853,8 @@
 	.wp-rules h2 { background: none; -webkit-text-fill-color: #2f5e36; color: #2f5e36; animation: none; filter: none; }
 	.wp-rules::-webkit-scrollbar-thumb { background: #2f5e36; }
 	.wp-card, .wp-card:hover { background: #fff6df; border: 2px solid #2f5e36; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-	.wp-card h3, .wp-modes thead th { color: #e5432f; }
-	.wp-divider { background: #e5432f; animation: none; box-shadow: none; }
+	.wp-card h3, .wp-modes thead th { color: #c2311f; }
+	.wp-divider { background: #c2311f; animation: none; box-shadow: none; }
 	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td:nth-child(3), .wp-modes tbody td:nth-child(4) { color: #1b2a22; }
 	.wp-modes th, .wp-modes td { border-bottom-color: #2f5e36; }
 
@@ -903,7 +903,7 @@
 		height: 1.15rem;
 		padding-right: 0.25rem;
 		clip-path: polygon(0 0, 100% 50%, 0 100%);
-		background: #e5432f;
+		background: #c2311f;
 		color: #fff6df;
 		font: 400 0.68rem var(--gb-display-font, sans-serif);
 		line-height: 1;
@@ -914,7 +914,7 @@
 		font-weight: 800;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
-		color: #e5432f;
+		color: #c2311f;
 	}
 
 	/* worked examples */
@@ -942,9 +942,9 @@
 	.eg-reel em {
 		font: 400 0.8rem var(--gb-display-font, sans-serif);
 		font-style: normal;
-		color: #2f5e3699;
+		color: #2f5e36d9;
 	}
-	.eg-reel.counted em { color: #e5432f; }
+	.eg-reel.counted em { color: #c2311f; }
 	.eg-cell {
 		display: block;
 		width: 100%;
@@ -983,7 +983,7 @@
 	.eg-total {
 		padding: 0.15rem 0.55rem;
 		border-radius: 999px;
-		background: #e5432f;
+		background: #c2311f;
 		color: #fff6df;
 		font: 400 1rem var(--gb-display-font, sans-serif);
 		box-shadow: 0 2px 0 #8f2416;
@@ -1060,11 +1060,11 @@
 	.meter-swap { display: flex; align-items: center; gap: 0.1rem; }
 	.meter-swap img { width: 1.9rem; height: 1.9rem; }
 	.meter-old { opacity: 0.55; filter: grayscale(0.6); }
-	.meter-arrow { font-size: 0.8rem; color: #e5432f; font-weight: 800; }
+	.meter-arrow { font-size: 0.8rem; color: #c2311f; font-weight: 800; }
 	.meter-cap {
 		font-size: 0.68rem;
 		font-weight: 800;
-		color: #e5432f;
+		color: #c2311f;
 		text-align: center;
 	}
 	.meter-tee .meter-cap { color: #2f5e36; margin-top: 1.9rem; }
@@ -1097,7 +1097,7 @@
 		animation: flagPop 0.35s ease-out calc(var(--i) * 0.08s + 0.2s) both;
 	}
 	.flag-spins { font-size: 0.8rem; color: #2f4a3a; white-space: nowrap; }
-	.flag-spins b { font: 400 1.1rem var(--gb-display-font, sans-serif); color: #e5432f; margin-right: 0.15rem; }
+	.flag-spins b { font: 400 1.1rem var(--gb-display-font, sans-serif); color: #c2311f; margin-right: 0.15rem; }
 
 	/* bonus cards — the buy menu's own card art */
 	.bonus-cards {
@@ -1132,7 +1132,7 @@
 		bottom: 0.35rem;
 		padding: 0.1rem 0.45rem;
 		border-radius: 999px;
-		background: #e5432f;
+		background: #c2311f;
 		color: #fff6df;
 		font: 400 0.9rem var(--gb-display-font, sans-serif);
 		box-shadow: 0 2px 0 #8f2416;
@@ -1150,7 +1150,8 @@
 	.wp-foot {
 		margin: 0;
 		font-size: 0.75rem;
-		opacity: 0.5;
+		/* 12-11：0.5 在奶油底上對比只有 3:1 */
+		opacity: 0.8;
 		text-align: center;
 		line-height: 1.45;
 		letter-spacing: 0.02em;
