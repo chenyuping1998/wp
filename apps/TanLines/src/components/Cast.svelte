@@ -3,7 +3,6 @@
   import { portraitBand, portraitCast } from "../game/cornerLogo";
   import { CAST_NATIVE } from "../game/castNative";
   import CastAlchemy from "./CastAlchemy.svelte";
-  import { LADDER_GAP, LADDER_W } from "../game/hudLayout";
   import { stateGame } from "../game/stateGame.svelte";
 
   // Main game and feature entry share the same Spine art and motion.
@@ -34,10 +33,6 @@
     ),
   );
 
-  // In the free games the multiplier ladder stands between the housing and the
-  // figure (LadderHud: 24 px off the reel area, rungs 106 wide, main-box units).
-  const ladderRight = $derived(toStandard(layout.x + (layout.width * layout.scale) / 2 + LADDER_GAP + LADDER_W));
-  const castEdge = $derived(stateGame.gameType === "freegame" ? Math.max(boardInkRight, ladderRight) : boardInkRight);
   const OVERLAP = 10;
   const BLEED = 1.12; // how far past the box edge the figure runs
   const width = $derived((std.width - (boardInkRight - OVERLAP)) * BLEED);
@@ -61,7 +56,7 @@
      the main game, the final-rival captain in the free games (house rule: two different cast). -->
 {#key castWho}
   {#if !stateGame.featureSplashShow && hasSideBand}
-    <CastAlchemy who={castWho} {topY} {height} innerEdge={castEdge} />
+    <CastAlchemy who={castWho} {topY} {height} innerEdge={boardInkRight} />
   {:else if !stateGame.featureSplashShow && portrait}
     <CastAlchemy who={castWho} topY={portrait.topY} height={portrait.height} innerEdge={portrait.innerEdge} />
   {/if}

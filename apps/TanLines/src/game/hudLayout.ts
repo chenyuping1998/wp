@@ -7,10 +7,10 @@ import { canvasToMain, castTopStd, housingRect, portraitBand, portraitLeftSlot }
  * LadderHud.svelte (flask, points plate, ladder) and FreeSpinCounter.svelte.
  *
  * Landscape (the cast stands in the right side band):
- *   left of the housing, one column: flask → "n/12" plate → FREE SPINS plate;
- *   right of the reel area, the ladder: x = reel right + LADDER_GAP, width
- *   LADDER_W. Cast.svelte keeps the figure right of `reel right + 24 + width`
- *   (its `ladderRight`) — LADDER_GAP / LADDER_W are the two numbers it needs.
+ *   left of the housing, one column: flask → "n/12" plate → FREE SPINS plate →
+ *   ladder. Tan Lines 12-17 (Stone, option B): the ladder used to stand right of
+ *   the reel area and pushed the free-game captain to ~60% of the main-game
+ *   figure; in the left column the captain is as tall as the ace.
  *
  * Portrait (no side band; the strip above the housing holds the logo on the
  * left and the cast on the right): the whole HUD packs into the left half of
@@ -20,8 +20,6 @@ import { canvasToMain, castTopStd, housingRect, portraitBand, portraitLeftSlot }
 
 type Context = ReturnType<typeof getContext>;
 
-/** Gap between the reel area's right edge and the ladder (main units). */
-export const LADDER_GAP = 24;
 /** Ladder plaque width (main units). Was 106 for the grey rectangles. */
 export const LADDER_W = 150;
 
@@ -122,7 +120,8 @@ export const hudLayout = (context: Context): HudLayout => {
 	const reelTop = board.y - reelHalfH;
 	const inkLeft = board.x - reelHalfW * FRAME_INK_HALF;
 	const colW = 220;
-	const colH = FLASK_H + 8 + 132 * PLATE_RATIO + 14 + colW * PLATE_RATIO;
+	// the ladder closes the column under FREE SPINS (12-17, option B)
+	const colH = FLASK_H + 8 + 132 * PLATE_RATIO + 14 + colW * PLATE_RATIO + 14 + LADDER_H;
 	const available = inkLeft - 16;
 	const scale = Math.max(0.55, Math.min(1, available / (colW + 8), (reelHalfH * 2) / colH));
 	const s = (v: number) => v * scale;
@@ -140,11 +139,11 @@ export const hudLayout = (context: Context): HudLayout => {
 		points: { x: cx - s(132) / 2, y: pointsY, width: s(132), height: s(132 * PLATE_RATIO) },
 		counter: { x: cx - s(colW) / 2, y: counterY, width: s(colW), height: s(colW * PLATE_RATIO) },
 		ladder: {
-			x: board.x + reelHalfW + LADDER_GAP,
-			y: board.y - LADDER_H / 2,
-			width: LADDER_W,
-			rungHeight: RUNG_H,
-			pitch: RUNG_PITCH,
+			x: cx - s(LADDER_W) / 2,
+			y: counterY + s(colW * PLATE_RATIO + 14),
+			width: s(LADDER_W),
+			rungHeight: s(RUNG_H),
+			pitch: s(RUNG_PITCH),
 		},
 	};
 };
