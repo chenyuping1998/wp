@@ -1,0 +1,78 @@
+{
+ "ace": {
+  "wind": {
+   "w": 298,
+   "h": 900,
+   "feetX": 171.0
+  },
+  "strike": {
+   "w": 352,
+   "h": 739,
+   "feetX": 76.9,
+   "launchX": 327.9,
+   "launchY": 1.0
+  },
+  "ball": {
+   "w": 77,
+   "h": 79
+  },
+  "air": true
+ },
+ "captain": {
+  "wind": {
+   "w": 310,
+   "h": 758,
+   "feetX": 127.8
+  },
+  "strike": {
+   "w": 405,
+   "h": 900,
+   "feetX": 106.8,
+   "launchX": 285.6,
+   "launchY": 0.0
+  },
+  "ball": {
+   "w": 90,
+   "h": 92
+  },
+  "air": true
+ },
+ "h1": {
+  "wind": {
+   "w": 297,
+   "h": 807,
+   "feetX": 108.1
+  },
+  "strike": {
+   "w": 227,
+   "h": 900,
+   "feetX": 77.5,
+   "launchX": 151.6,
+   "launchY": 1.0
+  },
+  "ball": {
+   "w": 90,
+   "h": 89
+  },
+  "air": false
+ },
+ "h3": {
+  "wind": {
+   "w": 413,
+   "h": 808,
+   "feetX": 145.4
+  },
+  "strike": {
+   "w": 424,
+   "h": 900,
+   "feetX": 119.9,
+   "launchX": 422.0,
+   "launchY": 280.0
+  },
+  "ball": {
+   "w": 106,
+   "h": 106
+  },
+  "air": false
+ }
+}

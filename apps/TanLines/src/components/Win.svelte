@@ -235,8 +235,8 @@
 					{@const alias = winLevelData?.alias ?? 'big'}
 					{@const fx = TIER_FX[alias] ?? TIER_FX.big}
 					{@const tb = textBlock}
-					<!-- the hall: BG plate, sliding FG pieces, rising motes -->
-					<BigWinFx {alias} t={fxNow} intensity={fx.mult} textHalfHeight={tb.halfHeight} />
+					<!-- the beach: BG plate, the tier's player hitting her ball, confetti -->
+					<BigWinFx {alias} t={fxNow} intensity={fx.mult} textHalfHeight={tb.halfHeight} textHalfWidth={tb.textW / 2} />
 					<Container x={tb.x + shake.x} y={tb.y + shake.y} scale={punch}>
 						<Container y={tb.plateY} scale={bannerPose.scale}>
 							<Sprite key="waWinTitlePlate" anchor={0.5} width={tb.plateW} height={tb.plateH} />

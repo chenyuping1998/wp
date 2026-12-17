@@ -1,5 +1,4 @@
-// Wild Alchemy HUD / bet-bar / big-win art (design/build_hud_assets.py from
-// new-games/wild-alchemy/art/game-ready-1110/keyed, a/b picks per its manifest).
+// Tan Lines HUD / bet-bar / big-win art (new-games/tan-lines/art/2026-12-17-batch1, export_C.py and export_E.py).
 // Merged into game/assets.ts. Background, board frame, logo and transitions
 // live in assetsScene.ts, not here.
 
@@ -33,19 +32,30 @@ export default {
 	waIconPayTable: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_payTable.png', import.meta.url).href, preload: true },
 	waIconSoundOn: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_soundOn.png', import.meta.url).href, preload: true },
 
-	// ── big-win scenes (Win.svelte): BG plate, FG left/right, shared title ────
-	waWinBigBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_bg.jpg', import.meta.url).href },
-	waWinBigFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_fg_l.png', import.meta.url).href },
-	waWinBigFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_fg_r.png', import.meta.url).href },
-	waWinSuperBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_bg.jpg', import.meta.url).href },
-	waWinSuperFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_fg_l.png', import.meta.url).href },
-	waWinSuperFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_fg_r.png', import.meta.url).href },
-	waWinMegaBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_bg.jpg', import.meta.url).href },
-	waWinMegaFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_fg_l.png', import.meta.url).href },
-	waWinMegaFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_fg_r.png', import.meta.url).href },
-	waWinEpicBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_bg.jpg', import.meta.url).href },
-	waWinEpicFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_l.png', import.meta.url).href },
-	waWinEpicFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_r.png', import.meta.url).href },
+	// ── big-win scenes (Win.svelte / BigWinFx): one beach plate per tier and that tier's player — wind-up and strike
+	// frames and her own ball (art batch E 12-17, tools/export_E.py; players Stone 12-17)
+	tlWinBigBg: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/win_big_bg.jpg', import.meta.url).href },
+	tlWinSuperBg: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/win_super_bg.jpg', import.meta.url).href },
+	tlWinMegaBg: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/win_mega_bg.jpg', import.meta.url).href },
+	tlWinEpicBg: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/win_epic_bg.jpg', import.meta.url).href },
+	tlWinH1Wind: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h1_wind.png', import.meta.url).href },
+	tlWinH1Strike: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h1_strike.png', import.meta.url).href },
+	tlWinH1Ball: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h1_ball.png', import.meta.url).href },
+	tlWinH3Wind: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h3_wind.png', import.meta.url).href },
+	tlWinH3Strike: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h3_strike.png', import.meta.url).href },
+	tlWinH3Ball: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/h3_ball.png', import.meta.url).href },
+	tlWinCaptainWind: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/captain_wind.png', import.meta.url).href },
+	tlWinCaptainStrike: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/captain_strike.png', import.meta.url).href },
+	tlWinCaptainBall: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/captain_ball.png', import.meta.url).href },
+	tlWinAceWind: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/ace_wind.png', import.meta.url).href },
+	tlWinAceStrike: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/ace_strike.png', import.meta.url).href },
+	tlWinAceBall: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win/ace_ball.png', import.meta.url).href },
+	// ── buy-menu ticket scenes (ModalBuyBonus, read as DOM images; art batch E): QUALIFIER morning court, ROUND OF 16
+	// the two balls, DRAW the draw drum, SEMIFINAL the night final
+	tlBuyQualifier: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesUi/buy/qualifier.jpg', import.meta.url).href },
+	tlBuyRound16: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesUi/buy/round16.jpg', import.meta.url).href },
+	tlBuyDraw: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesUi/buy/draw.jpg', import.meta.url).href },
+	tlBuySemifinal: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesUi/buy/semifinal.jpg', import.meta.url).href },
 	waWinTitlePlate: { type: 'sprite', src: new URL('../../assets/sprites/tanLinesHud/win_title_plate.png', import.meta.url).href, preload: true },
 } as const;
 
@@ -70,10 +80,15 @@ export const HUD_ART = {
 	titlePlate: { w: 1078, h: 340, fieldW: 0.68, fieldH: 0.42, fieldCy: 0.675 },
 } as const;
 
-/** Big-win FG pieces on the 1920x1080 scene (build_hud_assets.py output). */
+/** Each big-win tier's plate and player: BIG the overhead set (h1, day), SUPER the forearm pass (h3, golden hour),
+ * MEGA the block at the net (captain, floodlights), EPIC the jump serve (ace, fireworks); MAX reuses EPIC. */
 export const WIN_SCENES = {
-	big: { bg: 'waWinBigBg', l: 'waWinBigFgL', r: 'waWinBigFgR', fl: { x: 12, y: 65, w: 489, h: 928 }, fr: { x: 1418, y: 65, w: 489, h: 927 } },
-	superwin: { bg: 'waWinSuperBg', l: 'waWinSuperFgL', r: 'waWinSuperFgR', fl: { x: 80, y: 45, w: 348, h: 959 }, fr: { x: 1491, y: 45, w: 349, h: 959 } },
-	mega: { bg: 'waWinMegaBg', l: 'waWinMegaFgL', r: 'waWinMegaFgR', fl: { x: 35, y: 168, w: 525, h: 732 }, fr: { x: 1359, y: 167, w: 525, h: 733 } },
-	epic: { bg: 'waWinEpicBg', l: 'waWinEpicFgL', r: 'waWinEpicFgR', fl: { x: 6, y: 130, w: 434, h: 782 }, fr: { x: 1481, y: 131, w: 431, h: 781 } },
+	big: { bg: 'tlWinBigBg', player: 'h1', keys: { wind: 'tlWinH1Wind', strike: 'tlWinH1Strike', ball: 'tlWinH1Ball' } },
+	superwin: { bg: 'tlWinSuperBg', player: 'h3', keys: { wind: 'tlWinH3Wind', strike: 'tlWinH3Strike', ball: 'tlWinH3Ball' } },
+	mega: { bg: 'tlWinMegaBg', player: 'captain', keys: { wind: 'tlWinCaptainWind', strike: 'tlWinCaptainStrike', ball: 'tlWinCaptainBall' } },
+	epic: { bg: 'tlWinEpicBg', player: 'ace', keys: { wind: 'tlWinAceWind', strike: 'tlWinAceStrike', ball: 'tlWinAceBall' } },
 } as const;
+
+/** Frame metrics measured by export_E.py: sizes, the feet's x (the two frames are aligned on it), where the ball
+ * leaves the strike frame, and whether the strike is drawn airborne (jump serve, block). */
+export { default as WIN_PLAYERS } from './winPlayers.json';

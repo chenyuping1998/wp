@@ -64,14 +64,14 @@
 	});
 
 	const src = (key: string) => (assets as unknown as Record<string, { src?: string }>)[key]?.src ?? '';
-	/** each buy's painted card scene (art batch E, export_E.py); the night plate stands in until it is in */
+	/** each buy's painted card scene (art batch E, export_E.py) */
 	const SCENE: Record<BuyKey, string> = {
 		bonus: 'tlBuyQualifier',
 		round16: 'tlBuyRound16',
 		draw: 'tlBuyDraw',
 		semifinal: 'tlBuySemifinal',
 	};
-	const sceneOf = (key: BuyKey) => src(SCENE[key]) || src(key === 'semifinal' ? 'waSceneFgBase' : 'waSceneMgBase');
+	const sceneOf = (key: BuyKey) => src(SCENE[key]);
 
 	/** what the buy opens with: spins and multiplier, or DRAW's range */
 	const opening = (key: BuyKey) => {

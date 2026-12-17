@@ -50,6 +50,13 @@ export default {
 		src: new URL('../../assets/sprites/tanLines/fx/fx_mist.png', import.meta.url).href,
 		preload: true,
 	},
+	// a plain sand puff (the top of fx_mist, ball-free, fading into the ground): the big-win players' frame swaps and
+	// the ball's landing (BigWinFx)
+	fxSandPuff: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/tanLines/fx/fx_sand_puff.png', import.meta.url).href,
+		preload: true,
+	},
 	fxSeal: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/tanLines/fx/fx_seal.png', import.meta.url).href,

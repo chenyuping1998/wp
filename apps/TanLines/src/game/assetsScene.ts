@@ -52,11 +52,8 @@ export default {
 	// ── brand ───────────────────────────────────────────────────────────────
 	waLogo: scene(new URL('../../assets/sprites/tanLinesHud/logo.png', import.meta.url).href),
 
-	// ── MG↔FG transition ────────────────────────────────────────────────────
-	waTransDrop: scene(new URL('../../assets/sprites/wildAlchemyScene/transition/transition-drop-a.png', import.meta.url).href),
-	waTransSigil: scene(new URL('../../assets/sprites/wildAlchemyScene/transition/transition-sigil-a.png', import.meta.url).href),
-	waTransRays: scene(new URL('../../assets/sprites/wildAlchemyScene/transition/transition-rays-a.png', import.meta.url).href),
-	// the CONGRATULATIONS panel's plate (FreeSpinIntro / FreeSpinOutro have not
-	// been moved onto it yet)
-	waTransPanel: scene(new URL('../../assets/sprites/wildAlchemyScene/transition/transition-panel-b.png', import.meta.url).href),
+	// ── MG↔FG transition (TransitionAnimation; art batch E, export_E.py: sand wave b, ball emblem a, ray wheel a) ──
+	tlTransWave: scene(new URL('../../assets/sprites/tanLinesScene/transition/sand_wave.webp', import.meta.url).href),
+	tlTransEmblem: scene(new URL('../../assets/sprites/tanLinesScene/transition/ball_emblem.webp', import.meta.url).href),
+	tlTransRays: scene(new URL('../../assets/sprites/tanLinesScene/transition/ray_wheel.webp', import.meta.url).href),
 } as const;

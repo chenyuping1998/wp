@@ -1,19 +1,17 @@
 <script lang="ts">
 	/**
-	 * MG ↔ FG transition (SPEC §2.6), on the delivered transition art
-	 * (wildAlchemyScene/transition: drop a, sigil a, rays a):
+	 * MG ↔ FG transition (SPEC §2.6, ART_BRIEF waTrans*: a sand wave, the ball emblem, lights coming on), on art
+	 * batch E (tanLinesScene/transition: sand wave b, ball emblem a, ray wheel a):
 	 *
-	 *   0.00–0.45  a jade drop falls from above the screen to its centre while
-	 *              the ink wash rises behind it
-	 *   0.45       the drop lands: it bursts, the ray wheel and the sigil open
-	 *              out from where it hit; the wash is full → `onblack` (the
-	 *              caller swaps the scene in here, out of sight)
-	 *   …–1.35     held: the sigil turns one way, the rays the other
-	 *   1.35–2.15  the light comes up — sigil and rays swell and fade with the
-	 *              wash, revealing the new scene
+	 *   0.00–0.52  a wave of sand sweeps in from the left; its crest leaves the right edge as the screen is covered
+	 *              → `onblack` (the caller swaps the scene in here, out of sight)
+	 *   0.52–0.90  the ball emblem pops out at the centre, the ray wheel opening behind it
+	 *   …–1.50     held: the rays turn, the emblem sways, twelve lamps round it light one by one
+	 *   1.50–2.26  the sand runs on to the right — its trailing edge (the same crest, mirrored) sweeps across and
+	 *              uncovers the new scene — while the emblem and the rays swell and fade
 	 *
-	 * `onblack` keeps its old meaning (Transition.svelte): it resolves when the
-	 * screen is fully covered. The ink is the plates' darkest brown, not black.
+	 * The band is one piece: [mirrored crest][flat sand][crest]. The flat part is the wave body's own colour
+	 * (median of its solid region), so the seam with the painted crests does not show at speed.
 	 */
 	import { onMount } from 'svelte';
 	import { Container, Graphics, Sprite } from 'pixi-svelte';
@@ -24,14 +22,18 @@
 	const props: Props = $props();
 	const context = getContext();
 
-	const FALL_MS = 450;
+	const SWEEP_MS = 520;
 	const BURST_MS = 380;
-	const HOLD_MS = 520;
-	const REVEAL_MS = 800;
-	const TOTAL_MS = FALL_MS + BURST_MS + HOLD_MS + REVEAL_MS;
-	const COVER_AT = FALL_MS; // the wash is full as the drop lands
+	const HOLD_MS = 600;
+	const REVEAL_MS = 760;
+	const TOTAL_MS = SWEEP_MS + BURST_MS + HOLD_MS + REVEAL_MS;
+	const COVER_AT = SWEEP_MS;
 
-	const INK = 0x2a1d14;
+	/** sand_wave.webp: 679×1080, solid on every row from its faded back edge up to x 207, body median #f4be64 */
+	const WAVE = { w: 679, h: 1080, solid: 207 };
+	const SAND = 0xf4be64;
+	const EMBLEM = { w: 698, h: 720 };
+	const LAMPS = 12;
 
 	let elapsed = $state(0);
 	let blackFired = false;
@@ -40,60 +42,63 @@
 	const sizes = $derived(context.stateLayoutDerived.canvasSizes());
 	const unit = $derived(Math.min(sizes.width, sizes.height));
 	const clamp = (n: number) => Math.max(0, Math.min(1, n));
+	const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 	const easeIn = (t: number) => t * t;
 	const easeOutBack = (t: number) => {
 		const c = 1.6;
 		return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2;
 	};
 
-	const revealT = $derived(clamp((elapsed - FALL_MS - BURST_MS - HOLD_MS) / REVEAL_MS));
-	const cover = $derived(elapsed < COVER_AT ? clamp(elapsed / COVER_AT) ** 0.8 : 1 - revealT ** 1.4);
+	// ── the sand band ─────────────────────────────────────────────────────────────────────────────────────────────
+	const s = $derived((sizes.height / WAVE.h) * 1.06);
+	const waveW = $derived(WAVE.w * s);
+	const solidW = $derived(WAVE.solid * s);
+	const bandL = $derived(sizes.width + 2 * waveW);
+	const sweepT = $derived(clamp(elapsed / SWEEP_MS));
+	const revealT = $derived(clamp((elapsed - SWEEP_MS - BURST_MS - HOLD_MS) / REVEAL_MS));
+	// x of the leading crest's outer edge: in from the left until its solid body reaches the right edge, then on
+	// across until the trailing crest has left the screen too
+	const coveredAt = $derived(sizes.width + waveW - solidW);
+	const lead = $derived(revealT > 0 ? coveredAt + bandL * easeIn(revealT) : coveredAt * easeInOut(sweepT));
+	const trail = $derived(lead - bandL); // the trailing crest's outer (left) edge
 
-	// the drop: falls from above the top edge to the centre, stretching as it goes
-	const fallT = $derived(clamp(elapsed / FALL_MS));
-	const drop = $derived.by(() => {
-		const h = unit * 0.2;
-		const w = h * (567 / 1024);
-		const y = lerp(-h, sizes.height * 0.5, easeIn(fallT));
-		const stretch = 1 + 0.25 * fallT;
-		// on landing it squashes and is gone inside 120 ms
-		const land = clamp((elapsed - FALL_MS) / 120);
-		return {
-			x: sizes.width * 0.5,
-			y,
-			width: w * (1 + 0.6 * land) / stretch,
-			height: h * stretch * (1 - 0.7 * land),
-			alpha: elapsed < FALL_MS ? 1 : 1 - land,
-		};
-	});
+	const drawSand = (g: PixiGraphics) => {
+		g.clear();
+		// up to the crests' solid body, under their soft back edges (the first 20 % of the art fades in)
+		const x0 = Math.max(-10, trail + waveW - solidW);
+		const x1 = Math.min(sizes.width + 10, lead - waveW + solidW);
+		if (x1 > x0) {
+			g.rect(x0, 0, x1 - x0, sizes.height);
+			g.fill({ color: SAND, alpha: 1 });
+		}
+	};
 
-	// sigil and rays open out from the landing point
-	const burstT = $derived(clamp((elapsed - FALL_MS) / BURST_MS));
-	const sigil = $derived.by(() => {
-		const size = unit * 0.62 * easeOutBack(burstT) * (1 + 0.35 * revealT);
+	// ── emblem, rays, lamps ──────────────────────────────────────────────────────────────────────────────────────
+	const burstT = $derived(clamp((elapsed - SWEEP_MS) / BURST_MS));
+	const emblem = $derived.by(() => {
+		const size = unit * 0.5 * easeOutBack(burstT) * (1 + 0.3 * revealT);
 		return {
-			size,
-			rotation: (elapsed / 1000) * 0.35,
+			w: size,
+			h: size * (EMBLEM.h / EMBLEM.w),
+			rotation: 0.06 * Math.sin((elapsed / 1000) * 3.2) * burstT,
 			alpha: burstT > 0 ? 1 - revealT : 0,
 		};
 	});
-	const rays = $derived.by(() => {
-		const size = unit * 0.95 * clamp(burstT * 1.3) * (1 + 0.8 * revealT);
+	const rays = $derived.by(() => ({
+		size: unit * 1.05 * clamp(burstT * 1.3) * (1 + 0.7 * revealT),
+		rotation: -(elapsed / 1000) * 0.6,
+		alpha: burstT > 0 ? 0.85 * (1 - revealT) : 0,
+	}));
+	const lamp = (i: number) => {
+		const on = clamp((elapsed - SWEEP_MS - 140 - i * ((BURST_MS + HOLD_MS - 260) / LAMPS)) / 90);
+		const a = -Math.PI / 2 + (i / LAMPS) * Math.PI * 2;
+		const r = unit * 0.34 * (1 + 0.3 * revealT);
 		return {
-			size,
-			rotation: -(elapsed / 1000) * 0.6,
-			alpha: burstT > 0 ? 0.9 * (1 - revealT) : 0,
+			x: sizes.width / 2 + Math.cos(a) * r,
+			y: sizes.height / 2 + Math.sin(a) * r,
+			size: unit * 0.075 * (0.6 + 0.4 * on) * (1 + 0.15 * Math.sin(elapsed / 90 + i)),
+			alpha: on * (1 - revealT),
 		};
-	});
-
-	function lerp(a: number, b: number, t: number) {
-		return a + (b - a) * t;
-	}
-
-	const drawCover = (g: PixiGraphics) => {
-		g.clear();
-		g.rect(0, 0, sizes.width, sizes.height);
-		g.fill({ color: INK, alpha: cover });
 	};
 
 	onMount(() => {
@@ -122,10 +127,16 @@
 </script>
 
 <Container>
-	<Graphics draw={drawCover} />
+	<Graphics draw={drawSand} />
+	<!-- the trailing crest, mirrored: its solid body on the right, the spray pointing back left -->
+	<Container x={trail + waveW} scale={{ x: -1, y: 1 }}>
+		<Sprite key="tlTransWave" anchor={{ x: 0, y: 0.5 }} y={sizes.height / 2} width={waveW} height={WAVE.h * s} />
+	</Container>
+	<Sprite key="tlTransWave" anchor={{ x: 0, y: 0.5 }} x={lead - waveW} y={sizes.height / 2} width={waveW} height={WAVE.h * s} />
+
 	{#if rays.alpha > 0.01}
 		<Sprite
-			key="waTransRays"
+			key="tlTransRays"
 			anchor={0.5}
 			x={sizes.width * 0.5}
 			y={sizes.height * 0.5}
@@ -135,27 +146,22 @@
 			alpha={rays.alpha}
 		/>
 	{/if}
-	{#if sigil.alpha > 0.01}
+	{#each Array.from({ length: LAMPS }, (_, i) => i) as i (i)}
+		{@const l = lamp(i)}
+		{#if l.alpha > 0.01}
+			<Sprite key="fxGlow" anchor={0.5} x={l.x} y={l.y} width={l.size} height={l.size} tint={0xffe08a} alpha={l.alpha} />
+		{/if}
+	{/each}
+	{#if emblem.alpha > 0.01}
 		<Sprite
-			key="waTransSigil"
+			key="tlTransEmblem"
 			anchor={0.5}
 			x={sizes.width * 0.5}
 			y={sizes.height * 0.5}
-			width={sigil.size}
-			height={sigil.size * (1178 / 1117)}
-			rotation={sigil.rotation}
-			alpha={sigil.alpha}
-		/>
-	{/if}
-	{#if drop.alpha > 0.01}
-		<Sprite
-			key="waTransDrop"
-			anchor={{ x: 0.5, y: 0.82 }}
-			x={drop.x}
-			y={drop.y}
-			width={drop.width}
-			height={drop.height}
-			alpha={drop.alpha}
+			width={emblem.w}
+			height={emblem.h}
+			rotation={emblem.rotation}
+			alpha={emblem.alpha}
 		/>
 	{/if}
 </Container>
