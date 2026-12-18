@@ -227,8 +227,7 @@
 		}
 	}
 
-	/* Flat sitcom-cartoon panel: marble paper, one ink for every outline, coral
-	   headings. No gradients and no glow, the same rules the game art follows. */
+	/* The show's panel (12-18): painted chrome frame round a navy field, champagne headings. */
 	.wp-paytable {
 		/* above the Popup's full-screen click-to-close layer (z-index 2), or the
 		   overlay swallows wheel and touch events and blocks scrolling */
@@ -237,17 +236,27 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.85rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
+		/* the painted frame's band takes 52 px of the width: 36rem of text column as before */
+		width: min(calc(36rem + 52px), 94vw);
+		max-width: calc(36rem + 52px);
+		max-height: 84vh;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		background: #efe8d8;
-		border: 5px solid #2a1f24;
-		border-radius: 18px;
-		color: #2a1f24;
+		/* 12-18 (Stone 「info頁風格不太對」): the show's own panel, as Buy Bonus and Settings wear it — the pop-ups' painted
+		   window frame (game/htmlKit.ts --fn-panel: chrome band, turquoise sequins, chrome starbursts, a navy field),
+		   nine-sliced exactly as Modals.svelte frames the shared cards; cream words, champagne-gold headings, navy
+		   cards with a silver edge (the Buy Bonus tickets). It was the template's cream paper with a dark ink outline. */
+		box-sizing: border-box;
+		padding: 0.9rem 1.25rem 1.1rem;
+		background: none;
+		border-style: solid;
+		border-color: transparent;
+		border-width: 28px 26px 29px;
+		border-radius: 0;
+		border-image: var(--fn-panel) 92 fill / 54px stretch;
+		filter: drop-shadow(0 6px 0 rgba(11, 16, 32, 0.45));
+		color: #f8f6f2;
 		text-align: center;
 		animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -255,7 +264,7 @@
 			width: 6px;
 		}
 		&::-webkit-scrollbar-thumb {
-			background: #2a1f24;
+			background: #8a98b0;
 			border-radius: 4px;
 		}
 
@@ -263,7 +272,7 @@
 			margin: 0 0 0.25rem;
 			font-size: 1.75rem;
 			letter-spacing: 0.08em;
-			color: #2a1f24;
+			color: #e6cf9a;
 		}
 	}
 
@@ -287,8 +296,9 @@
 		gap: 0.75rem;
 		padding: 0.5rem 0.8rem;
 		border-radius: 0.75rem;
-		background: #fffaf0;
-		border: 2px solid #2a1f24;
+		background: #24305e;
+		border: 2px solid #8a98b0;
+		box-shadow: 0 3px 0 #0b1020;
 		animation: rowIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
@@ -337,17 +347,18 @@
 	}
 
 	.wp-pay-chip {
+		white-space: nowrap;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.2rem;
 		padding: 0.18rem 0.5rem;
 		border-radius: 0.5rem;
-		background: #efe8d8;
-		border: 2px solid #2a1f24;
+		background: #1b2546;
+		border: 2px solid #8a98b0;
 
 		b {
 			font-weight: 800;
-			color: #1c2d4b;
+			color: #7fd8d3;
 		}
 
 		/* count and value must not read as one number split in two */
@@ -369,14 +380,14 @@
 		text-align: right;
 		font-size: 0.82rem;
 		font-weight: 700;
-		color: #1c2d4b;
+		color: #e6cf9a;
 	}
 
 	.wp-section-title {
 		margin: 0.5rem 0 0;
 		font-size: 1.05rem;
 		letter-spacing: 0.1em;
-		color: #1c2d4b;
+		color: #e6cf9a;
 	}
 
 	.wp-examples {
@@ -392,8 +403,9 @@
 		gap: 0.3rem;
 		padding: 0.45rem 0.35rem 0.35rem;
 		border-radius: 0.6rem;
-		background: #fffaf0;
-		border: 2px solid #2a1f24;
+		background: #24305e;
+		border: 2px solid #8a98b0;
+		box-shadow: 0 3px 0 #0b1020;
 	}
 
 	.wp-example-grid {
@@ -406,15 +418,37 @@
 	.wp-cell {
 		aspect-ratio: 1;
 		border-radius: 2px;
-		background: rgba(42, 31, 36, 0.12);
+		background: rgba(184, 196, 220, 0.16);
 
 		&.lit {
-			background: #1d3051;
+			background: #1fb5b0;
 		}
 	}
 
 	.wp-example-id {
 		font-size: 0.72rem;
 		font-weight: 700;
+	}
+
+	/* 12-18: phones — the painted frame's band leaves ~210 px of column at 320 wide: a thinner inner margin, and each
+	   row puts its pay chips under the symbol's name instead of squeezing them beside it */
+	@media (max-width: 480px) {
+		.wp-paytable {
+			padding: 0.7rem 0.55rem 0.9rem;
+		}
+		.wp-row {
+			flex-wrap: wrap;
+			padding: 0.45rem 0.6rem;
+		}
+		.wp-symbol {
+			min-width: 0;
+		}
+		.wp-pays {
+			flex: 1 1 100%;
+			justify-content: flex-start;
+		}
+		.wp-special {
+			text-align: left;
+		}
 	}
 </style>

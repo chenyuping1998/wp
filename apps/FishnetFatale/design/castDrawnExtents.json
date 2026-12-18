@@ -1,9 +1,9 @@
 {
  "mg": {
   "cast": {
-   "minX": -436.0,
+   "minX": -415.0,
    "maxX": 267.0,
-   "minY": -1460.0,
+   "minY": -1456.0,
    "maxY": 41.0
   },
   "cast_empty": {
@@ -43,7 +43,7 @@
    "maxY": 40.0
   },
   "win_big_end": {
-   "minX": -446.0,
+   "minX": -495.0,
    "maxX": 423.0,
    "minY": -1444.0,
    "maxY": 41.0
@@ -77,18 +77,18 @@
   "transform": {
    "minX": -590.0,
    "maxX": 558.0,
-   "minY": -1433.0,
+   "minY": -1436.0,
    "maxY": 38.0
   },
   "win_big": {
    "minX": -420.0,
-   "maxX": 467.0,
-   "minY": -1481.0,
+   "maxX": 439.0,
+   "minY": -1478.0,
    "maxY": 38.0
   },
   "win_big_loop": {
    "minX": -420.0,
-   "maxX": 467.0,
+   "maxX": 438.0,
    "minY": -1471.0,
    "maxY": 38.0
   },

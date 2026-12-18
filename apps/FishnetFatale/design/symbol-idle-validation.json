@@ -6,7 +6,7 @@
   "maxPaintedCellEdge": 0.4972894108505256,
   "symbols": {
     "H1": {
-      "description": "Striped tulip: the cup opens and the petals flare (drawn)",
+      "description": "Rhinestone stiletto: swivels on its toe (drawn)",
       "cycle": 6,
       "actSeconds": 0.8,
       "visibleAct": 1.0650513261382,
@@ -26,12 +26,12 @@
       }
     },
     "H2": {
-      "description": "Windmill: the sails turn (drawn)",
+      "description": "Diamond choker: rises out of its velvet box (drawn)",
       "cycle": 5,
       "actSeconds": 0.8,
-      "visibleAct": 1.0100024460253765,
+      "visibleAct": 1.0013398025254472,
       "ambientRange": 0.015168646274385963,
-      "maxScale": 1.040400097841015,
+      "maxScale": 1.0400535921010179,
       "maxOffset": 0,
       "frameAct": {
         "drawings": [
@@ -42,11 +42,11 @@
           "mgH2f6",
           "mgH2f7"
         ],
-        "ms": 500
+        "ms": 633
       }
     },
     "H3": {
-      "description": "Delft jar: rocks on its foot and the lid lifts (drawn)",
+      "description": "Perfume atomizer: the bulb is squeezed, the tassel swings (drawn)",
       "cycle": 8,
       "actSeconds": 0.8,
       "visibleAct": 1.1731268868697686,
@@ -66,12 +66,12 @@
       }
     },
     "H4": {
-      "description": "Coin purse: the purse opens and guilders spill (drawn)",
+      "description": "Stage spotlight: the lamp head swivels to face us (drawn)",
       "cycle": 4,
       "actSeconds": 0.8,
-      "visibleAct": 1.1261402189316483,
+      "visibleAct": 1.1259443126896584,
       "ambientRange": 0.02321099983992503,
-      "maxScale": 1.045045608757266,
+      "maxScale": 1.0450377725075863,
       "maxOffset": 0,
       "frameAct": {
         "drawings": [
@@ -82,11 +82,11 @@
           "mgH4f6",
           "mgH4f7"
         ],
-        "ms": 617
+        "ms": 633
       }
     },
     "L1": {
-      "description": "Clog tile drifts and flicks upward",
+      "description": "Spade tile drifts and flicks upward",
       "cycle": 6,
       "actSeconds": 1,
       "visibleAct": 1.4562030918066704,
@@ -95,7 +95,7 @@
       "maxOffset": 0.04368609275420011
     },
     "L2": {
-      "description": "Ship tile narrows then opens",
+      "description": "Heart tile narrows then opens",
       "cycle": 5,
       "actSeconds": 1.2,
       "visibleAct": 2.4999999999999996,
@@ -104,7 +104,7 @@
       "maxOffset": 0.003359879630322512
     },
     "L3": {
-      "description": "Canal house tile pendulum kick",
+      "description": "Diamond tile pendulum kick",
       "cycle": 8,
       "actSeconds": 1.1,
       "visibleAct": 2.106850973249681,
@@ -113,7 +113,7 @@
       "maxOffset": 0.03982577534951891
     },
     "L4": {
-      "description": "Watering can tile double beat",
+      "description": "Club tile double beat",
       "cycle": 7.5,
       "actSeconds": 0.9,
       "visibleAct": 1.782314884199715,
@@ -122,7 +122,7 @@
       "maxOffset": 0
     },
     "L5": {
-      "description": "Stork tile pulses",
+      "description": "Horseshoe tile pulses",
       "cycle": 7.5,
       "actSeconds": 0.9,
       "visibleAct": 1.2499390775058128,
@@ -131,7 +131,7 @@
       "maxOffset": 0
     },
     "M": {
-      "description": "Tulip bulb breathes",
+      "description": "Multiplier chip breathes",
       "cycle": 4,
       "actSeconds": 1,
       "visibleAct": 1.1664824437485912,
@@ -140,7 +140,7 @@
       "maxOffset": 0.03499447331245774
     },
     "S": {
-      "description": "Tulip medallion: the centre opens and light breaks through (drawn)",
+      "description": "Neon starburst: the points stretch and the star turns (drawn)",
       "cycle": 4,
       "actSeconds": 0.8,
       "visibleAct": 1.437471299239218,
