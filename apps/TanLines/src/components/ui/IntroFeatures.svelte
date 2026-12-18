@@ -666,7 +666,8 @@
 		grid-template-columns: 5.6rem 1fr;
 		align-items: center;
 		gap: 0.55rem;
-		padding: 0.15rem 0.3rem;
+		/* 12-18: the text ran up to the frame's inner teal band on the right (390×844); the icons keep the left side */
+		padding: 0.15rem 0.65rem 0.15rem 0.3rem;
 		border-width: 12px;
 		text-align: start;
 	}
