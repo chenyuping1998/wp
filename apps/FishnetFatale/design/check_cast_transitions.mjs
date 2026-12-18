@@ -19,7 +19,9 @@ const {createDragonCastScene,castDrawn,drawnAt}=await import('data:text/javascri
 const track=s=>s.state.tracks[0]?.animation?.name;
 const run=(s,seconds,step=1/60)=>{for(let t=0;t<seconds-1e-9;t+=step)s.update(Math.min(step,seconds-t));};
 const windows={};
-const BEAT=/_cast_(?:f3|m_f3_f4|f4|m_f4_f5|f5)$/;
+// 12-18: the headliner's f3 / f4 were redrawn as k18_3 / k18_4 (the old f3-f4 flipped the kissing elbow), and the
+// singer's f4 -> f5 got the in-betweens c18_a, c18_5 (export_game.py): the same beat under the new names
+const BEAT=/_cast_(?:f3|k18_3|m_f3_f4|f4|k18_4|c18_a|m_f4_f5|c18_5|f5)$/;
 for(const kind of ['mg','fg']){
  // Fishnet 12-13 (method A): the acts are hand-drawn (castDrawn.ts), so hand the scene a stand-in texture for every
  // drawing, as the game's loader does; the release point is then the drawn hand, which is what the effects leave from
