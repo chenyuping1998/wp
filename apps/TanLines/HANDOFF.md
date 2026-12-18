@@ -3,7 +3,9 @@
 Aurum Tower 機台（6×6、50 線、大格、扣殺把人物卡變 WILD、FG 集點升階）的性感換皮，海灘排球、B2a 尺度。SPEC `new-games/tan-lines/SPEC.md`，美術總表 `new-games/tan-lines/ART_BRIEF.md`，數學 `math-sdk/games/tan_lines`（v1：七模式、全量 2★／3★ 過）。做到發布、不送審。
 Aurum 的舊交接在 `wp-aurum/apps/AurumTower/HANDOFF.md`（Aurum 已上線，唯讀）。
 
-## 現況（2026-12-17）——從這裡接
+## 現況（2026-12-18）——從這裡接
+
+**平台：已發布數學 v1／前端 v1（12-18 第一次上傳），沒有送審。** 上傳包 `upload/TanLines`＝b8a9ebf8，和平台一致。
 
 dev：`pnpm --dir apps/TanLines dev`（埠 3069），`?mock=1&sessionID=dev&rgs_url=mock.local&currency=USD&device=desktop`，加 `&book=<devBooks 鍵>`、`&hmdebug=1`（`window.__HM_EMIT__`）。
 
@@ -19,14 +21,17 @@ dev：`pnpm --dir apps/TanLines dev`（埠 3069），`?mock=1&sessionID=dev&rgs_
 | 音效 | 自己合成的海灘排球音效 | 9bd394e7，`static/assets/audio/tan_lines` |
 | 文案 | 16 語 70 鍵齊、佔位符一致；規則 16 語 | `src/game/i18nText.ts`、`rulesText.ts` |
 | 商店圖 | 封面兩隻、縮圖王牌 | 6f93078c，`design/build_store_art.py` |
-| 官方自查修正 | ERR_IPB／ERR_GLE 出玩家提示（不再出原始錯誤卡）、被拒那一轉盤面＋大格放回（`blocksRestore`）、jurisdiction 社交用語、繼續提示放不下才縮字、`build-version.txt` | 084d1cc3；靜態報告 `new-games/tan-lines/qa/1217-selfcheck/STATIC_REPORT.md` |
+| 官方自查修正 | 13 件：ERR_IPB／ERR_GLE 出玩家提示、被拒那一轉盤面＋大格放回（`blocksRestore`）、jurisdiction 社交用語（開場卡即時讀、規則／賠率表在社交狀態變時重建）、繼續提示放不下才縮字、`build-version.txt`、下注選單金額一行、ERR_IPB 查餘額最多等 3 秒、錯誤卡印「名稱: 訊息」、開場卡標題量面板內寬縮字、直式開場卡右內距、`setMessagesCompiler`（lingui 警告 0）、恢復一局沒有 `event` 時從頭演 | 084d1cc3、6c4dfc8a、fcdd4f8b、ff0925cd、6db384ef、e35801a5、31497785、b8a9ebf8；報告 `new-games/tan-lines/qa/1217-selfcheck/REPORT.md`（41 項 38 PASS／0 FAIL／3 要人看） |
 | 舊機台路徑 | `sprites/wildAlchemy*` 已刪；直式 logo 比例修正 | 06130f74 |
 
 生圖紀錄：`new-games/tan-lines/art/2026-12-17-batch1/生圖單.md`。
 
 ## 還沒做
 
-1. 實機半邊自查（`new-games/tan-lines/qa/1217-selfcheck/runtime/run_all.sh`，六份計畫）→ `REPORT.md` → stakecli 上傳、發布（不送審）→ X 宣傳包（G9）。
-2. preflight WARN 的理由（12-17 已查）：A21 中獎角括號、A5 盤框環境光描邊＋重播空白卡（都是 Aurum 繼承）；A22 光字母 K 字形粗，誤報；A9 只剩內部識別字（打包版 PASS）；B10 `sounds.wav` 是 0.25 秒靜音占位檔（峰值 0）；B11 43 MB，剩 logo.png 1.5 MB＋bar_kit 11 個沒用到的檔 1 MB。
-3. B16 量測注意：試玩 stub 69 MB（buy 模式每局書大）會把手機記憶體灌高約 190 MB（閒置 1168 → 981）。12-17 用只縮 buy 模式的 11.9 MB stub 量（主遊戲書全留，量測只玩主遊戲），兩組數字見自查報告。
-4. 主遊戲命中率每 2.46 手：Stone 12-17 選維持（Aurum 2.47 過審）。
+1. X 宣傳包（G9，從發布版錄）。
+2. 送審前要人看（自查報告 §4）：[217] 性感尺度、[253] 和同機台／同題材的區別、[213] 同名、[107] 聽音效、在 Studio 開一次平台版。
+3. preflight WARN 的理由（12-18 再查一次，報告 §6）：A21 中獎角括號、A5 盤框環境光描邊＋重播空白卡（Aurum 繼承）；A22 光字母 K 誤報；A9 只剩內部識別字（打包版 PASS）；B10 `sounds.wav` 靜音佔位；B11 44 MB（logo.png 1.5 MB＋bar_kit 11 個沒用到的檔 1 MB，下次動美術一起清）。
+4. B16 量測注意：試玩 stub 69 MB（buy 模式每局書大）會把手機記憶體灌高約 190 MB。用 `new-games/tan-lines/qa/1217-selfcheck/make_slim_stub.py` 做的瘦 stub 量（主遊戲書全留），探測器 `new-games/yacht-party/qa/tools/locked-screen-probe/probe_occ.py --stub-from <瘦 stub>`。
+5. 實機自查工具：`new-games/tan-lines/qa/1217-selfcheck/runtime/pkg_audit.mjs`（假 RGS 補丁：`qa_bal`、`qa_ladder=long`、`qa_def`、`qa_juris=social`、`qa_nostub`、`qa_resume=<模式>:<牌本>:<注>[:<事件>]`）。
+6. 主遊戲命中率每 2.46 手：Stone 12-17 選維持（Aurum 2.47 過審）。
+7. 已知小事：Titan One 缺波蘭／土耳其幾個字母（標題掉系統細字）；恢復到 FG 中途時先出「6 FREE SPINS」進場卡（模板的 snapshot 重建，Aurum 同樣）。
