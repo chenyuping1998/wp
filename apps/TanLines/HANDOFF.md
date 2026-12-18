@@ -11,7 +11,7 @@ dev：`pnpm --dir apps/TanLines dev`（埠 3069），`?mock=1&sessionID=dev&rgs_
 |---|---|---|
 | 數學接線 | 七模式（WARM UP 3×、POWER SERVE 6×、QUALIFIER 100×、ROUND OF 16 250×、DRAW 500× 抽籤、SEMIFINAL 1,000×）、最高 25,000×、`rallyPoints` | `config.ts`、`betModeMeta.ts` |
 | 角色待機 | 王牌 v13／隊長 v11（拆層定版）；FG 梯子移桌機左欄（Stone 12-17 選 B） | `new-games/tan-lines/art/cast/`、`design/build_game_cast.py`、0f3e5555 |
-| 角色逐格 | 兩隻全部進遊戲（c1e00a72）：王牌 win01／02／03＋跳躍組、隊長 win025／03＋跳躍組，120 張 5.8 MB；量測框只排除淡出下的扣殺 f8；起手淡入在第一張圖內完成。隊長 win025 遠側耳環在 f2–f4 中間格被畫成皮膚色 → `fix_far_earring.py` 寫 `<name>.final.png`（export 優先讀它），edb5fdc0。量測框補進起跳後擺，所以王牌在橫式畫面是原本的 0.90 倍（直式不變）。驗收證據 `art/2026-12-17-cast-frames/qa_1217/`，Claude 複查 20261217-201954-1dbf92 無缺陷 | `new-games/tan-lines/art/2026-12-17-cast-frames/`（`cut_inb.py`→`export_game.py`） |
+| 角色逐格 | 兩隻全部進遊戲（c1e00a72）：王牌 win01／02／03＋跳躍組、隊長 win025／03＋跳躍組，120 張 5.8 MB；量測框只排除淡出下的扣殺 f8；起手淡入在第一張圖內完成。隊長 win025 遠側耳環在 f2–f4 中間格被畫成皮膚色 → `fix_far_earring.py` 寫 `<name>.final.png`（export 優先讀它），edb5fdc0。量測框補進起跳後擺，所以王牌在橫式畫面是原本的 0.90 倍（直式不變；Stone 12-18 看對照圖 `qa_1217/ask_ace_size.png` 選維持）。驗收證據 `art/2026-12-17-cast-frames/qa_1217/`，Claude 複查 20261217-201954-1dbf92 無缺陷 | `new-games/tan-lines/art/2026-12-17-cast-frames/`（`cut_inb.py`→`export_game.py`） |
 | 符號 | 四位選手半身卡、A K Q J 光字母、Scatter 救生員瞭望台、四張 WILD；C7 平塗格 | e97223fd、63c4d30f |
 | 圖騰逐格 | H1–H4、W1–W4、Scatter 各 6 格（待機、中獎、Scatter 落地）；待機規格 `frames: true` | 51f2e204、c0ed60b9，`new-games/tan-lines/art/2026-12-17-batch1/tools/build_acts_F.py` |
 | HUD | 盤框、合併框、記分板、賽程表、FREE SPINS 牌、面板、大獎字牌、logo C、Titan One；下注列 Fishnet 手繪零件版 | 63c4d30f、284b16f5 |

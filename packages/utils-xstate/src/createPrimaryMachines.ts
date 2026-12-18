@@ -52,7 +52,9 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 		// Hard Time 11-11.)
 		const code = rgsErrorCode(error);
 		if (code === 'ERR_IPB') {
-			await refreshBalance();
+			// 12-18 (Tan Lines self-check): a balance request that never answers kept the reels spinning with no
+			// notice; wait for it at most 3 s (a late answer still updates the bar)
+			await Promise.race([refreshBalance(), new Promise((resolve) => setTimeout(resolve, 3000))]);
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
 		} else if (code === 'ERR_GLE') {
 			stateModal.modal = { name: 'message', message: 'lossLimitReached' };

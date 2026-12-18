@@ -16,6 +16,9 @@
 					{#if error?.error && error?.message}
 						<span>{JSON.stringify(error.error || 'unknown')}</span>
 						<p>{JSON.stringify(error.message || 'unknown')}</p>
+					{:else if error instanceof Error}
+						<!-- 12-18 (Tan Lines self-check [274]): an Error's fields are not enumerable, so JSON printed "{}" -->
+						<p>{error.name}: {error.message}</p>
 					{:else if typeof error === 'object'}
 						<p>{JSON.stringify(error)}</p>
 					{:else}

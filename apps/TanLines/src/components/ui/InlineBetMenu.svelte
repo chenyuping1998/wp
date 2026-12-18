@@ -62,11 +62,33 @@
 		stateBetDerived.setBetAmount(value);
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
 	};
+	// 12-18 self-check (long MX$ / CA$ ladders): Titan One is wide, so MX$1,000,000.00 broke over two lines in its
+	// chip at 425×812 and 1440×900, and every MX$ amount from MX$100.00 did at 320×568. An amount never wraps: when
+	// the widest one does not fit its chip, every chip steps down together (one size across the grid), never below 11.
+	const CHIP_FONT = 18;
+	let chipFont = $state(CHIP_FONT);
+	let ruler: CanvasRenderingContext2D | null = null;
+	const fitChips = () => {
+		const chip = grid?.querySelector<HTMLButtonElement>('button');
+		if (!chip) return;
+		const cs = getComputedStyle(chip);
+		const room = chip.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+		ruler ??= document.createElement('canvas').getContext('2d');
+		if (!ruler || room <= 0) return;
+		ruler.font = `400 ${CHIP_FONT}px ${cs.fontFamily}`;
+		const widest = Math.max(...amounts.map((a) => ruler!.measureText(numberToCurrencyString(a)).width));
+		chipFont = widest > room ? Math.max(11, Math.floor(((CHIP_FONT * room) / widest) * 2) / 2) : CHIP_FONT;
+	};
+	const relayout = () => {
+		measure();
+		void tick().then(fitChips);
+	};
 	$effect(() => {
 		if (!open) return;
 		openedAt = performance.now();
 		measure();
 		void tick().then(() => {
+			fitChips();
 			overflows = !!grid && grid.scrollHeight > grid.clientHeight + 2;
 			const selected = grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
 			if (selected && grid) {
@@ -98,7 +120,7 @@
 	};
 </script>
 
-<svelte:window onresize={() => requestAnimationFrame(measure)} onkeydown={keys} />
+<svelte:window onresize={() => requestAnimationFrame(relayout)} onkeydown={keys} />
 {#if open}
 	<div class="bet-layer" style:z-index={zIndex.modal} dir={rtl}>
 		<button class="bet-backdrop" aria-label={L.close} onclick={closeFromBackdrop}></button>
@@ -130,6 +152,7 @@
 						type="button"
 						class:on={stateBet.betAmount === amount}
 						aria-pressed={stateBet.betAmount === amount}
+						style:font-size={`${chipFont}px`}
 						onclick={() => choose(amount)}>{numberToCurrencyString(amount)}</button
 					>
 				{/each}
@@ -259,7 +282,7 @@
 		padding: 13px 6px 11px;
 		font: 400 18px/1.2 var(--hm-number-font, 'Titan One', Arial, sans-serif);
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 		cursor: pointer;
 	}
 	.bet-amount-grid button.on {

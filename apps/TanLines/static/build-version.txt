@@ -1,1 +1,1 @@
-TanLines 2026-12-17 math v1: drawn cast acts, refused-play notices (ERR_IPB/ERR_GLE) keep the board, social wording from the jurisdiction, continue prompt fits narrow phones
+TanLines 2026-12-18 math v1: drawn cast acts, refused-play notices (ERR_IPB/ERR_GLE) keep the board, social wording from the jurisdiction, continue prompt fits narrow phones, bet list amounts stay on one line, error card prints the error
