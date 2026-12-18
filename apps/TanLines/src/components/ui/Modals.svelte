@@ -55,8 +55,15 @@
 <ModalAutoSpin />
 <ModalAutoSpinMessage />
 <ModalMessage />
-<ModalPayTable />
-<ModalGameRules />
+<!--
+	12-18 self-check (Engine [77]): these two build their wording once, when they mount, and they mount before
+	authenticate says the jurisdiction is a social casino — in a social jurisdiction without ?social=true the rules
+	still said "bet" and "BUY BONUS". They are rebuilt when the answer comes in, before either can be opened.
+-->
+{#key stateUrlDerived.social()}
+	<ModalPayTable />
+	<ModalGameRules />
+{/key}
 <ModalSettings />
 
 <!-- version snippet retained for parity with the shared Modals API -->

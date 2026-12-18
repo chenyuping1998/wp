@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { stateUrlDerived } from 'state-shared';
 	import { stateLayout } from '../../game/stateLayout';
@@ -37,12 +37,15 @@
 	type Props = { onclose?: () => void };
 	const props: Props = $props();
 
-	const T = getSocialTerms();
 	// The card follows ?lang= (game/i18nText.ts, 16 locales). Social play keeps
 	// the English below, which is worded through socialTerms.
-	const social = stateUrlDerived.social();
+	// 12-18 self-check (Engine [77]): live, not read once. The card is up before authenticate answers, and a
+	// jurisdiction that is a social casino (no ?social=true) only turns social play on then — read once, the card
+	// kept "BUY BONUS" and "PAYLINES" in social play.
+	const social = $derived(stateUrlDerived.social());
+	const T = $derived(getSocialTerms());
 	const lang = rulesLang();
-	const G = gameRulesText(lang, T, social);
+	const G = $derived(gameRulesText(lang, T, social));
 	const tx = (key: Parameters<typeof gameText>[0], en: string, vars?: Record<string, string | number>) =>
 		social ? en : gameText(key, vars);
 
@@ -83,7 +86,7 @@
 
 	type Icon = { key: string; size?: 'sm' | 'lg' };
 	type Panel = { icons: Icon[]; arrow?: boolean; plate?: string; title: string; body: string };
-	const panels: Panel[] = [
+	const panels: Panel[] = $derived([
 		{
 			icons: [{ key: 'hmL1', size: 'sm' }, { key: 'hmH1', size: 'lg' }],
 			title: G.lightTitle,
@@ -108,7 +111,7 @@
 			title: tx('introBuyTitle', T.buyBonusName.toUpperCase()),
 			body: tx('introBuy', fill('QUALIFIER {b1}× · ROUND OF 16 {b2}× from ×{m2} · SEMIFINAL {b4}× from ×{m4} · DRAW {b3}×, a mystery start up to ×{top}.'), vars),
 		},
-	];
+	]);
 
 	// ── the laboratory behind the card (sceneLayout.json, MG) ────────────────
 	type Motion = { type?: string; period?: number; amp?: number; phase?: number; dist?: number; alpha?: number };
@@ -195,6 +198,12 @@
 			ro.disconnect();
 			window.removeEventListener('resize', measure);
 		};
+	});
+
+	// the titles change when social play turns on (above): fit them again once they are drawn
+	$effect(() => {
+		void panels;
+		void tick().then(fitTitles);
 	});
 
 	// This card is the ONLY opening screen. The pixi loading screen still runs
