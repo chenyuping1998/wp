@@ -165,6 +165,23 @@
 		const pad = Math.min(32, Math.max(12.8, window.innerHeight * 0.025));
 		const padY = pad + Math.max(pad, studioReserve);
 		fit = Math.min(1, (window.innerHeight - padY) / h, (window.innerWidth * 0.98) / w);
+		fitTitles();
+	};
+	// 12-18 self-check (Pop-out S 400×225): a title is one word that cannot break (TRANSFORMATION, ILMAISKIERROKSET,
+	// ПРЕВРАЩЕНИЕ, WILD-VERWANDLUNG) and it ran over its panel's frame. A title wider than its panel steps down until
+	// its widest line fits; the rest keep their size. Measured on screen (the stage is scaled by `fit`, the text centred).
+	const fitTitles = () => {
+		if (!stage) return;
+		for (const h of stage.querySelectorAll<HTMLElement>('.wa-panel h2')) {
+			h.style.fontSize = '';
+			const range = document.createRange();
+			range.selectNodeContents(h);
+			const text = range.getBoundingClientRect().width;
+			const room = h.getBoundingClientRect().width;
+			if (!text || !room || text <= room) continue;
+			const size = parseFloat(getComputedStyle(h).fontSize);
+			h.style.fontSize = `${Math.floor(((size * room * 0.97) / text) * 2) / 2}px`;
+		}
 	};
 	$effect(() => {
 		if (!stage) return;
@@ -172,6 +189,8 @@
 		const ro = new ResizeObserver(measure);
 		ro.observe(stage);
 		window.addEventListener('resize', measure);
+		// the titles are measured in their own face: once it is in, measure again
+		void document.fonts?.ready.then(measure);
 		return () => {
 			ro.disconnect();
 			window.removeEventListener('resize', measure);
