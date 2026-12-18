@@ -173,14 +173,21 @@
 	// 12-18 self-check (Pop-out S 400×225): a title is one word that cannot break (TRANSFORMATION, ILMAISKIERROKSET,
 	// ПРЕВРАЩЕНИЕ, WILD-VERWANDLUNG) and it ran over its panel's frame. A title wider than its panel steps down until
 	// its widest line fits; the rest keep their size. Measured on screen (the stage is scaled by `fit`, the text centred).
+	// The room is the panel's inside width: in landscape the panel centres its text block, which then shrinks to the
+	// unbreakable word, so the title's own box is as wide as the overflowing text (12-18 rerun: nothing stepped down).
 	const fitTitles = () => {
 		if (!stage) return;
 		for (const h of stage.querySelectorAll<HTMLElement>('.wa-panel h2')) {
 			h.style.fontSize = '';
+			const panel = h.closest<HTMLElement>('.wa-panel');
+			if (!panel || !panel.offsetWidth) continue;
 			const range = document.createRange();
 			range.selectNodeContents(h);
 			const text = range.getBoundingClientRect().width;
-			const room = h.getBoundingClientRect().width;
+			const ps = getComputedStyle(panel);
+			const scale = panel.getBoundingClientRect().width / panel.offsetWidth;
+			const inside = (panel.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight)) * scale;
+			const room = Math.min(h.getBoundingClientRect().width, inside);
 			if (!text || !room || text <= room) continue;
 			const size = parseFloat(getComputedStyle(h).fontSize);
 			h.style.fontSize = `${Math.floor(((size * room * 0.97) / text) * 2) / 2}px`;
