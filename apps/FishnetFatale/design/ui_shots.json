@@ -1,0 +1,27 @@
+{
+  "_why": "12-18: D9 shots of the restyled rules / pay table. Keys go in from the page (Shift+I rules, Shift+P pay table: the same keys phone_memory_probe uses); the tool's own key step cannot hold Shift. Two clicks dismiss the studio card and the intro.",
+  "landscape": [
+    {"click": [0.5, 0.6], "wait": 2500}, {"click": [0.5, 0.6], "wait": 9000},
+    {"eval": "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'I', code: 'KeyI', shiftKey: true})), true", "wait": 1800},
+    {"eval": "({ok: !!document.querySelector('.wp-modes')})", "expect": true},
+    {"name": "rules", "wait": 200},
+    {"eval": "document.querySelector('.wp-modes').scrollIntoView({block: 'center'}), true", "wait": 600},
+    {"name": "rules_modes", "wait": 200},
+    {"key": "Escape", "wait": 900},
+    {"eval": "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'P', code: 'KeyP', shiftKey: true})), true", "wait": 1800},
+    {"name": "paytable", "wait": 1500},
+    {"key": "Escape", "wait": 900}
+  ],
+  "portrait": [
+    {"click": [0.5, 0.6], "wait": 2500}, {"click": [0.5, 0.6], "wait": 9000},
+    {"eval": "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'I', code: 'KeyI', shiftKey: true})), true", "wait": 1800},
+    {"eval": "({ok: !!document.querySelector('.wp-modes')})", "expect": true},
+    {"name": "rules", "wait": 200},
+    {"eval": "document.querySelector('.wp-modes').scrollIntoView({block: 'center'}), true", "wait": 600},
+    {"name": "rules_modes", "wait": 200},
+    {"key": "Escape", "wait": 900},
+    {"eval": "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'P', code: 'KeyP', shiftKey: true})), true", "wait": 1800},
+    {"name": "paytable", "wait": 1500},
+    {"key": "Escape", "wait": 900}
+  ]
+}
