@@ -6,6 +6,7 @@
 	import ReplayModeGuard from '../components/ReplayModeGuard.svelte';
 	import IntroFeatures from '../components/ui/IntroFeatures.svelte';
 	import { setContext } from '../game/context';
+	import { stateI18n } from 'state-shared';
 
 	import messagesMap from '../i18n/messagesMap';
 
@@ -20,6 +21,10 @@
 	let showIntro = $state(true);
 
 	setContext();
+	// 12-18 self-check (Fishnet Fatale 13422b1c, Hairpin Heat 12-09): every translate() printed "Uncompiled message
+	// detected" in the console (on the order of 50–100 per page on the package). The catalogues are plain strings and
+	// the shared translate() returns them as they are; lingui only warns because no compiler is set.
+	stateI18n.i18n.setMessagesCompiler((message: string) => message);
 </script>
 
 <GlobalStyle>
