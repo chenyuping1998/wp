@@ -1,8 +1,8 @@
 {
  "tool": "bar_audit.mjs",
- "measured_at": "2026-12-18T01:38:46.761Z",
+ "measured_at": "2026-12-18T04:55:37.657Z",
  "frontend": "/Users/stone/stake-engine/upload/TanLines/frontend",
- "frontend_tree_sha256": "b54852cbac1ea81041aa08bc8d5e9fbf74ce5972e380fb5ed164ca31d449de49",
+ "frontend_tree_sha256": "a17ebd7936888201c7aff53b29e7897a9afb3d2226ebc1ec6daa735fb65e6e78",
  "need_buy": true,
  "fixed_wait": false,
  "thresholds": {
@@ -49,7 +49,7 @@
     "text": "BUY",
     "cap": 13.42
    },
-   "load_ms": 7850,
+   "load_ms": 8182,
    "zone": [
     {
      "text": "BUY",
@@ -150,7 +150,7 @@
     "text": "BUY",
     "cap": 11.16
    },
-   "load_ms": 7273,
+   "load_ms": 7717,
    "zone": [
     {
      "text": "BUY",
@@ -251,7 +251,7 @@
     "text": "BUY",
     "cap": 32.06
    },
-   "load_ms": 7180,
+   "load_ms": 7312,
    "zone": [
     {
      "text": "BUY",
