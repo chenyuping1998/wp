@@ -5,6 +5,7 @@
 	import Game from '../components/Game.svelte';
 	import WildPartyLoader from '../components/WildPartyLoader.svelte';
 	import { setContext } from '../game/context';
+	import { stateI18n } from 'state-shared';
 
 	import messagesMap from '../i18n/messagesMap';
 
@@ -13,6 +14,10 @@
 	const props: Props = $props();
 
 	setContext();
+	// 12-20 (Tan Lines 6db384ef, Fishnet Fatale 13422b1c; preflight A25): every translate() printed "Uncompiled message
+	// detected" in the console. The catalogues are plain strings and the shared translate() returns them as they are;
+	// lingui only warns because no compiler is set.
+	stateI18n.i18n.setMessagesCompiler((message: string) => message);
 </script>
 
 <GlobalStyle>
