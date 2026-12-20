@@ -25,6 +25,12 @@
 // Hidden pixi nodes (visible=false / zero alpha) are reported with hidden:true:
 // they are not on screen now but a state change can show them.
 (() => {
+	// 12-20 (Tan Lines 12-18 self-check, Engine [77]): social play also comes from the operator's jurisdiction
+	// (stateConfig.useJurisdictionSocial + authenticate's jurisdiction.socialCasino), with no ?social=true. A page
+	// opened that way through a playtest stub patched to read ?qa_juris=social (it answers socialCasino: true) is
+	// scanned as social too; read only from the URL, the scanner passed the intro card's BUY BONUS / PAYLINES as
+	// normal play. Keep the ?social=true expression below verbatim: per-game drivers (pkg_audit.mjs) patch it by text.
+	const jurisSocial = () => new URLSearchParams(location.search).get('qa_juris') === 'social';
 	const RESTRICTED = [
 		'win feature', 'pay out', 'paid out', 'pays out', 'place your bets', 'at the cost of', 'cost of',
 		'buy bonus', 'bonus buy', 'total bet', 'stake', 'betting', 'bet', 'bets', 'rebet', 'cash', 'payer',
@@ -91,7 +97,7 @@
 	};
 
 	const scan = () => {
-		const social = new URLSearchParams(location.search).get('social') === 'true';
+		const social = new URLSearchParams(location.search).get('social') === 'true' || jurisSocial();
 		const px = pixiTexts();
 		const hits = [];
 		if (Array.isArray(px)) for (const p of px) hits.push(...record('pixi', p.text, p.hidden ? { hidden: true } : {}));
@@ -113,7 +119,7 @@
 	};
 
 	const all = () => {
-		const social = new URLSearchParams(location.search).get('social') === 'true';
+		const social = new URLSearchParams(location.search).get('social') === 'true' || jurisSocial();
 		return [...seen.values()].filter((h) => social || h.kind === 'abbreviated');
 	};
 
