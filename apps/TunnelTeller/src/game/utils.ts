@@ -128,7 +128,10 @@ export const playBet = async (bet: Bet) => {
 const SNAPSHOT_TYPES = ['freeSpinTrigger', 'reveal', 'setTotalWin', 'bonusRespins', 'bonusVault'];
 
 export const convertTorResumableBet = (betToResume: Bet) => {
-	const resumingIndex = Number(betToResume.event);
+	// 12-18 Tan Lines self-check: a round handed back without `event` (none recorded yet) gave NaN here, every event
+	// failed both filters and the resumed round paid out without being shown. No usable index = play it from the start.
+	const recorded = Number(betToResume.event ?? 0);
+	const resumingIndex = Number.isFinite(recorded) && recorded > 0 ? recorded : 0;
 	const before = betToResume.state.filter((_e, i) => i < resumingIndex);
 	const after = betToResume.state.filter((_e, i) => i >= resumingIndex);
 	const snapshot: BookEventOfType<'createBonusSnapshot'> = {
