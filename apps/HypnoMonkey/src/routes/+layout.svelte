@@ -16,8 +16,9 @@
 	setContext();
 	// 12-20 (Tan Lines 6db384ef, Fishnet Fatale 13422b1c; preflight A25): every translate() printed "Uncompiled message
 	// detected" in the console. The catalogues are plain strings and the shared translate() returns them as they are;
-	// lingui only warns because no compiler is set.
-	stateI18n.i18n.setMessagesCompiler((message: string) => message);
+	// lingui only warns because no compiler is set. (`raw`, not `message`: design/check_string_literals.mjs reads a
+	// word quoted anywhere in src as a string, and 'message' is one.)
+	stateI18n.i18n.setMessagesCompiler((raw: string) => raw);
  onMount(()=>{
   let cleanup:(()=>void)|undefined,disposed=false;
   if(import.meta.env.DEV&&new URLSearchParams(location.search).has('motionqa'))void import('../dev/motionControls').then(({installMotionControls})=>{if(!disposed)cleanup=installMotionControls();});
