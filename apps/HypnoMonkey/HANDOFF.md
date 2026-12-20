@@ -1,3 +1,7 @@
+# 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
+`src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
+---
+
 # 2026-12-04 六列重播卡＋開場遮罩：**PUBLISHED front v27 → v28**（數學 v4 不動）
 Stone 12-04「好」＝把 Delft 12-03 審核要的六列重播卡補進來。照 wp-obsidian Delft 版移植：`components/ReplayIntro.svelte` 改成 DOM 卡（掛在 Game.svelte 的 `</App>` 之後、載入畫面消失後才出現），六列 Mode／Base Bet／Cost Multiplier／Total Bet Cost／Payout Multiplier／Total Win 永遠全顯示（0x、1x 也顯示），社交用 Base Play／Feature Multiplier／Total Play Worth／Final Multiplier；`game/i18nText.ts` 加 16 語 replay* 與 modeBase；`ui/MummyBar.svelte` 重播時六列以 3×2 取代餘額＋下注框（bareReplay，重播沒有下注鈕）；共用 `components-ui-pixi` 加 `customLayoutOwnsReplay`（預設 false，Hypno uiTheme 設 true）；`design/check_social_words.mjs` 加卡片新路徑（反向測試會抓到）。
 同版另修開場遮罩：`EntryReveal.svelte` 原本包在 0.72 倍 MainContainer 裡，全畫面遮罩只蓋左上 72%，每次開遊戲都有一塊硬邊黑塊約 1 秒（Delft 11-23 自查修過，同一修法）。
