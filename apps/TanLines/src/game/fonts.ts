@@ -18,7 +18,11 @@ import { setFontKit, setLocalFonts } from 'pixi-svelte';
 // for the comparison this was picked from.
 // 12-17 Tan Lines (Stone's font question, A): Titan One for every title, number and button; the history above is
 // the template's. Single weight: always request 400 (a synthesised bold turns its counters to mud).
-export const GAME_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
+// 12-20: "Sandbar Ext" (static/fonts/SandbarExt.woff2, design/build_titan_ext_font.py) is second in every Titan One
+// stack. Titan One 1.001 has no ĄĆĘŁŃŚŹŻ / ĞİŞ, so in pl and tr those letters fell to Arial Rounded / Arial: a thin
+// letter inside a heavy word. Sandbar Ext holds only those 21 letters, composed from Titan One's own outlines, and
+// is renamed because the OFL reserves the name "Titan". Cyrillic and Vietnamese are still not covered.
+export const GAME_FONT = '"Titan One", "Sandbar Ext", "Arial Rounded MT Bold", Arial, sans-serif';
 
 // Titan One does the numeric work, but it is a rounded bubble face — the same
 // file the sibling GoBananas app ships — and this game is 80s Miami, whose type
@@ -33,7 +37,7 @@ export const GAME_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-seri
 // 2026-10-12: Orbitron retired. A square sci-fi face on a 1950s prison board
 // (audit) — numbers now take Saira at its real bold, the same stamped,
 // condensed family as every title and caption in this game.
-export const DISPLAY_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
+export const DISPLAY_FONT = '"Titan One", "Sandbar Ext", "Arial Rounded MT Bold", Arial, sans-serif';
 
 // Orbitron ships as a variable font with a 400..900 weight axis, so unlike
 // Titan One a real bold is available rather than a synthesised one.
@@ -83,7 +87,7 @@ export const BODY_FONT = '"Saira", "Trebuchet MS", "Segoe UI", Tahoma, Arial, sa
  * at the sizes the bet bar and the frame multipliers are read at, and a value
  * the player has to read is not the place to spend legibility on unity.
  */
-export const TITLE_FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
+export const TITLE_FONT = '"Titan One", "Sandbar Ext", "Arial Rounded MT Bold", Arial, sans-serif';
 export const TITLE_FONT_WEIGHT = '400' as const;
 
 /**
@@ -148,6 +152,7 @@ setFontKit(null);
 // its subtitle and its rotating tips in BODY_FONT, and those are pixi Texts.
 setLocalFonts([
 	'400 16px "Titan One"',
+	'400 16px "Sandbar Ext"',
 	'400 16px "Saira"',
 	'700 16px "Saira"',
 ]);

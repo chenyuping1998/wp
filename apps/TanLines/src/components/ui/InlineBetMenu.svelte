@@ -172,7 +172,7 @@
 		position: fixed;
 		inset: 0;
 		pointer-events: none;
-		font-family: var(--hm-title-font, 'Titan One', 'Arial Rounded MT Bold', Arial, sans-serif);
+		font-family: var(--hm-title-font, 'Titan One', 'Sandbar Ext', 'Arial Rounded MT Bold', Arial, sans-serif);
 		font-weight: 400;
 		color: #faf7f0;
 	}
@@ -210,7 +210,7 @@
 	}
 	h2 {
 		margin: 0;
-		font: 400 21px/1.2 var(--hm-title-font, 'Titan One', Arial, sans-serif);
+		font: 400 21px/1.2 var(--hm-title-font, 'Titan One', 'Sandbar Ext', Arial, sans-serif);
 		color: #f6c445;
 		letter-spacing: 0.04em;
 	}
@@ -280,7 +280,7 @@
 		color: #faf7f0;
 		min-height: 52px;
 		padding: 13px 6px 11px;
-		font: 400 18px/1.2 var(--hm-number-font, 'Titan One', Arial, sans-serif);
+		font: 400 18px/1.2 var(--hm-number-font, 'Titan One', 'Sandbar Ext', Arial, sans-serif);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 		cursor: pointer;
@@ -329,7 +329,7 @@
 		padding: 10px 24px;
 		background: #f0604d;
 		color: #1d2b4a;
-		font: 400 16px var(--hm-title-font, 'Titan One', Arial, sans-serif);
+		font: 400 16px var(--hm-title-font, 'Titan One', 'Sandbar Ext', Arial, sans-serif);
 		min-height: 44px;
 		cursor: pointer;
 	}

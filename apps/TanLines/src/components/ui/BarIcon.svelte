@@ -30,7 +30,7 @@
 	// game/barKit.ts colours
 	const NAVY = '#1d2b4a';
 	const CREAM = '#faf7f0';
-	const FONT = '"Titan One", "Arial Rounded MT Bold", Arial, sans-serif';
+	const FONT = '"Titan One", "Sandbar Ext", "Arial Rounded MT Bold", Arial, sans-serif';
 
 	const I = BAR_KIT.icons;
 	/** a teal round button with its painted mark */

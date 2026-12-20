@@ -59,6 +59,16 @@
 				font-style: normal;
 				font-display: block;
 			}
+			/* 12-20: the Polish / Turkish letters Titan One lacks (ĄĆĘŁŃŚŹŻ ĞİŞ), composed from its own glyphs by
+			   design/build_titan_ext_font.py; second in every Titan One stack (game/fonts.ts). Renamed: the OFL reserves
+			   "Titan". 2.4 KB, loaded with the other faces before the first frame (setLocalFonts). */
+			@font-face {
+				font-family: 'Sandbar Ext';
+				src: url('%sveltekit.assets%/fonts/SandbarExt.woff2') format('woff2');
+				font-weight: 400;
+				font-style: normal;
+				font-display: block;
+			}
 			@font-face {
 				font-family: 'Saira';
 				src: url('%sveltekit.assets%/fonts/Saira-latin.woff2') format('woff2');
