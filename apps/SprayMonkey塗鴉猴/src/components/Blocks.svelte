@@ -19,7 +19,7 @@
 
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Container, Rectangle, Sprite } from 'pixi-svelte';
+	import { Container, Rectangle } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
 	import BoardMask from './BoardMask.svelte';
@@ -29,6 +29,7 @@
 	import { kickOffset } from '../game/boardKick.svelte';
 	import { pulseScaleBlock } from '../game/symbolPulse.svelte';
 	import { wavePose } from '../game/boardWave.svelte';
+	import SymbolArt from './SymbolArt.svelte';
 
 	const context = getContext();
 
@@ -70,7 +71,7 @@
 		return out;
 	};
 
-	const assetKeyOf = (symbol: RawSymbol) => symbolInfoOf(symbol).static.assetKey;
+	const infoOf = (symbol: RawSymbol) => symbolInfoOf(symbol).static;
 	// a big WILD overflows its block a little, like the 1x1 WILD overflows its cell
 	const fitOf = (symbol: RawSymbol) => (symbol.name === 'W' ? 1.03 : 0.985);
 
@@ -123,13 +124,33 @@
 		}
 		return 0;
 	};
+	// 2026-12-20: a block plays the SAME Spine act as its 1x1 card (design/qa_symbols/spray_acts.mjs), drawn at the
+	// block's size — its own win gag on a hit, its own landing when the board settles. The squash above stays, lighter,
+	// as the body under the act.
+	const ACT_WIN_MS = 970;
+	const ACT_LAND_MS = 700;
 	type BlockHit = { at: number; pass?: number; carry: number };
 	let winAt = $state<Record<string, BlockHit>>({});
+	let landAt = $state(-1);
 	let now = $state(0);
 	let raf = 0;
+	const busy = (t: number) =>
+		(landAt >= 0 && t - landAt < ACT_LAND_MS) || Object.values(winAt).some(({ at }) => t - at < ACT_WIN_MS);
 	const tick = (t: number) => {
 		now = t;
-		raf = Object.values(winAt).some(({ at }) => t - at < WIN_MS) ? requestAnimationFrame(tick) : 0;
+		raf = busy(t) ? requestAnimationFrame(tick) : 0;
+	};
+	const actOf = (block: Block): { mode: 'win' | 'land' | 'none'; t: number } => {
+		if (block.anchor) return { mode: 'none', t: 0 };
+		const hit = winAt[block.key];
+		if (hit && now - hit.at < ACT_WIN_MS) return { mode: 'win', t: Math.max(0, now - hit.at) };
+		if (landAt >= 0 && now - landAt < ACT_LAND_MS) return { mode: 'land', t: Math.max(0, now - landAt) };
+		return { mode: 'none', t: 0 };
+	};
+	const startLand = () => {
+		landAt = performance.now();
+		now = landAt;
+		if (!raf) raf = requestAnimationFrame(tick);
 	};
 	const motionAt = (hit: BlockHit, at: number) => {
 		const elapsed = Math.max(0, at - hit.at);
@@ -139,7 +160,7 @@
 		const hit = block.anchor ? undefined : winAt[block.key];
 		const k = hit ? motionAt(hit, now) : 0;
 		// Reduce scaling on larger blocks so the art stays legible against the board mask.
-		const amp = Math.sqrt(2 / block.size);
+		const amp = 0.55 * Math.sqrt(2 / block.size);
 		return {
 			active: !!hit && now - hit.at < WIN_MS,
 			sx: 1 + (k < 0 ? -0.14 : 0.08) * amp * k,
@@ -169,6 +190,7 @@
 		if (raf) cancelAnimationFrame(raf);
 		raf = 0;
 		winAt = {};
+		landAt = -1;
 	};
 	onDestroy(clearHits);
 
@@ -177,6 +199,7 @@
 			clearHits();
 			blocks = toBlocks(bars);
 			show = true;
+			if (blocks.length) startLand();
 		},
 		blocksSwap: ({ bars }) => {
 			clearHits();
@@ -237,14 +260,17 @@
 						{@const sw = context.stateGame.winningCells}
 						{@const sp = context.stateGame.spotCells}
 						{@const dimmed = (sw.length > 0 && !context.stateGame.winCelebrationShow && !sw.some((c) => c.reel >= block.reel && c.reel < block.reel + block.size && c.row >= block.row && c.row < block.row + block.size)) || (sp.length > 0 && !sp.some((c) => c.reel >= block.reel && c.reel < block.reel + block.size && c.row >= block.row && c.row < block.row + block.size))}
-						<Sprite
-							key={assetKeyOf(block.symbol)}
-							anchor={0.5}
-							alpha={dimmed ? 0.6 : 1}
-							tint={dimmed ? 0x6f6696 : 0xffffff}
-							width={span * fitOf(block.symbol)}
-							height={span * fitOf(block.symbol)}
-						/>
+						{@const info = infoOf(block.symbol)}
+						{@const act = actOf(block)}
+						<Container alpha={dimmed ? 0.6 : 1} tint={dimmed ? 0x6f6696 : 0xffffff}>
+							<SymbolArt
+								symbolInfo={info}
+								symbolName={block.symbol.name}
+								mode={act.mode}
+								t={act.t}
+								scale={(span * fitOf(block.symbol)) / (SYMBOL_SIZE * info.sizeRatios.width)}
+							/>
+						</Container>
 					</Container>
 				</Container>
 			{/if}

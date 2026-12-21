@@ -45,6 +45,11 @@
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
 	// the "scroll for more" hint only when the list really runs past the panel
 	let overflows = $state(false);
+	// follows the scroll: hidden once the last row is in view (QA 12-19: the hint
+	// stayed up while all nine levels were already showing)
+	const updateMore = () => {
+		overflows = !!grid && grid.scrollHeight - grid.clientHeight - grid.scrollTop > 16;
+	};
 	const close = () => (stateModal.modal = null);
 	// A finger opens this list on the BET box's pointerup; the browser then
 	// sends that same tap's compatibility `click` ~0-300 ms later to whatever
@@ -74,12 +79,12 @@
 		openedAt = performance.now();
 		measure();
 		void tick().then(() => {
-			overflows = !!grid && grid.scrollHeight > grid.clientHeight + 2;
 			const selected = grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
 			if (selected && grid) {
 				grid.scrollTop = selected.offsetTop - grid.clientHeight * 0.5 + selected.clientHeight * 0.5;
 				selected.focus({ preventScroll: true });
 			} else panel?.focus();
+			updateMore();
 		});
 	});
 	// 1126L (QA 1126K, Engine [219]): an amount never breaks inside its number (at 400x225
@@ -171,7 +176,7 @@
 			{#if (stateBetDerived.activeBetMode()?.costMultiplier ?? 1) > 1}
 				<div class="bet-total">{L.total}: {numberToCurrencyString(stateBetDerived.betCost())}</div>
 			{/if}
-			<div class="bet-amount-grid" bind:this={grid}>
+			<div class="bet-amount-grid" bind:this={grid} onscroll={updateMore}>
 				{#each amounts as amount (amount)}
 					<button
 						type="button"

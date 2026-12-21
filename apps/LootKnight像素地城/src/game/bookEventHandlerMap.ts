@@ -18,7 +18,7 @@ import { turboPick } from './timeScale';
 import { pickLoserMultiplier, pickDuelWinner } from './duelPick';
 import config from './config';
 import { FEATURE_RULES } from './featureRules';
-import { landActsRemainingMs, waitForStopActs } from './symbolFrameAct';
+import { landActsRemainingMs } from './symbolFrameAct';
 
 /**
  * Hairpin Heat's book events, in the math's order (SPEC §6; the board is still Bounty Blade's
@@ -211,10 +211,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: padding.map((reel) => reel.map((symbol) => ({ ...symbol }) as RawSymbol)),
 		});
-		// Turbo can finish the reel's bounce before its final stop drawing.
-		// Give the touchdown the rest of its beat before win lines or features take over.
+		// 12-18: every symbol plays its stop act from touchdown (SymbolSprite); win lines and features wait for the
+		// last one to finish (Hero Squad's order), so a win never cuts a landing short
 		await tick();
-		await waitForStopActs();
+		await landActsDone();
 		stateGame.teaseFrames = bookEvent.board.map(() => false);
 		stateGame.board.forEach((reel) => (reel.reelState.anticipating = false));
 		// the scatter tease (cued as it starts, Anticipations.svelte) is over with
@@ -345,6 +345,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (multiple(bookEvent.totalWin) < BOARD_NUMBER_MULTIPLE && bookEvent.totalWin > 0 && !castWinCuedThisBoard) {
 			castWinCuedThisBoard = true;
 			cue(castRaceThisBoard ? 'winBig' : 'winSmall');
+			// 12-19 (「得分時連線搭配角色揮劍」): the small reaction swings the sword at its drawing 4 (~0.25 s);
+			// WinLines holds the volley until that swing and launches the sword crescent on it
+			if (!castRaceThisBoard) stateGame.lineSwingPending = true;
+		} else if (bookEvent.totalWin > 0 && !castWinCuedThisBoard && !castRaceThisBoard) {
+			// a 10x+ board: win_big comes from setWin after the lines; the lines still open with the swing
+			castWinCuedThisBoard = true;
+			cue('winSmall');
+			stateGame.lineSwingPending = true;
 		}
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total });
 		lastWinLines = winLineData;

@@ -7,8 +7,8 @@
 	import SymbolCard from './SymbolCard.svelte';
 	import SymbolIdleFx from './SymbolIdleFx.svelte';
 	import { symbolIdleFrame, IDLE_SPECS } from '../game/symbolIdleMotion';
-	import { FRAME_ACTS, beginStopAct, frameActMs, hasStopAct, noteLandAct, stopActSpeed } from '../game/symbolFrameAct';
-	import { cellKey, idleActOpened, landActStarted, liveActCells } from '../game/frameActLive.svelte';
+	import { FRAME_ACTS, frameActMs, hasStopAct, noteLandAct, stopActKind, type ActKind } from '../game/symbolFrameAct';
+	import { cellKey, idleActOpened, landActStarted, liveActCells, LIFT_ON_LAND } from '../game/frameActLive.svelte';
 	import { stateXstateDerived } from '../game/stateXstate';
 	import { winReplay } from '../game/winReplayClock';
 
@@ -31,6 +31,8 @@
 		blur?: number;
 		// symbol just landed: impact squash before settling to static
 		landing?: boolean;
+		/** The strip has touched down and is still returning to its resting position. */
+		reelSettling?: boolean;
 		// 0..1 — how heavily this symbol hits. Scatter and Wild land hardest, the
 		// card royals barely at all, so weight reads as importance rather than
 		// every tile bouncing identically.
@@ -194,6 +196,12 @@
 	// runs on past the 240ms landing into the settled state, and is dropped if the reel moves again. On a
 	// stopped reel the cell may then move to the unmasked layer (see runningLandAct below).
 	const LAND_FRAME_ACT = ['S', 'VS', 'KILL'];
+	// 12-18 (使用者：停輪後獎圖都要演動態，像英雄小隊那樣): every other symbol plays its stop act (STOP_ACTS, the
+	// win act at 0.55 holds; turbo the short one) from touchdown on this same clock, so it is not held back until the
+	// bounce ends, keeps playing once the reel is settled and is lifted out of the board mask like the feature acts.
+	type LandKind = 'act' | 'stop' | 'stopFast';
+	const landKindOf = (name: string): LandKind | null =>
+		LAND_FRAME_ACT.includes(name) ? 'act' : hasStopAct(name) ? stopActKind(name, stateBet.isTurbo) : null;
 	// A landing act already running for this cell — this instance is the one in the other board layer, mounted when
 	// ReelSymbol lifted the cell out of the mask mid-act (game/frameActLive.svelte.ts): carry on from its touchdown.
 	const runningLandAct = () => {
@@ -201,18 +209,20 @@
 		const run = landActStarted.get(cellKey(props.cell));
 		if (props.landing || !run || run.name !== name) return null;
 		const t = performance.now() - run.started;
-		return t >= 0 && t < frameActMs(name) ? run.started : null;
+		return t >= 0 && t < frameActMs(name, run.kind) ? run : null;
 	};
 	const resumedFrom = untrack(runningLandAct);
-	let landActT = $state(resumedFrom === null ? -1 : performance.now() - resumedFrom);
+	let landActT = $state(resumedFrom === null ? -1 : performance.now() - resumedFrom.started);
+	let landKind = $state<LandKind>(resumedFrom?.kind ?? 'act');
 	let landActRaf = 0;
 	const stopLandAct = () => {
 		cancelAnimationFrame(landActRaf);
 		landActRaf = 0;
 		landActT = -1;
 	};
-	const runLandAct = (started: number) => {
-		const total = frameActMs(props.symbolName ?? '');
+	const runLandAct = (started: number, kind: LandKind) => {
+		landKind = kind;
+		const total = frameActMs(props.symbolName ?? '', kind);
 		cancelAnimationFrame(landActRaf);
 		const tick = (now: number) => {
 			const t = Math.max(0, now - started);
@@ -222,19 +232,24 @@
 		};
 		landActRaf = requestAnimationFrame(tick);
 	};
-	if (resumedFrom !== null) runLandAct(resumedFrom);
+	if (resumedFrom !== null) runLandAct(resumedFrom.started, resumedFrom.kind);
 	$effect(() => {
-		if (!props.landing || !LAND_FRAME_ACT.includes(props.symbolName ?? '')) return;
+		const name = props.symbolName ?? '';
+		const row = props.cell?.row;
+		// only the visible rows: the padding symbols above and below the board never show their act
+		if (!props.landing || row === undefined || row < 1 || row > BOARD_DIMENSIONS.y) return;
+		const kind = untrack(() => landKindOf(name));
+		if (!kind) return;
 		const started = performance.now();
-		noteLandAct(props.symbolName ?? '', started); // autoplay / Space-hold wait for it (symbolFrameAct.ts)
-		untrack(() => {
-			if (FRAME_ACTS[props.symbolName ?? '']) landActStarted.set(cellKey(props.cell), { name: props.symbolName ?? '', started });
-		});
-		runLandAct(started);
+		noteLandAct(name, started, kind); // autoplay / Space-hold / the win wait for it (symbolFrameAct.ts)
+		untrack(() => landActStarted.set(cellKey(props.cell), { name, kind, started }));
+		runLandAct(started, kind);
 		// no cleanup on purpose: `landing` going false is the landing ending, not the act
 	});
 	$effect(() => {
-		if (blur > 0.01 && untrack(() => landActT) >= 0) {
+		// 12-18: only a reel that spins again drops the act. The bounce after touchdown reads blur 0.3
+		// (ReelSymbol), and the act starts AT touchdown, so `> 0.01` cancelled every landing act on its first frame.
+		if (blur >= 1 && untrack(() => landActT) >= 0) {
 			stopLandAct();
 			untrack(() => landActStarted.delete(cellKey(props.cell)));
 		}
@@ -244,14 +259,17 @@
 	const actT = $derived(landActT >= 0 ? landActT : idling ? idle.actT : -1);
 	/** 12-12: the idle window plays the symbol's drawn idle (symbolFrameAct IDLE_ACTS), a landing its act */
 	const actIdle = $derived(landActT < 0 && idling);
+	const actKind = $derived<ActKind>(landActT >= 0 ? landKind : actIdle ? 'idle' : 'act');
 	// While drawings 2..7 are up, ReelSymbol draws this cell over the board instead of under its mask (they leave
 	// the symbol square). Not removed on unmount: the unmount IS the move to the other layer, whose instance
 	// removes it when the drawings end; a spinning cell (actT -1) removes it as well.
-	const drawingsUp = $derived(actT >= 0 && actT < frameActMs(props.symbolName ?? '', actIdle ? 'idle' : 'act'));
+	const drawingsUp = $derived(actT >= 0 && actT < frameActMs(props.symbolName ?? '', actKind));
 	$effect(() => {
 		const key = actKey;
 		if (!key || !FRAME_ACTS[props.symbolName ?? '']) return;
-		const up = drawingsUp;
+		// 12-19: a landing act of an ordinary symbol (H/L, the small move since 12-18) is not lifted: it now runs on
+		// every stop, and moving every cell between the board's layers on every stop left an empty cell (user screenshot)
+		const up = drawingsUp && !(landActT >= 0 && !LIFT_ON_LAND.has(props.symbolName ?? ''));
 		untrack(() => (up ? liveActCells.add(key) : liveActCells.delete(key)));
 	});
 
@@ -277,9 +295,7 @@
 	// Elapsed milliseconds since touchdown; -1 when not landing, which is what
 	// keeps a static symbol at exactly rest rather than at frame(0).
 	let landT = $state(-1);
-	const compactStop = $derived(hasStopAct(props.symbolName ?? ''));
-	const landing = $derived(landT >= 0 && !compactStop ? motion.frame(landT) : null);
-	const stopDrawing = $derived(props.landing && compactStop && landT >= 0);
+	const landing = $derived(landT >= 0 ? motion.frame(landT) : null);
 
 	// Tier weight, applied to every deviation from rest. The table describes
 	// shape at weight 1; ReelSymbol grades the symbols (Scatter 1.25 … royals
@@ -315,39 +331,9 @@
 		raf = requestAnimationFrame(tick);
 	};
 
-	// Keep the first drawing visible through a slow reel stop. Each drawing
-	// holds for at least two 60 Hz ticks, so advance at most that far per paint.
-	const runStop = () => {
-		const speed = stopActSpeed(stateBet.isTurbo);
-		const duration = frameActMs(props.symbolName ?? '', 'stop');
-		const row = props.cell?.row;
-		const finish = row !== undefined && row >= 1 && row <= BOARD_DIMENSIONS.y ? beginStopAct() : undefined;
-		let previous = performance.now();
-		let elapsed = 0;
-		landT = elapsed;
-		const tick = (now: number) => {
-			elapsed += Math.min(32, Math.max(0, now - previous) * speed);
-			previous = now;
-			if (elapsed >= duration) {
-				landT = -1;
-				props.oncomplete?.();
-				finish?.();
-				return;
-			}
-			landT = elapsed;
-			raf = requestAnimationFrame(tick);
-		};
-		raf = requestAnimationFrame(tick);
-		return () => {
-			cancelAnimationFrame(raf);
-			finish?.();
-		};
-	};
-
 	$effect(() => {
 		props.symbolInfo;
 		if (props.landing) {
-			if (compactStop) return untrack(runStop);
 			runLanding();
 		} else {
 			// Not landing (spinning, static): make sure nothing is left mid-motion
@@ -405,6 +391,7 @@
 				t={landT}
 				cell={props.cell}
 				actT={landActT}
+				actKind={landActT >= 0 ? landKind : undefined}
 			/>
 		</Container>
 		<!--
@@ -471,8 +458,8 @@
 			mode="none"
 			cell={blur > 0.01 ? undefined : props.cell}
 			swayT={idling ? idleClock.t : undefined}
-			actT={stopDrawing ? landT : actT}
-			actKind={stopDrawing ? 'stop' : undefined}
+			{actT}
+			{actKind}
 			{actIdle}
 		/>
 		<!-- not over a drawn act: the glint is an additive copy of the RESTING art and would ghost the closed pose -->

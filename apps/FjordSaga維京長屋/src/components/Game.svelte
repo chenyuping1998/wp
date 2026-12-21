@@ -1,4 +1,6 @@
 <script lang="ts">
+	// first: caps the renderer at 2x before the pixi App initialises (iPhone 12 FG crash, 12-18)
+	import '../game/renderBudget';
 	import { GAME_FONT, TITLE_FONT, TITLE_FONT_WEIGHT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { onMount } from 'svelte';
 

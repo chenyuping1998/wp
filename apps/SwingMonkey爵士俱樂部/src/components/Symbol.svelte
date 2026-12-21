@@ -8,6 +8,7 @@
 	import SymbolWinAnim from './SymbolWinAnim.svelte';
 	import SymbolMeshWin from './SymbolMeshWin.svelte';
 	import SymbolFrameAct from './SymbolFrameAct.svelte';
+	import SwingLetterAct from './SwingLetterAct.svelte';
 	import { hasFrameAct, type PointFrame } from '../game/symbolFrameAct';
 	import { IDLES, MESH_LANDS, MESH_WINS } from '../game/meshWin';
 	import { idleCells } from '../game/idleDirector';
@@ -96,6 +97,21 @@
 		});
 	});
 
+	// 2026-12-19 (task: every symbol acts on every stop, the letters too): a royal's landing hands back to its
+	// still letter and then the letter does its own little step (SwingLetterAct, mode land), a little later row by
+	// row so a reel reads as a ripple. The paintings already act on their stop (their drawn landing).
+	let lastState: SymbolState | undefined;
+	$effect(() => {
+		const s = props.state;
+		const was = lastState;
+		lastState = s;
+		if (!lowLetter || was !== 'land' || s !== 'static') return;
+		const timer = setTimeout(() => {
+			if (idleable && !idleAct) idleAct = { id: ++idleId };
+		}, 40 + (props.row ?? 0) * 55);
+		return () => clearTimeout(timer);
+	});
+
 </script>
 
 {#snippet body(oncomplete: (() => void) | undefined)}
@@ -116,6 +132,11 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if idleAct && idleable && lowLetter}
+		<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
+		{#key idleAct.id}
+			<SwingLetterAct letter={lowLetter} mode="land" oncomplete={() => (idleAct = null)} />
+		{/key}
 	{:else if idleAct && idleable}
 		{#if lowLetter}
 			<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
@@ -138,6 +159,10 @@
 				/>
 			{/if}
 		{/key}
+	{:else if isWin && lowLetter}
+		<!-- 2026-12-19: the label stays put, the letter dances its own win step (SwingLetterAct) -->
+		<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
+		<SwingLetterAct letter={lowLetter} mode="win" {oncomplete} />
 	{:else if isFrameWin}
 		<SymbolFrameAct
 			symbolName={props.rawSymbol.name}

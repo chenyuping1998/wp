@@ -82,6 +82,7 @@ export type ControlKey =
 	| 'paytable'
 	| 'settings'
 	| 'sound'
+	| 'hero'
 	| 'readout'
 	| 'amount'
 	| 'stepper'
@@ -95,6 +96,7 @@ export const CONTROL_ORDER: readonly ControlKey[] = [
 	'paytable',
 	'settings',
 	'sound',
+	'hero',
 	'readout',
 	'amount',
 	'stepper',
@@ -144,12 +146,12 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	factMaxWin: 'max win',
 	howTitle: 'How to play',
 	how: (v) =>
-		`${v.game} is a ${v.reels}×${v.rows} video slot with ${v.lines} fixed ${T.paylines}. ${T.combinationDirection}. Only the highest win is ${T.paid} per line, and all line wins are added together. The theoretical return to player (RTP) is ${v.rtpRange}, depending on the mode played — every mode's figure is listed in the table below.`,
+		`${v.game} is a ${v.reels}×${v.rows} video slot with ${v.lines} fixed ${T.paylines}. ${T.combinationDirection}. Only the highest win is ${T.paid} per line, and all line wins are added together. ${v.rtpLow === v.rtpHigh ? `The theoretical return to player (RTP) is ${v.rtpLow} in every mode, as the table below also shows.` : `The theoretical return to player (RTP) is ${v.rtpRange}, depending on the mode played — every mode's figure is listed in the table below.`}`,
 	controlsTitle: 'Controls',
 	controls: {
 		buy: [
 			T.buyBonusName,
-			`The gold tile at the left end of the bar, marked with a treasure chest. Opens the feature menu, where any of the four features (a {car} spin, a {duel} spin, {fg} or {sfg}) can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the top of that menu. It is dimmed while a round is playing and hidden during free spins.`,
+			`The teal tile at the left end of the bar, showing the Portal Stone. Opens the feature menu, where any of the three features (a {car} spin, {fg} or {sfg}) can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the bottom of that menu. It is dimmed while a round is playing and hidden during free spins.`,
 		],
 		menu: [
 			'Menu',
@@ -158,7 +160,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		info: ['Info', 'Opens these game rules.'],
 		settings: [
 			'Settings',
-			'Opens the volume controls: master volume, music and sound effects, each set separately.',
+			'Opens the volume controls: master volume, music and sound effects, each set separately. Each has its own on/off switch, and {hero} opens the hero picker.',
 		],
 		paytable: [
 			T.payTableCaps,
@@ -168,6 +170,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 			'Sound and music',
 			'The two sliders in the menu panel: the speaker sets the sound effects, the note the music. Drag a slider all the way to the left to silence it; {settings} also has the master volume.',
 		],
+		hero: ['{hero}', 'The tile right of the menu bars, showing your hero\u2019s badge. Opens the hero picker, where you choose one of the three heroes. It changes only the looks — results, odds and RTP stay the same. It is dimmed while a round is playing and during free spins.'],
 		readout: [
 			'Balance and win',
 			"{balance}, beside the menu bars, shows what you have. While a round has a win to show, {win} appears next to it and counts up to the round's total.",
@@ -207,7 +210,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		'There is no limit to the number of free spins that can be won. A feature ends when its free spins run out or when the maximum win is reached.',
 	entryTitle: 'Feature Entry',
 	entry: (v) =>
-		`Instead of waiting for Scatters, each feature can be ${T.bought} directly with the ${T.buyBonusName} button, for the ${T.cost} shown in the table above. Each mode's RTP is shown there alongside its ${T.cost}; across all modes it ranges from ${v.rtpLow} to ${v.rtpHigh}.`,
+		`Instead of waiting for Scatters, each feature can be ${T.bought} directly with the ${T.buyBonusName} button, for the ${T.cost} shown in the table above. Each mode's RTP is shown there alongside its ${T.cost}; ${v.rtpLow === v.rtpHigh ? `it is ${v.rtpLow} in every mode.` : `across all modes it ranges from ${v.rtpLow} to ${v.rtpHigh}.`}`,
 	maxTitle: 'Max Win',
 	max: (v) =>
 		`The maximum ${T.payout} is capped at ${v.maxWin}× the ${T.baseBet} in every mode. Once the cap is reached the round ends immediately and the maximum win is awarded.`,
@@ -231,12 +234,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'Maximalgewinn',
 		howTitle: 'So wird gespielt',
 		how: (v) =>
-			`${v.game} ist ein ${v.reels}×${v.rows}-Video-Slot mit ${v.lines} festen Gewinnlinien. Gewinnkombinationen zahlen von links nach rechts auf benachbarten Walzen, beginnend mit der Walze ganz links. Pro Linie wird nur der höchste Gewinn ausgezahlt, und alle Liniengewinne werden addiert. Die theoretische Auszahlungsquote (RTP) beträgt je nach gespieltem Modus ${v.rtpRange} – die Werte aller Modi stehen in der Tabelle unten.`,
+			`${v.game} ist ein ${v.reels}×${v.rows}-Video-Slot mit ${v.lines} festen Gewinnlinien. Gewinnkombinationen zahlen von links nach rechts auf benachbarten Walzen, beginnend mit der Walze ganz links. Pro Linie wird nur der höchste Gewinn ausgezahlt, und alle Liniengewinne werden addiert. ${v.rtpLow === v.rtpHigh ? `Die theoretische Auszahlungsquote (RTP) beträgt in jedem Modus ${v.rtpLow}, wie auch die Tabelle unten zeigt.` : `Die theoretische Auszahlungsquote (RTP) beträgt je nach gespieltem Modus ${v.rtpRange} – die Werte aller Modi stehen in der Tabelle unten.`}`,
 		controlsTitle: 'Bedienung',
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Das goldene Feld mit der Schatztruhe am linken Ende der Leiste. Öffnet das Feature-Menü, in dem jedes der vier Features (Dreh mit {car}, Dreh mit {duel}, {fg} oder {sfg}) direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist es abgeblendet, in Freispielen ausgeblendet.',
+				'Das blaugrüne Feld mit dem Portalstein am linken Ende der Leiste. Öffnet das Feature-Menü, in dem jedes der drei Features (Dreh mit {car}, {fg} oder {sfg}) direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich unten im Menü noch ändern. Während einer Runde ist es abgeblendet, in Freispielen ausgeblendet.',
 			],
 			menu: [
 				'Menü',
@@ -245,7 +248,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Öffnet diese Spielregeln.'],
 			settings: [
 				'Einstellungen',
-				'Öffnet die Lautstärkeregler: Gesamtlautstärke, Musik und Soundeffekte, jeweils separat einstellbar.',
+				'Öffnet die Lautstärkeregler: Gesamtlautstärke, Musik und Soundeffekte, jeweils separat einstellbar. Jeder Regler hat einen eigenen Ein/Aus-Schalter, und „{hero}“ öffnet die Heldenauswahl.',
 			],
 			paytable: [
 				'Gewinntabelle',
@@ -255,6 +258,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Ton und Musik',
 				'Die zwei Regler im Menüfeld: der Lautsprecher regelt die Soundeffekte, die Note die Musik. Ganz nach links geschoben ist der Ton aus; die Gesamtlautstärke steht unter {settings}.',
 			],
+			hero: ['{hero}', 'Das Feld rechts neben den Menübalken mit dem Abzeichen Ihres Helden. Öffnet die Heldenauswahl, in der Sie einen der drei Helden wählen. Es ändert nur das Aussehen – Ergebnisse, Gewinnchancen und RTP bleiben gleich. Während einer Runde und in Freispielen ist es abgeblendet.'],
 			readout: [
 				'Guthaben und Gewinn',
 				'{balance} neben den Menübalken zeigt Ihr Guthaben. Hat eine Runde einen Gewinn, erscheint daneben {win} und zählt bis zur Gesamtsumme der Runde hoch.',
@@ -296,7 +300,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Die Anzahl der gewinnbaren Freispiele ist unbegrenzt. Ein Feature endet, wenn seine Freispiele aufgebraucht sind oder der Maximalgewinn erreicht ist.',
 		entryTitle: 'Feature-Einstieg',
 		entry: (v) =>
-			`Statt auf Scatter zu warten, kann jedes Feature direkt über die Schaltfläche „${v.buyName}“ gekauft werden – zum Preis aus der Tabelle oben. Dort steht neben dem Preis auch der RTP jedes Modus; über alle Modi liegt er zwischen ${v.rtpLow} und ${v.rtpHigh}.`,
+			`Statt auf Scatter zu warten, kann jedes Feature direkt über die Schaltfläche „${v.buyName}“ gekauft werden – zum Preis aus der Tabelle oben. Dort steht neben dem Preis auch der RTP jedes Modus; ${v.rtpLow === v.rtpHigh ? `er beträgt in jedem Modus ${v.rtpLow}.` : `über alle Modi liegt er zwischen ${v.rtpLow} und ${v.rtpHigh}.`}`,
 		maxTitle: 'Maximalgewinn',
 		max: (v) =>
 			`Die maximale Auszahlung ist in jedem Modus auf das ${v.maxWin}-Fache des Grundeinsatzes begrenzt. Sobald die Obergrenze erreicht ist, endet die Runde sofort und der Maximalgewinn wird ausgezahlt.`,
@@ -315,12 +319,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'ganancia máx.',
 		howTitle: 'Cómo jugar',
 		how: (v) =>
-			`${v.game} es una tragamonedas de vídeo de ${v.reels}×${v.rows} con ${v.lines} líneas de pago fijas. Las combinaciones ganadoras pagan de izquierda a derecha en carretes adyacentes, empezando por el carrete de la izquierda. Solo se paga la ganancia más alta por línea, y todas las ganancias de línea se suman. El retorno teórico al jugador (RTP) es de ${v.rtpRange} según el modo que se juegue; el valor de cada modo figura en la tabla de abajo.`,
+			`${v.game} es una tragamonedas de vídeo de ${v.reels}×${v.rows} con ${v.lines} líneas de pago fijas. Las combinaciones ganadoras pagan de izquierda a derecha en carretes adyacentes, empezando por el carrete de la izquierda. Solo se paga la ganancia más alta por línea, y todas las ganancias de línea se suman. ${v.rtpLow === v.rtpHigh ? `El retorno teórico al jugador (RTP) es de ${v.rtpLow} en todos los modos, como muestra también la tabla de abajo.` : `El retorno teórico al jugador (RTP) es de ${v.rtpRange} según el modo que se juegue; el valor de cada modo figura en la tabla de abajo.`}`,
 		controlsTitle: 'Controles',
 		controls: {
 			buy: [
 				'Comprar bono',
-				'El recuadro dorado del extremo izquierdo de la barra, con un cofre del tesoro. Abre el menú de funciones, donde cualquiera de las cuatro funciones (giro {car}, giro {duel}, {fg} o {sfg}) puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
+				'El recuadro verde azulado del extremo izquierdo de la barra, con la Piedra del portal. Abre el menú de funciones, donde cualquiera de las tres funciones (giro {car}, {fg} o {sfg}) puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte inferior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
 			],
 			menu: [
 				'Menú',
@@ -329,7 +333,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Abre estas reglas del juego.'],
 			settings: [
 				'Ajustes',
-				'Abre los controles de volumen: volumen general, música y efectos de sonido, cada uno por separado.',
+				'Abre los controles de volumen: volumen general, música y efectos de sonido, cada uno por separado. Cada uno tiene su propio interruptor de encendido y apagado, y {hero} abre la selección de héroe.',
 			],
 			paytable: [
 				'Tabla de pagos',
@@ -339,6 +343,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Sonido y música',
 				'Los dos controles deslizantes del panel del menú: el altavoz ajusta los efectos de sonido y la nota, la música. Arrastra uno del todo a la izquierda para silenciarlo; el volumen general está en {settings}.',
 			],
+			hero: ['{hero}', 'La casilla a la derecha de las barras del menú, con la insignia de tu héroe. Abre la selección de héroe, donde eliges uno de los tres héroes. Solo cambia el aspecto: los resultados, las probabilidades y el RTP no cambian. Aparece atenuada mientras se juega una ronda y durante los giros gratis.'],
 			readout: [
 				'Saldo y ganancia',
 				'{balance}, junto a las barras del menú, muestra lo que tienes. Cuando una ronda tiene una ganancia que mostrar, aparece {win} a su lado y cuenta hasta el total de la ronda.',
@@ -379,7 +384,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'No hay límite en el número de giros gratis que se pueden ganar. Una función termina cuando se agotan sus giros gratis o cuando se alcanza la ganancia máxima.',
 		entryTitle: 'Entrada a las funciones',
 		entry: (v) =>
-			`En lugar de esperar a los Scatters, cada función puede comprarse directamente con el botón ${v.buyName}, por el coste indicado en la tabla de arriba. Allí también figura el RTP de cada modo junto a su coste; entre todos los modos va de ${v.rtpLow} a ${v.rtpHigh}.`,
+			`En lugar de esperar a los Scatters, cada función puede comprarse directamente con el botón ${v.buyName}, por el coste indicado en la tabla de arriba. Allí también figura el RTP de cada modo junto a su coste; ${v.rtpLow === v.rtpHigh ? `es de ${v.rtpLow} en todos los modos.` : `entre todos los modos va de ${v.rtpLow} a ${v.rtpHigh}.`}`,
 		maxTitle: 'Ganancia máxima',
 		max: (v) =>
 			`El pago máximo está limitado a ${v.maxWin}× la apuesta base en todos los modos. Al alcanzar el límite, la ronda termina de inmediato y se otorga la ganancia máxima.`,
@@ -399,12 +404,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'gain max',
 		howTitle: 'Comment jouer',
 		how: (v) =>
-			`${v.game} est une machine à sous vidéo ${v.reels}×${v.rows} avec ${v.lines} lignes de paiement fixes. Les combinaisons gagnantes paient de gauche à droite sur des rouleaux adjacents, à partir du rouleau le plus à gauche. Seul le gain le plus élevé est payé par ligne, et tous les gains de ligne s’additionnent. Le taux de retour théorique au joueur (RTP) est de ${v.rtpRange} selon le mode joué — la valeur de chaque mode figure dans le tableau ci-dessous.`,
+			`${v.game} est une machine à sous vidéo ${v.reels}×${v.rows} avec ${v.lines} lignes de paiement fixes. Les combinaisons gagnantes paient de gauche à droite sur des rouleaux adjacents, à partir du rouleau le plus à gauche. Seul le gain le plus élevé est payé par ligne, et tous les gains de ligne s’additionnent. ${v.rtpLow === v.rtpHigh ? `Le taux de retour théorique au joueur (RTP) est de ${v.rtpLow} dans tous les modes, comme l’indique aussi le tableau ci-dessous.` : `Le taux de retour théorique au joueur (RTP) est de ${v.rtpRange} selon le mode joué — la valeur de chaque mode figure dans le tableau ci-dessous.`}`,
 		controlsTitle: 'Commandes',
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'La case dorée à l\'extrémité gauche de la barre, marquée d\'un coffre au trésor. Ouvre le menu des fonctions, où chacune des quatre fonctions (tour {car}, tour {duel}, {fg} ou {sfg}) peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Il est atténué pendant une partie et masqué pendant les tours gratuits.',
+				'La case bleu-vert à l\'extrémité gauche de la barre, marquée de la Pierre de portail. Ouvre le menu des fonctions, où chacune des trois fonctions (tour {car}, {fg} ou {sfg}) peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en bas de ce menu. Il est atténué pendant une partie et masqué pendant les tours gratuits.',
 			],
 			menu: [
 				'Menu',
@@ -413,7 +418,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Ouvre ces règles du jeu.'],
 			settings: [
 				'Paramètres',
-				'Ouvre les réglages du volume : volume général, musique et effets sonores, chacun séparément.',
+				'Ouvre les réglages du volume : volume général, musique et effets sonores, chacun séparément. Chacun a son propre bouton marche/arrêt, et {hero} ouvre le choix du héros.',
 			],
 			paytable: [
 				'Table des gains',
@@ -423,6 +428,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Son et musique',
 				'Les deux curseurs du panneau du menu : le haut-parleur règle les effets sonores, la note la musique. Faites glisser un curseur tout à gauche pour le couper ; le volume général se trouve dans {settings}.',
 			],
+			hero: ['{hero}', 'La case à droite des barres du menu, avec l’insigne de votre héros. Ouvre le choix du héros, où vous choisissez l’un des trois héros. Seule l’apparence change : les résultats, les probabilités et le RTP restent identiques. Elle est grisée pendant une partie et pendant les tours gratuits.'],
 			readout: [
 				'Solde et gain',
 				'{balance}, à côté des barres du menu, indique ce que vous avez. Quand une partie a un gain à afficher, {win} apparaît à côté et compte jusqu\'au total de la partie.',
@@ -463,7 +469,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Le nombre de tours gratuits pouvant être gagnés est illimité. Une fonction se termine quand ses tours gratuits sont épuisés ou quand le gain maximal est atteint.',
 		entryTitle: 'Accès aux fonctions',
 		entry: (v) =>
-			`Au lieu d’attendre les Scatters, chaque fonction peut être achetée directement avec le bouton ${v.buyName}, au coût indiqué dans le tableau ci-dessus. Le RTP de chaque mode y figure à côté de son coût ; tous modes confondus, il va de ${v.rtpLow} à ${v.rtpHigh}.`,
+			`Au lieu d’attendre les Scatters, chaque fonction peut être achetée directement avec le bouton ${v.buyName}, au coût indiqué dans le tableau ci-dessus. Le RTP de chaque mode y figure à côté de son coût ; ${v.rtpLow === v.rtpHigh ? `il est de ${v.rtpLow} dans tous les modes.` : `tous modes confondus, il va de ${v.rtpLow} à ${v.rtpHigh}.`}`,
 		maxTitle: 'Gain maximal',
 		max: (v) =>
 			`Le paiement maximal est plafonné à ${v.maxWin}× la mise de base dans tous les modes. Une fois le plafond atteint, la partie se termine immédiatement et le gain maximal est attribué.`,
@@ -483,12 +489,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'ganho máx.',
 		howTitle: 'Como jogar',
 		how: (v) =>
-			`${v.game} é um caça-níquel de vídeo ${v.reels}×${v.rows} com ${v.lines} linhas de pagamento fixas. As combinações vencedoras pagam da esquerda para a direita em rolos adjacentes, a partir do rolo mais à esquerda. Só o maior ganho é pago por linha, e todos os ganhos de linha são somados. O retorno teórico ao jogador (RTP) é de ${v.rtpRange}, conforme o modo jogado — o valor de cada modo está na tabela abaixo.`,
+			`${v.game} é um caça-níquel de vídeo ${v.reels}×${v.rows} com ${v.lines} linhas de pagamento fixas. As combinações vencedoras pagam da esquerda para a direita em rolos adjacentes, a partir do rolo mais à esquerda. Só o maior ganho é pago por linha, e todos os ganhos de linha são somados. ${v.rtpLow === v.rtpHigh ? `O retorno teórico ao jogador (RTP) é de ${v.rtpLow} em todos os modos, como mostra também a tabela abaixo.` : `O retorno teórico ao jogador (RTP) é de ${v.rtpRange}, conforme o modo jogado — o valor de cada modo está na tabela abaixo.`}`,
 		controlsTitle: 'Controles',
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'O bloco dourado na ponta esquerda da barra, com um baú do tesouro. Abre o menu de recursos, onde qualquer um dos quatro recursos (rodada {car}, rodada {duel}, {fg} ou {sfg}) pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecida durante uma rodada e oculta durante as rodadas grátis.',
+				'O bloco verde-azulado na ponta esquerda da barra, com a Pedra do portal. Abre o menu de recursos, onde qualquer um dos três recursos (rodada {car}, {fg} ou {sfg}) pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada na parte inferior desse menu. Fica esmaecida durante uma rodada e oculta durante as rodadas grátis.',
 			],
 			menu: [
 				'Menu',
@@ -497,7 +503,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Abre estas regras do jogo.'],
 			settings: [
 				'Configurações',
-				'Abre os controles de volume: volume geral, música e efeitos sonoros, cada um ajustado separadamente.',
+				'Abre os controles de volume: volume geral, música e efeitos sonoros, cada um ajustado separadamente. Cada um tem seu próprio botão liga/desliga, e {hero} abre a escolha de herói.',
 			],
 			paytable: [
 				'Tabela de pagamentos',
@@ -507,6 +513,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Som e música',
 				'Os dois controles deslizantes do painel do menu: o alto-falante ajusta os efeitos sonoros e a nota, a música. Arraste um controle todo para a esquerda para silenciá-lo; o volume geral fica em {settings}.',
 			],
+			hero: ['{hero}', 'O bloco à direita das barras do menu, com o emblema do seu herói. Abre a escolha de herói, onde você escolhe um dos três heróis. Muda só a aparência: resultados, probabilidades e RTP continuam iguais. Fica esmaecido durante uma rodada e nas rodadas grátis.'],
 			readout: [
 				'Saldo e ganho',
 				'{balance}, ao lado das barras do menu, mostra o que você tem. Quando uma rodada tem um ganho a mostrar, {win} aparece ao lado e conta até o total da rodada.',
@@ -547,7 +554,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Não há limite para o número de rodadas grátis que podem ser ganhas. Um recurso termina quando suas rodadas grátis acabam ou quando o ganho máximo é atingido.',
 		entryTitle: 'Entrada nos recursos',
 		entry: (v) =>
-			`Em vez de esperar pelos Scatters, cada recurso pode ser comprado diretamente com o botão ${v.buyName}, pelo custo mostrado na tabela acima. Lá também aparece o RTP de cada modo ao lado do custo; entre todos os modos, ele vai de ${v.rtpLow} a ${v.rtpHigh}.`,
+			`Em vez de esperar pelos Scatters, cada recurso pode ser comprado diretamente com o botão ${v.buyName}, pelo custo mostrado na tabela acima. Lá também aparece o RTP de cada modo ao lado do custo; ${v.rtpLow === v.rtpHigh ? `ele é de ${v.rtpLow} em todos os modos.` : `entre todos os modos, ele vai de ${v.rtpLow} a ${v.rtpHigh}.`}`,
 		maxTitle: 'Ganho máximo',
 		max: (v) =>
 			`O pagamento máximo é limitado a ${v.maxWin}× a aposta base em todos os modos. Ao atingir o limite, a rodada termina na hora e o ganho máximo é concedido.`,
@@ -567,12 +574,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'maks. wygrana',
 		howTitle: 'Jak grać',
 		how: (v) =>
-			`${v.game} to automat wideo ${v.reels}×${v.rows} z ${v.lines} stałymi liniami wygrywającymi. Kombinacje wygrywające płacą od lewej do prawej na sąsiednich bębnach, zaczynając od skrajnego lewego bębna. Na każdej linii wypłacana jest tylko najwyższa wygrana, a wszystkie wygrane z linii są sumowane. Teoretyczny zwrot dla gracza (RTP) wynosi ${v.rtpRange} w zależności od trybu gry — wartości dla każdego trybu podano w tabeli poniżej.`,
+			`${v.game} to automat wideo ${v.reels}×${v.rows} z ${v.lines} stałymi liniami wygrywającymi. Kombinacje wygrywające płacą od lewej do prawej na sąsiednich bębnach, zaczynając od skrajnego lewego bębna. Na każdej linii wypłacana jest tylko najwyższa wygrana, a wszystkie wygrane z linii są sumowane. ${v.rtpLow === v.rtpHigh ? `Teoretyczny zwrot dla gracza (RTP) wynosi ${v.rtpLow} w każdym trybie, co pokazuje też tabela poniżej.` : `Teoretyczny zwrot dla gracza (RTP) wynosi ${v.rtpRange} w zależności od trybu gry — wartości dla każdego trybu podano w tabeli poniżej.`}`,
 		controlsTitle: 'Sterowanie',
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Złote pole na lewym końcu paska, ze skrzynią skarbów. Otwiera menu funkcji, w którym każdą z czterech funkcji (obrót {car}, obrót {duel}, {fg} lub {sfg}) można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniona, a w darmowych obrotach ukryta.',
+				'Turkusowe pole na lewym końcu paska, z Kamieniem portalu. Otwiera menu funkcji, w którym każdą z trzech funkcji (obrót {car}, {fg} lub {sfg}) można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić na dole tego menu. Podczas rundy jest przyciemniona, a w darmowych obrotach ukryta.',
 			],
 			menu: [
 				'Menu',
@@ -581,7 +588,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Otwiera te zasady gry.'],
 			settings: [
 				'Ustawienia',
-				'Otwiera regulację głośności: głośność ogólną, muzykę i efekty dźwiękowe, każde osobno.',
+				'Otwiera regulację głośności: głośność ogólną, muzykę i efekty dźwiękowe, każde osobno. Każde ma własny przełącznik wł./wył., a {hero} otwiera wybór bohatera.',
 			],
 			paytable: [
 				'Tabela wypłat',
@@ -591,6 +598,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Dźwięk i muzyka',
 				'Dwa suwaki w panelu menu: głośnik ustawia efekty dźwiękowe, nuta muzykę. Przesuń suwak do końca w lewo, aby wyciszyć; głośność ogólna jest w {settings}.',
 			],
+			hero: ['{hero}', 'Pole na prawo od pasków menu z odznaką Twojego bohatera. Otwiera wybór bohatera, w którym wybierasz jednego z trzech bohaterów. Zmienia tylko wygląd — wyniki, szanse i RTP pozostają takie same. Jest przyciemnione podczas rundy i w darmowych spinach.'],
 			readout: [
 				'Saldo i wygrana',
 				'{balance} obok pasków menu pokazuje, ile masz. Gdy runda ma wygraną, obok pojawia się {win} i odlicza do sumy rundy.',
@@ -632,7 +640,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Liczba darmowych obrotów, które można wygrać, jest nieograniczona. Funkcja kończy się, gdy skończą się jej darmowe obroty lub gdy zostanie osiągnięta maksymalna wygrana.',
 		entryTitle: 'Wejście do funkcji',
 		entry: (v) =>
-			`Zamiast czekać na symbole Scatter, każdą funkcję można kupić bezpośrednio przyciskiem ${v.buyName} za koszt podany w tabeli powyżej. Obok kosztu znajduje się tam też RTP każdego trybu; we wszystkich trybach wynosi od ${v.rtpLow} do ${v.rtpHigh}.`,
+			`Zamiast czekać na symbole Scatter, każdą funkcję można kupić bezpośrednio przyciskiem ${v.buyName} za koszt podany w tabeli powyżej. Obok kosztu znajduje się tam też RTP każdego trybu; ${v.rtpLow === v.rtpHigh ? `w każdym trybie wynosi ${v.rtpLow}.` : `we wszystkich trybach wynosi od ${v.rtpLow} do ${v.rtpHigh}.`}`,
 		maxTitle: 'Maksymalna wygrana',
 		max: (v) =>
 			`Maksymalna wypłata jest ograniczona do ${v.maxWin}× zakładu podstawowego w każdym trybie. Po osiągnięciu limitu runda natychmiast się kończy i przyznawana jest maksymalna wygrana.`,
@@ -652,12 +660,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'макс. выигрыш',
 		howTitle: 'Как играть',
 		how: (v) =>
-			`${v.game} — видеослот ${v.reels}×${v.rows} с ${v.lines} фиксированными линиями выплат. Выигрышные комбинации оплачиваются слева направо на соседних барабанах, начиная с крайнего левого. На каждой линии выплачивается только наибольший выигрыш, а все выигрыши по линиям суммируются. Теоретический возврат игроку (RTP) составляет ${v.rtpRange} в зависимости от режима — значения для каждого режима приведены в таблице ниже.`,
+			`${v.game} — видеослот ${v.reels}×${v.rows} с ${v.lines} фиксированными линиями выплат. Выигрышные комбинации оплачиваются слева направо на соседних барабанах, начиная с крайнего левого. На каждой линии выплачивается только наибольший выигрыш, а все выигрыши по линиям суммируются. ${v.rtpLow === v.rtpHigh ? `Теоретический возврат игроку (RTP) составляет ${v.rtpLow} во всех режимах, что видно и в таблице ниже.` : `Теоретический возврат игроку (RTP) составляет ${v.rtpRange} в зависимости от режима — значения для каждого режима приведены в таблице ниже.`}`,
 		controlsTitle: 'Управление',
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Золотая плитка на левом конце панели, с сундуком сокровищ. Открывает меню функций, где любую из четырёх функций (вращение {car}, вращение {duel}, {fg} или {sfg}) можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
+				'Бирюзовая плитка на левом конце панели, с Камнем портала. Открывает меню функций, где любую из трёх функций (вращение {car}, {fg} или {sfg}) можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить внизу этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
 			],
 			menu: [
 				'Меню',
@@ -666,7 +674,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Инфо', 'Открывает эти правила игры.'],
 			settings: [
 				'Настройки',
-				'Открывает регулировку громкости: общая громкость, музыка и звуковые эффекты, каждая отдельно.',
+				'Открывает регулировку громкости: общая громкость, музыка и звуковые эффекты, каждая отдельно. У каждой есть свой переключатель вкл./выкл., а кнопка «{hero}» открывает выбор героя.',
 			],
 			paytable: [
 				'Таблица выплат',
@@ -676,6 +684,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Звук и музыка',
 				'Два ползунка в панели меню: динамик регулирует звуковые эффекты, нота — музыку. Сдвиньте ползунок до упора влево, чтобы выключить звук; общая громкость — в {settings}.',
 			],
+			hero: ['{hero}', 'Плитка справа от полосок меню со значком вашего героя. Открывает выбор героя, где можно выбрать одного из трёх героев. Меняется только внешний вид — результаты, шансы и RTP остаются прежними. Во время раунда и бесплатных вращений плитка приглушена.'],
 			readout: [
 				'Баланс и выигрыш',
 				'{balance} рядом с полосками меню показывает ваши средства. Когда в раунде есть выигрыш, рядом появляется {win} и отсчитывает сумму раунда.',
@@ -716,7 +725,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Количество бесплатных вращений, которые можно выиграть, не ограничено. Функция завершается, когда заканчиваются её бесплатные вращения или достигнут максимальный выигрыш.',
 		entryTitle: 'Вход в функции',
 		entry: (v) =>
-			`Вместо того чтобы ждать Scatter, любую функцию можно купить сразу кнопкой «${v.buyName}» по стоимости из таблицы выше. Там же рядом со стоимостью указан RTP каждого режима; по всем режимам он составляет от ${v.rtpLow} до ${v.rtpHigh}.`,
+			`Вместо того чтобы ждать Scatter, любую функцию можно купить сразу кнопкой «${v.buyName}» по стоимости из таблицы выше. Там же рядом со стоимостью указан RTP каждого режима; ${v.rtpLow === v.rtpHigh ? `во всех режимах он составляет ${v.rtpLow}.` : `по всем режимам он составляет от ${v.rtpLow} до ${v.rtpHigh}.`}`,
 		maxTitle: 'Максимальный выигрыш',
 		max: (v) =>
 			`Максимальная выплата во всех режимах ограничена ${v.maxWin}× базовой ставки. При достижении лимита раунд сразу завершается и выплачивается максимальный выигрыш.`,
@@ -736,19 +745,19 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'maks. kazanç',
 		howTitle: 'Nasıl oynanır',
 		how: (v) =>
-			`${v.game}, ${v.lines} sabit ödeme çizgisine sahip ${v.reels}×${v.rows} bir video slottur. Kazanan kombinasyonlar, en soldaki makaradan başlayarak bitişik makaralarda soldan sağa öder. Her çizgide yalnızca en yüksek kazanç ödenir ve tüm çizgi kazançları toplanır. Teorik oyuncuya dönüş oranı (RTP), oynanan moda göre ${v.rtpRange} olur — her modun değeri aşağıdaki tabloda yer alır.`,
+			`${v.game}, ${v.lines} sabit ödeme çizgisine sahip ${v.reels}×${v.rows} bir video slottur. Kazanan kombinasyonlar, en soldaki makaradan başlayarak bitişik makaralarda soldan sağa öder. Her çizgide yalnızca en yüksek kazanç ödenir ve tüm çizgi kazançları toplanır. ${v.rtpLow === v.rtpHigh ? `Teorik oyuncuya dönüş oranı (RTP) her modda ${v.rtpLow} olur; aşağıdaki tablo da bunu gösterir.` : `Teorik oyuncuya dönüş oranı (RTP), oynanan moda göre ${v.rtpRange} olur — her modun değeri aşağıdaki tabloda yer alır.`}`,
 		controlsTitle: 'Kontroller',
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucundaki, üzerinde hazine sandığı olan altın kare. Özellik menüsünü açar; dört özellikten herhangi biri ({car} dönüşü, {duel} dönüşü, {fg} veya {sfg}) bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
+				'Çubuğun sol ucundaki, üzerinde Geçit taşı olan camgöbeği kare. Özellik menüsünü açar; üç özellikten herhangi biri ({car} dönüşü, {fg} veya {sfg}) bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün altından hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
 			],
 			menu: [
 				'Menü',
 				'Konsolun solundaki üç çubuk. {info}, {paytable} ve {settings} ile iki ses kaydırıcısı içeren bir panel açar. Panel açıkken çubuklar X olur: kapatmak için ona yeniden basın, başka bir yere basın ya da Esc tuşuna basın.',
 			],
 			info: ['Bilgi', 'Bu oyun kurallarını açar.'],
-			settings: ['Ayarlar', 'Ses kontrollerini açar: ana ses, müzik ve ses efektleri ayrı ayrı ayarlanır.'],
+			settings: ['Ayarlar', 'Ses kontrollerini açar: ana ses, müzik ve ses efektleri ayrı ayrı ayarlanır. Her birinin kendi açma/kapama düğmesi vardır; {hero} kahraman seçimini açar.'],
 			paytable: [
 				'Ödeme tablosu',
 				'Her sembolü ve 3, 4 ve 5’li eşleşmede ne ödediğini, ayrıca ödeme çizgilerini listeler.',
@@ -757,6 +766,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Ses ve müzik',
 				'Menü panelindeki iki kaydırıcı: hoparlör ses efektlerini, nota müziği ayarlar. Sesi kapatmak için kaydırıcıyı en sola sürükleyin; ana ses düzeyi {settings} içindedir.',
 			],
+			hero: ['{hero}', 'Menü çubuklarının sağındaki, kahramanınızın rozetini gösteren kutu. Üç kahramandan birini seçtiğiniz kahraman seçimini açar. Yalnızca görünümü değiştirir; sonuçlar, olasılıklar ve RTP aynı kalır. Bir tur oynanırken ve ücretsiz dönüşlerde soluk görünür.'],
 			readout: [
 				'Bakiye ve kazanç',
 				'Menü çubuklarının yanındaki {balance} sahip olduğunuzu gösterir. Bir turda gösterilecek kazanç olduğunda yanında {win} belirir ve turun toplamına kadar sayar.',
@@ -797,7 +807,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Kazanılabilecek ücretsiz dönüş sayısında sınır yoktur. Bir özellik, ücretsiz dönüşleri bittiğinde veya maksimum kazanca ulaşıldığında sona erer.',
 		entryTitle: 'Özelliğe giriş',
 		entry: (v) =>
-			`Scatter’ları beklemek yerine her özellik, yukarıdaki tabloda gösterilen maliyet karşılığında ${v.buyName} düğmesiyle doğrudan satın alınabilir. Her modun RTP’si orada maliyetinin yanında gösterilir; tüm modlarda ${v.rtpLow} ile ${v.rtpHigh} arasındadır.`,
+			`Scatter’ları beklemek yerine her özellik, yukarıdaki tabloda gösterilen maliyet karşılığında ${v.buyName} düğmesiyle doğrudan satın alınabilir. Her modun RTP’si orada maliyetinin yanında gösterilir; ${v.rtpLow === v.rtpHigh ? `her modda aynıdır: ${v.rtpLow}.` : `tüm modlarda ${v.rtpLow} ile ${v.rtpHigh} arasındadır.`}`,
 		maxTitle: 'Maksimum kazanç',
 		max: (v) =>
 			`Maksimum ödeme, her modda temel bahsin ${v.maxWin} katıyla sınırlıdır. Sınıra ulaşıldığında tur hemen sona erer ve maksimum kazanç verilir.`,
@@ -816,12 +826,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'maksimivoitto',
 		howTitle: 'Näin pelaat',
 		how: (v) =>
-			`${v.game} on ${v.reels}×${v.rows}-videokolikkopeli, jossa on ${v.lines} kiinteää voittolinjaa. Voittoyhdistelmät maksavat vasemmalta oikealle vierekkäisillä rullilla vasemmanpuoleisimmasta rullasta alkaen. Kultakin linjalta maksetaan vain suurin voitto, ja kaikki linjavoitot lasketaan yhteen. Teoreettinen palautusprosentti (RTP) on ${v.rtpRange} pelattavasta tilasta riippuen — kunkin tilan arvo on alla olevassa taulukossa.`,
+			`${v.game} on ${v.reels}×${v.rows}-videokolikkopeli, jossa on ${v.lines} kiinteää voittolinjaa. Voittoyhdistelmät maksavat vasemmalta oikealle vierekkäisillä rullilla vasemmanpuoleisimmasta rullasta alkaen. Kultakin linjalta maksetaan vain suurin voitto, ja kaikki linjavoitot lasketaan yhteen. ${v.rtpLow === v.rtpHigh ? `Teoreettinen palautusprosentti (RTP) on ${v.rtpLow} kaikissa tiloissa, kuten alla oleva taulukko myös näyttää.` : `Teoreettinen palautusprosentti (RTP) on ${v.rtpRange} pelattavasta tilasta riippuen — kunkin tilan arvo on alla olevassa taulukossa.`}`,
 		controlsTitle: 'Ohjaimet',
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Palkin vasemmassa päässä oleva kultainen ruutu, jossa on aarrearkku. Avaa ominaisuusvalikon, josta minkä tahansa neljästä ominaisuudesta ({car} -pyöräytys, {duel} -pyöräytys, {fg} tai {sfg}) voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Kyltti himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
+				'Palkin vasemmassa päässä oleva sinivihreä ruutu, jossa on Portaalikivi. Avaa ominaisuusvalikon, josta minkä tahansa kolmesta ominaisuudesta ({car} -pyöräytys, {fg} tai {sfg}) voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon alaosassa. Kyltti himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
 			],
 			menu: [
 				'Valikko',
@@ -830,7 +840,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Avaa nämä pelisäännöt.'],
 			settings: [
 				'Asetukset',
-				'Avaa äänenvoimakkuuden säätimet: kokonaisäänenvoimakkuus, musiikki ja ääniefektit, kukin erikseen.',
+				'Avaa äänenvoimakkuuden säätimet: kokonaisäänenvoimakkuus, musiikki ja ääniefektit, kukin erikseen. Jokaisella on oma päälle/pois-kytkin, ja {hero} avaa sankarin valinnan.',
 			],
 			paytable: [
 				'Voittotaulukko',
@@ -840,6 +850,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Äänet ja musiikki',
 				'Valikkopaneelin kaksi liukusäädintä: kaiutin säätää äänitehosteita, nuotti musiikkia. Vedä säädin kokonaan vasemmalle mykistääksesi sen; kokonaisäänenvoimakkuus on kohdassa {settings}.',
 			],
+			hero: ['{hero}', 'Valikkopalkkien oikealla puolella oleva ruutu, jossa on sankarisi merkki. Avaa sankarin valinnan, jossa valitset yhden kolmesta sankarista. Se muuttaa vain ulkoasua — tulokset, todennäköisyydet ja RTP pysyvät samoina. Se on himmennetty kierroksen aikana ja ilmaiskierroksilla.'],
 			readout: [
 				'Saldo ja voitto',
 				'Valikkopalkkien vieressä oleva {balance} näyttää, mitä sinulla on. Kun kierroksella on näytettävä voitto, sen viereen ilmestyy {win}, joka laskee kierroksen kokonaissummaan.',
@@ -880,7 +891,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Voitettavien ilmaiskierrosten määrää ei ole rajoitettu. Ominaisuus päättyy, kun sen ilmaiskierrokset loppuvat tai kun maksimivoitto saavutetaan.',
 		entryTitle: 'Ominaisuuksiin pääsy',
 		entry: (v) =>
-			`Scattereita odottamatta jokaisen ominaisuuden voi ostaa suoraan ${v.buyName}-painikkeella yllä olevan taulukon hintaan. Taulukossa näkyy myös kunkin tilan RTP hinnan vieressä; kaikissa tiloissa se on ${v.rtpLow}–${v.rtpHigh}.`,
+			`Scattereita odottamatta jokaisen ominaisuuden voi ostaa suoraan ${v.buyName}-painikkeella yllä olevan taulukon hintaan. Taulukossa näkyy myös kunkin tilan RTP hinnan vieressä; ${v.rtpLow === v.rtpHigh ? `kaikissa tiloissa se on ${v.rtpLow}.` : `kaikissa tiloissa se on ${v.rtpLow}–${v.rtpHigh}.`}`,
 		maxTitle: 'Maksimivoitto',
 		max: (v) =>
 			`Suurin mahdollinen voitonmaksu on kaikissa tiloissa rajattu ${v.maxWin}-kertaiseen peruspanokseen. Kun raja saavutetaan, kierros päättyy heti ja maksimivoitto maksetaan.`,
@@ -899,12 +910,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'kemenangan maks.',
 		howTitle: 'Cara bermain',
 		how: (v) =>
-			`${v.game} adalah slot video ${v.reels}×${v.rows} dengan ${v.lines} garis pembayaran tetap. Kombinasi pemenang membayar dari kiri ke kanan pada gulungan yang berdampingan, mulai dari gulungan paling kiri. Hanya kemenangan tertinggi yang dibayar per garis, dan semua kemenangan garis dijumlahkan. Pengembalian teoretis ke pemain (RTP) adalah ${v.rtpRange}, tergantung mode yang dimainkan — angka setiap mode tercantum di tabel di bawah.`,
+			`${v.game} adalah slot video ${v.reels}×${v.rows} dengan ${v.lines} garis pembayaran tetap. Kombinasi pemenang membayar dari kiri ke kanan pada gulungan yang berdampingan, mulai dari gulungan paling kiri. Hanya kemenangan tertinggi yang dibayar per garis, dan semua kemenangan garis dijumlahkan. ${v.rtpLow === v.rtpHigh ? `Pengembalian teoretis ke pemain (RTP) adalah ${v.rtpLow} di semua mode, seperti yang juga tercantum di tabel di bawah.` : `Pengembalian teoretis ke pemain (RTP) adalah ${v.rtpRange}, tergantung mode yang dimainkan — angka setiap mode tercantum di tabel di bawah.`}`,
 		controlsTitle: 'Kontrol',
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Kotak emas di ujung kiri bilah, bergambar peti harta. Membuka menu fitur, tempat salah satu dari empat fitur (putaran {car}, putaran {duel}, {fg}, atau {sfg}) dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Papan ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
+				'Kotak hijau kebiruan di ujung kiri bilah, bergambar Batu portal. Membuka menu fitur, tempat salah satu dari tiga fitur (putaran {car}, {fg}, atau {sfg}) dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian bawah menu itu. Papan ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
 			],
 			menu: [
 				'Menu',
@@ -913,7 +924,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Info', 'Membuka aturan permainan ini.'],
 			settings: [
 				'Pengaturan',
-				'Membuka kontrol volume: volume utama, musik, dan efek suara, masing-masing diatur terpisah.',
+				'Membuka kontrol volume: volume utama, musik, dan efek suara, masing-masing diatur terpisah. Masing-masing punya tombol nyala/mati sendiri, dan {hero} membuka pilihan pahlawan.',
 			],
 			paytable: [
 				'Tabel pembayaran',
@@ -923,6 +934,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Suara dan musik',
 				'Dua penggeser di panel menu: pengeras suara mengatur efek suara, not balok mengatur musik. Geser sampai ujung kiri untuk membisukannya; volume utama ada di {settings}.',
 			],
+			hero: ['{hero}', 'Kotak di kanan garis menu yang menampilkan lencana pahlawanmu. Membuka pilihan pahlawan, tempat kamu memilih salah satu dari tiga pahlawan. Hanya mengubah tampilan — hasil, peluang, dan RTP tetap sama. Kotak ini redup saat ronde berjalan dan selama putaran gratis.'],
 			readout: [
 				'Saldo dan kemenangan',
 				'{balance}, di samping garis menu, menunjukkan yang Anda miliki. Saat ronde memiliki kemenangan, {win} muncul di sebelahnya dan menghitung naik hingga total ronde.',
@@ -963,7 +975,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Tidak ada batas jumlah putaran gratis yang dapat dimenangkan. Fitur berakhir saat putaran gratisnya habis atau saat kemenangan maksimum tercapai.',
 		entryTitle: 'Masuk fitur',
 		entry: (v) =>
-			`Daripada menunggu Scatter, setiap fitur dapat dibeli langsung dengan tombol ${v.buyName} seharga biaya di tabel di atas. RTP setiap mode juga tercantum di sana di samping biayanya; di semua mode berkisar dari ${v.rtpLow} hingga ${v.rtpHigh}.`,
+			`Daripada menunggu Scatter, setiap fitur dapat dibeli langsung dengan tombol ${v.buyName} seharga biaya di tabel di atas. RTP setiap mode juga tercantum di sana di samping biayanya; ${v.rtpLow === v.rtpHigh ? `di semua mode nilainya ${v.rtpLow}.` : `di semua mode berkisar dari ${v.rtpLow} hingga ${v.rtpHigh}.`}`,
 		maxTitle: 'Kemenangan maksimum',
 		max: (v) =>
 			`Pembayaran maksimum dibatasi ${v.maxWin}× taruhan dasar di setiap mode. Setelah batas tercapai, ronde langsung berakhir dan kemenangan maksimum diberikan.`,
@@ -982,12 +994,12 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'thắng tối đa',
 		howTitle: 'Cách chơi',
 		how: (v) =>
-			`${v.game} là máy slot video ${v.reels}×${v.rows} với ${v.lines} dòng thanh toán cố định. Các tổ hợp thắng trả thưởng từ trái sang phải trên các cuộn liền kề, bắt đầu từ cuộn ngoài cùng bên trái. Mỗi dòng chỉ trả khoản thắng cao nhất, và mọi khoản thắng theo dòng được cộng lại. Tỷ lệ hoàn trả lý thuyết cho người chơi (RTP) là ${v.rtpRange}, tùy chế độ chơi — giá trị của từng chế độ có trong bảng bên dưới.`,
+			`${v.game} là máy slot video ${v.reels}×${v.rows} với ${v.lines} dòng thanh toán cố định. Các tổ hợp thắng trả thưởng từ trái sang phải trên các cuộn liền kề, bắt đầu từ cuộn ngoài cùng bên trái. Mỗi dòng chỉ trả khoản thắng cao nhất, và mọi khoản thắng theo dòng được cộng lại. ${v.rtpLow === v.rtpHigh ? `Tỷ lệ hoàn trả lý thuyết cho người chơi (RTP) là ${v.rtpLow} ở mọi chế độ, như bảng bên dưới cũng cho thấy.` : `Tỷ lệ hoàn trả lý thuyết cho người chơi (RTP) là ${v.rtpRange}, tùy chế độ chơi — giá trị của từng chế độ có trong bảng bên dưới.`}`,
 		controlsTitle: 'Điều khiển',
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Ô vàng ở đầu trái thanh điều khiển, có hình rương báu. Mở menu tính năng, nơi có thể mua ngay một trong bốn tính năng (lượt quay {car}, lượt quay {duel}, {fg} hoặc {sfg}) với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Tấm biển này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
+				'Ô xanh mòng két ở đầu trái thanh điều khiển, có hình Đá cổng dịch chuyển. Mở menu tính năng, nơi có thể mua ngay một trong ba tính năng (lượt quay {car}, {fg} hoặc {sfg}) với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở cuối menu đó. Tấm biển này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
 			],
 			menu: [
 				'Menu',
@@ -996,7 +1008,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			info: ['Thông tin', 'Mở luật chơi này.'],
 			settings: [
 				'Cài đặt',
-				'Mở điều khiển âm lượng: âm lượng chung, nhạc và hiệu ứng âm thanh, chỉnh riêng từng mục.',
+				'Mở điều khiển âm lượng: âm lượng chung, nhạc và hiệu ứng âm thanh, chỉnh riêng từng mục. Mỗi mục có nút bật/tắt riêng, và {hero} mở phần chọn anh hùng.',
 			],
 			paytable: [
 				'Bảng trả thưởng',
@@ -1006,6 +1018,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Âm thanh và nhạc',
 				'Hai thanh trượt trong bảng menu: loa chỉnh hiệu ứng âm thanh, nốt nhạc chỉnh nhạc nền. Kéo hết sang trái để tắt; âm lượng tổng nằm trong {settings}.',
 			],
+			hero: ['{hero}', 'Ô bên phải các vạch menu, hiển thị huy hiệu anh hùng của bạn. Mở phần chọn anh hùng để chọn một trong ba anh hùng. Chỉ thay đổi diện mạo — kết quả, tỷ lệ và RTP vẫn như nhau. Ô bị làm mờ khi đang chơi một vòng và trong lượt quay miễn phí.'],
 			readout: [
 				'Số dư và tiền thắng',
 				'{balance}, cạnh ba vạch menu, cho biết số tiền bạn có. Khi một ván có tiền thắng, {win} hiện bên cạnh và đếm lên đến tổng của ván.',
@@ -1046,7 +1059,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'Không giới hạn số vòng quay miễn phí có thể thắng. Tính năng kết thúc khi hết vòng quay miễn phí hoặc khi đạt mức thắng tối đa.',
 		entryTitle: 'Vào tính năng',
 		entry: (v) =>
-			`Thay vì chờ Scatter, mỗi tính năng có thể được mua trực tiếp bằng nút ${v.buyName} với chi phí ghi trong bảng phía trên. RTP của từng chế độ cũng có ở đó, cạnh chi phí; trên mọi chế độ, RTP nằm trong khoảng ${v.rtpLow} đến ${v.rtpHigh}.`,
+			`Thay vì chờ Scatter, mỗi tính năng có thể được mua trực tiếp bằng nút ${v.buyName} với chi phí ghi trong bảng phía trên. RTP của từng chế độ cũng có ở đó, cạnh chi phí; ${v.rtpLow === v.rtpHigh ? `ở mọi chế độ, RTP đều là ${v.rtpLow}.` : `trên mọi chế độ, RTP nằm trong khoảng ${v.rtpLow} đến ${v.rtpHigh}.`}`,
 		maxTitle: 'Thắng tối đa',
 		max: (v) =>
 			`Khoản trả tối đa được giới hạn ở ${v.maxWin}× mức cược cơ bản trong mọi chế độ. Khi chạm mức trần, lượt chơi kết thúc ngay và khoản thắng tối đa được trao.`,
@@ -1065,24 +1078,25 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: '最大配当',
 		howTitle: '遊び方',
 		how: (v) =>
-			`${v.game}は${v.reels}×${v.rows}のビデオスロットで、${v.lines}本の固定ペイラインがあります。当たりの組み合わせは、左端のリールから隣り合うリール上を左から右へ配当されます。各ラインでは最も高い当たりのみが支払われ、すべてのライン配当が合算されます。理論上のプレイヤー還元率（RTP）はプレイするモードにより${v.rtpRange}です。各モードの数値は下の表に記載しています。`,
+			`${v.game}は${v.reels}×${v.rows}のビデオスロットで、${v.lines}本の固定ペイラインがあります。当たりの組み合わせは、左端のリールから隣り合うリール上を左から右へ配当されます。各ラインでは最も高い当たりのみが支払われ、すべてのライン配当が合算されます。${v.rtpLow === v.rtpHigh ? `理論上のプレイヤー還元率（RTP）はすべてのモードで${v.rtpLow}です（下の表にも記載しています）。` : `理論上のプレイヤー還元率（RTP）はプレイするモードにより${v.rtpRange}です。各モードの数値は下の表に記載しています。`}`,
 		controlsTitle: '操作',
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端にある、宝箱の描かれた金色のタイル。フィーチャーメニューを開き、4つの機能（{car}スピン、{duel}スピン、{fg}、{sfg}）のいずれも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
+				'バーの左端にある、ポータルストーンの描かれた青緑のタイル。フィーチャーメニューを開き、3つの機能（{car}スピン、{fg}、{sfg}）のいずれも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー下部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
 			],
 			menu: [
 				'メニュー',
 				'コンソール左側の3本線。{info}、{paytable}、{settings}と2つの音量スライダーがあるパネルを開きます。パネルが開いている間は3本線が×になります。もう一度押すか、ほかの場所を押すか、Escキーで閉じます。',
 			],
 			info: ['情報', 'このゲームルールを開きます。'],
-			settings: ['設定', '音量設定を開きます。全体音量、音楽、効果音をそれぞれ個別に調整できます。'],
+			settings: ['設定', '音量設定を開きます。全体音量、音楽、効果音をそれぞれ個別に調整できます。それぞれにオン／オフのボタンがあり、「{hero}」で英雄の選択画面を開きます。'],
 			paytable: ['配当表', '各シンボルの3・4・5個揃いの配当とペイラインを一覧表示します。'],
 			sound: [
 				'サウンドと音楽',
 				'メニューパネルの2つのスライダー：スピーカーが効果音、音符が音楽の音量です。左端までドラッグすると消音になります。全体の音量は{settings}にあります。',
 			],
+			hero: ['{hero}', 'メニューバーの右にある、英雄のバッジが描かれたタイル。英雄の選択画面を開き、3人の英雄から1人を選べます。変わるのは見た目だけで、結果・確率・RTPは同じです。ラウンド中とフリースピン中は暗く表示されます。'],
 			readout: [
 				'残高と獲得',
 				'メニューの3本線の横の{balance}は所持額を示します。ラウンドに獲得があると、その横に{win}が表示され、ラウンドの合計まで数え上がります。',
@@ -1123,7 +1137,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'獲得できるフリースピンの回数に上限はありません。フィーチャーはフリースピンを使い切るか、最大配当に達すると終了します。',
 		entryTitle: 'フィーチャーの購入',
 		entry: (v) =>
-			`スキャッターを待たずに、各フィーチャーは「${v.buyName}」ボタンから上の表に記載の費用で直接購入できます。各モードのRTPも費用と並べて表に記載しており、全モードで${v.rtpLow}～${v.rtpHigh}です。`,
+			`スキャッターを待たずに、各フィーチャーは「${v.buyName}」ボタンから上の表に記載の費用で直接購入できます。各モードのRTPも費用と並べて表に記載しており、${v.rtpLow === v.rtpHigh ? `全モードで${v.rtpLow}です。` : `全モードで${v.rtpLow}～${v.rtpHigh}です。`}`,
 		maxTitle: '最大配当',
 		max: (v) =>
 			`最大配当はすべてのモードでベースベットの${v.maxWin}倍が上限です。上限に達するとラウンドは直ちに終了し、最大配当が支払われます。`,
@@ -1142,24 +1156,25 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: '최대 당첨',
 		howTitle: '게임 방법',
 		how: (v) =>
-			`${v.game}은(는) ${v.lines}개의 고정 페이라인이 있는 ${v.reels}×${v.rows} 비디오 슬롯입니다. 당첨 조합은 가장 왼쪽 릴부터 인접한 릴에서 왼쪽에서 오른쪽으로 지급됩니다. 각 라인에서는 가장 높은 당첨만 지급되며, 모든 라인 당첨은 합산됩니다. 이론적 플레이어 환수율(RTP)은 플레이하는 모드에 따라 ${v.rtpRange}이며, 모드별 수치는 아래 표에 나와 있습니다.`,
+			`${v.game}은(는) ${v.lines}개의 고정 페이라인이 있는 ${v.reels}×${v.rows} 비디오 슬롯입니다. 당첨 조합은 가장 왼쪽 릴부터 인접한 릴에서 왼쪽에서 오른쪽으로 지급됩니다. 각 라인에서는 가장 높은 당첨만 지급되며, 모든 라인 당첨은 합산됩니다. ${v.rtpLow === v.rtpHigh ? `이론적 플레이어 환수율(RTP)은 모든 모드에서 ${v.rtpLow}이며, 아래 표에도 나와 있습니다.` : `이론적 플레이어 환수율(RTP)은 플레이하는 모드에 따라 ${v.rtpRange}이며, 모드별 수치는 아래 표에 나와 있습니다.`}`,
 		controlsTitle: '조작',
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바 왼쪽 끝에 있는, 보물상자가 그려진 금색 타일. 기능 메뉴를 열며, 네 가지 기능({car} 스핀, {duel} 스핀, {fg}, {sfg}) 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
+				'바 왼쪽 끝에 있는, 포털 스톤이 그려진 청록색 타일. 기능 메뉴를 열며, 세 가지 기능({car} 스핀, {fg}, {sfg}) 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 하단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
 			],
 			menu: [
 				'메뉴',
 				'콘솔 왼쪽의 세 줄. {info}, {paytable}, {settings}와 볼륨 슬라이더 두 개가 있는 패널을 엽니다. 패널이 열려 있는 동안 세 줄은 X로 바뀝니다. 다시 누르거나, 다른 곳을 누르거나, Esc를 눌러 닫습니다.',
 			],
 			info: ['정보', '이 게임 규칙을 엽니다.'],
-			settings: ['설정', '볼륨 조절을 엽니다. 전체 볼륨, 음악, 효과음을 각각 따로 설정합니다.'],
+			settings: ['설정', '볼륨 조절을 엽니다. 전체 볼륨, 음악, 효과음을 각각 따로 설정합니다. 각각 켜기/끄기 버튼이 있으며, {hero}(으)로 영웅 선택 화면을 엽니다.'],
 			paytable: ['지급표', '각 심볼의 3, 4, 5개 일치 시 지급액과 페이라인을 보여 줍니다.'],
 			sound: [
 				'사운드와 음악',
 				'메뉴 패널의 슬라이더 두 개: 스피커는 효과음, 음표는 음악 볼륨입니다. 왼쪽 끝까지 끌면 음소거됩니다. 전체 볼륨은 {settings}에 있습니다.',
 			],
+			hero: ['{hero}', '메뉴 막대 오른쪽에 있는, 영웅 배지가 그려진 타일입니다. 영웅 선택 화면을 열어 세 영웅 중 하나를 고릅니다. 바뀌는 것은 외형뿐이며 결과, 확률, RTP는 같습니다. 라운드 진행 중과 프리 스핀 중에는 흐리게 표시됩니다.'],
 			readout: [
 				'잔액과 당첨금',
 				'메뉴 세 줄 옆의 {balance}는 보유 금액을 보여 줍니다. 라운드에 당첨금이 있으면 옆에 {win}이 나타나 라운드 합계까지 올라갑니다.',
@@ -1200,7 +1215,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'획득할 수 있는 프리 스핀 수에는 제한이 없습니다. 기능은 프리 스핀을 모두 쓰거나 최대 당첨에 도달하면 종료됩니다.',
 		entryTitle: '기능 진입',
 		entry: (v) =>
-			`스캐터를 기다리는 대신 ${v.buyName} 버튼으로 위 표에 나온 비용에 각 기능을 바로 구매할 수 있습니다. 각 모드의 RTP도 비용 옆에 표시되며, 모든 모드에서 ${v.rtpLow}~${v.rtpHigh}입니다.`,
+			`스캐터를 기다리는 대신 ${v.buyName} 버튼으로 위 표에 나온 비용에 각 기능을 바로 구매할 수 있습니다. 각 모드의 RTP도 비용 옆에 표시되며, ${v.rtpLow === v.rtpHigh ? `모든 모드에서 ${v.rtpLow}입니다.` : `모든 모드에서 ${v.rtpLow}~${v.rtpHigh}입니다.`}`,
 		maxTitle: '최대 당첨',
 		max: (v) =>
 			`최대 지급액은 모든 모드에서 기본 베팅의 ${v.maxWin}배로 제한됩니다. 상한에 도달하면 라운드가 즉시 종료되고 최대 당첨이 지급됩니다.`,
@@ -1219,24 +1234,25 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: '最高贏分',
 		howTitle: '玩法',
 		how: (v) =>
-			`${v.game} 是 ${v.reels}×${v.rows} 的電子老虎機，共有 ${v.lines} 條固定賠付線。中獎組合從最左邊的輪開始，在相鄰的輪上由左至右計算。每條賠付線只支付最高的一筆贏分，所有賠付線的贏分相加。理論玩家回報率（RTP）依遊玩模式為 ${v.rtpRange}，各模式的數值列於下表。`,
+			`${v.game} 是 ${v.reels}×${v.rows} 的電子老虎機，共有 ${v.lines} 條固定賠付線。中獎組合從最左邊的輪開始，在相鄰的輪上由左至右計算。每條賠付線只支付最高的一筆贏分，所有賠付線的贏分相加。${v.rtpLow === v.rtpHigh ? `理論玩家回報率（RTP）在所有模式皆為 ${v.rtpLow}，數值也列於下表。` : `理論玩家回報率（RTP）依遊玩模式為 ${v.rtpRange}，各模式的數值列於下表。`}`,
 		controlsTitle: '操作說明',
 		controls: {
 			buy: [
 				'購買獎勵',
-				'下注列最左端畫著寶箱的金色方塊。開啟特色功能選單，四種功能（{car} 一轉、{duel} 一轉、{fg}、{sfg}）都可按標示的押注倍數直接購買；確認前會先顯示費用，選單上方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
+				'下注列最左端畫著傳送門石的青色方塊。開啟特色功能選單，三種功能（{car} 一轉、{fg}、{sfg}）都可按標示的押注倍數直接購買；確認前會先顯示費用，選單下方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
 			],
 			menu: [
 				'選單',
 				'主控台左側的三條橫線。開啟一個面板，內有{info}、{paytable}、{settings}與兩個音量滑桿。面板開著時三條線會變成 X：再按一次、按其他地方或按 Esc 即可關閉。',
 			],
 			info: ['資訊', '開啟本遊戲規則。'],
-			settings: ['設定', '開啟音量控制：主音量、音樂與音效可分別調整。'],
+			settings: ['設定', '開啟音量控制：主音量、音樂與音效可分別調整。各項皆有開／關按鈕，「{hero}」可開啟英雄選擇。'],
 			paytable: ['賠率表', '列出每個符號 3、4、5 個連線的賠付，以及賠付線。'],
 			sound: [
 				'聲音與音樂',
 				'選單面板中的兩個滑桿：喇叭調整音效，音符調整音樂。拖到最左邊即為靜音；總音量在{settings}中。',
 			],
+			hero: ['{hero}', '選單橫條右邊、畫著英雄徽章的方塊。開啟英雄選擇，從三位英雄中挑一位。只改變外觀，結果、機率與 RTP 都相同。回合進行中與免費遊戲期間會變暗。'],
 			readout: [
 				'餘額與贏分',
 				'選單橫線旁的{balance}顯示您目前的金額。一手有贏分時，旁邊會出現{win}，並跳數到該手的總贏分。',
@@ -1275,7 +1291,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		noLimit: '可贏得的免費遊戲次數沒有上限。特色功能在免費遊戲用完或達到最高贏分時結束。',
 		entryTitle: '購買特色功能',
 		entry: (v) =>
-			`不必等待分散符號，每個特色功能都可用「${v.buyName}」按鈕，以上表所列費用直接購買。各模式的 RTP 也列在表中費用旁；所有模式介於 ${v.rtpLow} 至 ${v.rtpHigh}。`,
+			`不必等待分散符號，每個特色功能都可用「${v.buyName}」按鈕，以上表所列費用直接購買。各模式的 RTP 也列在表中費用旁；${v.rtpLow === v.rtpHigh ? `所有模式皆為 ${v.rtpLow}。` : `所有模式介於 ${v.rtpLow} 至 ${v.rtpHigh}。`}`,
 		maxTitle: '最高贏分',
 		max: (v) => `各模式的最高派彩上限皆為基本押注的 ${v.maxWin} 倍。達到上限時該手立即結束，並支付最高贏分。`,
 		foot: '如遇故障，所有派彩與遊戲一律無效。需要穩定的網路連線。如連線中斷，請重新載入遊戲以完成未結束的回合。預期回報是以大量遊戲次數計算。遊戲畫面不代表任何實體設備，僅供示意。贏分以遠端遊戲伺服器（Remote Game Server）傳回的金額結算，而非依網頁瀏覽器中的事件。',
@@ -1293,24 +1309,25 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'أقصى ربح',
 		howTitle: 'طريقة اللعب',
 		how: (v) =>
-			`${v.game} هي لعبة سلوت فيديو ${v.reels}×${v.rows} بها ${v.lines} من خطوط الدفع الثابتة. تُدفع التوليفات الرابحة من اليسار إلى اليمين على البكرات المتجاورة بدءًا من البكرة الموجودة في أقصى اليسار. يُدفع أعلى ربح فقط في كل خط، وتُجمع أرباح جميع الخطوط. تبلغ نسبة العائد النظري للاعب (RTP) ‏${v.rtpRange} حسب الوضع الذي تلعبه — وقيمة كل وضع مذكورة في الجدول أدناه.`,
+			`${v.game} هي لعبة سلوت فيديو ${v.reels}×${v.rows} بها ${v.lines} من خطوط الدفع الثابتة. تُدفع التوليفات الرابحة من اليسار إلى اليمين على البكرات المتجاورة بدءًا من البكرة الموجودة في أقصى اليسار. يُدفع أعلى ربح فقط في كل خط، وتُجمع أرباح جميع الخطوط. ${v.rtpLow === v.rtpHigh ? `تبلغ نسبة العائد النظري للاعب (RTP) ‏${v.rtpLow} في جميع الأوضاع، كما يوضح الجدول أدناه أيضًا.` : `تبلغ نسبة العائد النظري للاعب (RTP) ‏${v.rtpRange} حسب الوضع الذي تلعبه — وقيمة كل وضع مذكورة في الجدول أدناه.`}`,
 		controlsTitle: 'عناصر التحكم',
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'المربع الذهبي في الطرف الأيسر من الشريط، وعليه صندوق كنز. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من الميزات الأربع (دورة {car}، دورة {duel}، {fg} أو {sfg}) مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
+				'المربع الأزرق المخضر في الطرف الأيسر من الشريط، وعليه حجر البوابة. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من الميزات الثلاث (دورة {car}، {fg} أو {sfg}) مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أسفل تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
 			],
 			menu: [
 				'القائمة',
 				'الخطوط الثلاثة في يسار لوحة التحكم. تفتح لوحة فيها {info} و{paytable} و{settings} ومنزلقان للصوت. أثناء فتح اللوحة تتحول الخطوط إلى X: اضغط عليها مجددًا أو اضغط في أي مكان آخر أو اضغط Esc لإغلاقها.',
 			],
 			info: ['معلومات', 'تفتح قواعد اللعبة هذه.'],
-			settings: ['الإعدادات', 'تفتح التحكم في مستوى الصوت: الصوت العام والموسيقى والمؤثرات الصوتية، كلٌّ على حدة.'],
+			settings: ['الإعدادات', 'تفتح التحكم في مستوى الصوت: الصوت العام والموسيقى والمؤثرات الصوتية، كلٌّ على حدة. ولكلٍّ منها زر تشغيل/إيقاف خاص به، ويفتح زر «{hero}» اختيار البطل.'],
 			paytable: ['جدول الأرباح', 'يعرض كل رمز وما يدفعه عند تطابق 3 و4 و5 رموز، إضافة إلى خطوط الدفع.'],
 			sound: [
 				'الصوت والموسيقى',
 				'المنزلقان في لوحة القائمة: مكبّر الصوت يضبط المؤثرات الصوتية والنوتة تضبط الموسيقى. اسحب المنزلق إلى أقصى اليسار لكتمه؛ مستوى الصوت العام في {settings}.',
 			],
+			hero: ['{hero}', 'المربع الموجود يمين أشرطة القائمة، ويحمل شارة بطلك. يفتح اختيار البطل لتختار واحدًا من الأبطال الثلاثة. يغيّر المظهر فقط — تبقى النتائج والاحتمالات ونسبة العائد كما هي. يظهر باهتًا أثناء الجولة وخلال الدورات المجانية.'],
 			readout: [
 				'الرصيد والربح',
 				'يعرض {balance} بجوار خطوط القائمة ما لديك. عندما يكون للجولة ربح، يظهر {win} بجانبه ويعدّ تصاعديًا حتى مجموع الجولة.',
@@ -1351,7 +1368,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'لا يوجد حد لعدد الدورات المجانية التي يمكن ربحها. تنتهي الميزة عند نفاد دوراتها المجانية أو عند بلوغ أقصى ربح.',
 		entryTitle: 'الدخول إلى الميزات',
 		entry: (v) =>
-			`بدلًا من انتظار رموز Scatter، يمكن شراء كل ميزة مباشرة بزر «${v.buyName}» مقابل التكلفة الموضحة في الجدول أعلاه. تظهر هناك أيضًا نسبة العائد لكل وضع بجانب تكلفته؛ وتتراوح في جميع الأوضاع بين ${v.rtpLow} و${v.rtpHigh}.`,
+			`بدلًا من انتظار رموز Scatter، يمكن شراء كل ميزة مباشرة بزر «${v.buyName}» مقابل التكلفة الموضحة في الجدول أعلاه. تظهر هناك أيضًا نسبة العائد لكل وضع بجانب تكلفته؛ ${v.rtpLow === v.rtpHigh ? `وهي ${v.rtpLow} في جميع الأوضاع.` : `وتتراوح في جميع الأوضاع بين ${v.rtpLow} و${v.rtpHigh}.`}`,
 		maxTitle: 'أقصى ربح',
 		max: (v) =>
 			`الحد الأقصى للدفع هو ${v.maxWin} ضعف الرهان الأساسي في كل الأوضاع. عند بلوغ الحد تنتهي الجولة فورًا ويُمنح أقصى ربح.`,
@@ -1370,24 +1387,25 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		factMaxWin: 'अधिकतम जीत',
 		howTitle: 'कैसे खेलें',
 		how: (v) =>
-			`${v.game} एक ${v.reels}×${v.rows} वीडियो स्लॉट है जिसमें ${v.lines} स्थिर पेलाइन हैं। जीतने वाले संयोजन सबसे बाईं रील से शुरू होकर साथ-साथ की रीलों पर बाएँ से दाएँ भुगतान करते हैं। हर लाइन पर केवल सबसे बड़ी जीत का भुगतान होता है, और सभी लाइन जीतें जोड़ी जाती हैं। सैद्धांतिक प्लेयर रिटर्न (RTP) खेले गए मोड के अनुसार ${v.rtpRange} है — हर मोड का आँकड़ा नीचे की तालिका में दिया गया है।`,
+			`${v.game} एक ${v.reels}×${v.rows} वीडियो स्लॉट है जिसमें ${v.lines} स्थिर पेलाइन हैं। जीतने वाले संयोजन सबसे बाईं रील से शुरू होकर साथ-साथ की रीलों पर बाएँ से दाएँ भुगतान करते हैं। हर लाइन पर केवल सबसे बड़ी जीत का भुगतान होता है, और सभी लाइन जीतें जोड़ी जाती हैं। ${v.rtpLow === v.rtpHigh ? `सैद्धांतिक प्लेयर रिटर्न (RTP) सभी मोड में ${v.rtpLow} है, जैसा कि नीचे की तालिका में भी दिया गया है।` : `सैद्धांतिक प्लेयर रिटर्न (RTP) खेले गए मोड के अनुसार ${v.rtpRange} है — हर मोड का आँकड़ा नीचे की तालिका में दिया गया है।`}`,
 		controlsTitle: 'नियंत्रण',
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ सिरे पर सुनहरी टाइल, जिस पर ख़ज़ाने का संदूक बना है। फ़ीचर मेनू खोलती है, जहाँ चारों फ़ीचर ({car} स्पिन, {duel} स्पिन, {fg} या {sfg}) में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
+				'बार के बाएँ सिरे पर नीली-हरी टाइल, जिस पर पोर्टल पत्थर बना है। फ़ीचर मेनू खोलती है, जहाँ तीनों फ़ीचर ({car} स्पिन, {fg} या {sfg}) में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के नीचे से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
 			],
 			menu: [
 				'मेनू',
 				'कंसोल के बाईं ओर की तीन लकीरें। {info}, {paytable} और {settings} तथा दो वॉल्यूम स्लाइडर वाला पैनल खोलती हैं। पैनल खुला रहने पर लकीरें X बन जाती हैं: बंद करने के लिए उसे फिर दबाएँ, कहीं और दबाएँ या Esc दबाएँ।',
 			],
 			info: ['जानकारी', 'ये खेल नियम खोलता है।'],
-			settings: ['सेटिंग्स', 'वॉल्यूम नियंत्रण खोलता है: मुख्य वॉल्यूम, संगीत और ध्वनि प्रभाव, हर एक अलग से।'],
+			settings: ['सेटिंग्स', 'वॉल्यूम नियंत्रण खोलता है: मुख्य वॉल्यूम, संगीत और ध्वनि प्रभाव, हर एक अलग से। हर एक का अपना चालू/बंद बटन है, और {hero} हीरो चुनने की स्क्रीन खोलता है।'],
 			paytable: ['पेटेबल', 'हर सिंबल और 3, 4 और 5 एक जैसे मिलने पर उसका भुगतान, साथ ही पेलाइन दिखाता है।'],
 			sound: [
 				'ध्वनि और संगीत',
 				'मेनू पैनल के दो स्लाइडर: स्पीकर ध्वनि प्रभाव और सुर संगीत की आवाज़ तय करता है। आवाज़ बंद करने के लिए स्लाइडर को पूरा बाईं ओर खींचें; कुल वॉल्यूम {settings} में है।',
 			],
+			hero: ['{hero}', 'मेन्यू की पट्टियों के दाईं ओर वाली टाइल, जिस पर आपके हीरो का बैज है। हीरो चुनने की स्क्रीन खोलती है, जहाँ आप तीन हीरो में से एक चुनते हैं। इससे केवल रूप बदलता है — परिणाम, संभावनाएँ और RTP वही रहते हैं। राउंड चलते समय और फ़्री स्पिन के दौरान यह धुंधली रहती है।'],
 			readout: [
 				'बैलेंस और जीत',
 				'मेनू लकीरों के पास {balance} दिखाता है कि आपके पास कितना है। जब किसी राउंड में जीत हो, तो उसके पास {win} दिखता है और राउंड के कुल तक गिनता है।',
@@ -1428,7 +1446,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			'जीते जा सकने वाले फ्री स्पिन की संख्या की कोई सीमा नहीं है। फ़ीचर तब समाप्त होता है जब उसके फ्री स्पिन खत्म हो जाएँ या अधिकतम जीत तक पहुँच जाए।',
 		entryTitle: 'फ़ीचर में प्रवेश',
 		entry: (v) =>
-			`स्कैटर का इंतज़ार करने के बजाय, हर फ़ीचर को ${v.buyName} बटन से ऊपर की तालिका में दी गई लागत पर सीधे खरीदा जा सकता है। हर मोड का RTP भी वहीं उसकी लागत के साथ दिया गया है; सभी मोड में यह ${v.rtpLow} से ${v.rtpHigh} तक है।`,
+			`स्कैटर का इंतज़ार करने के बजाय, हर फ़ीचर को ${v.buyName} बटन से ऊपर की तालिका में दी गई लागत पर सीधे खरीदा जा सकता है। हर मोड का RTP भी वहीं उसकी लागत के साथ दिया गया है; ${v.rtpLow === v.rtpHigh ? `सभी मोड में यह ${v.rtpLow} है।` : `सभी मोड में यह ${v.rtpLow} से ${v.rtpHigh} तक है।`}`,
 		maxTitle: 'अधिकतम जीत',
 		max: (v) =>
 			`अधिकतम भुगतान हर मोड में बेस दांव के ${v.maxWin}× तक सीमित है। सीमा पहुँचते ही राउंड तुरंत समाप्त हो जाता है और अधिकतम जीत दी जाती है।`,

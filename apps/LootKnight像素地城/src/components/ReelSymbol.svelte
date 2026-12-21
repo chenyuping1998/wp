@@ -5,13 +5,14 @@
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import { symbolFocus } from '../game/anticipationFocus';
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, BOARD_DIMENSIONS } from '../game/constants';
-	import { FRAME_ACTS } from '../game/symbolFrameAct';
+	import { FRAME_ACTS, hasStopAct } from '../game/symbolFrameAct';
 	import {
 		ACT_SHADOW_CLIP,
 		type ActShadowClip,
 		cellKey,
 		idleActOpened,
 		liveActCells,
+		LIFT_ON_LAND,
 	} from '../game/frameActLive.svelte';
 	import ActShadowClipRect from './ActShadowClip.svelte';
 	import { setContext, untrack } from 'svelte';
@@ -114,8 +115,8 @@
 	// A hand-drawn frame act leaves the symbol square (H4's lid, the trophy, H5's sparks: game/frameActLive.svelte.ts).
 	// While its drawings are up — idle or landing act (SymbolSprite reports it), or a win, which plays the same
 	// drawings — the cell is drawn in the board's UNMASKED layer (SymbolWrap `animating`), over the mask edge and
-	// over the neighbouring cells. Only with the cell in the window, and never during 'land': the stop's bounce
-	// overshoots 0.22 of a cell above rest at 140 ms, and a remount would replay the landing squash. A landing act
+	// over the neighbouring cells. Ordinary stop cels lift only once the reel is stationary.
+	// A special symbol's landing act
 	// lifts as soon as the landing is over (240 ms, the reel then within 9 px of rest and settling), not when the
 	// bounce ends (~280-300 ms): its peak drawing comes up at 233 ms, and a top-row trophy was cut flat at the window
 	// edge for ~3 frames in between (1124F).
@@ -137,6 +138,7 @@
 		if (y < 0 || y > SYMBOL_SIZE * BOARD_DIMENSIONS.y) return false;
 		const state = props.reelSymbol.symbolState;
 		if (state === 'win') return reelMotion === 'stopped';
+		if (state === 'land' && hasStopAct(props.reelSymbol.rawSymbol.name) && LIFT_ON_LAND.has(props.reelSymbol.rawSymbol.name)) return reelMotion === 'stopped';
 		return (state === 'static' || state === 'postWinStatic') && liveActCells.has(actKey);
 	});
 	const shadowWindow = $derived.by(() => {
@@ -194,6 +196,7 @@
 			state={props.reelSymbol.symbolState}
 			rawSymbol={props.reelSymbol.rawSymbol}
 			{blur}
+			reelSettling={reelMotion === 'bouncing'}
 			{focus}
 			cell={{ reel: props.reelIndex, row: props.reelSymbol.symbolIndex }}
 			impact={landingImpact}

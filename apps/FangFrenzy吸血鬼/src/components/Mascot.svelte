@@ -41,6 +41,7 @@
 	//   re-broadcasts winLinesShow every couple of seconds; it carries no
 	//   `audible` flag and is ignored, or he would laugh at the same win forever.
 	const DURATION: Record<string, number> = Object.fromEntries(Object.entries({ ...COUNT_CLIPS, ...ACTING_CLIPS }).map(([name, seconds]) => [name, seconds * 1000]));
+	const EXPECTANT = new Set(['rubHands', 'steeple', 'peek', 'cupEar', 'lookout', 'drumroll']);
 	const LOOPS = new Set(['idle', 'dance', 'dance2', 'anticipate', 'point_hold', 'waltz']);
 	// A reaction in this set is not cut short by a lesser one.
 	const LOCKED = new Set(['capeReveal', 'batSummon', 'cheer', 'throw', 'dance', 'dance2', 'waltz', 'shock', 'taDa', 'bellyLaugh', 'capeSwirl', 'toastMoon', 'draculaBow', 'nailBuff']);
@@ -184,11 +185,17 @@
 		if (play('point_hold')) after = setTimeout(idle, 15000);
 	}
 
+	// 2026-12-19 (user: when spin is pressed the Count must start to look expectant, face and body): every spin he
+	// turns to the reels hoping - rubs his hands, steeples his fingers with a grin, cups an ear, peers out, drums his
+	// fingers - drawn from a bag so two spins in a row never get the same one. Played at once (on the press, not on
+	// the beat) and interruptible like an idle act, so the result (a win, the tension hiss) takes over cleanly. A move
+	// still running from the last spin is left to finish rather than restarted.
+	const expectant = bag(['rubHands', 'steeple', 'peek', 'cupEar', 'rubHands', 'lookout', 'drumroll', 'steeple', 'peek']);
 	function onSpin() {
 		lastSpin = Date.now();
-		// Now and then he glances at the reels as they start. Not every spin: a
-		// tic repeated every two seconds is worse than none.
-		if (animationName === 'idle' && Date.now() - lastAction > 7000 && Math.random() < 0.22) playIdleAct(((r) => (r < 0.3 ? 'knock' : r < 0.55 ? 'lookout' : 'peek'))(Math.random()));
+		if (celebrating || anticipating) return;
+		if (animationName !== 'idle' && !(idleAct && !EXPECTANT.has(animationName))) return;
+		playIdleAct(expectant());
 	}
 
 	function onWin(total: number, wild = false) {

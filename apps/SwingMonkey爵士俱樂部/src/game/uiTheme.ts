@@ -115,6 +115,10 @@ setUiTheme({
 	// 2026-10-01 (user rule, every game): hover never greys a control out —
 	// the control lights in the game's own red-orange instead of a white film.
 	hoverPlateLight: 0xd9342b,
+	// user 2026-12-19: BET greys its chevron on hover — no underline under the amount as well
+	labelHoverUnderline: false,
+	// user 2026-12-19: the chevron's hover / tap area only as big as BET + amount + chevron
+	labelHitTight: true,
 
 	// 旋轉鍵的呼吸光暈：關掉。按下就變亮的光圈是 Deadwood「poor UI」5/10 的原因之一
 	spinButtonGlow: false,
@@ -376,6 +380,10 @@ if (skin === 'platform' || skin === 'print') {
 		// 2026-10-01 (user rule, every game): hover never greys a control out —
 		// the control lights in the game's own red-orange instead of a white film.
 		hoverPlateLight: 0xd9342b,
+		// user 2026-12-19: BET greys its chevron on hover — no underline under the amount as well
+		labelHoverUnderline: false,
+		// user 2026-12-19: the chevron's hover / tap area only as big as BET + amount + chevron
+		labelHitTight: true,
 		pressFeedback: true,
 
 		// THE ICONS HAVE TO BE SWAPPED, not recoloured. UiButton draws a

@@ -11,7 +11,6 @@
 	 * After Dragon Tide's BarIcon (wp-dragon 80395e5e), dressed for Wild Alchemy.
 	 */
 	import assets from '../../game/assets';
-	import { BUY_ICON, type BuyIconFill } from '../../game/buyIcon';
 
 	type Kind =
 		| 'buy'
@@ -42,7 +41,6 @@
 	const BOX = css(P.WINE_DEEP);
 	const TRACK = css(P.WINE);
 	const FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
-	const FILL: Record<BuyIconFill, string> = { ink: INK, tile: GOLD, accent: css(P.VERMILION) };
 
 	// the HUD's drawn icons the menu panel shows, through the asset registry so a
 	// renamed file fails the build's asset guard rather than leaving a hole here
@@ -55,6 +53,8 @@
 		sfx: registry.hhIconSoundOnLight?.src ?? '',
 	};
 	const ROUNDEL = registry.bbUiSpin?.src ?? '';
+	const BUY_PLATE = registry.hsBuyPlate?.src ?? '';
+	const BUY_STONE = registry.bbBuyIconFg?.src ?? '';
 
 	// one refresh arrow: hairline tail thickening to a broad head (MummyBar crescent)
 	const crescent = (r: number, a0: number, a1: number, wMax: number) => {
@@ -92,20 +92,11 @@
 <!-- the BALANCE readout is twice as wide as it is tall, everything else square -->
 <svg viewBox={kind === 'readout' ? '-60 -30 120 60' : '-50 -50 100 100'} aria-hidden="true" class="bar-icon">
 	{#if kind === 'buy'}
-		<!-- the gold buy tile with stepped pixel corners, as hud/buy_plate.png -->
-		<path d="M-38 -46 L38 -46 L38 -42 L42 -42 L42 -38 L46 -38 L46 38 L42 38 L42 42 L38 42 L38 46 L-38 46 L-38 42 L-42 42 L-42 38 L-46 38 L-46 -38 L-42 -38 L-42 -42 L-38 -42 Z" fill={GOLD} stroke={INK} stroke-width="4" />
-		<!-- the treasure chest (game/buyIcon.ts), at the bar's 0.66-of-tile size -->
-		<g transform="scale(0.66)">
-			{#each BUY_ICON as sh, i (i)}
-				{#if 'c' in sh}
-					<circle cx={sh.c[0]} cy={sh.c[1]} r={sh.c[2]} fill={FILL[sh.fill]} />
-				{:else if 's' in sh}
-					<path d={sh.s} fill="none" stroke={FILL[sh.fill]} stroke-width={sh.w} stroke-linecap="round" stroke-linejoin="round" />
-				{:else}
-					<path d={sh.d} fill={FILL[sh.fill]} />
-				{/if}
-			{/each}
-		</g>
+		<!-- the bar's own buy tile (hud buy_plate) with the Portal Stone (symbol S) at the
+		     bar's 0.69-of-tile size, 0.15 tile above centre (MummyBar bar:buy; QA 12-19:
+		     this used to draw a treasure chest the bar no longer shows) -->
+		<image href={BUY_PLATE} x="-50" y="-50" width="100" height="100" preserveAspectRatio="none" />
+		<image href={BUY_STONE} x="-34.5" y="-49.5" width="69" height="69" />
 	{:else if kind === 'menu'}
 		<!-- the three bars at the console's left end -->
 		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />

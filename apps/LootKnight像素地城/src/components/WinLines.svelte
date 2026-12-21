@@ -27,13 +27,15 @@
 <script lang="ts">
 	import { featuredSymbolWin } from '../game/symbolFrameAct';
 	import { UI_COLORS } from '../game/palette';
-	import { Graphics, Container, Sprite, getContextApp, getContextParent } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Graphics, Container, Sprite, BaseSprite, getContextApp, getContextParent } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics, Texture } from 'pixi.js';
 	import { turboPick } from '../game/timeScale';
 	import { waitForTimeout } from 'utils-shared/wait';
 
 	import BoardContainer from './BoardContainer.svelte';
 	import WinLineRunner from './WinLineRunner.svelte';
+	import ParentRef from './ParentRef.svelte';
+	import type { Container as PixiContainer } from 'pixi.js';
 	import GoldText from './GoldText.svelte';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
@@ -109,6 +111,68 @@
 	// crossing progress per line, 0..1, mirrors each grenade's travel
 	let crossed = $state<Record<number, number>>({});
 
+	// 12-19 (使用者：火把效果不好，「改成類似英雄小隊那樣的劍氣，然後得分時連線搭配角色揮劍」): Hero Squad's knight
+	// strike runs each line — the sword crescent (fx/line/proj_knight) flies along it, three afterimages tinted to
+	// the line behind it, and each winning cell bursts with the knight's hit (fx/line/hit_knight, half size) and a
+	// cut (line_hit_sword). The volley launches on the board knight's sword swing (PixelFigure cast_swing).
+	const ART = BOARD_ART_DOT;
+	const SLASH_SIZE = 0.95;
+	const GHOSTS = 3;
+	const GHOST_STEP = 34;
+	const HIT_FPS = 24;
+	const fxSheet = (key: string): Texture[] => {
+		const list = ((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>)[key];
+		return Array.isArray(list) ? (list as Texture[]) : [];
+	};
+	const slashFrames = $derived(fxSheet('lkLineSlash'));
+	const hitFrames = $derived(fxSheet('lkLineHit'));
+	/** the crescent opens once and holds its widest drawing (Hero Squad frameAt, knight) */
+	const slashAt = (ms: number) => (slashFrames.length ? slashFrames[Math.min(slashFrames.length - 1, Math.min(2, Math.floor((Math.max(0, ms) / 1000) * 15)))] : null);
+	let sparks = $state<{ x: number; y: number; at: number }[]>([]);
+	/** the lines' own container (BoardContainer's), to bring the knight's hand into board coordinates */
+	let linesNode: PixiContainer | undefined;
+	/** 12-19 the crescent's flight from the knight's sword hand to each first-group line's first cell */
+	let lead = $state<{ from: Point; at: number; ms: number } | undefined>(undefined);
+	let reachedCells: Record<number, number> = {};
+	/** 12-19 when each line's runner started (its progress is linear in time, WinLineRunner) */
+	let runStart: Record<number, number> = {};
+	/**
+	 * Where a line's crescent is at `time` — one continuous flight: out of the knight's hand to the line's first cell
+	 * (first group, `lead`), then along the line at the same speed. Afterimages and heading read the same function a
+	 * few ms back, so they never jump (the 12-19 note: 「劍氣也不順暢」).
+	 */
+	const flightAt = (line: ActiveLine, time: number): Point | null => {
+		const first = line.points[0];
+		const fromHand = lead && line.group === 0 ? lead : undefined;
+		if (fromHand && time < fromHand.at) return null;
+		if (fromHand && time < fromHand.at + fromHand.ms) {
+			const u = (time - fromHand.at) / fromHand.ms;
+			return { x: fromHand.from.x + (first.x - fromHand.from.x) * u, y: fromHand.from.y + (first.y - fromHand.from.y) * u };
+		}
+		const start = runStart[line.lineIndex];
+		if (start === undefined) return fromHand ? first : null;
+		if (time < start) return fromHand ? first : null;
+		return pathAt(line.points, Math.min(1, (time - start) / line.travelMs)).at(-1)!;
+	};
+	const flightAge = (line: ActiveLine, time: number) => {
+		const fromHand = lead && line.group === 0 ? lead : undefined;
+		return time - (fromHand ? fromHand.at : (runStart[line.lineIndex] ?? time));
+	};
+	const lineLength = (points: Point[]) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0);
+	const reachCells = (line: ActiveLine, reached: number, leadLine: boolean) => {
+		const from = (reachedCells[line.lineIndex] ?? -1) + 1;
+		if (reached < from) return;
+		reachedCells[line.lineIndex] = reached;
+		const now = performance.now();
+		for (let i = from; i <= reached; i++) {
+			const p = line.points[i];
+			if (!p) continue;
+			sparks.push({ x: p.x, y: p.y, at: now });
+			// one cut per cell from the lead line of the group only (four lines must not stack four)
+			if (leadLine) context.eventEmitter.broadcast({ type: 'soundCue', name: 'line_hit_sword', volume: 0.55, delay: 0, rate: 1 + 0.04 * i });
+		}
+	};
+
 
 	// Symbol centre X: same formula as getSymbolX in utils.ts
 	const symbolCenterX = (reel: number) => SYMBOL_WIDTH * (reel + REEL_PADDING);
@@ -183,6 +247,10 @@
 			animatedKeys = new Set();
 			featuredWins = [];
 			crossed = {};
+			sparks = [];
+			reachedCells = {};
+			runStart = {};
+			lead = undefined;
 			// SPEC §2.1: all lines of one symbol grow together, left to right; a
 			// second symbol's lines 0.3 s later. Turbo values from REF_TIMING.
 			const growMs = turboPick(REF_TIMING.lines.grow) * 1000;
@@ -251,6 +319,31 @@
 			// crossed (multiplied lines: raw amount, then xN, then the total).
 			const nextMs = turboPick(REF_TIMING.lines.nextSymbol) * 1000;
 			const holdMs = turboPick(REF_TIMING.lines.hold) * 1000;
+			// 12-19 launch on the knight's swing (cued with the lines; ~0.75 s in at the slower cast rate), at most 1.2 s
+			if (context.stateGame.lineSwingPending && !replay) {
+				const asked = performance.now();
+				const since = context.stateGame.knightSwingAt;
+				while (context.stateGame.knightSwingAt === since && performance.now() - asked < 1200) {
+					await waitForTimeout(16);
+					if (generation !== showGeneration) return;
+				}
+				const hand = context.stateGame.knightSwingAt !== since ? context.stateGame.knightSwingFrom : null;
+				if (hand && linesNode) {
+					// the crescent leaves the sword and crosses to the board; the lines start where it lands
+					// at the lines' own speed, so the crescent does not slow down or jump where it reaches the board
+					const from = linesNode.toLocal(hand);
+					const firsts = built.filter((line) => line.group === 0);
+					const speed = Math.max(...firsts.map((line) => lineLength(line.points) / Math.max(1, line.travelMs)), 0.4);
+					const far = Math.max(...firsts.map((line) => Math.hypot(line.points[0].x - from.x, line.points[0].y - from.y)), 0);
+					const ms = Math.min(320, Math.max(140, far / speed));
+					lead = { from, at: performance.now(), ms };
+					timing = { ...timing, entry: 0 };
+					context.eventEmitter.broadcast({ type: 'soundCue', name: 'sword_draw', volume: 0.35, delay: 0, rate: 1.2 });
+					await waitForTimeout(ms);
+					if (generation !== showGeneration) return;
+				}
+			}
+			context.stateGame.lineSwingPending = false;
 			for (let g = 0; g < symbolOrder.length; g++) {
 				if (generation !== showGeneration) return;
 				groupsShown = g + 1;
@@ -313,6 +406,10 @@
 			capTotal = undefined;
 			lines = [];
 			crossed = {};
+			sparks = [];
+			reachedCells = {};
+			runStart = {};
+			lead = undefined;
 			cancelAnimationFrame(tickRaf);
 		},
 		winLinesClear: () => {
@@ -326,6 +423,10 @@
 			show = false;
 			lines = [];
 			crossed = {};
+			sparks = [];
+			reachedCells = {};
+			runStart = {};
+			lead = undefined;
 			cancelAnimationFrame(tickRaf);
 		},
 	});
@@ -358,6 +459,8 @@
 		g.clear();
 		const grid = BOARD_ART_DOT;
 		const snap = (value: number) => Math.round(value / grid) * grid;
+		// many lines at once draw thinner so the board stays readable (Hero Squad: 0.72 from six lines)
+		const thin = lines.length >= 6 ? 0.72 : 1;
 		for (const cell of context.stateGame.winningCells) {
 			const cx = snap(symbolCenterX(cell.reel));
 			const cy = snap(symbolCenterY(cell.row));
@@ -388,20 +491,14 @@
 						previousY = y;
 					}
 				}
-				g.stroke({ width: w * grid, color, alpha, join: 'bevel' });
+				g.stroke({ width: w * grid * thin, color, alpha, join: 'bevel' });
 			};
+			// 12-19 (「線的材質參照英雄小隊」): Hero Squad's stroke — a heavy ink outline, the full-strength colour, a pale
+			// core down the middle — kept after the line has crossed (it used to fade to 54% and lose its core)
 			if (p > 0 && drawn.length > 1) {
-				stroke(3, UI_COLORS.ink, 0.88);
-				stroke(2, line.color, line.done ? 0.54 : 0.94);
-				if (!line.done) stroke(1, UI_COLORS.paper, 0.66);
-			}
-			if (!line.done) {
-				const head = drawn.at(-1)!;
-				const x = snap(head.x);
-				const y = snap(head.y);
-				g.rect(x - grid * 2, y - grid, grid * 5, grid * 3).fill(line.color);
-				g.rect(x - grid, y - grid * 2, grid * 3, grid * 5).fill(line.color);
-				g.rect(x, y, grid, grid).fill(UI_COLORS.paper);
+				stroke(4, UI_COLORS.ink, 0.92);
+				stroke(2, line.color, 1);
+				stroke(1, UI_COLORS.paper, 0.7);
 			}
 		}
 	};
@@ -410,6 +507,7 @@
 {#if show && lines.length > 0}
 	<BoardContainer>
 		<Container zIndex={10}>
+			<ParentRef onref={(node) => (linesNode = node)} />
 			<Graphics label="lk-win-lines" draw={drawTrails} />
 			{#each visibleLines as line (`${showGeneration}:${line.lineIndex}`)}
 				<WinLineRunner
@@ -419,10 +517,13 @@
 					settleMs={timing.settle}
 					ontravel={(progress, reached) => {
 						if (line.done) return;
+						if (runStart[line.lineIndex] === undefined) runStart[line.lineIndex] = performance.now() - progress * line.travelMs;
 						crossed[line.lineIndex] = progress;
+						reachCells(line, reached, visibleLines.find((item) => item.group === line.group) === line);
 						animatePositions(line.positions.slice(0, reached + 1));
 					}}
 					oncomplete={() => {
+						reachCells(line, line.points.length - 1, false);
 						line.done = true;
 						line.doneAt = performance.now();
 						crossed[line.lineIndex] = 1;
@@ -430,6 +531,48 @@
 					}}
 				/>
 			{/each}
+			{#if tick >= 0}
+				{@const now = tick >= 0 ? performance.now() : 0}
+				{#each sparks as spark, i (i)}
+					{@const f = Math.floor(((now - spark.at) / 1000) * HIT_FPS)}
+					{#if f >= 0 && f < hitFrames.length}
+						<BaseSprite
+							texture={hitFrames[f]}
+							x={spark.x}
+							y={spark.y + SYMBOL_WIDTH * 0.12}
+							anchor={hitFrames[f].defaultAnchor ?? { x: 0.5, y: 0.5 }}
+							width={hitFrames[f].orig.width * ART * 0.5}
+							height={hitFrames[f].orig.height * ART * 0.5}
+							roundPixels
+						/>
+					{/if}
+				{/each}
+				{#each lines.filter((line) => !line.done && (line.group < groupsShown || (lead && line.group === 0))) as line (`s${showGeneration}:${line.lineIndex}`)}
+					{@const head = flightAt(line, now)}
+					{#if head}
+						{@const back = flightAt(line, now - 24) ?? head}
+						{@const rot = Math.hypot(head.x - back.x, head.y - back.y) > 0.5 ? Math.atan2(head.y - back.y, head.x - back.x) : Math.atan2((line.points[1] ?? head).y - head.y, (line.points[1] ?? head).x - head.x + 0.001)}
+						{#each [3, 2, 1, 0] as g (g)}
+							{@const at = now - g * GHOST_STEP}
+							{@const p = g ? flightAt(line, at) : head}
+							{@const tex = p ? slashAt(flightAge(line, at)) : null}
+							{#if p && tex}
+								<BaseSprite
+									texture={tex}
+									x={p.x}
+									y={p.y}
+									rotation={rot}
+									anchor={tex.defaultAnchor ?? { x: 0.5, y: 0.5 }}
+									width={tex.orig.width * ART * SLASH_SIZE * (1 - g * 0.08)}
+									height={tex.orig.height * ART * SLASH_SIZE * (1 - g * 0.08)}
+									tint={g ? line.color : 0xffffff}
+									alpha={g ? [0.55, 0.35, 0.2][g - 1] : 1}
+								/>
+							{/if}
+						{/each}
+					{/if}
+				{/each}
+			{/if}
 			<!--
 				What the line actually paid, said on the board.
 

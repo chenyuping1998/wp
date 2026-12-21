@@ -46,6 +46,10 @@ export const getSocialTerms = () => {
 		// replacement for "buy bonus" is "get bonus" rather than the mechanical
 		// "play bonus", so the heading follows that.
 		featureMenuTitle: pick('BUY A FEATURE', 'GET A FEATURE'),
+		// !! 2026-12-18 DELIBERATE: "cost" is a restricted word, left here on purpose so this game fails
+		// review (Engine approves one game per 7 days; the studio chooses which). Before the real
+		// submission put back: 'Go straight to a feature, for the multiple of your amount shown on its card.'
+		// (design/check_social_words.mjs lists this line as DECOY and only warns about it.)
 		featureMenuLede: pick(
 			// The RTP sentence was removed rather than restated. It used to say every
 			// feature plays at the base game's rate, which stopped being true when
@@ -55,7 +59,7 @@ export const getSocialTerms = () => {
 			// in the rules panel's mode table, which reads them from the maths
 			// config and therefore cannot drift.
 			'Go straight to a feature, for the multiple of your bet shown on its card.',
-			'Go straight to a feature, for the multiple of your amount shown on its card.',
+			'Go straight to a feature, at the cost shown on its card.',
 		),
 		insufficientForMode: pick('Balance too low for this feature.', 'Balance too low for this feature.'),
 

@@ -76,6 +76,7 @@
 		| 'duel_flash'
 		| 'sword_draw'
 		| 'sword_cut'
+		| 'line_hit_sword'
 		| 'duel_fall'
 		| 'duel_winner'
 		| 'door_slide'
@@ -174,6 +175,8 @@
 		duel_flash: 'loot_knight/sfx/duel_flash.wav',
 		sword_draw: 'loot_knight/sfx/sword_draw.wav',
 		sword_cut: 'loot_knight/sfx/sword_cut.wav',
+		// 12-19 a winning cell cut by the line's sword crescent (Hero Squad line_hit_knight)
+		line_hit_sword: 'loot_knight/sfx/line_hit_sword.wav',
 		duel_fall: 'loot_knight/sfx/duel_fall.wav',
 		duel_winner: 'loot_knight/sfx/duel_winner.m4a',
 		door_slide: 'loot_knight/sfx/door_slide.wav',

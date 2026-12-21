@@ -106,6 +106,7 @@
 		let settleAmount = 0;
 		let last = performance.now();
 		let shown = 1;
+		let holdSlow = 1;
 		let filtered = false;
         let quietSeconds=0;
 		// 11-27: when the figure gestures at rest it conducts the board — the symbols give a little dance (boardWave)
@@ -142,7 +143,10 @@
 			const conversion = stateGame.castConversion;
 			const posing = !frozen && !!conversion && (mounted.current()?.startsWith('trans_loop') ?? false);
 			// Hold the casting pose through the charge sequence so the arms lead each beat.
-			mounted.state.timeScale = posing ? 0 : speed;
+			// 2026-12-19: eased down to a slow drift instead of a hard freeze (timeScale 0 stopped the loop dead
+			// on the first card and restarted it at the end, a visible stop-start); 0.2 keeps the body alive.
+			holdSlow += ((posing ? 0.2 : 1) - holdSlow) * (1 - Math.exp(-dt * (posing ? 8 : 5)));
+			mounted.state.timeScale = speed * holdSlow;
 			mounted.conductConversion(posing ? conversion : null, now);
 			// the board it watches, and its reactions to the reveal (castSpine43 lookAt / react)
 			const focus = stateGame.castFocus;
@@ -260,10 +264,20 @@
 		const set = secondSet && has('trans_in_02') ? '_02' : '';
 		switch (kind) {
 			case 'transIn': {
+				// 2026-12-19 (task: back-to-back conversions made the figure stutter, every one restarting the
+				// wind-up): a figure still casting, or still answering the last conversion, flows straight on into
+				// the cast loop (blended) instead of snapping back to trans_in's first frame. Only a figure at
+				// rest winds up again.
+				const now = figure.current() ?? '';
+				targetAlpha = 1;
+				if (now.startsWith('trans_in') || now.startsWith('trans_loop') || now.startsWith('trans_out')) break;
+				if (now === 'trans_back' || now === 'convert_yes' || now === 'convert_no' || now === 'cheer') {
+					figure.play(`trans_loop${set}`, [], true);
+					break;
+				}
 				// the reference picks its second gesture on half the free-game conversions
 				secondSet = stateGame.gameType === 'freegame' && has('trans_in_02') && stateGame.spinRandom() < 0.5;
 				const s = secondSet ? '_02' : '';
-				targetAlpha = 1;
 				figure.play(`trans_in${s}`, [`trans_loop${s}`]);
 				break;
 			}

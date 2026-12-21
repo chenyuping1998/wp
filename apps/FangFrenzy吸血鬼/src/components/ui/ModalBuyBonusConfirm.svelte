@@ -57,7 +57,7 @@
 {/if}
 <style>
  .mummy-confirm-layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#fff}
- .confirm-shade{position:absolute;inset:0;border:0;background:#081115bd;backdrop-filter:blur(6px)}
+ .confirm-shade{position:absolute;inset:0;border:0;background:#081115d9}
  .mummy-confirm{position:relative;box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:22px;border:1px solid #8b7d9f;border-radius:12px;background:#2d213d;box-shadow:0 16px 48px #0009}
  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.mummy-confirm h2{margin:3px 0 0;color:#fff!important;font:800 24px/1.2 'Nunito','Segoe UI',Arial,sans-serif!important;letter-spacing:0;text-transform:none;text-shadow:none!important}
  .confirm-back{flex-shrink:0;min-width:36px;min-height:36px;border:0;background:transparent;color:#fff;font:400 28px/1 Arial;cursor:pointer}

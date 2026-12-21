@@ -24,6 +24,7 @@
 	import { SPIN_BUTTON_PRESS_Y } from '../../game/reelFxV1';
 	import { BUY_ICON } from '../../game/buyIcon';
 	import { Tween } from 'svelte/motion';
+	import { cubicOut } from 'svelte/easing';
 	import { MainContainer } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
 	import { Container, Graphics, Rectangle, Text } from 'pixi-svelte';
@@ -188,6 +189,38 @@
 	const SMALL_PRESS = 0x4a4a4a;
 	const SMALL_PRESS_ICON = 0x6b6233;
 	const SPIN_GREY = 0x6f6f6f;
+	// 2026-12-19: the spin arrow's hover colour. It was GOLD (0xcfe3e8, an icy
+	// near-white) on the white disc, so the arrow all but vanished under the
+	// cursor. The Count's crimson reads at once on white and stays dark.
+	const SPIN_HOVER = 0x9b1b30;
+
+	// ── spin press: squash and rebound, as Hero Squad / Loot Knight do ─────────
+	// down: the face shrinks to 0.9 in 55 ms; up: it overshoots to 1.045 and
+	// settles back to 1 (95 + 135 ms). The Space key plays the same rebound.
+	const spinScale = new Tween(1);
+	const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let spinPress = 0;
+	const reboundSpin = async () => {
+		const n = ++spinPress;
+		if (reduceMotion()) return spinScale.set(1, { duration: 0 });
+		await spinScale.set(1.045, { duration: 95, easing: cubicOut });
+		if (n === spinPress) await spinScale.set(1, { duration: 135, easing: cubicOut });
+	};
+	const spinDown = () => {
+		spinPress++;
+		pressed = 'spin';
+		if (!reduceMotion()) void spinScale.set(0.9, { duration: 55, easing: cubicOut });
+	};
+	const spinUp = () => {
+		if (pressed !== 'spin') return;
+		up();
+		void reboundSpin();
+	};
+	const spinKeyPulse = () => {
+		if (reduceMotion()) return;
+		void spinScale.set(0.92, { duration: 0 });
+		void reboundSpin();
+	};
 	const over = (k: string) => (e: { pointerType?: string }) => {
 		if (e.pointerType !== 'touch') hover = k;
 	};
@@ -798,7 +831,14 @@
 							}
 							onpress();
 						}}
-						<OnHotkey hotkey="Space" disabled={stateModal.modal !== null || (cannotAfford && !explains)} onpress={press} />
+						<OnHotkey
+							hotkey="Space"
+							disabled={stateModal.modal !== null || (cannotAfford && !explains)}
+							onpress={() => {
+								if (!dis) spinKeyPulse();
+								press();
+							}}
+						/>
 						<Container
 							x={SPIN.x}
 							y={SPIN.y + (pressed === 'spin' && !dis ? (SPIN.r * 2 * SPIN_BUTTON_PRESS_Y) / 158 : 0)}
@@ -807,15 +847,27 @@
 							onpointerover={over('spin')}
 							onpointerout={() => {
 								out();
-								up();
+								spinUp();
 							}}
-							onpointerdown={down('spin')}
+							onpointerdown={() => {
+								if (!dis) spinDown();
+							}}
+							onpointerupoutside={spinUp}
 							onpointerup={(e) => {
-								up();
+								spinUp();
 								if (e.pointerType === 'touch') hover = null;
 								if (!dis) press();
 							}}
 						>
+							<!-- full-size hit disc: the face below shrinks on press, the target must not -->
+							<Graphics
+								draw={(g: PixiGraphics) => {
+									g.clear();
+									g.circle(0, 0, SPIN.r);
+									g.fill({ color: 0x000000, alpha: 0.001 });
+								}}
+							/>
+							<Container eventMode="none" scale={spinScale.current}>
 							<Graphics
 								draw={(g: PixiGraphics) => {
 									g.clear();
@@ -830,7 +882,7 @@
 										g.clear();
 										const q = SPIN.r * 0.62;
 										g.roundRect(-q, -q, q * 2, q * 2, SPIN.r * 0.16);
-										g.fill({ color: hover === 'spin' ? GOLD : INK });
+										g.fill({ color: hover === 'spin' ? SPIN_HOVER : INK });
 										g.roundRect(-SPIN.r * 0.34, SPIN.r * 0.7, SPIN.r * 0.68, SPIN.r * 0.34, SPIN.r * 0.17);
 										g.fill({ color: INK });
 									}}
@@ -838,7 +890,7 @@
 								<Text
 									anchor={0.5}
 									text={stateBet.autoSpinsCounter === Infinity ? '∞' : String(stateBet.autoSpinsCounter)}
-									style={text(stateBet.autoSpinsCounter > 99 ? SPIN.r * 0.4 : SPIN.r * 0.52, hover === 'spin' ? INK : WHITE, '900')}
+									style={text(stateBet.autoSpinsCounter > 99 ? SPIN.r * 0.4 : SPIN.r * 0.52, WHITE, '900')}
 								/>
 								<Text y={SPIN.r * 0.87} anchor={0.5} text={autoRunSize} style={text(SPIN.r * 0.22, WHITE, '900')} />
 							{:else}
@@ -848,12 +900,13 @@
 											drawSpinIcon(
 												g,
 												SPIN.r * 0.54,
-												stopping || dis || pressed === 'spin' ? SPIN_GREY : hover === 'spin' ? GOLD : INK,
+												stopping || dis ? SPIN_GREY : hover === 'spin' || pressed === 'spin' ? SPIN_HOVER : INK,
 												autoPanel && !stopping,
 											)}
 									/>
 								</Container>
 							{/if}
+							</Container>
 						</Container>
 					{/snippet}
 				</ButtonBetProvider>

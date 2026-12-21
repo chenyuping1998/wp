@@ -94,7 +94,7 @@
 		TURBO: { x: -134, y: -372 },
 		AUTO: { x: -22, y: -330 },
 		SMALL_R: 38,
-		AUTOPANEL: { x: -540, y: -726 },
+		AUTOPANEL: { x: -540, y: -794 },
 		LBL: 20,
 		VAL: 32,
 		PAD: 20,
@@ -114,7 +114,7 @@
 		TURBO: { x: -156, y: -478 },
 		AUTO: { x: -26, y: -432 },
 		SMALL_R: 46,
-		AUTOPANEL: { x: -520, y: -830 },
+		AUTOPANEL: { x: -520, y: -898 },
 		LBL: 26,
 		VAL: 40,
 		PAD: 22,
@@ -560,9 +560,12 @@
 	}}
 />
 
-<!-- a click anywhere else closes the menu / autoplay panel -->
+<!-- a click anywhere else closes the menu / autoplay panel. The conditional
+     backdrop mounts after the persistent bar in Pixi, so keep it behind the
+     controls or it swallows the autoplay round picks and START (review 12-18). -->
 {#if stateUi.menuOpen || autoPanel}
 	<Rectangle
+		zIndex={-1}
 		eventMode="static"
 		alpha={0.001}
 		anchor={0.5}
@@ -966,7 +969,7 @@
 
 			<!-- autoplay rounds panel, above the spin cluster -->
 			{#if autoPanel}
-				{@const P = { ...G.AUTOPANEL, w: 488, h: 288 }}
+				{@const P = { ...G.AUTOPANEL, w: 488, h: 356 }}
 				<Container x={P.x} y={P.y} eventMode="static" alpha={panelFade}>
 					<Graphics
 						draw={(g: PixiGraphics) => {
@@ -1000,6 +1003,15 @@
 							<Text x={74} y={28} anchor={0.5} text={o} style={text(22, sel ? INK : WHITE)} />
 						</Container>
 					{/each}
+					<Container label="Autoplay start" x={16} y={284} eventMode="static" cursor="pointer"
+						onpointerover={over('autoStart')} onpointerout={out} onpointerup={startAuto}>
+						<Graphics draw={(g: PixiGraphics) => {
+							g.clear();
+							g.roundRect(0, 0, P.w - 32, 56, 8).fill({ color: hover === 'autoStart' ? WHITE : GOLD });
+						}} />
+						<Text x={(P.w - 32) / 2} y={28} anchor={0.5}
+							text={stateI18nDerived.translate('START AUTOPLAY')} style={text(22, INK)} />
+					</Container>
 				</Container>
 			{/if}
 		</Container>

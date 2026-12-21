@@ -169,16 +169,8 @@ export default {
 	symWinW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_win.webp', import.meta.url).href, preload: true },
 	symIdleW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_idle.webp', import.meta.url).href, preload: true },
 	// the royals' Blender acts (2026-11-23, acts_jade.py jade_low): the letter springs off its plate like a seal block
-	symWinL1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l1_win.webp', import.meta.url).href, preload: true },
-	symIdleL1: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l1_idle.webp', import.meta.url).href, preload: true },
-	symWinL2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l2_win.webp', import.meta.url).href, preload: true },
-	symIdleL2: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l2_idle.webp', import.meta.url).href, preload: true },
-	symWinL3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l3_win.webp', import.meta.url).href, preload: true },
-	symIdleL3: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l3_idle.webp', import.meta.url).href, preload: true },
-	symWinL4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l4_win.webp', import.meta.url).href, preload: true },
-	symIdleL4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l4_idle.webp', import.meta.url).href, preload: true },
-	symWinL5: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l5_win.webp', import.meta.url).href, preload: true },
-	symIdleL5: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/l5_idle.webp', import.meta.url).href, preload: true },
+	// 2026-12-19: the royals' shared Blender acts (symWinL1-5 / symIdleL1-5) are no longer loaded — each letter now
+	// plays its own act (components/JadeLetterAct.svelte); ten fewer 1920 px atlases in memory
 	symWinS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_win.webp', import.meta.url).href, preload: true },
 	symIdleS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_idle.webp', import.meta.url).href, preload: true },
 	gbSymbolPaper: {

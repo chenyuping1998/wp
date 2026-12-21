@@ -159,3 +159,109 @@
   - 結果是角色把盾舉在胸前，不再揮拳。
 - `--pack` 無損寫回圖集，並檢查其他 10 張沒有變。原圖集備份在 `D:/stake-tmp/lk-vid/driver_small.orig.webp`。
 - 重跑 `round2_cast.py` 之後，要再跑這支和 `raise_shield.py`。
+
+### 停輪獎圖動作改成英雄小隊做法（12-18）
+- 使用者：「目前盤面轉停之後獎圖都要演動態，像英雄小隊那樣子」。
+- 之前（12-17）一般獎圖要等轉輪回彈結束才播停輪畫格，而且只在遮罩內播。
+- 現在：
+  - 所有獎圖一落地就照落地時鐘播（`SymbolSprite.svelte` 的 `landKindOf`）。
+    - S、VS、KILL 播完整動作；
+    - 其他獎圖播 `STOP_ACTS`，Turbo 時播 `stopFast`。
+  - 停輪動作會延續到停輪後，畫格超出格子時搬到遮罩外（`landActStarted` 記錄 kind）。
+  - 只有盤面可見的列會演。
+- `bookEventHandlerMap` 停輪後改成等 `landActsDone()`（原本是 `waitForStopActs`），贏分線和特色演出會等最後一個停輪動作播完。
+- 舊的 compactStop 和 `runStop` 已拿掉。備份在 `D:/stake-tmp/lk-SymbolSprite.bak.svelte`。
+
+### 停輪小動作／中獎大動作（12-18）
+- 使用者：「高獎圖很少連線，很難看到演出；停輪沒得分也要演，但要跟得分做出區別（小動作跟大動作）」。
+- `symbolFrameAct.ts` 的 `STOP_ACTS`：
+  - H1–H5、L1–L4 落地時改播各自的**待機小動作**（10 張 idle 畫格，hold 減半，約 0.6 秒；Turbo 隔張播）；
+  - **中獎**仍播 13 張的完整大動作（`SymbolWinAnim`）。
+- S、VS、KILL 落地維持完整動作。W、礦車維持各自的 l 畫格。
+
+### 人物動作特效＋音效加強（12-18）
+- 使用者：「人物動作的音效跟動畫要再加強（動畫庫的效果可以拿來使用）」。
+- **特效**：`design/build_cast_fx.py` 從 `wp/library/pixelfx` 渲染（MIT），改成遊戲色票，輸出到 `fx/cast/`。
+  - `cast_slash`：用 `melee/sword-slash`，關掉刀尖星芒（在庫裡新增 `glint:false` 選項，預設行為不變）。
+  - `cast_landing`：用 `impacts/heavy-landing`。
+  - `PixelFigure.svelte` 的 `playFx`：
+    - 刀痕取代原本程式畫的刀光（cut beat）；
+    - 有 `land` 的 cue（大跳落地、小獎落下、跪下、備戰踏步）加揚塵，大小隨 land 強度；
+    - 15 fps 播放，縮放係數是 `FX_SCALE`。
+- **音效**：
+  - 人物音效全部提高 25%（`CUE_GAIN`）；
+  - 揮劍再疊 `sword_cut`，大跳落地、跪下再疊 `duel_fall`（`LAYERS`）。
+  - 魔王換成法杖音時不疊。
+- 未上機、沒人耳聽過。刀痕的位置和大小是照 beat 座標估的，上機後可能要調 `FX_SCALE`。
+- **第二輪（12-18「繼續加強音效動畫效果」）**：
+  - `cast_slam`：大獎落地（land=1）改播 pixelfx `impacts/ground-slam`，reach 72，每 3 格取 1 張，切掉開頭的星芒。
+  - `cast_clang`：pixelfx `impacts/parry`，切掉開頭星芒，播在盾牌那一拍（`SHIELD_FX`：大獎 10、小獎 10、站起 8）。
+  - 重落地（land ≥ 0.7）時人物左右震 1–2 個美術像素，持續約 130 ms（`shakeX`）。
+  - 音效疊層改成陣列：
+    - 起跳加 `sword_draw`、跳到頂加 `coin_shimmer`；
+    - 盾擊、舉拳加高音 `sword_cut`；
+    - 大獎落地再加 `duel_flash`。
+
+### 獎圖停輪動作看不到的根因（12-18）
+- 使用者：「獎圖的動態我還是沒看到，寶劍不是會拔起、書會翻頁嗎」。
+- **根因**：`ReelSymbol` 在回彈期間的 blur 是 0.3，而停輪動作在觸地那一刻就開始。`SymbolSprite` 原本「blur > 0.01 就停掉 land act」，所以每個停輪動作在第一格就被取消。改成只有轉輪再次轉動（blur ≥ 1）才停。
+- **小動作改版**：待機畫格只動 1–3 px，看不出來。`STOP_ACTS` 改播大動作的前 60%（到第 5 張）再倒回原位，停在頂點 8 格；Turbo 隔張播。
+  - 效果：寶劍拔起一半、書翻開一半、藥瓶軟木塞浮起，再回到原位。
+  - 中獎時仍播完整大動作。
+
+### Buy Bonus 一頁式（12-18）
+- 使用者：「buybonus 介面要一頁式，不要有滾輪上下拖拉」，之後補充：「應該是電腦螢幕的要一頁式，如果是小視窗才需要拖拉」。
+- `ModalBuyBonus.svelte`：
+  - 視窗寬 ≥ 1000 且高 ≥ 560（`DESKTOP`）時加上 `.one-page`：不捲動、不顯示捲動提示，整片由 `updateFit()` 等比縮小塞進畫面。
+  - 小於這個尺寸（彈出視窗、手機）維持原本的捲動和「往下捲」提示。
+
+### 得分連線：火把引信（12-19）
+- 使用者：「得分連線的效果做精緻一點，像英雄小隊那樣，從動畫庫找找」。
+- 英雄小隊是英雄的投射物飛過去，各款特效不能重複，所以本款改成地城火把：
+  - **引信火焰**：線頭是一簇火把火焰（pixelfx `fire/spirit-flame` 改火把色，`fx/line/line_flame`，30 張，15 fps），沿線跑；火焰底下留一顆熱炭點。原本的十字線頭拿掉。
+  - **格子火花**：火焰到達每個得分格時爆一團火花（pixelfx `impacts/hit-spark`，aim −1.4，`fx/line/line_spark`，12 張，30 fps），左右交替翻面。
+  - **音效**：每組的第一條線，每到一格播一聲短促、逐格升高的金屬聲（`sword_cut`，rate 1.5 起，每格 +0.1，音量 0.12）。
+- 產生方式寫在 `design/build_cast_fx.py`（`line_*` 輸出到 `fx/line/`）。
+- 大小 `FLAME_K` / `SPARK_K` 是估的。
+- 備份在 `D:/stake-tmp/lk-WinLines.bak.svelte`。
+
+### 得分連線改劍氣＋騎士揮劍（12-19，取代火把引信）
+- 使用者：火把效果不好，要「改成類似英雄小隊那樣的劍氣，得分時連線搭配角色揮劍」。
+- **素材**：`fx/line/` 改放英雄小隊的 `proj_knight`（劍氣弧）和 `hit_knight`（命中）原檔，key 是 `lkLineSlash` / `lkLineHit`；音效 `line_hit_sword.wav` 是英雄小隊的 `line_hit_knight`。火把素材已刪。
+- **WinLines**：劍氣沿線飛，朝向跟著線段；後面拖 3 個用線色上色的殘影（間隔 34 ms，透明度 0.55／0.35／0.2）；每個得分格在劍氣到達時播命中（24 fps、半尺寸），每組第一條線出一聲斬擊。原本的十字線頭拿掉。
+- **揮劍同步**：
+  - 連線出現時，騎士一律播小反應（第 4 張是揮劍），10× 以上的盤面也是；大獎慶祝仍由 setWin 之後接上。
+  - `PixelFigure` 在 `cast_swing` 那一拍寫 `stateGame.knightSwingAt`。`WinLines` 在 `lineSwingPending` 時等這一拍（最多 0.7 s）才放出第一組劍氣；重播不等。
+- svelte-check 多了 1 個 warning（0 error），還沒追是哪一行。
+- **12-19 劍氣從騎士手上飛出**（「劍氣改成從騎士手上飛出去」）：
+  - `PixelFigure` 揮劍（`cast_swing`）時，把小反應砍擊點（`KNIGHT_BEATS.small[8]`，依面向翻轉）轉成全域座標，寫進 `stateGame.knightSwingFrom`。容器實例用新的 `ParentRef.svelte` 取得。
+  - `WinLines` 等到揮劍後，第一組每條線各有一道劍氣（含殘影）從手上飛到該線第一格：240 ms，Turbo 150 ms，ease-out，配一聲 `sword_draw`。劍氣落地才開始沿線跑，第一格的命中剛好接在落地那一刻。
+  - 之後的組仍從格子出發。重播或沒等到揮劍時不飛。
+
+### 連線空格／劍氣不順／角色放慢（12-19）
+- 使用者截圖：連線時有一格整格變黑（卡片和獎圖都不見）；另外反映劍氣不順，角色動作要慢一點。
+- **空格**：本機 mock（`?mock=1&book=baseWin&skipLoading=1`，launch.json 的 `lootknight-dev`）沒重現出來。瀏覽器窗格在背景時 rAF 只有約 1 fps，量不到時序。
+  - 推測：12-18 修好停輪小動作以後，一般獎圖每次停輪都會在遮罩層和不遮罩層之間搬移。
+  - 處理：H/L 的停輪動作改成不抬層，只有 `LIFT_ON_LAND`（S/VS/KILL/W/CAR）會抬（`frameActLive.svelte.ts`、`SymbolSprite`、`ReelSymbol`）。
+  - **待上機確認。**
+- **劍氣**：
+  - `WinLineRunner` 進度從 smoothstep 改成等速。
+  - `WinLines.flightAt()` 把「從手飛到第一格」和「沿線」合成一段連續軌跡，從手飛出的時間依線速換算（140–320 ms），entry 歸零；殘影和朝向都從同一條軌跡往回取點。
+  - 劍氣不再 `roundPixels`（次像素移動比較順）。
+  - 等揮劍的上限改成 1.2 s。
+- **角色**：`Cast.svelte` 的 `CAST_RATE = 0.8`，側邊人物每張畫格停留時間加長 25%（含待機）。
+
+### 劍氣沿線不動、小獎黃色劍氣（12-19）
+- **得分線上看不到劍氣**：根因是 `WinLines` 的 `{@const now = performance.now()}` 沒有讀 `tick`，只會算一次，劍氣、殘影、命中都停在第一格。改成 `tick >= 0 ? performance.now() : 0`。火把版、劍氣版從一開始就有這個問題。
+- **小獎揮劍**（`small` 第 8 張）不再播 `lkCastSlash`，那道黃色劍氣原本留在騎士左下方。劍氣改由連線負責；大獎慶祝的兩刀仍保留。
+- **線的材質改照英雄小隊**（「線的材質可以參照英雄小隊」）：
+  - 墨色外框 4 點（0.92）、線色 2 點（滿色）、淺色中線 1 點（0.7）。
+  - 線跑完後不再淡到 54%，也不拿掉中線。
+  - 6 條以上同時出現時線寬 ×0.72。
+
+### 停輪動作放大放慢（12-19）
+- 使用者：「停輪的獎圖動態再大一點慢一點，書本翻頁、藥水塞子打開都要能看清楚」。
+- `STOP_ACTS` 改成一路演到大動作頂點的前一張（書全開、塞子彈起、劍拔出），上行每張 5 格、頂點停 30 格（0.5 s）、回程每張 4 格，全長約 1.3–1.4 s。Turbo 隔張播，頂點停 14 格。
+- `SymbolArt.actGrow`：停輪動作期間，圖會往頂點姿勢放大到 1.14 倍再收回。
+- `noteLandAct` 只有 S/VS/KILL/W/CAR 會擋後續（自動轉、按住空白鍵、中獎）；H/L 的停輪動作不擋，所以不會拖慢每一轉。
+- 備份在 `D:/stake-tmp/lk-symbolFrameAct.1219.bak.ts`、`lk-SymbolArt.1219.bak.svelte`。

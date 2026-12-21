@@ -130,9 +130,14 @@ const regionAttachments = (skeleton: Skeleton) => {
 // Chest, wrist, can hand x/y, free hand x/y. Root-space IK keeps
 // the elbows connected through the push, wrist lift and free-hand sweep.
 const CONVERSION_POSES: readonly (readonly number[])[] = [
-	[5, -12, -102, 16, 30, -18],
-	[-3, 20, 18, 96, -34, 29],
-	[7, 7, -38, -48, -120, 90],
+	// [leanIn, turnWrist, canX, canY, handX, handY]
+	// 2026-12-20 (user: during WILD conversions the arm beside the board came off the body): handX/handY moved the
+	// BACK hand — the one on the hip, beside the board — off the hip. (-120, 90) folded the elbow to ~119° and tore
+	// the sleeve from the hand; even the milder (30, -18) / (-34, 29) bent the arm into shapes the drawing does not
+	// hold. The back hand now stays where every authored clip keeps it; the can hand and the lean do the conducting.
+	[5, -12, -102, 16, 0, 0],
+	[-3, 20, 18, 96, 0, 0],
+	[7, 7, -38, -48, 0, 0],
 ];
 
 export class CastSpine43 {
@@ -213,6 +218,15 @@ export class CastSpine43 {
 			mix(`trans_loop${set}`, 'trans_back', 0.4);
 		}
 		mix('convert_no', 'convert_yes', 0.28);
+		// 2026-12-19 (task: each WILD conversion jolted the figure): every way INTO the cast used the 0.16 s default
+		// — idle → trans_in, trans_in → trans_loop, trans_loop → trans_out, and (CastAlchemy, back-to-back
+		// conversions) an answer or trans_back straight on into trans_loop. All blended now.
+		for (const set of ['', '_02']) {
+			for (const r of [...resting, ...acts, ...answers, 'trans_back']) mix(r, `trans_in${set}`, 0.3);
+			for (const r of [...answers, 'trans_back', 'cheer']) mix(r, `trans_loop${set}`, 0.38);
+			mix(`trans_in${set}`, `trans_loop${set}`, 0.24);
+			mix(`trans_loop${set}`, `trans_out${set}`, 0.22);
+		}
 		this.state = new AnimationState(stateData);
 		// round 21 (11-27, smoother motion): every crossfade eases in and out (smoothstep) instead of a
 		// linear blend — the outgoing pose lets go gently and the new one settles in, no visible kink at
@@ -457,13 +471,48 @@ export class CastSpine43 {
 
 	private conversionPose = [0, 0, 0, 0, 0, 0];
 	private conversionTarget = [0, 0, 0, 0, 0, 0];
+	/** 2026-12-19: the conducting pose carries from one converted card to the next (see conductConversion) */
+	private conductFrom = [0, 0, 0, 0, 0, 0];
+	private conductBase = [0, 0, 0, 0, 0, 0];
+	private conductKey = -1;
+	private conductFollow = 29;
 
+	/**
+	 * The hands leading the reveal, one card after another.
+	 *
+	 * 2026-12-19 (task: every WILD conversion made the figure stutter — the motion restarted on each card): each card
+	 * used to raise its gesture from zero and drop it back to zero (rise 32%, fall 68% of its own window), and the
+	 * three gestures took turns, so on a run of cards the arms flapped out and back to the body once per card. Now the
+	 * figure HOLDS a conducting pose for the whole run: each new card glides the hands from wherever they are to its
+	 * gesture (smoothstep, 0.24 s), the card's own beat is only an accent on top (+22% at 30% of its window, back to the
+	 * held pose, never to rest), and the arms come down once, slowly, when the reveal is over.
+	 */
 	conductConversion(cue: { gesture: number; at: number; duration: number } | null, now: number) {
-		const phase = cue ? Math.min(1, Math.max(0, (now - cue.at) / cue.duration)) : 0;
-		const rise = phase < 0.32 ? phase / 0.32 : (1 - phase) / 0.68;
-		const weight = rise * rise * (3 - 2 * rise);
-		const pose = cue ? CONVERSION_POSES[cue.gesture] : null;
-		for (let i = 0; i < this.conversionTarget.length; i++) this.conversionTarget[i] = (pose?.[i] ?? 0) * weight;
+		if (!cue) {
+			if (this.conductKey !== -1) {
+				this.conductKey = -1;
+				this.conductBase.fill(0);
+			}
+			this.conductFollow = 7;
+			this.conversionTarget.fill(0);
+			return;
+		}
+		if (cue.at !== this.conductKey) {
+			// a new card: glide on from the pose the hands are actually in
+			this.conductFrom = this.conductKey === -1 ? this.conversionPose.slice() : this.conductBase.slice();
+			this.conductKey = cue.at;
+		}
+		const g = Math.min(1, Math.max(0, (now - cue.at) / 240));
+		const glide = g * g * (3 - 2 * g);
+		const phase = Math.min(1, Math.max(0, (now - cue.at) / cue.duration));
+		const bump = phase < 0.3 ? phase / 0.3 : Math.max(0, 1 - (phase - 0.3) / 0.45);
+		const accent = 0.82 + 0.18 * bump * bump * (3 - 2 * bump); // peaks AT the pose, never past it
+		const pose = CONVERSION_POSES[cue.gesture];
+		for (let i = 0; i < this.conversionTarget.length; i++) {
+			this.conductBase[i] = this.conductFrom[i] + (pose[i] - this.conductFrom[i]) * glide;
+			this.conversionTarget[i] = this.conductBase[i] * accent;
+		}
+		this.conductFollow = 16;
 	}
 
 	private applyLook(dt: number) {
@@ -505,7 +554,7 @@ export class CastSpine43 {
 		const punch = beat(0.10, 0.38, 0.26);
 		const wrist = beat(0.15, 0.36, 0.27);
 		const rebound = beat(0.31, 0.22, 0.42);
-		const follow = 1 - Math.exp(-dt * 29);
+		const follow = 1 - Math.exp(-dt * this.conductFollow);
 		for (let i = 0; i < this.conversionPose.length; i++) {
 			this.conversionPose[i] += (this.conversionTarget[i] - this.conversionPose[i]) * follow;
 		}

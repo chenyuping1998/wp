@@ -53,6 +53,10 @@
 	const props: Props = $props();
 	// New framed illustrations act inside the card; the painted border stays still.
 	const framedArt=$derived(/^(?:hm[HL][1-4]|hm[WS]|waWH[1-4])$/.test(props.symbolInfo.assetKey));
+	// 2026-12-19: a framed card's landing is its Spine clip, 0.7 s now — the impact and then the card's own little act
+	// once the reel has settled (design/qa_symbols/spray_acts.mjs). The flat-art table keeps LAND_MS.
+	const SPINE_LAND_MS = 700;
+	const landMs = $derived(framedArt ? SPINE_LAND_MS : LAND_MS);
 
 	// How far into the dim we are, 0..1. 140ms is short enough to be part of the
 	// win's own impact rather than a separate fade.
@@ -203,7 +207,7 @@
 		const started = performance.now();
 		const tick = (now: number) => {
 			const t = now - started;
-			if (t >= LAND_MS) {
+			if (t >= landMs) {
 				// Land exactly on rest before reporting done: ReelSymbol flips the
 				// symbol to 'static' on this callback, and any residual transform
 				// would snap away in the following frame.

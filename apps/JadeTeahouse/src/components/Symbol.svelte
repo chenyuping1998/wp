@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Container, Sprite, getContextApp } from 'pixi-svelte';
 	import SymbolFlipWin, { hasFlipWin, hasIdleAct } from './SymbolFlipWin.svelte';
+	import JadeLetterAct from './JadeLetterAct.svelte';
 	import SackBadge from './SackBadge.svelte';
 
 	import SymbolSpine from './SymbolSpine.svelte';
@@ -117,6 +118,12 @@
 			y={0}
 			{oncomplete}
 		/>
+	{:else if idleAct && idleable && lowLetter}
+		<!-- 2026-12-19: each royal's own little act on its stop (and when the idle director picks it) -->
+		<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
+		{#key idleAct.id}
+			<JadeLetterAct letter={lowLetter} mode="land" oncomplete={() => (idleAct = null)} />
+		{/key}
 	{:else if idleAct && idleable && flipIdle}
 		{#key idleAct.id}
 			<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} idle oncomplete={() => (idleAct = null)} />
@@ -137,6 +144,10 @@
 				oncomplete={() => (idleAct = null)}
 			/>
 		{/key}
+	{:else if isWin && lowLetter}
+		<!-- 2026-12-19: the label stays put, the letter plays its own win gag (JadeLetterAct) -->
+		<Sprite anchor={0.5} key={symbolInfo.assetKey} width={SYMBOL_SIZE * symbolInfo.sizeRatios.width} height={SYMBOL_SIZE * symbolInfo.sizeRatios.height} />
+		<JadeLetterAct letter={lowLetter} mode="win" {oncomplete} />
 	{:else if isFlipWin}
 		<SymbolFlipWin {symbolInfo} symbolName={props.rawSymbol.name} showWinFrame={false} {oncomplete} />
 	{:else if isMeshWin}

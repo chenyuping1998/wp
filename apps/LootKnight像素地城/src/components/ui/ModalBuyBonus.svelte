@@ -86,6 +86,39 @@
 		return () => ro.disconnect();
 	});
 
+	// 12-18 使用者：「電腦螢幕的要一頁式，如果是小視窗才需要拖拉」. On a computer-sized window the menu never
+	// scrolls: it is laid out at its natural size and the whole panel is scaled down to fit. Small windows (the
+	// pop-outs, phones) keep the scroll and its cue above.
+	const DESKTOP = { width: 1000, height: 560 };
+	let fit = $state(1);
+	let desktop = $state(false);
+	const updateFit = () => {
+		desktop = window.innerWidth >= DESKTOP.width && window.innerHeight >= DESKTOP.height;
+		if (!root || !desktop) {
+			fit = 1;
+			return;
+		}
+		const w = root.offsetWidth;
+		const h = root.offsetHeight;
+		if (!w || !h) return;
+		fit = Math.min(1, (window.innerWidth * 0.97) / w, (window.innerHeight * 0.95) / h);
+	};
+	$effect(() => {
+		if (!root) return;
+		const node = root;
+		const ro = new ResizeObserver(() => {
+			updateFit();
+			updateMore();
+		});
+		ro.observe(node);
+		window.addEventListener('resize', updateFit);
+		requestAnimationFrame(updateFit);
+		return () => {
+			ro.disconnect();
+			window.removeEventListener('resize', updateFit);
+		};
+	});
+
 	const choose = (mode: string) => {
 		stateBonus.selectedBetModeKey = mode;
 		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
@@ -101,6 +134,8 @@
 			dir={rtl}
 			bind:this={root}
 			onscroll={updateMore}
+			class:one-page={desktop}
+			style:transform={desktop && fit < 1 ? `scale(${fit})` : undefined}
 			style:--panel={`url("${src('lkFramePanel')}")`}
 			style:--card={`url("${src('lkFrameCard')}")`}
 			style:--card-top={`url("${src('lkFrameCardTop')}")`}
@@ -184,6 +219,18 @@
 		image-rendering: pixelated;
 		color: var(--capo-bone);
 		font-family: var(--gb-body-font);
+	}
+
+	/* computer screens: one page, no scroll, scaled to fit by updateFit() */
+	.hm-buy.one-page {
+		max-height: none;
+		overflow: hidden;
+		transform-origin: center center;
+		flex-shrink: 0;
+
+		.more {
+			display: none;
+		}
 	}
 
 	header {

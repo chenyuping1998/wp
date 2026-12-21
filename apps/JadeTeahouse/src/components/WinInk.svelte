@@ -23,10 +23,20 @@
 	 *
 	 * No glow, no light, no particles (user, 11-22: the light on Putt was too heavy). Normal blending only; the
 	 * grain is in the texture, the shape (width, taper, pressure) in the mesh, rebuilt every frame (~300 vertices).
+	 *
+	 * 2026-12-19 (task: strengthen the ways presentation, unlike Spray Monkey's aerosol line or Swing Monkey's):
+	 * the scholar's marks round the gold —
+	 *   圈點        as the brush reaches a reel, every paying cell on it is ringed in vermilion (the red brush an
+	 *              editor circles key characters with): one tapered stroke, pressed at its start, lifting off thin,
+	 *              a little open, each ring starting at its own angle and slightly out of round
+	 *   落款蓋印    when the stroke has run dry, a small vermilion seal is pressed down at its tail: it comes in a
+	 *              little large and light, presses (squashes) into the paper, springs back, and rests a few degrees
+	 *              off square, its carved border and cross showing paper through the red
+	 * Thin lines, flat colour, normal blending; both dry and fade with the stroke they belong to.
 	 */
 	import { onMount } from 'svelte';
 	import { getContextApp, getContextParent } from 'pixi-svelte';
-	import { Container, MeshSimple, Texture } from 'pixi.js';
+	import { Container, Graphics, MeshSimple, Texture } from 'pixi.js';
 	import { stateBetDerived } from 'state-shared';
 	import { SYMBOL_SIZE, REEL_PADDING } from '../game/constants';
 
@@ -50,6 +60,10 @@
 	const SETTLE_AFTER_MS = 900;
 	const SAMPLES_PER_SPAN = 16;
 	const BRANCH_SAMPLES = 14;
+	const VERMILION = 0xc23a22;
+	const PAPER = 0xf4eacb;
+	const RING_MS = 320;
+	const SEAL_MS = 420;
 
 	type Pt = { x: number; y: number };
 	const cell = (reel: number, row: number): Pt => ({ x: S * (reel + REEL_PADDING), y: (row - 0.5) * S });
@@ -149,6 +163,10 @@
 		branches: { line: Line; from: number; to: number }[];
 		born: number;
 		fadeFrom: number | null;
+		/** the vermilion marks: a ring round each paying cell, the seal at the tail */
+		marks: Graphics;
+		rings: { c: Pt; node: number; seed: number; at: number | null }[];
+		seal: { at: number | null; p: Pt; seed: number };
 	};
 	let strokes: Stroke[] = [];
 
@@ -203,7 +221,59 @@
 				branches.push({ line, from: i ? nodeLen[i - 1] : 0, to: nodeLen[i] });
 			}
 		});
-		return { key: win.key, root, main, nodeLen, reels, branches, born: performance.now(), fadeFrom: null };
+		const marks = new Graphics();
+		root.addChild(marks);
+		const rings = win.positions.map((p) => ({
+			c: cell(p.reel, p.row),
+			node: nodeLen[reels.indexOf(p.reel)],
+			seed: ((p.reel * 7 + p.row * 13) % 11) / 11,
+			at: null as number | null,
+		}));
+		const seal = { at: null as number | null, p: { x: end.x - S * 0.04, y: end.y + S * 0.2 }, seed: (reels.length * 5 + chosen[0]) % 7 / 7 };
+		return { key: win.key, root, main, nodeLen, reels, branches, born: performance.now(), fadeFrom: null, marks, rings, seal };
+	}
+
+	/** a vermilion ring round a paying cell: one tapered stroke, pressed at its start, lifting off thin */
+	function ring(g: Graphics, c: Pt, seed: number, p: number, alpha: number) {
+		if (p <= 0 || alpha <= 0.01) return;
+		const full = Math.PI * 2 * 0.93;
+		const a0 = -2.3 + seed * 1.1;
+		const steps = 26;
+		const drawn = Math.max(1, Math.ceil(steps * p));
+		const at = (k: number) => {
+			const th = a0 + (full * k) / steps;
+			const r = S * 0.43 * (1 + 0.04 * Math.sin(3 * th + seed * 6)) * (1 - 0.05 * (k / steps));
+			return { x: c.x + Math.cos(th) * r, y: c.y + Math.sin(th) * r * 0.97 };
+		};
+		for (let k = 0; k < drawn; k++) {
+			const u = k / steps;
+			const a = at(k), b = at(Math.min(k + 1, steps * p));
+			const width = 3.6 * (0.35 + 0.65 * Math.min(1, u / 0.06 + 0.3)) * (1 - 0.72 * u);
+			g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width, color: VERMILION, alpha: alpha * 0.86, cap: 'round' });
+		}
+	}
+
+	/** the seal pressed at the stroke's tail */
+	function sealMark(g: Graphics, at: Pt, seed: number, age: number, alpha: number) {
+		if (age <= 0 || alpha <= 0.01) return;
+		const u = Math.min(1, age / SEAL_MS);
+		// comes in large and light, presses down (squashed), springs back, rests
+		const scale = u < 0.3 ? 1.35 - 0.47 * smooth(u / 0.3) : u < 0.55 ? 0.88 + 0.16 * smooth((u - 0.3) / 0.25) : 1.04 - 0.04 * smooth((u - 0.55) / 0.45);
+		const press = u < 0.3 ? smooth(u / 0.3) : 1;
+		const rot = ((-5 - seed * 4) * Math.PI) / 180;
+		const half = S * 0.1 * scale;
+		const cos = Math.cos(rot), sin = Math.sin(rot);
+		const P = (x: number, y: number) => [at.x + x * cos - y * sin, at.y + x * sin + y * cos];
+		const quad = (h: number, wob: number) => [
+			...P(-h + wob, -h), ...P(h, -h + wob * 0.6), ...P(h - wob * 0.4, h), ...P(-h, h - wob),
+		];
+		g.poly(quad(half, half * 0.06)).fill({ color: VERMILION, alpha: alpha * 0.9 * press });
+		// the carving: a border and a cross showing the paper through the red
+		const ink = alpha * 0.85 * press;
+		const ih = half * 0.72;
+		g.poly(quad(ih, 0)).stroke({ width: Math.max(1, half * 0.11), color: PAPER, alpha: ink });
+		g.moveTo(...(P(-ih, ih * 0.05) as [number, number])).lineTo(...(P(ih, -ih * 0.04) as [number, number])).stroke({ width: Math.max(1, half * 0.1), color: PAPER, alpha: ink });
+		g.moveTo(...(P(ih * 0.06, -ih) as [number, number])).lineTo(...(P(-ih * 0.03, ih) as [number, number])).stroke({ width: Math.max(1, half * 0.1), color: PAPER, alpha: ink });
 	}
 
 	onMount(() => {
@@ -235,6 +305,14 @@
 					const k = Math.max(0, Math.min(1, (head - b.from) / Math.max(1, b.to - b.from)));
 					shapeLine(b.line, easeOut(k) * b.line.total, settled * fade);
 				}
+				// the vermilion marks
+				s.marks.clear();
+				for (const r of s.rings) {
+					if (r.at === null && head >= r.node - S * 0.06) r.at = now;
+					if (r.at !== null) ring(s.marks, r.c, r.seed, easeOut(((now - r.at) * speed) / RING_MS), settled * fade);
+				}
+				if (s.seal.at === null && head >= s.main.total - 0.5) s.seal.at = now + 140 / speed;
+				if (s.seal.at !== null) sealMark(s.marks, s.seal.p, s.seal.seed, (now - s.seal.at) * speed, settled * fade);
 			}
 			const gone = strokes.filter((s) => s.fadeFrom !== null && (now - s.fadeFrom) * speed > FADE_MS);
 			for (const s of gone) s.root.destroy({ children: true });

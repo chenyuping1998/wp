@@ -9,7 +9,7 @@
     "storybook": "PUBLIC_CHROMATIC=true storybook dev -p 6065 public",
     "dev": "vite dev --host --port 3065",
     "check:refs": "node design/check_undefined_refs.mjs",
-    "build": "node design/check_undefined_refs.mjs && node design/check_assets_exist.mjs && node design/check_sprite_keys.mjs && python design/check_symbol_weight.py && node design/check_social_words.mjs && node design/check_symbol_motion.mjs && node design/check_reel_motion.mjs && node design/check_anticipation.mjs && node design/check_symbol_idle.mjs && node design/check_idle_breathe.mjs && node design/check_idle_sway.mjs && python design/check_source_art.py && node design/check_sounds.mjs && node design/check_reel_stop_sound.mjs && python design/check_wild_alchemy_audio.py && node design/run_local_tool.mjs svelte-check --threshold error --output human && node design/run_local_tool.mjs vite build",
+    "build": "node design/check_undefined_refs.mjs && node design/check_memory_budget.mjs && node design/check_assets_exist.mjs && node design/check_sprite_keys.mjs && python design/check_symbol_weight.py && node design/check_social_words.mjs && node design/check_symbol_motion.mjs && node design/check_reel_motion.mjs && node design/check_anticipation.mjs && node design/check_symbol_idle.mjs && node design/check_idle_breathe.mjs && node design/check_idle_sway.mjs && python design/check_source_art.py && node design/check_sounds.mjs && node design/check_reel_stop_sound.mjs && python design/check_wild_alchemy_audio.py && node design/run_local_tool.mjs svelte-check --threshold error --output human && node design/run_local_tool.mjs vite build",
     "preview": "vite preview",
     "check:assets": "node design/check_assets_exist.mjs",
     "check:keys": "node design/check_sprite_keys.mjs",

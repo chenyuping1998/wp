@@ -132,14 +132,7 @@ export default {
 	hsIdleHEROAfSheet: { type: 'sprites', src: new URL('../../assets/sprites/heroSquad/symbolFrames/sheets/hsIdleHEROAf.json', import.meta.url).href, preload: false }, // 12-12 pack_symbol_frames.py: 12 drawings, frames named hsIdleHEROAf1..hsIdleHEROAf12
 	// Hero Squad 12-11 second delivery (design/cels/build_hero_cels.py): §3-1 reactions, board heroes, bust idle,
 	// the badge wins, the free-game crest (landing, win) and its flips to the three owners
-	hsKnightWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_watch.json', import.meta.url).href, preload: false },
-	hsKnightWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_small.json', import.meta.url).href, preload: false },
-	hsKnightWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_big.json', import.meta.url).href, preload: false },
-	hsKnightWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_big_low.json', import.meta.url).href, preload: false },
 	// 12-13 third round (design/cels/build_hero_round3.py): kneel-down disappointment + stand-up (Loot Knight's set), idle flourish
-	hsKnightSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_sigh_kneel.json', import.meta.url).href, preload: false },
-	hsKnightStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_standup.json', import.meta.url).href, preload: false },
-	hsKnightFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_flourish.json', import.meta.url).href, preload: false },
 	hsfx_bg_campfire: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/fx/bg_campfire.json', import.meta.url).href, preload: true }, // 12-11 pixelfx (MIT), design/build_hero_fx.py
 	hsfx_bg_fireflies: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/fx/bg_fireflies.json', import.meta.url).href, preload: true }, // 12-11 pixelfx (MIT), design/build_hero_fx.py
 	hsfx_bg_leaves: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/fx/bg_leaves.json', import.meta.url).href, preload: true }, // 12-11 pixelfx (MIT), design/build_hero_fx.py
@@ -192,26 +185,12 @@ export default {
 	hsKnightBoardWalk: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/knight_walk.json', import.meta.url).href, preload: false },
 	hsKnightBoardLevelup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/knight_levelup.json', import.meta.url).href, preload: false },
 	hsKnightBustIdle: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/bust/knight_idle.json', import.meta.url).href, preload: false },
-	hsMageWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_watch.json', import.meta.url).href, preload: false },
-	hsMageWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_small.json', import.meta.url).href, preload: false },
-	hsMageWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_big.json', import.meta.url).href, preload: false },
-	hsMageWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_big_low.json', import.meta.url).href, preload: false },
 	// 12-13 third round (design/cels/build_hero_round3.py): kneel-down disappointment + stand-up (Loot Knight's set), idle flourish
-	hsMageSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_sigh_kneel.json', import.meta.url).href, preload: false },
-	hsMageStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_standup.json', import.meta.url).href, preload: false },
-	hsMageFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_flourish.json', import.meta.url).href, preload: false },
 	hsMageBoardIdle: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/mage_idle.json', import.meta.url).href, preload: false },
 	hsMageBoardWalk: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/mage_walk.json', import.meta.url).href, preload: false },
 	hsMageBoardLevelup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/mage_levelup.json', import.meta.url).href, preload: false },
 	hsMageBustIdle: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/bust/mage_idle.json', import.meta.url).href, preload: false },
-	hsArcherWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_watch.json', import.meta.url).href, preload: false },
-	hsArcherWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_small.json', import.meta.url).href, preload: false },
-	hsArcherWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_big.json', import.meta.url).href, preload: false },
-	hsArcherWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_big_low.json', import.meta.url).href, preload: false },
 	// 12-13 third round (design/cels/build_hero_round3.py): kneel-down disappointment + stand-up (Loot Knight's set), idle flourish
-	hsArcherSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_sigh_kneel.json', import.meta.url).href, preload: false },
-	hsArcherStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_standup.json', import.meta.url).href, preload: false },
-	hsArcherFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_flourish.json', import.meta.url).href, preload: false },
 	hsArcherBoardIdle: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/archer_idle.json', import.meta.url).href, preload: false },
 	hsArcherBoardWalk: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/archer_walk.json', import.meta.url).href, preload: false },
 	hsArcherBoardLevelup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/board/archer_levelup.json', import.meta.url).href, preload: false },
@@ -238,4 +217,40 @@ export default {
 	hsHEROMfSheet: { type: 'sprites', src: new URL('../../assets/sprites/heroSquad/symbolFrames/sheets/hsHEROMf.json', import.meta.url).href, preload: false }, // 12-12 pack_symbol_frames.py: 11 drawings, frames named hsHEROMf1..hsHEROMf11
 	hsHEROAfSheet: { type: 'sprites', src: new URL('../../assets/sprites/heroSquad/symbolFrames/sheets/hsHEROAf.json', import.meta.url).href, preload: false }, // 12-12 pack_symbol_frames.py: 11 drawings, frames named hsHEROAf1..hsHEROAf11
 	...assetsBounty,
+} as const;
+
+/**
+ * The side hero's body sheets (castbig, 7 per hero, ~23 MB decoded each hero). 2026-12-19 (Engine: iPhone 12
+ * crashed during Free Spins): only the PICKED hero's set is in memory — game/heroBodySheets.svelte.ts loads it into
+ * loadedAssets and unloads the other two. They are not in the default registry, so AssetsLoader never loads them.
+ * The Skill sheets stay in the registry: the pick cards play all three.
+ */
+export const HERO_BODY_SHEETS = {
+	knight: {
+		hsKnightWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_watch.json', import.meta.url).href },
+		hsKnightWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_small.json', import.meta.url).href },
+		hsKnightWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_big.json', import.meta.url).href },
+		hsKnightWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_win_big_low.json', import.meta.url).href },
+		hsKnightSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_sigh_kneel.json', import.meta.url).href },
+		hsKnightStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_standup.json', import.meta.url).href },
+		hsKnightFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/knight_flourish.json', import.meta.url).href },
+	},
+	mage: {
+		hsMageWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_watch.json', import.meta.url).href },
+		hsMageWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_small.json', import.meta.url).href },
+		hsMageWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_big.json', import.meta.url).href },
+		hsMageWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_win_big_low.json', import.meta.url).href },
+		hsMageSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_sigh_kneel.json', import.meta.url).href },
+		hsMageStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_standup.json', import.meta.url).href },
+		hsMageFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/mage_flourish.json', import.meta.url).href },
+	},
+	archer: {
+		hsArcherWatch: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_watch.json', import.meta.url).href },
+		hsArcherWinSmall: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_small.json', import.meta.url).href },
+		hsArcherWinBig: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_big.json', import.meta.url).href },
+		hsArcherWinBigLow: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_win_big_low.json', import.meta.url).href },
+		hsArcherSighKneel: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_sigh_kneel.json', import.meta.url).href },
+		hsArcherStandup: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_standup.json', import.meta.url).href },
+		hsArcherFlourish: { type: 'spriteSheet', src: new URL('../../assets/sprites/heroSquad/castbig/archer_flourish.json', import.meta.url).href },
+	},
 } as const;

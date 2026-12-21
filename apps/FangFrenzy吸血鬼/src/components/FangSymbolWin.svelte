@@ -62,6 +62,21 @@
 		return light[frame] ? { texture: light[frame], alpha: returning ? .23 : .40 } : null;
 	});
 
+	// 2026-12-19: the landing's size is authored in the clip itself now (build_fang_spine_wins.mjs landClip, round 2:
+	// a visible hop after the reel settles, well under the win). A first pass blended it to 55% here, which on top of
+	// an already tiny clip left 1-2 px of motion - invisible. Kept as a knob at full.
+	const LAND_MIX = 1;
+	const mix = $derived(props.landing && props.symbolName !== 'S' ? LAND_MIX : 1);
+	// 2026-12-19 (user: when a Scatter lands, give it a faint light with the hit so it stands out): a soft warm
+	// back-light swells with the impact and fades over the landing. Behind the symbol, additive, no ring or sparkle.
+	const scatterGlow = $derived.by(() => {
+		if (!props.landing || props.symbolName !== 'S') return 0;
+		const t = age / duration;
+		const rise = Math.min(1, t / .1);
+		const fall = t < .25 ? 1 : Math.max(0, 1 - (t - .25) / .75);
+		return rise * fall * fall;
+	});
+
 	onMount(() => {
 		const preference = matchMedia('(prefers-reduced-motion: reduce)');
 		const updatePreference = () => { reduced = preference.matches; };
@@ -92,6 +107,12 @@
 	});
 </script>
 
+{#if scatterGlow > .01}
+	<Sprite key="fxGlow" anchor={.5} width={width * 1.55} height={height * 1.4} tint={0xffc46b}
+		alpha={.5 * scatterGlow} blendMode="add" />
+	<Sprite key="fxGlow" anchor={.5} width={width * .95} height={height * .85} tint={0xfff0c8}
+		alpha={.28 * scatterGlow} blendMode="add" />
+{/if}
 {#if pulse}
 	<BaseSprite texture={pulse.texture} anchor={.5} width={width * 1.45} height={height * .83}
 		y={height * .22} tint={tone.color} alpha={pulse.alpha} blendMode="add" />
@@ -101,7 +122,7 @@
 	{#if !reduced}
 		<SpineProvider {key} {width} {height} alpha={weight} autoUpdate={false}>
 			{#key animation}
-				<FangWinPose {animation} time={phase * clipDuration} />
+				<FangWinPose {animation} time={phase * clipDuration} {mix} />
 			{/key}
 		</SpineProvider>
 	{/if}

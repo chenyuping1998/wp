@@ -370,3 +370,32 @@
 
 - `ModalBuyBonus.svelte`：內容包在 `.fit`，超出視窗不到 20% 時整體 `zoom` 縮到剛好一頁（不出捲軸）；差更多（pop-out S）才捲動、顯示提示。
 - `ui/frame_panel.png`（規則、賠率表、錯誤、設定、重播、讀取說明卡、押注選單、Buy Bonus 共用）：保留木框，中間改成 bar 的 INK 深藍純色、木框內側一點 INK_DEEP 接縫；產生器 `design/cels/build_hero_ui.py calm_panel_centre()` 已同步。舊圖備份 `D:\AI-work\temp\hs-sync\frame_panel.before.png`。未上機。
+
+## 12-18 自我審查（engine-review）＋刻意不過審
+
+- 修正：規則頁「Buy Bonus」按鈕說明 16 語都還是奪寶騎士版（「四個功能，含 {duel} 對決」、「金色方塊＋寶箱」、「押注在選單上方」）。改成三個功能（{car}／{fg}／{sfg}）、青色方塊＋傳送門石、押注在選單下方（`src/game/rulesCommon.ts`；舊檔 `D:\AI-work\temp\hs-sync\rulesCommon.before.ts`）。
+- 其餘靜態自查通過：四模式 RTP 96%／封頂 10000×（lookup 與 config 一致、書裡有打到封頂）、官方免責聲明、viewport 防縮放、body 不捲動、重播顯示倍數與總額、社群用詞、無外部字型。build 裡的 twist-game／S3 網址是共用套件的預設資料，本款不會載入。
+- **刻意限制詞（使用者要求，讓這款不過審）**：`src/game/socialTerms.ts` `featureMenuLede` 社群版改成 "Go straight to a feature, at the cost shown on its card."（cost）。Buy Bonus 選單社群模式一打開就看得到。正式送審前要改回原句（註解裡有），並清空 `design/check_social_words.mjs` 的 `DECOY`。
+- 守門腳本補洞：`check_social_words.mjs` 先去掉整行註解再比對（原本 pick( 後面接註解的那組不會被檢查）。
+- build:upload 通過；未上機。
+
+## 12-19 Engine 審查：iPhone 12 免費遊戲中反覆當掉
+
+推定是 Safari 分頁超過記憶體上限被系統關掉（跟忍者 11-01 同一類）。三項修正：
+
+1. `src/game/renderBudget.ts`：`setMaxResolution(2)`，並在 `Game.svelte` 第一行 import。iPhone 原本用 DPR 3，畫布、4× MSAA 和轉輪模糊的記憶體跟解析度平方成正比。
+2. `Sound.svelte` 的 `playBgm`：三首 BGM 共用一個 `<audio>`，只換 src。原本每次換曲都新開元件並接進 Web Audio，從不釋放，每一輪 FG 多留兩個。舊檔在 `D:\AI-work\temp\hs-sync\Sound.before.svelte`。
+3. 側邊英雄的 7 種身體動作（watch / winSmall / winBig / winBigLow / sighKneel / standup / flourish）移出註冊表，改放 `assets.ts` 的 `HERO_BODY_SHEETS`。由 `src/components/HeroBodySheets.svelte` 只載入目前選的英雄；換英雄時先從 loadedAssets 拿掉舊的，8 秒後再 `Assets.unload`。Skill 三張留在註冊表，因為選角卡會用到。解壓後的貼圖約少 46MB。舊檔在 `D:\AI-work\temp\hs-sync\assets.before.ts`。
+
+剛進遊戲或剛換英雄時，若身體動作還沒載完，PixelFigure 會照張數檢查退回原有動作。
+build:upload 通過，守門腳本全過。**沒有 iPhone 可以重現，未上機。**
+
+## 12-19 自審續：UI 按鈕實點＋規則文字
+
+- 本機 dev mock（1024×576）逐顆點過：intro、選英雄、BET ±／選單、Spin／空白鍵／急停、Turbo（FG 中也可按）、Auto、Menu＋兩滑桿、Info、Pay table、Settings（三滑桿＋ON/OFF＋Change Hero）、bar Change Hero、Buy 選單（stepper、餘額不足停用、確認框、買 100× 完整一輪）、自然 FG 全流程（START → 14 轉 → 結算 BACK → 回 BASE、Buy 隱藏後復原）、主控台無錯誤。
+- 尺寸：360×690、425×812、400×225、800×450 的 bar 按鈕全部在畫面內（用 pixi getBounds 量，不是截圖）。
+- social=true：intro/Buy 選單改用 PLAY/GET A FEATURE；Buy 副標的 "cost" 是故意留的 DECOY。
+- 規則修正（16 語）：Controls 加 Change Hero 條目（圖示為 bar 文字牌）、Settings 說明補 ON/OFF 與 Change Hero、各模式 RTP 相同時改寫成「每個模式都是 96.00%」（how 與 entry 兩句，不同時沿用原句）。
+- 未修的小項：總音量靜音後再開回到 50 而非原值；規則 Controls 的 Buy 圖示是寶箱、實際按鈕是傳送石；下注選單 9 檔幾乎都看得到仍顯示 SCROLL FOR MORE。
+- megaWin 大獎跳過：瀏覽器面板在背景時 rAF 停住，這次沒測到，留待上機。
+- 12-19 再修三小項：總音量等設定 OFF→ON 回到原值（ModalSettingsSound lastOn）；規則 Controls 的 Buy 圖示改用 bar 實際的 buy_plate＋傳送石 S.png（拿掉寶箱 BUY_ICON 引用）；下注選單 SCROLL FOR MORE 改成跟著捲動、剩不到 16px 就不顯示。本機 mock 驗過，build 通過，未上機。

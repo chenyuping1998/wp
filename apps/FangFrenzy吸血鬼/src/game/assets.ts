@@ -1,4 +1,7 @@
-﻿export default {
+﻿import { liteForHandhelds } from './liteTextures';
+
+// liteForHandhelds: phones/tablets load half-size copies (see liteTextures.ts)
+export default liteForHandhelds({
 
 
 	fangHaze: { type: 'sprite', src: new URL('../../assets/sprites/fangBackground/haze.png', import.meta.url).href, preload: true },
@@ -166,9 +169,6 @@
  mummyFlameHold1:{type:'sprite',src:new URL('../../assets/sprites/mummyBackground/flame_hold_1.webp',import.meta.url).href,preload: false},
  mummyBuyIcon: {type:'sprite',src:new URL('../../assets/sprites/fangUi/buy_icon.png',import.meta.url).href,preload:true},
  gbH3Glow: {type:'sprite',src:new URL('../../assets/sprites/mummySymbols/h3_glow.webp',import.meta.url).href,preload: false},
- mummyHoldProps: {type:'sprite',src:new URL('../../assets/sprites/mummyBackground/bg_holdandspin_props.webp',import.meta.url).href,preload: false},
- mummyFeatureProps: {type:'sprite',src:new URL('../../assets/sprites/mummyBackground/bg_feature_props.webp',import.meta.url).href,preload: false},
- mummyBaseProps: {type:'sprite',src:new URL('../../assets/sprites/mummyBackground/bg_base_torches.webp',import.meta.url).href,preload: false},
  mummyRays: {type:'sprite',src:new URL('../../assets/sprites/fangUi/moon_light.png',import.meta.url).href,preload:true},
  mummyLevelUp: {type:'sprite',src:new URL('../../assets/sprites/fangUi/moon_level_up_v2.webp',import.meta.url).href,preload:true},
  mummySunTitle: {type:'sprite',src:new URL('../../assets/sprites/fangUi/moon_title_v2.webp',import.meta.url).href,preload:true},
@@ -244,61 +244,6 @@
 	symIdleH4: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/h4_idle.webp', import.meta.url).href, preload: false },
 	symIdleW: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/w_idle.webp', import.meta.url).href, preload: false },
 	symIdleS: { type: 'sprite', src: new URL('../../assets/sprites/symbolActs/s_idle.webp', import.meta.url).href, preload: false },
-	symWinH1: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/h1_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinH2: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/h2_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinH3: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/h3_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinH4: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/h4_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinW: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/w_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinS: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/s_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinL1: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/l1_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinL2: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/l2_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinL3: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/l3_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinL4: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/l4_win.webp', import.meta.url).href,
-		preload: true,
-	},
-	symWinL5: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/symbolActs/l5_win.webp', import.meta.url).href,
-		preload: true,
-	},
 	// the Count's bat burst (wp/tools/blender-fx/render_bats.py)
 	countBats: {
 		type: 'sprite',
@@ -306,36 +251,6 @@
 		preload: true,
 	},
 	// the win line, rendered in Blender (wp/tools/winline-fx): white core over a tintable glow
-	winFxBeamCore: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/beam_core.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
-	winFxBeamGlow: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/beam_glow.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
-	winFxStrikeCore: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/strike_core.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
-	winFxStrikeGlow: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/strike_glow.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
-	winFxOrbCore: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/orb_core.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
-	winFxOrbGlow: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/winFx/orb_glow.webp', import.meta.url).href,
-		preload: false, // 12-12: the line is FangMoonThread now
-	},
 	winFxBloom: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/winFx/bloom_glow.webp', import.meta.url).href,
@@ -808,11 +723,6 @@
 		src: new URL('../../assets/sprites/fangBackground/bg_feature_far_v1.png', import.meta.url).href,
 		preload: true,
 	},
-	gbBgHoldAndSpin: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/fangBackground/bg_holdandspin_far_v2.png', import.meta.url).href,
-		preload: true,
-	},
 	anticipation: {
 		type: 'spine',
 		src: {
@@ -841,4 +751,4 @@
 		type: 'spriteSheet',
 		src: new URL('../../assets/sprites/fangUi/coins.json', import.meta.url).href,
 	},
-} as const;
+} as const);

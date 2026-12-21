@@ -34,6 +34,11 @@ a sound pack is not). Renders live in `design/source/fang_audio_v3/lumina/`; eve
 | fang-owl | owl-double-hoot | outdoor_open 0.35 | amb_owl |
 | fang-wolf | wolf-howl-behind-the-treeline | pitchShift -1, outdoor_open 0.4 | amb_wolf |
 | fang-far-thunder | distant-rolling-thunder | pitchShift -1, outdoor_open 0.3 | amb_thunder |
+| fang-raven | raven-caw | pitchShift -3, cavern 0.4 | amb_raven |
+| fang-steps-above | wood-planks-slow-stalking-approach | pitchShift -2, hallway 0.45 (low-passed 900 Hz in build) | amb_steps |
+| fang-door-far | room-door-slam | pitchShift -4, cavern 0.55 (low-passed 1.4 kHz in build) | amb_door |
+| fang-beam-creak | barn-timber-creak | pitchShift -3, hallway 0.35 | amb_creak |
+| fang-heartbeat | low-health-heartbeat-loop | pitchShift -2, small_room 0.15 | amb_heart |
 
 Kenney (CC0, kenney.nl) files used the same day, copied into `design/source/fang_audio_v3/raw/`: impact-sounds
 impactWood_heavy_002 / impactWood_light_001, _003 / impactGlass_light_002, _004; rpg-audio cloth1, cloth3, clothBelt2;

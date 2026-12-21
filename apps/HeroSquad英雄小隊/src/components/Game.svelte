@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../game/renderBudget';
 	import { GAME_FONT, TITLE_FONT, TITLE_FONT_WEIGHT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { onMount } from 'svelte';
 
@@ -30,6 +31,7 @@
 	import CornerLogo from './CornerLogo.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import Cast from './Cast.svelte';
+	import HeroBodySheets from './HeroBodySheets.svelte';
 	import BoardFrame from './BoardFrame.svelte';
 	import Board from './Board.svelte';
 	import ReelDust from './ReelDust.svelte';
@@ -138,6 +140,8 @@
 		<Container label="spin-cast" x={canvasCentre.x} y={canvasCentre.y} pivot={canvasCentre} scale={spinZoom}>
 			<Cast />
 		</Container>
+		<!-- only the picked hero's body sheets stay in memory (iPhone 12 FG crash, 2026-12-19) -->
+		<HeroBodySheets />
 
 		<MainContainer>
 			<Container label="spin-housing" x={spinBoard.x} y={spinBoard.y + reelRecoil} pivot={spinBoard} scale={spinZoom}>

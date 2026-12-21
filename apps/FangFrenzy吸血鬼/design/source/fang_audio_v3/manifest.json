@@ -76,147 +76,6 @@
   "source_file": "design/source/fang_audio_v3/masters/spin.wav"
  },
  {
-  "file": "reel_stop_1.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.32,
-  "recordings": [
-   "bass",
-   "harpsi",
-   "metal2",
-   "wood1",
-   "wood3"
-  ],
-  "sha256": "d2c59068b1af49e3567f63185e3d4a08606d0f4cb828ec7fa6f5f20b4f09d951",
-  "source_file": "design/source/fang_audio_v3/masters/reel_stop_1.wav"
- },
- {
-  "file": "reel_stop_2.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.32,
-  "recordings": [
-   "bass",
-   "harpsi",
-   "metal2",
-   "wood1",
-   "wood3"
-  ],
-  "sha256": "24617b8a684768d7cacd73e0ecf9d07090b16ae88c28a477bdd58f792518a7da",
-  "source_file": "design/source/fang_audio_v3/masters/reel_stop_2.wav"
- },
- {
-  "file": "reel_stop_3.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.32,
-  "recordings": [
-   "bass",
-   "harpsi",
-   "metal2",
-   "wood1",
-   "wood3"
-  ],
-  "sha256": "e0e6a4268a2373e12231b4ae76328e671ac75104ab281449d995c913215a782b",
-  "source_file": "design/source/fang_audio_v3/masters/reel_stop_3.wav"
- },
- {
-  "file": "reel_stop_4.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.32,
-  "recordings": [
-   "bass",
-   "harpsi",
-   "metal2",
-   "wood1",
-   "wood3"
-  ],
-  "sha256": "4c2a4b7421590223b5a5f57bd084a28402b791c778d7a52cce26b8e2d0a25128",
-  "source_file": "design/source/fang_audio_v3/masters/reel_stop_4.wav"
- },
- {
-  "file": "reel_stop_5.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.32,
-  "recordings": [
-   "bass",
-   "harpsi",
-   "metal2",
-   "wood1",
-   "wood3"
-  ],
-  "sha256": "4857955fa1d44ebc91f6bd2ef1eacf0663e33eca42964c50d62d5017175dad77",
-  "source_file": "design/source/fang_audio_v3/masters/reel_stop_5.wav"
- },
- {
-  "file": "scatter_1.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.77,
-  "recordings": [
-   "chime",
-   "harpsi",
-   "pluck"
-  ],
-  "sha256": "faca5fd83c989b105d20fb8b6e03098007423cb99ae9256d561f4e5e92f13e85",
-  "source_file": "design/source/fang_audio_v3/masters/scatter_1.wav"
- },
- {
-  "file": "scatter_2.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.84,
-  "recordings": [
-   "chime",
-   "harpsi",
-   "pluck"
-  ],
-  "sha256": "09033a905a403d0ff4d45f459ad239135c4ad59e985e852b5aa21dadc8f6e898",
-  "source_file": "design/source/fang_audio_v3/masters/scatter_2.wav"
- },
- {
-  "file": "scatter_3.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.91,
-  "recordings": [
-   "chime",
-   "harpsi",
-   "pluck"
-  ],
-  "sha256": "047703d2b7a35d5c0a4c313d75ac54466a325a7ab234d63d11c3508b03f7494a",
-  "source_file": "design/source/fang_audio_v3/masters/scatter_3.wav"
- },
- {
-  "file": "scatter_4.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 0.98,
-  "recordings": [
-   "chime",
-   "harpsi",
-   "pluck"
-  ],
-  "sha256": "c63c0f55a3ca10177e855e3e722aa9d7b14390aea445c2f9c5720972efd25aaa",
-  "source_file": "design/source/fang_audio_v3/masters/scatter_4.wav"
- },
- {
-  "file": "scatter_5.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 1.05,
-  "recordings": [
-   "chime",
-   "fcymb",
-   "harpsi",
-   "pluck"
-  ],
-  "sha256": "c356cb5bc8ab3c1529c6dec72029734f8d5979dce56cd3b2fb6f4b97beb4b555",
-  "source_file": "design/source/fang_audio_v3/masters/scatter_5.wav"
- },
- {
   "file": "win_small.ogg",
   "loop": false,
   "bgm": false,
@@ -1047,51 +906,6 @@
   "source_file": "design/source/fang_audio_v3/masters/count_tremble.wav"
  },
  {
-  "file": "amb_bed.ogg",
-  "loop": true,
-  "bgm": false,
-  "seconds": 14.4,
-  "recordings": [
-   "hearth",
-   "rain"
-  ],
-  "sha256": "8f1cab3f056a560078a6ed3e76c4e76d9452a6bcf01588039d431d90e14f6318",
-  "source_file": "design/source/fang_audio_v3/masters/amb_bed.wav"
- },
- {
-  "file": "amb_owl.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 2.1,
-  "recordings": [
-   "owl"
-  ],
-  "sha256": "ffcc11660216d12c1225df231a0cee407c2f9ed06655f99d28e07d8e7e93641f",
-  "source_file": "design/source/fang_audio_v3/masters/amb_owl.wav"
- },
- {
-  "file": "amb_wolf.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 3.3,
-  "recordings": [
-   "wolf"
-  ],
-  "sha256": "ef78e734860704a7492e0f46bc90711fb436f2d4e3360f009b04de4e3a1b74b2",
-  "source_file": "design/source/fang_audio_v3/masters/amb_wolf.wav"
- },
- {
-  "file": "amb_thunder.ogg",
-  "loop": false,
-  "bgm": false,
-  "seconds": 4.0,
-  "recordings": [
-   "farthunder"
-  ],
-  "sha256": "7c3b51516e72b58b06fc2c5b0b393c216dfa60c058e004560cdf6a44c9815436",
-  "source_file": "design/source/fang_audio_v3/masters/amb_thunder.wav"
- },
- {
   "file": "bg_bat.ogg",
   "loop": false,
   "bgm": false,
@@ -1261,5 +1075,279 @@
   ],
   "sha256": "c9e80ac93bdb9c7cefa4a542b01e37621aa54576c45aaeb9c7e299220c8e288e",
   "source_file": "design/source/fang_audio_v3/masters/count_rub.wav"
+ },
+ {
+  "file": "reel_stop_1.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.32,
+  "recordings": [
+   "bass",
+   "bdrum",
+   "wood1",
+   "wood3"
+  ],
+  "sha256": "fb2edb27497eb86a6797dcc517768fdf58ff4d26eaa6b68d4145b1751ba4cfab",
+  "source_file": "design/source/fang_audio_v3/masters/reel_stop_1.wav"
+ },
+ {
+  "file": "reel_stop_2.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.32,
+  "recordings": [
+   "bass",
+   "bdrum",
+   "wood1",
+   "wood3"
+  ],
+  "sha256": "9bbff6dc44893ca76a5baa2d562616ba58b6c1537719c7154208dee07bb97b7b",
+  "source_file": "design/source/fang_audio_v3/masters/reel_stop_2.wav"
+ },
+ {
+  "file": "reel_stop_3.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.32,
+  "recordings": [
+   "bass",
+   "bdrum",
+   "wood1",
+   "wood3"
+  ],
+  "sha256": "83af5e87efd8599984739a62f105f91c9c0d1d411a9fb7cba4391f224a761b5c",
+  "source_file": "design/source/fang_audio_v3/masters/reel_stop_3.wav"
+ },
+ {
+  "file": "reel_stop_4.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.32,
+  "recordings": [
+   "bass",
+   "bdrum",
+   "wood1",
+   "wood3"
+  ],
+  "sha256": "8607914945818352978b21aac38ad1e7e0db094deb8dea14df8c97b26601ac74",
+  "source_file": "design/source/fang_audio_v3/masters/reel_stop_4.wav"
+ },
+ {
+  "file": "reel_stop_5.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.32,
+  "recordings": [
+   "bass",
+   "bdrum",
+   "wood1",
+   "wood3"
+  ],
+  "sha256": "f768724bb8678686ad9368eb5e3554985c9b22f120c410598eb5dc1134b97d63",
+  "source_file": "design/source/fang_audio_v3/masters/reel_stop_5.wav"
+ },
+ {
+  "file": "scatter_1.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.82,
+  "recordings": [
+   "bdrum",
+   "chime",
+   "harpsi",
+   "pluck",
+   "timp"
+  ],
+  "sha256": "417fab59fa81433b087c58d64266d494330f076344d2305db9b6459c45e06a5d",
+  "source_file": "design/source/fang_audio_v3/masters/scatter_1.wav"
+ },
+ {
+  "file": "scatter_2.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.89,
+  "recordings": [
+   "bdrum",
+   "chime",
+   "harpsi",
+   "pluck",
+   "timp"
+  ],
+  "sha256": "b50c8263b3a44e978a352aff38cc0e1a90564635397bc4401e1b48b946d2ef13",
+  "source_file": "design/source/fang_audio_v3/masters/scatter_2.wav"
+ },
+ {
+  "file": "scatter_3.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 0.96,
+  "recordings": [
+   "bdrum",
+   "chime",
+   "harpsi",
+   "pluck",
+   "timp"
+  ],
+  "sha256": "1c3b47585caea4c7dfe68ddfe5a6fb727e58265222ac0a7218c86829968b69c6",
+  "source_file": "design/source/fang_audio_v3/masters/scatter_3.wav"
+ },
+ {
+  "file": "scatter_4.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.03,
+  "recordings": [
+   "bdrum",
+   "chime",
+   "harpsi",
+   "pluck",
+   "timp"
+  ],
+  "sha256": "2f9828608fcee825be460c2e038cbbae3c1aaab8f9b6c20ec761e8fba11de9f4",
+  "source_file": "design/source/fang_audio_v3/masters/scatter_4.wav"
+ },
+ {
+  "file": "scatter_5.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.1,
+  "recordings": [
+   "bdrum",
+   "chime",
+   "fcymb",
+   "harpsi",
+   "pluck",
+   "timp"
+  ],
+  "sha256": "a7aa878871b24dd42a467a47c4a0f535d06aaae9fe50f0db7077b1a83aa7dcf5",
+  "source_file": "design/source/fang_audio_v3/masters/scatter_5.wav"
+ },
+ {
+  "file": "amb_bed.ogg",
+  "loop": true,
+  "bgm": false,
+  "seconds": 14.4,
+  "recordings": [
+   "bow",
+   "hearth",
+   "rain",
+   "violin",
+   "wind"
+  ],
+  "sha256": "3060f67a3df585a5bfd64dc46399c1b7c81807400936431d680d951a00d60f0d",
+  "source_file": "design/source/fang_audio_v3/masters/amb_bed.wav"
+ },
+ {
+  "file": "amb_owl.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 2.1,
+  "recordings": [
+   "owl"
+  ],
+  "sha256": "b77979c1865a9482a8b00b1296c3fb7bbda475e7565b4a127fb9b50b45ef5f8f",
+  "source_file": "design/source/fang_audio_v3/masters/amb_owl.wav"
+ },
+ {
+  "file": "amb_wolf.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 3.3,
+  "recordings": [
+   "wolf"
+  ],
+  "sha256": "d5c7c37b9a829810b26dd0bca315e9c65a463731555592e91636fa100f1b25ca",
+  "source_file": "design/source/fang_audio_v3/masters/amb_wolf.wav"
+ },
+ {
+  "file": "amb_thunder.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 4.0,
+  "recordings": [
+   "farthunder"
+  ],
+  "sha256": "90b827285b0823d969a851580f68ccea35451de2f580f43452899dffd602d4e8",
+  "source_file": "design/source/fang_audio_v3/masters/amb_thunder.wav"
+ },
+ {
+  "file": "amb_raven.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.6,
+  "recordings": [
+   "raven"
+  ],
+  "sha256": "a4567f254ea2332378a3ccfd173f79e8d43bd6c79a54d11ac2094ba15442018b",
+  "source_file": "design/source/fang_audio_v3/masters/amb_raven.wav"
+ },
+ {
+  "file": "amb_steps.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 2.6,
+  "recordings": [
+   "stepsabove"
+  ],
+  "sha256": "6fc30a85bce29f76d536ef438209f6a5e86c0d9ff92dd9b52ff4fdce59eadf5b",
+  "source_file": "design/source/fang_audio_v3/masters/amb_steps.wav"
+ },
+ {
+  "file": "amb_door.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 2.0,
+  "recordings": [
+   "doorfar"
+  ],
+  "sha256": "69daf4af432d1c0f7ea780a9c6d539497967d424562a14f8427e90d61e678362",
+  "source_file": "design/source/fang_audio_v3/masters/amb_door.wav"
+ },
+ {
+  "file": "amb_creak.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.8,
+  "recordings": [
+   "beamcreak"
+  ],
+  "sha256": "b8dcb483620730e4608243af79893a43ba2491c47866b4967bb606b45b62eb2e",
+  "source_file": "design/source/fang_audio_v3/masters/amb_creak.wav"
+ },
+ {
+  "file": "amb_heart.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 5.0,
+  "recordings": [
+   "heartbeat"
+  ],
+  "sha256": "78aebe053da05c919f38072fb31827a0d9c52c346772e5e308f976e901e5dcd9",
+  "source_file": "design/source/fang_audio_v3/masters/amb_heart.wav"
+ },
+ {
+  "file": "amb_ghost.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 2.6,
+  "recordings": [
+   "chime",
+   "violin",
+   "wind"
+  ],
+  "sha256": "c47d0a520eae836179c157a73f040c2aac5a7653969ad8be01e98be2b4d1713f",
+  "source_file": "design/source/fang_audio_v3/masters/amb_ghost.wav"
+ },
+ {
+  "file": "line_bats.ogg",
+  "loop": false,
+  "bgm": false,
+  "seconds": 1.15,
+  "recordings": [
+   "flap",
+   "wings"
+  ],
+  "sha256": "22cf9d6864a4f4ff791ef5c88abf459d30a9c36bb4986b9e0841547e907af054",
+  "source_file": "design/source/fang_audio_v3/masters/line_bats.wav"
  }
 ]

@@ -28,7 +28,8 @@
 			const elapsed = now - start - props.entryMs;
 			if (elapsed >= 0) {
 				const t = Math.min(1, elapsed / props.travelMs);
-				const progress = t * t * (3 - 2 * t);
+				// 12-19 constant speed (the smoothstep's slow start / slow stop read as the slash stalling)
+				const progress = t;
 				while (reached + 1 < distances.length && distances[reached + 1] <= progress * length) reached++;
 				props.ontravel(progress, reached);
 				if (elapsed >= props.travelMs + props.settleMs) {

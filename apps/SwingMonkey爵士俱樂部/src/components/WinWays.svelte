@@ -26,6 +26,7 @@
 	import { GAME_FONT } from '../game/fonts';
 
 	import BoardContainer from './BoardContainer.svelte';
+	import WinScore from './WinScore.svelte';
 	import GoldText from './GoldText.svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -102,6 +103,7 @@
 				// win is labelled with an empty square
 				letter: LOW_LETTER[w.symbol],
 				ways: w.ways,
+				positions: w.positions,
 			})),
 	);
 
@@ -147,6 +149,10 @@
 	});
 
 	const current = $derived(rows.length ? rows[cycle % rows.length] : undefined);
+	// 2026-12-19: the symbol whose way is written as a beamed phrase (WinScore) — the same one the plate names; a
+	// new show (a replay pass) writes it afresh
+	let showId = $state(0);
+	const score = $derived(current ? { key: `${showId}:${current.key}`, positions: current.positions } : undefined);
 
 	// Every winning cell across every winning symbol, deduped — two symbols can
 	// share a cell only via a Wild, but that is enough to double-draw a frame.
@@ -188,6 +194,7 @@
 	context.eventEmitter.subscribeOnMount({
 		winLinesShow: async ({ wins: incoming, fast, audible }) => {
 			const mine = ++generation;
+			showId += 1;
 			animatedKeys = new Set();
 			revealedReels = 0;
 
@@ -279,6 +286,7 @@
 {#if show && wins.length > 0}
 	<BoardContainer>
 		<Container zIndex={10}>
+			<WinScore win={score} reach={revealedReels} />
 			{#if revealedReels > 0 && current}
 				{@const y = BOARD_SIZES.height + SYMBOL_SIZE * 0.12}
 				<Graphics draw={drawWaysPlate} x={BOARD_SIZES.width / 2} {y} />

@@ -17,7 +17,7 @@
 
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { BaseSprite, Container, Graphics, Text, getContextApp } from 'pixi-svelte';
+	import { BaseSprite, Container, Graphics, Sprite, Text, getContextApp } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics, Texture } from 'pixi.js';
 	import { stateBet } from 'state-shared';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
@@ -31,7 +31,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import { SYMBOL_SIZE, REEL_PADDING, BOARD_DIMENSIONS } from '../game/constants';
-	import { clampUnit, fangLinePoints, fangWinHoldMs, pointOnTrail, roundPayline, type TrailPoint } from '../game/fangPresentation';
+	import { clampUnit, fangLinePoints, fangWinHoldMs, pointOnTrail, type TrailPoint } from '../game/fangPresentation';
 	import { FANG_WIN_MS } from '../game/fangActing';
 	import { cutFrames, FLIPBOOKS } from '../game/flipbook';
 
@@ -50,6 +50,7 @@
 	let clock = $state(0);
 	let reelBeat = $state(0.09);
 	let endAt = $state(Infinity);
+	let batEnd = $state(Infinity);
 	let reducedMotion = $state(false);
 	let labelWidths = $state<Record<string, number>>({});
 	let bloom = $state.raw<Texture[]>([]);
@@ -123,28 +124,59 @@
 		return path;
 	}
 
-	const paths = $derived(trails.map(line => {
-		const points = strokePath(line.points);
-		return {
-			points: roundPayline(points, cell * .13),
-			lead: line === lead,
-			moving: reelHits[line.last] === undefined && !reducedMotion,
-		};
-	}).sort((a, b) => Number(a.lead) - Number(b.lead)));
-	const flight = $derived.by(() => {
-		if (!lead || lead.points.length < 2 || reducedMotion) return null;
-		const path = strokePath(lead.points);
-		const head = pointOnTrail(path, 1);
-		if (!head) return null;
-		const depart = reelHits[lead.last];
-		const leave = depart === undefined ? 0 : easeOut((clock - depart) / .34);
-		const fade = depart === undefined ? 1 : 1 - clampUnit((clock - depart) / .30);
-		return {
-			x: head.x + cell * .23 * leave,
-			y: head.y - cell * (.28 + .45 * leave),
-			angle: Math.max(-.48, Math.min(.48, head.angle * .48 - .6 * leave)),
-			alpha: fade * (.55 + .45 * easeOut((clock - reelHits[lead.first]) / .10)),
-		};
+	// 2026-12-19 (user: little black bats fly right along the win line - and they REPLACE the white line): no thread
+	// is drawn any more; each paying line is traced by a file of small black bats (the game's own H4 bat art tinted to
+	// a silhouette, wings beating fast, FangBatActor) flying nose to tail along it, left to right. The file's head
+	// rides where the thread's head used to be drawn (same reel-by-reel timing, so the cells still light as it
+	// passes), the rest follow at a fixed spacing, and past the last reel they carry on to the right, rising a little
+	// and fading. The biggest line gets the longest file. A faint moonlit halo behind each keeps the silhouette
+	// readable over dark art.
+	const BAT_SILHOUETTE = 0x0d0910;
+	// first preview (12-19): at .3 cell and riding the 90 ms-per-reel thread head they read as specks and were gone in
+	// half a second. Now they fly at their own pace (BAT_SPEED cells/s from the first paying reel; the cells still
+	// light on the reel beat), larger, in a longer file, so the line is on screen for most of the win.
+	const BAT_SPACING = .52;
+	const BAT_SPEED = 5.2;
+	const pathLength = (points: TrailPoint[]) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0);
+	const bats = $derived.by(() => {
+		if (!lead) return [];
+		const ordered = [lead, ...trails.filter(line => line !== lead)];
+		const out: { id: string; x: number; y: number; angle: number; alpha: number; size: number; flap: number }[] = [];
+		ordered.forEach((line, li) => {
+			if (line.points.length < 2) return;
+			const born = reelHits[line.first];
+			if (born === undefined) return;
+			const total = pathLength(line.points);
+			const depart = reelHits[line.last];
+			void depart;
+			const count = li === 0 ? 8 : li < 3 ? 6 : 4;
+			// the whole file must be off the board before the line's presentation ends (batEnd, in clock seconds):
+			// fly faster than BAT_SPEED when the time left is short
+			const travel = total / cell + (count - 1) * BAT_SPACING + 1.3;
+			const pace = Math.max(BAT_SPEED, travel / Math.max(.4, batEnd - born - .12));
+			const head = (clock - born) * pace * cell;
+			for (let k = 0; k < count && out.length < 24; k++) {
+				const d = head - k * BAT_SPACING * cell;
+				if (d < 0) break;
+				const exit = Math.max(0, d - total);
+				const at = pointOnTrail(line.points, Math.min(1, d / total))!;
+				const flap = clock * 3.1 + li * .37 + k * .29;
+				const bob = Math.sin(clock * 9 + k * 1.7 + li) * cell * .025;
+				const fadeIn = clampUnit(d / (cell * .35));
+				const fadeOut = 1 - clampUnit(exit / (cell * 1.3));
+				const size = (li === 0 ? .52 : .44) * (k === 0 ? 1 : .9 - .025 * Math.min(k, 4));
+				out.push({
+					id: `${li}-${k}`,
+					x: at.x + exit,
+					y: at.y + bob - exit * .3,
+					angle: Math.max(-.45, Math.min(.45, (exit ? -.3 : at.angle) * .6)) + .1,
+					alpha: fadeIn * fadeOut,
+					size,
+					flap,
+				});
+			}
+		});
+		return out.filter(bat => bat.alpha > .01);
 	});
 	const opacity = $derived(clampUnit((endAt - clock) / .16));
 
@@ -190,10 +222,12 @@
 			speed = winTimeScale();
 			reelBeat = stagger * speed / 1000;
 			endAt = Infinity;
+			batEnd = (last + 1) * reelBeat + fangWinHoldMs(FANG_WIN_MS, speed, stagger) * speed / 1000;
 			reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 			wins = usable;
 			startClock();
 			context.eventEmitter.broadcast({ type: 'boardShow' });
+			if (audible && !reducedMotion) context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_line_bats' });
 
 			for (let reel = 0; reel <= last; reel++) {
 				const hit = (performance.now() - start) * speed / 1000;
@@ -243,7 +277,8 @@
 {#if wins.length}
 	<BoardContainer>
 		<Container zIndex={10} sortableChildren alpha={opacity}>
-			<FangMoonThread lines={paths} {nodes} {clock} {cell} {reducedMotion} zIndex={1} />
+			<!-- the bats are the line now: the thread keeps only its cell glows and embers -->
+			<FangMoonThread lines={[]} {nodes} {clock} {cell} {reducedMotion} zIndex={1} />
 			{#if !reducedMotion}
 				{#each nodes as node (node.key)}
 					{@const age = clock - node.hit}
@@ -255,11 +290,13 @@
 					{/if}
 				{/each}
 			{/if}
-			{#if flight && flight.alpha > 0}
-				<Container zIndex={3} x={flight.x} y={flight.y} rotation={flight.angle} alpha={flight.alpha}>
-					<FangBatActor width={cell * .70} height={cell * .70} time={clock * 2} energy={1.4} />
+			{#each bats as bat (bat.id)}
+				<Container zIndex={3} x={bat.x} y={bat.y} rotation={bat.angle} alpha={bat.alpha}>
+					<Sprite key="fxGlow" anchor={.5} width={cell * bat.size * 1.5} height={cell * bat.size * .9}
+						tint={0xc9cff0} blendMode="add" alpha={.3} />
+					<FangBatActor width={cell * bat.size} height={cell * bat.size} time={bat.flap} energy={1.5} tint={BAT_SILHOUETTE} />
 				</Container>
-			{/if}
+			{/each}
 			{#each labels as label (label.id)}
 				{@const hit = reelHits[label.last]}
 				{@const age = hit === undefined ? -1 : clock - hit}

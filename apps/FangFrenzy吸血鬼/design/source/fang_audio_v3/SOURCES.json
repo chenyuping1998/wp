@@ -618,5 +618,55 @@
   "license": "LuminaOGAL-1.0",
   "original_filename": "distant-rolling-thunder",
   "sha256": "4d5cbb576b19a487b0a186ace91b351003635755de070887f88d29452d2f0f52"
+ },
+ {
+  "id": "raven",
+  "file": "../lumina/fang-raven.wav",
+  "midi": null,
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "author": "Lumina SFX (recipe raven-caw)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "raven-caw",
+  "sha256": "49b764c441af7b52b4f6e8284f88cff5513ea0d3ceef3d527d390401f4e05aa4"
+ },
+ {
+  "id": "stepsabove",
+  "file": "../lumina/fang-steps-above.wav",
+  "midi": null,
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "author": "Lumina SFX (recipe wood-planks-slow-stalking-approach)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "wood-planks-slow-stalking-approach",
+  "sha256": "66b959e48eb03a90fa64f5e570796c9edd30f1e8cb249dc394a4e4d42bcad19d"
+ },
+ {
+  "id": "doorfar",
+  "file": "../lumina/fang-door-far.wav",
+  "midi": null,
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "author": "Lumina SFX (recipe room-door-slam)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "room-door-slam",
+  "sha256": "74e00c5b7b274e95c11fcabcaee599357dac2b32924112dbf9a0e70565cb71d7"
+ },
+ {
+  "id": "beamcreak",
+  "file": "../lumina/fang-beam-creak.wav",
+  "midi": null,
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "author": "Lumina SFX (recipe barn-timber-creak)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "barn-timber-creak",
+  "sha256": "9e9f840c3a9667739a12aecbed62d34db44926954f76a5f8b94df33e823713fb"
+ },
+ {
+  "id": "heartbeat",
+  "file": "../lumina/fang-heartbeat.wav",
+  "midi": null,
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "author": "Lumina SFX (recipe low-health-heartbeat-loop)",
+  "license": "LuminaOGAL-1.0",
+  "original_filename": "low-health-heartbeat-loop",
+  "sha256": "85bd9924393e1626f82ce2a0e5d5deb0d1852a2911afeeb7ef067ded7123aa45"
  }
 ]

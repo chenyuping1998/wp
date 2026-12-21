@@ -135,9 +135,8 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1rem;
-		background: rgba(6, 10, 4, 0.82);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		/* no backdrop-filter: screen-sized buffers on iPhone (2026-12-19 review) */
+		background: rgba(6, 10, 4, 0.88);
 		overflow-y: auto;
 	}
 

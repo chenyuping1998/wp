@@ -21,11 +21,7 @@ export default {
 	},
 	// soft-falloff FX textures — every particle in the game is one of these,
 	// tinted and drawn additively
-	paylineImpact: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/wildAlchemyFx/ink_node.webp', import.meta.url).href,
-		preload: true,
-	},
+	// 2026-12-19: paylineImpact (ink_node.webp) dropped — the sprayed line no longer plays an impact flipbook
 	fxGlow: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/wildAlchemyFx/fx_glow.png', import.meta.url).href,

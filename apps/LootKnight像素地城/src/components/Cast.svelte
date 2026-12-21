@@ -89,6 +89,8 @@
 
 	// 12-05: the spin's `watch` holds a ready pose (it played the 0.5 s small reaction and twitched back on the stop);
 	// Small wins use their own short reaction.
+	// 12-19 (「角色動作可以慢一點，讓畫面流暢」): every drawing of the side figure holds 25% longer
+	const CAST_RATE = 0.8;
 	const action = $derived(
 		stateGame.castReaction.kind === 'winBig' ? 'celebrate'
 		: stateGame.castReaction.kind === 'winSmall' ? 'react'
@@ -109,6 +111,7 @@
 			{action}
 			seq={stateGame.castReaction.seq}
 			fx
+			rate={CAST_RATE}
 		/>
 	{/if}
 </MainContainer>

@@ -214,6 +214,18 @@
 		background-color: rgba(4, 12, 6, 0.72) !important;
 	}
 
+	/* No backdrop blur (2026-12-19 Engine review: iPhone 12 crashed opening Game Info).
+	   A full-screen backdrop-filter over the live WebGL canvas, and the Popup's
+	   filter: blur() fade-in on the whole content layer, each make iOS Safari keep
+	   extra screen-sized compositing buffers. The dark shade above stays. */
+	:global(.blur-layer) {
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+	:global(.pop-up-wrap .top-layer) {
+		filter: none !important;
+	}
+
 	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */
 	/* The buy-bonus layouts position BOTH of their children out of flow
 	   (.bonuses-wrap is absolute, .badge-amount-wrap is fixed), so the content

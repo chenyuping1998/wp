@@ -1,0 +1,748 @@
+{
+ "frames": {
+  "tt43d_miner_point_f2": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 394,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51965,
+    "y": 0.99431
+   },
+   "scale": 2.00254
+  },
+  "tt43d_miner_point_f3": {
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 420,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.59453,
+    "y": 0.99575
+   },
+   "scale": 2.00238
+  },
+  "tt43d_miner_point_f4": {
+   "frame": {
+    "x": 818,
+    "y": 0,
+    "w": 496,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.64178,
+    "y": 0.99575
+   },
+   "scale": 1.99798
+  },
+  "tt43d_miner_point_f5": {
+   "frame": {
+    "x": 1316,
+    "y": 0,
+    "w": 491,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.63136,
+    "y": 0.99503
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_point_f6": {
+   "frame": {
+    "x": 1809,
+    "y": 0,
+    "w": 470,
+    "h": 690
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.66525,
+    "y": 0.99493
+   },
+   "scale": 2.00213
+  },
+  "tt43d_miner_point_f7": {
+   "frame": {
+    "x": 2281,
+    "y": 0,
+    "w": 383,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52611,
+    "y": 0.99503
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_point_m_f2_f3": {
+   "frame": {
+    "x": 2666,
+    "y": 0,
+    "w": 406,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.58303,
+    "y": 0.99645
+   },
+   "scale": 2.00246
+  },
+  "tt43d_miner_point_m_f3_f4": {
+   "frame": {
+    "x": 3074,
+    "y": 0,
+    "w": 410,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.62149,
+    "y": 0.99646
+   },
+   "scale": 1.99756
+  },
+  "tt43d_miner_point_m_f4_f5": {
+   "frame": {
+    "x": 3486,
+    "y": 0,
+    "w": 456,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.6517,
+    "y": 0.99645
+   },
+   "scale": 2.00219
+  },
+  "tt43d_miner_point_m_f5_f6": {
+   "frame": {
+    "x": 0,
+    "y": 708,
+    "w": 468,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.64209,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_point_m_f6_f7": {
+   "frame": {
+    "x": 470,
+    "y": 708,
+    "w": 396,
+    "h": 692
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.63556,
+    "y": 0.99639
+   },
+   "scale": 2.00253
+  },
+  "tt43d_miner_point_m_f7_rest": {
+   "frame": {
+    "x": 868,
+    "y": 708,
+    "w": 344,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.56023,
+    "y": 0.99646
+   },
+   "scale": 2.00291
+  },
+  "tt43d_miner_point_m_rest_f2": {
+   "frame": {
+    "x": 1214,
+    "y": 708,
+    "w": 364,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53709,
+    "y": 0.99645
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_f2": {
+   "frame": {
+    "x": 1580,
+    "y": 708,
+    "w": 345,
+    "h": 680
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51449,
+    "y": 0.99558
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_f3": {
+   "frame": {
+    "x": 1927,
+    "y": 708,
+    "w": 348,
+    "h": 676
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.55108,
+    "y": 0.99557
+   },
+   "scale": 1.99713
+  },
+  "tt43d_miner_raise_f4": {
+   "frame": {
+    "x": 2277,
+    "y": 708,
+    "w": 346,
+    "h": 724
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52457,
+    "y": 0.99586
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_f5": {
+   "frame": {
+    "x": 2625,
+    "y": 708,
+    "w": 372,
+    "h": 653
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52151,
+    "y": 0.99464
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_f6": {
+   "frame": {
+    "x": 2999,
+    "y": 708,
+    "w": 356,
+    "h": 720
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52743,
+    "y": 0.99514
+   },
+   "scale": 1.99719
+  },
+  "tt43d_miner_raise_f7": {
+   "frame": {
+    "x": 3357,
+    "y": 708,
+    "w": 360,
+    "h": 688
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54444,
+    "y": 0.99492
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_m_f2_f3": {
+   "frame": {
+    "x": 3719,
+    "y": 708,
+    "w": 344,
+    "h": 679
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51814,
+    "y": 0.99632
+   },
+   "scale": 2.00291
+  },
+  "tt43d_miner_raise_m_f3_f4": {
+   "frame": {
+    "x": 0,
+    "y": 1434,
+    "w": 352,
+    "h": 676
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5377,
+    "y": 0.9963
+   },
+   "scale": 1.99716
+  },
+  "tt43d_miner_raise_m_f4_f5": {
+   "frame": {
+    "x": 354,
+    "y": 1434,
+    "w": 339,
+    "h": 680
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5472,
+    "y": 0.99633
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_m_f5_f6": {
+   "frame": {
+    "x": 695,
+    "y": 1434,
+    "w": 344,
+    "h": 669
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54717,
+    "y": 0.99626
+   },
+   "scale": 2.00291
+  },
+  "tt43d_miner_raise_m_f6_f7": {
+   "frame": {
+    "x": 1041,
+    "y": 1434,
+    "w": 370,
+    "h": 656
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51552,
+    "y": 0.99619
+   },
+   "scale": 2.0027
+  },
+  "tt43d_miner_raise_m_f7_rest": {
+   "frame": {
+    "x": 1413,
+    "y": 1434,
+    "w": 355,
+    "h": 690
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54366,
+    "y": 0.99637
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_raise_m_rest_f2": {
+   "frame": {
+    "x": 1770,
+    "y": 1434,
+    "w": 356,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53156,
+    "y": 0.99644
+   },
+   "scale": 2.00281
+  },
+  "tt43d_miner_rest": {
+   "frame": {
+    "x": 2128,
+    "y": 1434,
+    "w": 366,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50342,
+    "y": 0.99573
+   },
+   "scale": 1.99727
+  },
+  "tt43d_miner_shrug_f2": {
+   "frame": {
+    "x": 2496,
+    "y": 1434,
+    "w": 378,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52513,
+    "y": 0.99573
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_f3": {
+   "frame": {
+    "x": 2876,
+    "y": 1434,
+    "w": 428,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.43341,
+    "y": 0.99571
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_f4": {
+   "frame": {
+    "x": 3306,
+    "y": 1434,
+    "w": 478,
+    "h": 701
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48222,
+    "y": 0.99572
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_f5": {
+   "frame": {
+    "x": 0,
+    "y": 2139,
+    "w": 484,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.49483,
+    "y": 0.99643
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_f6": {
+   "frame": {
+    "x": 486,
+    "y": 2139,
+    "w": 453,
+    "h": 698
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.46689,
+    "y": 0.99571
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_f7": {
+   "frame": {
+    "x": 941,
+    "y": 2139,
+    "w": 360,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.55278,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_f2_f3": {
+   "frame": {
+    "x": 1303,
+    "y": 2139,
+    "w": 398,
+    "h": 701
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.49246,
+    "y": 0.99643
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_f3_f4": {
+   "frame": {
+    "x": 1703,
+    "y": 2139,
+    "w": 439,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.45558,
+    "y": 0.99643
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_f4_f5": {
+   "frame": {
+    "x": 2144,
+    "y": 2139,
+    "w": 471,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48089,
+    "y": 0.99643
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_f5_f6": {
+   "frame": {
+    "x": 2617,
+    "y": 2139,
+    "w": 464,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.47357,
+    "y": 0.99643
+   },
+   "scale": 1.99784
+  },
+  "tt43d_miner_shrug_m_f6_f7": {
+   "frame": {
+    "x": 3083,
+    "y": 2139,
+    "w": 356,
+    "h": 700
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51826,
+    "y": 0.99643
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_f7_rest": {
+   "frame": {
+    "x": 3441,
+    "y": 2139,
+    "w": 348,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53161,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_shrug_m_rest_f2": {
+   "frame": {
+    "x": 0,
+    "y": 2843,
+    "w": 355,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51549,
+    "y": 0.99645
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_tip_f2": {
+   "frame": {
+    "x": 357,
+    "y": 2843,
+    "w": 394,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54638,
+    "y": 0.99432
+   },
+   "scale": 1.99746
+  },
+  "tt43d_miner_tip_f3": {
+   "frame": {
+    "x": 753,
+    "y": 2843,
+    "w": 374,
+    "h": 705
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52005,
+    "y": 0.99504
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_tip_f4": {
+   "frame": {
+    "x": 1129,
+    "y": 2843,
+    "w": 382,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53464,
+    "y": 0.99504
+   },
+   "scale": 2.00262
+  },
+  "tt43d_miner_tip_f5": {
+   "frame": {
+    "x": 1513,
+    "y": 2843,
+    "w": 372,
+    "h": 688
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51882,
+    "y": 0.99637
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_tip_f6": {
+   "frame": {
+    "x": 1887,
+    "y": 2843,
+    "w": 438,
+    "h": 708
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.59086,
+    "y": 0.99647
+   },
+   "scale": 1.99772
+  },
+  "tt43d_miner_tip_f7": {
+   "frame": {
+    "x": 2327,
+    "y": 2843,
+    "w": 390,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53659,
+    "y": 0.99575
+   },
+   "scale": 1.99744
+  },
+  "tt43d_miner_tip_m_f3_f4": {
+   "frame": {
+    "x": 2719,
+    "y": 2843,
+    "w": 380,
+    "h": 706
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53351,
+    "y": 0.99646
+   },
+   "scale": 2.00263
+  },
+  "tt43d_miner_tip_m_f4_f5": {
+   "frame": {
+    "x": 3101,
+    "y": 2843,
+    "w": 369,
+    "h": 698
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5393,
+    "y": 0.99642
+   },
+   "scale": 2.0
+  },
+  "tt43d_miner_tip_m_f5_f6": {
+   "frame": {
+    "x": 3472,
+    "y": 2843,
+    "w": 378,
+    "h": 692
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53968,
+    "y": 0.99639
+   },
+   "scale": 2.0
+  }
+ },
+ "meta": {
+  "image": "miner.png",
+  "size": {
+   "w": 4096,
+   "h": 3551
+  },
+  "scale": 1,
+  "note": "review only: the game loads the webp files (castDrawnData.ts)"
+ }
+}

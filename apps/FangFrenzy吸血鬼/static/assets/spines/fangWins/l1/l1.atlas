@@ -10,3 +10,9 @@ l1_plate
 bounds:518,2,256,256
 l1_letter
 bounds:2,260,256,256
+bat_wing_l
+bounds:260,260,256,256
+bat_wing_r
+bounds:518,260,256,256
+bat_body
+bounds:2,518,256,256

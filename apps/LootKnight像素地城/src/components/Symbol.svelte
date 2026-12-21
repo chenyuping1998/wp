@@ -14,6 +14,7 @@
 		// forwarded to SymbolSprite: reel speed 0..1, and how hard this symbol
 		// lands (see ReelSymbol, which knows both the reel motion and the tier)
 		blur?: number;
+		reelSettling?: boolean;
 		impact?: number;
 		// anticipation lift, while this symbol's reel is being teased
 		focus?: { scale: number; bloom: number };
@@ -47,6 +48,7 @@
 		y={props.y}
 		blur={props.state === 'spin' ? (props.blur ?? 1) : 0}
 		landing={props.state === 'land'}
+		reelSettling={props.reelSettling}
 		impact={props.impact}
 		focus={props.focus}
 		cell={props.cell}

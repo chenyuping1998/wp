@@ -251,7 +251,7 @@
 	const drawScoreAccent = (g: PixiGraphics) => {
 		if (!score) return;
 		const { phase, pulse } = score;
-		const color = phase === 'mult' ? 0x65f0e1 : phase === 'base' ? 0xff9fcb : 0xffe399;
+		const color = phase === 'mult' ? 0xffb347 : phase === 'base' ? 0xff9fcb : 0xffe399;
 		const edge = PLATE.w / 2;
 		g.moveTo(-edge + 13, PLATE.h / 2 - 5)
 			.quadraticCurveTo(0, PLATE.h / 2 - 3, edge - 13, PLATE.h / 2 - 7 - 3 * pulse)

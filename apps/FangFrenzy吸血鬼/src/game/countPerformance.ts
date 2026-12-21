@@ -61,6 +61,8 @@ export function countFaceAt(name:string,time:number):'head'|'head_blink'|'head_l
  if(name==='nailBuff')return p>.21&&p<.26?'head_blink':p>.7&&p<.9?'head_laugh':'head';
  if(name==='sniffAir')return p>.05&&p<.1?'head_blink':p>.44&&p<.68?'head_scared':p>.68&&p<.72?'head_blink':'head';
  if(name==='waltz'){const local=time%duration;return local>1.5&&local<1.62?'head_blink':'head_laugh';}
+ // 2026-12-19: the moves he plays as the reels start (Mascot onSpin) wear a hopeful grin after a blink
+ if(name==='peek'||name==='cupEar'||name==='lookout'||name==='drumroll')return p>.05&&p<.1?'head_blink':p>.16&&p<.8?'head_laugh':p>.82&&p<.87?'head_blink':'head';
  // the cheerful acting moves grin through the middle of the move
  if(HAPPY.has(name))return p>.06&&p<.11?'head_blink':p>.14&&p<.84?'head_laugh':'head';
  if(name==='startle')return p<.45?'head_scared':p>.46&&p<.52?'head_blink':'head';

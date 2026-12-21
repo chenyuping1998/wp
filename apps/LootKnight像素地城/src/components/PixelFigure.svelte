@@ -4,7 +4,10 @@
 	import { BaseSprite, Container, Graphics, getContextApp } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
-	import { drawKnightCut, drawKnightGuard, drawKnightImpact } from '../game/knightFx';
+	import { stateGame } from '../game/stateGame.svelte';
+	import ParentRef from './ParentRef.svelte';
+	import type { Container as PixiContainer } from 'pixi.js';
+	import { drawKnightGuard, drawKnightImpact } from '../game/knightFx';
 	import {
 		CAST_ART_FACTOR,
 		CAST_BIG_FPS,
@@ -63,6 +66,26 @@
 		| 'cast_swing' | 'cast_jump' | 'cast_cheer' | 'cast_land' | 'cast_clang' | 'cast_pump' | 'cast_ready'
 		| 'cast_nod' | 'cast_kneel' | 'cast_toss' | 'cast_catch' | 'cast_staff' | 'cast_magic';
 	type Cue = { name: CueName; volume: number; land?: number; onlyWatch?: boolean };
+	/** 12-18 「人物動作的音效跟動畫要再加強」: every cast cue a quarter louder, and the big beats get a second layer */
+	const CUE_GAIN = 1.25;
+	type Layer = { name: 'sword_cut' | 'duel_fall' | 'sword_draw' | 'coin_shimmer' | 'duel_flash'; volume: number; delay: number; rate?: number };
+	const LAYERS: Partial<Record<CueName, Layer[]>> = {
+		cast_swing: [{ name: 'sword_cut', volume: 0.32, delay: 0.03 }],
+		// the big win's landing: the body's thud, then the flash of the slam (fx/cast/cast_slam)
+		cast_land: [{ name: 'duel_fall', volume: 0.55, delay: 0 }, { name: 'duel_flash', volume: 0.3, delay: 0.02 }],
+		cast_kneel: [{ name: 'duel_fall', volume: 0.3, delay: 0 }],
+		// 12-18 second pass: the take-off whooshes the steel, the top of the jump rings, the shield bites
+		cast_jump: [{ name: 'sword_draw', volume: 0.22, delay: 0 }],
+		cast_cheer: [{ name: 'coin_shimmer', volume: 0.2, delay: 0.05 }],
+		cast_clang: [{ name: 'sword_cut', volume: 0.2, delay: 0, rate: 1.35 }],
+		cast_pump: [{ name: 'sword_cut', volume: 0.14, delay: 0.02, rate: 1.5 }],
+	};
+	/** shield beats: the gold parry sparks (fx/cast/cast_clang) on the shield, art px from the foot anchor */
+	const SHIELD_FX: Partial<Record<Sheet, Record<number, { x: number; y: number }>>> = {
+		celebrate: { 10: { x: 22, y: -82 } },
+		getup: { 8: { x: 18, y: -62 } },
+		small: { 10: { x: 20, y: -70 } },
+	};
 	const CUES: Partial<Record<Sheet, { drawings: number; at: Record<number, Cue> }>> = {
 		// rest, m, dip (2), m, the wide stance (4) … ready (8): only on the way in
 		watch: { drawings: 12, at: { 2: { name: 'cast_ready', volume: 0.4, onlyWatch: true }, 4: { name: 'cast_nod', volume: 0.3, onlyWatch: true, land: 0.35 } } },
@@ -252,6 +275,23 @@
 	});
 	const drawScale = $derived(shown.big ? artPx / BIG_FACTOR : artPx / IDLE_FACTOR);
 
+	// ── 12-18 library fx (wp/library/pixelfx via design/build_cast_fx.py): sword slash, landing dust ──
+	type FxKey = 'lkCastSlash' | 'lkCastLanding' | 'lkCastClang' | 'lkCastSlam';
+	type FxPlay = { key: FxKey; at: number; x: number; y: number; flip: number; size: number };
+	/** the sheets are every second frame of a 30 fps render: the game's 15 fps pixel beat */
+	const FX_FRAME_MS = 1000 / 15;
+	/** one effect pixel on screen, as a share of the figure's art pixel (the renders are drawn for a bigger actor) */
+	const FX_SCALE: Record<FxKey, number> = { lkCastSlash: 0.65, lkCastLanding: 0.55, lkCastClang: 0.5, lkCastSlam: 0.6 };
+	const fxFrames = (key: FxKey) => ((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>)[key] as Texture[] | undefined;
+	let fxPlays = $state<FxPlay[]>([]);
+	let fxNode: PixiContainer | undefined;
+	/** x, y in art px from the foot anchor; flip 1 = as rendered (swings to the right) */
+	const playFx = (key: FxKey, x: number, y: number, flip: number, size: number) => {
+		if (!props.fx || !fxFrames(key)?.length) return;
+		const now = performance.now();
+		fxPlays = [...fxPlays.filter((f) => now - f.at < (fxFrames(f.key)?.length ?? 0) * FX_FRAME_MS), { key, at: now, x, y, flip, size }];
+	};
+
 	// ── 12-12 foley + weight (fx) ──
 	const context = props.fx ? getContext() : null;
 	let lastKey: string | undefined;
@@ -266,15 +306,41 @@
 		const table = CUES[sheet];
 		if (!table || frames(sheet).length !== table.drawings) return;
 		const beat = KNIGHT_BEATS[sheet]?.[drawing];
-		if (beat && boardKnight && (sheet !== 'watch' || props.action === 'watch')) {
+		// 12-19 (「一般連線得分時角色揮劍，左下方的黃色劍氣不要殘留」): the line win's swing sends the crescent along
+		// the lines (WinLines) instead; only the big reaction keeps its slash fx
+		if (beat && boardKnight && beat.kind === 'cut' && sheet === 'small') {
+			// no fx
+		} else if (beat && boardKnight && beat.kind === 'cut') {
+			// 12-18: the cut is the library's sword slash (fx/cast/cast_slash), swung the way the figure faces
+			const direction = props.facing === 'right' ? -1 : 1;
+			playFx('lkCastSlash', beat.x * direction, beat.y, -direction, 1);
+		} else if (beat && boardKnight && (sheet !== 'watch' || props.action === 'watch')) {
 			knightBeats = knightBeats.filter((item) => knightElapsed - item.at < item.beat.span && item.seq === props.seq);
 			knightBeats.push({ at: knightElapsed, seq: props.seq, beat });
 		}
 		const cue = table.at[drawing];
 		if (!cue || (cue.onlyWatch && props.action !== 'watch')) return;
 		const name = props.who === 'rival' ? (RIVAL_SWAP[cue.name] ?? cue.name) : cue.name;
-		context?.eventEmitter.broadcast({ type: 'soundCue', name, volume: cue.volume });
-		if (cue.land) landing = { at: performance.now(), size: cue.land };
+		if (props.who === 'driver' && cue.name === 'cast_swing') {
+			// 12-19 (「劍氣改成從騎士手上飛出去」): the win lines' crescent leaves from the sword hand — the small
+			// reaction's cut point (KNIGHT_BEATS small 8), turned the way the figure faces
+			const hand = KNIGHT_BEATS.small?.[8];
+			const direction = props.facing === 'right' ? -1 : 1;
+			stateGame.knightSwingFrom = hand && fxNode ? fxNode.toGlobal({ x: hand.x * direction * artPx, y: hand.y * artPx }) : null;
+			stateGame.knightSwingAt = performance.now();
+		}
+		context?.eventEmitter.broadcast({ type: 'soundCue', name, volume: Math.min(1, cue.volume * CUE_GAIN) });
+		const layers = props.who === 'driver' || name === cue.name ? LAYERS[cue.name] : undefined;
+		for (const layer of layers ?? []) {
+			context?.eventEmitter.broadcast({ type: 'soundCue', name: layer.name, volume: layer.volume, delay: layer.delay, rate: layer.rate });
+		}
+		const shield = props.who === 'driver' ? SHIELD_FX[sheet]?.[drawing] : undefined;
+		if (shield) playFx('lkCastClang', shield.x * (props.facing === 'right' ? -1 : 1), shield.y, 1, 1);
+		if (cue.land) {
+			landing = { at: performance.now(), size: cue.land };
+			// the full landing of the big win slams; the rest raise dust
+			playFx(cue.land >= 1 ? 'lkCastSlam' : 'lkCastLanding', 0, 0, 1, cue.land);
+		}
 	};
 	$effect(() => {
 		const { key } = shown;
@@ -305,6 +371,15 @@
 	const LAND_MS = 150;
 	const landLeft = $derived(Math.max(0, 1 - (time - landing.at) / LAND_MS));
 	const squash = $derived(props.fx ? Math.ceil(landLeft * 3) / 3 * landing.size : 0);
+	/** 12-18: a heavy landing (>= 0.7) kicks the figure sideways a whole art pixel or two, alternating, for ~130 ms */
+	const SHAKE_MS = 130;
+	const shakeX = $derived.by(() => {
+		if (!props.fx || landing.size < 0.7) return 0;
+		const t = time - landing.at;
+		if (t < 0 || t >= SHAKE_MS) return 0;
+		const step = Math.floor(t / (1000 / 30));
+		return (step % 2 ? -1 : 1) * Math.ceil(2 * landing.size * (1 - t / SHAKE_MS)) * artPx;
+	});
 	const DUST_MS = 420;
 	const dustT = $derived((time - landing.at) / DUST_MS);
 	/** six puffs either side of the boots: dx, rise (art px over the life), size */
@@ -337,9 +412,7 @@
 			const phase = (knightElapsed - at) * (props.rate ?? 1) / beat.span;
 			const x = beat.x * artPx * direction * (1 + 0.03 * squash);
 			const y = beat.y * artPx * (1 - 0.05 * squash);
-			if (beat.kind === 'cut') {
-				drawKnightCut(g, { x, y }, { x: x + (beat.dx ?? 0) * artPx * direction, y: y + (beat.dy ?? 0) * artPx }, px, phase);
-			} else if (beat.kind === 'guard') {
+			if (beat.kind === 'guard') {
 				drawKnightGuard(g, x, y, px, phase, direction);
 			} else {
 				drawKnightImpact(g, x, y, px, phase);
@@ -368,7 +441,7 @@
 	{/if}
 </Container>
 <Container
-	x={Math.round(props.x)}
+	x={Math.round(props.x + shakeX)}
 	y={Math.round(props.y)}
 	alpha={props.alpha ?? 1}
 	scale={{ x: (props.facing === 'right' ? -1 : 1) * (1 + 0.03 * squash), y: 1 - 0.05 * squash }}
@@ -384,6 +457,23 @@
 {#if props.fx}
 	<Container x={Math.round(props.x)} y={Math.round(props.y)} alpha={props.alpha ?? 1}>
 		<Graphics draw={drawDust} />
+		<ParentRef onref={(node) => (fxNode = node)} />
+		{#each fxPlays as play (play.at + play.key)}
+			{@const frames = fxFrames(play.key) ?? []}
+			{@const index = Math.floor((time - play.at) / FX_FRAME_MS)}
+			{#if index >= 0 && index < frames.length}
+				{@const s = artPx * FX_SCALE[play.key] * (play.key === 'lkCastLanding' ? 0.6 + 0.4 * play.size : 1)}
+				<BaseSprite
+					texture={frames[index]}
+					roundPixels
+					anchor={frames[index].defaultAnchor ?? { x: 0.5, y: 0.5 }}
+					x={Math.round(play.x * artPx)}
+					y={Math.round(play.y * artPx)}
+					scale={{ x: play.flip * s, y: s }}
+					alpha={play.key === 'lkCastLanding' ? 0.55 + 0.45 * play.size : 1}
+				/>
+			{/if}
+		{/each}
 		{#if props.who === 'driver'}
 			<Graphics label="lk-side-weapon-fx" draw={drawWeaponFx} />
 		{/if}

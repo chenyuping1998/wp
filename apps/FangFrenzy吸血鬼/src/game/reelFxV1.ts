@@ -28,15 +28,20 @@ export const REEL_FX_V1 = {
 	blurAtSpeedRatio: 0.3, // the pre-spin stays sharp below 30% of full speed
 } as const;
 
+// 2026-12-19（使用者：轉輪快停時最上排像跳圖）：全速直接剎車會衝過頭約 1.26 格，
+// 上面那格會整個跑進最上排再被拉回去，看起來像換圖。改成落地前 approachMs 先線性
+// 減速到 25% 速度（總時間不變，對拍的停輪時間不動），再衝出約 0.27 格回位。
+// 一般速度 outMs 170→140。
 const LAND_TIMING = [
-	[REEL_FX_V1.overshootOutMs, REEL_FX_V1.overshootReturnMs],
-	[60, 112],
-	[46, 78],
+	[140, REEL_FX_V1.overshootReturnMs, 130],
+	[60, 112, 65],
+	[46, 78, 42],
 ] as const;
+const APPROACH_SPEED_RATIO = 0.25;
 
 export function reelLandOptions(level: 0 | 1 | 2) {
-	const [outMs, returnMs] = LAND_TIMING[level];
-	return { size: REEL_FX_V1.overshootSize, outMs, returnMs };
+	const [outMs, returnMs, approachMs] = LAND_TIMING[level];
+	return { size: REEL_FX_V1.overshootSize, outMs, returnMs, approachMs, approachSpeedRatio: APPROACH_SPEED_RATIO };
 }
 
 export function reelOvershootMotion(cell: number, speed: number, overshoot: { size: number; outMs: number }) {

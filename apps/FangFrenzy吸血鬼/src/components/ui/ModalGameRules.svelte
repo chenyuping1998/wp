@@ -7,6 +7,7 @@
 	import config from '../../game/config';
 	import assets from '../../game/assets';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import { liteUrl } from '../../game/liteTextures';
 	import BarIcon from './BarIcon.svelte';
 	import FangInfoShell from './FangInfoShell.svelte';
 
@@ -112,7 +113,7 @@
 
 	// ── pictures: the game's own art, nothing drawn for this page ────────────
 	const src = (key: keyof typeof assets) => (assets[key] as { src?: string } | undefined)?.src ?? '';
-	const buyArt = (name: string) => `${base}/assets/sprites/fangUi/buy_art_${name}.png`;
+	const buyArt = (name: string) => liteUrl(`${base}/assets/sprites/fangUi/buy_art_${name}.png`);
 
 	// The Moon Wheel's four faces, named as the loading page names them.
 	const moonNames = ['NEW MOON', 'HALF MOON', 'WAXING MOON', 'FULL MOON'];

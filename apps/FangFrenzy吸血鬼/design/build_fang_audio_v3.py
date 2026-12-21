@@ -79,7 +79,9 @@ LUMINA = {k: f'lumina/fang-{v}.wav' for k, v in {
     'thunder': 'thunder', 'wind': 'wind', 'creak': 'coffin-creak', 'chain': 'chain', 'chainpull': 'chain-pull',
     'wings': 'wings', 'reveal': 'reveal', 'glassreveal': 'glass-reveal', 'qchime': 'chime',
     'hinge': 'hinge', 'drips': 'drips', 'squelch': 'squelch', 'stink': 'stink', 'flap': 'flap', 'swarm': 'swarm',
-    'swarm2': 'swarm2', 'hiss': 'hiss', 'rain': 'rain', 'hearth': 'hearth', 'owl': 'owl', 'wolf': 'wolf', 'farthunder': 'far-thunder'}.items()}
+    'swarm2': 'swarm2', 'hiss': 'hiss', 'rain': 'rain', 'hearth': 'hearth', 'owl': 'owl', 'wolf': 'wolf', 'farthunder': 'far-thunder',
+    # 2026-12-19 (user: make the background scarier): far-off things in the castle
+    'raven': 'raven', 'stepsabove': 'steps-above', 'doorfar': 'door-far', 'beamcreak': 'beam-creak', 'heartbeat': 'heartbeat'}.items()}
 LUMINA_RECIPE = {'thunder': 'close-lightning-thunder', 'wind': 'howling-wind-loop', 'creak': 'cupboard-door-creak',
                  'chain': 'chain-rattle-short', 'chainpull': 'chain-pulled-slowly-through-a-ring', 'wings': 'crow-leaves-a-fence-post',
                  'reveal': 'clean-title-reveal-with-soft-hit', 'glassreveal': 'glass-edge-panel-reveal', 'qchime': 'quest-completed-chime',
@@ -87,7 +89,9 @@ LUMINA_RECIPE = {'thunder': 'close-lightning-thunder', 'wind': 'howling-wind-loo
                  'stink': 'plasma-vent-hiss', 'flap': 'duck-flapping-after-a-bath', 'swarm': 'sparrows-startle-out-of-ivy',
                  'swarm2': 'ducks-scatter-from-a-reed-bed', 'hiss': 'cat-hisses-and-springs-away', 'rain': 'rain-on-window-loop',
                  'hearth': 'hearth-fire-behind-an-iron-grate-low-simmer-loop', 'owl': 'owl-double-hoot',
-                 'wolf': 'wolf-howl-behind-the-treeline', 'farthunder': 'distant-rolling-thunder'}
+                 'wolf': 'wolf-howl-behind-the-treeline', 'farthunder': 'distant-rolling-thunder',
+                 'raven': 'raven-caw', 'stepsabove': 'wood-planks-slow-stalking-approach', 'doorfar': 'room-door-slam',
+                 'beamcreak': 'barn-timber-creak', 'heartbeat': 'low-health-heartbeat-loop'}
 
 # ------------------------------------------------------------------ sources
 def catalog():
@@ -175,7 +179,7 @@ def room(x, amount, circular):
 
 MANIFEST, LICENSES = [], []
 # dB of the >1 kHz band over the loudest 300 ms, measured on the Mummy cues that passed review (2026-11-28)
-PHONE_TARGET = {'reel_stop': -27, 'scatter': -20.5, 'win_small': -21.5, 'win_medium': -22.5, 'win_big': -23, 'win_super': -23,
+PHONE_TARGET = {'reel_stop': -34, 'scatter': -23, 'win_small': -21.5, 'win_medium': -22.5, 'win_big': -23, 'win_super': -23,
                 'win_mega': -22.5, 'win_epic': -22.5, 'win_max': -22.5, 'bigwin_hit': -22.5, 'win_cap': -22, 'sun_win': -23,
                 'fg_trigger': -22.5, 'sun_stop': -27, 'scarab_stop': -27, 'spin': -30, 'btn': -37,
                 # 2026-11-29 additions: symbol acts, the Count, chips
@@ -276,6 +280,26 @@ def bgm(which):
     write({'base': 'bgm_main', 'freespin': 'bgm_freespin', 'hold': 'bgm_hold'}[which], m.x, loop=True, bgm=True)
 
 # ------------------------------------------------------------------ cues
+def stop_cues():
+    W = write
+    # 2026-12-19 (user: the stop was too high-pitched, wants a low thud): a heavy coffin lid dropping shut.
+    # No harpsichord or metal any more; heavy wood + kick drum + timpani + low bass, a small step down the reels.
+    # 12-19 second pass (user: not that low, not that loud): the original coffin-lid wood (OGA hits, which carry
+    # mid range; Kenney's impactWood is nearly all sub-1 kHz and made the phone booster pump the level up) pitched
+    # down a little from the first version, a soft kick and bass under it, no harpsichord or metal.
+    for i, n in enumerate([45, 45, 47, 47, 48], 1):
+        m = (Mix(.32).put('wood3', 0, .5, .25, rate=.9 + .02 * i).put('wood1', 0, .35, .26, rate=.85)
+             .put('bdrum', 0, .18, .25).put('bass', 0, .2, .26, n=n))
+        W(f'reel_stop_{i}', m.x, -11)
+    # 2026-12-19 (user: the Scatter landing was too high): the amulet lands an octave lower with a timpani
+    # thump under it; the bell still climbs reel by reel but stays in the middle register.
+    for i, n in enumerate([62, 65, 69, 72, 74], 1):
+        m = (Mix(.75 + .07 * i).put('timp', 0, .4, .5, n=38 + i).put('bdrum', 0, .35, .3)
+             .put('chime', 0, .32, .7 + .07 * i, n=n - 24).put('pluck', 0, .38, .6, n=n - 12).put('harpsi', .005, .16, .45, n=n - 12))
+        if i >= 3: m.put('pluck', .06, .24, .5, n=n - 5)
+        if i >= 5: m.put('fcymb', .02, .08, .6, rate=.75)
+        W(f'scatter_{i}', m.x, -7 + .4 * i)
+
 def cues():
     def arp(m, notes, t=0, step=.08, g=.25, inst='pluck', hold=.5, pan=0):
         for i, n in enumerate(notes): m.put(inst, t + i * step, g, hold, n=n, pan=pan)
@@ -283,13 +307,7 @@ def cues():
     W = write
     W('btn', Mix(.14).put('wood3', 0, .5, .1, rate=1.5).put('harpsi', 0, .25, .12, n=86).x, -14)
     W('spin', arp(Mix(.55).put('chain', 0, .25, .4, offset=.05), [62, 65, 69], 0, .05, .3, 'pluck', .4).x, -10)
-    for i, n in enumerate([38, 40, 41, 43, 45], 1):     # a coffin lid closing, a little higher each reel
-        W(f'reel_stop_{i}', Mix(.32).put('wood3', 0, .5, .25, rate=1.2 + .04 * i).put('wood1', 0, .3, .28).put('metal2', .003, .12, .12, rate=1.4).put('bass', 0, .25, .3, n=n).put('harpsi', .004, .28, .2, n=n + 36).x, -9)
-    for i, n in enumerate([74, 77, 81, 85, 86], 1):     # the moon amulet: a bell that climbs
-        m = Mix(.7 + .07 * i).put('chime', 0, .35, .7 + .07 * i, n=n - 12).put('pluck', 0, .4, .6, n=n).put('harpsi', 0, .22, .5, n=n)
-        if i >= 3: m.put('pluck', .06, .28, .5, n=n + 7)
-        if i >= 5: m.put('fcymb', 0, .2, .7)
-        W(f'scatter_{i}', m.x, -7 + .4 * i)
+    stop_cues()
     W('win_small', Mix(.6).put('glass1', 0, .4, .4).put('harpsi', .02, .3, .5, n=69).put('harpsi', .1, .3, .45, n=74).x, -9)
     W('win_medium', arp(Mix(1.0).put('glass2', 0, .4, .5), [62, 65, 69, 74], .02, .07, .3, 'pluck', .6).x, -8)
     line_draw()
@@ -401,18 +419,57 @@ def extra_cues():
     m = Mix(1.2)
     for k in range(4): m.put('kbelt', k * .2, .4 - .07 * k, .22, rate=1.1 + .05 * k)
     W('count_tremble', m.put('bow', 0, .12, 1.1, n=62).x, -10)
-    # the hall: a slow bed (rain on the windows, the hearth under the candles) and things heard far off
-    m = Mix(14.4)
-    for t in (0, 6.9): m.put('rain', t, .5, 7.2, wrap=True, fade=.6)
-    for t in (3.0, 9.9): m.put('hearth', t, .35, 7.27, wrap=True, fade=.8)
-    W('amb_bed', m.x, -18, loop=True, presence=False)
-    W('amb_owl', Mix(2.1).put('owl', 0, .6, 2.05).x, -14, presence=False)
-    W('amb_wolf', Mix(3.3).put('wolf', 0, .6, 3.3).x, -14, presence=False)
-    W('amb_thunder', Mix(4.0).put('farthunder', 0, .7, 4.0, fade=1.2).x, -12, presence=False)
+    ambience()
+    line_bats()
     W('bg_bat', Mix(.9).put('wings', 0, .4, .8, offset=.08, rate=1.15).x, -18, presence=False)
     # bet buttons and the buy confirm
     W('ui_chip', Mix(.3).put('kchip', 0, .6, .28).x, -10)
     W('ui_buy', Mix(1.0).put('kcollide', 0, .55, .5).put('kchips', .08, .4, .5).put('chime', .1, .3, .85, n=86).x, -8)
+
+def lowpass(x, hz):
+    return signal.sosfilt(signal.butter(2, hz, fs=SR, btype='lowpass', output='sos'), x, axis=0).astype(np.float32)
+
+def ambience():
+    W = write
+    # the hall. 2026-12-19 (user: make the background more horror/thriller): the rain and hearth go down, the eerie
+    # wind comes in, and under them a dark string drone from the violin and bowed psaltery recordings pitched two
+    # octaves down - D with an Eb a semitone above it (slow beating) and a G# tritone that swells in and out.
+    # Everything wraps, so the 14.4 s loop has no seam.
+    m = Mix(14.4)
+    for t in (0, 6.9): m.put('rain', t, .32, 7.2, wrap=True, fade=.6)
+    for t in (3.0, 9.9): m.put('hearth', t, .22, 7.27, wrap=True, fade=.8)
+    for t in (1.5, 8.7): m.put('wind', t, .42, 7.6, wrap=True, fade=1.6)
+    for t in (0, 7.2): m.put('violin', t, .3, 7.6, n=38, wrap=True, fade=2.2)
+    for t in (3.6, 10.8): m.put('violin', t, .16, 7.4, n=39, wrap=True, fade=2.4)
+    m.put('bow', 5.0, .14, 6.5, n=44, wrap=True, fade=2.6)
+    m.put('bow', 12.2, .1, 5.5, n=50, wrap=True, fade=2.2)
+    W('amb_bed', m.x, -17, loop=True, presence=False)
+    W('amb_owl', Mix(2.1).put('owl', 0, .6, 2.05).x, -14, presence=False)
+    W('amb_wolf', Mix(3.3).put('wolf', 0, .6, 3.3).x, -14, presence=False)
+    W('amb_thunder', Mix(4.0).put('farthunder', 0, .7, 4.0, fade=1.2).x, -12, presence=False)
+    W('amb_raven', Mix(1.6).put('raven', 0, .6, 1.55).x, -15, presence=False)
+    # someone walking on the floor above: the steps muffled through the boards
+    W('amb_steps', lowpass(Mix(2.6).put('stepsabove', 0, .7, 2.55).x, 900), -15, presence=False)
+    W('amb_door', lowpass(Mix(2.0).put('doorfar', 0, .7, 1.95, fade=.6).x, 1400), -14, presence=False)
+    W('amb_creak', Mix(1.8).put('beamcreak', 0, .6, 1.75).x, -15, presence=False)
+    W('amb_heart', Mix(5.0).put('heartbeat', 0, .7, 3.2).put('heartbeat', 3.2, .55, 1.8, fade=.9).x, -14, presence=False)
+    # a ghost's breath: a high violin note and the bell, played backwards so they swell in and cut off
+    m = Mix(2.6).put('violin', 0, .35, 2.4, n=79, rev=True).put('chime', .3, .2, 2.0, n=74, rev=True).put('wind', 0, .2, 2.5, offset=2.0, fade=.8)
+    W('amb_ghost', m.x, -17, presence=False)
+
+def line_bats():
+    # 2026-12-19 (user: little black bats fly right along the win line, with a soft sound): a quick, light flutter of
+    # small wings - the duck-flap and crow recordings sped up (a smaller animal), cut into short beats that travel
+    # left to right across the stereo field over ~1 s, the way the bats cross the board. Quiet on purpose.
+    m = Mix(1.15)
+    beats = [0, .07, .13, .2, .26, .33, .4, .47, .55, .63, .72, .82]
+    for k, t in enumerate(beats):
+        pan = -.65 + 1.3 * k / (len(beats) - 1)
+        g = .5 * (1 - .45 * k / len(beats))
+        m.put('flap', t, g, .09, offset=.25 + .11 * (k % 4), rate=1.55 + .05 * (k % 3), pan=pan, fade=.03)
+        if k % 3 == 0: m.put('wings', t + .01, g * .5, .12, offset=.12, rate=1.4, pan=pan, fade=.04)
+    W = write
+    W('line_bats', signal.sosfilt(signal.butter(2, 450, fs=SR, btype='highpass', output='sos'), m.x, axis=0).astype(np.float32), -15, presence=False)
 
 def count_foley():
     """2026-12-12: one cue per hit of the Count's moves (Mascot.svelte plays them at the times in src/game/countFoley.ts,
@@ -442,6 +499,20 @@ def main():
         MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if not row['file'].startswith('count_') or row['file'] in ('count_hiss.ogg', 'count_cape.ogg', 'count_bats.ogg', 'count_tremble.ogg'))
         LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if not any(row['output_filename'] == f'fang3/count_{n}' for n in ('clap_1.ogg', 'clap_2.ogg', 'knock.ogg', 'slap.ogg', 'step_1.ogg', 'step_2.ogg', 'stomp.ogg', 'tap.ogg', 'clink.ogg', 'rub.ogg')))
         count_foley()
+    elif sys.argv[1:] == ['--stops']:
+        keep = lambda f: not f.startswith('reel_stop_') and not f.startswith('scatter_')
+        MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if keep(row['file']))
+        LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if keep(row['output_filename'][6:]))
+        stop_cues()
+    elif sys.argv[1:] == ['--ambience']:
+        keep = lambda f: not f.startswith('amb_')
+        MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if keep(row['file']))
+        LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if keep(row['output_filename'][6:]))
+        ambience()
+    elif sys.argv[1:] == ['--line-bats']:
+        MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if row['file'] != 'line_bats.ogg')
+        LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if row['output_filename'] != 'fang3/line_bats.ogg')
+        line_bats()
     elif sys.argv[1:] == ['--line-draw']:
         MANIFEST.extend(row for row in json.loads((SRC / 'manifest.json').read_text()) if row['file'] != 'line_draw.ogg')
         LICENSES.extend(row for row in json.loads((SRC / 'LICENSES.json').read_text()) if row['output_filename'] != 'fang3/line_draw.ogg')

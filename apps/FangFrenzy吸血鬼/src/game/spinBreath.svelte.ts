@@ -10,7 +10,7 @@ import { REEL_FX_V1_ON } from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { stateGameDerived } from './stateGame.svelte';
 
-const DURATION_MS = 760;
+const DURATION_MS = 900;
 
 export const spinBreath = $state({ at: -1e9, now: 0 });
 let raf = 0;
@@ -33,12 +33,14 @@ export const spinBreathElapsed = () => {
 	return e >= 0 && e < DURATION_MS ? e : Infinity;
 };
 
-// the camera push (Spray Monkey's, 12-11): 3.5% in over 120 ms, a 60 ms hold, 480 ms back; turbo only 2%
-const PUSH_IN_MS = 120;
-const PUSH_HOLD_MS = 60;
-const PUSH_OUT_MS = 480;
-const PUSH_AMP = 0.035;
-const PUSH_AMP_TURBO = 0.02;
+// the camera push (Spray Monkey's, 12-11): was 3.5% in over 120 ms, a 60 ms hold, 480 ms back; turbo 2%.
+// 2026-12-19 (user: the push after spin should be stronger): 6% in over 130 ms, held 110 ms, 600 ms back; turbo 3.5%.
+// 130 + 110 + 600 = 840 ms, inside DURATION_MS.
+const PUSH_IN_MS = 130;
+const PUSH_HOLD_MS = 110;
+const PUSH_OUT_MS = 600;
+const PUSH_AMP = 0.06;
+const PUSH_AMP_TURBO = 0.035;
 
 export const cameraPushScale = () => {
 	const e = spinBreathElapsed();

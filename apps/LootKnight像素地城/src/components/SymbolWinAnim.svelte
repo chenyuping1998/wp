@@ -5,7 +5,7 @@
 	import { Tween } from 'svelte/motion';
 	import { backOut, cubicOut } from 'svelte/easing';
 	import { featureTimeScale } from '../game/timeScale';
-	import { featuredSymbolWin, frameActPeakMs, FRAME_ACTS } from '../game/symbolFrameAct';
+	import { featuredSymbolWin, FRAME_ACTS } from '../game/symbolFrameAct';
 
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, SYMBOL_HEIGHT, BIG_WIN_UNITS } from '../game/constants';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -57,10 +57,16 @@
 	const paidFx = $derived.by(() => {
 		const effect = paidEffect;
 		if (!effect) return;
-		const peak = frameActPeakMs(props.symbolName);
-		const start = effect.step === 7 ? peak
-			: peak + FRAME_ACTS[props.symbolName].holds.slice(7, effect.step).reduce((sum, hold) => sum + hold, 0) * 1000 / 60;
-		const age = elapsed - start;
+		const holds = FRAME_ACTS[props.symbolName].holds;
+		const atDrawing = (drawing: number) => holds.slice(0, drawing).reduce((sum, hold) => sum + hold, 0) * 1000 / 60;
+		if (effect.key === 'gem') {
+			const rise = elapsed - atDrawing(3);
+			const riseFrame = Math.floor(rise / 44);
+			if (riseFrame >= 0 && riseFrame < 5) {
+				return { ...effect, key: 'gemRise', frame: riseFrame, alpha: Math.min(1, (220 - rise) / 58) };
+			}
+		}
+		const age = elapsed - atDrawing(effect.step);
 		const step = Math.floor(age / 42);
 		if (step >= 0 && step < 7) return { ...effect, frame: step, alpha: Math.min(1, (294 - age) / 84) };
 	});
@@ -332,7 +338,7 @@
 			y={Math.round(SYMBOL_HEIGHT * 0.29)}
 			width={SYMBOL_WIDTH * 0.88}
 			height={SYMBOL_HEIGHT * 0.39}
-			alpha={paidFx.alpha * 0.88}
+			alpha={paidFx.alpha * (paidEffect?.key === 'gem' ? 1 : 0.88)}
 			tint={paidFx.tint ?? 0xffffff}
 			roundPixels
 		/>

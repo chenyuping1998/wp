@@ -5,7 +5,7 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { poseKeyAt, smearAt } from '../game/posePlan';
 	import { HOLD_MS } from '../game/symbolWinMotion';
-	import { frameActAt, type ActKind, type FrameActState } from '../game/symbolFrameAct';
+	import { frameActAt, frameActMs, frameActPeakMs, type ActKind, type FrameActState } from '../game/symbolFrameAct';
 	import { ACT_SHADOW_CLIP, type ActShadowClip } from '../game/frameActLive.svelte';
 	import { getContext } from 'svelte';
 
@@ -120,6 +120,20 @@
 	const act = $derived(
 		frameActAt(props.symbolName ?? '', props.actT ?? (mode === 'win' ? (props.t ?? 0) : -1), props.actKind ?? (props.actIdle ? 'idle' : 'act')),
 	);
+	// 12-19 a landing move grows the drawing up to 14% towards its open pose and back (the win has its own pop)
+	const actGrow = $derived.by(() => {
+		const kind = props.actKind;
+		const t = props.actT ?? -1;
+		if (!act || t < 0 || (kind !== 'stop' && kind !== 'stopFast')) return 1;
+		const name = props.symbolName ?? '';
+		const peakAt = frameActPeakMs(name, kind);
+		const end = frameActMs(name, kind);
+		const ease = (u: number) => u * u * (3 - 2 * u);
+		const rise = peakAt > 0 ? ease(Math.min(1, t / peakAt)) : 1;
+		const fallFrom = peakAt + (end - peakAt) * 0.45;
+		const fall = t > fallFrom ? ease(Math.min(1, (t - fallFrom) / Math.max(1, end - fallFrom))) : 0;
+		return 1 + 0.14 * rise * (1 - fall);
+	});
 	// set by ReelSymbol only while the cell is lifted out of the masked layer for its act: the board window, so the
 	// shadow is cut where BoardMask cut it before the lift (frameActLive.svelte.ts, ACT_SHADOW_CLIP)
 	const shadowClip = getContext<ActShadowClip | undefined>(ACT_SHADOW_CLIP);
@@ -193,11 +207,11 @@
 	<Sprite
 		anchor={{ x: a.canvas.ax, y: a.canvas.ay }}
 		key={a.key}
-		label={tint === undefined && props.actKind === 'stop' && props.cell
+		label={tint === undefined && (props.actKind === 'stop' || props.actKind === 'stopFast') && props.cell
 			? `lk-stop:${props.cell.reel}:${props.cell.row}:${a.key}`
 			: undefined}
-		width={width * a.canvas.sx}
-		height={height * a.canvas.sy}
+		width={width * a.canvas.sx * actGrow}
+		height={height * a.canvas.sy * actGrow}
 		{tint}
 		{alpha}
 		blendMode={blend}
@@ -206,10 +220,10 @@
 		<Sprite
 			anchor={{ x: part.ax, y: part.ay }}
 			key={part.key}
-			x={part.x * width}
-			y={part.y * height}
-			width={part.w * width}
-			height={part.h * height}
+			x={part.x * width * actGrow}
+			y={part.y * height * actGrow}
+			width={part.w * width * actGrow}
+			height={part.h * height * actGrow}
 			rotation={part.rotation}
 			{tint}
 			{alpha}

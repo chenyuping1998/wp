@@ -21,12 +21,15 @@ export const cellKey = (cell?: { reel: number; row: number }) => (cell ? `${cell
 /** cells whose drawings 2..7 are up now (SymbolSprite adds / removes; ReelSymbol lifts them) */
 export const liveActCells = new SvelteSet<string>();
 
+/** 12-19 the symbols whose LANDING act is drawn in the unmasked layer; ordinary H/L landings stay under the mask */
+export const LIFT_ON_LAND = new Set(['S', 'VS', 'KILL', 'W', 'CAR']);
+
 /** idle acts that passed SymbolSprite's start gate: the shared idle-clock time their window opened, and when that was
  *  decided (performance.now) — honoured for one second only, because the idle clock wraps (every 520 s) */
 export const idleActOpened = new Map<string, { opened: number; at: number }>();
 
 /** landing acts: which symbol and the performance.now() of its touchdown */
-export const landActStarted = new Map<string, { name: string; started: number }>();
+export const landActStarted = new Map<string, { name: string; kind: 'act' | 'stop' | 'stopFast'; started: number }>();
 
 /**
  * The lifted cell's SHADOW stays inside the board window (1124F follow-up, 11-24).

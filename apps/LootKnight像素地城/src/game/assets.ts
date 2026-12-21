@@ -75,6 +75,12 @@ export default {
 	lkDuelAuraKnight: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/aura_knight.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)
 	lkDuelAuraBoss: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/aura_boss.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)
 	lkDuelClash: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/clash.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)
+	lkCastSlash: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/cast/cast_slash.json', import.meta.url).href, preload: false }, // 12-18 side-figure fx, pixelfx melee/sword-slash (MIT), design/build_cast_fx.py
+	lkCastLanding: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/cast/cast_landing.json', import.meta.url).href, preload: false }, // 12-18 side-figure fx, pixelfx impacts/heavy-landing (MIT)
+	lkCastClang: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/cast/cast_clang.json', import.meta.url).href, preload: false }, // 12-18 side-figure fx, pixelfx impacts/parry (MIT)
+	lkCastSlam: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/cast/cast_slam.json', import.meta.url).href, preload: false }, // 12-18 side-figure fx, pixelfx impacts/ground-slam (MIT)
+	lkLineSlash: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/line/proj_knight.json', import.meta.url).href, preload: false }, // 12-19 win-line sword crescent, from Hero Squad fx/proj_knight (pixelfx, MIT)
+	lkLineHit: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/line/hit_knight.json', import.meta.url).href, preload: false }, // 12-19 win-line cell hit, from Hero Squad fx/hit_knight (pixelfx, MIT)
 	lkDuelBossPoof: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/boss_poof.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)
 	lkDuelKnightHit: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/knight_hit.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)
 	lkDuelWinKnight: { type: 'spriteSheet', src: new URL('../../assets/sprites/lootKnight/fx/duel/win_knight.json', import.meta.url).href, preload: false }, // 12-05 duel fx from wp/library/pixelfx (MIT)

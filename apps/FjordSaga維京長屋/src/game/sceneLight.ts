@@ -75,7 +75,12 @@ const spot = () => {
 	return spotTexture;
 };
 
-export function createSceneLight(spec: SceneLightSpec | undefined, prefix: string) {
+export function createSceneLight(
+	spec: SceneLightSpec | undefined,
+	prefix: string,
+	/** the caller's loader, so it can unload these with the rest of its scene */
+	load: (url: string) => Promise<Texture> = (url) => Assets.load<Texture>(url),
+) {
 	const container = new Container();
 	container.label = 'scene-light';
 	if (!spec?.passes.length) return { container, update: (_t: number) => {} };
@@ -84,7 +89,7 @@ export function createSceneLight(spec: SceneLightSpec | undefined, prefix: strin
 	let ready = false;
 	void Promise.all(
 		spec.passes.map(async (pass, i) => {
-			const [ta, tb] = await Promise.all([Assets.load<Texture>(prefix + pass.tex), pass.texB ? Assets.load<Texture>(prefix + pass.texB) : null]);
+			const [ta, tb] = await Promise.all([load(prefix + pass.tex), pass.texB ? load(prefix + pass.texB) : null]);
 			const make = (t: Texture) => {
 				const s = new Sprite(t);
 				s.blendMode = 'add';

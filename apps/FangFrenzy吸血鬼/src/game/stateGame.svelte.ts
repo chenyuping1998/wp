@@ -25,7 +25,11 @@ import {
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelIndex?: number }) => {
+const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; reelIndex?: number; symbolIndex?: number }) => {
+	// 2026-12-19 (user: one Scatter rang twice, and a spin with none rang once): the reel reports a landing for
+	// its two hidden padding rows too (index 0 above the board, BOARD_DIMENSIONS.y + 1 below), so a Scatter in
+	// the off-screen buffer was heard and counted. Only the visible rows 1..BOARD_DIMENSIONS.y count.
+	if (symbolIndex !== undefined && (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y)) return;
 	if (rawSymbol.name === 'S') {
 		eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
 		eventEmitter.broadcast({
@@ -130,7 +134,7 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.12 });
 			}
 		},
-		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
+		onSymbolLand: ({ rawSymbol, symbolIndex }) => onSymbolLand({ rawSymbol, reelIndex, symbolIndex }),
 	});
 
 	reel.reelState.spinOptions = () => {

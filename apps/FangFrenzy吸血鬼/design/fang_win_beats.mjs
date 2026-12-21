@@ -54,7 +54,9 @@ function monotone(points) {
 	};
 }
 
-const amp = (id) => (id.startsWith('l') ? 0.65 : id === 'w' || id === 's' ? 1.1 : 1);
+// 12-19: the letters play their own gags on glyphAct now (build_fang_spine_wins.mjs refineGlyph): a softer beat under
+// them, none under the A, which the bat carries (the bat is not under itemBase)
+const amp = (id) => (id === 'l1' ? 0 : id.startsWith('l') ? 0.35 : id === 'w' || id === 's' ? 1.1 : 1);
 const r3 = (v) => Math.round(v * 1000) / 1000;
 
 for (const id of fs.readdirSync(runtime)) {

@@ -56,6 +56,13 @@
 		return isSpineIdle || hasIdleAct(app.stateApp.loadedAssets, props.rawSymbol.name) ? act.key : null;
 	});
 	const endIdleAct = (key: number) => { if (stateGame.idleAct?.key === key) stateGame.idleAct = null; };
+	// 2026-12-19 (user: even on a stop with no win, the symbols must move): every symbol with a rig plays its own
+	// 0.6 s landing (design/build_fang_spine_wins.mjs landClip) on every stop, instead of the sprite's small squash.
+	const isSpineLand = $derived(
+		props.state === 'land' &&
+			/^(H[1-4]|L[1-5]|W)$/.test(props.rawSymbol.name) &&
+			!!app.stateApp.loadedAssets?.[fangWinKey(props.rawSymbol.name)],
+	);
 	const isMeshWin = $derived(isWin && !isFlipWin && props.rawSymbol.name in MESH_WINS);
 	// The dynamite's landing is a mesh too (meshWin/landB.ts): the bundle hits
 	// and squashes, the fuse whips and fizzes. SymbolMeshWin plays any spec;
@@ -79,7 +86,7 @@
 		<FangSymbolWin {symbolInfo} symbolName={props.rawSymbol.name} {oncomplete} />
 	{:else if isFlipWin}
 		<SymbolFlipWin symbolName={props.rawSymbol.name} {oncomplete} />
-	{:else if (isWin && /^(H[1-4]|L[1-5]|W|S)$/.test(props.rawSymbol.name)) || (props.state === 'land' && props.rawSymbol.name === 'S')}
+	{:else if (isWin && /^(H[1-4]|L[1-5]|W|S)$/.test(props.rawSymbol.name)) || (props.state === 'land' && props.rawSymbol.name === 'S') || isSpineLand}
 		<FangSymbolWin {symbolInfo} symbolName={props.rawSymbol.name} landing={props.state === 'land'} {oncomplete}/>
 	{:else if isMeshLand}
 		<SymbolMeshWin

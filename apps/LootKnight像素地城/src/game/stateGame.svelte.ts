@@ -169,6 +169,12 @@ export const stateGame = $state({
 	winCelebrationShow: false,
 	/** What the side character is asked to do, as a cue (CastSpine.svelte maps cues to clips). */
 	castReaction: { kind: 'idle' as CastCue, seq: 0 },
+	/** 12-19 the win lines wait for the knight's swing (PixelFigure cast_swing) to launch the sword crescent */
+	lineSwingPending: false,
+	/** performance.now() of the board knight's last sword swing */
+	knightSwingAt: 0,
+	/** 12-19 where the board knight's sword hand was at that swing, in global (stage) coordinates */
+	knightSwingFrom: null as { x: number; y: number } | null,
 	/** true while the MG <-> FG transition covers the scene (Transition.svelte): an `enter` waits for it to clear */
 	sceneCovered: false,
 });

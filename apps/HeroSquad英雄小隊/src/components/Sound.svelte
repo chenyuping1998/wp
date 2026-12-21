@@ -748,13 +748,20 @@
 
 	function playBgm(type: keyof typeof BGM_FILES) {
 		if (currentBgm === type && bgmAudio && !bgmAudio.paused) return;
-		if (bgmAudio) {
-			bgmAudio.pause();
-			bgmAudio = null;
+		// 2026-12-19 (Engine: iPhone 12 crashed during Free Spins): ONE element for all three tracks, with only its
+		// src swapped. A new element per track change was wired into Web Audio by createMediaElementSource and
+		// never let go, so every MG -> FG -> MG left two more elements (and their media buffers) alive for the
+		// rest of the session.
+		const src = new URL(`${base}/assets/audio/${BGM_FILES[type]}`, document.baseURI).href;
+		if (!bgmAudio) {
+			bgmAudio = new Audio();
+			bgmAudio.loop = true;
 		}
-		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}`);
+		bgmAudio.pause();
+		if (bgmAudio.src !== src) bgmAudio.src = src;
+		// a track change (or a restart after stopBgm / a win jingle) starts from the top, as a new element did
+		else if (currentBgm !== type) bgmAudio.currentTime = 0;
 		routeThroughFilter(bgmAudio);
-		bgmAudio.loop = true;
 		applyMusicVolume();
 		bgmAudio.play().catch(() => {});
 		currentBgm = type;

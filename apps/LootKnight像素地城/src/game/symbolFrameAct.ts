@@ -59,21 +59,59 @@ export const FRAME_ACTS: Record<string, Spec> = Object.fromEntries(
 export const IDLE_ACTS: Record<string, Spec> = Object.fromEntries(
 	CODES.map((code) => [code, { keys: nth(`hh${code}i`, 10), holds: IDLE_HOLDS, tailMs: 0, peak: 4, canvas: BIG }]),
 );
-// A short touchdown, separate from the full win and feature performances.
-const STOP_HOLDS = [2, 2, 3, 2, 2] as const;
+// Use the authored pose change at touchdown. Turbo skips transition drawings
+// while explicitly retaining the signature pose and return to rest.
+const STOP_HOLDS = [2, 3, 5, 3, 2] as const;
 const STOP_CODES = ['H1', 'H2', 'H3', 'H4', 'H5', 'L1', 'L2', 'L3', 'L4', 'W', 'CAR'];
-const STOP_ACTS: Record<string, Spec> = Object.fromEntries(
-	STOP_CODES.map((code) => [
-		code,
-		{ keys: nth(`hh${code}l`, 5), holds: STOP_HOLDS, tailMs: 0, peak: 2,
-			canvas: code === 'CAR' ? { sx: 70 / 56, sy: 70 / 56, ax: 0.5, ay: 0.5 } : BIG },
-	]),
-);
-export type ActKind = 'act' | 'idle' | 'stop';
+const STOP_ACTS: Record<string, Spec> = {};
+const FAST_STOP_ACTS: Record<string, Spec> = {};
+for (const code of STOP_CODES) {
+	// 12-18 (使用者：高獎圖很少連線、很難看到演出；停輪沒得分也要演，但要跟得分做出區別＝小動作／大動作):
+	// the touchdown plays the FIRST HALF of the big act and back — the sword half drawn out of its stone, the book
+	// half open, the flask's cork lifting — then returns to rest; the full act (to its peak and the payoff) stays the
+	// win's (SymbolWinAnim). The drawn idles were tried first and move 1-3 px: nobody could see them.
+	const big = FRAME_ACTS[code];
+	if (big) {
+		// 12-19 (「停輪的獎圖動態再大一點慢一點，書本翻頁、藥水塞子打開都要看得清楚」): all the way to the drawing
+		// before the win's payoff (the book lies open, the cork is up, the sword is out), ~12 fps on the way, held
+		// half a second, then back; SymbolArt grows the drawing a little towards that pose. The win still goes on
+		// to the payoff drawing (the glyph, the coin burst) and its own flash.
+		const top = Math.max(2, big.peak - 1);
+		const up = Array.from({ length: top + 1 }, (_, i) => i);
+		const path = [...up, ...up.slice(0, -1).reverse()];
+		STOP_ACTS[code] = {
+			...big,
+			keys: path.map((i) => big.keys[i]),
+			holds: path.map((i, n) => (n === top ? 30 : n < top ? (n === 0 ? 4 : 5) : 4)),
+			peak: top,
+		};
+		const fast = path.filter((i, n) => n % 2 === 0 || n === top);
+		FAST_STOP_ACTS[code] = { ...big, keys: fast.map((i) => big.keys[i]), holds: fast.map((i, n) => (fast[n] === top && n === fast.indexOf(top) ? 14 : 3)), peak: fast.indexOf(top) };
+		continue;
+	}
+	const source = FRAME_ACTS[code];
+	if (source) {
+		const indices = source.keys.map((_, index) => index).filter((index) => index % 2 === 0 || index === source.peak);
+		STOP_ACTS[code] = { ...source, holds: source.holds.map((hold) => Math.max(2, Math.round(hold * 0.55))) };
+		FAST_STOP_ACTS[code] = {
+			...source,
+			keys: indices.map((index) => source.keys[index]),
+			holds: indices.map((index) => index === source.peak ? 5 : 2),
+			peak: indices.indexOf(source.peak),
+		};
+	} else {
+		STOP_ACTS[code] = {
+			keys: nth(`hh${code}l`, 5), holds: STOP_HOLDS, tailMs: 0, peak: 2,
+			canvas: code === 'CAR' ? { sx: 70 / 56, sy: 70 / 56, ax: 0.5, ay: 0.5 } : BIG,
+		};
+	}
+}
+export type ActKind = 'act' | 'idle' | 'stop' | 'stopFast';
 const specOf = (name: string, kind: ActKind = 'act') =>
-	(kind === 'stop' ? STOP_ACTS : kind === 'idle' ? IDLE_ACTS : FRAME_ACTS)[name];
+	(kind === 'stopFast' ? FAST_STOP_ACTS : kind === 'stop' ? STOP_ACTS : kind === 'idle' ? IDLE_ACTS : FRAME_ACTS)[name];
 
 export const hasStopAct = (name: string) => Boolean(STOP_ACTS[name]);
+export const stopActKind = (name: string, turbo: boolean) => turbo && FAST_STOP_ACTS[name] ? 'stopFast' : 'stop';
 export const stopActSpeed = (turbo: boolean) => turbo ? 1.4 : 1;
 
 const sum = (a: readonly number[], n = a.length) => a.slice(0, n).reduce((x, y) => x + y, 0);
@@ -157,8 +195,10 @@ export const waitForStopActs = async () => {
 // (at most one act) when the round was not started by a press. Free spins needed nothing: over a whole logged
 // bonus every Scatter, FIRE and Wild landing act played to its last drawing.
 let busyUntil = 0;
-export const noteLandAct = (name: string, now = performance.now()) => {
-	if (FRAME_ACTS[name]) busyUntil = Math.max(busyUntil, now + frameActMs(name));
+/** 12-19 only these landings hold up what comes next; the H/L landing moves (now ~1.3 s) play on under it */
+const BLOCKING_LANDINGS = new Set(['S', 'VS', 'KILL', 'W', 'CAR']);
+export const noteLandAct = (name: string, now = performance.now(), kind: ActKind = 'act') => {
+	if (specOf(name, kind) && BLOCKING_LANDINGS.has(name)) busyUntil = Math.max(busyUntil, now + frameActMs(name, kind));
 };
 /** ms until every landing act reported so far has shown its last drawing (0 when none is running) */
 export const landActsRemainingMs = (now = performance.now()) => Math.max(0, Math.ceil(busyUntil - now));

@@ -50,7 +50,10 @@ const outDir = path.join(app, 'static/assets/symbolSpine');
 fs.mkdirSync(outDir, { recursive: true });
 
 const FPS = 30;
-const CLIPS = { win: 0.97, idle: 1.2, land: 0.24 };
+// 2026-12-19: Spray Monkey's landing is 0.7 s — the impact (0-0.24 s, SymbolGesture) and then each card's own little
+// act once the reel has settled (spray_acts.mjs, the Fang Frenzy direction). The other themes keep 0.24 s.
+const CLIPS = { win: 0.97, idle: 1.2, land: theme === 'spray' ? 0.7 : 0.24 };
+const ACTS = theme === 'spray' ? (await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'spray_acts.mjs')).href)).sprayActs : null;
 const r2 = (v) => Math.round(v * 100) / 100;
 const r5 = (v) => Math.round(v * 1e5) / 1e5;
 const deg = (rad) => (rad * 180) / Math.PI;
@@ -364,10 +367,10 @@ for (const [id, rig] of Object.entries(manifest.rigs)) {
       return { ...p, body: { ...b, head: (b.head ?? 0) + ACT.head(u), lookY: (b.lookY ?? 0) + ACT.look(u), nod: (b.nod ?? 0) + ACT.nod(u), breath: (b.breath ?? 0) + ACT.breath(u), torso: (b.torso ?? 0) + ACT.torso(u) } };
     };
     const anim = { bones: {}, slots: {} };
-    const put = (bone, ch, f, rest) => {
-      if (!varies(f, T, rest)) return;
-      ((anim.bones[bone] ??= {})[ch] = keys(f, T));
-    };
+    // channels are collected first (the last put of a channel wins, as before) so a theme's acts can be laid on
+    // top of them before they are baked
+    const chans = new Map();
+    const put = (bone, ch, f, rest) => { if (varies(f, T, rest)) chans.set(`${bone}|${ch}`, { bone, ch, f, rest }); };
     // the picture inside the window
     put('content', 'rotate', (t) => -deg(poseAt(t).group.rotation), 0);
     // the pop: forward and up on the two beats, from the bottom of the window (the content pivot)
@@ -442,6 +445,18 @@ for (const [id, rig] of Object.entries(manifest.rigs)) {
       // the chain trails the root a beat late and a little further (follow-through), physics on top
       const bendK = pr.p.motion === 'prop' ? 0.35 : 1;
       pr.chain.forEach((link, k) => put(link, 'rotate', (t) => -deg(part(Math.max(0, t - 0.05 * (k + 1))).rotation + part(Math.max(0, t - 0.05 * (k + 1))).skew * 0.8) * (0.5 + 0.3 * k) * bendK, 0));
+    }
+    // the card's own act (spray_acts.mjs): added to the baked gesture, or replacing it
+    for (const a of ACTS?.(clip, id) ?? []) {
+      if (!D.bones(j).some((b) => b.name === a.bone)) throw new Error(`${id} ${clip}: no bone ${a.bone}`);
+      const k = `${a.bone}|${a.ch}`;
+      const rest = /^scale/.test(a.ch) ? 1 : 0;
+      const base = chans.get(k);
+      const f = a.mode === 'set' || !base ? (a.mode === 'set' ? a.f : (t) => rest + a.f(t)) : ((bf) => (t) => bf(t) + a.f(t))(base.f);
+      chans.set(k, { bone: a.bone, ch: a.ch, f, rest });
+    }
+    for (const { bone, ch, f, rest } of chans.values()) {
+      if (varies(f, T, rest)) ((anim.bones[bone] ??= {})[ch] = keys(f, T));
     }
     if (!Object.keys(anim.slots).length) delete anim.slots;
     j.animations[clip] = anim;

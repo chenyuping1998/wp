@@ -63,7 +63,7 @@
  import { getContext } from '../game/context';
  import { musicClock, PULSE } from '../game/musicClock';
  const context=getContext();
- type CnSfxName = 'btn' | 'spin' | 'reel_stop_1' | 'reel_stop_2' | 'reel_stop_3' | 'reel_stop_4' | 'reel_stop_5' | 'scatter_1' | 'scatter_2' | 'scatter_3' | 'scatter_4' | 'scatter_5' | 'win_small' | 'win_medium' | 'line_draw' | 'cat_land' | 'scarab_rise' | 'scarab_press' | 'scarab_tick' | 'scarab_stop' | 'scarab_fly' | 'scarab_sink' | 'sun_tick' | 'sun_count' | 'sun_stop' | 'coin_land' | 'bandage_pop' | 'scarab_mult_1' | 'scarab_mult_2' | 'scarab_mult_3' | 'sun_win_1' | 'sun_win_2' | 'sun_win_3' | 'sun_win_4' | 'bigwin_hit' | 'win_big' | 'win_super' | 'win_mega' | 'win_epic' | 'win_max' | 'win_panel' | 'win_cap' | 'fg_trigger' | 'fg_intro' | 'coin_reset' | 'hs_tally' | 'win_rollup_end' | 'scarab_button_idle' | 'reel_tension' | 'sun_wait_loop' | 'sun_score_loop' | 'win_rollup_loop' | 'cat_wave' | 'cat_laugh' | 'cat_cheer' | 'cat_disappoint' | 'voice_sun_start' | 'voice_levelup_1' | 'voice_levelup_2' | 'voice_levelup_3' | 'bandage_sweep' | 'tomb_rumble' | 'sun_show' | 'sun_start' | 'sun_levelup' | 'coin_shimmer' | 'act_h1' | 'act_h2' | 'act_h3' | 'act_h4' | 'act_w' | 'act_s' | 'act_low' | 'count_hiss' | 'count_cape' | 'count_bats' | 'count_tremble' | 'count_clap_1' | 'count_clap_2' | 'count_knock' | 'count_slap' | 'count_step_1' | 'count_step_2' | 'count_stomp' | 'count_tap' | 'count_clink' | 'count_rub' | 'amb_bed' | 'amb_owl' | 'amb_wolf' | 'amb_thunder' | 'bg_bat' | 'ui_chip' | 'ui_buy';
+ type CnSfxName = 'btn' | 'spin' | 'reel_stop_1' | 'reel_stop_2' | 'reel_stop_3' | 'reel_stop_4' | 'reel_stop_5' | 'scatter_1' | 'scatter_2' | 'scatter_3' | 'scatter_4' | 'scatter_5' | 'win_small' | 'win_medium' | 'line_draw' | 'cat_land' | 'scarab_rise' | 'scarab_press' | 'scarab_tick' | 'scarab_stop' | 'scarab_fly' | 'scarab_sink' | 'sun_tick' | 'sun_count' | 'sun_stop' | 'coin_land' | 'bandage_pop' | 'scarab_mult_1' | 'scarab_mult_2' | 'scarab_mult_3' | 'sun_win_1' | 'sun_win_2' | 'sun_win_3' | 'sun_win_4' | 'bigwin_hit' | 'win_big' | 'win_super' | 'win_mega' | 'win_epic' | 'win_max' | 'win_panel' | 'win_cap' | 'fg_trigger' | 'fg_intro' | 'coin_reset' | 'hs_tally' | 'win_rollup_end' | 'scarab_button_idle' | 'reel_tension' | 'sun_wait_loop' | 'sun_score_loop' | 'win_rollup_loop' | 'cat_wave' | 'cat_laugh' | 'cat_cheer' | 'cat_disappoint' | 'voice_sun_start' | 'voice_levelup_1' | 'voice_levelup_2' | 'voice_levelup_3' | 'bandage_sweep' | 'tomb_rumble' | 'sun_show' | 'sun_start' | 'sun_levelup' | 'coin_shimmer' | 'act_h1' | 'act_h2' | 'act_h3' | 'act_h4' | 'act_w' | 'act_s' | 'act_low' | 'count_hiss' | 'count_cape' | 'count_bats' | 'count_tremble' | 'count_clap_1' | 'count_clap_2' | 'count_knock' | 'count_slap' | 'count_step_1' | 'count_step_2' | 'count_stomp' | 'count_tap' | 'count_clink' | 'count_rub' | 'amb_bed' | 'amb_owl' | 'amb_wolf' | 'amb_thunder' | 'amb_raven' | 'amb_steps' | 'amb_door' | 'amb_creak' | 'amb_heart' | 'amb_ghost' | 'bg_bat' | 'line_bats' | 'ui_chip' | 'ui_buy';
  const CN_SFX_FILES: Record<CnSfxName, string> = {
 		btn: 'fang3/btn.ogg',
 		spin: 'fang3/spin.ogg',
@@ -156,12 +156,19 @@
 		amb_owl: 'fang3/amb_owl.ogg',
 		amb_wolf: 'fang3/amb_wolf.ogg',
 		amb_thunder: 'fang3/amb_thunder.ogg',
+		amb_raven: 'fang3/amb_raven.ogg',
+		amb_steps: 'fang3/amb_steps.ogg',
+		amb_door: 'fang3/amb_door.ogg',
+		amb_creak: 'fang3/amb_creak.ogg',
+		amb_heart: 'fang3/amb_heart.ogg',
+		amb_ghost: 'fang3/amb_ghost.ogg',
 		bg_bat: 'fang3/bg_bat.ogg',
+		line_bats: 'fang3/line_bats.ogg',
 		ui_chip: 'fang3/ui_chip.ogg',
 		ui_buy: 'fang3/ui_buy.ogg',
  };
  const spriteMap: Partial<Record<SoundEffectName,CnSfxName>> = {
-  sfx_btn_general:'btn',sfx_btn_spin:'spin',
+  sfx_btn_general:'btn',sfx_btn_spin:'spin',sfx_line_bats:'line_bats',
   sfx_reel_stop_1:'reel_stop_1',sfx_reel_stop_2:'reel_stop_2',sfx_reel_stop_3:'reel_stop_3',sfx_reel_stop_4:'reel_stop_4',sfx_reel_stop_5:'reel_stop_5',
   sfx_scatter_stop_1:'scatter_1',sfx_scatter_stop_2:'scatter_2',sfx_scatter_stop_3:'scatter_3',sfx_scatter_stop_4:'scatter_4',sfx_scatter_stop_5:'scatter_5',
   sfx_multiplier_landing:'cat_land',sfx_winlevel_small:'win_small',sfx_scatter_win:'win_small',sfx_scatter_win_v2:'win_medium',sfx_superfreespin:'win_medium',
@@ -202,21 +209,25 @@
  $effect(()=>{const vol=stateSoundDerived.volumeSoundEffect();if(ctx&&sfxBus)sfxBus.gain.setTargetAtTime(vol,ctx.currentTime,.025);});
  // ---- the hall (2026-11-29): rain on the windows and the hearth as a quiet bed under the music, and now and then
  // something far off (an owl, a wolf, thunder), from one side. Never while the tab is hidden.
- let hallNode:Playing|null=null,hallTimer:ReturnType<typeof setTimeout>|null=null,lastFar='';
+ let hallNode:Playing|null=null,hallTimer:ReturnType<typeof setTimeout>|null=null,lastFar:string[]=[];
+ const FAR_GAIN:Partial<Record<CnSfxName,number>>={amb_thunder:.45,amb_steps:.55,amb_door:.4,amb_heart:.42,amb_ghost:.4};
  async function startHall(){
   if(hallNode||!alive)return;
-  try{const b=await buffer(CN_SFX_FILES.amb_bed);if(!alive||hallNode)return;const n=make(b,musicBus!,.34,true);n.gain.gain.setValueAtTime(.0001,ctx!.currentTime);n.gain.gain.linearRampToValueAtTime(.34,ctx!.currentTime+2.5);hallNode=n;scheduleFar();}catch(e){console.warn('Fang hall unavailable',e);}
+  try{const b=await buffer(CN_SFX_FILES.amb_bed);if(!alive||hallNode)return;const n=make(b,musicBus!,.4,true);n.gain.gain.setValueAtTime(.0001,ctx!.currentTime);n.gain.gain.linearRampToValueAtTime(.4,ctx!.currentTime+2.5);hallNode=n;scheduleFar();}catch(e){console.warn('Fang hall unavailable',e);}
  }
  function scheduleFar(){
   if(hallTimer)clearTimeout(hallTimer);
   hallTimer=setTimeout(()=>{
    if(alive&&!document.hidden){
-    const pool=(['amb_owl','amb_owl','amb_wolf','amb_thunder'] as CnSfxName[]).filter(n=>n!==lastFar);
-    const pick=pool[Math.floor(Math.random()*pool.length)];lastFar=pick;
-    void playCnSfx(pick,pick==='amb_thunder'?.45:.38,1,0,(Math.random()<.5?-1:1)*(.45+Math.random()*.35),musicBus!);
+    // 2026-12-19 (user: scarier background): more of the castle - a raven, steps on the floor above, a door far off,
+    // a beam creaking, a heartbeat, a ghost's breath - and more often (12-28 s, was 22-48). Never the same as either
+    // of the last two.
+    const pool=(['amb_owl','amb_wolf','amb_thunder','amb_raven','amb_steps','amb_steps','amb_door','amb_creak','amb_creak','amb_heart','amb_ghost','amb_ghost'] as CnSfxName[]).filter(n=>!lastFar.includes(n));
+    const pick=pool[Math.floor(Math.random()*pool.length)];lastFar=[pick,lastFar[0]];
+    void playCnSfx(pick,FAR_GAIN[pick]??.38,.96+Math.random()*.08,0,(Math.random()<.5?-1:1)*(.3+Math.random()*.5),musicBus!);
    }
    scheduleFar();
-  },(22+Math.random()*26)*1000);
+  },(12+Math.random()*16)*1000);
  }
  const ACT:Record<string,CnSfxName>={H1:'act_h1',H2:'act_h2',H3:'act_h3',H4:'act_h4',W:'act_w',S:'act_s',L1:'act_low',L2:'act_low',L3:'act_low',L4:'act_low',L5:'act_low'};
  // 2026-12-12: the Count's foley. Repeated hits alternate two takes (clap, step) and every hit is detuned a little, so a

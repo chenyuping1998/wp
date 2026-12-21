@@ -108,18 +108,98 @@ function smoothWinMotion(json, bone, properties) {
 
 function refineGlyph(json, id) {
 	const win = json.animations.win;
-	// Keep the stone tile fixed and the glyph front-facing, even at the top of its lift.
-	removeBone(json, 'bat', 'delete');
 	delete win.attachments;
 	delete win.drawOrder;
 	win.bones = {};
-	const tilt = Number(id[1]) % 2 ? -1 : 1;
-	setWinMotion(json, 'itemBase', {
-		y: [[0, 0], [.14, -5], [.39, 31], [.58, 27], [.94, -4], [1.13, 7], [1.5, 0]],
-		rotate: [[0, 0], [.14, 2 * tilt], [.4, -8 * tilt], [.65, -3.5 * tilt], [.97, 3 * tilt], [1.5, 0]],
-		scaleX: [[0, 1], [.14, 1.04], [.39, 1.14], [.62, 1.08], [.97, 1.04], [1.5, 1]],
-		scaleY: [[0, 1], [.14, .94], [.39, 1.16], [.62, 1.08], [.97, .94], [1.15, 1.03], [1.5, 1]],
-	});
+	// 2026-12-19 (user: most of play is watching the low symbols pay, so their win must be as big and fun as the
+	// bat's): each letter jumps off its plate and plays its own gag. The letter and its five dark extrusion layers are
+	// re-hung on a new bone `glyphAct` (identity at rest, so the baked static card is unchanged); the plate stays put.
+	// fang_win_beats.mjs still lays a soft three-beat on itemBase underneath (amplitude .35; 0 for A, which the bat
+	// carries). Spine y is up; FOOT anchors a squash at the letter's foot (the letters are ~146 px tall).
+	const at = json.bones.findIndex((bone) => bone.name === 'itemBase');
+	json.bones.splice(at + 1, 0, { name: 'glyphAct', parent: 'itemBase' });
+	for (const bone of json.bones) if (bone.name === 'subject' || /^edge\d$/.test(bone.name)) bone.parent = 'glyphAct';
+	const FOOT = 72;
+	const foot = (scaleY) => scaleY.map(([t, v]) => [t, -(1 - v) * FOOT]);
+	const add = (a, b) => a.map(([t, v], i) => [t, v + (b[i]?.[1] ?? 0)]);
+	if (id !== 'l1') removeBone(json, 'bat', 'delete');
+
+	if (id === 'l1') {
+		// A (ruby): a little bat swoops in from the left, grabs the apex, hauls the A up and swings it like a
+		// pendulum, lets go - the A drops onto its plate with a squash - and the bat flaps away up to the right.
+		const sy = [[0, 1], [.3, 1], [.38, 1.06], [.62, 1.1], [1.0, 1.04], [1.1, 1.02], [1.16, .78], [1.26, 1.1], [1.36, .95], [1.5, 1]];
+		const lift = [[0, 0], [.3, 0], [.38, 6], [.62, 48], [1.0, 44], [1.1, 30], [1.16, 0], [1.26, 0], [1.36, 0], [1.5, 0]];
+		setWinMotion(json, 'glyphAct', {
+			y: add(lift, foot(sy).map(([t, v]) => [t, t > 1.1 ? v : 0])),
+			x: [[0, 0], [.38, 0], [.62, 4], [.76, -9], [.9, 7], [1.0, -3], [1.16, 0], [1.5, 0]],
+			rotate: [[0, 0], [.38, 0], [.5, 6], [.66, -14], [.8, 11], [.92, -6], [1.04, 3], [1.16, 0], [1.26, -2], [1.5, 0]],
+			scaleX: [[0, 1], [.38, 1], [.62, .96], [1.1, 1], [1.16, 1.18], [1.26, .95], [1.36, 1.03], [1.5, 1]],
+			scaleY: sy,
+		});
+		// the bat's setup sits off the card at (-266, 28), scale .6, tilted -12: x/y here are offsets from there
+		setWinMotion(json, 'bat', {
+			x: [[0, 0], [.18, 150], [.34, 262], [.62, 270], [.76, 258], [.9, 276], [1.0, 264], [1.1, 270], [1.3, 420], [1.5, 560]],
+			y: [[0, 0], [.18, 70], [.34, 62], [.62, 104], [1.0, 100], [1.1, 92], [1.3, 150], [1.5, 220]],
+			rotate: [[0, 0], [.2, 6], [.34, 12], [.66, 2], [.8, 20], [.92, 8], [1.1, 12], [1.3, 30], [1.5, 34]],
+		});
+		const flap = [[0, 0]];
+		for (let k = 1; k <= 14; k++) flap.push([+(k * .1).toFixed(2), k % 2 ? 30 : -24]);
+		flap.push([1.5, 0]);
+		setWinMotion(json, 'wingL_pivot', { rotate: flap });
+		setWinMotion(json, 'wingR_pivot', { rotate: flap.map(([t, a]) => [t === 0 || t === 1.5 ? t : +(t + .02).toFixed(3), -a]) });
+		// the pilot rig carried its own show/hide keys for the bat (off at 1.04 s): replace them
+		for (const [slot, name] of [['wingL', 'bat_wing_l'], ['wingR', 'bat_wing_r'], ['body', 'bat_body']]) {
+			if (win.slots?.[slot]) delete win.slots[slot].attachment;
+			setAttachmentKey(json, 'win', slot, 0, name);
+			setAttachmentKey(json, 'win', slot, 1.49, null);
+		}
+	}
+	if (id === 'l2') {
+		// K (frost): shivers with cold, crouches, springs up and spins a full turn, lands hard and shakes it off
+		const sy = [[0, 1], [.3, 1], [.42, .78], [.52, 1.18], [.66, 1.06], [.86, 1.04], [.94, .76], [1.04, 1.1], [1.16, .95], [1.3, 1.02], [1.5, 1]];
+		setWinMotion(json, 'glyphAct', {
+			x: [[0, 0], [.04, -6], [.08, 6], [.12, -6], [.16, 5], [.2, -5], [.24, 4], [.28, -2], [.32, 0], [1.5, 0]],
+			y: add([[0, 0], [.3, 0], [.42, 0], [.52, 30], [.66, 74], [.86, 30], [.94, 0], [1.04, 0], [1.16, 0], [1.3, 0], [1.5, 0]], foot(sy)),
+			rotate: [[0, 0], [.46, 0], [.56, -60], [.66, -180], [.78, -300], [.9, -360], [1.04, -366], [1.18, -357], [1.5, -360]],
+			scaleX: [[0, 1], [.3, 1], [.42, 1.16], [.52, .88], [.66, .97], [.86, .98], [.94, 1.2], [1.04, .94], [1.16, 1.04], [1.5, 1]],
+			scaleY: sy,
+		});
+	}
+	if (id === 'l3') {
+		// Q (amethyst): tips over and rolls off to the right, teeters at the plate's edge, rolls back past home and
+		// ends wobbling, dizzy
+		setWinMotion(json, 'glyphAct', {
+			x: [[0, 0], [.14, -6], [.48, 52], [.6, 58], [.72, 54], [.84, 57], [1.12, -8], [1.24, 3], [1.5, 0]],
+			y: [[0, 0], [.14, -3], [.48, 4], [.66, 6], [.84, 4], [1.12, 0], [1.5, 0]],
+			rotate: [[0, 0], [.14, 6], [.48, -46], [.6, -40], [.72, -50], [.84, -44], [1.12, 8], [1.24, -6], [1.34, 4.5], [1.42, -2.5], [1.5, 0]],
+			scaleX: [[0, 1], [.14, 1.06], [.3, .97], [.6, 1], [1.12, 1.05], [1.24, .98], [1.5, 1]],
+			scaleY: [[0, 1], [.14, .92], [.3, 1.04], [.6, 1], [1.12, .94], [1.24, 1.03], [1.5, 1]],
+			shearX: [[0, 0], [1.12, 0], [1.2, 9], [1.28, -7], [1.36, 4], [1.44, -2], [1.5, 0]],
+		});
+	}
+	if (id === 'l4') {
+		// J (moon gold): a pogo on its hook - two hops, each higher, leaning, then a backflip on the third
+		const sy = [[0, 1], [.08, .8], [.2, 1.14], [.3, 1.02], [.38, .78], [.5, 1.16], [.62, 1.03], [.72, .74], [.84, 1.2], [.98, 1.04], [1.12, .74], [1.22, 1.1], [1.34, .96], [1.5, 1]];
+		setWinMotion(json, 'glyphAct', {
+			y: add([[0, 0], [.08, 0], [.2, 28], [.3, 30], [.38, 0], [.5, 44], [.62, 46], [.72, 0], [.84, 80], [.98, 92], [1.12, 0], [1.22, 0], [1.34, 0], [1.5, 0]], foot(sy)),
+			x: [[0, 0], [.24, -10], [.38, -6], [.56, 10], [.72, 4], [1.0, 0], [1.5, 0]],
+			rotate: [[0, 0], [.08, 0], [.22, 10], [.38, 2], [.56, -12], [.72, 0], [.8, 40], [.92, 200], [1.06, 350], [1.12, 360], [1.24, 364], [1.5, 360]],
+			scaleX: [[0, 1], [.08, 1.18], [.2, .9], [.38, 1.2], [.5, .9], [.72, 1.24], [.84, .88], [1.12, 1.24], [1.22, .94], [1.34, 1.03], [1.5, 1]],
+			scaleY: sy,
+		});
+	}
+	if (id === 'l5') {
+		// 10 (garlic green): a jelly - squashed flat, it springs up tall and wobbles side to side like set jelly,
+		// smaller each time, with a little hop in the middle
+		const sy = [[0, 1], [.12, .68], [.28, 1.32], [.42, .82], [.56, 1.18], [.7, .9], [.84, 1.07], [1.0, .96], [1.18, 1.02], [1.5, 1]];
+		setWinMotion(json, 'glyphAct', {
+			y: add([[0, 0], [.12, 0], [.28, 30], [.42, 0], [.56, 10], [.7, 0], [.84, 0], [1.0, 0], [1.18, 0], [1.5, 0]], foot(sy)),
+			scaleY: sy,
+			scaleX: [[0, 1], [.12, 1.3], [.28, .8], [.42, 1.18], [.56, .88], [.7, 1.1], [.84, .95], [1.0, 1.04], [1.18, .99], [1.5, 1]],
+			shearX: [[0, 0], [.2, 16], [.36, -14], [.52, 11], [.68, -8], [.84, 5], [1.0, -3], [1.16, 1.5], [1.5, 0]],
+			rotate: [[0, 0], [.28, -4], [.56, 3], [.84, -1.5], [1.5, 0]],
+		});
+	}
 }
 
 function refineCoffin(json) {
@@ -283,6 +363,88 @@ function refineScatter(json, textures) {
 	setWinMotion(json, 'itemBase', { y: [[0, 0], [.36, 6], [.64, 4], [1, 0]] }, 'idle');
 }
 
+// 2026-12-19 (user: even on a stop with no win, the symbols must move): every symbol gets its own landing, 0.6 s,
+// played on every reel stop (Symbol.svelte). All of them share the drop: a squash on contact, a small rebound,
+// settled by .6 - and then each does one thing of its own, much smaller than its win so the win still reads as
+// the big moment. Every channel starts and ends at rest, so the baked static card takes over without a jump.
+function landClip(json, id) {
+	// 2026-12-19 round 2 (user: "I don't see any motion on a no-win stop"): the first version moved 7-9 rig units,
+	// and the rig (256 units) is drawn at a 118 px cell, so that was ~4 px, played under the reel's own bounce. Now:
+	// the impact squash rides the reel stop (0-.1 s), then each symbol does a clear little act of its own AFTER the
+	// reel has settled - a hop of ~30 units (~14 px), tilt 6-8 deg, its parts moving 2-3x more than before. Still well
+	// under the win (which leaves the cell). Starts and ends exactly on the rest pose, 0.7 s.
+	const L = 'land';
+	const T = .7;
+	const body = (k = 1, tilt = 0) => setWinMotion(json, 'itemBase', {
+		y: [[0, 0], [.06, -6 * k], [.13, 0], [.24, 30 * k], [.36, 0], [.42, -5 * k], [.5, 4 * k], [.59, -1 * k], [T, 0]],
+		rotate: [[0, 0], [.13, 0], [.24, 7 * tilt], [.36, -2 * tilt], [.47, 3 * tilt], [.58, -1 * tilt], [T, 0]],
+		scaleX: [[0, 1], [.06, 1 + .12 * k], [.13, 1 - .05 * k], [.24, 1 - .06 * k], [.36, 1 + .13 * k], [.43, 1 - .04 * k], [.52, 1 + .02 * k], [T, 1]],
+		scaleY: [[0, 1], [.06, 1 - .14 * k], [.13, 1 + .07 * k], [.24, 1 + .09 * k], [.36, 1 - .15 * k], [.43, 1 + .05 * k], [.52, 1 - .02 * k], [T, 1]],
+	}, L);
+	if (id.startsWith('l')) {
+		// the plate gives a smaller bounce; the letter itself pops off it and lands crooked, each letter its own way
+		const n = Number(id[1]);
+		const side = n % 2 ? 1 : -1;
+		body(.45, side * .6);
+		if (json.bones.some(bone => bone.name === 'glyphAct')) {
+			const spin = 0; // no full turns on a landing: that is the win's job
+			setWinMotion(json, 'glyphAct', {
+				y: [[0, 0], [.12, 0], [.26, 34], [.4, 0], [.47, 6], [.55, 0], [T, 0]],
+				x: [[0, 0], [.12, 0], [.26, 6 * side], [.4, 0], [T, 0]],
+				rotate: [[0, 0], [.12, 0], ...(spin ? [[.4, spin], [T, spin]] : [[.26, 14 * side], [.4, -6 * side], [.5, 4 * side], [.6, -1.5 * side], [T, 0]])],
+				scaleX: [[0, 1], [.12, 1], [.18, 1 - .1], [.26, 1 + .04], [.4, 1 + .16], [.47, 1 - .05], [.56, 1 + .02], [T, 1]],
+				scaleY: [[0, 1], [.12, 1], [.18, 1 + .14], [.26, 1 + .05], [.4, 1 - .18], [.47, 1 + .06], [.56, 1 - .02], [T, 1]],
+				...(n === 5 ? { shearX: [[0, 0], [.4, 0], [.46, 10], [.53, -7], [.6, 3], [T, 0]] } : {}),
+			}, L);
+		}
+		return;
+	}
+	if (id === 'h1') {
+		// the coffin: lands, then the lid pops open a crack and slams shut twice
+		body(.8, .5);
+		setWinMotion(json, 'lid_pivot', {
+			rotate: [[0, 0], [.14, 0], [.24, -16], [.34, 1], [.42, -9], [.5, 1.5], [.58, 0], [T, 0]],
+			shearY: [[0, 0], [.14, 0], [.24, 12], [.34, -1], [.42, 7], [.5, -1], [.58, 0], [T, 0]],
+			y: [[0, 0], [.14, 0], [.24, 9], [.34, 0], [.42, 5], [.5, 0], [T, 0]],
+		}, L);
+	}
+	if (id === 'h2') {
+		// the goblet: a hop, the wine sloshes hard one way and back, the straw whips after it
+		body(.9, -.7);
+		setWinMotion(json, 'liquid_pivot', { rotate: [[0, 0], [.12, 0], [.24, -20], [.38, 22], [.5, -11], [.6, 4], [T, 0]] }, L);
+		setWinMotion(json, 'straw_pivot', { rotate: [[0, 0], [.14, 0], [.28, -18], [.42, 17], [.54, -7], [.63, 2], [T, 0]] }, L);
+	}
+	if (id === 'h3') {
+		// the garlic: the fattest squash, the sprout whips, a blink at the top of the hop
+		body(1.15, .5);
+		setWinMotion(json, 'sprout_pivot', { rotate: [[0, 0], [.1, 0], [.2, -26], [.32, 24], [.44, -12], [.55, 5], [T, 0]] }, L);
+		setWinMotion(json, 'cloveL_pivot', { rotate: [[0, 0], [.12, -5], [.26, 4], [.4, -2], [T, 0]] }, L);
+		setWinMotion(json, 'cloveR_pivot', { rotate: [[0, 0], [.12, 5], [.26, -4], [.4, 2], [T, 0]] }, L);
+		for (const [time, name] of [[0, 'garlic_body'], [.2, 'garlic_blink'], [.3, 'garlic_body']]) setAttachmentKey(json, L, 'subject', time, name);
+	}
+	if (id === 'h4') {
+		// the bat: shaken by the stop, it beats its wings three times and lifts off its perch a little
+		body(.4, 0);
+		setWinMotion(json, 'bat', {
+			y: [[0, 0], [.1, -4], [.24, 22], [.38, 14], [.5, 18], [.62, 3], [T, 0]],
+			rotate: [[0, 0], [.14, 6], [.3, -5], [.46, 3], [T, 0]],
+		}, L);
+		const flap = [[0, 0], [.06, -20], [.15, 34], [.25, -24], [.35, 32], [.45, -20], [.55, 18], [.63, -5], [T, 0]];
+		setWinMotion(json, 'wingL_pivot', { rotate: flap }, L);
+		setWinMotion(json, 'wingR_pivot', { rotate: flap.map(([t, a]) => [t === 0 || t === T ? t : t + .02, -.9 * a]) }, L);
+	}
+	if (id === 'w') {
+		// the Count: startled by the stop - he jolts, snaps his head to look, blinks, and settles
+		body(.75, 0);
+		setWinMotion(json, 'wildChest', { rotate: [[0, 0], [.08, 5], [.24, -8], [.4, 3], [.55, -1], [T, 0]] }, L);
+		setWinMotion(json, 'wildHead', {
+			rotate: [[0, 0], [.1, 12], [.28, -14], [.44, 4], [.56, -1.5], [T, 0]],
+			y: [[0, 0], [.08, -4], [.22, 6], [.4, 0], [T, 0]],
+		}, L);
+		for (const [time, name] of [[0, 'wild_head'], [.3, 'wild_head_blink'], [.4, 'wild_head']]) setAttachmentKey(json, L, 'subject', time, name);
+	}
+}
+
 function setWinOpacity(json, slot, color, keys) {
 	const win = json.animations.win;
 	if (win.slots?.[slot]) delete win.slots[slot].rgba;
@@ -423,6 +585,7 @@ for (const [id, { length, effects }] of Object.entries(performances)) {
 	if (id === 'h4') refineBat(json);
 	if (id === 'w') refineWild(json, textures);
 	if (id === 's') refineScatter(json, textures);
+	else landClip(json, id);
 	const sourceLength = duration(json, 'win');
 	if (length !== sourceLength) retime(json, 'win', (time) => time * length / sourceLength);
 	if (id === 'h1' || id === 'w') fadeFlyingBats(json);
@@ -448,6 +611,7 @@ for (const [id, { length, effects }] of Object.entries(performances)) {
 	const data = new kit.SkeletonJson(new kit.AtlasAttachmentLoader(new kit.TextureAtlas(atlas))).readSkeletonData(skeleton);
 	assert.ok(Math.abs((data.findAnimation('win')?.duration ?? 0) - length) < 0.001, `Unexpected win duration for ${id}`);
 	if (id === 's') assert.equal(data.findAnimation('land')?.duration, 0.75, 'Scatter landing duration');
+	else assert.ok(Math.abs((data.findAnimation('land')?.duration ?? 0) - 0.7) < 0.001, `${id} landing duration`);
 	if (id === 'w' || id === 's') assert.equal(data.findAnimation('idle')?.duration, 1, `${id} idle duration`);
 
 	const destination = join(runtime, id);

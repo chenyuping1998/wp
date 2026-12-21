@@ -1,4 +1,6 @@
 <script lang="ts">
+	// must stay first: caps the renderer before pixi-svelte initialises (iPhone 12 memory)
+	import '../game/renderBudget';
 	import '../game/gpuAddBlend';
 	import FangMoonSweep from './FangMoonSweep.svelte';
 	import { boardCentreOnCanvas, cameraPushScale, spinBreathElapsed } from '../game/spinBreath.svelte';
@@ -81,7 +83,10 @@
 	// crossfade in (Background.svelte), so the switch is not a jump in focus.
 	const BLUR_BASE = 0.6;
 	const BLUR_FEATURE = 1.0;
-	const blur = new BlurFilter({ strength: BLUR_BASE, quality: 3, resolution: 'inherit', antialias: 'inherit' });
+	// antialias 'off' (2026-12-19 self-review): this pass covers the whole scene, and an
+	// antialiased filter target adds 4x MSAA buffers the size of the screen — the
+	// GoBananinja iPhone crash. A 0.6-1.0 blur has no edges for MSAA to smooth.
+	const blur = new BlurFilter({ strength: BLUR_BASE, quality: 3, resolution: 'inherit', antialias: 'off' });
 	const backgroundBlur = [blur];
 	const blurTarget = $derived(
 		context.stateGame.gameType === 'freegame' && stateBet.activeBetModeKey !== HOLD_AND_SPIN_MODE_KEY

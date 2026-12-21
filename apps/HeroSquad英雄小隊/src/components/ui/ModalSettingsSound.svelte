@@ -22,6 +22,11 @@
 	let { value = $bindable(), children }: Props = $props();
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 	const ICONS = { on: 'volumeOn', off: 'volumeOff' } as const;
+	// OFF then ON goes back to the level it had (QA 12-19: it always came back at 50)
+	let lastOn = $state(50);
+	$effect(() => {
+		if (value > 0) lastOn = value;
+	});
 </script>
 
 <div class="col">
@@ -33,7 +38,7 @@
 				onclick={() => {
 					eventEmitter.broadcast({ type: 'soundPressGeneral' });
 					if (value === 0) {
-						value = 50;
+						value = lastOn > 0 ? lastOn : 50;
 					} else {
 						value = 0;
 					}

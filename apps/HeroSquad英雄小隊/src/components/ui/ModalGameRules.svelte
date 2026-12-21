@@ -59,6 +59,8 @@
 		paytable: [{ kind: 'paytable' }],
 		settings: [{ kind: 'settings' }],
 		sound: [{ kind: 'sfx' }, { kind: 'music' }],
+		// the Change Hero tile is a text plate on the bar (MummyBar bar:hero)
+		hero: [{ kind: 'readout', label: gameText('heroChange') }],
 		readout: [{ kind: 'readout', label: balanceLabel }],
 		amount: [{ kind: 'bet', label: betLabel }],
 		stepper: [{ kind: 'step' }],
@@ -77,6 +79,7 @@
 		info: i18nDerived.info(),
 		paytable: i18nDerived.payTable(),
 		settings: i18nDerived.settings(),
+		hero: gameText('heroChange'),
 		min: String(Math.min(...rounds)),
 		max: String(Math.max(...rounds)),
 		// the feature names the buy control's line lists (featureRules FEATURE_NAMES)
@@ -89,7 +92,7 @@
 	const controls = CONTROL_ORDER.map((key) => ({
 		key,
 		icons: CONTROL_ICONS[key],
-		name: C.controls[key][0],
+		name: fill(C.controls[key][0]),
 		text: fill(C.controls[key][1]),
 	}));
 
