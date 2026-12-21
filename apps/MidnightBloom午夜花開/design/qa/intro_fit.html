@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Lilita One";src:url(../../static/fonts/LilitaOne.ttf)}
+body{margin:0;background:#ddd}canvas{display:block;margin:6px}
+</style></head><body>
+<script>
+// Mirrors src/components/FeatureIntro.svelte (12-20): boxes, arch, halfAt, fit, slots — and draws the result with
+// every text's measured box, red if it leaves the frame.
+const GAME='"Lilita One", "Trebuchet MS", sans-serif', BODY='"Trebuchet MS", "Segoe UI", Tahoma, Arial, sans-serif';
+const panels=[
+ {title:'MOON RESPIN',figure:'2 + 1',body:'Exactly 2 Scatters hold in moonlight and the other reels spin again. 3, 4 or 5 Scatters give 10, 12, 15 Free Spins.'},
+ {title:'VESPER',figure:'WILD',body:'Her vines climb the reels and every cell they reach turns WILD. In her Free Spins the Wilds stick and spread.'},
+ {title:'ISOLDE',figure:'50X',body:'Her potions of 2X, 3X and 5X add up on a winning line. In her Free Spins they stay and stack, to 50X a cell.'}];
+const ctx=document.createElement('canvas').getContext('2d');
+function wrap(text,font,max){ctx.font=font;const words=text.split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);return lines}
+function measure(text,st){ctx.font=`${st.weight} ${st.size}px ${st.family}`;if(!st.wrap){const m=ctx.measureText(text);return{width:m.width+(st.ls||0)*text.length,height:st.size*1.2,lines:[text]}}
+ const lines=wrap(text,ctx.font,st.wrap);return{width:Math.max(...lines.map(l=>ctx.measureText(l).width)),height:lines.length*st.size*1.4,lines}}
+function run(LW,LH){
+ const stacked=LW/LH<1.2;
+ const left=LW*(stacked?0.075:0.14),width=LW-left*2,top=LH*(stacked?0.255:0.25),height=LH*(stacked?0.60:0.61),gap=stacked?LH*0.018:width*0.052;
+ const boxes=panels.map((_,i)=>stacked?{x:left,y:top+i*(height+gap)/3,w:width,h:(height-gap*2)/3}:{x:left+i*(width+gap)/3,y:top,w:(width-gap*2)/3,h:height});
+ const titleBase=LW*(stacked?0.029:0.0175),bodyBase=LW*(stacked?0.0225:0.013),figureBase=LW*(stacked?0.030:0.026);
+ const EDGE=18;const archOf=b=>Math.min(b.w*0.5,b.h*(stacked?0.25:0.2));
+ const halfAt=(b,y)=>{const a=archOf(b),half=b.w/2-EDGE;if(y>=a)return half;const d=(a-Math.max(0,y))/a;return half*Math.sqrt(Math.max(0,1-d*d))-EDGE*0.5};
+ const fit=(text,base,st,maxW,maxH)=>{let size=base;for(let n=0;n<40;n++){const m=measure(text,st(size));if((m.width<=maxW&&m.height<=maxH)||size<6)return{size,...m};size*=0.94}};
+ const T=s=>({family:GAME,weight:400,size:s,ls:1}),F=s=>({family:GAME,weight:400,size:s}),B=(s,w)=>({family:BODY,weight:700,size:s,wrap:w});
+ const cv=document.createElement('canvas');cv.width=LW;cv.height=LH;document.body.appendChild(cv);const g=cv.getContext('2d');
+ g.fillStyle='#f3e6ee';g.fillRect(0,0,LW,LH);const report=[];
+ boxes.forEach((b,i)=>{
+  const bottom=b.h-30;let s;
+  if(stacked){const art={x:b.w*0.03,y:b.h*0.10,w:b.w*0.29,h:b.h*0.78};const textX=b.w*0.36,titleY=b.h*0.2;const right=b.w/2+halfAt(b,titleY);
+   const figure=fit(panels[i].figure,figureBase,F,b.w*0.2,b.h*0.16);const figureX=right-4;
+   const title=fit(panels[i].title,titleBase,T,figureX-figure.width-14-textX,b.h*0.16);
+   const bodyY=titleY+Math.max(title.height,figure.height)+b.h*0.06;const textW=b.w-EDGE-6-textX;
+   const body=fit(panels[i].body,bodyBase,z=>B(z,textW),textW,bottom-bodyY);
+   s={art,rects:[['title',textX,titleY,title],['figure',figureX-figure.width,titleY,figure],['body',textX,bodyY,body]]};
+  }else{const art={x:b.w*0.08,y:b.h*0.22,w:b.w*0.84,h:b.h*0.36};const textX=b.w/2,titleY=b.h*0.115;
+   const title=fit(panels[i].title,titleBase,T,2*halfAt(b,titleY),art.y-titleY-6);const figureY=art.y+art.h+b.h*0.02;const textW=b.w-2*(EDGE+6);
+   const figure=fit(panels[i].figure,figureBase,F,textW,b.h*0.08);const bodyY=figureY+figure.height+b.h*0.015;
+   const body=fit(panels[i].body,bodyBase,z=>B(z,textW),textW,bottom-bodyY);
+   s={art,rects:[['title',textX-title.width/2,titleY,title],['figure',textX-figure.width/2,figureY,figure],['body',textX-body.width/2,bodyY,body]]};}
+  // the frame (same arch as drawBanner, inset 0) as a path; test every text box corner against the inner line (inset 7)
+  const a=archOf(b);const path=(inset)=>{const p=new Path2D();const x0=inset,x1=b.w-inset,tp=inset,base=Math.min(b.h-inset,a+inset);p.moveTo(b.x+x0,b.y+b.h-inset);p.lineTo(b.x+x0,b.y+base);
+   p.bezierCurveTo(b.x+x0,b.y+tp+(base-tp)*0.3,b.x+b.w/2-(b.w/2-x0)*0.55,b.y+tp,b.x+b.w/2,b.y+tp);p.bezierCurveTo(b.x+b.w/2+(x1-b.w/2)*0.55,b.y+tp,b.x+x1,b.y+tp+(base-tp)*0.3,b.x+x1,b.y+base);p.lineTo(b.x+x1,b.y+b.h-inset);p.closePath();return p};
+  const outer=path(0),inner=path(7);g.fillStyle='#fffaf6';g.fill(outer);g.strokeStyle='#c9a35a';g.lineWidth=3;g.stroke(outer);g.lineWidth=1;g.stroke(inner);
+  g.fillStyle='#e8d8ef';g.fillRect(b.x+s.art.x,b.y+s.art.y,s.art.w,s.art.h);
+  g.beginPath();g.moveTo(b.x+b.w*0.2,b.y+b.h-16);g.lineTo(b.x+b.w*0.8,b.y+b.h-16);g.stroke();
+  for(const [name,x,y,m] of s.rects){const X=b.x+x,Y=b.y+y;const corners=[[X,Y],[X+m.width,Y],[X,Y+m.height],[X+m.width,Y+m.height]];
+   const ok=corners.every(([cx,cy])=>g.isPointInPath(inner,cx,cy))&&Y+m.height<=b.y+b.h-22;
+   g.fillStyle='#4a3650';g.font=`${name==='body'?700:400} ${m.size}px ${name==='body'?BODY:GAME}`;g.textBaseline='top';
+   m.lines.forEach((l,k)=>{const lw=g.measureText(l).width;const lx=name==='body'&&!stacked?X+(m.width-lw)/2:X;g.fillText(l,lx,Y+k*m.size*(name==='body'?1.4:1.2))});
+   g.strokeStyle=ok?'#3a3':'#e00';g.strokeRect(X,Y,m.width,m.height);report.push(`${LW}x${LH} card${i} ${name} ${m.size.toFixed(1)}px ${ok?'ok':'OUT'}`);}
+ });
+ return report;
+}
+window.RESULT=document.fonts.ready.then(()=>[...run(1422,800),...run(1600,900),...run(1000,1000),...run(800,1422)].join('\n'));
+</script></body></html>

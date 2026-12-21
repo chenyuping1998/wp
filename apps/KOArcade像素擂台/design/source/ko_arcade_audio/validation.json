@@ -1,0 +1,737 @@
+{
+  "bytes": 6210190,
+  "files": 104,
+  "weakAbove1k": [
+    "sfx/ko_slowmo.wav"
+  ],
+  "rows": [
+    {
+      "file": "sfx/btn.wav",
+      "seconds": 0.1,
+      "above1k": 0.963,
+      "band1to4k": 0.469,
+      "below400": 0.032
+    },
+    {
+      "file": "sfx/spin.wav",
+      "seconds": 0.4,
+      "above1k": 0.292,
+      "band1to4k": 0.143,
+      "below400": 0.172
+    },
+    {
+      "file": "sfx/reel_stop_block.wav",
+      "seconds": 0.32,
+      "above1k": 0.265,
+      "band1to4k": 0.2,
+      "below400": 0.708
+    },
+    {
+      "file": "sfx/line_win.wav",
+      "seconds": 0.5,
+      "above1k": 0.325,
+      "band1to4k": 0.213,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/coin_shimmer.m4a",
+      "seconds": 2.0,
+      "above1k": 0.6,
+      "band1to4k": 0.465,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/reel_tension.m4a",
+      "seconds": 2.0,
+      "above1k": 0.306,
+      "band1to4k": 0.225,
+      "below400": 0.669
+    },
+    {
+      "file": "sfx/board_number.wav",
+      "seconds": 0.14,
+      "above1k": 1.0,
+      "band1to4k": 0.885,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/score_preview.wav",
+      "seconds": 0.72,
+      "above1k": 0.409,
+      "band1to4k": 0.38,
+      "below400": 0.079
+    },
+    {
+      "file": "sfx/score_preview_big.m4a",
+      "seconds": 0.96,
+      "above1k": 0.662,
+      "band1to4k": 0.6,
+      "below400": 0.04
+    },
+    {
+      "file": "sfx/plus_spins.wav",
+      "seconds": 0.7,
+      "above1k": 0.69,
+      "band1to4k": 0.491,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/feature_bell.m4a",
+      "seconds": 1.2,
+      "above1k": 0.599,
+      "band1to4k": 0.507,
+      "below400": 0.005
+    },
+    {
+      "file": "sfx/transition.wav",
+      "seconds": 0.6,
+      "above1k": 0.893,
+      "band1to4k": 0.683,
+      "below400": 0.06
+    },
+    {
+      "file": "sfx/fs_intro.m4a",
+      "seconds": 4.0,
+      "above1k": 0.367,
+      "band1to4k": 0.305,
+      "below400": 0.393
+    },
+    {
+      "file": "sfx/fs_outro.m4a",
+      "seconds": 3.6,
+      "above1k": 0.293,
+      "band1to4k": 0.26,
+      "below400": 0.205
+    },
+    {
+      "file": "sfx/fs_chest.wav",
+      "seconds": 0.7,
+      "above1k": 0.742,
+      "band1to4k": 0.437,
+      "below400": 0.24
+    },
+    {
+      "file": "sfx/multiplier_stamp_1.wav",
+      "seconds": 0.7,
+      "above1k": 0.491,
+      "band1to4k": 0.424,
+      "below400": 0.007
+    },
+    {
+      "file": "sfx/multiplier_stamp_2.wav",
+      "seconds": 0.9,
+      "above1k": 0.749,
+      "band1to4k": 0.66,
+      "below400": 0.005
+    },
+    {
+      "file": "sfx/multiplier_stamp_3.m4a",
+      "seconds": 1.1,
+      "above1k": 0.871,
+      "band1to4k": 0.728,
+      "below400": 0.006
+    },
+    {
+      "file": "sfx/mult_flip.wav",
+      "seconds": 0.28,
+      "above1k": 0.998,
+      "band1to4k": 0.834,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/hero_levelup.wav",
+      "seconds": 0.6,
+      "above1k": 0.476,
+      "band1to4k": 0.385,
+      "below400": 0.067
+    },
+    {
+      "file": "sfx/hero_walk.wav",
+      "seconds": 0.42,
+      "above1k": 0.337,
+      "band1to4k": 0.116,
+      "below400": 0.437
+    },
+    {
+      "file": "sfx/hero_exit.wav",
+      "seconds": 0.6,
+      "above1k": 0.348,
+      "band1to4k": 0.122,
+      "below400": 0.346
+    },
+    {
+      "file": "sfx/banner_open.wav",
+      "seconds": 0.45,
+      "above1k": 0.69,
+      "band1to4k": 0.556,
+      "below400": 0.001
+    },
+    {
+      "file": "sfx/banner_close.wav",
+      "seconds": 0.45,
+      "above1k": 0.741,
+      "band1to4k": 0.62,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/banner_fg_all.m4a",
+      "seconds": 1.9,
+      "above1k": 0.569,
+      "band1to4k": 0.505,
+      "below400": 0.116
+    },
+    {
+      "file": "sfx/wild_charge.wav",
+      "seconds": 0.7,
+      "above1k": 0.272,
+      "band1to4k": 0.015,
+      "below400": 0.689
+    },
+    {
+      "file": "sfx/wild_release.wav",
+      "seconds": 0.45,
+      "above1k": 0.608,
+      "band1to4k": 0.495,
+      "below400": 0.346
+    },
+    {
+      "file": "sfx/cast_land.wav",
+      "seconds": 0.3,
+      "above1k": 0.719,
+      "band1to4k": 0.548,
+      "below400": 0.274
+    },
+    {
+      "file": "sfx/cast_nod.wav",
+      "seconds": 0.2,
+      "above1k": 0.267,
+      "band1to4k": 0.203,
+      "below400": 0.33
+    },
+    {
+      "file": "sfx/cast_pump.wav",
+      "seconds": 0.6,
+      "above1k": 0.36,
+      "band1to4k": 0.308,
+      "below400": 0.023
+    },
+    {
+      "file": "sfx/cast_sigh.wav",
+      "seconds": 0.8,
+      "above1k": 0.13,
+      "band1to4k": 0.121,
+      "below400": 0.001
+    },
+    {
+      "file": "sfx/crest_flip.wav",
+      "seconds": 0.5,
+      "above1k": 0.964,
+      "band1to4k": 0.783,
+      "below400": 0.016
+    },
+    {
+      "file": "sfx/board_cheer.wav",
+      "seconds": 0.6,
+      "above1k": 0.647,
+      "band1to4k": 0.476,
+      "below400": 0.002
+    },
+    {
+      "file": "sfx/win_tier_big.m4a",
+      "seconds": 2.5,
+      "above1k": 0.312,
+      "band1to4k": 0.28,
+      "below400": 0.17
+    },
+    {
+      "file": "sfx/win_tier_super.m4a",
+      "seconds": 3.5,
+      "above1k": 0.347,
+      "band1to4k": 0.302,
+      "below400": 0.173
+    },
+    {
+      "file": "sfx/win_tier_mega.m4a",
+      "seconds": 5.0,
+      "above1k": 0.354,
+      "band1to4k": 0.308,
+      "below400": 0.178
+    },
+    {
+      "file": "sfx/win_tier_max.m4a",
+      "seconds": 6.0,
+      "above1k": 0.415,
+      "band1to4k": 0.35,
+      "below400": 0.172
+    },
+    {
+      "file": "sfx/hit_small.wav",
+      "seconds": 0.35,
+      "above1k": 0.282,
+      "band1to4k": 0.227,
+      "below400": 0.636
+    },
+    {
+      "file": "sfx/hit_big.wav",
+      "seconds": 0.6,
+      "above1k": 0.444,
+      "band1to4k": 0.369,
+      "below400": 0.405
+    },
+    {
+      "file": "sfx/hp_drain.wav",
+      "seconds": 0.36,
+      "above1k": 0.276,
+      "band1to4k": 0.196,
+      "below400": 0.0
+    },
+    {
+      "file": "sfx/ko_word.m4a",
+      "seconds": 2.2,
+      "above1k": 0.578,
+      "band1to4k": 0.398,
+      "below400": 0.028
+    },
+    {
+      "file": "sfx/ko_slowmo.wav",
+      "seconds": 0.9,
+      "above1k": 0.04,
+      "band1to4k": 0.04,
+      "below400": 0.837
+    },
+    {
+      "file": "sfx/round_fight.m4a",
+      "seconds": 1.2,
+      "above1k": 0.284,
+      "band1to4k": 0.111,
+      "below400": 0.645
+    },
+    {
+      "file": "sfx/perfect.m4a",
+      "seconds": 2.2,
+      "above1k": 0.32,
+      "band1to4k": 0.274,
+      "below400": 0.206
+    },
+    {
+      "file": "sfx/challenger.m4a",
+      "seconds": 1.4,
+      "above1k": 0.564,
+      "band1to4k": 0.449,
+      "below400": 0.035
+    },
+    {
+      "file": "sfx/clapper_1.wav",
+      "seconds": 0.22,
+      "above1k": 0.202,
+      "band1to4k": 0.161,
+      "below400": 0.796
+    },
+    {
+      "file": "sfx/clapper_2.wav",
+      "seconds": 0.22,
+      "above1k": 0.266,
+      "band1to4k": 0.157,
+      "below400": 0.731
+    },
+    {
+      "file": "sfx/clapper_3.wav",
+      "seconds": 0.22,
+      "above1k": 0.285,
+      "band1to4k": 0.186,
+      "below400": 0.711
+    },
+    {
+      "file": "sfx/clapper_4.wav",
+      "seconds": 0.22,
+      "above1k": 0.298,
+      "band1to4k": 0.146,
+      "below400": 0.698
+    },
+    {
+      "file": "sfx/clapper_5.wav",
+      "seconds": 0.22,
+      "above1k": 0.199,
+      "band1to4k": 0.093,
+      "below400": 0.794
+    },
+    {
+      "file": "sfx/scatter_1.wav",
+      "seconds": 0.8,
+      "above1k": 0.294,
+      "band1to4k": 0.281,
+      "below400": 0.009
+    },
+    {
+      "file": "sfx/scatter_2.wav",
+      "seconds": 0.8,
+      "above1k": 0.317,
+      "band1to4k": 0.237,
+      "below400": 0.009
+    },
+    {
+      "file": "sfx/scatter_3.wav",
+      "seconds": 0.8,
+      "above1k": 0.339,
+      "band1to4k": 0.26,
+      "below400": 0.007
+    },
+    {
+      "file": "sfx/scatter_4.wav",
+      "seconds": 0.8,
+      "above1k": 0.992,
+      "band1to4k": 0.914,
+      "below400": 0.006
+    },
+    {
+      "file": "sfx/scatter_5.wav",
+      "seconds": 0.8,
+      "above1k": 0.992,
+      "band1to4k": 0.917,
+      "below400": 0.006
+    },
+    {
+      "file": "sfx/hero_charge_knight.wav",
+      "seconds": 0.66,
+      "above1k": 0.418,
+      "band1to4k": 0.218,
+      "below400": 0.541
+    },
+    {
+      "file": "sfx/hero_release_knight.wav",
+      "seconds": 0.5,
+      "above1k": 0.329,
+      "band1to4k": 0.231,
+      "below400": 0.494
+    },
+    {
+      "file": "sfx/hero_hit_knight.wav",
+      "seconds": 0.4,
+      "above1k": 0.932,
+      "band1to4k": 0.383,
+      "below400": 0.032
+    },
+    {
+      "file": "sfx/hero_pave_knight.wav",
+      "seconds": 0.22,
+      "above1k": 0.551,
+      "band1to4k": 0.406,
+      "below400": 0.305
+    },
+    {
+      "file": "sfx/hero_call_knight.wav",
+      "seconds": 0.85,
+      "above1k": 0.822,
+      "band1to4k": 0.691,
+      "below400": 0.06
+    },
+    {
+      "file": "sfx/hero_pick_knight.m4a",
+      "seconds": 1.1,
+      "above1k": 0.651,
+      "band1to4k": 0.55,
+      "below400": 0.267
+    },
+    {
+      "file": "sfx/hero_charge_mage.wav",
+      "seconds": 0.66,
+      "above1k": 0.295,
+      "band1to4k": 0.273,
+      "below400": 0.229
+    },
+    {
+      "file": "sfx/hero_release_mage.wav",
+      "seconds": 0.5,
+      "above1k": 0.749,
+      "band1to4k": 0.292,
+      "below400": 0.176
+    },
+    {
+      "file": "sfx/hero_hit_mage.wav",
+      "seconds": 0.4,
+      "above1k": 0.703,
+      "band1to4k": 0.409,
+      "below400": 0.007
+    },
+    {
+      "file": "sfx/hero_pave_mage.wav",
+      "seconds": 0.22,
+      "above1k": 0.413,
+      "band1to4k": 0.362,
+      "below400": 0.067
+    },
+    {
+      "file": "sfx/hero_call_mage.wav",
+      "seconds": 0.85,
+      "above1k": 0.513,
+      "band1to4k": 0.402,
+      "below400": 0.053
+    },
+    {
+      "file": "sfx/hero_pick_mage.m4a",
+      "seconds": 1.1,
+      "above1k": 0.467,
+      "band1to4k": 0.371,
+      "below400": 0.179
+    },
+    {
+      "file": "sfx/hero_charge_archer.wav",
+      "seconds": 0.66,
+      "above1k": 0.191,
+      "band1to4k": 0.17,
+      "below400": 0.06
+    },
+    {
+      "file": "sfx/hero_release_archer.wav",
+      "seconds": 0.5,
+      "above1k": 0.529,
+      "band1to4k": 0.449,
+      "below400": 0.337
+    },
+    {
+      "file": "sfx/hero_hit_archer.wav",
+      "seconds": 0.4,
+      "above1k": 0.905,
+      "band1to4k": 0.423,
+      "below400": 0.065
+    },
+    {
+      "file": "sfx/hero_pave_archer.wav",
+      "seconds": 0.22,
+      "above1k": 0.756,
+      "band1to4k": 0.693,
+      "below400": 0.031
+    },
+    {
+      "file": "sfx/hero_call_archer.wav",
+      "seconds": 0.85,
+      "above1k": 0.847,
+      "band1to4k": 0.769,
+      "below400": 0.001
+    },
+    {
+      "file": "sfx/hero_pick_archer.m4a",
+      "seconds": 1.1,
+      "above1k": 0.796,
+      "band1to4k": 0.722,
+      "below400": 0.064
+    },
+    {
+      "file": "sfx/hero_windup_knight.wav",
+      "seconds": 0.34,
+      "above1k": 0.925,
+      "band1to4k": 0.664,
+      "below400": 0.005
+    },
+    {
+      "file": "sfx/hero_crouch_knight.wav",
+      "seconds": 0.24,
+      "above1k": 0.341,
+      "band1to4k": 0.239,
+      "below400": 0.222
+    },
+    {
+      "file": "sfx/hero_guard_knight.wav",
+      "seconds": 0.22,
+      "above1k": 0.231,
+      "band1to4k": 0.064,
+      "below400": 0.615
+    },
+    {
+      "file": "sfx/hero_flourish_knight.wav",
+      "seconds": 0.55,
+      "above1k": 0.827,
+      "band1to4k": 0.681,
+      "below400": 0.033
+    },
+    {
+      "file": "sfx/hero_flourish_big_knight.m4a",
+      "seconds": 1.1,
+      "above1k": 0.812,
+      "band1to4k": 0.668,
+      "below400": 0.046
+    },
+    {
+      "file": "sfx/hero_weapon_move_knight.wav",
+      "seconds": 0.3,
+      "above1k": 0.974,
+      "band1to4k": 0.504,
+      "below400": 0.004
+    },
+    {
+      "file": "sfx/hero_weapon_set_knight.wav",
+      "seconds": 0.22,
+      "above1k": 0.369,
+      "band1to4k": 0.205,
+      "below400": 0.297
+    },
+    {
+      "file": "sfx/hero_windup_mage.wav",
+      "seconds": 0.34,
+      "above1k": 0.462,
+      "band1to4k": 0.423,
+      "below400": 0.023
+    },
+    {
+      "file": "sfx/hero_crouch_mage.wav",
+      "seconds": 0.24,
+      "above1k": 0.29,
+      "band1to4k": 0.108,
+      "below400": 0.573
+    },
+    {
+      "file": "sfx/hero_guard_mage.wav",
+      "seconds": 0.22,
+      "above1k": 0.19,
+      "band1to4k": 0.181,
+      "below400": 0.34
+    },
+    {
+      "file": "sfx/hero_flourish_mage.wav",
+      "seconds": 0.55,
+      "above1k": 0.356,
+      "band1to4k": 0.261,
+      "below400": 0.019
+    },
+    {
+      "file": "sfx/hero_flourish_big_mage.m4a",
+      "seconds": 1.1,
+      "above1k": 0.32,
+      "band1to4k": 0.224,
+      "below400": 0.016
+    },
+    {
+      "file": "sfx/hero_weapon_move_mage.wav",
+      "seconds": 0.3,
+      "above1k": 0.193,
+      "band1to4k": 0.119,
+      "below400": 0.305
+    },
+    {
+      "file": "sfx/hero_weapon_set_mage.wav",
+      "seconds": 0.22,
+      "above1k": 0.291,
+      "band1to4k": 0.125,
+      "below400": 0.708
+    },
+    {
+      "file": "sfx/hero_windup_archer.wav",
+      "seconds": 0.34,
+      "above1k": 0.252,
+      "band1to4k": 0.234,
+      "below400": 0.04
+    },
+    {
+      "file": "sfx/hero_crouch_archer.wav",
+      "seconds": 0.24,
+      "above1k": 0.341,
+      "band1to4k": 0.239,
+      "below400": 0.222
+    },
+    {
+      "file": "sfx/hero_guard_archer.wav",
+      "seconds": 0.22,
+      "above1k": 0.198,
+      "band1to4k": 0.15,
+      "below400": 0.692
+    },
+    {
+      "file": "sfx/hero_flourish_archer.wav",
+      "seconds": 0.55,
+      "above1k": 0.88,
+      "band1to4k": 0.81,
+      "below400": 0.007
+    },
+    {
+      "file": "sfx/hero_flourish_big_archer.m4a",
+      "seconds": 1.1,
+      "above1k": 0.701,
+      "band1to4k": 0.658,
+      "below400": 0.013
+    },
+    {
+      "file": "sfx/hero_weapon_move_archer.wav",
+      "seconds": 0.3,
+      "above1k": 0.903,
+      "band1to4k": 0.775,
+      "below400": 0.033
+    },
+    {
+      "file": "sfx/hero_weapon_set_archer.wav",
+      "seconds": 0.22,
+      "above1k": 0.707,
+      "band1to4k": 0.37,
+      "below400": 0.287
+    },
+    {
+      "file": "sfx/line_hit_knight.wav",
+      "seconds": 0.22,
+      "above1k": 0.284,
+      "band1to4k": 0.206,
+      "below400": 0.537
+    },
+    {
+      "file": "sfx/line_end_knight.wav",
+      "seconds": 0.6,
+      "above1k": 0.764,
+      "band1to4k": 0.632,
+      "below400": 0.099
+    },
+    {
+      "file": "sfx/line_hit_mage.wav",
+      "seconds": 0.22,
+      "above1k": 0.269,
+      "band1to4k": 0.2,
+      "below400": 0.553
+    },
+    {
+      "file": "sfx/line_end_mage.wav",
+      "seconds": 0.6,
+      "above1k": 0.28,
+      "band1to4k": 0.215,
+      "below400": 0.059
+    },
+    {
+      "file": "sfx/line_hit_archer.wav",
+      "seconds": 0.22,
+      "above1k": 0.379,
+      "band1to4k": 0.333,
+      "below400": 0.421
+    },
+    {
+      "file": "sfx/line_end_archer.wav",
+      "seconds": 0.6,
+      "above1k": 0.759,
+      "band1to4k": 0.716,
+      "below400": 0.03
+    },
+    {
+      "file": "bgm_base.m4a",
+      "seconds": 60.0,
+      "above1k": 0.124,
+      "band1to4k": 0.11,
+      "below400": 0.699
+    },
+    {
+      "file": "bgm_feature.m4a",
+      "seconds": 61.71,
+      "above1k": 0.226,
+      "band1to4k": 0.196,
+      "below400": 0.553
+    },
+    {
+      "file": "bgm_super.m4a",
+      "seconds": 64.0,
+      "above1k": 0.181,
+      "band1to4k": 0.153,
+      "below400": 0.641
+    },
+    {
+      "file": "bgm_challenger.m4a",
+      "seconds": 61.71,
+      "above1k": 1.0,
+      "band1to4k": 0.733,
+      "below400": 0.0
+    }
+  ]
+}

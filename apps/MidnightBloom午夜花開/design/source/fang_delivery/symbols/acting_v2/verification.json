@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "frames": 241,
+  "registeredParts": 19,
+  "minRigidArea": 0.23767840441645807,
+  "minClothArea": 0.9099166599317815,
+  "maxStep": 0.053721244855966854,
+  "winDurationMs": 1850
+}

@@ -1,0 +1,334 @@
+{
+  "note": "Every output file is a new mix: recordings are resampled, filtered and layered under original FM / square melodies.",
+  "sources": [
+    {
+      "kind": "L_charge",
+      "source": "Lumina SFX recipe render ko-laser-charge",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_fire",
+      "source": "Lumina SFX recipe render ko-fire-catch",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Bonfire CU with hiss.aif",
+          "author": "surrey_film",
+          "url": "https://freesound.org/people/surrey_film/sounds/86342/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_flesh",
+      "source": "Lumina SFX recipe render ko-flesh",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Cabbage being chopped 2.wav",
+          "author": "MessyAcousticApocalypse666",
+          "url": "https://freesound.org/people/MessyAcousticApocalypse666/sounds/594781/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "digging into mud.wav",
+          "author": "Stefan21100190",
+          "url": "https://freesound.org/people/Stefan21100190/sounds/593113/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_rain",
+      "source": "Lumina SFX recipe render ko-rain",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "08-24-rain-car-windscreen",
+          "author": "DanielHren",
+          "url": "https://freesound.org/people/DanielHren/sounds/750219/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_servo",
+      "source": "Lumina SFX recipe render ko-servo",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_shot",
+      "source": "Lumina SFX recipe render ko-laser-shot",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_slosh",
+      "source": "Lumina SFX recipe render ko-slosh",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Pour Splash metal bucket water.mp3",
+          "author": "JohnsonBrandEditing",
+          "url": "https://freesound.org/people/JohnsonBrandEditing/sounds/173938/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_thunder",
+      "source": "Lumina SFX recipe render ko-thunder",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Thunderclap",
+          "author": "Fission9",
+          "url": "https://freesound.org/people/Fission9/sounds/534023/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "break",
+      "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+      "author": "rubberduck",
+      "license": "CC0-1.0",
+      "sha256": "ca1807a8008c74472042b8e1cc06ad723e00ff80a603879ebd7c2e5ba08573c4"
+    },
+    {
+      "kind": "carpet",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "footstep_carpet_002.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "9af3c3f76705107339e72036e4053bdca3eaa50ad31c8c929f42ce8d40e5d781"
+    },
+    {
+      "kind": "cbass",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+      "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+      "license": "CC0-1.0",
+      "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+    },
+    {
+      "kind": "chips",
+      "source_url": "https://kenney.nl/assets/casino-audio",
+      "file": "chips-collide-2.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "2a10c5ff4b2fbaa55a317fc258ddce3fec85bd26db2d3c2ad298b3b33ce23bc6"
+    },
+    {
+      "kind": "clap",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f"
+    },
+    {
+      "kind": "coinIn",
+      "source_url": "https://kenney.nl/assets/casino-audio",
+      "file": "chips-handle-3.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "7c5a86e27b2bef839ae096dd655506cf46a82494bd01cc28f51bed6ab26cc342"
+    },
+    {
+      "kind": "concrete",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "footstep_concrete_003.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b"
+    },
+    {
+      "kind": "cymbal",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32"
+    },
+    {
+      "kind": "fmpiano",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+    },
+    {
+      "kind": "handdrum",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33"
+    },
+    {
+      "kind": "harpsi",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5"
+    },
+    {
+      "kind": "hat",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+    },
+    {
+      "kind": "kick",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+    },
+    {
+      "kind": "laserRetro",
+      "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+      "file": "laserRetro_002.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "df6112dc4eba5444bc28a1c8b80f6ce942bb2696beb466ac8e736b2ebf3e15b9"
+    },
+    {
+      "kind": "marimba",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df"
+    },
+    {
+      "kind": "plateH",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPlate_heavy_001.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "142fd6c77f13d25f318265901163f70f8dfe12f87829169a570025be43de7011"
+    },
+    {
+      "kind": "psaltery",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200"
+    },
+    {
+      "kind": "punchH",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPunch_heavy_002.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3"
+    },
+    {
+      "kind": "punchH2",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPunch_heavy_004.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "f4c0c3eb8ab6517583b8218ed03f28923d1b687379aab4c1d5a6d4c10cf8e500"
+    },
+    {
+      "kind": "punchM",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPunch_medium_001.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349"
+    },
+    {
+      "kind": "punchM2",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPunch_medium_003.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "2d7c719c05999e0532f4384e1018e04cd916db715140bf16dee2dff3f820e908"
+    },
+    {
+      "kind": "ringbell",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactBell_heavy_004.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "49fe4fafa2001bd0d312976796824571ca8429851f285997e1327d17bb34fd00"
+    },
+    {
+      "kind": "rockbreak",
+      "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+      "author": "rubberduck",
+      "license": "CC0-1.0",
+      "sha256": "970cac3139e1530009ca87f8ee0dd800dc4da61917a5e62bdc83d475a9bf4da7"
+    },
+    {
+      "kind": "sfImpact",
+      "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+      "file": "impactMetal_002.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "0c1bb4db8a4d48b2b8c2e65a175d9056b845f1063837599995d81be1c5957d2c"
+    },
+    {
+      "kind": "snare",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+      "author": "Versilian Studios LLC / VCSL contributors",
+      "license": "CC0-1.0",
+      "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2"
+    },
+    {
+      "kind": "softH",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactSoft_heavy_001.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6"
+    },
+    {
+      "kind": "tin",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactTin_medium_002.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "c1d2c4f9910d4529581ae56a9a9a01454c4619fbb7d6da7616221d8ec58cc0c4"
+    },
+    {
+      "kind": "uiClick",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "file": "click_004.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "09e2c1b643b71b9aff9932b4e02d78db116446b9a14b00a5b2a9b28d2668fd8e"
+    },
+    {
+      "kind": "uiSwitch",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "file": "switch_003.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "ca12dd32103f401481d5aff56d5e9831174e99bb577139c09b07d046eb8b837e"
+    },
+    {
+      "kind": "woodM",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactWood_medium_003.ogg",
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0-1.0",
+      "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c"
+    },
+    {
+      "kind": "woodhit",
+      "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+      "author": "rubberduck",
+      "license": "CC0-1.0",
+      "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7"
+    }
+  ]
+}

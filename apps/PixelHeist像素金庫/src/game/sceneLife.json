@@ -1,0 +1,304 @@
+{
+ "mg_land": {
+  "sheet": "mg/life_land",
+  "items": [
+   {
+    "type": "flame",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "x": 35,
+    "y": 76,
+    "fps": 9,
+    "phase": 0,
+    "emberX": 47,
+    "emberY": 76
+   },
+   {
+    "type": "glow",
+    "frames": [
+     6
+    ],
+    "x": 8,
+    "y": 47,
+    "phase": 0.0
+   }
+  ]
+ },
+ "mg_port": {
+  "sheet": "mg/life_port",
+  "items": [
+   {
+    "type": "glow",
+    "frames": [
+     0
+    ],
+    "x": 0,
+    "y": 111,
+    "phase": 0.0
+   }
+  ]
+ },
+ "fg_land": {
+  "sheet": "fg/life_land",
+  "items": [
+   {
+    "type": "flame",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "x": 27,
+    "y": 34,
+    "fps": 9,
+    "phase": 0,
+    "emberX": 35,
+    "emberY": 34
+   },
+   {
+    "type": "flame",
+    "frames": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "x": 99,
+    "y": 132,
+    "fps": 11,
+    "phase": 2,
+    "emberX": 108,
+    "emberY": 132
+   },
+   {
+    "type": "flame",
+    "frames": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "x": 391,
+    "y": 133,
+    "fps": 10,
+    "phase": 4,
+    "emberX": 400,
+    "emberY": 133
+   },
+   {
+    "type": "flame",
+    "frames": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "x": 396,
+    "y": 91,
+    "fps": 8,
+    "phase": 6,
+    "emberX": 401,
+    "emberY": 91
+   },
+   {
+    "type": "glow",
+    "frames": [
+     24
+    ],
+    "x": 6,
+    "y": 14,
+    "phase": 0.0
+   },
+   {
+    "type": "glow",
+    "frames": [
+     25
+    ],
+    "x": 75,
+    "y": 110,
+    "phase": 0.37
+   },
+   {
+    "type": "glow",
+    "frames": [
+     26
+    ],
+    "x": 366,
+    "y": 110,
+    "phase": 0.74
+   },
+   {
+    "type": "lava",
+    "frames": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "x": 0,
+    "y": 92,
+    "fps": 6
+   }
+  ]
+ },
+ "fg_port": {
+  "sheet": "fg/life_port",
+  "items": [
+   {
+    "type": "flame",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "x": 51,
+    "y": 199,
+    "fps": 9,
+    "phase": 0,
+    "emberX": 62,
+    "emberY": 199
+   },
+   {
+    "type": "glow",
+    "frames": [
+     6
+    ],
+    "x": 22,
+    "y": 176,
+    "phase": 0.0
+   },
+   {
+    "type": "lava",
+    "frames": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "x": 0,
+    "y": 260,
+    "fps": 6
+   }
+  ]
+ },
+ "sfg_land": {
+  "sheet": "sfg/life_land",
+  "items": [
+   {
+    "type": "flame",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "x": 35,
+    "y": 76,
+    "fps": 9,
+    "phase": 0,
+    "emberX": 47,
+    "emberY": 76
+   },
+   {
+    "type": "flame",
+    "frames": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "x": 145,
+    "y": 103,
+    "fps": 11,
+    "phase": 2,
+    "emberX": 156,
+    "emberY": 103
+   },
+   {
+    "type": "flame",
+    "frames": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "x": 356,
+    "y": 105,
+    "fps": 10,
+    "phase": 4,
+    "emberX": 367,
+    "emberY": 105
+   },
+   {
+    "type": "glow",
+    "frames": [
+     18
+    ],
+    "x": 7,
+    "y": 47,
+    "phase": 0.0
+   },
+   {
+    "type": "glow",
+    "frames": [
+     19
+    ],
+    "x": 137,
+    "y": 99,
+    "phase": 0.37
+   },
+   {
+    "type": "glow",
+    "frames": [
+     20
+    ],
+    "x": 354,
+    "y": 99,
+    "phase": 0.74
+   }
+  ]
+ },
+ "sfg_port": {
+  "sheet": null,
+  "items": []
+ },
+ "critters": {
+  "sheet": "critters",
+  "bat": [
+   0,
+   1
+  ],
+  "rat": [
+   2,
+   3
+  ]
+ }
+}

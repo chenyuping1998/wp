@@ -1,0 +1,12 @@
+h3@0.5x.webp
+size:589,310
+filter:Linear,Linear
+pma:false
+plate
+bounds:2,2,133,306
+glow
+bounds:137,2,256,256
+puff
+bounds:395,2,128,128
+skull
+bounds:525,2,62,63

@@ -1,0 +1,474 @@
+{
+ "frames": {
+  "hh43mg_foot_l": {
+   "frame": {
+    "x": 1914,
+    "y": 0,
+    "w": 120,
+    "h": 166
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 166
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 166
+   }
+  },
+  "hh43mg_leg_l_lower": {
+   "frame": {
+    "x": 939,
+    "y": 0,
+    "w": 153,
+    "h": 241
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 153,
+    "h": 241
+   },
+   "sourceSize": {
+    "w": 153,
+    "h": 241
+   }
+  },
+  "hh43mg_leg_l_upper": {
+   "frame": {
+    "x": 311,
+    "y": 0,
+    "w": 200,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 300
+   }
+  },
+  "hh43mg_foot_r": {
+   "frame": {
+    "x": 382,
+    "y": 374,
+    "w": 170,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 170,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 170,
+    "h": 143
+   }
+  },
+  "hh43mg_leg_r_lower": {
+   "frame": {
+    "x": 815,
+    "y": 0,
+    "w": 122,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 122,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 122,
+    "h": 242
+   }
+  },
+  "hh43mg_leg_r_upper": {
+   "frame": {
+    "x": 513,
+    "y": 0,
+    "w": 140,
+    "h": 283
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 283
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 283
+   }
+  },
+  "hh43mg_neck": {
+   "frame": {
+    "x": 891,
+    "y": 374,
+    "w": 151,
+    "h": 113
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 113
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 113
+   }
+  },
+  "hh43mg_torso": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 309,
+    "h": 372
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 309,
+    "h": 372
+   },
+   "sourceSize": {
+    "w": 309,
+    "h": 372
+   }
+  },
+  "hh43mg_pelvis": {
+   "frame": {
+    "x": 1238,
+    "y": 0,
+    "w": 269,
+    "h": 212
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 269,
+    "h": 212
+   },
+   "sourceSize": {
+    "w": 269,
+    "h": 212
+   }
+  },
+  "hh43mg_arm_r_lower": {
+   "frame": {
+    "x": 647,
+    "y": 374,
+    "w": 106,
+    "h": 122
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 122
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 122
+   }
+  },
+  "hh43mg_arm_r_upper": {
+   "frame": {
+    "x": 1094,
+    "y": 0,
+    "w": 142,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 142,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 142,
+    "h": 230
+   }
+  },
+  "hh43mg_ribbon_hair_1": {
+   "frame": {
+    "x": 1108,
+    "y": 374,
+    "w": 161,
+    "h": 101
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 101
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 101
+   }
+  },
+  "hh43mg_pauldron_r": {
+   "frame": {
+    "x": 1271,
+    "y": 374,
+    "w": 166,
+    "h": 98
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 166,
+    "h": 98
+   },
+   "sourceSize": {
+    "w": 166,
+    "h": 98
+   }
+  },
+  "hh43mg_head_idle": {
+   "frame": {
+    "x": 191,
+    "y": 374,
+    "w": 189,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 189,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 189,
+    "h": 154
+   }
+  },
+  "hh43mg_head_blink": {
+   "frame": {
+    "x": 0,
+    "y": 374,
+    "w": 189,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 189,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 189,
+    "h": 154
+   }
+  },
+  "hh43mg_whisker_r": {
+   "frame": {
+    "x": 1044,
+    "y": 374,
+    "w": 62,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 62,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 62,
+    "h": 110
+   }
+  },
+  "hh43mg_hat": {
+   "frame": {
+    "x": 1698,
+    "y": 0,
+    "w": 214,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 214,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 214,
+    "h": 175
+   }
+  },
+  "hh43mg_hand_r_grip": {
+   "frame": {
+    "x": 755,
+    "y": 374,
+    "w": 134,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 134,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 134,
+    "h": 114
+   }
+  },
+  "hh43mg_arm_l_lower": {
+   "frame": {
+    "x": 1509,
+    "y": 0,
+    "w": 88,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 204
+   }
+  },
+  "hh43mg_arm_l_upper": {
+   "frame": {
+    "x": 655,
+    "y": 0,
+    "w": 158,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 272
+   }
+  },
+  "hh43mg_sleeve_l": {
+   "frame": {
+    "x": 1439,
+    "y": 374,
+    "w": 111,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 83
+   }
+  },
+  "hh43mg_hand_l_open": {
+   "frame": {
+    "x": 1599,
+    "y": 0,
+    "w": 97,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 97,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 97,
+    "h": 180
+   }
+  },
+  "hh43mg_hand_l_fist": {
+   "frame": {
+    "x": 554,
+    "y": 374,
+    "w": 91,
+    "h": 125
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 125
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 125
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 1024
+  },
+  "scale": "1"
+ }
+}

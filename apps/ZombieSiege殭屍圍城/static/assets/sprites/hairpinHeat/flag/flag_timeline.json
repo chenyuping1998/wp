@@ -1,0 +1,33 @@
+{
+ "atlas": "flag_wave.json",
+ "sequence": [
+  "flag_wave_00",
+  "flag_wave_01",
+  "flag_wave_02",
+  "flag_wave_03",
+  "flag_wave_06",
+  "flag_wave_05",
+  "flag_wave_06",
+  "flag_wave_03",
+  "flag_wave_02"
+ ],
+ "holds60fps": [
+  6,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "loop": true,
+ "unused": [
+  "flag_wave_04",
+  "flag_wave_07"
+ ],
+ "why_unused": "flag_wave_07 is drawn with two poles (one upright with the cloth, one level from the glove); flag_wave_04 hangs the cloth under the level pole, so 05 -> 04 -> 05 flipped the cloth below and back in one drawing each and read as a jump (played in the game 2026-11-24, qa/1123d/burst/flag_duel0.jpg)",
+ "arm_entry": "every frame is cut straight at the left and bottom edge (forearm and pole end): place it so those edges are hidden behind the board frame or beyond the screen edge, never floating",
+ "anchor": "the glove (same point in all frames, see the atlas anchors)"
+}

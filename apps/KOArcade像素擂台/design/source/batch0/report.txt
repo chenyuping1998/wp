@@ -1,0 +1,4 @@
+drunken-master: scale 8.200 src px / art px, 130x150 art px, 22 palette colours, halo pixels removed 3
+wrestler: scale 8.180 src px / art px, 111x150 art px, 17 palette colours, halo pixels removed 2
+boxing-robot: scale 8.247 src px / art px, 127x150 art px, 18 palette colours, halo pixels removed 0
+mecha-boss: scale 5.400 src px / art px, 213x225 art px, 17 palette colours, halo pixels removed 1

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "keys",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "midi": 60,
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "fm",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "midi": 60,
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "fm_warm",
+    "reference": "cc0-raw/VCSL/FMPiano_C3_vl2.wav",
+    "midi": 48,
+    "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "marimba",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "midi": 60,
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "harp",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "midi": 62,
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "bass",
+    "reference": "cc0-raw/VSCO-2-CE/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "midi": 33,
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "shaker",
+    "reference": "cc0-raw/VCSL/LShaker_Hit_rr1_Mid.wav",
+    "midi": null,
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "snare",
+    "reference": "cc0-raw/VCSL/snare_f1.wav",
+    "midi": null,
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "tamb",
+    "reference": "cc0-raw/VCSL/Tamb1_Hit_v2_rr1_Mid.wav",
+    "midi": null,
+    "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "cymbal",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "midi": null,
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "chime",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "midi": 60,
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "timp",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "midi": 45,
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "glass",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "midi": null,
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "glass2",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_02.ogg",
+    "midi": null,
+    "sha256": "451e56c4c581305c985ad58ca1e6b15cd7562a5ff1b2a49d66a732fec0ca9a0b",
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "wood",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "midi": null,
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "chip",
+    "reference": "kenney/casino-audio/Audio/chip-lay-2.ogg",
+    "midi": null,
+    "sha256": "8ca8b2d450741c04ed7b4ba51ed3f73c2400c8b3dbe83b974be4fe4774a76712",
+    "source_url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "leaf",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "midi": null,
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "render": "leaf.wav",
+    "render_sha256": "e1abf2c2d5673d80f53413344003ec2440e52fdec5094c30f99cf89fe1244db4",
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "title": "Rustling Leaves.wav"
+  },
+  {
+    "id": "wings",
+    "reference": "lumina-sfx/recipes/_recordings/field-wings.ts",
+    "midi": null,
+    "sha256": "f62e24ca48214981177a9e2ac61a8def192d7d078bfd04b543bc8965a57e4c70",
+    "render": "wings.wav",
+    "render_sha256": "993d17f9247fd9fc22060e47237153dfc9c7abbacc0e9e44ff7e231eb1c1f702",
+    "source_url": "https://freesound.org/people/philberts/sounds/71417/",
+    "author": "philberts",
+    "license": "CC0-1.0",
+    "title": "wingflap_fast.wav"
+  },
+  {
+    "id": "bubble",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "midi": null,
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "render": "bubble.wav",
+    "render_sha256": "452dab9ed1e339647f6bff894a066174f2e8ddc50eaccc3bbd8a263b35b3d342",
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "title": "Aquatic sound of some bubble in a swimming pool (underwater recording)"
+  },
+  {
+    "id": "splash",
+    "reference": "lumina-sfx/recipes/_recordings/milestone-snapwater.ts",
+    "midi": null,
+    "sha256": "5ed95ccb1ebeb370b48190047bfb52454f47fa869e60acb5528eaa3ed6213ca4",
+    "render": "splash.wav",
+    "render_sha256": "4fb0d092679b06ed71b24c865c6758add19af10246b8f4110430120c5953670e",
+    "source_url": "https://freesound.org/people/felix.blume/sounds/434978/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "title": "Water Splash"
+  },
+  {
+    "id": "drip",
+    "reference": "lumina-sfx/recipes/_recordings/water-drops-from-spout.ts",
+    "midi": null,
+    "sha256": "c96372cc0db7d3eafdb3d6d38138dbbd602f73721ce225355bf69131469e0749",
+    "render": "drip.wav",
+    "render_sha256": "e41cc05c7663c8b65b308882bd02444240dfc6bf399015bdef816ad9a87b7f77",
+    "source_url": "https://freesound.org/people/damarlo/sounds/736528/",
+    "author": "damarlo",
+    "license": "CC0-1.0",
+    "title": "Waterdrop falling on water surface"
+  },
+  {
+    "id": "glass_lid",
+    "reference": "lumina-sfx/recipes/_recordings/field-glass-lid.ts",
+    "midi": null,
+    "sha256": "f21e142639dc57fa41b52edb922bcfedd3121e45464188f8f96ea18556c1ca1a",
+    "render": "glass_lid.wav",
+    "render_sha256": "5c46c513cffad4c050a6dcc2f34bab0505ac85b0bd5a8b8b6d7803f7ac7518d7",
+    "source_url": "https://freesound.org/people/BillyPalmer/sounds/434999/",
+    "author": "BillyPalmer",
+    "license": "CC0-1.0",
+    "title": "Glass lid on.wav"
+  },
+  {
+    "id": "wind",
+    "reference": "lumina-sfx/recipes/_recordings/demo-sheltered-wind.ts",
+    "midi": null,
+    "sha256": "3bb103592420d302f2c8bf7c2d9b306364fccf6893124651c75742dc498644c7",
+    "render": "wind.wav",
+    "render_sha256": "00d56cfe5ff2684acb771a142c326c49c9d69b7926629d99268dbff6e78d2df6",
+    "source_url": "https://freesound.org/people/richwise/sounds/796396/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "title": "Whistling wind at marina"
+  },
+  {
+    "id": "brook",
+    "reference": "lumina-sfx/recipes/_recordings/field-brook-bed.ts",
+    "midi": null,
+    "sha256": "1ddc233cd2e82c6fefbc76149da174e01e3067033601c1ec43798a3ff1eb3406",
+    "render": "brook.wav",
+    "render_sha256": "b5b8ae1d68bd8f8628bd9852324facf1c30a162aaafd7a57d270e5eceb75d84b",
+    "source_url": "https://freesound.org/people/SamsterBirdies/sounds/584269/",
+    "author": "SamsterBirdies",
+    "license": "CC0-1.0",
+    "title": "Small brook, stream, water sound"
+  },
+  {
+    "id": "crickets",
+    "reference": "lumina-sfx/recipes/_recordings/field-night-crickets.ts",
+    "midi": null,
+    "sha256": "c41c1e106288d6061d244d41a24bb5b65e7be3166789bc50568fe5d6c0a58989",
+    "render": "crickets.wav",
+    "render_sha256": "2e4d9470d903f2ec3cf3c763a21e762f032d1c3f1fae4da56edb7453584d1bb0",
+    "source_url": "https://freesound.org/people/Vrymaa/sounds/734642/",
+    "author": "Vrymaa",
+    "license": "CC0-1.0",
+    "title": "Night crickets"
+  },
+  {
+    "id": "silk",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "midi": null,
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "render": "bloom-silk.wav",
+    "render_sha256": "4426d4ff161775b5ed6be0ed02a1353b281b380c2ec4eb53e879539217974259",
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "recipe": "silk-swipe-right",
+    "recording_credits": [
+      {
+        "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+        "author": "Nox_Sound",
+        "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  },
+  {
+    "id": "cork",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "midi": null,
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "render": "bloom-cork.wav",
+    "render_sha256": "0077f9463353f6a9b4a35a32cb71d7c614032b0e80a471037380b3cc140e1d5e",
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "recipe": "bottle-cork-pull",
+    "recording_credits": [
+      {
+        "title": "Squeaky cork pull",
+        "author": "Kinoton",
+        "url": "https://freesound.org/people/Kinoton/sounds/347353/",
+        "license": "CC0-1.0",
+        "verifiedOn": "2026-11-21"
+      }
+    ]
+  }
+]

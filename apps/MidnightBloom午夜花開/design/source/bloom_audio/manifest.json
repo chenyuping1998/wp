@@ -1,0 +1,1063 @@
+{
+  "music": {
+    "bgm_main": {
+      "file": "bloom/bgm_main.ogg",
+      "seconds": 83.478254,
+      "frames": 3681391,
+      "gain": 0.8,
+      "loop": true,
+      "important": false,
+      "usage": "主遊戲溫室夜曲：連奏鋼琴與延音",
+      "sources": [
+        "bass",
+        "cymbal",
+        "fm",
+        "fm_warm",
+        "harp",
+        "keys",
+        "marimba",
+        "shaker",
+        "snare"
+      ],
+      "sha256": "dc678bb8439ef078aad2b4e131c05edd74e48a85803fb5fb68ee014eb5ead47c",
+      "bpm": 92,
+      "beatSeconds": 0.6521739130434783,
+      "loopBeats": 128
+    },
+    "bgm_fs_vesper": {
+      "file": "bloom/bgm_fs_vesper.ogg",
+      "seconds": 80.0,
+      "frames": 3528000,
+      "gain": 0.8,
+      "loop": true,
+      "important": false,
+      "usage": "薇絲珀免費遊戲：鋼琴與豎琴",
+      "sources": [
+        "bass",
+        "chime",
+        "cymbal",
+        "fm",
+        "fm_warm",
+        "harp",
+        "marimba",
+        "shaker",
+        "snare",
+        "tamb"
+      ],
+      "sha256": "26a9595bed83b89b94e4ce02e9a79d1290b26a4019536836865f2b9dcbcf2761",
+      "bpm": 96,
+      "beatSeconds": 0.625,
+      "loopBeats": 128
+    },
+    "bgm_fs_isolde": {
+      "file": "bloom/bgm_fs_isolde.ogg",
+      "seconds": 80.0,
+      "frames": 3528000,
+      "gain": 0.8,
+      "loop": true,
+      "important": false,
+      "usage": "伊索德免費遊戲：低音鋼琴與馬林巴",
+      "sources": [
+        "bass",
+        "bubble",
+        "cymbal",
+        "fm",
+        "fm_warm",
+        "harp",
+        "marimba",
+        "shaker",
+        "snare",
+        "tamb"
+      ],
+      "sha256": "684a88fb0d80839c5a588cb4f8e45ccb375f039d7b70f893549aab22ac0e7c76",
+      "bpm": 96,
+      "beatSeconds": 0.625,
+      "loopBeats": 128
+    }
+  },
+  "sfx": {
+    "btn": {
+      "file": "bloom/btn.ogg",
+      "seconds": 0.1060091,
+      "frames": 4675,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "一般按鈕",
+      "sources": [
+        "glass",
+        "wood"
+      ],
+      "sha256": "88a5cd60262856e9f42a00030aeea8e460c3899482f9f8013c69c27f1b72fc63"
+    },
+    "ui_chip": {
+      "file": "bloom/ui_chip.ogg",
+      "seconds": 0.1319955,
+      "frames": 5821,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "押注加減",
+      "sources": [
+        "chip",
+        "glass2"
+      ],
+      "sha256": "b7fae89848ef91394c5270648f5f58925d1e282db50437accfc7fab7bbe84379"
+    },
+    "ui_buy": {
+      "file": "bloom/ui_buy.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "Buy 確認",
+      "sources": [
+        "cork",
+        "glass",
+        "keys"
+      ],
+      "sha256": "9d73dab9a5ba026e67aec96d49cd0811efc1045d6d55565085f9fa5f1611c7f2"
+    },
+    "spin": {
+      "file": "bloom/spin.ogg",
+      "seconds": 0.3,
+      "frames": 13230,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "開轉",
+      "sources": [
+        "harp",
+        "silk"
+      ],
+      "sha256": "1e083b1c5882bc565457c6c18391107e7861e4c5c8f2b12792dc47526246620d"
+    },
+    "reel_stop_1": {
+      "file": "bloom/reel_stop_1.ogg",
+      "seconds": 0.15,
+      "frames": 6615,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第 1 軸停輪",
+      "sources": [
+        "glass",
+        "marimba",
+        "wood"
+      ],
+      "sha256": "3b40058cbbe49e7f21ae68650bd1c7a009fe19b9d0531e6b5e999f4263f06ceb"
+    },
+    "reel_stop_2": {
+      "file": "bloom/reel_stop_2.ogg",
+      "seconds": 0.15,
+      "frames": 6615,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第 2 軸停輪",
+      "sources": [
+        "glass",
+        "marimba",
+        "wood"
+      ],
+      "sha256": "4ba932bba0fec530c2f6b6f024d219ee485144d68ee177ba8ced11b775f46bf1"
+    },
+    "reel_stop_3": {
+      "file": "bloom/reel_stop_3.ogg",
+      "seconds": 0.15,
+      "frames": 6615,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第 3 軸停輪",
+      "sources": [
+        "glass",
+        "marimba",
+        "wood"
+      ],
+      "sha256": "fb25c7e48c6fa0731a4ad91b6a5a158bfc230f78ab021c08895df678ee1e4d78"
+    },
+    "reel_stop_4": {
+      "file": "bloom/reel_stop_4.ogg",
+      "seconds": 0.15,
+      "frames": 6615,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第 4 軸停輪",
+      "sources": [
+        "glass",
+        "marimba",
+        "wood"
+      ],
+      "sha256": "ea0a163176dccb3ed4afbf5e07a7882c6daceaf4ebea117fa35c204cfd3c1eeb"
+    },
+    "reel_stop_5": {
+      "file": "bloom/reel_stop_5.ogg",
+      "seconds": 0.15,
+      "frames": 6615,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第 5 軸停輪",
+      "sources": [
+        "glass",
+        "marimba",
+        "wood"
+      ],
+      "sha256": "7e145d966442d6d387255ec47157bce217a8511abc115062e50ebd634d7552d1"
+    },
+    "scatter_1": {
+      "file": "bloom/scatter_1.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "第 1 個 Scatter 落地",
+      "sources": [
+        "chime",
+        "glass"
+      ],
+      "sha256": "7db26b954b510a20738c7425ca670c3f4cab64ea7d6e035d5107f6986c290dcf"
+    },
+    "scatter_2": {
+      "file": "bloom/scatter_2.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "第 2 個 Scatter 落地",
+      "sources": [
+        "chime",
+        "glass"
+      ],
+      "sha256": "889351a0e52163f47cec8ca672697e50258bad033cf3c14896ca656c85cb1cdd"
+    },
+    "scatter_3": {
+      "file": "bloom/scatter_3.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "第 3 個 Scatter 落地",
+      "sources": [
+        "chime",
+        "glass",
+        "keys"
+      ],
+      "sha256": "14b1d5076827fba3883bcd9d35fb4899cde2e7b06f9e6319d40bf770d6ae877b"
+    },
+    "scatter_4": {
+      "file": "bloom/scatter_4.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "第 4 個 Scatter 落地",
+      "sources": [
+        "chime",
+        "glass",
+        "keys"
+      ],
+      "sha256": "c2fa7734106b7fe42892f4d685a0861a11956727bac9c6fc63cd3ffc7aba0976"
+    },
+    "scatter_5": {
+      "file": "bloom/scatter_5.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "第 5 個 Scatter 落地",
+      "sources": [
+        "chime",
+        "glass",
+        "keys"
+      ],
+      "sha256": "3daaa63c76ea7c8885eb1b402b1cf7d678691b42336094a0caeec65c42cea042"
+    },
+    "reel_tension": {
+      "file": "bloom/reel_tension.ogg",
+      "seconds": 2.4,
+      "frames": 105840,
+      "gain": 0.5,
+      "loop": true,
+      "important": false,
+      "usage": "轉輪期待循環",
+      "sources": [
+        "cymbal",
+        "fm",
+        "fm_warm"
+      ],
+      "sha256": "f5caf6ea69475f7b511bf11b93fa8478a2a5f1921752d7cc0dcadae710dddfa3"
+    },
+    "line_draw": {
+      "file": "bloom/line_draw.ogg",
+      "seconds": 0.2,
+      "frames": 8820,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "得分線單格，A4",
+      "sources": [
+        "marimba"
+      ],
+      "sha256": "956bc35fc9c3d23c7bb8df1ab5e4efb3f31f2d8000abf5ce8ba6c1768a4c7505"
+    },
+    "line_moths": {
+      "file": "bloom/line_moths.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.57,
+      "loop": false,
+      "important": false,
+      "usage": "一群夜蛾掠過得分線",
+      "sources": [
+        "wings"
+      ],
+      "sha256": "be895306b3e24f37c059e013535c83d1b5db6bd0c6e66509d54900bec554e15d"
+    },
+    "win_small": {
+      "file": "bloom/win_small.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "小獎",
+      "sources": [
+        "keys"
+      ],
+      "sha256": "43e7718a82cd48833b6120d61fe161305a9e4006968eb0c44e374089bcbc86a3"
+    },
+    "win_medium": {
+      "file": "bloom/win_medium.ogg",
+      "seconds": 1.0,
+      "frames": 44100,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "中獎",
+      "sources": [
+        "harp",
+        "keys"
+      ],
+      "sha256": "119a0840d47b86076bdc493d6f0b3be7a883e1496f9f6500010b8273687ff66f"
+    },
+    "win_rollup_loop": {
+      "file": "bloom/win_rollup_loop.ogg",
+      "seconds": 1.6,
+      "frames": 70560,
+      "gain": 0.56,
+      "loop": true,
+      "important": false,
+      "usage": "跑分循環",
+      "sources": [
+        "fm",
+        "glass"
+      ],
+      "sha256": "2ab6701b2ef5e4b1082334c3bdf50476462059b9ce0dcc43fa2079e081b4d806"
+    },
+    "win_rollup_end": {
+      "file": "bloom/win_rollup_end.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "跑分收尾",
+      "sources": [
+        "glass",
+        "keys"
+      ],
+      "sha256": "37aa0c875cf2685e5aa490f463e28451f2393bfbeb3fe62ed3384e9f708b8feb"
+    },
+    "coin_shimmer": {
+      "file": "bloom/coin_shimmer.ogg",
+      "seconds": 1.0,
+      "frames": 44100,
+      "gain": 0.63,
+      "loop": false,
+      "important": false,
+      "usage": "跑分起始亮片",
+      "sources": [
+        "chime",
+        "cymbal",
+        "leaf"
+      ],
+      "sha256": "28d7e9a1832874c96facf5d3f4dea8f69807000d6cba47a6c2de4ae4e0b34f92"
+    },
+    "bigwin_hit": {
+      "file": "bloom/bigwin_hit.ogg",
+      "seconds": 1.0,
+      "frames": 44100,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "大獎牌落下",
+      "sources": [
+        "cymbal",
+        "glass2",
+        "keys",
+        "timp"
+      ],
+      "sha256": "6b98ac3532c7360d78a7232bee330902fa620f13889a83d6b4b6eeb3bebdec70"
+    },
+    "win_big": {
+      "file": "bloom/win_big.ogg",
+      "seconds": 1.55,
+      "frames": 68355,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "大獎",
+      "sources": [
+        "cymbal",
+        "fm",
+        "keys",
+        "timp"
+      ],
+      "sha256": "124ca9e44d98bb90f5f4e35f670bca75c044206080e79d178c9574f0989440f3"
+    },
+    "win_super": {
+      "file": "bloom/win_super.ogg",
+      "seconds": 1.86,
+      "frames": 82026,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "超級大獎",
+      "sources": [
+        "cymbal",
+        "fm",
+        "keys",
+        "timp"
+      ],
+      "sha256": "3a64b8482048d89f9758725195d4b8a7439d0fc75456404a199e8a9738c6979f"
+    },
+    "win_mega": {
+      "file": "bloom/win_mega.ogg",
+      "seconds": 2.17,
+      "frames": 95697,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "巨額大獎",
+      "sources": [
+        "cymbal",
+        "fm",
+        "harp",
+        "keys",
+        "timp"
+      ],
+      "sha256": "5304d80b4bf056745129d2e16f3600550df3ca9875b0dd9c764bf9e8fe54f259"
+    },
+    "win_epic": {
+      "file": "bloom/win_epic.ogg",
+      "seconds": 2.48,
+      "frames": 109368,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "史詩大獎",
+      "sources": [
+        "chime",
+        "cymbal",
+        "fm",
+        "harp",
+        "keys",
+        "timp"
+      ],
+      "sha256": "214963fdfd3c910532c7cb9e326ef68f072dd4b47d2a49d41044a7e1ad033a32"
+    },
+    "win_max": {
+      "file": "bloom/win_max.ogg",
+      "seconds": 2.79,
+      "frames": 123039,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "最大獎",
+      "sources": [
+        "chime",
+        "cymbal",
+        "fm",
+        "harp",
+        "keys",
+        "timp"
+      ],
+      "sha256": "121d5a793dc17603f9ed9f74e9635b87aeb03d280e988ac94703bed351b13fb6"
+    },
+    "win_panel": {
+      "file": "bloom/win_panel.ogg",
+      "seconds": 1.0,
+      "frames": 44100,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "結算牌出現",
+      "sources": [
+        "fm",
+        "silk"
+      ],
+      "sha256": "ce4f4dd5ccdc7fa670b23184e2fad63a4aed002fdf842a7b1e4c88cfbffde07c"
+    },
+    "win_cap": {
+      "file": "bloom/win_cap.ogg",
+      "seconds": 2.0,
+      "frames": 88200,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "觸頂 10,000×",
+      "sources": [
+        "chime",
+        "cymbal",
+        "glass",
+        "keys",
+        "timp"
+      ],
+      "sha256": "b23a7028ff9defe4279db13f3960ffdd24fa856b395b64ff5478040e91a7b362"
+    },
+    "fg_trigger": {
+      "file": "bloom/fg_trigger.ogg",
+      "seconds": 2.5,
+      "frames": 110250,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "第三個 Scatter 觸發",
+      "sources": [
+        "chime",
+        "harp",
+        "keys",
+        "leaf"
+      ],
+      "sha256": "d8728b95e9c6550eb9f281600a71e3ef3a89a338c07f170a241a9f2cf3d0dc9a"
+    },
+    "fg_intro": {
+      "file": "bloom/fg_intro.ogg",
+      "seconds": 2.0,
+      "frames": 88200,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "免費遊戲開場牌",
+      "sources": [
+        "fm",
+        "harp",
+        "silk"
+      ],
+      "sha256": "086bb10a45817798a1977e441bf3068eff0fffb10dedc49ccd77057af045f0e1"
+    },
+    "transition": {
+      "file": "bloom/transition.ogg",
+      "seconds": 1.2,
+      "frames": 52920,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "進出免費遊戲過場",
+      "sources": [
+        "chime",
+        "leaf",
+        "silk",
+        "wings"
+      ],
+      "sha256": "7714ce0d3e70ef81d076bccc12fd8997d3cd926a93550f9728b3e229f62d1b01"
+    },
+    "moon_lock": {
+      "file": "bloom/moon_lock.ogg",
+      "seconds": 0.9,
+      "frames": 39690,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "有 Scatter 的軸亮起月光",
+      "sources": [
+        "chime",
+        "fm",
+        "glass"
+      ],
+      "sha256": "99a609974ad0a63c2b818959ff6c71255179c0733eed3e6f7b20d3127005b5b1"
+    },
+    "moon_respin": {
+      "file": "bloom/moon_respin.ogg",
+      "seconds": 0.4,
+      "frames": 17640,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "未鎖軸重轉",
+      "sources": [
+        "chime",
+        "silk",
+        "wings"
+      ],
+      "sha256": "092f31ead416baea416b06aa1afe173752829e38e109e346ffd22f0ff1a67574"
+    },
+    "vine_grow": {
+      "file": "bloom/vine_grow.ogg",
+      "seconds": 0.17,
+      "frames": 7497,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "藤蔓每格生長，E5",
+      "sources": [
+        "harp",
+        "leaf"
+      ],
+      "sha256": "9bddc4b87293ccf8a2cd5de001adb6326a9fed167124453bfe6d3fc5e33be6b6"
+    },
+    "vine_wild": {
+      "file": "bloom/vine_wild.ogg",
+      "seconds": 0.35,
+      "frames": 15435,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "藤蔓變 Wild／花開",
+      "sources": [
+        "chime",
+        "cork",
+        "leaf"
+      ],
+      "sha256": "8f0819330b973097cc6a2cd6619b35f6cf618847110c4a1d026f663b03f20213"
+    },
+    "vine_spread": {
+      "file": "bloom/vine_spread.ogg",
+      "seconds": 0.42,
+      "frames": 18522,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "黏住 Wild 長到鄰格",
+      "sources": [
+        "harp",
+        "leaf",
+        "wood"
+      ],
+      "sha256": "23801962800b8ff664bbb794333fac82714526f91d1d1e8b656b6b0751dd2eca"
+    },
+    "sticky_lock": {
+      "file": "bloom/sticky_lock.ogg",
+      "seconds": 0.3,
+      "frames": 13230,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "藤蔓花環扣合",
+      "sources": [
+        "glass",
+        "leaf",
+        "marimba"
+      ],
+      "sha256": "c0caff38c3c99e4dc21744fea2794789228c9792b1991ec13b1ecf781db9f8b0"
+    },
+    "potion_fall": {
+      "file": "bloom/potion_fall.ogg",
+      "seconds": 0.36,
+      "frames": 15876,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "藥瓶下落",
+      "sources": [
+        "fm",
+        "glass",
+        "silk"
+      ],
+      "sha256": "b56e7abf2d16eb5e4963c82494fab31b15f2434166b6a5d0f693324cf452ba88"
+    },
+    "potion_splash_2": {
+      "file": "bloom/potion_splash_2.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "2× 藥瓶落格潑濺",
+      "sources": [
+        "bubble",
+        "glass",
+        "marimba",
+        "splash"
+      ],
+      "sha256": "cf3557d3627d6a536cec1ec2743aeb689965f2c1e25a8ce7806dca12464c67a3"
+    },
+    "potion_splash_3": {
+      "file": "bloom/potion_splash_3.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "3× 藥瓶落格潑濺",
+      "sources": [
+        "bubble",
+        "glass",
+        "marimba",
+        "splash"
+      ],
+      "sha256": "bc32f35065e1c0bc08516a037d00e3d97f350903f043fbae0c6652c12d8023d4"
+    },
+    "potion_splash_5": {
+      "file": "bloom/potion_splash_5.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": true,
+      "usage": "5× 藥瓶落格潑濺",
+      "sources": [
+        "bubble",
+        "glass",
+        "marimba",
+        "splash"
+      ],
+      "sha256": "549ee485f33677c51f02a2bd93bb62598ca2cb1b22cd1d14ee13b2b52b0b9ee3"
+    },
+    "potion_stack": {
+      "file": "bloom/potion_stack.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "同一格藥瓶倍率疊加",
+      "sources": [
+        "bubble",
+        "keys"
+      ],
+      "sha256": "a8a2678f40c5d25d15124346ea198c74b5c664ace57239fa6519db4233cb1b45"
+    },
+    "potion_win": {
+      "file": "bloom/potion_win.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.49,
+      "loop": false,
+      "important": false,
+      "usage": "藥瓶倍率中獎輔音",
+      "sources": [
+        "bubble",
+        "fm"
+      ],
+      "sha256": "f6a106b53e8d3778bf7ab622781355972e19c362a1a3fb2a63f4a2527eebfc1d"
+    },
+    "pick_vesper": {
+      "file": "bloom/pick_vesper.ogg",
+      "seconds": 0.8,
+      "frames": 35280,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "選角｜薇絲珀",
+      "sources": [
+        "harp",
+        "leaf",
+        "silk"
+      ],
+      "sha256": "94e4feb8ed018d29159ec2350fb11b57835abf6e06c8326a8f861ed7a303f9c9"
+    },
+    "pick_isolde": {
+      "file": "bloom/pick_isolde.ogg",
+      "seconds": 0.8,
+      "frames": 35280,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "選角｜伊索德",
+      "sources": [
+        "bubble",
+        "cork",
+        "glass",
+        "marimba"
+      ],
+      "sha256": "7081eb97a5507dec2dc4f27b4f4936ef891a49578cb9d755f786c2141503abaf"
+    },
+    "act_vesper": {
+      "file": "bloom/act_vesper.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "薇絲珀出手前",
+      "sources": [
+        "harp",
+        "silk"
+      ],
+      "sha256": "dca54f071bac6d3e53528d73548127e1a2001565ed1abc8a0ce1a480982317c5"
+    },
+    "act_isolde": {
+      "file": "bloom/act_isolde.ogg",
+      "seconds": 0.5,
+      "frames": 22050,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "伊索德出手前",
+      "sources": [
+        "bubble",
+        "cork",
+        "glass"
+      ],
+      "sha256": "9c7b9014e0abd5e3948a4570d6e792df2cf798da3f2d396aa87fd3181616f5d0"
+    },
+    "hostess_win_vesper": {
+      "file": "bloom/hostess_win_vesper.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "薇絲珀中獎反應",
+      "sources": [
+        "harp",
+        "leaf",
+        "silk"
+      ],
+      "sha256": "cd9caf5a6e9ead07bab0dedabc3a0a94c66fb71487daf2fb8fafdf59d9102acc"
+    },
+    "hostess_win_isolde": {
+      "file": "bloom/hostess_win_isolde.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "伊索德中獎反應",
+      "sources": [
+        "bubble",
+        "fm",
+        "glass"
+      ],
+      "sha256": "15171235900171ab5b63cb4f0e6bbcf257e8dfc71ea8f199800407d968f0ee35"
+    },
+    "act_h1": {
+      "file": "bloom/act_h1.ogg",
+      "seconds": 0.65,
+      "frames": 28665,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "月下夜花",
+      "sources": [
+        "chime",
+        "leaf"
+      ],
+      "sha256": "50c8e42f20d34b1f0ccdd206fcf4a63631a90ada8c1876cb543a54cb70348062"
+    },
+    "act_h2": {
+      "file": "bloom/act_h2.ogg",
+      "seconds": 0.53,
+      "frames": 23373,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "水晶香水瓶",
+      "sources": [
+        "glass",
+        "keys",
+        "silk"
+      ],
+      "sha256": "b37981eecadc7f694b13409afda06c43d3d2f22250b4aa616d83c46a49cc8dc3"
+    },
+    "act_h3": {
+      "file": "bloom/act_h3.ogg",
+      "seconds": 0.56,
+      "frames": 24696,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "毒藥瓶",
+      "sources": [
+        "bubble",
+        "cork",
+        "glass"
+      ],
+      "sha256": "a7178622fdb574d50350bb881eea0965bd469e6febf71ce534951c3c7694b2aa"
+    },
+    "act_h4": {
+      "file": "bloom/act_h4.ogg",
+      "seconds": 0.58,
+      "frames": 25578,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "黑玫瑰",
+      "sources": [
+        "harp",
+        "leaf",
+        "wood"
+      ],
+      "sha256": "f734116627dd0734e74a3458f071c7a88edf00355db9c4d8c034406d6e9d2e16"
+    },
+    "act_w_vesper": {
+      "file": "bloom/act_w_vesper.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "薇絲珀 Wild",
+      "sources": [
+        "harp",
+        "leaf"
+      ],
+      "sha256": "574bca1e17e0719f0e22be484fb373f841c13cd16e7cb2ab1681a36186f886c5"
+    },
+    "act_w_isolde": {
+      "file": "bloom/act_w_isolde.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "伊索德 Wild",
+      "sources": [
+        "bubble",
+        "glass",
+        "marimba"
+      ],
+      "sha256": "2192a1fedda6b0211aef473068107429209ce91d63e749360d03d2a042233873"
+    },
+    "act_s": {
+      "file": "bloom/act_s.ogg",
+      "seconds": 0.6,
+      "frames": 26460,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "月光燈籠 Scatter",
+      "sources": [
+        "chime",
+        "glass"
+      ],
+      "sha256": "829a64c02937128eccb03fb657a9dabcfe14c37c041703b8717a3360bbe65521"
+    },
+    "act_low": {
+      "file": "bloom/act_low.ogg",
+      "seconds": 0.42,
+      "frames": 18522,
+      "gain": 0.8,
+      "loop": false,
+      "important": false,
+      "usage": "低獎字牌",
+      "sources": [
+        "marimba",
+        "wood"
+      ],
+      "sha256": "967bc8b096170ec19c30ba464f6d8e2d548555e7e7d77d5d6407d44f1a4347b0"
+    },
+    "amb_moth": {
+      "file": "bloom/amb_moth.ogg",
+      "seconds": 0.81,
+      "frames": 35721,
+      "gain": 0.4,
+      "loop": false,
+      "important": false,
+      "usage": "遠處蛾翅",
+      "sources": [
+        "wings"
+      ],
+      "sha256": "e483d166b2367a5c02521d47cf0f0d999871a11615ecf9c79163e1d17a9a12db"
+    },
+    "amb_drip": {
+      "file": "bloom/amb_drip.ogg",
+      "seconds": 1.03,
+      "frames": 45423,
+      "gain": 0.4,
+      "loop": false,
+      "important": false,
+      "usage": "溫室水滴",
+      "sources": [
+        "drip"
+      ],
+      "sha256": "db8d5f33908b7a5e2fa1c8ece66ec6f89f6295e64a5e387682b744826d06530c"
+    },
+    "amb_glass": {
+      "file": "bloom/amb_glass.ogg",
+      "seconds": 1.12,
+      "frames": 49392,
+      "gain": 0.37,
+      "loop": false,
+      "important": false,
+      "usage": "玻璃微響",
+      "sources": [
+        "glass2",
+        "glass_lid"
+      ],
+      "sha256": "654d47af8721eb58d7eb70a4a0f5380bbd7807459ddf8df4ca4d8f4d12e9c77e"
+    },
+    "amb_bubble": {
+      "file": "bloom/amb_bubble.ogg",
+      "seconds": 1.21,
+      "frames": 53361,
+      "gain": 0.4,
+      "loop": false,
+      "important": false,
+      "usage": "伊索德旁的燒瓶",
+      "sources": [
+        "bubble"
+      ],
+      "sha256": "2eb0ea71906a0cde5d2df49955aa310cfdeba56aa1082f9802bfbce171a535df"
+    },
+    "amb_leaves": {
+      "file": "bloom/amb_leaves.ogg",
+      "seconds": 1.12,
+      "frames": 49392,
+      "gain": 0.38,
+      "loop": false,
+      "important": false,
+      "usage": "遠處葉片",
+      "sources": [
+        "leaf"
+      ],
+      "sha256": "2b12a1b30fd136a19e6383335266d565707a5f6826c2a63845a61f216a7ae8fd"
+    },
+    "amb_chime": {
+      "file": "bloom/amb_chime.ogg",
+      "seconds": 1.62,
+      "frames": 71442,
+      "gain": 0.4,
+      "loop": false,
+      "important": false,
+      "usage": "遠處風鈴",
+      "sources": [
+        "chime"
+      ],
+      "sha256": "e68045a5ca104f147571ce670bb73e81623c02e2185ac792ac5f11a4fd4cf5f1"
+    },
+    "amb_bed": {
+      "file": "bloom/amb_bed.ogg",
+      "seconds": 24.0,
+      "frames": 1058400,
+      "gain": 0.48,
+      "loop": true,
+      "important": false,
+      "usage": "24 秒溫室底噪：微風、遠水滴與夜蟲",
+      "sources": [
+        "brook",
+        "crickets",
+        "drip",
+        "wind"
+      ],
+      "sha256": "9bced151efd4b3d9e40b1382197891659f9baf7c98a06cc039e407fda3980378"
+    }
+  },
+  "pitched": {
+    "line_draw": "A4",
+    "vine_grow": "E5"
+  },
+  "direction": "F-sharp minor, swung 4/4, original CC0 sample arrangements.",
+  "meter": "4/4",
+  "sampleRate": 44100
+}

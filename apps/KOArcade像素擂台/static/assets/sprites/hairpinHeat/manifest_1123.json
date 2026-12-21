@@ -1,0 +1,3554 @@
+{
+ "summary": {
+  "files": 236,
+  "bytes_total": 19005530,
+  "bounty_loaded_files": 274,
+  "bounty_loaded_bytes": 35773661,
+  "ratio_total": 0.531,
+  "same_name_pairs": 62,
+  "same_name_bytes_hh": 9566280,
+  "same_name_bytes_bounty": 12912099,
+  "ratio_same_name": 0.741
+ },
+ "files": {
+  "hud/icon_car.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/car/car_rest.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 7432,
+   "magenta_px": 0,
+   "note": "replaces icon_kunai.png: car_rest as an ink silhouette"
+  },
+  "hud/icon_autoSpin_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_autoSpin.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 12782,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_car_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_car.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 7367,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_decrease_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_decrease.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 2180,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_fullscreen_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_fullscreen.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 9030,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_history_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_history.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 12473,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_home_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_home.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 6199,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_increase_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_increase.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 4111,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_info_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_info.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 14080,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_menu_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_menu.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 5137,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_menuExit_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_menuExit.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 11399,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_payTable_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_payTable.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 9636,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_replay_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_replay.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 14308,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_settings_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_settings.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 11157,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_soundOff_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_soundOff.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 15137,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_soundOn_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_soundOn.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 9398,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_turbo_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_turbo.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 7094,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "hud/icon_turbo2_light.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/hud/icon_turbo2.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 10491,
+   "magenta_px": 0,
+   "note": "same alpha, cream instead of ink: for dark panels and the blue bar"
+  },
+  "fx/confetti_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    157,
+    146
+   ],
+   "bytes": 20461,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px; removed an outline-less ghost chip (3 px, bbox [42, 8, 112, 85])"
+  },
+  "flag/flag_timeline.json": {
+   "sources": [
+    "flag/flag_wave.json"
+   ],
+   "size": null,
+   "bytes": 751,
+   "magenta_px": 0,
+   "note": "playback order; drawing 07 left out (two poles)"
+  },
+  "hud/board_frame_1120x735.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f1-board-frame-a.png"
+   ],
+   "size": [
+    1835,
+    1250
+   ],
+   "bytes": 91072,
+   "magenta_px": 0,
+   "bounty_size": [
+    1835,
+    1250
+   ],
+   "same_size": true,
+   "note": "per-axis rebuild: hole matches Bounty; rivets re-pasted round",
+   "src_bbox": [
+    121,
+    40,
+    1539,
+    908
+   ],
+   "src_hole": [
+    190,
+    107,
+    1471,
+    841
+   ],
+   "src_hole_ratio": 1.745,
+   "hole": [
+    77,
+    73,
+    1758,
+    1175
+   ],
+   "rivets": {
+    "top": 6,
+    "bottom": 6,
+    "left": 5,
+    "right": 5
+   },
+   "measured_hole": [
+    77,
+    73,
+    1758,
+    1175
+   ],
+   "bands": {
+    "left": 77,
+    "top": 73,
+    "right": 77,
+    "bottom": 75
+   }
+  },
+  "hud/board_frame.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f1-board-frame-a.png"
+   ],
+   "size": [
+    1546,
+    811
+   ],
+   "bytes": 84430,
+   "magenta_px": 0,
+   "bounty_size": [
+    1546,
+    811
+   ],
+   "same_size": true,
+   "note": "per-axis rebuild: hole matches Bounty; rivets re-pasted round",
+   "src_bbox": [
+    121,
+    40,
+    1539,
+    908
+   ],
+   "src_hole": [
+    190,
+    107,
+    1471,
+    841
+   ],
+   "src_hole_ratio": 1.745,
+   "hole": [
+    77,
+    73,
+    1469,
+    736
+   ],
+   "rivets": {
+    "top": 6,
+    "bottom": 6,
+    "left": 5,
+    "right": 5
+   },
+   "measured_hole": [
+    77,
+    73,
+    1469,
+    736
+   ],
+   "bands": {
+    "left": 77,
+    "top": 73,
+    "right": 77,
+    "bottom": 75
+   }
+  },
+  "fx/smoke_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    172,
+    154
+   ],
+   "bytes": 24230,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    218,
+    144
+   ],
+   "bytes": 27539,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    185,
+    177
+   ],
+   "bytes": 28874,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    206,
+    161
+   ],
+   "bytes": 30052,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_04.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    303,
+    227
+   ],
+   "bytes": 53149,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_05.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    326,
+    222
+   ],
+   "bytes": 55228,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_06.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    324,
+    237
+   ],
+   "bytes": 56309,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_07.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    348,
+    231
+   ],
+   "bytes": 60339,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_08.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    336,
+    257
+   ],
+   "bytes": 67683,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_09.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    344,
+    240
+   ],
+   "bytes": 70118,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_10.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    389,
+    230
+   ],
+   "bytes": 69468,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/smoke_11.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g4-fx-smoke-a.png"
+   ],
+   "size": [
+    374,
+    257
+   ],
+   "bytes": 81327,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    210,
+    191
+   ],
+   "bytes": 23356,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    168,
+    189
+   ],
+   "bytes": 15588,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    164,
+    147
+   ],
+   "bytes": 15965,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    145,
+    158
+   ],
+   "bytes": 12016,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    128,
+    115
+   ],
+   "bytes": 11477,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    124,
+    136
+   ],
+   "bytes": 9462,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    566,
+    68
+   ],
+   "bytes": 21509,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    449,
+    57
+   ],
+   "bytes": 15396,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    361,
+    50
+   ],
+   "bytes": 11580,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    488,
+    58
+   ],
+   "bytes": 16600,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    373,
+    49
+   ],
+   "bytes": 11956,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streak_5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    290,
+    45
+   ],
+   "bytes": 9246,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/skid_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    728,
+    102
+   ],
+   "bytes": 59352,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/skid_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    743,
+    103
+   ],
+   "bytes": 60704,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/skid_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    736,
+    102
+   ],
+   "bytes": 62508,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/skid_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    743,
+    102
+   ],
+   "bytes": 63039,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    159,
+    160
+   ],
+   "bytes": 36683,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    170,
+    138
+   ],
+   "bytes": 34894,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    170,
+    128
+   ],
+   "bytes": 30197,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    165,
+    143
+   ],
+   "bytes": 34451,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    160,
+    159
+   ],
+   "bytes": 36411,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    152,
+    147
+   ],
+   "bytes": 32674,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_6.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    180,
+    100
+   ],
+   "bytes": 27210,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/coin_7.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    134,
+    165
+   ],
+   "bytes": 33020,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    125,
+    80
+   ],
+   "bytes": 10063,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    125,
+    80
+   ],
+   "bytes": 9771,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    124,
+    80
+   ],
+   "bytes": 10225,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    124,
+    80
+   ],
+   "bytes": 9869,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    124,
+    80
+   ],
+   "bytes": 10180,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/spark_5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g5-fx-pieces-a.png"
+   ],
+   "size": [
+    125,
+    80
+   ],
+   "bytes": 9783,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "finish/banner.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    1598,
+    409
+   ],
+   "bytes": 245264,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "finish/line.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    1011,
+    98
+   ],
+   "bytes": 76441,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "finish/grid_slot.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    227,
+    123
+   ],
+   "bytes": 11447,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "finish/grid_slot_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    227,
+    123
+   ],
+   "bytes": 11124,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streamer_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    110,
+    233
+   ],
+   "bytes": 25242,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streamer_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    108,
+    230
+   ],
+   "bytes": 25576,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/streamer_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    109,
+    230
+   ],
+   "bytes": 26110,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/confetti_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    151,
+    152
+   ],
+   "bytes": 20648,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px; removed an outline-less ghost chip (1 px, bbox [75, 17, 75, 17])"
+  },
+  "fx/confetti_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    153,
+    148
+   ],
+   "bytes": 20825,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px; removed an outline-less ghost chip (196 px, bbox [32, 51, 92, 91])"
+  },
+  "fx/star_6.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    124,
+    117
+   ],
+   "bytes": 11773,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_7.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    124,
+    117
+   ],
+   "bytes": 12068,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/star_8.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c6-finish-kit-a.png"
+   ],
+   "size": [
+    124,
+    117
+   ],
+   "bytes": 12195,
+   "magenta_px": 0,
+   "note": "own bbox + 4 px"
+  },
+  "fx/burnout_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 35836,
+   "magenta_px": 0,
+   "note": "flame_0 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    18,
+    103,
+    200,
+    300
+   ]
+  },
+  "fx/burnout_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 38982,
+   "magenta_px": 0,
+   "note": "flame_1 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    18,
+    103,
+    188,
+    300
+   ]
+  },
+  "fx/burnout_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 36251,
+   "magenta_px": 0,
+   "note": "flame_2 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    18,
+    96,
+    193,
+    300
+   ]
+  },
+  "fx/burnout_3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 38796,
+   "magenta_px": 0,
+   "note": "flame_3 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    12,
+    94,
+    189,
+    300
+   ]
+  },
+  "fx/burnout_4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 34223,
+   "magenta_px": 0,
+   "note": "flame_4 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    17,
+    103,
+    186,
+    300
+   ]
+  },
+  "fx/burnout_5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 39522,
+   "magenta_px": 0,
+   "note": "flame_5 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    12,
+    99,
+    189,
+    300
+   ]
+  },
+  "fx/burnout_6.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 35428,
+   "magenta_px": 0,
+   "note": "flame_6 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    12,
+    98,
+    188,
+    300
+   ]
+  },
+  "fx/burnout_7.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g6-fx-burnout-a.png"
+   ],
+   "size": [
+    200,
+    300
+   ],
+   "bytes": 42132,
+   "magenta_px": 0,
+   "note": "flame_7 slot: common scale 0.515, foot centred, bottom on row 299",
+   "ink": [
+    9,
+    99,
+    199,
+    300
+   ]
+  },
+  "flag/flag_wave.webp": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/c4-flag-wave-1to4-a.png",
+    "art/2026-11-23-full-order/raw/c5-flag-wave-5to8-a.png"
+   ],
+   "size": [
+    1924,
+    562
+   ],
+   "bytes": 420236,
+   "magenta_px": 0,
+   "note": "8 frames 479x279, scale 0.6, divider lines cut off, anchor = glove centroid (same point on all eight)",
+   "glove_anchor_px": [
+    118.7,
+    230.1
+   ],
+   "glove_src": [
+    [
+     196.8,
+     384.4
+    ],
+    [
+     196.8,
+     384.4
+    ],
+    [
+     197.2,
+     384.2
+    ],
+    [
+     197.2,
+     384.0
+    ],
+    [
+     197.9,
+     385.6
+    ],
+    [
+     196.5,
+     385.0
+    ],
+    [
+     197.7,
+     382.9
+    ],
+    [
+     196.8,
+     382.8
+    ]
+   ]
+  },
+  "flag/flag_wave.json": {
+   "sources": [
+    "flag_wave.webp"
+   ],
+   "size": null,
+   "bytes": 2177,
+   "magenta_px": 0
+  },
+  "fx/transition_flag.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g7-transition-flag-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 143150,
+   "magenta_px": 0,
+   "note": "cover 1920x1080 (scale 1.157)"
+  },
+  "fx/soft/fx_glow.png": {
+   "sources": [],
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 4013,
+   "magenta_px": 0,
+   "bounty_size": [
+    128,
+    128
+   ],
+   "same_size": true,
+   "note": "code-drawn radial glow"
+  },
+  "fx/soft/fx_star.png": {
+   "sources": [],
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 4110,
+   "magenta_px": 0,
+   "bounty_size": [
+    128,
+    128
+   ],
+   "same_size": true,
+   "note": "code-drawn four-ray star"
+  },
+  "fx/soft/fx_streak.png": {
+   "sources": [],
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 1922,
+   "magenta_px": 0,
+   "bounty_size": [
+    128,
+    128
+   ],
+   "same_size": true,
+   "note": "code-drawn horizontal streak"
+  },
+  "fx/soft/fx_vignette.png": {
+   "sources": [],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 9981,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "code-drawn ink-colour vignette, clear centre, edge alpha 0.87 like Bounty"
+  },
+  "scene/veil_right.png": {
+   "sources": [],
+   "size": [
+    512,
+    4
+   ],
+   "bytes": 149,
+   "magenta_px": 0,
+   "bounty_size": [
+    512,
+    4
+   ],
+   "same_size": true,
+   "note": "alpha profile measured from Bounty veil_right, colour cream #f4ead2 (code-made)"
+  },
+  "hud/bar_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    1540,
+    263
+   ],
+   "bytes": 287504,
+   "magenta_px": 0,
+   "bounty_size": [
+    1540,
+    263
+   ],
+   "same_size": true,
+   "note": "uniform scale 1.235 to 263 high, end caps 146px kept, plain middle compressed horizontally 1666->1248px; caps are wider than the frontend slice 100 (MummyBar)",
+   "end_cap_px": 146
+  },
+  "hud/spin_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    453,
+    458
+   ],
+   "bytes": 172771,
+   "magenta_px": 0,
+   "bounty_size": [
+    453,
+    458
+   ],
+   "same_size": true,
+   "note": "trimmed piece (411, 420) resized to 453x458 (aspect change 1.1%)"
+  },
+  "hud/spin_plate_lit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    453,
+    458
+   ],
+   "bytes": 191229,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file): lit spin button; trimmed piece (411, 420) resized to 453x458 (aspect change 1.1%)"
+  },
+  "hud/button_disc.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    303,
+    313
+   ],
+   "bytes": 93258,
+   "magenta_px": 0,
+   "bounty_size": [
+    303,
+    313
+   ],
+   "same_size": true,
+   "note": "trimmed piece (253, 260) resized to 303x313 (aspect change 0.5%)"
+  },
+  "hud/button_disc_lit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    303,
+    313
+   ],
+   "bytes": 100390,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file): gold-ring lit disc; trimmed piece (255, 260) resized to 303x313 (aspect change 1.3%)"
+  },
+  "hud/tag_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f4-bar-plates-a.png"
+   ],
+   "size": [
+    690,
+    301
+   ],
+   "bytes": 90103,
+   "magenta_px": 0,
+   "bounty_size": [
+    690,
+    301
+   ],
+   "same_size": true,
+   "note": "label plate 4.2:1 stretched to 2.3:1 (plain cream middle); nine-slice corner 40px src -> 40px, uniform scale 1.010",
+   "src_piece_size": [
+    683,
+    161
+   ]
+  },
+  "hud/buy_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f5-buy-plates-a.png"
+   ],
+   "size": [
+    789,
+    862
+   ],
+   "bytes": 298333,
+   "magenta_px": 0,
+   "bounty_size": [
+    789,
+    862
+   ],
+   "same_size": true,
+   "note": "pit sign landscape 1.46:1 stretched to Bounty portrait 0.92:1 (plain middle ~4x taller); nine-slice corner 110px src -> 119px, uniform scale 1.078",
+   "src_piece_size": [
+    732,
+    502
+   ]
+  },
+  "hud/buy_plate_lit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f5-buy-plates-a.png"
+   ],
+   "size": [
+    814,
+    888
+   ],
+   "bytes": 326252,
+   "magenta_px": 0,
+   "bounty_size": [
+    814,
+    888
+   ],
+   "same_size": true,
+   "note": "lit pit sign (red inner line, gold corner rays kept inside the corners); nine-slice corner 110px src -> 122px, uniform scale 1.114",
+   "src_piece_size": [
+    731,
+    502
+   ]
+  },
+  "hud/panel.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f8-panels-a.png"
+   ],
+   "size": [
+    1318,
+    607
+   ],
+   "bytes": 274696,
+   "magenta_px": 0,
+   "bounty_size": [
+    1318,
+    607
+   ],
+   "same_size": true,
+   "note": "f8 counter plate (plain; the laurel card would not survive slice 120); nine-slice corner 60px src -> 116px, uniform scale 1.927",
+   "src_piece_size": [
+    684,
+    233
+   ]
+  },
+  "hud/panel_laurel.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f8-panels-a.png"
+   ],
+   "size": [
+    556,
+    330
+   ],
+   "bytes": 168108,
+   "magenta_px": 0,
+   "note": "extra: f8 winner card with laurels at its own aspect, 0.8x; not nine-sliceable at 120"
+  },
+  "hud/fs_counter.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f8-panels-a.png"
+   ],
+   "size": [
+    595,
+    183
+   ],
+   "bytes": 76376,
+   "magenta_px": 0,
+   "bounty_size": [
+    595,
+    183
+   ],
+   "same_size": true,
+   "note": "counter plate; nine-slice corner 60px src -> 47px, uniform scale 0.785",
+   "src_piece_size": [
+    684,
+    233
+   ]
+  },
+  "hud/scroll_panel.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f8-panels-a.png"
+   ],
+   "size": [
+    571,
+    900
+   ],
+   "bytes": 306758,
+   "magenta_px": 0,
+   "bounty_size": [
+    571,
+    900
+   ],
+   "same_size": true,
+   "note": "notice board with crossed flags; top band (flags) kept whole; nine-slice corner 120px src -> 86px, uniform scale 0.715",
+   "src_piece_size": [
+    799,
+    727
+   ]
+  },
+  "hud/amount_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f8-panels-a.png"
+   ],
+   "size": [
+    790,
+    111
+   ],
+   "bytes": 73229,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file): f8 panel 4 amount plate, 0.75x"
+  },
+  "hud/win_title_plate.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f9-meter-a.png"
+   ],
+   "size": [
+    910,
+    280
+   ],
+   "bytes": 195848,
+   "magenta_px": 0,
+   "bounty_size": [
+    910,
+    280
+   ],
+   "same_size": true,
+   "note": "f9 unlock pit board with crossed flags (centre flags slightly widened); nine-slice corner 140px src -> 86px, uniform scale 0.614",
+   "src_piece_size": [
+    1394,
+    456
+   ]
+  },
+  "hud/unlock_panel.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f9-meter-a.png"
+   ],
+   "size": [
+    697,
+    228
+   ],
+   "bytes": 132352,
+   "magenta_px": 0,
+   "note": "extra: f9 unlock panel at its own aspect (0.5x)"
+  },
+  "hud/meter_holder.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f9-meter-a.png"
+   ],
+   "size": [
+    1561,
+    198
+   ],
+   "bytes": 236320,
+   "magenta_px": 0,
+   "bounty_size": [
+    923,
+    198
+   ],
+   "same_size": false,
+   "note": "cannot match Bounty 923x198 (7 slots): 10-socket bar kept at its own aspect, height 198",
+   "sockets": [
+    [
+     81,
+     39,
+     112,
+     117
+    ],
+    [
+     211,
+     39,
+     111,
+     117
+    ],
+    [
+     339,
+     39,
+     112,
+     117
+    ],
+    [
+     470,
+     39,
+     111,
+     117
+    ],
+    [
+     599,
+     39,
+     111,
+     117
+    ],
+    [
+     728,
+     39,
+     111,
+     117
+    ],
+    [
+     858,
+     39,
+     111,
+     117
+    ],
+    [
+     987,
+     39,
+     111,
+     117
+    ],
+    [
+     1116,
+     39,
+     111,
+     117
+    ],
+    [
+     1246,
+     39,
+     111,
+     117
+    ]
+   ],
+   "socket_count": 10
+  },
+  "hud/meter_pip_unlit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f9-meter-a.png"
+   ],
+   "size": [
+    117,
+    117
+   ],
+   "bytes": 13292,
+   "magenta_px": 0,
+   "bounty_size": [
+    261,
+    540
+   ],
+   "same_size": false,
+   "note": "cannot match Bounty 268x540 kunai canvas: square socket filler sized to the holder socket height 117px; grey road square"
+  },
+  "hud/meter_pip_lit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f9-meter-a.png"
+   ],
+   "size": [
+    116,
+    117
+   ],
+   "bytes": 18308,
+   "magenta_px": 0,
+   "bounty_size": [
+    268,
+    540
+   ],
+   "same_size": false,
+   "note": "cannot match Bounty 268x540 kunai canvas: square socket filler sized to the holder socket height 117px; cream square, gold stripe and rays"
+  },
+  "hud/multiplier_plate_0.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b16-multiplier-plates-a.png"
+   ],
+   "size": [
+    311,
+    80
+   ],
+   "bytes": 23194,
+   "magenta_px": 0,
+   "note": "extra: tier 0, common scale 0.319 (largest = 448 px, the 2x road tile width)"
+  },
+  "hud/multiplier_plate_1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b16-multiplier-plates-a.png"
+   ],
+   "size": [
+    383,
+    94
+   ],
+   "bytes": 33729,
+   "magenta_px": 0,
+   "note": "extra: tier 1, common scale 0.319 (largest = 448 px, the 2x road tile width)"
+  },
+  "hud/multiplier_plate_2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b16-multiplier-plates-a.png"
+   ],
+   "size": [
+    451,
+    104
+   ],
+   "bytes": 51300,
+   "magenta_px": 0,
+   "note": "extra: tier 2, common scale 0.319 (largest = 448 px, the 2x road tile width)"
+  },
+  "hud/icon_menu.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 17681,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.666"
+  },
+  "hud/icon_soundOn.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 26408,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.544"
+  },
+  "hud/icon_soundOff.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 39719,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.532"
+  },
+  "hud/icon_info.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 34384,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.590"
+  },
+  "hud/icon_payTable.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 33237,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.555"
+  },
+  "hud/icon_menuExit.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 32858,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.944"
+  },
+  "hud/icon_increase.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 15531,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.764"
+  },
+  "hud/icon_decrease.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f6-icons-a-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 6972,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.764"
+  },
+  "hud/icon_autoSpin.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 32495,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.764"
+  },
+  "hud/icon_turbo.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 18209,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.858"
+  },
+  "hud/icon_turbo2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 28041,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file); ink icon, max side 82% like Bounty, scale 1.679"
+  },
+  "hud/icon_fullscreen.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 22623,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file); ink icon, max side 82% like Bounty, scale 1.735"
+  },
+  "hud/icon_replay.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 36421,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file); ink icon, max side 82% like Bounty, scale 1.679"
+  },
+  "hud/icon_home.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 22058,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file); ink icon, max side 82% like Bounty, scale 1.640"
+  },
+  "hud/icon_history.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 30518,
+   "magenta_px": 0,
+   "note": "extra (no Bounty file); ink icon, max side 82% like Bounty, scale 1.499"
+  },
+  "hud/icon_settings.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f7-icons-b-a.png"
+   ],
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 32480,
+   "magenta_px": 0,
+   "bounty_size": [
+    256,
+    256
+   ],
+   "same_size": true,
+   "note": "ink icon, max side 82% like Bounty, scale 1.666"
+  },
+  "hud/buy_icon_fg.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f10-buy-icons-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 185576,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "badge fitted to 95% (Bounty 89-96%), scale 0.503"
+  },
+  "hud/buy_icon_sfg.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f10-buy-icons-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 219499,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "badge fitted to 95% (Bounty 89-96%), scale 0.481"
+  },
+  "hud/logo.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/f3-logo-b.png"
+   ],
+   "size": [
+    1368,
+    885
+   ],
+   "bytes": 818981,
+   "magenta_px": 0,
+   "bounty_size": [
+    1368,
+    885
+   ],
+   "same_size": true,
+   "note": "fitted inside 100x100% of the canvas, scale 0.832; ink 1368x664"
+  },
+  "hud/title_big.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/f11-title-big-a.png"
+   ],
+   "size": [
+    1600,
+    686
+   ],
+   "bytes": 521565,
+   "magenta_px": 0,
+   "bounty_size": [
+    1600,
+    686
+   ],
+   "same_size": true,
+   "note": "fitted inside 96x92% of the canvas, scale 1.048; ink 1536x357"
+  },
+  "hud/title_super.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/f12-title-super-b.png"
+   ],
+   "size": [
+    1600,
+    686
+   ],
+   "bytes": 514112,
+   "magenta_px": 0,
+   "bounty_size": [
+    1600,
+    686
+   ],
+   "same_size": true,
+   "note": "fitted inside 96x92% of the canvas, scale 0.976; ink 1536x259"
+  },
+  "hud/title_mega.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/f13-title-mega-a.png"
+   ],
+   "size": [
+    1600,
+    686
+   ],
+   "bytes": 878681,
+   "magenta_px": 0,
+   "bounty_size": [
+    1600,
+    686
+   ],
+   "same_size": true,
+   "note": "fitted inside 96x92% of the canvas, scale 0.967; ink 1536x615"
+  },
+  "hud/title_max.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/f14-title-max-b.png"
+   ],
+   "size": [
+    1600,
+    686
+   ],
+   "bytes": 736454,
+   "magenta_px": 0,
+   "bounty_size": [
+    1600,
+    686
+   ],
+   "same_size": true,
+   "note": "fitted inside 96x92% of the canvas, scale 0.676; ink 1075x631"
+  },
+  "hud/win_big_bg.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g1-win-big-bg-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 262457,
+   "magenta_px": 0,
+   "bounty_size": [
+    1920,
+    1080
+   ],
+   "same_size": true,
+   "note": "cover to 1920x1080, source crop [0.0, 0.3, 1672.0, 940.8]"
+  },
+  "hud/win_super_bg.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/g2-win-super-bg-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 320759,
+   "magenta_px": 0,
+   "bounty_size": [
+    1920,
+    1080
+   ],
+   "same_size": true,
+   "note": "cover to 1920x1080, source crop [0.0, 0.3, 1672.0, 940.8]"
+  },
+  "hud/win_mega_bg.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/g3-win-mega-bg-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 273325,
+   "magenta_px": 0,
+   "bounty_size": [
+    1920,
+    1080
+   ],
+   "same_size": true,
+   "note": "cover to 1920x1080, source crop [0.0, 0.3, 1672.0, 940.8]"
+  },
+  "hud/board_panel.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/f2-board-panel-a.png"
+   ],
+   "size": [
+    1680,
+    1102
+   ],
+   "bytes": 146359,
+   "magenta_px": 0,
+   "bounty_size": [
+    1680,
+    1102
+   ],
+   "same_size": true,
+   "note": "resized to 1680x1102 (x 1.094, y 1.076); edges made tileable by cross-fading a half-offset copy over a 90px band",
+   "seams_before": {
+    "lr_mean": 1.68,
+    "tb_mean": 2.39,
+    "lr_breaks": 8,
+    "tb_breaks": 31
+   },
+   "seams_after": {
+    "lr_mean": 1.18,
+    "tb_mean": 1.84,
+    "lr_breaks": 2,
+    "tb_breaks": 24
+   },
+   "block8_luma_std": 0.44,
+   "mean_luma": 222.8,
+   "changed_region": "outer 90 px band only"
+  },
+  "scene/mg/base.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e1-mg-base-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 152073,
+   "magenta_px": 0,
+   "note": "cover 1920x1080 (brief names it base.jpg; Bounty file is 00_base.jpg)",
+   "scale": 1.1483,
+   "src_crop": [
+    0.0,
+    0.3,
+    1672.0,
+    940.8
+   ],
+   "src_size": [
+    1672,
+    941
+   ],
+   "aspect_src": 1.777
+  },
+  "scene/mg/base_portrait.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/e9-mg-portrait-a.png"
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "bytes": 110630,
+   "magenta_px": 0,
+   "note": "cover 1080x1920",
+   "scale": 1.1573,
+   "src_crop": [
+    7.4,
+    0.0,
+    940.6,
+    1659.0
+   ],
+   "src_size": [
+    948,
+    1659
+   ],
+   "aspect_src": 0.571
+  },
+  "scene/fg/base.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e5-fg-base-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 225235,
+   "magenta_px": 0,
+   "note": "cover 1920x1080 (brief names it base.jpg; Bounty file is 00_base.jpg)",
+   "scale": 1.1483,
+   "src_crop": [
+    0.0,
+    0.3,
+    1672.0,
+    940.8
+   ],
+   "src_size": [
+    1672,
+    941
+   ],
+   "aspect_src": 1.777
+  },
+  "scene/fg/base_portrait.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/e10-fg-portrait-a.png"
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "bytes": 182285,
+   "magenta_px": 0,
+   "note": "cover 1080x1920",
+   "scale": 1.1573,
+   "src_crop": [
+    7.4,
+    0.0,
+    940.6,
+    1659.0
+   ],
+   "src_size": [
+    948,
+    1659
+   ],
+   "aspect_src": 0.571
+  },
+  "scene/sfg/base.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e7-sfg-base-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 156370,
+   "magenta_px": 0,
+   "note": "cover 1920x1080 (brief names it base.jpg; Bounty file is 00_base.jpg)",
+   "scale": 1.179,
+   "src_crop": [
+    44.3,
+    0.0,
+    1672.7,
+    916.0
+   ],
+   "src_size": [
+    1717,
+    916
+   ],
+   "aspect_src": 1.874
+  },
+  "scene/sfg/base_portrait.jpg": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/e11-sfg-portrait-a.png"
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "bytes": 120814,
+   "magenta_px": 0,
+   "note": "cover 1080x1920",
+   "scale": 1.1573,
+   "src_crop": [
+    7.4,
+    0.0,
+    940.6,
+    1659.0
+   ],
+   "src_size": [
+    948,
+    1659
+   ],
+   "aspect_src": 0.571
+  },
+  "scene/mg/pennants_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    1525,
+    172
+   ],
+   "bytes": 131184,
+   "magenta_px": 0,
+   "note": "sheet bbox [72, 36, 1589, 200]"
+  },
+  "scene/mg/pennants_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    1525,
+    175
+   ],
+   "bytes": 130692,
+   "magenta_px": 0,
+   "note": "sheet bbox [72, 199, 1589, 366]"
+  },
+  "scene/mg/flag_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    247,
+    307
+   ],
+   "bytes": 37032,
+   "magenta_px": 0,
+   "note": "sheet bbox [262, 429, 501, 728]"
+  },
+  "scene/mg/flag_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    247,
+    307
+   ],
+   "bytes": 37663,
+   "magenta_px": 0,
+   "note": "sheet bbox [715, 429, 954, 728]"
+  },
+  "scene/mg/flag_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    247,
+    307
+   ],
+   "bytes": 36836,
+   "magenta_px": 0,
+   "note": "sheet bbox [1161, 429, 1400, 728]"
+  },
+  "scene/mg/awning_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    734,
+    124
+   ],
+   "bytes": 79151,
+   "magenta_px": 0,
+   "note": "sheet bbox [54, 790, 780, 906]"
+  },
+  "scene/mg/awning_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e2-mg-objects-a-a.png"
+   ],
+   "size": [
+    734,
+    124
+   ],
+   "bytes": 79763,
+   "magenta_px": 0,
+   "note": "sheet bbox [880, 790, 1606, 906]"
+  },
+  "scene/mg/boat_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    418,
+    388
+   ],
+   "bytes": 96174,
+   "magenta_px": 0,
+   "note": "sheet bbox [156, 13, 566, 393]"
+  },
+  "scene/mg/boat_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    298,
+    311
+   ],
+   "bytes": 62236,
+   "magenta_px": 0,
+   "note": "sheet bbox [772, 90, 1062, 393]"
+  },
+  "scene/mg/boat_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    205,
+    221
+   ],
+   "bytes": 35354,
+   "magenta_px": 0,
+   "note": "sheet bbox [1280, 177, 1477, 390]"
+  },
+  "scene/mg/cloud_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    780,
+    173
+   ],
+   "bytes": 65640,
+   "magenta_px": 0,
+   "note": "sheet bbox [60, 433, 832, 598]"
+  },
+  "scene/mg/cloud_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    663,
+    105
+   ],
+   "bytes": 40501,
+   "magenta_px": 0,
+   "note": "sheet bbox [947, 487, 1602, 584]"
+  },
+  "scene/mg/cloud_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    549,
+    117
+   ],
+   "bytes": 34879,
+   "magenta_px": 0,
+   "note": "sheet bbox [250, 633, 791, 742]"
+  },
+  "scene/mg/cloud_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    291,
+    101
+   ],
+   "bytes": 20217,
+   "magenta_px": 0,
+   "note": "sheet bbox [1047, 643, 1330, 736]"
+  },
+  "scene/mg/gull_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    277,
+    71
+   ],
+   "bytes": 14522,
+   "magenta_px": 0,
+   "note": "sheet bbox [67, 834, 336, 897]"
+  },
+  "scene/mg/gull_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    157,
+    113
+   ],
+   "bytes": 16165,
+   "magenta_px": 0,
+   "note": "sheet bbox [462, 791, 611, 896]"
+  },
+  "scene/mg/gull_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    206,
+    66
+   ],
+   "bytes": 13143,
+   "magenta_px": 0,
+   "note": "sheet bbox [755, 823, 953, 881]"
+  },
+  "scene/mg/gull_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    154,
+    94
+   ],
+   "bytes": 14689,
+   "magenta_px": 0,
+   "note": "sheet bbox [1105, 826, 1251, 912]"
+  },
+  "scene/mg/gull_04.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e3-mg-objects-b-a.png"
+   ],
+   "size": [
+    147,
+    124
+   ],
+   "bytes": 18624,
+   "magenta_px": 0,
+   "note": "sheet bbox [1435, 786, 1574, 902]"
+  },
+  "scene/mg/crowd_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    1497,
+    145
+   ],
+   "bytes": 241110,
+   "magenta_px": 0,
+   "note": "sheet bbox [78, 51, 1567, 188]"
+  },
+  "scene/mg/crowd_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    1501,
+    148
+   ],
+   "bytes": 246873,
+   "magenta_px": 0,
+   "note": "sheet bbox [80, 248, 1573, 388]"
+  },
+  "scene/mg/wave_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    205,
+    187
+   ],
+   "bytes": 24736,
+   "magenta_px": 0,
+   "note": "sheet bbox [98, 457, 295, 636]"
+  },
+  "scene/mg/wave_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    169,
+    203
+   ],
+   "bytes": 28942,
+   "magenta_px": 0,
+   "note": "sheet bbox [363, 441, 524, 636]"
+  },
+  "scene/mg/wave_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    202,
+    186
+   ],
+   "bytes": 24614,
+   "magenta_px": 0,
+   "note": "sheet bbox [591, 459, 785, 637]"
+  },
+  "scene/mg/wave_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    179,
+    197
+   ],
+   "bytes": 24271,
+   "magenta_px": 0,
+   "note": "sheet bbox [851, 447, 1022, 636]"
+  },
+  "scene/mg/wave_04.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    202,
+    186
+   ],
+   "bytes": 24411,
+   "magenta_px": 0,
+   "note": "sheet bbox [1108, 458, 1302, 636]"
+  },
+  "scene/mg/wave_05.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    184,
+    199
+   ],
+   "bytes": 29986,
+   "magenta_px": 0,
+   "note": "sheet bbox [1367, 445, 1543, 636]"
+  },
+  "scene/mg/palm_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    503,
+    207
+   ],
+   "bytes": 101514,
+   "magenta_px": 0,
+   "note": "sheet bbox [43, 704, 538, 903]"
+  },
+  "scene/mg/palm_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    529,
+    210
+   ],
+   "bytes": 115986,
+   "magenta_px": 0,
+   "note": "sheet bbox [568, 702, 1089, 904]"
+  },
+  "scene/mg/palm_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e4-mg-objects-c-a.png"
+   ],
+   "size": [
+    508,
+    198
+   ],
+   "bytes": 108726,
+   "magenta_px": 0,
+   "note": "sheet bbox [1124, 709, 1624, 899]"
+  },
+  "scene/fg/cloud_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    503,
+    204
+   ],
+   "bytes": 70421,
+   "magenta_px": 0,
+   "note": "sheet bbox [37, 35, 532, 231]"
+  },
+  "scene/fg/cloud_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    330,
+    143
+   ],
+   "bytes": 38379,
+   "magenta_px": 0,
+   "note": "sheet bbox [598, 84, 920, 219]"
+  },
+  "scene/fg/cloud_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    373,
+    154
+   ],
+   "bytes": 46020,
+   "magenta_px": 0,
+   "note": "sheet bbox [988, 71, 1353, 217]"
+  },
+  "scene/fg/cloud_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    214,
+    113
+   ],
+   "bytes": 22666,
+   "magenta_px": 0,
+   "note": "sheet bbox [1420, 106, 1626, 211]"
+  },
+  "scene/fg/bird_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    147,
+    139
+   ],
+   "bytes": 14123,
+   "magenta_px": 0,
+   "note": "sheet bbox [25, 320, 164, 451]"
+  },
+  "scene/fg/bird_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    138,
+    91
+   ],
+   "bytes": 10450,
+   "magenta_px": 0,
+   "note": "sheet bbox [209, 366, 339, 449]"
+  },
+  "scene/fg/bird_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    129,
+    102
+   ],
+   "bytes": 10331,
+   "magenta_px": 0,
+   "note": "sheet bbox [377, 371, 498, 465]"
+  },
+  "scene/fg/bird_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    128,
+    134
+   ],
+   "bytes": 12610,
+   "magenta_px": 0,
+   "note": "sheet bbox [550, 316, 670, 442]"
+  },
+  "scene/fg/bird_04.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    132,
+    107
+   ],
+   "bytes": 11221,
+   "magenta_px": 0,
+   "note": "sheet bbox [724, 362, 848, 461]"
+  },
+  "scene/fg/flag_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    137,
+    216
+   ],
+   "bytes": 16473,
+   "magenta_px": 0,
+   "note": "sheet bbox [954, 298, 1083, 506]"
+  },
+  "scene/fg/flag_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    136,
+    216
+   ],
+   "bytes": 16015,
+   "magenta_px": 0,
+   "note": "sheet bbox [1133, 298, 1261, 506]"
+  },
+  "scene/fg/flag_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    137,
+    216
+   ],
+   "bytes": 15934,
+   "magenta_px": 0,
+   "note": "sheet bbox [1312, 298, 1441, 506]"
+  },
+  "scene/fg/flag_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    139,
+    216
+   ],
+   "bytes": 16091,
+   "magenta_px": 0,
+   "note": "sheet bbox [1492, 298, 1623, 506]"
+  },
+  "scene/fg/pine_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    556,
+    317
+   ],
+   "bytes": 126466,
+   "magenta_px": 0,
+   "note": "sheet bbox [37, 582, 585, 891]"
+  },
+  "scene/fg/pine_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    462,
+    261
+   ],
+   "bytes": 115133,
+   "magenta_px": 0,
+   "note": "sheet bbox [618, 606, 1072, 859]"
+  },
+  "scene/fg/pine_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e6-fg-objects-a.png"
+   ],
+   "size": [
+    516,
+    324
+   ],
+   "bytes": 98052,
+   "magenta_px": 0,
+   "note": "sheet bbox [1129, 575, 1637, 891]"
+  },
+  "scene/sfg/pennants_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    1543,
+    149
+   ],
+   "bytes": 102159,
+   "magenta_px": 0,
+   "note": "sheet bbox [62, 19, 1597, 160]"
+  },
+  "scene/sfg/pennants_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    1543,
+    153
+   ],
+   "bytes": 101977,
+   "magenta_px": 0,
+   "note": "sheet bbox [62, 145, 1597, 290]"
+  },
+  "scene/sfg/pennants_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    1543,
+    151
+   ],
+   "bytes": 102247,
+   "magenta_px": 0,
+   "note": "sheet bbox [62, 267, 1597, 410]"
+  },
+  "scene/sfg/balloon_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    108,
+    236
+   ],
+   "bytes": 16690,
+   "magenta_px": 0,
+   "note": "sheet bbox [61, 438, 161, 666]"
+  },
+  "scene/sfg/balloon_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    107,
+    236
+   ],
+   "bytes": 16704,
+   "magenta_px": 0,
+   "note": "sheet bbox [207, 438, 306, 666]"
+  },
+  "scene/sfg/balloon_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    107,
+    236
+   ],
+   "bytes": 16582,
+   "magenta_px": 0,
+   "note": "sheet bbox [352, 438, 451, 666]"
+  },
+  "scene/sfg/balloon_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    107,
+    236
+   ],
+   "bytes": 16563,
+   "magenta_px": 0,
+   "note": "sheet bbox [498, 438, 597, 666]"
+  },
+  "scene/sfg/balloon_04.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    107,
+    236
+   ],
+   "bytes": 16779,
+   "magenta_px": 0,
+   "note": "sheet bbox [643, 438, 742, 666]"
+  },
+  "scene/sfg/streamer_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    99,
+    228
+   ],
+   "bytes": 22257,
+   "magenta_px": 0,
+   "note": "sheet bbox [906, 439, 997, 659]"
+  },
+  "scene/sfg/streamer_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    100,
+    225
+   ],
+   "bytes": 22753,
+   "magenta_px": 0,
+   "note": "sheet bbox [1084, 435, 1176, 652]"
+  },
+  "scene/sfg/streamer_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    102,
+    225
+   ],
+   "bytes": 23339,
+   "magenta_px": 0,
+   "note": "sheet bbox [1264, 434, 1358, 651]"
+  },
+  "scene/sfg/streamer_03.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    103,
+    226
+   ],
+   "bytes": 22148,
+   "magenta_px": 0,
+   "note": "sheet bbox [1450, 434, 1545, 652]"
+  },
+  "scene/sfg/crowd_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    836,
+    89
+   ],
+   "bytes": 95283,
+   "magenta_px": 0,
+   "note": "sheet bbox [39, 715, 867, 796]"
+  },
+  "scene/sfg/flag_00.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    180,
+    223
+   ],
+   "bytes": 30646,
+   "magenta_px": 0,
+   "note": "sheet bbox [968, 705, 1140, 920]"
+  },
+  "scene/sfg/flag_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    184,
+    223
+   ],
+   "bytes": 31439,
+   "magenta_px": 0,
+   "note": "sheet bbox [1204, 705, 1380, 920]"
+  },
+  "scene/sfg/flag_02.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    187,
+    223
+   ],
+   "bytes": 31802,
+   "magenta_px": 0,
+   "note": "sheet bbox [1441, 705, 1620, 920]"
+  },
+  "scene/sfg/crowd_01.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/e8-sfg-objects-a.png"
+   ],
+   "size": [
+    836,
+    89
+   ],
+   "bytes": 95463,
+   "magenta_px": 0,
+   "note": "sheet bbox [39, 839, 867, 920]"
+  },
+  "scene/layout_proposal.json": {
+   "sources": [],
+   "size": null,
+   "bytes": 17970,
+   "magenta_px": 0
+  },
+  "export-1123/store/thumb_bg.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/h1-store-thumb-bg-a.png"
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 925159,
+   "magenta_px": 0,
+   "note": "no wording; cover 1024",
+   "scale": 0.8166,
+   "src_crop": [
+    0.0,
+    0.0,
+    1254.0,
+    1254.0
+   ],
+   "src_size": [
+    1254,
+    1254
+   ],
+   "aspect_src": 1.0
+  },
+  "export-1123/store/cover_bg.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/h2-store-cover-bg-a.png"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "bytes": 1730145,
+   "magenta_px": 0,
+   "note": "no wording; cover 1920x1080",
+   "scale": 1.1483,
+   "src_crop": [
+    0.0,
+    0.3,
+    1672.0,
+    940.8
+   ],
+   "src_size": [
+    1672,
+    941
+   ],
+   "aspect_src": 1.777
+  },
+  "people/driver.png": {
+   "sources": [
+    "art/2026-11-23-full-order/picked/a1-driver-fullbody.png"
+   ],
+   "size": [
+    405,
+    1024
+   ],
+   "bytes": 381928,
+   "magenta_px": 0,
+   "note": "keyed full body, not split into layers, 1024 tall (interim for intro / big-win cards)"
+  },
+  "people/rival.png": {
+   "sources": [
+    "art/2026-11-23-full-order/picked/a2-rival-fullbody.png"
+   ],
+   "size": [
+    402,
+    1024
+   ],
+   "bytes": 372157,
+   "magenta_px": 0,
+   "note": "keyed full body, not split into layers, 1024 tall (interim for intro / big-win cards)"
+  },
+  "symbols/H1.png": {
+   "sources": [
+    "art/2026-11-23-styleframe/picked/sf2-helmet.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 115627,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "object fitted to 82% of the larger side (Bounty highs 0.68-0.82), scale 0.283"
+  },
+  "symbols/H2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b1-h2-wheel-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 100918,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "object fitted to 82% of the larger side (Bounty highs 0.68-0.82), scale 0.295"
+  },
+  "symbols/H3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b2-h3-stopwatch-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 108589,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "object fitted to 82% of the larger side (Bounty highs 0.68-0.82), scale 0.278"
+  },
+  "symbols/H4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b3-h4-fuelcan-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 110725,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "object fitted to 82% of the larger side (Bounty highs 0.68-0.82), scale 0.305"
+  },
+  "symbols/H5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b4-h5-sparkplug-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 59545,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "object fitted to 82% of the larger side (Bounty highs 0.68-0.82), scale 0.262"
+  },
+  "symbols/L1.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b11-royal-A-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 67930,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "letter 253px tall (66%), recoloured #b8934f, stroke 61.2px",
+   "stroke_px": 61.2
+  },
+  "symbols/L2.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b12-royal-K-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 80876,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "letter 253px tall (66%), recoloured #5f8f57, stroke 59.5px",
+   "stroke_px": 59.5
+  },
+  "symbols/L3.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b13-royal-Q-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 65850,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "letter 253px tall (66%), recoloured #56689c, stroke 62.8px",
+   "stroke_px": 62.8
+  },
+  "symbols/L4.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b14-royal-J-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 49921,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "letter 253px tall (66%), recoloured #3f8590, stroke 62.2px",
+   "stroke_px": 62.2
+  },
+  "fx/road_tile.png": {
+   "sources": [
+    "art/2026-11-23-styleframe/picked/sf3-road-tile.png"
+   ],
+   "size": [
+    448,
+    294
+   ],
+   "bytes": 101996,
+   "magenta_px": 0,
+   "note": "5 whole curb periods (src y 4-861); x scale 0.292, y scale 0.343",
+   "seam_top_bottom_mean_abs": 16.33,
+   "mean_adjacent_row_step": 2.59
+  },
+  "hud/wild_wordmark.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b15-wild-wordmark-a.png"
+   ],
+   "size": [
+    753,
+    282
+   ],
+   "bytes": 203466,
+   "magenta_px": 0,
+   "note": "WILD wordmark alone, 0.5x, 4 px margin"
+  },
+  "symbols/W.png": {
+   "sources": [
+    "art/2026-11-23-full-order-r2/raw/b15-wild-wordmark-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 63107,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "WILD wordmark alone at 96% of the canvas width; the road is cards/card_W.png"
+  },
+  "cards/card_W.png": {
+   "sources": [
+    "art/2026-11-23-styleframe/picked/sf3-road-tile.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 171797,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "the road tile at card size (448x294 -> 640x420, same 3:2): W sits on the same road the car paves"
+  },
+  "symbols/CAR.png": {
+   "sources": [
+    "app/static/assets/sprites/hairpinHeat/car/car_rest.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 150284,
+   "magenta_px": 0,
+   "note": "car_rest pasted 1:1 (no rescale) at offset (35, 38); FIRE.png position",
+   "paste_offset": [
+    35,
+    38
+   ]
+  },
+  "symbols/VS.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b7-vs-icon-b.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 178216,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "fitted to 95% (Bounty specials 0.94-0.96), scale 0.296"
+  },
+  "symbols/KILL.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b8-finish-icon-b.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 165144,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "fitted to 95% (Bounty specials 0.94-0.96), scale 0.303"
+  },
+  "symbols/S.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b6-scatter-badge-a.png",
+    "art/2026-11-23-full-order/raw/b5-scatter-trophy-a.png"
+   ],
+   "size": [
+    384,
+    384
+   ],
+   "bytes": 147001,
+   "magenta_px": 0,
+   "bounty_size": [
+    384,
+    384
+   ],
+   "same_size": true,
+   "note": "sunburst 84% wide, trophy 66% of the star height, ribbon 96% wide at the bottom; SCATTER painted on it in Anton (OFL), cream with an ink edge, along the arch",
+   "ribbon_text_rect_xywh": [
+    80,
+    324,
+    221,
+    49
+   ],
+   "ribbon_red_rows_in_middle_60pct": [
+    293,
+    372
+   ]
+  },
+  "cards/card_H1.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 60820,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "sky lifted 45% toward white; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #b9dff1"
+  },
+  "cards/card_H2.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 60330,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "sand lifted 35% toward white; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #ebd6b3"
+  },
+  "cards/card_H3.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 60376,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "teal lifted 55% toward white; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #a1cdd2"
+  },
+  "cards/card_H4.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 60558,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "blue lifted 62% toward white; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #acb8ce"
+  },
+  "cards/card_H5.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 60328,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "grass lifted 45% toward white; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #b0d2a5"
+  },
+  "cards/card_L.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b10-card-frame-low-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 47233,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "asphalt lifted 60% (was 72%: the low card sat as bright as the high cards); frame 1416x879 nine-sliced (corner 90 src px) to 640x420, fill #c5c6c9"
+  },
+  "cards/card_SP.png": {
+   "sources": [
+    "art/2026-11-23-full-order/raw/b9-card-frame-high-a.png"
+   ],
+   "size": [
+    640,
+    420
+   ],
+   "bytes": 62581,
+   "magenta_px": 0,
+   "bounty_size": [
+    640,
+    420
+   ],
+   "same_size": true,
+   "note": "cream with a red inner line; frame 1424x896 nine-sliced (corner 90 src px) to 640x420, fill #f4ead2"
+  }
+ },
+ "notes": [
+  "L1: 227021 teal px recoloured to #b8934f",
+  "L2: 217950 teal px recoloured to #5f8f57",
+  "L3: 238876 teal px recoloured to #56689c",
+  "L4: 179655 teal px recoloured to #3f8590"
+ ]
+}

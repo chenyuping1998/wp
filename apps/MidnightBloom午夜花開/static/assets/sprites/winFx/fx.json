@@ -1,0 +1,26 @@
+{
+ "beam": {
+  "frames": 16,
+  "cols": 4,
+  "rows": 4,
+  "width": 512,
+  "height": 128,
+  "fps": 24
+ },
+ "strike": {
+  "frames": 18,
+  "cols": 6,
+  "rows": 3,
+  "width": 256,
+  "height": 256,
+  "fps": 30
+ },
+ "orb": {
+  "frames": 16,
+  "cols": 4,
+  "rows": 4,
+  "width": 128,
+  "height": 128,
+  "fps": 20
+ }
+}

@@ -1,0 +1,12 @@
+l5@0.5x.webp
+size:766,319
+filter:Linear,Linear
+pma:false
+plate
+bounds:2,2,284,315
+glow
+bounds:288,2,256,256
+zero
+bounds:546,2,135,185
+one
+bounds:683,2,81,180

@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Lilita One";src:url(../../static/fonts/LilitaOne.ttf)}
+body{background:#2a1530;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.mp-backdrop{--frame:url(../../static/assets/sprites/bloomFx/card_frame.webp);--game-font:"Lilita One",sans-serif;--body-font:"Trebuchet MS",sans-serif;font-family:var(--body-font);color:#f6e6f4;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+
+	.mp-backdrop {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: radial-gradient(ellipse at center, rgba(34, 14, 44, 0.78), rgba(10, 5, 16, 0.94));
+		font-family: var(--body-font);
+		overflow: auto;
+	}
+	.mp-panel {
+		position: relative;
+		width: min(96vw, 780px);
+		max-height: 100%;
+		box-sizing: border-box;
+		padding: clamp(12px, 2.6vw, 26px);
+		text-align: center;
+		color: #f6e6f4;
+	}
+	.mp-close {
+		position: absolute;
+		right: 4px;
+		top: 4px;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		border: 1px solid #c79a4a;
+		background: #2c1534;
+		color: #f6e6f4;
+		font: 24px/1 var(--game-font);
+		cursor: pointer;
+	}
+	.mp-title {
+		margin: 0;
+		font-family: var(--game-font);
+		font-weight: 400;
+		font-size: clamp(18px, 3.6vw, 32px);
+		letter-spacing: 0.08em;
+		color: #ffd98a;
+		text-shadow: 0 2px 0 #3a1430, 0 0 18px rgba(255, 170, 230, 0.35);
+	}
+	.mp-sub {
+		margin: 4px 0 clamp(10px, 2vw, 18px);
+		font-size: clamp(11px, 1.7vw, 15px);
+		opacity: 0.85;
+	}
+	.mp-cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(10px, 2.4vw, 26px);
+	}
+	/* 12-20 (user: every word on a card must stay inside its frame). Measured off card_frame.webp (512x781): the
+	   clear glass inside the gold runs x 15.4%-85.7%, y 19%-85.8% (the arch narrows above 31%), and the plum name
+	   plaque sits at y 87%-95.5%. All text lives in .mp-in, laid inside that glass with a margin, or on the plaque;
+	   sizes are in container units so the proportions hold at every card size, and the portrait gives way first
+	   (it shrinks, the text never leaves the glass). The card keeps the frame's own shape on short screens instead
+	   of stretching it. */
+	.mp-card {
+		position: relative;
+		justify-self: center;
+		width: min(100%, calc(70dvh * 512 / 781));
+		aspect-ratio: 512 / 781;
+		container-type: size;
+		padding: 0;
+		background: var(--frame) center / 100% 100% no-repeat;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+		transition:
+			transform 0.18s ease-out,
+			filter 0.18s ease-out;
+		&:hover,
+		&:focus-visible {
+			transform: translateY(-4px);
+			filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 55%, transparent));
+			outline: none;
+		}
+		&.mp-current {
+			filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 75%, transparent));
+		}
+	}
+	.mp-in {
+		position: absolute;
+		left: 18.5%;
+		right: 17.5%;
+		top: 21%;
+		bottom: 16%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.2cqh;
+		overflow: hidden;
+		text-align: center;
+	}
+	.mp-art {
+		flex: 1 1 auto;
+		min-height: 0;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 46% 46% 4px 4px / 22% 22% 4px 4px;
+		background: radial-gradient(ellipse at 50% 35%, #4a2150, #1a0c22 75%);
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 50% 8%;
+			display: block;
+		}
+	}
+	.mp-name {
+		position: absolute;
+		left: 24%;
+		right: 24%;
+		top: 87.2%;
+		height: 8%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		font-family: var(--game-font);
+		font-size: min(5.2cqh, 7.6cqw);
+		line-height: 1;
+		letter-spacing: 0.1em;
+		white-space: nowrap;
+		color: var(--accent);
+		text-shadow: 0 2px 0 #1a0c22;
+	}
+	.mp-feature {
+		flex: none;
+		font-family: var(--game-font);
+		font-size: max(10px, 4.6cqw);
+		line-height: 1.1;
+		letter-spacing: 0.06em;
+		color: #ffd98a;
+	}
+	.mp-line {
+		flex: none;
+		font-size: max(9px, 3.6cqw);
+		line-height: 1.32;
+		opacity: 0.92;
+		overflow-wrap: anywhere;
+		b {
+			color: #ffd98a;
+			font-weight: 700;
+		}
+	}
+	/* the narrowest phones (Mobile S, 320 px: a card about 136 px wide) — tighter type and spacing so the two
+	   lines still fit the glass under a smaller portrait */
+	@container (max-width: 180px) {
+		.mp-in {
+			top: 20%;
+			bottom: 15%;
+			left: 17.5%;
+			right: 16.5%;
+			gap: 2px;
+		}
+		.mp-feature {
+			font-size: 9px;
+			letter-spacing: 0.03em;
+		}
+		.mp-line {
+			font-size: 8.5px;
+			line-height: 1.22;
+		}
+	}
+	.mp-note {
+		margin: clamp(10px, 2vw, 18px) 0 0;
+		font-size: clamp(9px, 1.4vw, 12px);
+		line-height: 1.5;
+		opacity: 0.8;
+	}
+</style></head><body><div class="mp-backdrop"><button class="mp-card" data-w="147" data-h="isolde" style="width:147px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="147" data-h="vesper" style="width:147px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="136" data-h="isolde" style="width:136px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="136" data-h="vesper" style="width:136px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="130" data-h="isolde" style="width:130px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="130" data-h="vesper" style="width:130px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="120" data-h="vesper" style="width:120px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="120" data-h="isolde" style="width:120px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="150" data-h="vesper" style="width:150px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="150" data-h="isolde" style="width:150px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="163" data-h="vesper" style="width:163px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="163" data-h="isolde" style="width:163px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="200" data-h="vesper" style="width:200px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="200" data-h="isolde" style="width:200px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="250" data-h="vesper" style="width:250px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="250" data-h="isolde" style="width:250px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="300" data-h="vesper" style="width:300px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="300" data-h="isolde" style="width:300px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="350" data-h="vesper" style="width:350px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="350" data-h="isolde" style="width:350px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+<button class="mp-card" data-w="420" data-h="vesper" style="width:420px;--accent:#e7a6ff"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_vesper.webp"></span><span class="mp-feature">CREEPING VINES</span><span class="mp-line"><b>Base game</b> Vines climb the reels and turn cells WILD.</span><span class="mp-line"><b>Free spins</b> WILDS stick, and every spin each one grows a vine into a neighbouring cell.</span></span><span class="mp-name">VESPER</span></button>
+<button class="mp-card" data-w="420" data-h="isolde" style="width:420px;--accent:#b9f27a"><span class="mp-in"><span class="mp-art"><img src="../../static/assets/sprites/bloomFx/portrait_isolde.webp"></span><span class="mp-feature">POISON BREW</span><span class="mp-line"><b>Base game</b> Potions of 2×, 3× and 5× multiply the lines they touch.</span><span class="mp-line"><b>Free spins</b> Potions stay on their cells and stack up, to 50× a cell.</span></span><span class="mp-name">ISOLDE</span></button>
+</div></body></html>
