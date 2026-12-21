@@ -440,6 +440,14 @@ export const uiTheme = $state({
 	// lit underline instead of a box. Hover must never grey a control out
 	// (user rule, 2026-10-01 — ported from the main wp checkout).
 	hoverPlateLight: undefined as number | undefined,
+	// The Bet readout's lit underline on hover (drawn when hoverPlateLight is set).
+	// false = no underline; the chevron's hover colour alone marks it. Undefined
+	// keeps the underline, so every game that names nothing is unchanged.
+	labelHoverUnderline: undefined as boolean | undefined,
+	// The Bet panel's tap / hover area. Unset: a fixed 8.4-font-size-wide box, wider
+	// than the text, so the chevron greys with the cursor well off the amount.
+	// true: the box hugs the caption, the value and the chevron.
+	labelHitTight: undefined as boolean | undefined,
 
 	// Push a control in while it is held down. `pressed` has always been handed to
 	// UiButton by Button, and nothing has ever drawn it — so a tap produced no

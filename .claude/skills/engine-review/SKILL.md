@@ -25,6 +25,8 @@ not skip a guideline because it looks fine at a glance.
 
 ## Ground rules
 
+- **Press the buttons.** Step 5 runs the game and clicks every control on every self-review;
+  the other runtime checks stay optional.
 - **Read-only until asked.** Don't edit, commit or push. Report first, then
   offer to fix the failures one guideline at a time.
 - **Ask before installing anything** (Playwright, browsers, packages) or
@@ -39,6 +41,10 @@ not skip a guideline because it looks fine at a glance.
 - **Check every path.** Base game and bonus, desktop and mobile layouts, normal
   play and replay, main UI and menus, `social=false` and `social=true`. A
   guideline fails if any path fails.
+- **Always run the iPhone 12 memory check** (checklist "Older phones:
+  memory"). Engine plays every game on an iPhone 12 through a whole bought
+  Free Spins round; three of our games were sent back for crashing there
+  (load, FG). No resolution cap or no memory gate is a FAIL, never a PASS.
 - **A green gate is not a PASS.** This repo's `design/check_*.mjs` scripts each
   have blind spots (see the stake-engine-slot skill). Use them as leads, then
   read the code and text yourself.
@@ -87,7 +93,14 @@ not skip a guideline because it looks fine at a glance.
    reproduce what reviewers test, and the play shell this repo already has.
    Never place more bets than a check needs; never leave autoplay running.
 
-5. **Report** in the format below.
+5. **Press every UI button — required, not optional** (user, 2026-12-19). Reading the
+   code is not enough for the controls: open the game (dev server with the app's mock RGS
+   or the playtest stub, see [references/running.md](references/running.md) "UI button
+   click-through") and press each control once, checking that it does what the rules'
+   control guide says. Record a PASS/FAIL per button in a table of its own in the report.
+   This step does not need the user to agree first: they asked for it on every self-review.
+
+6. **Report** in the format below.
 
 ## Report format
 

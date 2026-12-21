@@ -370,10 +370,29 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	// takes the scheduled time; the two-stage slide below assumes padding of at
 	// least basePaddingSize and would run backwards on a short schedule.
 	const scheduledSlide = async () => {
-		await slideY({
-			reelY: defaultY + getBounceSize(),
-			speed: reelState.spinOptions().reelSpinSpeed,
-		});
+		const speed = reelState.spinOptions().reelSpinSpeed;
+		const land = reelState.spinOptions().reelLandOvershoot;
+		const targetY = defaultY + getBounceSize();
+		const T = Math.abs(targetY - reelY.current) / speed;
+		const ratio = land?.approachSpeedRatio;
+		// Brake into the landing (see types.ts reelLandOvershoot.approachMs). Same
+		// distance, same duration: speed c (relative to the average) until t1, then
+		// a linear ramp down to `ratio`. Skipped when the slide is too short.
+		if (land?.approachMs && ratio !== undefined && ratio < 1 && T > land.approachMs * 1.6) {
+			const tau = land.approachMs / T;
+			const c = (1 - (ratio * tau) / 2) / (1 - tau / 2);
+			const t1 = 1 - tau;
+			const easing = (t: number) => {
+				if (t <= t1) return c * t;
+				const u = t - t1;
+				const k = (ratio - c) / tau;
+				return c * t1 + c * u + (k * u * u) / 2;
+			};
+			await reelY.set(targetY, { duration: T, easing });
+			lastSlideSpeed = speed * ratio;
+			return;
+		}
+		await slideY({ reelY: targetY, speed });
 	};
 
 	const fastSpin = () =>

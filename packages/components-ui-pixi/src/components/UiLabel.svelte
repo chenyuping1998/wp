@@ -190,16 +190,19 @@
 	</Container>
 	</Container>
 	{#if props.hovered && uiTheme.hoverHighlight && uiTheme.hoverPlateLight !== undefined}
-		<!-- a short lit underline under the amount instead of a grey box -->
-		<Graphics
-			draw={(g) => {
-				const w = Math.max(valueWidth, UI_BASE_FONT_SIZE * 2.4) * 0.9;
-				const y = UI_BASE_FONT_SIZE * 2.2;
-				g.clear();
-				g.roundRect(-w / 2, y, w, 3, 1.5);
-				g.fill({ color: uiTheme.hoverPlateLight ?? 0xffffff, alpha: 0.95 });
-			}}
-		/>
+		<!-- a short lit underline under the amount instead of a grey box
+		     (labelHoverUnderline: false draws nothing — the chevron's hover colour is the cue) -->
+		{#if uiTheme.labelHoverUnderline !== false}
+			<Graphics
+				draw={(g) => {
+					const w = Math.max(valueWidth, UI_BASE_FONT_SIZE * 2.4) * 0.9;
+					const y = UI_BASE_FONT_SIZE * 2.2;
+					g.clear();
+					g.roundRect(-w / 2, y, w, 3, 1.5);
+					g.fill({ color: uiTheme.hoverPlateLight ?? 0xffffff, alpha: 0.95 });
+				}}
+			/>
+		{/if}
 	{:else if props.hovered && uiTheme.hoverHighlight}
 		<!--
 			Hover lift. When this readout sits on the ticker plate it fills the plate;
@@ -255,11 +258,19 @@
 		-->
 		<Graphics
 			draw={(g) => {
-				// wraps the label, the value and the chevron, with a little air
-				const w = UI_BASE_FONT_SIZE * 8.4;
-				const h = UI_BASE_FONT_SIZE * 2.9;
 				g.clear();
-				g.roundRect(-w / 2, -UI_BASE_FONT_SIZE * 0.5, w, h, 12);
+				if (uiTheme.labelHitTight) {
+					// hugs the drawn text and the chevron (theme.labelHitTight)
+					const pad = UI_BASE_FONT_SIZE * 0.4;
+					const left = groupShift - textWidth / 2 - pad;
+					const right = chevronX + CHEVRON_HALF + pad;
+					g.roundRect(left, -UI_BASE_FONT_SIZE * 0.3, right - left, UI_BASE_FONT_SIZE * 2.6, 10);
+				} else {
+					// wraps the label, the value and the chevron, with a little air
+					const w = UI_BASE_FONT_SIZE * 8.4;
+					const h = UI_BASE_FONT_SIZE * 2.9;
+					g.roundRect(-w / 2, -UI_BASE_FONT_SIZE * 0.5, w, h, 12);
+				}
 				g.fill({ color: 0xffffff, alpha: 0.004 });
 			}}
 		/>

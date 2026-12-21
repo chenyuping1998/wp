@@ -39,3 +39,30 @@ Most apps carry a fake RGS that answers from REAL published books:
   params the game shows "Failed to fetch" — that is the harness, not the game.
 - Replay: `apps/<Game>/design/make_replay_harness.mjs` builds `build-replaytest/`.
 - A hidden browser pane throttles timers to ~1s; screenshots of animations lag.
+
+## UI button click-through (every self-review, user 2026-12-19)
+
+Run the game (dev server from `E:/stake/.claude/launch.json`, `<game>-dev`, with the app's mock RGS
+`?mock=1` or the playtest stub params) at laptop size 1024×576 and press each control once. For
+each one, write down what you pressed, what should happen (the rules' control guide, #235) and what
+did happen. Any control that does nothing, does the wrong thing, leaves the UI stuck, or can't be
+reached is a FAIL.
+
+| Control | Check |
+| --- | --- |
+| Spin | One round plays; balance drops by the bet; a second press mid-spin stops the reels early (if the guide says so). |
+| Space bar | Same as Spin; does nothing while a modal is open; page does not scroll. |
+| Bet amount box / bet menu | Opens; choosing a level sets it; closes on outside click / Esc. |
+| Bet − / + | One level per press; disabled (not wrapping) at both ends. |
+| Auto spin | Opens a panel, does NOT start on one press; choosing a count + Start runs; Spin / Auto again stops it. Stop it before moving on. |
+| Turbo (each tier) | Toggles; state is visible; next spin is shorter. |
+| Buy bonus / feature menu | Opens; every card shows its cost; cancel closes without a bet; confirm places exactly one bet at bet × cost; bet stepper inside works; mode resets to base after the round. |
+| Menu | Opens/closes (button, outside click, Esc). |
+| Info / rules, pay table | Open, scroll, close; every page/tab reachable. |
+| Settings, sound / music sliders | Each slider changes its volume; dragging to 0 silences it (#107). |
+| Game-specific buttons | (hero pick, side character, feature toggles…) each one opens/does what its label says and can be closed. |
+| Win / big win skip | A tap during a big-win count-up jumps to the end. |
+
+Then repeat the quick pass at mobile 425×812 (touch) and popout S 400×225: every control visible
+and pressable. Also open once with `social=true` and look at every opened panel for restricted words.
+Never leave autoplay running; place only the bets the checks need.

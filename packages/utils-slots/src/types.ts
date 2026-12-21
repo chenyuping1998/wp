@@ -101,7 +101,23 @@ export type SpinningReelSpinOptions = {
 	 *
 	 * Optional: unset keeps the original bounce exactly.
 	 */
-	reelLandOvershoot?: { size: number; outMs: number; returnMs: number };
+	reelLandOvershoot?: {
+		size: number;
+		outMs: number;
+		returnMs: number;
+		/**
+		 * Optional (2026-12-19, Fang Frenzy: the top row looked like it jumped).
+		 * At full spin speed the overshoot runs ~1.26 cells past rest, so for a
+		 * few frames the row ABOVE the window fills the top slot and is pulled
+		 * back out - read as the top symbol flicking. With these set, the last
+		 * `approachMs` of the scheduled slide brakes linearly to
+		 * `approachSpeedRatio` x spin speed (the slide before it runs a little
+		 * faster so the landing time, and the beat-synced stop, do not move), and
+		 * the overshoot starts from that lower speed. Unset: unchanged.
+		 */
+		approachMs?: number;
+		approachSpeedRatio?: number;
+	};
 };
 
 export type CascadingReelSpinOptions = {

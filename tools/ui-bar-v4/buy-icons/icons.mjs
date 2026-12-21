@@ -1,6 +1,18 @@
 // Buy-tile glyphs, viewBox -50..50. fill: 'ink' (black) or 'tile' (cut-out in the tile's yellow).
 // Shapes: {d, fill} filled path | {c:[cx,cy,r], fill} circle | {s:d, w, fill} round-capped stroke.
 export const ICONS = {
+ bloom: [ // Midnight Bloom: the night flower - five round petals, petal seams and a glowing heart cut out, a stem with one leaf
+  { s: 'M0 14 Q-2 30 2 46', w: 7, fill: 'ink' },
+  { d: 'M1 36 C8 24 22 22 30 26 C24 34 12 38 1 36 Z', fill: 'ink' },
+  { c: [0.0, -30.0, 14], fill: 'ink' },
+  { c: [19.0, -16.2, 14], fill: 'ink' },
+  { c: [11.8, 6.2, 14], fill: 'ink' },
+  { c: [-11.8, 6.2, 14], fill: 'ink' },
+  { c: [-19.0, -16.2, 14], fill: 'ink' },
+  { c: [0, -10, 16], fill: 'ink' },
+  { s: 'M5.9 -18.1 L15.9 -31.8 M9.5 -6.9 L25.7 -1.7 M0.0 0.0 L0.0 17.0 M-9.5 -6.9 L-25.7 -1.7 M-5.9 -18.1 L-15.9 -31.8', w: 3.4, fill: 'tile' },
+  { c: [0, -10, 8.5], fill: 'tile' }, { c: [0, -10, 4.5], fill: 'ink' },
+ ],
  abyss: [ // Abyss Queen: her trident - spear-headed centre prong, two barbed side prongs on a crescent yoke, shaft and pommel
   { d: 'M-4.5 -16 L-4.5 -33 L-9.5 -33 L0 -47 L9.5 -33 L4.5 -33 L4.5 -16 Z', fill: 'ink' },
   { d: 'M-27 -10 L-27 -31 L-32.5 -31 L-22.5 -45 L-13.5 -31 L-18.5 -31 L-18.5 -10 Z', fill: 'ink' },

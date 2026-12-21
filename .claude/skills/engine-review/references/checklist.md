@@ -189,6 +189,31 @@ The replay shows the bet and, for a mode costing more than 1x, the multiplier an
 **[243] Replays work at popout S (400×225).**
 The replay loads, plays and fits at 400×225 with its controls usable.
 
+### Older phones: memory (iPhone 12) — check on EVERY game
+
+Not a numbered guideline, but the most repeated blocker in this repo's reviews. Engine tests on an **iPhone 12** (iOS Safari, 4 GB RAM, devicePixelRatio 3). A tab that outgrows iOS's allowance is killed and reloaded ("A problem repeatedly occurred", or the game just restarts), and the release stops until it is fixed:
+
+- 2026-11-01 GoBananinja — killed **on load** (DPR 3 + full-screen filters at `inherit` resolution with MSAA + ~200 MB decoded art).
+- 2026-12-06 TanukiTally — "Performance / Low quality assets" review; fixed with the same resolution cap.
+- 2026-12-18 FjordSaga — "repeatedly crashed during **Free Spins**, Bonus Feature could not be completed … optimize for older mobile devices". Memory that grows *during* a feature is the same kill, just later.
+
+A static audit cannot prove a pass: without the cap and a budget gate it is **FAIL**, with them it is at best **AT RISK / NEEDS A HUMAN** (play a whole bought FG on a real iPhone 12 or Safari's memory timeline). Check all of:
+
+1. **Resolution cap.** `src/game/renderBudget.ts` calls `setMaxResolution(2)` (shared, `packages/pixi-svelte/src/lib/utils.svelte.ts`, default off) and `Game.svelte` imports it **before** anything from `pixi-svelte`. Missing = FAIL. As of 2026-12-19 GoBananinja, TanukiTally and FjordSaga have it (FjordSaga also: SceneLife unloads a scene on exit, `design/crop_scene_layers.py` crops Blender layer canvases, `design/check_memory_budget.mjs` in build — copy that set).
+2. **Full-screen filters.** grep `resolution: 'inherit'`, `antialias: 'inherit'|'on'`, `new BlurFilter`, `filters = [` on background / board / whole-scene containers. Every pass is a power-of-two texture of the screen (portrait 3x = 2048×4096 ×4 bytes = 32 MB each) plus 4x MSAA if antialiased. Antialias must be `'off'`; scene filters must be few.
+3. **Decoded art budget.** Every loaded image costs `w × h × 4` bytes (+⅓ with mipmaps) however small the file. Sum the preload manifest and the FG-only assets; > ~185 MB preloaded is AT RISK. Frame-animation atlases at artFactor 3 add up fast (Loot Knight ~88 MB for 10 atlases). Gate: `apps/GoBananinja忍者/design/check_memory_budget.mjs` — copy it into the game's `build`.
+4. **Feature-time growth (the FG crash).** Trace what entering FG allocates and whether leaving it (or the next spin) frees it:
+   - FG background / frame / atlases loaded on top of base ones, never `destroy()`ed or unloaded (`Assets.unload`).
+   - `RenderTexture.create`, `generateTexture`, `cacheAsTexture`, filters built per spin / per win / per transition and not destroyed.
+   - Spine / AnimatedSprite / Text / Graphics / particle containers created per spin or per win inside `{#each}` or event handlers without `destroy({ children: true, texture: true })`; tweens and `ticker.add` never removed.
+   - Audio: Web Audio decodes to float32 PCM — a 3-minute stereo track ≈ 63 MB. Base BGM + FG BGM + big-win stingers all decoded at once is real money on an iPhone. Long tracks should stream (`html5`) or be decoded once and shared.
+   - Big-win / FG-end screens that stack a new layer every retrigger.
+5. **Viewport & canvas.** The canvas must follow CSS size × capped DPR, not grow on orientation change / resize without the old buffers being released.
+
+**Never `Assets.unload` the moment a component unmounts** (FjordSaga 2026-12-19, second review: "black screen when it should open"). `FadeContainer` (components-pixi) mounts its child, snaps alpha to 0 (unmount) and fades in (remount) — so the scene is torn down and rebuilt at once. pixi's `Loader.unload` waits for the in-flight load and then destroys the texture the remount got from the same promise; every frame then throws `Cannot read properties of null (reading 'alphaMode')` and the canvas stays black. Desktop with fast local loads does NOT show it. Use reference-counted holds released after a delay (FjordSaga `src/game/sceneTextures.ts`). Verify any unload change in the play shell behind a slow server (`D:/AI-work/temp/slow_server.py`, 0.6 s per art request) — that reproduced the black screen exactly — then play two bought FGs and check `__PIXI_APP__.renderer.texture.managedTextures` (scene textures freed, total flat) and no destroyed texture in the stage.
+
+Fix order that worked: cap at 2 → antialias off / drop or halve scene filters → shrink or lazy-load-and-unload FG art → destroy per-spin objects → stream long audio → add the budget gate to `build`.
+
 ### Also worth checking
 
 Not numbered guidelines, but causes of failed reviews:
