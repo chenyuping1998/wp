@@ -45,8 +45,11 @@
 		interruptible.clear();
 	};
 
-	const keyDown = () => {
+	const keyDown = (repeat: boolean) => {
 		if (isDown) return;
+		// A key that went down while this was off (Space closing the bar's menu) belongs to what it was pressed for: its
+		// repeats must not start a press here, which would place a bet (Sold to the Swan self-check 2026-12-24).
+		if (repeat) return;
 		isDown = true;
 		if (!isWaitingToHold) holdTimeoutStart();
 		if (!isHolding) props.onpress?.();
@@ -70,7 +73,7 @@
 			if (props.disabled) return;
 			if (emitterEvent.key !== props.hotkey) return;
 			if (emitterEvent.action === 'keyUp') return keyUp();
-			if (emitterEvent.action === 'keyDown') return keyDown();
+			if (emitterEvent.action === 'keyDown') return keyDown(!!emitterEvent.repeat);
 		},
 	});
 

@@ -1,0 +1,754 @@
+{
+ "frames": {
+  "castDragon_arm_far_up": {
+   "frame": {
+    "x": 214,
+    "y": 523,
+    "w": 95,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 95,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 95,
+    "h": 110
+   }
+  },
+  "castDragon_leg_far": {
+   "frame": {
+    "x": 418,
+    "y": 523,
+    "w": 105,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 70
+   }
+  },
+  "castDragon_torso": {
+   "frame": {
+    "x": 644,
+    "y": 0,
+    "w": 223,
+    "h": 269
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 223,
+    "h": 269
+   },
+   "sourceSize": {
+    "w": 223,
+    "h": 269
+   }
+  },
+  "castDragon_foot_far": {
+   "frame": {
+    "x": 948,
+    "y": 415,
+    "w": 65,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 96
+   }
+  },
+  "castDragon_belly": {
+   "frame": {
+    "x": 867,
+    "y": 0,
+    "w": 157,
+    "h": 165
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 157,
+    "h": 165
+   },
+   "sourceSize": {
+    "w": 157,
+    "h": 165
+   }
+  },
+  "castDragon_leg_near": {
+   "frame": {
+    "x": 0,
+    "y": 228,
+    "w": 168,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 126
+   }
+  },
+  "castDragon_foot_near": {
+   "frame": {
+    "x": 948,
+    "y": 315,
+    "w": 64,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 100
+   }
+  },
+  "castDragon_tail_ink1": {
+   "frame": {
+    "x": 0,
+    "y": 500,
+    "w": 110,
+    "h": 117
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 117
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 117
+   }
+  },
+  "castDragon_tail_ink2": {
+   "frame": {
+    "x": 309,
+    "y": 523,
+    "w": 109,
+    "h": 57
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 109,
+    "h": 57
+   },
+   "sourceSize": {
+    "w": 109,
+    "h": 57
+   }
+  },
+  "castDragon_tail_ink3": {
+   "frame": {
+    "x": 688,
+    "y": 415,
+    "w": 96,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 46
+   }
+  },
+  "castDragon_tail_ink4": {
+   "frame": {
+    "x": 785,
+    "y": 585,
+    "w": 87,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 87,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 87,
+    "h": 47
+   }
+  },
+  "castDragon_tail1": {
+   "frame": {
+    "x": 110,
+    "y": 522,
+    "w": 104,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 115
+   }
+  },
+  "castDragon_tail2": {
+   "frame": {
+    "x": 309,
+    "y": 580,
+    "w": 92,
+    "h": 54
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 92,
+    "h": 54
+   },
+   "sourceSize": {
+    "w": 92,
+    "h": 54
+   }
+  },
+  "castDragon_tail3": {
+   "frame": {
+    "x": 401,
+    "y": 593,
+    "w": 79,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 79,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 79,
+    "h": 43
+   }
+  },
+  "castDragon_tail4": {
+   "frame": {
+    "x": 872,
+    "y": 603,
+    "w": 76,
+    "h": 45
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 76,
+    "h": 45
+   },
+   "sourceSize": {
+    "w": 76,
+    "h": 45
+   }
+  },
+  "castDragon_tail_band_none": {
+   "frame": {
+    "x": 997,
+    "y": 180,
+    "w": 15,
+    "h": 15
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 15,
+    "h": 15
+   },
+   "sourceSize": {
+    "w": 15,
+    "h": 15
+   }
+  },
+  "castDragon_tail_band": {
+   "frame": {
+    "x": 932,
+    "y": 511,
+    "w": 83,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 83,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 83,
+    "h": 92
+   }
+  },
+  "castDragon_head_idle": {
+   "frame": {
+    "x": 558,
+    "y": 415,
+    "w": 130,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 144
+   }
+  },
+  "castDragon_head_blink": {
+   "frame": {
+    "x": 130,
+    "y": 378,
+    "w": 130,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 144
+   }
+  },
+  "castDragon_head_hit": {
+   "frame": {
+    "x": 298,
+    "y": 228,
+    "w": 130,
+    "h": 149
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 149
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 149
+   }
+  },
+  "castDragon_head_taunt": {
+   "frame": {
+    "x": 867,
+    "y": 165,
+    "w": 130,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 150
+   }
+  },
+  "castDragon_head_brace": {
+   "frame": {
+    "x": 558,
+    "y": 269,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_head_worn": {
+   "frame": {
+    "x": 818,
+    "y": 315,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_head_worn_blink": {
+   "frame": {
+    "x": 0,
+    "y": 354,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_head_dizzy": {
+   "frame": {
+    "x": 688,
+    "y": 269,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_head_worn_hit": {
+   "frame": {
+    "x": 428,
+    "y": 228,
+    "w": 130,
+    "h": 149
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 149
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 149
+   }
+  },
+  "castDragon_head_worn_taunt": {
+   "frame": {
+    "x": 168,
+    "y": 228,
+    "w": 130,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 150
+   }
+  },
+  "castDragon_head_worn_brace": {
+   "frame": {
+    "x": 298,
+    "y": 377,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_head_worn_dizzy": {
+   "frame": {
+    "x": 428,
+    "y": 377,
+    "w": 130,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 146
+   }
+  },
+  "castDragon_wing": {
+   "frame": {
+    "x": 523,
+    "y": 559,
+    "w": 96,
+    "h": 94
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 94
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 94
+   }
+  },
+  "castDragon_wing_torn": {
+   "frame": {
+    "x": 688,
+    "y": 543,
+    "w": 97,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 97,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 97,
+    "h": 103
+   }
+  },
+  "castDragon_arms_fold": {
+   "frame": {
+    "x": 688,
+    "y": 461,
+    "w": 138,
+    "h": 82
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 82
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 82
+   }
+  },
+  "castDragon_arm_near_up": {
+   "frame": {
+    "x": 826,
+    "y": 461,
+    "w": 106,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 124
+   }
+  },
+  "castDragon_ko_body": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 228
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 228
+   },
+   "sourceSize": {
+    "w": 322,
+    "h": 228
+   }
+  },
+  "castDragon_ko_body_worn": {
+   "frame": {
+    "x": 322,
+    "y": 0,
+    "w": 322,
+    "h": 228
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 228
+   },
+   "sourceSize": {
+    "w": 322,
+    "h": 228
+   }
+  },
+  "castDragon_ko_band_none": {
+   "frame": {
+    "x": 997,
+    "y": 165,
+    "w": 15,
+    "h": 15
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 15,
+    "h": 15
+   },
+   "sourceSize": {
+    "w": 15,
+    "h": 15
+   }
+  },
+  "castDragon_ko_band": {
+   "frame": {
+    "x": 260,
+    "y": 378,
+    "w": 38,
+    "h": 56
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 38,
+    "h": 56
+   },
+   "sourceSize": {
+    "w": 38,
+    "h": 56
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 656
+  },
+  "scale": "1"
+ }
+}

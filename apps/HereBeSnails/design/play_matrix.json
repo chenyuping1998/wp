@@ -1,0 +1,199 @@
+{
+ "_comment": "Plan for play_matrix.mjs (packaging.md 7c). Books by scenario name from the playtest stub (dist/snails-playtest, math-sdk/games/here_be_snails/design/build_stub.py). step 17 = every 60 fps frame of game time, step 33 = 30 fps.",
+ "sizes": [
+  "1440x900",
+  "390x844"
+ ],
+ "scenes": [
+  {
+   "name": "idle",
+   "idle": 10000,
+   "every": 2500,
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "idle_motion",
+   "press": "none",
+   "film": {
+    "clock": "slow",
+    "secs": 6,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "dead",
+   "book": "cat:dead",
+   "film": {
+    "clock": "slow",
+    "secs": 5,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "small",
+   "book": "cat:smallWin",
+   "film": {
+    "clock": "slow",
+    "secs": 7,
+    "step": 33
+   },
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "tumbles",
+   "book": "cat:longTumble",
+   "film": {
+    "clock": "slow",
+    "secs": 14,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "tumbles_portrait",
+   "book": "cat:longTumble",
+   "film": {
+    "clock": "slow",
+    "secs": 14,
+    "step": 33
+   },
+   "sizes": [
+    "390x844"
+   ]
+  },
+  {
+   "name": "quill",
+   "book": "cat:strikeOut",
+   "film": {
+    "clock": "slow",
+    "secs": 9,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "near_miss",
+   "book": "cat:nearMiss",
+   "film": {
+    "clock": "slow",
+    "secs": 6,
+    "step": 33
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "wild",
+   "book": "cat:wildReward",
+   "film": {
+    "clock": "slow",
+    "secs": 9,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "big_wild",
+   "book": "cat:bigWildReward",
+   "film": {
+    "clock": "slow",
+    "secs": 10,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "bosses",
+   "book": "cat:bothBosses",
+   "film": {
+    "clock": "slow",
+    "secs": 10,
+    "step": 33
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "headcount",
+   "book": "cat:trigSeason",
+   "film": {
+    "clock": "real",
+    "secs": 80,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "gilt",
+   "mode": "GILT",
+   "book": "cat:goldTypical",
+   "film": {
+    "clock": "real",
+    "secs": 110,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ],
+   "steps": {
+    "1440x900": [
+     {
+      "click": [
+       0.135,
+       0.924
+      ],
+      "wait": 2000,
+      "name": "gilt_menu"
+     },
+     {
+      "js": "(()=>{const b=[...document.querySelectorAll('.ticket')].find(t=>/GILT TRIP/.test(t.innerText)&&!/ROYAL/.test(t.innerText))?.querySelector('button');if(!b)throw Error('no GILT TRIP card');b.click();return true})()",
+      "wait": 2500,
+      "name": "gilt_confirm"
+     }
+    ]
+   },
+   "press": [
+    {
+     "js": "(()=>{const b=document.querySelector('[data-test=confirm-button]');if(!b)throw Error('no confirm button');b.click();return true})()",
+     "wait": 0
+    }
+   ]
+  },
+  {
+   "name": "win",
+   "book": "winlevel:each",
+   "minLevel": 2,
+   "film": {
+    "clock": "real",
+    "secs": 60,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  }
+ ]
+}

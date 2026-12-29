@@ -3,8 +3,16 @@ import { fromPromise } from 'xstate';
 import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 import { stateBet, stateBetDerived, stateUrlDerived, stateModal } from 'state-shared';
 import { requestBalance, requestBet, requestEndRound } from 'rgs-requests';
+import { answered, answeredInTwo } from 'utils-shared/wait';
 
 import type { BaseBet } from './types';
+
+/**
+ * How long the server has for a bet and for the end of a round. Nobody ever stopped waiting: a line that went dead turned the
+ * reels for good, with nothing on the screen that said so (Here Be Snails, 2026-12-25). After it the player gets the
+ * connection notice; reloading hands back a round that is still open.
+ */
+const ANSWER_MS = 30_000;
 
 const requireAffordablePlay = () => {
 	if (stateBetDerived.isBetCostAvailable()) return;
@@ -19,13 +27,17 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 	// decision before the wallet request is sent.
 	requireAffordablePlay();
 	try {
-		const data = await requestBet({
-			rgsUrl: stateUrlDerived.rgsUrl(),
-			sessionID: stateUrlDerived.sessionID(),
-			currency: stateBet.currency,
-			mode: stateBet.activeBetModeKey,
-			amount: stateBet.betAmount,
-		});
+		// Never sent a second time: the first one may have been taken, and a second would be another stake.
+		const data = await answered(
+			requestBet({
+				rgsUrl: stateUrlDerived.rgsUrl(),
+				sessionID: stateUrlDerived.sessionID(),
+				currency: stateBet.currency,
+				mode: stateBet.activeBetModeKey,
+				amount: stateBet.betAmount,
+			}),
+			ANSWER_MS,
+		);
 
 		if (data?.error) {
 			throw data;
@@ -97,7 +109,7 @@ const refreshBalance = async () => {
 const handleRequestEndRound = async () => {
 	if(stateUrlDerived.replay()) return;
 
-	try {
+	const endRound = async () => {
 		const data = await requestEndRound({
 			sessionID: stateUrlDerived.sessionID(),
 			rgsUrl: stateUrlDerived.rgsUrl(),
@@ -115,7 +127,18 @@ const handleRequestEndRound = async () => {
 				message: JSON.stringify({ data }),
 			};
 		}
+	};
+
+	try {
+		// The request names the session and nothing else: it closes the one round that is open, and no other can be opened before
+		// this is over. So if the first did arrive, the second has nothing left to pay and is refused.
+		return await answeredInTwo(endRound, ANSWER_MS);
 	} catch (error) {
+		// The win has not been paid out, and the server takes no bet while the round is open: nothing goes on by itself, and the
+		// player is told. This must not throw: the round machine has no way out of 'ending' but its end.
+		stateBet.autoSpinsCounter = 0;
+		stateBet.isSpaceHold = false;
+		stateModal.modal = { name: 'error', error };
 		console.error(error);
 	}
 };
@@ -216,6 +239,8 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		await leaving;
 		const result = await requested;
 		if (result.failed) {
+			// a refused purchase never reaches endGame: without this BET kept showing its price and Spin asked for it again
+			stateBetDerived.leaveBuyMode();
 			onNewGameError();
 			throw result.error;
 		}
@@ -291,9 +316,7 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 			// the round they bought (Boat's hold-and-spin scenery). Activate modes
 			// stay on — they are meant to. Replays keep theirs: the URL sets it and a
 			// replay can be run again.
-			if (!stateUrlDerived.replay() && stateBetDerived.activeBetMode()?.type === 'buy') {
-				stateBet.activeBetModeKey = 'BASE';
-			}
+			if (!stateUrlDerived.replay()) stateBetDerived.leaveBuyMode();
 		},
 	);
 

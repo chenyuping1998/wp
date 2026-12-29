@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateModal, stateReplay, stateSound } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateModal, stateReplay, stateSound, stateUi } from 'state-shared';
 
 	import { getContext } from '../context';
 	import { markBetChanged, platformUx } from '../platformUx.svelte';
@@ -82,11 +82,18 @@
 		//         dialog and CONFIRM sent a buy the balance could not cover;
 		//   [171] after a replay, Shift+B / Shift+A still opened the buy menu and
 		//         autoplay ("all betting controls are hidden or disabled").
+		// A game bar's own panels (menu, autoplay) are not modals and count all the same.
 		// Rules, pay table, turbo, sound and stopping autoplay stay live.
-		const panelOpen = stateModal.modal != null;
+		const panelOpen = stateModal.modal != null || stateUi.menuOpen || stateUi.barPanelOpen;
 		const betKeysLive = isIdle && !panelOpen && !stateReplay.enabled;
 		const key = event.key.toLowerCase();
 		let handled = true;
+		// Opened from the board, and closed by the same key. They never take the place of what is open: over the notice of a
+		// failed request the rules made it disappear unread (Here Be Snails, 2026-12-25).
+		const toggle = (name: 'gameRules' | 'payTable') => {
+			if (stateModal.modal?.name === name) stateModal.modal = null;
+			else if (!panelOpen) stateModal.modal = { name };
+		};
 
 		switch (key) {
 			case 't':
@@ -106,10 +113,10 @@
 				break;
 			case 'i':
 			case 'g':
-				stateModal.modal = stateModal.modal?.name === 'gameRules' ? null : { name: 'gameRules' };
+				toggle('gameRules');
 				break;
 			case 'p':
-				stateModal.modal = stateModal.modal?.name === 'payTable' ? null : { name: 'payTable' };
+				toggle('payTable');
 				break;
 			case 'b':
 			case 'f':
@@ -119,7 +126,8 @@
 				// exactly the rule ButtonBuyBonus already uses to disable itself.
 				// Shift+B on the open buy menu still closes it.
 				if (stateModal.modal?.name === 'buyBonus') stateModal.modal = null;
-				else if (betKeysLive) stateModal.modal = { name: 'buyBonus' };
+				// nor where the region switches buying off: the bar's button is disabled there
+				else if (betKeysLive && !stateConfig.jurisdiction.disabledBuyFeature) stateModal.modal = { name: 'buyBonus' };
 				break;
 			case 'arrowup':
 				// A held key auto-repeats; the stake may only move one step per

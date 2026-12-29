@@ -1,0 +1,11 @@
+{
+  "static/assets/castSpine43/knight/cast.json": {
+    "hinged": [
+      {
+        "parent": ["arm_near_bend"],
+        "child": ["fore_near_cup", "fore_near_open"],
+        "why": "The knight's near arm bends at a real elbow: the upper arm and the forearm are cut with a round end each, on one joint (new-games/marginalia/art/cast/knight/cut.py), to be turned. Looked at in every frame of every clip on 2026-12-25."
+      }
+    ]
+  }
+}

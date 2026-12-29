@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Here Be Snails</title>
+		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon-32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/favicon-180.png" />
+		<link rel="preload" href="%sveltekit.assets%/fonts/SnailsDisplay.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/JosefinSans-700.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/JosefinSans-600.ttf" as="font" type="font/ttf" crossorigin />
+		<style>
+			/*
+				Two self-hosted faces. Snails Display, the game's own lettering (74 characters), for English titles and
+				the features' names; Josefin Sans (SIL Open Font Licence, static/fonts/JosefinSans-OFL.txt) for everything
+				else: figures, captions, buttons and running text. Josefin Sans has no Cyrillic, Greek, Arabic, Devanagari or
+				CJK: those fall to the system font per character.
+			*/
+			html {
+				font-synthesis-weight: none;
+			}
+			@font-face {
+				font-family: 'Snails Display';
+				src: url('%sveltekit.assets%/fonts/SnailsDisplay.ttf') format('truetype');
+				font-weight: 400 900;
+				font-style: normal;
+				font-display: block;
+			}
+			/* only the × sign, level with the figures (design/build_times_font.py) */
+			@font-face {
+				font-family: 'Marg Times';
+				src: url('%sveltekit.assets%/fonts/MargTimes.ttf') format('truetype');
+				font-weight: 300 900;
+				font-style: normal;
+				font-display: block;
+				unicode-range: U+00D7;
+			}
+			@font-face {
+				font-family: 'Josefin Sans';
+				src: url('%sveltekit.assets%/fonts/JosefinSans-600.ttf') format('truetype');
+				font-weight: 300 600;
+				font-style: normal;
+				font-display: block;
+			}
+			@font-face {
+				font-family: 'Josefin Sans';
+				src: url('%sveltekit.assets%/fonts/JosefinSans-700.ttf') format('truetype');
+				font-weight: 700 900;
+				font-style: normal;
+				font-display: block;
+			}
+
+			/* The smallest words a player is asked to read in a panel, whatever the size of the root: 13 px, 12 on a page held
+			   upright; the pop-out S window (400 x 225) only has to hold together. */
+			:root {
+				--marg-least: 13px;
+			}
+			@media (orientation: portrait) {
+				:root {
+					--marg-least: 12px;
+				}
+			}
+			@media (orientation: landscape) and (max-height: 300px) {
+				:root {
+					--marg-least: 10.5px;
+				}
+			}
+		</style>
+		<!-- Engine guideline 223: no double-tap zoom on mobile. width=device-width
+		     alone still zooms on iOS Safari; the canvas is already touch-action:
+		     none (Pixi), the body rule covers the DOM panels over it. -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<!-- a canvas is inline by default: the line box adds descender space under it and the page scrolls -->
+		<style>
+			html {
+				overflow: hidden;
+			}
+
+			canvas {
+				display: block;
+			}
+		</style>
+		%sveltekit.head%
+	</head>
+	<body style="margin: 0; padding: 0; overflow: hidden; touch-action: manipulation; background-color: black">
+		<div>%sveltekit.body%</div>
+	</body>
+</html>

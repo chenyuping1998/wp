@@ -24,9 +24,14 @@ export type Key =
 
 const getUrlSearchParam = (key: Key) => page.url.searchParams.get(key) as string;
 
+/** the coins of social play */
+const SOCIAL_CURRENCIES = ['XGC', 'XSC', 'XEC'];
+
 // params for play
 const social = () => getUrlSearchParam('social') === 'true' ||
-	(stateConfig.useJurisdictionSocial && stateConfig.jurisdiction?.socialCasino === true);
+	(stateConfig.useJurisdictionSocial && stateConfig.jurisdiction?.socialCasino === true) ||
+	// a replay has no authenticate that would name the jurisdiction: its link's coin does
+	(replay() && SOCIAL_CURRENCIES.includes(currency().toUpperCase()));
 
 const lang = (): Language => {
 	// Social play is English-only, whatever the host asks for.

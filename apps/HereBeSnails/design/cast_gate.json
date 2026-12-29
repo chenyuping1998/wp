@@ -1,0 +1,70 @@
+{
+ "_comment": "cast_gate.py：主角站左邊、盤面在骨架的右邊；怪物站右邊、盤面在左邊。第一次發布前沒有基準。",
+ "characters": [
+  {
+   "id": "knight",
+   "skeleton": "static/assets/castSpine43/knight/cast.json",
+   "atlas": "static/assets/castSpine43/knight/cast_atlas.json",
+   "texture": "static/assets/castSpine43/knight/cast_atlas.webp",
+   "prefix": "castKnight_",
+   "board": "right"
+  },
+  {
+   "id": "scribe",
+   "skeleton": "static/assets/castSpine43/scribe/cast.json",
+   "atlas": "static/assets/castSpine43/scribe/cast_atlas.json",
+   "texture": "static/assets/castSpine43/scribe/cast_atlas.webp",
+   "prefix": "castScribe_",
+   "board": "right"
+  },
+  {
+   "id": "lion",
+   "skeleton": "static/assets/castSpine43/lion/cast.json",
+   "atlas": "static/assets/castSpine43/lion/cast_atlas.json",
+   "texture": "static/assets/castSpine43/lion/cast_atlas.webp",
+   "prefix": "castLion_",
+   "board": "left"
+  },
+  {
+   "id": "owl",
+   "skeleton": "static/assets/castSpine43/owl/cast.json",
+   "atlas": "static/assets/castSpine43/owl/cast_atlas.json",
+   "texture": "static/assets/castSpine43/owl/cast_atlas.webp",
+   "prefix": "castOwl_",
+   "board": "left"
+  },
+  {
+   "id": "cat",
+   "skeleton": "static/assets/castSpine43/cat/cast.json",
+   "atlas": "static/assets/castSpine43/cat/cast_atlas.json",
+   "texture": "static/assets/castSpine43/cat/cast_atlas.webp",
+   "prefix": "castCat_",
+   "board": "left"
+  },
+  {
+   "id": "snail",
+   "skeleton": "static/assets/castSpine43/snail/cast.json",
+   "atlas": "static/assets/castSpine43/snail/cast_atlas.json",
+   "texture": "static/assets/castSpine43/snail/cast_atlas.webp",
+   "prefix": "castSnail_",
+   "board": "left"
+  },
+  {
+   "id": "dragon",
+   "skeleton": "static/assets/castSpine43/dragon/cast.json",
+   "atlas": "static/assets/castSpine43/dragon/cast_atlas.json",
+   "texture": "static/assets/castSpine43/dragon/cast_atlas.webp",
+   "prefix": "castDragon_",
+   "board": "left"
+  },
+  {
+   "id": "hare",
+   "skeleton": "static/assets/castSpine43/hare/cast.json",
+   "atlas": "static/assets/castSpine43/hare/cast_atlas.json",
+   "texture": "static/assets/castSpine43/hare/cast_atlas.webp",
+   "prefix": "castHare_",
+   "board": "left"
+  }
+ ],
+ "sheet_scale": 0.32
+}

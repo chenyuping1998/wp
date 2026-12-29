@@ -1,0 +1,514 @@
+{
+ "frames": {
+  "castKnight_leg_far": {
+   "frame": {
+    "x": 963,
+    "y": 620,
+    "w": 206,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 305
+   }
+  },
+  "castKnight_leg_near": {
+   "frame": {
+    "x": 1169,
+    "y": 620,
+    "w": 194,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 305
+   }
+  },
+  "castKnight_arm_far": {
+   "frame": {
+    "x": 1001,
+    "y": 402,
+    "w": 389,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 389,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 389,
+    "h": 218
+   }
+  },
+  "castKnight_skirt": {
+   "frame": {
+    "x": 179,
+    "y": 0,
+    "w": 424,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 424,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 424,
+    "h": 300
+   }
+  },
+  "castKnight_torso": {
+   "frame": {
+    "x": 1186,
+    "y": 0,
+    "w": 337,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 337,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 337,
+    "h": 400
+   }
+  },
+  "castKnight_helmet_back": {
+   "frame": {
+    "x": 603,
+    "y": 163,
+    "w": 398,
+    "h": 253
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 398,
+    "h": 253
+   },
+   "sourceSize": {
+    "w": 398,
+    "h": 253
+   }
+  },
+  "castKnight_beard": {
+   "frame": {
+    "x": 0,
+    "y": 525,
+    "w": 225,
+    "h": 337
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 337
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 337
+   }
+  },
+  "castKnight_head_idle": {
+   "frame": {
+    "x": 969,
+    "y": 925,
+    "w": 291,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 272
+   }
+  },
+  "castKnight_head_blink": {
+   "frame": {
+    "x": 678,
+    "y": 925,
+    "w": 291,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 272
+   }
+  },
+  "castKnight_head_happy": {
+   "frame": {
+    "x": 291,
+    "y": 975,
+    "w": 291,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 270
+   }
+  },
+  "castKnight_head_shout": {
+   "frame": {
+    "x": 0,
+    "y": 862,
+    "w": 291,
+    "h": 281
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 281
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 281
+   }
+  },
+  "castKnight_head_scared": {
+   "frame": {
+    "x": 1164,
+    "y": 1197,
+    "w": 291,
+    "h": 268
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 268
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 268
+   }
+  },
+  "castKnight_head_sad": {
+   "frame": {
+    "x": 873,
+    "y": 1197,
+    "w": 291,
+    "h": 268
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 268
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 268
+   }
+  },
+  "castKnight_head_effort": {
+   "frame": {
+    "x": 0,
+    "y": 1143,
+    "w": 291,
+    "h": 268
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 268
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 268
+   }
+  },
+  "castKnight_head_glance": {
+   "frame": {
+    "x": 582,
+    "y": 1197,
+    "w": 291,
+    "h": 268
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 268
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 268
+   }
+  },
+  "castKnight_head_cheer": {
+   "frame": {
+    "x": 387,
+    "y": 694,
+    "w": 291,
+    "h": 281
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 281
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 281
+   }
+  },
+  "castKnight_helmet": {
+   "frame": {
+    "x": 179,
+    "y": 300,
+    "w": 398,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 398,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 398,
+    "h": 225
+   }
+  },
+  "castKnight_arm_near": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 179,
+    "h": 433
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 179,
+    "h": 433
+   },
+   "sourceSize": {
+    "w": 179,
+    "h": 433
+   }
+  },
+  "castKnight_arm_near_up": {
+   "frame": {
+    "x": 1023,
+    "y": 0,
+    "w": 163,
+    "h": 402
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 163,
+    "h": 402
+   },
+   "sourceSize": {
+    "w": 163,
+    "h": 402
+   }
+  },
+  "castKnight_arm_near_fwd": {
+   "frame": {
+    "x": 603,
+    "y": 0,
+    "w": 420,
+    "h": 163
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 163
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 163
+   }
+  },
+  "castKnight_arm_near_toss": {
+   "frame": {
+    "x": 577,
+    "y": 416,
+    "w": 386,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 386,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 386,
+    "h": 278
+   }
+  },
+  "castKnight_arm_near_bend": {
+   "frame": {
+    "x": 1363,
+    "y": 898,
+    "w": 152,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 152,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 152,
+    "h": 242
+   }
+  },
+  "castKnight_fore_near_cup": {
+   "frame": {
+    "x": 1363,
+    "y": 620,
+    "w": 163,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 163,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 163,
+    "h": 278
+   }
+  },
+  "castKnight_fore_near_open": {
+   "frame": {
+    "x": 225,
+    "y": 525,
+    "w": 162,
+    "h": 307
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 162,
+    "h": 307
+   },
+   "sourceSize": {
+    "w": 162,
+    "h": 307
+   }
+  },
+  "castKnight_pauldron": {
+   "frame": {
+    "x": 678,
+    "y": 694,
+    "w": 197,
+    "h": 197
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 197,
+    "h": 197
+   },
+   "sourceSize": {
+    "w": 197,
+    "h": 197
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1536,
+   "h": 1468
+  },
+  "scale": "1"
+ }
+}
