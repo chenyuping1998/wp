@@ -1,0 +1,121 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "missing": [],
+ "errors": [],
+ "failed": [],
+ "shots": [
+  "1000x452_intro.png",
+  "1000x452_base.png",
+  "1000x452_buy.png",
+  "1000x452_buy_scrolled.png",
+  "1000x452_confirm.png",
+  "1000x452_menu.png",
+  "1000x452_rules.png",
+  "1000x452_paytable.png",
+  "1000x452_settings.png",
+  "1000x452_autoplay.png",
+  "1000x452_betmenu.png",
+  "1440x900_intro.png",
+  "1440x900_base.png",
+  "1440x900_buy.png",
+  "1440x900_confirm.png",
+  "1440x900_menu.png",
+  "1440x900_rules.png",
+  "1440x900_rules_controls.png",
+  "1440x900_paytable.png",
+  "1440x900_settings.png",
+  "1440x900_autoplay.png",
+  "1440x900_betmenu.png",
+  "390x844_intro.png",
+  "390x844_base.png",
+  "390x844_buy.png",
+  "390x844_confirm.png",
+  "390x844_menu.png",
+  "390x844_rules.png",
+  "390x844_rules_controls.png",
+  "390x844_paytable.png",
+  "390x844_settings.png",
+  "390x844_autoplay.png",
+  "390x844_betmenu.png"
+ ],
+ "measures": [
+  {
+   "size": "1000x452",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "res": [
+     {
+      "bottom": 412,
+      "limit": 419,
+      "scroll": true
+     },
+     {
+      "bottom": 412,
+      "limit": 419,
+      "scroll": true
+     }
+    ]
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "buy_scrolled",
+   "value": {
+    "top": 62
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "settings",
+   "value": []
+  },
+  {
+   "size": "1440x900",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "res": [
+     {
+      "bottom": 740,
+      "limit": 900,
+      "scroll": false
+     },
+     {
+      "bottom": 740,
+      "limit": 900,
+      "scroll": false
+     }
+    ]
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "(()=>{const b=[...document.querySelector",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "buy",
+   "value": {
+    "scroll": 1141,
+    "client": 778
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "(()=>{const b=[...document.querySelector",
+   "value": {
+    "ok": true
+   }
+  }
+ ],
+ "load_ms": {
+  "1000x452": 5468,
+  "1440x900": 5552,
+  "390x844": 5918
+ },
+ "fixed_wait": false
+}

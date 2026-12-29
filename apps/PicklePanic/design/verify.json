@@ -1,0 +1,6 @@
+{
+ "stub": "/Users/stone/stake-engine/dist/picklepanic-playtest",
+ "ui_steps": "design/ui_shots.json",
+ "source_names": "SushiMonkey,Sushi Monkey,GoBanandit,Banandit,GoBoomana,Boomana",
+ "feedback_args": "--turbo .8133,.9336 --plus .6887,.8967 --minus .566,.8967"
+}

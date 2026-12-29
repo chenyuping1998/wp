@@ -11,10 +11,12 @@
 			canvas { display: block; }
 			@font-face { font-family: 'Bungee'; src: url('%sveltekit.assets%/fonts/pickle/Bungee-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
 			@font-face { font-family: 'Anton'; src: url('%sveltekit.assets%/fonts/pickle/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
+			/* U+0020 is there so the face loads at all: the loader asks document.fonts.load() for a space, a range without
+			   one is never fetched, and the canvas drew Russian in the system face until a panel happened to need it (12-29). */
 			/* Cyrillic for every face above: none of the three has it, so Russian
 			   fell back to the system's thin sans. Bold Oswald, Cyrillic only
 			   (design note: subset of TurfWar's OFL Oswald at wght 700). */
-			@font-face { font-family: 'OswaldCyr'; src: url('%sveltekit.assets%/fonts/pickle/OswaldCyr-Bold.ttf') format('truetype'); font-weight: 100 900; unicode-range: U+0400-052F, U+2116, U+20A9; font-display: block; }
+			@font-face { font-family: 'OswaldCyr'; src: url('%sveltekit.assets%/fonts/pickle/OswaldCyr-Bold.ttf') format('truetype'); font-weight: 100 900; unicode-range: U+0020, U+0400-052F, U+2116, U+20A9; font-display: block; }
 			@font-face { font-family: 'Archivo'; src: url('%sveltekit.assets%/fonts/pickle/Archivo-variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 		</style>
 		<!-- Engine guideline 223: no double-tap zoom on mobile. width=device-width

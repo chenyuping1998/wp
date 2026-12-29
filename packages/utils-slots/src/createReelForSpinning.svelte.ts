@@ -134,6 +134,20 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			return getPaddingRawSymbol({ paddingRawReel, index: targetIndex });
 		});
 
+	// keepCellsMounted (opt-in, see types.ts): BoardBase keys its list by `id`, so a cell that stays on screen
+	// through a strip exchange keeps its instance. The exchange and the strip's new position must then land in
+	// one synchronous step: as two awaited steps (addPadding, then placeY) Svelte flushes in the microtask
+	// between them with the new indices at the old reel Y, and every kept cell is torn down and mounted again a
+	// microtask later. A stopped board is the exception: its cells get new ids when it goes back into motion, so
+	// fresh instances draw them exactly as the unkeyed list did at the press or a free spin's start.
+	const keepCellsMounted = reelOptions.keepCellsMounted ?? false;
+	let atRest = true;
+	const renewKeysAtRest = () => {
+		if (!keepCellsMounted || !atRest) return;
+		atRest = false;
+		reelState.symbols.forEach((symbol) => (symbol.id = {}));
+	};
+
 	const addPadding = async (paddingSizeValue: number) => {
 		const paddingRawSymbols = getPaddingRawSymbols({
 			paddingRawReel,
@@ -149,6 +163,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			defaultY -
 			symbolsForSpin.length * reelOptions.symbolHeight +
 			getReelLength() * reelOptions.symbolHeight;
+		// keepCellsMounted: the position in the same step as the strip (Tween.set with duration 0 is synchronous)
+		if (keepCellsMounted) reelY.set(topY, { duration: 0 });
 		return topY;
 	};
 
@@ -236,6 +252,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 		isPreSpinning = true;
 		reelState.spinType = isTurboBeforeAll ? 'fast' : 'normal';
+		renewKeysAtRest();
 		await preSpinPadding({ preSpinPaddingRawReel });
 		if (!isTurboBeforeAll || reelState.spinOptions().reelStaggerInTurbo) {
 			await delaySpinByReelIndex();
@@ -246,6 +263,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const generalSpinWith = async ({ slideDown }: { slideDown: () => Promise<void> }) => {
 		const isSpinning = reelState.motion === 'spinning';
 
+		// a spin with no pre-spin (free spins, respins) starts from the stopped board here
+		renewKeysAtRest();
 		const topY = await addPadding(paddingSize);
 		await placeY(topY);
 
@@ -406,6 +425,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const setSymbolsWithReelSymbols = (reelSymbols?: ReelSymbol[]) => {
 		reelState.motion = 'stopped';
+		atRest = true;
 		placeY(defaultY);
 		if (reelSymbols) {
 			prevSymbols = [...reelSymbols];

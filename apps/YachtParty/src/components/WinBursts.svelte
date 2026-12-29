@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * The painted ray burst (ttBurst) behind each winning card, in a layer between the dimmed board and the
+	 * The painted ray burst (ypBurst) behind each winning card, in a layer between the dimmed board and the
 	 * winning cells, so no burst lies over another reel's winner. Read from symbolWin's winCells.
 	 */
 	import { Sprite } from 'pixi-svelte';
@@ -18,5 +18,5 @@
 </script>
 
 {#each bursts as b (b.key)}
-	<Sprite key="ttBurst" anchor={0.5} x={b.x} y={b.y} rotation={b.rotation} width={size * 1.3 * b.scale} height={size * 1.3 * b.scale} alpha={b.alpha} visible={b.alpha > 0} />
+	<Sprite key="ypBurst" anchor={0.5} x={b.x} y={b.y} rotation={b.rotation} width={size * 1.3 * b.scale} height={size * 1.3 * b.scale} alpha={b.alpha} visible={b.alpha > 0} />
 {/each}

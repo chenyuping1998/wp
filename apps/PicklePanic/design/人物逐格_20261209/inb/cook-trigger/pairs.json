@@ -1,0 +1,47 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/\u4eba\u7269\u9010\u683c_20261209/frames/cook-trigger",
+ "pairs": {
+  "cook_trigger_r_f2": {
+   "a": "r",
+   "b": "f2",
+   "layout": "cols",
+   "mid": "m_r_f2"
+  },
+  "cook_trigger_f2_f3": {
+   "a": "f2",
+   "b": "f3",
+   "layout": "cols",
+   "mid": "m_f2_f3"
+  },
+  "cook_trigger_f3_f4": {
+   "a": "f3",
+   "b": "f4",
+   "layout": "cols",
+   "mid": "m_f3_f4"
+  },
+  "cook_trigger_f4_f5": {
+   "a": "f4",
+   "b": "f5",
+   "layout": "cols",
+   "mid": "m_f4_f5"
+  },
+  "cook_trigger_f5_f6": {
+   "a": "f5",
+   "b": "f6",
+   "layout": "cols",
+   "mid": "m_f5_f6"
+  },
+  "cook_trigger_f6_f7": {
+   "a": "f6",
+   "b": "f7",
+   "layout": "cols",
+   "mid": "m_f6_f7"
+  },
+  "cook_trigger_f7_r": {
+   "a": "f7",
+   "b": "r",
+   "layout": "cols",
+   "mid": "m_f7_r"
+  }
+ }
+}

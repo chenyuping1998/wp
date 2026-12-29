@@ -1,0 +1,288 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "poor_en_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        146,
+        146,
+        "INSUFFICIENT BALANCE MX$100,000,000.00"
+       ],
+       [
+        true,
+        146,
+        146,
+        "INSUFFICIENT BALANCE MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BUY FEATURE BASE BET MX$1,000,000.00 FREE SPINS 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections INSUFFICIENT BALANCE MX$100,000,000.00 SUPER FREE SPINS 10 free spins Relay meter opens at 4 INSUFFICIENT BALANCE MX$150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "poor_en_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        180,
+        180,
+        "INSUFFICIENT BALANCE MX$100,000,000.00"
+       ],
+       [
+        true,
+        180,
+        180,
+        "INSUFFICIENT BALANCE MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE BASE BET MX$1,000,000.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× INSUFFICIENT BALANCE MX$100,000,000.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× INSUFFICIENT BALANCE MX$150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "poor_en_800450",
+   "size": "800x450",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        290,
+        290,
+        "INSUFFICIENT BALANCE MX$100,000,000.00"
+       ],
+       [
+        true,
+        290,
+        290,
+        "INSUFFICIENT BALANCE MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET MX$1,000,000.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× INSUFFICIENT BALANCE MX$100,000,000.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× INSUFFICIENT BALANCE MX$150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "poor_ru_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        146,
+        146,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00"
+       ],
+       [
+        true,
+        146,
+        146,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× КУПИТЬ БОНУС БАЗОВАЯ СТАВКА MX$1,000,000.00 БЕСПЛАТНЫЕ ВРАЩЕНИЯ 10 бесплатных вращений 4 / 8 / 12 реле: +10 вращений, сбор больше НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00 СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 10 бесплатных вращений Шкала реле начинается с 4 НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00 RTP: БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.07% · СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.09% · МАКС. ВЫИГРЫШ 10,000×"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "poor_ru_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        180,
+        180,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00"
+       ],
+       [
+        true,
+        180,
+        180,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · ВЫБЕРИТЕ ЭФИР КУПИТЬ БОНУС БАЗОВАЯ СТАВКА MX$1,000,000.00 10× СТУДИЯ / 01 БЕСПЛАТНЫЕ ВРАЩЕНИЯ ШКАЛА РЕЛЕ НАЧИНАЕТСЯ С НУЛЯ 10 бесплатных вращений 4 / 8 / 12 реле: +10 вращений, сбор больше МНОЖИТЕЛЬ СТОИМОСТИ 100× НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00 25× КРЫША / 02 СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ СБОР НАЧИНАЕТСЯ С ×2 10 бесплатных вращений Шкала реле начинается с 4 МНОЖИТЕЛЬ СТОИМОСТИ 150× НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00 RTP: БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.07% · СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.09% · МАКС. ВЫИГРЫШ 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "poor_ru_800450",
+   "size": "800x450",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:64008/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       [
+        true,
+        290,
+        290,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00"
+       ],
+       [
+        true,
+        290,
+        290,
+        "НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · ВЫБЕРИТЕ ЭФИР КУПИТЬ БОНУС ● ON AIR БАЗОВАЯ СТАВКА MX$1,000,000.00 10× СТУДИЯ / 01 БЕСПЛАТНЫЕ ВРАЩЕНИЯ ШКАЛА РЕЛЕ НАЧИНАЕТСЯ С НУЛЯ 10 бесплатных вращений 4 / 8 / 12 реле: +10 вращений, сбор больше МНОЖИТЕЛЬ СТОИМОСТИ 100× НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00 25× КРЫША / 02 СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ СБОР НАЧИНАЕТСЯ С ×2 10 бесплатных вращений Шкала реле начинается с 4 МНОЖИТЕЛЬ СТОИМОСТИ 150× НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00 RTP: БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.07% · СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.09% · МАКС. ВЫИГРЫШ 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  }
+ ],
+ "missing": []
+}

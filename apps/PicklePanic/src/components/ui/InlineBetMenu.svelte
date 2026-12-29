@@ -13,6 +13,7 @@
 	import { markBetChanged } from 'components-ui-pixi/src/platformUx.svelte';
 	import { zIndex } from 'constants-shared/zIndex';
 
+	import { gameText } from '../../game/i18nText';
 	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
 	import { inlineBetLayout } from '../../game/inlineBetLayout';
 
@@ -27,6 +28,20 @@
 	let panel = $state<HTMLDivElement>();
 	let grid = $state<HTMLDivElement>();
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
+	// 12-29 (Engine [219], preflight A34, as Tunnel Teller v42 / Static v34): every amount on ONE line. MX$120,000.00 broke
+	// inside its figure; the longest amount now sets one size for the whole list. SCROLL FOR MORE only when the list
+	// really runs on.
+	let scrollable = $state(false);
+	const fitAmounts = () => {
+		if (!grid) return;
+		grid.style.removeProperty('--amt');
+		const buttons = [...grid.querySelectorAll<HTMLButtonElement>('button')];
+		if (!buttons.length) return;
+		const base = parseFloat(getComputedStyle(buttons[0]).fontSize);
+		const k = Math.min(1, ...buttons.map((b) => (b.clientWidth - 4) / Math.max(1, b.querySelector('span')!.offsetWidth)));
+		if (k < 1) grid.style.setProperty('--amt', `${Math.floor(base * k * 10) / 10}px`);
+	};
+	const checkScroll = () => (scrollable = !!grid && grid.scrollHeight > grid.clientHeight + 2);
 	const close = () => (stateModal.modal = null);
 	// Self-check 2026-11-14 [194] (ported from Static Shift): the list opens on the
 	// bar's pointerup, and on a touch screen the same tap's compatibility click
@@ -41,6 +56,11 @@
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
 		box = inlineBetLayout(a, { width: window.innerWidth, height: window.innerHeight });
+		// after the panel has taken its new width
+		void tick().then(() => {
+			fitAmounts();
+			checkScroll();
+		});
 	};
 	const choose = (value: number) => {
 		markBetChanged();
@@ -51,7 +71,13 @@
 		if (!open) return;
 		openedAt = performance.now();
 		measure();
+		void document.fonts?.ready.then(() => {
+			fitAmounts();
+			checkScroll();
+		});
 		void tick().then(() => {
+			fitAmounts();
+			checkScroll();
 			const selected = grid?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
 			if (selected && grid) {
 				grid.scrollTop = selected.offsetTop - grid.clientHeight * 0.5 + selected.clientHeight * 0.5;
@@ -85,7 +111,7 @@
 <svelte:window onresize={() => requestAnimationFrame(measure)} onkeydown={keys} />
 {#if open}
 	<div class="bet-layer" style:z-index={zIndex.modal}>
-		<button class="bet-backdrop" aria-label="Close amount menu" onclick={closeFromBackdrop}></button>
+		<button class="bet-backdrop" aria-label={gameText('close')} onclick={closeFromBackdrop}></button>
 		<div
 			class="bet-panel"
 			bind:this={panel}
@@ -100,11 +126,11 @@
 		>
 			<header>
 				<h2 id="inline-bet-title">{i18nDerived.betAmount()}</h2>
-				<button class="bet-close" aria-label="Close" onclick={close}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg></button>
+				<button class="bet-close" aria-label={gameText('close')} onclick={close}></button>
 			</header>
-			<div class="bet-current">{social ? 'PLAY AMOUNT' : 'BASE BET'} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
+			<div class="bet-current">{social ? 'PLAY AMOUNT' : gameText('betBase')} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
 			{#if (stateBetDerived.activeBetMode()?.costMultiplier ?? 1) > 1}
-				<div class="bet-total">{social ? 'TOTAL PLAY AMOUNT' : 'TOTAL PER SPIN'}: {numberToCurrencyString(stateBetDerived.betCost())}</div>
+				<div class="bet-total">{social ? 'TOTAL PLAY AMOUNT' : gameText('betTotal')}: {numberToCurrencyString(stateBetDerived.betCost())}</div>
 			{/if}
 			<div class="bet-amount-grid" bind:this={grid}>
 				{#each amounts as amount (amount)}
@@ -112,11 +138,11 @@
 						type="button"
 						class:on={stateBet.betAmount === amount}
 						aria-pressed={stateBet.betAmount === amount}
-						onclick={() => choose(amount)}>{numberToCurrencyString(amount)}</button
+						onclick={() => choose(amount)}><span>{numberToCurrencyString(amount)}</span></button
 					>
 				{/each}
 			</div>
-			<footer><span>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
+			<footer><span style:visibility={scrollable ? 'visible' : 'hidden'}>{gameText('betScroll')}</span><button type="button" class="bet-done" onclick={close}>{gameText('betDone')}</button></footer>
 		</div>
 	</div>
 {/if}
@@ -162,19 +188,28 @@
 		font: 400 21px/1.2 var(--gb-display-font);
 		color: #171c1a;
 	}
+	/* the drawn ring and cross of every other panel (12-29; addresses from Modals.svelte) */
 	.bet-close {
+		position: relative;
+		width: 42px;
+		height: 42px;
+		padding: 0;
 		border: 0;
-		color: #171c1a;
-		background: transparent;
-		/* drawn cross, not a font glyph: the system face here was flagged as a standard font */
-		display: inline-grid;
-		place-items: center;
+		border-radius: 50%;
+		background: var(--pp-ring) center / 108% no-repeat;
 		cursor: pointer;
-		min-width: 36px;
-		min-height: 36px;
+	}
+	.bet-close::before {
+		content: '';
+		position: absolute;
+		inset: 20%;
+		background: var(--pp-close) center / contain no-repeat;
 	}
 	.bet-close:hover {
-		color: #c45240;
+		background-image: var(--pp-ring-hover);
+	}
+	.bet-close:active {
+		transform: scale(0.94);
 	}
 	.bet-current {
 		display: flex;
@@ -218,8 +253,12 @@
 		padding: 10px 6px 8px;
 		font: 400 22px/1.2 'Anton', 'OswaldCyr', sans-serif;
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 		cursor: pointer;
+	}
+	.bet-amount-grid button span {
+		display: inline-block;
+		font-size: var(--amt, inherit);
 	}
 	.bet-amount-grid button.on {
 		background: #c45240;
@@ -280,12 +319,8 @@
 			font-size: 15px;
 		}
 		.bet-close {
-			min-width: 28px;
-			min-height: 28px;
-		}
-		.bet-close svg {
-			width: 16px;
-			height: 16px;
+			width: 28px;
+			height: 28px;
 		}
 		.bet-current {
 			margin: 2px 0 6px;

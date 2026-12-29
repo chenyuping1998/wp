@@ -2,6 +2,7 @@ import { stateBet } from 'state-shared';
 
 import { presentationTiers, bigWinCountEnd, bigWinTime } from './winLevelMap';
 import { TIMING } from './refTiming';
+import { beatAt, beatPos, onBeat, jitterAt, drawnCycle, goldKey } from './drawnTime';
 
 /**
  * The big-win screen's juice (polish 2026-12-04, after Delft Tulips / Bounty Blade / Sumo Monkey):
@@ -9,20 +10,18 @@ import { TIMING } from './refTiming';
  * tier by tier, glints round the plate, a screen shake as each tier arrives, and a board scrim that
  * deepens per tier. Everything is a pure function of the screen's own clock (winLevelMap bigWinTime),
  * so the slowed QA clock and the player's skip both stay exact.
+ *
+ * 12-14 (hand-drawn pass): nothing here eases every frame any more. Each tier's arrival is counted in
+ * drawings from the tier's own age (tierNow): the shake is a new offset per drawing, the scrim cuts in
+ * behind the arrival's white frames, the gold changes drawing and place on twos, the glints are three
+ * sizes held on fours, and the exit is a list of drawings (exitStep, EXIT_PLATE): the plate leaves by
+ * dropping out of the picture, and only then is the rest cut.
  */
 
-/** What the fountain throws: the painted nuggets first, fewer coins. Every drawing is 128 px wide
- *  (art/2026-12-04-polish); `weight` is its share of the throw. Swap art here and nowhere else. */
-export const BIG_WIN_PARTICLES = [
-	{ key: 'ttNugget1', weight: 2, coin: false },
-	{ key: 'ttNugget2', weight: 2, coin: false },
-	{ key: 'ttNugget3', weight: 2, coin: false },
-	{ key: 'ttNugget4', weight: 2, coin: false },
-	{ key: 'ttCoinFace', weight: 1, coin: true },
-	{ key: 'ttCoinEdge', weight: 1, coin: true },
-] as const;
-/** the drawings' own width (all of them) */
-export const PARTICLE_ART_W = 128;
+/** What the fountain throws: the six tumble drawings of the nugget and the six flip drawings of the vault coin
+ *  (drawnTime goldKey; the transition out of the BONUS throws the same ones). 384 px drawings, the piece
+ *  about two thirds of the frame. 12-14: replaces four still nuggets turned by code and a coin squashed by a cosine. */
+export const PARTICLE_ART_W = 384;
 /** the glints twinkling round the plate */
 export const BIG_WIN_GLINTS = ['ttBgGlint1', 'ttBgGlint2'] as const;
 
@@ -71,38 +70,28 @@ export const bigWinShake = (win: Win | null, now: number, canvas: { width: numbe
 	const { tier, age } = tierNow(win, now);
 	const end = bigWinTime(win, now) - bigWinCountEnd(win.level) - tier.hold;
 	if (age >= SHAKE_S || end > 0) return { x: 0, y: 0, k: 0 };
-	const amp = tierFx(tier.level).shake * (Math.max(canvas.width, canvas.height) / 1440) * (stateBet.isTurbo ? 0.75 : 1) * (1 - age / SHAKE_S) ** 2;
-	const x = Math.sin(age * 97) * amp;
-	const y = Math.cos(age * 83) * amp * 0.8;
+	// a new offset per drawing (on twos), dying away; 12-16: eased between the drawings' offsets every frame
+	const step = beatPos(age, 2);
+	const held = onBeat(age, 2);
+	const amp = tierFx(tier.level).shake * (Math.max(canvas.width, canvas.height) / 1440) * (stateBet.isTurbo ? 0.75 : 1) * (1 - held / SHAKE_S) ** 2;
+	const x = jitterAt(step + tier.level * 17, 3) * amp;
+	const y = jitterAt(step + tier.level * 17, 4) * amp * 0.8;
 	return { x, y, k: Math.max((2 * Math.abs(x)) / canvas.width, (2 * Math.abs(y)) / canvas.height) };
 };
 
-/** the board scrim's strength now: it deepens at each tier's arrival and lifts with the screen */
+/** the board scrim's strength now: each tier's own depth from the drawing it arrives on (the change is
+ *  behind the arrival's white frames), cut away when the plate has left (EXIT_GONE) */
 export const bigWinScrim = (win: Win | null, now: number) => {
-	if (!win) return 0;
-	const tiers = presentationTiers(win.level);
-	const { index, age } = tierNow(win, now);
-	const from = index > 0 ? tierFx(tiers[index - 1].level).scrim : 0.5;
-	const to = tierFx(tiers[index].level).scrim;
-	return from + (to - from) * Math.min(1, age / 0.25);
+	if (!win || exitStep(win, now) >= EXIT_GONE) return 0;
+	return tierFx(tierNow(win, now).tier.level).scrim;
 };
 
 const hash = (n: number, k: number) => {
 	const x = Math.sin(n * 127.1 + k * 311.7) * 43758.5453;
 	return x - Math.floor(x);
 };
-const WEIGHT = BIG_WIN_PARTICLES.reduce((s, p) => s + p.weight, 0);
-const pick = (u: number) => {
-	let acc = 0;
-	for (const p of BIG_WIN_PARTICLES) {
-		acc += p.weight / WEIGHT;
-		if (u < acc) return p;
-	}
-	return BIG_WIN_PARTICLES[0];
-};
-
 /** one nugget's flight (plate units, from the fountain's mouth) */
-export type Nugget = { id: number; key: string; x: number; y: number; rot: number; sx: number; sy: number };
+export type Nugget = { id: number; key: string; x: number; y: number; rot: number; s: number };
 const LIFE = 2.0;
 const GRAVITY = 1900;
 
@@ -110,11 +99,12 @@ const GRAVITY = 1900;
  * The fountain at `now`, closed form: births run at each tier's rate through the count (in real time,
  * so a skip simply switches to the last tier's rate from the skip on), then a thinner spray through the
  * hold; none once the screen leaves. Each nugget is thrown up and out from behind the plate and falls
- * past it, turning (coins tumble).
+ * past it. Its tumble is the drawings (on twos); its place moves with the drawing; its tilt is fixed.
  */
 export const fountain = (win: Win | null, now: number): Nugget[] => {
 	if (!win) return [];
-	const real = Math.max(0, now - win.start) / 1000;
+	// the whole fountain is one drawing held on twos: every piece changes drawing and place together
+	const real = onBeat(Math.max(0, now - win.start) / 1000, 2);
 	const tiers = presentationTiers(win.level);
 	const countEnd = bigWinCountEnd(win.level);
 	const last = tiers[tiers.length - 1];
@@ -139,29 +129,28 @@ export const fountain = (win: Win | null, now: number): Nugget[] => {
 			const age = real - born;
 			if (age < 0 || age >= LIFE || born >= b) continue;
 			const id = si * 100000 + j;
-			const art = pick(hash(id, 1));
+			const coin = hash(id, 1) > 0.75;
 			const vx = (hash(id, 2) - 0.5) * 2 * (180 + 340 * hash(id, 3));
 			const vy = -(1050 + 520 * hash(id, 4));
-			const size = (art.coin ? 52 : 46) + 34 * hash(id, 5);
-			const spin = (hash(id, 6) - 0.5) * 12;
-			const x = vx * age;
-			const y = vy * age + 0.5 * GRAVITY * age * age;
-			const s = size / PARTICLE_ART_W;
-			const flip = art.coin ? Math.cos(age * (7 + 6 * hash(id, 7))) : 1;
-			out.push({ id, key: art.key, x, y, rot: art.coin ? spin * 0.15 * age : spin * age, sx: s * (Math.abs(flip) < 0.12 ? 0.12 * Math.sign(flip || 1) : flip), sy: s });
+			const size = ((coin ? 52 : 46) + 34 * hash(id, 5)) * 1.15;
+			out.push({ id, key: goldKey(id, age, coin), x: vx * age, y: vy * age + 0.5 * GRAVITY * age * age, rot: (hash(id, 6) - 0.5) * 1.2, s: size / PARTICLE_ART_W });
 		}
 	});
 	return out;
 };
 
-/** glints round the plate (plate units): `n` of them on an ellipse, each twinkling on its own beat */
+/** glints round the plate (plate units): `n` of them on an ellipse, each twinkling on its own beat as three
+ *  sizes held on fours (small, full, small, gone): `s` 0 means not drawn */
+const TWINKLE = [0, 0.55, 1, 0.55, 0, 0];
 export const glints = (level: number, t: number) => {
 	const n = tierFx(level).glints;
+	// 12-16: the twinkle's sizes are read every frame between its drawings (drawnCycle), the turn too
+	const drawing = beatPos(t, 4);
 	return Array.from({ length: n }, (_, i) => {
 		const a = (i / n) * Math.PI * 2 + 0.4 + hash(level * 31 + i, 8) * 0.5;
-		const phase = (t * (0.9 + 0.5 * hash(i, 9)) + hash(i, 10)) % 1;
-		const s = Math.sin(Math.PI * phase) ** 2;
-		return { i, key: BIG_WIN_GLINTS[i % 2], x: Math.cos(a) * 590, y: Math.sin(a) * 250, s, rot: phase * 1.2 };
+		const at = drawing + Math.floor(hash(i, 10) * TWINKLE.length) + (i % 2);
+		const slot = at % TWINKLE.length;
+		return { i, key: BIG_WIN_GLINTS[i % 2], x: Math.cos(a) * 590, y: Math.sin(a) * 250, s: drawnCycle(TWINKLE, (at * 4) / 24, 4), rot: slot * 0.26 };
 	});
 };
 
@@ -170,4 +159,43 @@ export const exitProgress = (win: Win | null, now: number) => {
 	if (!win) return 0;
 	const t = bigWinTime(win, now) - bigWinCountEnd(win.level) - presentationTiers(win.level).at(-1)!.hold;
 	return Math.min(1, Math.max(0, t / TIMING.bigWin.end));
+};
+/**
+ * The exit as drawings (on twos; TIMING.bigWin.end is eight of them). -1 until it starts.
+ *   0, 1  the plate winds up            4, 5  it drops, faster each drawing
+ *   2     it punches small; the rays    6     it is past the bottom edge (the dark stays one more drawing:
+ *         are pulled in behind it             on a tall portrait canvas drawing 5 still has the plate in view)
+ *   3     the rays are behind the plate 7     the scrim, the dim and the gold still in the air are cut
+ *         (cut on 4); the plate starts down   (EXIT_GONE)
+ */
+export const EXIT_GONE = 7;
+export const EXIT_PLATE = [
+	{ scale: 1.04, drop: 0 },
+	{ scale: 1.08, drop: 0 },
+	{ scale: 0.8, drop: 0 },
+	{ scale: 0.62, drop: 0.05 },
+	{ scale: 0.6, drop: 0.24 },
+	{ scale: 0.58, drop: 0.58 },
+	{ scale: 0.56, drop: 1 },
+];
+/** the rays and the wheel on each exit drawing (gone from the drawing after the list) */
+export const EXIT_RAYS = [1, 1.05, 0.55, 0.2];
+export const exitStep = (win: Win | null, now: number) => {
+	if (!win) return -1;
+	const t = bigWinTime(win, now) - bigWinCountEnd(win.level) - presentationTiers(win.level).at(-1)!.hold;
+	return t < 0 ? -1 : beatAt(t, 2);
+};
+/** 12-16: the exit's drawing count as a continuous number, for the plate's size and drop and the rays' size to
+ *  glide between EXIT_PLATE / EXIT_RAYS entries every frame; cuts still happen on whole drawings (exitStep) */
+export const exitPos = (win: Win | null, now: number) => {
+	if (!win) return -1;
+	const t = bigWinTime(win, now) - bigWinCountEnd(win.level) - presentationTiers(win.level).at(-1)!.hold;
+	return t < 0 ? -1 : beatPos(t, 2);
+};
+/** an exit table read at a continuous exit position (past its end: the last entry) */
+export const exitRead = (table: readonly Record<string, number>[], pos: number, field: string): number => {
+	const i = Math.max(0, Math.floor(pos));
+	const last = table[table.length - 1][field];
+	if (i >= table.length - 1) return i >= table.length ? last : table[i][field];
+	return table[i][field] + (table[i + 1][field] - table[i][field]) * (pos - i);
 };

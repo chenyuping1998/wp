@@ -1,0 +1,440 @@
+{
+ "source": "/Users/stone/stake-engine/new-games/yacht-party/art/2026-12-08-batch-c/keyed",
+ "picks": {
+  "cell-frame": "cell-frame-a",
+  "chevron": "chevron-a",
+  "deck-lamp": "deck-lamp-a",
+  "dots": "dots-b",
+  "hook": "hook-a",
+  "line": "hook-line-a",
+  "respins-plate": "respins-plate-a",
+  "bar-glyphs": "bar-glyphs-a"
+ },
+ "files": {
+  "ypCellFrame.webp": {
+   "sha": "0e25957c4cce9b7f",
+   "from": "cell-frame-a#0",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 43918,
+   "reach_src": [
+    84,
+    80,
+    81,
+    79
+   ],
+   "scale": 1.009862,
+   "reach_scaled": [
+    85,
+    81,
+    82,
+    80
+   ],
+   "insets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "insets_were": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_to": "short",
+   "cuts": [],
+   "slice": [
+    89,
+    85,
+    86,
+    84
+   ]
+  },
+  "ypCellFrameLit.webp": {
+   "sha": "604ed64d653db4a8",
+   "from": "cell-frame-a#1",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 47472,
+   "reach_src": [
+    84,
+    80,
+    81,
+    79
+   ],
+   "scale": 1.009862,
+   "reach_scaled": [
+    85,
+    81,
+    82,
+    80
+   ],
+   "insets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "insets_were": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_to": "like",
+   "cuts": [],
+   "slice": [
+    89,
+    85,
+    86,
+    84
+   ],
+   "alpha_xor_vs_rest": 0.0276
+  },
+  "ypCellFrameWide.webp": {
+   "sha": "f85f731f48fefc3d",
+   "from": "cell-frame-a#2",
+   "size": [
+    640,
+    362
+   ],
+   "bytes": 39884,
+   "reach_src": [
+    85,
+    73,
+    83,
+    73
+   ],
+   "scale": 0.811659,
+   "reach_scaled": [
+    69,
+    59,
+    67,
+    59
+   ],
+   "insets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "insets_were": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_to": "short",
+   "cuts": [
+    {
+     "axis": "cols",
+     "d": -22,
+     "cuts": [
+      [
+       359,
+       2.1
+      ],
+      [
+       80,
+       0.0
+      ],
+      [
+       390,
+       2.67
+      ]
+     ]
+    }
+   ],
+   "slice": [
+    73,
+    63,
+    71,
+    63
+   ]
+  },
+  "ypChevron.webp": {
+   "sha": "4ea41037aa62bc19",
+   "from": "chevron-a#0",
+   "size": [
+    160,
+    85
+   ],
+   "bytes": 4768
+  },
+  "ypLampOff.webp": {
+   "sha": "bfd77a921c2bb107",
+   "from": "deck-lamp-a#0",
+   "size": [
+    108,
+    128
+   ],
+   "bytes": 4422,
+   "alpha_xor_states": 0.0039
+  },
+  "ypLampWhite.webp": {
+   "sha": "827925f8b6d8955e",
+   "from": "deck-lamp-a#1",
+   "size": [
+    108,
+    128
+   ],
+   "bytes": 4852,
+   "alpha_xor_states": 0.0039
+  },
+  "ypLampGold.webp": {
+   "sha": "7ce48dae367920f4",
+   "from": "deck-lamp-a#2",
+   "size": [
+    108,
+    128
+   ],
+   "bytes": 4680,
+   "alpha_xor_states": 0.0039
+  },
+  "ypDot.webp": {
+   "sha": "6292656169c850e2",
+   "from": "dots-b#0",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 3132,
+   "alpha_xor_states": 0.026
+  },
+  "ypDotOn.webp": {
+   "sha": "8bd1f8e9bd1dd0ce",
+   "from": "dots-b#1",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 3238,
+   "alpha_xor_states": 0.026
+  },
+  "ypDotNext.webp": {
+   "sha": "0d00203903ee71e0",
+   "from": "dots-b#2",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 3208,
+   "alpha_xor_states": 0.026
+  },
+  "ypDotSpark.webp": {
+   "sha": "b41b7195ac789f6b",
+   "from": "dots-b#3",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 4834
+  },
+  "ypHook.webp": {
+   "sha": "03cec51d09f8f74f",
+   "from": "hook-a#0",
+   "size": [
+    133,
+    256
+   ],
+   "bytes": 8432,
+   "eye": [
+    0.758,
+    0.12
+   ]
+  },
+  "ypLine.webp": {
+   "sha": "2d572ade507973ea",
+   "from": "hook-line-a#1 y 222..766",
+   "size": [
+    470,
+    32
+   ],
+   "bytes": 7930,
+   "seam_error": 3.56,
+   "straightened_slope": -0.00717
+  },
+  "ypLineV.webp": {
+   "sha": "0ba168d0ed742ee9",
+   "from": "hook-line-a#1 y 222..766",
+   "size": [
+    32,
+    470
+   ],
+   "bytes": 8736
+  },
+  "ui/ypRespinsPlateCoral.webp": {
+   "sha": "bb8ef59a5fa37b14",
+   "from": "respins-plate-a#0",
+   "size": [
+    768,
+    128
+   ],
+   "bytes": 21274,
+   "reach_src": [
+    114,
+    57,
+    112,
+    54
+   ],
+   "scale": 0.467153,
+   "reach_scaled": [
+    53,
+    27,
+    52,
+    25
+   ],
+   "insets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "insets_were": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_to": "short",
+   "cuts": [
+    {
+     "axis": "cols",
+     "d": -193,
+     "cuts": [
+      [
+       117,
+       4.06
+      ],
+      [
+       425,
+       1.15
+      ],
+      [
+       644,
+       2.81
+      ]
+     ]
+    }
+   ],
+   "slice": [
+    64,
+    0,
+    64,
+    0
+   ]
+  },
+  "ui/ypRespinsPlateNavy.webp": {
+   "sha": "19821ecb06470062",
+   "from": "respins-plate-a#1",
+   "size": [
+    768,
+    128
+   ],
+   "bytes": 20692,
+   "reach_src": [
+    114,
+    57,
+    112,
+    54
+   ],
+   "scale": 0.467153,
+   "reach_scaled": [
+    53,
+    27,
+    52,
+    25
+   ],
+   "insets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "insets_were": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_to": "like",
+   "cuts": [
+    {
+     "axis": "cols",
+     "d": -193,
+     "cuts": [
+      [
+       133,
+       2.34
+      ],
+      [
+       662,
+       1.23
+      ],
+      [
+       641,
+       2.54
+      ]
+     ]
+    }
+   ],
+   "slice": [
+    64,
+    0,
+    64,
+    0
+   ],
+   "alpha_xor_vs_coral": 0.0007
+  },
+  "ypGlyphStop.webp": {
+   "sha": "2782797f3d981738",
+   "from": "bar-glyphs-a#0",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 5782
+  },
+  "ypGlyphInfinity.webp": {
+   "sha": "1f0fbf9353a97651",
+   "from": "bar-glyphs-a#1",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 7998
+  },
+  "ypGlyphNote.webp": {
+   "sha": "78c05d74422cf7e6",
+   "from": "bar-glyphs-a#2",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 5700
+  },
+  "ypGlyphInfinityRed.webp": {
+   "sha": "4a7d55c6d26393fd",
+   "from": "bar-glyphs-a#3",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 8180
+  },
+  "ypGlyphPlay.webp": {
+   "sha": "3e31250c3b78df42",
+   "from": "bar-glyphs-a#4",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 7838
+  }
+ }
+}

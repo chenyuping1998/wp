@@ -1,4 +1,5 @@
 import { Texture, type TextureSource } from 'pixi.js';
+import { isReleased, rehydrate } from 'pixi-svelte';
 
 // Approved 2026-11-30 ivory/ink hierarchy. The same transform is applied to
 // resting symbols and every drawn frame; alpha and the drawing remain intact.
@@ -33,6 +34,13 @@ export function finishTexture(input: Texture, gain: number): Texture {
 	let sourceGains = sources.get(original.source);
 	if (!sourceGains) sources.set(original.source, sourceGains = new Map());
 	let source = sourceGains.get(gain);
+	// 12-06 phone memory: an image already shown elsewhere may have had its CPU pixels released after upload
+	// (pixi-svelte textureMemory). Draw it unfinished for the frames it takes to decode it again; InkFinish
+	// asks again every tick and the finished copy replaces it as soon as the pixels are back.
+	if (!source && isReleased(original.source)) {
+		void rehydrate(original.source);
+		return original;
+	}
 	if (!source) {
 		const canvas = document.createElement('canvas');
 		canvas.width = original.source.pixelWidth;

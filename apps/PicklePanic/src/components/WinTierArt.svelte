@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { Container, Sprite, Graphics } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import MaxPlaque from './MaxPlaque.svelte';
 	type Props = { tier:string; width:number; height:number; closing:boolean; children:Snippet };
 	const props:Props=$props();
@@ -34,8 +34,6 @@
 		return {y:props.height*1.2*(1-k)-props.height*1.2*backIn(out)+bob,
 			x:(1+.12*squash)*breath,sy:(1-.14*squash)*breath,alpha:1-out,rotation:sway};
 	});
-	// light sweep across the paper every 2.4 s, masked to the plaque's cream well
-	const sweep=$derived.by(()=>{const c=time-900;if(c<0)return -1;const ph=c%2400;return ph<650?ph/650:-1;});
 	const flying=(i:number)=>{
 		const p=clamp((time-70-i*40)/430), ease=backOut(p), side=i%2?-1:1;
 		const endX=props.width*(.32+(i>1?.10:0))*side;
@@ -59,11 +57,6 @@
 <Container y={pose.y} scale={{x:pose.x,y:pose.sy}} alpha={pose.alpha} rotation={pose.rotation}>
 	<Sprite key="gbWinBurstV2" anchor={.5} rotation={time/1000*Math.PI/15} width={props.width*spec.intensity*.83} height={props.width*spec.intensity*.83} alpha={spec.intensity>=1.3?.55:.32}/>
 	{#if props.tier!=='max'}<Sprite key={spec.key} anchor={.5} width={props.width} height={props.height}/>{/if}
-	<!-- always mounted (visible toggles): mounted late it would be appended above the title and amount -->
-	<Container visible={sweep>=0&&props.tier!=='max'&&props.tier!=='epic'}>
-		<Graphics isMask draw={g=>{g.clear();g.roundRect(-props.width*.36,-props.height*.2,props.width*.72,props.height*.44,props.height*.04);g.fill(0xffffff);}}/>
-		<Graphics blendMode="add" alpha={.26*Math.sin(Math.max(0,sweep)*Math.PI)} draw={g=>{g.clear();const x=-props.width*.55+props.width*1.1*Math.max(0,sweep);const bw=props.width*.045;g.poly([x-bw,-props.height*.3,x+bw,-props.height*.3,x+bw-props.height*.25,props.height*.3,x-bw-props.height*.25,props.height*.3]);g.fill(0xfff6dc);}}/>
-	</Container>
 	{#each spec.props as key,i (`${key}-${i}`)}
 		{@const p=flying(i)}
 		<Container x={p.x} y={p.y} rotation={p.rotation} scale={p.scale} alpha={p.alpha}>

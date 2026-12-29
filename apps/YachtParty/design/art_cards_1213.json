@@ -1,0 +1,158 @@
+{
+ "ypIntroFg": {
+  "from": "intro-fg-b",
+  "size": [
+   720,
+   482
+  ],
+  "trimmed_from": [
+   1438,
+   961
+  ],
+  "kb": 72
+ },
+ "ypIntroHosts": {
+  "from": "intro-hosts-a",
+  "size": [
+   720,
+   482
+  ],
+  "trimmed_from": [
+   1437,
+   968
+  ],
+  "kb": 83
+ },
+ "ypIntroBonus": {
+  "from": "intro-bonus-b",
+  "size": [
+   720,
+   482
+  ],
+  "trimmed_from": [
+   1433,
+   965
+  ],
+  "kb": 88
+ },
+ "ypPanelFg": {
+  "from": "panel-fg-b",
+  "size": [
+   1200,
+   811
+  ],
+  "trimmed_from": [
+   1446,
+   977
+  ],
+  "kb": 175
+ },
+ "ypPanelBonus": {
+  "from": "panel-bonus-b",
+  "size": [
+   1200,
+   799
+  ],
+  "trimmed_from": [
+   1480,
+   985
+  ],
+  "kb": 166
+ },
+ "ypWipeInto": {
+  "from": "wipe-into-a",
+  "size": [
+   1536,
+   1024
+  ],
+  "trimmed_from": [
+   1536,
+   1024
+  ],
+  "kb": 317
+ },
+ "ypWipeBack": {
+  "from": "wipe-back-b",
+  "size": [
+   1536,
+   1024
+  ],
+  "trimmed_from": [
+   1536,
+   1024
+  ],
+  "kb": 325
+ },
+ "ypWinTier2": {
+  "from": "win-big-a",
+  "size": [
+   2000,
+   689
+  ],
+  "trimmed_from": [
+   2040,
+   703
+  ],
+  "kb": 202
+ },
+ "ypWinTier3": {
+  "from": "win-super-b",
+  "size": [
+   2000,
+   679
+  ],
+  "trimmed_from": [
+   2043,
+   694
+  ],
+  "kb": 276
+ },
+ "ypWinTier4": {
+  "from": "win-mega-a",
+  "size": [
+   2000,
+   730
+  ],
+  "trimmed_from": [
+   2064,
+   753
+  ],
+  "kb": 313
+ },
+ "ypWinTier5": {
+  "from": "win-epic-b",
+  "size": [
+   2000,
+   689
+  ],
+  "trimmed_from": [
+   2065,
+   711
+  ],
+  "kb": 305
+ },
+ "ypRibbonCoral": {
+  "from": "ribbon-a@29,169,1478,223",
+  "size": [
+   1000,
+   154
+  ],
+  "trimmed_from": [
+   1484,
+   228
+  ],
+  "kb": 42
+ },
+ "ypRibbonTeal": {
+  "from": "ribbon-a@29,635,1478,223",
+  "size": [
+   1000,
+   154
+  ],
+  "trimmed_from": [
+   1484,
+   228
+  ],
+  "kb": 38
+ }
+}

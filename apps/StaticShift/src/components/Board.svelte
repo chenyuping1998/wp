@@ -19,6 +19,7 @@
 	import { getContext } from '../game/context';
 	import BoardContainer from './BoardContainer.svelte';
 	import WinScrim from './WinScrim.svelte';
+	import WinBursts from './WinBursts.svelte';
 	import BoardMask from './BoardMask.svelte';
 	import BoardBase from './BoardBase.svelte';
 
@@ -136,6 +137,7 @@
 	<!-- between the resting tiles and the winning ones: see WinScrim -->
 	<BoardContainer>
 		<WinScrim />
+		<WinBursts />
 	</BoardContainer>
 
 	<BoardContext animate={true}>

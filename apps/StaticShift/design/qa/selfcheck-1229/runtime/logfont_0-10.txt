@@ -1,0 +1,77 @@
+font_pl_1000452 1000x452: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_pl_390844 390x844: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_pl_400225 400x225: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_pl_err 400x225: 3 records, 0 to look at, errors 5, lingui 0, external 2
+    ! error TypeError: Failed to fetch
+    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=100000
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&session
+font_pl_replay 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+font_tr_1000452 1000x452: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_tr_390844 390x844: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_tr_400225 400x225: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)
+    at http://127.0.0.1:65379/games/studio/game-slug/
+font_tr_err 400x225: 3 records, 0 to look at, errors 5, lingui 0, external 2
+    ! error TypeError: Failed to fetch
+    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=100000
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&session
+font_tr_replay 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+requests the package could not answer: 0

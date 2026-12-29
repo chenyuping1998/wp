@@ -20,6 +20,7 @@
 	import { gameText } from '../game/i18nText';
 	import InkNumber from './InkNumber.svelte';
 	import FreeSpinAnimation from './FreeSpinAnimation.svelte';
+	import CardLife from './CardLife.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import WinCoins from './WinCoins.svelte';
 
@@ -68,6 +69,7 @@
 				<!-- behind the plaque, so the bananas never bury the total -->
 				<WinCoins emit={!countUpCompleted} levelAlias={winLevelData?.alias} />
 
+				<CardLife layer="back" />
 				<FreeSpinAnimation settlement>
 					{#snippet children({ sizes })}
 						<!-- the intro plaque's type: a flat green title and the amount in
@@ -78,7 +80,7 @@
 						     ink 244..1353 x 99..388 of 1600x500), never by the canvas: the
 						     top 40% of the paper is the title slot, the rest the amount. -->
 						{@const ts = Math.min((sizes.width * 0.92) / 1109, (sizes.height * 0.4 * 0.92) / 289)}
-						<Text text="TOTAL WIN" anchor={0.5} y={-sizes.height*.27} style={{fontFamily:GAME_FONT,fontSize:Math.min(sizes.width*.09,sizes.height*.16),fill:0x171c1a}}/>
+						<Text text={title} anchor={0.5} y={-sizes.height*.27} style={{fontFamily:GAME_FONT,fontSize:Math.min(sizes.width*.09,sizes.height*.16,(sizes.width*.86)/(title.length*.82)),fill:0x171c1a}}/>
 						{@const amountText = bookEventAmountToCountUpString(countUpAmount, amount)}
 						{@const amountSize = Math.min(sizes.height * 0.42, sizes.width * 0.15, (sizes.width * 1.3) / Math.max(1, amountText.length))}
 						<Container y={sizes.height * 0.2}>
@@ -86,6 +88,7 @@
 						</Container>
 					{/snippet}
 				</FreeSpinAnimation>
+				<CardLife layer="front" />
 
 				<PressToContinue
 					position="betweenBoardAndBottom"

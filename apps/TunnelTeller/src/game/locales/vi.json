@@ -80,6 +80,7 @@
   "controlTurbo": "Rút ngắn phần trình diễn cuộn và chiến thắng nhưng vẫn giữ nguyên phần hé lộ tính năng.",
   "upDown": "Lên / xuống",
   "controlStake": "Thay đổi {bet} qua các mức có sẵn.",
+  "controlBetBox": "Hiển thị {bet} của mỗi vòng. Nhấn để chọn bất kỳ mức nào trong danh sách đầy đủ.",
   "goldLamp": "Đèn vàng",
   "pickaxe": "Cuốc chim",
   "mineCart": "Xe goòng",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Đường, bao tải và thuốc nổ như bình thường",
   "resetRespins": "{n} LƯỢT QUAY LẠI, đặt lại về {n} mỗi lần rơi xuống",
   "openDynamite": "Mở khi có {n} thuốc nổ",
+  "introOres": "Khi cuộn dừng, mỗi quặng biến thành WILD cục vàng hoặc quặng thưởng trị giá {min}×–{max}×.",
+  "introSack": "Nhân mọi đường có nó với 1 + số quặng trên bảng.",
+  "introDynamite": "Từ {n} thuốc nổ trở lên mở BONUS: {r} LƯỢT QUAY LẠI, đặt lại về {r} mỗi lần rơi xuống.",
+  "volatility": "ĐỘ BIẾN ĐỘNG",
   "doubleWeights": "Trọng số gấp đôi cho bao tải và Teller",
   "grandWeights": "Bao tải và thuốc nổ ×2, Teller ×12",
   "highVolatility": "Biến động cao nhất",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SỐ DƯ KHÔNG ĐỦ",
   "ready": "SẴN SÀNG CHƠI",
   "placeBet": "ĐẶT MỨC CƯỢC CỦA BẠN",
-  "goodLuck": "CHÚC MAY MẮN"
+  "goodLuck": "CHÚC MAY MẮN",
+  "errorGeneric": "Đã xảy ra lỗi. Vui lòng thử lại."
 }

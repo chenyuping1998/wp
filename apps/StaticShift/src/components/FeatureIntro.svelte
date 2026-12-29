@@ -17,7 +17,7 @@
  onMount(()=>{let id=0,start=performance.now();const tick=(now:number)=>{t=now-start;if(t<1400)id=requestAnimationFrame(tick);};id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id);});
  const cards=[{title:gameText('ssAfterHours'),tag:Object.keys(config.scatterSpins).join(' / '),body:gameText('ssIntroFsBody',{spins:Object.values(config.scatterSpins).join('/')}),cast:'ssCastFG'},
  {title:gameText('ssRelayTitle'),tag:`${gameText('collect')} X${config.banditMeter.mults.at(-1)}`,body:gameText('ssRelayBody'),cast:''},
- {title:gameText('ssCapTitle'),tag:`${config.betModes.base.max_win.toLocaleString()}X`,body:gameText('ssCapBody'),cast:'ssCastMG'}];
+ {title:gameText('ssCapTitle'),tag:`${config.betModes.base.max_win.toLocaleString('en-US')}X`,body:gameText('ssCapBody'),cast:'ssCastMG'}];
  // fs_plate's paper is x .18–.87, y .09–.92 of the plate: centre text on the
  // paper, not the plate. Every line gets its own band so the big tag never
  // sits on the body copy and the title clears the figure's feet.

@@ -40,10 +40,10 @@ export const getSocialTerms = () => {
 		payline: pick('winning way', 'winning way'),
 		paylines: pick('ways', 'ways'),
 		paylinesUpper: pick('WAYS', 'WAYS'),
-		payTable: pick('pay table', 'play table'),
-		payTableCaps: pick('Pay table', 'Play table'),
-		// matches the bar button, which already reads PLAY TABLE in social play
-		payTableUpper: pick('PAY TABLE', 'PLAY TABLE'),
+		payTable: pick('pay table', 'win table'),
+		payTableCaps: pick('Pay table', 'Win table'),
+		// the menu row reads WIN TABLE in social play (components-ui-pixi i18nDerived): one name everywhere (12-28, [235])
+		payTableUpper: pick('PAY TABLE', 'WIN TABLE'),
 		pay: pick('pay', 'award'),
 		pays: pick('pays', 'awards'),
 		paysStart: pick('Pays', 'Awards'), // sentence-initial

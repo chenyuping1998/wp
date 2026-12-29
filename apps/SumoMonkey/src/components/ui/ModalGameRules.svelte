@@ -663,6 +663,10 @@
 	.wp-control-name, .wp-modes tbody th, .wp-modes tbody td { color: #282828; }
 	.wp-modes th, .wp-modes td { border-bottom-color: #282828; }
 
+	/* 12-06 phone memory: no per-card entrance (11 animated layers at once inside a scrolling panel); the
+	   Popup's own fade-in still brings the panel in. */
+	.wp-rules, .wp-card { animation: none; }
+
 	.wp-foot {
 		margin: 0;
 		font-size: 0.75rem;

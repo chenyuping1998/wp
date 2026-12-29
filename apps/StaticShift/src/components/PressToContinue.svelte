@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
-	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, spaced } from '../game/fonts';
 	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
@@ -61,7 +61,7 @@
 			fontFamily: GAME_FONT,
 			fontSize: 28,
 			fontWeight: GAME_FONT_WEIGHT,
-			letterSpacing: 4,
+			letterSpacing: spaced(4),
 			fill: 0xe5e2d6,
 			stroke: { color:0x15191f, width: 4 },
 			dropShadow: false,

@@ -1,0 +1,305 @@
+{
+ "tool": "bar_audit.mjs",
+ "measured_at": "2026-12-29T05:06:02.341Z",
+ "frontend": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "frontend_tree_sha256": "d0c650be73d0aa34e34c4322ea81d1e5e3cee61e131baddcb51cedfa31ea33d3",
+ "need_buy": true,
+ "fixed_wait": false,
+ "thresholds": {
+  "1000x452": {
+   "caption": 8,
+   "amount": 8,
+   "buy": 8
+  },
+  "390x844": {
+   "caption": 8.5,
+   "amount": 8.5,
+   "buy": 4
+  },
+  "1920x1080": {
+   "caption": 19,
+   "amount": 19,
+   "buy": 19
+  }
+ },
+ "ok": true,
+ "results": [
+  {
+   "size": "1000x452",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 8.79,
+     "amount": 11.72,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 8.79,
+     "amount": 11.72,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 8.79,
+     "amount": 11.72,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 14.06
+   },
+   "load_ms": 5678,
+   "zone": [
+    {
+     "text": "BALANCE",
+     "cap": 8.79,
+     "x0": 242,
+     "y0": 388.9,
+     "x1": 300.9,
+     "y1": 403.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 11.72,
+     "x0": 240.3,
+     "y0": 401.9,
+     "x1": 302.7,
+     "y1": 424.5,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 8.79,
+     "x0": 364.5,
+     "y0": 388.9,
+     "x1": 391.9,
+     "y1": 403.1,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 11.72,
+     "x0": 360,
+     "y0": 401.9,
+     "x1": 396.4,
+     "y1": 424.5,
+     "alpha": 1
+    },
+    {
+     "text": "RELAYS COLLECT SIGNAL PACKS",
+     "cap": 7.91,
+     "x0": 438.6,
+     "y0": 392.7,
+     "x1": 536.3,
+     "y1": 418.4,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 8.79,
+     "x0": 614.7,
+     "y0": 388.9,
+     "x1": 641.4,
+     "y1": 403.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 11.72,
+     "x0": 611.2,
+     "y0": 401.9,
+     "x1": 644.9,
+     "y1": 424.5,
+     "alpha": 1
+    }
+   ]
+  },
+  {
+   "size": "390x844",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 9.1,
+     "amount": 12.64,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 9.1,
+     "amount": 12.64,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 9.1,
+     "amount": 12.64,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 7.17
+   },
+   "load_ms": 5459,
+   "zone": [
+    {
+     "text": "BUY BONUS",
+     "cap": 7.17,
+     "x0": 24.5,
+     "y0": 729.4,
+     "x1": 60.7,
+     "y1": 750.6,
+     "alpha": 1
+    },
+    {
+     "text": "BALANCE",
+     "cap": 9.1,
+     "x0": 72.4,
+     "y0": 789.9,
+     "x1": 133.4,
+     "y1": 804.5,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 12.64,
+     "x0": 69.3,
+     "y0": 800.3,
+     "x1": 136.6,
+     "y1": 824.7,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 9.1,
+     "x0": 197.1,
+     "y0": 789.9,
+     "x1": 225.4,
+     "y1": 804.5,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 12.64,
+     "x0": 191.6,
+     "y0": 800.3,
+     "x1": 230.9,
+     "y1": 824.7,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 9.1,
+     "x0": 306.5,
+     "y0": 789.9,
+     "x1": 334.1,
+     "y1": 804.5,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 12.64,
+     "x0": 302.2,
+     "y0": 800.3,
+     "x1": 338.4,
+     "y1": 824.7,
+     "alpha": 1
+    }
+   ]
+  },
+  {
+   "size": "1920x1080",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 21,
+     "amount": 28,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 21,
+     "amount": 28,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 21,
+     "amount": 28,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 37.8
+   },
+   "load_ms": 5484,
+   "zone": [
+    {
+     "text": "BALANCE",
+     "cap": 21,
+     "x0": 343.6,
+     "y0": 929.3,
+     "x1": 484.4,
+     "y1": 963.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 28,
+     "x0": 339.4,
+     "y0": 960.2,
+     "x1": 488.6,
+     "y1": 1014.3,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 21,
+     "x0": 636.3,
+     "y0": 929.3,
+     "x1": 701.7,
+     "y1": 963.1,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 28,
+     "x0": 625.5,
+     "y0": 960.2,
+     "x1": 712.5,
+     "y1": 1014.3,
+     "alpha": 1
+    },
+    {
+     "text": "RELAYS COLLECT SIGNAL PACKS",
+     "cap": 18.9,
+     "x0": 813.4,
+     "y0": 938.4,
+     "x1": 1046.6,
+     "y1": 999.6,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 21,
+     "x0": 1234.1,
+     "y0": 929.3,
+     "x1": 1297.9,
+     "y1": 963.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 28,
+     "x0": 1225.8,
+     "y0": 960.2,
+     "x1": 1306.2,
+     "y1": 1014.3,
+     "alpha": 1
+    }
+   ]
+  }
+ ],
+ "page_errors": []
+}

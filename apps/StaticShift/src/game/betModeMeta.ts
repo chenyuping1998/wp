@@ -4,6 +4,7 @@ import { stateUrlDerived } from 'state-shared';
 import { base } from '$app/paths';
 
 import config from './config';
+import { gameText } from './i18nText';
 
 // Static Shift ships three math modes: base play and two free-spin buys. The
 // keys here are the math mode names uppercased — stateBet looks them up with
@@ -27,6 +28,23 @@ import config from './config';
 // string properties as far as BetModeData is concerned.
 const pick = (normal: string, socialText: string) =>
 	stateUrlDerived.social() ? socialText : normal;
+
+// The buy menu and its confirm follow the player's language (12-29); English keeps the sentences below word for word.
+const english = () => stateUrlDerived.lang() === 'en';
+const buyDialog = (key: 'bonus' | 'superbonus') => {
+	const mode = config.betModes[key];
+	const summary =
+		key === 'bonus'
+			? gameText('ssBuySumSpins', { n: mode.spins, rungs: config.banditMeter.thresholds.join('\u00a0/\u00a0'), add: config.banditMeter.spinsAdded })
+			: gameText('ssBuySumSuper', { n: mode.spins, rung: config.banditMeter.thresholds[0], mult: config.banditMeter.mults[1] });
+	return gameText('ssBuyDialog', {
+		title: gameText(key === 'bonus' ? 'freeSpins' : 'ssSuperSpins'),
+		cost: mode.cost,
+		rtp: `${(mode.rtp * 100).toFixed(2)}%`,
+		summary,
+		max: mode.max_win.toLocaleString('en-US'),
+	});
+};
 
 const emptyAssets = {
 	icon: '',
@@ -82,11 +100,11 @@ export const STATIC_SHIFT_BET_MODE_META: Record<string, BetModeData> = {
 		assets: { ...emptyAssets, dialogImage: cardArt('bonus') },
 		text: {
 			get title() {
-				return pick('BUY FREE SPINS', 'FREE SPINS');
+				return pick(english() ? 'BUY FREE SPINS' : gameText('freeSpins'), 'FREE SPINS');
 			},
 			get dialog() {
 				return pick(
-					`Buy direct entry into ${config.betModes.bonus.spins} FREE SPINS for ${config.betModes.bonus.cost}× your bet, at ${rtpOf('bonus')} RTP. Every Relay that lands takes every Signal Pack on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Relays ${meter.spinsAdded} spins are added and the collect multiplier rises. Maximum win: ${MAX_WIN} your bet.`,
+					!english() ? buyDialog('bonus') : `Buy direct entry into ${config.betModes.bonus.spins} FREE SPINS for ${config.betModes.bonus.cost}× your bet, at ${rtpOf('bonus')} RTP. Every Relay that lands takes every Signal Pack on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Relays ${meter.spinsAdded} spins are added and the collect multiplier rises. Maximum win: ${MAX_WIN} your bet.`,
 					`Enter ${config.betModes.bonus.spins} FREE SPINS directly for ${config.betModes.bonus.cost}× your amount, at ${rtpOf('bonus')} RTP. Every Relay that lands takes every Signal Pack on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Relays ${meter.spinsAdded} spins are added and the collect multiplier rises. Maximum win: ${MAX_WIN} your amount.`,
 				);
 			},
@@ -97,7 +115,7 @@ export const STATIC_SHIFT_BET_MODE_META: Record<string, BetModeData> = {
 				);
 			},
 			get button() {
-				return pick(`BUY ${config.betModes.bonus.cost}×`, `PLAY ${config.betModes.bonus.cost}×`);
+				return pick(gameText('ssBuyButton', { cost: config.betModes.bonus.cost }), `PLAY ${config.betModes.bonus.cost}×`);
 			},
 			get tickerIdle() {
 				return pick('PLACE YOUR BET', 'READY TO PLAY');
@@ -119,11 +137,11 @@ export const STATIC_SHIFT_BET_MODE_META: Record<string, BetModeData> = {
 		assets: { ...emptyAssets, dialogImage: cardArt('superbonus') },
 		text: {
 			get title() {
-				return pick('BUY SUPER FREE SPINS', 'SUPER FREE SPINS');
+				return pick(english() ? 'BUY SUPER FREE SPINS' : gameText('ssSuperSpins'), 'SUPER FREE SPINS');
 			},
 			get dialog() {
 				return pick(
-					`Buy entry into ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your bet, at ${rtpOf('superbonus')} RTP. The Relay meter opens at ${firstRung}, so every collection is already ×${firstMult} from the first spin. Maximum win: ${MAX_WIN} your bet.`,
+					!english() ? buyDialog('superbonus') : `Buy entry into ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your bet, at ${rtpOf('superbonus')} RTP. The Relay meter opens at ${firstRung}, so every collection is already ×${firstMult} from the first spin. Maximum win: ${MAX_WIN} your bet.`,
 					`Enter ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your amount, at ${rtpOf('superbonus')} RTP. The Relay meter opens at ${firstRung}, so every collection is already ×${firstMult} from the first spin. Maximum win: ${MAX_WIN} your amount.`,
 				);
 			},
@@ -134,7 +152,7 @@ export const STATIC_SHIFT_BET_MODE_META: Record<string, BetModeData> = {
 				);
 			},
 			get button() {
-				return pick(`BUY ${config.betModes.superbonus.cost}×`, `PLAY ${config.betModes.superbonus.cost}×`);
+				return pick(gameText('ssBuyButton', { cost: config.betModes.superbonus.cost }), `PLAY ${config.betModes.superbonus.cost}×`);
 			},
 			get tickerIdle() {
 				return pick('PLACE YOUR BET', 'READY TO PLAY');

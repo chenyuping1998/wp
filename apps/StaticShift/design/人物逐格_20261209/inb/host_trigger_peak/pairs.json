@@ -1,0 +1,11 @@
+{
+ "frames": "/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/\u4eba\u7269\u9010\u683c_20261209/frames/host_trigger",
+ "pairs": {
+  "htp_f4_m_f4_f5": {
+   "a": "f4",
+   "b": "m_f4_f5",
+   "layout": "cols",
+   "mid": "m_f4_m_f4_f5"
+  }
+ }
+}

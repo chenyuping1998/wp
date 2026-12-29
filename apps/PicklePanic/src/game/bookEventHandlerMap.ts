@@ -222,12 +222,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// It runs during the 3s bell hold, which is the only stretch of the trigger
 		// long enough to watch him do it; the animation is 2.68s and fits.
 		eventEmitter.broadcast({ type: 'mascotChestBeat' });
-		await waitForTimeout(3000);
+		// 12-06 (Sumo Monkey's 11-26 review fix, "Board/symbol animations could be improved"; diag: 13.9 s from the
+		// press to the intro card against Sumo's 8.8): this held 3 s on the burst alone, then played the Scatters'
+		// move three times, with the board standing still in between. Now the Scatters pop at once, the frame takes
+		// the hit, and a second pass follows with the burst while he finishes the chest beat: about 3 s, not 7.
+		eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 1.2 });
+		await animateSymbols({ positions: bookEvent.positions });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		// Three passes of the scatter shake — extended trigger celebration
 		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
 		await animateSymbols({ positions: bookEvent.positions });
 		// (sfx_superfreespin is the shutter's own — it played here too, twice on
 		// the same frame)
@@ -396,6 +398,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			type: 'transition',
 			cover: () => {
 				stateGame.gameType = 'basegame';
+				// 12-29 (Static Shift 12-28): the diner's own bed comes back with the diner. winLevelSoundsStop above still
+				// sees the feature scene, so the free-spin track used to play on in the base game until the next win.
+				eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_main' });
 			},
 		});
 		await eventEmitter.broadcastAsync({ type: 'uiShow' });
@@ -425,6 +430,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		if (stateGame.gameType !== 'basegame') {
 			stateGame.gameType = 'basegame';
+			eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_main' });
 		}
 	},
 	wincap: async (bookEvent: BookEventOfType<'wincap'>) => {

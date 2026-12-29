@@ -57,11 +57,11 @@ export const fitInk = (i: Ink, w: number, h: number) => Math.min(1, w / Math.max
 /** clean fields on the art: centre (cx, cy) and size (w, h) as fractions of the sprite's drawn width / height */
 export const PLATE_FIELDS = {
 	/** base-game prize ore: the cream label inside the gold coin */
-	orePrize: { cx: 0, cy: -0.019, w: 0.56, h: 0.42 },
+	orePrize: { cx: 0, cy: -0.012, w: 0.55, h: 0.378 },
 	/** gold-nugget WILD: the blank banner across the bottom of the coin */
-	wildBanner: { cx: -0.008, cy: 0.367, w: 0.42, h: 0.111 },
+	wildBanner: { cx: -0.006, cy: 0.223, w: 0.5, h: 0.105 },
 	/** dynamite scatter: the red ribbon's flat middle */
-	scatterRibbon: { cx: 0, cy: 0.25, w: 0.5, h: 0.14 },
+	scatterRibbon: { cx: 0, cy: 0.272, w: 0.46, h: 0.146 },
 	/** BONUS lower coins (bronze / silver / gold): the cream label */
 	bonusCoin: { cx: 0, cy: -0.014, w: 0.54, h: 0.385 },
 } as const;

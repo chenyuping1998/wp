@@ -4,7 +4,7 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { SECOND } from 'constants-shared/time';
 
-	import { BlurFilter } from 'pixi.js';
+	import { BlurFilter, ColorMatrixFilter } from 'pixi.js';
 	import { EnablePixiExtension } from 'components-pixi';
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
@@ -58,7 +58,11 @@
 	const BLUR_BASE = 0;
 	const BLUR_FEATURE = 0;
 	const blur = new BlurFilter({ strength: BLUR_BASE, quality: 3 });
-	const backgroundBlur = [blur];
+	// 12-09 (Sumo Monkey's quiet plates): a third of the colour out of the room, so the board and the cast are the
+	// only saturated things on screen (Background.svelte lifts it toward paper)
+	const quiet = new ColorMatrixFilter();
+	quiet.saturate(-0.32);
+	const backgroundBlur = [blur, quiet];
 	const blurTarget = $derived(context.stateGame.gameType === 'freegame' ? BLUR_FEATURE : BLUR_BASE);
 	const blurTween = new Tween(BLUR_BASE, { duration: SECOND, easing: cubicInOut });
 	$effect(() => {

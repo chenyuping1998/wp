@@ -1095,8 +1095,11 @@
 			linear-gradient(#efeadc, #efeadc) center / calc(100% - 28px) calc(100% - 28px) no-repeat !important;
 		background-origin: border-box !important;
 		background-clip: border-box !important;
-		box-shadow: none !important;
-		filter: drop-shadow(0 10px 16px rgba(20, 18, 16, 0.5));
+		/* 12-06: was filter: drop-shadow on the panel itself — a filter on a scrolling 3,400 px rules panel is an
+		   offscreen pass over the whole panel on WebKit (iPhone 12 crash on opening the rules). The frame's outer
+		   edge is a plain rectangle, so a box-shadow draws the same shadow. */
+		box-shadow: 0 10px 16px rgba(20, 18, 16, 0.5) !important;
+		filter: none !important;
 	}
 	@media (max-width: 520px), (max-height: 520px) {
 		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),

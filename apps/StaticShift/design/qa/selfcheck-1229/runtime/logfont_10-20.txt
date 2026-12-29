@@ -1,0 +1,88 @@
+font_vi_1000452 1000x452: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_vi_390844 390x844: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_vi_400225 400x225: 11 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_vi_err 400x225: 3 records, 0 to look at, errors 5, lingui 0, external 2
+    ! error TypeError: Failed to fetch
+    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=100000
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&session
+font_vi_replay 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+font_ar_1000452 1000x452: 11 records, 3 to look at, errors 4, lingui 0, external 0
+    list eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Permanent Marker":["الرهان","الرهان الأساسي $1.00","مرّر لعرض المزيد","تم"],"Anton":["$1.00","$0.10","$0.20","$0.50","$1.00","$2.00","$5.00","$10.00","$20.00","$50.00","$100.00"]}}
+    buy eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Archivo":["STATIC SHIFT · اختر بث","●ON AIR","●","الرهان الأساسي","$1.00","الاستوديو / 01","عدّاد المرحّلات يبدأ ف","10 دورات مجانية","4 / 8 / 12 مرحّلات: +1","مضاعف التكلفة","$100.00","السطح /
+    confirm_font eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Permanent Marker":["دورات مجانية"],"Archivo":["ادخل دورات مجانية مباش","$100.00","تأكيد"]}}
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_ar_390844 390x844: 11 records, 3 to look at, errors 4, lingui 0, external 0
+    list eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Permanent Marker":["الرهان","الرهان الأساسي $1.00","مرّر لعرض المزيد","تم"],"Anton":["$1.00","$0.10","$0.20","$0.50","$1.00","$2.00","$5.00","$10.00","$20.00","$50.00","$100.00"]}}
+    buy eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Archivo":["STATIC SHIFT · اختر بث","●ON AIR","●","الرهان الأساسي","$1.00","الاستوديو / 01","عدّاد المرحّلات يبدأ ف","10 دورات مجانية","4 / 8 / 12 مرحّلات: +1","مضاعف التكلفة","$100.00","السطح /
+    confirm_font eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Permanent Marker":["دورات مجانية"],"Archivo":["ادخل دورات مجانية مباش","$100.00","تأكيد"]}}
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_ar_400225 400x225: 11 records, 3 to look at, errors 4, lingui 0, external 0
+    list eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Permanent Marker":["الرهان","مرّر لعرض المزيد","تم"],"Anton":["$0.10","$0.20","$0.50","$1.00","$2.00","$5.00","$10.00","$20.00","$50.00","$100.00"]}}
+    buy eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Permanent Marker":["شراء المكافأة","دورات مجانية","شراء 100× $100.00","دورات مجانية سوبر","شراء 150× $150.00"],"Archivo":["الرهان الأساسي","$1.00","10 دورات مجانية","4 / 8 / 12 مرحّلات: +1","$1
+    confirm_font eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Arial":["×"],"Permanent Marker":["دورات مجانية"],"Archivo":["ادخل دورات مجانية مباش","$100.00","تأكيد"]}}
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)
+    at http://127.0.0.1:51246/games/studio/game-slug/
+font_ar_err 400x225: 3 records, 1 to look at, errors 5, lingui 0, external 2
+    err eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Permanent Marker":["تعذّر الاتصال"],"Archivo":["تعذّر على اللعبة الاتص","إعادة التحميل"]}}
+    ! error TypeError: Failed to fetch
+    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=100000
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&session
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&session
+font_ar_replay 1000x452: 3 records, 1 to look at, errors 5, lingui 0, external 0
+    card eval {"ok":false,"root":"\"Permanent Marker\", ","fams":{"Archivo":["إعادة","الوضع","دورات مجانية سوبر","الرهان الأساسي","€5.00","مضاعف التكلفة","150x","إجمالي تكلفة الرهان","€750.00","مضاعف الدفع","1.9x","إجمالي الربح","€9.50","هذه إعادة لجولة رهان س"],"Permanent 
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+requests the package could not answer: 0

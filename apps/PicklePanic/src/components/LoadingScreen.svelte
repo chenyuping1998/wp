@@ -172,7 +172,6 @@
 			const h = context.stateLayoutDerived.canvasSizes().height;
 			g.clear();
 			g.rect(0, 0, w, h).fill({ color: 0x171c1a, alpha: 0.58 });
-			g.rect(0, h * 0.72, w, h * 0.28).fill({ color: 0x171c1a, alpha: 0.22 });
 		}}
 	/>
 	<MainContainer>

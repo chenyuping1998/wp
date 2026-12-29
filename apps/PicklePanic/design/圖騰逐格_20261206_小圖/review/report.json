@@ -1,0 +1,532 @@
+{
+ "L1": {
+  "aa": {
+   "rect": [
+    62,
+    52,
+    442,
+    400
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.6267,
+     "scale_own": 0.6267,
+     "h_rel": 0.801
+    },
+    "3": {
+     "scale_sheet": 0.6267,
+     "scale_own": 0.6289,
+     "h_rel": 1.039
+    },
+    "4": {
+     "scale_sheet": 0.6267,
+     "scale_own": 0.5544,
+     "h_rel": 1.17
+    },
+    "5": {
+     "scale_sheet": 0.6708,
+     "scale_own": 0.6708,
+     "h_rel": 0.986
+    },
+    "6": {
+     "scale_sheet": 0.6708,
+     "scale_own": 0.662,
+     "h_rel": 0.904
+    },
+    "7": {
+     "scale_sheet": 0.6708,
+     "scale_own": 0.6771,
+     "h_rel": 0.986
+    }
+   }
+  },
+  "bb": {
+   "rect": [
+    64,
+    52,
+    436,
+    400
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.6217,
+     "scale_own": 0.6217,
+     "h_rel": 0.837
+    },
+    "3": {
+     "scale_sheet": 0.6217,
+     "scale_own": 0.6141,
+     "h_rel": 1.046
+    },
+    "4": {
+     "scale_sheet": 0.6217,
+     "scale_own": 0.5418,
+     "h_rel": 1.17
+    },
+    "5": {
+     "scale_sheet": 0.6321,
+     "scale_own": 0.6263,
+     "h_rel": 1.007
+    },
+    "6": {
+     "scale_sheet": 0.6321,
+     "scale_own": 0.6321,
+     "h_rel": 0.897
+    },
+    "7": {
+     "scale_sheet": 0.6321,
+     "scale_own": 0.6428,
+     "h_rel": 0.989
+    }
+   }
+  },
+  "picked": "aa",
+  "rect_art_px": [
+   62,
+   52,
+   442,
+   400
+  ],
+  "working_canvas_edge_alpha": 0,
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ },
+ "L2": {
+  "aa": {
+   "rect": [
+    102,
+    58,
+    432,
+    420
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.5817,
+     "scale_own": 0.6013,
+     "h_rel": 0.837
+    },
+    "3": {
+     "scale_sheet": 0.5817,
+     "scale_own": 0.5621,
+     "h_rel": 1.14
+    },
+    "4": {
+     "scale_sheet": 0.5817,
+     "scale_own": 0.4917,
+     "h_rel": 1.342
+    },
+    "5": {
+     "scale_sheet": 0.5878,
+     "scale_own": 0.5871,
+     "h_rel": 0.992
+    },
+    "6": {
+     "scale_sheet": 0.5878,
+     "scale_own": 0.5975,
+     "h_rel": 0.879
+    },
+    "7": {
+     "scale_sheet": 0.5878,
+     "scale_own": 0.5878,
+     "h_rel": 0.988
+    }
+   }
+  },
+  "bb": {
+   "rect": [
+    100,
+    60,
+    426,
+    394
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.549,
+     "scale_own": 0.5634,
+     "h_rel": 0.837
+    },
+    "3": {
+     "scale_sheet": 0.549,
+     "scale_own": 0.5346,
+     "h_rel": 1.152
+    },
+    "4": {
+     "scale_sheet": 0.549,
+     "scale_own": 0.4881,
+     "h_rel": 1.233
+    },
+    "5": {
+     "scale_sheet": 0.5956,
+     "scale_own": 0.593,
+     "h_rel": 1.093
+    },
+    "6": {
+     "scale_sheet": 0.5956,
+     "scale_own": 0.6045,
+     "h_rel": 0.864
+    },
+    "7": {
+     "scale_sheet": 0.5956,
+     "scale_own": 0.5956,
+     "h_rel": 0.961
+    }
+   }
+  },
+  "picked": "aa",
+  "rect_art_px": [
+   102,
+   58,
+   432,
+   420
+  ],
+  "working_canvas_edge_alpha": 0,
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ },
+ "L3": {
+  "aa": {
+   "rect": [
+    82,
+    68,
+    446,
+    408
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.6002,
+     "scale_own": 0.6002,
+     "h_rel": 0.943
+    },
+    "3": {
+     "scale_sheet": 0.6002,
+     "scale_own": 0.7261,
+     "h_rel": 1.018
+    },
+    "4": {
+     "scale_sheet": 0.6002,
+     "scale_own": 0.5262,
+     "h_rel": 1.154
+    },
+    "5": {
+     "scale_sheet": 0.6259,
+     "scale_own": 0.6247,
+     "h_rel": 1.068
+    },
+    "6": {
+     "scale_sheet": 0.6259,
+     "scale_own": 0.6274,
+     "h_rel": 0.946
+    },
+    "7": {
+     "scale_sheet": 0.6259,
+     "scale_own": 0.6272,
+     "h_rel": 0.993
+    }
+   }
+  },
+  "bb": {
+   "rect": [
+    84,
+    68,
+    428,
+    408
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.5986,
+     "scale_own": 0.5986,
+     "h_rel": 0.961
+    },
+    "3": {
+     "scale_sheet": 0.5986,
+     "scale_own": 0.7628,
+     "h_rel": 1.065
+    },
+    "4": {
+     "scale_sheet": 0.5986,
+     "scale_own": 0.5335,
+     "h_rel": 1.154
+    },
+    "5": {
+     "scale_sheet": 0.6282,
+     "scale_own": 0.6275,
+     "h_rel": 1.054
+    },
+    "6": {
+     "scale_sheet": 0.6282,
+     "scale_own": 0.6481,
+     "h_rel": 0.946
+    },
+    "7": {
+     "scale_sheet": 0.6282,
+     "scale_own": 0.6289,
+     "h_rel": 0.989
+    }
+   }
+  },
+  "picked": "aa",
+  "rect_art_px": [
+   82,
+   68,
+   446,
+   408
+  ],
+  "working_canvas_edge_alpha": 0,
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ },
+ "L4": {
+  "aa": {
+   "rect": [
+    84,
+    32,
+    398,
+    420
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.5729,
+     "scale_own": 0.5788,
+     "h_rel": 0.872
+    },
+    "3": {
+     "scale_sheet": 0.5729,
+     "scale_own": 0.5671,
+     "h_rel": 1.07
+    },
+    "4": {
+     "scale_sheet": 0.5729,
+     "scale_own": 0.4719,
+     "h_rel": 1.242
+    },
+    "5": {
+     "scale_sheet": 0.5781,
+     "scale_own": 0.5784,
+     "h_rel": 0.983
+    },
+    "6": {
+     "scale_sheet": 0.5781,
+     "scale_own": 0.5714,
+     "h_rel": 0.903
+    },
+    "7": {
+     "scale_sheet": 0.5781,
+     "scale_own": 0.5781,
+     "h_rel": 0.983
+    }
+   }
+  },
+  "bb": {
+   "rect": [
+    102,
+    52,
+    436,
+    420
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.5955,
+     "scale_own": 0.6049,
+     "h_rel": 0.879
+    },
+    "3": {
+     "scale_sheet": 0.5955,
+     "scale_own": 0.5861,
+     "h_rel": 1.124
+    },
+    "4": {
+     "scale_sheet": 0.5955,
+     "scale_own": 0.5131,
+     "h_rel": 1.178
+    },
+    "5": {
+     "scale_sheet": 0.5841,
+     "scale_own": 0.5842,
+     "h_rel": 0.997
+    },
+    "6": {
+     "scale_sheet": 0.5841,
+     "scale_own": 0.5777,
+     "h_rel": 0.923
+    },
+    "7": {
+     "scale_sheet": 0.5841,
+     "scale_own": 0.5841,
+     "h_rel": 0.997
+    }
+   }
+  },
+  "picked": "aa",
+  "rect_art_px": [
+   84,
+   32,
+   398,
+   420
+  ],
+  "working_canvas_edge_alpha": 0,
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ },
+ "L5": {
+  "aa": {
+   "rect": [
+    76,
+    28,
+    512,
+    436
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.7823,
+     "scale_own": 0.7878,
+     "h_rel": 1.06
+    },
+    "3": {
+     "scale_sheet": 0.7823,
+     "scale_own": 0.7768,
+     "h_rel": 1.376
+    },
+    "4": {
+     "scale_sheet": 0.7823,
+     "scale_own": 0.7017,
+     "h_rel": 1.462
+    },
+    "5": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6738,
+     "h_rel": 0.996
+    },
+    "6": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6931,
+     "h_rel": 0.868
+    },
+    "7": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6727,
+     "h_rel": 0.987
+    }
+   }
+  },
+  "bb": {
+   "rect": [
+    74,
+    84,
+    480,
+    402
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.7096,
+     "h_rel": 0.855
+    },
+    "3": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.6961,
+     "h_rel": 1.145
+    },
+    "4": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.6066,
+     "h_rel": 1.235
+    },
+    "5": {
+     "scale_sheet": 0.8473,
+     "scale_own": 0.8426,
+     "h_rel": 1.226
+    },
+    "6": {
+     "scale_sheet": 0.8473,
+     "scale_own": 0.8789,
+     "h_rel": 1.068
+    },
+    "7": {
+     "scale_sheet": 0.8473,
+     "scale_own": 0.8473,
+     "h_rel": 1.218
+    }
+   }
+  },
+  "ba": {
+   "rect": [
+    84,
+    96,
+    446,
+    402
+   ],
+   "info": {
+    "2": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.7096,
+     "h_rel": 0.855
+    },
+    "3": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.6961,
+     "h_rel": 1.145
+    },
+    "4": {
+     "scale_sheet": 0.7028,
+     "scale_own": 0.6066,
+     "h_rel": 1.235
+    },
+    "5": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6738,
+     "h_rel": 0.996
+    },
+    "6": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6931,
+     "h_rel": 0.868
+    },
+    "7": {
+     "scale_sheet": 0.6738,
+     "scale_own": 0.6727,
+     "h_rel": 0.987
+    }
+   }
+  },
+  "picked": "ba",
+  "rect_art_px": [
+   84,
+   96,
+   446,
+   402
+  ],
+  "working_canvas_edge_alpha": 0,
+  "edge_alpha_max": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ }
+}

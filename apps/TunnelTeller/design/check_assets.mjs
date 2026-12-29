@@ -25,8 +25,8 @@ for (const file of scan(srcRoot)) {
 	for (const m of text.matchAll(/art\(\s*'(tt[A-Za-z0-9]+)'\s*\)|['"](tt[A-Z][A-Za-z0-9]*)['"]/g)) {
 		const key = m[1] ?? m[2];
 		checked++;
-		if (fs.existsSync(path.join(appRoot, 'static/assets/tunnel', `${key}.png`))) continue;
-		console.log(`  !! missing HTML art: ${path.relative(appRoot,file)} -> static/assets/tunnel/${key}.png`);
+		if (fs.existsSync(path.join(appRoot, 'static/assets/tunnel', `${key}.webp`))) continue;
+		console.log(`  !! missing HTML art: ${path.relative(appRoot,file)} -> static/assets/tunnel/${key}.webp`);
 		missing++;
 	}
 }

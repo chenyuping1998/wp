@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
-	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT, spaced } from '../game/fonts';
 	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
 	import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 	import { FadeContainer } from 'components-pixi';
@@ -158,7 +158,7 @@
 		fontFamily: GAME_FONT,
 		fontSize: TITLE_SIZE,
 		fontWeight: GAME_FONT_WEIGHT,
-		letterSpacing: 6,
+		letterSpacing: spaced(6),
 		fill: TITLE_FILL,
 		stroke: { color: OUTLINE, width: 6, join: 'round' as const },
 		dropShadow: { color: 0xe7aa53, alpha: 1, blur: 0, angle: Math.PI / 2, distance: 3 },
@@ -280,13 +280,13 @@
 			<Text
 				anchor={0.5}
 				y={-34}
-				text={gameText('ssLoadSpec', { rows: rowCount, reels: reelCount, ways: waysCount.toLocaleString(), max: maxWin.toLocaleString() })}
+				text={gameText('ssLoadSpec', { rows: rowCount, reels: reelCount, ways: waysCount.toLocaleString('en-US'), max: maxWin.toLocaleString('en-US') })}
 				style={{
 					fontFamily: BODY_FONT,
 					fontSize: 15,
 					fontWeight: '600',
 					fill: 0xe5e2d6,
-					letterSpacing: 2.5,
+					letterSpacing: spaced(2.5),
 				}}
 			/>
 
@@ -327,7 +327,7 @@
 					// lifted off the previous muted tan, which was dim at 13px against
 					// the dark vignette
 					fill: 0xe5e2d6,
-					letterSpacing: 2,
+					letterSpacing: spaced(2),
 				}}
 			/>
 
@@ -342,7 +342,7 @@
 					fontSize: 13,
 					fontWeight: '600',
 					fill: 0xe5e2d6,
-					letterSpacing: 2,
+					letterSpacing: spaced(2),
 					align: 'center',
 					wordWrap: true,
 					breakWords: true,

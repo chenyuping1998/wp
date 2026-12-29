@@ -1,0 +1,12 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/\u4e2d\u734e\u5149\u8292_20261206/refs/style-H1.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Use reference image 1 only as the style source: clean comic-book ink illustration with confident near-black contours, flat cel colours with one shading tone, a warm amber and cream palette. Draw ONE isolated graphic element centred on a square 1024x1024 canvas: a comic four-pointed sparkle star seen face-on, about 640 pixels tall, with long thin concave points (top and bottom points longer than left and right), filled warm amber (#E7AA53) with a pale cream (#F3E6C4) inner star, outlined in a thick near-black ink line, plus two small separate ink-outlined cream diamond sparks, one at upper right and one at lower left, close to the star. Everything around it is exactly flat magenta #FF00FF. Exclusions: no letters, words, numbers, logos, frames, cards, faces, glow, soft gradients, airbrush, halftone dots, 3D render, shadow, paper texture or noise.
+>>>

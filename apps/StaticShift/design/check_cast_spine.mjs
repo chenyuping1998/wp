@@ -42,7 +42,7 @@ function cropBox(im){
  assert(x1>=0,'empty layer');
  return [Math.max(0,x0-PAD),Math.max(0,y0-PAD),Math.min(im.w,x1+1+PAD),Math.min(im.h,y1+1+PAD)];
 }
-const CLIPS=['idle','idle_fidget','gaze','react_small','gaze_dud','win_big','win_big_loop','win_big_end'];
+const CLIPS=['idle','idle_fidget','gaze','react_small','gaze_dud','win_big','win_big_loop','win_big_end','ready','ready_up'];
 let checked=0;
 for(const who of ['dj','host']){
  const runtime=path.join(root,'static/assets/castSpine43',who);
@@ -70,4 +70,4 @@ for(const who of ['dj','host']){
   checked++;
  }
 }
-console.log(`OK: ${checked} cast drawings (accepted layers) — 交件 = rig images = atlas pixels, rigs current, all 8 clips per figure. Rendered review still required.`);
+console.log(`OK: ${checked} cast drawings (accepted layers) — 交件 = rig images = atlas pixels, rigs current, all ${CLIPS.length} clips per figure. Rendered review still required.`);

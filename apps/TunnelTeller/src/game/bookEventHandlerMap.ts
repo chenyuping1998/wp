@@ -13,8 +13,9 @@ import {
 	resetDynamiteCount,
 	cellKey,
 } from './stateGame.svelte';
-import { fx, fxId, clearFx, pruneFx, panelWait, setBigWinSkip, castHooks, type CastActName, type Point, type Space } from './stateFx.svelte';
+import { fx, fxId, clearFx, pruneFx, panelWait, setBigWinSkip, castHooks, type Burst, type CastActName, type Point, type Space } from './stateFx.svelte';
 import { TIMING, paced, ms } from './refTiming';
+import { ANTICIPATION as A, TURBO_HIGHLIGHT_PACE } from './anticipation';
 import type {
 	BookEvent,
 	BookEventOfType,
@@ -43,10 +44,18 @@ const fly = (space: Space, key: string, from: Point, to: Point, delay: number, d
 	const start = performance.now() + ms(delay);
 	fx.flies = [...fx.flies, { id: fxId(), space, key, label, from, to, start, end: start + ms(duration), size, arc }];
 };
-const burst = (space: Space, at: Point, size: number, duration = 0.5, delay = 0) => {
+type BurstLook = Partial<Pick<Burst, 'key' | 'grow' | 'spin' | 'rise' | 'tint' | 'alpha'>>;
+const burst = (space: Space, at: Point, size: number, duration = 0.5, delay = 0, look: BurstLook = {}) => {
 	const start = performance.now() + ms(delay);
-	fx.bursts = [...fx.bursts, { id: fxId(), space, at, start, end: start + ms(duration), size }];
+	fx.bursts = [...fx.bursts, { id: fxId(), space, at, start, end: start + ms(duration), size, ...look }];
 };
+/** a highlight's length in turbo (house rule A7: the expectation beats keep 0.6-0.8 of their length) */
+const highlight = (seconds: number) => seconds * (stateBet.isTurbo ? TURBO_HIGHLIGHT_PACE : 1);
+/** the bought ore spin (Assay Spin, bet mode buy_coin): it always pays */
+const assaySpin = () => `${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase() === 'BUY_COIN';
+/** an ore turning ×10 or more (B3 12-08): its own pause, stamp and reveal (coinReveal), the payout after its stamp
+ *  (winInfo, v21) and no shrug over it (reveal, v21) */
+const isBigOre = (c: BookEventOfType<'coinReveal'>['coins'][number]) => c.type === 'multiplier' && (c.multiplier ?? 0) >= A.bigOreFrom;
 /** hand the cast a beat (Cast.svelte picks the clip); `throwAt`: when the clip's `throw` should land */
 const castAct = (who: 'basegame' | 'freegame', act: CastActName, seconds: number, throwAt?: number) => {
 	const start = performance.now();
@@ -63,6 +72,8 @@ const cue = (name: string) => eventEmitter.broadcast({ type: 'soundOnce', name }
 let spinPressedAt = 0;
 export const markSpinPressed = () => {
 	spinPressedAt = performance.now();
+	// every hand gets a move from the miner as the reels go (12-07 "Poor animations"; Sumo crouches every spin)
+	castAct('basegame', 'spin', 1.6);
 	if (import.meta.env.DEV) {
 		const trace = (window as unknown as { __TT_TRACE__?: { i: number; type: string; t0: number; t1: number }[] }).__TT_TRACE__;
 		trace?.push({ i: -1, type: 'press', t0: spinPressedAt, t1: spinPressedAt });
@@ -71,8 +82,9 @@ export const markSpinPressed = () => {
 
 // ── one base hand's clock (refTiming.ts base: the beats overlap by start offsets) ──
 // restAt: the reels came to rest; flipStart/flipEnd: the ores' turn; beatsEnd: the
-// last beat before the win presentation (rest, the turn, the sack's forecast, the spark).
-const hand = { restAt: 0, flipStart: 0, flipEnd: 0, beatsEnd: 0 };
+// last beat before the win presentation (rest, the turn, the sack's forecast, the spark); bigOre: this hand turned an
+// ore to ×10 or more (its payout waits for the plate's stamp, winInfo).
+const hand = { restAt: 0, flipStart: 0, flipEnd: 0, beatsEnd: 0, bigOre: false };
 /** the next base hand may start stopToNext after the reels came to rest (actor.ts) */
 export const handRestAt = () => hand.restAt;
 const waitUntil = async (at: number) => {
@@ -187,24 +199,57 @@ const bonusOpenKick = () => {
 /** a coin landing from `at` (ms) seats itself (BonusBoard landY crosses its seat) a quarter into its rebound */
 const coinSeatedAfter = () => 0.25 * paced(T.bonus.coinRebound);
 
+/** a big pile in the BONUS upper row (A1 12-08: silver GOLDS x10-30, gold BULLION x50) */
+export const isBigPile = (name: string | undefined) => !!name && A.bigPiles.includes(name);
+
 /** each coin's upper icon swells and gives its multiplier down; the number pops on the coin.
- *  Silver and gold coins then turn from copper (coinUpgrade). */
+ *  Silver and gold coins then turn from copper (coinUpgrade).
+ *  A1 (12-08): from a big pile the multiplier falls slowly on its paper tag and lands heavily (pileFall, inside the
+ *  wait below: nothing here waits longer), throwing dust off the pile and the coin; the board takes one hit, a red
+ *  stamp slams the multiplier onto the coin and pile_drop sounds as it lands. */
 const giveMultipliers = async (coins: BookEventOfType<'bonusDrop'>['coins']) => {
 	const spacing = paced(T.bonus.giveMultSpacing);
 	const start = performance.now();
+	const fall = paced(A.pileFall);
+	/** a big pile's coin shows its figure as the stamp's ×n lifts off it */
+	const numberAt = new Map<string, number>();
 	coins.forEach((coin, i) => {
 		const delay = i * spacing;
 		const lands = start + ms(delay + T.bonus.giveBeam);
 		given.add(cellKey(coin.reel, coin.row));
 		fx.giving = [...fx.giving, { col: coin.fromReel, start: start + ms(delay) }];
-		fly('bonus', 'ttFxSparkle', upperCell(coin.fromReel), gridCell(coin), delay, T.bonus.giveBeam, 64, `×${coin.multiplier}`);
-		burst('bonus', gridCell(coin), 130, 0.45, delay + T.bonus.giveBeam);
+		const heavy = isBigPile(stateGame.bonus.upper[coin.fromReel]?.name);
+		if (heavy) {
+			const from = upperCell(coin.fromReel);
+			const to = gridCell(coin);
+			const at = start + ms(delay);
+			// (key ttFxSparkle like every multiplier given: Sound.svelte's coin_give lands a take at each such fly's end)
+			fx.flies = [...fx.flies, { id: fxId(), space: 'bonus', key: 'ttFxSparkle', label: `×${coin.multiplier}`, from, to, start: at, end: at + ms(fall), size: 64, heavy: true }];
+			// dust off both sides of the pile as its load tips over, and off the coin as it lands
+			for (const side of [-1, 1]) {
+				burst('bonus', { x: from.x + side * BONUS.cell * 0.36, y: from.y + BONUS.cell * 0.12 }, 58, 0.5, delay, { key: 'ttFxPuff', grow: [0.5, 1.2], rise: 16, alpha: 0.85 });
+				burst('bonus', { x: to.x + side * BONUS.cell * 0.4, y: to.y + BONUS.cell * 0.3 }, 66, 0.55, delay + fall, { key: 'ttFxPuff', grow: [0.45, 1.25], rise: 22, alpha: 0.9 });
+			}
+			burst('bonus', to, 150, 0.5, delay + fall);
+			const stampAt = at + ms(fall);
+			const textEnd = stampAt + ms(highlight(A.pileStampText));
+			fx.stamps = [...fx.stamps, { id: fxId(), space: 'bonus', at: to, start: stampAt, end: stampAt + ms(highlight(A.pileStamp)), textEnd, text: `×${coin.multiplier}`, size: BONUS.cell * 0.92 }];
+			numberAt.set(cellKey(coin.reel, coin.row), textEnd);
+			later(delay + fall, () => {
+				cue('pile_drop');
+				kick(A.pileKick, true);
+			});
+		} else {
+			fly('bonus', 'ttFxSparkle', upperCell(coin.fromReel), gridCell(coin), delay, T.bonus.giveBeam, 64, `×${coin.multiplier}`);
+			burst('bonus', gridCell(coin), 130, 0.45, delay + T.bonus.giveBeam);
+		}
 		const cell = cellAt(coin.reel, coin.row);
 		setCell(coin.reel, coin.row, {
 			name: coinName(coin.coin),
 			multiplier: coin.multiplier,
 			at: cell?.at ?? start,
-			numberAt: lands,
+			// a big pile's figure shows as the stamp lifts off it (inside the waits below: this one and coinUpgrade's)
+			numberAt: numberAt.get(cellKey(coin.reel, coin.row)) ?? lands,
 			upgradeAt: coin.coin === 'bronze' ? undefined : lands + ms(paced(T.bonus.coinRebound)),
 		});
 	});
@@ -240,6 +285,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const since = (performance.now() - spinPressedAt) / 1000;
 		if (spinPressedAt && lead - since > 0.02) await wait(lead - since);
 		stateGame.teaseReels = bookEvent.anticipation.map((a, i) => (a > 0 ? i : -1)).filter((i) => i >= 0);
+		// B2 (12-08): how the tease will end, for the miner's raised hand (Cast.svelte): a spark keeps it up into the
+		// throw (light_fuse follows at once), a third dynamite brings it down quickly for the trigger, a miss lowers it
+		const sparks = bookEvents.some((e) => e.type === 'cloverKey');
+		const triggers = bookEvents.some((e) => e.type === 'freeSpinTrigger');
+		fx.tease = stateGame.teaseReels.length ? { outcome: sparks ? 'spark' : triggers ? 'trigger' : 'miss' } : null;
 		// Two dynamite already down: they glow while the reels after them run on
 		// (a cell only draws its glow once its reel has stopped).
 		if (stateGame.teaseReels.length) {
@@ -256,22 +306,71 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.teaseReels = [];
 		hand.restAt = hand.beatsEnd = performance.now();
 		hand.flipStart = hand.flipEnd = 0;
+		hand.bigOre = false;
 		// the glow stays on into the spark / the trigger; a near miss lets it go, and the
 		// miner shrugs (two dynamite down, no spark to top them up)
 		if (!bookEvents.some((e) => e.type === 'cloverKey' || e.type === 'freeSpinTrigger')) {
 			stateGame.glow = [];
-			if (dynamiteOnBoard().length === config.bonusTrigger - 1) castAct('basegame', 'shrug', 1.2);
+			// B2 (12-08): the slow-stop tease came to nothing - the fuse goes out (the miner's raised stick puffs as his
+			// hand comes down, Cast.svelte), in every mode: the hat tip or the big win below follow it
+			if (fx.tease?.outcome === 'miss') cue('tease_fizzle');
+			// a hand that pays a big win (setWin winLevel 2+, the big-win screen) is no miss to the player: no shrug
+			// before the fanfare. Cast.svelte's celebrate() plays win_big over whatever is on, so a shrug still under
+			// way was cut mid-drawing (Starboard Sweetheart 12-08 QA found it on the same cast code; ported 12-08)
+			const bigWinNext = bookEvents.some((e) => e.type === 'setWin' && (e as BookEventOfType<'setWin'>).winLevel >= 2);
+			// v21 (Stone 12-08): nor over an ore turning ×10 or more this hand (its gold reveal follows) - the hat tip
+			const bigOreNext = bookEvents.some((e) => e.type === 'coinReveal' && (e as BookEventOfType<'coinReveal'>).coins.some(isBigOre));
+			if (dynamiteOnBoard().length === config.bonusTrigger - 1) {
+				// B4 (12-08, Stone: the bought Assay Spin always pays): its near miss never shrugs - the drawn hat tip instead
+				if (assaySpin()) castAct('basegame', 'tip', 1.1);
+				else if (bigWinNext) {
+					// the big win's celebration follows: nothing before it
+				} else if (bigOreNext) castAct('basegame', 'tip', 1.1);
+				else castAct('basegame', 'shrug', 1.2);
+			}
 		}
 	},
 
 	// Every ore flips at once: a gold-nugget WILD or a prize ore (0.5 s).
+	// B3 (12-08): an ore turning ×10 or more hangs nearly edge-on bigOrePause before its face shows; as it opens its
+	// value plate stamps at 1.3× (Symbol.svelte), gold rays flash round it and ore_big_reveal hits - on top of
+	// ore_flip (the turn, all ores at once) and ore_prize (the payout later), which both stay. ×2-9 are as before.
+	// The turn's clock (flipEnd) is not moved: the hang plays inside it. v21 (Stone 12-08): the hand's payout waits
+	// bigOrePayDelay more (winInfo, hand.bigOre) so the stamp is over before the pill shows.
 	coinReveal: async (bookEvent: BookEventOfType<'coinReveal'>, { bookEvents }: BookEventContext) => {
 		const now = performance.now();
+		const hang = paced(A.bigOrePause);
+		const pace = highlight(1);
 		const coins = { ...stateGame.coins };
-		for (const c of bookEvent.coins) coins[cellKey(c.reel, c.row)] = { type: c.type, multiplier: c.multiplier, flippedAt: now };
+		for (const c of bookEvent.coins)
+			coins[cellKey(c.reel, c.row)] = { type: c.type, multiplier: c.multiplier, flippedAt: now, big: isBigOre(c) ? { hang, pace } : undefined };
 		stateGame.coins = coins;
 		castAct('basegame', 'strike', T.base.coinFlip);
 		cue('ore_flip');
+		const big = bookEvent.coins.filter(isBigOre);
+		hand.bigOre = big.length > 0;
+		if (big.length) {
+			// the plate slams down bigOreSlam after the face shows (Symbol.svelte bigOreStamp)
+			const slam = T.base.coinFlip / 2 + hang + A.bigOreSlam * pace;
+			later(slam, () => cue('ore_big_reveal'));
+			for (const c of big) {
+				const at = baseCell(c);
+				// the painted gold ray ring flaring out round the ore (its hole keeps the ore itself clear)
+				burst('base', at, SYMBOL_SIZE * 2.7, 0.6 * pace, slam, { key: 'ttBgHalo', grow: [0.62, 1.04], spin: 0.3, alpha: 1 });
+				// three gold glints popping off its rim
+				[
+					[0.42, -0.4, 0],
+					[-0.46, 0.06, 0.06],
+					[0.3, 0.44, 0.11],
+				].forEach(([dx, dy, d]) =>
+					burst('base', { x: at.x + dx * SYMBOL_SIZE, y: at.y + dy * SYMBOL_SIZE }, SYMBOL_SIZE * 0.42, 0.42 * pace, slam + d * pace, {
+						key: 'ttFxSparkle',
+						grow: [0.3, 1.1],
+						spin: 0.8,
+					}),
+				);
+			}
+		}
 		hand.flipStart = now;
 		hand.flipEnd = now + ms(T.base.coinFlip);
 		await waitUntil(hand.flipEnd);
@@ -354,7 +453,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// orePrizeAfterFlip after the turn. Each presentation is symbolAnim: the score and the
 		// lines for closeScoreAndLine, then the winning cells keep their frames for
 		// postPlayAnimationForScoreLine. The bar's WIN counts up as each one is said.
-		await waitUntil(hand.beatsEnd + ms(lines.length ? paced(T.base.preLineWait) : T.base.orePrizeAfterFlip));
+		// v21 (B3, Stone 12-08): a hand that turned an ore to ×10+ waits bigOrePayDelay more, its plate's stamp over first.
+		// v22 (Stone 12-09): only when the ore prize is said on its own; line wins already start preLineWait after the
+		// turn (0.90 s; turbo 0.80 s), after the stamp has settled (0.80 s; turbo 0.66 s), so they keep their v20 time.
+		const pause = hand.bigOre && !lines.length ? paced(A.bigOrePayDelay) : 0;
+		await waitUntil(hand.beatsEnd + ms((lines.length ? paced(T.base.preLineWait) : T.base.orePrizeAfterFlip) + pause));
 		let said = 0;
 		const present = async (positions: Position[], show: () => void, hide: () => void, amount: number) => {
 			stateGame.winLit = _.uniq([...(stateGame.winLit ?? []), ...positions.map((p) => cellKey(p.reel, p.row))]);
@@ -444,11 +547,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.winLit = null;
 		restWinCells();
 		stateGame.glow = bookEvent.positions.map((p) => ({ ...p }));
+		stateGame.winLit = bookEvent.positions.map((p) => cellKey(p.reel, p.row)); // the rest of the board darkens
+		fx.triggerAt = performance.now();
 		kick(KICK.trigger, true);
 		castAct('basegame', 'trigger', T.entry.glow);
 		cue('bonus_trigger');
 		await wait(T.entry.glow);
 		stateGame.glow = [];
+		stateGame.winLit = null;
+		fx.triggerAt = null;
 		// the bar fades out inside the 0.7 s before the panel, not after it
 		const hidden = eventEmitter.broadcastAsync({ type: 'uiHide' });
 		await wait(T.entry.toPanel);
@@ -471,10 +578,34 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 	bonusRespins: async (bookEvent: BookEventOfType<'bonusRespins'>, { bookEvents }: BookEventContext) => {
 		const b = stateGame.bonus;
+		const before = b.respins;
+		if (!roundStartPending && before <= 1 && bookEvent.respins > before) {
+			// B1 (12-08): rescued with 1 or 0 left - the three lamps light one by one (BonusBoard.svelte), a rising chime
+			// each, sparks and a small hit on the third. The one beat of the anticipation round that adds time (3 steps).
+			const step = paced(A.rescueStep);
+			const start = performance.now();
+			fx.rescue = { start, from: before, step: ms(step) };
+			later(step, () => fx.rescue?.start === start && cue('respin_rescue_1'));
+			later(step * 2, () => fx.rescue?.start === start && cue('respin_rescue_2'));
+			later(step * 3, () => {
+				if (fx.rescue?.start !== start) return;
+				cue('respin_rescue_3');
+				kick(A.rescueKick, true);
+			});
+			b.respins = bookEvent.respins;
+			b.total = bookEvent.totalMultiplier;
+			await wait(step * 3);
+			return;
+		}
 		b.respins = bookEvent.respins;
 		b.total = bookEvent.totalMultiplier;
-		if (!roundStartPending) return; // the reset to 3 after a drop / a sack / the teller
+		if (!roundStartPending) return; // the reset to 3 after a drop / a sack / the teller (from 2 left: quiet, as before)
 		roundStartPending = false;
+		// B1 (12-08): the last respin (0 left) starts - a heartbeat, the dark lamps blink once, the count stays red
+		if (bookEvent.respins === 0) {
+			fx.lastSpinAt = performance.now();
+			cue('respin_heartbeat');
+		}
 		// The upper row has stopped. The lower grid's open cells spin on and stop column by column
 		// (lowerSpinAfterUpper); a cell that takes a coin this round stops on a blank coin (with the
 		// rebound). The columns that bring nothing this round dim meanwhile (dimAfterUpper).
@@ -599,8 +730,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		}
 		const n = bookEvent.collected.length;
 		const spacing = n > 1 ? Math.min(T.bonus.potFlySpacing, 0.8 / (n - 1)) : 0;
-		// the coins leave on her palm's `throw`, collectorReach into the beat (the last one is
-		// in by 0.2 + 0.8 + 0.4 = 1.4 s of the 1.5)
+		// the coins leave collectorReach into the beat (the last one is in by 0.2 + 0.8 + 0.4 = 1.4 s of the 1.5); her
+		// hand reaches out from rest as the beat starts (Cast.svelte point: her quick reach, palm out ~0.08 s after)
 		const start = performance.now() + ms(T.bonus.collectorReach);
 		const before = cellAt(p.reel, p.row)?.multiplier ?? 0;
 		const steps: { at: number; value: number }[] = [];
@@ -612,7 +743,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			steps.push({ at: start + ms(delay + T.bonus.potFly), value });
 		});
 		setCell(p.reel, p.row, { name: 'TELLER', multiplier: before, steps });
-		castAct('freegame', 'collect', T.bonus.collectorCollect, start);
+		// v22 (Stone 12-09): an empty collect (collected: []) keeps her at rest - no reach for coins that are not coming
+		if (n > 0) castAct('freegame', 'collect', T.bonus.collectorCollect, start);
 		cue('teller_collect');
 		await wait(T.bonus.collectorCollect);
 		// land on the maths' own figures, not the running sum shown for the count
@@ -762,6 +894,8 @@ const bonusRound = async (bookEvent: BookEventReveal) => {
 	b.dim = b.dim.map(() => false);
 	let start = performance.now();
 	fx.upperSlide = { phase: 'out', start, end: start + ms(T.bonus.upperOut) };
+	// the teller presents every round (12-07: she stood still between her collects and stamps)
+	castAct('freegame', 'respin', T.bonus.upperOut + T.bonus.upperSwitch + T.bonus.upperIn);
 	cue('upper_out');
 	await wait(T.bonus.upperOut);
 	applyBonusReveal(bookEvent.board, true);

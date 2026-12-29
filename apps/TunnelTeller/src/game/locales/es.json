@@ -80,6 +80,7 @@
   "controlTurbo": "Acorta las presentaciones de carretes y victorias, conservando las revelaciones de funciones.",
   "upDown": "Arriba / abajo",
   "controlStake": "Cambia la {bet} entre los niveles disponibles.",
+  "controlBetBox": "Muestra la {bet} de cada ronda. Púlsalo para elegir cualquier nivel de la lista completa.",
   "goldLamp": "Lámpara de oro",
   "pickaxe": "Pico",
   "mineCart": "Vagoneta de mina",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Líneas, sacos y dinamita como de costumbre",
   "resetRespins": "{n} RESPINS, se restablecen a {n} en cada aterrizaje",
   "openDynamite": "Se abre con {n} de dinamita",
+  "introOres": "Al detenerse los carretes, cada mineral se convierte en un WILD de pepita de oro o en un mineral de premio de {min}×–{max}×.",
+  "introSack": "Multiplica cada línea en la que está por 1 + el número de minerales en el tablero.",
+  "introDynamite": "{n} o más dinamitas abren el BONUS: {r} RESPINS, se restablecen a {r} en cada aterrizaje.",
+  "volatility": "VOLATILIDAD",
   "doubleWeights": "Peso doble para los sacos y el Teller",
   "grandWeights": "Sacos y dinamita ×2, Teller ×12",
   "highVolatility": "Máxima volatilidad",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SALDO INSUFICIENTE",
   "ready": "LISTO PARA JUGAR",
   "placeBet": "HAZ TU APUESTA",
-  "goodLuck": "BUENA SUERTE"
+  "goodLuck": "BUENA SUERTE",
+  "errorGeneric": "Algo salió mal. Inténtalo de nuevo."
 }

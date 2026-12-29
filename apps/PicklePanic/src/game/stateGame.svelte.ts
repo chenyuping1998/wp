@@ -66,6 +66,8 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		symbolHeight: SYMBOL_SIZE,
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
+		// ReelStrip.svelte keys its cells by id
+		keepCellsMounted: true,
 		// the stop button cuts a tease short like any other spin
 		getAnticipationIsStoppable: () => true,
 		onReelStopping: () => {

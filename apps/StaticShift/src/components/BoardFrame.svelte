@@ -14,7 +14,7 @@
  import { onMount } from 'svelte';
  import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
  import { getContext } from '../game/context';
- import { GAME_FONT } from '../game/fonts';
+ import { GAME_FONT, spaced } from '../game/fonts';
  import { gameText } from '../game/i18nText';
  import { SYMBOL_SIZE } from '../game/constants';
  import { inkOffsetY } from 'components-ui-pixi/src/inkCenter';
@@ -22,8 +22,8 @@
  const b=$derived(c.stateGameDerived.boardLayout());
  const free=$derived(c.stateGame.gameType==='freegame');
  // the free-spins intro/outro faceplate covers the board; its "1,024 WAYS"
- // label stepped out while one is up; on a phone the free-spins ticket sits
- // above the board, so the label yields there in the free game too
+ // label stepped out while one is up. (12-28: it also left on a phone for the whole free game, from when the ticket
+ // stood on it; the ticket is above the housing since 12-06 and the plate was simply blank.)
  let covered=$state(false);
 
  const SRC={w:1640,h:1400,openX:120,openY:170,plateX:820,plateY:86,plateW:600};
@@ -87,9 +87,9 @@
  <!-- optically centred on the paper: anchor .5 centres pixi's text BOX, whose
       top keeps room for accents, so the capitals sat 3px low on a 1024×576
       screen (ui_center_audit plate(), 2026-11-09) -->
- {@const waysStyle={fontFamily:GAME_FONT,fontSize:Math.min(46,(SRC.plateW-60)/(waysText.length*.62)),fill:0x15191f,letterSpacing:2}}
+ {@const waysStyle={fontFamily:GAME_FONT,fontSize:Math.min(46,(SRC.plateW-60)/(waysText.length*.62)),fill:0x15191f,letterSpacing: spaced(2)}}
  <Text anchor={.5} x={SRC.plateX} y={SRC.plateY-inkOffsetY(waysText,waysStyle)}
-  alpha={covered||c.stateGame.winLitCells||(c.stateLayoutDerived.layoutType()==='portrait'&&free)?0:1}
+  alpha={covered||c.stateGame.winLitCells?0:1}
   text={waysText}
   style={waysStyle}/>
 </Container>

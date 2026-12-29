@@ -1,0 +1,232 @@
+{
+ "measured_at": "2026-12-29T05:53:47.726Z",
+ "frontend": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "size": "1000x452",
+ "results": {
+  "menu": {
+   "verdict": "OK",
+   "plays": [],
+   "errors": []
+  },
+  "round": {
+   "verdict": "OK",
+   "plays": [
+    {
+     "t": 8782,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "auto": {
+   "verdict": "OK",
+   "plays": [],
+   "errors": []
+  },
+  "tap": {
+   "verdict": "OK",
+   "plays": [
+    {
+     "t": 8990,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 14088,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "hold": {
+   "verdict": "OK 8 rounds, 1246 ms apart",
+   "plays": [
+    {
+     "t": 8714,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 10208,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 11418,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 12618,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 13817,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 15018,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 16238,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 17434,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "buy": {
+   "verdict": "OK BASE -> BONUS -> BASE",
+   "plays": [
+    {
+     "t": 9175,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 17275,
+     "mode": "BONUS",
+     "amount": 1000000
+    },
+    {
+     "t": 44871,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "refused": {
+   "verdict": "OK notice after 0.0 s, next round BASE",
+   "plays": [
+    {
+     "t": 9097,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 17229,
+     "mode": "BONUS",
+     "amount": 1000000
+    },
+    {
+     "t": 21142,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "region": {
+   "verdict": "OK",
+   "plays": [],
+   "errors": []
+  },
+  "noturbo": {
+   "verdict": "OK rounds 1678 ms apart (turbo hold: 1246)",
+   "plays": [
+    {
+     "t": 9362,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 11308,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 12950,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 14587,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 16219,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 17853,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 19503,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 21136,
+     "mode": "BASE",
+     "amount": 1000000
+    },
+    {
+     "t": 22785,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "exact": {
+   "verdict": "OK 1.1 x 100, sent BONUS 1100000",
+   "plays": [
+    {
+     "t": 14195,
+     "mode": "BONUS",
+     "amount": 1100000
+    }
+   ],
+   "errors": []
+  },
+  "ended": {
+   "verdict": "OK BASE 1",
+   "plays": [
+    {
+     "t": 9107,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "bare": {
+   "verdict": "OK",
+   "plays": [
+    {
+     "t": 9001,
+     "mode": "BASE",
+     "amount": 1000000
+    }
+   ],
+   "errors": []
+  },
+  "connect": {
+   "verdict": "OK notice on top from the start",
+   "plays": [],
+   "errors": []
+  },
+  "silent": {
+   "verdict": "OK notice on top",
+   "plays": [],
+   "errors": []
+  }
+ },
+ "ok": true
+}

@@ -22,7 +22,7 @@
 	import { waitForTimeout } from 'utils-shared/wait';
 
 	import { Sprite, Text } from 'pixi-svelte';
-	import { GAME_FONT } from '../game/fonts';
+	import { GAME_FONT, spaced } from '../game/fonts';
 	import { inkOffsetY } from 'components-ui-pixi/src/inkCenter';
 	import { gameText } from '../game/i18nText';
 
@@ -285,7 +285,7 @@
 				<!-- ink on the paper plate, like the "1,024 WAYS" it replaces (the
 				     gold fill read pale-on-cream there) -->
 				{@const waysLabel = current.ways===1?gameText('ssWaysWinOne'):gameText('ssWaysWin',{ways:current.ways.toLocaleString('en-US')})}
-				{@const waysStyle = { fontFamily: GAME_FONT, fontWeight: '400' as const, fill: 0x15191f, letterSpacing: 1, fontSize: Math.min(SYMBOL_SIZE * 0.2, (BOARD_SIZES.width * 0.3) / Math.max(1, waysLabel.length * 0.6)) }}
+				{@const waysStyle = { fontFamily: GAME_FONT, fontWeight: '400' as const, fill: 0x15191f, letterSpacing: spaced(1), fontSize: Math.min(SYMBOL_SIZE * 0.2, (BOARD_SIZES.width * 0.3) / Math.max(1, waysLabel.length * 0.6)) }}
 				<!-- ink-centred on the plate like BoardFrame's own label -->
 				<Text
 					text={waysLabel}

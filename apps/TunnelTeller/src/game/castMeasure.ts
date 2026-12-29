@@ -7,7 +7,7 @@ export const CAST_MEASURE = {
 		"sole": -10,
 		"height": 1415.3,
 		"jump": 1798.3,
-		"bodyLeft": 512,
+		"bodyLeft": 504,
 		"bodyRight": 554.9,
 		"reachLeft": 644.1,
 		"reachRight": 554.9,
@@ -35,7 +35,7 @@ export const CAST_MEASURE = {
 			"idle_fidget": {
 				"duration": 2,
 				"events": [],
-				"minX": -512,
+				"minX": -504,
 				"maxX": 481.8,
 				"minY": -11.1,
 				"maxY": 1437.8
@@ -51,12 +51,12 @@ export const CAST_MEASURE = {
 				"minX": -644.1,
 				"maxX": 406.4,
 				"minY": -30.5,
-				"maxY": 1402
+				"maxY": 1411
 			},
 			"react_small": {
 				"duration": 1.100000023841858,
 				"events": [],
-				"minX": -512,
+				"minX": -504,
 				"maxX": 475.1,
 				"minY": -12.7,
 				"maxY": 1444.9
@@ -64,7 +64,7 @@ export const CAST_MEASURE = {
 			"gaze_dud": {
 				"duration": 1.2000000476837158,
 				"events": [],
-				"minX": -474,
+				"minX": -469.1,
 				"maxX": 554.9,
 				"minY": -13.3,
 				"maxY": 1433.3
@@ -110,9 +110,9 @@ export const CAST_MEASURE = {
 		"sole": -8.2,
 		"height": 1414.1,
 		"jump": 1677.3,
-		"bodyLeft": 443,
+		"bodyLeft": 444,
 		"bodyRight": 455.4,
-		"reachLeft": 581,
+		"reachLeft": 578,
 		"reachRight": 455.4,
 		"pointRight": 336.8,
 		"low": -37.1,
@@ -133,7 +133,7 @@ export const CAST_MEASURE = {
 			"idle_fidget": {
 				"duration": 2,
 				"events": [],
-				"minX": -443,
+				"minX": -444,
 				"maxX": 438.9,
 				"minY": -7.2,
 				"maxY": 1408.4
@@ -146,15 +146,15 @@ export const CAST_MEASURE = {
 						"at": 0.62
 					}
 				],
-				"minX": -581,
+				"minX": -578,
 				"maxX": 336.8,
 				"minY": -29.3,
-				"maxY": 1401
+				"maxY": 1400
 			},
 			"react_small": {
 				"duration": 1.100000023841858,
 				"events": [],
-				"minX": -443,
+				"minX": -444,
 				"maxX": 432.9,
 				"minY": -10.3,
 				"maxY": 1418.3

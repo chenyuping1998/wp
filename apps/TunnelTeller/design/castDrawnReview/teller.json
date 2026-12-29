@@ -4,381 +4,381 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 320,
+    "w": 323,
     "h": 704
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.5273,
-    "y": 0.99502
-   },
-   "scale": 2.00312
-  },
-  "tt43d_teller_collect_f3": {
-   "frame": {
-    "x": 322,
-    "y": 0,
-    "w": 338,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.54815,
-    "y": 0.99574
-   },
-   "scale": 1.99704
-  },
-  "tt43d_teller_collect_f4": {
-   "frame": {
-    "x": 662,
-    "y": 0,
-    "w": 448,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.65587,
-    "y": 0.99574
-   },
-   "scale": 1.99777
-  },
-  "tt43d_teller_collect_f5": {
-   "frame": {
-    "x": 1112,
-    "y": 0,
-    "w": 389,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.60283,
+    "x": 0.51703,
     "y": 0.99645
    },
    "scale": 2.0
   },
-  "tt43d_teller_collect_f6": {
+  "tt43d_teller_collect_f3": {
    "frame": {
-    "x": 1503,
+    "x": 325,
     "y": 0,
-    "w": 386,
+    "w": 340,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54185,
+    "y": 0.99644
+   },
+   "scale": 2.00294
+  },
+  "tt43d_teller_collect_f4": {
+   "frame": {
+    "x": 667,
+    "y": 0,
+    "w": 449,
     "h": 704
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.60543,
+    "x": 0.64922,
     "y": 0.99645
    },
-   "scale": 2.00259
+   "scale": 2.0
+  },
+  "tt43d_teller_collect_f5": {
+   "frame": {
+    "x": 1118,
+    "y": 0,
+    "w": 394,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.59823,
+    "y": 0.99644
+   },
+   "scale": 2.00254
+  },
+  "tt43d_teller_collect_f6": {
+   "frame": {
+    "x": 1514,
+    "y": 0,
+    "w": 389,
+    "h": 705
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5964,
+    "y": 0.99645
+   },
+   "scale": 2.0
   },
   "tt43d_teller_collect_f7": {
    "frame": {
-    "x": 1891,
+    "x": 1905,
     "y": 0,
     "w": 332,
-    "h": 706
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.53544,
-    "y": 0.99504
-   },
-   "scale": 1.99699
-  },
-  "tt43d_teller_collect_m_f2_f3": {
-   "frame": {
-    "x": 2225,
-    "y": 0,
-    "w": 336,
-    "h": 703
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.55589,
-    "y": 0.99644
-   },
-   "scale": 1.99702
-  },
-  "tt43d_teller_collect_m_f3_f4": {
-   "frame": {
-    "x": 2563,
-    "y": 0,
-    "w": 392,
-    "h": 703
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.61558,
-    "y": 0.99644
-   },
-   "scale": 1.99745
-  },
-  "tt43d_teller_collect_m_f4_f5": {
-   "frame": {
-    "x": 2957,
-    "y": 0,
-    "w": 382,
     "h": 704
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.59869,
+    "x": 0.53233,
     "y": 0.99645
    },
-   "scale": 2.00262
+   "scale": 2.00301
+  },
+  "tt43d_teller_collect_m_f2_f3": {
+   "frame": {
+    "x": 2239,
+    "y": 0,
+    "w": 340,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54118,
+    "y": 0.99645
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_collect_m_f3_f4": {
+   "frame": {
+    "x": 2581,
+    "y": 0,
+    "w": 397,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.60453,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_collect_m_f4_f5": {
+   "frame": {
+    "x": 2980,
+    "y": 0,
+    "w": 387,
+    "h": 704
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.59173,
+    "y": 0.99645
+   },
+   "scale": 2.0
   },
   "tt43d_teller_collect_m_f5_f6": {
    "frame": {
-    "x": 3341,
+    "x": 3369,
     "y": 0,
+    "w": 368,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.57259,
+    "y": 0.99644
+   },
+   "scale": 2.00272
+  },
+  "tt43d_teller_collect_m_f6_f7": {
+   "frame": {
+    "x": 0,
+    "y": 707,
     "w": 363,
     "h": 705
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.5978,
+    "x": 0.56887,
     "y": 0.99645
    },
    "scale": 2.0
   },
-  "tt43d_teller_collect_m_f6_f7": {
+  "tt43d_teller_collect_m_f7_rest": {
    "frame": {
-    "x": 3706,
-    "y": 0,
-    "w": 360,
+    "x": 365,
+    "y": 707,
+    "w": 323,
+    "h": 705
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51703,
+    "y": 0.99645
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_raise_f2": {
+   "frame": {
+    "x": 690,
+    "y": 707,
+    "w": 300,
     "h": 704
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.5742,
+    "x": 0.54077,
     "y": 0.99645
    },
-   "scale": 2.00278
-  },
-  "tt43d_teller_collect_m_f7_rest": {
-   "frame": {
-    "x": 0,
-    "y": 708,
-    "w": 318,
-    "h": 706
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.53543,
-    "y": 0.99646
-   },
-   "scale": 1.99686
-  },
-  "tt43d_teller_raise_f2": {
-   "frame": {
-    "x": 320,
-    "y": 708,
-    "w": 298,
-    "h": 700
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.5453,
-    "y": 0.99572
-   },
-   "scale": 2.0
+   "scale": 2.00333
   },
   "tt43d_teller_raise_f3": {
    "frame": {
-    "x": 620,
-    "y": 708,
-    "w": 302,
-    "h": 697
+    "x": 992,
+    "y": 707,
+    "w": 305,
+    "h": 699
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.5298,
-    "y": 0.99498
+    "x": 0.53607,
+    "y": 0.99642
    },
    "scale": 2.0
   },
   "tt43d_teller_raise_f4": {
    "frame": {
-    "x": 924,
-    "y": 708,
-    "w": 308,
-    "h": 726
+    "x": 1299,
+    "y": 707,
+    "w": 312,
+    "h": 728
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.52674,
-    "y": 0.99518
-   },
-   "scale": 2.00325
-  },
-  "tt43d_teller_raise_f5": {
-   "frame": {
-    "x": 1234,
-    "y": 708,
-    "w": 316,
-    "h": 677
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.51899,
-    "y": 0.99483
+    "x": 0.53045,
+    "y": 0.99656
    },
    "scale": 2.0
   },
-  "tt43d_teller_raise_f6": {
+  "tt43d_teller_raise_f5": {
    "frame": {
-    "x": 1552,
-    "y": 708,
-    "w": 312,
-    "h": 723
+    "x": 1613,
+    "y": 707,
+    "w": 322,
+    "h": 682
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.52724,
-    "y": 0.99516
+    "x": 0.51938,
+    "y": 0.99634
+   },
+   "scale": 2.00311
+  },
+  "tt43d_teller_raise_f6": {
+   "frame": {
+    "x": 1937,
+    "y": 707,
+    "w": 321,
+    "h": 728
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52025,
+    "y": 0.99657
    },
    "scale": 2.0
   },
   "tt43d_teller_raise_f7": {
    "frame": {
-    "x": 1866,
-    "y": 708,
-    "w": 303,
-    "h": 700
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.52805,
-    "y": 0.995
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_f2_f3": {
-   "frame": {
-    "x": 2171,
-    "y": 708,
-    "w": 300,
-    "h": 698
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.52922,
-    "y": 0.99642
-   },
-   "scale": 1.99667
-  },
-  "tt43d_teller_raise_m_f3_f4": {
-   "frame": {
-    "x": 2473,
-    "y": 708,
-    "w": 304,
-    "h": 696
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.52138,
-    "y": 0.99641
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_f4_f5": {
-   "frame": {
-    "x": 2779,
-    "y": 708,
-    "w": 316,
-    "h": 694
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.50791,
-    "y": 0.9964
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_f5_f6": {
-   "frame": {
-    "x": 3097,
-    "y": 708,
-    "w": 326,
-    "h": 680
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.49847,
-    "y": 0.99632
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_f6_f7": {
-   "frame": {
-    "x": 3425,
-    "y": 708,
-    "w": 322,
-    "h": 696
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.50466,
-    "y": 0.99641
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_f7_rest": {
-   "frame": {
-    "x": 3749,
-    "y": 708,
-    "w": 300,
-    "h": 700
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.52667,
-    "y": 0.99643
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_raise_m_rest_f2": {
-   "frame": {
-    "x": 0,
-    "y": 1436,
-    "w": 291,
+    "x": 2260,
+    "y": 707,
+    "w": 306,
     "h": 702
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.53952,
+    "x": 0.53431,
     "y": 0.99644
    },
    "scale": 2.0
   },
+  "tt43d_teller_raise_m_f2_f3": {
+   "frame": {
+    "x": 2568,
+    "y": 707,
+    "w": 306,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53268,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_raise_m_f3_f4": {
+   "frame": {
+    "x": 2876,
+    "y": 707,
+    "w": 309,
+    "h": 698
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53236,
+    "y": 0.99642
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_raise_m_f4_f5": {
+   "frame": {
+    "x": 3187,
+    "y": 707,
+    "w": 324,
+    "h": 694
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.51468,
+    "y": 0.9964
+   },
+   "scale": 1.99691
+  },
+  "tt43d_teller_raise_m_f5_f6": {
+   "frame": {
+    "x": 3513,
+    "y": 707,
+    "w": 334,
+    "h": 682
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50075,
+    "y": 0.99634
+   },
+   "scale": 2.00299
+  },
+  "tt43d_teller_raise_m_f6_f7": {
+   "frame": {
+    "x": 0,
+    "y": 1437,
+    "w": 329,
+    "h": 694
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.50304,
+    "y": 0.9964
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_raise_m_f7_rest": {
+   "frame": {
+    "x": 331,
+    "y": 1437,
+    "w": 306,
+    "h": 703
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52864,
+    "y": 0.99644
+   },
+   "scale": 1.99673
+  },
+  "tt43d_teller_raise_m_rest_f2": {
+   "frame": {
+    "x": 639,
+    "y": 1437,
+    "w": 298,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.54118,
+    "y": 0.99644
+   },
+   "scale": 1.99664
+  },
   "tt43d_teller_rest": {
    "frame": {
-    "x": 293,
-    "y": 1436,
+    "x": 939,
+    "y": 1437,
     "w": 315,
     "h": 703
    },
@@ -392,165 +392,135 @@
   },
   "tt43d_teller_tip_f2": {
    "frame": {
-    "x": 610,
-    "y": 1436,
-    "w": 322,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.54264,
-    "y": 0.99645
-   },
-   "scale": 2.00311
-  },
-  "tt43d_teller_tip_f3": {
-   "frame": {
-    "x": 934,
-    "y": 1436,
-    "w": 317,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.5205,
-    "y": 0.99574
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_tip_f4": {
-   "frame": {
-    "x": 1253,
-    "y": 1436,
-    "w": 320,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.53208,
-    "y": 0.99574
-   },
-   "scale": 1.99688
-  },
-  "tt43d_teller_tip_f5": {
-   "frame": {
-    "x": 1575,
-    "y": 1436,
+    "x": 1256,
+    "y": 1437,
     "w": 326,
-    "h": 701
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.53446,
-    "y": 0.99501
-   },
-   "scale": 2.00307
-  },
-  "tt43d_teller_tip_f6": {
-   "frame": {
-    "x": 1903,
-    "y": 1436,
-    "w": 374,
-    "h": 700
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.60027,
-    "y": 0.995
-   },
-   "scale": 2.0
-  },
-  "tt43d_teller_tip_f7": {
-   "frame": {
-    "x": 2279,
-    "y": 1436,
-    "w": 330,
-    "h": 704
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.54614,
-    "y": 0.99503
-   },
-   "scale": 2.00303
-  },
-  "tt43d_teller_tip_m_f2_f3": {
-   "frame": {
-    "x": 2611,
-    "y": 1436,
-    "w": 310,
-    "h": 703
-   },
-   "rotated": false,
-   "trimmed": false,
-   "anchor": {
-    "x": 0.54106,
-    "y": 0.99644
-   },
-   "scale": 2.00323
-  },
-  "tt43d_teller_tip_m_f3_f4": {
-   "frame": {
-    "x": 2923,
-    "y": 1436,
-    "w": 320,
     "h": 702
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.53678,
+    "x": 0.52607,
     "y": 0.99644
    },
-   "scale": 1.99688
+   "scale": 2.0
   },
-  "tt43d_teller_tip_m_f4_f5": {
+  "tt43d_teller_tip_f3": {
    "frame": {
-    "x": 3245,
-    "y": 1436,
-    "w": 316,
-    "h": 703
+    "x": 1584,
+    "y": 1437,
+    "w": 317,
+    "h": 702
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.53724,
+    "x": 0.51577,
     "y": 0.99644
    },
-   "scale": 1.99684
+   "scale": 2.0
   },
-  "tt43d_teller_tip_m_f5_f6": {
+  "tt43d_teller_tip_f4": {
    "frame": {
-    "x": 3563,
-    "y": 1436,
-    "w": 326,
+    "x": 1903,
+    "y": 1437,
+    "w": 324,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52396,
+    "y": 0.99644
+   },
+   "scale": 1.99691
+  },
+  "tt43d_teller_tip_f5": {
+   "frame": {
+    "x": 2229,
+    "y": 1437,
+    "w": 328,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52977,
+    "y": 0.99644
+   },
+   "scale": 1.99695
+  },
+  "tt43d_teller_tip_f6": {
+   "frame": {
+    "x": 2559,
+    "y": 1437,
+    "w": 378,
     "h": 701
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.52995,
+    "x": 0.59313,
     "y": 0.99643
    },
-   "scale": 1.99693
+   "scale": 2.00265
   },
-  "tt43d_teller_tip_m_rest_f2": {
+  "tt43d_teller_tip_f7": {
    "frame": {
-    "x": 0,
-    "y": 2142,
-    "w": 322,
-    "h": 703
+    "x": 2939,
+    "y": 1437,
+    "w": 332,
+    "h": 702
    },
    "rotated": false,
    "trimmed": false,
    "anchor": {
-    "x": 0.54658,
+    "x": 0.53544,
+    "y": 0.99644
+   },
+   "scale": 1.99699
+  },
+  "tt43d_teller_tip_m_f3_f4": {
+   "frame": {
+    "x": 3273,
+    "y": 1437,
+    "w": 324,
+    "h": 701
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.5255,
+    "y": 0.99643
+   },
+   "scale": 1.99691
+  },
+  "tt43d_teller_tip_m_f4_f5": {
+   "frame": {
+    "x": 3599,
+    "y": 1437,
+    "w": 322,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.52174,
+    "y": 0.99644
+   },
+   "scale": 2.0
+  },
+  "tt43d_teller_tip_m_f5_f6": {
+   "frame": {
+    "x": 0,
+    "y": 2142,
+    "w": 328,
+    "h": 702
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.53049,
     "y": 0.99644
    },
    "scale": 2.0
@@ -560,7 +530,7 @@
   "image": "teller.png",
   "size": {
    "w": 4096,
-   "h": 2845
+   "h": 2844
   },
   "scale": 1,
   "note": "review only: the game loads the webp files (castDrawnData.ts)"

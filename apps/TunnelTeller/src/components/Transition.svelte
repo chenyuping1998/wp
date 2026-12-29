@@ -1,24 +1,23 @@
 <script lang="ts">
+	import { SMOOTH_MOTION, beatAt, beatPos, jitter, jitterAt, goldKey } from '../game/drawnTime';
 	/**
-	 * The two scene changes, staged like the reference's filmed transitions: one
-	 * continuous camera move with the cast in it, a white-out that hides the scene
-	 * swap, and the destination revealed out of it (TIMING.transition).
+	 * The two scene changes, staged like the reference's filmed transitions (TIMING.transition; the beats are the
+	 * reference's and do not move), drawn frame by frame since 12-14 (Stone: no tweened / generated feel, the
+	 * standard is a hand animator's): hard cuts, effects as drawing sequences on twos and threes, things arrive
+	 * and leave by shape, never by alpha.
 	 *
-	 * Into the BONUS (6.5 s, the scene swaps at 3.25 under the white, the first round
-	 * starts at 4.3): the old miner, close up in the mine, points with his lit fuse;
-	 * the spark leaves it and arcs into the tunnel, the camera rushing in after it;
-	 * the tunnel lights up and blows; white; out of the smoke the camera pulls back
-	 * out of the same tunnel, now opening into the bank vault through the blasted
-	 * wall, and the vault (with the BONUS board) is there.
+	 * Into the BONUS (6.5 s, the scene swaps at 3.25 under the cloud, the first round starts at 4.3): cut to the old
+	 * miner close up in the mine; he points with his lit fuse (three-drawing spark); the spark leaves it (three flight
+	 * drawings) and arcs into the tunnel, the camera rushing in after it; the hit and bloom at the tunnel mouth, the
+	 * smoke front rushing over the camera, the full cloud boiling while its fire dies; the cloud breaks open (five
+	 * drawings) straight onto the live vault, the stage camera pulling back out of the doorway (transitionCamera.ts).
 	 *
-	 * Back to the mine (3.77 s, the swap at 1.5): the teller cheers in the vault while
-	 * gold pours out of the vault door at the camera, the camera pushing into the
-	 * doorway; white; the camera pulls back out of the mine tunnel onto the miner,
-	 * hat off, gold raining round him; a paper fog rolls over and clears onto the
-	 * base board.
+	 * Back to the mine (3.77 s, the swap at 1.5): cut to the teller cheering in the vault while gold (tumbling
+	 * nuggets, flipping coins: six drawings each) pours out of the vault door at the camera, the camera pushing into
+	 * the doorway; the dust gathers, boils and clears; the camera pulls back out of the mine tunnel onto the miner,
+	 * hat off, gold raining round him; the dust gathers once more and clears onto the base board.
 	 *
-	 * Both backgrounds are the scene plates the game stands on (Background.svelte):
-	 * at zoom 1 the film's plate is the game's own, so the reveal has no jump.
+	 * Both backgrounds are the scene plates the game stands on (Background.svelte).
 	 */
 	import { Container, Sprite, Rectangle } from 'pixi-svelte';
 	import { getContext } from '../game/context';
@@ -54,6 +53,14 @@
 	const vaultVanish = $derived(portrait ? on(0.046, 0.645) : on(0.045, 0.585));
 	const vaultFocus = $derived(portrait ? on(0.13, 0.63) : on(0.12, 0.56));
 	const unit = $derived(Math.min(canvas.width, canvas.height));
+	/** the blast cloud (1280x853) covering the screen at any aspect */
+	const wipe = $derived.by(() => {
+		// 12-14: in portrait the landscape drawing is turned a quarter (its left, where the smoke comes from, at the
+		// bottom): a cover fit of the unturned art showed only its middle 27%, which is empty in the clearing drawings
+		const [aw, ah] = portrait ? [853, 1280] : [1280, 853];
+		const s = Math.max(canvas.width / aw, canvas.height / ah) * 1.12;
+		return { w: 1280 * s, h: 853 * s, rotation: portrait ? -Math.PI / 2 : 0 };
+	});
 
 	/** the camera: zoom `z` about screen point `f` (f stays put, so the plate always covers the screen) */
 	const camera = (f: { x: number; y: number }, z: number) => ({ x: f.x * (1 - z), y: f.y * (1 - z), scale: z });
@@ -76,11 +83,13 @@
 		(enter ? first : !first) ? (portrait ? 'ttBgBasePortrait' : 'ttBgBase') : portrait ? 'ttBgBonusPortrait' : 'ttBgBonus',
 	);
 
-	const filmAlpha = $derived(keyed(enter ? E.film : X.film, t));
-	const white = $derived(keyed(enter ? E.white : X.white, t));
-	const fog = $derived(enter ? 0 : keyed(X.fog, t));
+	// 12-14 (hand-drawn pass): the entry film cuts in and out (no dissolve). It ends at the swap, under the
+	// opaque cloud; the smoke then breaks open straight onto the live BONUS scene.
+	const filmAlpha = $derived(enter ? (t >= E.cutIn && t < TIMING.transition.toBonusSwitch ? 1 : 0) : t >= X.cutIn && t < X.filmEnd ? 1 : 0);
 	const shakeAmp = $derived(enter ? keyed(E.shake, t) : 0);
-	const shake = $derived({ x: Math.sin(t * 73) * shakeAmp * unit, y: Math.cos(t * 59) * shakeAmp * unit * 0.7 });
+	// drawn effects are exposed on twos / threes (24 fps base): everything that belongs to a drawing steps with it
+	const beat = (n: number) => beatAt(t, n);
+	// the shake is a new offset per drawing (on twos), not a sine
 
 	// ── the figure in the film: the miner in the mine, the teller in the vault ──
 	const who = $derived<'miner' | 'teller'>(enter ? 'miner' : first ? 'teller' : 'miner');
@@ -136,36 +145,83 @@
 	// path (the drawing's head points 20 degrees above +x), shrinking as it goes in
 	const spark = $derived.by(() => {
 		if (!enter || !thrownFrom || t < E.throwAt || t > E.sparkIn) return null;
-		const p = Math.min(1, (t - E.throwAt) / (E.sparkIn - E.throwAt));
+		// 12-16: placed every frame (12-14: once per drawing, on twos); its three drawings still change on their own
+		const p = Math.min(1, ((SMOOTH_MOTION ? t : beat(2) / 12) - E.throwAt) / (E.sparkIn - E.throwAt));
+		if (p < 0) return null;
 		const q = easeInOut(p);
 		const from = thrownFrom;
 		const to = mineVanish;
-		const mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - canvas.height * 0.25 };
+		// 12-14: the drawn comet is bigger than the old dot: the arc clears his hat (0.25 crossed his face)
+		const mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - canvas.height * 0.36 };
 		const point = (u: number) => ({
 			x: (1 - u) ** 2 * from.x + 2 * (1 - u) * u * mid.x + u * u * to.x,
 			y: (1 - u) ** 2 * from.y + 2 * (1 - u) * u * mid.y + u * u * to.y,
 		});
 		const a = point(Math.max(0, q - 0.02));
 		const b = point(Math.min(1, q + 0.02));
-		const rotation = Math.atan2(b.y - a.y, b.x - a.x) + 0.35;
-		const size = unit * (0.24 - 0.17 * q);
-		return { head: point(q), size, rotation, trail: [0.035, 0.07, 0.105, 0.14, 0.175, 0.21].map((d) => point(Math.max(0, q - d))) };
+		// the three flight drawings point along +x: the comet leaving the fuse, the long smear through the arc, the dying one
+		const rotation = Math.atan2(b.y - a.y, b.x - a.x);
+		const size = unit * (0.3 - 0.2 * q);
+		const frame = p < 0.12 ? 1 : p < 0.82 ? 2 : 3;
+		return { head: point(q), size, rotation, frame };
 	});
 	// the tunnel lighting up before it blows, then the blast at the vanishing point (screen units)
-	const glow = $derived(enter && first ? keyed(E.tunnelGlow, t) : 0);
-	const blastP = $derived(enter && t >= E.blastAt ? Math.min(1, (t - E.blastAt) / E.blastGrow) : 0);
+	// ── the blast, drawn: four growth drawings at the tunnel mouth, then the full-screen cloud boiling on threes
+	// (three drawings), then three drawings of it breaking open onto the vault. No alpha anywhere: smoke arrives and
+	// leaves by shape. ──
 	const blastAt = $derived(toScreen(cam, mineVanish));
-	const debris = Array.from({ length: 12 }, (_, i) => ({ a: i * 2.399 + 0.3, r: 0.75 + (i % 4) * 0.18, s: 0.7 + (i % 3) * 0.35, spin: i % 2 ? 1 : -1 }));
-	// smoke rolling out of the vault doorway as the camera pulls back
-	const puffs = Array.from({ length: 8 }, (_, i) => ({ a: i * 0.785 + 0.2, r: 0.55 + (i % 3) * 0.2, s: 0.9 + (i % 2) * 0.5 }));
-	const puffP = $derived(enter && !first ? Math.min(1, (t - TIMING.transition.toBonusSwitch) / E.smokeClear) : 0);
-	const puffFrom = $derived(toScreen(cam, vaultVanish));
+	/** the five clearing drawings over [from, to): on twos, the last two a frame longer */
+	const CLEAR_SHARE = [2 / 12, 4 / 12, 6 / 12, 9 / 12];
+	const clearing = (from: number, to: number) => {
+		const p = (t - from) / (to - from);
+		return CLEAR_SHARE.findIndex((v) => p < v) < 0 ? 5 : CLEAR_SHARE.findIndex((v) => p < v) + 1;
+	};
+	type Blast = { kind: 'grow'; key: string; w: number; step: number } | { kind: 'rush' | 'full' | 'clear'; key: string; step: number };
+	const blast = $derived.by((): Blast | null => {
+		if (!tr) return null;
+		if (!enter) {
+			// back to the mine: the same dust, without a blast. It gathers (the clearing drawings backwards), boils on
+			// the two drawings before it opens, and clears - once over the swap, once over the film handing back to the board
+			for (const w of [X.dust1, X.dust2]) {
+				if (t < w.gather || t >= w.end) continue;
+				if (t < w.full) return { kind: 'clear', key: `ttFxBlastClear${6 - clearing(w.gather, w.full)}`, step: 300 + clearing(w.gather, w.full) };
+				if (t < w.clear) { const n = Math.floor((t - w.full) * 8 + 1e-6); return { kind: 'full', key: n % 2 ? 'ttFxBlastHold4' : 'ttFxBlastHold5', step: 320 + n }; }
+				return { kind: 'clear', key: `ttFxBlastClear${clearing(w.clear, w.end)}`, step: 340 + clearing(w.clear, w.end) };
+			}
+			return null;
+		}
+		if (t < E.blastAt || t >= E.clearEnd) return null;
+		const f = Math.floor((t - E.blastAt) * 24 + 1e-6); // frames of 24 since the hit
+		// the hit and the first bloom at the tunnel mouth, two frames each
+		if (f < 4) return { kind: 'grow', key: f < 2 ? 'ttFxBlastG1' : 'ttFxBlastG2', w: canvas.width * E.growWidths[f < 2 ? 0 : 1], step: f >> 1 };
+		// the smoke front rushing over the camera (two drawings, two frames each), then the full cloud on threes:
+		// the fire dies through the first three drawings and never comes back; each drawing is the next of one chain
+		const full = Math.floor((t - E.blastFull) * 8 + 1e-6);
+		if (full < 0) return { kind: 'rush', key: f < 6 ? 'ttFxBlastRush1' : 'ttFxBlastRush2', step: f >> 1 };
+		if (t < E.clearAt) return { kind: 'full', key: ['ttFxBlastWipe', 'ttFxBlastHold2', 'ttFxBlastHold3', 'ttFxBlastHold4', 'ttFxBlastHold5'][Math.min(4, full)], step: 10 + Math.min(4, full) };
+		const i = clearing(E.clearAt, E.clearEnd);
+		return { kind: 'clear', key: `ttFxBlastClear${i}`, step: 20 + i };
+	});
+	// while a blast drawing is up the offset changes with the drawing (never in the middle of its exposure)
+	const shakeStep = $derived(blast ? blast.step : beat(2));
+	// 12-16: eased from one drawing's offset to the next every frame (it jumped 12 times a second)
+	const shake = $derived(
+		SMOOTH_MOTION
+			? { x: jitterAt(beatPos(t, 2), 1) * shakeAmp * unit, y: jitterAt(beatPos(t, 2), 2) * shakeAmp * unit * 0.7 }
+			: { x: jitter(shakeStep, 1) * shakeAmp * unit, y: jitter(shakeStep, 2) * shakeAmp * unit * 0.7 },
+	);
+	// the hit is drawn where the tunnel mouth is, kept just inside the frame (the push-in carries the mouth to the edge)
+	const hitAt = $derived({ x: Math.max(blastAt.x, canvas.width * 0.07), y: blastAt.y });
 
-	// gold pouring out of the vault door at the camera (exit, screen units)
-	const pour = Array.from({ length: 30 }, (_, i) => ({ start: 0.1 + i * 0.032, a: i * 2.399, r: 0.35 + (i % 5) * 0.13, spin: (i % 2 ? 1 : -1) * (6 + (i % 4) * 2) }));
+	// ── the gold (exit), drawn: each piece is a tumbling nugget or a flipping coin, six drawings each, shown and
+	// placed on twos (ts); no squashing, no spinning of a still ──
+	// 12-16: the pieces move every frame; goldKey still picks their drawings on twos
+	const ts = $derived(SMOOTH_MOTION ? t : beat(2) / 12);
+	// pouring out of the vault door at the camera (screen units)
+	const pour = Array.from({ length: 30 }, (_, i) => ({ start: 0.1 + i * 0.032, a: i * 2.399, r: 0.35 + (i % 5) * 0.13, tilt: ((i * 7) % 11) * 0.12 - 0.6 }));
 	const pourFrom = $derived(toScreen(cam, vaultVanish));
-	// gold raining round the miner (exit, screen units)
-	const rain = Array.from({ length: 30 }, (_, i) => ({ start: 1.55 + (i % 10) * 0.12 + Math.floor(i / 10) * 0.05, x: ((i * 0.618) % 1) * 0.94 + 0.03, spin: (i % 2 ? 1 : -1) * (5 + (i % 3) * 2), size: 0.07 + (i % 4) * 0.02 }));
+	// raining round the miner (screen units)
+	const rain = Array.from({ length: 30 }, (_, i) => ({ start: 1.55 + (i % 10) * 0.12 + Math.floor(i / 10) * 0.05, x: ((i * 0.618) % 1) * 0.94 + 0.03, tilt: ((i * 5) % 9) * 0.14 - 0.56, size: 0.09 + (i % 4) * 0.025, sway: ((i * 3) % 7) / 7 - 0.5 }));
 </script>
 
 {#if tr}
@@ -183,102 +239,58 @@
 						{/key}
 					{/if}
 					{#if fuse}
-						{@const flicker = 0.75 + 0.5 * Math.abs(Math.sin(clock.now / 45))}
-						<Sprite key="ttSpark" anchor={0.5} x={fuse.x} y={fuse.y} width={unit * 0.11 * flicker} height={unit * 0.11 * flicker} />
+						<Sprite key={`ttFxSparkLoop${(beat(2) % 3) + 1}`} anchor={0.5} x={fuse.x} y={fuse.y} width={unit * 0.17} height={unit * 0.17} />
 					{/if}
 					{#if spark}
-						{#each spark.trail as p, i (i)}
-							<Sprite key="ttFxSparkle" anchor={0.5} x={p.x} y={p.y} width={spark.size * (0.7 - i * 0.09)} height={spark.size * (0.7 - i * 0.09)} alpha={0.85 - i * 0.12} rotation={t * 5 + i} />
-						{/each}
-						<Sprite key="ttSpark" anchor={0.5} x={spark.head.x} y={spark.head.y} width={spark.size * 1.9} height={spark.size} rotation={spark.rotation} />
+						<Sprite key={`ttFxSparkFly${spark.frame}`} anchor={0.5} x={spark.head.x} y={spark.head.y} width={spark.size} height={spark.size} rotation={spark.rotation} />
 					{/if}
-					{#if glow > 0}
-						<Sprite key="ttBurst" anchor={0.5} x={mineVanish.x} y={mineVanish.y} width={unit * 0.35 * (0.6 + glow)} height={unit * 0.35 * (0.6 + glow)} alpha={glow} rotation={t * 2} />
-					{/if}
+					<!-- (12-11: no tunnel glow sprite - Stone chose the painted blast cloud alone for the entry) -->
 				</Container>
 
-				<!-- the blast, out of the tunnel to the whole screen -->
-				{#if blastP > 0 && blastP < 1}
-					{@const grow = easeOutCubic(blastP)}
-					<Sprite key="ttBurst" anchor={0.5} x={blastAt.x} y={blastAt.y} width={unit * (0.4 + grow * 3.2)} height={unit * (0.4 + grow * 3.2)} rotation={blastP * 0.6} />
-					<Sprite key="ttFxBlast" anchor={0.5} x={blastAt.x + (canvas.width / 2 - blastAt.x) * grow * 0.7} y={blastAt.y + (canvas.height / 2 - blastAt.y) * grow * 0.7} width={unit * (0.35 + grow * 1.15) * 1.43} height={unit * (0.35 + grow * 1.15)} rotation={(grow - 0.5) * 0.12} />
-					{#each debris as d, i (i)}
-						<Sprite
-							key="ttFxDebris"
-							anchor={0.5}
-							x={blastAt.x + Math.cos(d.a) * grow * d.r * canvas.width}
-							y={blastAt.y + Math.sin(d.a) * grow * d.r * canvas.height * 0.8}
-							width={unit * 0.06 * d.s * (1 + grow * 3)}
-							height={unit * 0.05 * d.s * (1 + grow * 3)}
-							rotation={d.spin * grow * 4}
-						/>
-					{/each}
-				{/if}
-
-				<!-- smoke rolling out of the doorway the camera pulls back from -->
-				{#if puffP > 0 && puffP < 1}
-					{#each puffs as p, i (i)}
-						{@const go = easeOutCubic(puffP)}
-						<Sprite
-							key="ttFxPuff"
-							anchor={0.5}
-							x={puffFrom.x + Math.cos(p.a) * go * p.r * canvas.width}
-							y={puffFrom.y + Math.sin(p.a) * go * p.r * canvas.height * 0.7}
-							width={unit * 0.4 * p.s * (1 + go * 1.6)}
-							height={unit * 0.4 * p.s * (1 + go * 1.6)}
-							alpha={1 - puffP}
-						/>
-					{/each}
+				<!-- the blast (Stone 12-11: the painted cloud alone, no flat burst / comic puff / bricks; 12-14: drawn frame by
+				     frame). The growth drawings are whole shapes on a clear ground, placed at the tunnel mouth, so no straight
+				     border can show; the full-screen drawings below keep the 12% overscan of `wipe` (shake is 2.2% at most). -->
+				{#if blast?.kind === 'grow'}
+					<Sprite key={blast.key} anchor={0.5} x={hitAt.x} y={hitAt.y} width={(blast.w * 896) / 768} height={(blast.w * 640) / 768} />
 				{/if}
 
 				<!-- exit: gold pouring out of the vault door at the camera -->
 				{#if !enter && first}
 					{#each pour as c, i (i)}
-						{@const p = Math.max(0, Math.min(1, (t - c.start) / 0.8))}
+						{@const p = (ts - c.start) / 0.8}
 						{#if p > 0 && p < 1}
 							{@const go = easeInOut(p)}
-							{@const size = unit * (0.05 + p * p * 0.42)}
-							<Container
+							{@const size = unit * (0.07 + p * p * 0.36)}
+							<Sprite
+								key={goldKey(i, ts - c.start)}
+								anchor={0.5}
 								x={pourFrom.x + Math.cos(c.a) * go * c.r * canvas.width + go * canvas.width * 0.3}
 								y={pourFrom.y + Math.sin(c.a) * go * c.r * canvas.height * 0.55 - Math.sin(p * Math.PI) * unit * 0.1}
-								rotation={p * c.spin * 0.15}
-							>
-								<Sprite key="ttFxSparkle" anchor={0.5} width={size * 1.5} height={size * 1.5} alpha={0.5 * (1 - p)} rotation={t * 3} />
-								<Sprite key="ttLoGOLD" anchor={0.5} width={size * Math.max(0.12, Math.abs(Math.cos(t * c.spin)))} height={size} />
-							</Container>
+								width={size}
+								height={size}
+								rotation={c.tilt}
+							/>
 						{/if}
 					{/each}
 				{/if}
 				<!-- exit: gold raining round the miner -->
 				{#if !enter && !first}
 					{#each rain as c, i (i)}
-						{@const age = t - c.start}
+						{@const age = ts - c.start}
 						{#if age > 0 && age < 1.5}
-							<Container x={c.x * canvas.width + Math.sin(age * 3 + i) * unit * 0.03} y={-unit * 0.1 + age * age * canvas.height * 0.6} rotation={age * c.spin * 0.12}>
-								<Sprite key="ttLoGOLD" anchor={0.5} width={unit * c.size * Math.max(0.12, Math.abs(Math.cos(age * c.spin)))} height={unit * c.size} />
-							</Container>
+							<Sprite key={goldKey(i, age)} anchor={0.5} x={c.x * canvas.width + c.sway * age * unit * 0.08} y={-unit * 0.1 + age * age * canvas.height * 0.6} width={unit * c.size * 1.25} height={unit * c.size * 1.25} rotation={c.tilt} />
 						{/if}
 					{/each}
 				{/if}
 			</Container>
 		{/if}
 
-		{#if white > 0}
-			<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={white} />
-		{/if}
-		{#if fog > 0}
-			<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={fog} />
-			{#each [0, 1, 2, 3, 4, 5] as i (i)}
-				<Sprite
-					key="ttFxPuff"
-					anchor={0.5}
-					x={canvas.width * (i / 5)}
-					y={canvas.height * (1.05 - (t - X.fog[0][0]) * 0.55) - (i % 2) * unit * 0.15}
-					width={unit * 0.75}
-					height={unit * 0.75}
-					alpha={fog}
-				/>
-			{/each}
+		<!-- the full-screen drawings (12-11: a painted cloud, not a flat paper fill; 12-14: a sequence of them). Paper
+		     under the cloud only while it covers everything, so its keyed corners never show the scene. -->
+		{#if blast && blast.kind !== 'grow'}
+			<!-- always mounted, before the cloud: pixi-svelte appends a late-mounted child on top (it covered the cloud) -->
+			<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={blast.kind === 'full' ? 1 : 0} />
+			<Sprite key={blast.key} anchor={0.5} x={canvas.width / 2 + shake.x} y={canvas.height / 2 + shake.y} width={wipe.w} height={wipe.h} rotation={wipe.rotation} />
 		{/if}
 	</Container>
 {/if}

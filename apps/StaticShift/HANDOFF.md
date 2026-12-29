@@ -1,3 +1,23 @@
+# 2026-12-29 參考新款全面優化（front v34 候選）：**程式和圖都改好、已建置，還沒打包、沒上傳；平台仍是 front v33／math v3**
+**卡在哪**：角色複查的 API 金鑰 401（最後成功 12-28 01:21），主持人三張手繪圖 01:12 改過，複查沒完成，`design/ship.sh` 的閘門（正確地）擋下。`upload/StaticShift` 裡是 00:47 的那包（驗證全過，但主持人頭髮有洋紅殘色），不要上傳那包。
+**金鑰好了以後**：`qc-hub/claude-review/pipeline.py after-render static-shift` → `SKIP_STUB=1 zsh design/ship.sh` → `verify_package.py` 全跑 → `held_space.mjs`（座標見下）→ `design/qa/v34-1229/upload_v34.py StaticShift static-shift 33 3 /Users/stone/stake-engine/_upload_backups/StaticShift-frontend-v33-before-v34-20261229.tgz`（先加 `--dry-run`）→ 更新 `upload/StaticShift/README.md`（草稿 `design/qa/v34-1229/README_v34_草稿.md`）。改動清單也在那份草稿。
+**12-29 上午再補（Stone：「那先不用 你先做你能做的」，不換金鑰能做的先做）**：購買選單／確認框／押注清單／START 16 語言、pl/tr/vi 換 Anton、程式審查找到的七個小錯；官方自查 0 FAIL，紀錄 `design/qa/selfcheck-1229/REPORT.md`；下注列注額刻度線拿掉、三格對齊；小畫面長金額、800×450／320 寬購買選單排版修好。最後建置 `bundle.CB39jzN_.js`。都是用暫存包驗的，沒寫進 `upload/` 的 frontend。
+改程式前先知道的：
+- **人物換圖補格**：`src/game/castWarp.ts` 讀 `static/assets/castSpine43/{dj,host}/warp.json`，由 `design/人物逐格_20261209/warp_table.py` 產生。手繪圖（`ss_*_*.webp`）只要換過就要重跑它，build 裡的 `design/check_cast_warp.mjs` 會擋沒跟上的。Claude 複查只看手繪圖，看不到補格；換表後要錄打包版、把每個換圖點用原尺寸看過。
+- **背景光影**：`src/components/SceneLife.svelte`＋`src/game/sceneLayout.ts`。探照燈只放主持人對側（B7：人物後面不要亮塊）。
+- **音樂**：`Sound.svelte` 的音量一律走 `setMediaLevel`；免費遊戲結束在 `bookEventHandlerMap.ts` 的 `freeSpinEnd` 換回 `bgm_main`。
+- **下注被拒**：`actor.ts` 按下時記住盤面，被拒就用 `reelForSpinning.svelte.ts` 的 `putBack` 放回。
+- **量測座標**：`design/verify.json`（1000×452）、`design/motion_boxes.json`（forceBook=1785）；`held_space.mjs` 要帶 `--menu .186,.894 --auto .815,.852`。
+- **主持人頭髮去背殘色**：`design/人物逐格_20261209/depink_light.py` 修了三張（舉拳 m_f3_f4、m_f4_f5，大獎 f6），原圖備份在同資料夾 `hair_before/`；圖集只有這三格變。
+- 上傳腳本 `design/qa/v34-1229/upload_v34.py`（平台暫存區會清舊檔，補傳的檔必須和上一個已發布包逐位元相同）。
+---
+
+# 2026-12-24 長按空白鍵誤下注＋共用修正移植（來源 Sold to the Swan，`wp-earlybid`）：**只改原始碼，沒打包、沒上傳、沒提交**
+- **長按空白鍵**：下注列選單開著時長按空白鍵，關掉選單後鍵盤的重複會直接下注；回合中開選單再長按，會在選單後面一直轉。`packages/components-shared` 的 `types.ts`、`EnableHotkey`、`OnHotkey`、`EnableSpaceHold` 已改，**現行 `upload/` 的包還有這個錯**。
+- 同一批：放開空白鍵還原玩家原本的加速、買特色後回到原本的模式、下注被拒不停在購買價、已結束的上一局不帶回注額與模式、登入 15 秒沒回應跳通知、讀圖失敗重試（`pixi-svelte` 的 `src`＋`dist`）、注額與餘額用百萬分之一比較、下注列與快捷鍵照地區開關（加速／自動轉／購買／停輪／空白鍵）。
+- 驗證與還沒驗的：見 `/Users/stone/stake-engine/docs/held-space-port-1224/README.md`（含移植前的檔案備份）。
+---
+
 # 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
 `src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
 ---

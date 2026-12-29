@@ -5,6 +5,7 @@
 
 	import { getContextApp } from '../context.svelte';
 	import { preloadFont } from '../utils.svelte';
+	import { startTextureMemory, textureMemoryOptions } from '../textureMemory';
 
 	type Props = { children: Snippet };
 
@@ -33,7 +34,8 @@
 					(localStorage.getItem('pixiPreference') as 'webgl' | 'webgpu' | null)) ||
 				'webgpu',
 			powerPreference: 'high-performance',
-			resolution: devicePixelRatio.current,
+			// opt-in cap (setTextureMemory); default unlimited = devicePixelRatio as before
+			resolution: Math.min(devicePixelRatio.current ?? 1, textureMemoryOptions().maxResolution),
 			resizeTo: window,
 		});
 
@@ -41,6 +43,8 @@
 		(globalThis as unknown as { __PIXI_APP__: unknown }).__PIXI_APP__ = context.stateApp.pixiApplication;
 
 		wrap.appendChild(context.stateApp.pixiApplication.canvas);
+
+		startTextureMemory(context.stateApp.pixiApplication);
 
 		// to prevent that you can't scroll the page with touch on the canvas. https://github.com/pixijs/pixijs/issues/4824
 		context.stateApp.pixiApplication.renderer.events.autoPreventDefault = false;

@@ -1,9 +1,9 @@
 <script lang="ts">
 	// The amount list bar v3 opens beside its BET box (Mummy Mayhem's inline
 	// menu, via Hypno Monkey), in place of the shared full-screen bet menu.
-	// Pickle Panic (2026-11-10): dressed as the game's printed slips — paper,
-	// ink edge, hard ink offset, Bungee captions and Anton figures, the
-	// selected amount in the game's red.
+	// Dressed as the game's printed slips — paper, ink edge, hard ink offset,
+	// Josefin Sans captions and Nunito Black figures (fonts.ts), the selected
+	// amount in the game's accent.
 	import { tick } from 'svelte';
 	import { stateBet, stateBetDerived, stateConfig, stateModal, stateUrlDerived } from 'state-shared';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -27,6 +27,20 @@
 	let panel = $state<HTMLDivElement>();
 	let grid = $state<HTMLDivElement>();
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
+	// SCROLL FOR MORE only when the list really runs past its box (12-07: a desktop screen now shows all ten)
+	let scrollable = $state(false);
+	const checkScroll = () => (scrollable = !!grid && grid.scrollHeight > grid.clientHeight + 2);
+	// every amount on ONE line (12-26, as Tunnel Teller v42): MX$120,000.00 broke inside its last figure, and in the pop-out
+	// the second line was cut off. The longest amount sets one size for the whole list.
+	const fitAmounts = () => {
+		if (!grid) return;
+		grid.style.removeProperty('--amt');
+		const buttons = [...grid.querySelectorAll<HTMLButtonElement>('button')];
+		if (!buttons.length) return;
+		const base = parseFloat(getComputedStyle(buttons[0]).fontSize);
+		const k = Math.min(1, ...buttons.map((b) => (b.clientWidth - 4) / Math.max(1, b.querySelector('span')!.offsetWidth)));
+		if (k < 1) grid.style.setProperty('--amt', `${Math.floor(base * k * 10) / 10}px`);
+	};
 	const close = () => (stateModal.modal = null);
 	// Self-check 2026-11-14 [194] (ported from Static Shift): the list opens on the
 	// bar's pointerup, and on a touch screen the same tap's compatibility click
@@ -41,6 +55,10 @@
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
 		box = inlineBetLayout(a, { width: window.innerWidth, height: window.innerHeight });
+		void tick().then(() => {
+			fitAmounts();
+			checkScroll();
+		});
 	};
 	const choose = (value: number) => {
 		markBetChanged();
@@ -112,11 +130,11 @@
 						type="button"
 						class:on={stateBet.betAmount === amount}
 						aria-pressed={stateBet.betAmount === amount}
-						onclick={() => choose(amount)}>{numberToCurrencyString(amount)}</button
+						onclick={() => choose(amount)}><span>{numberToCurrencyString(amount)}</span></button
 					>
 				{/each}
 			</div>
-			<footer><span>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
+			<footer><span style:visibility={scrollable ? 'visible' : 'hidden'}>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
 		</div>
 	</div>
 {/if}
@@ -127,7 +145,7 @@
 		inset: 0;
 		pointer-events: none;
 		font-family: var(--gb-display-font);
-		color: #1a1a1a;
+		color: #1d2f4f;
 	}
 	.bet-backdrop {
 		position: absolute;
@@ -145,9 +163,9 @@
 		box-sizing: border-box;
 		pointer-events: auto;
 		padding: 16px;
-		border: 3px solid #1a1a1a;
+		border: 3px solid #1d2f4f;
 		border-radius: 12px;
-		background: #e6e6e6;
+		background: #fbf8f0;
 		box-shadow: 6px 6px 0 rgba(26, 26, 26, 0.45);
 		overflow: hidden;
 	}
@@ -160,11 +178,11 @@
 	h2 {
 		margin: 0;
 		font: 400 21px/1.2 var(--gb-display-font);
-		color: #1a1a1a;
+		color: #1d2f4f;
 	}
 	.bet-close {
 		border: 0;
-		color: #1a1a1a;
+		color: #1d2f4f;
 		background: transparent;
 		/* drawn cross, not a font glyph: the system face here was flagged as a standard font */
 		display: inline-grid;
@@ -174,7 +192,7 @@
 		min-height: 36px;
 	}
 	.bet-close:hover {
-		color: #727272;
+		color: #1f8a8c;
 	}
 	.bet-current {
 		display: flex;
@@ -183,16 +201,16 @@
 		gap: 10px;
 		margin: 8px 0 12px;
 		font-size: 12px;
-		color: #484848;
+		color: #34507a;
 	}
 	.bet-current strong {
-		font: 400 24px/1.1 'Anton', 'OswaldCyr', sans-serif;
-		color: #727272;
+		font: 400 24px/1.1 'Nunito Black', 'Nunito', sans-serif;
+		color: #1f8a8c;
 		font-variant-numeric: tabular-nums;
 	}
 	.bet-total {
 		font-size: 12px;
-		color: #484848;
+		color: #34507a;
 		margin: -4px 0 10px;
 	}
 	.bet-amount-grid {
@@ -206,40 +224,44 @@
 		overscroll-behavior: contain;
 		touch-action: pan-y;
 		scrollbar-width: thin;
-		scrollbar-color: #727272 #d4d4d4;
+		scrollbar-color: #1f8a8c #f2dcb0;
 		padding: 2px 6px 4px 2px;
 	}
 	.bet-amount-grid button {
-		border: 2px solid #1a1a1a;
+		border: 2px solid #1d2f4f;
 		border-radius: 8px;
-		background: #d4d4d4;
-		color: #1a1a1a;
+		background: #f2dcb0;
+		color: #1d2f4f;
 		min-height: 52px;
 		padding: 10px 6px 8px;
-		font: 400 22px/1.2 'Anton', 'OswaldCyr', sans-serif;
+		font: 400 22px/1.2 'Nunito Black', 'Nunito', sans-serif;
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 		cursor: pointer;
 	}
+	.bet-amount-grid button span {
+		display: inline-block;
+		font-size: var(--amt, inherit);
+	}
 	.bet-amount-grid button.on {
-		background: #727272;
-		color: #e6e6e6;
+		background: #1f8a8c;
+		color: #fbf8f0;
 	}
 	.bet-amount-grid button:focus-visible,
 	.bet-done:focus-visible {
-		outline: 2px solid #1a1a1a;
+		outline: 2px solid #1d2f4f;
 		outline-offset: 2px;
 	}
 	@media (hover: hover) {
 		.bet-amount-grid button:hover {
-			background: #bababa;
+			background: #f2dcb0;
 		}
 		.bet-amount-grid button.on:hover {
-			background: #858585;
-			color: #e6e6e6;
+			background: #2a9fa1;
+			color: #fbf8f0;
 		}
 		.bet-done:hover {
-			background: #858585;
+			background: #2a9fa1;
 		}
 	}
 	footer {
@@ -253,14 +275,14 @@
 	footer span {
 		font-size: 10px;
 		letter-spacing: 0.5px;
-		color: #484848;
+		color: #34507a;
 	}
 	.bet-done {
-		border: 2px solid #1a1a1a;
+		border: 2px solid #1d2f4f;
 		border-radius: 8px;
-		padding: 10px 24px;
-		background: #727272;
-		color: #e6e6e6;
+		padding: 12px 24px 8px; /* 12-07 self-check: Josefin Sans caps sit ~2 px above a box centre, so the box pads 2 px more on top */ 
+		background: #1f8a8c;
+		color: #fbf8f0;
 		font: 400 16px var(--gb-display-font);
 		min-height: 44px;
 		cursor: pointer;
@@ -321,7 +343,7 @@
 		}
 		.bet-done {
 			min-height: 30px;
-			padding: 4px 16px;
+			padding: 6px 16px 2px;
 			font-size: 13px;
 		}
 	}
@@ -335,6 +357,14 @@
 		box-shadow: none !important;
 		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
 	}
+	/* a pop-out has no room for the full frame: a thinner one leaves the list a whole row (as Tunnel Teller v42) */
+	@media (max-height: 360px) {
+		.bet-panel {
+			border-width: 17px !important;
+			border-image-width: 17px !important;
+			padding: 2px 6px !important;
+		}
+	}
 	.bet-amount-grid button {
 		border: 7px solid transparent !important;
 		border-width: 6px 10px !important;
@@ -344,7 +374,7 @@
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #1c1a18 !important;
+		color: #1d2f4f !important;
 	}
 	.bet-amount-grid button:hover {
 		border-image-source: var(--tt-opt-hover) !important;
@@ -355,11 +385,11 @@
 	.bet-done {
 		border: 10px solid transparent !important;
 		border-width: 10px 22px !important;
-		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		border-image: var(--tt-btn) 81 110 fill / 12px 22px stretch !important;
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #f2e6c8 !important;
+		color: #fbf8f0 !important;
 	}
 	.bet-done:hover {
 		border-image-source: var(--tt-btn-hover) !important;

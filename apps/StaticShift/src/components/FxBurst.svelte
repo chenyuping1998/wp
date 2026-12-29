@@ -6,7 +6,7 @@
 	// One-shot hit burst for a Scatter landing and the board's entry reveal,
 	// drawn in the game's printed medium: a hard comic impact star in paper
 	// with an ink rim, short ink speed slashes, and two broken radio arcs. It
-	// used to be a soft additive glow, gold stars and (from Go Banandit's
+	// used to be a soft additive glow, gold stars and (from the template's
 	// jungle) leaf shards — the light-and-sparkle look that reads as generic
 	// generated slot art (game-reskin art-direction tell 4). Same API and the
 	// same 850 ms, so nothing that waits on it is retimed.

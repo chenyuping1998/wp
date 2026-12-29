@@ -5,6 +5,7 @@
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
 	import { STATIC_SHIFT_BET_MODE_META } from '../../game/betModeMeta';
+	import { gameText } from '../../game/i18nText';
 
 	// Replay start card.
 	//
@@ -29,29 +30,44 @@
 
 	const social = stateUrlDerived.social();
 
-	const L = {
-		badge: 'REPLAY',
-		title: social ? 'Play Replay' : 'Bet Replay',
-		mode: 'Mode',
-		baseBet: social ? 'Base Play' : 'Base Bet',
-		costMultiplier: social ? 'Feature Multiplier' : 'Cost Multiplier',
-		// "Total Play Cost" would still carry the restricted word "cost"
-		totalCost: social ? 'Total Play Amount' : 'Total Bet Cost',
-		payoutMultiplier: social ? 'Final Multiplier' : 'Payout Multiplier',
-		totalWin: 'Total Win',
-		start: 'Start Replay',
-		foot: social
-			? 'This is a replay of a previous round. No plays will be placed.'
-			: 'This is a replay of a previous bet round. No bets will be placed.',
-	};
+	// Engine self-check [172]: the replay applies ?lang=. Social play stays English
+	// (platform rule) with its own wording; everything else reads gameText
+	// (texts ported from Pickle Panic 2026-12-07).
+	const L = social
+		? {
+				badge: 'REPLAY',
+				title: 'Play Replay',
+				mode: 'Mode',
+				baseBet: 'Base Play',
+				costMultiplier: 'Feature Multiplier',
+				// "Total Play Cost" would still carry the restricted word "cost"
+				totalCost: 'Total Play Amount',
+				payoutMultiplier: 'Final Multiplier',
+				totalWin: 'Total Win',
+				start: 'Start Replay',
+				foot: 'This is a replay of a previous round. No plays will be placed.',
+			}
+		: {
+				badge: gameText('replayBadge'),
+				title: gameText('replayTitle'),
+				mode: gameText('replayMode'),
+				baseBet: gameText('replayBaseBet'),
+				costMultiplier: gameText('replayCostMult'),
+				totalCost: gameText('replayTotalCost'),
+				payoutMultiplier: gameText('replayPayoutMult'),
+				totalWin: gameText('replayTotalWin'),
+				start: gameText('replayStart'),
+				foot: gameText('replayFoot'),
+			};
 
 	// The mode label has to read the way the game itself names the mode. The raw
 	// key ("SUPERSPIN") and the buy-card caption ("BUY FREE SPINS") are both wrong
 	// here — one is machine naming, the other is a call to action.
 	const MODE_LABELS: Record<string, string> = {
-		BASE: 'Base Game',
-		BONUS: 'Free Spins',
-		SUPERBONUS: 'Super Free Spins',
+		BASE: social ? 'Base Game' : gameText('replayBaseGame'),
+		// the names the buy menu uses, in the player's language (English and social keep theirs)
+		BONUS: social || stateUrlDerived.lang() === 'en' ? 'Free Spins' : gameText('freeSpins'),
+		SUPERBONUS: social || stateUrlDerived.lang() === 'en' ? 'Super Free Spins' : gameText('ssSuperSpins'),
 	};
 
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
@@ -267,6 +283,47 @@
 		opacity: 0.6;
 	}
 
+	/* 12-29: 301–500 px high (1000×452, phones on their side): the note under the button was cut in half, and in Arabic
+	   the button too. The same six facts in two columns. */
+	@media (min-height: 301px) and (max-height: 500px) {
+		.replay-backdrop {
+			padding: 0.6rem;
+		}
+		.replay-card {
+			width: min(36rem, 100%);
+			padding: 0.8rem 1.1rem;
+		}
+		h2 {
+			margin: 0.3rem 0 0.55rem;
+			font-size: 1.3rem;
+		}
+		.replay-rows {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: 1.1rem;
+			padding: 0.5rem 0.75rem;
+		}
+		.row {
+			padding: 0.25rem 0;
+			gap: 0.6rem;
+			font-size: 0.8rem;
+		}
+		.row.spacer {
+			margin-top: 0;
+		}
+		.row.highlight {
+			margin-top: 0;
+			padding: 0.25rem 0.5rem;
+		}
+		.big {
+			font-size: 0.95rem;
+		}
+		.replay-start {
+			margin-top: 0.7rem;
+			padding: 0.6rem 1rem;
+		}
+	}
+
 	/* Popout S (400×225, guideline 243): the full card is 333px tall, so Start
 	   Replay sat below the fold inside a scrolling card. Short windows get the
 	   same six facts in two columns, tighter, with Start on screen. */
@@ -312,7 +369,7 @@
 			font-size: 0.85rem;
 		}
 		.replay-foot {
-			margin: 0.25rem 0 0;
+			margin: 0.5rem 0 0;
 			font-size: 0.58rem;
 		}
 	}

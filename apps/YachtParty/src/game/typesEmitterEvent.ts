@@ -9,6 +9,8 @@ export type EmitterEventSound =
 	| { type: 'soundLoop'; name: string }
 	| { type: 'soundStop'; name: string }
 	| { type: 'soundMusic'; name: string }
+	/** the score dips for `seconds` (to `depth` of its level) with no sound of its own: a held breath */
+	| { type: 'soundDuck'; seconds: number; depth: number }
 	| { type: 'soundUiHover' };
 
 export type EmitterEventBoard = { type: 'boardSettle'; board: import('./types').RawSymbol[][] };

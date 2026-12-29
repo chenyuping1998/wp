@@ -1,0 +1,9 @@
+{"type":"thread.started","thread_id":"01a298bc-33ab-7e90-8282-61316fbebae2"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"我會用內建圖像工具，依照原文提示生成一張補間圖。","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_2","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_2","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"/Users/stone/.codex/generated_images/01a298bc-33ab-7e90-8282-61316fbebae2/exec-4381cdc8-6433-45c7-9367-8a9eba60ce87.png","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":39036,"cached_input_tokens":34157,"cache_write_input_tokens":0,"output_tokens":806,"reasoning_output_tokens":0}}

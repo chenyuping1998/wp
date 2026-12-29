@@ -1,0 +1,852 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "fix_confirm_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       153,
+       197
+      ],
+      "price": [
+       109,
+       132
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2510
+  },
+  {
+   "name": "fix_confirm_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 512,
+      "y": 547.340625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       359,
+       415
+      ],
+      "price": [
+       301,
+       331
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2525
+  },
+  {
+   "name": "fix_confirm_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 160,
+      "y": 552.1005186357244,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       339,
+       383
+      ],
+      "price": [
+       295,
+       318
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "social_buy_de",
+   "size": "1000x452",
+   "query": "currency=XSC&social=true&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at tO ("
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1.00 SC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100.00 SC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150.00 SC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100.00 SC CONFIRM"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× SUPER FREE SPINS Enter 10 FREE SPINS for 150× your amount, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your amount. 150.00 SC CONFIRM"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "social_buy_ru",
+   "size": "1000x452",
+   "query": "currency=XSC&social=true&lang=ru",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=ru:1577:25900\n    at tO ("
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1.00 SC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100.00 SC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150.00 SC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100.00 SC CONFIRM"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× SUPER FREE SPINS Enter 10 FREE SPINS for 150× your amount, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your amount. 150.00 SC CONFIRM"
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "social_buy_zh",
+   "size": "390x844",
+   "query": "currency=XSC&social=true&lang=zh",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1577:25900\n    at tO (",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=zh:1577:25900\n    at tO ("
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1.00 SC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100.00 SC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150.00 SC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100.00 SC CONFIRM"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× SUPER FREE SPINS Enter 10 FREE SPINS for 150× your amount, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your amount. 150.00 SC CONFIRM"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "social_buy_poor_fr",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=fr&bal=20",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1577:259",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1577:259",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1577:259",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=fr&bal=20:1577:259"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1.00 GC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× INSUFFICIENT BALANCE 100.00 GC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× INSUFFICIENT BALANCE 150.00 GC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 5583
+  },
+  {
+   "name": "buy_zz",
+   "size": "1024x576",
+   "query": "currency=USD&lang=zz",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:58250/g",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:58250/g",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:58250/g",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:58250/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET $1.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× BUY 100× $100.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× BUY 150× $150.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× BUY SUPER FREE SPINS Buy entry into 10 FREE SPINS for 150× your bet, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your bet. $150.00 CONFIRM"
+    }
+   ],
+   "load_ms": 5276
+  },
+  {
+   "name": "buy_de_400",
+   "size": "400x225",
+   "query": "currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BONUS KAUFEN GRUNDEINSATZ MX$1,000,000.00 FREISPIELE 10 Freispiele 4 / 8 / 12 Relais: +10 Spins, größere Sammlungen KAUFEN 100× MX$100,000,000.00 SUPER-FREISPIELE 10 Freispiele Relais-Anzeige startet bei 4 KAUFEN 150× MX$150,000,000.00 RTP: FREISPIELE 96.07% · SUPER-FREISPIELE 96.09% · MAX. GEWINN 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× FREISPIELE Starte FREISPIELE direkt für 100× deines Einsatzes, bei einem RTP von 96.07%. 10 Spins. Jedes Relais, das landet, sammelt alle Signalpakete auf dem Spielfeld. Bei 4 / 8 / 12 Relais kommen je 10 Spins hinzu und der Sammelmultiplikator steigt. Maximalgewinn: 10,000× deines Einsatzes. MX$100,000,000.00 BESTÄTIGEN"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× SUPER-FREISPIELE Starte SUPER-FREISPIELE direkt für 150× deines Einsatzes, bei einem RTP von 96.09%. 10 Spins. Die Relais-Anzeige startet bei 4, daher zählt jede Sammlung schon ab dem ersten Spin ×2. Maximalgewinn: 10,000× deines Einsatzes. MX$150,000,000.00 BESTÄTIGEN"
+    }
+   ],
+   "load_ms": 7383
+  },
+  {
+   "name": "buy_poor_ru",
+   "size": "800x450",
+   "query": "currency=USD&lang=ru&bal=20",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1577:25900\n    at tO (http://127",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1577:25900\n    at tO (http://127",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1577:25900\n    at tO (http://127",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&bal=20:1577:25900\n    at tO (http://127"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · ВЫБЕРИТЕ ЭФИР КУПИТЬ БОНУС ● ON AIR БАЗОВАЯ СТАВКА $1.00 10× СТУДИЯ / 01 БЕСПЛАТНЫЕ ВРАЩЕНИЯ ШКАЛА РЕЛЕ НАЧИНАЕТСЯ С НУЛЯ 10 бесплатных вращений 4 / 8 / 12 реле: +10 вращений, сбор больше МНОЖИТЕЛЬ СТОИМОСТИ 100× НЕДОСТАТОЧНО СРЕДСТВ $100.00 25× КРЫША / 02 СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ СБОР НАЧИНАЕТСЯ С ×2 10 бесплатных вращений Шкала реле начинается с 4 МНОЖИТЕЛЬ СТОИМОСТИ 150× НЕДОСТАТОЧНО СРЕДСТВ $150.00 RTP: БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.07% · СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.09% · МАКС. ВЫИГРЫШ 10,000×"
+    }
+   ],
+   "load_ms": 5232
+  },
+  {
+   "name": "replay_bad_keys_1440",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_lcvd17.app.window.fetch (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at yB (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at new ph (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:347:42861)\n    at set style (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "The game could not reach its server. Please check your connection and reload the game."
+     }
+    },
+    {
+     "name": "space",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "The game could not reach its server. Please check your connection and reload the game."
+     }
+    },
+    {
+     "name": "enter",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "The game could not reach its server. Please check your connection and reload the game."
+     }
+    },
+    {
+     "name": "shiftI",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "The game could not reach its server. Please check your connection and reload the game."
+     }
+    },
+    {
+     "name": "shiftP",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "The game could not reach its server. Please check your connection and reload the game."
+     }
+    }
+   ],
+   "load_ms": 2540
+  },
+  {
+   "name": "replay_bad_keys_400",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_lcvd17.app.window.fetch (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at yB (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at new ph (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:347:42861)\n    at set style (http://127.0.0.1:58250/games/studio/game-slug/1/?replay=true"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=de",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=de"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "Das Spiel konnte seinen Server nicht erreichen. Bitte prüfe deine Verbindung und lade das Spiel neu."
+     }
+    },
+    {
+     "name": "space",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "Das Spiel konnte seinen Server nicht erreichen. Bitte prüfe deine Verbindung und lade das Spiel neu."
+     }
+    },
+    {
+     "name": "enter",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "Das Spiel konnte seinen Server nicht erreichen. Bitte prüfe deine Verbindung und lade das Spiel neu."
+     }
+    },
+    {
+     "name": "shiftI",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "Das Spiel konnte seinen Server nicht erreichen. Bitte prüfe deine Verbindung und lade das Spiel neu."
+     }
+    },
+    {
+     "name": "shiftP",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "card": false,
+      "err": "Das Spiel konnte seinen Server nicht erreichen. Bitte prüfe deine Verbindung und lade das Spiel neu."
+     }
+    }
+   ],
+   "load_ms": 2543
+  },
+  {
+   "name": "replay_de_super_card_400",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5269)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5295)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5316)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:6437)\n    at http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new ph (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:347:42861)\n    at set style (http://127.0.0.1:58250/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "ZUM FORTFAHREN BELIEBIG TIPPEN"
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "Einsatz-Wiederholung Modus SUPER-FREISPIELE Grundeinsatz €5.00 Kostenmultiplikator 150x Gesamtkosten des Einsatzes €750.00 Auszahlungsmultiplikator 1.9x Gesamtgewinn €9.50 ▶ Wiederholung starten Dies ist eine Wiederholung einer früheren Einsatzrunde. Es werden keine Einsätze platziert."
+    }
+   ],
+   "load_ms": 3573
+  }
+ ],
+ "missing": []
+}

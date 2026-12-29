@@ -1,0 +1,724 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "resume187_BONUS_800450",
+   "size": "800x450",
+   "query": "currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5269)\n    at http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_res",
+    "warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5295)\n    at http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_res",
+    "warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5316)\n    at http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_res",
+    "warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:6437)\n    at http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_res"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "k00_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k00",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k01_target",
+     "kind": "eval",
+     "value": {
+      "x": 400,
+      "y": 430.09765625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "k01",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k02_target",
+     "kind": "eval",
+     "value": {
+      "x": 400,
+      "y": 430.09765625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "k02",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k03_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k03",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k04_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k04",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k05",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k06_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k06",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 0,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k07_target",
+     "kind": "eval",
+     "value": {
+      "x": 400,
+      "y": 362.5244245529175,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "k07",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k08_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k08",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k09",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k10_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k10",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k11_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k11",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k12_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k12",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k13",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k14_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k14",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k15",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k16_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k16",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k17",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k18_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k18",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k19",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k20_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k20",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k21",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k22_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k22",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k23",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k24_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k24",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k25_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k25",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k26_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k26",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k27_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k27",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k28_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k28",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k29_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k29",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k30_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k30",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k31_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k31",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k32_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k32",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k33_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k33",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k34_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k34",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k35_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k35",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k36_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k36",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k37_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k37",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k38_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k38",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "k39_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "k39",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "after",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ends": 1,
+      "amounts": []
+     }
+    },
+    {
+     "name": "next_bet",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ends": 1,
+      "amounts": [
+       "5000000:BASE"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "missing": []
+}

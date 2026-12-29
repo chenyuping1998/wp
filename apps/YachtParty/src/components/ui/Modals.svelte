@@ -2,8 +2,9 @@
 	import type { Snippet } from 'svelte';
 
 	// Reuse the shared modals for everything except the pay table / game rules,
-	// which we override locally with Tunnel Teller content.
-	import ModalError from 'components-ui-html/src/components/ModalError.svelte';
+	// which we override locally with Ahoy Sweetheart content.
+	// 12-08 (package QA): this game's own server-error notice, one plain localised sentence (the shared one printed codes)
+	import ModalError from './ModalRgsError.svelte';
 	// bar v3: the amount list opens as a panel beside the BET box (Mummy Mayhem's)
 	import InlineBetMenu from './InlineBetMenu.svelte';
 	import ModalAutoSpin from 'components-ui-html/src/components/ModalAutoSpin.svelte';
@@ -12,7 +13,8 @@
 	// raises. Distinct from ModalAutoSpinMessage above, which opens with "AUTO
 	// PLAY HAS STOPPED DUE TO" and is only correct when a run actually stopped.
 	import ModalMessage from 'components-ui-html/src/components/ModalMessage.svelte';
-	import ModalSettings from 'components-ui-html/src/components/ModalSettings.svelte';
+	// 12-13: own copy (translated ON / OFF, painted volume meter) — see ModalSettingsSound.svelte
+	import ModalSettings from './ModalSettings.svelte';
 
 	// the feature-buy menu is this game's own (DeadwoodExpress's layout): scene,
 	// hero, price and button per card — see ModalBuyBonus.svelte
@@ -20,6 +22,7 @@
 	import ModalBuyBonusConfirm from './ModalBuyBonusConfirm.svelte';
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';
+	import { HTML_KIT } from '../../game/htmlKit';
 
 	type Props = {
 		version: Snippet;
@@ -27,18 +30,9 @@
 
 	const props: Props = $props();
 
-	// The painted UI kit for every HTML panel and button (12-03, Stone 「都換 我要專業專案的水準」): CSS border-image
-	// nine-slices the same timber frame, option plates and red button the pixi bar uses (uiParts.ts).
-	const kit: Record<string, string> = {
-		'--tt-frame': `url(${new URL('../../../assets/tunnel/ui/ttUiFrame.webp', import.meta.url).href})`,
-		'--tt-ticket': `url(${new URL('../../../assets/tunnel/ui/ttUiTicket.webp', import.meta.url).href})`,
-		'--tt-opt': `url(${new URL('../../../assets/tunnel/ui/ttUiOpt.webp', import.meta.url).href})`,
-		'--tt-opt-hover': `url(${new URL('../../../assets/tunnel/ui/ttUiOptHover.webp', import.meta.url).href})`,
-		'--tt-opt-on': `url(${new URL('../../../assets/tunnel/ui/ttUiOptOn.webp', import.meta.url).href})`,
-		'--tt-lamp': `url(${new URL('../../../assets/tunnel/ui/ttUiLampOn.webp', import.meta.url).href})`,
-		'--tt-btn': `url(${new URL('../../../assets/tunnel/ttPanelButton.png', import.meta.url).href})`,
-		'--tt-btn-hover': `url(${new URL('../../../assets/tunnel/ttPanelButtonHover.png', import.meta.url).href})`,
-	};
+	// The painted UI kit for every HTML panel and button: the URLs live in game/htmlKit.ts (12-06: from here they climbed one
+	// folder above the package on the platform, and every panel shipped without its frame).
+	const kit = HTML_KIT;
 	$effect(() => {
 		for (const [k, v] of Object.entries(kit)) document.documentElement.style.setProperty(k, v);
 	});
@@ -79,8 +73,8 @@
 	}
 
 	/* ══════════════════════════════════════════════════════
-	   Tunnel Teller woodcut modal skin.
-	   Cream paper, vermilion and ochre highlights: the same palette as
+	   Ahoy Sweetheart modal skin (Riviera poster, SPEC §3 S2).
+	   Navy, sand and poster white with sun-yellow and coral: the same palette as
 	   the reel housing (BoardFrame), the free-spin plaques and the bet bar
 	   (game/uiTheme.ts), so Buy Bonus and every other modal read as one game.
 	   Targets the shared component class names:
@@ -311,13 +305,13 @@
 
 	/* card copy: title in banana gold, price in the brass used on the bet bar */
 	:global(.bonus-card-wrap .title) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		font-weight: 800 !important;
 		letter-spacing: 0.04em !important;
 	}
 
 	:global(.bonus-card-wrap .price) {
-		color: #f6f6f6 !important;
+		color: #fbf8f0 !important;
 		font-weight: 800 !important;
 		text-shadow: 0 0 10px rgba(166, 166, 166, 0.45) !important;
 	}
@@ -360,8 +354,8 @@
 	}
 
 	/* ══════════════════════════════════════════════════════
-	   Tunnel Teller woodcut modal skin.
-	   Cream paper, vermilion and ochre highlights: the same palette as
+	   Ahoy Sweetheart modal skin (Riviera poster, SPEC §3 S2).
+	   Navy, sand and poster white with sun-yellow and coral: the same palette as
 	   the reel housing (BoardFrame), the free-spin plaques and the bet bar
 	   (game/uiTheme.ts), so Buy Bonus and every other modal read as one game.
 	   Targets the shared component class names:
@@ -600,13 +594,13 @@
 
 	/* card copy: title in banana gold, price in the brass used on the bet bar */
 	:global(.bonus-card-wrap .title) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		font-weight: 800 !important;
 		letter-spacing: 0.04em !important;
 	}
 
 	:global(.bonus-card-wrap .price) {
-		color: #f6f6f6 !important;
+		color: #fbf8f0 !important;
 		font-weight: 800 !important;
 		text-shadow: 0 0 10px rgba(166, 166, 166, 0.45) !important;
 	}
@@ -659,16 +653,16 @@
 	   #979797 accents). Review asked for the Bonus Buy button and menu to be
 	   "consistent with the game's overall style", and grey-and-green is not this
 	   game's anything. So the SHAPES stay platform-plain - flat panels, square-ish
-	   corners, no brass - and the COLOURS are the mine's, sampled off the shipped
-	   art rather than chosen:
+	   corners, no brass - and the COLOURS are the game's Riviera palette (SPEC §3 S2,
+	   the same values as constants.ts GREY / uiTheme.ts UI_GREY):
 
-	     panel     #484848 -> #393939   b.png's slate, the rock under the dynamite
-	     edge      #363636 #363636      l1.png's rough stone border
-	     text      #e6e6e6 #dcdcdc      l1.png's pale stone, lit and mid
-	     accent    #727272 #727272      the fuse's spark (the Buy Bonus hover)
-	     buy CTA   #727272 -> #494949   b.png's dynamite reds
+	     panel     #34507a / #2b4268    the poster's navy, lit and deep
+	     edge      #1d2f4f              the deep navy ink
+	     text      #fbf8f0 / #f2dcb0    poster white and sand
+	     accent    #f4c04a              the sun yellow (the Buy Bonus hover)
+	     buy CTA   #f4c04a              the sun yellow on the cards' BUY
 
-	   Amber is the accent everywhere; dynamite red is spent on ONE thing, the buy
+	   Sun yellow is the accent everywhere; it is spent hardest on the buy
 	   buttons on the cards, because that is the only place a press costs 100x+.
 	   The confirm dialog's button is amber like Auto Spin's and the bet menu's:
 	   .ui-modal-button-wrap is shared by all three, and a red there would put the
@@ -685,17 +679,17 @@
 		/* flat print, like every other plate in the game: one green ink on a
 		   hard ink rim with the red pass offset behind it (no gradient — review
 		   lists "gradient fills" under low-quality assets) */
-		background: #484848 !important;
-		border: 3px solid #1a1a1a !important;
+		background: #34507a !important;
+		border: 3px solid #1d2f4f !important;
 		border-radius: 12px !important;
-		box-shadow: 6px 6px 0 #727272 !important;
+		box-shadow: 6px 6px 0 #f4c04a !important;
 	}
 
 	/* Every button plate in a modal: the Auto Spin round chips, the settings
 	   toggles, the bet-menu amounts. Dark slate in a stone edge. */
 	:global(html[data-ui-skin='platform'] .rectangle) {
-		background: #1a1a1a !important;
-		border: 1px solid #363636 !important;
+		background: #1d2f4f !important;
+		border: 1px solid #2b4268 !important;
 		border-radius: 6px !important;
 		box-shadow: none !important;
 		transition:
@@ -706,12 +700,12 @@
 
 	/* hover is the spark catching: amber edge and a little light */
 	:global(html[data-ui-skin='platform'] .button:hover .rectangle) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		box-shadow: 0 0 10px rgba(111, 111, 111, 0.35) !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .button:active .rectangle) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		box-shadow: none !important;
 		transform: scale(0.97);
 	}
@@ -719,22 +713,22 @@
 	/* the primary action at the foot of Auto Spin, the bet menu and the buy
 	   confirmation: amber, the game's accent - see the header for why not red */
 	:global(html[data-ui-skin='platform'] .ui-modal-button-wrap .rectangle) {
-		background: #727272 !important;
-		border: 2px solid #1a1a1a !important;
-		box-shadow: 3px 3px 0 #1a1a1a !important;
+		background: #f4c04a !important;
+		border: 2px solid #1d2f4f !important;
+		box-shadow: 3px 3px 0 #1d2f4f !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .ui-modal-button-wrap .button:hover .rectangle) {
-		background: #838383 !important;
-		box-shadow: 3px 3px 0 #1a1a1a !important;
+		background: #f7cf6e !important;
+		box-shadow: 3px 3px 0 #1d2f4f !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .close-button) {
-		color: #dcdcdc !important;
+		color: #f2dcb0 !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .close-button:hover) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		text-shadow: none !important;
 	}
 
@@ -742,32 +736,32 @@
 	:global(html[data-ui-skin='platform'] .pop-up-wrap h2),
 	:global(html[data-ui-skin='platform'] .pop-up-wrap h3),
 	:global(html[data-ui-skin='platform'] .pop-up-wrap h4) {
-		color: #e6e6e6 !important;
+		color: #fbf8f0 !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .pop-up-wrap input),
 	:global(html[data-ui-skin='platform'] .pop-up-wrap select) {
-		background: #1a1a1a !important;
-		border: 1px solid #363636 !important;
+		background: #1d2f4f !important;
+		border: 1px solid #2b4268 !important;
 		border-radius: 6px !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .pop-up-wrap input:focus),
 	:global(html[data-ui-skin='platform'] .pop-up-wrap select:focus) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		box-shadow: 0 0 8px rgba(111, 111, 111, 0.3) !important;
 	}
 
 	:global(html[data-ui-skin='platform'] ::-webkit-scrollbar-track) {
-		background: #1a1a1a;
+		background: #1d2f4f;
 	}
 
 	:global(html[data-ui-skin='platform'] ::-webkit-scrollbar-thumb) {
-		background: #363636;
+		background: #2b4268;
 	}
 
 	:global(html[data-ui-skin='platform'] ::-webkit-scrollbar-thumb:hover) {
-		background: #363636;
+		background: #2b4268;
 	}
 
 	/* ── THE BUY CARDS ─────────────────────────────────────────────────────────
@@ -788,8 +782,8 @@
 	   The lift is gone and the glow is INSET, so the card lights up from within
 	   its own edges and its geometry never moves. */
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap) {
-		background: #1a1a1a !important;
-		border: 2px solid #363636 !important;
+		background: #1d2f4f !important;
+		border: 2px solid #2b4268 !important;
 		border-radius: 10px !important;
 		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
 		transition:
@@ -798,7 +792,7 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap:hover) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		box-shadow:
 			0 4px 12px rgba(0, 0, 0, 0.45),
 			inset 0 0 0 1px rgba(111, 111, 111, 0.5),
@@ -814,39 +808,39 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .title) {
-		color: #e6e6e6 !important;
+		color: #fbf8f0 !important;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
 	}
 
 	/* the price is the number the player is deciding on: the spark's amber */
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .price) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		font-weight: 700;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .description) {
-		color: #dcdcdc !important;
+		color: #f2dcb0 !important;
 	}
 
-	/* The card's BUY button: dynamite red, the one place it is used. */
+	/* The card's BUY button: sun yellow at full strength, the one place a press costs 100x+. */
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .rectangle) {
-		background: #727272 !important;
-		border: 2px solid #1a1a1a !important;
+		background: #f4c04a !important;
+		border: 2px solid #1d2f4f !important;
 		box-shadow: none !important;
 	}
 
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .button:hover .rectangle) {
-		background: #838383 !important;
-		border-color: #1a1a1a !important;
+		background: #f7cf6e !important;
+		border-color: #1d2f4f !important;
 		box-shadow: none !important;
 	}
 
 	/* A button that cannot be pressed (not enough balance) must not look lit. */
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .button:disabled .rectangle),
 	:global(html[data-ui-skin='platform'] .bonus-card-wrap .button[disabled] .rectangle) {
-		background: #363636 !important;
-		border-color: #434343 !important;
+		background: #2b4268 !important;
+		border-color: #34507a !important;
 		box-shadow: none !important;
 	}
 
@@ -882,7 +876,7 @@
 	   Button with no selected state of its own, and the only signal in the DOM is
 	   the .selected class AutoSpinsOptions puts on the label inside it. */
 	:global(.button:has(.selected) .rectangle) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		background: linear-gradient(
 			160deg,
 			rgba(72, 72, 72, 0.95) 0%,
@@ -894,15 +888,15 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .button:has(.selected) .rectangle) {
-		background: #1a1a1a !important;
-		border: 2px solid #727272 !important;
+		background: #1d2f4f !important;
+		border: 2px solid #f4c04a !important;
 		box-shadow: 0 0 8px rgba(111, 111, 111, 0.3) !important;
 	}
 
 	/* the label inside the selected chip, in the spark's amber - the platform
 	   skin's accent in this game, as green was in the one it was ported from */
 	:global(html[data-ui-skin='platform'] .selected) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		text-shadow: none !important;
 	}
 
@@ -920,7 +914,7 @@
 	   Auto Spin chip carries the same border when selected, so both panels land
 	   on these same rules. */
 	:global(.button:has(.rectangle[style*='2px white solid']) .rectangle) {
-		border-color: #727272 !important;
+		border-color: #f4c04a !important;
 		background: linear-gradient(
 			160deg,
 			rgba(72, 72, 72, 0.95) 0%,
@@ -932,18 +926,18 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .button:has(.rectangle[style*='2px white solid']) .rectangle) {
-		background: #1a1a1a !important;
-		border: 2px solid #727272 !important;
+		background: #1d2f4f !important;
+		border: 2px solid #f4c04a !important;
 		box-shadow: 0 0 8px rgba(111, 111, 111, 0.3) !important;
 	}
 
 	:global(.button:has(.rectangle[style*='2px white solid']) span) {
-		color: #d7d7d7 !important;
+		color: #f2dcb0 !important;
 		font-weight: 700;
 	}
 
 	:global(html[data-ui-skin='platform'] .button:has(.rectangle[style*='2px white solid']) span) {
-		color: #727272 !important;
+		color: #f4c04a !important;
 		text-shadow: none !important;
 	}
 
@@ -963,11 +957,11 @@
 	   so it wins over the platform block above at equal specificity.
 	   ═════════════════════════════════════════════════════ */
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap) {
-		--paper: #f2e6c8;
-		--paper-2: #d4d4d4;
-		--ink: #1c1a18;
-		--olive: #b3402d;
-		--red: #727272;
+		--paper: #fbf8f0;
+		--paper-2: #f2dcb0;
+		--ink: #1d2f4f;
+		--olive: #c8423a;
+		--red: #f4c04a;
 		background: var(--paper) !important;
 		border: 6px solid var(--ink) !important;
 		border-radius: 10px 14px 9px 16px !important;
@@ -1002,7 +996,7 @@
 		color: var(--ink) !important;
 	}
 
-	/* settings rows: Bungee caption, ink figures */
+	/* settings rows: Josefin Sans caption, ink figures */
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .col > span) {
 		font: 400 14px var(--gb-display-font, sans-serif);
 		letter-spacing: 1px;
@@ -1010,7 +1004,7 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .value span) {
-		font: 400 20px 'Anton', 'OswaldCyr', sans-serif;
+		font: 400 20px 'Nunito Black', 'Nunito', sans-serif;
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -1023,7 +1017,7 @@
 	}
 
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button:hover .rectangle) {
-		background: #bababa !important;
+		background: #f2dcb0 !important;
 		border-color: var(--ink) !important;
 		box-shadow: 3px 3px 0 var(--ink) !important;
 	}
@@ -1140,7 +1134,7 @@
 	}
 	:global(.pop-up-wrap .card) {
 		border: 16px solid transparent !important;
-		border-image: var(--tt-ticket) 72 66 fill / 16px stretch !important;
+		border-image: var(--tt-ticket) 72 73 fill / 16px stretch !important;
 		background: none !important;
 		border-radius: 0 !important;
 	}
@@ -1150,11 +1144,11 @@
 	:global(.replay-start) {
 		border: 10px solid transparent !important;
 		border-width: 10px 22px !important;
-		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		border-image: var(--tt-btn) 81 110 fill / 12px 22px stretch !important;
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #f2e6c8 !important;
+		color: #fbf8f0 !important;
 		transform: none;
 	}
 	:global(.pop-up-wrap .buy:hover),
@@ -1174,7 +1168,7 @@
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #1c1a18 !important;
+		color: #1d2f4f !important;
 	}
 	:global(.bet-amount-grid button:hover),
 	:global(.pop-up-wrap .button:hover .rectangle) {
@@ -1186,18 +1180,38 @@
 		border-image-source: var(--tt-opt-on) !important;
 	}
 	:global(html body .pop-up-wrap input[type='range']) {
-		accent-color: #d9a23a;
-		background: #2a211b !important;
-		border: 2px solid #b3402d !important;
+		accent-color: #f4c04a;
+		background: #1d2f4f !important;
+		border: 2px solid #c8423a !important;
 		border-radius: 0 !important;
 		height: 10px;
 	}
-	:global(.close-button) {
-		color: #f2e6c8 !important;
-		text-shadow: 0 2px 0 #1c1a18 !important;
+	:global(.close-button),
+	:global(html[data-ui-skin] body .close-button) {
+		/* 12-13 (v12 rejected, Low quality assets; Tunnel 12-11): the painted option plate with the kit's navy cross
+		   (was the system font's × in paper colour) */
+		color: transparent !important;
+		text-shadow: none !important;
+		background: var(--tt-x) center / 46% no-repeat, var(--tt-opt) center / 100% 100% no-repeat !important;
 	}
-	:global(.close-button:hover) {
-		color: #d9a23a !important;
+	:global(.close-button:hover),
+	:global(html[data-ui-skin] body .close-button:hover) {
+		color: transparent !important;
+		background: var(--tt-x) center / 46% no-repeat, var(--tt-opt-hover) center / 100% 100% no-repeat !important;
+	}
+
+	/* settings ON / OFF chip: the shared row gives it 15% of the panel - about 37px on a 390-wide phone, where the
+	   painted 12px frame ate the label (Tunnel Teller 12-06 round 3, ported). Never narrower than the frame plus "OFF";
+	   the slider gives way. */
+	/* 12-07 self-check: the sound toggles' ON / OFF sat 1.9 px above the button's centre (Josefin
+	   Sans caps ride high in their line box); drop the word to the optical centre */
+	:global(html body .ui-popup-standard-content-wrap .row > .button-wrap .base-button-content span) {
+		position: relative;
+		top: 2px;
+	}
+	:global(html body .ui-popup-standard-content-wrap .row > .button-wrap) {
+		min-width: 64px;
+		flex-shrink: 0;
 	}
 
 	/* shared modal buttons (settings ON, auto-spin rounds, start): the platform skin above is very specific,
@@ -1218,23 +1232,23 @@
 	}
 	:global(html body .ui-popup-standard-content-wrap .button span.span.span),
 	:global(html body .ui-popup-standard-content-wrap .button span) {
-		color: #1c1a18 !important;
+		color: #1d2f4f !important;
 		text-shadow: none !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button .rectangle.rectangle.rectangle) {
 		border-width: 10px 22px !important;
-		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		border-image: var(--tt-btn) 81 110 fill / 12px 22px stretch !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button:hover .rectangle.rectangle.rectangle) {
 		border-image-source: var(--tt-btn-hover) !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap .ui-modal-button-wrap .button span) {
-		color: #f2e6c8 !important;
+		color: #fbf8f0 !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap input.range.range[type='range']) {
-		accent-color: #d9a23a;
-		background: #2a211b !important;
-		border: 2px solid #b3402d !important;
+		accent-color: #f4c04a;
+		background: #1d2f4f !important;
+		border: 2px solid #c8423a !important;
 		border-radius: 0 !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap input.range::-webkit-slider-thumb) {
@@ -1253,10 +1267,10 @@
 	/* the buy menu's bet stepper: its white signs would vanish on the cream option plate */
 	:global(html body .toggle-wrap .sign::before),
 	:global(html body .toggle-wrap .plus::after) {
-		background: #1c1a18 !important;
-		background-color: #1c1a18 !important;
+		background: #1d2f4f !important;
+		background-color: #1d2f4f !important;
 	}
 	:global(html body .ui-popup-standard-content-wrap .button:has(.selected) span) {
-		color: #1c1a18 !important;
+		color: #1d2f4f !important;
 	}
 </style>

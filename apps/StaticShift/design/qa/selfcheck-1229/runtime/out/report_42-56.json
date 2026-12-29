@@ -1,0 +1,4796 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "long_JPY_400225",
+   "size": "400x225",
+   "query": "currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=JPY&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_c_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base_bounds",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "screen": [
+       400,
+       225
+      ],
+      "out": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "BUY FEATURE",
+        "dy": -0.4,
+        "dx": -123.2,
+        "box": "364x29"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% ·",
+        "dy": 2.9,
+        "dx": 0,
+        "box": "348x19"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BUY FEATURE BASE BET ¥1,000,000.00 FREE SPINS 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BUY 100× ¥100,000,000.00 SUPER FREE SPINS 10 free spins Relay meter opens at 4 BUY 150× ¥150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": "× AUTO SPINS NUMBER OF ROUNDS 10 25 50 75 100 250 500 ∞ ADVANCED START AUTOPLAY"
+    },
+    {
+     "name": "step10",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win01",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c01_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 187.08985328674316,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "win02",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win03",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 187.08985328674316,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win05",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win06",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win07",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "afterwin",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "long_EUR_425812",
+   "size": "425x812",
+   "query": "currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base_bounds",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "screen": [
+       425,
+       812
+      ],
+      "out": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET €1,000,000.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× BUY 100× €100,000,000.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× BUY 150× €150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": "× AUTO SPINS NUMBER OF ROUNDS 10 25 50 75 100 250 500 1000 ∞ ADVANCED START AUTOPLAY"
+    },
+    {
+     "name": "step8",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win01",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c01_target",
+     "kind": "eval",
+     "value": {
+      "x": 212.5,
+      "y": 682.696394702391,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "win02",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win03",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 212.5,
+      "y": 682.696394702391,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win05",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win06",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win07",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "afterwin",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 2515
+  },
+  {
+   "name": "long_USD_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base_bounds",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "screen": [
+       1440,
+       900
+      ],
+      "out": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10×",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% ·",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET $1,000,000.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× BUY 100× $100,000,000.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× BUY 150× $150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": "× AUTO SPINS NUMBER OF ROUNDS 10 25 50 75 100 250 500 1000 ∞ ADVANCED START AUTOPLAY"
+    },
+    {
+     "name": "step8",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win01",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c01_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "win02",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win03",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c03_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win04",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win05",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win06",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win07",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "win_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "win08",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "afterwin",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "afterwin",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 4062
+  },
+  {
+   "name": "rules_en_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 683,
+      "max": 1370,
+      "moved": 683
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 1366,
+      "max": 1370,
+      "moved": 683
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 4
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 10253
+  },
+  {
+   "name": "rules_zz_1024576",
+   "size": "1024x576",
+   "query": "currency=USD&lang=zz",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 576,
+      "ih": 576
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "Static Shift is a 4×5 video slot with",
+        "overPx": 5.7,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": "1,024 ways",
+        "overPx": 5.7,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": ". There are no fixed lines: a\n\t\t\t\t\tsymbo",
+        "overPx": 119.5,
+        "box": "wp-rules svelte-kd4dj5"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 191
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "top": 191,
+      "max": 191,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 576,
+      "ih": 576
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 408,
+      "max": 1692,
+      "moved": 408
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 816,
+      "max": 1692,
+      "moved": 408
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1224,
+      "max": 1692,
+      "moved": 408
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1632,
+      "max": 1692,
+      "moved": 408
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 60
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1692,
+      "max": 1692,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 4201
+  },
+  {
+   "name": "rules_de_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 157,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 314,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 471,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 101
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 149,
+      "max": 1758,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 298,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 447,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 592,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 741,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 882,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1031,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1180,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1321,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1470,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2547
+  },
+  {
+   "name": "rules_ar_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 157,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 314,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 471,
+      "max": 572,
+      "moved": 157
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 101
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "top": 572,
+      "max": 572,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 225,
+      "ih": 225
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 149,
+      "max": 1758,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 298,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 447,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 592,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 741,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 882,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1031,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1180,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1321,
+      "max": 1766,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1470,
+      "max": 1762,
+      "moved": 149
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "rules_ja_425812",
+   "size": "425x812",
+   "query": "currency=USD&lang=ja",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ja:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "72x47"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 9
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "top": 9,
+      "max": 9,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 812,
+      "ih": 812
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 627,
+      "max": 1195,
+      "moved": 627
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 568
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1195,
+      "max": 1195,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "rules_ru_320568",
+   "size": "320x568",
+   "query": "currency=USD&lang=ru",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 568,
+      "ih": 568
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "71x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "56x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "70x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "68x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "54x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "1,024 ways",
+        "overPx": 10.3,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": ". There are no fixed lines: a\n\t\t\t\t\tsymbo",
+        "overPx": 351.6,
+        "box": "wp-rules svelte-kd4dj5"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 419
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s19",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s19",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s20",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s20",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s21",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s22",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s22",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s23",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s23",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s24",
+     "kind": "eval",
+     "value": {
+      "top": 419,
+      "max": 419,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 568,
+      "ih": 568
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "× STATIC SHIFT · SYMBOL DIRECTORY PAY TABLE ● REFERENCE Pays shown as a multiple of base bet, per winning way. Wins pay left to right on adjacent reels, in any position — there are no fixed lines. Relay — Wild Substitutes and collects — reels 2 to 5 5× Signal Pack Carries a value shown on its badge — 1×, 2×, 3×, 4×, 5×, 10×, 15×, 20×, 25×, 50×; in Free Spins also 100×, 250×. Every Relay on the board collects every Pack The DJ 5 × 4 4 × 1.8 3 × 0.8 The Selector 5 × 3 4 × 1.3 3 × 0.6 The Caller 5 × 2.2 4 × 1 3 × 0.5 The Matriarch 5 × 1.7 4 × 0.8 3 × 0.3 Coffee 5 × 1.2 4 × 0.5 3 × 0.2 Headphones "
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 420,
+      "max": 2006,
+      "moved": 420
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 840,
+      "max": 2006,
+      "moved": 420
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1260,
+      "max": 2006,
+      "moved": 420
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1680,
+      "max": 2006,
+      "moved": 420
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 326
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 2006,
+      "max": 2006,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "b222_cards_14999",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=149.99",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1577:25900\n    at tO (ht",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1577:25900\n    at tO (ht",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1577:25900\n    at tO (ht",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=149.99:1577:25900\n    at tO (ht"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "at100",
+     "kind": "eval",
+     "value": {
+      "cards": [
+       {
+        "sup": false,
+        "dis": false
+       },
+       {
+        "sup": true,
+        "dis": true
+       }
+      ],
+      "ok": true
+     }
+    },
+    {
+     "name": "up_click",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "disabled": false
+     }
+    },
+    {
+     "name": "at200",
+     "kind": "eval",
+     "value": {
+      "cards": [
+       {
+        "sup": false,
+        "dis": true
+       },
+       {
+        "sup": true,
+        "dis": true
+       }
+      ],
+      "ok": true
+     }
+    },
+    {
+     "name": "down_click",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "disabled": false
+     }
+    },
+    {
+     "name": "back100",
+     "kind": "eval",
+     "value": {
+      "cards": [
+       {
+        "sup": false,
+        "dis": false
+       },
+       {
+        "sup": true,
+        "dis": true
+       }
+      ],
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "s228_panels",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:65037/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "betmenu_space",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 1000,
+      "ok": true
+     }
+    },
+    {
+     "name": "buy_space",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 1000,
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_space",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 1000,
+      "ok": true
+     }
+    },
+    {
+     "name": "auto_space",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 1000,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "e274_keys",
+   "size": "1440x900",
+   "query": "rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_lcvd17.app.window.fetch (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:37:12697)\n    at yB (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=example.com&sessionID=x&currency=USD&lang=en&qa_nostub=1:1577:25900\n    at tO (http://127.0"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/wallet/authenticate",
+    "https://example.com/wallet/authenticate"
+   ],
+   "records": [
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "shiftI",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "escape",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "space",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "click",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    }
+   ]
+  },
+  {
+   "name": "r172_amount_neg",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=pl",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=pl",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=pl",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=pl",
+    "warning     at new ph (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=-1&currency=USD&lang=en:347:42861)\n    at set style (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessio"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "card_present",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Bet Replay Mode Free Spins Base Bet $1.00 Cost Multiplier 100x Total Bet Cost $100.00 Payout Multiplier 0.7x Total Win $0.70 ▶ Start Replay This is a replay of a previous bet round. No bets will be placed."
+    },
+    {
+     "name": "started",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "reqs": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "end",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "end",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "end",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "again",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "r172_amount_abc",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=p",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=p",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=p",
+    "warning     at Object.draw (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=p",
+    "warning     at new ph (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=abc&currency=USD&lang=en:347:42861)\n    at set style (http://127.0.0.1:65037/games/studio/game-slug/1/?rgs_url=stub.local&sessi"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "card_present",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Bet Replay Mode Free Spins Base Bet $1.00 Cost Multiplier 100x Total Bet Cost $100.00 Payout Multiplier 0.7x Total Win $0.70 ▶ Start Replay This is a replay of a previous bet round. No bets will be placed."
+    },
+    {
+     "name": "started",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "reqs": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "end",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "end",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "end",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "again",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

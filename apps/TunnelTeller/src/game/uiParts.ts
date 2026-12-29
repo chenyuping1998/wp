@@ -20,5 +20,7 @@ export const UI_SLICE = {
 	ttUiOpt: [52, 52, 52, 52],
 	ttUiOptHover: [52, 52, 52, 52],
 	ttUiOptOn: [52, 52, 52, 52],
+	// 12-11 overhaul (art/2026-12-11-overhaul respins-plaque-a, the red enamel field): RESPINS at 1 and 0
+	ttUiRespinsDanger: [34, 30, 34, 30],
 } as const satisfies Record<string, readonly [number, number, number, number]>;
 export type UiPart = keyof typeof UI_SLICE;

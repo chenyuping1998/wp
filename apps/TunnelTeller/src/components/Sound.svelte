@@ -112,6 +112,14 @@
 		win_loop_4: 'tunnel/win_loop_4.m4a',
 		win_loop_5: 'tunnel/win_loop_5.m4a',
 		win_end: 'tunnel/win_end.m4a',
+		// the anticipation round (12-08, anticipation-1208/BRIEF.md cue table)
+		respin_heartbeat: 'tunnel/respin_heartbeat.m4a',
+		respin_rescue_1: 'tunnel/respin_rescue_1.m4a',
+		respin_rescue_2: 'tunnel/respin_rescue_2.m4a',
+		respin_rescue_3: 'tunnel/respin_rescue_3.m4a',
+		tease_fizzle: 'tunnel/tease_fizzle.m4a',
+		ore_big_reveal: 'tunnel/ore_big_reveal.m4a',
+		pile_drop: 'tunnel/pile_drop.m4a',
 	} as const;
 	type FileName = keyof typeof FILES;
 
@@ -160,6 +168,15 @@
 		big_win_3: 'win_start_3',
 		big_win_4: 'win_start_4',
 		big_win_5: 'win_start_5',
+		// the anticipation round (12-08): B1 the last respin / the rescue's three lamps, B2 the tease's fuse going out,
+		// B3 an ore turning ×10+, A1 a big pile's drop
+		respin_heartbeat: 'respin_heartbeat',
+		respin_rescue_1: 'respin_rescue_1',
+		respin_rescue_2: 'respin_rescue_2',
+		respin_rescue_3: 'respin_rescue_3',
+		tease_fizzle: 'tease_fizzle',
+		ore_big_reveal: 'ore_big_reveal',
+		pile_drop: 'pile_drop',
 	};
 
 	// the music: each file carries MUSIC_PAD seconds of its own wrap on both sides and loops
@@ -314,7 +331,7 @@
 	const FIRST: FileName[] = [
 		'ui_press_spin', 'ui_press', 'ui_hover', 'reel_stop_1', 'reel_stop_2', 'reel_stop_3', 'reel_stop_4', 'reel_stop_5',
 		'ore_land', 'sack_land', 'dynamite_land_1', 'dynamite_land_2', 'dynamite_land_3', 'tease_loop', 'line_win',
-		'ore_flip', 'ore_prize', 'sack_forecast',
+		'ore_flip', 'ore_prize', 'sack_forecast', 'tease_fizzle', 'ore_big_reveal',
 	];
 	async function preload() {
 		const order = [...FIRST, ...(Object.keys(FILES) as FileName[]).filter((n) => !FIRST.includes(n))];

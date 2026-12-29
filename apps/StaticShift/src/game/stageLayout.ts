@@ -64,7 +64,9 @@ export function stageFrame(input: StageInput) {
 	const ox = canvas.width / 2 - (main.width * ms) / 2;
 	const oy = canvas.height / 2 - (main.height * ms) / 2;
 	const bar = barShapes(canvas, standard);
-	const rects: BarRect[] = [bar.buy, bar.panel];
+	// 12-09: on a wide screen the buy sign hangs left of the board (ui/BuySign.svelte, in the free-spin ticket's strip
+	// that COUNTER_STRIP already keeps) and is no bar piece; upright the buy tile is still in the controls row
+	const rects: BarRect[] = [bar.buy, bar.panel].filter((r): r is BarRect => !!r);
 	const discs: BarDisc[] = bar.discs;
 	return {
 		ms,

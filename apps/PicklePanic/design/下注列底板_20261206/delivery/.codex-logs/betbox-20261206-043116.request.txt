@@ -1,0 +1,12 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/\u4e0b\u6ce8\u5217\u5e95\u677f_20261206/refs/style-frame.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Use reference image 1 only as the style source: hand-inked comic print illustration, confident near-black ink contours, flat colours with a little ink hatching, worn painted metal with bolts. Draw ONE isolated small display-window plate centred on a 1024x1024 canvas, seen perfectly straight on: 780 pixels wide and 520 pixels tall, with rounded corners of about 40 pixels. Its face is a flat very dark olive-black (#1D2216); the middle eighty percent of the face is completely plain and even, with no marks, reflections or hatching, because text will be printed on it. Around the face is an 18-pixel mustard-yellow (#E8B23A) painted metal bezel with a few short ink scratch strokes, a thick near-black ink outline about 8 pixels wide outside it and a thin ink line between bezel and face. One small round grey screw head (about 22 pixels, ink outline) sits on the bezel in each of the four corners. Symmetrical left to right and top to bottom. Everything outside the plate is exactly flat magenta #FF00FF. Exclusions: no buttons, icons, letters, words, numbers, logos, characters, drop shadow, glow, gradients, perspective, 3D render, paper texture, halftone dots or noise.
+>>>

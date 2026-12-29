@@ -1,0 +1,5 @@
+{"_doc": "角色驗收一條龍 wp/.claude/skills/game-reskin/scripts/cast_gate.py 的設定（house-rules G6b）。board＝盤面在骨架畫的哪一邊；略過的動作取自 swap_pose_overrides.json（大獎改播手繪逐格）。",
+ "characters": [
+  {"id": "host", "skeleton": "static/assets/castSpine43/host/cast.json", "board": "left"},
+  {"id": "dj", "skeleton": "static/assets/castSpine43/dj/cast.json", "board": "left"}],
+ "baseline": "upload/StaticShift/frontend"}

@@ -1,0 +1,54 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "rtl_hi_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=hi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5272)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5298)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5320)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:6483)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step3",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "n": 10
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "rtl_hi_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=hi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5272)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5298)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5320)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g",
+    "warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:6483)\n    at http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1577:25716\n    at nO (http://127.0.0.1:52460/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step3",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "n": 10
+     }
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

@@ -208,57 +208,142 @@
 	};
 
 	const cnSfxAudio: Partial<Record<CnSfxName, HTMLAudioElement>> = {};
- const activeShots = new Map<HTMLAudioElement, number>();
- const registerShot = (audio: HTMLAudioElement, gain: number) => {
-  // Layered collections may arrive in a burst. Bound voices and keep every
-  // active one attached to the player's live master/effects volume controls.
-  if (!activeShots.has(audio) && activeShots.size >= 12) {
-   const oldest = activeShots.keys().next().value;
-   if (oldest) { oldest.pause(); activeShots.delete(oldest); }
-  }
-  activeShots.set(audio, gain);
-  audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * gain);
-  audio.onended = () => activeShots.delete(audio);
- };
- $effect(() => {
-  const volume = stateSoundDerived.volumeSoundEffect();
-  for (const [audio,gain] of activeShots) audio.volume = Math.min(1,volume*gain);
-  for (const node of Object.values(loopNodes)) if(node && audioCtx) {
-   node.gain.gain.cancelScheduledValues(audioCtx.currentTime);
-   node.gain.gain.setTargetAtTime(volume*node.scale,audioCtx.currentTime,.02);
-  }
- });
+	const activeShots = new Map<HTMLAudioElement, number>();
+	const mediaRoutes = new Map<HTMLAudioElement, { source: MediaElementAudioSourceNode; gain: GainNode }>();
+	// Older WebKit can stall when a media element opens a remote audio session
+	// through Web Audio. Keep direct playback there and leave mix headroom.
+	const userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
+	const routeMediaThroughLimiter = !/AppleWebKit/.test(userAgent) || /(?:Chrome|Chromium|Edg)\//.test(userAgent);
+	const mixHeadroom = routeMediaThroughLimiter ? 1 : 0.74;
+
+	// `on` = the player's own volume is up. A track fading in starts at level 0 but must not start muted: iOS may pause a
+	// track that unmutes itself without a tap (12-29).
+	function setMediaLevel(audio: HTMLAudioElement, level: number, on = level > 0) {
+		const volume = Math.min(1, Math.max(0, level)) * mixHeadroom;
+		const route = mediaRoutes.get(audio);
+		if (route) route.gain.gain.value = volume;
+		else {
+			audio.volume = volume;
+			// iOS ignores audio.volume; muted is the only switch it obeys (self-check [107])
+			audio.muted = !on;
+		}
+	}
+
+	function releaseMedia(audio: HTMLAudioElement) {
+		audio.pause();
+		const route = mediaRoutes.get(audio);
+		route?.source.disconnect();
+		route?.gain.disconnect();
+		mediaRoutes.delete(audio);
+	}
+
+	function routeMedia(audio: HTMLAudioElement) {
+		if (!routeMediaThroughLimiter || mediaRoutes.has(audio)) return;
+		const ctx = getAudioCtx();
+		if (!ctx?.createMediaElementSource) return;
+		const gain = ctx.createGain();
+		const source = ctx.createMediaElementSource(audio);
+		audio.volume = 1;
+		source.connect(gain).connect(getLimiter(ctx));
+		mediaRoutes.set(audio, { source, gain });
+	}
+
+	function clearShot(audio: HTMLAudioElement) {
+		audio.pause();
+		activeShots.delete(audio);
+		if (!Object.values(cnSfxAudio).includes(audio)) releaseMedia(audio);
+	}
+
+	function registerShot(audio: HTMLAudioElement, gain: number) {
+		if (!activeShots.has(audio) && activeShots.size >= 12) {
+			const oldest = activeShots.keys().next().value;
+			if (oldest) clearShot(oldest);
+		}
+		routeMedia(audio);
+		activeShots.set(audio, gain);
+		setMediaLevel(audio, stateSoundDerived.volumeSoundEffect() * gain);
+		audio.onended = () => clearShot(audio);
+	}
+
+	$effect(() => {
+		const volume = stateSoundDerived.volumeSoundEffect();
+		for (const [audio, gain] of activeShots) setMediaLevel(audio, volume * gain);
+		if (effectBus) effectBus.gain.value = volume * mixHeadroom;
+		for (const node of Object.values(loopNodes)) if (node && audioCtx) {
+			node.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+			node.gain.gain.setTargetAtTime(volume * node.scale * mixHeadroom, audioCtx.currentTime, 0.02);
+		}
+	});
 
 	function getCnSfx(name: CnSfxName) {
 		let audio = cnSfxAudio[name];
 		if (!audio) {
-			audio = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=broadcast-20261128`);
-			audio.preload = 'auto';
+			audio = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=rec-20261206`);
+			audio.preload = routeMediaThroughLimiter ? 'auto' : 'none';
 			cnSfxAudio[name] = audio;
 		}
 		return audio;
 	}
 
 	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfx(name);
-		audio.loop = false;
-		registerShot(audio, volumeScale);
-		// Always assign, never skip when rate is 1: getCnSfx caches one element per
-		// file, so a rate left over from the previous caller would carry into every
-		// later play of the same sample. reel_stop is shared with symbol/royal
-		// landings, which would otherwise inherit the fifth reel's pitch.
-		audio.playbackRate = rate;
-		audio.currentTime = 0;
-		audio.play().catch(() => {});
+		playShot(name, volumeScale, rate, false);
 	}
 
-	// Overlapping copies of one clip: the sacks in a collect arrive faster than
-	// coin_in finishes, and the single cached element would cut each one off.
 	function playCnSfxLayered(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfx(name).cloneNode(true) as HTMLAudioElement;
-		registerShot(audio, volumeScale);
+		playShot(name, volumeScale, rate, true);
+	}
+
+	function playElementShot(name: CnSfxName, scale: number, rate: number, layered: boolean) {
+		const cached = getCnSfx(name);
+		const audio = layered ? cached.cloneNode(true) as HTMLAudioElement : cached;
+		audio.loop = false;
+		registerShot(audio, scale);
+		audio.preservesPitch = false;
 		audio.playbackRate = rate;
-		audio.play().catch(() => {});
+		audio.currentTime = 0;
+		audio.play().catch(() => { if (audio.paused) clearShot(audio); });
+	}
+
+	type BufferShot = { name: CnSfxName; src: AudioBufferSourceNode; gain: GainNode };
+	const bufferShots = new Set<BufferShot>();
+	const stopGenerations = new Map<CnSfxName, number>();
+	let effectBus: GainNode | null = null;
+
+	function releaseBufferShot(shot: BufferShot, stop = false) {
+		if (!bufferShots.delete(shot)) return;
+		if (stop) shot.src.stop();
+		shot.src.disconnect();
+		shot.gain.disconnect();
+	}
+
+	async function playShot(name: CnSfxName, volumeScale: number, rate: number, layered: boolean) {
+		const ctx = getAudioCtx();
+		const generation = stopGenerations.get(name);
+		const buffer = ctx && await loadBuffer(name, ctx);
+		if (generation !== stopGenerations.get(name) || (ctx && ctx !== audioCtx)) return;
+		if (!ctx || !buffer) {
+			playElementShot(name, volumeScale, rate, layered);
+			return;
+		}
+		if (!effectBus) {
+			effectBus = ctx.createGain();
+			effectBus.connect(routeMediaThroughLimiter ? getLimiter(ctx) : ctx.destination);
+		}
+		effectBus.gain.value = stateSoundDerived.volumeSoundEffect() * mixHeadroom;
+		if (bufferShots.size >= 12) {
+			const oldest = bufferShots.values().next().value;
+			if (oldest) releaseBufferShot(oldest, true);
+		}
+		const src = ctx.createBufferSource();
+		const gain = ctx.createGain();
+		src.buffer = buffer;
+		src.playbackRate.value = rate;
+		gain.gain.value = volumeScale;
+		src.connect(gain).connect(effectBus);
+		const shot = { name, src, gain };
+		bufferShots.add(shot);
+		src.onended = () => releaseBufferShot(shot);
+		src.start();
 	}
 
 	// ─── looping sfx: Web Audio, not <audio loop> ───
@@ -282,19 +367,46 @@
 	const LOOP_FADE_OUT = 0.25;
 
 	let audioCtx: AudioContext | null = null;
-	const loopBuffers: Partial<Record<CnSfxName, AudioBuffer>> = {};
+	let limiter: DynamicsCompressorNode | null = null;
+	const loadingLoops = new Map<CnSfxName, symbol>();
+
+	function getLimiter(ctx: AudioContext) {
+		if (!limiter) {
+			limiter = ctx.createDynamicsCompressor();
+			limiter.threshold.value = -1;
+			limiter.knee.value = 1;
+			limiter.ratio.value = 20;
+			limiter.attack.value = 0.003;
+			limiter.release.value = 0.12;
+			limiter.connect(ctx.destination);
+		}
+		return limiter;
+	}
+	const buffers = new Map<CnSfxName, Promise<AudioBuffer | null>>();
+
+	function loadBuffer(name: CnSfxName, ctx: AudioContext) {
+		let loading = buffers.get(name);
+		if (!loading) {
+			loading = fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=rec-20261206`)
+				.then((response) => response.ok ? response.arrayBuffer() : null)
+				.then((data) => data ? ctx.decodeAudioData(data) : null)
+				.catch(() => null);
+			buffers.set(name, loading);
+		}
+		return loading;
+	}
 	const loopNodes: Partial<Record<CnSfxName, { src: AudioBufferSourceNode; gain: GainNode; scale:number }>> = {};
 
-	const getAudioCtx = () => {
+	const getAudioCtx = (resume = true) => {
 		if (typeof window === 'undefined') return null;
 		if (!audioCtx) {
 			const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 			if (!Ctor) return null;
-			audioCtx = new Ctor();
+			try { audioCtx = new Ctor(); } catch { return null; }
 		}
 		// The context starts suspended until a gesture; the game always has one by
 		// the time anything loops (the loading screen is dismissed by a press).
-		if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+		if (resume && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
 		return audioCtx;
 	};
 
@@ -305,42 +417,37 @@
 		if (!ctx) {
 			const audio = getCnSfx(name);
 			audio.loop = true;
-			audio.volume = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
+			setMediaLevel(audio, stateSoundDerived.volumeSoundEffect() * volumeScale);
 			if (!audio.paused && !audio.ended) return;
 			audio.currentTime = 0;
 			audio.play().catch(() => {});
 			return;
 		}
 
-		if (loopNodes[name]) return; // already running — never restart it
+		if (loopNodes[name] || loadingLoops.has(name)) return;
+		const load = Symbol(name);
+		loadingLoops.set(name, load);
 
-		let buffer = loopBuffers[name];
-		if (!buffer) {
-			try {
-				const res = await fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}?v=broadcast-20261128`);
-				buffer = await ctx.decodeAudioData(await res.arrayBuffer());
-				loopBuffers[name] = buffer;
-			} catch {
-				return;
-			}
-		}
-		// Awaiting the decode above means a stop() could have arrived in the
-		// meantime, and a second play() could have won the race.
-		if (loopNodes[name]) return;
+		const buffer = await loadBuffer(name, ctx);
+		// A stop or unmount can invalidate this request during decode.
+		if (loadingLoops.get(name) !== load) return;
+		loadingLoops.delete(name);
+		if (!buffer) return;
 
-		const target = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale);
+		const target = Math.min(1, stateSoundDerived.volumeSoundEffect() * volumeScale) * mixHeadroom;
 		const gain = ctx.createGain();
 		gain.gain.setValueAtTime(0.0001, ctx.currentTime);
 		gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, target), ctx.currentTime + LOOP_FADE_IN);
 		const src = ctx.createBufferSource();
 		src.buffer = buffer;
 		src.loop = true;
-		src.connect(gain).connect(ctx.destination);
+		src.connect(gain).connect(routeMediaThroughLimiter ? getLimiter(ctx) : ctx.destination);
 		src.start();
 		loopNodes[name] = { src, gain, scale:volumeScale };
 	}
 
 	function stopCnLoop(name: CnSfxName) {
+		loadingLoops.delete(name);
 		const node = loopNodes[name];
 		if (!node) return;
 		delete loopNodes[name];
@@ -357,9 +464,11 @@
 	}
 
 	function stopCnSfx(name: CnSfxName) {
+		stopGenerations.set(name, (stopGenerations.get(name) ?? 0) + 1);
+		for (const shot of bufferShots) if (shot.name === name) releaseBufferShot(shot, true);
 		const audio = cnSfxAudio[name];
 		if (audio) {
-			audio.pause();
+			clearShot(audio);
 			audio.currentTime = 0;
 		}
 	}
@@ -369,6 +478,8 @@
  let previousBgm: HTMLAudioElement | null = null;
  let musicFade=$state(1), musicFadeRaf=0;
 	let currentBgm: 'base' | 'freespin' | null = null;
+	let wantedBgm: 'base' | 'freespin' | null = null;
+	let audioActivated = routeMediaThroughLimiter;
  let duckGain=$state(1),duckRaf=0;
  function duckMusic(depth:number,duration:number){
   cancelAnimationFrame(duckRaf);const start=performance.now(),from=Math.min(duckGain,depth);duckGain=from;
@@ -380,15 +491,24 @@
 		freespin: 'radio/overhaul1128/bgm_freespin.wav',
 	} as const;
 
+	// 12-28 (self-check 12-17, A1: no music in the base game after a free game). A routed track is heard through its
+	// gain node, but the fade used to be written to audio.volume: a track that came in by crossfade kept the gain of 0
+	// it started with, for good, and every duck left the bed 5 dB lower than it had opened. Every level now goes through
+	// setMediaLevel, once: the bed stays at the level the game opens with.
+	const musicLevel = () => stateSoundDerived.volumeMusic();
+
 	function playBgm(type: 'base' | 'freespin') {
+		wantedBgm = type;
+		if (!audioActivated) return;
 		if (currentBgm === type && bgmAudio && !bgmAudio.paused) return;
   cancelAnimationFrame(musicFadeRaf);
-  previousBgm?.pause();
+  if (previousBgm) releaseMedia(previousBgm);
   previousBgm=bgmAudio;
-		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}?v=broadcast-20261128`);
+		bgmAudio = new Audio(`${base}/assets/audio/${BGM_FILES[type]}?v=rec-20261206`);
 		bgmAudio.loop = true;
   musicFade=previousBgm?0:1;
-		bgmAudio.volume = stateSoundDerived.volumeMusic()*duckGain*musicFade;
+		routeMedia(bgmAudio);
+		setMediaLevel(bgmAudio, musicLevel() * duckGain * musicFade, musicLevel() > 0);
   const next=bgmAudio;
   bgmAudio.play().then(()=>{
    if(next!==bgmAudio || !previousBgm)return;
@@ -396,26 +516,33 @@
    const tick=(now:number)=>{
     musicFade=Math.max(0,Math.min(1,(now-start)/650));
     if(musicFade<1)musicFadeRaf=requestAnimationFrame(tick);
-    else {previousBgm?.pause();previousBgm=null;}
+    else {
+     if (previousBgm) releaseMedia(previousBgm);
+     previousBgm = null;
+    }
    };musicFadeRaf=requestAnimationFrame(tick);
   }).catch(() => {});
 		currentBgm = type;
 	}
 
 	function stopBgm() {
-  cancelAnimationFrame(musicFadeRaf);previousBgm?.pause();previousBgm=null;
+		wantedBgm = null;
+  cancelAnimationFrame(musicFadeRaf);
+  if (previousBgm) releaseMedia(previousBgm);
+  previousBgm = null;
 		if (bgmAudio) {
-			bgmAudio.pause();
-			bgmAudio.currentTime = 0;
+			releaseMedia(bgmAudio);
+			bgmAudio = null;
 		}
 		currentBgm = null;
 	}
 
 	// Keep volume in sync with settings
 	$effect(() => {
-		const vol = stateSoundDerived.volumeMusic();
-		if (bgmAudio) bgmAudio.volume = vol*duckGain*musicFade;
-  if(previousBgm) previousBgm.volume=vol*duckGain*(1-musicFade);
+		const vol = musicLevel() * duckGain;
+		const on = musicLevel() > 0;
+		if (bgmAudio) setMediaLevel(bgmAudio, vol * musicFade, on);
+		if (previousBgm) setMediaLevel(previousBgm, vol * (1 - musicFade), on);
 	});
 
 	context.eventEmitter.subscribeOnMount({
@@ -564,16 +691,36 @@
 	});
 
 	onMount(() => {
-		// Fetch the one-shot sfx up front so the first play is in sync
-		// (an Audio element created lazily would stall on its first fetch).
-		(Object.keys(CN_SFX_FILES) as CnSfxName[]).forEach(getCnSfx);
-
+		const activate = () => {
+			audioActivated = true;
+			if (wantedBgm) playBgm(wantedBgm);
+			window.removeEventListener('pointerdown', activate);
+			window.removeEventListener('keydown', activate);
+		};
+		// Decode short cues before the first spin without opening an AVPlayer for every file.
+		const ctx = getAudioCtx(false);
+		if (ctx) {
+			for (const name of Object.keys(CN_SFX_FILES) as CnSfxName[]) void loadBuffer(name, ctx);
+		}
+		if (!routeMediaThroughLimiter) {
+			window.addEventListener('pointerdown', activate, { once: true });
+			window.addEventListener('keydown', activate, { once: true });
+		}
 		playBgm('base');
 
 		return () => {
-   cancelAnimationFrame(musicFadeRaf);previousBgm?.pause();previousBgm=null;
-   for(const audio of activeShots.keys()) {audio.pause();audio.src='';}
-   activeShots.clear();
+			window.removeEventListener('pointerdown', activate);
+			window.removeEventListener('keydown', activate);
+   cancelAnimationFrame(musicFadeRaf);
+  if (previousBgm) releaseMedia(previousBgm);
+  previousBgm = null;
+   for (const audio of activeShots.keys()) clearShot(audio);
+   for (const audio of mediaRoutes.keys()) releaseMedia(audio);
+   loadingLoops.clear();
+			for (const shot of bufferShots) releaseBufferShot(shot, true);
+			effectBus?.disconnect();
+			effectBus = null;
+			buffers.clear();
 			if (bgmAudio) {
 				bgmAudio.pause();
 				bgmAudio.src = '';
@@ -591,6 +738,7 @@
 			for (const name of Object.keys(loopNodes) as CnSfxName[]) stopCnLoop(name);
 			audioCtx?.close().catch(() => {});
 			audioCtx = null;
+			limiter = null;
 		};
 	});
 </script>

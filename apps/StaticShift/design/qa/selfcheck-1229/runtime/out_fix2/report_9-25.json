@@ -1,0 +1,742 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "pr_ar_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ar&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "الرصيد غير كافٍ MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "الرصيد غير كافٍ MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× شراء المكافأة الرهان الأساسي MX$1,000,000.00 دورات مجانية 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر الرصيد غير كافٍ MX$100,000,000.00 دورات مجانية سوبر 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 الرصيد غير كافٍ MX$150,000,000.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح ⁦10,000×⁩"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "pr_de_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=de&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "GUTHABEN ZU NIEDRIG MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "GUTHABEN ZU NIEDRIG MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BONUS KAUFEN GRUNDEINSATZ MX$1,000,000.00 FREISPIELE 10 Freispiele 4 / 8 / 12 Relais: +10 Spins, größere Sammlungen GUTHABEN ZU NIEDRIG MX$100,000,000.00 SUPER-FREISPIELE 10 Freispiele Relais-Anzeige startet bei 4 GUTHABEN ZU NIEDRIG MX$150,000,000.00 RTP: FREISPIELE 96.07% · SUPER-FREISPIELE 96.09% · MAX. GEWINN 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_en_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "INSUFFICIENT BALANCE MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "INSUFFICIENT BALANCE MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BUY FEATURE BASE BET MX$1,000,000.00 FREE SPINS 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections INSUFFICIENT BALANCE MX$100,000,000.00 SUPER FREE SPINS 10 free spins Relay meter opens at 4 INSUFFICIENT BALANCE MX$150,000,000.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "pr_es_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=es&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SALDO INSUFICIENTE MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SALDO INSUFICIENTE MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× COMPRAR BONO APUESTA BASE MX$1,000,000.00 GIROS GRATIS 10 giros gratis 4 / 8 / 12 relés: +10 giros y recogidas mayores SALDO INSUFICIENTE MX$100,000,000.00 SÚPER GIROS GRATIS 10 giros gratis El medidor de relés empieza en 4 SALDO INSUFICIENTE MX$150,000,000.00 RTP: GIROS GRATIS 96.07% · SÚPER GIROS GRATIS 96.09% · GANANCIA MÁX. 10,000×"
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "pr_fr_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fr&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SOLDE INSUFFISANT MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SOLDE INSUFFISANT MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× ACHETER BONUS MISE DE BASE MX$1,000,000.00 TOURS GRATUITS 10 tours gratuits 4 / 8 / 12 relais : +10 tours, collectes plus élevées SOLDE INSUFFISANT MX$100,000,000.00 SUPER TOURS GRATUITS 10 tours gratuits La jauge de relais démarre à 4 SOLDE INSUFFISANT MX$150,000,000.00 RTP: TOURS GRATUITS 96.07% · SUPER TOURS GRATUITS 96.09% · GAIN MAX 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_id_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=id&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SALDO TIDAK CUKUP MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SALDO TIDAK CUKUP MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BELI BONUS TARUHAN DASAR MX$1,000,000.00 PUTARAN GRATIS 10 putaran gratis 4 / 8 / 12 Relay: +10 putaran, pengumpulan lebih besar SALDO TIDAK CUKUP MX$100,000,000.00 PUTARAN GRATIS SUPER 10 putaran gratis Meter Relay mulai dari 4 SALDO TIDAK CUKUP MX$150,000,000.00 RTP: PUTARAN GRATIS 96.07% · PUTARAN GRATIS SUPER 96.09% · KEMENANGAN MAKS 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_ja_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ja&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "残高不足 MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "残高不足 MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× ボーナス購入 ベース賭け金 MX$1,000,000.00 フリースピン フリースピン10回 リレー4 / 8 / 12個：+10回、回収倍率アップ 残高不足 MX$100,000,000.00 スーパーフリースピン フリースピン10回 リレーメーターは4からスタート 残高不足 MX$150,000,000.00 RTP: フリースピン 96.07% · スーパーフリースピン 96.09% · 最大ウィン 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_ko_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ko&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "잔액 부족 MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "잔액 부족 MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× 보너스 구매 기본 베팅 MX$1,000,000.00 무료 스핀 무료 스핀 10회 릴레이 4 / 8 / 12개: +10회, 수집 배수 상승 잔액 부족 MX$100,000,000.00 슈퍼 무료 스핀 무료 스핀 10회 릴레이 미터 4에서 시작 잔액 부족 MX$150,000,000.00 RTP: 무료 스핀 96.07% · 슈퍼 무료 스핀 96.09% · 최대 당첨 10,000×"
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "pr_pl_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pl&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "ZA NISKIE SALDO MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "ZA NISKIE SALDO MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× KUP BONUS ZAKŁAD BAZOWY MX$1,000,000.00 DARMOWE OBROTY 10 darmowych obrotów 4 / 8 / 12 przekaźników: +10 obrotów, większe zbiórki ZA NISKIE SALDO MX$100,000,000.00 SUPER DARMOWE OBROTY 10 darmowych obrotów Licznik przekaźników startuje od 4 ZA NISKIE SALDO MX$150,000,000.00 RTP: DARMOWE OBROTY 96.07% · SUPER DARMOWE OBROTY 96.09% · MAKS. WYGRANA 10,000x"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "pr_pt_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=pt&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SALDO INSUFICIENTE MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SALDO INSUFICIENTE MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× COMPRAR BÔNUS APOSTA BASE MX$1,000,000.00 RODADAS GRÁTIS 10 rodadas grátis 4 / 8 / 12 relés: +10 rodadas, coletas maiores SALDO INSUFICIENTE MX$100,000,000.00 SUPER RODADAS GRÁTIS 10 rodadas grátis O medidor de relés começa em 4 SALDO INSUFICIENTE MX$150,000,000.00 RTP: RODADAS GRÁTIS 96.07% · SUPER RODADAS GRÁTIS 96.09% · GANHO MÁX. 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_ru_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=ru&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× КУПИТЬ БОНУС БАЗОВАЯ СТАВКА MX$1,000,000.00 БЕСПЛАТНЫЕ ВРАЩЕНИЯ 10 бесплатных вращений 4 / 8 / 12 реле: +10 вращений, сбор больше НЕДОСТАТОЧНО СРЕДСТВ MX$100,000,000.00 СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 10 бесплатных вращений Шкала реле начинается с 4 НЕДОСТАТОЧНО СРЕДСТВ MX$150,000,000.00 RTP: БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.07% · СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ 96.09% · МАКС. ВЫИГРЫШ 10,000×"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "pr_tr_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=tr&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "YETERSİZ BAKİYE MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "YETERSİZ BAKİYE MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BONUS SATIN AL TEMEL BAHİS MX$1,000,000.00 ÜCRETSİZ DÖNÜŞLER 10 ücretsiz dönüş 4 / 8 / 12 röle: +10 dönüş, daha büyük toplama YETERSİZ BAKİYE MX$100,000,000.00 SÜPER ÜCRETSİZ DÖNÜŞLER 10 ücretsiz dönüş Röle sayacı 4 ile başlar YETERSİZ BAKİYE MX$150,000,000.00 RTP: ÜCRETSİZ DÖNÜŞLER 96.07% · SÜPER ÜCRETSİZ DÖNÜŞLER 96.09% · MAKS. KAZANÇ 10,000x"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "pr_vi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=vi&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SỐ DƯ KHÔNG ĐỦ MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SỐ DƯ KHÔNG ĐỦ MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× MUA THƯỞNG CƯỢC CƠ BẢN MX$1,000,000.00 VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí 4 / 8 / 12 trạm tiếp sóng: +10 vòng, mức thu cao hơn SỐ DƯ KHÔNG ĐỦ MX$100,000,000.00 SIÊU VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí Thanh trạm tiếp sóng bắt đầu từ 4 SỐ DƯ KHÔNG ĐỦ MX$150,000,000.00 RTP: VÒNG QUAY MIỄN PHÍ 96.07% · SIÊU VÒNG QUAY MIỄN PHÍ 96.09% · THẮNG TỐI ĐA 10,000x"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "pr_zh_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=zh&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "餘額不足 MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "餘額不足 MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× 購買獎勵 基本下注 MX$1,000,000.00 免費遊戲 10 次免費遊戲 中繼台 4 / 8 / 12 個：+10 次，收集倍數提高 餘額不足 MX$100,000,000.00 超級免費遊戲 10 次免費遊戲 中繼台計量表從 4 開始 餘額不足 MX$150,000,000.00 RTP: 免費遊戲 96.07% · 超級免費遊戲 96.09% · 最高贏分 10,000×"
+    }
+   ],
+   "load_ms": 2508
+  },
+  {
+   "name": "pr_fi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=fi&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "SALDO EI RIITÄ MX$100,000,000.00",
+        "bottom": 190,
+        "fit": true
+       },
+       {
+        "t": "SALDO EI RIITÄ MX$150,000,000.00",
+        "bottom": 190,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× OSTA BONUS PERUSPANOS MX$1,000,000.00 ILMAISKIERROKSET 10 ilmaiskierrosta 4 / 8 / 12 relettä: +10 kierrosta, suuremmat keräykset SALDO EI RIITÄ MX$100,000,000.00 SUPERILMAISKIERROKSET 10 ilmaiskierrosta Relemittari alkaa luvusta 4 SALDO EI RIITÄ MX$150,000,000.00 RTP: ILMAISKIERROKSET 96.07% · SUPERILMAISKIERROKSET 96.09% · MAKSIMIVOITTO 10,000×"
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "pr_hi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5272)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5298)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:5320)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_",
+    "warning     at Object.draw (http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000:1720:6445)\n    at http://127.0.0.1:51832/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=hi&qa_"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "b": [
+       {
+        "t": "बैलेंस कम है MX$100,000,000.00",
+        "bottom": 178,
+        "fit": true
+       },
+       {
+        "t": "बैलेंस कम है MX$150,000,000.00",
+        "bottom": 178,
+        "fit": true
+       }
+      ],
+      "ih": 225
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× बोनस खरीदें मूल दांव MX$1,000,000.00 फ्री स्पिन 10 फ्री स्पिन 4 / 8 / 12 रिले: +10 स्पिन, बड़ा संग्रह बैलेंस कम है MX$100,000,000.00 सुपर फ्री स्पिन 10 फ्री स्पिन रिले मीटर 4 से शुरू बैलेंस कम है MX$150,000,000.00 RTP: फ्री स्पिन 96.07% · सुपर फ्री स्पिन 96.09% · अधिकतम जीत 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  }
+ ],
+ "missing": []
+}

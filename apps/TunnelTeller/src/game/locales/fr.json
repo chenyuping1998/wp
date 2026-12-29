@@ -80,6 +80,7 @@
   "controlTurbo": "Raccourcit les présentations des rouleaux et des gains tout en conservant les révélations des fonctionnalités.",
   "upDown": "Haut / bas",
   "controlStake": "Modifie la {bet} parmi les niveaux disponibles.",
+  "controlBetBox": "Affiche la {bet} de chaque tour. Appuyez pour choisir un niveau dans la liste complète.",
   "goldLamp": "Lampe dorée",
   "pickaxe": "Pioche",
   "mineCart": "Wagonnet de mine",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Lignes, sacs et dynamite comme d'habitude",
   "resetRespins": "{n} RELANCES, remises à {n} à chaque atterrissage",
   "openDynamite": "S'ouvre avec {n} dynamite",
+  "introOres": "À l'arrêt des rouleaux, chaque minerai devient une pépite d'or WILD ou un minerai à prix de {min}×–{max}×.",
+  "introSack": "Multiplie chaque ligne où il se trouve par 1 + le nombre de minerais sur la grille.",
+  "introDynamite": "{n} dynamites ou plus ouvrent le BONUS : {r} RELANCES, remises à {r} à chaque atterrissage.",
+  "volatility": "VOLATILITÉ",
   "doubleWeights": "Poids double pour les sacs et la Teller",
   "grandWeights": "Sacs et dynamite ×2, Teller ×12",
   "highVolatility": "Volatilité maximale",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SOLDE INSUFFISANT",
   "ready": "PRÊT À JOUER",
   "placeBet": "PLACEZ VOTRE MISE",
-  "goodLuck": "BONNE CHANCE"
+  "goodLuck": "BONNE CHANCE",
+  "errorGeneric": "Une erreur est survenue. Veuillez réessayer."
 }

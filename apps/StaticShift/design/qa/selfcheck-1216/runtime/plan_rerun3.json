@@ -1,0 +1,181 @@
+{
+ "pages": [
+  {
+   "name": "long_JPY_400225",
+   "size": "400x225",
+   "query": "currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro_c",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 <script lang="ts">
 	/**
 	 * One win line drawn with a painted strip (ported from Hairpin Heat's WinRope, 12-04; its 12-03 review said
-	 * "The line and symbol win animations lack polish"; house-rules D8: no code-drawn lines). Tunnel Teller's
-	 * lines were two stroked Graphics polylines; now the painted fuse cord (ttFuseCord,
-	 * art/2026-12-04-polish) is laid along the payline behind the running spark.
+	 * "The line and symbol win animations lack polish"; house-rules D8: no code-drawn lines). The source app's
+	 * lines were two stroked Graphics polylines; now the painted rope (ypRope, art batch B feature-props b, a
+	 * seamless stretch of it) is laid along the payline behind the running star.
 	 *
 	 * A pixi MeshRope follows the payline through the cell centres, textured with the hand-drawn strip
 	 * repeated along its length (tint white = the cord's own colours).

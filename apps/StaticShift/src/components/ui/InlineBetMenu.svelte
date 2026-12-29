@@ -13,6 +13,7 @@
 	import { markBetChanged } from 'components-ui-pixi/src/platformUx.svelte';
 	import { zIndex } from 'constants-shared/zIndex';
 
+	import { gameText } from '../../game/i18nText';
 	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
 	import { inlineBetLayout } from '../../game/inlineBetLayout';
 
@@ -27,6 +28,19 @@
 	let panel = $state<HTMLDivElement>();
 	let grid = $state<HTMLDivElement>();
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
+	// 12-28 (Engine [219], as Tunnel Teller v42): every amount on ONE line. MX$120,000.00 broke inside its figure; the
+	// longest amount now sets one size for the whole list. SCROLL FOR MORE only when the list really runs on.
+	let scrollable = $state(false);
+	const fitAmounts = () => {
+		if (!grid) return;
+		grid.style.removeProperty('--amt');
+		const buttons = [...grid.querySelectorAll<HTMLButtonElement>('button')];
+		if (!buttons.length) return;
+		const base = parseFloat(getComputedStyle(buttons[0]).fontSize);
+		const k = Math.min(1, ...buttons.map((b) => (b.clientWidth - 12) / Math.max(1, b.querySelector('span')!.offsetWidth)));
+		if (k < 1) grid.style.setProperty('--amt', `${Math.floor(base * k * 10) / 10}px`);
+	};
+	const checkScroll = () => (scrollable = !!grid && grid.scrollHeight > grid.clientHeight + 2);
 	const close = () => (stateModal.modal = null);
 	// Self-check 2026-11-14 [194]: the list opens on the bar's pointerup, and on a
 	// touch screen the same tap's compatibility click lands ~80 ms later on this
@@ -40,6 +54,10 @@
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
 		box = inlineBetLayout(a, { width: window.innerWidth, height: window.innerHeight });
+		void tick().then(() => {
+			fitAmounts();
+			checkScroll();
+		});
 	};
 	const choose = (value: number) => {
 		markBetChanged();
@@ -99,11 +117,11 @@
 		>
 			<header>
 				<h2 id="inline-bet-title">{i18nDerived.betAmount()}</h2>
-				<button class="bet-close" aria-label="Close" onclick={close}>×</button>
+				<button class="bet-close" aria-label={gameText('close')} onclick={close}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg></button>
 			</header>
-			<div class="bet-current">{social ? 'PLAY AMOUNT' : 'BASE BET'} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
+			<div class="bet-current">{social ? 'PLAY AMOUNT' : gameText('betBase')} <strong>{numberToCurrencyString(stateBet.betAmount)}</strong></div>
 			{#if (stateBetDerived.activeBetMode()?.costMultiplier ?? 1) > 1}
-				<div class="bet-total">{social ? 'TOTAL PLAY AMOUNT' : 'TOTAL PER SPIN'}: {numberToCurrencyString(stateBetDerived.betCost())}</div>
+				<div class="bet-total">{social ? 'TOTAL PLAY AMOUNT' : gameText('betTotal')}: {numberToCurrencyString(stateBetDerived.betCost())}</div>
 			{/if}
 			<div class="bet-amount-grid" bind:this={grid}>
 				{#each amounts as amount (amount)}
@@ -111,11 +129,11 @@
 						type="button"
 						class:on={stateBet.betAmount === amount}
 						aria-pressed={stateBet.betAmount === amount}
-						onclick={() => choose(amount)}>{numberToCurrencyString(amount)}</button
+						onclick={() => choose(amount)}><span>{numberToCurrencyString(amount)}</span></button
 					>
 				{/each}
 			</div>
-			<footer><span>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
+			<footer><span style:visibility={scrollable ? 'visible' : 'hidden'}>{gameText('betScroll')}</span><button type="button" class="bet-done" onclick={close}>{gameText('betDone')}</button></footer>
 		</div>
 	</div>
 {/if}
@@ -165,7 +183,8 @@
 		border: 0;
 		color: #15191f;
 		background: transparent;
-		font: 400 30px/1 var(--gb-body-font);
+		display: inline-grid;
+		place-items: center;
 		cursor: pointer;
 		min-width: 36px;
 		min-height: 36px;
@@ -216,8 +235,12 @@
 		padding: 10px 6px 8px;
 		font: 400 22px/1.2 'Anton', 'OswaldCyr', sans-serif;
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 		cursor: pointer;
+	}
+	.bet-amount-grid button span {
+		display: inline-block;
+		font-size: var(--amt, inherit);
 	}
 	.bet-amount-grid button.on {
 		background: #b8d080;
@@ -262,5 +285,38 @@
 		font: 400 16px var(--gb-display-font);
 		min-height: 44px;
 		cursor: pointer;
+	}
+	/* 12-28: the smallest pop-out (400×225) had one and a half rows and no DONE in sight */
+	@media (max-height: 330px) {
+		.bet-panel {
+			padding: 4px 10px 6px;
+		}
+		h2 {
+			font-size: 15px;
+		}
+		.bet-close {
+			min-height: 28px;
+		}
+		.bet-current {
+			display: none;
+		}
+		.bet-amount-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 5px;
+			min-height: 60px;
+		}
+		.bet-amount-grid button {
+			min-height: 34px;
+			padding: 4px;
+			font-size: 15px;
+		}
+		footer {
+			padding-top: 5px;
+		}
+		.bet-done {
+			min-height: 30px;
+			padding: 3px 18px;
+			font-size: 13px;
+		}
 	}
 </style>

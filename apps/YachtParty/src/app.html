@@ -2,27 +2,88 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>Starboard Sweetheart</title>
-		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
-		<link rel="preload" href="%sveltekit.assets%/fonts/interim/Archivo-variable.ttf" as="font" type="font/ttf" crossorigin />
-		<link rel="preload" href="%sveltekit.assets%/fonts/interim/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
+		<title>Ahoy Sweetheart</title>
+		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
+		<link rel="preload" href="%sveltekit.assets%/fonts/yacht/JosefinSans-700.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/yacht/NunitoBlack.ttf" as="font" type="font/ttf" crossorigin />
 		<style>
 			html, body { width: 100%; height: 100%; overflow: hidden; }
 			canvas { display: block; }
-			/* GREYBOX (house rule D5, design/INTERIM.md): the whole page, canvas and DOM, shows no
-			   colour until the Riviera art and palette arrive. Remove with the final art. */
-			body { filter: grayscale(1); }
-			/* Grey interim faces (OFL, licences beside the files); the game's own
-			   type comes with the art. OswaldCyr covers Cyrillic for both. */
-			@font-face { font-family: 'Archivo'; src: url('%sveltekit.assets%/fonts/interim/Archivo-variable.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
-			@font-face { font-family: 'Anton'; src: url('%sveltekit.assets%/fonts/interim/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
-			@font-face { font-family: 'OswaldCyr'; src: url('%sveltekit.assets%/fonts/interim/OswaldCyr-Bold.ttf') format('truetype'); font-weight: 100 900; unicode-range: U+0400-052F, U+2116, U+20A9; font-display: block; }
+			/* Ahoy Sweetheart's type (OFL, licences beside the files; src/game/fonts.ts): Josefin Sans, the
+			   Riviera poster's geometric capitals (the royals' letters are set in it too), for titles and labels;
+			   Nunito Black (Nunito's 900 instance, its own family so every request draws it unsynthesised) for
+			   figures; Nunito for paragraphs and for the Cyrillic Josefin Sans lacks. */
+			/* Josefin Sans as four static weights (design/make_static_fonts.py), and its × sign (Josefin draws × as a dot at
+			   x-height, "HOST LEVEL ■2" at panel size, 12-06) from Nunito at the same four ranges, so every weight of the
+			   family is one Josefin file plus one sign file. The variable file with a weight range drew a requested 800 at its
+			   100 Thin default in WebKit (Safari, every iPhone: every title and label hairline on the phone probe, 12-06), and
+			   with the sign's range differing from the letters' Chrome took the 800 titles from Nunito instead. */
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/JosefinSans-400.ttf') format('truetype'); font-weight: 1 449; font-display: block; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/JosefinSans-500.ttf') format('truetype'); font-weight: 450 549; font-display: block; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/JosefinSans-600.ttf') format('truetype'); font-weight: 550 649; font-display: block; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/JosefinSans-700.ttf') format('truetype'); font-weight: 650 1000; font-display: block; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/NunitoTimes-400.ttf') format('truetype'); font-weight: 1 449; font-display: block; unicode-range: U+00D7; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/NunitoTimes-500.ttf') format('truetype'); font-weight: 450 549; font-display: block; unicode-range: U+00D7; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/NunitoTimes-600.ttf') format('truetype'); font-weight: 550 649; font-display: block; unicode-range: U+00D7; }
+			@font-face { font-family: 'Josefin Sans'; src: url('%sveltekit.assets%/fonts/yacht/NunitoTimes-700.ttf') format('truetype'); font-weight: 650 1000; font-display: block; unicode-range: U+00D7; }
+			@font-face { font-family: 'Nunito Black'; src: url('%sveltekit.assets%/fonts/yacht/NunitoBlack.ttf') format('truetype'); font-weight: 100 1000; font-display: block; }
+			@font-face { font-family: 'Nunito'; src: url('%sveltekit.assets%/fonts/yacht/Nunito.ttf') format('truetype'); font-weight: 200 1000; font-display: block; }
+		</style>
+		<!-- 12-08 (package QA): the page's own loading splash, drawn by the browser before any script runs (the first ~40 s of
+		     a slow load used to be a bare navy page): the harbour plate, the logo and the painted bar, the same art the
+		     pixi loading screen then draws in the same places. The bar creeps to 8 % while the scripts and the loading
+		     screen's art arrive; the pixi screen takes over from there with the real count and calls __ypBootDone, which
+		     fades this out. Below the modals (z-index 50), so an error notice is never hidden behind it. -->
+		<link rel="preload" href="%sveltekit.assets%/assets/yacht/boot/ypLogoBoot.webp" as="image" fetchpriority="high" />
+		<style>
+			#yp-boot { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #f6cc8c; transition: opacity 0.35s ease-out; }
+			#yp-boot.done { opacity: 0; pointer-events: none; }
+			#yp-boot .plate { position: absolute; inset: 0; background: url('%sveltekit.assets%/assets/yacht/ypBgBase.webp') center / cover no-repeat; }
+			@media (max-aspect-ratio: 4/5) { #yp-boot .plate { background-image: url('%sveltekit.assets%/assets/yacht/ypBgBasePortrait.webp'); } }
+			#yp-boot .logo { position: absolute; left: 50%; top: var(--logo-y); width: var(--logo-w); transform: translate(-50%, -50%); }
+			#yp-boot .trough { position: absolute; left: 50%; top: var(--bar-y); width: var(--bar-w); height: var(--bar-h); transform: translate(-50%, 0); box-sizing: border-box;
+				border-style: solid; border-width: 0 calc(var(--bar-h) * 0.683); border-image: url('%sveltekit.assets%/assets/yacht/ui/ypUiTrough.webp') 0 82 fill / 0 calc(var(--bar-h) * 0.683) stretch; }
+			#yp-boot .fill { position: absolute; left: 50%; top: var(--bar-y); height: var(--bar-h); margin-left: calc(var(--bar-w) / -2); box-sizing: border-box; min-width: calc(var(--bar-h) * 1.45); width: calc(var(--bar-w) * var(--p, 0.01));
+				border-style: solid; border-width: 0 calc(var(--bar-h) * 0.683); border-image: url('%sveltekit.assets%/assets/yacht/ui/ypUiTroughFill.webp') 0 82 fill / 0 calc(var(--bar-h) * 0.683) stretch; transition: width 0.3s linear; }
 		</style>
 		<!-- Engine guideline 223: no double-tap zoom on mobile. -->
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 		%sveltekit.head%
 	</head>
-	<body style="margin: 0; padding: 0; overflow: hidden; touch-action: manipulation; background-color: #8a8a8a">
+	<body style="margin: 0; padding: 0; overflow: hidden; touch-action: manipulation; background-color: #1d2f4f">
+		<div id="yp-boot" aria-hidden="true"><div class="plate"></div><img class="logo" src="%sveltekit.assets%/assets/yacht/boot/ypLogoBoot.webp" alt="" fetchpriority="high" /><div class="trough"></div><div class="fill"></div></div>
+		<script>
+			(() => {
+				// the pixi loading screen's geometry (LoadingScreen.svelte): its main layout (game/stateLayout.ts sizes, picked as
+				// utils-layout's createLayout does) scaled to fit the window and centred; logo and bar placed in those units
+				const el = document.getElementById('yp-boot');
+				const place = () => {
+					const w = innerWidth, h = innerHeight, r = w / h;
+					const [mw, mh] = r >= 1.3 ? (Math.min(w, h) <= 480 ? [1600, 900] : [1422, 800]) : r <= 0.8 ? [800, 1422] : [1000, 1000];
+					const portrait = mh > mw;
+					const k = Math.min(w / mw, h / mh), ox = (w - mw * k) / 2, oy = (h - mh * k) / 2;
+					const logoW = Math.min(portrait ? 640 : 600, mw * (portrait ? 0.78 : 0.44));
+					const logoY = mh * (portrait ? 0.12 : 0.17);
+					const barW = Math.min(460, mw * 0.6);
+					el.style.setProperty('--logo-w', logoW * k + 'px');
+					el.style.setProperty('--logo-y', oy + logoY * k + 'px');
+					el.style.setProperty('--bar-w', barW * k + 'px');
+					el.style.setProperty('--bar-h', 36 * k + 'px');
+					el.style.setProperty('--bar-y', oy + (logoY + logoW * 0.19 + 60 - 18) * k + 'px');
+				};
+				place();
+				addEventListener('resize', place);
+				// creep towards 8 % while the scripts and the loading screen's own art arrive
+				const t0 = performance.now();
+				const creep = setInterval(() => el.style.setProperty('--p', String(0.01 + 0.07 * (1 - Math.exp(-(performance.now() - t0) / 6000)))), 250);
+				window.__ypBootDone = () => {
+					clearInterval(creep);
+					el.style.setProperty('--p', '0.08');
+					el.classList.add('done');
+					setTimeout(() => el.remove(), 600);
+				};
+			})();
+		</script>
 		<div>%sveltekit.body%</div>
 	</body>
 </html>

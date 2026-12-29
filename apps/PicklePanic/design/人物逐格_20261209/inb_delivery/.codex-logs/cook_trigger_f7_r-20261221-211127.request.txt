@@ -1,0 +1,17 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 1 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/\u4eba\u7269\u9010\u683c_20261209/inb/cook-trigger/cook_trigger_f7_r-input.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 1 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Input image (edit this image): cook_trigger_f7_r-input.png
+Original rough American underground sci-fi diner comic, matching the two existing drawings exactly: thick uneven BRUSH ink outlines (outer contour about twice as thick as inner lines), broad flat black shadow wedges, a few dry-brush nicks, a few ink stipple dots. Flat opaque colours exactly as in the two existing drawings (pickle green with darker green warts, cream, tomato red, mustard yellow, ink black); absolutely no gradients, 3D render, bloom, glow, soft airbrush or halftone. Every character is a clearly mature adult (not a child, not a teenager).
+
+The input image is a sheet on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the first one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, both hands, the face, the mouth, the eyebrows, the cap or bandana and the apron must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Every limb is one continuous, naturally tapering shape (no lump at the elbow, no stacked round balls, no sausage segments); the body stays as broad and muscular as in the two drawings. Same character, same face, same clothes and colours, the same warts in the same places, same line weight, same scale, same camera, and the same position inside its cell: both boots stay planted on the same ground line at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #ff00ff. No text, no letters, no numbers, no labels, no borders, no dividing lines, no motion lines, no trails, no blur, no sparks, no stars, no effects, no props in the hands.
+
+This animation: THE COOK, a mature pickle man with a black handlebar moustache, a white paper diner cap, a red neckerchief and a cream apron, facing the viewer's left. This animation is his reaction when the free spins are won: r = standing at rest, f2 = startled, eyes popping, one hand flung out, f3 = rubbing his hands greedily, f4 = hands on hips, head thrown back in a huge laugh, f5 = laughing with his head dipped, f6 = head thrown back laughing again, f7 = settling with a smug grin, one hand on his hip. The two existing drawings in this image are f7 (first) and r (second).
+>>>

@@ -1,33 +1,20 @@
-import { keyed, easeOutCubic } from './clock.svelte';
 import { stateGame } from './stateGame.svelte';
+import { drawnTable } from './drawnTime';
 
 /**
- * The base-game symbol win (review 2026-12-02, front v7: "The symbol win animations could be improved").
+ * The base-game symbol win.
  *
- * v7 pulsed every lit cell ±8 % on one sine, behind a code-drawn outline, with the losers faded toward the
- * paper: nine wins in ten read as "the board went pale". The passed sibling (Bounty Blade v16) hits each
- * winner, flashes it, lights the cells in line order and gives every symbol its own move. This keeps the
- * reference rhythm (each presentation is symbolAnim 1.0 s: lines and amount 0.7 s, frames 0.3 s) and fills it:
- *
- *   hit      dip, overshoot 1 + 0.3k, settle 1 + 0.12k, a slow breath while lit   (k: fewer when many cells light)
- *   flash    an additive copy of the card, peak at the overshoot
- *   burst    the painted ray burst (ttBurst) behind the card, opening and fading
- *   glints   four painted gold stars (ttFxSparkle) popping round the card
- *   frame    framed cards wear their own wooden frame gilded (ttWinFrame) while lit
- *   act      each symbol's own drawn eight: the highs and specials their existing act; the lows and the
- *            prize ore a win-only act (rock splits on a gold core, gear turns a tooth, coil springs,
- *            a glint runs round the prize ore's bezel). A cut-out-parts version was filmed beside it and
- *            Stone picked the drawn one (12-02).
+ * 12-24 (sixth review: "The symbol win animations could be improved"): each winner's own object acts - taken apart
+ * into its parts and moved every frame (game/symbolRig.ts) - on its flat cell, whose rim turns gold (ttCellLit).
+ * The additive flash, the four glints and the ray burst are gone: they covered the act, and the flash turned the
+ * brass lantern fluorescent yellow. The reference rhythm stays (each presentation is symbolAnim 1.0 s: lines and
+ * amount 0.7 s, frames 0.3 s).
  *
  * Cells light in reel order behind the spark that runs along each line (WinLines): reel r starts
- * WIN_LEAD_MS + r * WIN_STAGGER_MS after the presentation, so the last reel's move still ends inside 1.0 s.
+ * WIN_LEAD_MS + r * WIN_STAGGER_MS after the presentation, so the fifth reel's 0.8 s act still ends inside 1.0 s.
  */
 export const WIN_LEAD_MS = 30;
-export const WIN_STAGGER_MS = 60;
-/** the spark's run from the board's left edge to the fifth reel's centre */
-export const WIN_SPARK_MS = 300;
-/** a drawn act at a win plays a little faster so the fifth reel's ends inside the 1.0 s presentation */
-export const WIN_ACT_SPEED = 1.25;
+export const WIN_STAGGER_MS = 40;
 /** easing a lit cell back to rest when its presentation ends */
 export const WIN_RELEASE_MS = 160;
 
@@ -36,49 +23,22 @@ export const winStartFor = (litAt: number, reel: number) => litAt + WIN_LEAD_MS 
 /** fewer, larger pops: a board with many lit cells pops less so the winners do not heap */
 export const winAmp = (lit: number) => (lit <= 5 ? 1 : lit <= 8 ? 0.8 : 0.65);
 
+/** the cell's own hit, one value each 72 ms: a dip, up, the top about 0.15 s in, settled; times k. A winner stays
+ *  inside its cell (at most 1.08, 12-11: the 1.3 overshoot heaped the winners on each other); its act carries the hit */
+const POP = [0, -0.03, 0.05, 0.08, 0.06, 0.04];
 export const winPop = (t: number, k: number) => {
 	if (t < 0) return 1;
-	const base = keyed(
-		[
-			[0, 1],
-			[70, 1 - 0.1 * k],
-			[200, 1 + 0.3 * k],
-			[420, 1 + 0.12 * k],
-		],
-		t,
-	);
-	return t > 420 ? base + 0.025 * k * Math.sin(((t - 420) / 1000) * Math.PI * 2 * 1.4) : base;
+	const p = Math.min(POP.length - 1, t / 72);
+	const i = Math.min(POP.length - 2, Math.floor(p));
+	return 1 + k * (POP[i] + (POP[i + 1] - POP[i]) * (p - i));
 };
 
-export const winFlash = (t: number) => (t < 0 ? 0 : t < 160 ? 0.5 * (t / 160) : Math.max(0, 0.5 * (1 - (t - 160) / 260)));
+/** easing a lit cell back to rest when its presentation ends, on twos: two drawings, then at rest */
+const RELEASE_DRAWN = [1, 0.35];
+export const winRelease = (ms: number) => drawnTable(RELEASE_DRAWN, Math.max(0, ms) / 1000, 2, 0);
 
-export const winBurst = (t: number) => {
-	if (t < 0 || t > 600) return { scale: 0, alpha: 0, rotation: 0 };
-	return {
-		scale: 0.6 + 0.8 * easeOutCubic(Math.min(1, t / 420)),
-		alpha: t < 180 ? 0.9 : Math.max(0, 0.9 * (1 - (t - 180) / 420)),
-		rotation: t / 1500,
-	};
-};
-
-/** four glints on a ring round the card; each pops on its own beat */
-const GLINTS = [
-	{ a: -2.25, d: 40 },
-	{ a: -0.55, d: 120 },
-	{ a: 0.75, d: 200 },
-	{ a: 2.4, d: 90 },
-];
-export const winGlints = (t: number, size: number) =>
-	GLINTS.map((g) => {
-		const u = (t - g.d) / 420;
-		const on = u >= 0 && u <= 1;
-		const s = on ? Math.sin(Math.PI * u) : 0;
-		const r = size * (0.5 + 0.1 * u);
-		return { x: Math.cos(g.a) * r, y: Math.sin(g.a) * r, scale: s, rotation: u * 1.2, visible: on };
-	});
-
-/** the gilded frame: in with the hit, held while lit */
-export const winFrameAlpha = (t: number) => (t < 0 ? 0 : Math.min(1, t / 120));
+/** the lit rim: on with the hit (a cut), held while lit */
+export const winFrameAlpha = (t: number) => (t < 0 ? 0 : 1);
 
 // ── the idle replay ─────────────────────────────────────────────────────────
 /**

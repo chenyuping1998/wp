@@ -235,6 +235,11 @@ function frameOf(input: StageInput) {
 const logoScale = (canvasWidth: number, spriteRight: number, spriteTop: number) =>
 	Math.min(1, Math.max((canvasWidth - LOGO.inset - spriteRight - LOGO.gap) / LOGO.width, (spriteTop - LOGO.gap) / LOGO.height));
 
+/** the side cast's share of the screen height the board narrows for, and its cap (12-11: Stone kept this size;
+ *  0.50 would have shrunk the board about 12 %) */
+const CAST_SHARE = 0.43;
+const CAST_CAP = 0.52;
+
 /** Centre is a hard constraint. Size the frame and side cast in the space it leaves. */
 function landscapeStage(input: StageInput): Stage | null {
  const {canvas}=input;
@@ -253,7 +258,7 @@ function landscapeStage(input: StageInput): Stage | null {
   const figure=(who:GameType):CastSpot=>{
    const A=CAST_ART[who];
    const room=Math.max(1,outer-inner);
-   const k=Math.max(0.01,Math.min(canvas.height*0.52/f.ms/A.height,(bottom-f.my(6))/A.jump,room/(A.bodyLeft+A.bodyRight),room/(A.reachLeft+A.pointRight)));
+   const k=Math.max(0.01,Math.min(canvas.height*CAST_CAP/f.ms/A.height,(bottom-f.my(6))/A.jump,room/(A.bodyLeft+A.bodyRight),room/(A.reachLeft+A.pointRight)));
    const x=Math.max(inner+A.bodyLeft*k,Math.min(outer-A.bodyRight*k,(inner+outer)/2+(A.bodyLeft-A.bodyRight)*k/2));
    return {x,y:bottom,scale:k,inner,outer,lean:Math.max(0,inner+A.reachLeft*k-x),clipY:null};
   };
@@ -262,7 +267,7 @@ function landscapeStage(input: StageInput): Stage | null {
  let pick=fit(maxWidth);
  for(let width=maxWidth;width>=minWidth;width-=2){
   pick=fit(width);
-  if((['basegame','freegame'] as const).every(w=>(pick.cast[w]?.scale??0)*CAST_ART[w].height*f.ms>=canvas.height*0.43))break;
+  if((['basegame','freegame'] as const).every(w=>(pick.cast[w]?.scale??0)*CAST_ART[w].height*f.ms>=canvas.height*CAST_SHARE))break;
  }
  return pick;
 }

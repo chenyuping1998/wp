@@ -23,17 +23,22 @@
 	import MummyBar from './MummyBar.svelte';
 
 	const props: { gameName: Snippet; logo: Snippet } = $props();
+	// while the rounds panel is up, the Space that closes it must not turn into a hold that chains rounds (as Tunnel
+	// Teller v42). Unmounted rather than disabled: the key still down when it comes back is a repeat, which OnHotkey ignores.
+	let roundsPanelOpen = $state(false);
 	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
 </script>
 
 {#if bareReplay}
 	<UIReplay gameName={props.gameName} logo={props.logo} />
 {:else}
-	<EnableSpaceHold />
+	{#if !roundsPanelOpen}
+		<EnableSpaceHold />
+	{/if}
 	{#if platformUx()?.shortcuts}
 		<EnableShortcuts />
 	{/if}
 	<UiFadeContainer>
-		<MummyBar gameName={props.gameName} logo={props.logo} />
+		<MummyBar gameName={props.gameName} logo={props.logo} onroundspanel={(open) => (roundsPanelOpen = open)} />
 	</UiFadeContainer>
 {/if}

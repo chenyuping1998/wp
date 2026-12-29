@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Rectangle, Sprite } from 'pixi-svelte';
+	import { BaseSprite, Rectangle, Sprite } from 'pixi-svelte';
+	import * as PIXI from 'pixi.js';
 	import { FadeContainer } from 'components-pixi';
 	import { SECOND } from 'constants-shared/time';
 	import { onMount } from 'svelte';
@@ -42,6 +43,32 @@
 		};
 	});
 
+	// 2026-12-09 (Stone 「面板＋背景都改」, Sumo Monkey's quiet plates; house-rules B7): the room steps back toward
+	// its lavender paper instead of under a dark wash (12-04's 0x555472 / 0x3b4a40 sheets made the scene muddier and
+	// the cast's dark ink sank into it). About a quarter of the way to paper over the board's side, easing up to
+	// ~45% across the third the cast stands in (right on a wide screen, the top upright); one smooth ramp, no edge,
+	// no panel behind anyone. The colour is taken out in Game.svelte (the background's filter list).
+	const PAPER = '228,223,238';
+	const makeWash = (vertical: boolean) => {
+		const canvas = document.createElement('canvas');
+		canvas.width = vertical ? 1 : 256;
+		canvas.height = vertical ? 256 : 1;
+		const g = canvas.getContext('2d')!;
+		const grad = vertical ? g.createLinearGradient(0, 256, 0, 0) : g.createLinearGradient(0, 0, 256, 0);
+		for (const [at, a] of [
+			[0, 0.24],
+			[0.45, 0.26],
+			[0.66, 0.42],
+			[1, 0.46],
+		] as const)
+			grad.addColorStop(at, `rgba(${PAPER},${a})`);
+		g.fillStyle = grad;
+		g.fillRect(0, 0, canvas.width, canvas.height);
+		return PIXI.Texture.from(canvas);
+	};
+	const washWide = makeWash(false);
+	const washTall = makeWash(true);
+
 	// requestAnimationFrame, not setInterval: the review checker flags interval
 	// animation, and rAF stops with the tab instead of piling up.
 	onMount(() => {
@@ -63,11 +90,11 @@
 <FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
 	<Sprite key={portrait ? 'gbBgBasePortrait' : 'gbBgBase'} {...parallax} />
 	{#key portrait}<BackgroundFx mode="base" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
-	<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x555472} alpha={0.28} />
+	<BaseSprite texture={portrait ? washTall : washWide} {...context.stateLayoutDerived.canvasSizes()} />
 </FadeContainer>
 
 <FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
 	<Sprite key={portrait ? 'gbBgFeaturePortrait' : 'gbBgFeature'} {...parallax} />
 	{#key portrait}<BackgroundFx mode="feature" {portrait} x={parallax.x} y={parallax.y} scale={parallax.width / PLATE[0]} />{/key}
-	<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x3b4a40} alpha={0.23} />
+	<BaseSprite texture={portrait ? washTall : washWide} {...context.stateLayoutDerived.canvasSizes()} />
 </FadeContainer>

@@ -1,0 +1,5 @@
+{"_doc": "角色驗收一條龍 wp/.claude/skills/game-reskin/scripts/cast_gate.py 的設定（house-rules G6b）。board＝盤面在骨架畫的哪一邊；略過的動作取自 swap_pose_overrides.json（大獎改播手繪逐格）。",
+ "characters": [
+  {"id": "miner", "skeleton": "static/assets/castSpine43/miner/cast.json", "board": "left"},
+  {"id": "teller", "skeleton": "static/assets/castSpine43/teller/cast.json", "board": "right"}],
+ "baseline": "upload/TunnelTeller/frontend"}

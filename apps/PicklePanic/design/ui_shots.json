@@ -1,0 +1,359 @@
+{
+ "1000x452": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.143,
+    0.454
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.275,
+    0.83
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.186,
+    0.894
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.215,
+    0.515
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.186,
+    0.894
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.225,
+    0.58
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.186,
+    0.894
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.225,
+    0.644
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.815,
+    0.852
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.628,
+    0.894
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  }
+ ],
+ "1440x900": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.092,
+    0.447
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.347,
+    0.716
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.112,
+    0.908
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.144,
+    0.563
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.112,
+    0.908
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.161,
+    0.622
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.112,
+    0.908
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.16,
+    0.68
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.89,
+    0.87
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.658,
+    0.92
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  }
+ ],
+ "390x844": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.115,
+    0.859
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=document.querySelector('.menu');return m?{scroll:m.scrollHeight,client:m.clientHeight}:null})()"
+  },
+  {
+   "click": [
+    0.3,
+    0.722
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.18,
+    0.697
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.744
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.791
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.8,
+    0.861
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.82,
+    0.957
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  }
+ ],
+ "replay": [
+  {
+   "wait": 2000,
+   "name": "replay_card"
+  },
+  {
+   "key": "Space",
+   "wait": 15000,
+   "name": "replay_playing"
+  },
+  {
+   "wait": 45000,
+   "name": "replay_later"
+  }
+ ],
+ "_comment": "12-07 (house-rules D9): the landscape buy step expects every on-screen BUY button bottom to sit inside its scroll container's visible area (generic measure, new-games/tunnel-teller/review-1207/buy_expect/expr.js). 12-09: bar re-laid out like Sumo Monkey (wide: buy sign left of the board, menu at the left end of the console, − BET + ; upright unchanged but auto/bet moved)."
+}

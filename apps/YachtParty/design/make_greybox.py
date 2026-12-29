@@ -29,8 +29,8 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "..", "static")
 OUT = os.path.join(STATIC, "assets", "yacht")
-TITLE = os.path.join(STATIC, "fonts", "interim", "Anton-Regular.ttf")
-BODY = os.path.join(STATIC, "fonts", "interim", "Archivo-variable.ttf")
+TITLE = os.path.join(STATIC, "fonts", "yacht", "NunitoBlack.ttf")
+BODY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts_src", "JosefinSans-variable.ttf")
 S = 256
 
 # (key, big code, name line, fill grey, ink grey, extra)

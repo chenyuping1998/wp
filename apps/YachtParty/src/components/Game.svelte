@@ -17,7 +17,7 @@
 	import '../game/uiTheme';
 	import { useClock, clock } from '../game/clock.svelte';
 	import { fx } from '../game/stateFx.svelte';
-	import { bigWinShake } from '../game/bigWinFx';
+	import { stageShake } from '../game/bigWinFx';
 	import { kickOffset } from '../game/impact';
 	import EntryReveal from './EntryReveal.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
@@ -37,8 +37,12 @@
 	import BigWin from './BigWin.svelte';
 	import Banner from './Banner.svelte';
 	import Transition from './Transition.svelte';
-	import { hangingLogo } from '../game/logoSign';
+	import BonusSpinWarm from './BonusSpinWarm.svelte';
+	import { portraitBonusLogo, LOGO_SNIPPET_X, FRAME_SCALE_X, FRAME_SCALE_Y } from '../game/stageLayout';
 	import LogoSprite from './LogoSprite.svelte';
+	import { bandLogo, cornerLogoScale, LOGO_W, LOGO_H } from '../game/logoBand';
+	import { wantFeatureArt } from '../game/featureArt.svelte';
+	import { loadAfterArt } from '../game/afterArt.svelte';
 
 	const context = getContext();
 	useClock();
@@ -49,10 +53,11 @@
 	// bar; over-scaled just enough that the backdrop's edges never show. BigWin.svelte shakes its own
 	// layer with the same numbers.
 	const canvasNow = $derived(context.stateLayoutDerived.canvasSizes());
-	const shake = $derived(bigWinShake(fx.bigWin, clock.now, canvasNow));
-	// in portrait the miner stands behind the housing's top beam and is clipped at it: he takes the
+	// (and the x10 level stamp's shake, fx.shake)
+	const shake = $derived(stageShake(fx.bigWin, fx.shake, clock.now, canvasNow));
+	// in portrait the host stands behind the housing's top beam and is clipped at it: he takes the
 	// housing's kick with it (impact.ts), so no cut line opens above the beam
-	const castKick = $derived(context.stateGame.scene === 'basegame' && context.stateLayoutDerived.layoutType() === 'portrait' ? kickOffset(clock.now) : 0);
+	const castKick = $derived(context.stateLayoutDerived.layoutType() === 'portrait' ? kickOffset(clock.now) : 0);
 	/** START on the loading screen: the entry reveal, on a fresh base game only (not a replay or a resumed round) */
 	const startEntry = () => {
 		if (stateUrlDerived.replay() || stateBet.betToResume?.active || context.stateGame.scene !== 'basegame') return;
@@ -62,28 +67,21 @@
 	onMount(() => {
 		context.stateLayout.showLoadingScreen = true;
 	});
-
-	// Top-right logo, sized to the room beside or above the board housing and
-	// hidden below 40% so it never covers symbols (Deadwood review 2026-10-04).
-	const LOGO_W = 220;
-	const LOGO_H = LOGO_W * 0.375;
-	const LOGO_INSET = 20;
-	const FRAME_SCALE = 1.1;
-	const portraitBonus = $derived(context.stateGame.scene === 'freegame' && context.stateLayoutDerived.layoutType() === 'portrait');
-	const portraitBonusLogoWidth = $derived(Math.min(200, context.stateLayoutDerived.canvasSizes().width * 0.47));
-	const logoScale = $derived.by(() => {
-		const canvas = context.stateLayoutDerived.canvasSizes();
-		const main = context.stateLayoutDerived.mainLayout();
-		const board = context.stateGameDerived.boardLayout();
-		const halfW = (board.width * board.scale * FRAME_SCALE) / 2;
-		const halfH = (board.height * board.scale * FRAME_SCALE) / 2;
-		const right = main.x + (board.x + halfW - main.width * main.anchor) * main.scale;
-		const top = main.y + (board.y - halfH - main.height * main.anchor) * main.scale;
-		const besideW = canvas.width - LOGO_INSET - right - 6;
-		const above = top - 6;
-		const s = Math.min(1, Math.max(besideW / LOGO_W, above / LOGO_H));
-		return s < 0.4 ? 0 : s;
+	// the FREE GAME / BONUS-only art (featureArt.svelte.ts): loaded at the first trigger (or a resume inside a feature)
+	// the after-intro art (afterArt.svelte.ts): fetched once the start set is in, while the intro page is up
+	$effect(() => {
+		if (context.stateApp.loaded) void loadAfterArt();
 	});
+	$effect(() => {
+		wantFeatureArt(context.stateGame.scene === 'freegame' || context.stateGame.feature !== null);
+	});
+
+	// Top-right logo, sized to the room beside or above the board housing and hidden below 40% so it never covers
+	// symbols (Deadwood review 2026-10-04); logoBand.ts holds the sizing so the backdrop knows the same box
+	const portraitBonus = $derived(context.stateGame.scene === 'freegame' && context.stateLayoutDerived.layoutType() === 'portrait');
+	/** stageLayout.ts places the BONUS captain clear of this box */
+	const portraitBonusLogoBox = $derived(portraitBonusLogo(context.stateLayoutDerived.canvasSizes().width));
+	const logoScale = $derived(cornerLogoScale(context));
 
 	context.eventEmitter.subscribeOnMount({
 		buyBonusConfirm: () => {
@@ -98,7 +96,10 @@
 	<EnablePixiExtension />
 
 	<Container pivot={{ x: canvasNow.width / 2, y: canvasNow.height / 2 }} x={canvasNow.width / 2 + shake.x} y={canvasNow.height / 2 + shake.y} scale={1 + shake.k}>
-		<Background />
+		<!-- 12-08: the scene waits for the start set (the loading screen draws its own plate until then) -->
+		{#if context.stateApp.loaded}
+			<Background />
+		{/if}
 	</Container>
 
 	{#if context.stateLayout.showLoadingScreen}
@@ -123,7 +124,7 @@
 			{#if reelScene}
 				<Board />
 				<BoardContainer>
-					<WinLines />
+					<WinLines part="top" />
 					<FxLayer space="base" />
 					<YachtFx />
 				</BoardContainer>
@@ -140,8 +141,8 @@
 			{/snippet}
 			{#snippet logo()}
 				{#if portraitBonus}
-					<LogoSprite x={36 - context.stateLayoutDerived.canvasSizes().width} y={36} width={portraitBonusLogoWidth} height={portraitBonusLogoWidth * 0.375} />
-				{:else if logoScale > 0 && !(context.stateGame.scene === 'basegame' && hangingLogo(context))}
+					<LogoSprite x={portraitBonusLogoBox.x - LOGO_SNIPPET_X(context.stateLayoutDerived.canvasSizes().width)} y={portraitBonusLogoBox.y} width={portraitBonusLogoBox.width} height={portraitBonusLogoBox.height} />
+				{:else if logoScale > 0 && !bandLogo(context)}
 					<LogoSprite x={-LOGO_W * logoScale} y={0} width={LOGO_W * logoScale} height={LOGO_H * logoScale} />
 				{/if}
 			{/snippet}
@@ -149,6 +150,8 @@
 		<Banner />
 		<BigWin />
 		<BonusPanel />
+		<!-- under the transition's wall: the BONUS seats' spin set up on the GPU out of sight (12-15) -->
+		<BonusSpinWarm />
 		<Transition />
 	{/if}
 </App>

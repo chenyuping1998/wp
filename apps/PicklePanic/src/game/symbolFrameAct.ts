@@ -56,6 +56,11 @@ export const FRAME_RECTS: Record<string, readonly [number, number, number, numbe
 	W: [38, -8, 472, 472], // the hat jumps
 	S: [36, -6, 458, 486],
 	P: [46, -58, 468, 472], // the lid flips up
+	L1: [62, 52, 442, 400], // low act (design/圖騰逐格_20261206_小圖/process_lows.py)
+	L2: [102, 58, 432, 420], // low act (design/圖騰逐格_20261206_小圖/process_lows.py)
+	L3: [82, 68, 446, 408], // low act (design/圖騰逐格_20261206_小圖/process_lows.py)
+	L4: [84, 32, 398, 420], // low act (design/圖騰逐格_20261206_小圖/process_lows.py)
+	L5: [84, 96, 446, 402], // low act (2-4 sheet from candidate b, 5-7 from a: each repainted the purple ring cream once)
 };
 const act = (sym: string, holds: readonly number[], pop: number): Spec => ({
 	keys: six(sym),
@@ -73,7 +78,19 @@ export const FRAME_ACTS: Record<string, Spec> = {
 	W: act('W', [5, 4, 4, 13, 6, 6], 0.05), // wild pickle: winces, CHOMPS (hat jumps), settles
 	S: act('S', [4, 4, 5, 13, 6, 6], 0.05), // bell: knob hit, DING (flag snaps out, ticket flutters)
 	P: act('P', [5, 4, 5, 12, 6, 6], 0.05), // pickle jar: the lid pops off, the pickles rise, the lid drops back on
+	// LOW symbols (2026-12-06, Stone 「擷取前面新上線的那幾款的優點」: the approved Sumo Monkey and Tunnel Teller
+	// have hand-drawn low wins). Played on a WIN only: lows are not idle-fidget candidates (idleLife) nor land acts.
+	L1: act('L1', [4, 4, 5, 11, 6, 5], 0.04), // mustard A: squashes, squirts a mustard arc over its foot, stretches tall, the drop falls
+	L2: act('L2', [4, 4, 5, 11, 6, 5], 0.04), // ketchup K: squashes, stretches tall and leans, the bottle flips off and splashes, drips settle
+	L3: act('L3', [4, 4, 5, 11, 6, 5], 0.04), // pickle-slice Q: squashes, turns edge-on, comes round big, wobbles back flat
+	L4: act('L4', [4, 4, 5, 11, 6, 5], 0.04), // pickle J: squashes, stretches tall, the fork jabs up, settles
+	L5: act('L5', [4, 4, 5, 11, 6, 5], 0.04), // purple 10: squashes, the 1 leans and the 0 bulges, stands tall, settles
 };
+
+/** symbols whose drawn act plays on a WIN only: the low drawings are the generator's whole redraw (no shipped pixels),
+ *  so the swaps rest -> 2 and 7 -> rest change every line; in a win the card pop covers that, on a still board nothing
+ *  would. Their settled-board fidget stays the part-layer one (LayeredSymbol mode="idle"). */
+export const WIN_ONLY_ACTS: ReadonlySet<string> = new Set(['L1', 'L2', 'L3', 'L4', 'L5']);
 
 /** feature symbols that play the act as they land (config.ts: W wild, S scatter, P prize) */
 export const LAND_ACTS: ReadonlySet<string> = new Set(['S', 'W', 'P']);

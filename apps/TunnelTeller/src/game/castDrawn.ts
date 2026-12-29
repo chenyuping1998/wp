@@ -34,7 +34,100 @@ export type DrawnClip = {
 };
 export type DrawnSet = Partial<Record<string, DrawnClip>>;
 
-export const castDrawn = (who: string): DrawnSet => (CAST_DRAWN_DATA as Record<string, DrawnSet>)[who] ?? {};
+/**
+ * The miner's anticipation (2026-12-08, B2 in new-games/tunnel-teller/anticipation-1208; no new drawings): built here
+ * from his accepted point drawings (the gaze, art/2026-12-02-cast-frames `point`), Starboard Sweetheart's technique.
+ * Through a two-dynamite slow-stop tease (Cast.svelte) he raises his arm to point at the board, the lit stick up in
+ * his other hand (anticipate_in: rest .. m_f3_f4 with the gaze's own holds, so a raise already under way carries on
+ * from the same drawing), and holds it there (anticipate_hold, looping: f4, the arm out and the grin, and m_f4_f5,
+ * the stick nudged toward the board; f5 thrusts the stick out as the throw does and f6 changes the face, so both stay
+ * out). As the tease ends he lowers it the way it came (anticipate_out: m_f4_f5, f4 .. rest, from the drawing on show),
+ * or the throw takes over from f4 (the spark). Turbo can start the tease while the press's point is past f4:
+ * anticipate_back walks the gaze's own drawings back from f6 to the hold (f6, m_f5_f6, f5, m_f4_f5). Every clip starts
+ * and ends on drawings next to each other in the gaze (house rule A17: no pose swap the art did not draw); the frames
+ * are the gaze's own (castDrawnData.ts is generated and stays untouched), so the stage clamp's extents cover them.
+ */
+const ANTICIPATION: Record<string, { from: string; clips: Record<string, { at: number[]; holds: number[]; loop: boolean }> }> = {
+	miner: {
+		from: 'gaze',
+		clips: {
+			anticipate_in: { at: [0, 1, 2, 3, 4, 5], holds: [0.04, 0.06, 0.08, 0.06, 0.06, 0.06], loop: false },
+			anticipate_hold: { at: [6, 7], holds: [0.5, 0.12], loop: true },
+			anticipate_out: { at: [7, 6, 5, 4, 3, 2, 1, 0], holds: [0.05, 0.07, 0.05, 0.06, 0.05, 0.07, 0.05, 0.18], loop: false },
+			anticipate_back: { at: [10, 9, 8, 7], holds: [0.05, 0.05, 0.06, 0.05], loop: false },
+		},
+	},
+	/**
+	 * The teller's quick reach for a collect (v21, 12-08; no new drawings): her BONUS collect hands her only
+	 * collectorReach (0.2 s, refTiming.ts) before the coins leave, where her gaze takes 0.62 s to its throw, so the gaze
+	 * used to start 0.42 s in, cutting from rest straight to collect_f4 (A17). collect_reach is the same 14 drawings in
+	 * order with the raise (rest .. m_f4_f5) at two frames or more each (0.276 s to f5, her palm out 0.08 s after the
+	 * coins leave; they fly cell to cell, not from her hand), then the gaze's own holds from f5 on. 1.256 s: inside the
+	 * 1.5 s collect beat.
+	 */
+	teller: {
+		from: 'gaze',
+		clips: {
+			collect_reach: {
+				at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+				holds: [0.034, 0.05, 0.034, 0.04, 0.034, 0.05, 0.034, 0.16, 0.06, 0.36, 0.08, 0.1, 0.08, 0.14],
+				loop: false,
+			},
+		},
+	},
+};
+export const ANTICIPATE_CLIPS = ['anticipate_in', 'anticipate_hold', 'anticipate_out', 'anticipate_back'];
+
+/**
+ * The tip of the miner's fuse on each drawing that shows it, view units about the rig origin (x right, y down):
+ * measured off the game webps (review-1220-cast-smooth/tools/fuse_tips_game.py: the wick's far end along the stick;
+ * re-measured 12-21 on the layer-fit rebuild, whose hand is held rigid; re-run it after any export_game.py).
+ * The fuse sparkle sits here while a drawing shows; the rig's hand (CAST_MEASURE fuse) only places it under rig clips.
+ */
+export const FUSE_TIPS: Record<string, [number, number]> = {
+	tt43d_miner_rest: [326.3, -1237.5],
+	tt43d_miner_point_m_rest_f2: [325.2, -1237.2],
+	tt43d_miner_point_f2: [324.2, -1233.6],
+	tt43d_miner_point_m_f2_f3: [317.5, -1235.5],
+	tt43d_miner_point_f3: [315.0, -1240.5],
+	tt43d_miner_point_m_f3_f4: [315.2, -1240.6],
+	tt43d_miner_point_f4: [313.5, -1239.5],
+	tt43d_miner_point_m_f4_f5: [224.3, -1232.7],
+	tt43d_miner_point_f5: [138.7, -1198.7],
+	tt43d_miner_point_m_f5_f6: [230.1, -1227.7],
+	tt43d_miner_point_f6: [328.2, -1229.2],
+	tt43d_miner_point_m_f6_f7: [328.2, -1231.2],
+	tt43d_miner_point_f7: [327.0, -1233.0],
+	tt43d_miner_point_m_f7_rest: [327.0, -1236.7],
+};
+
+const sets = new Map<string, DrawnSet>();
+export const castDrawn = (who: string): DrawnSet => {
+	let set = sets.get(who);
+	if (set) return set;
+	set = { ...((CAST_DRAWN_DATA as Record<string, DrawnSet>)[who] ?? {}) };
+	const extra = ANTICIPATION[who];
+	const source = extra ? set[extra.from] : undefined;
+	if (extra && source)
+		for (const [name, c] of Object.entries(extra.clips)) set[name] = { frames: c.at.map((i) => source.frames[i]), holds: c.holds, loop: c.loop };
+	sets.set(who, set);
+	return set;
+};
+
+/** the clip's length in seconds */
+export const drawnLength = (clip: DrawnClip) => clip.holds.reduce((s, h) => s + h, 0);
+/** which drawing (index into clip.frames) shows `t` seconds into the clip (looping clips wrap) */
+export const drawnIndexAt = (clip: DrawnClip, t: number) => {
+	const total = drawnLength(clip);
+	let left = clip.loop && total > 0 ? ((t % total) + total) % total : Math.max(0, t);
+	for (let i = 0; i < clip.frames.length; i++) {
+		if (left < clip.holds[i]) return i;
+		left -= clip.holds[i];
+	}
+	return clip.frames.length - 1;
+};
+/** seconds into the clip at which drawing `index` starts */
+export const drawnStart = (clip: DrawnClip, index: number) => clip.holds.slice(0, index).reduce((s, h) => s + h, 0);
 
 /** the drawing for `t` seconds into the clip (looping clips wrap) */
 export const drawnAt = (clip: DrawnClip, t: number): DrawnFrame => {

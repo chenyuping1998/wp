@@ -2,7 +2,7 @@
 	import Symbol from './Symbol.svelte';
 	import SymbolWrap from './SymbolWrap.svelte';
 	import { getSymbolX } from '../game/utils';
-	import { BOARD_DIMENSIONS } from '../game/constants';
+	import { BOARD_DIMENSIONS, presenceScale } from '../game/constants';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
 	import { WIN_RELEASE_MS } from '../game/symbolWin.svelte';
 
@@ -37,6 +37,10 @@
 		return () => clearTimeout(id);
 	});
 
+	// a cell that stands out of its cell at rest (a scatter, a tier-3/4 guest: Symbol.svelte presence) draws in the
+	// unmasked layer too, over its neighbours and past the board's edge
+	const raised = $derived(row !== null && presenceScale(props.reelSymbol.rawSymbol, false) > 1);
+
 	// 'land' is the reel engine's landing beat: hold it one short squash, then rest
 	$effect(() => {
 		if (props.reelSymbol.symbolState !== 'land') return;
@@ -49,7 +53,7 @@
 </script>
 
 {#if props.reelSymbol}
-	<SymbolWrap x={getSymbolX(props.reelIndex)} y={props.reelSymbol.symbolY()} animating={inWinLayer}>
+	<SymbolWrap x={getSymbolX(props.reelIndex)} y={props.reelSymbol.symbolY()} animating={inWinLayer || raised}>
 		<Symbol
 			reelIndex={props.reelIndex}
 			{row}

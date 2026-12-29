@@ -5,41 +5,43 @@ import { TIMING } from './refTiming';
 
 /**
  * The big-win screen's juice (polish 2026-12-04, after Delft Tulips / Bounty Blade / Sumo Monkey):
- * the painted ray burst turning behind the plate, a fountain of gold nuggets and coins that thickens
+ * the painted ray burst turning behind the plate, a fountain of painted coins, roses, stars, coupes and ribbons that thickens
  * tier by tier, glints round the plate, a screen shake as each tier arrives, and a board scrim that
  * deepens per tier. Everything is a pure function of the screen's own clock (winLevelMap bigWinTime),
  * so the slowed QA clock and the player's skip both stay exact.
  */
 
-/** What the fountain throws: the painted nuggets first, fewer coins. Every drawing is 128 px wide
- *  (art/2026-12-04-polish); `weight` is its share of the throw. Swap art here and nowhere else. */
+/** What the fountain throws: gold anchor coins (face and edge, flipping), roses, stars, a champagne coupe and
+ *  ribbons (art batch B celebration-sheet a). Every drawing is a 128 px square; `weight` is its share of the
+ *  throw. Swap art here and nowhere else. */
 export const BIG_WIN_PARTICLES = [
-	{ key: 'ttNugget1', weight: 2, coin: false },
-	{ key: 'ttNugget2', weight: 2, coin: false },
-	{ key: 'ttNugget3', weight: 2, coin: false },
-	{ key: 'ttNugget4', weight: 2, coin: false },
-	{ key: 'ttCoinFace', weight: 1, coin: true },
-	{ key: 'ttCoinEdge', weight: 1, coin: true },
+	{ key: 'ypCoinFace', weight: 3, coin: true },
+	{ key: 'ypCoinEdge', weight: 2, coin: true },
+	{ key: 'ypRose', weight: 2, coin: false },
+	{ key: 'ypStar', weight: 2, coin: false },
+	{ key: 'ypCoupe', weight: 1, coin: false },
+	{ key: 'ypRibbon', weight: 1, coin: false },
 ] as const;
 /** the drawings' own width (all of them) */
 export const PARTICLE_ART_W = 128;
 /** the glints twinkling round the plate */
-export const BIG_WIN_GLINTS = ['ttBgGlint1', 'ttBgGlint2'] as const;
+export const BIG_WIN_GLINTS = ['ypSparkle', 'ypSparkle'] as const;
 
 /**
  * Per tier (level 2 BIG .. 5 EPIC), all in the plate's own units (the plate is 1000 x 360):
- *   rays      the burst's size; rays2 the painted light (ttBgHalo: open-centred woodcut rays) turning the other way (MEGA, EPIC;
- *             12-04: was a second solid burst, which at EPIC size read as a hard-rimmed disc over the bar)
- *   rayTint   the burst's tint (BIG a paper wash, EPIC hot); rays2Tint the outer one's, deeper so it reads behind
+ *   rays      the burst's size (ypBurst); rays2 the painted ring of light (ypRing: open-centred dashes) turning the other
+ *             way (MEGA, EPIC). Batch B's drawings are inked: a fifth smaller than the grey placeholders were, or each
+ *             ray reads as a plank
+ *   rayTint   the burst's tint, rays2Tint the ring's (white: the batch B drawings carry their own colours)
  *   spin      the burst's turn, rad/s
- *   rate      nuggets a second;  glints  how many twinkle round the plate
+ *   rate      pieces a second;  glints  how many twinkle round the plate
  *   shake     px at 1440 wide as the tier arrives;  scrim  the board's darkening
  */
 export const TIER_FX: Record<number, { rays: number; rays2: number; rayTint: number; rays2Tint: number; spin: number; rate: number; glints: number; shake: number; scrim: number }> = {
-	2: { rays: 520, rays2: 0, rayTint: 0xf3e4c6, rays2Tint: 0xffffff, spin: 0.22, rate: 9, glints: 4, shake: 6, scrim: 0.8 },
-	3: { rays: 590, rays2: 0, rayTint: 0xffffff, rays2Tint: 0xffffff, spin: 0.3, rate: 16, glints: 6, shake: 9, scrim: 0.85 },
-	4: { rays: 600, rays2: 940, rayTint: 0xffe39a, rays2Tint: 0xffffff, spin: 0.36, rate: 26, glints: 8, shake: 12, scrim: 0.89 },
-	5: { rays: 640, rays2: 1080, rayTint: 0xffb46e, rays2Tint: 0xffd8a0, spin: 0.44, rate: 38, glints: 10, shake: 16, scrim: 0.92 },
+	2: { rays: 430, rays2: 0, rayTint: 0xffffff, rays2Tint: 0xffffff, spin: 0.22, rate: 9, glints: 4, shake: 6, scrim: 0.8 },
+	3: { rays: 470, rays2: 0, rayTint: 0xffffff, rays2Tint: 0xffffff, spin: 0.3, rate: 16, glints: 6, shake: 9, scrim: 0.85 },
+	4: { rays: 480, rays2: 760, rayTint: 0xffffff, rays2Tint: 0xffffff, spin: 0.36, rate: 26, glints: 8, shake: 12, scrim: 0.89 },
+	5: { rays: 520, rays2: 860, rayTint: 0xffffff, rays2Tint: 0xffffff, spin: 0.44, rate: 38, glints: 10, shake: 16, scrim: 0.92 },
 };
 export const tierFx = (level: number) => TIER_FX[level] ?? TIER_FX[2];
 
@@ -77,6 +79,24 @@ export const bigWinShake = (win: Win | null, now: number, canvas: { width: numbe
 	return { x, y, k: Math.max((2 * Math.abs(x)) / canvas.width, (2 * Math.abs(y)) / canvas.height) };
 };
 
+/** the x10 level stamp's shake (fx.shake), px at 1440 wide: between the big win's MEGA and EPIC arrivals */
+export const LEVEL_SHAKE_PX = 14;
+
+/**
+ * What shakes the stage now (Game.svelte): the big win's tier arrivals, else an fx.shake (the x10 level stamp),
+ * the same curve as a tier's (fading over its seconds, turbo 0.75).
+ */
+export const stageShake = (win: Win | null, shake: { start: number; seconds: number; px: number } | null, now: number, canvas: { width: number; height: number }) => {
+	const big = bigWinShake(win, now, canvas);
+	if (big.x || big.y || !shake) return big;
+	const age = (now - shake.start) / 1000;
+	if (age < 0 || age >= shake.seconds) return { x: 0, y: 0, k: 0 };
+	const amp = shake.px * (Math.max(canvas.width, canvas.height) / 1440) * (stateBet.isTurbo ? 0.75 : 1) * (1 - age / shake.seconds) ** 2;
+	const x = Math.sin(age * 97) * amp;
+	const y = Math.cos(age * 83) * amp * 0.8;
+	return { x, y, k: Math.max((2 * Math.abs(x)) / canvas.width, (2 * Math.abs(y)) / canvas.height) };
+};
+
 /** the board scrim's strength now: it deepens at each tier's arrival and lifts with the screen */
 export const bigWinScrim = (win: Win | null, now: number) => {
 	if (!win) return 0;
@@ -101,18 +121,18 @@ const pick = (u: number) => {
 	return BIG_WIN_PARTICLES[0];
 };
 
-/** one nugget's flight (plate units, from the fountain's mouth) */
-export type Nugget = { id: number; key: string; x: number; y: number; rot: number; sx: number; sy: number };
+/** one piece's flight (plate units, from the fountain's mouth) */
+export type Piece = { id: number; key: string; x: number; y: number; rot: number; sx: number; sy: number };
 const LIFE = 2.0;
 const GRAVITY = 1900;
 
 /**
  * The fountain at `now`, closed form: births run at each tier's rate through the count (in real time,
  * so a skip simply switches to the last tier's rate from the skip on), then a thinner spray through the
- * hold; none once the screen leaves. Each nugget is thrown up and out from behind the plate and falls
+ * hold; none once the screen leaves. Each piece is thrown up and out from behind the plate and falls
  * past it, turning (coins tumble).
  */
-export const fountain = (win: Win | null, now: number): Nugget[] => {
+export const fountain = (win: Win | null, now: number): Piece[] => {
 	if (!win) return [];
 	const real = Math.max(0, now - win.start) / 1000;
 	const tiers = presentationTiers(win.level);
@@ -130,7 +150,7 @@ export const fountain = (win: Win | null, now: number): Nugget[] => {
 	}
 	const holdFrom = Math.min(countEnd, skip);
 	segments.push([holdFrom, holdFrom + last.hold, tierFx(last.level).rate * 0.6]);
-	const out: Nugget[] = [];
+	const out: Piece[] = [];
 	segments.forEach(([a, b, rate], si) => {
 		const first = Math.max(0, Math.ceil((real - LIFE - a) * rate - 0.5));
 		const lastBorn = Math.floor((Math.min(real, b) - a) * rate - 0.5);

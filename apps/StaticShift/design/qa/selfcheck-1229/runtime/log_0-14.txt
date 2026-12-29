@@ -1,0 +1,129 @@
+err274_1440900 1440x900: 5 records, 0 to look at, errors 5, lingui 0, external 2
+    ! error TypeError: Failed to fetch
+    at __sveltekit_lcvd17.app.window.fetch (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:37
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5269)
+    at http://127.0.0.1:60318/games/stud
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5295)
+    at http://127.0.0.1:60318/games/stud
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5316)
+    at http://127.0.0.1:60318/games/stud
+err274_390844 390x844: 5 records, 0 to look at, errors 5, lingui 0, external 2
+    ! error TypeError: Failed to fetch
+    at __sveltekit_lcvd17.app.window.fetch (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:37
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5269)
+    at http://127.0.0.1:60318/games/stud
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5295)
+    at http://127.0.0.1:60318/games/stud
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5316)
+    at http://127.0.0.1:60318/games/stud
+play_ERR_VAL_1440900 1440x900: 4 records, 0 to look at, errors 6, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+play_ERR_VAL_390844 390x844: 4 records, 0 to look at, errors 6, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+play_ERR_GEN_1440900 1440x900: 4 records, 0 to look at, errors 6, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+play_ERR_GEN_390844 390x844: 4 records, 0 to look at, errors 6, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+endround_1440 1440x900: 6 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:60318/games/studio/game-slug/
+hold222_1440900 1440x900: 14 records, 1 to look at, errors 4, lingui 0, external 0
+    buy_lowbal center {"html":[{"text":"10×","dy":-1,"dx":0.1,"box":"65x65"},{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"812x27"}],"overflow":[]}
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5269)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5295)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5316)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:6437)
+    at http://127.0.0.1:60318/games/studio/ga
+hold222_390844 390x844: 14 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5269)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5295)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5316)
+    at http://127.0.0.1:60318/games/studio/ga
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:6437)
+    at http://127.0.0.1:60318/games/studio/ga
+resume187_BASE_1440900 1440x900: 4 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5269)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5295)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5316)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:6437)
+    at http://
+resume187_BONUS_1440900 1440x900: 4 records, 1 to look at, errors 4, lingui 0, external 0
+    next_bet eval {"plays":0,"ipb":0,"endRounds":0,"amounts":[],"balance":1000,"ok":false}
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5269)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5295)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5316)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:6437)
+    at http:/
+resume187_BASE_390844 390x844: 4 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5269)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5295)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5316)
+    at http://
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:6437)
+    at http://
+ladder242_1440900 1440x900: 8 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5269)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5295)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5316)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:6437)
+    at http://127.0.0.1:60318/games/stu
+ladder242_390844 390x844: 8 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5269)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5295)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5316)
+    at http://127.0.0.1:60318/games/stu
+    ! warning     at Object.draw (http://127.0.0.1:60318/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:6437)
+    at http://127.0.0.1:60318/games/stu
+requests the package could not answer: 0

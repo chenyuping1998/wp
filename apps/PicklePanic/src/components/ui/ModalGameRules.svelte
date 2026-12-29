@@ -17,10 +17,11 @@
 
 	// Controls guide. Each row shows the control as the bet bar draws it, so a
 	// player matches what they read to what they see rather than decoding a
-	// name. The bar is v3 (ui/MummyBar.svelte, 2026-11-10): the jar tile, then
-	// one console with the menu, BALANCE, the BET box, the ▲/▼ steppers, Spin,
-	// and Auto Spin over Turbo — listed in that order, with the menu's own rows
-	// after the menu. Engine guideline 235 fails a guide that leaves out any
+	// name. The bar is v3 (ui/MummyBar.svelte, 2026-11-10), laid out like Sumo
+	// Monkey's since 12-09: the buy sign beside the board (upright: the jar tile
+	// in the controls row), then one console with the menu, BALANCE, WIN, the
+	// message line, − BET +, Spin, and Auto Spin over Turbo — listed in that
+	// order, with the menu's own rows after the menu. Engine guideline 235 fails a guide that leaves out any
 	// pressable control. Art comes from static/ (this panel is DOM): the relish
 	// icons are the *_v2 files the bar loads (the guide asked for icon_<name>.png,
 	// which never existed, until this rewrite).
@@ -36,7 +37,7 @@
 		{
 			kind: 'tile',
 			name: T.buyBonusName,
-			text: `The jar at the left end of the bar. Opens the feature menu, where either Free Spins round can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm. It is put away while Free Spins play.`,
+			text: `The Pickle Jar sign hanging beside the board (on an upright screen, the jar tile at the left of the buttons above the bar). Opens the feature menu, where either Free Spins round can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm. It is put away while Free Spins play.`,
 		},
 		{
 			kind: 'icon',
@@ -73,7 +74,7 @@
 			kind: 'readout',
 			label: 'BALANCE',
 			name: 'Balance',
-			text: 'Your balance. While a win is showing, its amount appears beside it in red.',
+			text: 'Your balance. WIN beside it shows the win of the current round: 0 until a round wins, then the amount in red.',
 		},
 		{
 			kind: 'bet',
@@ -83,8 +84,8 @@
 		},
 		{
 			kind: 'steps',
-			name: 'Up / down',
-			text: `Step the ${T.bet} up or down through the available ${T.betLevels}, one level per press.`,
+			name: '− / +',
+			text: `Either side of the ${T.bet} (on an upright screen, either side of Spin): step it down or up through the available ${T.betLevels}, one level per press. Put away while Free Spins play.`,
 		},
 		{
 			kind: 'spin',
@@ -102,7 +103,7 @@
 			kind: 'ring',
 			icon: 'turbo',
 			name: 'Turbo',
-			text: 'Shortens the spin and win presentations. Lit means turbo is on.',
+			text: 'Shortens the spin and win presentations. A bright green button means turbo is on.',
 		},
 	];
 
@@ -220,9 +221,9 @@
 								{:else if control.kind === 'bet'}
 									<span class="wp-betbox">{control.label}<i></i></span>
 								{:else}
-									<svg class="wp-steps" viewBox="-30 -36 60 72">
+									<svg class="wp-steps" viewBox="-36 -18 72 36">
 										{#each ['ink', 'relish'] as layer (layer)}
-											<g class={layer}><path d="M-18 -8 L0 -26 L18 -8" /><path d="M-18 8 L0 26 L18 8" /></g>
+											<g class={layer}><path d="M-30 0 L-8 0" /><path d="M8 0 L30 0 M19 -11 L19 11" /></g>
 										{/each}
 									</svg>
 								{/if}
@@ -642,10 +643,10 @@
 		border-radius: 0.11rem;
 		background: linear-gradient(90deg, #f0b838 40%, #4a4846 40%);
 	}
-	/* ▲ / ▼: relish green over a fat ink line */
+	/* − / +: relish green over a fat ink line */
 	.wp-steps {
-		width: 1.9rem;
-		height: 2.3rem;
+		width: 2.3rem;
+		height: 1.2rem;
 		fill: none;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -668,15 +669,16 @@
 		display: block;
 		color: #fff3bd;
 		font-weight: 700;
-		font-size: 0.86rem;
+		font-size: 0.94rem;
 		line-height: 1.3;
 	}
 
 	.wp-control-text {
 		display: block;
-		font-size: 0.8rem;
-		line-height: 1.35;
-		opacity: 0.88;
+		/* 12-29: body size; it stood a step under the page's own text */
+		font-size: 0.88rem;
+		line-height: 1.4;
+		opacity: 0.95;
 	}
 
 	/* Mode comparison table — RTP and max win per mode, as certification asks
@@ -735,8 +737,8 @@
 
 	.wp-modes-note {
 		margin-top: 0.5rem;
-		font-size: 0.76rem;
-		opacity: 0.75;
+		font-size: 0.84rem;
+		opacity: 0.9;
 	}
 
 	/* The three buy tiers. A list rather than a table: each row is one short
@@ -830,8 +832,8 @@
 
 	.wp-foot {
 		margin: 0;
-		font-size: 0.75rem;
-		opacity: 0.5;
+		font-size: 0.82rem;
+		opacity: 0.85;
 		text-align: center;
 		line-height: 1.45;
 		letter-spacing: 0.02em;

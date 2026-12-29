@@ -8,6 +8,9 @@ paths.update(re.findall(r"new URL\('../../(assets/[^']+)'",(APP/'src/components/
 paths.update('assets/audio/'+s for s in re.findall(r"'((?:radio)/[^']+\.wav)'",(APP/'src/components/Sound.svelte').read_text()))
 paths.update('assets/sprites/staticShiftIcons/'+name+'.png' for name in ['spin','decrease','increase','turbo','autoSpin','menu','payTable','soundOn','settings'])
 paths.update(['assets/sprites/staticShiftUi/card_bonus.png','assets/sprites/staticShiftUi/card_superbonus.png'])
+# images the HTML panels load by URL (`${base}/assets/...`), e.g. the painted panel frame (12-09, Modals.svelte)
+for f in (APP/'src/components/ui').glob('*.svelte'):
+ paths.update(re.findall(r"\$\{base\}/(assets/[^`'\"$\s)]+\.(?:webp|png|jpg))",f.read_text()))
 for name in list(paths):
  if name.endswith('.json'):
   obj=json.loads((SRC/name).read_text())

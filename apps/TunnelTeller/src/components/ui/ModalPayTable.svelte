@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fitTitle } from './fitTitle';
 	/**
 	 * Pay table, grey interim: each paying symbol's 3 / 4 / 5 values (config, x
 	 * bet and at the current amount), the specials, the BONUS values and the
@@ -17,7 +18,7 @@
 	import type { SymbolName } from '../../game/types';
 
 	const T = getSocialTerms();
-	const art = (key: string) => `${base}/assets/tunnel/${key}.png`;
+	const art = (key: string) => `${base}/assets/tunnel/${key}.webp`;
 	const NAMES: Partial<Record<SymbolName, string>> = {
 		H1: copy('goldLamp'),
 		H2: copy('pickaxe'),
@@ -41,11 +42,11 @@
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="pay">
-			<h2>{T.payTableUpper}</h2>
+			<h2 use:fitTitle={T.payTableUpper}>{T.payTableUpper}</h2>
 			<div class="grid">
 				{#each rows as row (row.name)}
 					<div class="sym">
-						<img src={art(SYMBOL_KEY[row.name])} alt="" />
+						<img src={art('ico/' + SYMBOL_KEY[row.name])} alt="" />
 						<div>
 							<div class="name">{row.label}</div>
 							{#each row.pays as p (p.kind)}
@@ -55,7 +56,7 @@
 					</div>
 				{/each}
 				<div class="sym">
-					<img src={art('ttW')} alt="" />
+					<img src={art('ico/ttW')} alt="" />
 					<div>
 						<div class="name">{copy('nuggetWild')}</div>
 						<div class="line"><b>5</b> {table.W?.['5']}&times; <span>{amount(table.W?.['5'] ?? 0)}</span></div>
@@ -65,9 +66,9 @@
 
 			<h3>{copy('specials')}</h3>
 			<div class="specials">
-				<div class="sp"><img src={art('ttC')} alt="" /><p>{copy('oreRule', { min: config.coinMults.min, max: config.coinMults.max, bet: T.bet })}</p></div>
-				<div class="sp"><img src={art('ttPOT')} alt="" /><p>{copy('sackRule', { reels: config.potReels.map((r) => r + 1).join(', ') })}</p></div>
-				<div class="sp"><img src={art('ttS')} alt="" /><p>{copy('dynamiteRule', { count: config.bonusTrigger, near: config.bonusTrigger - 1 })}</p></div>
+				<div class="sp"><img src={art('ico/ttC')} alt="" /><p>{copy('oreRule', { min: config.coinMults.min, max: config.coinMults.max, bet: T.bet })}</p></div>
+				<div class="sp"><img src={art('ico/ttPOT')} alt="" /><p>{copy('sackRule', { reels: config.potReels.map((r) => r + 1).join(', ') })}</p></div>
+				<div class="sp"><img src={art('ico/ttS')} alt="" /><p>{copy('dynamiteRule', { count: config.bonusTrigger, near: config.bonusTrigger - 1 })}</p></div>
 			</div>
 			<h3>{copy('bonusGame')}</h3>
 			<div class="specials">
@@ -113,11 +114,12 @@
 		font: 500 14px/1.4 var(--gb-body-font, sans-serif);
 	}
 	/* beats the shared platform skin's pale heading rule (Modals.svelte, html[data-ui-skin] .pop-up-wrap h2) */
-	:global(html[data-ui-skin] .pop-up-wrap .pay h2) { margin: 0 0 8px; color: #1c1a18 !important; font: 800 24px var(--gb-display-font, sans-serif) !important; }
+	:global(html[data-ui-skin] .pop-up-wrap .pay h2) { margin: 0 0 8px; color: #1c1a18 !important; font: 800 24px var(--gb-title-font, var(--gb-display-font, sans-serif)) !important; }
 	/* beats the shared platform skin's pale heading rule (Modals.svelte, html[data-ui-skin] .pop-up-wrap h3) */
 	:global(html[data-ui-skin] .pop-up-wrap .pay h3) { margin: 14px 0 6px; color: #623722 !important; font: 800 18px var(--gb-display-font, sans-serif) !important; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-	.sym { display: flex; gap: 10px; align-items: center; padding: 6px; background: #fff; border: 2px solid #c4a775; border-radius: 10px; }
+	/* 12-11: the painted ticket (was a code-drawn white card with a tan line) */
+	.sym { display: flex; gap: 10px; align-items: center; padding: 2px 4px; background: none; border: 12px solid transparent; border-image: var(--tt-ticket) 72 66 fill / 12px stretch; border-radius: 0; }
 	.sym img { width: 64px; height: 64px; }
 	.name { font-weight: 800; }
 	.line b { display: inline-block; width: 16px; }
@@ -139,4 +141,9 @@
 		box-shadow: none !important;
 		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
 	}
+	/* 12-11: on a phone the close button sits inside the panel's top-right corner (Modals.svelte) - keep the heading
+	   clear of it (the rules title's dash touched the × plate on iPhone) */
+	@media (orientation: portrait) and (max-width: 700px) { h2 { padding-right: 40px; box-sizing: border-box; } }
+	/* 12-11: a 320-wide phone keeps a long one-word title (GEWINNTABELLE) clear of the close button */
+	@media (orientation: portrait) and (max-width: 360px) { :global(html[data-ui-skin] .pop-up-wrap .pay h2) { font-size: 16px !important; } }
 </style>

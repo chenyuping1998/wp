@@ -51,6 +51,9 @@
 		return { x: 1 + land * 0.6 + breath, y: 1 - land - breath };
 	});
 
+	// 12-06: once the landing swing has died out the sheet keeps hanging loose on its pin
+	const sway = $derived(0.009 * Math.min(1, Math.max(0, (signT - SIGN_LAND_MS - 1300) / 900)) * Math.sin((signT - SIGN_LAND_MS - 1300) / 820));
+
 	onMount(() => {
 		const started = performance.now();
 		let clock = 0;let contacted=false;
@@ -75,7 +78,7 @@
 	<Container
 		x={context.stateGameDerived.boardLayout().x}
 		y={context.stateGameDerived.boardLayout().y + dropY.current}
-		rotation={swing.current}
+		rotation={swing.current + sway}
 	>
 		<!-- squash pivots on the pin at the top edge, so the sheet hangs from it -->
 		<Container y={-SIGN_SIZES.height / 2} scale={squash}>

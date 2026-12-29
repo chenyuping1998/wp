@@ -80,6 +80,7 @@
   "controlTurbo": "Shortens reel and win presentations while preserving feature reveals.",
   "upDown": "Up / down",
   "controlStake": "Changes the {bet} through the available levels.",
+  "controlBetBox": "Shows the {bet} for each round. Press it to choose any level from the full list.",
   "goldLamp": "Gold lamp",
   "pickaxe": "Pickaxe",
   "mineCart": "Mine cart",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Lines, sacks and dynamite as usual",
   "resetRespins": "{n} RESPINS, reset to {n} on every landing",
   "openDynamite": "Opens on {n} dynamite",
+  "introOres": "When the reels stop, every ore becomes a gold nugget WILD or a prize ore worth {min}×–{max}×.",
+  "introSack": "Multiplies every line it is on by 1 + the number of ores on the board.",
+  "introDynamite": "{n} or more dynamite open the BONUS: {r} RESPINS, reset to {r} on every landing.",
+  "volatility": "VOLATILITY",
   "doubleWeights": "Double weight for sacks and the Teller",
   "grandWeights": "Sacks and dynamite ×2, Teller ×12",
   "highVolatility": "Highest volatility",
@@ -103,5 +108,6 @@
   "insufficientBalance": "INSUFFICIENT BALANCE",
   "ready": "READY TO PLAY",
   "placeBet": "PLACE YOUR BET",
-  "goodLuck": "GOOD LUCK"
+  "goodLuck": "GOOD LUCK",
+  "errorGeneric": "Something went wrong. Please try again."
 }

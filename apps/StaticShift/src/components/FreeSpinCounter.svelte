@@ -12,14 +12,15 @@
 	//
 	// The meter is the feature's whole chase — each rung adds spins and raises
 	// the collect multiplier — so it sits on the same ticket as the spin count
-	// rather than somewhere the eye has to go looking for it. Drawn as a flat
-	// screenprint ticket (paper, red offset print, ink border): no gradients, no
-	// glow, matching ART_BRIEF.md §0.
-	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
+	// rather than somewhere the eye has to go looking for it. Since 2026-12-06 the
+	// ticket is the Bonus channel card's own painted console (its tape deck painted
+	// out, staticShiftUi1206/fs_ticket) and the pips are its VU lamps — no more
+	// code-drawn rounded rects (review tag "border effects", house-rules D8). At the
+	// top rung the console metal turns ON-AIR amber (fs_ticket_top).
+	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT, spaced } from '../game/fonts';
 	import { MainContainer } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
-	import { Container, Graphics, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -29,11 +30,11 @@
 
 	const context = getContext();
 
-	const PAPER = 0xe5e2d6;
-	const RED = 0xe7aa53;
-	const GREEN = 0x535e88;
 	const INK = 0x15191f;
-	const YELLOW = 0xf4c21b;
+	const RED = 0xb14436; // the H1 card's red: reads on the lavender paper where the lamp amber would not
+	// the console's paper window, in ticket units (fs_ticket is 2x of W x H)
+	const PAPER_X0 = 46, PAPER_X1 = 234;
+	const PAPER_W = PAPER_X1 - PAPER_X0;
 
 	const W = SYMBOL_SIZE * 2.0;
 	const H = SYMBOL_SIZE * 1.6;
@@ -47,10 +48,12 @@
 					x:
 						context.stateGameDerived.boardLayout().x -
 						context.stateGameDerived.boardLayout().width * 0.5 * context.stateGameDerived.boardLayout().scale,
+					// above the HOUSING's top edge, not the reels': measured from the reels, the painted ticket
+					// (12-06) sat on the housing's speaker grille and the WAYS plate
 					y:
 						context.stateGameDerived.boardLayout().y -
-						context.stateGameDerived.boardLayout().height * 0.5 * context.stateGameDerived.boardLayout().scale -
-						H * 1.05,
+						FRAME.top * context.stateGameDerived.boardLayout().scale -
+						H * 1.02,
 				}
 			: (() => {
 					// LEFT of the board, ABOVE the Buy Bonus plate (which the shared bar
@@ -91,7 +94,7 @@
 	let total = $state(0);
 
 	const title = $derived(gameText('freeSpins'));
-	const titleSize = $derived(Math.min(W * 0.1, (W * 1.3) / Math.max(1, title.length)));
+	const titleSize = $derived(Math.min(22, (PAPER_W * 1.45) / Math.max(1, title.length)));
 
 	context.eventEmitter.subscribeOnMount({
 		freeSpinCounterShow: () => (show = true),
@@ -131,81 +134,60 @@
 	});
 	$effect(() => () => cancelAnimationFrame(raf));
 
-	const drawTicket = (g: PixiGraphics) => {
-		g.clear();
-		// red offset print under the paper, like a misregistered second pass
-		g.roundRect(6, 6, W, H, 14).fill(RED);
-		g.roundRect(0, 0, W, H, 14).fill(PAPER).stroke({ width: 4, color: INK });
-		// green band behind the title
-		g.roundRect(10, 10, W - 20, H * 0.22, 8).fill(GREEN);
-	};
-
-	const drawPips = (g: PixiGraphics) => {
-		g.clear();
-		const n = Math.max(1, rungSize);
-		const gap = W * 0.16;
-		const startX = W * 0.5 - ((n - 1) * gap) / 2;
-		const y = H * 0.72;
-		for (let i = 0; i < n; i++) {
-			const lit = i < rungFilled;
-			const k = i === popIndex && popT < 1 ? 1 + 0.6 * Math.sin(popT * Math.PI) : 1;
-			const r = W * 0.055 * k;
-			g.circle(startX + i * gap + 3, y + 3, r).fill(INK);
-			g.circle(startX + i * gap, y, r)
-				.fill(lit ? RED : PAPER)
-				.stroke({ width: 3, color: INK });
-		}
-	};
+	const pipCount = $derived(Math.max(1, rungSize));
+	const PIP_GAP = 34;
+	const pipScale = (i: number) => (i === popIndex && popT < 1 ? 1 + 0.45 * Math.sin(popT * Math.PI) : 1);
+	const topRung = $derived(meter.mult >= (config.banditMeter.mults as number[]).at(-1)!);
 </script>
 
 <MainContainer>
 	<FadeContainer {show} {...position}>
-		<Graphics draw={drawTicket} />
+		<Sprite key={topRung ? 'ssFsTicketTop' : 'ssFsTicket'} width={W} height={H} />
 		<Text
 			anchor={0.5}
 			x={W * 0.5}
-			y={10 + H * 0.11}
+			y={40}
 			text={title}
 			style={{
 				fontFamily: GAME_FONT,
 				fontSize: titleSize,
 				fontWeight: GAME_FONT_WEIGHT,
-				letterSpacing: 2,
-				fill: PAPER,
+				letterSpacing: spaced(2),
+				fill: INK,
 				wordWrap: false,
 			}}
 		/>
 		<Text
 			anchor={0.5}
 			x={W * 0.5}
-			y={H * 0.44}
+			y={88}
 			text={`${Math.min(current, total)} / ${total}`}
-			style={{ fontFamily: NUMBER_FONT, fontSize: W * 0.19, fontWeight: '400', letterSpacing: 2, fill: INK }}
+			style={{ fontFamily: NUMBER_FONT, fontSize: 42, fontWeight: '400', letterSpacing: spaced(2), fill: INK }}
 		/>
-		<Graphics draw={drawPips} />
+		<!-- the Relay meter: the console's own VU lamps, one per collection still needed for the next rung -->
+		{#each Array.from({ length: pipCount }, (_, i) => i) as i (i)}
+			<Sprite
+				key={i < rungFilled ? 'ssVuOn' : 'ssVuOff'}
+				anchor={0.5}
+				x={W * 0.5 + (i - (pipCount - 1) / 2) * PIP_GAP}
+				y={138}
+				width={30 * pipScale(i)}
+				height={26 * pipScale(i)}
+			/>
+		{/each}
 		<!-- the multiplier every collection is getting now -->
-		<Container x={W * 0.5} y={H * 0.9}>
+		<Container x={W * 0.5} y={178}>
 			<Text
 				anchor={0.5}
 				text={`${gameText('collect')} ×${meter.mult}`}
 				style={{
 					fontFamily: GAME_FONT,
-					fontSize: W * 0.075,
+					fontSize: Math.min(19, (PAPER_W * 1.5) / Math.max(1, `${gameText('collect')} ×${meter.mult}`.length)),
 					fontWeight: GAME_FONT_WEIGHT,
-					letterSpacing: 1,
+					letterSpacing: spaced(1),
 					fill: meter.mult > 1 ? RED : INK,
 				}}
 			/>
 		</Container>
-		{#if meter.mult >= (config.banditMeter.mults as number[]).at(-1)!}
-			<!-- top rung: the banana yellow is reserved for the collection, and the
-			     top multiplier IS the collection at its biggest -->
-			<Graphics
-				draw={(g) => {
-					g.clear();
-					g.roundRect(-4, -4, W + 8, H + 8, 18).stroke({ width: 5, color: YELLOW });
-				}}
-			/>
-		{/if}
 	</FadeContainer>
 </MainContainer>

@@ -1,0 +1,160 @@
+reverse 1440x900: 9 records, 2 to look at, errors 4, lingui 0, external 0
+    r1_pixi_injected scan {"verdict":"FAIL","social":true,"pixiTexts":15,"hits":[{"kind":"restricted","match":"pay","hidden":false,"source":"pixi","text":"a pay-anywhere slot"}]}
+    r3_dom_injected scan {"verdict":"FAIL","social":true,"pixiTexts":14,"hits":[{"kind":"restricted","match":"Total bet","hidden":false,"source":"dom","text":"Total bet 1.00"}]}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5272)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5298)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5320)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:6483)
+    at http://127.0.0.1:56416/games/studi
+social_1440900 1440x900: 176 records, 4 to look at, errors 4, lingui 0, external 0
+    buy center {"html":[{"text":"10×","dy":-1,"dx":0.1,"box":"65x65"},{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"812x27"}],"overflow":[]}
+    betmenu center {"html":[{"text":"1,000.00 GC","dy":1.5,"dx":0,"box":"158x52"},{"text":"2,000.00 GC","dy":1.5,"dx":0,"box":"158x52"},{"text":"10,000.00 GC","dy":1.5,"dx":0,"box":"158x52"},{"text":"50,000.00 GC","dy":1.5,"dx":0,"box":"158x52"},{"text":"120,000.00 GC","dy":1.5,
+    rules center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    rules_controls center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:527
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:529
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:532
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:648
+social_390844 390x844: 176 records, 4 to look at, errors 4, lingui 0, external 0
+    buyconfirm center {"html":[{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"278x43"}],"overflow":[]}
+    betmenu center {"html":[{"text":"1,000.00 GC","dy":2,"dx":0,"box":"143x52"},{"text":"2,000.00 GC","dy":2,"dx":0,"box":"143x52"},{"text":"10,000.00 GC","dy":2,"dx":0,"box":"143x52"},{"text":"50,000.00 GC","dy":2,"dx":0,"box":"143x52"},{"text":"120,000.00 GC","dy":2,"dx":0,"bo
+    rules center {"html":[{"text":"THE BASICS","dy":-2.1,"dx":0,"box":"71x47"},{"text":"SIGNALS","dy":-2.1,"dx":0,"box":"58x47"},{"text":"FREE SPINS","dy":-2.1,"dx":0,"box":"70x47"},{"text":"CONTROLS","dy":-2.1,"dx":0,"box":"68x47"},{"text":"DETAILS","dy":-2.1,"dx":0,"box":"58
+    rules_controls center {"html":[{"text":"THE BASICS","dy":-2.1,"dx":0,"box":"71x47"},{"text":"SIGNALS","dy":-2.1,"dx":0,"box":"58x47"},{"text":"FREE SPINS","dy":-2.1,"dx":0,"box":"70x47"},{"text":"CONTROLS","dy":-2.1,"dx":0,"box":"68x47"},{"text":"DETAILS","dy":-2.1,"dx":0,"box":"58
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:527
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:529
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:532
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:648
+social_1000452 1000x452: 176 records, 4 to look at, errors 4, lingui 0, external 0
+    buy center {"html":[{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"810x27"}],"overflow":[]}
+    betmenu center {"html":[{"text":"1,000.00 GC","dy":1.5,"dx":0,"box":"164x52"},{"text":"2,000.00 GC","dy":1.5,"dx":0,"box":"164x52"},{"text":"10,000.00 GC","dy":1.5,"dx":0,"box":"164x52"},{"text":"50,000.00 GC","dy":1.5,"dx":0,"box":"164x52"},{"text":"120,000.00 GC","dy":1.5,
+    rules center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    rules_controls center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"158x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:527
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:529
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:532
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:648
+juris_social_1440 1440x900: 19 records, 1 to look at, errors 4, lingui 0, external 0
+    buy center {"html":[{"text":"10×","dy":-1,"dx":0.1,"box":"65x65"},{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"812x27"}],"overflow":[]}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1720:5272)
+    at http://127.0.0.1:56416
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1720:5298)
+    at http://127.0.0.1:56416
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1720:5320)
+    at http://127.0.0.1:56416
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1720:6483)
+    at http://127.0.0.1:56416
+lowbal_1440900 1440x900: 9 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5272)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5298)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5320)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:6483)
+    at http://127.0.0.1:56416/gam
+lowbal_390844 390x844: 9 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5272)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5298)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:5320)
+    at http://127.0.0.1:56416/gam
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1720:6483)
+    at http://127.0.0.1:56416/gam
+social_rounds_1440 1440x900: 407 records, 53 to look at, errors 4, lingui 0, external 0
+    fs_c01_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c13_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c15_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c17_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c19_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c21_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5272)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5298)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5320)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:6483)
+    at http://127.0.0.1:56416/games/studi
+social_rounds_390 390x844: 163 records, 23 to look at, errors 4, lingui 0, external 0
+    fs_c01_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c13_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c15_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c17_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c19_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c21_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5272)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5298)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:5320)
+    at http://127.0.0.1:56416/games/studi
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1720:6483)
+    at http://127.0.0.1:56416/games/studi
+replay_social_super_1440 1440x900: 90 records, 20 to look at, errors 5, lingui 0, external 0
+    p_c03_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c15_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c17_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c19_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=1000000&c
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=1000000&c
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=1000000&c
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=1000000&c
+replay_social_bonus_400 400x225: 90 records, 20 to look at, errors 5, lingui 0, external 0
+    p_c01_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c13_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c15_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c17_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c19_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&curren
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&curren
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&curren
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&curren
+replay_social_base_1440 1440x900: 38 records, 6 to look at, errors 5, lingui 0, external 0
+    p_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c1_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c2_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=1000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=1000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=1000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=1000000&currenc
+replay_eur_base_1440900 1440x900: 24 records, 6 to look at, errors 5, lingui 0, external 0
+    p_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c1_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c2_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+replay_eur_base_400225 400x225: 24 records, 6 to look at, errors 5, lingui 0, external 0
+    p_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    p_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c1_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    end_c2_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+    ! warning     at Object.draw (http://127.0.0.1:56416/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=base&event=97154&amount=5000000&currenc
+requests the package could not answer: 0

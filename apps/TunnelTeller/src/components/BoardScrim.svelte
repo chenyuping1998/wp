@@ -7,6 +7,7 @@
 
 	const props: { alpha: number } = $props();
 	const context = getContext();
+	const main = $derived(context.stateLayoutDerived.mainLayout());
 	const box = $derived.by(() => {
 		const bonus = context.stateGame.scene === 'freegame';
 		const p = bonus ? context.stateGameDerived.bonusLayout() : context.stateGameDerived.boardLayout();
@@ -18,6 +19,7 @@
 
 <MainContainer>
 	<Container>
-		<Rectangle {...box} backgroundColor={GREY.ink} alpha={props.alpha} />
+		<!-- 12-11: the whole screen dims (a hard-edged box over the board read as a black mask) -->
+		<Rectangle x={-main.width} y={-main.height} width={main.width * 3} height={main.height * 3} backgroundColor={GREY.ink} alpha={props.alpha * 0.85} />
 	</Container>
 </MainContainer>

@@ -119,30 +119,6 @@ export default {
 	v8IntroCollect: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/intro_rikishi.png',import.meta.url).href,preload:true},
 	v8IntroSlice: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/intro_freespins.png',import.meta.url).href,preload:true},
 	v8IntroReceipt: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/intro_maxwin.png',import.meta.url).href,preload:true},
-	v8WinBig: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_big.png',import.meta.url).href,preload:true},
-	v8WinBigDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_big_decor.png',import.meta.url).href,preload:true},
-	v8WinSuper: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_super.png',import.meta.url).href,preload:true},
-	v8WinSuperDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_super_decor.png',import.meta.url).href,preload:true},
-	v8WinMega: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_mega.png',import.meta.url).href,preload:true},
-	v8WinMegaDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_mega_decor.png',import.meta.url).href,preload:true},
-	v8WinEpic: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_epic.png',import.meta.url).href,preload:true},
-	v8WinEpicDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_epic_decor.png',import.meta.url).href,preload:true},
-	v8WinMax: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_max.png',import.meta.url).href,preload:true},
-	v8WinMaxDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/win_max_decor.png',import.meta.url).href,preload:true},
-	v8FgIntro: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/fg_intro.png',import.meta.url).href,preload:true},
-	v8FgIntroDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/fg_intro_decor.png',import.meta.url).href,preload:true},
-	v8FgTotal: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/fg_total.png',import.meta.url).href,preload:true},
-	v8FgTotalDecor: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/fg_total_decor.png',import.meta.url).href,preload:true},
-	v8LogoBoard: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/logo_board.png',import.meta.url).href,preload:true},
-	v8LogoStamp: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/logo_stamp.png',import.meta.url).href,preload:true},
-	v8TitleFree: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/title_free.png',import.meta.url).href,preload:true},
-	v8TitleTotal: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/title_total.png',import.meta.url).href,preload:true},
-	v8Stamp: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/stamp.png',import.meta.url).href,preload:true},
-	v8SoyFull: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/soy_full.png',import.meta.url).href,preload:true},
-	v8SoyEmpty: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/soy_empty.png',import.meta.url).href,preload:true},
-	v8BackH1: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/back_h1.png',import.meta.url).href,preload:true},
-	v8BackH2: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/back_h2.png',import.meta.url).href,preload:true},
-	v8BackS: {type:'sprite',src:new URL('../../assets/sprites/sumoV8/back_s.png',import.meta.url).href,preload:true},
 
 	gbSymbolPaper: {
 		type: 'sprite',
@@ -221,11 +197,6 @@ export default {
 		src: new URL('../../assets/sprites/sumoFx/fx_vignette.png', import.meta.url).href,
 		preload: true,
 	},
-	gbRikishiCutIn: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoScene/chef_cut_in.png', import.meta.url).href,
-		preload: true,
-	},
 	// bet-bar plates (design/generate_ui_plates.mjs) — brass-framed olive canvas
 	// matching the reel housing
 	gbUiTicker: {
@@ -270,36 +241,15 @@ export default {
 		preload: true,
 	},
 	// brass win-tier plaques (design/generate_win_banners.mjs)
-	gbWinBannerBig: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoWinBanners/big.png', import.meta.url).href,
-	},
-	gbWinBannerSuperwin: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoWinBanners/superwin.png', import.meta.url).href,
-	},
-	gbWinBannerMega: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoWinBanners/mega.png', import.meta.url).href,
-	},
 	gbWinBannerEpic: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/sumoWinBanners/epic.png', import.meta.url).href,
-	},
-	gbWinBannerMax: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoWinBanners/max.png', import.meta.url).href,
 	},
 	// jungle-military plank sign for the free-spin intro/outro boards and the
 	// counter plaque (text is drawn by the frontend — language-neutral art)
 	gbFsSign: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/sumoScene/fs_plate.png', import.meta.url).href,
-	},
-	// the transition's roller shutter (TransitionAnimation.svelte)
-	gbShutter: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/sumoScene/shutter.png', import.meta.url).href,
 	},
 	// the transition's sliding door + noren (design/build_door_1123.py: painted frame posts, nobori cloth; was build_sushi_door.py)
 	smDoor: {

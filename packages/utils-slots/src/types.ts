@@ -124,7 +124,17 @@ type ReelCreateOptions<TRawSymbol extends object, TSymbolState extends string> =
 export type SpinningReelCreateOptions<
 	TRawSymbol extends object,
 	TSymbolState extends string,
-> = ReelCreateOptions<TRawSymbol, TSymbolState>;
+> = ReelCreateOptions<TRawSymbol, TSymbolState> & {
+	/**
+	 * Opt-in (12-13, from Hairpin Heat review-1211): for a game whose BoardBase keys its symbol list by
+	 * `reelSymbol.id`. Each strip exchange during a spin then keeps the cells on screen mounted instead of
+	 * tearing their symbol subtrees down and mounting them again (the long frame as the reels reach full speed).
+	 * That needs the new strip and its position in ONE synchronous step, and a stopped board gets fresh ids
+	 * when it goes back into motion. Omit it and the reel behaves exactly as before; turning it on without
+	 * keying BoardBase changes nothing either.
+	 */
+	keepCellsMounted?: boolean;
+};
 
 export type CascadingReelCreateOptions<
 	TRawSymbol extends object,

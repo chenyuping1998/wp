@@ -123,6 +123,14 @@ export const TIMING = {
 			pushIn: [[0, 1.06], [0.9, 1.12], [1.9, 1.55], [2.55, 1.85], [3.25, 2.05]] as [number, number][],
 			tunnelGlow: [[1.75, 0], [2.0, 0.6], [2.35, 0.4], [2.55, 1], [2.7, 0]] as [number, number][],
 			blastAt: 2.55,
+			/** 12-14 hand-drawn pass: the film cuts in here; two drawings of the hit at the tunnel mouth (their widths as a share of
+			 *  the canvas width) and two of the smoke front rushing in until blastFull (8 frames of 24 after blastAt), the
+			 *  full cloud on threes until clearAt, three clearing drawings to clearEnd */
+			cutIn: 0.08,
+			blastFull: 2.55 + 8 / 24,
+			growWidths: [0.3, 0.6],
+			clearAt: 3.5,
+			clearEnd: 4.0,
 			blastGrow: 0.7,
 			shake: [[2.5, 0], [2.6, 0.022], [3.2, 0.008], [3.6, 0]] as [number, number][],
 			/** white: full from 3.05 to 3.45 (the swap is at 3.25), gone as the first round starts */
@@ -139,6 +147,12 @@ export const TIMING = {
 			white: [[1.0, 0], [1.35, 1], [1.7, 1], [2.15, 0]] as [number, number][],
 			pullBackFrom: 1.45,
 			pullBack: 1.1,
+			/** 12-14 hand-drawn pass: the film cuts in and is cut under the second dust; the drawn dust gathers, holds
+			 *  and clears twice - over the swap (the old `white` keys) and over the film handing back to the board (`fog`) */
+			cutIn: 0.08,
+			filmEnd: 3.3,
+			dust1: { gather: 1.0, full: 1.35, clear: 1.7, end: 2.15 },
+			dust2: { gather: 2.9, full: 3.2, clear: 3.45, end: 3.77 },
 			/** the paper fog rolling over the film and clearing onto the base board */
 			fog: [[2.9, 0], [3.2, 0.92], [3.45, 0.92], [3.77, 0]] as [number, number][],
 		},

@@ -6,7 +6,7 @@
 </script>
 
 <script lang="ts">
-	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, CARD_TITLE, spaced } from '../game/fonts';
 	import { NUMBER_FONT } from '../game/fonts';
 	import { Container } from 'pixi-svelte';
 	import { CanvasSizeRectangle } from 'components-layout';
@@ -21,6 +21,7 @@
 	const TITLE_MAX = 0.74;
 	import PressToContinue from './PressToContinue.svelte';
 	import FreeSpinAnimation from './FreeSpinAnimation.svelte';
+	import CardLife from './CardLife.svelte';
 
 	const context = getContext();
 
@@ -43,7 +44,8 @@
 		const start = performance.now();
 		const tick = (now: number) => {
 			t = now - start;
-			if (t < STAMP_AT + 1200) raf = requestAnimationFrame(tick);
+			// 12-06: keeps running while the card is up, so the stamped count can keep breathing
+			if (show) raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
 	};
@@ -55,7 +57,8 @@
 	const stampScale = $derived.by(() => {
 		const k = (t - STAMP_AT) / 380;
 		if (k <= 0) return 0;
-		if (k >= 1) return 1;
+		// 12-06: after the slam the count breathes instead of freezing (diag: the card stood still)
+		if (k >= 1) return 1 + 0.035 * Math.sin((t - STAMP_AT - 380) / 260);
 		return k < 0.45 ? 2.6 - 1.75 * (k / 0.45) : 0.85 + 0.15 * Math.sin(((k - 0.45) / 0.55) * Math.PI * 0.5);
 	});
 	let stamped = false;
@@ -84,17 +87,18 @@
 <FadeContainer {show}>
 	<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
 
+	<CardLife layer="back" />
 	<FreeSpinAnimation>
 		{#snippet children({ sizes })}
-			<Container y={-sizes.height * 0.26 + titlePose.y} alpha={titlePose.alpha}>
+			<Container y={-sizes.height * (0.26 - CARD_TITLE.drop) + titlePose.y} alpha={titlePose.alpha}>
 				<Text
 					anchor={0.5}
 					text={title}
 					style={{
 						fontFamily: GAME_FONT,
-						fontSize: fitFontSize(title, { fontFamily: GAME_FONT, fontSize: sizes.width * 0.13, fontWeight: GAME_FONT_WEIGHT, letterSpacing: 6 }, sizes.width * TITLE_MAX),
+						fontSize: fitFontSize(title, { fontFamily: GAME_FONT, fontSize: sizes.width * 0.13 * CARD_TITLE.scale, fontWeight: GAME_FONT_WEIGHT, letterSpacing: spaced(6) }, sizes.width * TITLE_MAX),
 						fontWeight: GAME_FONT_WEIGHT,
-						letterSpacing: 6,
+						letterSpacing: spaced(6),
 						fill: 0x535e88,
 					}}
 				/>
@@ -123,12 +127,13 @@
 					fontFamily: GAME_FONT,
 					fontSize: Math.min(sizes.width * 0.05, (sizes.width * 1.1) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
-					letterSpacing: 4,
+					letterSpacing: spaced(4),
 					fill: 0x15191f,
 				}}
 			/>
 		{/snippet}
 	</FreeSpinAnimation>
+	<CardLife layer="front" />
 
 	<PressToContinue onpress={() => {if(t>=950)oncomplete();}} />
 </FadeContainer>

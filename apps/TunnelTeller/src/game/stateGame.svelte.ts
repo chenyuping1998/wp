@@ -85,7 +85,9 @@ export const stateGame = $state({
 
 	// ── base-game overlays, keyed "reel,row" with book rows (0..2) ──
 	/** flipped ores: a gold-nugget WILD or a prize ore with its multiplier */
-	coins: {} as Record<string, { type: 'wild' | 'multiplier'; multiplier?: number; flippedAt: number }>,
+	/** `big` (B3 12-08): a ×10+ ore - it hangs `hang` s nearly edge-on before its face shows, and its plate stamps
+	 *  (Symbol.svelte); `pace`: the highlight's speed (turbo 0.75, house rule A7) */
+	coins: {} as Record<string, { type: 'wild' | 'multiplier'; multiplier?: number; flippedAt: number; big?: { hang: number; pace: number } }>,
 	/** sack WILDs and the multiplier printed on them */
 	pots: {} as Record<string, { multiplier: number; at: number }>,
 	/** dynamite glowing (the two-dynamite hold, the trigger) */

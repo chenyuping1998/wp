@@ -262,6 +262,15 @@ const TEXTS = {
 	vault: {
 		en: 'VAULT',
 	},
+	// 12-13: the settings panel's ON / OFF chip (the shared one said 'ON' in every language; HairpinHeat 12-11)
+	soundOn: {
+		ar: 'تشغيل', de: 'AN', en: 'ON', es: 'SÍ', fr: 'OUI', id: 'NYALA', ja: 'オン', ko: '켜짐',
+		pl: 'WŁ.', pt: 'LIG.', ru: 'ВКЛ', tr: 'AÇIK', vi: 'BẬT', zh: '開', fi: 'PÄÄLLÄ', hi: 'चालू',
+	},
+	soundOff: {
+		ar: 'إيقاف', de: 'AUS', en: 'OFF', es: 'NO', fr: 'NON', id: 'MATI', ja: 'オフ', ko: '꺼짐',
+		pl: 'WYŁ.', pt: 'DESL.', ru: 'ВЫКЛ', tr: 'KAPALI', vi: 'TẮT', zh: '關', fi: 'POIS', hi: 'बंद',
+	},
 } as const;
 
 type TextKey = keyof typeof TEXTS;

@@ -1,0 +1,367 @@
+{
+ "_comment": "12-07 bar re-laid out like Sumo Monkey (cells BALANCE / WIN / BET, − and + either side of BET; portrait: − and + either side of Spin, BET at the console's right). Click points re-measured on that bar. house-rules D9 gate (12-07): the buy step's expect fails the run when a BUY sits below the window's visible bottom, the landscape window scrolls, or the window leaves the viewport; the bet list must be in view.",
+ "1000x452": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.215,
+    0.907
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.menu')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'no buy window'};const r=m.getBoundingClientRect();const lim=r.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.card .buy, .ante .buy')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;const noScroll=m.scrollHeight<=m.clientHeight+1;return {ok:pills.length>=4&&pills.every(y=>y<=lim+1)&&inView&&noScroll,scroll:m.scrollHeight,client:m.clientHeight,lim:Math.round(lim),pills,inView}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.8,
+    0.624
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.31,
+    0.51
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.31,
+    0.58
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.31,
+    0.64
+   ],
+   "wait": 2000,
+   "name": "settings",
+   "eval": "(()=>[...document.querySelectorAll('*')].filter(e=>{const s=getComputedStyle(e);return /auto|scroll/.test(s.overflowY)&&e.clientHeight>60&&e.scrollHeight>e.clientHeight+2}).map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight))()"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.79,
+    0.85
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.605,
+    0.885
+   ],
+   "wait": 1800,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  }
+ ],
+ "1440x900": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.147,
+    0.906
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.menu')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'no buy window'};const r=m.getBoundingClientRect();const lim=r.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.card .buy, .ante .buy')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;const noScroll=m.scrollHeight<=m.clientHeight+1;return {ok:pills.length>=4&&pills.every(y=>y<=lim+1)&&inView&&noScroll,scroll:m.scrollHeight,client:m.clientHeight,lim:Math.round(lim),pills,inView}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.717,
+    0.656
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.267,
+    0.563
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.285,
+    0.622
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.285,
+    0.68
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.865,
+    0.872
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.63,
+    0.917
+   ],
+   "wait": 1800,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  }
+ ],
+ "390x844": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.115,
+    0.859
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.menu')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'no buy window'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;const cards=m.querySelectorAll('.card .buy').length;return {ok:inView&&cards>=3,cards,scroll:m.scrollHeight,client:m.clientHeight,box:[r.left,r.top,r.width,r.height].map(Math.round)}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.492,
+    0.541
+   ],
+   "wait": 1800,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.18,
+    0.697
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.744
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.791
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.81,
+    0.86
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.826,
+    0.955
+   ],
+   "wait": 1800,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  }
+ ],
+ "replay": [
+  {
+   "wait": 2000,
+   "name": "replay_card"
+  },
+  {
+   "key": "Space",
+   "wait": 15000,
+   "name": "replay_playing"
+  },
+  {
+   "wait": 45000,
+   "name": "replay_later"
+  }
+ ]
+}

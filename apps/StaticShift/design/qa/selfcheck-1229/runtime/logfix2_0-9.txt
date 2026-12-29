@@ -1,0 +1,46 @@
+rp_en_1000452 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_ar_1000452 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_ru_1000452 1000x452: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_de_667375 667x375: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_vi_844390 844x390: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_hi_844390 844x390: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_ar_400225 400x225: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_fr_800450 800x450: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+rp_de_568320 568x320: 3 records, 0 to look at, errors 5, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+    ! warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&c
+requests the package could not answer: 0

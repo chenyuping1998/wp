@@ -1,0 +1,109 @@
+{
+ "pages": [
+  {
+   "name": "fix_confirm_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 300,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 300,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 300,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  }
+ ]
+}

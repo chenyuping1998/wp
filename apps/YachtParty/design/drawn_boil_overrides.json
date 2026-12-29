@@ -1,0 +1,7 @@
+{
+	"clips": {
+		"host/win_big": "hat raise: he dips 28-40 units with both knees and comes up. The legs are one drawing bent at the knee (review-1222-cast-hold/tools/build.py); followed along the dip only 0.3 % mean / 3.8 % max fails to match (v19: 7.4 / 24.5 %, moved_or_redrawn.py). Every drawing viewed 12-22.",
+		"host/win_big_end": "the way back down from the hat raise, same bent legs: 0.2 % mean / 2.0 % max (v19: 6.6 / 21.7 %).",
+		"captain/win_big": "cap raise: she dips 28-48 units with both knees. Same bent legs: 0.0 % (v19: 1.7 / 6.1 %)."
+	}
+}

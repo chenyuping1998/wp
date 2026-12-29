@@ -6,11 +6,17 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		<link rel="preload" href="%sveltekit.assets%/fonts/interim/Archivo-variable.ttf" as="font" type="font/ttf" crossorigin />
 		<link rel="preload" href="%sveltekit.assets%/fonts/interim/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/theme/Rye.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="%sveltekit.assets%/fonts/theme/AlfaSlabOne.ttf" as="font" type="font/ttf" crossorigin />
 		<style>
 			html, body { width: 100%; height: 100%; overflow: hidden; }
 			canvas { display: block; }
-			/* Grey interim faces (OFL, licences beside the files); the game's own
-			   type comes with the art. OswaldCyr covers Cyrillic for both. */
+			/* Theme type (2026-12-11, Stone picked "A Rye titles + D Alfa Slab One labels"; OFL, licences beside
+			   the files): Rye for titles, Alfa Slab One for labels and buttons. Archivo stays for body paragraphs,
+			   Anton for amounts, OswaldCyr for Cyrillic. Single-weight faces declare 100 900 so a weight-800 request
+			   uses the face as drawn instead of a synthesised bold. */
+			@font-face { font-family: 'Rye'; src: url('%sveltekit.assets%/fonts/theme/Rye.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
+			@font-face { font-family: 'Alfa Slab One'; src: url('%sveltekit.assets%/fonts/theme/AlfaSlabOne.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
 			@font-face { font-family: 'Archivo'; src: url('%sveltekit.assets%/fonts/interim/Archivo-variable.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
 			@font-face { font-family: 'Anton'; src: url('%sveltekit.assets%/fonts/interim/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
 			@font-face { font-family: 'OswaldCyr'; src: url('%sveltekit.assets%/fonts/interim/OswaldCyr-Bold.ttf') format('truetype'); font-weight: 100 900; unicode-range: U+0400-052F, U+2116, U+20A9; font-display: block; }

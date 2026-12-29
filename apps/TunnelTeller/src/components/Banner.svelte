@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stateUrlDerived } from 'state-shared';
 	/**
 	 * A short banner over the scene (MAX WIN when the cap is reached). On the game's own painted plate (the
 	 * fourth big-win tier's gold band; 2026-12-02 — before, a code-drawn ink rounded rectangle with a paper
@@ -11,18 +12,31 @@
 	import { fx } from '../game/stateFx.svelte';
 	import { clock, progress } from '../game/clock.svelte';
 	import { GREY } from '../game/constants';
-	import { GAME_FONT } from '../game/fonts';
+	import { TITLE_FONT, spacingFor } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
 	import { ink, fitInk } from '../game/inkCentre';
+	import { drawnTable } from '../game/drawnTime';
 
 	const context = getContext();
 	const main = $derived(context.stateLayoutDerived.mainLayout());
 	const p = $derived(fx.banner ? progress(clock.now, fx.banner.start, fx.banner.end) : 0);
-	const scale = $derived(p < 0.1 ? 0.6 + 4 * p : 1);
+	// 12-14 (hand-drawn timing): the plate lands as five drawings on twos (small, nearly, over, a touch over, rest)
+	// and leaves in two (a touch larger, small) and a cut; it grew on a straight line and faded out
+	const IN = [0.6, 0.9, 1.08, 1.02];
+	const scale = $derived.by(() => {
+		if (!fx.banner) return 1;
+		const left = fx.banner.end - clock.now;
+		// 12-16: the same sizes, glided through every frame (it jumped from drawing to drawing)
+		if (left < 2000 / 12) {
+			const k = 1 - Math.max(0, left) / (2000 / 12);
+			return k < 0.5 ? 1 + 0.12 * k : 1.06 - (k - 0.5) * 2 * 0.44;
+		}
+		return drawnTable(IN, Math.max(0, clock.now - fx.banner.start) / 1000, 2, 1);
+	});
 	const PLATE_W = 1000;
 	const PLATE_H = 360;
 	const FIELD = { y: -3, w: 600, h: 84 };
-	const style = { fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: 96, fill: GREY.ink, stroke: { color: GREY.paper, width: 6, join: 'round' as const }, letterSpacing: 4 };
+	const style = { fontFamily: TITLE_FONT, fontWeight: '800' as const, fontSize: 96, fill: GREY.ink, stroke: { color: GREY.paper, width: 6, join: 'round' as const }, letterSpacing: spacingFor(stateUrlDerived.lang(), 4) };
 	const words = $derived(gameText('maxWin'));
 	const at = $derived.by(() => {
 		const i = ink(words || ' ', style);
@@ -35,7 +49,7 @@
 
 {#if fx.banner}
 	<MainContainer>
-		<Container x={main.width / 2} y={main.height * 0.4} scale={scale * fit} alpha={p > 0.85 ? (1 - p) / 0.15 : 1}>
+		<Container x={main.width / 2} y={main.height * 0.4} scale={scale * fit} visible={p < 1}>
 			<Sprite key="ttWinTier4" anchor={0.5} width={PLATE_W} height={PLATE_H} />
 			<Text anchor={0.5} x={at.x} y={at.y} scale={at.k} text={words} style={style} />
 		</Container>

@@ -16,10 +16,18 @@ export const pick = (normal: string, socialText: string) => (stateUrlDerived.soc
 export const MODE_NAMES = {
 	BUY_FG: 'Free Game',
 	BUY_BONUS: 'Bonus',
+	BUY_FG_DELUXE: 'Deluxe Free Game',
 	ANTE: 'Extra Bet',
 } as const;
 /** a mode's name as the player reads it: social play never shows "bet" (EXTRA BET -> EXTRA PLAY) */
 export const modeName = (key: keyof typeof MODE_NAMES) => (key === 'ANTE' ? pick('Extra Bet', 'Extra Play') : MODE_NAMES[key]);
+/**
+ * A mode's name in the player's language: the same words as the buy card's tag, the intro cards and the EXTRA BET
+ * switch. 12-06: the buy card's title was the English MODE_NAMES under a translated tag (FREE GAME under
+ * フリーゲーム, BONUS under БОНУС); the replay card, the rules' mode table and the bet bar's ticker were English too.
+ */
+export const modeLabel = (key: keyof typeof MODE_NAMES) =>
+	key === 'ANTE' ? getSocialTerms().extraBet : copy(key === 'BUY_FG' ? 'freeGameTag' : key === 'BUY_FG_DELUXE' ? 'deluxeTag' : 'bonusTag');
 
 export const getSocialTerms = () => ({
 	bet: pick(copy('bet'), copy('amount')),

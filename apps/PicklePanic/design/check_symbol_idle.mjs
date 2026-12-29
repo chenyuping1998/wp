@@ -22,5 +22,8 @@ for(const [name,parts]of Object.entries(LOW_PARTS)){
  if(curves.includes(signature))throw Error(`${name}: duplicated performance`);
  curves.push(signature);
 }
-if(Object.keys(FRAME_ACTS).length!==7)throw Error('Missing premium/feature acts');
-console.log('check_symbol_idle OK — 12 symbols; 7 drawn acts, 5 distinct accessory acts');
+// 7 premium/feature acts (H1-H4, W, S, P) + 12-06 the five low-symbol win acts (L1-L5, played on a win only)
+const ACTS=Object.keys(FRAME_ACTS);
+const missing=['H1','H2','H3','H4','W','S','P','L1','L2','L3','L4','L5'].filter(k=>!ACTS.includes(k));
+if(missing.length)throw Error('Missing drawn acts: '+missing.join(', '));
+console.log(`check_symbol_idle OK — 12 symbols; ${ACTS.length} drawn acts (7 premium/feature + 5 low win), 5 distinct accessory acts`);

@@ -22,8 +22,9 @@
 	const ICONS = `${base}/assets/sprites/staticShiftIcons`;
 	// `icons` is a list because a control can be a pair — the stepper is two keys,
 	// and showing only one of them would misrepresent it. Rewritten 2026-11-10
-	// for bar v3 (ui/MummyBar.svelte): the stake steps on ▲/▼ (drawn here, the bar
-	// draws them too), the BET box opens the list, Buy Bonus is the recorder tile,
+	// for bar v3 (ui/MummyBar.svelte); 12-09 laid out like Sumo Monkey's: the stake
+	// steps on − / + knobs either side of BET (drawn here as the bar draws them),
+	// the BET box opens the list, Buy Bonus is the recorder sign beside the board,
 	// Auto Spin is a rounds panel (no stop conditions), volume lives in the menu.
 	const controls = [
 		{
@@ -32,14 +33,20 @@
 			text: `Starts a round for the current ${T.bet}. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early.`,
 		},
 		{
-			icons: ['chevUp', 'chevDown'],
-			name: 'Up / down arrows',
-			text: `Step the ${T.bet} up or down through the available ${T.betLevels}. The box beside them shows the current ${T.bet}; press it to pick from the whole list.`,
+			icons: ['chevDown', 'chevUp'],
+			name: '− / + knobs',
+			text: `Either side of the ${T.bet} box (on an upright screen, either side of Spin): step the ${T.bet} down or up through the available ${T.betLevels}, one level per press. Put away while Free Spins play.`,
+		},
+		// the BET box is pressable too, so it gets its own line (engine self-check [235], 12-07 Starboard / Tunnel)
+		{
+			icons: ['betChip'],
+			name: `${T.bet.toUpperCase()} box`,
+			text: `Shows the ${T.bet} for each round. Press it to choose any level from the full list.`,
 		},
 		{
 			icons: ['buyTile'],
 			name: T.buyBonusName,
-			text: `Opens the feature menu, where either Free Spins round can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm.`,
+			text: `The recorder sign on the wall beside the board (on an upright screen, the recorder tile at the left of the buttons above the bar). Opens the feature menu, where either Free Spins round can be ${T.bought} outright for the stated multiple of your ${T.bet}. The − / + in that menu change the ${T.bet} the multiple is taken of. The ${T.cost} is shown before you confirm.`,
 		},
 		{
 			icons: ['autoSpin'],
@@ -136,7 +143,7 @@
 					? `Every spin — or land 3, 4 or 5 Scatters`
 					: `${entryVerb} for ${mode?.cost}× ${T.bet}`,
 			rtp: mode?.rtp !== undefined ? `${(mode.rtp * 100).toFixed(2)}%` : rtpPct,
-			maxWin: `${(mode?.max_win ?? maxWin).toLocaleString()}×`,
+			maxWin: `${(mode?.max_win ?? maxWin).toLocaleString('en-US')}×`,
 		};
 	});
 
@@ -146,7 +153,7 @@
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-rules">
 			<BroadcastHeading title="GAME GUIDE" channel="MANUAL" />
-            <div class="guide-stats"><div><b>{waysCount.toLocaleString()}</b><span>WAYS</span></div><div><b>{maxWin.toLocaleString()}×</b><span>MAX WIN</span></div><div><b>{rtpPct}</b><span>BASE RTP</span></div></div>
+            <div class="guide-stats"><div><b>{waysCount.toLocaleString('en-US')}</b><span>WAYS</span></div><div><b>{maxWin.toLocaleString('en-US')}×</b><span>MAX WIN</span></div><div><b>{rtpPct}</b><span>BASE RTP</span></div></div>
             <nav class="guide-tabs" aria-label="Guide sections">{#each tabs as item}<button type="button" class:active={tab === item.id} aria-pressed={tab === item.id} onclick={() => tab = item.id}>{item.label}</button>{/each}</nav>
             <div class="guide-content">
             {#if tab === 'overview'}<div class="quick-guide"><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/h1.png`} alt="" /><b>01 / MATCH</b><span>Match 3 or more reels, starting on the left.</span></div><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/w.png`} alt="" /><b>02 / COLLECT</b><span>Every Relay collects every Signal Pack.</span></div><div><img src={`${base}/assets/sprites/staticShiftSymbols1113/s.png`} alt="" /><b>03 / GO LIVE</b><span>3 or more Scatters start Free Spins.</span></div></div>{/if}
@@ -160,7 +167,7 @@
 					     numReels and numRows, so the order is swapped here rather than
 					     the config being renamed. -->
 					Static Shift is a {rowCount}&times;{reelCount} video slot with
-					<strong>{waysCount.toLocaleString()} {T.ways}</strong>. There are no fixed lines: a
+					<strong>{waysCount.toLocaleString('en-US')} {T.ways}</strong>. There are no fixed lines: a
 					symbol counts wherever it lands on a reel. {T.combinationDirection}. A combination
 					{T.pays} when the same symbol appears on 3 or more adjacent reels starting from the
 					leftmost, and the number of {T.ways} it {T.pays} is the number of that symbol on each
@@ -182,7 +189,10 @@
 								<span class="wp-control-icons">
 									{#each control.icons as name (name)}
 										{#if name === 'chevUp' || name === 'chevDown'}
-											<svg class="wp-chev" viewBox="0 0 48 48" aria-hidden="true"><path d={name === 'chevUp' ? 'M8 32 L24 14 L40 32' : 'M8 16 L24 34 L40 16'} fill="none" stroke="#15191f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d={name === 'chevUp' ? 'M8 32 L24 14 L40 32' : 'M8 16 L24 34 L40 16'} fill="none" stroke="#b8d080" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+											<!-- 12-09: the bar's − / + knobs (paper disc, ink rim, ink stroke) -->
+											<svg class="wp-chev" viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="27" r="20" fill="#15191f" opacity="0.5" /><circle cx="24" cy="24" r="20" fill="#e5e2d6" stroke="#15191f" stroke-width="3.5" /><path d={name === 'chevUp' ? 'M15 24 L33 24 M24 15 L24 33' : 'M15 24 L33 24'} fill="none" stroke="#15191f" stroke-width="5" stroke-linecap="round" /></svg>
+										{:else if name === 'betChip'}
+											<span class="wp-bet-chip" aria-hidden="true">{T.bet.toUpperCase()}</span>
 										{:else if name === 'buyTile'}
 											<img class="wp-buy-tile" src={`${base}/assets/sprites/staticShiftSymbols1113/s_icon.png`} alt="" aria-hidden="true" />
 										{:else}
@@ -258,7 +268,7 @@
 					as a multiple of the {T.bet}. A Pack does not form combinations and does not {T.pay} on
 					its own. Every value a Pack can carry:
 				</p>
-				<!-- Every value, not only the range (house rule after Sushi Monkey's
+				<!-- Every value, not only the range (house rule after a sibling game's
 				     10-20 review). Read from the maths via config.prizeValues. -->
 				<ul class="wp-tiers">
 					<li><strong>Base game:</strong> {fmtValues(config.prizeValues.base)}</li>
@@ -363,7 +373,7 @@
 			<section class="wp-card" hidden={tab !== 'details'}>
 				<h3 style="color: #8a5a14 !important"><span class="wp-accent-bar"></span>Max Win</h3>
 				<p>
-					The maximum {T.payout} is capped at {maxWin.toLocaleString()}&times; the {T.totalBet}
+					The maximum {T.payout} is capped at {maxWin.toLocaleString('en-US')}&times; the {T.totalBet}
 					in every mode. Once the cap is reached the round ends immediately and the maximum win
 					is awarded.
 				</p>
@@ -412,6 +422,7 @@
  .wp-controls li {display:grid;grid-template-columns:62px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #cfccbd;}
  .wp-control-icons {display:flex;align-items:center;justify-content:center;gap:3px;}
  .wp-controls img {width:34px;height:34px;object-fit:contain;}
+ .wp-bet-chip {display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 6px;border-radius:4px;border:2px solid #15191f;background:#e5e2d6;color:#15191f;font-size:12px;font-weight:800;letter-spacing:0.04em;}
  .wp-controls img.wp-buy-tile {width:54px;height:54px;}
  .wp-chev {width:24px;height:24px;}
  .wp-control-name {display:block;font-weight:800;font-size:13px;}

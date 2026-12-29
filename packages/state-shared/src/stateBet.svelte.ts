@@ -13,6 +13,8 @@ export const stateBet = $state({
 	wageredBetAmount: 1,
 	betToResume: null as BetToResume,
 	activeBetModeKey: 'BASE' as BetModeKey,
+	/** the switched-on mode a purchase was made from: the round it buys goes back to it */
+	returnBetModeKey: 'BASE' as BetModeKey,
 	winBookEventAmount: 0,
 	autoSpinsLoss: 0,
 	autoSpinsCounter: 0,
@@ -81,6 +83,11 @@ const updateIsTurbo = (value: boolean, options: { persistent: boolean }) => {
 const activeBetMode = () => stateMeta.betModeMeta?.[stateBet.activeBetModeKey.toUpperCase()]
 	?? stateMeta.betModeMeta?.[stateBet.activeBetModeKey.toLowerCase()]
 	?? null;
+/** a purchase is one round: afterwards the mode the player had switched on is back, or the plain game */
+const leaveBuyMode = () => {
+	if (activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = stateBet.returnBetModeKey;
+	stateBet.returnBetModeKey = 'BASE';
+};
 const isContinuousBet = () => stateBet.autoSpinsCounter > 1 || stateBet.isSpaceHold;
 const timeScale = () => (stateBet.isTurbo ? 2 : 1);
 const betCostMultiplier = () =>
@@ -88,14 +95,18 @@ const betCostMultiplier = () =>
 		? stateBetDerived.activeBetMode().costMultiplier
 		: 1;
 const betCost = () => stateBet.betAmount * betCostMultiplier();
-const isBetCostAvailable = () => betCost() > 0 && betCost() <= stateBet.balanceAmount;
+// in whole millionths: 0.1 x 3 is 0.30000000000000004 and would be refused with 0.30 left
+const isBetCostAvailable = () => betCost() > 0 && Math.round(betCost() * 1e6) <= Math.round(stateBet.balanceAmount * 1e6);
 const hasAutoBetCounter = () => stateBet.autoSpinsCounter !== 0;
 
 export const stateBetDerived = {
 	setBetAmount,
 	updateBetAmount,
 	updateIsTurbo,
+	/** turbo as the player set it, not the one a pressed Stop or a held Space lends for a moment */
+	isTurboLocked: () => isTurboLocked,
 	activeBetMode,
+	leaveBuyMode,
 	isContinuousBet,
 	timeScale,
 	betCost,

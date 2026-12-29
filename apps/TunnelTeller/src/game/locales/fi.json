@@ -80,6 +80,7 @@
   "controlTurbo": "Lyhentää kelojen ja voittojen esityksiä säilyttäen ominaisuuksien paljastukset.",
   "upDown": "Ylös / alas",
   "controlStake": "Muuttaa {bet} käytettävissä olevien tasojen kautta.",
+  "controlBetBox": "Näyttää kierroksen {bet}. Paina valitaksesi minkä tahansa tason koko listasta.",
   "goldLamp": "Kultalamppu",
   "pickaxe": "Kirves",
   "mineCart": "Kaivoskärry",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Linjat, säkit ja dynamiitti tavalliseen tapaan",
   "resetRespins": "{n} UUTTA PYÖRÄYTYSTÄ, palautuu arvoon {n} jokaisella laskeutumisella",
   "openDynamite": "Avautuu {n} dynamiitilla",
+  "introOres": "Kun kelat pysähtyvät, jokainen malmi muuttuu kultahippu-WILDiksi tai {min}×–{max}× arvoiseksi palkintomalmiksi.",
+  "introSack": "Kertoo jokaisen linjansa luvulla 1 + pelialueen malmien määrä.",
+  "introDynamite": "Vähintään {n} dynamiittia avaa BONUS-pelin: {r} UUTTA PYÖRÄYTYSTÄ, palautuu arvoon {r} jokaisella laskeutumisella.",
+  "volatility": "VOLATILITEETTI",
   "doubleWeights": "Kaksinkertainen paino säkeille ja Tellerille",
   "grandWeights": "Säkit ja dynamiitti ×2, Teller ×12",
   "highVolatility": "Korkein volatiliteetti",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SALDO EI RIITÄ",
   "ready": "VALMIS PELAAMAAN",
   "placeBet": "ASETA PANOKSESI",
-  "goodLuck": "ONNEA PELIIN"
+  "goodLuck": "ONNEA PELIIN",
+  "errorGeneric": "Jokin meni vikaan. Yritä uudelleen."
 }

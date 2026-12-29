@@ -7,6 +7,9 @@ import { waitForTimeout } from 'utils-shared/wait';
 
 import { SYMBOL_SIZE, REEL_PADDING, SYMBOL_INFO_MAP, BOARD_DIMENSIONS } from './constants';
 import { eventEmitter } from './eventEmitter';
+import { winReplay } from './winReplayClock';
+import { winLevelMap, type WinLevel } from './winLevelMap';
+import { releaseWinRoll, winRoll } from './winRoll.svelte';
 import type { Bet, BookEventOfType } from './typesBookEvent';
 import { bookEventHandlerMap, getLastWinLines, clearLastWinLines } from './bookEventHandlerMap';
 import type { RawSymbol, SymbolState } from './types';
@@ -49,6 +52,7 @@ let replayToken = 0;
 // the lines again. The loop has to be cancelled where the round begins.
 export const stopWinLineReplay = () => {
 	replayToken += 1;
+	winReplay.nextShowAt = Infinity;
 	eventEmitter.broadcast({ type: 'winLinesHide' });
 };
 
@@ -58,6 +62,7 @@ const runWinLineReplay = async () => {
 	const token = replayToken;
 	// eslint-disable-next-line no-constant-condition
 	while (true) {
+		winReplay.nextShowAt = performance.now() + REPLAY_GAP_MS;
 		await waitForTimeout(REPLAY_GAP_MS);
 		if (token !== replayToken) return;
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins, fast: true });
@@ -69,6 +74,17 @@ const runWinLineReplay = async () => {
 // How often a triggering round lights his visor before the scatters land. See
 // the tease's own note in Mascot.svelte for why this is not 1.
 const GOGGLE_TEASE_CHANCE = 0.5;
+
+/** the bar's WIN waits for the plaque in a base round with a big win (winRoll.svelte.ts) */
+const holdBarForBigWin = (bet: Bet, willTrigger: boolean) => {
+	releaseWinRoll();
+	if (willTrigger) return;
+	const shown = bet.state.filter((bookEvent) => bookEvent?.type === 'setWin') as BookEventOfType<'setWin'>[];
+	const big = shown.findIndex((bookEvent) => winLevelMap[bookEvent.winLevel as WinLevel]?.type === 'big');
+	if (big < 0) return;
+	winRoll.before = big > 0 ? shown[big - 1].amount : 0;
+	winRoll.held = true;
+};
 
 export const playBet = async (bet: Bet) => {
 	stopWinLineReplay();
@@ -85,7 +101,9 @@ export const playBet = async (bet: Bet) => {
 	}
 	clearLastWinLines();
 	stateBet.winBookEventAmount = 0;
+	holdBarForBigWin(bet, willTrigger);
 	await playBookEvents(bet.state);
+	releaseWinRoll();
 	eventEmitter.broadcast({ type: 'stopButtonEnable' });
 	// detached: the spin button must become live now, not after the first pass
 	void runWinLineReplay();

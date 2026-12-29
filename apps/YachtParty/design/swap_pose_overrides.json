@@ -1,4 +1,8 @@
 {
- "static/assets/castSpine43/miner/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big moves (src/game/castDrawn.ts + castDrawnData.ts, 2026-12-02): the rig's parts are hidden while a drawing is registered for the clip"},
- "static/assets/castSpine43/teller/cast.json": {"clips": ["win_big", "win_big_loop", "win_big_end"], "why": "hand-drawn big moves (src/game/castDrawn.ts + castDrawnData.ts, 2026-12-02): the rig's parts are hidden while a drawing is registered for the clip"}
+ "static/assets/castSpine43/host/cast.json": {"clips": ["idle_fidget", "gaze", "react_small", "gaze_dud", "win_big", "win_big_loop", "win_big_end"], "why": "every clip but idle is hand-drawn (src/game/castDrawn.ts + castDrawnData.ts, Starboard Sweetheart 2026-12-05): the rig's parts are hidden while a drawing is registered for the clip; the rig only times them"},
+ "static/assets/castSpine43/captain/cast.json": {"clips": ["idle_fidget", "gaze", "react_small", "gaze_dud", "win_big", "win_big_loop", "win_big_end"], "why": "every clip but idle is hand-drawn (src/game/castDrawn.ts + castDrawnData.ts, Starboard Sweetheart 2026-12-05): the rig's parts are hidden while a drawing is registered for the clip; the rig only times them"},
+ "static/assets/castSpine/host/cast.json": {"mesh": [
+  {"parent": ["arm_l_upper"], "child": ["forearm_across"], "why": "12-29 the whole-rig host: sleeve and forearm are weighted meshes and the elbow bends with the joint. check_swap_pose.py cannot read the painted bend yet (the weights also hold the slide bones sleeveArtB / foreArtB), so it still says FAIL; gate.py in the art folder measured every frame"},
+  {"parent": ["sleeve_card"], "child": ["forearm_card"], "why": "same"}
+ ]}
 }

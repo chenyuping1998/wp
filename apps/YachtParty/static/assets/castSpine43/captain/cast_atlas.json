@@ -1,0 +1,314 @@
+{
+ "frames": {
+  "yp43captain_arm_l_upper": {
+   "frame": {
+    "x": 1751,
+    "y": 0,
+    "w": 201,
+    "h": 196
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 201,
+    "h": 196
+   },
+   "sourceSize": {
+    "w": 201,
+    "h": 196
+   }
+  },
+  "yp43captain_leg_l_upper": {
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 207,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 207,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 207,
+    "h": 428
+   }
+  },
+  "yp43captain_foot_l": {
+   "frame": {
+    "x": 595,
+    "y": 568,
+    "w": 152,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 152,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 152,
+    "h": 102
+   }
+  },
+  "yp43captain_leg_l_lower": {
+   "frame": {
+    "x": 1055,
+    "y": 0,
+    "w": 156,
+    "h": 253
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 253
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 253
+   }
+  },
+  "yp43captain_leg_r_upper": {
+   "frame": {
+    "x": 497,
+    "y": 0,
+    "w": 167,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 167,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 167,
+    "h": 428
+   }
+  },
+  "yp43captain_foot_r": {
+   "frame": {
+    "x": 400,
+    "y": 568,
+    "w": 193,
+    "h": 105
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 105
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 105
+   }
+  },
+  "yp43captain_leg_r_lower": {
+   "frame": {
+    "x": 1213,
+    "y": 0,
+    "w": 165,
+    "h": 252
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 252
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 252
+   }
+  },
+  "yp43captain_pelvis": {
+   "frame": {
+    "x": 1466,
+    "y": 0,
+    "w": 283,
+    "h": 227
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 283,
+    "h": 227
+   },
+   "sourceSize": {
+    "w": 283,
+    "h": 227
+   }
+  },
+  "yp43captain_torso": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 286,
+    "h": 566
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 286,
+    "h": 566
+   },
+   "sourceSize": {
+    "w": 286,
+    "h": 566
+   }
+  },
+  "yp43captain_head_idle": {
+   "frame": {
+    "x": 807,
+    "y": 0,
+    "w": 246,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 278
+   }
+  },
+  "yp43captain_arm_l_lower": {
+   "frame": {
+    "x": 127,
+    "y": 568,
+    "w": 155,
+    "h": 165
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 155,
+    "h": 165
+   },
+   "sourceSize": {
+    "w": 155,
+    "h": 165
+   }
+  },
+  "yp43captain_hand_l_hip": {
+   "frame": {
+    "x": 666,
+    "y": 0,
+    "w": 139,
+    "h": 307
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 307
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 307
+   }
+  },
+  "yp43captain_arm_r_upper": {
+   "frame": {
+    "x": 1380,
+    "y": 0,
+    "w": 84,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 245
+   }
+  },
+  "yp43captain_hand_r_grip": {
+   "frame": {
+    "x": 284,
+    "y": 568,
+    "w": 114,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 114,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 114,
+    "h": 162
+   }
+  },
+  "yp43captain_arm_r_lower": {
+   "frame": {
+    "x": 0,
+    "y": 568,
+    "w": 125,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 125,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 125,
+    "h": 194
+   }
+  }
+ },
+ "meta": {
+  "app": "build_game_cast.py",
+  "image": "cast_atlas.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 1024
+  },
+  "scale": "1"
+ }
+}

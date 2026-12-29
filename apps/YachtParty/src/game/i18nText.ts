@@ -3,9 +3,9 @@ import localized from './locales/en.json';
 import { copy, type CopyKey } from './copy';
 
 // Player-facing strings drawn as pixi Text. The replay card and the press-to-
-// continue prompt carry all 16 locales (inherited, generic wording); the Tunnel
-// Teller strings are English only for the grey interim and fall back to English
-// in every locale until the translation pass (design/INTERIM.md, "Copy").
+// continue prompt carry all 16 locales here; every other key is read from the
+// game's locale files (locales/*.json, 16 languages) through copy(), the
+// English entry below only being the fallback if a key were ever missing there.
 // NOTE: only ever render these with <Text> (canvas fillText shapes RTL and
 // complex scripts); a bitmap font would have no CJK / Arabic / Devanagari glyphs.
 const TEXTS = {
@@ -235,12 +235,6 @@ const TEXTS = {
 	youHaveWon: {
 		en: 'YOU HAVE WON',
 	},
-	bonusGame: {
-		en: 'BONUS GAME',
-	},
-	inBonusGame: {
-		en: 'IN BONUS GAME',
-	},
 	start: {
 		en: 'START',
 	},
@@ -259,8 +253,14 @@ const TEXTS = {
 	maxWin: {
 		en: 'MAX WIN',
 	},
-	vault: {
-		en: 'VAULT',
+	// 12-13: the settings panel's ON / OFF chip (the shared one said 'ON' in every language; Tunnel Teller 12-13)
+	soundOn: {
+		ar: 'تشغيل', de: 'AN', en: 'ON', es: 'SÍ', fr: 'OUI', id: 'NYALA', ja: 'オン', ko: '켜짐',
+		pl: 'WŁ.', pt: 'LIG.', ru: 'ВКЛ', tr: 'AÇIK', vi: 'BẬT', zh: '開', fi: 'PÄÄLLÄ', hi: 'चालू',
+	},
+	soundOff: {
+		ar: 'إيقاف', de: 'AUS', en: 'OFF', es: 'NO', fr: 'NON', id: 'MATI', ja: 'オフ', ko: '꺼짐',
+		pl: 'WYŁ.', pt: 'DESL.', ru: 'ВЫКЛ', tr: 'KAPALI', vi: 'TẮT', zh: '關', fi: 'POIS', hi: 'बंद',
 	},
 } as const;
 

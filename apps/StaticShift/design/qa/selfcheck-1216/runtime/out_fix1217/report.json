@@ -1,0 +1,1720 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "fix_b222_up_fs",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=120",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5257)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5283)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5305)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:6422)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "INSUFFICIENT BALANCE $150.00",
+       "disabled": true
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 100× $100.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:13",
+       "$120.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "fix_b222_up_super",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=150",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1719:5257)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1719:5283)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1719:5305)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1719:6422)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1576:25467\n    at YL (http://1"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "BUY 150× $150.00",
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× $150.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY SUPER FREE SPINS Buy entry into 10 FREE SPINS for 150× your bet, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your bet. $150.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$150.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$150.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:13",
+       "$150.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY SUPER FREE SPINS Buy entry into 10 FREE SPINS for 150× your bet, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your bet. $150.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:SUPERBONUS"
+      ],
+      "balance": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:SUPERBONUS"
+      ],
+      "balance": 0
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "fix_b222_down_fs",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=120",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5257)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5283)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:5305)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1719:6422)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1576:25467\n    at YL (http://1"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "INSUFFICIENT BALANCE $150.00",
+       "disabled": true
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 100× $100.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:14",
+       "$120.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "fix_r171_keys_social_1440",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1719:5257)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1719:5283)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1719:5305)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1719:6422)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at new ah (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:346:42870)\n    at set style (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url="
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "card_present",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "card",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 18,
+      "hits": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Play Replay Mode Free Spins Base Play 1.00 SC Feature Multiplier 100x Total Play Amount 100.00 SC Final Multiplier 0.7x Total Win 0.70 SC ▶ Start Replay This is a replay of a previous round. No plays will be placed."
+    },
+    {
+     "name": "started",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "reqs": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 22,
+      "hits": []
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p01",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 21,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p02",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 25,
+      "hits": []
+     }
+    },
+    {
+     "name": "p03",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 25,
+      "hits": []
+     }
+    },
+    {
+     "name": "p03",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "p04",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 21,
+      "hits": []
+     }
+    },
+    {
+     "name": "p05",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 25,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p06",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p06",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p07",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p08",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 23,
+      "hits": []
+     }
+    },
+    {
+     "name": "p09",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 21,
+      "hits": []
+     }
+    },
+    {
+     "name": "p09",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 21,
+      "hits": []
+     }
+    },
+    {
+     "name": "p11",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 27,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c11_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "p12",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p13",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p14",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p15",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p16",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p17",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p18",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p19",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p20",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p21",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p22",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p23",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p24",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p25",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c25_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p26",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p27",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p27",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c27_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p28",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p29",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c29_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p30",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p30",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p31",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c31_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p32",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p33",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p33",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c33_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p34",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p35",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c35_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "end",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "end",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kB",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kB",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kB",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kF",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kF",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kA_start_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no button ^start"
+     }
+    },
+    {
+     "name": "kSpace",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "kSpace",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "fix_keys_idle_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1719:5257)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1576:25467\n    at YL (http://127.0.0.1:57978/g",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1719:5283)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1576:25467\n    at YL (http://127.0.0.1:57978/g",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1719:5305)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1576:25467\n    at YL (http://127.0.0.1:57978/g",
+    "warning     at Object.draw (http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1719:6422)\n    at http://127.0.0.1:57978/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1576:25467\n    at YL (http://127.0.0.1:57978/g"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPINS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPINS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> ADVANCED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> ADVANCED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> START AUTOPLAY\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> START AUTOPLAY\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "bet0",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:17",
+       "$1,000.00",
+       "$0.00",
+       "89.4 FM\nREADY TO PLAY",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "up",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:17",
+       "$1,000.00",
+       "$0.00",
+       "$2.00"
+      ]
+     }
+    },
+    {
+     "name": "down",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:17",
+       "$1,000.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "b_open",
+     "kind": "eval",
+     "value": {
+      "buy": true,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "up_in_menu",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "10:17",
+       "$1,000.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "b_close",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "a_open",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": true,
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_open",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "space_plays",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    }
+   ]
+  }
+ ],
+ "missing": []
+}

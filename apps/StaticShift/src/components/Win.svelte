@@ -4,6 +4,7 @@
 	export type EmitterEventWin =
 		| { type: 'winShow' }
 		| { type: 'winHide' }
+		| { type: 'winCardExit' }
 		| { type: 'winUpdate'; amount: number; winLevelData: WinLevelData };
 </script>
 
@@ -11,7 +12,7 @@
 	import { everyFrame } from '../game/frameLoop';
 	import { onDestroy } from 'svelte';
 	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
-	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT, spaced } from '../game/fonts';
 	import BannerMesh from './BannerMesh.svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
 	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
@@ -70,6 +71,13 @@
 	let winLevelData = $state<WinLevelData>();
 	let oncomplete = $state(() => {});
 	let onCountUpComplete = $state(() => {});
+	let exit = Promise.resolve();
+	let resolveExit: (() => void) | undefined;
+	const finishExit = () => {
+		resolveExit?.();
+		resolveExit = undefined;
+	};
+	onDestroy(finishExit);
 
 
  // One semantic contact drives scene, ink flash, audio and the plaque settle.
@@ -122,11 +130,16 @@
  });
 
 	context.eventEmitter.subscribeOnMount({
-		winShow: () => (show = true),
+		winShow: () => {
+			finishExit();
+			show = true;
+		},
 		winHide: () => {
+			if (show) exit = new Promise<void>((resolve) => { resolveExit = resolve; });
 			show = false;
 			stopBannerFx();
 		},
+		winCardExit: () => exit,
 		winUpdate: async (emitterEvent) => {
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
@@ -140,7 +153,7 @@
 
 <!-- 140 ms for a small win: the shared 400 ms default ate most of its time on
      screen, so the amount only ever showed half-transparent -->
-<FadeContainer {show} duration={winLevelData?.type === 'big' ? 400 : 140}>
+<FadeContainer {show} duration={winLevelData?.type === 'big' ? 400 : 140} oncomplete={() => { if (!show) finishExit(); }}>
 	{#if winLevelData}
 		{@const isBigWin = winLevelData.type === 'big'}
 		{@const duration = winLevelData.presentDuration}
@@ -204,7 +217,7 @@
 										fontFamily: GAME_FONT,
 										fontSize: bh * 0.17,
 										fontWeight: GAME_FONT_WEIGHT,
-										letterSpacing: 4,
+										letterSpacing: spaced(4),
 										fill: 0x15191f,
 									}}
 								/>
@@ -214,7 +227,7 @@
 										anchor={0.5}
 										text={bookEventAmountToCountUpString(countUpAmount, amount)}
 										onresize={(size) => (amountWidth = size.width)}
-										style={{ fontFamily: NUMBER_FONT, fontSize: bh * 0.2, fontWeight: '400', letterSpacing: 2, fill: 0x15191f }}
+										style={{ fontFamily: NUMBER_FONT, fontSize: bh * 0.2, fontWeight: '400', letterSpacing: spaced(2), fill: 0x15191f }}
 									/>
 								</Container>
 							</Container>

@@ -1,0 +1,5255 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "reverse",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1576:25467\n    at jL (",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1576:25467\n    at jL (",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1576:25467\n    at jL (",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en:1576:25467\n    at jL ("
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "r0_clean",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "r1_pixi_injected",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "cls": "x3"
+     }
+    },
+    {
+     "name": "r1_pixi_injected",
+     "kind": "scan",
+     "value": {
+      "verdict": "FAIL",
+      "social": true,
+      "pixiTexts": 15,
+      "hits": [
+       {
+        "kind": "restricted",
+        "match": "pay",
+        "hidden": false,
+        "source": "pixi",
+        "text": "a pay-anywhere slot"
+       }
+      ]
+     }
+    },
+    {
+     "name": "r2_pixi_removed",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "r2_pixi_removed",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "r3_dom_injected",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "r3_dom_injected",
+     "kind": "scan",
+     "value": {
+      "verdict": "FAIL",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": [
+       {
+        "kind": "restricted",
+        "match": "Total bet",
+        "hidden": false,
+        "source": "dom",
+        "text": "Total bet 1.00"
+       }
+      ]
+     }
+    },
+    {
+     "name": "r4_dom_removed",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "r4_dom_removed",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "social_1440900",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. ",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. ",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 11,
+      "hits": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10\u00d7",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% \u00b7",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1,000,000.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 PLAY 100\u00d7 100,000,000.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 PLAY 150\u00d7 150,000,000.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    },
+    {
+     "name": "buy_s1",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s2",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s3",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s4",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "text",
+     "value": "\u00d7 FREE SPINS Enter 10 FREE SPINS directly for 100\u00d7 your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000\u00d7 your amount. CONFIRM"
+    },
+    {
+     "name": "betmenu",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "\u00d7",
+        "dy": 1.4,
+        "dx": 0,
+        "box": "36x36"
+       },
+       {
+        "text": "1,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "2,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "10,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "50,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "120,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "500,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "750,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       },
+       {
+        "text": "1,000,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "158x52"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "betmenu",
+     "kind": "text",
+     "value": "AMOUNT \u00d7 PLAY AMOUNT 1,000,000.00 GC 1.00 GC 5.00 GC 10.00 GC 50.00 GC 100.00 GC 500.00 GC 1,000.00 GC 2,000.00 GC 10,000.00 GC 50,000.00 GC 120,000.00 GC 500,000.00 GC 750,000.00 GC 1,000,000.00 GC SCROLL FOR MORE DONE"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_adv",
+     "kind": "eval",
+     "value": {
+      "found": false
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_adv",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_noplay",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 16,
+      "hits": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "menu",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4\u00d75 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations start from left to right on adjacent reels, beginning with the leftmost reel, in any position. A combination awards when the same symbol appears on "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "154x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       },
+       {
+        "text": "Menu",
+        "overPx": 4.8,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": "Opens these rules, the play table, the s",
+        "overPx": 25.5,
+        "box": "wp-rules svelte-kd4dj5"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS Controls Spin Starts a round for the current amount. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early. \u2212 / + knobs Either side of the amount box (on an upright screen, either side of Spin): step the amount down or up through the available amount levels, one level per press. Put away while Free Spins play. AMOUNT AMOUNT box Shows the amount for each round. Press it to choose any level from the fu"
+    },
+    {
+     "name": "controls_s1",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 337
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s2",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s3",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s4",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s5",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s6",
+     "kind": "eval",
+     "value": {
+      "top": 337,
+      "max": 337,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 SYMBOL DIRECTORY PLAY TABLE \u25cf REFERENCE Awards shown as a multiple of base amount, per winning way. Wins start from left to right on adjacent reels, in any position \u2014 there are no fixed lines. Relay \u2014 Wild Substitutes and collects \u2014 reels 2 to 5 5\u00d7 Signal Pack Carries a value shown on its badge \u2014 1\u00d7, 2\u00d7, 3\u00d7, 4\u00d7, 5\u00d7, 10\u00d7, 15\u00d7, 20\u00d7, 25\u00d7, 50\u00d7; in Free Spins also 100\u00d7, 250\u00d7. Every Relay on the board collects every Pack The DJ 5 \u00d7 4 4 \u00d7 1.8 3 \u00d7 0.8 The Selector 5 \u00d7 3 4 \u00d7 1.3 3 \u00d7 0.6 The Caller 5 \u00d7 2.2 4 \u00d7 1 3 \u00d7 0.5 The Matriarch 5 \u00d7 1.7 4 \u00d7 0.8 3 \u00d7 0.3 Coffee 5 \u00d7 1.2 4 \u00d7 0.5 3 \u00d7 0."
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 683,
+      "max": 1370,
+      "moved": 683
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 1366,
+      "max": 1370,
+      "moved": 683
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 4
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1370,
+      "max": 1370,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "text",
+     "value": "\u00d7 SETTINGS MASTER VOLUME ON 75 MUSIC VOLUME ON 75 SOUND EFFECT VOLUME ON 75"
+    },
+    {
+     "name": "closed",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "closed",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "social_390844",
+   "size": "390x844",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. ",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. "
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1,000,000.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 PLAY 100\u00d7 100,000,000.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 PLAY 150\u00d7 150,000,000.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    },
+    {
+     "name": "buy_s1",
+     "kind": "eval",
+     "value": {
+      "top": 443,
+      "max": 443,
+      "moved": 443
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s2",
+     "kind": "eval",
+     "value": {
+      "top": 443,
+      "max": 443,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s3",
+     "kind": "eval",
+     "value": {
+      "top": 443,
+      "max": 443,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s4",
+     "kind": "eval",
+     "value": {
+      "top": 443,
+      "max": 443,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "RTP: Free Spins 96.07% \u00b7",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "278x43"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1,000,000.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 PLAY 100\u00d7 100,000,000.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 PLAY 150\u00d7 150,000,000.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    },
+    {
+     "name": "betmenu",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "\u00d7",
+        "dy": 1.4,
+        "dx": 0,
+        "box": "36x36"
+       },
+       {
+        "text": "1,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "2,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "10,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "50,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "120,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "500,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "750,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "143x52"
+       },
+       {
+        "text": "1,000,000.00 GC",
+        "dy": 12.9,
+        "dx": 0,
+        "box": "143x52"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "1,000,000.00 GC",
+        "overPx": 17.4,
+        "box": "svelte-1ppyici on"
+       }
+      ]
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "betmenu",
+     "kind": "text",
+     "value": "AMOUNT \u00d7 PLAY AMOUNT 1,000,000.00 GC 1.00 GC 5.00 GC 10.00 GC 50.00 GC 100.00 GC 500.00 GC 1,000.00 GC 2,000.00 GC 10,000.00 GC 50,000.00 GC 120,000.00 GC 500,000.00 GC 750,000.00 GC 1,000,000.00 GC SCROLL FOR MORE DONE"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 22,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_adv",
+     "kind": "eval",
+     "value": {
+      "found": false
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 22,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_adv",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_noplay",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 15,
+      "hits": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "menu",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "71x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "58x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "70x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "68x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "58x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4\u00d75 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations start from left to right on adjacent reels, beginning with the leftmost reel, in any position. A combination awards when the same symbol appears on "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 23
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 23,
+      "max": 23,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "71x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "58x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "70x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "68x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -2.1,
+        "dx": 0,
+        "box": "58x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       },
+       {
+        "text": "Auto Spin",
+        "overPx": 4,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": "Plays a chosen number of rounds automati",
+        "overPx": 82.3,
+        "box": "wp-rules svelte-kd4dj5"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS Controls Spin Starts a round for the current amount. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early. \u2212 / + knobs Either side of the amount box (on an upright screen, either side of Spin): step the amount down or up through the available amount levels, one level per press. Put away while Free Spins play. AMOUNT AMOUNT box Shows the amount for each round. Press it to choose any level from the fu"
+    },
+    {
+     "name": "controls_s1",
+     "kind": "eval",
+     "value": {
+      "top": 686,
+      "max": 719,
+      "moved": 663
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s2",
+     "kind": "eval",
+     "value": {
+      "top": 719,
+      "max": 719,
+      "moved": 33
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s3",
+     "kind": "eval",
+     "value": {
+      "top": 719,
+      "max": 719,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s4",
+     "kind": "eval",
+     "value": {
+      "top": 719,
+      "max": 719,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s5",
+     "kind": "eval",
+     "value": {
+      "top": 719,
+      "max": 719,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s6",
+     "kind": "eval",
+     "value": {
+      "top": 719,
+      "max": 719,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 SYMBOL DIRECTORY PLAY TABLE \u25cf REFERENCE Awards shown as a multiple of base amount, per winning way. Wins start from left to right on adjacent reels, in any position \u2014 there are no fixed lines. Relay \u2014 Wild Substitutes and collects \u2014 reels 2 to 5 5\u00d7 Signal Pack Carries a value shown on its badge \u2014 1\u00d7, 2\u00d7, 3\u00d7, 4\u00d7, 5\u00d7, 10\u00d7, 15\u00d7, 20\u00d7, 25\u00d7, 50\u00d7; in Free Spins also 100\u00d7, 250\u00d7. Every Relay on the board collects every Pack The DJ 5 \u00d7 4 4 \u00d7 1.8 3 \u00d7 0.8 The Selector 5 \u00d7 3 4 \u00d7 1.3 3 \u00d7 0.6 The Caller 5 \u00d7 2.2 4 \u00d7 1 3 \u00d7 0.5 The Matriarch 5 \u00d7 1.7 4 \u00d7 0.8 3 \u00d7 0.3 Coffee 5 \u00d7 1.2 4 \u00d7 0.5 3 \u00d7 0."
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 655,
+      "max": 1229,
+      "moved": 655
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 574
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1229,
+      "max": 1229,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 844,
+      "ih": 844
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "text",
+     "value": "\u00d7 SETTINGS MASTER VOLUME ON 75 MUSIC VOLUME ON 75 SOUND EFFECT VOLUME ON 75"
+    },
+    {
+     "name": "closed",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "closed",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "social_1000452",
+   "size": "1000x452",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> AUTO SPIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NUMBER OF ROUNDS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> INFO\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SETTINGS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MASTER VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> MUSIC VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. ",
+    "warning Uncompiled message detected! Message:\n\n> SOUND EFFECT VOLUME\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. "
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 11,
+      "hits": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "RTP: Free Spins 96.07% \u00b7",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "810x27"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1,000,000.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 PLAY 100\u00d7 100,000,000.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 PLAY 150\u00d7 150,000,000.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    },
+    {
+     "name": "buy_s1",
+     "kind": "eval",
+     "value": {
+      "top": 62,
+      "max": 62,
+      "moved": 62
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s2",
+     "kind": "eval",
+     "value": {
+      "top": 62,
+      "max": 62,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s3",
+     "kind": "eval",
+     "value": {
+      "top": 62,
+      "max": 62,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s4",
+     "kind": "eval",
+     "value": {
+      "top": 62,
+      "max": 62,
+      "moved": 0
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buyconfirm",
+     "kind": "text",
+     "value": "\u00d7 FREE SPINS Enter 10 FREE SPINS directly for 100\u00d7 your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000\u00d7 your amount. CONFIRM"
+    },
+    {
+     "name": "betmenu",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "\u00d7",
+        "dy": 1.4,
+        "dx": 0,
+        "box": "36x36"
+       },
+       {
+        "text": "1,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "2,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "10,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "50,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "120,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "500,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "750,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       },
+       {
+        "text": "1,000,000.00 GC",
+        "dy": 1.5,
+        "dx": 0,
+        "box": "164x52"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "betmenu",
+     "kind": "text",
+     "value": "AMOUNT \u00d7 PLAY AMOUNT 1,000,000.00 GC 1.00 GC 5.00 GC 10.00 GC 50.00 GC 100.00 GC 500.00 GC 1,000.00 GC 2,000.00 GC 10,000.00 GC 50,000.00 GC 120,000.00 GC 500,000.00 GC 750,000.00 GC 1,000,000.00 GC SCROLL FOR MORE DONE"
+    },
+    {
+     "name": "auto",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_adv",
+     "kind": "eval",
+     "value": {
+      "found": false
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_adv",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_adv",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "auto_noplay",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 200000000,
+      "ok": true
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 16,
+      "hits": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "menu",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "rules",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4\u00d75 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations start from left to right on adjacent reels, beginning with the leftmost reel, in any position. A combination awards when the same symbol appears on "
+    },
+    {
+     "name": "rules_s1",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 292
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s2",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s3",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s4",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s5",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s6",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s7",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s8",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s9",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s10",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s11",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s11",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s12",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s13",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s13",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s14",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s14",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s15",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s16",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s16",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s17",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s17",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_s18",
+     "kind": "eval",
+     "value": {
+      "top": 292,
+      "max": 292,
+      "moved": 0
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_s18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "THE BASICS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "SIGNALS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "FREE SPINS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "CONTROLS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       },
+       {
+        "text": "DETAILS",
+        "dy": -1.9,
+        "dx": 0,
+        "box": "158x47"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       },
+       {
+        "text": "Controls",
+        "overPx": 50.1,
+        "box": "wp-rules svelte-kd4dj5"
+       },
+       {
+        "text": "Plays a chosen number of rounds automati",
+        "overPx": 23.3,
+        "box": "wp-rules svelte-kd4dj5"
+       }
+      ]
+     }
+    },
+    {
+     "name": "rules_controls",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "rules_controls",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 FIELD GUIDE GAME GUIDE \u25cf MANUAL 1,024 WAYS 10,000\u00d7 MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS Controls Spin Starts a round for the current amount. The space bar does the same thing. While the reels are turning it becomes Stop, which brings them to rest early. \u2212 / + knobs Either side of the amount box (on an upright screen, either side of Spin): step the amount down or up through the available amount levels, one level per press. Put away while Free Spins play. AMOUNT AMOUNT box Shows the amount for each round. Press it to choose any level from the fu"
+    },
+    {
+     "name": "controls_s1",
+     "kind": "eval",
+     "value": {
+      "top": 613,
+      "max": 760,
+      "moved": 321
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s2",
+     "kind": "eval",
+     "value": {
+      "top": 760,
+      "max": 760,
+      "moved": 147
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s3",
+     "kind": "eval",
+     "value": {
+      "top": 760,
+      "max": 760,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s4",
+     "kind": "eval",
+     "value": {
+      "top": 760,
+      "max": 760,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s5",
+     "kind": "eval",
+     "value": {
+      "top": 760,
+      "max": 760,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "controls_s6",
+     "kind": "eval",
+     "value": {
+      "top": 760,
+      "max": 760,
+      "moved": 0
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "controls_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "paytable",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 SYMBOL DIRECTORY PLAY TABLE \u25cf REFERENCE Awards shown as a multiple of base amount, per winning way. Wins start from left to right on adjacent reels, in any position \u2014 there are no fixed lines. Relay \u2014 Wild Substitutes and collects \u2014 reels 2 to 5 5\u00d7 Signal Pack Carries a value shown on its badge \u2014 1\u00d7, 2\u00d7, 3\u00d7, 4\u00d7, 5\u00d7, 10\u00d7, 15\u00d7, 20\u00d7, 25\u00d7, 50\u00d7; in Free Spins also 100\u00d7, 250\u00d7. Every Relay on the board collects every Pack The DJ 5 \u00d7 4 4 \u00d7 1.8 3 \u00d7 0.8 The Selector 5 \u00d7 3 4 \u00d7 1.3 3 \u00d7 0.6 The Caller 5 \u00d7 2.2 4 \u00d7 1 3 \u00d7 0.5 The Matriarch 5 \u00d7 1.7 4 \u00d7 0.8 3 \u00d7 0.3 Coffee 5 \u00d7 1.2 4 \u00d7 0.5 3 \u00d7 0."
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "eval",
+     "value": {
+      "top": 321,
+      "max": 1793,
+      "moved": 321
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "eval",
+     "value": {
+      "top": 642,
+      "max": 1793,
+      "moved": 321
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "eval",
+     "value": {
+      "top": 963,
+      "max": 1793,
+      "moved": 321
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s3",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "eval",
+     "value": {
+      "top": 1284,
+      "max": 1793,
+      "moved": 321
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s4",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "eval",
+     "value": {
+      "top": 1605,
+      "max": 1793,
+      "moved": 321
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s5",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "eval",
+     "value": {
+      "top": 1793,
+      "max": 1793,
+      "moved": 188
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s6",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "eval",
+     "value": {
+      "top": 1793,
+      "max": 1793,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s7",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "eval",
+     "value": {
+      "top": 1793,
+      "max": 1793,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s8",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "eval",
+     "value": {
+      "top": 1793,
+      "max": 1793,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s9",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "eval",
+     "value": {
+      "top": 1793,
+      "max": 1793,
+      "moved": 0
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "paytable_s10",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 452,
+      "ih": 452
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "settings",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "settings",
+     "kind": "text",
+     "value": "\u00d7 SETTINGS MASTER VOLUME ON 75 MUSIC VOLUME ON 75 SOUND EFFECT VOLUME ON 75"
+    },
+    {
+     "name": "closed",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "closed",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "closed",
+     "kind": "text",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "juris_social_1440",
+   "size": "1440x900",
+   "query": "currency=XSC&lang=en&jurisdictionSocial=true",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=tru",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=tru",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=tru",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=true:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&lang=en&jurisdictionSocial=tru"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": false,
+      "pixiTexts": 11,
+      "hits": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "intro",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "intro",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": false,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "base",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "base",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": false,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10\u00d7",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% \u00b7",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1.00 SC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 PLAY 100\u00d7 100.00 SC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 PLAY 150\u00d7 150.00 SC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    },
+    {
+     "name": "buy_s1",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": false,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_s2",
+     "kind": "eval",
+     "value": {
+      "none": true
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": false,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_s2",
+     "kind": "overflow",
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "lowbal_1440900",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&bal=0.5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NOTIFICATION\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NOTIFICATION\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> LOSS LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> LOSS LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SINGLE WIN LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog fi",
+    "warning Uncompiled message detected! Message:\n\n> SINGLE WIN LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog fi",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "notice",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 0.5,
+      "ok": true
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "notice",
+     "kind": "text",
+     "value": "\u00d7 NOTIFICATION INSUFFICIENT BALANCE TO PLAY THIS ROUND. PLEASE TOP UP YOUR BALANCE OR LOWER THE AMOUNT."
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10\u00d7",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% \u00b7",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 INSUFFICIENT BALANCE 100.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 INSUFFICIENT BALANCE 150.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    }
+   ]
+  },
+  {
+   "name": "lowbal_390844",
+   "size": "390x844",
+   "query": "currency=XGC&social=true&lang=en&bal=0.5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5257)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5283)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:5305)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2",
+    "warning     at Object.draw (http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1719:6422)\n    at http://127.0.0.1:61927/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&bal=0.5:1576:2"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NOTIFICATION\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> NOTIFICATION\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> LOSS LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> LOSS LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> SINGLE WIN LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog fi",
+    "warning Uncompiled message detected! Message:\n\n> SINGLE WIN LIMIT REACHED\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog fi",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "notice",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 0.5,
+      "ok": true
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "notice",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "notice",
+     "kind": "text",
+     "value": "\u00d7 NOTIFICATION INSUFFICIENT BALANCE TO PLAY THIS ROUND. PLEASE TOP UP YOUR BALANCE OR LOWER THE AMOUNT."
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 12,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "\u00d7",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "text",
+     "value": "\u00d7 STATIC SHIFT \u00b7 PICK YOUR BROADCAST CHOOSE YOUR FEATURE \u25cf ON AIR FREQUENCY SELECT 1.00 GC 10\u00d7 STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100\u00d7 INSUFFICIENT BALANCE 100.00 GC 25\u00d7 ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT \u00d72 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150\u00d7 INSUFFICIENT BALANCE 150.00 GC RTP: Free Spins 96.07% \u00b7 Super Free Spins 96.09% \u00b7 Max win 10,000\u00d7"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "superseded_by_rerun": [
+  "social_rounds_1440",
+  "social_rounds_390"
+ ]
+}

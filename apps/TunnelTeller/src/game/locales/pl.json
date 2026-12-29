@@ -80,6 +80,7 @@
   "controlTurbo": "Skraca prezentację bębnów i wygranych, zachowując ujawnienia funkcji.",
   "upDown": "Góra / dół",
   "controlStake": "Zmienia {bet} przez dostępne poziomy.",
+  "controlBetBox": "Pokazuje {bet} na rundę. Naciśnij, aby wybrać dowolny poziom z pełnej listy.",
   "goldLamp": "Złota lampa",
   "pickaxe": "Kilof",
   "mineCart": "Wózek kopalniany",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Linie, worki i dynamit jak zwykle",
   "resetRespins": "{n} RESPINY, reset do {n} przy każdym lądowaniu",
   "openDynamite": "Otwiera się przy {n} dynamitach",
+  "introOres": "Po zatrzymaniu bębnów każda ruda staje się złotą bryłką WILD albo rudą z nagrodą wartą {min}×–{max}×.",
+  "introSack": "Mnoży każdą linię, na której leży, przez 1 + liczbę rud na planszy.",
+  "introDynamite": "{n} lub więcej dynamitów otwiera BONUS: {r} RESPINY, reset do {r} przy każdym lądowaniu.",
+  "volatility": "ZMIENNOŚĆ",
   "doubleWeights": "Podwójna waga worków i Tellera",
   "grandWeights": "Worki i dynamit ×2, Teller ×12",
   "highVolatility": "Najwyższa zmienność",
@@ -103,5 +108,6 @@
   "insufficientBalance": "NIEWYSTARCZAJĄCE ŚRODKI",
   "ready": "GOTOWY DO GRY",
   "placeBet": "ZAŁÓŻ ZAKŁAD",
-  "goodLuck": "POWODZENIA"
+  "goodLuck": "POWODZENIA",
+  "errorGeneric": "Coś poszło nie tak. Spróbuj ponownie."
 }

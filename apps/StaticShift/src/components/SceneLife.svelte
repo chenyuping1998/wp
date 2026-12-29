@@ -30,6 +30,10 @@
 	 *   rings    signal arcs spreading from a point
 	 *   rain     streak sprites sliding down inside a window rect
 	 *   bulbs    a sagging string of bulbs, each twinkling
+	 *   fan      a ceiling fan's flat shadow turning over the room (`rpm`, `count` blades, `radius`, `squash`); ink, so
+	 *            it never puts a pale light behind the cast
+	 *   shade    cloud shadows: flat ink shapes crossing `rect`, wrapping
+	 *   hall     a lit corridor window (`rect`): the light breathes, a shadow walks past every `period` s
 	 * Code-drawn light is FLAT (one colour, one alpha): the screenprint plate has
 	 * painted light streaks, never glows (ART_BRIEF §0).
 	 */
@@ -99,6 +103,8 @@
 		radius?: number;
 		count?: number;
 		rect?: number[];
+		/** beam: blended as light (screen) */
+		screen?: boolean;
 		speed?: number;
 		points?: number[];
 		sag?: number;
@@ -385,6 +391,8 @@
 					const g = new Graphics();
 					wedge(g, { len: layer.len ?? 200, top: layer.top ?? 40, bottom: layer.bottom ?? 160, color: layer.color });
 					g.rotation = (layer.angle ?? 0) * DEG;
+					// light only adds: over the moon a plain blue wedge would darken it
+					if (layer.screen) g.blendMode = 'screen';
 					holder.addChild(g);
 					const top = layer.alpha ?? 0.14;
 					const amp = (layer.amp ?? 0) * DEG;
@@ -417,6 +425,100 @@
 								g.arc(0, 0, r, c0, c0 + spread).stroke({ width: 4, color, alpha: a });
 							}
 						}
+					});
+					return;
+				}
+				case 'fan': {
+					// 12-28 (B22: a tenth of the room moved, and none of the walls): the studio's ceiling fan throws its shadow
+					// over the whole room. Its hub is behind the reel case, so what shows is one blade after another crossing
+					// the walls and the floor on both sides. One flat ink, hard edges, slow.
+					const g = new Graphics();
+					const R = layer.radius ?? 1100;
+					const n = layer.count ?? 4;
+					const half = ((layer.angle ?? 26) * DEG) / 2;
+					for (let i = 0; i < n; i++) {
+						const a = (TAU * i) / n;
+						const at = (r: number, off: number): [number, number] => [Math.cos(a + off) * r, Math.sin(a + off) * r];
+						g.poly([...at(R * 0.16, -half * 0.8), ...at(R * 0.96, -half), ...at(R, -half * 0.55), ...at(R, half * 0.55), ...at(R * 0.96, half), ...at(R * 0.16, half * 0.8)]);
+					}
+					g.fill({ color: layer.ink ?? 0x15191f, alpha: 1 });
+					g.alpha = layer.alpha ?? 0.2;
+					holder.scale.y = layer.squash ?? 1;
+					holder.addChild(g);
+					const rate = ((layer.rpm ?? 5) / 60) * TAU;
+					actors.push((t) => {
+						g.rotation = rate * t + ph;
+					});
+					return;
+				}
+				case 'shade': {
+					// 12-28: shadows of the clouds over the roof: flat lobes, each its own size, one behind another
+					const [rx, ry, rw, rh] = layer.rect!;
+					holder.position.set(0, 0);
+					const mask = new Graphics().rect(rx, ry, rw, rh).fill(0xffffff);
+					holder.addChild(mask);
+					const box = new Container();
+					box.mask = mask;
+					holder.addChild(box);
+					const n = layer.count ?? 4;
+					const shapes = Array.from({ length: n }, (_, i) => {
+						const g = new Graphics();
+						const rx0 = (rw / n) * lerp(0.42, 0.62, hash(seed + i * 3.7));
+						// lying on the roof: never taller than about half its width (upright screens have a tall floor)
+						const ry0 = Math.min(rh * lerp(0.3, 0.44, hash(seed + i * 5.1)), rx0 * 0.5);
+						// one outline with humps, so no lobe darkens another
+						const pts: number[] = [];
+						for (let k = 0; k < 72; k++) {
+							const a = (TAU * k) / 72;
+							const hump = 0.86 + 0.14 * Math.abs(Math.sin(a * 3.5 + hash(seed + i) * 6));
+							pts.push(Math.cos(a) * rx0 * hump, Math.sin(a) * ry0 * hump);
+						}
+						g.poly(pts).fill({ color: layer.ink ?? 0x15191f });
+						g.alpha = layer.alpha ?? 0.22;
+						box.addChild(g);
+						return g;
+					});
+					const span = rw * 1.5;
+					actors.push((t) => {
+						shapes.forEach((g, i) => {
+							g.position.set(rx - rw * 0.25 + span * frac(t / period + i / n + (layer.phase ?? 0)), ry + rh * (0.5 + 0.12 * Math.sin(i * 2.1)));
+						});
+					});
+					return;
+				}
+				case 'hall': {
+					// 12-06 (diag vs Sumo: the MG plate's right half — wall, pipes, the studio door — never moved):
+					// the corridor behind the door's wired-glass window. Its strip light breathes and now and then
+					// someone walks past it, a flat shadow through the frosted glass, alternating direction.
+					const [rx, ry, rw, rh] = layer.rect!;
+					holder.position.set(0, 0);
+					const mask = new Graphics().rect(rx, ry, rw, rh).fill(0xffffff);
+					holder.addChild(mask);
+					const box = new Container();
+					box.mask = mask;
+					holder.addChild(box);
+					const glow = new Graphics().rect(rx, ry, rw, rh).fill({ color: 0xfff6dc, alpha: 1 });
+					box.addChild(glow);
+					const fig = new Graphics();
+					const hw = rw * 0.42;
+					fig.circle(0, 0, hw * 0.78).fill({ color: layer.color ?? 0x3a4060 });
+					fig.roundRect(-hw * 1.5, hw * 0.95, hw * 3, rh, hw * 0.9).fill({ color: layer.color ?? 0x3a4060 });
+					fig.alpha = layer.alpha ?? 0.55;
+					box.addChild(fig);
+					const walk = layer.duty ?? 0.3;
+					actors.push((t) => {
+						glow.alpha = flicker(t, seed) < 0.6 ? 0 : 0.05 + 0.1 * (0.5 + 0.5 * Math.sin(t * 0.9 + seed));
+						const n = Math.floor(t / period + (layer.phase ?? 0));
+						const p = frac(t / period + (layer.phase ?? 0));
+						if (p >= walk) {
+							fig.visible = false;
+							return;
+						}
+						const q = p / walk;
+						const dir = n % 2 === 0 ? 1 : -1;
+						const span = rw + hw * 4;
+						fig.visible = true;
+						fig.position.set(rx + rw / 2 + dir * (q - 0.5) * span, ry + rh * 0.2 + Math.abs(Math.sin(q * Math.PI * 5)) * 4);
 					});
 					return;
 				}

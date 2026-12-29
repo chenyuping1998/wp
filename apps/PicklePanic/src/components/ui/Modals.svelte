@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { base } from '$app/paths';
 
 	// Reuse the shared modals for everything except the pay table / game rules,
 	// which we override locally with WildParty-specific content.
-	import ModalError from 'components-ui-html/src/components/ModalError.svelte';
+	// 12-29: plain words and a way on, instead of the raw error in a box that cannot be closed (local copy)
+	import ModalError from './ModalError.svelte';
 	// bar v3: the amount list opens as a panel beside the BET box (Mummy Mayhem's)
 	import InlineBetMenu from './InlineBetMenu.svelte';
 	import ModalAutoSpin from 'components-ui-html/src/components/ModalAutoSpin.svelte';
@@ -26,6 +28,30 @@
 	};
 
 	const props: Props = $props();
+
+	// 2026-12-09 (Stone 「面板＋背景都改」, Sumo Monkey's painted panels): every HTML panel hangs in the reel housing's
+	// tin (static/assets/pickle/ui/panel_frame.webp, design/build_panel_frame_1209.py). Handed to the CSS below as a
+	// custom property with an ABSOLUTE URL: a relative url() in a custom property can resolve against the external
+	// stylesheet under _app/ and 404 on the platform's deep sub-path (house-rules D9, Tunnel Teller 12-06). Fetched at
+	// start, so a panel opened in the first seconds is not drawn without its frame.
+	if (typeof document !== 'undefined') {
+		const url = new URL(`${base}/assets/pickle/ui/panel_frame.webp`, document.baseURI).href;
+		new Image().src = url;
+		document.documentElement.style.setProperty('--pp-frame', `url('${url}')`);
+		// 12-29: the panels' buttons wear the bar's own drawn pieces: the ring, its cross, − and +
+		for (const [name, file] of [
+			['close', 'icon_menuExit_v2.png'],
+			['plus', 'icon_increase_v2.png'],
+			['minus', 'icon_decrease_v2.png'],
+			['ring', 'ui_button_rest.png'],
+			['ring-hover', 'ui_button_hover.png'],
+			['ring-press', 'ui_button_press.png'],
+		]) {
+			const src = new URL(`${base}/assets/pickle/${file}`, document.baseURI).href;
+			new Image().src = src;
+			document.documentElement.style.setProperty(`--pp-${name}`, `url('${src}')`);
+		}
+	}
 </script>
 
 <ModalError />
@@ -713,13 +739,36 @@
 		box-shadow: 3px 3px 0 #171c1a !important;
 	}
 
+	/* 12-29 (house-rules B18): the kitchen's own ring button with its drawn cross, not a system font's "x". Hover turns the
+	   face mustard, like every ring on the bar. */
 	:global(html[data-ui-skin='platform'] .close-button) {
-		color: #e6dcc2 !important;
+		position: relative !important;
+		box-sizing: border-box !important;
+		width: 3rem !important;
+		height: 3rem !important;
+		margin: 0.5rem !important;
+		padding: 0 !important;
+		font-size: 0 !important;
+		border: 0 !important;
+		border-radius: 50% !important;
+		background: var(--pp-ring) center / 108% no-repeat !important;
+		transition: transform 0.1s ease !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .close-button::before) {
+		content: '';
+		position: absolute;
+		inset: 20%;
+		background: var(--pp-close) center / contain no-repeat;
 	}
 
 	:global(html[data-ui-skin='platform'] .close-button:hover) {
-		color: #c45240 !important;
+		background-image: var(--pp-ring-hover) !important;
 		text-shadow: none !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .close-button:active) {
+		transform: scale(0.94);
 	}
 
 	:global(html[data-ui-skin='platform'] .pop-up-wrap h1),
@@ -998,6 +1047,18 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* settings ON / OFF chip: the shared row gives it 15% of the panel - a 27px chip on a 390-wide phone, where "ON"
+	   touched both edges and "OFF" (30px) could not fit (12-21 package shots; Tunnel Teller's 12-06 fix). Never narrower
+	   than the chip with "OFF" in it; the slider gives way. Measured after: OFF sits 7-9px inside the chip at 390x844
+	   and in the 360-high pop-out below. */
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .row > .button-wrap) {
+		min-width: 3.6rem;
+		flex-shrink: 0;
+	}
+	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .row > .button-wrap .rectangle) {
+		min-width: 3.4rem;
+	}
+
 	/* the ON / OFF chips: paper slips like the bet list's amounts */
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .rectangle) {
 		background: var(--paper-2) !important;
@@ -1092,6 +1153,12 @@
 			font-size: 10px;
 			margin-bottom: 1px;
 		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .row > .button-wrap) {
+			min-width: 40px;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .row > .button-wrap .rectangle) {
+			min-width: 36px;
+		}
 		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button-wrap .rectangle) {
 			width: 30px !important;
 			height: 26px !important;
@@ -1108,5 +1175,77 @@
 			height: 18px;
 			border-width: 2px;
 		}
+	}
+	/* ══ 12-09 PAINTED PANELS ════════════════════════════════════════════════════
+	   Stone 「面板＋背景都改」: the panels were cream cards in a 6px ink rule over a near-black shade — a web form next
+	   to the board. Every panel (buy menu, buy confirm, pay table, rules, the bet list and the shared settings /
+	   auto spin / notices) now hangs in the reel housing itself, the same olive tin with purple hazard stripes, torn
+	   tape and corner bolts (Sumo Monkey's panels hang in its housing; passed review 12-03), over the game dimmed
+	   rather than blacked out. Border-image slices follow the housing's band on each side (the band is not the same
+	   width all round), the edges repeat (round) so a long rules panel gets more stripes rather than stretched ones,
+	   and the paper is clipped to the inside of the band. No box-shadow (the tin leans; a rectangular shadow would show
+	   past its corners) and no filter (12-06: a filter on a scrolling panel crashed an iPhone 12). Each panel's own
+	   paper, type and buttons are untouched. */
+	:global(html .pop-up-wrap .menu),
+	:global(html .pop-up-wrap .ticket),
+	:global(html .pop-up-wrap .pt),
+	:global(html .pop-up-wrap .wp-rules),
+	:global(html .bet-layer .bet-panel),
+	:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+		box-sizing: border-box !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: 37px 40px 37px 42px !important;
+		border-image: var(--pp-frame) 67 72 66 75 / 1 / 0 stretch !important; /* 12-29: `round` repeated the crooked drawn rails, each seam a step in the edge */
+		border-radius: 0 !important;
+		background-clip: padding-box !important;
+		box-shadow: none !important;
+		filter: none !important;
+		transform: none !important;
+	}
+	/* the buy menu's empty wrapper stays undrawn (see "Content wrapper in modals" above) */
+	:global(html .pop-up-wrap .ui-popup-standard-content-wrap:has(.bonuses-wrap)) {
+		border-width: 0 !important;
+		border-image: none !important;
+	}
+	/* the bet list is a small slip beside BET: a narrower band */
+	:global(html .bet-layer .bet-panel) {
+		border-width: 24px 26px 24px 27px !important;
+	}
+	@media (max-width: 520px), (max-height: 520px) {
+		:global(html .pop-up-wrap .menu),
+		:global(html .pop-up-wrap .ticket),
+		:global(html .pop-up-wrap .pt),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+			border-width: 24px 26px 24px 27px !important;
+		}
+		:global(html .bet-layer .bet-panel) {
+			border-width: 17px 18px 17px 19px !important;
+		}
+		/* the buy menu fits a 452px-high page (Stake's inner frame) with both BUY buttons above the fold: the tin
+		   takes the room its own padding gave up */
+		:global(html .pop-up-wrap .menu) {
+			padding: 6px 12px 8px !important;
+		}
+	}
+	/* short screens (pop-out S, landscape phones): height-bound panels keep their room; the tin shrinks to a rim */
+	@media (max-height: 420px) {
+		:global(html .pop-up-wrap .menu),
+		:global(html .pop-up-wrap .ticket),
+		:global(html .pop-up-wrap .pt),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .bet-layer .bet-panel),
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+			border-width: 10px 11px 10px 11px !important;
+		}
+	}
+	/* the game stays in view behind a panel, dimmed, instead of a near-black sheet */
+	:global(html .blur-layer),
+	:global(html[data-ui-skin='platform'] .blur-layer) {
+		background-color: rgba(24, 22, 36, 0.58) !important;
 	}
 </style>

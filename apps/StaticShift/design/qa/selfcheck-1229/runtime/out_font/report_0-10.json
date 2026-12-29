@@ -1,0 +1,1096 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "font_pl_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=pl",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 628.0666666666666,
+      "y": 413.1782222222222,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "ZAKŁAD",
+        "ZAKŁAD BAZOWY $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "PRZEWIŃ, ABY ZOBACZYĆ "
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "ZAKŁAD ZAKŁAD BAZOWY $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 PRZEWIŃ, ABY ZOBACZYĆ WIĘCEJ GOTOWE"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · WYBIERZ",
+        "●ON AIR",
+        "●",
+        "ZAKŁAD BAZOWY",
+        "$1.00",
+        "STUDIO / 01",
+        "LICZNIK PRZEKAŹNIKÓW S",
+        "10 darmowych obrotów",
+        "4 / 8 / 12 przekaźnikó",
+        "MNOŻNIK KOSZTU",
+        "$100.00",
+        "DACH / 02",
+        "ZBIÓRKA STARTUJE OD ×2",
+        "10 darmowych obrotów"
+       ],
+       "Anton": [
+        "KUP BONUS",
+        "10×",
+        "DARMOWE OBROTY",
+        "100×",
+        "×",
+        "KUP 100× $100.00",
+        "25×",
+        "SUPER DARMOWE OBROTY",
+        "150×",
+        "×",
+        "KUP 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · WYBIERZ AUDYCJĘ KUP BONUS ● ON AIR ZAKŁAD BAZOWY $1.00 10× STUDIO / 01 DARMOWE OBROTY LICZNIK PRZEKAŹNIKÓW STARTUJE OD ZERA 10 darmowych obrotów 4 / 8 / 12 przekaźników: +10 obrotów, większe zbiórki MNOŻNIK KOSZTU 100× KUP 100× $100.00 25× DACH / 02 SUPER DARMOWE OBROTY ZBIÓRKA STARTUJE OD ×2 10 darmowych obrotów Licznik przekaźników startuje od 4 MNOŻNIK KOSZTU 150× KUP 150× $150.00 RTP: DARMOWE OBROTY 96.07% · SUPER DARMOWE OBROTY 96.09% · MAKS. WYGRANA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× DARMOWE OBROTY Wejdź bezpośrednio do DARMOWE OBROTY za 100× zakładu, przy RTP 96.07%. 10 obrotów. Każdy przekaźnik, który się pojawi, zbiera wszystkie pakiety sygnału z planszy. Przy 4 / 8 / 12 przekaźnikach dochodzi 10 obrotów i rośnie mnożnik zbiórki. Maksymalna wygrana: 10,000× zakładu. $100.00 POTWIERDŹ"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "DARMOWE OBROTY"
+       ],
+       "Archivo": [
+        "Wejdź bezpośrednio do ",
+        "$100.00",
+        "POTWIERDŹ"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "font_pl_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=pl",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 320.30555555555554,
+      "y": 812.54,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "ZAKŁAD",
+        "ZAKŁAD BAZOWY $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "PRZEWIŃ, ABY ZOBACZYĆ "
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "ZAKŁAD ZAKŁAD BAZOWY $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 PRZEWIŃ, ABY ZOBACZYĆ WIĘCEJ GOTOWE"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · WYBIERZ",
+        "●ON AIR",
+        "●",
+        "ZAKŁAD BAZOWY",
+        "$1.00",
+        "STUDIO / 01",
+        "LICZNIK PRZEKAŹNIKÓW S",
+        "10 darmowych obrotów",
+        "4 / 8 / 12 przekaźnikó",
+        "MNOŻNIK KOSZTU",
+        "$100.00",
+        "DACH / 02",
+        "ZBIÓRKA STARTUJE OD ×2",
+        "10 darmowych obrotów"
+       ],
+       "Anton": [
+        "KUP BONUS",
+        "10×",
+        "DARMOWE OBROTY",
+        "100×",
+        "×",
+        "KUP 100× $100.00",
+        "25×",
+        "SUPER DARMOWE OBROTY",
+        "150×",
+        "×",
+        "KUP 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · WYBIERZ AUDYCJĘ KUP BONUS ● ON AIR ZAKŁAD BAZOWY $1.00 10× STUDIO / 01 DARMOWE OBROTY LICZNIK PRZEKAŹNIKÓW STARTUJE OD ZERA 10 darmowych obrotów 4 / 8 / 12 przekaźników: +10 obrotów, większe zbiórki MNOŻNIK KOSZTU 100× KUP 100× $100.00 25× DACH / 02 SUPER DARMOWE OBROTY ZBIÓRKA STARTUJE OD ×2 10 darmowych obrotów Licznik przekaźników startuje od 4 MNOŻNIK KOSZTU 150× KUP 150× $150.00 RTP: DARMOWE OBROTY 96.07% · SUPER DARMOWE OBROTY 96.09% · MAKS. WYGRANA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× DARMOWE OBROTY Wejdź bezpośrednio do DARMOWE OBROTY za 100× zakładu, przy RTP 96.07%. 10 obrotów. Każdy przekaźnik, który się pojawi, zbiera wszystkie pakiety sygnału z planszy. Przy 4 / 8 / 12 przekaźnikach dochodzi 10 obrotów i rośnie mnożnik zbiórki. Maksymalna wygrana: 10,000× zakładu. $100.00 POTWIERDŹ"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "DARMOWE OBROTY"
+       ],
+       "Archivo": [
+        "Wejdź bezpośrednio do ",
+        "$100.00",
+        "POTWIERDŹ"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "font_pl_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=pl",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 263.75,
+      "y": 205.675,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "ZAKŁAD",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "PRZEWIŃ, ABY ZOBACZYĆ ",
+        "GOTOWE"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "ZAKŁAD $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 PRZEWIŃ, ABY ZOBACZYĆ WIĘCEJ GOTOWE"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "KUP BONUS",
+        "DARMOWE OBROTY",
+        "KUP 100× $100.00",
+        "SUPER DARMOWE OBROTY",
+        "KUP 150× $150.00"
+       ],
+       "Archivo": [
+        "ZAKŁAD BAZOWY",
+        "$1.00",
+        "10 darmowych obrotów",
+        "4 / 8 / 12 przekaźnikó",
+        "$100.00",
+        "10 darmowych obrotów",
+        "Licznik przekaźników s",
+        "$150.00",
+        "RTP: DARMOWE OBROTY 96"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× KUP BONUS ZAKŁAD BAZOWY $1.00 DARMOWE OBROTY 10 darmowych obrotów 4 / 8 / 12 przekaźników: +10 obrotów, większe zbiórki KUP 100× $100.00 SUPER DARMOWE OBROTY 10 darmowych obrotów Licznik przekaźników startuje od 4 KUP 150× $150.00 RTP: DARMOWE OBROTY 96.07% · SUPER DARMOWE OBROTY 96.09% · MAKS. WYGRANA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× DARMOWE OBROTY Wejdź bezpośrednio do DARMOWE OBROTY za 100× zakładu, przy RTP 96.07%. 10 obrotów. Każdy przekaźnik, który się pojawi, zbiera wszystkie pakiety sygnału z planszy. Przy 4 / 8 / 12 przekaźnikach dochodzi 10 obrotów i rośnie mnożnik zbiórki. Maksymalna wygrana: 10,000× zakładu. $100.00 POTWIERDŹ"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "DARMOWE OBROTY"
+       ],
+       "Archivo": [
+        "Wejdź bezpośrednio do ",
+        "$100.00",
+        "POTWIERDŹ"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "font_pl_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at bB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=pl",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=pl"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "Problem z połączeniem"
+       ],
+       "Archivo": [
+        "Gra nie mogła połączyć",
+        "ZAŁADUJ PONOWNIE"
+       ]
+      }
+     }
+    },
+    {
+     "name": "err",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "err",
+     "kind": "text",
+     "value": "Problem z połączeniem Gra nie mogła połączyć się ze swoim serwerem. Sprawdź połączenie i załaduj grę ponownie. ZAŁADUJ PONOWNIE"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "font_pl_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl:347:42861)\n    at set style (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Archivo": [
+        "POWTÓRKA",
+        "Tryb",
+        "SUPER DARMOWE OBROTY",
+        "Zakład bazowy",
+        "€5.00",
+        "Mnożnik kosztu",
+        "150x",
+        "Całkowity koszt zakład",
+        "€750.00",
+        "Mnożnik wypłaty",
+        "1.9x",
+        "Łączna wygrana",
+        "€9.50",
+        "To jest powtórka wcześ"
+       ],
+       "Anton": [
+        "Powtórka zakładu",
+        "▶ Rozpocznij powtórkę"
+       ]
+      }
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "POWTÓRKA Powtórka zakładu Tryb SUPER DARMOWE OBROTY Zakład bazowy €5.00 Mnożnik kosztu 150x Całkowity koszt zakładu €750.00 Mnożnik wypłaty 1.9x Łączna wygrana €9.50 ▶ Rozpocznij powtórkę To jest powtórka wcześniejszej rundy. Żadne zakłady nie zostaną postawione."
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "font_tr_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=tr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 628.0666666666666,
+      "y": 413.1782222222222,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "BAHİS",
+        "TEMEL BAHİS $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "DAHA FAZLASI İÇİN KAYD"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "BAHİS TEMEL BAHİS $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 DAHA FAZLASI İÇİN KAYDIRIN TAMAM"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · YAYINI ",
+        "●ON AIR",
+        "●",
+        "TEMEL BAHİS",
+        "$1.00",
+        "STÜDYO / 01",
+        "RÖLE SAYACI BOŞ BAŞLAR",
+        "10 ücretsiz dönüş",
+        "4 / 8 / 12 röle: +10 d",
+        "MALİYET ÇARPANI",
+        "$100.00",
+        "ÇATI / 02",
+        "TOPLAMA ×2 İLE BAŞLAR",
+        "10 ücretsiz dönüş"
+       ],
+       "Anton": [
+        "BONUS SATIN AL",
+        "10×",
+        "ÜCRETSİZ DÖNÜŞLER",
+        "100×",
+        "×",
+        "SATIN AL 100× $100.00",
+        "25×",
+        "SÜPER ÜCRETSİZ DÖNÜŞLE",
+        "150×",
+        "×",
+        "SATIN AL 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · YAYINI SEÇİN BONUS SATIN AL ● ON AIR TEMEL BAHİS $1.00 10× STÜDYO / 01 ÜCRETSİZ DÖNÜŞLER RÖLE SAYACI BOŞ BAŞLAR 10 ücretsiz dönüş 4 / 8 / 12 röle: +10 dönüş, daha büyük toplama MALİYET ÇARPANI 100× SATIN AL 100× $100.00 25× ÇATI / 02 SÜPER ÜCRETSİZ DÖNÜŞLER TOPLAMA ×2 İLE BAŞLAR 10 ücretsiz dönüş Röle sayacı 4 ile başlar MALİYET ÇARPANI 150× SATIN AL 150× $150.00 RTP: ÜCRETSİZ DÖNÜŞLER 96.07% · SÜPER ÜCRETSİZ DÖNÜŞLER 96.09% · MAKS. KAZANÇ 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× ÜCRETSİZ DÖNÜŞLER ÜCRETSİZ DÖNÜŞLER özelliğine bahsinizin 100× katıyla doğrudan girin, RTP 96.07%. 10 dönüş. Düşen her röle, tahtadaki tüm sinyal paketlerini toplar. 4 / 8 / 12 rölede 10 dönüş eklenir ve toplama çarpanı yükselir. Maksimum kazanç: bahsinizin 10,000× katı. $100.00 ONAYLA"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "ÜCRETSİZ DÖNÜŞLER"
+       ],
+       "Archivo": [
+        "ÜCRETSİZ DÖNÜŞLER özel",
+        "$100.00",
+        "ONAYLA"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2538
+  },
+  {
+   "name": "font_tr_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=tr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 320.30555555555554,
+      "y": 812.54,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "BAHİS",
+        "TEMEL BAHİS $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "DAHA FAZLASI İÇİN KAYD"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "BAHİS TEMEL BAHİS $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 DAHA FAZLASI İÇİN KAYDIRIN TAMAM"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · YAYINI ",
+        "●ON AIR",
+        "●",
+        "TEMEL BAHİS",
+        "$1.00",
+        "STÜDYO / 01",
+        "RÖLE SAYACI BOŞ BAŞLAR",
+        "10 ücretsiz dönüş",
+        "4 / 8 / 12 röle: +10 d",
+        "MALİYET ÇARPANI",
+        "$100.00",
+        "ÇATI / 02",
+        "TOPLAMA ×2 İLE BAŞLAR",
+        "10 ücretsiz dönüş"
+       ],
+       "Anton": [
+        "BONUS SATIN AL",
+        "10×",
+        "ÜCRETSİZ DÖNÜŞLER",
+        "100×",
+        "×",
+        "SATIN AL 100× $100.00",
+        "25×",
+        "SÜPER ÜCRETSİZ DÖNÜŞLE",
+        "150×",
+        "×",
+        "SATIN AL 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · YAYINI SEÇİN BONUS SATIN AL ● ON AIR TEMEL BAHİS $1.00 10× STÜDYO / 01 ÜCRETSİZ DÖNÜŞLER RÖLE SAYACI BOŞ BAŞLAR 10 ücretsiz dönüş 4 / 8 / 12 röle: +10 dönüş, daha büyük toplama MALİYET ÇARPANI 100× SATIN AL 100× $100.00 25× ÇATI / 02 SÜPER ÜCRETSİZ DÖNÜŞLER TOPLAMA ×2 İLE BAŞLAR 10 ücretsiz dönüş Röle sayacı 4 ile başlar MALİYET ÇARPANI 150× SATIN AL 150× $150.00 RTP: ÜCRETSİZ DÖNÜŞLER 96.07% · SÜPER ÜCRETSİZ DÖNÜŞLER 96.09% · MAKS. KAZANÇ 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× ÜCRETSİZ DÖNÜŞLER ÜCRETSİZ DÖNÜŞLER özelliğine bahsinizin 100× katıyla doğrudan girin, RTP 96.07%. 10 dönüş. Düşen her röle, tahtadaki tüm sinyal paketlerini toplar. 4 / 8 / 12 rölede 10 dönüş eklenir ve toplama çarpanı yükselir. Maksimum kazanç: bahsinizin 10,000× katı. $100.00 ONAYLA"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "ÜCRETSİZ DÖNÜŞLER"
+       ],
+       "Archivo": [
+        "ÜCRETSİZ DÖNÜŞLER özel",
+        "$100.00",
+        "ONAYLA"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2515
+  },
+  {
+   "name": "font_tr_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=tr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25900\n    at eO (http://127.0.0.1:65379/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 263.75,
+      "y": 205.675,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "BAHİS",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "DAHA FAZLASI İÇİN KAYD",
+        "TAMAM"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "BAHİS $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 DAHA FAZLASI İÇİN KAYDIRIN TAMAM"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "BONUS SATIN AL",
+        "ÜCRETSİZ DÖNÜŞLER",
+        "SATIN AL 100× $100.00",
+        "SÜPER ÜCRETSİZ DÖNÜŞLE",
+        "SATIN AL 150× $150.00"
+       ],
+       "Archivo": [
+        "TEMEL BAHİS",
+        "$1.00",
+        "10 ücretsiz dönüş",
+        "4 / 8 / 12 röle: +10 d",
+        "$100.00",
+        "10 ücretsiz dönüş",
+        "Röle sayacı 4 ile başl",
+        "$150.00",
+        "RTP: ÜCRETSİZ DÖNÜŞLER"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× BONUS SATIN AL TEMEL BAHİS $1.00 ÜCRETSİZ DÖNÜŞLER 10 ücretsiz dönüş 4 / 8 / 12 röle: +10 dönüş, daha büyük toplama SATIN AL 100× $100.00 SÜPER ÜCRETSİZ DÖNÜŞLER 10 ücretsiz dönüş Röle sayacı 4 ile başlar SATIN AL 150× $150.00 RTP: ÜCRETSİZ DÖNÜŞLER 96.07% · SÜPER ÜCRETSİZ DÖNÜŞLER 96.09% · MAKS. KAZANÇ 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× ÜCRETSİZ DÖNÜŞLER ÜCRETSİZ DÖNÜŞLER özelliğine bahsinizin 100× katıyla doğrudan girin, RTP 96.07%. 10 dönüş. Düşen her röle, tahtadaki tüm sinyal paketlerini toplar. 4 / 8 / 12 rölede 10 dönüş eklenir ve toplama çarpanı yükselir. Maksimum kazanç: bahsinizin 10,000× katı. $100.00 ONAYLA"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "ÜCRETSİZ DÖNÜŞLER"
+       ],
+       "Archivo": [
+        "ÜCRETSİZ DÖNÜŞLER özel",
+        "$100.00",
+        "ONAYLA"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "font_tr_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at bB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=tr",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=tr"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "Bağlantı sorunu"
+       ],
+       "Archivo": [
+        "Oyun sunucusuna bağlan",
+        "YENİDEN YÜKLE"
+       ]
+      }
+     }
+    },
+    {
+     "name": "err",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "err",
+     "kind": "text",
+     "value": "Bağlantı sorunu Oyun sunucusuna bağlanamadı. Lütfen bağlantınızı kontrol edip oyunu yeniden yükleyin. YENİDEN YÜKLE"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "font_tr_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr:1720:5269)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr:1720:5295)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr:1720:5316)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr:1720:6437)\n    at http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr:347:42861)\n    at set style (http://127.0.0.1:65379/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Archivo": [
+        "TEKRAR",
+        "Mod",
+        "SÜPER ÜCRETSİZ DÖNÜŞLE",
+        "Temel Bahis",
+        "€5.00",
+        "Maliyet Çarpanı",
+        "150x",
+        "Toplam Bahis Maliyeti",
+        "€750.00",
+        "Ödeme Çarpanı",
+        "1.9x",
+        "Toplam Kazanç",
+        "€9.50",
+        "Bu, önceki bir bahis t"
+       ],
+       "Anton": [
+        "Bahis Tekrarı",
+        "▶ Tekrarı Başlat"
+       ]
+      }
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "TEKRAR Bahis Tekrarı Mod SÜPER ÜCRETSİZ DÖNÜŞLER Temel Bahis €5.00 Maliyet Çarpanı 150x Toplam Bahis Maliyeti €750.00 Ödeme Çarpanı 1.9x Toplam Kazanç €9.50 ▶ Tekrarı Başlat Bu, önceki bir bahis turunun tekrarıdır. Bahis yapılmayacak."
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

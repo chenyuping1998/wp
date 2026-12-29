@@ -1,0 +1,34 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 1 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/\u4eba\u7269\u9010\u683c_20261209/hf/inputs/rest_pepper.png", "/Users/stone/stake-engine/wp-banandit/apps/PicklePanic/design/\u4eba\u7269\u9010\u683c_20261209/hf/inputs/pose_pepper-levelup-m_f2_f3.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 1 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Canvas 1024x1536 px, portrait (keep the generator's native size if it differs; do not stretch or crop).
+Reference image 1: rest_pepper.png = THE BODY TO KEEP: the approved character in her rest pose, at the exact size and the exact place on the canvas that she must have in the new image.
+Reference image 2: pose_pepper-levelup-m_f2_f3.png = THE POSE TO COPY: an earlier, rougher drawing of this frame of the animation. Copy ONLY its arm pose, its head tilt and its facial expression from it; nothing else.
+
+Original rough American underground sci-fi diner comic, matching the reference image exactly: thick uneven BRUSH ink outlines (outer contour about twice as thick as inner lines), broad purposeful flat black shadow wedges, a few dry-brush nicks, a few ink stipple dots. Flat opaque colours in exactly the colours of the reference image (pickle green with darker green warts, cream apron, tomato red, mustard yellow, ink black); absolutely no gradients, 3D render, bloom, glow, soft airbrush or halftone. No text, letters, numbers, logos or watermark anywhere.
+
+The new image must look traced from reference image 1 wherever the body does not move: the same line weight, the same flat colours, the same warts and shadow wedges in the same places. Do not add hatching, texture, highlights or detail lines that reference image 1 does not have.
+
+TASK: redraw reference image 1 as ONE new image of the same single character, at exactly the same size and the same position on the canvas (the boots on exactly the same spot, the same standing height), changing ONLY:
+- both arms, from the shoulder to the fingertips: into the arm pose of reference image 2;
+- the head (face, expression, eyelashes and bandana bow): into the head tilt and the expression of reference image 2.
+EVERYTHING ELSE STAYS EXACTLY AS IN REFERENCE IMAGE 1, as if traced: the torso with its warts and shadow wedges in the same places, the red sleeveless top, the cream apron with its red stripes and the same folds, the green legs, the white socks and the red boots: same shapes, same outlines, same place. Do not move, lean, turn, crouch, squash or stretch the body; do not move the legs or the feet. Where an arm no longer covers the body, draw the body there as it continues (its outline runs on smoothly). The arms join the shoulders of THIS body and keep the thickness, the length and the muscle shape of the arms in reference image 1 (reference image 2 drew them at a slightly different size: follow image 1). The head sits on the neck of THIS body, the neckerchief stays where it is.
+
+THE PEPPER (the character of reference image 1): a mature adult anthropomorphic pickle woman in her thirties, not a child, not a teenager: a tall, athletic, muscular pickle-cucumber body covered in darker green warts, a confident sly grin, long dark eyelashes, a red bandana headscarf tied in a big bow on top of her head, a red sleeveless top, a cream apron with red stripes tied at the waist, bare muscular green arms with big four-fingered cartoon hands, green legs, white socks and red lace-up work boots with cream soles. Front three-quarter view turned toward the viewer's LEFT: her face and gaze point to the viewer's LEFT, exactly as in reference image 1 (the reels are on that side). In reference image 1 both arms hang at the sides.
+
+THIS FRAME: an in-between frame, halfway from drawing 2 (wind-up: the hand on the viewer's LEFT opens palm up in front of her belly, the other hand closes into a fist raised to shoulder height, elbow back, a fierce grin) to drawing 3 (the pound: the fist smacks down into the open palm in front of her belly, both elbows bent, shoulders hunched, eyes squeezed): copy the arm pose and the head of reference image 2 exactly. The bandana stays tied on her head.
+
+NATURAL JOINTS (most important): every joint bends only the way a real body bends and stays within a comfortable range. Elbows bend forward and inward, never backward, never past straight. Wrists stay in line with the forearm: a fist is straight, never bent back or sideways at a sharp angle. The hand joins the END of the forearm, never its middle. A raised arm comes up out of the top of the shoulder, the shoulder lifts with it and the upper arm passes close beside the head; the forearm keeps its length and thickness (no foreshortened stub, no ball at the elbow). Prefer clear, readable silhouettes: arms do not cross in front of the face.
+
+Do not add: any text, letters, numbers or logos; extra props (no jars, no spoons, no food: the game flies its own jars); cast shadows; glow, rim light or gradients; a cropped or cut-off limb; extra fingers. Arms taper continuously from shoulder to wrist: no lump at the elbow, no stacked round balls, no sausage segments; a raised arm keeps the same thickness as the arm in the reference. The body stays as broad and muscular as in the reference (never thinner).
+
+
+One figure only, centred as in reference image 1, nothing cut off by the canvas edge. No frame numbers, labels, borders, arrows, motion lines, sound-effect lettering, sweat drops, stars, glow or effects of any kind. BACKGROUND: one perfectly uniform flat magenta #ff00ff everywhere, no floor, no cast shadow, no gradient.
+>>>

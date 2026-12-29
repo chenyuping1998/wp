@@ -80,6 +80,7 @@
   "controlTurbo": "Mempersingkat tampilan gulungan dan kemenangan sambil mempertahankan pengungkapan fitur.",
   "upDown": "Atas / bawah",
   "controlStake": "Mengubah {bet} melalui level yang tersedia.",
+  "controlBetBox": "Menampilkan {bet} untuk setiap ronde. Tekan untuk memilih level mana pun dari daftar lengkap.",
   "goldLamp": "Lampu emas",
   "pickaxe": "Kapak pikulan",
   "mineCart": "Gerobak tambang",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Garis, karung, dan dinamit seperti biasa",
   "resetRespins": "{n} RESPIN, diatur ulang ke {n} pada setiap pendaratan",
   "openDynamite": "Terbuka dengan {n} dinamit",
+  "introOres": "Saat gulungan berhenti, setiap bijih menjadi WILD bongkahan emas atau bijih hadiah senilai {min}×–{max}×.",
+  "introSack": "Mengalikan setiap garis tempatnya berada dengan 1 + jumlah bijih di papan.",
+  "introDynamite": "{n} dinamit atau lebih membuka BONUS: {r} RESPIN, diatur ulang ke {r} pada setiap pendaratan.",
+  "volatility": "VOLATILITAS",
   "doubleWeights": "Bobot dua kali lipat untuk karung dan Teller",
   "grandWeights": "Karung dan dinamit ×2, Teller ×12",
   "highVolatility": "Volatilitas tertinggi",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SALDO TIDAK CUKUP",
   "ready": "SIAP BERMAIN",
   "placeBet": "PASANG TARUHAN ANDA",
-  "goodLuck": "SELAMAT BERMAIN"
+  "goodLuck": "SELAMAT BERMAIN",
+  "errorGeneric": "Terjadi kesalahan. Silakan coba lagi."
 }

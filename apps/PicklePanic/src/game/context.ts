@@ -2,7 +2,7 @@ import { setContextEventEmitter, getContextEventEmitter } from 'utils-event-emit
 import { setContextXstate, getContextXstate } from 'utils-xstate';
 import { setContextLayout, getContextLayout } from 'utils-layout';
 import { setContextApp, getContextApp } from 'pixi-svelte';
-import { stateMeta } from 'state-shared';
+import { stateConfig, stateMeta } from 'state-shared';
 
 import { eventEmitter, type EmitterEvent } from './eventEmitter';
 import { stateXstate, stateXstateDerived } from './stateXstate';
@@ -23,6 +23,10 @@ export const setContext = () => {
 	// (base + 200x bonus + 500x superbonus + 50x hold and spin); otherwise the shared template
 	// defaults expose extra unplayable buy options.
 	stateMeta.betModeMeta = PICKLE_PANIC_BET_MODE_META;
+
+	// 12-29 (Engine [77], preflight A26): social play may be named only by authenticate's jurisdiction.socialCasino, with
+	// no ?social=true in the address. Every reader of social() mounts after Authenticate has answered.
+	stateConfig.useJurisdictionSocial = true;
 };
 
 export const getContext = () => ({

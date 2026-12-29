@@ -80,6 +80,7 @@
   "controlTurbo": "縮短轉輪與獎項演出,但保留功能揭示畫面。",
   "upDown": "上 / 下",
   "controlStake": "在可用等級中調整{bet}。",
+  "controlBetBox": "顯示每回合的{bet}。按下可從完整清單選擇任一等級。",
   "goldLamp": "金燈",
   "pickaxe": "鶴嘴鋤",
   "mineCart": "礦車",
@@ -96,6 +97,10 @@
   "baseRulesApply": "連線、麻袋與炸藥照常運作",
   "resetRespins": "{n} 次重轉,每次落下時重設為 {n}",
   "openDynamite": "出現 {n} 個炸藥時開啟",
+  "introOres": "停輪後，每顆礦石會變成金塊 WILD，或價值 {min}×–{max}× 的獎勵礦石。",
+  "introSack": "所在的每條線乘以 1＋盤面上的礦石數。",
+  "introDynamite": "{n} 根以上炸藥開啟 BONUS：{r} 次重轉，每次落下時重設為 {r} 次。",
+  "volatility": "波動度",
   "doubleWeights": "麻袋與 Teller 雙倍權重",
   "grandWeights": "麻袋與炸藥 ×2,Teller ×12",
   "highVolatility": "波動最高",
@@ -103,5 +108,6 @@
   "insufficientBalance": "餘額不足",
   "ready": "準備遊玩",
   "placeBet": "請下注",
-  "goodLuck": "祝您好運"
+  "goodLuck": "祝您好運",
+  "errorGeneric": "發生錯誤，請再試一次。"
 }

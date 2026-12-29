@@ -1,0 +1,1108 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "font_vi_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 628.0666666666666,
+      "y": 413.1782222222222,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "CƯỢC",
+        "CƯỢC CƠ BẢN $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "CUỘN ĐỂ XEM THÊM"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "CƯỢC CƯỢC CƠ BẢN $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 CUỘN ĐỂ XEM THÊM XONG"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · CHỌN BU",
+        "●ON AIR",
+        "●",
+        "CƯỢC CƠ BẢN",
+        "$1.00",
+        "PHÒNG THU / 01",
+        "THANH TRẠM TIẾP SÓNG B",
+        "10 vòng quay miễn phí",
+        "4 / 8 / 12 trạm tiếp s",
+        "HỆ SỐ CHI PHÍ",
+        "$100.00",
+        "SÂN THƯỢNG / 02",
+        "MỨC THU BẮT ĐẦU TỪ ×2",
+        "10 vòng quay miễn phí"
+       ],
+       "Anton": [
+        "MUA THƯỞNG",
+        "10×",
+        "VÒNG QUAY MIỄN PHÍ",
+        "100×",
+        "×",
+        "MUA 100× $100.00",
+        "25×",
+        "SIÊU VÒNG QUAY MIỄN PH",
+        "150×",
+        "×",
+        "MUA 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · CHỌN BUỔI PHÁT SÓNG MUA THƯỞNG ● ON AIR CƯỢC CƠ BẢN $1.00 10× PHÒNG THU / 01 VÒNG QUAY MIỄN PHÍ THANH TRẠM TIẾP SÓNG BẮT ĐẦU TRỐNG 10 vòng quay miễn phí 4 / 8 / 12 trạm tiếp sóng: +10 vòng, mức thu cao hơn HỆ SỐ CHI PHÍ 100× MUA 100× $100.00 25× SÂN THƯỢNG / 02 SIÊU VÒNG QUAY MIỄN PHÍ MỨC THU BẮT ĐẦU TỪ ×2 10 vòng quay miễn phí Thanh trạm tiếp sóng bắt đầu từ 4 HỆ SỐ CHI PHÍ 150× MUA 150× $150.00 RTP: VÒNG QUAY MIỄN PHÍ 96.07% · SIÊU VÒNG QUAY MIỄN PHÍ 96.09% · THẮNG TỐI ĐA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× VÒNG QUAY MIỄN PHÍ Vào thẳng VÒNG QUAY MIỄN PHÍ với giá 100× mức cược, RTP 96.07%. 10 vòng. Mỗi trạm tiếp sóng xuất hiện sẽ thu mọi gói tín hiệu trên bàn. Khi đạt 4 / 8 / 12 trạm, thêm 10 vòng và hệ số thu tăng lên. Thắng tối đa: 10,000× mức cược. $100.00 XÁC NHẬN"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "VÒNG QUAY MIỄN PHÍ"
+       ],
+       "Archivo": [
+        "Vào thẳng VÒNG QUAY MI",
+        "$100.00",
+        "XÁC NHẬN"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "font_vi_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 320.30555555555554,
+      "y": 812.54,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "CƯỢC",
+        "CƯỢC CƠ BẢN $1.00",
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "CUỘN ĐỂ XEM THÊM"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "CƯỢC CƯỢC CƠ BẢN $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 CUỘN ĐỂ XEM THÊM XONG"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · CHỌN BU",
+        "●ON AIR",
+        "●",
+        "CƯỢC CƠ BẢN",
+        "$1.00",
+        "PHÒNG THU / 01",
+        "THANH TRẠM TIẾP SÓNG B",
+        "10 vòng quay miễn phí",
+        "4 / 8 / 12 trạm tiếp s",
+        "HỆ SỐ CHI PHÍ",
+        "$100.00",
+        "SÂN THƯỢNG / 02",
+        "MỨC THU BẮT ĐẦU TỪ ×2",
+        "10 vòng quay miễn phí"
+       ],
+       "Anton": [
+        "MUA THƯỞNG",
+        "10×",
+        "VÒNG QUAY MIỄN PHÍ",
+        "100×",
+        "×",
+        "MUA 100× $100.00",
+        "25×",
+        "SIÊU VÒNG QUAY MIỄN PH",
+        "150×",
+        "×",
+        "MUA 150× $150.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · CHỌN BUỔI PHÁT SÓNG MUA THƯỞNG ● ON AIR CƯỢC CƠ BẢN $1.00 10× PHÒNG THU / 01 VÒNG QUAY MIỄN PHÍ THANH TRẠM TIẾP SÓNG BẮT ĐẦU TRỐNG 10 vòng quay miễn phí 4 / 8 / 12 trạm tiếp sóng: +10 vòng, mức thu cao hơn HỆ SỐ CHI PHÍ 100× MUA 100× $100.00 25× SÂN THƯỢNG / 02 SIÊU VÒNG QUAY MIỄN PHÍ MỨC THU BẮT ĐẦU TỪ ×2 10 vòng quay miễn phí Thanh trạm tiếp sóng bắt đầu từ 4 HỆ SỐ CHI PHÍ 150× MUA 150× $150.00 RTP: VÒNG QUAY MIỄN PHÍ 96.07% · SIÊU VÒNG QUAY MIỄN PHÍ 96.09% · THẮNG TỐI ĐA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× VÒNG QUAY MIỄN PHÍ Vào thẳng VÒNG QUAY MIỄN PHÍ với giá 100× mức cược, RTP 96.07%. 10 vòng. Mỗi trạm tiếp sóng xuất hiện sẽ thu mọi gói tín hiệu trên bàn. Khi đạt 4 / 8 / 12 trạm, thêm 10 vòng và hệ số thu tăng lên. Thắng tối đa: 10,000× mức cược. $100.00 XÁC NHẬN"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "VÒNG QUAY MIỄN PHÍ"
+       ],
+       "Archivo": [
+        "Vào thẳng VÒNG QUAY MI",
+        "$100.00",
+        "XÁC NHẬN"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2514
+  },
+  {
+   "name": "font_vi_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 263.75,
+      "y": 205.675,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "CƯỢC",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00",
+        "CUỘN ĐỂ XEM THÊM",
+        "XONG"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "CƯỢC $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 CUỘN ĐỂ XEM THÊM XONG"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "MUA THƯỞNG",
+        "VÒNG QUAY MIỄN PHÍ",
+        "MUA 100× $100.00",
+        "SIÊU VÒNG QUAY MIỄN PH",
+        "MUA 150× $150.00"
+       ],
+       "Archivo": [
+        "CƯỢC CƠ BẢN",
+        "$1.00",
+        "10 vòng quay miễn phí",
+        "4 / 8 / 12 trạm tiếp s",
+        "$100.00",
+        "10 vòng quay miễn phí",
+        "Thanh trạm tiếp sóng b",
+        "$150.00",
+        "RTP: VÒNG QUAY MIỄN PH"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× MUA THƯỞNG CƯỢC CƠ BẢN $1.00 VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí 4 / 8 / 12 trạm tiếp sóng: +10 vòng, mức thu cao hơn MUA 100× $100.00 SIÊU VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí Thanh trạm tiếp sóng bắt đầu từ 4 MUA 150× $150.00 RTP: VÒNG QUAY MIỄN PHÍ 96.07% · SIÊU VÒNG QUAY MIỄN PHÍ 96.09% · THẮNG TỐI ĐA 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× VÒNG QUAY MIỄN PHÍ Vào thẳng VÒNG QUAY MIỄN PHÍ với giá 100× mức cược, RTP 96.07%. 10 vòng. Mỗi trạm tiếp sóng xuất hiện sẽ thu mọi gói tín hiệu trên bàn. Khi đạt 4 / 8 / 12 trạm, thêm 10 vòng và hệ số thu tăng lên. Thắng tối đa: 10,000× mức cược. $100.00 XÁC NHẬN"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Anton": [
+        "VÒNG QUAY MIỄN PHÍ"
+       ],
+       "Archivo": [
+        "Vào thẳng VÒNG QUAY MI",
+        "$100.00",
+        "XÁC NHẬN"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "font_vi_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at bB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=vi",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=vi"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Anton": [
+        "Lỗi kết nối"
+       ],
+       "Archivo": [
+        "Trò chơi không thể kết",
+        "TẢI LẠI"
+       ]
+      }
+     }
+    },
+    {
+     "name": "err",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "err",
+     "kind": "text",
+     "value": "Lỗi kết nối Trò chơi không thể kết nối tới máy chủ. Vui lòng kiểm tra kết nối và tải lại trò chơi. TẢI LẠI"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "font_vi_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:347:42861)\n    at set style (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "root": "\"Anton\", \"OswaldCyr\"",
+      "fams": {
+       "Archivo": [
+        "PHÁT LẠI",
+        "Chế độ",
+        "SIÊU VÒNG QUAY MIỄN PH",
+        "Cược cơ bản",
+        "€5.00",
+        "Hệ số chi phí",
+        "150x",
+        "Tổng chi phí cược",
+        "€750.00",
+        "Hệ số trả thưởng",
+        "1.9x",
+        "Tổng thắng",
+        "€9.50",
+        "Đây là bản phát lại củ"
+       ],
+       "Anton": [
+        "Phát lại cược",
+        "▶ Bắt đầu phát lại"
+       ]
+      }
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "PHÁT LẠI Phát lại cược Chế độ SIÊU VÒNG QUAY MIỄN PHÍ Cược cơ bản €5.00 Hệ số chi phí 150x Tổng chi phí cược €750.00 Hệ số trả thưởng 1.9x Tổng thắng €9.50 ▶ Bắt đầu phát lại Đây là bản phát lại của một vòng cược trước. Sẽ không có cược nào được đặt."
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "font_ar_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 628.0666666666666,
+      "y": 413.1782222222222,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Permanent Marker": [
+        "الرهان",
+        "الرهان الأساسي $1.00",
+        "مرّر لعرض المزيد",
+        "تم"
+       ],
+       "Anton": [
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "الرهان الرهان الأساسي $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 مرّر لعرض المزيد تم"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · اختر بث",
+        "●ON AIR",
+        "●",
+        "الرهان الأساسي",
+        "$1.00",
+        "الاستوديو / 01",
+        "عدّاد المرحّلات يبدأ ف",
+        "10 دورات مجانية",
+        "4 / 8 / 12 مرحّلات: +1",
+        "مضاعف التكلفة",
+        "$100.00",
+        "السطح / 02",
+        "يبدأ الجمع عند ×2",
+        "10 دورات مجانية"
+       ],
+       "Permanent Marker": [
+        "شراء المكافأة",
+        "دورات مجانية",
+        "100×",
+        "×",
+        "شراء 100× $100.00",
+        "دورات مجانية سوبر",
+        "150×",
+        "×",
+        "شراء 150× $150.00"
+       ],
+       "Anton": [
+        "10×",
+        "25×"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · اختر بثّك شراء المكافأة ● ON AIR الرهان الأساسي $1.00 10× الاستوديو / 01 دورات مجانية عدّاد المرحّلات يبدأ فارغًا 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر مضاعف التكلفة 100× شراء 100× $100.00 25× السطح / 02 دورات مجانية سوبر يبدأ الجمع عند ×2 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 مضاعف التكلفة 150× شراء 150× $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية ادخل دورات مجانية مباشرةً مقابل 100× رهانك، بنسبة RTP تبلغ 96.07%. 10 دورات. كل مرحّل يهبط يجمع كل حزم الإشارة على اللوحة. عند 4 / 8 / 12 مرحّلات تُضاف 10 دورات ويرتفع مضاعف الجمع. أقصى ربح: 10,000× رهانك. $100.00 تأكيد"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Permanent Marker": [
+        "دورات مجانية"
+       ],
+       "Archivo": [
+        "ادخل دورات مجانية مباش",
+        "$100.00",
+        "تأكيد"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "font_ar_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 320.30555555555554,
+      "y": 812.54,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Permanent Marker": [
+        "الرهان",
+        "الرهان الأساسي $1.00",
+        "مرّر لعرض المزيد",
+        "تم"
+       ],
+       "Anton": [
+        "$1.00",
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "الرهان الرهان الأساسي $1.00 $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 مرّر لعرض المزيد تم"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Archivo": [
+        "STATIC SHIFT · اختر بث",
+        "●ON AIR",
+        "●",
+        "الرهان الأساسي",
+        "$1.00",
+        "الاستوديو / 01",
+        "عدّاد المرحّلات يبدأ ف",
+        "10 دورات مجانية",
+        "4 / 8 / 12 مرحّلات: +1",
+        "مضاعف التكلفة",
+        "$100.00",
+        "السطح / 02",
+        "يبدأ الجمع عند ×2",
+        "10 دورات مجانية"
+       ],
+       "Permanent Marker": [
+        "شراء المكافأة",
+        "دورات مجانية",
+        "100×",
+        "×",
+        "شراء 100× $100.00",
+        "دورات مجانية سوبر",
+        "150×",
+        "×",
+        "شراء 150× $150.00"
+       ],
+       "Anton": [
+        "10×",
+        "25×"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · اختر بثّك شراء المكافأة ● ON AIR الرهان الأساسي $1.00 10× الاستوديو / 01 دورات مجانية عدّاد المرحّلات يبدأ فارغًا 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر مضاعف التكلفة 100× شراء 100× $100.00 25× السطح / 02 دورات مجانية سوبر يبدأ الجمع عند ×2 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 مضاعف التكلفة 150× شراء 150× $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية ادخل دورات مجانية مباشرةً مقابل 100× رهانك، بنسبة RTP تبلغ 96.07%. 10 دورات. كل مرحّل يهبط يجمع كل حزم الإشارة على اللوحة. عند 4 / 8 / 12 مرحّلات تُضاف 10 دورات ويرتفع مضاعف الجمع. أقصى ربح: 10,000× رهانك. $100.00 تأكيد"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Permanent Marker": [
+        "دورات مجانية"
+       ],
+       "Archivo": [
+        "ادخل دورات مجانية مباش",
+        "$100.00",
+        "تأكيد"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "font_ar_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25900\n    at eO (http://127.0.0.1:51246/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "list_target",
+     "kind": "eval",
+     "value": {
+      "x": 263.75,
+      "y": 205.675,
+      "text": "$1.00"
+     }
+    },
+    {
+     "name": "list",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Permanent Marker": [
+        "الرهان",
+        "مرّر لعرض المزيد",
+        "تم"
+       ],
+       "Anton": [
+        "$0.10",
+        "$0.20",
+        "$0.50",
+        "$1.00",
+        "$2.00",
+        "$5.00",
+        "$10.00",
+        "$20.00",
+        "$50.00",
+        "$100.00"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "list",
+     "kind": "text",
+     "value": "الرهان $0.10 $0.20 $0.50 $1.00 $2.00 $5.00 $10.00 $20.00 $50.00 $100.00 مرّر لعرض المزيد تم"
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Permanent Marker": [
+        "شراء المكافأة",
+        "دورات مجانية",
+        "شراء 100× $100.00",
+        "دورات مجانية سوبر",
+        "شراء 150× $150.00"
+       ],
+       "Archivo": [
+        "الرهان الأساسي",
+        "$1.00",
+        "10 دورات مجانية",
+        "4 / 8 / 12 مرحّلات: +1",
+        "$100.00",
+        "10 دورات مجانية",
+        "عدّاد المرحّلات يبدأ ع",
+        "$150.00",
+        "RTP: دورات مجانية 96.0"
+       ]
+      }
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× شراء المكافأة الرهان الأساسي $1.00 دورات مجانية 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر شراء 100× $100.00 دورات مجانية سوبر 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 شراء 150× $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح 10,000×"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية ادخل دورات مجانية مباشرةً مقابل 100× رهانك، بنسبة RTP تبلغ 96.07%. 10 دورات. كل مرحّل يهبط يجمع كل حزم الإشارة على اللوحة. عند 4 / 8 / 12 مرحّلات تُضاف 10 دورات ويرتفع مضاعف الجمع. أقصى ربح: 10,000× رهانك. $100.00 تأكيد"
+    },
+    {
+     "name": "confirm_font",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Arial": [
+        "×"
+       ],
+       "Permanent Marker": [
+        "دورات مجانية"
+       ],
+       "Archivo": [
+        "ادخل دورات مجانية مباش",
+        "$100.00",
+        "تأكيد"
+       ]
+      }
+     }
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "font_ar_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1jzj4mq.app.window.fetch (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1:37:12697)\n    at bB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=ar",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=ar"
+   ],
+   "records": [
+    {
+     "name": "err",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Permanent Marker": [
+        "تعذّر الاتصال"
+       ],
+       "Archivo": [
+        "تعذّر على اللعبة الاتص",
+        "إعادة التحميل"
+       ]
+      }
+     }
+    },
+    {
+     "name": "err",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "err",
+     "kind": "text",
+     "value": "تعذّر الاتصال تعذّر على اللعبة الاتصال بالخادم. تحقّق من اتصالك ثم أعد تحميل اللعبة. إعادة التحميل"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "font_ar_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5269)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5295)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5316)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:6437)\n    at http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:347:42861)\n    at set style (http://127.0.0.1:51246/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "root": "\"Permanent Marker\", ",
+      "fams": {
+       "Archivo": [
+        "إعادة",
+        "الوضع",
+        "دورات مجانية سوبر",
+        "الرهان الأساسي",
+        "€5.00",
+        "مضاعف التكلفة",
+        "150x",
+        "إجمالي تكلفة الرهان",
+        "€750.00",
+        "مضاعف الدفع",
+        "1.9x",
+        "إجمالي الربح",
+        "€9.50",
+        "هذه إعادة لجولة رهان س"
+       ],
+       "Permanent Marker": [
+        "إعادة الرهان",
+        "▶ بدء الإعادة"
+       ]
+      }
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "إعادة إعادة الرهان الوضع دورات مجانية سوبر الرهان الأساسي €5.00 مضاعف التكلفة 150x إجمالي تكلفة الرهان €750.00 مضاعف الدفع 1.9x إجمالي الربح €9.50 ▶ بدء الإعادة هذه إعادة لجولة رهان سابقة. لن يتم وضع أي رهانات."
+    }
+   ],
+   "load_ms": 2507
+  }
+ ],
+ "missing": []
+}

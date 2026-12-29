@@ -4,6 +4,8 @@ import { stateUrlDerived } from 'state-shared';
 import { base } from '$app/paths';
 
 import config from './config';
+import { removedLabelsAtLevel } from './chefMeter';
+import { gameText } from './i18nText';
 
 // Pickle Panic ships three math modes: base play and two free-spin buys. The
 // keys here are the math mode names uppercased — stateBet looks them up with
@@ -27,6 +29,28 @@ import config from './config';
 // string properties as far as BetModeData is concerned.
 const pick = (normal: string, socialText: string) =>
 	stateUrlDerived.social() ? socialText : normal;
+
+// The buy menu and its confirm follow the player's language (12-29); English and social keep the sentences below word for
+// word. The two names (Diner Service / Extra Dill) are the same in every language (guideline 225).
+const english = () => stateUrlDerived.lang() === 'en';
+const buyDialog = (key: 'bonus' | 'superbonus') => {
+	const mode = config.betModes[key];
+	return gameText('buyDialog', {
+		title: key === 'bonus' ? MODE_NAMES.BONUS : MODE_NAMES.SUPERBONUS,
+		cost: mode.cost,
+		rtp: rtpOf(key),
+		summary:
+			key === 'bonus'
+				? gameText('buySumBonus', {
+						n: mode.spins,
+						rungs: meter.thresholds.join('\u00a0/\u00a0'),
+						add: meter.spinsAdded,
+						syms: removedLabelsAtLevel(meter.replacements.length),
+					})
+				: gameText('buySumSuper', { n: mode.spins, rung: firstRung, syms: removedLabelsAtLevel(1) }),
+		max: mode.max_win.toLocaleString('en-US'),
+	});
+};
 
 const emptyAssets = {
 	icon: '',
@@ -94,7 +118,7 @@ export const PICKLE_PANIC_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`Buy direct entry into ${config.betModes.bonus.spins} FREE SPINS for ${config.betModes.bonus.cost}× your bet, at ${rtpOf('bonus')} RTP. Every Cook that lands takes every Pickle Jar on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Cooks ${meter.spinsAdded} spins are added and all 10, then J, then Q symbols become Pickle Jars on subsequent spins; collections remain ×1. Maximum win: ${MAX_WIN} your bet.`,
+					!english() ? buyDialog('bonus') : `Buy direct entry into ${config.betModes.bonus.spins} FREE SPINS for ${config.betModes.bonus.cost}× your bet, at ${rtpOf('bonus')} RTP. Every Cook that lands takes every Pickle Jar on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Cooks ${meter.spinsAdded} spins are added and all 10, then J, then Q symbols become Pickle Jars on subsequent spins; collections remain ×1. Maximum win: ${MAX_WIN} your bet.`,
 					`Enter ${config.betModes.bonus.spins} FREE SPINS directly for ${config.betModes.bonus.cost}× your amount, at ${rtpOf('bonus')} RTP. Every Cook that lands takes every Pickle Jar on the board, and at ${meter.thresholds.join(', ').replace(/, (\d+)$/, ' and $1')} Cooks ${meter.spinsAdded} spins are added and all 10, then J, then Q symbols become Pickle Jars on subsequent spins; collections remain ×1. Maximum win: ${MAX_WIN} your amount.`,
 				);
 			},
@@ -105,7 +129,7 @@ export const PICKLE_PANIC_BET_MODE_META: Record<string, BetModeData> = {
 				);
 			},
 			get button() {
-				return pick(`BUY ${config.betModes.bonus.cost}×`, `PLAY ${config.betModes.bonus.cost}×`);
+				return pick(gameText('buyButton', { cost: config.betModes.bonus.cost }), `PLAY ${config.betModes.bonus.cost}×`);
 			},
 			get tickerIdle() {
 				return pick('PLACE YOUR BET', 'READY TO PLAY');
@@ -131,7 +155,7 @@ export const PICKLE_PANIC_BET_MODE_META: Record<string, BetModeData> = {
 			},
 			get dialog() {
 				return pick(
-					`Buy entry into ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your bet, at ${rtpOf('superbonus')} RTP. The Cook meter opens at ${firstRung}, so all 10 symbols are already Pickle Jars from the first spin; collections remain ×1. Maximum win: ${MAX_WIN} your bet.`,
+					!english() ? buyDialog('superbonus') : `Buy entry into ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your bet, at ${rtpOf('superbonus')} RTP. The Cook meter opens at ${firstRung}, so all 10 symbols are already Pickle Jars from the first spin; collections remain ×1. Maximum win: ${MAX_WIN} your bet.`,
 					`Enter ${config.betModes.superbonus.spins} FREE SPINS for ${config.betModes.superbonus.cost}× your amount, at ${rtpOf('superbonus')} RTP. The Cook meter opens at ${firstRung}, so all 10 symbols are already Pickle Jars from the first spin; collections remain ×1. Maximum win: ${MAX_WIN} your amount.`,
 				);
 			},
@@ -142,7 +166,7 @@ export const PICKLE_PANIC_BET_MODE_META: Record<string, BetModeData> = {
 				);
 			},
 			get button() {
-				return pick(`BUY ${config.betModes.superbonus.cost}×`, `PLAY ${config.betModes.superbonus.cost}×`);
+				return pick(gameText('buyButton', { cost: config.betModes.superbonus.cost }), `PLAY ${config.betModes.superbonus.cost}×`);
 			},
 			get tickerIdle() {
 				return pick('PLACE YOUR BET', 'READY TO PLAY');

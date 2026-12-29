@@ -707,7 +707,12 @@
 		return musicBus;
 	};
 
-	async function loadStems(ctx: AudioContext, mode: MusicMode) {
+	// one load per score at a time: the free-spin one is asked for at the trigger (soundStop) and again at its first bar
+	const stemLoads: Partial<Record<MusicMode, ReturnType<typeof readStems>>> = {};
+	const loadStems = (ctx: AudioContext, mode: MusicMode) =>
+		(stemLoads[mode] ??= readStems(ctx, mode).finally(() => delete stemLoads[mode]));
+
+	async function readStems(ctx: AudioContext, mode: MusicMode) {
 		if (stemBuffers[mode]) return stemBuffers[mode]!;
 		const entries = Object.entries(MUSIC[mode].stems);
 		const decoded = await Promise.all(
@@ -1038,6 +1043,11 @@
 		soundStop: ({ name }) => {
 			if (name === 'bgm_main' || name === 'bgm_freespin') {
 				stopBgm();
+				// the trigger: read the free-spin score while the bell rings, so its first bar is there with the scene
+				if (name === 'bgm_main') {
+					const ctx = getAudioCtx();
+					if (ctx) loadStems(ctx, 'freespin').catch(() => {});
+				}
 			} else if (name === 'sfx_bigwin_coinloop') {
 				if (countBedTimer) clearTimeout(countBedTimer);
 				countBedTimer = null;

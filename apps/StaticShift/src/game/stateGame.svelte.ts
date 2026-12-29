@@ -70,6 +70,10 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		initialSymbolState: INITIAL_SYMBOL_STATE,
 		// the stop button cuts a tease short like any other spin
 		getAnticipationIsStoppable: () => true,
+		// cells on screen stay mounted through a spin's strip exchanges (BoardBase is keyed by id; Hairpin Heat
+		// review-1211, ported 12-13; this game's own reel copy reelForSpinning.svelte.ts carries the option;
+		// guard design/check_board_keyed.mjs)
+		keepCellsMounted: true,
 		onReelStopping: () => {
 			// Every reel stops audibly, including split ones — see the note in
 			// onSymbolLand. Gen-2 silenced locked reels because they were a wall of

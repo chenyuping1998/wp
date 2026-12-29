@@ -2,10 +2,9 @@
 
     /Applications/anaconda3/bin/python3 design/check_package.py [stage]
 
-Scaffold state (2026-12-04): the store-art names, the cast folders and the mode
-costs are this game's, but the cast and the buy prices are not decided yet, so
-those lines FAIL on purpose until they are filled in. Never loosen a FAIL to
-get a stage through; fill in the decided value.
+Every value below is this game's (12-05 cast host + captain, 12-04 full maths: base 1,
+ante 1.5, buy_fg 100, buy_bonus 80, buy_fg_deluxe 250). The CAST / MODE_COSTS checks still FAIL if a value is
+set back to None. Never loosen a FAIL to get a stage through; fill in the decided value.
 """
 import hashlib
 import json
@@ -22,11 +21,11 @@ failures = []
 def need(condition, message):
     if not condition: failures.append(message)
 
-# ── undecided at scaffold time: fill these in, do not delete the checks ─────
+# ── decided values (None makes the check FAIL; do not delete the checks) ─────
 # the two live cast rigs under static/assets/castSpine43/<who>/ (MG host, FG captain)
-CAST = None          # e.g. ['host', 'captain'] once the rigs are in the game
-# mode -> cost; base 1 and ante 1.5 are decided, the two buys are set by simulation
-MODE_COSTS = {'base': 1, 'ante': 1.5, 'buy_fg': None, 'buy_bonus': None}
+CAST = ['host', 'captain']   # 12-05: MG host, FG captain (static/assets/castSpine43/<who>/)
+# mode -> cost (the approved maths)
+MODE_COSTS = {'base': 1, 'ante': 1.5, 'buy_fg': 100, 'buy_bonus': 80, 'buy_fg_deluxe': 250}   # 12-06 math v2 (Stone: buys 100 / 80 / deluxe 250; math-sdk publish_files index.json)
 
 need(stage.is_dir(), f'stage {stage} does not exist')
 need((front/'index.html').is_file(), 'frontend/index.html missing')
@@ -40,12 +39,18 @@ else:
         for filename in ['cast.json','cast_atlas.json','cast_atlas.png']:
             need((front/'assets/castSpine43'/who/filename).is_file(), f'{who}/{filename} missing')
 
+# 12-29: the figures of castSet.ts ON play every move from one rig
+for who in re.findall(r'(\w+): true', (APP/'src/game/castSet.ts').read_text().split('ON', 1)[1].split('}', 1)[0]):
+    for filename in ['cast.json','cast_atlas.json','cast_atlas.webp']:
+        need((front/'assets/castSpine'/who/filename).is_file(), f'castSpine/{who}/{filename} missing')
+
 # Files and text left over from the source app (and the app it came from).
 RETIRED_PATH = r'(tunnel|teller|miner|dynamite|pickle|pepper|chef|_inherited|placeholder|playtest|stub(?:-data)?\.js)'
-# 'Yacht Party' / bare 'Yacht' was the working name (renamed Starboard Sweetheart 12-04). Case-sensitive
+# 'Starboard' (any case) is the old title (Starboard Sweetheart 12-04 to 12-10, renamed Ahoy Sweetheart 12-10, G7).
+# 'Yacht Party' / bare 'Yacht' was the working name before that. Case-sensitive
 # and word-bounded, so the internal id YachtParty and the lowercase asset folder yacht/ pass; a
 # capitalised theme word 'Yacht' in player copy would trip it - write it lowercase or reword.
-RETIRED_TEXT = r'TunnelTeller|Tunnel Teller|TUNNEL TELLER|PicklePanic|Pickle Panic|Yacht Party|YACHT PARTY|\bYacht\b|localhost:\d+|stub\.local|mock\.local'
+RETIRED_TEXT = r'TunnelTeller|Tunnel Teller|TUNNEL TELLER|PicklePanic|Pickle Panic|Yacht Party|YACHT PARTY|\bYacht\b|(?i:starboard)|localhost:\d+|stub\.local|mock\.local'
 if front.is_dir():
     for p in front.rglob('*'):
         if not p.is_file(): continue

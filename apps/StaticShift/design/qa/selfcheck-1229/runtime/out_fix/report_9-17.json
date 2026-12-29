@@ -1,0 +1,926 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "buy_scroll_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 512,
+      "y": 547.340625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "buy_scroll_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 0,
+      "buys": [
+       [
+        156,
+        197
+       ],
+       [
+        156,
+        197
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 217,
+      "clientH": 183,
+      "scrollTop": 34,
+      "buys": [
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        163
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "buy_scroll_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 160,
+      "y": 552.1005186357244,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 0,
+      "buys": [
+       [
+        436,
+        486
+       ],
+       [
+        755,
+        805
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 300,
+      "buys": [
+       [
+        136,
+        186
+       ],
+       [
+        455,
+        505
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 356,
+      "buys": [
+       [
+        80,
+        130
+       ],
+       [
+        399,
+        449
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 356,
+      "buys": [
+       [
+        80,
+        130
+       ],
+       [
+        399,
+        449
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 356,
+      "buys": [
+       [
+        80,
+        130
+       ],
+       [
+        399,
+        449
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 356,
+      "buys": [
+       [
+        80,
+        130
+       ],
+       [
+        399,
+        449
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 858,
+      "clientH": 502,
+      "scrollTop": 356,
+      "buys": [
+       [
+        80,
+        130
+       ],
+       [
+        399,
+        449
+       ]
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "fix_confirm_social_1440",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10×",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% ·",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "menu",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1,000,000.00 GC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100,000,000.00 GC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150,000,000.00 GC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "PLAY 100× 100,000,000.00 GC"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       530,
+       586
+      ],
+      "price": [
+       471,
+       502
+      ],
+      "ih": 900,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100,000,000.00 GC CONFIRM"
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "fix_confirm_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       144,
+       188
+      ],
+      "price": [
+       117,
+       132
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "fix_confirm_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 512,
+      "y": 547.340625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       359,
+       415
+      ],
+      "price": [
+       301,
+       331
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "fix_confirm_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 160,
+      "y": 552.1005186357244,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       339,
+       383
+      ],
+      "price": [
+       295,
+       318
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "social_buy_de",
+   "size": "1000x452",
+   "query": "currency=XSC&social=true&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5269)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at eO (",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5295)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at eO (",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:5316)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at eO (",
+    "warning     at Object.draw (http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1720:6437)\n    at http://127.0.0.1:60206/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XSC&social=true&lang=de:1577:25900\n    at eO ("
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1.00 SC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100.00 SC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150.00 SC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "confirm1",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm1",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm1",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100.00 SC CONFIRM"
+    },
+    {
+     "name": "confirm2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm2",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm2",
+     "kind": "text",
+     "value": "× SUPER FREE SPINS Enter 10 FREE SPINS for 150× your amount, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your amount. 150.00 SC CONFIRM"
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

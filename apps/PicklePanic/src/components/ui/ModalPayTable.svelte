@@ -134,7 +134,10 @@
 						<div class="pt-art big"><img src={row.img} alt={row.label} /></div>
 						<div class="pt-special-body">
 							<span class="pt-tag" class:red={row.name !== 'P'}>{specialTag(row.name)}</span>
-							<h4>{row.label.replace(/ — .*/, '')}</h4>
+							<!-- inline like the rules' h3s: the platform skin's popup-heading colour (Modals.svelte, from the dark
+							     panels before 12-09) is !important and out-specifies the class rule, which left these names
+							     cream on cream paper (found in the 12-21 package shots) -->
+							<h4 style="color: #20231d !important">{row.label.replace(/ — .*/, '')}</h4>
 							<p>{specialText(row.name)}</p>
 						</div>
 					</article>
@@ -146,7 +149,7 @@
 				{#each premiums as row, i (row.name)}
 					<article class="pt-card" style="animation-delay: {180 + i * 50}ms">
 						<div class="pt-art"><img src={row.img} alt={row.label} /></div>
-						<h4>{row.label}</h4>
+						<h4 style="color: #20231d !important">{row.label}</h4>
 						<ul class="pt-pays">
 							{#each row.pays as pay (pay.count)}
 								<li><span class="n">{pay.count}</span><span class="x">&times;</span><span class="v">{pay.value}</span></li>
@@ -323,6 +326,8 @@
 		padding: 0.8rem 1rem;
 		background: $paper2;
 	}
+	/* three cards on two columns: the last one takes the whole row instead of leaving a hole beside it */
+	.pt-special:last-child:nth-child(odd) { grid-column: 1 / -1; }
 	.pt-special-body {
 		display: flex;
 		flex-direction: column;

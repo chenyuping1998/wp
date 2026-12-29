@@ -17,7 +17,7 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const configs = path.resolve(appRoot, '../../../math-sdk/games/YachtParty/library/configs');
 const types = new Set();
 // this game's modes (EVENTS.md); a missing file fails: never fall back to another game's maths
-for (const mode of ['base', 'ante', 'buy_fg', 'buy_bonus']) {
+for (const mode of ['base', 'ante', 'buy_fg', 'buy_bonus', 'buy_fg_deluxe']) {
 	const file = path.join(configs, `event_config_${mode}.json`);
 	if (!fs.existsSync(file)) {
 		console.error(`missing ${file} (the YachtParty maths has not been generated yet)`);
@@ -29,12 +29,15 @@ for (const mode of ['base', 'ante', 'buy_fg', 'buy_bonus']) {
 const dev = path.join(appRoot, 'src/dev/devBooks.json');
 const books = [];
 if (fs.existsSync(dev)) for (const [name, book] of Object.entries(JSON.parse(fs.readFileSync(dev, 'utf8')))) books.push({ where: `devBooks ${name}`, book });
+// the hand-made QA books (src/dev/devBooksExtra.json, dev server only) are held to the same contract
+const devExtra = path.join(appRoot, 'src/dev/devBooksExtra.json');
+if (fs.existsSync(devExtra)) for (const [name, book] of Object.entries(JSON.parse(fs.readFileSync(devExtra, 'utf8')))) books.push({ where: `devBooksExtra ${name}`, book });
 const publish = path.resolve(configs, '../publish_files');
 // Full-run books are 100k/50k per mode (up to ~90 KB each parsed): stream them and keep the first
 // BOOKS_PER_MODE per mode (env CHECK_BOOKS_PER_MODE, default 5000) so this stays well under 1 GB on the
 // 8 GB Mac. Every published book is checked against EVENTS.md by math-sdk's design/check_books.py.
 const perMode = Number(process.env.CHECK_BOOKS_PER_MODE || 5000);
-for (const mode of ['base', 'ante', 'buy_fg', 'buy_bonus']) {
+for (const mode of ['base', 'ante', 'buy_fg', 'buy_bonus', 'buy_fg_deluxe']) {
 	const file = path.join(publish, `books_${mode}.jsonl.zst`);
 	if (!fs.existsSync(file)) continue;
 	const input = fs.createReadStream(file);

@@ -1,7 +1,7 @@
 /**
- * Optical centring for pixi Text (Tunnel Teller 2026-12-02, Stone: 「翻出的倍數沒有置中」「這個數字也沒置中」).
+ * Optical centring for pixi Text (from the source app 2026-12-02, Stone: 「翻出的倍數沒有置中」「這個數字也沒置中」).
  *
- * `anchor={0.5}` centres the font's LINE BOX, not the ink: Anton's line box carries a deep
+ * `anchor={0.5}` centres the font's LINE BOX, not the ink: a display face's line box carries a deep
  * descent and an accent zone above the caps, so a figure at anchor 0.5 sits a few px off the
  * point it was meant for, and every plate had been tuned by eye with hand offsets on top
  * (`y={C * 0.08}` on the BONUS coins put the figure on the coin's lower rim).
@@ -11,10 +11,6 @@
  *   w, h   the ink box (stroke included)
  * Measured with the same baseline pixi's CanvasTextSystem uses
  * (strokeWidth / 2 + ascent + (lineHeight - fontSize) / 2) and the 2D canvas's actual glyph bounds.
- *
- * `PLATE_FIELDS` are the clean fields measured on the art (new-games/tunnel-teller/
- * revision-1202-cast-numbers/tools/measure_fields.py), as fractions of the sprite's drawn size,
- * centre relative to the sprite centre.
  */
 import { CanvasTextMetrics, TextStyle, fontStringFromTextStyle, type TextStyleOptions } from 'pixi.js';
 
@@ -54,14 +50,3 @@ export const ink = (text: string, options: TextStyleOptions): Ink => {
 /** scale that keeps an ink box inside w x h (never enlarges) */
 export const fitInk = (i: Ink, w: number, h: number) => Math.min(1, w / Math.max(1, i.w), h / Math.max(1, i.h));
 
-/** clean fields on the art: centre (cx, cy) and size (w, h) as fractions of the sprite's drawn width / height */
-export const PLATE_FIELDS = {
-	/** base-game prize ore: the cream label inside the gold coin */
-	orePrize: { cx: 0, cy: -0.019, w: 0.56, h: 0.42 },
-	/** gold-nugget WILD: the blank banner across the bottom of the coin */
-	wildBanner: { cx: -0.008, cy: 0.367, w: 0.42, h: 0.111 },
-	/** dynamite scatter: the red ribbon's flat middle */
-	scatterRibbon: { cx: 0, cy: 0.25, w: 0.5, h: 0.14 },
-	/** BONUS lower coins (bronze / silver / gold): the cream label */
-	bonusCoin: { cx: 0, cy: -0.014, w: 0.54, h: 0.385 },
-} as const;

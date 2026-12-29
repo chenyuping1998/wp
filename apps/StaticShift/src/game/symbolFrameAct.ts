@@ -39,6 +39,12 @@ export const WIN_ACT_HOLDS: Record<string, readonly number[]> = {
  W: [5, 5, 6, 21, 8, 9],
  S: [7, 5, 6, 17, 9, 8],
  P: [5, 4, 5, 16, 7, 9],
+ // the lows (2026-12-06): a win-only act, no idle drawings (their IDLE_SPECS stay code moves)
+ L1: [5, 4, 5, 14, 7, 7],
+ L2: [5, 4, 5, 14, 7, 7],
+ L3: [5, 4, 5, 14, 7, 7],
+ L4: [5, 4, 5, 14, 7, 7],
+ L5: [5, 4, 5, 14, 7, 7],
 };
 const holdsOf = (name: string, win = false) => win ? WIN_ACT_HOLDS[name] : FRAME_ACTS[name]?.holds;
 const six = (sym: string) => [2, 3, 4, 5, 6, 7].map((n) => `gb${sym}f${n}Sub`);
@@ -52,6 +58,13 @@ export const FRAME_ACTS: Record<string, Spec> = {
 	W: act('W', 0.05), // relay mast: the beacon flares, the dishes swing, the waves pulse out
 	P: act('P', 0.05), // Signal Pack: the handle hops, the antenna and cable whip
 	S: act('S', 0.05), // tape deck: hits PLAY, the deck bucks and the reels kick round
+	// LOW cards (2026-12-06, Stone 「擷取前面新上線的那幾款的優點」: the approved Sumo Monkey and Tunnel Teller have
+	// hand-drawn low wins). Played on a WIN only (design/圖騰逐格_20261206_小圖/process_lows.py).
+	L1: act('L1', 0.04), // coffee mug: squashes, hops and sloshes, splashes at the peak, settles with a drip
+	L2: act('L2', 0.04), // headphones: the cups pump wide on the beat, glow cream at the peak
+	L3: act('L3', 0.04), // microphone: tipped by the "one, two", rings back upright
+	L4: act('L4', 0.04), // cassette: jolts, the reels spin, it bucks up at the peak
+	L5: act('L5', 0.04), // sneaker: stomps, the laces whip, kicks up at the peak
 };
 
 const sum = (a: readonly number[], n = a.length) => a.slice(0, n).reduce((x, y) => x + y, 0);

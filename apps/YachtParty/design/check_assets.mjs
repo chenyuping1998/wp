@@ -13,21 +13,23 @@ let missing = 0;
 let checked = 0;
 let badTypes = 0;
 
-// HTML rule/buy surfaces also load placeholder art directly from
-// static/assets/tunnel (art('ttX') / assets/tunnel/ttX.png), outside the Pixi
-// registry: every such file must exist.
+// HTML rule/buy surfaces also load art directly from static/assets/yacht (art('ypX') /
+// assets/yacht/ypX.png), outside the Pixi registry: every such file must exist. (The source's
+// static/assets/tunnel folder is gone since 12-06; a reference to it fails the path check below.)
 const srcRoot = path.join(appRoot, 'src');
 const scan = (dir) => fs.readdirSync(dir, {withFileTypes:true}).flatMap(e =>
 	e.isDirectory() ? scan(path.join(dir,e.name)) : /\.svelte$/.test(e.name) ? [path.join(dir,e.name)] : []);
 for (const file of scan(srcRoot)) {
 	const text = fs.readFileSync(file,'utf8');
-	if (!text.includes('assets/tunnel')) continue;
-	for (const m of text.matchAll(/art\(\s*'(tt[A-Za-z0-9]+)'\s*\)|['"](tt[A-Z][A-Za-z0-9]*)['"]/g)) {
-		const key = m[1] ?? m[2];
-		checked++;
-		if (fs.existsSync(path.join(appRoot, 'static/assets/tunnel', `${key}.png`))) continue;
-		console.log(`  !! missing HTML art: ${path.relative(appRoot,file)} -> static/assets/tunnel/${key}.png`);
-		missing++;
+	for (const [dir, pre] of [['yacht', 'yp']]) {
+		if (!text.includes(`assets/${dir}`)) continue;
+		for (const m of text.matchAll(new RegExp(`art\\(\\s*'(${pre}[A-Za-z0-9]+)'\\s*\\)|['"](${pre}[A-Z][A-Za-z0-9]*)['"]`, 'g'))) {
+			const key = m[1] ?? m[2];
+			checked++;
+			if (fs.existsSync(path.join(appRoot, `static/assets/${dir}`, `${key}.png`))) continue;
+			console.log(`  !! missing HTML art: ${path.relative(appRoot,file)} -> static/assets/${dir}/${key}.png`);
+			missing++;
+		}
 	}
 }
 

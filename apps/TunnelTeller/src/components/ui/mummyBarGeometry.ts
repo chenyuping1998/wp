@@ -21,7 +21,12 @@ export const WIDE = {
 	MID: Y(969),
 	MENU_X: 264,
 	BAL_X: 324,
-	BETBOX: { x: 934, y: Y(914), w: 164, h: 110, r: 8 },
+	// 12-07 (Poor bet UI bar): WIN always shows, centred in the span between BALANCE and BET; its
+	// left edge (relative to BAL_X) unless BALANCE runs past it. Captions 30 / 36 (CAPTION).
+	WIN_X: 300,
+	CAPTION: 30,
+	CAPTION_Y: -27,
+	BETBOX: { x: 920, y: Y(914), w: 196, h: 110, r: 8 }, // 12-07: 196 wide (was 934 / 164) for EINSATZ / APUESTA
 	CHEV_X: 1152,
 	SPIN: { x: 1314, y: Y(969), r: 96 },
 	AUTO: { x: 1462, y: Y(926) },
@@ -33,12 +38,17 @@ export const WIDE = {
 export const PORTRAIT = {
 	W: 1040,
 	BUY: { x: 30, y: -386, w: 156, h: 154, r: 20 },
-	PANEL: { x: 0, y: -156, w: 1040, h: 132, r: 16 },
+	// 12-22: 144 tall (was 132): upright the captions' caps stood on the timber rail's lower edge
+	PANEL: { x: 0, y: -162, w: 1040, h: 144, r: 16 },
+	CAPTION_Y: -25,
 	MID: -90,
 	MENU_X: 62,
 	BAL_X: 120,
-	BETBOX: { x: 636, y: -146, w: 164, h: 110, r: 8 },
-	CHEV_X: 860,
+	WIN_X: 290,
+	CAPTION: 36,
+	// 12-07: 36 px captions need a wider BET box (APUESTA / EINSATZ)
+	BETBOX: { x: 612, y: -146, w: 204, h: 110, r: 8 },
+	CHEV_X: 876,
 	SPIN: { x: 520, y: -309, r: 122 },
 	AUTO: { x: 800, y: -309 },
 	TURBO: { x: 952, y: -309 },

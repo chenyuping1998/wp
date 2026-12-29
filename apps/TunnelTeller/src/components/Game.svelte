@@ -18,6 +18,7 @@
 	import { useClock, clock } from '../game/clock.svelte';
 	import { fx } from '../game/stateFx.svelte';
 	import { bigWinShake } from '../game/bigWinFx';
+	import { vaultPullBack } from '../game/transitionCamera';
 	import { kickOffset } from '../game/impact';
 	import EntryReveal from './EntryReveal.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
@@ -26,7 +27,6 @@
 	import Background from './Background.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import Cast from './Cast.svelte';
-	import BoardFrame from './BoardFrame.svelte';
 	import Board from './Board.svelte';
 	import BoardContainer from './BoardContainer.svelte';
 	import WinLines from './WinLines.svelte';
@@ -36,7 +36,7 @@
 	import BigWin from './BigWin.svelte';
 	import Banner from './Banner.svelte';
 	import Transition from './Transition.svelte';
-	import { hangingLogo } from '../game/logoSign';
+	import { hangingLogo, cornerLogoScale, LOGO_W, LOGO_H } from '../game/logoSign';
 	import LogoSprite from './LogoSprite.svelte';
 
 	const context = getContext();
@@ -47,6 +47,13 @@
 	// layer with the same numbers.
 	const canvasNow = $derived(context.stateLayoutDerived.canvasSizes());
 	const shake = $derived(bigWinShake(fx.bigWin, clock.now, canvasNow));
+	// 12-14: into the BONUS the stage itself is under the transition's pull-back camera (transitionCamera.ts)
+	const pull = $derived(vaultPullBack(fx.transition, clock.now, canvasNow));
+	const stage = $derived(
+		pull
+			? { pivot: { x: pull.x, y: pull.y }, x: pull.x + shake.x, y: pull.y + shake.y, scale: (1 + shake.k) * pull.z }
+			: { pivot: { x: canvasNow.width / 2, y: canvasNow.height / 2 }, x: canvasNow.width / 2 + shake.x, y: canvasNow.height / 2 + shake.y, scale: 1 + shake.k },
+	);
 	// in portrait the miner stands behind the housing's top beam and is clipped at it: he takes the
 	// housing's kick with it (impact.ts), so no cut line opens above the beam
 	const castKick = $derived(context.stateGame.scene === 'basegame' && context.stateLayoutDerived.layoutType() === 'portrait' ? kickOffset(clock.now) : 0);
@@ -60,27 +67,9 @@
 		context.stateLayout.showLoadingScreen = true;
 	});
 
-	// Top-right logo, sized to the room beside or above the board housing and
-	// hidden below 40% so it never covers symbols (Deadwood review 2026-10-04).
-	const LOGO_W = 220;
-	const LOGO_H = LOGO_W * 0.375;
-	const LOGO_INSET = 20;
-	const FRAME_SCALE = 1.1;
 	const portraitBonus = $derived(context.stateGame.scene === 'freegame' && context.stateLayoutDerived.layoutType() === 'portrait');
 	const portraitBonusLogoWidth = $derived(Math.min(200, context.stateLayoutDerived.canvasSizes().width * 0.47));
-	const logoScale = $derived.by(() => {
-		const canvas = context.stateLayoutDerived.canvasSizes();
-		const main = context.stateLayoutDerived.mainLayout();
-		const board = context.stateGameDerived.boardLayout();
-		const halfW = (board.width * board.scale * FRAME_SCALE) / 2;
-		const halfH = (board.height * board.scale * FRAME_SCALE) / 2;
-		const right = main.x + (board.x + halfW - main.width * main.anchor) * main.scale;
-		const top = main.y + (board.y - halfH - main.height * main.anchor) * main.scale;
-		const besideW = canvas.width - LOGO_INSET - right - 6;
-		const above = top - 6;
-		const s = Math.min(1, Math.max(besideW / LOGO_W, above / LOGO_H));
-		return s < 0.4 ? 0 : s;
-	});
+	const logoScale = $derived(cornerLogoScale(context));
 
 	context.eventEmitter.subscribeOnMount({
 		buyBonusConfirm: () => {
@@ -94,7 +83,7 @@
 	<EnableGameActor />
 	<EnablePixiExtension />
 
-	<Container pivot={{ x: canvasNow.width / 2, y: canvasNow.height / 2 }} x={canvasNow.width / 2 + shake.x} y={canvasNow.height / 2 + shake.y} scale={1 + shake.k}>
+	<Container pivot={stage.pivot} x={stage.x} y={stage.y} scale={stage.scale}>
 		<Background />
 	</Container>
 
@@ -105,22 +94,19 @@
 		<Sound />
 
 		<!-- the stage: shaken by a big win's tiers (the bar and the overlays are not) -->
-		<Container pivot={{ x: canvasNow.width / 2, y: canvasNow.height / 2 }} x={canvasNow.width / 2 + shake.x} y={canvasNow.height / 2 + shake.y} scale={1 + shake.k}>
+		<Container pivot={stage.pivot} x={stage.x} y={stage.y} scale={stage.scale}>
 		<MainContainer>
-			<!-- the cast first: in portrait it stands behind the housing's top beam -->
+			<!-- the cast first: in portrait it stands behind the housing's top beam (BoardFrame, in Board.svelte) -->
 			<Container y={castKick}>
 				<Cast />
 			</Container>
-			{#if context.stateGame.scene === 'basegame'}
-				<BoardFrame />
-			{/if}
 		</MainContainer>
 
 		<MainContainer>
 			{#if context.stateGame.scene === 'basegame'}
 				<Board />
 				<BoardContainer>
-					<WinLines />
+					<WinLines part="top" />
 					<FxLayer space="base" />
 				</BoardContainer>
 			{:else}

@@ -1,0 +1,6 @@
+{
+ "stub": "/Users/stone/stake-engine/dist/staticshift-playtest",
+ "ui_steps": "design/ui_shots.json",
+ "source_names": "GoBanandit,Banandit,GoBoomana,Boomana",
+ "feedback_args": "--turbo .814,.932 --plus .6887,.8967 --minus .566,.8967 --buy .21,.416"
+}

@@ -32,6 +32,8 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 		}
 	} catch (error) {
 		onError();
+		// a refused purchase never reaches endGame: back to the mode it was made from
+		stateBetDerived.leaveBuyMode();
 		stateBet.autoSpinsCounter = 0;
 		stateModal.modal = { name: 'error', error };
 		console.error(error);
@@ -143,7 +145,16 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		// balance cannot cover, whatever started the round (bet button, space
 		// hold, autoplay, feature buy). The bet machine's onError ends the round
 		// before onNewGameStart has moved a reel. Stake review 2026-10-15.
-		if (!stateBetDerived.isBetCostAvailable()) {
+		//
+		// The cost is the mode's FULL price. isBetCostAvailable() prices a 'buy'
+		// mode at 1× (betCost() is also the bar's stake readout, which must not
+		// jump to 100× after a buy), so on its own it let a 100× buy through on a
+		// balance that covered only the stake: Static Shift self-check 2026-12-17
+		// [222], buy confirm + Shift+↑ at bal 120 sent BONUS 2,000,000.
+		const playCost = stateBet.betAmount * (stateBetDerived.activeBetMode()?.costMultiplier ?? 1);
+		// Half a millionth of slack: 1.1 x 100 is 110.00000000000001 and must pass with exactly 110 left.
+		if (!stateBetDerived.isBetCostAvailable() || playCost > stateBet.balanceAmount + 5e-7) {
+			stateBetDerived.leaveBuyMode();
 			stateBet.autoSpinsCounter = 0;
 			stateBet.isSpaceHold = false;
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
@@ -214,6 +225,8 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 				const betType = getBetType({ bet: targetBet });
 				await BET_TYPE_METHODS_MAP[betType].endGame();
 			}
+			// a bought round is over: back to the mode it was bought from. Replays keep theirs, the URL sets it.
+			if (!stateUrlDerived.replay()) stateBetDerived.leaveBuyMode();
 		},
 	);
 

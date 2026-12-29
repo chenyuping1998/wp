@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
+	import { stateModal } from 'state-shared';
 
 	type Props = {
 		// minimum time the loader stays on screen before fading out
@@ -11,6 +12,14 @@
 	const props: Props = $props();
 
 	let show = $state(true);
+	/** 12-10 (self-check R3, Engine [274]): with a dead rgs_url the error notice opens within ms of launch, and this card
+	 *  (z-index 999, 1.6 s + 0.4 s fade) covered it for its first ~2 s. An error notice ends the card at once, with no
+	 *  fade: the outer {#if} below drops it without running the inner block's local transition. A normal launch never
+	 *  opens one, so it looks exactly as before. Latched: the card never comes back. */
+	let errored = $state(false);
+	$effect.pre(() => {
+		if (stateModal.modal?.name === 'error') errored = true;
+	});
 
 	onMount(() => {
 		const id = setTimeout(() => {
@@ -21,7 +30,7 @@
 	});
 </script>
 
-{#if show}
+{#if !errored}{#if show}
 	<div class="wp-loader" transition:fade={{ duration: 400 }}>
 		<div class="wp-loader-inner">
 			<div class="wp-star-wrap" aria-label="Silverstars 777 star">
@@ -42,7 +51,7 @@
 			</div>
 		</div>
 	</div>
-{/if}
+{/if}{/if}
 
 <style>
 	/* Vendor logo must render identically to the WildParty build. WildParty
@@ -67,7 +76,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.85rem;
-		font-family: 'Archivo', Arial, Helvetica, sans-serif;
+		font-family: 'Josefin Sans', Arial, Helvetica, sans-serif;
 	}
 
 	.wp-star-wrap {
@@ -87,7 +96,7 @@
 		font-size: 18px;
 		font-weight: 900;
 		letter-spacing: 0;
-		font-family: 'Archivo', Arial, Helvetica, sans-serif;
+		font-family: 'Josefin Sans', Arial, Helvetica, sans-serif;
 	}
 
 	.wp-title {

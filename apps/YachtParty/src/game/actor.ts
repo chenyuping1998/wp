@@ -7,7 +7,7 @@ import type { Bet } from './typesBookEvent';
 import { stateXstateDerived } from './stateXstate';
 import { playBet, convertTorResumableBet, stopWinLineReplay, lastRevealBoard } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
-import { markSpinPressed, handRestAt } from './bookEventHandlerMap';
+import { markSpinPressed, handRestAt, releaseCharge } from './bookEventHandlerMap';
 import { TIMING, paced, ms } from './refTiming';
 import config from './config';
 import type { RawSymbol } from './types';
@@ -40,7 +40,10 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			paddingBoard: config.paddingReels.basegame as RawSymbol[][],
 		});
 	},
-	onNewGameError: () => stateGameDerived.enhancedBoard.settle(),
+	onNewGameError: () => {
+		releaseCharge();
+		stateGameDerived.enhancedBoard.settle();
+	},
 	onPlayGame: async (bet) => {
 		await playBet(bet);
 	},

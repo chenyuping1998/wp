@@ -17,120 +17,120 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_miner_point_m_rest_f2",
-					"ax": 0.53709,
-					"ay": 0.99645,
+					"ax": 0.51344,
+					"ay": 0.99573,
 					"scale": 2.0,
-					"left": -385.0,
-					"right": 332.0,
-					"top": -1397.0
+					"left": -377.0,
+					"right": 358.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_miner_point_f2",
-					"ax": 0.51965,
-					"ay": 0.99431,
-					"scale": 2.00254,
-					"left": -404.0,
-					"right": 373.0,
-					"top": -1393.0
+					"ax": 0.52934,
+					"ay": 0.99576,
+					"scale": 1.9974,
+					"left": -401.0,
+					"right": 357.0,
+					"top": -1403.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f2_f3",
-					"ax": 0.58303,
-					"ay": 0.99645,
-					"scale": 2.00246,
-					"left": -469.0,
-					"right": 335.0,
-					"top": -1396.0
+					"ax": 0.56971,
+					"ay": 0.99575,
+					"scale": 2.0,
+					"left": -470.0,
+					"right": 354.0,
+					"top": -1402.0
 				},
 				{
 					"key": "tt43d_miner_point_f3",
-					"ax": 0.59453,
-					"ay": 0.99575,
-					"scale": 2.00238,
-					"left": -495.0,
-					"right": 335.0,
-					"top": -1400.0
+					"ax": 0.58186,
+					"ay": 0.99578,
+					"scale": 2.00236,
+					"left": -490.0,
+					"right": 351.0,
+					"top": -1411.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f3_f4",
-					"ax": 0.62149,
-					"ay": 0.99646,
-					"scale": 1.99756,
-					"left": -505.0,
-					"right": 305.0,
-					"top": -1400.0
+					"ax": 0.59033,
+					"ay": 0.99578,
+					"scale": 2.0023,
+					"left": -508.0,
+					"right": 351.0,
+					"top": -1411.0
 				},
 				{
 					"key": "tt43d_miner_point_f4",
-					"ax": 0.64178,
-					"ay": 0.99575,
-					"scale": 1.99798,
-					"left": -630.0,
-					"right": 349.0,
-					"top": -1399.0
+					"ax": 0.64113,
+					"ay": 0.99577,
+					"scale": 2.0,
+					"left": -631.0,
+					"right": 351.0,
+					"top": -1409.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f4_f5",
-					"ax": 0.6517,
-					"ay": 0.99645,
-					"scale": 2.00219,
-					"left": -589.0,
-					"right": 313.0,
-					"top": -1397.0
+					"ax": 0.63312,
+					"ay": 0.99578,
+					"scale": 2.0,
+					"left": -580.0,
+					"right": 334.0,
+					"top": -1411.0
 				},
 				{
 					"key": "tt43d_miner_point_f5",
-					"ax": 0.63136,
-					"ay": 0.99503,
-					"scale": 2.0,
-					"left": -614.0,
-					"right": 356.0,
-					"top": -1395.0
+					"ax": 0.64942,
+					"ay": 0.99576,
+					"scale": 1.99789,
+					"left": -610.0,
+					"right": 328.0,
+					"top": -1402.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f5_f6",
-					"ax": 0.64209,
-					"ay": 0.99644,
-					"scale": 2.0,
-					"left": -596.0,
-					"right": 330.0,
-					"top": -1393.0
+					"ax": 0.63636,
+					"ay": 0.99576,
+					"scale": 1.99786,
+					"left": -590.0,
+					"right": 335.0,
+					"top": -1403.0
 				},
 				{
 					"key": "tt43d_miner_point_f6",
-					"ax": 0.66525,
-					"ay": 0.99493,
-					"scale": 2.00213,
-					"left": -620.0,
-					"right": 310.0,
-					"top": -1368.0
+					"ax": 0.62959,
+					"ay": 0.99567,
+					"scale": 2.0,
+					"left": -612.0,
+					"right": 358.0,
+					"top": -1375.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f6_f7",
-					"ax": 0.63556,
-					"ay": 0.99639,
-					"scale": 2.00253,
-					"left": -498.0,
-					"right": 285.0,
-					"top": -1373.0
+					"ax": 0.56683,
+					"ay": 0.99567,
+					"scale": 2.0,
+					"left": -470.0,
+					"right": 358.0,
+					"top": -1376.0
 				},
 				{
 					"key": "tt43d_miner_point_f7",
-					"ax": 0.52611,
-					"ay": 0.99503,
+					"ax": 0.52237,
+					"ay": 0.99577,
 					"scale": 2.0,
-					"left": -398.0,
+					"left": -393.0,
 					"right": 358.0,
-					"top": -1397.0
+					"top": -1408.0
 				},
 				{
 					"key": "tt43d_miner_point_m_f7_rest",
-					"ax": 0.56023,
-					"ay": 0.99646,
-					"scale": 2.00291,
-					"left": -381.0,
-					"right": 298.0,
-					"top": -1402.0
+					"ax": 0.50477,
+					"ay": 0.99578,
+					"scale": 2.00273,
+					"left": -365.0,
+					"right": 359.0,
+					"top": -1410.0
 				},
 				{
 					"key": "tt43d_miner_rest",
@@ -174,120 +174,120 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_miner_shrug_m_rest_f2",
-					"ax": 0.51549,
-					"ay": 0.99645,
+					"ax": 0.50845,
+					"ay": 0.99573,
 					"scale": 2.0,
-					"left": -360.0,
-					"right": 339.0,
-					"top": -1398.0
+					"left": -356.0,
+					"right": 345.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_miner_shrug_f2",
-					"ax": 0.52513,
-					"ay": 0.99573,
-					"scale": 2.0,
-					"left": -392.0,
-					"right": 353.0,
-					"top": -1394.0
+					"ax": 0.50598,
+					"ay": 0.99576,
+					"scale": 2.00266,
+					"left": -376.0,
+					"right": 367.0,
+					"top": -1404.0
 				},
 				{
 					"key": "tt43d_miner_shrug_m_f2_f3",
-					"ax": 0.49246,
-					"ay": 0.99643,
-					"scale": 2.0,
-					"left": -388.0,
-					"right": 398.0,
-					"top": -1391.0
+					"ax": 0.46816,
+					"ay": 0.99576,
+					"scale": 2.0025,
+					"left": -370.0,
+					"right": 421.0,
+					"top": -1403.0
 				},
 				{
 					"key": "tt43d_miner_shrug_f3",
-					"ax": 0.43341,
-					"ay": 0.99571,
+					"ax": 0.42389,
+					"ay": 0.99576,
 					"scale": 2.0,
-					"left": -365.0,
-					"right": 479.0,
-					"top": -1389.0
+					"left": -357.0,
+					"right": 487.0,
+					"top": -1403.0
 				},
 				{
 					"key": "tt43d_miner_shrug_m_f3_f4",
-					"ax": 0.45558,
-					"ay": 0.99643,
+					"ax": 0.44749,
+					"ay": 0.99576,
 					"scale": 2.0,
-					"left": -395.0,
-					"right": 472.0,
-					"top": -1389.0
+					"left": -387.0,
+					"right": 480.0,
+					"top": -1405.0
 				},
 				{
 					"key": "tt43d_miner_shrug_f4",
-					"ax": 0.48222,
+					"ax": 0.47202,
 					"ay": 0.99572,
-					"scale": 2.0,
-					"left": -455.0,
-					"right": 490.0,
-					"top": -1391.0
+					"scale": 1.99789,
+					"left": -442.0,
+					"right": 496.0,
+					"top": -1392.0
 				},
 				{
 					"key": "tt43d_miner_shrug_m_f4_f5",
-					"ax": 0.48089,
-					"ay": 0.99643,
+					"ax": 0.47323,
+					"ay": 0.99572,
 					"scale": 2.0,
-					"left": -449.0,
-					"right": 484.0,
-					"top": -1391.0
+					"left": -438.0,
+					"right": 487.0,
+					"top": -1392.0
 				},
 				{
 					"key": "tt43d_miner_shrug_f5",
-					"ax": 0.49483,
-					"ay": 0.99643,
-					"scale": 2.0,
-					"left": -474.0,
-					"right": 484.0,
-					"top": -1391.0
+					"ax": 0.47678,
+					"ay": 0.99573,
+					"scale": 2.00207,
+					"left": -457.0,
+					"right": 503.0,
+					"top": -1395.0
 				},
 				{
 					"key": "tt43d_miner_shrug_m_f5_f6",
-					"ax": 0.47357,
-					"ay": 0.99643,
-					"scale": 1.99784,
-					"left": -434.0,
-					"right": 482.0,
+					"ax": 0.4697,
+					"ay": 0.99572,
+					"scale": 2.0,
+					"left": -430.0,
+					"right": 485.0,
 					"top": -1390.0
 				},
 				{
 					"key": "tt43d_miner_shrug_f6",
-					"ax": 0.46689,
-					"ay": 0.99571,
-					"scale": 2.0,
-					"left": -417.0,
-					"right": 478.0,
-					"top": -1385.0
+					"ax": 0.44751,
+					"ay": 0.99573,
+					"scale": 2.00221,
+					"left": -400.0,
+					"right": 495.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_miner_shrug_m_f6_f7",
-					"ax": 0.51826,
-					"ay": 0.99643,
-					"scale": 2.0,
-					"left": -363.0,
-					"right": 337.0,
-					"top": -1390.0
-				},
-				{
-					"key": "tt43d_miner_shrug_f7",
-					"ax": 0.55278,
-					"ay": 0.99644,
-					"scale": 2.0,
-					"left": -392.0,
-					"right": 316.0,
+					"ax": 0.5134,
+					"ay": 0.99573,
+					"scale": 2.00282,
+					"left": -359.0,
+					"right": 340.0,
 					"top": -1394.0
 				},
 				{
+					"key": "tt43d_miner_shrug_f7",
+					"ax": 0.54533,
+					"ay": 0.99577,
+					"scale": 2.00279,
+					"left": -387.0,
+					"right": 321.0,
+					"top": -1406.0
+				},
+				{
 					"key": "tt43d_miner_shrug_m_f7_rest",
-					"ax": 0.53161,
-					"ay": 0.99644,
-					"scale": 2.0,
-					"left": -366.0,
-					"right": 322.0,
-					"top": -1393.0
+					"ax": 0.52941,
+					"ay": 0.99577,
+					"scale": 2.00287,
+					"left": -364.0,
+					"right": 323.0,
+					"top": -1409.0
 				},
 				{
 					"key": "tt43d_miner_rest",
@@ -331,93 +331,93 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_miner_raise_m_rest_f2",
-					"ax": 0.53156,
-					"ay": 0.99644,
-					"scale": 2.00281,
-					"left": -375.0,
-					"right": 328.0,
-					"top": -1397.0
+					"ax": 0.51541,
+					"ay": 0.99571,
+					"scale": 2.0,
+					"left": -363.0,
+					"right": 341.0,
+					"top": -1390.0
 				},
 				{
 					"key": "tt43d_miner_raise_f2",
-					"ax": 0.51449,
-					"ay": 0.99558,
+					"ax": 0.52882,
+					"ay": 0.9957,
 					"scale": 2.0,
-					"left": -350.0,
-					"right": 330.0,
-					"top": -1348.0
+					"left": -362.0,
+					"right": 323.0,
+					"top": -1383.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f2_f3",
-					"ax": 0.51814,
-					"ay": 0.99632,
-					"scale": 2.00291,
-					"left": -352.0,
+					"ax": 0.52983,
+					"ay": 0.99569,
+					"scale": 2.0,
+					"left": -368.0,
 					"right": 326.0,
-					"top": -1347.0
+					"top": -1380.0
 				},
 				{
 					"key": "tt43d_miner_raise_f3",
-					"ax": 0.55108,
-					"ay": 0.99557,
-					"scale": 1.99713,
-					"left": -377.0,
-					"right": 306.0,
-					"top": -1341.0
+					"ax": 0.53912,
+					"ay": 0.99563,
+					"scale": 1.99716,
+					"left": -374.0,
+					"right": 319.0,
+					"top": -1360.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f3_f4",
-					"ax": 0.5377,
-					"ay": 0.9963,
-					"scale": 1.99716,
-					"left": -373.0,
-					"right": 320.0,
-					"top": -1340.0
+					"ax": 0.51762,
+					"ay": 0.99562,
+					"scale": 2.0,
+					"left": -377.0,
+					"right": 352.0,
+					"top": -1358.0
 				},
 				{
 					"key": "tt43d_miner_raise_f4",
-					"ax": 0.52457,
-					"ay": 0.99586,
+					"ax": 0.52446,
+					"ay": 0.99588,
 					"scale": 2.0,
-					"left": -358.0,
-					"right": 324.0,
-					"top": -1438.0
+					"left": -381.0,
+					"right": 345.0,
+					"top": -1445.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f4_f5",
-					"ax": 0.5472,
-					"ay": 0.99633,
-					"scale": 2.0,
-					"left": -365.0,
-					"right": 303.0,
-					"top": -1350.0
+					"ax": 0.53857,
+					"ay": 0.99561,
+					"scale": 2.00281,
+					"left": -379.0,
+					"right": 324.0,
+					"top": -1356.0
 				},
 				{
 					"key": "tt43d_miner_raise_f5",
-					"ax": 0.52151,
-					"ay": 0.99464,
-					"scale": 2.0,
-					"left": -382.0,
-					"right": 350.0,
-					"top": -1294.0
+					"ax": 0.51973,
+					"ay": 0.99551,
+					"scale": 1.99728,
+					"left": -377.0,
+					"right": 348.0,
+					"top": -1326.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f5_f6",
-					"ax": 0.54717,
-					"ay": 0.99626,
-					"scale": 2.00291,
-					"left": -371.0,
-					"right": 307.0,
-					"top": -1327.0
+					"ax": 0.53371,
+					"ay": 0.99557,
+					"scale": 2.0,
+					"left": -375.0,
+					"right": 327.0,
+					"top": -1343.0
 				},
 				{
 					"key": "tt43d_miner_raise_f6",
-					"ax": 0.52743,
-					"ay": 0.99514,
-					"scale": 1.99719,
-					"left": -369.0,
-					"right": 331.0,
-					"top": -1428.0
+					"ax": 0.5323,
+					"ay": 0.99591,
+					"scale": 2.0,
+					"left": -374.0,
+					"right": 328.0,
+					"top": -1457.0
 				}
 			],
 			"holds": [
@@ -439,75 +439,75 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			"frames": [
 				{
 					"key": "tt43d_miner_raise_f6",
-					"ax": 0.52743,
-					"ay": 0.99514,
-					"scale": 1.99719,
-					"left": -369.0,
-					"right": 331.0,
-					"top": -1428.0
+					"ax": 0.5323,
+					"ay": 0.99591,
+					"scale": 2.0,
+					"left": -374.0,
+					"right": 328.0,
+					"top": -1457.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f5_f6",
-					"ax": 0.54717,
-					"ay": 0.99626,
-					"scale": 2.00291,
-					"left": -371.0,
-					"right": 307.0,
-					"top": -1327.0
+					"ax": 0.53371,
+					"ay": 0.99557,
+					"scale": 2.0,
+					"left": -375.0,
+					"right": 327.0,
+					"top": -1343.0
 				},
 				{
 					"key": "tt43d_miner_raise_f5",
-					"ax": 0.52151,
-					"ay": 0.99464,
-					"scale": 2.0,
-					"left": -382.0,
-					"right": 350.0,
-					"top": -1294.0
+					"ax": 0.51973,
+					"ay": 0.99551,
+					"scale": 1.99728,
+					"left": -377.0,
+					"right": 348.0,
+					"top": -1326.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f4_f5",
-					"ax": 0.5472,
-					"ay": 0.99633,
-					"scale": 2.0,
-					"left": -365.0,
-					"right": 303.0,
-					"top": -1350.0
+					"ax": 0.53857,
+					"ay": 0.99561,
+					"scale": 2.00281,
+					"left": -379.0,
+					"right": 324.0,
+					"top": -1356.0
 				},
 				{
 					"key": "tt43d_miner_raise_f4",
-					"ax": 0.52457,
-					"ay": 0.99586,
+					"ax": 0.52446,
+					"ay": 0.99588,
 					"scale": 2.0,
-					"left": -358.0,
-					"right": 324.0,
-					"top": -1438.0
+					"left": -381.0,
+					"right": 345.0,
+					"top": -1445.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f4_f5",
-					"ax": 0.5472,
-					"ay": 0.99633,
-					"scale": 2.0,
-					"left": -365.0,
-					"right": 303.0,
-					"top": -1350.0
+					"ax": 0.53857,
+					"ay": 0.99561,
+					"scale": 2.00281,
+					"left": -379.0,
+					"right": 324.0,
+					"top": -1356.0
 				},
 				{
 					"key": "tt43d_miner_raise_f5",
-					"ax": 0.52151,
-					"ay": 0.99464,
-					"scale": 2.0,
-					"left": -382.0,
-					"right": 350.0,
-					"top": -1294.0
+					"ax": 0.51973,
+					"ay": 0.99551,
+					"scale": 1.99728,
+					"left": -377.0,
+					"right": 348.0,
+					"top": -1326.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f5_f6",
-					"ax": 0.54717,
-					"ay": 0.99626,
-					"scale": 2.00291,
-					"left": -371.0,
-					"right": 307.0,
-					"top": -1327.0
+					"ax": 0.53371,
+					"ay": 0.99557,
+					"scale": 2.0,
+					"left": -375.0,
+					"right": 327.0,
+					"top": -1343.0
 				}
 			],
 			"holds": [
@@ -526,39 +526,39 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			"frames": [
 				{
 					"key": "tt43d_miner_raise_f6",
-					"ax": 0.52743,
-					"ay": 0.99514,
-					"scale": 1.99719,
-					"left": -369.0,
-					"right": 331.0,
-					"top": -1428.0
+					"ax": 0.5323,
+					"ay": 0.99591,
+					"scale": 2.0,
+					"left": -374.0,
+					"right": 328.0,
+					"top": -1457.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f6_f7",
-					"ax": 0.51552,
-					"ay": 0.99619,
-					"scale": 2.0027,
-					"left": -376.0,
-					"right": 354.0,
-					"top": -1303.0
+					"ax": 0.5122,
+					"ay": 0.99553,
+					"scale": 2.0,
+					"left": -373.0,
+					"right": 356.0,
+					"top": -1331.0
 				},
 				{
 					"key": "tt43d_miner_raise_f7",
-					"ax": 0.54444,
-					"ay": 0.99492,
+					"ax": 0.52801,
+					"ay": 0.99571,
 					"scale": 2.0,
-					"left": -387.0,
-					"right": 322.0,
-					"top": -1365.0
+					"left": -372.0,
+					"right": 332.0,
+					"top": -1385.0
 				},
 				{
 					"key": "tt43d_miner_raise_m_f7_rest",
-					"ax": 0.54366,
-					"ay": 0.99637,
+					"ax": 0.51662,
+					"ay": 0.99572,
 					"scale": 2.0,
-					"left": -381.0,
-					"right": 318.0,
-					"top": -1369.0
+					"left": -368.0,
+					"right": 345.0,
+					"top": -1392.0
 				},
 				{
 					"key": "tt43d_miner_rest",
@@ -592,84 +592,84 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_miner_tip_f2",
-					"ax": 0.54638,
-					"ay": 0.99432,
-					"scale": 1.99746,
-					"left": -425.0,
-					"right": 351.0,
-					"top": -1396.0
+					"ax": 0.53935,
+					"ay": 0.99577,
+					"scale": 1.99742,
+					"left": -413.0,
+					"right": 352.0,
+					"top": -1406.0
 				},
 				{
 					"key": "tt43d_miner_tip_f3",
-					"ax": 0.52005,
-					"ay": 0.99504,
-					"scale": 2.0,
-					"left": -384.0,
-					"right": 353.0,
-					"top": -1398.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f3_f4",
-					"ax": 0.53351,
-					"ay": 0.99646,
-					"scale": 2.00263,
-					"left": -402.0,
-					"right": 350.0,
-					"top": -1401.0
-				},
-				{
-					"key": "tt43d_miner_tip_f4",
-					"ax": 0.53464,
-					"ay": 0.99504,
-					"scale": 2.00262,
-					"left": -403.0,
-					"right": 351.0,
-					"top": -1400.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f4_f5",
-					"ax": 0.5393,
-					"ay": 0.99642,
-					"scale": 2.0,
-					"left": -392.0,
-					"right": 336.0,
-					"top": -1386.0
-				},
-				{
-					"key": "tt43d_miner_tip_f5",
-					"ax": 0.51882,
-					"ay": 0.99637,
-					"scale": 2.0,
-					"left": -380.0,
-					"right": 353.0,
-					"top": -1367.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f5_f6",
-					"ax": 0.53968,
-					"ay": 0.99639,
-					"scale": 2.0,
-					"left": -402.0,
-					"right": 343.0,
-					"top": -1374.0
-				},
-				{
-					"key": "tt43d_miner_tip_f6",
-					"ax": 0.59086,
-					"ay": 0.99647,
-					"scale": 1.99772,
-					"left": -512.0,
+					"ax": 0.51691,
+					"ay": 0.99576,
+					"scale": 1.9973,
+					"left": -378.0,
 					"right": 352.0,
 					"top": -1404.0
 				},
 				{
+					"key": "tt43d_miner_tip_m_f3_f4",
+					"ax": 0.52653,
+					"ay": 0.99577,
+					"scale": 2.0,
+					"left": -392.0,
+					"right": 353.0,
+					"top": -1406.0
+				},
+				{
+					"key": "tt43d_miner_tip_f4",
+					"ax": 0.5284,
+					"ay": 0.99577,
+					"scale": 2.00265,
+					"left": -396.0,
+					"right": 353.0,
+					"top": -1407.0
+				},
+				{
+					"key": "tt43d_miner_tip_m_f4_f5",
+					"ax": 0.51957,
+					"ay": 0.99573,
+					"scale": 2.0027,
+					"left": -381.0,
+					"right": 352.0,
+					"top": -1393.0
+				},
+				{
+					"key": "tt43d_miner_tip_f5",
+					"ax": 0.50899,
+					"ay": 0.99566,
+					"scale": 1.99724,
+					"left": -364.0,
+					"right": 351.0,
+					"top": -1372.0
+				},
+				{
+					"key": "tt43d_miner_tip_m_f5_f6",
+					"ax": 0.52793,
+					"ay": 0.99569,
+					"scale": 2.0,
+					"left": -393.0,
+					"right": 350.0,
+					"top": -1380.0
+				},
+				{
+					"key": "tt43d_miner_tip_f6",
+					"ax": 0.5898,
+					"ay": 0.99578,
+					"scale": 1.99769,
+					"left": -504.0,
+					"right": 350.0,
+					"top": -1410.0
+				},
+				{
 					"key": "tt43d_miner_tip_f7",
-					"ax": 0.53659,
-					"ay": 0.99575,
-					"scale": 1.99744,
-					"left": -412.0,
-					"right": 355.0,
-					"top": -1402.0
+					"ax": 0.53281,
+					"ay": 0.99577,
+					"scale": 2.0,
+					"left": -402.0,
+					"right": 352.0,
+					"top": -1407.0
 				},
 				{
 					"key": "tt43d_miner_rest",
@@ -709,84 +709,84 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_miner_tip_f2",
-					"ax": 0.54638,
-					"ay": 0.99432,
-					"scale": 1.99746,
-					"left": -425.0,
-					"right": 351.0,
-					"top": -1396.0
+					"ax": 0.53935,
+					"ay": 0.99577,
+					"scale": 1.99742,
+					"left": -413.0,
+					"right": 352.0,
+					"top": -1406.0
 				},
 				{
 					"key": "tt43d_miner_tip_f3",
-					"ax": 0.52005,
-					"ay": 0.99504,
-					"scale": 2.0,
-					"left": -384.0,
-					"right": 353.0,
-					"top": -1398.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f3_f4",
-					"ax": 0.53351,
-					"ay": 0.99646,
-					"scale": 2.00263,
-					"left": -402.0,
-					"right": 350.0,
-					"top": -1401.0
-				},
-				{
-					"key": "tt43d_miner_tip_f4",
-					"ax": 0.53464,
-					"ay": 0.99504,
-					"scale": 2.00262,
-					"left": -403.0,
-					"right": 351.0,
-					"top": -1400.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f4_f5",
-					"ax": 0.5393,
-					"ay": 0.99642,
-					"scale": 2.0,
-					"left": -392.0,
-					"right": 336.0,
-					"top": -1386.0
-				},
-				{
-					"key": "tt43d_miner_tip_f5",
-					"ax": 0.51882,
-					"ay": 0.99637,
-					"scale": 2.0,
-					"left": -380.0,
-					"right": 353.0,
-					"top": -1367.0
-				},
-				{
-					"key": "tt43d_miner_tip_m_f5_f6",
-					"ax": 0.53968,
-					"ay": 0.99639,
-					"scale": 2.0,
-					"left": -402.0,
-					"right": 343.0,
-					"top": -1374.0
-				},
-				{
-					"key": "tt43d_miner_tip_f6",
-					"ax": 0.59086,
-					"ay": 0.99647,
-					"scale": 1.99772,
-					"left": -512.0,
+					"ax": 0.51691,
+					"ay": 0.99576,
+					"scale": 1.9973,
+					"left": -378.0,
 					"right": 352.0,
 					"top": -1404.0
 				},
 				{
+					"key": "tt43d_miner_tip_m_f3_f4",
+					"ax": 0.52653,
+					"ay": 0.99577,
+					"scale": 2.0,
+					"left": -392.0,
+					"right": 353.0,
+					"top": -1406.0
+				},
+				{
+					"key": "tt43d_miner_tip_f4",
+					"ax": 0.5284,
+					"ay": 0.99577,
+					"scale": 2.00265,
+					"left": -396.0,
+					"right": 353.0,
+					"top": -1407.0
+				},
+				{
+					"key": "tt43d_miner_tip_m_f4_f5",
+					"ax": 0.51957,
+					"ay": 0.99573,
+					"scale": 2.0027,
+					"left": -381.0,
+					"right": 352.0,
+					"top": -1393.0
+				},
+				{
+					"key": "tt43d_miner_tip_f5",
+					"ax": 0.50899,
+					"ay": 0.99566,
+					"scale": 1.99724,
+					"left": -364.0,
+					"right": 351.0,
+					"top": -1372.0
+				},
+				{
+					"key": "tt43d_miner_tip_m_f5_f6",
+					"ax": 0.52793,
+					"ay": 0.99569,
+					"scale": 2.0,
+					"left": -393.0,
+					"right": 350.0,
+					"top": -1380.0
+				},
+				{
+					"key": "tt43d_miner_tip_f6",
+					"ax": 0.5898,
+					"ay": 0.99578,
+					"scale": 1.99769,
+					"left": -504.0,
+					"right": 350.0,
+					"top": -1410.0
+				},
+				{
 					"key": "tt43d_miner_tip_f7",
-					"ax": 0.53659,
-					"ay": 0.99575,
-					"scale": 1.99744,
-					"left": -412.0,
-					"right": 355.0,
-					"top": -1402.0
+					"ax": 0.53281,
+					"ay": 0.99577,
+					"scale": 2.0,
+					"left": -402.0,
+					"right": 352.0,
+					"top": -1407.0
 				},
 				{
 					"key": "tt43d_miner_rest",
@@ -828,111 +828,111 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_teller_collect_f2",
-					"ax": 0.5273,
-					"ay": 0.99502,
-					"scale": 2.00312,
-					"left": -332.0,
-					"right": 297.0,
-					"top": -1395.0
+					"ax": 0.51703,
+					"ay": 0.99645,
+					"scale": 2.0,
+					"left": -329.0,
+					"right": 307.0,
+					"top": -1398.0
 				},
 				{
 					"key": "tt43d_teller_collect_m_f2_f3",
-					"ax": 0.55589,
-					"ay": 0.99644,
-					"scale": 1.99702,
-					"left": -368.0,
-					"right": 293.0,
-					"top": -1395.0
+					"ax": 0.54118,
+					"ay": 0.99645,
+					"scale": 2.0,
+					"left": -363.0,
+					"right": 307.0,
+					"top": -1398.0
 				},
 				{
 					"key": "tt43d_teller_collect_f3",
-					"ax": 0.54815,
-					"ay": 0.99574,
-					"scale": 1.99704,
-					"left": -365.0,
-					"right": 300.0,
-					"top": -1395.0
+					"ax": 0.54185,
+					"ay": 0.99644,
+					"scale": 2.00294,
+					"left": -364.0,
+					"right": 307.0,
+					"top": -1394.0
 				},
 				{
 					"key": "tt43d_teller_collect_m_f3_f4",
-					"ax": 0.61558,
+					"ax": 0.60453,
 					"ay": 0.99644,
-					"scale": 1.99745,
-					"left": -477.0,
-					"right": 296.0,
-					"top": -1396.0
+					"scale": 2.0,
+					"left": -475.0,
+					"right": 309.0,
+					"top": -1394.0
 				},
 				{
 					"key": "tt43d_teller_collect_f4",
-					"ax": 0.65587,
-					"ay": 0.99574,
-					"scale": 1.99777,
-					"left": -581.0,
-					"right": 302.0,
-					"top": -1395.0
+					"ax": 0.64922,
+					"ay": 0.99645,
+					"scale": 2.0,
+					"left": -578.0,
+					"right": 310.0,
+					"top": -1398.0
 				},
 				{
 					"key": "tt43d_teller_collect_m_f4_f5",
-					"ax": 0.59869,
+					"ax": 0.59173,
 					"ay": 0.99645,
-					"scale": 2.00262,
+					"scale": 2.0,
 					"left": -453.0,
-					"right": 301.0,
+					"right": 311.0,
 					"top": -1398.0
 				},
 				{
 					"key": "tt43d_teller_collect_f5",
-					"ax": 0.60283,
-					"ay": 0.99645,
-					"scale": 2.0,
-					"left": -464.0,
-					"right": 303.0,
-					"top": -1397.0
+					"ax": 0.59823,
+					"ay": 0.99644,
+					"scale": 2.00254,
+					"left": -467.0,
+					"right": 312.0,
+					"top": -1395.0
 				},
 				{
 					"key": "tt43d_teller_collect_m_f5_f6",
-					"ax": 0.5978,
-					"ay": 0.99645,
-					"scale": 2.0,
-					"left": -429.0,
-					"right": 288.0,
-					"top": -1399.0
+					"ax": 0.57259,
+					"ay": 0.99644,
+					"scale": 2.00272,
+					"left": -418.0,
+					"right": 310.0,
+					"top": -1395.0
 				},
 				{
 					"key": "tt43d_teller_collect_f6",
-					"ax": 0.60543,
+					"ax": 0.5964,
 					"ay": 0.99645,
-					"scale": 2.00259,
-					"left": -463.0,
-					"right": 300.0,
-					"top": -1399.0
-				},
-				{
-					"key": "tt43d_teller_collect_m_f6_f7",
-					"ax": 0.5742,
-					"ay": 0.99645,
-					"scale": 2.00278,
-					"left": -409.0,
-					"right": 301.0,
-					"top": -1398.0
-				},
-				{
-					"key": "tt43d_teller_collect_f7",
-					"ax": 0.53544,
-					"ay": 0.99504,
-					"scale": 1.99699,
-					"left": -349.0,
-					"right": 303.0,
+					"scale": 2.0,
+					"left": -459.0,
+					"right": 309.0,
 					"top": -1400.0
 				},
 				{
+					"key": "tt43d_teller_collect_m_f6_f7",
+					"ax": 0.56887,
+					"ay": 0.99645,
+					"scale": 2.0,
+					"left": -408.0,
+					"right": 308.0,
+					"top": -1400.0
+				},
+				{
+					"key": "tt43d_teller_collect_f7",
+					"ax": 0.53233,
+					"ay": 0.99645,
+					"scale": 2.00301,
+					"left": -349.0,
+					"right": 306.0,
+					"top": -1399.0
+				},
+				{
 					"key": "tt43d_teller_collect_m_f7_rest",
-					"ax": 0.53543,
-					"ay": 0.99646,
-					"scale": 1.99686,
-					"left": -335.0,
-					"right": 291.0,
-					"top": -1401.0
+					"ax": 0.51703,
+					"ay": 0.99645,
+					"scale": 2.0,
+					"left": -330.0,
+					"right": 307.0,
+					"top": -1399.0
 				},
 				{
 					"key": "tt43d_teller_rest",
@@ -975,93 +975,93 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 				},
 				{
 					"key": "tt43d_teller_raise_m_rest_f2",
-					"ax": 0.53952,
+					"ax": 0.54118,
 					"ay": 0.99644,
-					"scale": 2.0,
-					"left": -309.0,
-					"right": 263.0,
+					"scale": 1.99664,
+					"left": -317.0,
+					"right": 269.0,
 					"top": -1394.0
 				},
 				{
 					"key": "tt43d_teller_raise_f2",
-					"ax": 0.5453,
-					"ay": 0.99572,
-					"scale": 2.0,
-					"left": -319.0,
-					"right": 266.0,
-					"top": -1390.0
+					"ax": 0.54077,
+					"ay": 0.99645,
+					"scale": 2.00333,
+					"left": -320.0,
+					"right": 272.0,
+					"top": -1396.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f2_f3",
-					"ax": 0.52922,
-					"ay": 0.99642,
-					"scale": 1.99667,
-					"left": -311.0,
-					"right": 276.0,
-					"top": -1385.0
+					"ax": 0.53268,
+					"ay": 0.99644,
+					"scale": 2.0,
+					"left": -321.0,
+					"right": 281.0,
+					"top": -1396.0
 				},
 				{
 					"key": "tt43d_teller_raise_f3",
-					"ax": 0.5298,
-					"ay": 0.99498,
+					"ax": 0.53607,
+					"ay": 0.99642,
 					"scale": 2.0,
-					"left": -314.0,
-					"right": 279.0,
-					"top": -1382.0
+					"left": -322.0,
+					"right": 278.0,
+					"top": -1387.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f3_f4",
-					"ax": 0.52138,
-					"ay": 0.99641,
+					"ax": 0.53236,
+					"ay": 0.99642,
 					"scale": 2.0,
-					"left": -311.0,
-					"right": 287.0,
-					"top": -1384.0
+					"left": -324.0,
+					"right": 284.0,
+					"top": -1387.0
 				},
 				{
 					"key": "tt43d_teller_raise_f4",
-					"ax": 0.52674,
-					"ay": 0.99518,
-					"scale": 2.00325,
-					"left": -320.0,
-					"right": 287.0,
-					"top": -1440.0
+					"ax": 0.53045,
+					"ay": 0.99656,
+					"scale": 2.0,
+					"left": -326.0,
+					"right": 288.0,
+					"top": -1446.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f4_f5",
-					"ax": 0.50791,
+					"ax": 0.51468,
 					"ay": 0.9964,
-					"scale": 2.0,
-					"left": -317.0,
-					"right": 307.0,
-					"top": -1378.0
+					"scale": 1.99691,
+					"left": -328.0,
+					"right": 309.0,
+					"top": -1379.0
 				},
 				{
 					"key": "tt43d_teller_raise_f5",
-					"ax": 0.51899,
-					"ay": 0.99483,
-					"scale": 2.0,
-					"left": -322.0,
-					"right": 299.0,
-					"top": -1341.0
+					"ax": 0.51938,
+					"ay": 0.99634,
+					"scale": 2.00311,
+					"left": -330.0,
+					"right": 305.0,
+					"top": -1355.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f5_f6",
-					"ax": 0.49847,
-					"ay": 0.99632,
-					"scale": 2.0,
-					"left": -319.0,
-					"right": 322.0,
-					"top": -1348.0
+					"ax": 0.50075,
+					"ay": 0.99634,
+					"scale": 2.00299,
+					"left": -330.0,
+					"right": 329.0,
+					"top": -1355.0
 				},
 				{
 					"key": "tt43d_teller_raise_f6",
-					"ax": 0.52724,
-					"ay": 0.99516,
+					"ax": 0.52025,
+					"ay": 0.99657,
 					"scale": 2.0,
-					"left": -324.0,
-					"right": 290.0,
-					"top": -1434.0
+					"left": -329.0,
+					"right": 303.0,
+					"top": -1448.0
 				}
 			],
 			"holds": [
@@ -1083,75 +1083,75 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			"frames": [
 				{
 					"key": "tt43d_teller_raise_f6",
-					"ax": 0.52724,
-					"ay": 0.99516,
+					"ax": 0.52025,
+					"ay": 0.99657,
 					"scale": 2.0,
-					"left": -324.0,
-					"right": 290.0,
-					"top": -1434.0
+					"left": -329.0,
+					"right": 303.0,
+					"top": -1448.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f5_f6",
-					"ax": 0.49847,
-					"ay": 0.99632,
-					"scale": 2.0,
-					"left": -319.0,
-					"right": 322.0,
-					"top": -1348.0
+					"ax": 0.50075,
+					"ay": 0.99634,
+					"scale": 2.00299,
+					"left": -330.0,
+					"right": 329.0,
+					"top": -1355.0
 				},
 				{
 					"key": "tt43d_teller_raise_f5",
-					"ax": 0.51899,
-					"ay": 0.99483,
-					"scale": 2.0,
-					"left": -322.0,
-					"right": 299.0,
-					"top": -1341.0
+					"ax": 0.51938,
+					"ay": 0.99634,
+					"scale": 2.00311,
+					"left": -330.0,
+					"right": 305.0,
+					"top": -1355.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f4_f5",
-					"ax": 0.50791,
+					"ax": 0.51468,
 					"ay": 0.9964,
-					"scale": 2.0,
-					"left": -317.0,
-					"right": 307.0,
-					"top": -1378.0
+					"scale": 1.99691,
+					"left": -328.0,
+					"right": 309.0,
+					"top": -1379.0
 				},
 				{
 					"key": "tt43d_teller_raise_f4",
-					"ax": 0.52674,
-					"ay": 0.99518,
-					"scale": 2.00325,
-					"left": -320.0,
-					"right": 287.0,
-					"top": -1440.0
+					"ax": 0.53045,
+					"ay": 0.99656,
+					"scale": 2.0,
+					"left": -326.0,
+					"right": 288.0,
+					"top": -1446.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f4_f5",
-					"ax": 0.50791,
+					"ax": 0.51468,
 					"ay": 0.9964,
-					"scale": 2.0,
-					"left": -317.0,
-					"right": 307.0,
-					"top": -1378.0
+					"scale": 1.99691,
+					"left": -328.0,
+					"right": 309.0,
+					"top": -1379.0
 				},
 				{
 					"key": "tt43d_teller_raise_f5",
-					"ax": 0.51899,
-					"ay": 0.99483,
-					"scale": 2.0,
-					"left": -322.0,
-					"right": 299.0,
-					"top": -1341.0
+					"ax": 0.51938,
+					"ay": 0.99634,
+					"scale": 2.00311,
+					"left": -330.0,
+					"right": 305.0,
+					"top": -1355.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f5_f6",
-					"ax": 0.49847,
-					"ay": 0.99632,
-					"scale": 2.0,
-					"left": -319.0,
-					"right": 322.0,
-					"top": -1348.0
+					"ax": 0.50075,
+					"ay": 0.99634,
+					"scale": 2.00299,
+					"left": -330.0,
+					"right": 329.0,
+					"top": -1355.0
 				}
 			],
 			"holds": [
@@ -1170,39 +1170,39 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			"frames": [
 				{
 					"key": "tt43d_teller_raise_f6",
-					"ax": 0.52724,
-					"ay": 0.99516,
+					"ax": 0.52025,
+					"ay": 0.99657,
 					"scale": 2.0,
-					"left": -324.0,
-					"right": 290.0,
-					"top": -1434.0
+					"left": -329.0,
+					"right": 303.0,
+					"top": -1448.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f6_f7",
-					"ax": 0.50466,
-					"ay": 0.99641,
+					"ax": 0.50304,
+					"ay": 0.9964,
 					"scale": 2.0,
-					"left": -319.0,
-					"right": 313.0,
-					"top": -1380.0
+					"left": -326.0,
+					"right": 322.0,
+					"top": -1376.0
 				},
 				{
 					"key": "tt43d_teller_raise_f7",
-					"ax": 0.52805,
-					"ay": 0.995,
+					"ax": 0.53431,
+					"ay": 0.99644,
 					"scale": 2.0,
-					"left": -314.0,
+					"left": -322.0,
 					"right": 280.0,
-					"top": -1388.0
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_raise_m_f7_rest",
-					"ax": 0.52667,
-					"ay": 0.99643,
-					"scale": 2.0,
-					"left": -311.0,
-					"right": 278.0,
-					"top": -1388.0
+					"ax": 0.52864,
+					"ay": 0.99644,
+					"scale": 1.99673,
+					"left": -318.0,
+					"right": 283.0,
+					"top": -1395.0
 				},
 				{
 					"key": "tt43d_teller_rest",
@@ -1235,103 +1235,85 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 					"top": -1396.0
 				},
 				{
-					"key": "tt43d_teller_tip_m_rest_f2",
-					"ax": 0.54658,
+					"key": "tt43d_teller_tip_f2",
+					"ax": 0.52607,
 					"ay": 0.99644,
 					"scale": 2.0,
-					"left": -348.0,
-					"right": 287.0,
-					"top": -1397.0
-				},
-				{
-					"key": "tt43d_teller_tip_f2",
-					"ax": 0.54264,
-					"ay": 0.99645,
-					"scale": 2.00311,
-					"left": -344.0,
-					"right": 290.0,
-					"top": -1396.0
-				},
-				{
-					"key": "tt43d_teller_tip_m_f2_f3",
-					"ax": 0.54106,
-					"ay": 0.99644,
-					"scale": 2.00323,
-					"left": -331.0,
-					"right": 281.0,
-					"top": -1396.0
+					"left": -339.0,
+					"right": 304.0,
+					"top": -1394.0
 				},
 				{
 					"key": "tt43d_teller_tip_f3",
-					"ax": 0.5205,
-					"ay": 0.99574,
-					"scale": 2.0,
-					"left": -324.0,
-					"right": 298.0,
-					"top": -1395.0
-				},
-				{
-					"key": "tt43d_teller_tip_m_f3_f4",
-					"ax": 0.53678,
+					"ax": 0.51577,
 					"ay": 0.99644,
-					"scale": 1.99688,
-					"left": -338.0,
-					"right": 292.0,
+					"scale": 2.0,
+					"left": -323.0,
+					"right": 302.0,
 					"top": -1393.0
 				},
 				{
+					"key": "tt43d_teller_tip_m_f3_f4",
+					"ax": 0.5255,
+					"ay": 0.99643,
+					"scale": 1.99691,
+					"left": -335.0,
+					"right": 302.0,
+					"top": -1391.0
+				},
+				{
 					"key": "tt43d_teller_tip_f4",
-					"ax": 0.53208,
-					"ay": 0.99574,
-					"scale": 1.99688,
+					"ax": 0.52396,
+					"ay": 0.99644,
+					"scale": 1.99691,
 					"left": -334.0,
-					"right": 294.0,
-					"top": -1395.0
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_tip_m_f4_f5",
-					"ax": 0.53724,
+					"ax": 0.52174,
 					"ay": 0.99644,
-					"scale": 1.99684,
-					"left": -334.0,
-					"right": 287.0,
-					"top": -1396.0
+					"scale": 2.0,
+					"left": -331.0,
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_tip_f5",
-					"ax": 0.53446,
-					"ay": 0.99501,
-					"scale": 2.00307,
-					"left": -344.0,
-					"right": 298.0,
-					"top": -1390.0
+					"ax": 0.52977,
+					"ay": 0.99644,
+					"scale": 1.99695,
+					"left": -342.0,
+					"right": 303.0,
+					"top": -1392.0
 				},
 				{
 					"key": "tt43d_teller_tip_m_f5_f6",
-					"ax": 0.52995,
-					"ay": 0.99643,
-					"scale": 1.99693,
-					"left": -340.0,
-					"right": 301.0,
+					"ax": 0.53049,
+					"ay": 0.99644,
+					"scale": 2.0,
+					"left": -343.0,
+					"right": 303.0,
 					"top": -1392.0
 				},
 				{
 					"key": "tt43d_teller_tip_f6",
-					"ax": 0.60027,
-					"ay": 0.995,
-					"scale": 2.0,
-					"left": -443.0,
-					"right": 294.0,
-					"top": -1389.0
+					"ax": 0.59313,
+					"ay": 0.99643,
+					"scale": 2.00265,
+					"left": -444.0,
+					"right": 303.0,
+					"top": -1391.0
 				},
 				{
 					"key": "tt43d_teller_tip_f7",
-					"ax": 0.54614,
-					"ay": 0.99503,
-					"scale": 2.00303,
-					"left": -356.0,
-					"right": 295.0,
-					"top": -1396.0
+					"ax": 0.53544,
+					"ay": 0.99644,
+					"scale": 1.99699,
+					"left": -350.0,
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_rest",
@@ -1345,10 +1327,8 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			],
 			"holds": [
 				0.03,
-				0.05,
-				0.06,
-				0.05,
-				0.06,
+				0.11,
+				0.11,
 				0.05,
 				0.16,
 				0.05,
@@ -1372,103 +1352,85 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 					"top": -1396.0
 				},
 				{
-					"key": "tt43d_teller_tip_m_rest_f2",
-					"ax": 0.54658,
+					"key": "tt43d_teller_tip_f2",
+					"ax": 0.52607,
 					"ay": 0.99644,
 					"scale": 2.0,
-					"left": -348.0,
-					"right": 287.0,
-					"top": -1397.0
-				},
-				{
-					"key": "tt43d_teller_tip_f2",
-					"ax": 0.54264,
-					"ay": 0.99645,
-					"scale": 2.00311,
-					"left": -344.0,
-					"right": 290.0,
-					"top": -1396.0
-				},
-				{
-					"key": "tt43d_teller_tip_m_f2_f3",
-					"ax": 0.54106,
-					"ay": 0.99644,
-					"scale": 2.00323,
-					"left": -331.0,
-					"right": 281.0,
-					"top": -1396.0
+					"left": -339.0,
+					"right": 304.0,
+					"top": -1394.0
 				},
 				{
 					"key": "tt43d_teller_tip_f3",
-					"ax": 0.5205,
-					"ay": 0.99574,
-					"scale": 2.0,
-					"left": -324.0,
-					"right": 298.0,
-					"top": -1395.0
-				},
-				{
-					"key": "tt43d_teller_tip_m_f3_f4",
-					"ax": 0.53678,
+					"ax": 0.51577,
 					"ay": 0.99644,
-					"scale": 1.99688,
-					"left": -338.0,
-					"right": 292.0,
+					"scale": 2.0,
+					"left": -323.0,
+					"right": 302.0,
 					"top": -1393.0
 				},
 				{
+					"key": "tt43d_teller_tip_m_f3_f4",
+					"ax": 0.5255,
+					"ay": 0.99643,
+					"scale": 1.99691,
+					"left": -335.0,
+					"right": 302.0,
+					"top": -1391.0
+				},
+				{
 					"key": "tt43d_teller_tip_f4",
-					"ax": 0.53208,
-					"ay": 0.99574,
-					"scale": 1.99688,
+					"ax": 0.52396,
+					"ay": 0.99644,
+					"scale": 1.99691,
 					"left": -334.0,
-					"right": 294.0,
-					"top": -1395.0
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_tip_m_f4_f5",
-					"ax": 0.53724,
+					"ax": 0.52174,
 					"ay": 0.99644,
-					"scale": 1.99684,
-					"left": -334.0,
-					"right": 287.0,
-					"top": -1396.0
+					"scale": 2.0,
+					"left": -331.0,
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_tip_f5",
-					"ax": 0.53446,
-					"ay": 0.99501,
-					"scale": 2.00307,
-					"left": -344.0,
-					"right": 298.0,
-					"top": -1390.0
+					"ax": 0.52977,
+					"ay": 0.99644,
+					"scale": 1.99695,
+					"left": -342.0,
+					"right": 303.0,
+					"top": -1392.0
 				},
 				{
 					"key": "tt43d_teller_tip_m_f5_f6",
-					"ax": 0.52995,
-					"ay": 0.99643,
-					"scale": 1.99693,
-					"left": -340.0,
-					"right": 301.0,
+					"ax": 0.53049,
+					"ay": 0.99644,
+					"scale": 2.0,
+					"left": -343.0,
+					"right": 303.0,
 					"top": -1392.0
 				},
 				{
 					"key": "tt43d_teller_tip_f6",
-					"ax": 0.60027,
-					"ay": 0.995,
-					"scale": 2.0,
-					"left": -443.0,
-					"right": 294.0,
-					"top": -1389.0
+					"ax": 0.59313,
+					"ay": 0.99643,
+					"scale": 2.00265,
+					"left": -444.0,
+					"right": 303.0,
+					"top": -1391.0
 				},
 				{
 					"key": "tt43d_teller_tip_f7",
-					"ax": 0.54614,
-					"ay": 0.99503,
-					"scale": 2.00303,
-					"left": -356.0,
-					"right": 295.0,
-					"top": -1396.0
+					"ax": 0.53544,
+					"ay": 0.99644,
+					"scale": 1.99699,
+					"left": -350.0,
+					"right": 303.0,
+					"top": -1393.0
 				},
 				{
 					"key": "tt43d_teller_rest",
@@ -1482,10 +1444,8 @@ export const CAST_DRAWN_DATA: Record<'miner' | 'teller', DrawnSet> = {
 			],
 			"holds": [
 				0.06,
-				0.08,
-				0.1,
-				0.08,
-				0.1,
+				0.18,
+				0.18,
 				0.08,
 				0.3,
 				0.08,

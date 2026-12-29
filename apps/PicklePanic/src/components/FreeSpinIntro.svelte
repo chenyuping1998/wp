@@ -19,6 +19,7 @@
 	import InkNumber from './InkNumber.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import FreeSpinAnimation from './FreeSpinAnimation.svelte';
+	import CardLife from './CardLife.svelte';
 
 	const context = getContext();
 
@@ -96,6 +97,7 @@
 <FadeContainer {show}>
 	<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
 
+	<CardLife layer="back" />
 	<FreeSpinAnimation>
 		{#snippet children({ sizes })}
 			<!-- title slot = top 30% of the paper, sized by title_free.png's INK
@@ -135,6 +137,7 @@
 			/>
 		{/snippet}
 	</FreeSpinAnimation>
+	<CardLife layer="front" />
 
 	<PressToContinue onpress={() => oncomplete()} />
 </FadeContainer>

@@ -1,3 +1,16 @@
+# 2026-12-06 Engine live test：iPhone 12 開規則當機 → **PUBLISHED front v51**／math v4（送審串自動跟到 v51）
+Engine Support（Math v4 · Front v50）：iPhone 12、iOS 18.6.2 一開遊戲規則就當。沒有真 iPhone；用 Mac WebKit 開成 390×844 3 倍量網頁行程記憶體（`wp/.claude/skills/game-reskin/scripts/phone_memory_probe.py`）。原因三個：圖解碼後 CPU、GPU 各留一份；共用 Popup 把規則面板畫兩次；規則捲動區 CSS filter＋22 張卡片各自動畫。
+修法：`packages/pixi-svelte/src/lib/textureMemory.ts`（預設關，相撲猴在 stateApp.ts 開：圖上 GPU 一格後放掉 CPU 那份、GPU 掉線還原時重新解碼上傳、3 倍螢幕畫成 2 倍）；artFinish.ts 先檢查 isReleased／rehydrate；Popup.svelte 只畫一次；Modals 改 box-shadow、規則／賠率表卡片不各自動畫；assets.ts 拿掉 30 個沒用到的素材。
+回收後 MB（v50 → v51）：閒置 1,357→996、開規則 1,452→1,088、賠率表 1,398→1,098、轉三手 1,540→1,199、玩後開規則 1,549→1,212；轉一手原始尖峰 1,849→1,378。上傳包 B16 PASS（997／1,097／1,101／1,173／1,229）；GPU 掉線還原 OK。
+打包 design/stage_v51_20261206.py（5 改 3 刪；備份 _upload_backups/SumoMonkey-before-v51-20261206-042821）；preflight 0 FAIL（WARN A5／B11／B13 同前）；上傳 5 up／3 delete、replan 0、publish v51；get_conversation frontVersion 51。
+新閘門：house-rules G10＋preflight B16（每次打包後要跑 phone_memory_probe.py，紀錄 design/qa/phone-memory.json 要對上上傳包指紋）。
+打包版面板（深層路徑，design/ui_shots.json 三種尺寸都已修正點擊位置）：購買、選單、賠率表、規則、設定、下注選單都打得開，規則每個尺寸都是 1 個彈窗／185 個節點（design/qa/memory_1206/package_ui_v51/）。
+共用檔影響：`packages/components-shared/src/components/Popup.svelte`（只畫一次）不是 opt-in，wp-banandit 的 Pickle Panic／Static Shift／Tunnel Teller／Starboard 下次建置都會帶到，那時要重拍面板（package_ui_shots）。textureMemory 預設關，其他遊戲不受影響。其他 worktree（wp、wp-bounty、wp-hypno、wp-pearl、wp-aurum、wp-delft）的 Popup 還是畫兩次。
+H1c 還沒做：其他未上線遊戲的上傳包都還沒量（B16 對它們會是「缺紀錄」FAIL）；Tunnel Teller 12-06 04:20 的紀錄是舊版探針（用原始數字判），要用新版重跑一次。
+注意：pixi-svelte 是吃 `dist/`（gitignore 只追蹤部分檔），commit 時 dist 新檔要 `git add -f`；src 與 dist 已確認一致。
+待 Stone：真 iPhone 再確認一次；Studio 回覆 Engine／Mark as resolved。未 commit。細節 design/qa/memory_1206/README.md。
+---
+
 # 2026-12-04 FG 改每 100 手：**PUBLISHED math v4**／front v50（送審串跟到 math v4）
 FG 平均 46.0×、層數比例不變、一般回報 0.500、SD 12.94。v3（120 手）當天被取代。細節 design/qa/fg_cycle_1204/README.md。
 

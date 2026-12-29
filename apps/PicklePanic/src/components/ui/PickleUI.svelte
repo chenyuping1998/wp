@@ -13,7 +13,7 @@
 	// then shows its replay control; the template's bare replay strip is only
 	// for a replay the game has not taken over.
 	import type { Snippet } from 'svelte';
-	import { stateReplay, stateUi } from 'state-shared';
+	import { stateModal, stateReplay, stateUi } from 'state-shared';
 	import { EnableSpaceHold } from 'components-shared';
 	import UIReplay from 'components-ui-pixi/src/components/UIReplay.svelte';
 	import UiFadeContainer from 'components-ui-pixi/src/components/UiFadeContainer.svelte';
@@ -21,19 +21,33 @@
 	import { platformUx } from 'components-ui-pixi/src/platformUx.svelte';
 
 	import MummyBar from './MummyBar.svelte';
+	import BuySign from './BuySign.svelte';
 
 	const props: { gameName: Snippet; logo: Snippet } = $props();
 	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
+
+	// 12-29 (Static Shift v34, Engine [228]): a long press of Space must not start rounds behind the open rounds panel,
+	// in a replay, or after the window lost focus with the key down (its keyup never arrives: the bets kept coming)
+	let roundsPanelOpen = $state(false);
+	$effect(() => {
+		const release = () => window.dispatchEvent(new KeyboardEvent('keyup', { key: ' ' }));
+		window.addEventListener('blur', release);
+		return () => window.removeEventListener('blur', release);
+	});
 </script>
 
 {#if bareReplay}
 	<UIReplay gameName={props.gameName} logo={props.logo} />
 {:else}
-	<EnableSpaceHold />
-	{#if platformUx()?.shortcuts}
+	{#if !stateReplay.enabled && !roundsPanelOpen}
+		<EnableSpaceHold />
+	{/if}
+	{#if platformUx()?.shortcuts && stateModal.modal?.name !== 'error'}
 		<EnableShortcuts />
 	{/if}
 	<UiFadeContainer>
-		<MummyBar gameName={props.gameName} logo={props.logo} />
+		<!-- 12-09: a wide screen's buy tile hangs beside the board (Sumo Monkey's layout) -->
+		<BuySign />
+		<MummyBar gameName={props.gameName} logo={props.logo} onroundspanel={(open) => (roundsPanelOpen = open)} />
 	</UiFadeContainer>
 {/if}

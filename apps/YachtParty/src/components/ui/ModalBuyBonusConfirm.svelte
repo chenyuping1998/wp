@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
-	 * The Tunnel Teller feature confirmation: the same paper, ink and
-	 * terracotta as the menu card it follows, instead of the shared dialog's
+	 * The Ahoy Sweetheart feature confirmation: the same poster white, navy
+	 * and coral as the menu card it follows, instead of the shared dialog's
 	 * charcoal panel and system sans — which read as a different game the moment
 	 * the paper menu handed over to it.
 	 *
@@ -10,18 +10,19 @@
 	 */
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateBet, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
+	import { stateBet, stateBetDerived, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { stateBonus, stateBonusDerived } from 'components-ui-html/src/stateBonus.svelte';
 	import { i18nDerived } from 'components-ui-html/src/i18n/i18nDerived';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { capNudge } from '../../game/capNudge';
 
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
 	const mode = $derived(stateBonusDerived.selectedBetModeData());
-	// Each feature card keeps its own warm woodcut accent.
-	const accent = $derived(stateBonus.selectedBetModeKey === 'BONUS_PLUS' ? '#8a3d21' : '#b3402d');
+	// Each feature card keeps its own poster accent: the BONUS a deeper red than the FREE GAME.
+	const accent = $derived(stateBonus.selectedBetModeKey === 'BUY_BONUS' ? '#a8352e' : '#c8423a');
 
 	const back = () => (stateModal.modal = { name: 'buyBonus' });
 	// The real cost of this mode, not the base stake: a 100× buy on a $1 stake
@@ -31,11 +32,14 @@
 	// Engine guideline 222: an unaffordable buy must not reach /wallet/play.
 	// This path broadcasts 'bet' straight to the game actor, past the bet
 	// button's own balance guard, so it needs one of its own.
-	const affordable = () => cost > 0 && cost <= stateBet.balanceAmount;
+	const affordable = () => cost > 0 && Math.round(cost * 1e6) <= Math.round(stateBet.balanceAmount * 1e6);
 	const confirm = () => {
+		// a switched-on mode is back once the bought round is over (stateBet.leaveBuyMode)
+		const previousMode = stateBetDerived.activeBetMode()?.type === 'activate' ? stateBet.activeBetModeKey : 'BASE';
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
 
 		if (mode.type === 'buy') {
+			stateBet.returnBetModeKey = previousMode;
 			eventEmitter.broadcast({ type: 'bet' });
 		}
 
@@ -58,6 +62,7 @@
 			</div>
 			<button
 				class="ok"
+				style:--yp-cap-nudge={capNudge(i18nDerived.confirm())}
 				data-test="confirm-button"
 				onclick={() => {
 					if (!affordable()) {
@@ -79,9 +84,9 @@
 
 <style>
 	.ticket {
-		--paper: #f2e6c8;
-		--ink: #1c1a18;
-		--accent: #b3402d;
+		--paper: #fbf8f0;
+		--ink: #1d2f4f;
+		--accent: #c8423a;
 		position: relative;
 		z-index: 3;
 		width: min(500px, calc(100vw - 24px));
@@ -127,7 +132,7 @@
 	.ok {
 		width: 100%;
 		margin-top: 14px;
-		padding: 12px 8px;
+		padding: calc(12px + var(--yp-cap-nudge, 0px)) 8px calc(12px - var(--yp-cap-nudge, 0px)); /* 12-07 self-check: --yp-cap-nudge (game/capNudge.ts) */
 		border: 4px solid var(--ink);
 		border-radius: 6px;
 		box-shadow: 5px 5px 0 var(--ink);
@@ -144,7 +149,7 @@
 		h2 { font-size: 20px; margin-bottom: 8px; }
 		p { font-size: 12px; padding: 8px 0; margin-bottom: 8px; }
 		.price { font-size: 30px; }
-		.ok { margin-top: 8px; padding: 9px 6px; }
+		.ok { margin-top: 8px; padding: calc(9px + var(--yp-cap-nudge, 0px)) 6px calc(9px - var(--yp-cap-nudge, 0px)); }
 	}
 	/* Pop-out S (400×225) and other short frames, self-check 2026-11-19 [195]:
 	   the cost and CONFIRM fell below the window and only appeared after
@@ -164,7 +169,7 @@
 		.price { font-size: 24px; flex: 0 0 auto; text-align: left; }
 		.price small { font-size: 15px; }
 		.price span { font-size: 12px; margin-top: 2px; }
-		.ok { margin-top: 0; padding: 8px 6px; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
+		.ok { margin-top: 0; padding: calc(8px + var(--yp-cap-nudge, 0px)) 6px calc(8px - var(--yp-cap-nudge, 0px)); font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
 	}
 
 	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */
@@ -179,11 +184,11 @@
 	.ok {
 		border: 10px solid transparent !important;
 		border-width: 10px 22px !important;
-		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		border-image: var(--tt-btn) 81 110 fill / 12px 22px stretch !important;
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #f2e6c8 !important;
+		color: #fbf8f0 !important;
 		transform: none !important;
 	}
 	.ok:hover, .ok:focus-visible {

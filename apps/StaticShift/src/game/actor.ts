@@ -14,6 +14,11 @@ import { eventEmitter } from './eventEmitter';
 import config from './config';
 import { landActsRemainingMs } from './symbolFrameAct';
 
+// 12-28 (as Sold to the Swan): a play the RGS refuses (ERR_IPB after another tab spent the balance, ERR_GLE) ends in a
+// notice the player closes and plays on from. By then the reels are already running, so the board on screen when the spin
+// was pressed is kept and put back; it used to be left empty.
+let boardBeforeSpin: RawSymbol[][] = [];
+
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
 	onResumeGameInactive: (betToResume) => {
@@ -40,6 +45,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		eventEmitter.broadcast({ type: 'boardWinAnimCancel' });
 		// The collection overlay is NOT cleared here: the reveal handler clears
 		// it at the moment the reels are released, under the motion.
+		boardBeforeSpin = stateGameDerived.boardRaw();
 		if (stateBet.isSpaceHold) return;
 
 		const keepsFullPreSpin = stateGame.gameType === 'freegame';
@@ -53,7 +59,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			isTurboBeforeAllOverride: forceNormalPreSpin ? false : undefined,
 		});
 	},
-	onNewGameError: () => stateGameDerived.enhancedBoard.settle(),
+	onNewGameError: () => stateGameDerived.enhancedBoard.settle(boardBeforeSpin),
 	onPlayGame: async (bet) => {
 		await playBet(bet);
 	},

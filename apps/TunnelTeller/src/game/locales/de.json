@@ -80,6 +80,7 @@
   "controlTurbo": "Verkürzt Walzen- und Gewinnanimationen, wobei Feature-Enthüllungen erhalten bleiben.",
   "upDown": "Hoch / runter",
   "controlStake": "Ändert den {bet} über die verfügbaren Stufen.",
+  "controlBetBox": "Zeigt den {bet} pro Runde. Antippen, um eine Stufe aus der vollständigen Liste zu wählen.",
   "goldLamp": "Goldlampe",
   "pickaxe": "Spitzhacke",
   "mineCart": "Grubenwagen",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Linien, Säcke und Dynamit wie gewohnt",
   "resetRespins": "{n} RESPINS, bei jeder Landung zurück auf {n}",
   "openDynamite": "Öffnet bei {n} Dynamit",
+  "introOres": "Nach dem Stopp wird jedes Erz zu einem Goldnugget-WILD oder einem Preiserz im Wert von {min}×–{max}×.",
+  "introSack": "Multipliziert jede Linie, auf der er liegt, mit 1 + der Anzahl der Erze auf dem Spielfeld.",
+  "introDynamite": "{n} oder mehr Dynamit öffnen den BONUS: {r} RESPINS, bei jeder Landung zurück auf {r}.",
+  "volatility": "VOLATILITÄT",
   "doubleWeights": "Doppelte Gewichtung für Säcke und den Teller",
   "grandWeights": "Säcke und Dynamit ×2, Teller ×12",
   "highVolatility": "Höchste Volatilität",
@@ -103,5 +108,6 @@
   "insufficientBalance": "GUTHABEN NICHT AUSREICHEND",
   "ready": "BEREIT ZUM SPIELEN",
   "placeBet": "PLATZIERE DEINEN EINSATZ",
-  "goodLuck": "VIEL GLÜCK"
+  "goodLuck": "VIEL GLÜCK",
+  "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
 }

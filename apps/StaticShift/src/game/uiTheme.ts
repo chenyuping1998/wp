@@ -25,6 +25,10 @@ setUiTheme({
  hoverHighlight:true,hoverPlateLight:0xe7aa53,pressFeedback:true,spinButtonGlow:false,
  portraitSideButtonX:430,portraitStepButtonScale:.68,stepButtonScale:.46,stepButtonGap:28,stepperLayout:'flank',
  valuePop:.12,winFlashTint:0xb8d080,
+ // 12-06: the platform conventions Pickle Panic and Sumo Monkey ship with (same MummyBar): shift-key shortcuts
+ // (Shift+I rules, Shift+P paytable, T turbo, S sound, A autoplay — house-rules B16's phone-memory probe opens the
+ // panels this way), hold -/+ to keep stepping, a short spin lock after a stake change, panels closing on spin.
+ platformUx:{betRepeatMs:150,betToSpinCooldownMs:500,idleReminderMs:30000,idlePulseMs:2000,shortcuts:true,keybindThrottleMs:100,closePanelsOnSpin:true},
  icons:{menu:'gbIconMenu',menuExit:'gbIconMenuExit',settings:'gbIconSettings',info:'gbIconInfo',payTable:'gbIconPayTable',soundOn:'gbIconSoundOn',soundOff:'gbIconSoundOff',autoSpin:'gbIconAutoSpin',replay:'gbIconReplay'},
  autoSpinsCounterFill:0x22252e,autoSpinsCounterBorder:0xb8d080,autoSpinsCounterLabel:0xe5e2d6,autoSpinsCounterLabelStroke:0x22252e,
 });

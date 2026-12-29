@@ -8,12 +8,17 @@
 	import { setContext } from '../game/context';
 
 	import messagesMap from '../i18n/messagesMap';
+	import { stateI18n } from 'state-shared';
 
 	type Props = { children: Snippet };
 
 	const props: Props = $props();
 
 	setContext();
+	// 12-08 (package QA): every translate() printed "Uncompiled message detected" (hundreds per load). The catalogues are
+	// plain strings and the shared translate() returns them as they are; lingui only warns because no compiler is set.
+	// A pass-through compiler gives the same strings without the warning (no ICU in these catalogues; this game only).
+	stateI18n.i18n.setMessagesCompiler((message: string) => message);
 </script>
 
 <GlobalStyle>

@@ -7,11 +7,18 @@
 	// ./mummyBarGeometry.ts, shared with game/stageLayout.ts so the board and the
 	// cast stand clear of exactly what is drawn here.
 	//
-	// Tunnel Teller (grey interim, 2026-11-27): the layout and behaviour are v3's
-	// exactly (house rule D2); the dress is neutral grey until the art arrives -
-	// grey console and ring plates (ttUi* placeholders), light glyph icons, the
-	// dynamite placeholder on the buy tile. Hover lights a control's own plate,
-	// never a white box (house rule 2026-10-01).
+	// Ahoy Sweetheart (art batch B, 2026-12-06): v3's behaviour, dressed in this game's
+	// painted kit - console and ring plates (ypUi*), glyph icons, the buy tile's own art.
+	// Hover lights a control's own plate, never a white box (house rule 2026-10-01).
+	//
+	// 2026-12-07, Stone: "re-lay out like Sumo Monkey now". Hairpin Heat's v13 bar, this same
+	// v3 layout, was rejected "Poor bet UI bar" (12-06: ~6 px captions, small stacked steppers,
+	// no WIN until a win, a long empty run between BALANCE and BET, a buy tile without words).
+	// The console's inside is now Sumo's (passed 12-03): BALANCE, WIN (always there, lit while a
+	// win shows) and BET each in its own labelled plate from the kit, − and + either side of
+	// BET (portrait: either side of Spin), larger round buttons, BUY BONUS on two lines. The
+	// buy tile, the console and Spin keep their places (see ./mummyBarGeometry.ts). This
+	// game only: house rule D2's v3 default is unchanged.
 	//
 	// Carried over from Hypno's fixes to the template: the click-catcher is
 	// mounted for good (an {#if} one is added above the bar by pixi-svelte and
@@ -59,7 +66,8 @@
 	import { barGroup } from './mummyBarGeometry';
 	import PaintedPlate from '../PaintedPlate.svelte';
 
-	const props: { gameName: Snippet; logo: Snippet } = $props();
+	/** onroundspanel: GameUI takes the space-hold away while the rounds panel is up */
+	const props: { gameName: Snippet; logo: Snippet; onroundspanel?: (open: boolean) => void } = $props();
 	const context = getContext();
 	const pixiApp = getContextApp();
 
@@ -70,7 +78,8 @@
 	const INK_SOFT = 0x623722;
 	const RED = 0xb3402d;
 	const MUSTARD = 0xd9a23a;
-	const RELISH = 0xb3402d;
+	// the poster's navy (the plates' outline, the cards' ink): the readout captions
+	const NAVY = 0x1d2f4f;
 	const RELISH_DARK = 0x623722;
 
 	// ── geometry ── tables and placement in ./mummyBarGeometry.ts (WIDE /
@@ -87,13 +96,28 @@
 	const PANEL = $derived(G.PANEL);
 	const MID = $derived(G.MID);
 	const MENU_X = $derived(G.MENU_X);
-	const BAL_X = $derived(G.BAL_X);
-	const BETBOX = $derived(G.BETBOX);
-	const CHEV_X = $derived(G.CHEV_X);
+	const CELL_Y = $derived(G.CELL_Y);
+	const CELL_H = $derived(G.CELL_H);
+	const BETBOX = $derived({ x: G.BET.x, y: G.CELL_Y, w: G.BET.w, h: G.CELL_H });
 	const SPIN = $derived(G.SPIN);
 	const SMALL_R = $derived(G.SMALL_R);
 	// touch targets reach past the drawn disc: ~44 CSS px on a phone either way
 	const HIT_R = $derived(SMALL_R + 18);
+	// ...but Auto Spin and Turbo stand 82 apart (portrait 122, with + beside Auto), so whole discs overlapped and the
+	// later-added Turbo took the bottom of Auto's ring (self-check 12-07 [193]). Each disc is cut flat halfway to its
+	// neighbour (and, in portrait, at the edge of +'s own touch box).
+	const hitDisc = (g: PixiGraphics, r: number, c: { l?: number; r?: number; t?: number; b?: number }) => {
+		const pts: number[] = [];
+		for (let i = 0; i < 48; i++) {
+			const a = (i / 48) * Math.PI * 2;
+			pts.push(Math.max(-(c.l ?? r), Math.min(c.r ?? r, Math.cos(a) * r)), Math.max(-(c.t ?? r), Math.min(c.b ?? r, Math.sin(a) * r)));
+		}
+		g.poly(pts).fill({ color: 0x000000, alpha: 0.001 });
+	};
+	const AUTO_CUT = $derived(
+		portrait ? { l: G.AUTO.x - (G.INC.x + G.STEP_R + 6), r: (G.TURBO.x - G.AUTO.x) / 2 } : { b: (G.TURBO.y - G.AUTO.y) / 2 },
+	);
+	const TURBO_CUT = $derived(portrait ? { l: (G.TURBO.x - G.AUTO.x) / 2 } : { t: (G.TURBO.y - G.AUTO.y) / 2 });
 	// the ring buttons' art (ui_button_*.png): the ring fills 236 of 256
 	const RING = $derived((SMALL_R * 2 * 256) / 236);
 	// the relish icons fill ~82% of their 256 canvas
@@ -132,8 +156,9 @@
 	};
 	const out = () => (hover = null);
 	// the ring buttons' face under the cursor / a held press (the old bar's art)
+	// 12-08 (package QA): a key showing ON lit nothing on hover; it now takes the paler ON face (design/make_lit_buttons.py)
 	const ringKey = (k: string, on = false) =>
-		pressed === k ? 'ttUiButtonPress' : on ? 'ttUiButtonOn' : hover === k ? 'ttUiButtonHover' : 'ttUiButton';
+		pressed === k ? 'ypUiButtonPress' : on ? (hover === k ? 'ypUiButtonOnHover' : 'ypUiButtonOn') : hover === k ? 'ypUiButtonHover' : 'ypUiButton';
 
 	// ── readouts ───────────────────────────────────────────────────────────────
 	const balanceTween = new Tween(stateBet.balanceAmount);
@@ -145,21 +170,44 @@
 		winTween.set(stateBet.winBookEventAmount);
 	});
 	const balanceText = $derived(numberToCurrencyString(balanceTween.current));
-	const winText = $derived(bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount));
 	const showWin = $derived(stateBet.winBookEventAmount > 0);
-	let balanceWidth = $state(150);
-	let balanceLabelWidth = $state(0);
-	let winWidth = $state(0);
-	// WIN starts past the wider of BALANCE's caption and its amount: in a replay
-	// the amount is a dash and the template's WIN sat on the caption (Pickle)
-	const winX = $derived(Math.max(balanceWidth, balanceLabelWidth) + 26);
-	// "Labels overlapping on large amounts" has come back from certification
-	// before: a nine-figure Gold Coin balance plus a win can outgrow the span up
-	// to the bet box, so both shrink together when they would.
-	const readoutRoom = $derived(BETBOX.x - 28 - BAL_X);
-	const readoutScale = $derived(
-		Math.min(1, readoutRoom / Math.max(1, stateBet.winBookEventAmount > 0 ? winX + winWidth : Math.max(balanceWidth, balanceLabelWidth))),
-	);
+	// WIN is always on the console (Sumo): $0.00 between wins, counting up while one shows
+	const winText = $derived(showWin ? bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount) : numberToCurrencyString(0));
+	// "Labels overlapping on large amounts" has come back from certification before
+	// (Engine [219]): every caption and figure shrinks to its own plate's width when it
+	// would outgrow it (a nine-figure Gold Coin balance, MX$, a long German caption).
+	const CELL_PAD = 30;
+	let widths = $state<Record<string, number>>({});
+	// pixi-svelte's Text reports text.width, which already includes the scale fit() gave it: measured as-is, a fitted
+	// figure read back as fitting, came out at full size and overflowed, then shrank again — alternating on every change
+	// of the figure (self-check 12-07 [219]). `applied` keeps the scale each text was last given (plain, not reactive), so
+	// the width is turned back into the unscaled one.
+	const applied: Record<string, number> = {};
+	const fit = (k: string, w: number) => (applied[k] = Math.min(1, (w - CELL_PAD) / Math.max(1, widths[k] ?? 1)));
+	const measure = (k: string) => ({ width }: { width: number }) => (widths[k] = width / (applied[k] || 1));
+	// Replay (self-check 12-07 [174]; Deadwood review 10-04: "the bar next to Replay lacked the card's info"): the console
+	// carries all six rows of the replay card (stateReplay.summary, written by ReplayIntro) for as long as the replay is
+	// on screen, in a 3 × 2 grid of half-height plates (caption over figure, as the readouts), where BALANCE / WIN / BET
+	// (and − / +) stand. Each caption fits its own plate's width (fit / measure, CELL_PAD): German and Russian captions
+	// run to 24 letters, and one shared scale on one line had shrunk every row to ~4 px at 1000×452.
+	const replayRows = $derived(replay ? stateReplay.summary : []);
+	const RG = $derived.by(() => {
+		const x0 = G.BAL.x;
+		const x1 = portrait ? G.BET.x + G.BET.w : G.INC.x + G.STEP_R;
+		const gap = 10;
+		return { x0, w: (x1 - x0 - gap * 2) / 3, h: (G.CELL_H - 6) / 2, gap };
+	});
+	// R1 (12-10 self-check): the caption + figure block sat low on the cream face, 2.1-2.5 px at 1440x900 (box scale 0.75)
+	// and 1.0-1.4 px at 425x812 (0.394), measured from screenshots column by column (qa/2026-12-10-v11-fixes/runtime/
+	// r1_measure.py). A 3-unit lift centred the wide bar (residual within 0.3 px) but left the portrait one 0.5 px low, so
+	// the portrait lift is 4.3 units. Both plate drawings (ypUiOpt, ypUiOptOn) have their face centred in the texture (rows
+	// 21-125 and 8-138 of 147): the face centre is the plate's centre lit or not, and one lift serves both. Applied to the
+	// caption and the figure alike, so their spacing is unchanged.
+	const READOUT_LIFT = $derived(portrait ? 4.3 : 3);
+	const readouts = $derived([
+		{ k: 'bal', c: G.BAL, label: i18nDerived.balance(), value: replay ? '—' : balanceText, lit: false },
+		{ k: 'win', c: G.WIN, label: i18nDerived.win(), value: winText, lit: showWin },
+	]);
 
 	// bet level track: where the stake sits on the server's ladder
 	const options = $derived([...stateConfig.betAmountOptions].sort((a, b) => a - b));
@@ -193,12 +241,13 @@
 	const upRepeat = createBetRepeat(() => (upDisabled ? upRepeat.stop() : step(1)));
 	const downRepeat = createBetRepeat(() => (downDisabled ? downRepeat.stop() : step(-1)));
 	const steppers = $derived([
-		{ dir: 1 as const, y: MID - 28, dis: upDisabled, rep: upRepeat, k: 'up' },
-		{ dir: -1 as const, y: MID + 28, dis: downDisabled, rep: downRepeat, k: 'down' },
+		{ dir: -1 as const, x: G.DEC.x, y: G.DEC.y, dis: downDisabled, rep: downRepeat, k: 'down' },
+		{ dir: 1 as const, x: G.INC.x, y: G.INC.y, dis: upDisabled, rep: upRepeat, k: 'up' },
 	]);
-
-	let betValueWidth = $state(100);
-	const betValueScale = $derived(Math.min(1, (BETBOX.w - 18) / Math.max(1, betValueWidth)));
+	const STEP = $derived(G.STEP_R * 2);
+	// inside the FREE GAME or the BONUS: the stake is fixed, the navy BET plate stays at full
+	// strength (at 0.55 it went grey over the cream console, 12-07)
+	const inFeature = $derived(stateUi.freeSpinCounterShow);
 	const betLit = $derived(idle && !replay && (hover === 'bet' || pressed === 'bet'));
 
 	const openBetMenu = (event: FederatedPointerEvent) => {
@@ -226,6 +275,22 @@
 		if (activation) stateBet.activeBetModeKey = 'BASE';
 		else stateModal.modal = { name: 'buyBonus' };
 	};
+	// BUY BONUS on two lines, split at the space that evens them out (one line for a
+	// language that writes it without one), each line filling the tile's width: on one line
+	// the caption came out ~6 px tall at 1000x452 (Hairpin's diagnosis named its own buy
+	// button for having no readable words). The logical order is kept: the first word on top.
+	const buyLines = $derived.by(() => {
+		const words = i18nDerived.buyBonus().trim().split(/\s+/);
+		if (words.length < 2) return [words.join(' ')];
+		let best = 1;
+		let bestD = Infinity;
+		for (let i = 1; i < words.length; i++) {
+			const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+			if (d < bestD) [best, bestD] = [i, d];
+		}
+		return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+	});
+	const BUY_FONT = $derived(portrait ? 30 : 32);
 
 	// ── autoplay: an inline rounds panel, started from the spin button ────────
 	const AUTO_OPTIONS: AutoSpinsText[] = ['∞', '10', '25', '50', '100', '250', '500', '1000'].filter(
@@ -265,6 +330,9 @@
 	};
 	$effect(() => {
 		if (!idle) autoPanel = false;
+	});
+	$effect(() => {
+		props.onroundspanel?.(autoPanel);
 	});
 
 	// ── turbo (ButtonTurbo's rules: on / off) ──────────────────────────────────
@@ -312,14 +380,24 @@
 		{ k: 'music' as const, value: stateSound.volumeValueMusic },
 	]);
 	const menuRows = $derived([
-		{ k: 'gameRules' as const, label: i18nDerived.info(), icon: 'ttIconInfo' },
-		{ k: 'payTable' as const, label: i18nDerived.payTable(), icon: 'ttIconPayTable' },
-		{ k: 'settings' as const, label: i18nDerived.settings(), icon: 'ttIconSettings' },
+		{ k: 'gameRules' as const, label: i18nDerived.info(), icon: 'ypIconInfo' },
+		{ k: 'payTable' as const, label: i18nDerived.payTable(), icon: 'ypIconPayTable' },
+		{ k: 'settings' as const, label: i18nDerived.settings(), icon: 'ypIconSettings' },
 	]);
-	const setVolume = (which: 'sfx' | 'music', localX: number) => {
-		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
+	const writeVolume = (which: 'sfx' | 'music', v: number) => {
 		if (which === 'sfx') stateSound.volumeValueSoundEffect = v;
 		else stateSound.volumeValueMusic = v;
+	};
+	const setVolume = (which: 'sfx' | 'music', localX: number) =>
+		writeVolume(which, Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100));
+	// 12-08 (package QA): the speaker / note is a mute key. A tap drops that volume to 0 (the icon takes its muted look),
+	// the next tap brings back the level it had (full if it was dragged to 0).
+	const unmuted = { sfx: 100, music: 100 };
+	const toggleMute = (which: 'sfx' | 'music', value: number) => {
+		if (value > 0) {
+			unmuted[which] = value;
+			writeVolume(which, 0);
+		} else writeVolume(which, unmuted[which] || 100);
 	};
 
 	// ── spin icon rotation: turns while the reels run, rests upright after ────
@@ -346,38 +424,12 @@
 
 
 
-	// ∞, drawn: neither Bungee nor Anton has the glyph, and the fallback face's
-	// sits small and low beside the Anton figures. A lemniscate `w` wide.
-	const drawInfinity = (g: PixiGraphics, w: number, color: number) => {
-		g.clear();
-		const a = w / 2;
-		const pts: number[] = [];
-		for (let i = 0; i <= 64; i++) {
-			const t = (i / 64) * Math.PI * 2;
-			const d = 1 + Math.sin(t) ** 2;
-			pts.push((a * Math.cos(t)) / d, (a * 1.25 * Math.sin(t) * Math.cos(t)) / d);
-		}
-		g.poly(pts, true);
-		g.stroke({ width: w * 0.16, color, join: 'round' });
-	};
-
-
-	// a quaver for the music row, relish on ink like the icon set
-	const drawNote = (g: PixiGraphics, size: number) => {
-		g.clear();
-		const k = size / 24;
-		for (const [extra, c] of [
-			[2.6, INK],
-			[0, RELISH],
-		] as const) {
-			g.ellipse(-4 * k, 7 * k, 5 * k + extra * k * 0.5, 3.8 * k + extra * k * 0.5);
-			g.fill({ color: c });
-			g.moveTo(0.6 * k, 7 * k);
-			g.lineTo(0.6 * k, -10 * k);
-			g.quadraticCurveTo(6 * k, -6 * k, 8 * k, -1 * k);
-			g.stroke({ width: (2.6 + extra) * k, color: c, cap: 'round', join: 'round' });
-		}
-	};
+	// ∞, drawn: neither Josefin Sans nor Nunito Black has the glyph, and the fallback face's
+	// sits small and low beside the figures. A lemniscate `w` wide.
+	/** the painted glyphs (art batch C ypGlyph*, 256 px squares whose ink spans 251 px): the sprite's side for a glyph
+	 *  whose ink is `ink` units across (the size the code-drawn infinity, stop square, play triangle and note had).
+	 *  Navy ink: they sit on the spin disc's paper face and the cream chips only. */
+	const glyph = (ink: number) => (ink * 256) / 251;
 </script>
 
 <Container x={20}>
@@ -445,13 +497,22 @@
 
 				<!-- the painted buy plate: its own lit twin on hover, pressed sinks it a little (12-03: was a code-drawn
 				     mustard square that greyed on hover and press, D4) -->
-				<PaintedPlate key={hover === 'buy' && !buyDisabled ? 'ttUiBuyHover' : 'ttUiBuy'} centred width={BUY.w} height={BUY.h} border={0.42} tint={pressed === 'buy' ? 0xd8c8a8 : 0xffffff} />
-				<!-- the dynamite placeholder: the buys open the BONUS (or an Assay Spin) -->
-				<Sprite key="ttS" anchor={0.5} y={-15} width={BUY.h * 0.56} height={BUY.h * 0.56} />
-				<Text anchor={0.5} y={BUY.h * 0.21} scale={Math.min(1, (BUY.w - 44) / Math.max(1, i18nDerived.buyBonus().length * 11.5))} text={i18nDerived.buyBonus()} style={caption(20, INK)} />
+				<PaintedPlate key={hover === 'buy' && !buyDisabled ? 'ypUiBuyHover' : 'ypUiBuy'} centred width={BUY.w} height={BUY.h} border={0.42} tint={pressed === 'buy' ? 0xd8c8a8 : 0xffffff} />
+				<!-- the buy tile's art: the buys open the FREE GAME or the BONUS -->
+				<Sprite key="ypS" anchor={0.5} y={-BUY.h * (buyLines.length > 1 ? 0.22 : 0.12)} width={BUY.h * (buyLines.length > 1 ? 0.4 : 0.5)} height={BUY.h * (buyLines.length > 1 ? 0.4 : 0.5)} />
+				{#each buyLines as line, i (i)}
+					<Text
+						anchor={0.5}
+						y={BUY.h * (buyLines.length > 1 ? 0.08 + i * 0.185 : 0.25)}
+						scale={fit(`buy${i}`, BUY.w - 6)}
+						text={line}
+						style={caption(BUY_FONT, INK)}
+						onresize={measure(`buy${i}`)}
+					/>
+				{/each}
 				{#if activation}
-					<Container y={BUY.h / 2 - 22}>
-						<PaintedPlate key="ttUiBetBox" centred width={92} height={32} border={0.26} />
+					<Container x={BUY.w / 2 - 34} y={-BUY.h / 2 + 22}>
+						<PaintedPlate key="ypUiBetBox" centred width={72} height={32} border={0.26} />
 						<Text anchor={0.5} text="ON" style={caption(20, MUSTARD)} />
 					</Container>
 				{/if}
@@ -460,7 +521,7 @@
 
 		<!-- ── console ────────────────────────────────────────────────────── -->
 		<!-- the painted console: riveted timber round cream paper (12-03: was a code-drawn printed panel) -->
-		<PaintedPlate key="ttUiConsole" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} border={0.62} />
+		<PaintedPlate key="ypUiConsole" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} border={0.62} />
 
 		<!-- menu: the bars, the cross while the menu is open -->
 		<Container
@@ -472,48 +533,77 @@
 			onpointerout={out}
 			onpointerup={pressMenu}
 		>
-			<Rectangle anchor={0.5} width={90} height={90} alpha={0.001} backgroundColor={0x000000} />
-			<!-- hover / open: the painted lit button plate behind the icon (12-03: was a code-drawn mustard disc) -->
-			<Sprite key="ttUiButtonHover" anchor={0.5} width={86} height={86} visible={hover === 'menu' || stateUi.menuOpen} />
-			<Sprite key={stateUi.menuOpen ? 'ttIconMenuExit' : 'ttIconMenu'} anchor={0.5} width={74} height={74} />
+			<Rectangle anchor={0.5} width={G.MENU_R * 2 + 8} height={G.MENU_R * 2 + 8} alpha={0.001} backgroundColor={0x000000} />
+			<!-- hover / open: the key's own painted face lights (12-08 package QA: a second, larger rope ring stacked behind it
+			     read as a doubled, offset frame) -->
+			<Sprite
+				key={(stateUi.menuOpen ? 'ypIconMenuExit' : 'ypIconMenu') + (hover === 'menu' || stateUi.menuOpen ? 'Lit' : '')}
+				anchor={0.5}
+				width={G.MENU_R * 2}
+				height={G.MENU_R * 2}
+			/>
 		</Container>
 
-		<!-- balance, and the win beside it while one is showing -->
-		<Container x={BAL_X} y={MID} scale={readoutScale}>
-			<Text
-				y={-25}
-				anchor={{ x: 0, y: 0.5 }}
-				text={i18nDerived.balance()}
-				style={caption(21, INK_SOFT)}
-				onresize={({ width }) => (balanceLabelWidth = width)}
-			/>
-			<Text
-				y={14}
-				anchor={{ x: 0, y: 0.5 }}
-				text={replay ? '—' : balanceText}
-				style={figure(40, INK)}
-				onresize={({ width }) => (balanceWidth = width)}
-			/>
-			{#if showWin}
-				<Text x={winX} y={-25} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.win()} style={caption(21, RED)} />
+		{#if replayRows.length}
+			<!-- replay: the card's six rows (mode, base bet, cost multiplier, total cost, payout multiplier, total win) -->
+			{#each replayRows as row, i (row.label)}
+				<Container x={RG.x0 + Math.floor(i / 2) * (RG.w + RG.gap)} y={CELL_Y + (i % 2) * (RG.h + 6)}>
+					<PaintedPlate key={row.tone === 'win' ? 'ypUiOptOn' : 'ypUiOpt'} x={0} y={0} width={RG.w} height={RG.h} border={0.4} />
+					<Text
+						x={RG.w / 2}
+						y={RG.h * 0.3}
+						anchor={0.5}
+						scale={fit(`rl${i}`, RG.w)}
+						text={row.label.toUpperCase()}
+						style={caption(G.LABEL * 0.62, NAVY)}
+						onresize={measure(`rl${i}`)}
+					/>
+					<Text
+						x={RG.w / 2}
+						y={RG.h * 0.7}
+						anchor={0.5}
+						scale={fit(`rv${i}`, RG.w)}
+						text={row.value}
+						style={figure(G.VALUE * 0.56, INK)}
+						onresize={measure(`rv${i}`)}
+					/>
+				</Container>
+			{/each}
+		{:else}
+		<!-- BALANCE and WIN: each figure in its own labelled plate (Sumo), the caption over the
+		     amount, both centred; WIN is always there and its plate lights while a win shows -->
+		{#each readouts as cell (cell.k)}
+			<Container x={cell.c.x} y={CELL_Y}>
+				<PaintedPlate key={cell.lit ? 'ypUiOptOn' : 'ypUiOpt'} x={0} y={0} width={cell.c.w} height={CELL_H} border={0.5} />
 				<Text
-					x={winX}
-					y={14}
-					anchor={{ x: 0, y: 0.5 }}
-					text={winText}
-					style={figure(40, RED)}
-					onresize={({ width }) => (winWidth = width)}
+					x={cell.c.w / 2}
+					y={CELL_H * 0.285 - READOUT_LIFT}
+					anchor={0.5}
+					scale={fit(`${cell.k}L`, cell.c.w)}
+					text={cell.label}
+					style={caption(G.LABEL, cell.k === 'win' && !cell.lit ? RED : NAVY)}
+					onresize={measure(`${cell.k}L`)}
 				/>
-			{/if}
-		</Container>
+				<Text
+					x={cell.c.w / 2}
+					y={CELL_H * 0.645 - READOUT_LIFT}
+					anchor={0.5}
+					scale={fit(`${cell.k}V`, cell.c.w)}
+					text={cell.value}
+					style={figure(G.VALUE, INK)}
+					onresize={measure(`${cell.k}V`)}
+				/>
+			</Container>
+		{/each}
 
-		<!-- bet box: label, stake, level track — an ink stamp on the paper -->
+		<!-- BET: the navy plate (lit twin on hover), caption, stake and its level track; opens
+		     the amount list -->
 		<Container
 			x={BETBOX.x}
 			y={BETBOX.y}
 			eventMode="static"
 			cursor={idle && !replay ? 'pointer' : 'default'}
-			alpha={idle || autoRunning ? 1 : 0.55}
+			alpha={idle || autoRunning || inFeature ? 1 : 0.8}
 			onpointerover={over('bet')}
 			onpointerout={() => {
 				out();
@@ -526,28 +616,36 @@
 				openBetMenu(e);
 			}}
 		>
-			<!-- the painted BET plate (lit twin while the amount changes) and its level trough with the ore-vein fill
-			     (12-03: was a code-drawn ink box and bars) -->
-			<PaintedPlate key={betLit ? 'ttUiBetBoxLit' : 'ttUiBetBox'} x={0} y={0} width={BETBOX.w} height={BETBOX.h} border={0.42} />
-			<PaintedPlate key="ttUiTrough" x={12} y={BETBOX.h - 19} width={BETBOX.w - 24} height={11} border={0.09} />
-			<PaintedPlate key="ttUiTroughFill" x={12} y={BETBOX.h - 19} width={Math.max(18, (BETBOX.w - 24) * levelFrac)} height={11} border={0.09} />
-			<Text x={BETBOX.w / 2} y={27} anchor={0.5} text={i18nDerived.betAmount()} style={caption(20, betLit ? PAPER : MUSTARD)} />
+			<PaintedPlate key={betLit ? 'ypUiBetBoxLit' : 'ypUiBetBox'} x={0} y={0} width={BETBOX.w} height={BETBOX.h} border={0.42} />
+			<PaintedPlate key="ypUiTrough" x={22} y={BETBOX.h - 17} width={BETBOX.w - 44} height={8} border={0.08} />
+			<PaintedPlate key="ypUiTroughFill" x={22} y={BETBOX.h - 17} width={Math.max(16, (BETBOX.w - 44) * levelFrac)} height={8} border={0.08} />
 			<Text
 				x={BETBOX.w / 2}
-				y={62}
+				y={BETBOX.h * 0.29}
 				anchor={0.5}
-				scale={betValueScale}
+				scale={fit('betL', BETBOX.w)}
+				text={i18nDerived.betAmount()}
+				style={caption(G.LABEL, betLit ? PAPER : MUSTARD)}
+				onresize={measure('betL')}
+			/>
+			<Text
+				x={BETBOX.w / 2}
+				y={BETBOX.h * 0.59}
+				anchor={0.5}
+				scale={fit('betV', BETBOX.w)}
 				text={numberToCurrencyString(stateBetDerived.betCost())}
-				style={figure(38, PAPER)}
-				onresize={({ width }) => (betValueWidth = width)}
+				style={figure(G.VALUE, PAPER)}
+				onresize={measure('betV')}
 			/>
 		</Container>
+		{/if}
 
-		<!-- stake up / down -->
-		{#if !replay}
+		<!-- stake up / down (not in a FREE GAME / BONUS: the stake cannot change there, and the
+		     dimmed pair read as broken buttons beside the plates) -->
+		{#if !replay && !inFeature}
 			{#each steppers as c (c.k)}
 				<Container
-					x={CHEV_X}
+					x={c.x}
 					y={c.y}
 					eventMode="static"
 					cursor={c.dis ? 'default' : 'pointer'}
@@ -567,9 +665,17 @@
 						step(c.dir);
 					}}
 				>
-					<Rectangle anchor={0.5} width={96} height={56} alpha={0.001} backgroundColor={0x000000} />
-					<!-- the painted ± buttons (12-03: were code-drawn chevrons) -->
-					<Sprite key={c.dir > 0 ? 'ttIconIncrease' : 'ttIconDecrease'} anchor={0.5} width={hover === c.k && !c.dis ? 58 : 54} height={hover === c.k && !c.dis ? 58 : 54} tint={pressed === c.k ? 0xd8c8a8 : 0xffffff} alpha={c.dis ? 0.45 : 1} />
+					<Rectangle anchor={0.5} width={STEP + 12} height={STEP + 12} alpha={0.001} backgroundColor={0x000000} />
+					<!-- the painted ± buttons (12-03: were code-drawn chevrons; 12-07: either side of BET, Sumo's size) -->
+					<!-- 12-08 (package QA): hover lights the key's own face instead of growing it 4 % -->
+					<Sprite
+						key={(c.dir > 0 ? 'ypIconIncrease' : 'ypIconDecrease') + (hover === c.k && !c.dis ? 'Lit' : '')}
+						anchor={0.5}
+						width={STEP}
+						height={STEP}
+						tint={pressed === c.k ? 0xd8c8a8 : 0xffffff}
+						alpha={c.dis ? 0.45 : 1}
+					/>
 				</Container>
 			{/each}
 		{/if}
@@ -601,8 +707,13 @@
 						onpress();
 					}}
 					<!-- while a big win is on screen Space is the big win's own skip (BigWin.svelte), not a stop that
-					     would also end autoplay; Space-hold play keeps its key -->
-					<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || (cannotAfford && !explains) || (!!fx.bigWin && !stateBet.isSpaceHold)} onpress={press} />
+					     would also end autoplay; Space-hold play keeps its key. Nor while the bar's own menu is open (it is not a
+					     modal; self-check 12-07) -->
+					<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || stateUi.menuOpen || autoPanel || (cannotAfford && !explains) || (!!fx.bigWin && !stateBet.isSpaceHold)} onpress={press} />
+					<!-- Engine [228]/[104] (as Tunnel Teller v42, 12-26): with the rounds panel open Space only closes it - it used
+					     to start the preselected rounds. Clicking Spin still starts them: that is the panel's own confirm. Kept
+					     after the hotkey above, or the press that closes the panel would also bet. -->
+					<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || !autoPanel} onpress={() => (autoPanel = false)} />
 					<Container
 						x={SPIN.x}
 						y={SPIN.y}
@@ -632,8 +743,8 @@
 						{@const plain = autoRunning || stopping || autoPanel}
 						<Sprite
 							key={plain
-								? pressed === 'spin' && !dis ? 'ttUiButtonPress' : hover === 'spin' && !dis ? 'ttUiButtonHover' : 'ttUiButton'
-								: dis ? 'ttUiSpinDisabled' : pressed === 'spin' ? 'ttUiSpinPress' : hover === 'spin' ? 'ttUiSpinHover' : 'ttUiSpin'}
+								? pressed === 'spin' && !dis ? 'ypUiButtonPress' : hover === 'spin' && !dis ? 'ypUiButtonHover' : 'ypUiButton'
+								: dis ? 'ypUiSpinDisabled' : pressed === 'spin' ? 'ypUiSpinPress' : hover === 'spin' ? 'ypUiSpinHover' : 'ypUiSpin'}
 							anchor={0.5}
 							width={SPIN.r * 2.08}
 							height={SPIN.r * 2.08}
@@ -642,7 +753,7 @@
 						{#if autoRunning}
 							<!-- the rounds left, in ink on the disc's paper face -->
 							{#if stateBet.autoSpinsCounter === Infinity}
-								<Graphics y={SPIN_FACE_Y} draw={(g: PixiGraphics) => drawInfinity(g, SPIN.r * 0.72, hover === 'spin' ? RED : INK)} />
+								<Sprite key={hover === 'spin' ? 'ypGlyphInfinityRed' : 'ypGlyphInfinity'} y={SPIN_FACE_Y} anchor={0.5} width={glyph(SPIN.r * 0.72)} height={glyph(SPIN.r * 0.72)} />
 							{:else}
 								{@const digits = String(stateBet.autoSpinsCounter).length}
 								<Text
@@ -654,23 +765,12 @@
 							{/if}
 						{:else}
 							{#if stopping}
-								<Graphics y={SPIN_FACE_Y} draw={(g: PixiGraphics) => {
-									g.clear();
-									g.roundRect(-SPIN.r * 0.27, -SPIN.r * 0.27, SPIN.r * 0.54, SPIN.r * 0.54, SPIN.r * 0.08).fill(dis ? INK_SOFT : INK);
-								}} />
+								<Sprite key="ypGlyphStop" y={SPIN_FACE_Y} anchor={0.5} width={glyph(SPIN.r * 0.54)} height={glyph(SPIN.r * 0.54)} alpha={dis ? 0.6 : 1} />
 							{/if}
 							{#if autoPanel && !stopping}
 								<!-- autoplay armed: Spin now starts the run -->
-								<Graphics
-									draw={(g: PixiGraphics) => {
-										g.clear();
-										const tr = SPIN.r * 0.34;
-										g.poly([-tr * 0.55, -tr, tr * 0.95, 0, -tr * 0.55, tr]);
-										g.fill({ color: RED });
-										g.stroke({ width: 4, color: INK, join: 'round' });
-									}}
-									y={SPIN_FACE_Y}
-								/>
+								<!-- the painted triangle (coral, ink edge), as tall as the drawn one was (0.68 r) and centred where it was -->
+								<Sprite key="ypGlyphPlay" x={SPIN.r * 0.068} y={SPIN_FACE_Y} anchor={0.5} width={glyph(SPIN.r * 0.68)} height={glyph(SPIN.r * 0.68)} />
 							{/if}
 						{/if}
 					</Container>
@@ -700,12 +800,11 @@
 				<Graphics
 					draw={(g: PixiGraphics) => {
 						g.clear();
-						g.circle(0, 0, HIT_R);
-						g.fill({ color: 0x000000, alpha: 0.001 });
+						hitDisc(g, HIT_R, AUTO_CUT);
 					}}
 				/>
 				<Sprite key={ringKey('auto', autoRunning || autoPanel)} anchor={0.5} width={RING} height={RING} />
-				<Sprite key="ttIconAutoSpin" anchor={0.5} width={SMALL_ICON} height={SMALL_ICON} />
+				<Sprite key="ypIconAutoSpin" anchor={0.5} width={SMALL_ICON} height={SMALL_ICON} />
 			</Container>
 		{/if}
 		<Container
@@ -728,19 +827,18 @@
 			<Graphics
 				draw={(g: PixiGraphics) => {
 					g.clear();
-					g.circle(0, 0, HIT_R);
-					g.fill({ color: 0x000000, alpha: 0.001 });
+					hitDisc(g, HIT_R, replay && !portrait ? {} : TURBO_CUT);
 				}}
 			/>
 			<Sprite key={ringKey('turbo', stateBet.isTurbo)} anchor={0.5} width={RING} height={RING} />
-			<Sprite key="ttIconTurbo" anchor={0.5} width={SMALL_ICON} height={SMALL_ICON} />
+			<Sprite key="ypIconTurbo" anchor={0.5} width={SMALL_ICON} height={SMALL_ICON} />
 		</Container>
 
 		<!-- ── autoplay rounds panel ──────────────────────────────────────── -->
 		{#if autoPanel}
 			{@const P = { w: 488, h: 288, ...(portrait ? { x: G.W / 2 - 244 * POP, y: G.SPIN.y - G.SPIN.r - 24 - 288 * POP } : G.AUTOPANEL) }}
 			<Container x={P.x} y={P.y} scale={POP} eventMode="static" alpha={panelFade} onpointerup={(e) => e.stopPropagation()}>
-				<PaintedPlate key="ttUiFrame" x={-10} y={-10} width={P.w + 20} height={P.h + 20} border={0.3} />
+				<PaintedPlate key="ypUiFrame" x={-10} y={-10} width={P.w + 20} height={P.h + 20} border={0.3} />
 				<Text x={P.w / 2} y={32} anchor={0.5} text={i18nDerived.autoSpin()} style={caption(26, INK)} />
 				<Text x={P.w / 2} y={60} anchor={0.5} text={stateI18nDerived.translate('NUMBER OF ROUNDS')} style={caption(15, INK_SOFT)} />
 				{#each AUTO_OPTIONS as o, i (o)}
@@ -759,9 +857,9 @@
 							pickRounds(o);
 						}}
 					>
-						<PaintedPlate key={sel ? 'ttUiOptOn' : hover === `r${o}` ? 'ttUiOptHover' : 'ttUiOpt'} x={0} y={0} width={148} height={56} border={0.34} />
+						<PaintedPlate key={sel ? 'ypUiOptOn' : hover === `r${o}` ? 'ypUiOptHover' : 'ypUiOpt'} x={0} y={0} width={148} height={56} border={0.34} />
 						{#if o === '∞'}
-							<Graphics x={74} y={28} draw={(g: PixiGraphics) => drawInfinity(g, 40, INK)} />
+							<Sprite key="ypGlyphInfinity" x={74} y={28} anchor={0.5} width={glyph(40)} height={glyph(40)} />
 						{:else}
 							<!-- on the gold of the picked chip the thin ink figure read grey (v10): a size up and a thin paper
 							     edge keep it ink and crisp (bold type keeps its counters open: no ink edge on ink type) -->
@@ -781,7 +879,7 @@
 						startAuto();
 					}}
 				>
-					<Sprite key={hover === 'start' ? 'ttPanelButtonHover' : 'ttPanelButton'} x={74} y={28} anchor={0.5} width={156} height={56} />
+					<Sprite key={hover === 'start' ? 'ypPanelButtonHover' : 'ypPanelButton'} x={74} y={28} anchor={0.5} width={156} height={56} />
 					<Text x={74} y={30} anchor={0.5} text={copy('start')} style={caption(22, PAPER)} />
 				</Container>
 			</Container>
@@ -797,7 +895,7 @@
 		<Container x={gx} y={gy} scale={s}>
 			<Container x={MENU.x} y={menuTop} scale={POP} eventMode="static" alpha={panelFade}>
 				<!-- opaque painted frame (at 0.96 the board's symbols showed through, Hypno) -->
-				<PaintedPlate key="ttUiFrame" x={-8} y={-8} width={MENU.w + 16} height={MENU.row * MENU_ROWS + 40} border={0.28} />
+				<PaintedPlate key="ypUiFrame" x={-8} y={-8} width={MENU.w + 16} height={MENU.row * MENU_ROWS + 40} border={0.28} />
 				{#each menuRows as row, i (row.k)}
 					<Container
 						y={12 + i * MENU.row}
@@ -808,7 +906,7 @@
 						onpointerup={() => openModal(row.k)}
 					>
 						<Rectangle x={8} width={MENU.w - 16} height={MENU.row} alpha={0.001} backgroundColor={MUSTARD} />
-						<PaintedPlate key="ttUiOptHover" x={14} y={4} width={MENU.w - 28} height={MENU.row - 8} border={0.3} visible={hover === row.k} />
+						<PaintedPlate key="ypUiOptHover" x={14} y={4} width={MENU.w - 28} height={MENU.row - 8} border={0.3} visible={hover === row.k} />
 						<Sprite key={row.icon} anchor={0.5} x={46} y={MENU.row / 2} width={50} height={50} />
 						<Text x={86} y={MENU.row / 2 + 1} anchor={{ x: 0, y: 0.5 }} text={row.label} style={caption(23, hover === row.k ? RED : INK)} />
 					</Container>
@@ -820,8 +918,10 @@
 						eventMode="static"
 						cursor="pointer"
 						onpointerdown={(e) => {
+							const x = e.getLocalPosition(e.currentTarget).x;
+							if (x < SLIDER.x0 - 14) return toggleMute(sl.k, sl.value);
 							dragging = sl.k;
-							setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
+							setVolume(sl.k, x);
 						}}
 						onpointermove={(e) => {
 							if (dragging === sl.k) setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
@@ -832,16 +932,18 @@
 						<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={PAPER} />
 						<Container x={46} y={MENU.row / 2}>
 							{#if sl.k === 'sfx'}
-								<Sprite key="ttIconSoundOn" anchor={0.5} width={40} height={40} />
+								<Sprite key={sl.value > 0 ? 'ypIconSoundOn' : 'ypIconSoundOff'} anchor={0.5} width={40} height={40} />
 							{:else}
-								<Graphics draw={(g: PixiGraphics) => drawNote(g, 30)} />
+								<Sprite key="ypGlyphNote" anchor={0.5} width={glyph(30)} height={glyph(30)} alpha={sl.value > 0 ? 1 : 0.55} />
+								<!-- muted: the speaker key's own painted cross over the note's lower right -->
+								<Sprite key="ypGlyphMuteX" x={11} y={9} anchor={0.5} width={17} height={17} visible={sl.value === 0} />
 							{/if}
 						</Container>
 						{@const knobX = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
-						<!-- painted trough, ore-vein fill and a brass lamp for the knob (12-03: were code bars and a disc) -->
-						<PaintedPlate key="ttUiTrough" x={SLIDER.x0} y={MENU.row / 2 - 7} width={SLIDER.x1 - SLIDER.x0} height={14} border={0.11} />
-						<PaintedPlate key="ttUiTroughFill" x={SLIDER.x0} y={MENU.row / 2 - 7} width={Math.max(20, knobX - SLIDER.x0)} height={14} border={0.11} />
-						<Sprite key="ttUiLampOn" anchor={0.5} x={knobX} y={MENU.row / 2} width={30} height={30} />
+						<!-- painted trough, painted fill and a brass lamp for the knob (12-03: were code bars and a disc) -->
+						<PaintedPlate key="ypUiTrough" x={SLIDER.x0} y={MENU.row / 2 - 7} width={SLIDER.x1 - SLIDER.x0} height={14} border={0.11} />
+						<PaintedPlate key="ypUiTroughFill" x={SLIDER.x0} y={MENU.row / 2 - 7} width={Math.max(20, knobX - SLIDER.x0)} height={14} border={0.11} />
+						<Sprite key="ypUiLampOn" anchor={0.5} x={knobX} y={MENU.row / 2} width={30} height={30} />
 					</Container>
 				{/each}
 			</Container>

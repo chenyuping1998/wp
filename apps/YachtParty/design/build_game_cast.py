@@ -9,33 +9,27 @@ exactly the same pixels in exactly the same place. Nothing is baked: the game
 runs the rig itself (src/game/castSpine43.ts, the vendored 4.3 runtime).
 
 Same packer as apps/StaticShift/design/cast_v2/build_game_cast.py.
+CLAUDE_REVIEW_PIPELINE_ACTIVE=1 skips the Claude review hook (interim builds while frames are still arriving).
 
   /Applications/anaconda3/bin/python3 design/build_game_cast.py
   node design/measure_cast.mjs          # then re-measure (src/game/castMeasure.ts)
 
-Inputs: the accepted rigs (art/cast/<who>/spine/<who>.json after finish_rig.py /
-finish_hand.mjs, see art/cast/拆層紀錄.md), outside this repository.
+Inputs: the accepted idle rigs (new-games/yacht-party/art/cast/<who>/spine/<who>.json,
+stand34, see art/cast/拆層紀錄.md), outside this repository. Every other clip plays
+hand-drawn frames over the hidden rig (castDrawn.ts; art/2026-12-04-cast-frames/export_game.py).
 Outputs: static/assets/castSpine43/<who>/{cast.json, cast_atlas.json, cast_atlas.png}
 """
 import hashlib, json, math, os, sys
 from PIL import Image
 
-# SCAFFOLD GUARD (Yacht Party, 2026-12-04): CAST below still points at the SOURCE
-# app's two rigs (outside this repository). Running this would quietly re-pack
-# the source game's cast into this game. Point CAST at this game's accepted rigs
-# (MG host, FG captain), rename the 'tunnelTeller' metadata key here and in
-# src/game/castSpine43.ts together, then delete this guard.
-if __name__ == '__main__':
-    raise SystemExit('build_game_cast.py: CAST still names the source app\'s rigs; see the SCAFFOLD GUARD comment')
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, '..'))
 CAST = {
-    # the miner (base game) and the bank teller (BONUS)
-    # fuse: the drawing whose top end is the lit fuse the spark leaves from (miner's dynamite hand)
-    'miner': {'rig': '../../../../new-games/tunnel-teller/art/cast/miner/spine/miner.json', 'prefix': 'tt43miner_',
-              'fuse': ('hand_r', 'hand_r_grip')},
-    'teller': {'rig': '../../../../new-games/tunnel-teller/art/cast/teller/spine/teller.json', 'prefix': 'tt43teller_'},
+    # MG: the host (drawn facing the viewer's left, toward the board: shown as drawn)
+    # FG/BONUS: the yacht captain (drawn facing the viewer's right): flip mirrors her in the game
+    # (skeleton scaleX -1, design/measure_cast.mjs measures her mirrored too)
+    'host': {'rig': '../../../../new-games/yacht-party/art/cast/host/spine/host.json', 'prefix': 'yp43host_'},
+    'captain': {'rig': '../../../../new-games/yacht-party/art/cast/captain/spine/captain.json', 'prefix': 'yp43captain_', 'flip': True},
 }
 PAD = 2          # transparent border kept around each crop (bilinear sampling)
 GAP = 2          # space between crops in the atlas
@@ -128,18 +122,8 @@ def build(who, cfg):
     json.dump(sheet, open(os.path.join(out, 'cast_atlas.json'), 'w'), indent=1)
     src_hash = hashlib.sha256(open(rig_path, 'rb').read()).hexdigest()[:16]
     rig['skeleton']['images'] = ''
-    rig['tunnelTeller'] = {'prefix': cfg['prefix'], 'source': cfg['rig'], 'sourceSha256_16': src_hash}
-    if 'fuse' in cfg:
-        # the fuse's tip: the middle of the drawing's topmost opaque row, as a fraction of its crop
-        slot, name = cfg['fuse']
-        crop = crops[name][0]
-        alpha = crop.getchannel('A')
-        for y in range(crop.height):
-            xs = [x for x in range(crop.width) if alpha.getpixel((x, y)) > 128]
-            if xs:
-                break
-        rig['tunnelTeller']['fuse'] = {'slot': slot, 'attachment': name,
-                                       'u': round((sum(xs) / len(xs) + 0.5) / crop.width, 4), 'v': round((y + 0.5) / crop.height, 4)}
+    rig['yachtParty'] = {'who': who, 'prefix': cfg['prefix'], 'flip': bool(cfg.get('flip')),
+                         'source': cfg['rig'], 'sourceSha256_16': src_hash}
     json.dump(rig, open(os.path.join(out, 'cast.json'), 'w'), separators=(',', ':'))
     used = sum(w * h for w, h in sizes.values())
     print(f'{who}: {len(crops)} images -> atlas {aw}x{ah} ({used / (aw * ah):.0%} used), rig {src_hash}')

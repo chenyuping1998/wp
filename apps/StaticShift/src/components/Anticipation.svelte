@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
-	import { Graphics } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 
 	import { getContext } from '../game/context';
@@ -20,10 +20,10 @@
 	let pulse = $state(0);
 	let finished = $state(false);
 
-	// Drawn entirely here rather than through the old `anticipation` spine: that
-	// asset is template art from a mining game (rocks, dust, sparks) whose
-	// artwork sat off-centre — it was the bright block that showed up at the top
-	// left — and it was only ~1.6 cells tall, so it never framed the reel.
+	// Not the old `anticipation` spine (template art from a mining game, off-centre, ~1.6 cells tall), and since
+	// 2026-12-06 not code-drawn strokes either (review tag "border effects", house-rules D8): the column wears
+	// the symbol cards' own painted frame relit amber (staticShiftUi1206/tease_frame, one reel tall), over the
+	// cell card's paper tinted amber as the wash, with the Bonus console's VU lamps climbing above and below.
 	const x = $derived(getSymbolX(props.reel.reelIndex));
 	const LEFT = $derived(x - SYMBOL_SIZE / 2);
 
@@ -49,41 +49,19 @@
 </script>
 
 <BoardContainer>
-	<!-- amber wash over the whole teasing column, brightest at the rails -->
-	<Graphics
-		draw={(g) => {
-			const h = BOARD_SIZES.height;
-			g.clear();
-			g.beginFill(0xe7aa53, 0.12 + 0.08 * pulse);
-			g.drawRoundedRect(LEFT + 3, 3, SYMBOL_SIZE - 6, h - 6, 12);
-			g.endFill();
-
-			// full-height frame: three nested strokes so the edge reads as lit metal
-			g.lineStyle(5, 0xe7aa53, 0.65 + 0.25 * pulse);
-			g.drawRoundedRect(LEFT + 2, 2, SYMBOL_SIZE - 4, h - 4, 13);
-			g.lineStyle(2, 0xe5e2d6, 0.8);
-			g.drawRoundedRect(LEFT + 6, 6, SYMBOL_SIZE - 12, h - 12, 10);
-			g.lineStyle(1.4, 0x15191f, 0.8);
-			g.drawRoundedRect(LEFT + 10, 10, SYMBOL_SIZE - 20, h - 20, 8);
-
-			// cell ticks down the column so the frame reads as five slots, not a tube
-			g.lineStyle(1.5, 0x535e88, 0.6);
-			for (let row = 1; row < BOARD_SIZES.height / SYMBOL_SIZE; row++) {
-				const y = row * SYMBOL_SIZE;
-				g.moveTo(LEFT + 14, y);
-				g.lineTo(LEFT + SYMBOL_SIZE - 14, y);
-			}
-
-			// chevrons converging on the column from above and below
-			const chev = 14 + 6 * pulse;
-			g.lineStyle(4, 0xe7aa53, 0.6 + 0.3 * pulse);
-			g.moveTo(x - SYMBOL_SIZE * 0.12, -chev - 10);
-			g.lineTo(x, -chev);
-			g.lineTo(x + SYMBOL_SIZE * 0.12, -chev - 10);
-			g.moveTo(x - SYMBOL_SIZE * 0.12, h + chev + 10);
-			g.lineTo(x, h + chev);
-			g.lineTo(x + SYMBOL_SIZE * 0.12, h + chev + 10);
-		}}
-	/>
-
+	<Container x={LEFT} y={0}>
+		<!-- amber wash: the cell card's own paper, tinted, breathing with the pulse -->
+		<Sprite key="ssTeaseWash" width={SYMBOL_SIZE} height={BOARD_SIZES.height} alpha={0.13 + 0.09 * pulse} />
+		<!-- lamp spill behind the frame, then the painted frame itself -->
+		<Sprite key="fxGlow" anchor={0.5} x={SYMBOL_SIZE / 2} y={BOARD_SIZES.height / 2} tint={0xe7aa53} blendMode="add"
+			width={SYMBOL_SIZE * 1.5} height={BOARD_SIZES.height * 1.12} alpha={0.12 + 0.14 * pulse} />
+		<Sprite key="ssTeaseFrame" width={SYMBOL_SIZE} height={BOARD_SIZES.height} alpha={0.72 + 0.28 * pulse} />
+		<!-- VU meters over and under the column, climbing with the pulse (the lamps are cut from the Bonus console) -->
+		{#each [-17, BOARD_SIZES.height + 17] as my (my)}
+			{#each [0, 1, 2, 3] as i (i)}
+				<Sprite key={i < 1 + Math.round(pulse * 3) ? 'ssVuOn' : 'ssVuOff'} anchor={0.5}
+					x={SYMBOL_SIZE / 2 + (i - 1.5) * 27} y={my} width={24} height={21} />
+			{/each}
+		{/each}
+	</Container>
 </BoardContainer>

@@ -10,7 +10,7 @@
 	 */
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateBet, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
+	import { stateBet, stateBetDerived, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { stateBonus, stateBonusDerived } from 'components-ui-html/src/stateBonus.svelte';
 	import { i18nDerived } from 'components-ui-html/src/i18n/i18nDerived';
@@ -31,11 +31,14 @@
 	// Engine guideline 222: an unaffordable buy must not reach /wallet/play.
 	// This path broadcasts 'bet' straight to the game actor, past the bet
 	// button's own balance guard, so it needs one of its own.
-	const affordable = () => cost > 0 && cost <= stateBet.balanceAmount;
+	const affordable = () => cost > 0 && Math.round(cost * 1e6) <= Math.round(stateBet.balanceAmount * 1e6);
 	const confirm = () => {
+		// a switched-on mode is back once the bought round is over (stateBet.leaveBuyMode)
+		const previousMode = stateBetDerived.activeBetMode()?.type === 'activate' ? stateBet.activeBetModeKey : 'BASE';
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
 
 		if (mode.type === 'buy') {
+			stateBet.returnBetModeKey = previousMode;
 			eventEmitter.broadcast({ type: 'bet' });
 		}
 

@@ -1,0 +1,353 @@
+{
+ "1000x452": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.215,
+    0.907
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.198,
+    0.7
+   ],
+   "wait": 1800,
+   "name": "confirm",
+   "eval": "(()=>{const t=[...document.querySelectorAll('button,[role=button]')].filter(b=>b.getBoundingClientRect().width>0).map(b=>(b.textContent||'').trim());return {ok:t.some(x=>/^CONFIRM$/i.test(x)),why:'the confirm window is not open: the click missed the BUY button',t:t.slice(0,8)}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.31,
+    0.51
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.31,
+    0.58
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.29,
+    0.9
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.31,
+    0.64
+   ],
+   "wait": 2000,
+   "name": "settings",
+   "eval": "(()=>[...document.querySelectorAll('*')].filter(e=>{const s=getComputedStyle(e);return /auto|scroll/.test(s.overflowY)&&e.clientHeight>60&&e.scrollHeight>e.clientHeight+2}).map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight))()"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.79,
+    0.85
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  }
+ ],
+ "1440x900": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.147,
+    0.906
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "click": [
+    0.282,
+    0.576
+   ],
+   "wait": 1800,
+   "name": "confirm",
+   "eval": "(()=>{const t=[...document.querySelectorAll('button,[role=button]')].filter(b=>b.getBoundingClientRect().width>0).map(b=>(b.textContent||'').trim());return {ok:t.some(x=>/^CONFIRM$/i.test(x)),why:'the confirm window is not open: the click missed the BUY button',t:t.slice(0,8)}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.267,
+    0.563
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.285,
+    0.622
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.238,
+    0.906
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.285,
+    0.68
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.865,
+    0.872
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.63,
+    0.917
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  }
+ ],
+ "390x844": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.115,
+    0.859
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=document.querySelector('.menu');return m?{scroll:m.scrollHeight,client:m.clientHeight}:null})()"
+  },
+  {
+   "click": [
+    0.492,
+    0.564
+   ],
+   "wait": 1800,
+   "name": "confirm",
+   "eval": "(()=>{const t=[...document.querySelectorAll('button,[role=button]')].filter(b=>b.getBoundingClientRect().width>0).map(b=>(b.textContent||'').trim());return {ok:t.some(x=>/^CONFIRM$/i.test(x)),why:'the confirm window is not open: the click missed the BUY button',t:t.slice(0,8)}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1800,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.18,
+    0.697
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.744
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.077,
+    0.955
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.23,
+    0.791
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.756,
+    0.859
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.68,
+    0.955
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  }
+ ],
+ "replay": [
+  {
+   "wait": 2000,
+   "name": "replay_card"
+  },
+  {
+   "key": "Space",
+   "wait": 15000,
+   "name": "replay_playing"
+  },
+  {
+   "wait": 45000,
+   "name": "replay_later"
+  }
+ ],
+ "_comment": "12-07 (house-rules D9): the landscape buy step expects every on-screen BUY button bottom to sit inside its scroll container's visible area (generic measure, new-games/tunnel-teller/review-1207/buy_expect/expr.js)."
+}

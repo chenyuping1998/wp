@@ -10,12 +10,13 @@
 	 */
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateBet, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
+	import { stateBet, stateBetDerived, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { stateBonus, stateBonusDerived } from 'components-ui-html/src/stateBonus.svelte';
 	import { i18nDerived } from 'components-ui-html/src/i18n/i18nDerived';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { capNudge } from '../../game/capNudge';
 
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
@@ -31,11 +32,14 @@
 	// Engine guideline 222: an unaffordable buy must not reach /wallet/play.
 	// This path broadcasts 'bet' straight to the game actor, past the bet
 	// button's own balance guard, so it needs one of its own.
-	const affordable = () => cost > 0 && cost <= stateBet.balanceAmount;
+	const affordable = () => cost > 0 && Math.round(cost * 1e6) <= Math.round(stateBet.balanceAmount * 1e6);
 	const confirm = () => {
+		// a switched-on mode is back once the bought round is over (stateBet.leaveBuyMode)
+		const previousMode = stateBetDerived.activeBetMode()?.type === 'activate' ? stateBet.activeBetModeKey : 'BASE';
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
 
 		if (mode.type === 'buy') {
+			stateBet.returnBetModeKey = previousMode;
 			eventEmitter.broadcast({ type: 'bet' });
 		}
 
@@ -56,8 +60,10 @@
 				{mode.costMultiplier}<small>×</small>
 				<span>{numberToCurrencyString(cost)}</span>
 			</div>
+			<!-- 12-08: --tt-cap-nudge (game/capNudge.ts) centres Cyrillic / Hangul / Devanagari (regular weight) captions on the plate -->
 			<button
 				class="ok"
+				style:--tt-cap-nudge={capNudge(i18nDerived.confirm(), { regular: true })}
 				data-test="confirm-button"
 				onclick={() => {
 					if (!affordable()) {
@@ -101,7 +107,7 @@
 	}
 	h2 {
 		margin: 0 0 12px;
-		font: 400 26px var(--gb-display-font, sans-serif);
+		font: 400 26px var(--gb-title-font, var(--gb-display-font, sans-serif));
 		letter-spacing: 2px;
 	}
 	p {
@@ -127,7 +133,7 @@
 	.ok {
 		width: 100%;
 		margin-top: 14px;
-		padding: 12px 8px;
+		padding: calc(12px + var(--tt-cap-nudge, 0em)) 8px calc(12px - var(--tt-cap-nudge, 0em));
 		border: 4px solid var(--ink);
 		border-radius: 6px;
 		box-shadow: 5px 5px 0 var(--ink);
@@ -144,7 +150,7 @@
 		h2 { font-size: 20px; margin-bottom: 8px; }
 		p { font-size: 12px; padding: 8px 0; margin-bottom: 8px; }
 		.price { font-size: 30px; }
-		.ok { margin-top: 8px; padding: 9px 6px; }
+		.ok { margin-top: 8px; padding: calc(9px + var(--tt-cap-nudge, 0em)) 6px calc(9px - var(--tt-cap-nudge, 0em)); }
 	}
 	/* Pop-out S (400×225) and other short frames, self-check 2026-11-19 [195]:
 	   the cost and CONFIRM fell below the window and only appeared after
@@ -164,7 +170,7 @@
 		.price { font-size: 24px; flex: 0 0 auto; text-align: left; }
 		.price small { font-size: 15px; }
 		.price span { font-size: 12px; margin-top: 2px; }
-		.ok { margin-top: 0; padding: 8px 6px; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
+		.ok { margin-top: 0; padding: calc(8px + var(--tt-cap-nudge, 0em)) 6px calc(8px - var(--tt-cap-nudge, 0em)); font-size: 15px; box-shadow: 4px 4px 0 var(--ink); }
 	}
 
 	/* painted kit (12-03): the timber frame, cream ticket, red pill and option plates (Modals.svelte sets the --tt-* urls) */

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import PaintedPlate from './PaintedPlate.svelte';
 	import { everyFrame } from '../game/frameLoop';
-	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, spacingFor } from '../game/fonts';
 	import { onMount } from 'svelte';
 	import { MainContainer, OnPressFullScreen } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
-	import { Text } from 'pixi-svelte';
+	import { Container, Text } from 'pixi-svelte';
+	import { stateUrlDerived } from 'state-shared';
 
 	import { getContext } from '../game/context';
 	import { gameText } from '../game/i18nText';
@@ -42,7 +43,12 @@
 		const main = context.stateLayoutDerived.mainLayout();
 		return (board.y + board.height * 0.5 + main.height) * 0.5;
 	});
-	const tagW = $derived(Math.min(context.stateLayoutDerived.mainLayout().width * 0.92, label.length * 23 + 60));
+	// The sign is sized to the measured words, not a guess per letter (12-06: Japanese ran under both ends of its frame,
+	// Russian ran past both screen edges on a phone); a long language shrinks the words to the widest sign, never past it.
+	let labelW = $state(1);
+	const maxTag = $derived(context.stateLayoutDerived.mainLayout().width * 0.92);
+	const textScale = $derived(Math.min(1, (maxTag - 90) / Math.max(1, labelW)));
+	const tagW = $derived(Math.min(maxTag, labelW * textScale + 90));
 </script>
 
 {#if props.showLabel !== false}
@@ -51,23 +57,24 @@
 	     now on the board only, pale type ran straight across the cream bar.
 	     The stroke is v8's object form; the old strokeThickness drew nothing. -->
 	<!-- the painted hanging sign behind the prompt (12-03: was a code-drawn ink tag) -->
-	<PaintedPlate key="ttUiPromptTag" x={context.stateLayoutDerived.mainLayout().width * 0.5 - (tagW + 40) / 2} y={yPosition - 89} width={tagW + 40} height={112} border={0.3} alpha={0.85 + 0.15 * pulse} />
+	<PaintedPlate key="ypUiPromptTag" x={context.stateLayoutDerived.mainLayout().width * 0.5 - (tagW + 40) / 2} y={yPosition - 89} width={tagW + 40} height={112} border={0.3} alpha={0.85 + 0.15 * pulse} />
+	<Container x={context.stateLayoutDerived.mainLayout().width * 0.5} y={yPosition - 28 * (1 - textScale) * 0.5} scale={textScale}>
 	<Text
 		text={label}
 		anchor={{ x: 0.5, y: 1 }}
-		x={context.stateLayoutDerived.mainLayout().width * 0.5}
-		y={yPosition}
 		alpha={pulse}
+		onresize={({ width }) => (labelW = Math.max(1, width))}
 		style={{
 			fontFamily: GAME_FONT,
 			fontSize: 28,
 			fontWeight: GAME_FONT_WEIGHT,
-			letterSpacing: 4,
+			letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
 			fill: 0x1c1a18,
 			stroke: { color: 0xf2e6c8, width: 3, join: 'round' },
 			dropShadow: false,
 		}}
 	/>
+	</Container>
 </MainContainer>
 {/if}
 <OnHotkey hotkey="Space" onpress={() => props.onpress()} />

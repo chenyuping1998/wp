@@ -22,12 +22,15 @@
 	import { OnMount } from 'components-shared';
 
 	import WinCoins from './WinCoins.svelte';
+	import WinRollFeed from './WinRollFeed.svelte';
 	import BigWinFx from './BigWinFx.svelte';
 	import FxBurst from './FxBurst.svelte';
 	import GoldText from './GoldText.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
+	import { gameText } from '../game/i18nText';
+	import { winRoll, releaseWinRoll } from '../game/winRoll.svelte';
 
 	const context = getContext();
 
@@ -45,11 +48,11 @@
 	// the tier names, set in the display face on the plaque's title band (never
 	// baked into the art); the yellow MAX band takes ink, the others paper
 	const TIER_TITLE: Record<string, string> = {
-		big: 'BIG WIN',
-		superwin: 'SUPER WIN',
-		mega: 'MEGA WIN',
-		epic: 'EPIC WIN',
-		max: 'MAX WIN',
+		big: gameText('winBig'),
+		superwin: gameText('winSuper'),
+		mega: gameText('winMega'),
+		epic: gameText('winEpic'),
+		max: gameText('cardMaxTitle'),
 	};
 	// WHERE THE WORDS GO ON EACH PLAQUE (fractions of the 1600x900 art).
 	// The five plaques were laid out with one shared position (title -9.5%,
@@ -211,12 +214,18 @@
 		winShow: () => (show = true),
 		winHide: () => {
 			show = false;
+			if (winRoll.rolling) releaseWinRoll();
 			stopBannerFx();
 		},
 		winUpdate: async (emitterEvent) => {
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
 			if (emitterEvent.winLevelData.type === 'big') {
+				if (winRoll.held) {
+					winRoll.held = false;
+					winRoll.amount = 0;
+					winRoll.rolling = true;
+				}
 				startShake();
 				startImpact();
 				startBannerFx();
@@ -231,7 +240,9 @@
 <!-- A small win's whole display is shorter than a 500ms fade: the amount used
      to peak at 63% opacity and fade out again without ever reading solid
      (review 10-17). Small wins snap in; the plaques keep the slow fade. -->
-<FadeContainer {show} duration={winLevelData?.type === 'big' ? 500 : 140}>
+<!-- 12-29: the plaque has its own entrance (it drops in, WinTierArt), so it no longer fades in as well: for half a second
+     the board and a ghost "$0.00" showed through it. It still fades out. -->
+<FadeContainer {show} duration={winLevelData?.type === 'big' ? (show ? 60 : 420) : 140}>
 	{#if winLevelData}
 		{@const isBigWin = winLevelData.type === 'big'}
 		{@const duration = winLevelData.presentDuration}
@@ -255,6 +266,7 @@
 					</MainContainer>
 				{/if}
 
+				{#if isBigWin}<WinRollFeed value={countUpAmount} done={countUpCompleted} />{/if}
 				<OnMount
 					onmount={async () => {
 						// impact hold: freeze a few frames under the white flash before
@@ -295,7 +307,7 @@
 							{@const bh = bw * BANNER_RATIO}
 							<WinTierArt tier={alias} width={bw} height={bh} closing={!show}>
 								{@const L = TEXT_LAYOUT[alias] ?? TEXT_LAYOUT.big}
-								{@const title = TIER_TITLE[alias] ?? 'BIG WIN'}
+								{@const title = TIER_TITLE[alias] ?? TIER_TITLE.big}
 								{@const titleSize = L.titleSize * bh}
 								<Text
 									anchor={0.5}

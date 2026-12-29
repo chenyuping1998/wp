@@ -1,0 +1,18 @@
+a1_music_after_fg 1440x900: 73 records, 27 to look at, errors 4, lingui 0, external 0
+    fs_c00_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c01_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c06_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c08_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c09_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    fs_c11_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)
+    at http://127.0.0.1:58481/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)
+    at http://127.0.0.1:58481/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)
+    at http://127.0.0.1:58481/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)
+    at http://127.0.0.1:58481/games/studio/game-slug/
+requests the package could not answer: 0

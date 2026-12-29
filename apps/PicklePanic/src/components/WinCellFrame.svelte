@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { everyFrame } from '../game/frameLoop';
 	import NineSliceArt from './NineSliceArt.svelte';
 
@@ -13,9 +12,6 @@
 	type Props = { size: number };
 	const props: Props = $props();
 
-	const INK = 0x20231d;
-	const MUSTARD = 0xe9b83e;
-	const PAPER = 0xfff0cf;
 
 	let t = $state(0);
 	onMount(() => {
@@ -31,10 +27,10 @@
 	const alpha = $derived(Math.min(1, t / 0.08));
 
 
-	// RUNNING BEADS + ENTRANCE SPARKS (review 2026-11-18). A ring that only
-	// breathes reads as a highlight; two paper-white beads chasing round the
-	// mustard band and a burst of ink-edged mustard shards on the snap make the
-	// cell read as a win at a glance (Dragon Tide's fix for the same tag).
+	// RUNNING SPARKS + GLINTS. 11-18 (review 4.3/9) added two beads chasing round the band and eight shards on the
+	// snap, both drawn by code (circles, triangles). 2026-12-06 they are the game's own painted comic star
+	// (fxStar = fx_impact_2_v2): two small stars chase round the mustard band, and four glints pop round the card
+	// on their own beats (Tunnel Teller's / Hairpin Heat's fix: painted glints, no code-drawn shapes on a win).
 	const perimeterPoint = (u: number) => {
 		const s = props.size / 2;
 		const side = s * 2;
@@ -47,39 +43,38 @@
 		d -= side;
 		return { x: -s, y: s - d };
 	};
-	const SHARDS = Array.from({ length: 8 }, (_, i) => ({ a: (i / 8) * Math.PI * 2 + 0.3 * Math.sin(i * 7.1), v: 0.75 + 0.35 * ((i * 37) % 10) / 10, r: (i % 3) * 0.6 }));
-	const drawFx = (g: PixiGraphics) => {
-		g.clear();
-		const R = props.size * 0.055;
-		if (t > 0.18) {
-			for (const k of [0, 0.5]) {
-				const u = (t - 0.18) * 0.42 + k;
-				for (let tail = 3; tail >= 0; tail--) {
-					const p = perimeterPoint(u - tail * 0.012);
-					const rr = R * (1 - tail * 0.2);
-					g.circle(p.x, p.y, rr).fill({ color: tail ? MUSTARD : PAPER, alpha: tail ? 0.55 - tail * 0.12 : 1 });
-				}
-				const p = perimeterPoint(u);
-				g.circle(p.x, p.y, R).stroke({ color: INK, width: props.size * 0.016 });
-			}
-		}
-		if (t < 0.5) {
-			const k = t / 0.5;
-			const dist = props.size * (0.5 + 0.55 * (1 - (1 - k) ** 2));
-			const a = 1 - k;
-			for (const sh of SHARDS) {
-				const cx = Math.cos(sh.a) * dist * sh.v;
-				const cy = Math.sin(sh.a) * dist * sh.v;
-				const len = props.size * 0.09 * (1 - 0.5 * k);
-				const ang = sh.a + sh.r;
-				const pts = [cx + Math.cos(ang) * len, cy + Math.sin(ang) * len, cx + Math.cos(ang + 2.4) * len * 0.45, cy + Math.sin(ang + 2.4) * len * 0.45, cx + Math.cos(ang - 2.4) * len * 0.45, cy + Math.sin(ang - 2.4) * len * 0.45];
-				g.poly(pts).fill({ color: MUSTARD, alpha: a }).stroke({ color: INK, width: props.size * 0.014, alpha: a });
-			}
-		}
-	};
+	const chasers = $derived(
+		t > 0.18
+			? [0, 0.5].map((k) => {
+					const u = (t - 0.18) * 0.42 + k;
+					return { ...perimeterPoint(u), rot: t * 2.2 + k * Math.PI };
+				})
+			: [],
+	);
+	const GLINTS = [
+		{ a: -2.3, d: 0.03 },
+		{ a: -0.6, d: 0.12 },
+		{ a: 0.8, d: 0.2 },
+		{ a: 2.45, d: 0.09 },
+	];
+	const glints = $derived(
+		GLINTS.map((g) => {
+			const u = (t - g.d) / 0.42;
+			const on = u >= 0 && u <= 1;
+			const r = props.size * (0.62 + 0.12 * u);
+			return { x: Math.cos(g.a) * r, y: Math.sin(g.a) * r, s: on ? Math.sin(Math.PI * u) : 0, rot: g.a + u * 1.1, on };
+		}),
+	);
 </script>
 
 <Container scale={scale} {alpha}>
 	<NineSliceArt assetKey="gbWinRim1126" width={props.size*1.1} height={props.size*1.1} anchor={0.5} inset={48} top={48} bottom={48}/>
 </Container>
-<Graphics draw={drawFx} />
+{#each chasers as c, i (i)}
+	<Sprite key="fxStar" anchor={0.5} x={c.x} y={c.y} rotation={c.rot} width={props.size * 0.2} height={props.size * 0.2} />
+{/each}
+{#each glints as g, i (i)}
+	{#if g.on}
+		<Sprite key="fxStar" anchor={0.5} x={g.x} y={g.y} rotation={g.rot} width={props.size * 0.34 * g.s} height={props.size * 0.34 * g.s} />
+	{/if}
+{/each}

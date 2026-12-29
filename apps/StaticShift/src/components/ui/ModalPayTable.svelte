@@ -139,7 +139,7 @@
 				{/each}
 			</div>
 
-			<h3 class="wp-lines-title" style="color: #535e88 !important">{waysCount.toLocaleString()} {T.waysUpper}</h3>
+			<h3 class="wp-lines-title" style="color: #535e88 !important">{waysCount.toLocaleString('en-US')} {T.waysUpper}</h3>
 			<p class="wp-note">
 				<!-- "beginning on reel 1", not "from reel 1": in social play winsDirection
 				     already starts with "start from", and the two collided. -->
@@ -178,7 +178,7 @@
 			<p class="wp-note">
 				The Relay Wild substitutes for all symbols except Scatter and Signal Pack, and does not {T.pay} as a
 				symbol of its own. Only the highest win per symbol is {T.paid}. Max win is capped at
-				{maxWin.toLocaleString()}&times;
+				{maxWin.toLocaleString('en-US')}&times;
 				{T.totalBet}.
 			</p>
 		</div>

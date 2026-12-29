@@ -110,11 +110,26 @@ const SPIN_OPTIONS_SHARED = {
 
 export const SPIN_OPTIONS_DEFAULT = {
 	...SPIN_OPTIONS_SHARED,
-	reelPreSpinSpeed: 1.54,
-	reelSpinSpeed: 1.54,
-	// 0.1 of a cell: Iron Jaw's measured ease-out rebound (iron-jaw-transcript).
-	// 0.05 read as the reel simply stopping, with no weight in the landing.
-	reelBounceSizeMulti: 0.1,
+	// 12-06 (diag vs Sumo v50: the last reel stopped at ~2.9 s against Sumo's ~2.0 s): reel 1 travels 1.25 s
+	// instead of 1.9 s and the strip runs faster (1.54 → 2.4 px/ms, Sumo 4.2), so a spin lands ~0.65 s sooner
+	// with the reel-by-reel stops still ~0.12 s apart (2 cells at 2.4 px/ms).
+	// 12-06b (Stone 「做」, re-measured calm on the same page clock: Static 2.14 s against Sumo v50's 2.06 s for the
+	// last reel of a dead spin): reel 1 travels 0.95 s, so the last reel stops at ~1.85 s; stops stay ~0.12 s apart.
+	// 12-14 (review "Poor animations ×2" on v29; Stone 「轉輪動態像相撲猴那樣」): Sumo Monkey's reel pace — the strip
+	// runs at 4.2 px/ms (was 2.4) under the speed-measured blur (ReelMotion), the press winds up (backIn) at 2.8, the
+	// columns start 70 ms apart (reelStartStagger, this copy's own option) and land on Sumo's heavier rebound. The
+	// spin starts once the LAST column's wind-up lands (createEnhanceBoardSpin waits for every reel), ~0.2 s later
+	// than with all five starting together, so reel 1 travels 0.7 s instead of 0.95 s: reel 1 still stops at
+	// ~1.3 s, the stops ~0.1 s apart (3 cells at 4.2 px/ms).
+	presentationTravelMs: 700,
+	reelStartStagger: 70,
+	reelPreSpinSpeed: 2.8,
+	reelSpinSpeed: 4.2,
+	reelSpinSpeedBeforeBounce: 2.8,
+	reelBounceBackSpeed: 0.22,
+	// 0.1 of a cell was Iron Jaw's measured ease-out rebound (iron-jaw-transcript); 0.12 with the quicker return is
+	// Sumo's, which reads as weight arriving at the new speed.
+	reelBounceSizeMulti: 0.12,
 };
 
 export const SPIN_OPTIONS_FAST = {
@@ -127,9 +142,11 @@ export const SPIN_OPTIONS_FAST = {
 };
 
 // Feature spins carry their own quicker pulse, with readable column stops.
+// 12-14: the same 4.2 px/ms strip (with the blur) and Sumo's rebound; the free spin keeps its travel (reel 1 lands
+// at ~1.15 s, the stops 3 cells = ~0.1 s apart, as at 2.8 px/ms with 2 cells).
 export const SPIN_OPTIONS_FREEGAME = {
- ...SPIN_OPTIONS_SHARED, reelPreSpinSpeed:2.8,reelSpinSpeed:2.8,
- reelBounceSizeMulti:.08,reelSpinDelay:90,presentationTravelMs:1150,
+ ...SPIN_OPTIONS_SHARED, reelPreSpinSpeed:2.8,reelSpinSpeed:4.2,reelSpinSpeedBeforeBounce:2.8,reelBounceBackSpeed:.22,
+ reelBounceSizeMulti:.12,reelSpinDelay:90,presentationTravelMs:1150,
 };
 
 // Turbo inside the free game. Quicker than the base pace, but still a spin.

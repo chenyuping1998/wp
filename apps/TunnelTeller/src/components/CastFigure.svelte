@@ -2,9 +2,10 @@
 	import type { Texture } from 'pixi.js';
 	import type { SkeletonData } from '../vendor/spine-core-4.3.13/index.js';
 	import { CastSpine43, readCastData, type CastRig } from '../game/castSpine43';
+	import type { LiveData } from '../game/castLive';
 
 	export type CastWho = 'miner' | 'teller';
-	export type CastLoaded = { rig: CastRig; data: SkeletonData };
+	export type CastLoaded = { rig: CastRig; data: SkeletonData; live: LiveData };
 
 	// The rigs and their packed drawings: design/build_game_cast.py. Their reach is
 	// measured offline (design/measure_cast.mjs -> game/castMeasure.ts) so the stage
@@ -13,6 +14,16 @@
 		miner: new URL('../../assets/castSpine43/miner/cast.json', import.meta.url).href,
 		teller: new URL('../../assets/castSpine43/teller/cast.json', import.meta.url).href,
 	};
+	// the drawn moves' pieces, meshes and joints (castLive.ts); their atlas pages are assets (ttLive_*)
+	const LIVE_URL: Record<CastWho, string> = {
+		miner: new URL('../../assets/castLive/miner/live.json', import.meta.url).href,
+		teller: new URL('../../assets/castLive/teller/live.json', import.meta.url).href,
+	};
+	const json = <T,>(url: string, who: CastWho) =>
+		fetch(url).then((response) => {
+			if (!response.ok) throw new Error(`Unable to load the ${who} cast rig: ${response.status}`);
+			return response.json() as Promise<T>;
+		});
 	export const CAST_PREFIX: Record<CastWho, string> = { miner: 'tt43miner_', teller: 'tt43teller_' };
 
 	const loads = new Map<CastWho, Promise<CastLoaded>>();
@@ -20,12 +31,7 @@
 	export const loadCast = (who: CastWho) => {
 		let pending = loads.get(who);
 		if (!pending) {
-			pending = fetch(RIG_URL[who])
-				.then((response) => {
-					if (!response.ok) throw new Error(`Unable to load the ${who} cast rig: ${response.status}`);
-					return response.json() as Promise<CastRig>;
-				})
-				.then((rig) => ({ rig, data: readCastData(rig) }));
+			pending = Promise.all([json<CastRig>(RIG_URL[who], who), json<LiveData>(LIVE_URL[who], who)]).then(([rig, live]) => ({ rig, data: readCastData(rig), live }));
 			// a failed fetch may be retried by the next mount
 			pending.catch(() => loads.delete(who));
 			loads.set(who, pending);
@@ -74,9 +80,9 @@
 			props.ontick?.(mounted);
 		};
 		void loadCast(who)
-			.then(({ rig, data }) => {
+			.then(({ rig, data, live }) => {
 				if (disposed) return;
-				mounted = new CastSpine43(rig, data, texture, props.label ?? `tt-cast-${who}`, who);
+				mounted = new CastSpine43(rig, data, texture, props.label ?? `tt-cast-${who}`, who, live);
 				// behind anything else drawn in the same container (the fuse's sparkle)
 				mounted.view.zIndex = -1;
 				parent.parent.addChild(mounted.view);

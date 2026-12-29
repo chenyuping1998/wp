@@ -1,0 +1,19 @@
+rtl_hi_1000452 1000x452: 1 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5272)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5298)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5320)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:6483)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+rtl_hi_390844 390x844: 1 records, 0 to look at, errors 4, lingui 0, external 0
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5272)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5298)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:5320)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:52460/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=hi:1720:6483)
+    at http://127.0.0.1:52460/games/studio/game-slug/
+requests the package could not answer: 0

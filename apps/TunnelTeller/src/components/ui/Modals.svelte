@@ -3,7 +3,8 @@
 
 	// Reuse the shared modals for everything except the pay table / game rules,
 	// which we override locally with Tunnel Teller content.
-	import ModalError from 'components-ui-html/src/components/ModalError.svelte';
+	// 12-08: this game's own error notice (no raw server codes; ported from Starboard Sweetheart)
+	import ModalError from './ModalRgsError.svelte';
 	// bar v3: the amount list opens as a panel beside the BET box (Mummy Mayhem's)
 	import InlineBetMenu from './InlineBetMenu.svelte';
 	import ModalAutoSpin from 'components-ui-html/src/components/ModalAutoSpin.svelte';
@@ -12,7 +13,8 @@
 	// raises. Distinct from ModalAutoSpinMessage above, which opens with "AUTO
 	// PLAY HAS STOPPED DUE TO" and is only correct when a run actually stopped.
 	import ModalMessage from 'components-ui-html/src/components/ModalMessage.svelte';
-	import ModalSettings from 'components-ui-html/src/components/ModalSettings.svelte';
+	// 12-13: own copy (translated ON / OFF, painted volume meter) — see ModalSettingsSound.svelte
+	import ModalSettings from './ModalSettings.svelte';
 
 	// the feature-buy menu is this game's own (DeadwoodExpress's layout): scene,
 	// hero, price and button per card — see ModalBuyBonus.svelte
@@ -20,6 +22,7 @@
 	import ModalBuyBonusConfirm from './ModalBuyBonusConfirm.svelte';
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';
+	import { HTML_KIT } from '../../game/htmlKit';
 
 	type Props = {
 		version: Snippet;
@@ -27,18 +30,9 @@
 
 	const props: Props = $props();
 
-	// The painted UI kit for every HTML panel and button (12-03, Stone 「都換 我要專業專案的水準」): CSS border-image
-	// nine-slices the same timber frame, option plates and red button the pixi bar uses (uiParts.ts).
-	const kit: Record<string, string> = {
-		'--tt-frame': `url(${new URL('../../../assets/tunnel/ui/ttUiFrame.webp', import.meta.url).href})`,
-		'--tt-ticket': `url(${new URL('../../../assets/tunnel/ui/ttUiTicket.webp', import.meta.url).href})`,
-		'--tt-opt': `url(${new URL('../../../assets/tunnel/ui/ttUiOpt.webp', import.meta.url).href})`,
-		'--tt-opt-hover': `url(${new URL('../../../assets/tunnel/ui/ttUiOptHover.webp', import.meta.url).href})`,
-		'--tt-opt-on': `url(${new URL('../../../assets/tunnel/ui/ttUiOptOn.webp', import.meta.url).href})`,
-		'--tt-lamp': `url(${new URL('../../../assets/tunnel/ui/ttUiLampOn.webp', import.meta.url).href})`,
-		'--tt-btn': `url(${new URL('../../../assets/tunnel/ttPanelButton.png', import.meta.url).href})`,
-		'--tt-btn-hover': `url(${new URL('../../../assets/tunnel/ttPanelButtonHover.png', import.meta.url).href})`,
-	};
+	// The painted UI kit for every HTML panel and button: the URLs live in game/htmlKit.ts (12-06: from here they climbed one
+	// folder above the package on the platform, and every panel shipped without its frame).
+	const kit = HTML_KIT;
 	$effect(() => {
 		for (const [k, v] of Object.entries(kit)) document.documentElement.style.setProperty(k, v);
 	});
@@ -983,7 +977,7 @@
 
 	:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .ui-modal-title-wrap) {
 		color: var(--olive) !important;
-		font: 400 24px var(--gb-display-font, sans-serif) !important;
+		font: 400 24px var(--gb-title-font, var(--gb-display-font, sans-serif)) !important;
 		letter-spacing: 2px;
 		text-transform: uppercase;
 		padding-bottom: 10px;
@@ -1099,6 +1093,29 @@
 		}
 	}
 
+	/* short landscape (1000x452 etc.): the 12-11 Alfa Slab captions are taller than the old ones and pushed the third
+	   volume row under the panel edge - tighten the rows so all three show (Pop-out S below tightens further) */
+	@media (max-height: 520px) {
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .wrap) {
+			gap: 6px !important;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .col > span) {
+			line-height: 1.1;
+			margin-bottom: 2px;
+		}
+		/* 12-25: the rows were still 8 px taller than the scroll area, which cut the last ON chip's lower border */
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button-wrap .rectangle) {
+			height: 42px !important;
+		}
+	}
+
+	/* 12-25 phones: NYALA / KAPALI / PÄÄLLÄ inside the chip's painted border */
+	@media (max-width: 480px) {
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button-wrap.long .base-button-content span) {
+			font-size: 12.5px !important;
+		}
+	}
+
 	/* Pop-out S: the three volume rows must all show (the third was cut off) */
 	@media (max-height: 360px) {
 		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .wrap) {
@@ -1112,6 +1129,9 @@
 			width: 30px !important;
 			height: 26px !important;
 			box-shadow: 2px 2px 0 var(--ink) !important;
+		}
+		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .button-wrap.long .rectangle) {
+			width: 54px !important;
 		}
 		:global(html[data-ui-skin='platform'] .ui-popup-standard-content-wrap .base-button-content span) {
 			font-size: 11px;
@@ -1192,12 +1212,32 @@
 		border-radius: 0 !important;
 		height: 10px;
 	}
-	:global(.close-button) {
-		color: #f2e6c8 !important;
-		text-shadow: 0 2px 0 #1c1a18 !important;
+	:global(.close-button),
+	:global(html[data-ui-skin] body .close-button) {
+		/* 12-11: the painted option plate with the kit's ink cross (was the system font's × in paper colour) */
+		color: transparent !important;
+		text-shadow: none !important;
+		background: var(--tt-x) center / 46% no-repeat, var(--tt-opt) center / 100% 100% no-repeat !important;
 	}
-	:global(.close-button:hover) {
-		color: #d9a23a !important;
+	:global(.close-button:hover),
+	:global(html[data-ui-skin] body .close-button:hover) {
+		color: transparent !important;
+		background: var(--tt-x) center / 46% no-repeat, var(--tt-opt-hover) center / 100% 100% no-repeat !important;
+	}
+	/* 12-11 Stone: on a phone the full-width panel's frame reaches the screen corner and the × sat on its gold corner
+	   piece - bring it down and in, onto the paper right of the title (clear of the scrollbar and the corner) */
+	@media (orientation: portrait) and (max-width: 700px) {
+		:global(html body .close-button-wrap) {
+			top: 38px !important;
+			right: 48px !important;
+		}
+	}
+
+	/* settings ON / OFF chip: the shared row gives it 15% of the panel - about 37px on a 390-wide phone, where the
+	   painted 12px frame ate the label (12-06 round 2). Never narrower than the frame plus "OFF"; the slider gives way. */
+	:global(html body .ui-popup-standard-content-wrap .row > .button-wrap) {
+		min-width: 64px;
+		flex-shrink: 0;
 	}
 
 	/* shared modal buttons (settings ON, auto-spin rounds, start): the platform skin above is very specific,

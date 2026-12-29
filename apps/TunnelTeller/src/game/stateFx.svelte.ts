@@ -23,8 +23,26 @@ export type Fly = {
 	end: number;
 	size: number;
 	arc?: number;
+	/** a big pile's multiplier dropping (A1, 12-08): it lifts off a little, then falls heavily, on its paper tag */
+	heavy?: boolean;
 };
-export type Burst = { id: number; space: Space; at: Point; start: number; end: number; size: number };
+/** a burst where something lands; by default the red-and-gold rays growing out (0.4 -> 1.4 of `size`) and fading.
+ *  12-08: `key` another painted sprite (the gold ray ring, a dust puff), `grow` its scale range, `spin` radians over
+ *  its life, `rise` how far it drifts up, `tint`, `alpha` its peak */
+export type Burst = {
+	id: number;
+	space: Space;
+	at: Point;
+	start: number;
+	end: number;
+	size: number;
+	key?: string;
+	grow?: [number, number];
+	spin?: number;
+	rise?: number;
+	tint?: number;
+	alpha?: number;
+};
 export type WinLineDatum = {
 	lineIndex: number;
 	symbol: string;
@@ -41,9 +59,14 @@ export type WinLineDatum = {
  *                       light_fuse  two dynamite topped up -> gaze; its `throw` lands on `throwAt`,
  *                                the moment the spark leaves his fuse
  *                       shrug    two dynamite, no third    -> gaze_dud
+ *                       tip      two dynamite, no third, on an Assay Spin (B4 12-08: the bought spin always pays)
+ *                                                          -> react_small (the hat tip), never the shrug
  *                       trigger  three dynamite (the glow) -> win_big -> loop -> win_big_end by `end`
  *                       panel    the BONUS GAME panel      -> nothing (the trigger just celebrated)
  *                       big_win  a big win (winLevel 2+)   -> win_big -> loop -> win_big_end by `end`
+ *                       (no beat) a two-dynamite slow-stop tease (stateGame.teaseReels, B2 12-08): he points at the
+ *                                board, the stick lit, until the teased reels stop (anticipate_in -> anticipate_hold),
+ *                                then lowers it (anticipate_out) or throws from it (fx.tease 'spark': light_fuse)
  *   teller (BONUS):     arrive   her cell lands            -> nothing (in the books her first collect
  *                                follows straight away, and that one points)
  *                       collect  a collect round           -> gaze; `throw` on `throwAt`, the coins leave
@@ -51,7 +74,9 @@ export type WinLineDatum = {
  *                       panel    the settlement panel      -> react_small unless a big win plays
  *                       big_win  the BONUS ends on a big win -> win_big -> loop -> win_big_end by `end`
  */
-export type CastActName = 'strike' | 'nod' | 'light_fuse' | 'shrug' | 'trigger' | 'panel' | 'big_win' | 'arrive' | 'collect' | 'stamp';
+// 'spin': every base press (the miner points the reels on); 'respin': every BONUS round (the teller presents it).
+// 12-07 "Poor animations": the miner stood idle on 62% of base hands.
+export type CastActName = 'strike' | 'nod' | 'light_fuse' | 'shrug' | 'tip' | 'trigger' | 'panel' | 'big_win' | 'arrive' | 'collect' | 'stamp' | 'spin' | 'respin';
 export type CastAct = { act: CastActName; start: number; end: number; throwAt?: number };
 /** what the live figures offer the handlers (set by Cast.svelte while a figure is on screen) */
 export const castHooks: { fuseTip: (() => Point | null) | null } = { fuseTip: null };
@@ -96,6 +121,17 @@ export const fx = $state({
 	/** the BONUS upper row moving: out to the left, then in from the right */
 	upperSlide: null as null | { phase: 'out' | 'in'; start: number; end: number },
 	cast: { basegame: null as CastAct | null, freegame: null as CastAct | null },
+	/** B2 (12-08): how this hand's two-dynamite tease ends, set as the spin starts (the miner keeps his hand up for a spark) */
+	tease: null as null | { outcome: 'trigger' | 'spark' | 'miss' },
+	/** when the three dynamite went off (performance.now): they blow one after the other, three rounds (Symbol.svelte) */
+	triggerAt: null as null | number,
+	/** A1 (12-08): a red stamp ring with the multiplier, slammed onto the coin a big pile's drop lands on; its ×n
+	 *  lifts off at `textEnd` as the coin's own figure pops up inside the ring */
+	stamps: [] as { id: number; space: Space; at: Point; start: number; end: number; textEnd: number; text: string; size: number }[],
+	/** B1 (12-08): rescued at 1 or 0 left, the RESPINS lamps lighting one by one (`step` ms apart) from `from` */
+	rescue: null as null | { start: number; from: number; step: number },
+	/** B1 (12-08): the last respin (0 left) began: its heartbeat and the dark lamps' one blink */
+	lastSpinAt: 0,
 });
 
 let nextId = 1;
@@ -105,6 +141,7 @@ export const fxId = () => nextId++;
 export const pruneFx = (now = performance.now()) => {
 	if (fx.flies.some((f) => f.end < now)) fx.flies = fx.flies.filter((f) => f.end >= now);
 	if (fx.bursts.some((b) => b.end < now)) fx.bursts = fx.bursts.filter((b) => b.end >= now);
+	if (fx.stamps.some((b) => b.end < now)) fx.stamps = fx.stamps.filter((b) => b.end >= now);
 };
 
 export const clearFx = () => {
@@ -124,6 +161,10 @@ export const clearFx = () => {
 	fx.spentUpper = [];
 	fx.dimAt = 0;
 	fx.dust = [];
+	fx.tease = null;
+	fx.stamps = [];
+	fx.rescue = null;
+	fx.lastSpinAt = 0;
 };
 
 // ── the panel's START / BACK button ────────────────────────────────────────

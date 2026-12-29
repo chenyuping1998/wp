@@ -80,6 +80,7 @@
   "controlTurbo": "Encurta as apresentações de rolos e ganhos, preservando as revelações de recursos.",
   "upDown": "Cima / baixo",
   "controlStake": "Altera a {bet} entre os níveis disponíveis.",
+  "controlBetBox": "Mostra a {bet} de cada rodada. Toque para escolher qualquer nível da lista completa.",
   "goldLamp": "Lamparina dourada",
   "pickaxe": "Picareta",
   "mineCart": "Vagão de mina",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Linhas, sacos e dinamite como de costume",
   "resetRespins": "{n} RESPINS, redefinidos para {n} a cada queda",
   "openDynamite": "Abre com {n} de dinamite",
+  "introOres": "Quando os rolos param, cada minério vira uma pepita de ouro WILD ou um minério de prêmio de {min}×–{max}×.",
+  "introSack": "Multiplica cada linha em que está por 1 + o número de minérios no tabuleiro.",
+  "introDynamite": "{n} ou mais dinamites abrem o BONUS: {r} RESPINS, redefinidos para {r} a cada queda.",
+  "volatility": "VOLATILIDADE",
   "doubleWeights": "Peso dobrado para sacos e a Teller",
   "grandWeights": "Sacos e dinamite ×2, Teller ×12",
   "highVolatility": "Volatilidade máxima",
@@ -103,5 +108,6 @@
   "insufficientBalance": "SALDO INSUFICIENTE",
   "ready": "PRONTO PARA JOGAR",
   "placeBet": "FAÇA SUA APOSTA",
-  "goodLuck": "BOA SORTE"
+  "goodLuck": "BOA SORTE",
+  "errorGeneric": "Algo deu errado. Tente novamente."
 }

@@ -26,7 +26,9 @@
 		if (isReplay) {
 			stateReplay.enabled = true;
 			stateReplay.round = stateBet.betToResume;
-			stateReplay.waiting = true;
+			// 12-29 self-check [171]: a replay that could not be fetched has no round. Its error notice stays on top; the
+			// start card would have covered it with a made-up 0x result.
+			stateReplay.waiting = !!stateBet.betToResume;
 			return;
 		}
 

@@ -1,0 +1,956 @@
+{
+ "tool": "bar_checks.mjs",
+ "measured_at": "2026-12-09T09:48:17.331Z",
+ "frontend": "/Users/stone/stake-engine/upload/StaticShift/frontend",
+ "mode": "BONUS",
+ "event": "13241",
+ "cost": 100,
+ "checks": {
+  "space": {
+   "menu": {
+    "x": 168,
+    "y": 816.75
+   },
+   "rounds_before": 0,
+   "rounds_after": 0,
+   "ok": true,
+   "rounds_fresh_before": 0,
+   "rounds_after_menu_closed": 1,
+   "space_still_spins": true
+  },
+  "hits": [
+   {
+    "size": "1000x452",
+    "auto": {
+     "x": 813.9,
+     "y": 387.5
+    },
+    "turbo": {
+     "x": 813.9,
+     "y": 421.9
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 813.9,
+      "y": 397.8,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 813.9,
+      "y": 401.3,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 813.9,
+      "y": 403,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 813.9,
+      "y": 406.4,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 813.9,
+      "y": 408.1,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 813.9,
+      "y": 411.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "size": "1440x900",
+    "auto": {
+     "x": 1282.5,
+     "y": 784.5
+    },
+    "turbo": {
+     "x": 1282.5,
+     "y": 846
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 1282.5,
+      "y": 803,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 1282.5,
+      "y": 809.1,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 1282.5,
+      "y": 812.2,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 1282.5,
+      "y": 818.3,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 1282.5,
+      "y": 821.4,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 1282.5,
+      "y": 827.5,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "size": "390x844",
+    "auto": {
+     "x": 314.9,
+     "y": 726.6
+    },
+    "turbo": {
+     "x": 358.9,
+     "y": 726.6
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 328.1,
+      "y": 726.6,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 332.5,
+      "y": 726.6,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 334.7,
+      "y": 726.6,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 339.1,
+      "y": 726.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 341.3,
+      "y": 726.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 345.7,
+      "y": 726.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   }
+  ],
+  "replay": [
+   {
+    "lang": "en",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after_ms": 32691,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 6.33,
+    "min_figure": 8.44,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "en",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 6.11
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 5.47,
+      "figure": 9.1
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 5.94,
+      "figure": 9.1
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 5,
+      "figure": 9.1
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 5.26,
+      "figure": 9.1
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 6.55,
+      "figure": 9.1
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 6.11
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 5.47,
+      "figure": 9.1
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 5.94,
+      "figure": 9.1
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 5,
+      "figure": 9.1
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 5.26,
+      "figure": 9.1
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 6.55,
+      "figure": 9.1
+     }
+    ],
+    "after_ms": 32695,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 5,
+    "min_figure": 6.11,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "en",
+    "size": "1440x900",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 11.34,
+      "figure": 15.12
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "Free Spins",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "19.6x",
+      "caption": 11.34,
+      "figure": 15.12
+     },
+     {
+      "label": "Total Win",
+      "value": "$39.20",
+      "caption": 11.34,
+      "figure": 15.12
+     }
+    ],
+    "after_ms": 32638,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 11.34,
+    "min_figure": 15.12,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "de",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Modus",
+      "Grundeinsatz",
+      "Kostenmultiplikator",
+      "Gesamtkosten des Einsatzes",
+      "Auszahlungsmultiplikator",
+      "Gesamtgewinn"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Modus",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.02
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 5.75,
+      "figure": 8.44
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 5.85,
+      "figure": 8.44
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "19.6x",
+      "caption": 5.87,
+      "figure": 8.44
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after": [
+     {
+      "label": "Modus",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.02
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 5.75,
+      "figure": 8.44
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 5.85,
+      "figure": 8.44
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "19.6x",
+      "caption": 5.87,
+      "figure": 8.44
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after_ms": 32669,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 5.75,
+    "min_figure": 8.02,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "de",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Modus",
+      "Grundeinsatz",
+      "Kostenmultiplikator",
+      "Gesamtkosten des Einsatzes",
+      "Auszahlungsmultiplikator",
+      "Gesamtgewinn"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Modus",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "19.6x",
+      "caption": 794.04,
+      "figure": 13.76
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$39.20",
+      "caption": 70198.03,
+      "figure": 993.64
+     }
+    ],
+    "after": [
+     {
+      "label": "Modus",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 6.55,
+      "figure": 9.1
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "19.6x",
+      "caption": 794.04,
+      "figure": 13.76
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$39.20",
+      "caption": 70198.03,
+      "figure": 993.64
+     }
+    ],
+    "after_ms": 32641,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 6.55,
+    "min_figure": 9.1,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "ru",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Режим",
+      "Базовая ставка",
+      "Множитель стоимости",
+      "Общая стоимость ставки",
+      "Множитель выплаты",
+      "Общий выигрыш"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Режим",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "19.6x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after": [
+     {
+      "label": "Режим",
+      "value": "Free Spins",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "19.6x",
+      "caption": 6.33,
+      "figure": 8.44
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$39.20",
+      "caption": 6.33,
+      "figure": 8.44
+     }
+    ],
+    "after_ms": 32644,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 6.33,
+    "min_figure": 8.44,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "ru",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Режим",
+      "Базовая ставка",
+      "Множитель стоимости",
+      "Общая стоимость ставки",
+      "Множитель выплаты",
+      "Общий выигрыш"
+     ],
+     "dds": [
+      "Free Spins",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "19.6x",
+      "$39.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Режим",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 6.42
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 4.01,
+      "figure": 9.1
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 5.93,
+      "figure": 9.1
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 4.22,
+      "figure": 9.1
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "19.6x",
+      "caption": 4.31,
+      "figure": 9.1
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$39.20",
+      "caption": 4.58,
+      "figure": 9.1
+     }
+    ],
+    "after": [
+     {
+      "label": "Режим",
+      "value": "Free Spins",
+      "caption": 6.55,
+      "figure": 6.42
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 4.01,
+      "figure": 9.1
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 5.93,
+      "figure": 9.1
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 4.22,
+      "figure": 9.1
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "19.6x",
+      "caption": 4.31,
+      "figure": 9.1
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$39.20",
+      "caption": 4.58,
+      "figure": 9.1
+     }
+    ],
+    "after_ms": 32648,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 4.01,
+    "min_figure": 6.42,
+    "translated": true,
+    "ok": true
+   }
+  ]
+ },
+ "page_errors": [],
+ "ok": true
+}

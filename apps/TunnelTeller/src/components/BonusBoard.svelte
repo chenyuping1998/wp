@@ -8,8 +8,17 @@
 	 * The teller (the collector) is a cell on the grid. The side character never
 	 * enters the board. Every value shown is the maths' own (the reveal, the
 	 * events' multiplier / totalMultiplier); counts in between are only for show.
+	 *
+	 * The anticipation round (12-08, new-games/tunnel-teller/anticipation-1208):
+	 *   A1 a big pile (GOLDS, BULLION) in the upper row lights a gold frame as the row comes to rest and a light
+	 *      sweeps across it; the frame goes out as its column dims (a pile that drops keeps it; FxLayer draws the drop)
+	 *   B1 the RESPINS count plate turns red at 1 and 0 left, the lit lamp pulses at 1, the dark lamps blink once as
+	 *      the last respin starts; rescued at 1 or 0 the lamps light one by one with sparks (fx.rescue). The count
+	 *      shown steps with the lamps and lands on the maths' own value.
 	 */
-	import { Container, Sprite, Text, Rectangle } from 'pixi-svelte';
+	import { untrack } from 'svelte';
+	import { Container, Sprite, Text, Rectangle, Graphics } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
@@ -17,6 +26,7 @@
 	import { clock, progress, easeInQuart, easeOutQuart, keyed } from '../game/clock.svelte';
 	import { TIMING, paced } from '../game/refTiming';
 	import { kickOffset } from '../game/impact';
+	import { beatPos, onBeat, drawnAt, drawnTable, drawnCycle } from '../game/drawnTime';
 	import { BONUS, UPPER_KEY, LOWER_KEY, GREY, bonusColX, bonusRowY } from '../game/constants';
 	import { GAME_FONT, NUMBER_FONT } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
@@ -24,6 +34,7 @@
 	import FxLayer from './FxLayer.svelte';
 	import PaintedPlate from './PaintedPlate.svelte';
 	import { ink, fitInk, PLATE_FIELDS, type Ink } from '../game/inkCentre';
+	import { ANTICIPATION } from '../game/anticipation';
 
 	const context = getContext();
 	const b = $derived(context.stateGame.bonus);
@@ -42,6 +53,29 @@
 		return (1 - easeOutQuart(progress(now, s.start, s.end))) * (BONUS.width + C);
 	});
 
+	// 12-07 ("Poor animations": the BONUS read as a still grid between beats) - nothing here moves a beat in time:
+	// (1) the upper row's icons hop once, left to right, as the row comes to rest after sliding in;
+	let upperLandAt = $state(-Infinity);
+	$effect(() => {
+		const sl = fx.upperSlide;
+		if (sl && sl.phase === 'in' && Number.isFinite(sl.end)) upperLandAt = sl.end;
+	});
+	// 12-14 (hand-drawn pass): every beat on this board is drawn on twos, counted from its own start - the hop, a coin's
+	// landing, pop and figure, the flip to its metal, a pile giving. Nothing fades: a column dims in two steps, the red
+	// count plate and the pile's frame cut in, lamps and glints are two or three sizes held. The upper row's slide and
+	// the blank coins running through a spinning cell stay on ones (machinery, like the reels and a camera pan).
+	const upperHop = (col: number) => {
+		const raw = (now - upperLandAt) / 1000 - col * 0.05;
+		const t = raw <= 0 ? 0 : onBeat(raw, 2);
+		return raw <= 0 || t >= 0.42 ? 0 : keyed([[0, 0], [0.13, -0.13], [0.26, 0], [0.34, -0.035], [0.42, 0]], t) * C;
+	};
+	// (2) a glint runs across the empty and locked cells' brass rivets, corner to corner, every 3.4 s.
+	const glint = (col: number, row: number) => {
+		const phase = (onBeat(now / 1000, 2) % 3.4) / 0.9;
+		const x = (phase - (col + row) / 9) / 0.12;
+		return Math.abs(x) >= 1 ? 0 : 1 - x * x;
+	};
+
 	const shownValue = (cell: BonusCell) => {
 		if (cell.steps && cell.steps.length) {
 			let v = cell.multiplier ?? 0;
@@ -53,7 +87,7 @@
 	const popScale = (cell: BonusCell) => {
 		if (!cell.at) return 1;
 		if (now < cell.at) return 0;
-		const age = (now - cell.at) / 1000;
+		const age = onBeat((now - cell.at) / 1000, 2);
 		const rebound = paced(TIMING.bonus.coinRebound);
 		if (age >= rebound) return 1;
 		const p = age / rebound;
@@ -61,12 +95,12 @@
 	};
 	/** a silver / gold coin shows copper until upgradeAt, then flips to its metal */
 	const lowerKey = (cell: BonusCell) => {
-		if (cell.upgradeAt && now < cell.upgradeAt + (TIMING.bonus.coinUpgrade * 1000) / 2) return LOWER_KEY.BRONZE!;
+		if (cell.upgradeAt && drawnAt(now, cell.upgradeAt) < cell.upgradeAt + (TIMING.bonus.coinUpgrade * 1000) / 2) return LOWER_KEY.BRONZE!;
 		return LOWER_KEY[cell.name] ?? LOWER_KEY.EMPTY!;
 	};
 	const upgradeScaleX = (cell: BonusCell) => {
 		if (!cell.upgradeAt) return 1;
-		const p = progress(now, cell.upgradeAt, cell.upgradeAt + TIMING.bonus.coinUpgrade * 1000);
+		const p = progress(drawnAt(now, cell.upgradeAt), cell.upgradeAt, cell.upgradeAt + TIMING.bonus.coinUpgrade * 1000);
 		return p <= 0 || p >= 1 ? 1 : Math.max(0.05, Math.abs(Math.cos(p * Math.PI)));
 	};
 	const vaultValue = (v: (typeof b.vaults)[number]) => {
@@ -74,7 +108,9 @@
 		const p = progress(now, v.countFrom, v.countTo);
 		return Math.round(v.value + (v.target - v.value) * p);
 	};
-    const upperAlpha=(col:number)=>fx.potBeat?.reel===col?1:b.dim[col]?1-0.7*progress(now,fx.dimAt,fx.dimAt+TIMING.bonus.dim*1000):1;
+	/** a column going dim, 0 lit .. 1 dim: 12-16 a quick fade through the two drawings' values (12-14: two held steps) */
+	const dimStep = () => (now < fx.dimAt ? 0 : drawnTable([0, 0.5, 1], (now - fx.dimAt) / 1000, 2));
+	const upperAlpha = (col: number) => (fx.potBeat?.reel === col ? 1 : b.dim[col] ? 1 - 0.7 * dimStep() : 1);
 	/** an open cell spinning: from the moment the row comes back in to its column's stop */
 	const spinOn = (col: number, row: number) =>
 		!!fx.bonusSpin && now >= fx.bonusSpin.start && now < fx.bonusSpin.stops[col] && fx.bonusSpin.cells.includes(`${col},${row}`);
@@ -86,22 +122,78 @@
 	/** a coin landing as its cell stops: it comes down past its seat and settles (coinRebound) */
 	const landY = (cell: BonusCell) => {
 		if (!cell.at || now < cell.at) return 0;
-		const p = (now - cell.at) / 1000 / paced(TIMING.bonus.coinRebound);
+		const p = onBeat((now - cell.at) / 1000, 2) / paced(TIMING.bonus.coinRebound);
 		return p >= 1 ? 0 : keyed([[0, -0.35], [0.3, 0.07], [0.6, -0.02], [1, 0]], p) * C;
 	};
 	const showsNumber = (cell: BonusCell) => cell.numberAt === undefined || now >= cell.numberAt;
-	const numberPop = (cell: BonusCell) => (cell.numberAt && Number.isFinite(cell.numberAt) ? keyed([[0, 1.6], [0.12, 0.9], [0.24, 1.08], [0.36, 1]], (now - cell.numberAt) / 1000) : 1);
+	const numberPop = (cell: BonusCell) => (cell.numberAt && Number.isFinite(cell.numberAt) ? keyed([[0, 1.6], [0.12, 0.9], [0.24, 1.08], [0.36, 1]], onBeat(Math.max(0, now - cell.numberAt) / 1000, 2)) : 1);
 	const givingScale = (col: number) => {
 		let s = 1;
-		for (const g of fx.giving) if (g.col === col && now >= g.start) s = Math.max(s, 1 + 0.28 * Math.sin(Math.min(1, (now - g.start) / 450) * Math.PI));
+		for (const g of fx.giving) if (g.col === col && now >= g.start) s = Math.max(s, 1 + 0.28 * Math.sin(Math.min(1, (onBeat((now - g.start) / 1000, 2) * 1000) / 450) * Math.PI));
 		return s;
 	};
     const potValue=()=>{let value=0;for(const step of fx.potBeat?.steps??[])if(now>=step.at)value=step.value;return value;};
-    const upperScale=(col:number)=>fx.potBeat?.reel===col && fx.potBeat.phase!=='drop'?1.24+Math.sin((now-fx.potBeat.start)/95)*0.055:givingScale(col);
+	/** the sack collecting: held large, two sizes alternating on threes (was a sine wobble) */
+	const upperScale = (col: number) => (fx.potBeat?.reel === col && fx.potBeat.phase !== 'drop' ? 1.24 + drawnCycle([-0.05, 0.05], Math.max(0, now - fx.potBeat.start) / 1000, 3) : givingScale(col));
 	/** multiplier tags: the display face's own × is a dot at this size, so the tags use the title face */
 	const tag = (size: number) => ({ fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: size, fill: GREY.ink });
-	const respinsLit = $derived(Math.max(0, Math.min(3, b.respins)));
-	const label = (size: number, fill = GREY.paper) => ({ fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: size, fill });
+	// ── B1: the RESPINS countdown ──
+	/** a rescue's lamps lit so far (each step one more, from where the count stood), or null when none plays */
+	const rescueShown = $derived.by(() => {
+		const r = fx.rescue;
+		if (!r || now < r.start) return null;
+		const k = Math.floor((now - r.start) / r.step);
+		return k >= 3 ? null : Math.max(r.from, k);
+	});
+	const shownRespins = $derived(rescueShown ?? b.respins);
+	const respinsLit = $derived(Math.max(0, Math.min(3, shownRespins)));
+	/** the count plate red at 1 and 0 left (cut on and off) */
+	let dangerSince = $state(-Infinity);
+	let dangerUntil = $state(-Infinity);
+	$effect(() => {
+		const on = shownRespins <= 1;
+		untrack(() => {
+			const t = performance.now();
+			if (on && dangerSince <= dangerUntil) dangerSince = t;
+			if (!on && dangerSince > dangerUntil) dangerUntil = t;
+		});
+	});
+	const danger = $derived(dangerSince > dangerUntil ? 1 : 0);
+	/** each lamp's spark as a rescue lights it: 0..1 over 0.3 s from its step, else -1 */
+	const rescueSpark = (i: number) => {
+		const r = fx.rescue;
+		if (!r) return -1;
+		const t = (now - r.start - (i + 1) * r.step) / 1000;
+		return t < 0 || t > 0.3 + (i === 2 ? ANTICIPATION.rescueTail - 0.3 : 0) ? -1 : onBeat(t, 2);
+	};
+	/** the last respin's one blink of the dark lamps */
+	const lastBlink = $derived.by(() => {
+		const t = (now - fx.lastSpinAt) / 1000;
+		return fx.lastSpinAt && t >= 0 && t < ANTICIPATION.lastSpinBlink ? keyed([[0, 0.95], [0.17, 0.95], [0.33, 0.5], [0.42, 0]], onBeat(t, 2)) : 0;
+	});
+
+	// ── A1: a big pile's gold frame and light sweep ──
+	const bigPile = (cell: BonusCell) => ANTICIPATION.bigPiles.includes(cell.name);
+	/** the row is at rest (it has landed in this BONUS and is not sliding out or in) */
+	const rowLanded = $derived(Number.isFinite(upperLandAt) && now >= upperLandAt && !fx.upperSlide);
+	const pileFrame = (col: number) => {
+		// cut in one drawing after the row lands (was a 0.12 s fade)
+		const on = (now - upperLandAt) / 1000 >= ANTICIPATION.pileFrameIn ? 1 : 0;
+		// its column dims (nothing drops from it this round): the frame goes out with it, on the dim's second step
+		const out = b.dim[col] && fx.potBeat?.reel !== col && dimStep() >= 1 ? 1 : 0;
+		return on * (1 - out);
+	};
+	/** the sweep's progress across the pile, 0..1, or -1 outside it */
+	const pileSweep = (col: number) => {
+		const t = (now - upperLandAt) / 1000 - ANTICIPATION.pileFrameIn - col * ANTICIPATION.pileSweepStagger;
+		return t < 0 || t > ANTICIPATION.pileSweep ? -1 : onBeat(t, 2) / ANTICIPATION.pileSweep;
+	};
+	/** the sweep's two slots: a wide faint one and a narrow bright one (slot width in board units, add alpha) */
+	const SWEEP_BANDS = [
+		{ w: 38, a: 0.32 },
+		{ w: 14, a: 0.5 },
+	];
+	const label =(size: number, fill = GREY.paper) => ({ fontFamily: GAME_FONT, fontWeight: '800' as const, fontSize: size, fill });
 	const num = (size: number, fill = GREY.ink) => ({
 		fontFamily: NUMBER_FONT,
 		fontSize: size,
@@ -141,14 +233,43 @@
 	<PaintedPlate key="ttUiHeader" x={-6} y={BONUS.countersY - 28} width={648} height={56} border={0.2} />
 	<!-- counters -->
 	<Container x={136} y={BONUS.countersY}>
+		<!-- B1: the count plate's dark field turned the print's red at 1 and 0 left, breathing a little (always
+		     mounted: pixi appends a conditional child last, over the lamps and the figures) -->
+		<!-- 12-11: the painted red enamel field (was a code-drawn round rect) -->
+		<PaintedPlate key="ttUiRespinsDanger" x={-124} y={-19} width={244} height={38} border={0.5} alpha={drawnCycle([0.82, 1], now / 1000, 12)} visible={danger > 0} />
 		<!-- the RESPINS lamps lit / dark (12-03: were code dots on a code ink pill) -->
 		{#each [0, 1, 2] as i (i)}
+			{@const sp = rescueSpark(i)}
 			<Sprite key={i < respinsLit ? 'ttUiLampOn' : 'ttUiLampOff'} anchor={0.5} x={50 + i * 26} y={0} width={24} height={24} />
+			<!-- B1: the lit lamp pulsing at 1 left; the dark lamps' one red blink as the last respin starts; a rescue's light -->
+			<Sprite
+				key="ttUiLampOn"
+				anchor={0.5}
+				x={50 + i * 26}
+				y={0}
+				width={24 * (sp >= 0 ? 1 + 0.35 * Math.sin(Math.min(1, sp / 0.3) * Math.PI) : 1)}
+				height={24 * (sp >= 0 ? 1 + 0.35 * Math.sin(Math.min(1, sp / 0.3) * Math.PI) : 1)}
+				blendMode="add"
+				tint={lastBlink > 0 && i >= respinsLit ? GREY.mid : 0xffffff}
+				alpha={sp >= 0 ? 0.9 * (1 - Math.min(1, sp / 0.3)) : i < respinsLit && shownRespins === 1 ? drawnCycle([0.25, 0.6], now / 1000, 10) : i >= respinsLit ? lastBlink : 0}
+				visible={sp >= 0 || (i < respinsLit && shownRespins === 1) || (i >= respinsLit && lastBlink > 0)}
+			/>
+			<!-- a rescue's spark off each lamp as it lights (the third the biggest) -->
+			<Sprite
+				key="ttFxSparkle"
+				anchor={0.5}
+				x={50 + i * 26 + 8}
+				y={-10}
+				rotation={sp * 3}
+				width={(i === 2 ? 46 : 30) * Math.sin(Math.min(1, sp / (i === 2 ? ANTICIPATION.rescueTail : 0.3)) * Math.PI)}
+				height={(i === 2 ? 46 : 30) * Math.sin(Math.min(1, sp / (i === 2 ? ANTICIPATION.rescueTail : 0.3)) * Math.PI)}
+				visible={sp >= 0}
+			/>
 		{/each}
 		{@const rl = put(gameText('respins'), label(18), 112, 40)}
-		{@const rn = put(`${b.respins}`, num(34, GREY.paper))}
+		{@const rn = put(`${shownRespins}`, num(34, GREY.paper))}
 		<Text anchor={{ x: 0, y: 0.5 }} x={-114} y={rl.y} scale={rl.k} text={gameText('respins')} style={label(18)} />
-		<Text anchor={0.5} x={18 + rn.x} y={rn.y} text={`${b.respins}`} style={num(34, GREY.paper)} />
+		<Text anchor={0.5} x={18 + rn.x} y={rn.y} text={`${shownRespins}`} style={num(34, GREY.paper)} />
 	</Container>
 	<Container x={455} y={BONUS.countersY}>
 		{@const tl = put(gameText('total'), label(20), 66, 40)}
@@ -164,11 +285,43 @@
 		<Rectangle isMask x={0} y={BONUS.upperY - C} width={BONUS.width} height={C * 2} />
 		<Container x={slideX}>
 			{#each b.upper as cell, col (col)}
-				<Container x={bonusColX(col)} y={BONUS.upperY} alpha={fx.spentUpper.includes(col)?0:upperAlpha(col)} scale={upperScale(col)}>
+				<Container x={bonusColX(col)} y={BONUS.upperY + upperHop(col)} alpha={fx.spentUpper.includes(col)?0:upperAlpha(col)} scale={upperScale(col)}>
 					<!-- Always mount the backlight before the icon: pixi children are
 					     appended when conditional components mount. -->
-                    <Sprite key="ttFxSparkle" anchor={0.5} width={C*1.45} height={C*1.45} rotation={now/1100} alpha={fx.potBeat?.reel===col && fx.potBeat.phase!=='drop'?0.35:0} />
+                    <Sprite key="ttFxSparkle" anchor={0.5} width={C*1.45} height={C*1.45} rotation={beatPos(now / 1000, 3) * 0.114} alpha={fx.potBeat?.reel===col && fx.potBeat.phase!=='drop'?0.35:0} />
 					<Sprite key={UPPER_KEY[cell.name] ?? 'ttUpCOINS'} anchor={0.5} width={C * 0.96} height={C * 0.96} />
+					<!-- A1: a big pile's light sweep: the pile drawn again additive, seen through a moving diagonal slot (a wide
+					     faint one and a narrow bright one), so only the pile's own painted strokes light up. Always mounted
+					     with their masks; shown only while it runs. -->
+					{@const sw = rowLanded && bigPile(cell) ? pileSweep(col) : -1}
+					{#each SWEEP_BANDS as band (band.w)}
+						<Container visible={sw >= 0}>
+							<Graphics
+								isMask
+								x={(sw - 0.5) * C * 1.5}
+								rotation={0.5}
+								draw={(g: PixiGraphics) => {
+									g.clear();
+									g.rect(-band.w / 2, -C, band.w, C * 2);
+									g.fill({ color: 0xffffff });
+								}}
+							/>
+							<Sprite key={UPPER_KEY[cell.name] ?? 'ttUpCOINS'} anchor={0.5} width={C * 0.96} height={C * 0.96} blendMode="add" alpha={band.a} />
+						</Container>
+					{/each}
+					<!-- A1: the gold frame round a big pile once the row is at rest, a glint at its corner -->
+					{@const fr = rowLanded && bigPile(cell) ? pileFrame(col) : 0}
+					<Sprite key="ttCellLit" anchor={0.5} y={C * 0.04} width={C * 1.04} height={C * 1.04} visible={fr > 0} />
+					<Sprite
+						key="ttFxSparkle"
+						anchor={0.5}
+						x={C * 0.47}
+						y={-C * 0.44}
+						rotation={beatPos(now / 1000, 3) * 0.18}
+						width={C * 0.26 * drawnCycle([0.72, 1], now / 1000, 6)}
+						height={C * 0.26 * drawnCycle([0.72, 1], now / 1000, 6)}
+						visible={fr > 0}
+					/>
 					{#if fx.potBeat?.reel===col && fx.potBeat.phase==='collect'}
 						<!-- the sack's running total on the same tag as the multipliers, inside the shelf -->
 						{@const pc = put(`×${potValue()}`, tag(27), 120, TAG_H - 6)}
@@ -215,6 +368,9 @@
 						{/if}
 					</Container>
 				{/if}
+				<!-- the glint: always mounted (pixi children append on mount), a glint of ore in a blocked cell's rocks -->
+				{@const gl = cell.name === 'LOCKED' && !spinOn(col, r + 1) ? glint(col, r + 1) : 0}
+				<Sprite key="ttFxSparkle" anchor={0.5} x={C * 0.04} y={-C * 0.1} width={C * 0.3 * (0.6 + 0.4 * gl)} height={C * 0.3 * (0.6 + 0.4 * gl)} rotation={gl * 0.5} visible={gl > 0.15} />
 			</Container>
 		{/each}
 	{/each}

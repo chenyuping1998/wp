@@ -2,25 +2,34 @@
 	import type { Texture } from 'pixi.js';
 	import type { SkeletonData } from '../vendor/spine-core-4.3.13/index.js';
 	import { CastSpine43, readCastData, type CastRig } from '../game/castSpine43';
+	import { castSpineOn, type CastWho } from '../game/castSet';
 
-	export type CastWho = 'miner' | 'teller';
+	export type { CastWho };
 	export type CastLoaded = { rig: CastRig; data: SkeletonData };
 
 	// The rigs and their packed drawings: design/build_game_cast.py. Their reach is
 	// measured offline (design/measure_cast.mjs -> game/castMeasure.ts) so the stage
 	// can place them before they load.
 	const RIG_URL: Record<CastWho, string> = {
-		miner: new URL('../../assets/castSpine43/miner/cast.json', import.meta.url).href,
-		teller: new URL('../../assets/castSpine43/teller/cast.json', import.meta.url).href,
+		host: new URL('../../assets/castSpine43/host/cast.json', import.meta.url).href,
+		captain: new URL('../../assets/castSpine43/captain/cast.json', import.meta.url).href,
 	};
-	export const CAST_PREFIX: Record<CastWho, string> = { miner: 'tt43miner_', teller: 'tt43teller_' };
+	const CAST_PREFIX: Record<CastWho, string> = { host: 'yp43host_', captain: 'yp43captain_' };
+	// 12-29: the figures whose rig plays every move (castSet.ts; design/build_cast_spine.py)
+	const SPINE_URL: Partial<Record<CastWho, string>> = {
+		host: new URL('../../assets/castSpine/host/cast.json', import.meta.url).href,
+		captain: new URL('../../assets/castSpine/captain/cast.json', import.meta.url).href,
+	};
+	const SPINE_PREFIX: Record<CastWho, string> = { host: 'ypshost_', captain: 'ypscaptain_' };
+	const rigUrl = (who: CastWho) => (castSpineOn(who) && SPINE_URL[who]) || RIG_URL[who];
+	const prefixOf = (who: CastWho) => (castSpineOn(who) ? SPINE_PREFIX : CAST_PREFIX)[who];
 
 	const loads = new Map<CastWho, Promise<CastLoaded>>();
 	/** The rig, parsed once per figure for the whole session. */
 	export const loadCast = (who: CastWho) => {
 		let pending = loads.get(who);
 		if (!pending) {
-			pending = fetch(RIG_URL[who])
+			pending = fetch(rigUrl(who))
 				.then((response) => {
 					if (!response.ok) throw new Error(`Unable to load the ${who} cast rig: ${response.status}`);
 					return response.json() as Promise<CastRig>;
@@ -55,7 +64,7 @@
 
 	const textures = $derived.by(() => {
 		const assets = app.stateApp.loadedAssets as Record<string, unknown> | undefined;
-		if (!assets?.[`${CAST_PREFIX[props.who]}torso`]) return null;
+		if (!assets?.[`${prefixOf(props.who)}torso`]) return null;
 		return (name: string) => assets[name] as Texture | undefined;
 	});
 

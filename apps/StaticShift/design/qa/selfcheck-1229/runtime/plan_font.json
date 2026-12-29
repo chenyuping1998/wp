@@ -1,0 +1,822 @@
+{
+ "dir": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "stub": "/Users/stone/stake-engine/dist/staticshift-playtest",
+ "pages": [
+  {
+   "name": "font_pl_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=pl",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_pl_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=pl",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_pl_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=pl",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_pl_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=pl&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "steps": [
+    {
+     "wait": 2500,
+     "name": "err",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_pl_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=pl",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "intro"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_tr_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=tr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_tr_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=tr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_tr_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=tr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_tr_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=tr&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "steps": [
+    {
+     "wait": 2500,
+     "name": "err",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_tr_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=tr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "intro"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_vi_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_vi_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_vi_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_vi_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=vi&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "steps": [
+    {
+     "wait": 2500,
+     "name": "err",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_vi_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "intro"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_ar_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_ar_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_ar_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "clickText": "^\\$?1\\.00",
+     "wait": 2500,
+     "name": "list",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6500,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "wait": 100,
+     "name": "confirm_font",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "font_ar_err",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=ar&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "steps": [
+    {
+     "wait": 2500,
+     "name": "err",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "font_ar_replay",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "intro"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const fam=e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/\"/g,'').trim();const m={};for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;(m[fam(e)]??=[]).push(e.textContent.trim().slice(0,22))}return {ok:!m['Permanent Marker'],root:getComputedStyle(document.documentElement).getPropertyValue('--gb-display-font').slice(0,20),fams:Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,14)]))}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  }
+ ]
+}

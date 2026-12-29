@@ -11,26 +11,27 @@ import { uiTheme } from 'components-ui-pixi/src/theme.svelte';
  * (replay strip, modals' buttons, the bare replay UI).
  */
 export const UI_GREY = {
-	ink: 0x1a1a1a,
-	dark: 0x414141,
-	mid: 0x606060,
-	light: 0xa7a7a7,
-	paper: 0xe6e6e6,
-	accent: 0xd4d4d4,
+	// the Riviera palette (SPEC §3 S2, 12-06), same roles as constants.ts GREY
+	ink: 0x1d2f4f,
+	dark: 0x2b4268,
+	mid: 0x1f8a8c,
+	light: 0xf2dcb0,
+	paper: 0xfbf8f0,
+	accent: 0xf4c04a,
 };
 
 const setUiTheme = (patch: Parameters<typeof setSharedUiTheme>[0]) => {
 	setSharedUiTheme(patch);
 	Object.assign(uiTheme, { barFrameBottom: 8 });
 	Object.assign(uiTheme.sprites, {
-		bet: 'ttUiSpin',
-		betHover: 'ttUiSpinHover',
-		betPress: 'ttUiSpinPress',
-		betDisabled: 'ttUiSpinDisabled',
-		button: 'ttUiButton',
-		buttonActive: 'ttUiButtonOn',
-		buttonHover: 'ttUiButtonHover',
-		buttonPress: 'ttUiButtonPress',
+		bet: 'ypUiSpin',
+		betHover: 'ypUiSpinHover',
+		betPress: 'ypUiSpinPress',
+		betDisabled: 'ypUiSpinDisabled',
+		button: 'ypUiButton',
+		buttonActive: 'ypUiButtonOn',
+		buttonHover: 'ypUiButtonHover',
+		buttonPress: 'ypUiButtonPress',
 	});
 };
 
@@ -93,22 +94,22 @@ setUiTheme({
 	},
 
 	sprites: {
-		buyBonus: 'ttUiButton',
+		buyBonus: 'ypUiButton',
 	},
 
 	icons: {
-		menu: 'ttIconMenu',
-		menuExit: 'ttIconMenuExit',
-		settings: 'ttIconSettings',
-		info: 'ttIconInfo',
-		payTable: 'ttIconPayTable',
-		soundOn: 'ttIconSoundOn',
-		soundOff: 'ttIconSoundOff',
-		autoSpin: 'ttIconAutoSpin',
-		increase: 'ttIconIncrease',
-		decrease: 'ttIconDecrease',
-		turbo: 'ttIconTurbo',
-		replay: 'ttIconReplay',
+		menu: 'ypIconMenu',
+		menuExit: 'ypIconMenuExit',
+		settings: 'ypIconSettings',
+		info: 'ypIconInfo',
+		payTable: 'ypIconPayTable',
+		soundOn: 'ypIconSoundOn',
+		soundOff: 'ypIconSoundOff',
+		autoSpin: 'ypIconAutoSpin',
+		increase: 'ypIconIncrease',
+		decrease: 'ypIconDecrease',
+		turbo: 'ypIconTurbo',
+		replay: 'ypIconReplay',
 	},
 });
 

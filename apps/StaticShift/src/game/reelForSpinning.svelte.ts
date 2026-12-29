@@ -94,6 +94,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	// internal states
 	let isPreSpinning = false;
+	/** the board was put back by hand (settle: a refused round) while this reel was still running before its answer */
+	let putBack = false;
 	// initialSymbols, not getReelLength(): at creation the reel holds exactly the
 	// symbols it was handed, and this is overwritten by prepareToSpin on every
 	// spin anyway. Same value as before for every caller - and it keeps creation
@@ -133,6 +135,20 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			return getPaddingRawSymbol({ paddingRawReel, index: targetIndex });
 		});
 
+	// keepCellsMounted (opt-in, see types.ts): BoardBase keys its list by `id`, so a cell that stays on screen
+	// through a strip exchange keeps its instance. The exchange and the strip's new position must then land in
+	// one synchronous step: as two awaited steps (addPadding, then placeY) Svelte flushes in the microtask
+	// between them with the new indices at the old reel Y, and every kept cell is torn down and mounted again a
+	// microtask later. A stopped board is the exception: its cells get new ids when it goes back into motion, so
+	// fresh instances draw them exactly as the unkeyed list did at the press or a free spin's start.
+	const keepCellsMounted = reelOptions.keepCellsMounted ?? false;
+	let atRest = true;
+	const renewKeysAtRest = () => {
+		if (!keepCellsMounted || !atRest) return;
+		atRest = false;
+		reelState.symbols.forEach((symbol) => (symbol.id = {}));
+	};
+
 	const addPadding = async (paddingSizeValue: number) => {
 		const paddingRawSymbols = getPaddingRawSymbols({
 			paddingRawReel,
@@ -148,6 +164,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			defaultY -
 			symbolsForSpin.length * reelOptions.symbolHeight +
 			getReelLength() * reelOptions.symbolHeight;
+		// keepCellsMounted: the position in the same step as the strip (Tween.set with duration 0 is synchronous)
+		if (keepCellsMounted) reelY.set(topY, { duration: 0 });
 		return topY;
 	};
 
@@ -209,8 +227,12 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			const speed = started
 				? reelState.spinOptions().reelSpinSpeed
 				: reelState.spinOptions().reelPreSpinSpeed;
-			const easing = linear;
+			// The wind-up (2026-12-14, review "Poor animations ×2"; the shared reel and Sumo Monkey do it): the first
+			// slide of a press eases in with backIn, so the strip lifts a little against the spin before it drops
+			// and picks up speed. It had been linear here, and the reels simply started scrolling. Not in turbo.
+			const easing = started || isTurboBeforeAll ? linear : backIn;
 			await slideY({ reelY: defaultY, speed, easing });
+			if (putBack) return;
 			await preSpinPadding({ preSpinPaddingRawReel });
 			if (!started) {
 				reelState.motion = 'spinning';
@@ -234,9 +256,16 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		const preSpinPaddingRawReel = preSpinPaddingReel;
 
 		isPreSpinning = true;
+		putBack = false;
 		reelState.spinType = isTurboBeforeAll ? 'fast' : 'normal';
+		renewKeysAtRest();
 		await preSpinPadding({ preSpinPaddingRawReel });
-		// All five columns start together; stop stagger still comes from padding.
+		// The columns go one after another, left to right (2026-12-14; until then all five started on the same
+		// frame and the board moved as one block). reelStartStagger is this copy's own option, ms per reel index;
+		// the stops keep coming from the padding (prepareToSpin), so the start stagger only adds itself to them.
+		// Not in turbo.
+		const stagger = (reelState.spinOptions() as SpinningReelSpinOptions & { reelStartStagger?: number }).reelStartStagger ?? 0;
+		if (stagger > 0 && !isTurboBeforeAll) await waitForTimeout(stagger * reelOptions.reelIndex);
 		performance.mark(`staticshift:reel-start:${reelOptions.reelIndex}`);
 		preSpinSlideDownLoop({ isTurboBeforeAll, preSpinPaddingRawReel });
 	};
@@ -244,6 +273,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const generalSpinWith = async ({ slideDown }: { slideDown: () => Promise<void> }) => {
 		const isSpinning = reelState.motion === 'spinning';
 
+		// a spin with no pre-spin (free spins, respins) starts from the stopped board here
+		renewKeysAtRest();
 		const topY = await addPadding(paddingSize);
 		await placeY(topY);
 
@@ -407,6 +438,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const setSymbolsWithReelSymbols = (reelSymbols?: ReelSymbol[]) => {
 		reelState.motion = 'stopped';
+		atRest = true;
 		placeY(defaultY);
 		if (reelSymbols) {
 			prevSymbols = [...reelSymbols];
@@ -417,6 +449,10 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	};
 
 	const setSymbolsWithRawSymbols = (rawSymbols?: TRawSymbol[]) => {
+		// 12-28: end the run that was waiting for an answer, or it keeps sliding under the restored symbols and the next
+		// press starts a second one on top of it
+		isPreSpinning = false;
+		putBack = true;
 		const newSymbols = rawSymbols ? createReelSymbols(rawSymbols) : undefined;
 		setSymbolsWithReelSymbols(newSymbols);
 	};

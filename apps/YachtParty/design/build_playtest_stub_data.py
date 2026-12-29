@@ -38,13 +38,15 @@ to the lower book id. A rule nothing matches is reported, never faked.
     fireworks     any mode, the fireworks show
     level2/3/10   any mode, the host ladder reaches x2 / x3 / x10
     guest500/5000 any mode, a 500x / 5000x guest collected
+    plaqueMiss3/4 any mode, a FREE GAME spin ending with a tier-3 (50-200x) / tier-4 (500x+) guest on the board
+                  and no collect (the reply card that got away, 2026-12-07); plaqueMiss3 has no tier-4 one with it
     fgWincap      any mode, a FREE GAME that hits the 20,000x cap
     bonusTrigger  base, BONUS from the VIP cards (S2)
     bonusTower    any mode, a BONUS with a champagne tower success and a booth collect
     towerFail     any mode, a champagne tower that fails
     bonusWincap   any mode, a BONUS that hits the cap
     bigWin2..5    base / ante, a base-game win at win level 2 / 3 / 4 / 5 (before any feature)
-    buyFg/buyBonus  buy_fg / buy_bonus, the book nearest the mode's median event count
+    buyFg/buyBonus/buyFgDeluxe  buy_fg / buy_bonus / buy_fg_deluxe, the book nearest the mode's median event count
 
 Deterministic: same bundle in, same files out.
 """
@@ -68,7 +70,7 @@ BUNDLE = ARGS[0] if ARGS else os.path.join(ROOT, "math-sdk", "games", "YachtPart
 OUT = ARGS[1] if len(ARGS) > 1 else os.path.join(ROOT, "dist", "yachtparty-playtest", "stub-data.js")
 DEV_BOOKS = os.path.join(APP, "src", "dev", "devBooks.json")
 
-POOL_SIZE = {"base": 2500, "ante": 1500, "buy_fg": 300, "buy_bonus": 300}
+POOL_SIZE = {"base": 2500, "ante": 1500, "buy_fg": 300, "buy_bonus": 300, "buy_fg_deluxe": 300}
 SEED = 20261127
 
 
@@ -104,6 +106,23 @@ def facts(book):
     collected = [g["multiplier"] for e in ev if e["type"] == "wildCollect" for g in e["guests"]]
     levels = [e["multiplier"] for e in ev if e["type"] == "levelUp"]
     towers = [e for e in ev if e["type"] == "champagneTower"]
+    # FREE GAME spins with no collect: the highest guest tier left on the board (EVENTS.md FG tiers)
+    miss_tiers = []
+    if trig and trig["bonusType"] == "FREE":
+        spin = None
+        for e in ev + [{"type": "updateFreeSpin"}]:
+            if e["type"] in ("updateFreeSpin", "freeSpinEnd"):
+                if spin and spin["reveal"] and not spin["collect"]:
+                    mults = [c.get("multiplier", 0) for reel in spin["reveal"]["board"] for c in reel if c.get("name") == "F"]
+                    top = max([4 if m >= 500 else 3 if m >= 50 else 0 for m in mults] or [0])
+                    if top:
+                        miss_tiers.append(top)
+                spin = {"reveal": None, "collect": False} if e["type"] == "updateFreeSpin" else None
+            elif spin is not None:
+                if e["type"] == "reveal" and spin["reveal"] is None:
+                    spin["reveal"] = e
+                if e["type"] == "wildCollect":
+                    spin["collect"] = True
     # the base game's own setWin (before any trigger): FREE GAME / BONUS ends never play a big win
     base_level = 0
     for e in ev:
@@ -133,6 +152,7 @@ def facts(book):
         "boothCollect": "boothCollect" in types,
         "baseLevel": base_level,
         "wincap": "wincap" in types,
+        "missTiers": miss_tiers,
     }
 
 
@@ -146,6 +166,8 @@ ANY = {
     "level10": lambda f: 10 in f["levels"],
     "guest500": lambda f: 500 in f["collected"] and not f["wincap"],
     "guest5000": lambda f: 5000 in f["collected"],
+    "plaqueMiss3": lambda f: 3 in f["missTiers"] and 4 not in f["missTiers"] and not f["wincap"],
+    "plaqueMiss4": lambda f: 4 in f["missTiers"] and not f["wincap"],
     "fgWincap": lambda f: f["wincap"] and f["feature"] == "FREE",
     "bonusTower": lambda f: f["towerSuccess"] and f["boothCollect"] and not f["wincap"],
     "towerFail": lambda f: f["towerFail"] and not f["wincap"],
@@ -177,7 +199,11 @@ RULES = {
     },
     "buy_fg": dict(ANY),
     "buy_bonus": dict(ANY),
+    "buy_fg_deluxe": dict(ANY),
 }
+
+
+BUY_LABELS = {"buy_fg": "buyFg", "buy_bonus": "buyBonus", "buy_fg_deluxe": "buyFgDeluxe"}
 
 
 def main():
@@ -207,10 +233,10 @@ def main():
             if bid in wanted:
                 kept[bid] = book
         found["maxWin"] = best[1]
-        if name in ("buy_fg", "buy_bonus"):
+        if name in BUY_LABELS:
             med = statistics.median(counts.values())
             bid = min((abs(n - med), b) for b, n in counts.items())[1]
-            label = "buyFg" if name == "buy_fg" else "buyBonus"
+            label = BUY_LABELS[name]
             for book in stream(path):
                 if book["id"] == bid:
                     picks[label] = (counts[bid], bid, name, book, mtime)
@@ -226,7 +252,7 @@ def main():
         dev[label] = {"id": bid, "mode": m, "payoutMultiplier": book["payoutMultiplier"], "events": book["events"],
                       "source": {"mode": m, "id": bid, "mtime": round(mtime)}}
         print(f"  {label:<13} {m:<10} id {bid:<5} {n:>4} events  {book['payoutMultiplier'] / 100:g}x")
-    wanted_labels = set().union(*[set(r) for r in RULES.values()]) | {"buyFg", "buyBonus"}
+    wanted_labels = set().union(*[set(r) for r in RULES.values()]) | set(BUY_LABELS.values())
     absent = sorted(wanted_labels - set(dev))
     print(f"  absent from these books: {', '.join(absent) if absent else 'none'}")
 

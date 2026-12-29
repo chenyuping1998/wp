@@ -1,0 +1,666 @@
+{
+ "pages": [
+  {
+   "name": "replay_fr_noamount_1440",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=&currency=EUR&lang=fr",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3000,
+     "name": "card_present",
+     "eval": "({ok: !!document.querySelector('.replay-start')})"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "tap": ".replay-start",
+     "wait": 2500,
+     "eval": "({ok: !document.querySelector('.replay-start'), reqs: window.__stub && window.__stub.requests.map(r=>r.path)})",
+     "name": "started"
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "name": "p00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": false,
+     "name": "p01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": false,
+     "name": "p02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "name": "p03",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": false,
+     "name": "p04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": false,
+     "name": "p05",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c05",
+     "wait": 400
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c1",
+     "wait": 400
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c2",
+     "wait": 400
+    },
+    {
+     "wait": 4000,
+     "name": "end",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    },
+    {
+     "click": [
+      0.8125,
+      0.906
+     ],
+     "wait": 2500,
+     "name": "again",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    },
+    {
+     "wait": 2500,
+     "name": "again2",
+     "shot": true
+    }
+   ]
+  },
+  {
+   "name": "r171_keys_social_1440",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3000,
+     "name": "card_present",
+     "eval": "({ok: !!document.querySelector('.replay-start')})"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "tap": ".replay-start",
+     "wait": 2500,
+     "eval": "({ok: !document.querySelector('.replay-start'), reqs: window.__stub && window.__stub.requests.map(r=>r.path)})",
+     "name": "started"
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p03",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p05",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p06",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p09",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c09",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p10",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p11",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c11",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p12",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p13",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c13",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p14",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p15",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c15",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p16",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p17",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c17",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p18",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p19",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c19",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p20",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p21",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c21",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p22",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p23",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c23",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p24",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p25",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c25",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p26",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p27",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c27",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p28",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p29",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c29",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p30",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p31",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c31",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p32",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "name": "p33",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c33",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p34",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": false,
+     "name": "p35",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c35",
+     "wait": 400
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c1",
+     "wait": 400
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c2",
+     "wait": 400
+    },
+    {
+     "wait": 4000,
+     "name": "end",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1500,
+     "name": "kB",
+     "scan": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "F",
+     "shift": true,
+     "wait": 1500,
+     "name": "kF",
+     "scan": true
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "kA",
+     "scan": true,
+     "text": true
+    },
+    {
+     "tapText": "^start",
+     "wait": 1500,
+     "name": "kA_start"
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 800
+    },
+    {
+     "hold": 3000,
+     "wait": 3000,
+     "name": "kSpace",
+     "scan": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    }
+   ]
+  },
+  {
+   "name": "r172_amount_fr5",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3000,
+     "name": "card_present",
+     "eval": "({ok: !!document.querySelector('.replay-start')})"
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "tap": ".replay-start",
+     "wait": 2500,
+     "eval": "({ok: !document.querySelector('.replay-start'), reqs: window.__stub && window.__stub.requests.map(r=>r.path)})",
+     "name": "started"
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "name": "p00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": false,
+     "name": "p01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "p_c01",
+     "wait": 400
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c1",
+     "wait": 400
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c2",
+     "wait": 400
+    },
+    {
+     "wait": 4000,
+     "name": "end",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    },
+    {
+     "click": [
+      0.8125,
+      0.906
+     ],
+     "wait": 2500,
+     "name": "again",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;return {ok:!r.some(x=>/^\\/wallet\\//.test(x.path)),paths:r.map(x=>x.path)}})()"
+    },
+    {
+     "wait": 2500,
+     "name": "again2",
+     "shot": true
+    }
+   ]
+  }
+ ]
+}

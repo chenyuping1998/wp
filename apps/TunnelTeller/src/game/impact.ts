@@ -1,7 +1,7 @@
 import { stateBet } from 'state-shared';
 
 import { fx, fxId } from './stateFx.svelte';
-import { keyed } from './clock.svelte';
+import { drawnTable } from './drawnTime';
 
 /**
  * The housing taking a hit (polish 2026-12-04, after Sumo Monkey's frame kick and Wild Alchemy's reel
@@ -29,8 +29,9 @@ export const KICK = {
 
 /** main-layout units of travel per unit of strength (about 3.5 px at 1440 x 900, 2 px at 390 x 844) */
 const KICK_UNITS = 4.2;
-/** the curve, as a fraction of the drop against the hit's progress: down at once, back, a small settle */
-const KICK_SHAPE: [number, number][] = [[0, 0], [0.12, 1], [0.42, 0.16], [0.56, 0.3], [0.78, 0.05], [1, 0]];
+/** the hit as drawings, on twos (12-14: was a curve eased every frame, whose peak fell between drawings): the
+ *  housing is down at once on the hit's own drawing, comes back, and a big hit settles with one small second dip */
+const KICK_DRAWN = { small: [1, 0.32, 0.1], big: [1, 0.55, 0.16, 0.28, 0.06] };
 const kickSeconds = (strength: number) => (strength > 1.4 ? 0.4 : 0.26);
 
 /** House rule A7: in turbo a plain reel stop is smaller; the expectation beats keep 0.75 of their hit. */
@@ -56,9 +57,9 @@ export const kick = (strength: number, highlight = strength > 1.4) => {
 export const kickOffset = (now: number) => {
 	const k = fx.kick;
 	if (!k) return 0;
-	const p = (now - k.start) / 1000 / kickSeconds(k.strength);
-	if (p <= 0 || p >= 1) return 0;
-	return KICK_UNITS * k.strength * keyed(KICK_SHAPE, p);
+	const t = (now - k.start) / 1000;
+	if (t < 0 || t >= kickSeconds(k.strength)) return 0;
+	return KICK_UNITS * k.strength * drawnTable(k.strength > 1.4 ? KICK_DRAWN.big : KICK_DRAWN.small, t, 2, 0);
 };
 
 /** seconds a dust puff lives */

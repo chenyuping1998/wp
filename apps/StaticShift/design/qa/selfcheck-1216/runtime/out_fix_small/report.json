@@ -1,0 +1,246 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "fix_confirm_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       153,
+       197
+      ],
+      "price": [
+       109,
+       132
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "×",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 512,
+      "y": 547.340625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       359,
+       415
+      ],
+      "price": [
+       301,
+       331
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "×",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5257)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5283)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:5305)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1719:6422)\n    at http://127.0.0.1:58754/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BUY BONUS\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BALANCE\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> WIN\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> BET\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n",
+    "warning Uncompiled message detected! Message:\n\n> CONFIRM\n\nThat means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.\nICU features such as interpolation and plurals will not work properly for that message. \n\nPlease compile your catalog first. \n"
+   ],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 160,
+      "y": 552.1005186357244,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× MX$150,000,000.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       339,
+       383
+      ],
+      "price": [
+       295,
+       318
+      ],
+      "ih": 568,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": [
+       {
+        "text": "×",
+        "overPx": 5,
+        "box": "close-button svelte-zvizg7"
+       }
+      ]
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    }
+   ]
+  }
+ ],
+ "missing": []
+}

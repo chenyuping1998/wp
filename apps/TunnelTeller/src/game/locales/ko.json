@@ -80,6 +80,7 @@
   "controlTurbo": "기능 공개 연출은 유지하면서 릴 및 당첨 연출을 단축합니다.",
   "upDown": "위 / 아래",
   "controlStake": "사용 가능한 단계에 따라 {bet}을(를) 변경합니다.",
+  "controlBetBox": "라운드당 {bet}을(를) 표시합니다. 누르면 전체 목록에서 원하는 단계를 고를 수 있습니다.",
   "goldLamp": "황금 램프",
   "pickaxe": "곡괭이",
   "mineCart": "광산 수레",
@@ -96,6 +97,10 @@
   "baseRulesApply": "라인, 자루, 다이너마이트는 평소와 동일",
   "resetRespins": "리스핀 {n}회, 착지할 때마다 {n}회로 초기화",
   "openDynamite": "다이너마이트 {n}개에서 열림",
+  "introOres": "릴이 멈추면 모든 광석이 금덩이 WILD 또는 {min}×–{max}× 상금 광석으로 바뀝니다.",
+  "introSack": "자루가 있는 모든 라인에 1 + 보드 위 광석 수만큼의 배수를 곱합니다.",
+  "introDynamite": "다이너마이트 {n}개 이상이면 BONUS 시작: 리스핀 {r}회, 착지할 때마다 {r}회로 초기화.",
+  "volatility": "변동성",
   "doubleWeights": "자루와 Teller 두 배 가중치",
   "grandWeights": "자루·다이너마이트 ×2, Teller ×12",
   "highVolatility": "최고 변동성",
@@ -103,5 +108,6 @@
   "insufficientBalance": "잔액 부족",
   "ready": "플레이 준비 완료",
   "placeBet": "베팅하세요",
-  "goodLuck": "행운을 빕니다"
+  "goodLuck": "행운을 빕니다",
+  "errorGeneric": "문제가 발생했습니다. 다시 시도해 주세요."
 }

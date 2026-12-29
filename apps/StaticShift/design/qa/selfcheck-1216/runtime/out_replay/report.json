@@ -1,0 +1,231 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "replay_bad_en_1440900",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1bqwvkt.app.window.fetch (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:36:12697)\n    at dB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5257)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5283)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5305)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=en&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:6422)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en"
+   ],
+   "records": [
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "TypeError: Failed to fet",
+        "dy": 1.1,
+        "dx": 0,
+        "box": "226x83"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    },
+    {
+     "name": "after_click",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "TypeError: Failed to fet",
+        "dy": 1.1,
+        "dx": 0,
+        "box": "226x83"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_click",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_click",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    }
+   ]
+  },
+  {
+   "name": "replay_bad_de_1440900",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1bqwvkt.app.window.fetch (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:36:12697)\n    at dB (http://127.",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5257)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5283)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5305)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=USD&lang=de&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:6422)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game="
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=de",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=de"
+   ],
+   "records": [
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "TypeError: Failed to fet",
+        "dy": 1.1,
+        "dx": 0,
+        "box": "226x83"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    },
+    {
+     "name": "after_click",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "TypeError: Failed to fet",
+        "dy": 1.1,
+        "dx": 0,
+        "box": "226x83"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_click",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_click",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    }
+   ]
+  },
+  {
+   "name": "replay_bad_en_400225_social",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_1bqwvkt.app.window.fetch (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1:36:12697)\n    at dB ",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5257)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?repla",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5283)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?repla",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:5305)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?repla",
+    "warning     at Object.draw (http://127.0.0.1:63232/games/studio/game-slug/1/?replay=true&game=static-shift&version=31&mode=bonus&event=1&amount=1000000&currency=XGC&lang=en&social=true&rgs_url=example.com&sessionID=playtest&qa_nostub=1:1719:6422)\n    at http://127.0.0.1:63232/games/studio/game-slug/1/?repla"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en",
+    "https://example.com/bet/replay/static-shift/31/bonus/1?lang=en"
+   ],
+   "records": [
+    {
+     "name": "card",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 11,
+      "hits": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    },
+    {
+     "name": "after_click",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 11,
+      "hits": []
+     }
+    },
+    {
+     "name": "after_click",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_click",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_click",
+     "kind": "text",
+     "value": "Sorry, something went wrong. TypeError: Failed to fetch"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "superseded_by_rerun": [
+  "replay_social_super_1440",
+  "replay_social_bonus_400",
+  "replay_social_base_1440",
+  "replay_eur_base_1440900",
+  "replay_eur_base_400225",
+  "replay_eur_bonus_1440900",
+  "replay_eur_bonus_400225",
+  "replay_eur_superbonus_1440900",
+  "replay_eur_superbonus_400225",
+  "replay_fr_noamount_1440"
+ ]
+}

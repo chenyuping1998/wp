@@ -1,0 +1,20 @@
+{
+ "source": "/Users/stone/stake-engine/new-games/yacht-party/art/2026-12-08-batch-c2-hostcard/keyed/host-emblem-b.png",
+ "base": "/Users/stone/stake-engine/new-games/yacht-party/art/2026-12-08-batch-c2-hostcard/backup/ypFlyHostCard.png",
+ "base_sha256": "c74c1a3e8537a9cab4fd433ec6139e07ab0993607ca52748c634e2e4dbe1c68a",
+ "out": "/Users/stone/stake-engine/wp-banandit/apps/YachtParty/static/assets/yacht/ypFlyHostCard.png",
+ "sha256": "c0db23ab5d9aba4ffbc2cf9b87459a7501554433fdae8af1e3c53c66775ff413",
+ "layout": "none",
+ "emblem_box": [
+  30,
+  72,
+  196,
+  113
+ ],
+ "scale": 0.1596,
+ "lines": false,
+ "alpha_identical": false,
+ "magenta_despilled_px": 21,
+ "specks_dropped_px": 5,
+ "paint_clipped_outside_field": 0.0
+}

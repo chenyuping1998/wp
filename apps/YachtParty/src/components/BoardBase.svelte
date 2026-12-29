@@ -8,7 +8,12 @@
 
 {#each context.stateGame.board as reel, reelIndex (reelIndex)}
 	<ReelMotion {reelIndex}>
-		{#each reel.reelState.symbols as reelSymbol}
+		<!--
+			Keyed by the cell's own id (Hairpin Heat review-1211, ported 12-13): unkeyed, every strip exchange in a
+			spin handed each cell on screen to another list slot, and its symbol subtree was torn down and mounted
+			again for a cell that did not move. Needs keepCellsMounted on the reels (stateGame.svelte.ts).
+		-->
+		{#each reel.reelState.symbols as reelSymbol (reelSymbol.id)}
 			<ReelSymbol {reelIndex} {reelSymbol} />
 		{/each}
 	</ReelMotion>

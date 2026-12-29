@@ -617,4 +617,7 @@
 		.wp-pays { gap: 0.2rem; flex: 1 1 0; min-width: 0; }
 		.wp-pay-chip, .wp-row:hover .wp-pay-chip { border-width: 3px; border-image-width: 3px; padding: 0 0.2rem; }
 	}
+	/* 12-06 phone memory: no per-row entrance (one animated layer per row inside a scrolling panel); the
+	   Popup's own fade-in still brings the panel in. */
+	.wp-paytable, .wp-row { animation: none; }
 </style>

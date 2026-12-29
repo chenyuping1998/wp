@@ -38,7 +38,7 @@
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
 	import SackBadge from './SackBadge.svelte';
-	import { NUMBER_FONT } from '../game/fonts';
+	import { NUMBER_FONT, spaced } from '../game/fonts';
 
 	const context = getContext();
 
@@ -231,7 +231,7 @@
 	<Text
 		anchor={0.5}
 		{text}
-		style={{ fontFamily: NUMBER_FONT, fontSize: size, fontWeight: '400', letterSpacing: 1, fill }}
+		style={{ fontFamily: NUMBER_FONT, fontSize: size, fontWeight: '400', letterSpacing: spaced(1), fill }}
 	/>
 {/snippet}
 

@@ -1,0 +1,18 @@
+resume187_BONUS_800450 800x450: 82 records, 37 to look at, errors 4, lingui 0, external 0
+    k00_target eval {"ok":false,"why":"no text press anywhere"}
+    k03_target eval {"ok":false,"why":"no text press anywhere"}
+    k04_target eval {"ok":false,"why":"no text press anywhere"}
+    k05_target eval {"ok":false,"why":"no text press anywhere"}
+    k06_target eval {"ok":false,"why":"no text press anywhere"}
+    k08_target eval {"ok":false,"why":"no text press anywhere"}
+    k09_target eval {"ok":false,"why":"no text press anywhere"}
+    k10_target eval {"ok":false,"why":"no text press anywhere"}
+    ! warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5269)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5295)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:5316)
+    at http:/
+    ! warning     at Object.draw (http://127.0.0.1:63356/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5:1720:6437)
+    at http:/
+requests the package could not answer: 0

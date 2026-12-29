@@ -1,0 +1,891 @@
+{
+ "dir": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "stub": "/Users/stone/stake-engine/dist/staticshift-playtest",
+ "pages": [
+  {
+   "name": "rp_en_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_ar_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_ru_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_de_667375",
+   "size": "667x375",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_vi_844390",
+   "size": "844x390",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_hi_844390",
+   "size": "844x390",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_ar_400225",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_fr_800450",
+   "size": "800x450",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "rp_de_568320",
+   "size": "568x320",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "eval": "(()=>{const c=document.querySelector('.replay-card'),s=document.querySelector('.replay-start').getBoundingClientRect(),f=document.querySelector('.replay-foot').getBoundingClientRect(),k=c.getBoundingClientRect();return {ok:c.scrollHeight<=c.clientHeight+1&&f.bottom<=k.bottom&&k.bottom<=innerHeight,sh:c.scrollHeight,ch:c.clientHeight,btn:Math.round(s.bottom),foot:Math.round(f.bottom),ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_ar_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ar&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_de_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=de&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_en_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_es_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=es&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_fr_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=fr&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_id_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=id&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_ja_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ja&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_ko_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ko&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_pl_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=pl&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_pt_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=pt&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_ru_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_tr_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=tr&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_vi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=vi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_zh_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=zh&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_fi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=fi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "pr_hi_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=hi&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "eval": "(()=>{const m=document.querySelector('.menu').getBoundingClientRect();const b=[...document.querySelectorAll('.card .buy')].map(b=>{const r=b.getBoundingClientRect();return {t:b.innerText.replace(/\\s+/g,' '),bottom:Math.round(r.bottom),fit:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1}});return {ok:b.every(x=>x.fit&&x.bottom<=innerHeight-12),b,ih:innerHeight}})()",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_pl_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=pl",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_tr_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=tr",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_vi_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=vi",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_ar_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_ar_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "cf_ar_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=ar",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 9000,
+     "name": "confirm",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  }
+ ]
+}

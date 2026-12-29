@@ -1,0 +1,264 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "cf_pl_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=pl",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=pl:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · WYBIERZ AUDYCJĘ KUP BONUS ● ON AIR ZAKŁAD BAZOWY $1.00 10× STUDIO / 01 DARMOWE OBROTY LICZNIK PRZEKAŹNIKÓW STARTUJE OD ZERA 10 darmowych obrotów 4 / 8 / 12 przekaźników: +10 obrotów, większe zbiórki MNOŻNIK KOSZTU 100x KUP 100x $100.00 25× DACH / 02 SUPER DARMOWE OBROTY ZBIÓRKA STARTUJE OD x2 10 darmowych obrotów Licznik przekaźników startuje od 4 MNOŻNIK KOSZTU 150x KUP 150x $150.00 RTP: DARMOWE OBROTY 96.07% · SUPER DARMOWE OBROTY 96.09% · MAKS. WYGRANA 10,000x"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× SUPER DARMOWE OBROTY Wejdź bezpośrednio do SUPER DARMOWE OBROTY za 150x zakładu, przy RTP 96.09%. 10 obrotów. Licznik przekaźników startuje od 4, więc każda zbiórka już od pierwszego obrotu liczy się x2. Maksymalna wygrana: 10,000x zakładu. $150.00 POTWIERDŹ"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "cf_tr_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=tr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=tr:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · YAYINI SEÇİN BONUS SATIN AL ● ON AIR TEMEL BAHİS $1.00 10× STÜDYO / 01 ÜCRETSİZ DÖNÜŞLER RÖLE SAYACI BOŞ BAŞLAR 10 ücretsiz dönüş 4 / 8 / 12 röle: +10 dönüş, daha büyük toplama MALİYET ÇARPANI 100x SATIN AL 100x $100.00 25× ÇATI / 02 SÜPER ÜCRETSİZ DÖNÜŞLER TOPLAMA x2 İLE BAŞLAR 10 ücretsiz dönüş Röle sayacı 4 ile başlar MALİYET ÇARPANI 150x SATIN AL 150x $150.00 RTP: ÜCRETSİZ DÖNÜŞLER 96.07% · SÜPER ÜCRETSİZ DÖNÜŞLER 96.09% · MAKS. KAZANÇ 10,000x"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× SÜPER ÜCRETSİZ DÖNÜŞLER SÜPER ÜCRETSİZ DÖNÜŞLER özelliğine bahsinizin 150x katıyla doğrudan girin, RTP 96.09%. 10 dönüş. Röle sayacı 4 ile başlar; bu yüzden her toplama ilk dönüşten itibaren x2 olur. Maksimum kazanç: bahsinizin 10,000x katı. $150.00 ONAYLA"
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "cf_vi_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=vi:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× MUA THƯỞNG CƯỢC CƠ BẢN $1.00 VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí 4 / 8 / 12 trạm tiếp sóng: +10 vòng, mức thu cao hơn MUA 100x $100.00 SIÊU VÒNG QUAY MIỄN PHÍ 10 vòng quay miễn phí Thanh trạm tiếp sóng bắt đầu từ 4 MUA 150x $150.00 RTP: VÒNG QUAY MIỄN PHÍ 96.07% · SIÊU VÒNG QUAY MIỄN PHÍ 96.09% · THẮNG TỐI ĐA 10,000x"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× SIÊU VÒNG QUAY MIỄN PHÍ Vào thẳng SIÊU VÒNG QUAY MIỄN PHÍ với giá 150x mức cược, RTP 96.09%. 10 vòng. Thanh trạm tiếp sóng bắt đầu từ 4, nên mọi lần thu đều đã x2 ngay từ vòng đầu tiên. Thắng tối đa: 10,000x mức cược. $150.00 XÁC NHẬN"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "cf_ar_1000452",
+   "size": "1000x452",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · اختر بثّك شراء المكافأة ● ON AIR الرهان الأساسي $1.00 10× الاستوديو / 01 دورات مجانية عدّاد المرحّلات يبدأ فارغًا 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر مضاعف التكلفة 100× شراء ⁦100×⁩ $100.00 25× السطح / 02 دورات مجانية سوبر يبدأ الجمع عند ×2 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 مضاعف التكلفة 150× شراء ⁦150×⁩ $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح ⁦10,000×⁩"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية سوبر ادخل دورات مجانية سوبر مباشرةً مقابل ⁦150×⁩ رهانك، بنسبة RTP تبلغ 96.09%. 10 دورات. يبدأ عدّاد المرحّلات عند 4، لذا يكون كل جمع ⁦×2⁩ من الدورة الأولى. أقصى ربح: ⁦10,000×⁩ رهانك. $150.00 تأكيد"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "cf_ar_400225",
+   "size": "400x225",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× شراء المكافأة الرهان الأساسي $1.00 دورات مجانية 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر شراء ⁦100×⁩ $100.00 دورات مجانية سوبر 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 شراء ⁦150×⁩ $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح ⁦10,000×⁩"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية سوبر ادخل دورات مجانية سوبر مباشرةً مقابل ⁦150×⁩ رهانك، بنسبة RTP تبلغ 96.09%. 10 دورات. يبدأ عدّاد المرحّلات عند 4، لذا يكون كل جمع ⁦×2⁩ من الدورة الأولى. أقصى ربح: ⁦10,000×⁩ رهانك. $150.00 تأكيد"
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "cf_ar_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5272)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5298)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:5320)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g",
+    "warning     at Object.draw (http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1720:6445)\n    at http://127.0.0.1:51900/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ar:1577:25716\n    at eO (http://127.0.0.1:51900/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy",
+     "kind": "text",
+     "value": "× STATIC SHIFT · اختر بثّك شراء المكافأة ● ON AIR الرهان الأساسي $1.00 10× الاستوديو / 01 دورات مجانية عدّاد المرحّلات يبدأ فارغًا 10 دورات مجانية 4 / 8 / 12 مرحّلات: +10 دورات وجمع أكبر مضاعف التكلفة 100× شراء ⁦100×⁩ $100.00 25× السطح / 02 دورات مجانية سوبر يبدأ الجمع عند ×2 10 دورات مجانية عدّاد المرحّلات يبدأ عند 4 مضاعف التكلفة 150× شراء ⁦150×⁩ $150.00 RTP: دورات مجانية 96.07% · دورات مجانية سوبر 96.09% · أقصى ربح ⁦10,000×⁩"
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× دورات مجانية سوبر ادخل دورات مجانية سوبر مباشرةً مقابل ⁦150×⁩ رهانك، بنسبة RTP تبلغ 96.09%. 10 دورات. يبدأ عدّاد المرحّلات عند 4، لذا يكون كل جمع ⁦×2⁩ من الدورة الأولى. أقصى ربح: ⁦10,000×⁩ رهانك. $150.00 تأكيد"
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

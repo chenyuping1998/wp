@@ -18,7 +18,7 @@ export const winTiers: WinTier[] = config.winLevels.map((from, i) => ({
 	from,
 	run: TIMING.bigWin.run[i],
 	hold: TIMING.bigWin.hold[i],
-	art: `ttWinTier${i + 2}`,
+	art: `ypWinTier${i + 2}`,
 }));
 
 export const isBigWinLevel = (level: number) => level >= 2;

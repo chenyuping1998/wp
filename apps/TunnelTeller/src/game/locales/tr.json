@@ -80,6 +80,7 @@
   "controlTurbo": "Özellik gösterimlerini korurken makara ve kazanç gösterimlerini kısaltır.",
   "upDown": "Yukarı / aşağı",
   "controlStake": "{bet} değerini mevcut seviyeler arasında değiştirir.",
+  "controlBetBox": "Her turun {bet} değerini gösterir. Tam listeden herhangi bir seviyeyi seçmek için basın.",
   "goldLamp": "Altın lamba",
   "pickaxe": "Kazma",
   "mineCart": "Maden arabası",
@@ -96,6 +97,10 @@
   "baseRulesApply": "Hatlar, çuvallar ve dinamit her zamanki gibi",
   "resetRespins": "{n} YENİDEN DÖNÜŞ, her inişte {n} değerine sıfırlanır",
   "openDynamite": "{n} dinamitte açılır",
+  "introOres": "Makaralar durunca her cevher bir altın külçe WILD'a ya da {min}×–{max}× değerinde bir ödül cevherine dönüşür.",
+  "introSack": "Bulunduğu her çizgiyi 1 + tahtadaki cevher sayısı ile çarpar.",
+  "introDynamite": "{n} veya daha fazla dinamit BONUS'u açar: {r} YENİDEN DÖNÜŞ, her inişte {r} değerine sıfırlanır.",
+  "volatility": "VOLATİLİTE",
   "doubleWeights": "Çuvallar ve Teller için çift ağırlık",
   "grandWeights": "Çuval ve dinamit ×2, Teller ×12",
   "highVolatility": "En yüksek volatilite",
@@ -103,5 +108,6 @@
   "insufficientBalance": "YETERSİZ BAKİYE",
   "ready": "OYNAMAYA HAZIR",
   "placeBet": "BAHSİNİZİ YAPIN",
-  "goodLuck": "BOL ŞANS"
+  "goodLuck": "BOL ŞANS",
+  "errorGeneric": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
 }

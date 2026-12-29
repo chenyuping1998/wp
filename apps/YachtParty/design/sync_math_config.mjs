@@ -36,7 +36,7 @@ const EXPECTED_LINES = 10;
 // wild). BOOTH / EMPTY are BONUS-board cells, not reel symbols; if the maths
 // lists them in config_fe, add them here deliberately rather than loosening this.
 const EXPECTED_SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'F', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'W'];
-const EXPECTED_MODES = ['base', 'ante', 'buy_fg', 'buy_bonus'];
+const EXPECTED_MODES = ['base', 'ante', 'buy_fg', 'buy_bonus', 'buy_fg_deluxe'];
 
 const fail = (lines) => {
 	console.error('Math config failed validation:');
@@ -153,7 +153,7 @@ const maxWin = raw.betModes.base.max_win;
 for (const [mode, info] of Object.entries(raw.betModes))
 	if (info.max_win !== maxWin) fail([`${mode} max win ${info.max_win} differs from base ${maxWin}`]);
 // config_fe comes from the last maths run, game_config.py may be newer: the prices must agree
-for (const [mode, name] of [['buy_fg', 'BUY_FG_COST'], ['buy_bonus', 'BUY_BONUS_COST']])
+for (const [mode, name] of [['buy_fg', 'BUY_FG_COST'], ['buy_bonus', 'BUY_BONUS_COST'], ['buy_fg_deluxe', 'BUY_FG_DELUXE_COST']])
 	if (raw.betModes[mode].cost !== constNumber(name))
 		fail([`${mode} costs ${raw.betModes[mode].cost}x in config_fe but ${name} is ${constNumber(name)} in game_config.py: re-run the maths`]);
 const freeStrips = raw.paddingReels?.freegame;

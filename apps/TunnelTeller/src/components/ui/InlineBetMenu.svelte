@@ -27,6 +27,20 @@
 	let panel = $state<HTMLDivElement>();
 	let grid = $state<HTMLDivElement>();
 	let box = $state({ left: 12, top: 12, width: 360, height: 420 });
+	// SCROLL FOR MORE only when the list really runs past its box (12-08, from Starboard Sweetheart 12-07)
+	let scrollable = $state(false);
+	// every amount on ONE line (v42, self-check 2026-12-25): MX$120,000.00 broke inside its last figure and in the pop-out the
+	// second line was cut off, so MX$1,000,000.00 read MX$1,000,00. The longest amount sets one size for the whole list.
+	const fitAmounts = () => {
+		if (!grid) return;
+		grid.style.removeProperty('--amt');
+		const buttons = [...grid.querySelectorAll<HTMLButtonElement>('button')];
+		if (!buttons.length) return;
+		const base = parseFloat(getComputedStyle(buttons[0]).fontSize);
+		const k = Math.min(1, ...buttons.map((b) => (b.clientWidth - 4) / Math.max(1, b.querySelector('span')!.offsetWidth)));
+		if (k < 1) grid.style.setProperty('--amt', `${Math.floor(base * k * 10) / 10}px`);
+	};
+	const checkScroll = () => (scrollable = !!grid && grid.scrollHeight > grid.clientHeight + 2);
 	const close = () => (stateModal.modal = null);
 	// Self-check 2026-11-14 [194] (ported from Static Shift): the list opens on the
 	// bar's pointerup, and on a touch screen the same tap's compatibility click
@@ -41,6 +55,10 @@
 		if (typeof window === 'undefined') return;
 		const a = inlineBetAnchor.measure?.() ?? { left: window.innerWidth * 0.5, top: window.innerHeight - 90, width: 80, height: 60 };
 		box = inlineBetLayout(a, { width: window.innerWidth, height: window.innerHeight });
+		void tick().then(() => {
+			fitAmounts();
+			checkScroll();
+		});
 	};
 	const choose = (value: number) => {
 		markBetChanged();
@@ -112,11 +130,11 @@
 						type="button"
 						class:on={stateBet.betAmount === amount}
 						aria-pressed={stateBet.betAmount === amount}
-						onclick={() => choose(amount)}>{numberToCurrencyString(amount)}</button
+						onclick={() => choose(amount)}><span>{numberToCurrencyString(amount)}</span></button
 					>
 				{/each}
 			</div>
-			<footer><span>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
+			<footer><span style:visibility={scrollable ? 'visible' : 'hidden'}>SCROLL FOR MORE</span><button type="button" class="bet-done" onclick={close}>DONE</button></footer>
 		</div>
 	</div>
 {/if}
@@ -218,8 +236,12 @@
 		padding: 10px 6px 8px;
 		font: 400 22px/1.2 'Anton', 'OswaldCyr', sans-serif;
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		white-space: nowrap;
 		cursor: pointer;
+	}
+	.bet-amount-grid button span {
+		display: inline-block;
+		font-size: var(--amt, inherit);
 	}
 	.bet-amount-grid button.on {
 		background: #727272;
@@ -334,6 +356,14 @@
 		border-radius: 0 !important;
 		box-shadow: none !important;
 		filter: drop-shadow(6px 8px 0 rgba(28, 26, 24, 0.35));
+	}
+	/* a pop-out has no room for the full timber: a thinner frame leaves the list a whole row (it showed half of one) */
+	@media (max-height: 360px) {
+		.bet-panel {
+			border-width: 17px !important;
+			border-image-width: 17px !important;
+			padding: 2px 6px !important;
+		}
 	}
 	.bet-amount-grid button {
 		border: 7px solid transparent !important;

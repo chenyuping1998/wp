@@ -1,0 +1,803 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "a1_music_after_fg",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:58481/g",
+    "warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:58481/g",
+    "warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:58481/g",
+    "warning     at Object.draw (http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:58481/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:58481/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "before_fg",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06892,
+      "mean": 0.0152,
+      "ok": true
+     }
+    },
+    {
+     "name": "step3",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "fs00",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.19742,
+      "mean": 0.0309
+     }
+    },
+    {
+     "name": "fs_c00_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs01",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.08313,
+      "mean": 0.01966
+     }
+    },
+    {
+     "name": "fs_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs02",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.13729,
+      "mean": 0.02234
+     }
+    },
+    {
+     "name": "fs_c02_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs03",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18879,
+      "mean": 0.03377
+     }
+    },
+    {
+     "name": "fs_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs04",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.16894,
+      "mean": 0.03222
+     }
+    },
+    {
+     "name": "fs_c04_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs05",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.17007,
+      "mean": 0.03046
+     }
+    },
+    {
+     "name": "fs_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs06",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18612,
+      "mean": 0.02947
+     }
+    },
+    {
+     "name": "fs_c06_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs07",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.23268,
+      "mean": 0.03157
+     }
+    },
+    {
+     "name": "fs_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs08",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.20444,
+      "mean": 0.02687
+     }
+    },
+    {
+     "name": "fs_c08_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs09",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.17103,
+      "mean": 0.02547
+     }
+    },
+    {
+     "name": "fs_c09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs10",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.10994,
+      "mean": 0.02422
+     }
+    },
+    {
+     "name": "fs_c10_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs11",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18813,
+      "mean": 0.02832
+     }
+    },
+    {
+     "name": "fs_c11_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs12",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.17848,
+      "mean": 0.02766
+     }
+    },
+    {
+     "name": "fs_c12_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs13",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.17843,
+      "mean": 0.02557
+     }
+    },
+    {
+     "name": "fs_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs14",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18404,
+      "mean": 0.03121
+     }
+    },
+    {
+     "name": "fs_c14_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs15",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.1895,
+      "mean": 0.03015
+     }
+    },
+    {
+     "name": "fs_c15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs16",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.10972,
+      "mean": 0.02352
+     }
+    },
+    {
+     "name": "fs_c16_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs17",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07403,
+      "mean": 0.01594
+     }
+    },
+    {
+     "name": "fs_c17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs18",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06548,
+      "mean": 0.01506
+     }
+    },
+    {
+     "name": "fs_c18_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs19",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07447,
+      "mean": 0.01584
+     }
+    },
+    {
+     "name": "fs_c19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs20",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.0655,
+      "mean": 0.01569
+     }
+    },
+    {
+     "name": "fs_c20_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs21",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06753,
+      "mean": 0.01447
+     }
+    },
+    {
+     "name": "fs_c21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs22",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06196,
+      "mean": 0.01328
+     }
+    },
+    {
+     "name": "fs_c22_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs23",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07399,
+      "mean": 0.01314
+     }
+    },
+    {
+     "name": "fs_c23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs24",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06991,
+      "mean": 0.01342
+     }
+    },
+    {
+     "name": "fs_c24_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs25",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06854,
+      "mean": 0.01599
+     }
+    },
+    {
+     "name": "fs_c25_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs26",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07237,
+      "mean": 0.01485
+     }
+    },
+    {
+     "name": "fs_c26_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs27",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06853,
+      "mean": 0.01635
+     }
+    },
+    {
+     "name": "fs_c27_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs28",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06507,
+      "mean": 0.01526
+     }
+    },
+    {
+     "name": "fs_c28_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs29",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06683,
+      "mean": 0.01407
+     }
+    },
+    {
+     "name": "fs_c29_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "after_fg_1",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07053,
+      "mean": 0.01365,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_fg_2",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06376,
+      "mean": 0.01485,
+      "ok": true
+     }
+    },
+    {
+     "name": "step74",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "base_spin_after_fg",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.19252,
+      "mean": 0.02528,
+      "ok": true
+     }
+    },
+    {
+     "name": "bw_c_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "bw_c2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "after_fg_3",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06954,
+      "mean": 0.01394,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_fg_loop2",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.0655,
+      "mean": 0.01504,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_fg_loop3",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06807,
+      "mean": 0.0154,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2512
+  }
+ ],
+ "missing": []
+}

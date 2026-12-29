@@ -1,0 +1,122 @@
+{
+ "ypLitBonusL1": {
+  "plate": "ypBgBonus",
+  "box": [
+   357,
+   111,
+   518,
+   158
+  ],
+  "area": 5421
+ },
+ "ypLitBonusL2": {
+  "plate": "ypBgBonus",
+  "box": [
+   837,
+   99,
+   1083,
+   169
+  ],
+  "area": 12650
+ },
+ "ypLitBonusL3": {
+  "plate": "ypBgBonus",
+  "box": [
+   1407,
+   111,
+   1567,
+   158
+  ],
+  "area": 5411
+ },
+ "ypLitBonusD1": {
+  "plate": "ypBgBonus",
+  "box": [
+   1689,
+   332,
+   1728,
+   339
+  ],
+  "area": 140
+ },
+ "ypLitBonusD2": {
+  "plate": "ypBgBonus",
+  "box": [
+   1746,
+   301,
+   1788,
+   310
+  ],
+  "area": 191
+ },
+ "ypLitBonusD3": {
+  "plate": "ypBgBonus",
+  "box": [
+   1848,
+   281,
+   1891,
+   290
+  ],
+  "area": 212
+ },
+ "ypLitBonusPL1": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   65,
+   107,
+   216,
+   158
+  ],
+  "area": 5639
+ },
+ "ypLitBonusPL2": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   428,
+   96,
+   653,
+   171
+  ],
+  "area": 12515
+ },
+ "ypLitBonusPL3": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   864,
+   107,
+   1015,
+   158
+  ],
+  "area": 5606
+ },
+ "ypLitBonusPD1": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   823,
+   1155,
+   866,
+   1165
+  ],
+  "area": 211
+ },
+ "ypLitBonusPD2": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   886,
+   1119,
+   936,
+   1130
+  ],
+  "area": 318
+ },
+ "ypLitBonusPD3": {
+  "plate": "ypBgBonusPortrait",
+  "box": [
+   1001,
+   1097,
+   1054,
+   1109
+  ],
+  "area": 367
+ }
+}

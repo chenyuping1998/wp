@@ -1,4 +1,58 @@
-# 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
+# 2026-12-29 全面優化第三輪（Stone「酸黃瓜還有能優化的嗎 參考現在新做的瘋狂優化他」）：**只改原始碼＋build/，沒打包、沒上傳、沒提交**
+平台仍是 front v29／math v4；`upload/PicklePanic` 仍是 12-22 手繪包（不含這一輪）。數學不動，`packages/` 不動。改之前的 src：`_upload_backups/PicklePanic-src-before-1229.tgz`。
+
+**擋出包的事：角色動畫複查（A16／B18b）**。動到 `Mascot.svelte`、兩副骨架的手臂圖、新增 `castWarp.ts`／`CastDrawing.svelte`／`castDrawn/warp.json`，12-22 的複查作廢；複查 API 金鑰 401，要 Stone 換。換好後：錄新影片（換檔名）→ `pipeline.py after-render pickle-panic` → `design/stage_pickle_package.py` → 對新包跑 B12–B24、`phone_memory_probe.py`（這一輪沒量，要對包量）。
+
+改了什麼
+- **手繪大獎／觸發／升級補格**：`design/人物逐格_20261209/warp_table.py` 算每一對相鄰手繪圖怎麼互相變形 → `castDrawn/warp.json`（330 KB）；`castWarp.ts` 查表、`CastDrawing.svelte` 畫 25×37 網格。手繪圖重畫後一定要重跑 warp_table.py（`check_cast_warp.mjs` 在 build 裡擋）。
+- **兩個角色的手臂關節從源頭重畫**（平台 v29 就有的破綻，補格時逐格看到的）：`design/arm_joints_1229/`。辣椒手肘橫線＋尖角、左手指撕裂、舉手露白片；廚師腋下綠色台階、手肘尖角、領巾上綠線、肩外碎墨、肚子左側沒描邊。只動圖層像素和手臂網格權重，骨骼、動畫曲線、物理、圖片尺寸都沒動。改前原檔在 `before/`。
+  - 重跑順序：`design/arm_joints_1229/pepper.py` → `cook.py` → `design/人物逐格_20261209/hf/rebuild_1229.py`（52 張重拼，在 hf/ 底下跑）→ `design/人物逐格_20261209/export_game.py`（會把 rest.webp 寫回舊身體）→ `design/arm_joints_1229/rest.py`（再把新身體寫進兩張 rest.webp，所以一定排在 export 後面）→ `design/人物逐格_20261209/warp_table.py` → build。漏掉後面幾步，手繪和骨架交接會跳。
+  - 這一輪也補了：辣椒脖子和上衣之間的領口線、廚師圍裙蝴蝶結右緣的墨線和雜點、廚師胸側兩條柔邊相接透出的淡線。
+  - `design/人物逐格_20261209/frames/rest_*.png` 還是 12-21 的舊身體（`rebuild_1229.py` 調色、`rest.py` 對位都讀它），不要換掉。
+  - 查法：最終版全部動作每 0.12 秒一格、含物理，兩人各 208 格逐格看過，並把和舊版輪廓不同的地方標色一起看（`silhouette_diff.py` 列出 973 塊，都落在手肘、腋下、肩外、指間、肚子左緣，沒有新露出的缺口）；遊戲內桌機 1440×900 與直式 390×844 也看過。
+- **52 張手繪格重拼**（12-22 包裡就有的破綻）：舊的 `hf_build.py` 把疊在身上的手和前臂挖掉換成骨架身體 → 辣椒叉腰的手斷在腰邊、廚師觸發時前臂沒進肚子、大獎時手被挖掉一塊、圍裙蝴蝶結有接縫毛邊。原圖都完整，沒有重新生圖。新程式 `hf/rebuild_1229.py`：身體、圍裙、腿仍是骨架（照 Stone 12-21「只重畫手和臉」），手和前臂沿原圖墨線整塊取。輸出 `frames_hf_1229/`；舊的 `frames_hf/` 和遊戲內舊檔（`design/arm_joints_1229/before/`）都留著，`DRAWN_SRC=frames_hf` 可匯出回舊版。
+  - 52 張的頭、手、身體都放大看過；和舊拼法比輪廓 254 塊也都看過，沒有新缺口。對照 `design/qa/opt-1229/drawn_hands_before_after.png`。
+- **轉輪只掛看得到的格子**：`ReelStrip.svelte`＋`BoardBase.svelte`；`stateGame` 要 `keepCellsMounted: true`。
+- **下注被拒**：停輪補 `paddingPositions`（原本第一輪空掉＋主控台 87 個錯）；錯誤改用面板 `ModalError.svelte`。
+- **免費遊戲音樂**：回主遊戲時跟著場景換回主遊戲音樂（原本一直播到下一次有贏分的手；Static Shift 12-28 同一個錯）；觸發鐘聲時就先讀免費遊戲音樂。
+- **下注列**：開著的 turbo／自動轉＝亮檸檬綠面＋墨色圖示（`design/build_button_on.py`），hover 再亮一階；WIN 跟大獎單子同步滾（`winRoll.svelte.ts`）；長金額不斷行；自動轉面板開著按空白鍵不會開轉。
+- **BUY BONUS 牌**：芥末黃底（`design/build_buy_sign_plates.py`；候選圖 `design/qa/opt-1229/buy_sign_candidates.png`）。餘額不足鈕的字改深色。
+- **文字**：29 組字補齊 16 語；俄文畫面字原本一直是系統字（`src/app.html` OswaldCyr 範圍沒含空格，載入器拿空白去要字型就不載）；社交地區字眼；開場卡 VOLATILITY 排拿掉；送審描述拿掉 RTP／Max Win。
+- **規則頁**：Controls 說明、附註、頁尾從小一號的半透明字拉到接近正文。
+- **PRESS ANYWHERE**：在下注列上緣之上，等單子落定才出現。
+
+量到的（1440×900，同一局、同一量法，舊＝12-22 包）
+- 跳格：廚師大獎歡呼 25 → 0；廚師觸發大笑 13 → 0；辣椒大獎＋升級同一段 12 秒 40 → 4（1 次是升級看板出現，3 次是舉拳／放下的換圖：垂手和舉拳差太遠，補格會拉壞圖所以限制在 1.6 倍，要再順得多畫一張中途圖；當時人在看板暗幕後面）。待機與日常動作本來就 0。
+- 轉輪 8 手（CPU 放慢 3 倍）：長工作 12 次、最長 168 ms → 2 次、最長 77 ms；慢格 38 → 8。
+- preflight 原始碼：5 FAIL → 1 FAIL（A16）。
+- held_space 七種情境全過（12-22 包 FAIL）；bar_audit 三尺寸過；重播、免費遊戲 WIN 只增不減、1024×576 購買選單都看過。
+- 對照：`design/qa/opt-1229/` 的 `arm_joints_before_after.png`（手臂）、`cheer_before_after.png`、`cheer_old_left_new_right.mp4`（大獎歡呼）。
+- 以上都是對這一輪的候選建置量的，不是上傳包；打包後要對包重跑。
+
+沒做／還留著
+- A21 程式畫的 UI 23 處、A28 中獎框 `SymbolWinAnim.svelte` 是程式畫的四角框（只提醒，等 Stone 決定要不要換手繪件）。
+- 沒有真手機實測；Stone 沒聽過音效。
+- 測大獎跳格要拍歡呼那一段：`motion_life.py` 預設視窗落在歡呼之前，量到 0 不代表順。
+- 測重播：第一下按掉開場畫面，重播卡出現後才按 START REPLAY。
+---
+
+# 2026-12-24 長按空白鍵誤下注＋共用修正移植（來源 Sold to the Swan，`wp-earlybid`）：**只改原始碼，沒打包、沒上傳、沒提交**
+- **長按空白鍵**：下注列選單開著時長按空白鍵，關掉選單後鍵盤的重複會直接下注；回合中開選單再長按，會在選單後面一直轉。`packages/components-shared` 的 `types.ts`、`EnableHotkey`、`OnHotkey`、`EnableSpaceHold` 已改，**現行 `upload/` 的包還有這個錯**。
+- 同一批：放開空白鍵還原玩家原本的加速、買特色後回到原本的模式、下注被拒不停在購買價、已結束的上一局不帶回注額與模式、登入 15 秒沒回應跳通知、讀圖失敗重試（`pixi-svelte` 的 `src`＋`dist`）、注額與餘額用百萬分之一比較、下注列與快捷鍵照地區開關（加速／自動轉／購買／停輪／空白鍵）。
+- 驗證與還沒驗的：見 `/Users/stone/stake-engine/docs/held-space-port-1224/README.md`（含移植前的檔案備份）。
+---
+
+# 2026-12-21 參考相撲猴全面優化出包：**PUBLISHED front v29／math v4**（21:53 台北）
+Stone 12-21「酸黃瓜繼續全面優化 不要有任何會被挑毛病的地方 瘋狂優化」。這一包＝12-09 參考相撲猴大改（數學 A 版 SD 13.01→15.61、下注列重排、面板進手繪框、背景退淡、貼圖記憶體）＋下面兩條 12-20 只在原始碼的修正（lingui 編譯、續玩防呆，連同 A24 快捷鍵防護、全價檢查、keepCellsMounted）＋打包版截圖抓到的兩個毛病：賠率表特殊／大圖騰名稱米色字壓米色紙（平台皮的彈窗標題色規則蓋掉，改 inline 墨色）、手機直式設定頁 ON／OFF 鈕太窄（最小 3.4 rem，OFF 在 390×844 和 360 高小視窗都量過離邊 7–9 px）。一鍵驗包 0 FAIL／6 WARN（逐條見 design/UPLOAD_README.md 頂端），合規 76 PASS、RTP 96.02／96.04／96.06。上傳：數學 3 張查表、前端 6 上 3 刪、重排 0／0；紀錄 design/ship_1221/upload_log.jsonl、upload/PicklePanic/PLATFORM_RELEASE.json。審核單沒動、未送審。
+**12-21 22:3x Stone 決定（問答，附圖 design/人物逐格_20261209/決定_手繪逐格怎麼辦.jpg）：手繪逐格「只重畫手和臉」**——現有手繪每張整張重生，A27 量 28–59%（上限 2%）；腿換骨架後辣椒 0%、廚師 3.7–5.4%（圍裙下緣），身體也換骨架的試拼（held_puppet.py）手臂比骨架身體粗壯、肩和圍巾有直線接縫。改成：Codex 以骨架休息圖為底只畫手臂姿勢＋表情頭，Claude 拼成身體／腿／圍裙固定的逐格。
+下一包（角色手繪逐格：大獎歡呼／慶祝、廚師 FG 觸發大笑、辣椒升級舉拳）**12-22 凌晨已打包到 upload/PicklePanic、未上傳**（平台仍是 front v29；G4a 不適用，Stone 要先看圖）：52 格「只重畫手和臉」在 design/人物逐格_20261209/frames_hf/（做法與逐格檢查紀錄 hf/README.md；拼格 hf/hf_build.py、重建 hf/review_hf.py）；pending/ 五檔已套進 src（含 castDrawn.ts drawnAway、stageLayout.ts portraitCastX：直式站位 390×844 由 296 → 267 px，手繪動作最右墨線留在螢幕內）、export_game.py 已匯出 54 張到 static/assets/pickle/castDrawn、A27 六段 0.0%。B18b：全動作錄影（骨架逐格＋1440×900 實機手繪段）design/qa/hf-1221/cast_review/{cook,pepper}_20261222.mp4 綁定這版程式，兩隻 0 缺陷（報告 qc-hub/claude-review/reports/pickle-panic/20261222-012635-951917；重跑要換檔名，見 cast_review/README.md）。verify_package：B16 PASS（峰值 924 MB）、B17 PASS、打包版截圖 30 張錯誤 0、preflight 0 FAIL／6 WARN（同 v29）。待 Stone：直式骨架歡呼／丟東西右手出界（廚師 ≈3、辣椒 ≈16 px）怎麼處理、橫式遠側手出畫面、上傳發布。
+---
+
+# 2026-12-20 lingui message compiler：12-21 隨 front v29 發布（原本：只在原始碼，Stone 12-20：先擱著）
+`src/routes/+layout.svelte` 設定 `stateI18n.i18n.setMessagesCompiler`（07890a69），主控台的 lingui「Uncompiled message」警告歸零（preflight A25 PASS）。上傳包仍是舊版，B20 FAIL；上架包已有 B19×2、B17 FAIL。沒出包的原因：重建後和上傳包差 10 段（A24 快捷鍵防護、全價檢查、keepCellsMounted 群組、續玩防呆、lingui 等），混著別的未發布改動，照 H1c 停下。這個修正和上面的續玩防呆一起，等這款下次因為自己的原因出包時才會帶上。`build/` 已重建，比上傳包新。
+---
+
+# 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：12-21 隨 front v29 發布
 `src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
 ---
 

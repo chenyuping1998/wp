@@ -1,0 +1,17 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 1 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/\u4eba\u7269\u9010\u683c_20261209/inb/host_pump/hp_f7_rest-input.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 1 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Input image (edit this image): hp_f7_rest-input.png
+Original underground pirate radio booth, independent American graphic novel. Varied black brush ink, two or three flat shadow steps, crosshatching, paper texture. Indigo #363741 / #535e88 / #8294b6, paper #e5e2d6, signal green #b8d080, warm amber #e7aa53. Warm skin only on cast and portraits. No glossy rendering.
+
+The input image is a wide sheet on flat magenta. The left and right columns each already contain one drawing of the same character; the MIDDLE column is EMPTY. These two drawings are two consecutive key frames of one hand-drawn animation (the left / top one comes first). TASK: draw ONE new figure in the empty MIDDLE column: the IN-BETWEEN frame, the pose EXACTLY HALFWAY between the two existing drawings. Every body part, the hands, the head and face, the hair, the sleeves and the trousers must sit halfway between where they are in the two drawings; if a part does not move, it stays exactly where it is. Same person, same face, same clothes and colours, same line weight, the same few hatching and shadow patches in the same places (no extra hatching or texture), same scale, same camera, and the same position inside its cell: the feet stay on the same ground line and at the same place as in the other two cells. Do NOT change, redraw, move or restyle the two existing drawings: they must come back unchanged. Keep the background one uniform flat magenta #ff00ff. No labels, no numbers, no borders, no dividing lines, no motion lines, no speed lines, no blur, no glow, no effects.
+
+NATURAL JOINTS: every joint bends only the way a real body bends. Elbows never bend backward; wrists stay in line with the forearm (a fist is straight, never bent back); the hand joins the END of the forearm; a raised arm comes up out of the top of the shoulder with the upper arm close beside the head; arms keep their length and thickness (no stub, no ball at the elbow).
+>>>

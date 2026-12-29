@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Container, Text } from 'pixi-svelte';
-	import { NUMBER_FONT } from '../game/fonts';
+	import { NUMBER_FONT, spaced } from '../game/fonts';
 
 	// Kept under its old component name while the game is reskinned. The actual
 	// type is now one flat screenprint ink, with no gold, bevel or soft shadow.
@@ -38,7 +38,7 @@
 			fontFamily: NUMBER_FONT,
 			fontSize: props.fontSize,
 			fontWeight: '400',
-			letterSpacing: props.letterSpacing ?? 1,
+			letterSpacing: spaced(props.letterSpacing ?? 1),
 			fill: 0xe7aa53,
 			stroke: { color:0x15191f, width: Math.max(2, props.fontSize * 0.14) },
 		}}
@@ -51,7 +51,7 @@
 			fontFamily: NUMBER_FONT,
 			fontSize: props.fontSize,
 			fontWeight: '400',
-			letterSpacing: props.letterSpacing ?? 1,
+			letterSpacing: spaced(props.letterSpacing ?? 1),
 			fill: 0xe5e2d6,
 			stroke: { color:0x15191f, width: Math.max(2, props.fontSize * 0.14) },
 		}}

@@ -1,6 +1,6 @@
 # Pickle Panic — 送審描述
 
-格式依 game-reskin SKILL.md §9（五段、純文字、約 150–190 字）。2026-10-16 依目前上架版本（math v2 / front v6）重寫；原本的壽司版名稱已過時。
+格式依 game-reskin SKILL.md §9（純文字、約 150–190 字）。2026-10-16 依目前上架版本（math v2 / front v6）重寫；原本的壽司版名稱已過時。
 
 ```
 Base Game
@@ -14,11 +14,9 @@ Free Spins
 Buy Bonus
 
 Diner Service buys direct entry at 100× the bet with the meter empty. Extra Dill costs 150× and opens with the meter at 4, every 10 already a Jar. Both start with 10 spins.
-
-RTP & Max Win
-
-RTP ranges from 96.02% (base) to 96.06% (Extra Dill), with a spread of 0.04% across all three modes. Max Win is capped at 10,000× the bet in every mode.
 ```
+
+2026-12-29：照 house-rules G11 拿掉「RTP & Max Win」一段，送審描述只寫玩法。
 
 ## 數字出處
 

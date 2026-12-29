@@ -1,0 +1,12 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-banandit/apps/StaticShift/design/\u4e2d\u734e\u5149\u8292_20261206/refs/style-H1.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Use reference image 1 only as the style source: clean comic-book ink illustration with confident near-black contours, flat cel colours with one shading tone and a little ink hatching, a warm amber, cream and indigo palette. Draw ONE isolated graphic element centred on a square 1024x1024 canvas: a round studio-lamp light burst seen face-on, about 900 pixels across. Twenty-eight long, sharply tapered rays radiate from the centre, alternating warm amber (#E7AA53) and pale cream (#F3E6C4), every ray outlined with a thin near-black ink line; ray lengths alternate long and slightly shorter so the outer edge is jagged like a comic impact burst. The centre is a plain flat cream disc about 260 pixels wide with a thin ink ring. Two or three short ink hatching strokes on the amber rays only. Everything around the burst is exactly flat magenta #FF00FF. Exclusions: no star shape, no stars, no letters, words, numbers, logos, symbols, frames, borders, cards, objects, faces, glow, soft gradients, airbrush, halftone dots, 3D render, shadow, paper texture or noise.
+>>>

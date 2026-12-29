@@ -18,7 +18,7 @@ import { fileURLToPath } from 'url';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = await import(path.join(appRoot, 'src/game/symbolFrameAct.ts'));
 const assets = fs.readFileSync(path.join(appRoot, 'src/game/assets.ts'), 'utf8');
-const SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P'];
+const SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'W', 'S', 'P', ...['L1', 'L2', 'L3', 'L4', 'L5'].filter((s) => s in A.FRAME_ACTS)];
 const FRAME_MS = 1000 / 60;
 const problems = [];
 
@@ -37,6 +37,9 @@ const webpSize = (buf) => {
 let report = null;
 const reportPath = path.join(appRoot, 'design/圖騰逐格_20261119/work/export/export_report.json');
 if (fs.existsSync(reportPath)) report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+// the low symbols' acts (2026-12-06) come from their own folder and report
+const lowReport = path.join(appRoot, 'design/圖騰逐格_20261206_小圖/review/report.json');
+if (fs.existsSync(lowReport)) report = { ...(report ?? {}), ...JSON.parse(fs.readFileSync(lowReport, 'utf8')) };
 
 let files = 0;
 for (const s of SYMBOLS) {

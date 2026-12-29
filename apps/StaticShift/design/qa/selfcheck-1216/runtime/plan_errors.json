@@ -1,0 +1,687 @@
+{
+ "pages": [
+  {
+   "name": "err274_1440900",
+   "size": "1440x900",
+   "query": "rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Space",
+     "wait": 1500,
+     "name": "after_space",
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500,
+     "name": "after_click",
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "err274_390844",
+   "size": "390x844",
+   "query": "rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Space",
+     "wait": 1500,
+     "name": "after_space",
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500,
+     "name": "after_click",
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "play_ERR_VAL_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{const f=window.fetch;window.fetch=function(i,o){const u=typeof i==='string'?i:(i&&i.url)||'';if(/\\/wallet\\/play/.test(u))return Promise.resolve(new Response(JSON.stringify({error:'ERR_VAL',message:'Invalid request'}),{status:400,headers:{'content-type':'application/json'}}));return f.apply(this,arguments)};return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 3500,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "play_ERR_VAL_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{const f=window.fetch;window.fetch=function(i,o){const u=typeof i==='string'?i:(i&&i.url)||'';if(/\\/wallet\\/play/.test(u))return Promise.resolve(new Response(JSON.stringify({error:'ERR_VAL',message:'Invalid request'}),{status:400,headers:{'content-type':'application/json'}}));return f.apply(this,arguments)};return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 3500,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "play_ERR_GEN_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{const f=window.fetch;window.fetch=function(i,o){const u=typeof i==='string'?i:(i&&i.url)||'';if(/\\/wallet\\/play/.test(u))return Promise.resolve(new Response(JSON.stringify({error:'ERR_GEN',message:'General server error'}),{status:400,headers:{'content-type':'application/json'}}));return f.apply(this,arguments)};return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 3500,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "play_ERR_GEN_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{const f=window.fetch;window.fetch=function(i,o){const u=typeof i==='string'?i:(i&&i.url)||'';if(/\\/wallet\\/play/.test(u))return Promise.resolve(new Response(JSON.stringify({error:'ERR_GEN',message:'General server error'}),{status:400,headers:{'content-type':'application/json'}}));return f.apply(this,arguments)};return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 3500,
+     "name": "error",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "endround_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{window.__stub.force(164);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 9000,
+     "name": "zero1",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===1&&r.endRounds===0)})})()"
+    },
+    {
+     "eval": "(()=>{window.__stub.force(164);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 9000,
+     "name": "zero2",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===2&&r.endRounds===0)})})()"
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 30000,
+     "name": "win",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===3&&r.endRounds===1)})})()"
+    }
+   ]
+  },
+  {
+   "name": "hold222_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=2.5",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "hold": 24000,
+     "wait": 6000,
+     "name": "after_hold",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.ipb===0)})})()"
+    },
+    {
+     "key": "Space",
+     "wait": 2500,
+     "name": "after_press",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.ipb===0)})})()"
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto_lowbal",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy_lowbal",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "hold222_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&bal=2.5",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "hold": 24000,
+     "wait": 6000,
+     "name": "after_hold",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.ipb===0)})})()"
+    },
+    {
+     "key": "Space",
+     "wait": 2500,
+     "name": "after_press",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.ipb===0)})})()"
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto_lowbal",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy_lowbal",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "resume187_BASE_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "loaded",
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 30000,
+     "name": "resumed",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "wait": 3000,
+     "name": "after",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 4000,
+     "name": "next_bet",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.length>0&&r.amounts[r.amounts.length-1].startsWith('5000000:'))})})()"
+    }
+   ]
+  },
+  {
+   "name": "resume187_BONUS_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "loaded",
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 110000,
+     "name": "resumed",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "wait": 3000,
+     "name": "after",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 4000,
+     "name": "next_bet",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.length>0&&r.amounts[r.amounts.length-1].startsWith('5000000:'))})})()"
+    }
+   ]
+  },
+  {
+   "name": "resume187_BASE_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "loaded",
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 30000,
+     "name": "resumed",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "wait": 3000,
+     "name": "after",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 4000,
+     "name": "next_bet",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.length>0&&r.amounts[r.amounts.length-1].startsWith('5000000:'))})})()"
+    }
+   ]
+  },
+  {
+   "name": "ladder242_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&shortLadder=1",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "wait": 600,
+     "name": "top",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 6000,
+     "name": "bet_top",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.slice(-1)[0].startsWith('2000000:'))})})()"
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "wait": 600,
+     "name": "bottom",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 6000,
+     "name": "bet_bottom",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.slice(-1)[0].startsWith('1000000:'))})})()"
+    },
+    {
+     "click": [
+      0.66,
+      0.904
+     ],
+     "wait": 1500,
+     "name": "betmenu",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "ladder242_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&shortLadder=1",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowUp",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "wait": 600,
+     "name": "top",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 6000,
+     "name": "bet_top",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.slice(-1)[0].startsWith('2000000:'))})})()"
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "key": "ArrowDown",
+     "shift": true,
+     "wait": 700
+    },
+    {
+     "wait": 600,
+     "name": "bottom",
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;const t=[];const shown=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const w=o=>{if(typeof o.text==='string'&&shown(o)&&/\\d/.test(o.text))t.push(o.text.trim());for(const c of o.children||[])w(c)};w(app.stage);return {texts:[...new Set(t)].slice(0,40)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 6000,
+     "name": "bet_bottom",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.amounts.slice(-1)[0].startsWith('1000000:'))})})()"
+    },
+    {
+     "click": [
+      0.82,
+      0.957
+     ],
+     "wait": 1500,
+     "name": "betmenu",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "space228_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "eval": "(()=>{window.__stub.force(164);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 7000,
+     "name": "space",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===1&&scrollY===0)})})()"
+    },
+    {
+     "click": [
+      0.889,
+      0.867
+     ],
+     "wait": 1500,
+     "name": "auto_open",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===1)})})()"
+    },
+    {
+     "key": "Escape",
+     "wait": 800
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy_open",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===1)})})()"
+    }
+   ]
+  }
+ ]
+}

@@ -29,6 +29,10 @@
 
 	import { getContext } from '../game/context';
 	import { CAST_ART, CAST_THROW_REACH } from '../game/castRig';
+	import { drawnTrack, drawnReach, exitPath, frameIndexAt, type CastKind, type DrawnFrame, type DrawnTrack } from '../game/castDrawn';
+	import CastDrawing, { type DrawnPose } from './CastDrawing.svelte';
+	import type { CastWarps } from '../game/castWarp';
+	import SpineHandle from './SpineHandle.svelte';
 	import { FRAME_SCALE } from '../game/stageLayout';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import laughTiming from '../game/laughTiming.json';
@@ -121,11 +125,15 @@
 	//             part of a performance lands on the board (user rule, 2026-10-04)
 	const placement = $derived(context.stateGameDerived.stage().cast[context.stateGame.gameType === 'freegame' ? 'freegame' : 'basegame']);
 
-	// How far he steps back for a motion, in layout units (see placement).
+	// How far he steps back for a motion, in layout units (see placement). A clip shown as drawings (castDrawn.ts)
+	// reaches as far as the drawings do, when that is further than the rig's own clip.
+	const reachOf = (name: string) => {
+		const rig = REACH[name as keyof typeof REACH] ?? REACH.idle;
+		const drawn = active?.clip === name ? drawnReach(active.cast, name) : null;
+		return drawn === null ? rig : Math.max(rig, drawn);
+	};
 	const shiftFor = (name: string) =>
-		placement
-			? Math.max(0, placement.inner + (REACH[name as keyof typeof REACH] ?? REACH.idle) * placement.scale - placement.x)
-			: 0;
+		placement ? Math.max(0, placement.inner + reachOf(name) * placement.scale - placement.x) : 0;
 
 	// Publish the release point for the transition to spawn its dynamite at, in
 	// main-layout coordinates. null when he is not on screen, which is how the
@@ -192,11 +200,26 @@
 	const GOLD = 0xffcf4a;
 
 	let singleAge=$state(-1),singleKind=$state<'fs'|'upgrade'>('fs');
+	// 2026-12-21: the clip is drawn (castDrawn.ts) - the Cook's trigger is a laugh (HA!s, no counter slam) and the
+	// Pepper's level-up throws a fist up (the flash on the raised fist, no counter); measured on the drawings
+	let singleDrawn=$state(false);
+	// the drawn move cut off (a big win, the chest beat): nothing it had still to show (a HA!, the fist's flash) shows
+	let singleCut=$state(Infinity);
 	let singleRaf=0;
-	const startSingleImpact=(kind:'fs'|'upgrade')=>{singleKind=kind;cancelAnimationFrame(singleRaf);const start=performance.now();const step=(now:number)=>{singleAge=now-start;if(singleAge<1200)singleRaf=requestAnimationFrame(step);else singleAge=-1;};singleRaf=requestAnimationFrame(step);};
+	// called right after play(): the move may still be waiting for a cut-off drawn move to walk down (startsIn)
+	const startSingleImpact=(kind:'fs'|'upgrade')=>{singleKind=kind;singleDrawn=!!drawnTrack(castKind(),kind==='fs'?'fs_trigger':'upgrade_slam',celebrating);singleCut=Infinity;singleSpan=1400;if(kind==='fs'&&singleDrawn)triggerHaAt=laughHaAt(drawnTrack(castKind(),'fs_trigger',celebrating)!);cancelAnimationFrame(singleRaf);const start=performance.now()+startsIn()*1000;const step=(now:number)=>{singleAge=now-start;if(singleAge<singleSpan)singleRaf=requestAnimationFrame(step);else singleAge=-1;};singleRaf=requestAnimationFrame(step);};
 	onDestroy(()=>cancelAnimationFrame(singleRaf));
-	const singlePoint=$derived(context.stateGame.gameType==='freegame'?(singleKind==='upgrade'?{x:-105.14,y:299.54}:{x:-123.34,y:302.40}):(singleKind==='upgrade'?{x:-125.42,y:285.95}:{x:-143.90,y:290.06}));
+	// the Pepper's raised fist in her level-up drawing f4 (on show from 0.40 s = SETTLE + 0.28, the meter's cut), rig units
+	// (re-measured 12-21 on the hands-and-face redraw frames_hf/pepper-levelup/f4.png: centre of the fist's top 75 px)
+	const DRAWN_FIST={x:-62,y:866};
+	const singlePoint=$derived(singleDrawn&&singleKind==='upgrade'?DRAWN_FIST:context.stateGame.gameType==='freegame'?(singleKind==='upgrade'?{x:-105.14,y:299.54}:{x:-123.34,y:302.40}):(singleKind==='upgrade'?{x:-125.42,y:285.95}:{x:-143.90,y:290.06}));
 	const singleHitAt=$derived(singleKind==='upgrade'?400:470);
+	// the Cook's drawn trigger laugh: a HA! on each head-back laughing drawing (f4, f6), ms on singleAge's clock (SETTLE +
+	// the drawing's start: 540 / 920 on the plain track); 12-22: read off the track, which the chest beat stretches
+	// over the bell hold (stretchLaugh), and singleAge's clock runs as long as the last HA! (singleSpan)
+	let triggerHaAt=$state.raw<number[]>([540,920]);
+	let singleSpan=1400;
+	const laughHaAt=(t:{frames:DrawnFrame[];holds:number[]})=>{const at:number[]=[];let s=0;t.frames.forEach((f,i)=>{if(f.name==='f4'||f.name==='f6')at.push(Math.round((SETTLE+s)*1000));s+=t.holds[i];});return at;};
 	let impactClock = $state(-1);
 	let impactRaf = 0;
 
@@ -242,30 +265,42 @@
 	// The Cook's laugh: one HA! per beat, alternating either side of his head
 	// and climbing, printed red on an ink rim like every other caption.
 	const HA_LIFE_MS = 420;
+	const haPop = (i: number, t: number) => {
+		const side = i % 2 === 0 ? 1 : -1;
+		const scale = (t < 0.15 ? 0.6 + 0.6 * (t / 0.15) : 1.2 - 0.2 * Math.min(1, (t - 0.15) / 0.3)) * (1 + 0.04 * Math.min(i, 5));
+		// Bungee "HA!" at 92px is ~250 wide; keep the whole word, at its
+		// largest, inside the strip beside the board — never over it
+		const halfW = 125 * 1.4 * (1 + 0.06 * i);
+		const lo = (placement?.minX ?? -Infinity) + halfW;
+		const hi = (placement?.maxX ?? Infinity) - halfW;
+		const want = side * (150 + 14 * i) - 20;
+		const look = { i, scale, rotation: side * (0.18 + 0.03 * Math.min(i, 5)), alpha: t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4 };
+		// Keep the caption above the head; extra beats must stay on screen.
+		const above = -(ART.height * 1.04 + 8 * Math.min(i, 5)) - 45 * t;
+		// the word's half height at this size (76 px Bungee caps + the 12 px rim, rotated)
+		const halfH = 52 * scale;
+		const top = placement?.top ?? -Infinity;
+		if (above - halfH >= top) return { ...look, x: lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, want)), y: above };
+		// 12-22: no room over his head - the logo sits right on his hat (portrait, and a landscape column under the
+		// logo). Beside his head instead, on the side with more room, rising the same 45 up to just under the logo.
+		const head = ART.width * 0.42;
+		const toLeft = -head - (placement?.minX ?? -Infinity) >= (placement?.maxX ?? Infinity) - head;
+		const off = head + halfW + 34 * (i % 2);
+		return { ...look, x: toLeft ? Math.max(lo, -off) : Math.min(hi, off), y: top + halfH + 45 * (1 - t) };
+	};
 	const haPops = $derived.by(() => {
-		if (impactClock < 0 || (cast.beatFx as string) !== 'laugh') return [];
 		const pops = [];
-		for (let i = 0; i < BEATS; i++) {
-			const t = (impactClock - (BEAT_START_MS + i * BEAT_GAP_MS)) / HA_LIFE_MS;
-			if (t < 0 || t > 1) continue;
-			const side = i % 2 === 0 ? 1 : -1;
-			const scale = (t < 0.15 ? 0.6 + 0.6 * (t / 0.15) : 1.2 - 0.2 * Math.min(1, (t - 0.15) / 0.3)) * (1 + 0.04 * Math.min(i, 5));
-			// Bungee "HA!" at 92px is ~250 wide; keep the whole word, at its
-			// largest, inside the strip beside the board — never over it
-			const halfW = 125 * 1.4 * (1 + 0.06 * i);
-			const lo = (placement?.minX ?? -Infinity) + halfW;
-			const hi = (placement?.maxX ?? Infinity) - halfW;
-			const want = side * (150 + 14 * i) - 20;
-			pops.push({
-				i,
-				x: lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, want)),
-				// Keep the caption above the head; extra beats must stay on screen.
-				y: -(ART.height * 1.04 + 8 * Math.min(i, 5)) - 45 * t,
-				scale,
-				rotation: side * (0.18 + 0.03 * Math.min(i, 5)),
-				alpha: t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4,
+		if (impactClock >= 0 && (cast.beatFx as string) === 'laugh')
+			for (let i = 0; i < BEATS; i++) {
+				const t = (impactClock - (BEAT_START_MS + i * BEAT_GAP_MS)) / HA_LIFE_MS;
+				if (t >= 0 && t <= 1) pops.push(haPop(i, t));
+			}
+		// the drawn trigger laugh (triggerHaAt); never at the same time as the chest beat's
+		if (!pops.length && singleDrawn && singleKind === 'fs' && singleAge >= 0)
+			triggerHaAt.forEach((at, i) => {
+				const t = (singleAge - at) / HA_LIFE_MS;
+				if (t >= 0 && t <= 1 && at <= singleCut) pops.push(haPop(i, t));
 			});
-		}
 		return pops;
 	});
 
@@ -421,10 +456,14 @@
 		const level = 1 + context.stateGame.banditMeter.level;
 		const base = fg ? Math.max(3500, 7000 - level * 700) : 8000;
 		glanceTimer = setTimeout(() => {
-			if (placement && animationName === 'idle') play('glance', false);
+			// 12-06: 'glance' moves less than the idle itself (rotation range 6.5 against the idle's 15.6), so the
+			// variety never read on screen (diag vs Sumo: idle swing 43% of Sumo's). He now alternates the bigger
+			// look-round ('alert', 27) with the nod (40).
+			if (placement && animationName === 'idle') play(idleVariety++ % 2 === 0 ? 'alert' : 'nod', false);
 			scheduleGlance();
 		}, base + Math.random() * base * 0.6) as unknown as number;
 	};
+	let idleVariety = 0;
 	scheduleGlance();
 	onDestroy(() => clearTimeout(glanceTimer));
 
@@ -433,15 +472,187 @@
 	let celebrating = false;
 	let lastFgReact = 0;
 	let reactedThisRound = false;
-	let timeScale = $state(1);
+	let timeScale = 1;
+
+	// ── the rig's base track and the hand-drawn rare beats (2026-12-21) ───────
+	// Track 0 is driven here (it was <SpineTrack trackIndex={0}>, which can only restart a clip by name): a drawn
+	// move needs the rig put back on its rest pose and held there. The drawn moves (castDrawn.ts: the big-win cheer
+	// and its celebration, the Cook's trigger laugh, the Pepper's level-up fist) hand over the way Sumo Monkey's do
+	// (CastFrames.svelte / sumoMotionScene toRest, live since 11-23): the rig mixes to idle t=0 and freezes there
+	// (SETTLE), the drawings take over from that same picture (their first and last drawing IS the rig's idle t=0
+	// render) on their own clock and are swapped frame for frame (12-22: no dissolve - the drawings keep the rig's own
+	// body pixels, only arms and head are redrawn). The rig takes back over from the rest drawing. A drawn move is never
+	// cut mid-drawing (A17): anything asked meanwhile waits for the drawings to walk back down (castDrawn exitPath).
+	type Entry = { animation: { name: string } | null; trackTime: number; timeScale: number; mixDuration: number; listener: unknown };
+	type Rig = { state: { tracks: (Entry | null)[]; setAnimation: (track: number, name: string, loop: boolean) => Entry }; afterUpdateWorldTransforms: (spine: never) => void };
+	const MIX = 0.16; // cross-fade between rig clips: just long enough to cover the pop, short enough to land on the beat
+	const SETTLE = 0.12; // the rig back to rest before a drawn move
+	let rig: Rig | null = null;
+	type Active = { clip: string; cast: CastKind; track: DrawnTrack; t: number; last: number; chained: boolean };
+	// raw: reassigned whole (the step back's effect follows it), its clock mutated in place every frame (not tracked)
+	let active = $state.raw<Active | null>(null);
+	let exiting: { frames: DrawnFrame[]; holds: number[]; left: DrawnFrame; t: number; last: number; then: () => void } | null = null;
+	// raw: the pose the drawing was put up with; from then on tick() poses it directly (pose). null = the rig is on show
+	let view = $state.raw<DrawnPose | null>(null);
+	let pose: ((p: DrawnPose) => void) | null = null;
+	// the drawings' in-between warps (game/castWarp.ts); until they are in, or if they fail, a drawing cuts to the next
+	let warps = $state.raw<CastWarps | null>(null);
+	fetch(new URL('../../assets/pickle/castDrawn/warp.json', import.meta.url).href)
+		.then((response) => (response.ok ? response.json() : null))
+		.then((table: CastWarps | null) => (warps = table))
+		.catch(() => {});
+	const castKind = (): CastKind => (context.stateGame.gameType === 'freegame' ? 'freegame' : 'basegame');
+	const total = (holds: number[]) => holds.reduce((x, y) => x + y, 0);
+	/** seconds until the clip asked for last actually starts (a drawn move cut off is still walking down) */
+	const startsIn = () => (exiting ? Math.max(0, total(exiting.holds) - exiting.t) : 0);
+
+	const rigSet = (name: string, loops: boolean, speed: number, mix: number) => {
+		if (!rig) return;
+		const e = rig.state.setAnimation(0, name, loops);
+		e.mixDuration = mix;
+		e.timeScale = speed;
+		e.listener = { complete: (entry: Entry) => finished(entry.animation?.name) };
+	};
+	// idle loops, so complete fires on every pass: only the one-shots have anywhere to go from here
+	const finished = (name: string | undefined) => {
+		if (!name || name !== animationName) return;
+		if (name === 'bigwin_cheer') play(celebrating ? 'cheer' : 'bigwin_hold', !celebrating);
+		else if (name === 'cheer' && celebrating) play('bigwin_cheer', false);
+		else if (ONE_SHOTS.includes(name)) play('idle', true);
+	};
+	// the celebration's two drawn moves follow each other: they meet on their near-rest in-betweens (m_f7_r ->
+	// m_r_f2) instead of passing through the rig's rest render, which would flash the other style for 0.2 s
+	const chainsOn = (name: string) => celebrating && (name === 'bigwin_cheer' || name === 'cheer');
+
+	/** the drawing for a track at time t, and how far into its hold. 12-22: no dissolve any more - the drawings are the
+	 *  rig's own body, boots and apron with only the arms and the head redrawn (design/人物逐格_20261209/hf), and a dissolve
+	 *  was two pairs of arms for 3-5 frames. 12-29: nor a dead cut - each leans into the next one (game/castWarp.ts).
+	 *  `left`: the drawing a cut-off move was on, which its way down starts from. */
+	const frameView = (frames: DrawnFrame[], holds: number[], t: number, left: DrawnFrame | null = null): DrawnPose => {
+		let i = 0;
+		let start = 0;
+		while (i < holds.length - 1 && t >= start + holds[i]) start += holds[i++];
+		const near = (n: number): DrawnPose['before'] => (frames[n] ? [frames[n], holds[n]] : null);
+		return { frame: frames[i], at: Math.min(holds[i], Math.max(0, t - start)), hold: holds[i], before: i === 0 && left ? [left, 0] : near(i - 1), after: near(i + 1) };
+	};
+	/** a chained celebration goes from its last in-between to the next one's first past the rest drawing, never shown:
+	 *  a neighbour of 0 s, so both stand right on it when the swap lands */
+	const chainView = (a: Active, chainsOut: boolean): DrawnPose => {
+		const { frames, holds } = a.track;
+		const v = frameView(frames, holds, a.t);
+		if (a.chained && v.before?.[0] === frames[0]) v.before = [frames[0], 0];
+		if (chainsOut && v.after?.[0] === frames[frames.length - 1]) v.after = [frames[frames.length - 1], 0];
+		return v;
+	};
+	const setView = (v: DrawnPose | null) => {
+		if (v && view && pose) return pose(v);
+		view = v;
+		if (!v) pose = null;
+	};
+	// after every rig update (the ticker), so the drawings and the rig never disagree about what is on screen
+	const tick = () => {
+		const now = performance.now();
+		if (exiting) {
+			exiting.t += Math.min(0.1, (now - exiting.last) / 1000);
+			exiting.last = now;
+			if (exiting.t < total(exiting.holds)) return setView(frameView(exiting.frames, exiting.holds, exiting.t, exiting.left));
+			const then = exiting.then;
+			exiting = null;
+			setView(null);
+			then();
+			return;
+		}
+		if (!active) return setView(null);
+		active.t += Math.min(0.1, (now - active.last) / 1000);
+		active.last = now;
+		if (active.t < 0) return setView(null); // settling: the rig is still on its way to rest
+		const { holds } = active.track;
+		// a chained celebration ends on its last in-between, not on the rest render
+		const end = chainsOn(active.clip) ? total(holds) - holds[holds.length - 1] : total(holds);
+		if (active.t < end) return setView(chainView(active, chainsOn(active.clip)));
+		const name = active.clip;
+		const chain = chainsOn(name);
+		active = null;
+		if (!chain) setView(null); // chained: the last in-between stays up until the next move's first one replaces it
+		chainNext = chain;
+		finished(name);
+		chainNext = false;
+	};
+	const onRig = (spine: unknown) => {
+		rig = spine as Rig;
+		rig.afterUpdateWorldTransforms = tick;
+		// a new cast's rig (the transition swaps them under its cover): no drawing carries over; the clip starts over
+		active = null;
+		exiting = null;
+		view = null;
+		const track = drawnTrack(castKind(), animationName, celebrating);
+		if (track) begin(animationName, loop, timeScale, track, false);
+		else rigSet(animationName, loop, timeScale, 0);
+		prewarm();
+	};
+	// Each drawing goes to the GPU the first time it is drawn; mid-move that is a hitch (Hairpin's first-round stall,
+	// 12-18). Draw the cast's drawings once, a few a frame, too small and faint to see, when its rig appears.
+	let warm = $state.raw<string[]>([]);
+	let warmRaf = 0;
+	const prewarm = () => {
+		cancelAnimationFrame(warmRaf);
+		const who = castKind();
+		const keys = [...new Set(['bigwin_cheer', 'cheer', 'fs_trigger', 'upgrade_slam'].flatMap((c) => drawnTrack(who, c, true)?.frames.map((f) => f.key) ?? []))];
+		const step = () => {
+			warm = keys.splice(0, 4);
+			if (warm.length) warmRaf = requestAnimationFrame(step);
+		};
+		warmRaf = requestAnimationFrame(step);
+	};
+	onDestroy(() => cancelAnimationFrame(warmRaf));
+
+	/** start a clip: a drawn one settles the rig to rest and freezes it there first (unless chained) */
+	const begin = (name: string, loops: boolean, speed: number, track: DrawnTrack | null, chained: boolean) => {
+		if (track) {
+			if (!chained) rigSet('idle', true, 0, SETTLE);
+			active = { clip: name, cast: castKind(), track, t: chained ? track.holds[0] : -SETTLE, last: performance.now(), chained };
+		} else {
+			active = null;
+			rigSet(name, loops, speed, MIX);
+		}
+	};
+
+	let chainNext = false; // set by tick() while it hands a chained celebration to the next move
 	const play = (name: string, loops: boolean, speed = 1) => {
 		if (name !== 'idle' && teaseClock >= 0) {
 			cancelAnimationFrame(teaseRaf);
 			teaseClock = -1;
 		}
+		const same = name === animationName;
 		timeScale = speed;
 		animationName = name;
 		loop = loops;
+		if (same && !exiting && !chainNext) {
+			// asked again while it plays: it carries on at the new speed (as the rig track did: SpineTrack synced timeScale)
+			const e = active ? null : rig?.state.tracks[0];
+			if (e?.animation?.name === name) e.timeScale = speed;
+			return;
+		}
+		const track = drawnTrack(castKind(), name, celebrating);
+		const chained = chainNext && !!track;
+		const go = () => begin(name, loops, speed, track, chained);
+		if (exiting) {
+			exiting.then = go; // the drawings are already on their way down: start this when they arrive
+			return;
+		}
+		if (active && active.t >= 0) {
+			// a drawn move on show: walk it back down to the rest drawing first, then start this from rest
+			if (active.clip === 'fs_trigger' || active.clip === 'upgrade_slam') singleCut = singleAge;
+			const from = frameIndexAt(active.track, active.t);
+			const left = active.track.frames[from];
+			const path = exitPath(active.track, from);
+			active = null;
+			if (path.frames.length) {
+				exiting = { ...path, left, t: 0, last: performance.now(), then: go };
+				return;
+			}
+		}
+		go();
 	};
 
 	// The step back (shiftFor). In fast, ahead of the reach — the jar leaves his
@@ -476,14 +687,63 @@
 	// The chest beat, with its roar and its six impacts. A function rather than
 	// inline in the handler because two things raise it: the free-game trigger,
 	// and the top three big-win tiers.
+	let beatTimer = 0;
+	// 12-22 (play_matrix 1440x900 fg_trigger): the trigger's chest beat (freeSpinTrigger, ~0.2 s after the third Scatter
+	// lands) cut the Cook's drawn laugh on its first drawing - the laugh and its HA!s were never seen. The bell hold is
+	// the laugh's ("the long laugh belongs to the bell hold", and the chest beat's voice IS voice_laugh): a chest beat
+	// asked while the drawn laugh is on its way up stretches the laugh instead - head-back / head-forward bobs
+	// (f6 f5 f4 f5 f6 ..., all drawings the move already has) until about where the chest beat would have ended, a HA!
+	// on every head-back drawing - and the laugh voice lands on the first laughing drawing. Returns that delay (s), or
+	// null when there is no laugh to stretch (the Pepper, the rig, a laugh already on its way down).
+	const CHEST_SPAN = 2.4; // s from the chest beat being asked to the throw's wind-up (~2.7 s on the 12-22 recording), less a margin
+	const LAUGH_LONG = ['m_f5_f6', 'f5', 'm_f4_f5', 'f4', 'm_f4_f5', 'f5', 'm_f5_f6', 'f6'];
+	const LAUGH_SHORT = ['m_f5_f6', 'f5', 'm_f5_f6', 'f6'];
+	const stretchLaugh = (): number | null => {
+		if (!active || exiting || active.clip !== 'fs_trigger') return null;
+		const { frames, holds } = active.track;
+		const names = frames.map((f) => f.name);
+		const peak = names.indexOf('f6');
+		const up = names.indexOf('m_f3_f4');
+		if (peak < 0 || up < 0 || LAUGH_LONG.some((n) => !names.includes(n))) return null;
+		if (frameIndexAt(active.track, Math.max(0, active.t)) > peak) return null;
+		const hold = (n: string) => holds[names.indexOf(n)];
+		const span = (u: string[]) => u.reduce((x, n) => x + hold(n), 0);
+		const add: string[] = [];
+		let spare = active.t + CHEST_SPAN - total(holds);
+		while (spare >= span(LAUGH_LONG) - 0.1) {
+			add.push(...LAUGH_LONG);
+			spare -= span(LAUGH_LONG);
+		}
+		if (spare >= span(LAUGH_SHORT) - 0.1) add.push(...LAUGH_SHORT);
+		const track = active.track;
+		active.track = {
+			...track,
+			frames: [...frames.slice(0, peak + 1), ...add.map((n) => frames[names.indexOf(n)]), ...frames.slice(peak + 1)],
+			holds: [...holds.slice(0, peak + 1), ...add.map(hold), ...holds.slice(peak + 1)],
+			settleFrom: track.settleFrom > peak ? track.settleFrom + add.length : track.settleFrom,
+		};
+		triggerHaAt = laughHaAt(active.track);
+		singleSpan = Math.max(1400, ...triggerHaAt.map((a) => a + HA_LIFE_MS));
+		return Math.max(0, total(holds.slice(0, up)) - active.t);
+	};
 	const beatChest = () => {
+		const laughIn = stretchLaugh();
+		if (laughIn !== null) {
+			clearTimeout(beatTimer);
+			beatTimer = setTimeout(() => say('roar'), laughIn * 1000) as unknown as number;
+			return;
+		}
 		play('chestbeat', false);
 		// one clip covering all six strikes, so the grunts cannot drift out of
-		// sync with them
-		say('roar');
-		// no point running a clock for something with nowhere to be drawn
-		if (placement) startImpacts();
+		// sync with them; a drawn move on show walks down first (startsIn), and they wait for it
+		clearTimeout(beatTimer);
+		beatTimer = setTimeout(() => {
+			say('roar');
+			// no point running a clock for something with nowhere to be drawn
+			if (placement) startImpacts();
+		}, startsIn() * 1000) as unknown as number;
 	};
+	onDestroy(() => clearTimeout(beatTimer));
 
 	context.eventEmitter.subscribeOnMount({
 		winUpdate: ({ winLevelData }) => {
@@ -497,7 +757,9 @@
 		},
 		mascotSpinStart: () => {
 			reactedThisRound = false;
-			if (teaseClock < 0 && canReact()) play(isFreeGame() ? 'alert' : 'glance', false);
+			// the base game's 'glance' measured below his own idle on screen (12-06 diag: 2.6 against an idle 4.9;
+			// Sumo squats on every spin), so every spin now gets the look-round
+			if (teaseClock < 0 && canReact()) play('alert', false);
 		},
 		mascotCollectStart: () => {
 			if (celebrating || (!canReact() && animationName !== 'cheer')) return;
@@ -513,7 +775,8 @@
 		// The long laugh belongs to the bell hold on entry to the feature.
 		mascotChestBeat: () => beatChest(),
 		mascotFsTrigger:()=>{play('fs_trigger',false);startSingleImpact('fs');},
-		mascotUpgradeSlam:()=>{if(context.stateGame.gameType==='freegame'){play('upgrade_slam',false);startSingleImpact('upgrade');}},
+		// a second level inside the same slam: the fist is already on its way (no second flash where the fist is not)
+		mascotUpgradeSlam:()=>{if(context.stateGame.gameType==='freegame'){if(animationName==='upgrade_slam'&&(active||exiting))return;play('upgrade_slam',false);startSingleImpact('upgrade');}},
 		// winHide also ends every SMALL win ~1.5 s in; a cheer started by an
 		// ordinary win must play out, so only a big-win celebration is cut here
 		winHide:()=>{const wasCelebrating=celebrating;celebrating=false;if(['bigwin_cheer','bigwin_hold'].includes(animationName)||(wasCelebrating&&animationName==='cheer'))play('idle',true);},
@@ -536,7 +799,7 @@
 			play('throwit', false);
 			// on the release, not on the wind-up
 			clearTimeout(voiceTimer);
-			voiceTimer = setTimeout(() => say('effort'), 520) as unknown as number;
+			voiceTimer = setTimeout(() => say('effort'), 520 + startsIn() * 1000) as unknown as number;
 		},
 
 		// An ordinary base-game win. This is the common case by a wide margin, so
@@ -561,13 +824,15 @@
 			if (!canReact()) return;
 			const total = (wins ?? []).reduce((sum, w) => sum + (w.win ?? 0), 0);
 			const now = performance.now();
+			// 12-06 (diag vs Sumo, which punches on every win): the cheer from 1x the bet, not 2x; the free game
+			// reacts from 1x as well, at most once every 3.5 s (was 2x / 4.5 s: 28% of feature spins against Sumo's 42%)
 			if (context.stateGame.gameType !== 'basegame') {
-				if (total < 200 || now - lastFgReact < 4500) return;
+				if (total < 100 || now - lastFgReact < 3500) return;
 				lastFgReact = now;
 				play('cheer', false);
 				return;
 			}
-			play(total >= 200 ? 'cheer' : 'nod', false);
+			play(total >= 100 ? 'cheer' : 'nod', false, total >= 100 ? 1 : 1.1);
 		},
 	});
 </script>
@@ -595,42 +860,27 @@
 		x={placement.x + lean.current}
 		y={placement.y}
 		scale={placement.scale}
+		visible={!view}
 	>
-		<SpineTrack
-			trackIndex={0}
-			{animationName}
-			{loop}
-			{timeScale}
-			{...{
-				/*
-				 * Cross-fade instead of cut. Every change of animation used to be a
-				 * hard swap: idle stops mid-breath, cheer starts from its own first
-				 * frame, and the pose jumps between the two on one frame.
-				 *
-				 * Short on purpose. This is a reaction set — a nod that fades in over
-				 * a third of a second has missed the thing it was reacting to — so it
-				 * is just long enough to cover the pop.
-				 */
-				mixDuration: 0.16,
-			}}
-			listener={{
-				complete: (entry) => {
-					const finished = entry.animation?.name;
-					if (finished !== animationName) return;
-					// idle loops, so complete fires on every pass — only the
-					// one-shots have anywhere to go from here.
-					if(finished==='bigwin_cheer')play(celebrating?'cheer':'bigwin_hold',!celebrating);
-					else if(finished==='cheer'&&celebrating)play('bigwin_cheer',false);
-					else if (finished && ONE_SHOTS.includes(finished)) play('idle', true);
-				},
-			}}
-		/>
+		<!-- TRACK 0: driven by play()/begin() above through the rig itself (SpineHandle) -->
+		<SpineHandle onspine={onRig} />
 		<!-- TRACK 1, ALWAYS: the banana chewing and the pocket tube rocking
 		     (`flutter`, design/generate_monkey_spine.mjs). It keys only those two
 		     bones, so it layers over whatever track 0 plays; the physics on the
 		     banana, the helmet and the tube adds the follow-through. -->
 		<SpineTrack trackIndex={1} animationName="flutter" loop />
 	</SpineProvider>
+	<!-- the drawing on show for a hand-drawn move (castDrawn.ts): same origin and scale as the rig, anchored on the
+	     rig origin, inside the same shadow and portrait clip -->
+	{#if view}
+		<Container x={placement.x + lean.current} y={placement.y} scale={placement.scale}>
+			<CastDrawing first={view} {warps} onready={(ready) => (pose = ready)} />
+		</Container>
+	{/if}
+	<!-- prewarm: each drawing drawn once when the cast appears (see prewarm) -->
+	{#each warm as key (key)}
+		<Sprite {key} x={placement.x} y={placement.y - 40} scale={0.004} alpha={0.004} />
+	{/each}
 	</Container>
 	</Container>
 	{/key}
@@ -642,10 +892,10 @@
 	-->
 	<Container x={placement.x + lean.current} y={placement.y} scale={placement.scale}>
 		<Graphics draw={drawImpacts} />
-		{#if singleAge>=0 && singleAge<1050}
+		{#if singleAge>=0 && singleAge<1050 && !(singleDrawn && singleKind==='fs')}
 			<Container><Graphics isMask draw={g=>{g.clear();g.rect(placement.minX,-1000,placement.maxX-placement.minX,1020);g.fill(0xffffff);}}/>
-			<Sprite key="gbUiBarStrip" anchor={{x:.5,y:0}} x={singlePoint.x} y={-singlePoint.y+15} width={170} height={18}/>
-			{#if singleAge>=singleHitAt&&singleAge<singleHitAt+300}<Sprite key="gbFxV2_0" anchor={.5} x={singlePoint.x} y={-singlePoint.y} width={100} height={100} alpha={1-(singleAge-singleHitAt)/300}/>{/if}
+			{#if !singleDrawn}<Sprite key="gbUiBarStrip" anchor={{x:.5,y:0}} x={singlePoint.x} y={-singlePoint.y+15} width={170} height={18}/>{/if}
+			{#if singleAge>=singleHitAt&&singleAge<singleHitAt+300&&singleHitAt<=singleCut}<Sprite key="gbFxV2_0" anchor={.5} x={singlePoint.x} y={-singlePoint.y} width={100} height={100} alpha={1-(singleAge-singleHitAt)/300}/>{/if}
 			</Container>
 		{/if}
 		{#each haPops as pop (pop.i)}

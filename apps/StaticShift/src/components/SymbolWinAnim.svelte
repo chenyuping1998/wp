@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { everyFrame } from '../game/frameLoop';
-	import { Container, Graphics, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
+ import { SYMBOL_LAYERS } from '../game/symbolLayers';
+ import { stateGame } from '../game/stateGame.svelte';
 	import { onMount } from 'svelte';
 
 	import { SYMBOL_SIZE } from '../game/constants';
@@ -27,7 +28,6 @@
 	// A short anticipation, a decisive contact, then a held pose and follow-through.
  // Completion stays on a timer so background tabs cannot trap a round.
 	const TICK_MS = 16;
-	const FRAME = 0xb8d080;
  const drawn = $derived(!!FRAME_ACTS[props.symbolName]);
 
 	const move = $derived(winMoveOf(props.symbolName));
@@ -73,9 +73,34 @@
 		return keys[keys.length - 1].slice(1) as K;
 	};
 	const rotation = $derived(drawn ? 0 : (sample(move.rotate, t, [0])[0] * Math.PI) / 540);
+	// THE HIT (2026-12-06, from Tunnel Teller's 12-02 fix for "symbol win animations could be improved"): a drawn
+	// card used to stand still while its drawing played, so a win read as "lit", not "won". The whole card now dips,
+	// overshoots and settles a little proud, breathing while lit, with a flash of lamp light at the overshoot; fewer
+	// lit cells pop bigger (k), so a board full of winners does not heap.
+	const k = $derived.by(() => { const n = stateGame.winLitCells?.length ?? 1; return n <= 5 ? 1 : n <= 8 ? 0.8 : 0.65; });
+	const hit = $derived.by(() => {
+		const ms = t * 1000;
+		const key = (a: number, b: number, v0: number, v1: number) => { const u = Math.min(1, Math.max(0, (ms - a) / (b - a))); const e = u * u * (3 - 2 * u); return v0 + (v1 - v0) * e; };
+		let s = 1;
+		if (ms < 70) s = key(0, 70, 1, 1 - 0.1 * k);
+		else if (ms < 200) s = key(70, 200, 1 - 0.1 * k, 1 + 0.26 * k);
+		else if (ms < 420) s = key(200, 420, 1 + 0.26 * k, 1 + 0.1 * k);
+		else if (ms < 1220) s = 1 + 0.1 * k + 0.02 * k * Math.sin(((ms - 420) / 1000) * Math.PI * 2 * 1.4);
+		else s = key(1220, 1400, 1 + 0.1 * k + 0.02 * k * Math.sin((800 / 1000) * Math.PI * 2 * 1.4), 1);
+		const flash = ms < 0 ? 0 : ms < 160 ? 0.45 * (ms / 160) : Math.max(0, 0.45 * (1 - (ms - 160) / 260));
+		return { s, flash };
+	});
+	// four painted glints (staticShiftUi1206/win_glint) popping round the card on their own beats (Tunnel 12-02)
+	const GLINTS = [{ a: -2.25, d: 40 }, { a: -0.55, d: 120 }, { a: 0.75, d: 200 }, { a: 2.4, d: 90 }];
+	const glints = $derived(GLINTS.map((g) => {
+		const u = (t * 1000 - g.d) / 420;
+		const on = u >= 0 && u <= 1;
+		const r = SYMBOL_SIZE * (0.5 + 0.1 * u);
+		return { x: Math.cos(g.a) * r, y: Math.sin(g.a) * r, s: on ? Math.sin(Math.PI * u) * k : 0, rot: u * 1.2, on };
+	}));
 	const scale = $derived.by(() => {
 		const [x, y] = sample(move.scale, t, [1, 1]);
-		return drawn ? {x:1,y:1} : { x:1+(x-1)*.35, y:1+(y-1)*.35 };
+		return drawn ? {x:hit.s,y:hit.s} : { x:1+(x-1)*.35, y:1+(y-1)*.35 };
 	});
 	const offset = $derived.by(() => {
 		const [x, y] = sample(move.translate, t, [0, 0]);
@@ -85,25 +110,17 @@
 	const w = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.width);
 	const h = $derived(SYMBOL_SIZE * props.symbolInfo.sizeRatios.height);
 
- const drawFrame = (g: PixiGraphics) => {
-  g.clear();
+ // The card's own painted frame, relit in the studio's ON-AIR amber, sits over the card while it wins (it used to
+ // be a code-drawn hairline + corner brackets: review tag "border effects", house-rules D8). It comes up with the
+ // win, flares at the drawing's contact beat and settles lit; the amber bloom behind it is the lamp's spill.
+ const frameKey = $derived(SYMBOL_LAYERS[props.symbolName]?.over === 'ssSymFrameLo' ? 'ssWinFrameLo' : 'ssWinFrameHi');
+ const framed = $derived(props.symbolName !== 'S');
+ const lamp = $derived.by(() => {
   const peak=drawn?frameActPeakMs(props.symbolName,true)/1000:.24;
   const contact=t>=peak?Math.exp(-(t-peak)/.22):0;
   const fade=Math.min(1,t/.1,Math.max(0,(1.4-t)/.18));
-  const half=SYMBOL_SIZE*.482, arm=SYMBOL_SIZE*.11;
-  // A stable radio lock around the card; its drawing performs inside it.
-  // Lines live in the cell's seam, clear of Pack values and feature ribbons.
-  g.roundRect(-half,-half,half*2,half*2,2).stroke({width:1.2,color:FRAME,alpha:.38*fade});
-  for(const sx of [-1,1])for(const sy of [-1,1]) {
-   g.moveTo(sx*(half-arm),sy*half).lineTo(sx*half,sy*half).lineTo(sx*half,sy*(half-arm))
-    .stroke({width:2.7,color:contact>.25?0xe7aa53:FRAME,alpha:fade*(.75+.25*contact)});
-  }
-  if(contact>.015) for(const side of [-1,1]) {
-   const x=side*SYMBOL_SIZE*.492;
-   for(let i=0;i<3;i++) g.moveTo(x,(i-1)*7-3-contact*4).lineTo(x,(i-1)*7+3+contact*4)
-    .stroke({width:1.4,color:0xe7aa53,alpha:contact*fade});
-  }
- };
+  return { frame: fade*(.72+.28*contact), bloom: fade*(.16+.34*contact), grow: 1+.035*contact };
+ });
 
 </script>
 
@@ -111,12 +128,31 @@
 	Win state for sprite symbols. Rendered at local 0,0 inside whatever container
 	Symbol.svelte places.
 -->
+{#if framed}
+ <!-- lamp spill BEHIND the card: only its edge shows past the opaque card -->
+ <Sprite key="fxGlow" x={props.x??0} y={props.y??0} anchor={0.5} tint={0xe7aa53} blendMode="add" width={w*1.3*lamp.grow} height={h*1.3*lamp.grow} alpha={lamp.bloom} />
+{/if}
 <Container x={(props.x ?? 0) + offset.x} y={(props.y ?? 0) + offset.y} {scale} {rotation}>
  <RadioSymbolArt assetKey={props.symbolInfo.assetKey} name={props.symbolName}
   width={w} height={h} ms={t*1000} reelMs={idleClock.t} win={true} />
 	{#if props.letter}
 		<Text anchor={0.5} text={props.letter} style={{ fontFamily: GAME_FONT, fontWeight: '400', fontSize: props.letter.length > 1 ? 51 : 62, fill: 0x15191f }} />
 	{/if}
+ {#if framed}
+  <!-- the card's own frame, relit, rides with the card's move -->
+  <Sprite key={frameKey} anchor={0.5} width={w*lamp.grow} height={h*lamp.grow} alpha={lamp.frame} />
+ {/if}
+ {#if drawn && hit.flash > 0.01}
+  <!-- the flash at the overshoot: the card added onto itself (Tunnel Teller's hit), so the drawing and its plate
+       light up in their own shapes. A round glow sprite here read as a pale disc pasted over the card (12-06 QA). -->
+  <Container blendMode="add" alpha={hit.flash}>
+   <RadioSymbolArt assetKey={props.symbolInfo.assetKey} name={props.symbolName}
+    width={w} height={h} ms={t*1000} reelMs={idleClock.t} win={true} />
+  </Container>
+ {/if}
 </Container>
-
-<Graphics x={props.x??0} y={props.y??0} draw={drawFrame} />
+{#each glints as g, i (i)}
+ {#if g.on}
+  <Sprite key="ssWinGlint" anchor={0.5} x={(props.x??0)+g.x} y={(props.y??0)+g.y} rotation={g.rot} width={SYMBOL_SIZE*0.36*g.s} height={SYMBOL_SIZE*0.36*g.s} />
+ {/if}
+{/each}

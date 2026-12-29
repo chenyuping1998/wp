@@ -9,6 +9,7 @@ import { eventEmitter } from './eventEmitter';
 import { kick, dust, KICK } from './impact';
 import { stageLayout, bonusStage, type Stage, type BonusStage } from './stageLayout';
 import config from './config';
+import { TIMING, paced, ms } from './refTiming';
 import {
 	SYMBOL_SIZE,
 	BOARD_SIZES,
@@ -35,6 +36,8 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		initialSymbolState: INITIAL_SYMBOL_STATE,
 		// the stop button cuts a tease short like any other spin
 		getAnticipationIsStoppable: () => true,
+		// cells on screen stay mounted through a spin's strip exchanges (BoardBase is keyed by id; review-1211 port)
+		keepCellsMounted: true,
 		onReelStopping: () => {
 			eventEmitter.broadcast({ type: 'soundOnce', name: `reel_stop_${reelIndex + 1}` });
 			// the housing takes the reel's weight, and grit comes off its floor (impact.ts)
@@ -46,11 +49,17 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			if (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y) return;
 			if (rawSymbol.name === 'S1' || rawSymbol.name === 'S2') {
 				const n = (scattersLanded[rawSymbol.name] += 1);
-				eventEmitter.broadcast({ type: 'soundOnce', name: `scatter_land_${Math.min(3, n)}` });
-				kick(n >= 3 ? KICK.dynamiteThird : KICK.dynamite, true);
+				// the letter and the invitation each count their own (Sound.svelte: letter_land_N / invite_land_N)
+				if (rawSymbol.name === 'S1') eventEmitter.broadcast({ type: 'soundOnce', name: `letter_land_${Math.min(3, n)}` });
+				else eventEmitter.broadcast({ type: 'soundOnce', name: `invite_land_${Math.min(3, n)}` });
+				kick(n >= 3 ? KICK.scatterThird : KICK.scatter, true);
 				dust(reelIndex, 1.5);
 			}
-			if (rawSymbol.name === 'W') eventEmitter.broadcast({ type: 'soundOnce', name: 'host_land' });
+			if (rawSymbol.name === 'W') {
+				eventEmitter.broadcast({ type: 'soundOnce', name: 'host_land' });
+				// the host ladder: a light flies from him to the next dot as his reel stops (not when all five have)
+				launchDot(reelIndex, symbolIndex - 1);
+			}
 			if (rawSymbol.name === 'F' && rawSymbol.multiplier) eventEmitter.broadcast({ type: 'soundOnce', name: 'guest_land' });
 		},
 	});
@@ -76,9 +85,39 @@ const freshFg = () => ({
 	wilds: 0,
 	/** the collect multiplier from the ladder (x1 / x2 / x3 / x10) */
 	level: 1,
-	/** the level beat on show: { multiplier, start } */
-	levelBeat: null as null | { multiplier: number; start: number },
+	/** the level beat on show: the ladder's next step charges from `start`, the stamp lands at `stampAt` */
+	levelBeat: null as null | { multiplier: number; start: number; stampAt: number },
+	/** the ladder's dots (YachtFx): `dotBase` lit for good; each spark a light flying from a host's cell to dot
+	 *  `dot`, lit once it arrives (`end`). foldDots moves the arrived ones into dotBase at each spin's start. */
+	dotBase: 0,
+	sparks: [] as { reel: number; row: number; dot: number; start: number; end: number }[],
 });
+
+/** a host landed in a FREE GAME spin (his reel stopping, or the reel-in's): a light flies to the ladder's next dot
+ *  and the dot lights with a short sound as it arrives */
+export const launchDot = (reel: number, row: number) => {
+	if (stateGame.scene !== 'freegame' || stateGame.feature !== 'FREE') return;
+	const fg = stateGame.fg;
+	const start = performance.now();
+	const flight = ms(paced(TIMING.yacht.dotFly));
+	const dot = fg.dotBase + fg.sparks.length;
+	fg.sparks = [...fg.sparks, { reel, row, dot, start, end: start + flight }];
+	// the dot's place in its group (4 / 4 / 4 hosts between plates): its sound a semitone up a dot
+	const n = Math.min(4, (dot % 4) + 1);
+	setTimeout(() => eventEmitter.broadcast({ type: 'soundOnce', name: `dot_light_${n}` }), flight);
+};
+/** the dots lit now (the arrived sparks included) */
+export const dotsLit = (now = performance.now()) => stateGame.fg.dotBase + stateGame.fg.sparks.filter((s) => s.end <= now).length;
+/** fold the arrived sparks into dotBase (a new spin starts); returns lit and still in flight */
+export const foldDots = (now = performance.now()) => {
+	const fg = stateGame.fg;
+	const arrived = fg.sparks.filter((s) => s.end <= now).length;
+	if (arrived) {
+		fg.dotBase += arrived;
+		fg.sparks = fg.sparks.filter((s) => s.end > now);
+	}
+	return { lit: fg.dotBase, inFlight: fg.sparks.length };
+};
 
 export const stateGame = $state({
 	board,
@@ -110,6 +149,9 @@ export const stateGame = $state({
 		capped: false,
 		/** cells hidden while a copy of them flies (booth collect), "col,row" */
 		hidden: [] as string[],
+		/** 12-10 (self-check A2): when the BONUS's settlement began (performance.now(); 0 = not yet). From then the guests
+		 *  still on the seats and their plaques are dimmed (BonusBoard.svelte): only the booths are awarded */
+		endedAt: 0,
 	},
 });
 
@@ -124,6 +166,7 @@ export const resetBonus = () => {
 	stateGame.bonus.round = 0;
 	stateGame.bonus.capped = false;
 	stateGame.bonus.hidden = [];
+	stateGame.bonus.endedAt = 0;
 };
 
 export const clearBaseOverlays = () => {
@@ -163,7 +206,7 @@ const boardLayout = () => {
 	};
 };
 
-/** the BONUS board (design units BONUS.width x BONUS.height) and, in portrait, the teller's spot (stageLayout bonusStage) */
+/** the BONUS board (design units BONUS.width x BONUS.height) and, in portrait, the captain's spot (stageLayout bonusStage) */
 let bonusMemo: { key: string; value: BonusStage } | null = null;
 const bonusStaged = (): BonusStage => {
 	const canvas = stateLayoutDerived.canvasSizes();

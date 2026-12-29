@@ -23,6 +23,10 @@ const sceneLayout = {
 	},
 	mg: {
 		layers: [
+			// 12-28 (B22, the newest games' bar for a living background): the ceiling fan's shadow over the whole room
+			{ only: 'land', kind: 'fan', x: 960, y: 470, radius: 1180, count: 4, angle: 30, rpm: 5, squash: 0.86, alpha: 0.3,
+				_: 'hub behind the reel case' },
+			{ only: 'port', kind: 'fan', x: 540, y: 1000, radius: 1150, count: 4, angle: 30, rpm: 5, alpha: 0.3 },
 			// ---- landscape: the night studio --------------------------------
 			{ only: 'land', kind: 'wave', quad: [78, 30, 292, 100, 75, 232], rect: [0.08, 0.42], color: 0xb8d080,
 				_: 'the wall monitor: a scrolling signal trace (StudioLife sign covers its lower half at 16:9)' },
@@ -38,6 +42,8 @@ const sceneLayout = {
 				_: 'rubber plant on the floor by the stool' },
 			{ only: 'land', kind: 'swing', key: 'ssScLampC', x: 1712, y: 0, s: 0.66, amp: 2.2, period: 3.6,
 				_: 'pendant lamp over the door, above the DJ (no light wedge on the cast side)' },
+			{ only: 'land', kind: 'hall', rect: [1768, 226, 44, 246], period: 7.5, duty: 0.32, phase: 0.55,
+				_: '12-06: the corridor behind the studio door window — breathing strip light + someone walking past' },
 			// ---- portrait: the same studio, centre of the room ---------------
 			{ only: 'port', kind: 'swing', key: 'ssScPlantHang', x: 150, y: 92, s: 0.6, ax: 0.5, ay: 0, amp: 2, period: 3.1, phase: 0.3,
 				_: 'pothos hanging from the ceiling pipe' },
@@ -51,6 +57,12 @@ const sceneLayout = {
 	},
 	fg: {
 		layers: [
+			// 12-28 (B22): a searchlight over the city in the sky's own blue, cloud shadows on the roof. The light only ever
+			// sweeps the side the host is NOT on (house-rules B7: nothing pale behind the cast).
+			{ only: 'land', kind: 'beam', x: 700, y: 640, len: 1300, top: 26, bottom: 420, angle: 148, amp: 24, period: 9, screen: true, color: 0x5f6fa8, alpha: 0.5 },
+			{ only: 'land', kind: 'shade', rect: [0, 712, 1920, 368], count: 5, period: 21, alpha: 0.34 },
+			{ only: 'port', kind: 'beam', x: 250, y: 780, len: 1100, top: 24, bottom: 330, angle: 170, amp: 11, period: 9, screen: true, color: 0x5f6fa8, alpha: 0.5 },
+			{ only: 'port', kind: 'shade', rect: [0, 1400, 1080, 520], count: 3, period: 16, alpha: 0.3 },
 			// ---- landscape: the radio-tower rooftop --------------------------
 			{ only: 'land', kind: 'rings', x: 130, y: -30, radius: 380, angle: 70, count: 3, period: 2.4, color: 0xb8d080,
 				_: 'signal arcs from the tower top (off the top edge)' },

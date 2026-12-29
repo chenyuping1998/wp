@@ -1,0 +1,357 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "rp_en_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=en:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 264,
+      "ch": 264,
+      "btn": 322,
+      "foot": 345,
+      "ih": 452
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Bet Replay Mode Super Free Spins Base Bet €5.00 Cost Multiplier 150x Total Bet Cost €750.00 Payout Multiplier 1.9x Total Win €9.50 ▶ Start Replay This is a replay of a previous bet round. No bets will be placed."
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "rp_ar_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 278,
+      "ch": 278,
+      "btn": 325,
+      "foot": 352,
+      "ih": 452
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "إعادة إعادة الرهان الوضع دورات مجانية سوبر الرهان الأساسي €5.00 مضاعف التكلفة 150x إجمالي تكلفة الرهان €750.00 مضاعف الدفع 1.9x إجمالي الربح €9.50 ▶ بدء الإعادة هذه إعادة لجولة رهان سابقة. لن يتم وضع أي رهانات."
+    }
+   ],
+   "load_ms": 2505
+  },
+  {
+   "name": "rp_ru_1000452",
+   "size": "1000x452",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ru:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 285,
+      "ch": 285,
+      "btn": 329,
+      "foot": 356,
+      "ih": 452
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "ПОВТОР Повтор ставки Режим СУПЕР БЕСПЛАТНЫЕ ВРАЩЕНИЯ Базовая ставка €5.00 Множитель стоимости 150x Общая стоимость ставки €750.00 Множитель выплаты 1.9x Общий выигрыш €9.50 ▶ Начать повтор Это повтор предыдущего раунда. Ставки делаться не будут."
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "rp_de_667375",
+   "size": "667x375",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 276,
+      "ch": 276,
+      "btn": 289,
+      "foot": 313,
+      "ih": 375
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "WIEDERHOLUNG Einsatz-Wiederholung Modus SUPER-FREISPIELE Grundeinsatz €5.00 Kostenmultiplikator 150x Gesamtkosten des Einsatzes €750.00 Auszahlungsmultiplikator 1.9x Gesamtgewinn €9.50 ▶ Wiederholung starten Dies ist eine Wiederholung einer früheren Einsatzrunde. Es werden keine Einsätze platziert."
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "rp_vi_844390",
+   "size": "844x390",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=vi:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 265,
+      "ch": 265,
+      "btn": 291,
+      "foot": 315,
+      "ih": 390
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "PHÁT LẠI Phát lại cược Chế độ SIÊU VÒNG QUAY MIỄN PHÍ Cược cơ bản €5.00 Hệ số chi phí 150x Tổng chi phí cược €750.00 Hệ số trả thưởng 1.9x Tổng thắng €9.50 ▶ Bắt đầu phát lại Đây là bản phát lại của một vòng cược trước. Sẽ không có cược nào được đặt."
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "rp_hi_844390",
+   "size": "844x390",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=hi:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 282,
+      "ch": 282,
+      "btn": 295,
+      "foot": 323,
+      "ih": 390
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "रीप्ले दांव रीप्ले मोड सुपर फ्री स्पिन मूल दांव €5.00 लागत गुणक 150x कुल दांव लागत €750.00 भुगतान गुणक 1.9x कुल जीत €9.50 ▶ रीप्ले शुरू करें यह पिछले दांव राउंड का रीप्ले है। कोई दांव नहीं लगाया जाएगा।"
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "rp_ar_400225",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=ar:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 138,
+      "ch": 138,
+      "btn": 161,
+      "foot": 176,
+      "ih": 225
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "إعادة الرهان الوضع دورات مجانية سوبر الرهان الأساسي €5.00 مضاعف التكلفة 150x إجمالي تكلفة الرهان €750.00 مضاعف الدفع 1.9x إجمالي الربح €9.50 ▶ بدء الإعادة هذه إعادة لجولة رهان سابقة. لن يتم وضع أي رهانات."
+    }
+   ],
+   "load_ms": 2506
+  },
+  {
+   "name": "rp_fr_800450",
+   "size": "800x450",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=fr:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 264,
+      "ch": 264,
+      "btn": 321,
+      "foot": 344,
+      "ih": 450
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Replay de mise Mode SUPER TOURS GRATUITS Mise de base €5.00 Multiplicateur de coût 150x Coût total de la mise €750.00 Multiplicateur de gain 1.9x Gain total €9.50 ▶ Lancer le replay Ceci est le replay d'une manche précédente. Aucune mise ne sera placée."
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "rp_de_568320",
+   "size": "568x320",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5272)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5298)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:5320)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at Object.draw (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:1720:6445)\n    at http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&se",
+    "warning     at new mh (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de:347:42866)\n    at set style (http://127.0.0.1:51774/games/studio/game-slug/1/?rgs_url=stub.lo"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "sh": 276,
+      "ch": 276,
+      "btn": 262,
+      "foot": 285,
+      "ih": 320
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "WIEDERHOLUNG Einsatz-Wiederholung Modus SUPER-FREISPIELE Grundeinsatz €5.00 Kostenmultiplikator 150x Gesamtkosten des Einsatzes €750.00 Auszahlungsmultiplikator 1.9x Gesamtgewinn €9.50 ▶ Wiederholung starten Dies ist eine Wiederholung einer früheren Einsatzrunde. Es werden keine Einsätze platziert."
+    }
+   ],
+   "load_ms": 2501
+  }
+ ],
+ "missing": []
+}

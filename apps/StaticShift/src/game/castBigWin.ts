@@ -38,6 +38,29 @@ export const BIG_LOOP: readonly Step[] = [[M_56, 5], [F6, 16], [M_56, 5], [F5, 2
 export const BIG_OUT: readonly Step[] = [[M_56, 5], [F6, 16], [M_67, 5], [F7, 9], [M_7R, 7]];
 export const BIG_OUT_SHARED = BIG_OUT[0][1] + BIG_OUT[1][1];
 
+/**
+ * The everyday moves, hand-drawn too (2026-12-15, review "Poor animations" ×2 on v29; Stone's 12-09 order 「角色照
+ * 相撲猴全補」: Sumo pumps a drawn fist on every win of 1x and more and has drawn trigger / collect moves). Same
+ * sheet layout, canvas, rest drawing and anchor as the big win, so one sprite and BIG_UNITS_PER_PX / BIG_ANCHOR
+ * serve every sheet. Art: design/人物逐格_20261209/ (README.md).
+ *   pump     a win of 1x+: DJ one-arm "yes" fist pump; host "whoo!" into the mic, small pump of the free fist
+ *   trigger  the free-games trigger: DJ presses a headphone cup and throws his open hand at the reels ("listen to
+ *            THAT!"); host points at the reels, then throws the same arm up shouting "ON AIR!"
+ *   collect  the Relays take the Packs: DJ rubs his hands, cranks an invisible fader; host snaps, beckons the
+ *            values in, blows a kiss off the mic
+ * Each plays once from the rest drawing back to it (played by CastSpine43 under these names).
+ */
+export const DRAWN_MOVES = ['pump', 'trigger', 'collect'] as const;
+export type DrawnMove = (typeof DRAWN_MOVES)[number];
+export const MOVE_STEPS: Record<DrawnMove, readonly Step[]> = {
+	pump: [[M_R2, 4], [F2, 7], [M_23, 3], [F3, 3], [M_34, 3], [F4, 12], [M_45, 3], [F5, 8], [M_56, 4], [F6, 10], [M_67, 5], [F7, 7], [M_7R, 6], [REST, 2]],
+	trigger: [[M_R2, 5], [F2, 8], [M_23, 4], [F3, 8], [M_34, 4], [F4, 18], [M_45, 5], [F5, 18], [M_56, 5], [F6, 16], [M_67, 6], [F7, 10], [M_7R, 7], [REST, 2]],
+	collect: [[M_R2, 4], [F2, 8], [M_23, 4], [F3, 8], [M_34, 4], [F4, 10], [M_45, 4], [F5, 10], [M_56, 4], [F6, 10], [M_67, 5], [F7, 8], [M_7R, 6], [REST, 2]],
+};
+/** seconds the rig mixes home to idle t = 0 before a move's drawings take over; the pump is the everyday one and
+ *  slides in slower (Sumo 11-24: 0.15 s read as a snap to the rest pose) */
+export const MOVE_SETTLE_S: Record<DrawnMove, number> = { pump: 0.3, trigger: 0.2, collect: 0.2 };
+
 export const stepsFrames = (steps: readonly Step[]) => steps.reduce((sum, [, n]) => sum + n, 0);
 
 /** the drawing `frame` frames into `steps`, or null once they are over */

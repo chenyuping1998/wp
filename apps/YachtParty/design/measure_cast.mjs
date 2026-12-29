@@ -18,8 +18,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const spine = await import(pathToFileURL(path.join(root, 'src/vendor/spine-core-4.3.13/index.js')).href);
 const { AnimationState, AnimationStateData, Physics, RegionAttachment, Skeleton, SkeletonJson, TextureRegion } = spine;
 
-export const CAST_FILES = { basegame: 'miner', freegame: 'teller' };
-export const CLIPS = ['idle', 'idle_fidget', 'gaze', 'react_small', 'gaze_dud', 'win_big', 'win_big_loop', 'win_big_end'];
+export const CAST_FILES = { basegame: 'host', freegame: 'captain' };
+export const CLIPS = ['idle', 'idle_fidget', 'gaze', 'react_small', 'gaze_dud', 'win_big', 'win_big_loop', 'win_big_end', 'ready_in', 'ready', 'ready_up'];
 const OUT = path.join(root, 'src/game/castMeasure.ts');
 
 const loader = {
@@ -38,7 +38,7 @@ const loader = {
 };
 
 const round = (v) => Math.round(v * 10) / 10;
-/** the hand-drawn moves' reach per figure and clip (export_game.py writes it next to this file), rig units */
+/** the hand-drawn moves' reach per figure and clip (export_game.py writes it next to this file, already mirrored for a flipped figure), rig units */
 const DRAWN_FILE = path.join(path.dirname(new URL(import.meta.url).pathname), 'castDrawnExtents.json');
 const DRAWN = fs.existsSync(DRAWN_FILE) ? JSON.parse(fs.readFileSync(DRAWN_FILE, 'utf8')) : {};
 
@@ -51,15 +51,23 @@ export function measureRig(file) {
 	let head = null;
 	// the big win's raised hand (the near hand, slot hand_r): its column over every frame of the win_big clips
 	const raise = { left: -Infinity, right: -Infinity };
+	/** per win_big clip: the drawn raise (replaces the rig's), or null when that clip has no drawing above the crown */
+	const rigRaise = {};
+	const clipRaise = { left: -Infinity, right: -Infinity };
+	/** the idle loop's sway away from its first frame (up, and toward the board): the margin on the drawn ink profile */
+	let sway = 0;
 	for (const clip of CLIPS) {
 		const animation = data.findAnimation(clip);
 		if (!animation) throw new Error(`${file}: no ${clip}`);
 		const skeleton = new Skeleton(data);
+		// a mirrored figure (the captain) is measured as the game shows her: left is toward the board
+		if (rig.yachtParty?.flip) skeleton.scaleX = -1;
 		const state = new AnimationState(new AnimationStateData(data));
 		state.setAnimation(0, clip, false);
 		const events = [];
 		state.addListener({ event: (entry, event) => events.push({ name: event.data.name, at: round(event.time * 1000) / 1000 }) });
 		const box = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+		let box0 = null;
 		skeleton.setupPose();
 		const step = 1 / 60;
 		for (let t = 0; ; t += step) {
@@ -73,8 +81,8 @@ export function measureRig(file) {
 				attachment.computeWorldVertices(slot, attachment.getOffsets(pose), corners, 0, 2);
 				if (clip.startsWith('win_big') && slot.data.name === 'hand_r') {
 					const xs = [corners[0], corners[2], corners[4], corners[6]];
-					raise.left = Math.max(raise.left, -Math.min(...xs));
-					raise.right = Math.max(raise.right, Math.max(...xs));
+					clipRaise.left = Math.max(clipRaise.left, -Math.min(...xs));
+					clipRaise.right = Math.max(clipRaise.right, Math.max(...xs));
 				}
 				// the head's column at rest (the logo test): idle, first frame
 				if (clip === 'idle' && t === 0 && slot.data.name === 'head') {
@@ -88,23 +96,34 @@ export function measureRig(file) {
 					box.maxY = Math.max(box.maxY, corners[k + 1]);
 				}
 			}
+			if (clip === 'idle' && t === 0) box0 = { ...box };
 			if (t >= animation.duration) break;
 		}
-		// a hand-drawn clip (castDrawn.ts, 2026-12-02) shows the drawings instead of these parts: its reach counts too
-		const drawn = DRAWN[rig.tunnelTeller?.prefix?.replace(/^tt43|_$/g, '')]?.[clip];
+		if (clip === 'idle') sway = round(Math.max(0, box.maxY - box0.maxY, box0.minX - box.minX));
+		// A hand-drawn clip (castDrawn.ts) shows the drawings instead of these parts, and the rig's parts never show
+		// for it (castSpine43.ts: no mix out of a drawn clip), so its reach is the drawings' alone. Yacht Party
+		// 2026-12-05: every clip but idle is drawn, and the kit's own versions of them (hidden, timing only) reach
+		// far wider (the captain's rig point 719 units, her drawings 336). minY stays the rig's (the drawings stand
+		// on the rest's soles).
+		const drawn = DRAWN[rig.yachtParty?.who]?.[clip];
 		if (drawn) {
-			box.minX = Math.min(box.minX, drawn.minX);
-			box.maxX = Math.max(box.maxX, drawn.maxX);
-			box.maxY = Math.max(box.maxY, drawn.maxY);
-			if (clip.startsWith('win_big') && drawn.raiseLeft !== null) {
-				raise.left = Math.max(raise.left, drawn.raiseLeft);
-				raise.right = Math.max(raise.right, drawn.raiseRight);
+			box.minX = drawn.minX;
+			box.maxX = drawn.maxX;
+			box.maxY = drawn.maxY;
+			if (clip.startsWith('win_big')) rigRaise[clip] = drawn.raiseLeft === null ? null : { left: drawn.raiseLeft, right: drawn.raiseRight };
+		}
+		if (clip.startsWith('win_big')) {
+			const r = clip in rigRaise ? rigRaise[clip] : clipRaise;
+			if (r) {
+				raise.left = Math.max(raise.left, r.left);
+				raise.right = Math.max(raise.right, r.right);
 			}
+			clipRaise.left = clipRaise.right = -Infinity;
 		}
 		clips[clip] = { duration: animation.duration, events, minX: round(box.minX), maxX: round(box.maxX), minY: round(box.minY), maxY: round(box.maxY) };
 	}
 	if (!head) throw new Error(`${file}: no head slot at rest`);
-	return { rig, clips, head, raise: { left: round(raise.left), right: round(raise.right) } };
+	return { rig, clips, head, raise: { left: round(raise.left), right: round(raise.right) }, sway };
 }
 
 /** what the stage solver needs, skeleton units */
@@ -141,8 +160,13 @@ export function summary(clips, head, raise) {
 export function measureAll() {
 	const out = {};
 	for (const [who, name] of Object.entries(CAST_FILES)) {
-		const { rig, clips, head, raise } = measureRig(path.join(root, 'static/assets/castSpine43', name, 'cast.json'));
-		out[who] = { name, ...summary(clips, head, raise), fuse: rig.tunnelTeller.fuse ?? null, clips };
+		const { rig, clips, head, raise, sway } = measureRig(path.join(root, 'static/assets/castSpine43', name, 'cast.json'));
+		// the drawings' ink at each height (export_game.py `_profile`: band k = rig units [k*step, (k+1)*step) above
+		// the origin, left/right reach or null) and the rig idle's sway as its margin: the portrait BONUS stage keeps
+		// the figure clear of the logo where her ink actually is (stageLayout.ts bonusStage)
+		const p = DRAWN[rig.yachtParty?.who]?._profile;
+		const inkProfile = p ? { step: p.step, pad: sway, left: p.left, right: p.right } : null;
+		out[who] = { name, ...summary(clips, head, raise), fuse: rig.yachtParty.fuse ?? null, inkProfile, clips };
 	}
 	return out;
 }

@@ -1,4 +1,5 @@
 import {
+	Animation,
 	AnimationState,
 	AnimationStateData,
 	Physics,
@@ -9,15 +10,17 @@ import {
 	TextureRegion,
 	type AttachmentLoader,
 } from '../vendor/spine-core-4.3.13/index.js';
-import { Container, Mesh, MeshGeometry, Sprite, Texture } from 'pixi.js';
-import { castDrawn, drawnAt, type DrawnFrame, type DrawnSet } from './castDrawn';
+import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
+import { castDrawn, drawnLength, type DrawnSet } from './castDrawn';
+import { CastLive, type LiveData, type Mat } from './castLive';
 
 /**
  * The cast as spine-motion-kit Spine 4.3 rigs, run live (nothing is baked).
  * Same runtime path as apps/StaticShift/src/game/castSpine43.ts. The big one-shot moves
  * (gaze, gaze_dud, win_big, win_big_loop, win_big_end) are hand-drawn since 2026-12-02
  * (castDrawn.ts): the rig still runs those clips for timing, events and the queue, and
- * the drawing for the clip's track time is shown instead of the rig's parts.
+ * the drawing for the clip's track time is shown instead of the rig's parts. Since
+ * 2026-12-24 those drawings are posed live, every frame (castLive.ts), not shown as cels.
  *
  * The rigs (packed by design/build_game_cast.py) are region attachments only, but
  * the hands, the head, the forearms and the teller's raised upper arm SWAP
@@ -98,6 +101,12 @@ const devLogFrom = (who: string, clip: string, from: number) => {
 	}
 };
 
+const times = (m: Mat, n: Mat): Mat => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+const invert = (m: Mat): Mat => {
+	const d = m[0] * m[3] - m[1] * m[2];
+	return [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d, (m[2] * m[5] - m[3] * m[4]) / d, (m[1] * m[4] - m[0] * m[5]) / d];
+};
+
 export class CastSpine43 {
 	readonly view = new Container();
 	readonly skeleton: Skeleton;
@@ -108,25 +117,48 @@ export class CastSpine43 {
 	private readonly shown: (Part | null)[];
 	private readonly slotLayers: Container[] = [];
 	private lastMs: number | null = null;
-	/** the hand-drawn moves (castDrawn.ts) and the sprite they show on, over the rig's (hidden) parts */
+	/** the hand-drawn moves' drawings and holds (castDrawn.ts), and what poses them every frame over the rig */
 	private readonly drawn: DrawnSet;
-	private readonly drawnSprite = new Sprite(Texture.EMPTY);
-	private drawnNow: DrawnFrame | null = null;
-	private readonly texture: (name: string) => Texture | undefined;
+	private live: CastLive | null = null;
+	private liveOn = false;
+	/** each slot's rig drawing at rest and its quad there, and each bone's inverse setup matrix: what castLive places */
+	private readonly restQuads = new Map<string, { part: Part; quad: Float32Array }>();
+	private readonly restBones = new Map<string, Mat>();
 
 	constructor(
 		json: CastRig,
 		data: SkeletonData,
 		texture: (name: string) => Texture | undefined,
 		readonly label: string,
-		who = '',
+		who: string,
+		live: LiveData,
 	) {
 		this.view.label = label;
-		this.texture = texture;
 		this.drawn = castDrawn(who);
 		this.skeleton = new Skeleton(data);
+		// The drawn-only clips (castDrawn.ts ANTICIPATION, 2026-12-08: the miner's hand up at the board through a slow-stop
+		// tease, re-sequenced from his accepted point drawings) have no rig animation: they run on the rig's idle
+		// timelines (the parts stay hidden under the drawing) for the drawings' own length. Starboard Sweetheart's way.
+		const idle = data.findAnimation('idle');
+		for (const [name, clip] of Object.entries(this.drawn))
+			if (clip && idle && !data.findAnimation(name)) data.animations.push(new Animation(name, idle.timelines, drawnLength(clip)));
 		const stateData = new AnimationStateData(data);
 		stateData.defaultMix = 0.16;
+		// A hand-drawn clip into another hand-drawn clip (win_big -> win_big_loop / win_big_end, react_small -> win_big,
+		// idle_fidget -> gaze_dud) does not mix (2026-12-06, the fix Starboard Sweetheart found on 12-05): the drawing
+		// shown is the new clip's from its first frame, so a mix adds nothing on screen and only starts the queued clip
+		// 0.16 s early, cutting the last drawing of the clip before short (win_big's raised arm, the hat tip's last frame).
+		// Out of a rig clip into a drawn one keeps the default mix (showDrawn waits it out coming from a rig clip).
+		// A drawn clip into idle does not mix either (v21, 12-08): every drawn move ends on the rest drawing, the rig's
+		// own picture, but the 0.16 s mix started idle 0.16 s early, so the rig (its clip under the drawing not yet
+		// down, blended toward idle) showed instead of the closing rest drawing and the one before it was cut short
+		// (strict A17 log: point_m_f7_rest / collect_m_f7_rest / tip_f7 -> rig on every hand). Now the rest drawing
+		// shows its whole hold and the rig takes over on the same picture.
+		for (const a of Object.keys(this.drawn)) {
+			if (!data.findAnimation(a)) continue;
+			for (const b of Object.keys(this.drawn)) if (a !== b && data.findAnimation(b)) stateData.setMix(a, b, 0);
+			if (idle) stateData.setMix(a, 'idle', 0);
+		}
 		this.state = new AnimationState(stateData);
 		this.state.addListener({
 			event: (_entry, event) => {
@@ -168,11 +200,21 @@ export class CastSpine43 {
 			this.slotLayers[slotIndex].addChild(mesh);
 			this.parts.set(attachment, { attachment, mesh, positions, uvs: new Float32Array(unit) });
 		}
-		this.drawnSprite.label = 'drawn';
-		this.drawnSprite.visible = false;
-		this.view.addChild(this.drawnSprite);
 		this.shown = this.skeleton.slots.map(() => null);
 		this.skeleton.setupPose();
+		this.skeleton.updateWorldTransform(Physics.reset);
+		for (const bone of this.skeleton.bones) this.restBones.set(bone.data.name, invert(this.boneNow(bone.data.name)));
+		for (const slot of this.skeleton.slots) {
+			const pose = slot.getAppliedPose();
+			// (the setup pose holds the head and the still hand the drawings were painted on)
+			const part = pose.attachment instanceof RegionAttachment ? this.parts.get(pose.attachment) : undefined;
+			if (!part) continue;
+			const quad = new Float32Array(8);
+			part.attachment.computeWorldVertices(slot, part.attachment.getOffsets(pose), quad, 0, 2);
+			for (let k = 1; k < 8; k += 2) quad[k] = -quad[k];
+			this.restQuads.set(slot.data.name, { part, quad });
+		}
+		this.live = new CastLive(live, `tt43d_${who}_`, texture, (slot) => this.slotLayers[this.skeleton.findSlot(slot)!.data.index]);
 		this.state.setAnimation(0, 'idle', true);
 		this.update(0);
 		this.lastMs = null;
@@ -205,38 +247,64 @@ export class CastSpine43 {
 			part.mesh.alpha = pose.color.a;
 			part.mesh.geometry.getBuffer('aPosition').update();
 		}
-		this.showDrawn();
+		this.showLive(delta);
 	}
 
-	/** the drawing for the base track's clip, when that clip is hand-drawn; otherwise the rig's parts */
-	private showDrawn() {
+	/** a bone's world matrix now, y down */
+	private boneNow(name: string): Mat {
+		const p = this.skeleton.findBone(name)!.getAppliedPose();
+		return [p.a, -p.c, -p.b, p.d, p.worldX, -p.worldY];
+	}
+
+	/** the drawn move of the base track's clip posed for this very frame over the rig, or the rig itself (castLive.ts) */
+	private showLive(delta: number) {
+		const live = this.live;
+		if (!live) return;   // (the constructor's own setup pose)
 		const track = this.state.getTrack(0);
-		// Coming from a rig clip (idle, a hat pinch cut short), the rig first mixes back toward rest for its usual
-		// 0.16 s, and only then the drawings take over: cutting straight to the rest drawing from a raised hand
-		// would jump (the pinch's head sits 39 px higher than rest). Drawn -> drawn (win_big -> loop) never waits.
-		// From idle (within 3-5 px of the rest image) the drawings start at once, in-betweens included.
-		const from = track?.mixingFrom;
-		const fromName = from?.animation?.name ?? '';
-		const mixingIn = !!from && fromName !== 'idle' && track!.mixTime < track!.mixDuration && !this.drawn[fromName];
-		const clip = track?.animation && !mixingIn ? this.drawn[track.animation.name] : undefined;
-		const frame = clip ? drawnAt(clip, track!.trackTime) : null;
-		const texture = frame ? this.texture(frame.key) : undefined;
-		const next = frame && texture ? frame : null;
-		if (next !== this.drawnNow) {
-			if (!next !== !this.drawnNow) for (const layer of this.slotLayers) if (layer) layer.visible = !next;
-			this.drawnNow = next;
-			this.drawnSprite.visible = !!next;
-			if (next && texture) {
-				this.drawnSprite.texture = texture;
-				this.drawnSprite.anchor.set(next.ax, next.ay);
-				this.drawnSprite.scale.set(next.scale);
-			}
-		}
+		const clip = track?.animation ? this.drawn[track.animation.name] : undefined;
+		const time = clip && track ? (clip.loop ? track.trackTime : Math.min(track.trackTime, drawnLength(clip))) : 0;
+		const was = live.drawing;
+		const on = live.step(
+			live.has(clip) ? clip : null, time, delta,
+			(name) => times(this.boneNow(name), this.restBones.get(name)!),
+			(slot, m) => {
+				const rest = this.restQuads.get(slot);
+				const index = this.skeleton.findSlot(slot)?.data.index;
+				if (index === undefined) return;   // (the teller has no neck layer)
+				const shown = this.shown[index];
+				const part = m ? (rest?.part ?? null) : null;
+				const h = shown === part ? live.home : 0;   // (part.positions: the rig's own layer, posed just now)
+				if (shown !== part) {
+					if (shown) shown.mesh.visible = false;
+					if (part) part.mesh.visible = true;
+					this.shown[index] = part;
+				}
+				if (!part || !m) return;
+				for (let k = 0; k < 8; k += 2) {
+					const x = m[0] * rest!.quad[k] + m[2] * rest!.quad[k + 1] + m[4], y = m[1] * rest!.quad[k] + m[3] * rest!.quad[k + 1] + m[5];
+					part.positions[k] = x + (part.positions[k] - x) * h;
+					part.positions[k + 1] = y + (part.positions[k + 1] - y) * h;
+				}
+				part.mesh.alpha = 1;
+				part.mesh.geometry.getBuffer('aPosition').update();
+			},
+		);
+		this.liveOn = on;
+		if (live.drawing !== was) devLog(this.label, 'drawn', live.drawing ?? 'rig');
+	}
+
+	/** a point of the miner's resting right hand (his stick's wick) where the live pose has it, null when another drawing holds the stick */
+	onHand(x: number, y: number) {
+		return this.liveOn ? this.live!.onHand(x, y) : null;
+	}
+	/** the drawn moves are posed live and one is on show */
+	get posed() {
+		return this.liveOn;
 	}
 
 	/** QA: the drawing on show, or null while the rig shows */
 	drawnKey() {
-		return this.drawnNow?.key ?? null;
+		return this.live?.drawing ?? null;
 	}
 
 	/** The clip on the base track, or null between clips. */
@@ -260,6 +328,15 @@ export class CastSpine43 {
 			devLogFrom(this.label, name, from);
 		}
 		then.forEach((next, i) => this.state.addAnimation(0, next, i === then.length - 1, 0));
+		// v21 (12-08): the drawing at `from` shows on the next frame, whatever that frame's length: a slow frame (the
+		// press, a round start) used to carry the clip past its 0.03-0.04 s entry drawing (rig -> point_m_rest_f2)
+		if (this.drawn[name]) this.lastMs = null;
+	}
+
+	/** Play the clip on the base track `speed` times as fast as drawn (the tease's hand coming down quickly). */
+	speed(speed: number) {
+		const entry = this.state.getTrack(0);
+		if (entry) entry.timeScale = speed;
 	}
 
 	/** Replace whatever is queued after the current clip. */
@@ -271,10 +348,40 @@ export class CastSpine43 {
 
 	/** the leftmost ink drawn now (the side facing the board), view units */
 	inkLeft() {
-		if (this.drawnNow) return this.drawnNow.left;
-		let left = Infinity;
+		let left = this.liveOn ? this.live!.left() : Infinity;
 		for (const part of this.shown) if (part) for (let k = 0; k < 8; k += 2) left = Math.min(left, part.positions[k]);
 		return left;
+	}
+
+	/** the topmost ink drawn now, view units (y down, so negative above the origin) */
+	inkTop() {
+		let top = this.liveOn ? this.live!.top() : Infinity;
+		for (const part of this.shown) if (part) for (let k = 1; k < 8; k += 2) top = Math.min(top, part.positions[k]);
+		return top;
+	}
+
+	/**
+	 * The leftmost the figure's ink reaches in its parent, relative to view.x: the left edge of its ink box, scaled and
+	 * turned about the origin as the view is (castSpring.ts turns it a fraction of a degree; a turn away from the board
+	 * swings the box's top corner right, toward it the top corner left, so the box's two left corners bound it).
+	 */
+	inkLeftInParent() {
+		const { x: sx, y: sy } = this.view.scale;
+		const c = Math.cos(this.view.rotation);
+		const s = Math.sin(this.view.rotation);
+		const left = this.inkLeft() * sx;
+		const top = Math.min(0, this.inkTop()) * sy;
+		return Math.min(left * c - top * s, left * c);
+	}
+
+	/** a point in view units (x right, y down, about the origin) in the parent's units: the view's position, scale and turn */
+	toParent(p: { x: number; y: number }) {
+		const { x: sx, y: sy } = this.view.scale;
+		const c = Math.cos(this.view.rotation);
+		const s = Math.sin(this.view.rotation);
+		const ax = p.x * sx;
+		const ay = p.y * sy;
+		return { x: this.view.x + ax * c - ay * s, y: this.view.y + ax * s + ay * c };
 	}
 
 	/**
@@ -303,6 +410,7 @@ export class CastSpine43 {
 		this.state.clearTracks();
 		this.onEvent = null;
 		for (const { mesh } of this.parts.values()) mesh.geometry.destroy();
+		this.live?.destroy();
 		this.view.removeFromParent();
 		// the atlas belongs to the asset loader; only this figure's meshes go
 		this.view.destroy({ children: true });

@@ -30,3 +30,23 @@ export const hangingLogo = (context: Ctx) => {
 	const chain = avail - h;
 	return { x: canvas.width / 2, top, chain, y: top + chain, w: h / 0.375, h };
 };
+
+/** the corner logo (top right) where the sign cannot hang: its scale, sized to the room beside or above the board
+ *  housing; 0 (hidden) below 40 % so it never covers symbols (Deadwood review 2026-10-04) */
+export const LOGO_W = 220;
+export const LOGO_H = LOGO_W * 0.375;
+type CornerCtx = {
+	stateLayoutDerived: { canvasSizes: () => { width: number; height: number }; mainLayout: () => { x: number; y: number; width: number; height: number; scale: number; anchor: number } };
+	stateGameDerived: { boardLayout: () => { x: number; y: number; scale: number; width: number; height: number } };
+};
+export const cornerLogoScale = (context: CornerCtx) => {
+	const canvas = context.stateLayoutDerived.canvasSizes();
+	const main = context.stateLayoutDerived.mainLayout();
+	const board = context.stateGameDerived.boardLayout();
+	const halfW = (board.width * board.scale * 1.1) / 2;
+	const halfH = (board.height * board.scale * 1.1) / 2;
+	const right = main.x + (board.x + halfW - main.width * main.anchor) * main.scale;
+	const top = main.y + (board.y - halfH - main.height * main.anchor) * main.scale;
+	const s = Math.min(1, Math.max((canvas.width - 20 - right - 6) / LOGO_W, (top - 6) / LOGO_H));
+	return s < 0.4 ? 0 : s;
+};

@@ -45,7 +45,16 @@ import zstandard as zstd
 # actually requires: the band, and that every mode agrees with the others.
 RTP_MIN, RTP_MAX = 0.9600 - 1e-9, 0.9610
 MODE_SPREAD_MAX = 0.005
-MAX_WIN = 10_000
+# The advertised cap is read from the frontend config (synced from the maths), not pinned here:
+# a pinned 10_000 FAILed every mode once this game's cap became 20,000x (2026-12-10).
+def _config_max_win():
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "game", "config.ts")).read()
+    wins = {int(float(v)) for v in re.findall(r'"max_win":\s*([0-9.]+)', src)}
+    if len(wins) != 1:
+        raise SystemExit(f"config.ts max_win is not one value across modes: {sorted(wins)}")
+    return wins.pop()
+MAX_WIN = _config_max_win()
 # Book amounts are in units where 100 = 1x. Established by checking collectorWin's
 # `amount` against its own `totalMultiplier` across 31,649 events.
 UNITS_PER_X = 100

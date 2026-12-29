@@ -1,0 +1,2557 @@
+{
+ "dir": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "stub": "/Users/stone/stake-engine/dist/staticshift-playtest",
+ "pages": [
+  {
+   "name": "a1_music_after_fg",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "init": "(()=>{const P=AudioNode.prototype,orig=P.connect;const an=new WeakMap();window.__an=[];\nP.connect=function(dst,...r){if(typeof AudioDestinationNode!=='undefined'&&dst instanceof AudioDestinationNode){const ctx=dst.context;let a=an.get(ctx);\nif(!a){a=ctx.createAnalyser();a.fftSize=2048;orig.call(a,dst);an.set(ctx,a);window.__an.push(a);}return orig.call(this,a,...r);}return orig.call(this,dst,...r);};\nwindow.__rms=(ms)=>new Promise(res=>{let peak=0,sum=0,n=0;const t0=performance.now();const buf=new Float32Array(2048);\nconst tick=()=>{for(const a of window.__an){a.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const r=Math.sqrt(s/buf.length);peak=Math.max(peak,r);sum+=r;n++;}\nif(performance.now()-t0<ms)setTimeout(tick,40);else res({ctxs:window.__an.length,states:window.__an.map(a=>a.context.state),peak:+peak.toFixed(5),mean:n?+(sum/n).toFixed(5):0});};tick();});})();",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "wait": 300,
+     "name": "before_fg",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.ctxs>0&&r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{window.__stub.force(24776);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 500
+    },
+    {
+     "wait": 300,
+     "name": "fs00",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c00",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs01",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c01",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs02",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c02",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs03",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c03",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs04",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c04",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs05",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c05",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs06",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c06",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs07",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c07",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs08",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c08",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs09",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c09",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs10",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c10",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs11",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c11",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs12",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c12",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs13",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c13",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs14",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c14",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs15",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c15",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs16",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c16",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs17",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c17",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs18",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c18",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs19",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c19",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs20",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c20",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs21",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c21",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs22",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c22",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs23",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c23",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs24",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c24",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs25",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c25",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs26",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c26",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs27",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c27",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs28",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c28",
+     "wait": 400
+    },
+    {
+     "wait": 300,
+     "name": "fs29",
+     "eval": "(async()=>window.__rms(4000))()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c29",
+     "wait": 400
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c1",
+     "wait": 400
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "end_c2",
+     "wait": 400
+    },
+    {
+     "wait": 3000
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_shot",
+     "shot": true
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_1",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "wait": 6000
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_2",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_shot2",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 200
+    },
+    {
+     "key": "Space",
+     "wait": 500
+    },
+    {
+     "wait": 300,
+     "name": "base_spin_after_fg",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "bw_c",
+     "wait": 400
+    },
+    {
+     "wait": 6000
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "bw_c2",
+     "wait": 400
+    },
+    {
+     "wait": 3000
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_3",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "wait": 25000
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_loop2",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    },
+    {
+     "wait": 25000
+    },
+    {
+     "wait": 300,
+     "name": "after_fg_loop3",
+     "eval": "(async()=>{const r=await window.__rms(4000);r.ok=!!(r.peak>0.0005);return r})()",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "long_MXN_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_MXN_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro_c",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_MXN_800450",
+   "size": "800x450",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_MXN_425812",
+   "size": "425x812",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_CAD_1024576",
+   "size": "1024x576",
+   "query": "currency=CAD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_JPY_400225",
+   "size": "400x225",
+   "query": "currency=JPY&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro_c",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_EUR_425812",
+   "size": "425x812",
+   "query": "currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "long_USD_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no app'};const S=app.screen;const out=[];const vis=o=>{for(let n=o;n;n=n.parent)if(!n.visible||n.alpha<=0.01)return false;return true};const walk=o=>{if(!o.visible)return;if((o.eventMode==='static'||o.eventMode==='dynamic')&&vis(o)){const b=o.getBounds();if(b.width>2&&b.height>2&&(b.x<-1||b.y<-1||b.x+b.width>S.width+1||b.y+b.height>S.height+1))out.push({label:o.label||o.constructor.name,b:[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)})}for(const c of o.children||[])walk(c)};walk(app.stage);return {ok:out.length===0,screen:[S.width,S.height],out:out.slice(0,10)}})()",
+     "wait": 100,
+     "name": "base_bounds",
+     "shot": false
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "A",
+     "shift": true,
+     "wait": 1500,
+     "name": "auto",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": false,
+     "name": "win07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "win_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": false,
+     "overflow": true,
+     "center": true,
+     "name": "win08",
+     "shot": false
+    },
+    {
+     "wait": 3000,
+     "name": "afterwin",
+     "scan": false,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "buy_scroll_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w1",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w2",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w3",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w4",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w5",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w6",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    }
+   ]
+  },
+  {
+   "name": "buy_scroll_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w1",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w2",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w3",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w4",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w5",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w6",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    }
+   ]
+  },
+  {
+   "name": "buy_scroll_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w1",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w2",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w3",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w4",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w5",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    },
+    {
+     "wheel": [
+      0.5,
+      0.6,
+      300
+     ],
+     "wait": 700,
+     "name": "w6",
+     "shot": true,
+     "eval": "(()=>{const m=document.querySelector('.menu');const b=[...document.querySelectorAll('.buy')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]});return {scrollH:m&&m.scrollHeight,clientH:m&&m.clientHeight,scrollTop:m&&Math.round(m.scrollTop),buys:b,ih:innerHeight,ok:b.length>0&&b.every(([t,bt])=>t>=0&&bt<=innerHeight)}})()"
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_social_1440",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "menu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>!/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 6000,
+     "name": "confirm",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()"
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 6000,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 6000,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  },
+  {
+   "name": "fix_confirm_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "intro",
+     "wait": 400
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2000,
+     "name": "open",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const c=[...document.querySelectorAll('.card')].find(c=>/super/i.test(c.textContent));if(!c)return {ok:false,why:'no card'};const b=c.querySelector('.buy');b.click();return {ok:!b.disabled,text:b.textContent.trim()}})()",
+     "wait": 1800,
+     "name": "pick",
+     "shot": false
+    },
+    {
+     "wait": 6000,
+     "name": "confirm",
+     "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');const p=document.querySelector('[data-test=confirm-price]');if(!b)return {ok:false,why:'no confirm'};const r=b.getBoundingClientRect(),q=p&&p.getBoundingClientRect();return {btn:[Math.round(r.top),Math.round(r.bottom)],price:q&&[Math.round(q.top),Math.round(q.bottom)],ih:innerHeight,ok:r.top>=0&&r.bottom<=innerHeight&&!!q&&q.top>=0&&q.bottom<=innerHeight}})()",
+     "overflow": true,
+     "center": true
+    }
+   ]
+  },
+  {
+   "name": "social_buy_de",
+   "size": "1000x452",
+   "query": "currency=XSC&social=true&lang=de",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm1",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1500,
+     "name": "back",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm2",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_buy_ru",
+   "size": "1000x452",
+   "query": "currency=XSC&social=true&lang=ru",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm1",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1500,
+     "name": "back",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm2",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_buy_zh",
+   "size": "390x844",
+   "query": "currency=XSC&social=true&lang=zh",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm1",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1500,
+     "name": "back",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm2",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_buy_poor_fr",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=fr&bal=20",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "buy_zz",
+   "size": "1024x576",
+   "query": "currency=USD&lang=zz",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm1",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1500,
+     "name": "back",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm2",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "buy_de_400",
+   "size": "400x225",
+   "query": "currency=MXN&lang=de&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[0];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm1",
+     "overflow": true,
+     "text": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1500,
+     "name": "back",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const b=document.querySelectorAll('.card .buy')[1];b&&b.click();return {ok:!!b&&!b.disabled}})()",
+     "wait": 6000,
+     "name": "confirm2",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "buy_poor_ru",
+   "size": "800x450",
+   "query": "currency=USD&lang=ru&bal=20",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "replay_de_super_card_400",
+   "size": "400x225",
+   "query": "replay=true&game=static-shift&version=31&mode=superbonus&event=34485&amount=5000000&currency=EUR&lang=de",
+   "steps": [
+    {
+     "clickText": "press anywhere|appuyez|fortfahren",
+     "name": "intro",
+     "wait": 3500
+    },
+    {
+     "wait": 300,
+     "name": "card",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  }
+ ]
+}

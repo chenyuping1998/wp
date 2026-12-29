@@ -39,6 +39,21 @@
 		}
 	};
 
+	/** the waits before one asset is asked for again: a dropped request would leave its picture out for the whole session */
+	const RETRY_MS = [500, 1500, 4000];
+	const loadRaw = async (src: Parameters<typeof PIXI.Assets.load>[0]) => {
+		for (let attempt = 0; ; attempt++) {
+			try {
+				return await PIXI.Assets.load<RawAsset>(src, onProgress);
+			} catch (error) {
+				if (attempt >= RETRY_MS.length) throw error;
+				await new Promise((resolve) => setTimeout(resolve, RETRY_MS[attempt]));
+			}
+		}
+	};
+
+	context.stateApp.assetsTotal = Object.keys(context.stateApp.assets ?? {}).length;
+
 	const loadAssets = async (nameList: string[]) => {
 		const loadedAssetsArray = await Promise.all(
 			nameList.map(async (key) => {
@@ -46,11 +61,13 @@
 					const { type, src } = context.stateApp.assets![key];
 					const loadSrc =
 						type === 'spine' ? Object.values(src).filter((item) => typeof item === 'string') : src;
-					const rawAsset = await PIXI.Assets.load<RawAsset>(loadSrc, onProgress);
+					const rawAsset = await loadRaw(loadSrc);
 					const processed = getProcessed({ key, rawAsset, type, src });
 					return processed;
 				} catch (error) {
 					console.error(error);
+				} finally {
+					context.stateApp.assetsDone += 1;
 				}
 			}),
 		);

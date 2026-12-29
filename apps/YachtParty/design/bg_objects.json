@@ -1,0 +1,32 @@
+{
+ "ypBgGull1": 0.3986,
+ "ypBgGull2": 0.221,
+ "ypBgGull3": 0.2337,
+ "ypBgBunting": 0.1911,
+ "ypBgBulb": 1.5584,
+ "ypBgCloud1": 0.2299,
+ "ypBgCloud2": 0.2341,
+ "ypBgSail": 1.1212,
+ "ypBgGlimmer": 0.1423,
+ "ypBgFlash": 0.9924,
+ "ypBgGull1Eye": [
+  0.4091,
+  0.7433
+ ],
+ "ypBgGull1Width": 281,
+ "ypBgGull2Eye": [
+  0.4253,
+  0.6667
+ ],
+ "ypBgGull2Width": 267,
+ "ypBgGull3Eye": [
+  0.4215,
+  0.6393
+ ],
+ "ypBgGull3Width": 261,
+ "ypBgBulbGlass": [
+  0.4935,
+  0.6766,
+  0.8312
+ ]
+}

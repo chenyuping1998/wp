@@ -125,6 +125,16 @@
 				"dev"
 			],
 			"port": 3038
+		},
+		{
+			"name": "yachtparty-dev",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": [
+				"--dir",
+				"apps/YachtParty",
+				"dev"
+			],
+			"port": 3067
 		}
 	]
 }

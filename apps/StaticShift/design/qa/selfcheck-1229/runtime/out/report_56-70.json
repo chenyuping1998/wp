@@ -1,0 +1,3754 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "r172_amount_fr5",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&session",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&session",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&session",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&session",
+    "warning     at new ph (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=5000000&currency=EUR&lang=fr:347:42861)\n    at set style (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&s"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "APPUYEZ N'IMPORTE OÙ POUR CONTINUER"
+     }
+    },
+    {
+     "name": "card_present",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Replay de mise Mode TOURS GRATUITS Mise de base €5.00 Multiplicateur de coût 100x Coût total de la mise €500.00 Multiplicateur de gain 0.7x Gain total €3.50 ▶ Lancer le replay Ceci est le replay d'une manche précédente. Aucune mise ne sera placée."
+    },
+    {
+     "name": "started",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "reqs": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "APPUYEZ N'IMPORTE OÙ POUR CONTINUER"
+     }
+    },
+    {
+     "name": "end",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "end",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "end",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "again",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "a107_mute",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "on_idle",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06527,
+      "mean": 0.01576,
+      "ok": true
+     }
+    },
+    {
+     "name": "muted_idle",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "step5",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "muted_spin",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "muted_bigwin",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "step10",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "muted_fs00",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.00001,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c00_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs01",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs02",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c02_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "muted_fs03",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "muted_fs04",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c04_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "muted_fs05",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs06",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c06_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs07",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs08",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c08_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs09",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs10",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c10_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "muted_fs11",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c11_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs12",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c12_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs13",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs14",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c14_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs15",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs16",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c16_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "muted_fs17",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs18",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c18_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs19",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs20",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c20_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs21",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs22",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c22_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "muted_fs23",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "mfs_c23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "a1_music_after_fg",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "before_fg",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06816,
+      "mean": 0.0153,
+      "ok": true
+     }
+    },
+    {
+     "name": "step3",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "fs00",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18947,
+      "mean": 0.03217
+     }
+    },
+    {
+     "name": "fs_c00_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs01",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.08478,
+      "mean": 0.01995
+     }
+    },
+    {
+     "name": "fs_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs02",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.15666,
+      "mean": 0.02117
+     }
+    },
+    {
+     "name": "fs_c02_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs03",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.17696,
+      "mean": 0.03151
+     }
+    },
+    {
+     "name": "fs_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs04",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18853,
+      "mean": 0.03198
+     }
+    },
+    {
+     "name": "fs_c04_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs05",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18526,
+      "mean": 0.03021
+     }
+    },
+    {
+     "name": "fs_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs06",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18178,
+      "mean": 0.02907
+     }
+    },
+    {
+     "name": "fs_c06_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs07",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.23032,
+      "mean": 0.03329
+     }
+    },
+    {
+     "name": "fs_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs08",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.19919,
+      "mean": 0.0268
+     }
+    },
+    {
+     "name": "fs_c08_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs09",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18149,
+      "mean": 0.02375
+     }
+    },
+    {
+     "name": "fs_c09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs10",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.10343,
+      "mean": 0.01388
+     }
+    },
+    {
+     "name": "fs_c10_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs11",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.1585,
+      "mean": 0.01831
+     }
+    },
+    {
+     "name": "fs_c11_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs12",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.16066,
+      "mean": 0.01577
+     }
+    },
+    {
+     "name": "fs_c12_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs13",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.18485,
+      "mean": 0.01071
+     }
+    },
+    {
+     "name": "fs_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs14",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.16302,
+      "mean": 0.0183
+     }
+    },
+    {
+     "name": "fs_c14_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs15",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.16706,
+      "mean": 0.01782
+     }
+    },
+    {
+     "name": "fs_c15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs16",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.08802,
+      "mean": 0.01494
+     }
+    },
+    {
+     "name": "fs_c16_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs17",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07061,
+      "mean": 0.01585
+     }
+    },
+    {
+     "name": "fs_c17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs18",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07403,
+      "mean": 0.01544
+     }
+    },
+    {
+     "name": "fs_c18_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs19",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06655,
+      "mean": 0.016
+     }
+    },
+    {
+     "name": "fs_c19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs20",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.063,
+      "mean": 0.01535
+     }
+    },
+    {
+     "name": "fs_c20_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs21",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07141,
+      "mean": 0.01461
+     }
+    },
+    {
+     "name": "fs_c21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs22",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.06196,
+      "mean": 0.01361
+     }
+    },
+    {
+     "name": "fs_c22_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs23",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.08436,
+      "mean": 0.01365
+     }
+    },
+    {
+     "name": "fs_c23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs24",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.07028,
+      "mean": 0.01204
+     }
+    },
+    {
+     "name": "fs_c24_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs25",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0
+     }
+    },
+    {
+     "name": "fs_c25_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs26",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0
+     }
+    },
+    {
+     "name": "fs_c26_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs27",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0
+     }
+    },
+    {
+     "name": "fs_c27_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs28",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0
+     }
+    },
+    {
+     "name": "fs_c28_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs29",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0
+     }
+    },
+    {
+     "name": "fs_c29_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "after_fg_1",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": false
+     }
+    },
+    {
+     "name": "after_fg_2",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": false
+     }
+    },
+    {
+     "name": "step74",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "base_spin_after_fg",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0.21926,
+      "mean": 0.01236,
+      "ok": true
+     }
+    },
+    {
+     "name": "bw_c_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "bw_c2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "after_fg_3",
+     "kind": "eval",
+     "value": {
+      "ctxs": 2,
+      "states": [
+       "running",
+       "running"
+      ],
+      "peak": 0,
+      "mean": 0,
+      "ok": false
+     }
+    }
+   ],
+   "load_ms": 2517
+  },
+  {
+   "name": "buy_scroll_1024576",
+   "size": "1024x576",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 512,
+      "y": 547.340625,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 466,
+      "clientH": 466,
+      "scrollTop": 0,
+      "buys": [
+       [
+        416,
+        460
+       ],
+       [
+        416,
+        460
+       ]
+      ],
+      "ih": 576,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 4753
+  },
+  {
+   "name": "buy_scroll_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 200,
+      "y": 215.048828125,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 0,
+      "buys": [
+       [
+        156,
+        195
+       ],
+       [
+        156,
+        195
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 214,
+      "clientH": 183,
+      "scrollTop": 31,
+      "buys": [
+       [
+        125,
+        164
+       ],
+       [
+        125,
+        164
+       ]
+      ],
+      "ih": 225,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 3260
+  },
+  {
+   "name": "buy_scroll_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=MXN&lang=en&qa"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 160,
+      "y": 552.1005186357244,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "open",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 0,
+      "buys": [
+       [
+        621,
+        684
+       ],
+       [
+        1108,
+        1171
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w1",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 300,
+      "buys": [
+       [
+        321,
+        384
+       ],
+       [
+        808,
+        871
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w2",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 600,
+      "buys": [
+       [
+        21,
+        84
+       ],
+       [
+        508,
+        571
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w3",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 731,
+      "buys": [
+       [
+        -110,
+        -47
+       ],
+       [
+        377,
+        440
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w4",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 731,
+      "buys": [
+       [
+        -110,
+        -47
+       ],
+       [
+        377,
+        440
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w5",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 731,
+      "buys": [
+       [
+        -110,
+        -47
+       ],
+       [
+        377,
+        440
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    },
+    {
+     "name": "w6",
+     "kind": "eval",
+     "value": {
+      "scrollH": 1233,
+      "clientH": 502,
+      "scrollTop": 731,
+      "buys": [
+       [
+        -110,
+        -47
+       ],
+       [
+        377,
+        440
+       ]
+      ],
+      "ih": 568,
+      "ok": false
+     }
+    }
+   ],
+   "load_ms": 3824
+  },
+  {
+   "name": "fix_b222_up_fs",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=120",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "INSUFFICIENT BALANCE $150.00",
+       "disabled": true
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 100× $100.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:09",
+       "$120.00",
+       "$0.00",
+       "89.4 FM\nREADY TO PLAY",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 4747
+  },
+  {
+   "name": "fix_b222_up_super",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=150",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=150:1577:25900\n    at tO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "BUY 150× $150.00",
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 150× $150.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY SUPER FREE SPINS Buy entry into 10 FREE SPINS for 150× your bet, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your bet. $150.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$150.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$150.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:10",
+       "$150.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY SUPER FREE SPINS Buy entry into 10 FREE SPINS for 150× your bet, at 96.09% RTP. The Relay meter opens at 4, so every collection is already ×2 from the first spin. Maximum win: 10,000× your bet. $150.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:SUPERBONUS"
+      ],
+      "balance": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:SUPERBONUS"
+      ],
+      "balance": 0
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 4306
+  },
+  {
+   "name": "fix_b222_down_fs",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=120",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": [
+      {
+       "tag": "STUDIO / 01",
+       "buy": "BUY 100× $100.00",
+       "disabled": false
+      },
+      {
+       "tag": "ROOFTOP / 02",
+       "buy": "INSUFFICIENT BALANCE $150.00",
+       "disabled": true
+      }
+     ]
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 100× $100.00"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "price_before_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "price_after_key",
+     "kind": "eval",
+     "value": {
+      "price": "$100.00",
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:10",
+       "$120.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "confirm_after_keys",
+     "kind": "text",
+     "value": "× BUY FREE SPINS Buy direct entry into 10 FREE SPINS for 100× your bet, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your bet. $100.00 CONFIRM"
+    },
+    {
+     "name": "pressed",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20,
+      "ok": true
+     }
+    },
+    {
+     "name": "pressed",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "later",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20
+     }
+    },
+    {
+     "name": "later",
+     "kind": "text",
+     "value": ""
+    }
+   ],
+   "load_ms": 2517
+  },
+  {
+   "name": "fix_r171_keys_social_1440",
+   "size": "1440x900",
+   "query": "replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.l",
+    "warning     at new ph (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&replay=true&game=static-shift&version=31&mode=bonus&event=23745&amount=1000000&currency=XSC&lang=en&social=true:347:42861)\n    at set style (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url="
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "card_present",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "card",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "scrollY": 0,
+      "sh": 900,
+      "ih": 900
+     }
+    },
+    {
+     "name": "card",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 18,
+      "hits": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "card",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "card",
+     "kind": "text",
+     "value": "REPLAY Play Replay Mode Free Spins Base Play 1.00 SC Feature Multiplier 100x Total Play Amount 100.00 SC Final Multiplier 0.7x Total Win 0.70 SC ▶ Start Replay This is a replay of a previous round. No plays will be placed."
+    },
+    {
+     "name": "started",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "reqs": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 22,
+      "hits": []
+     }
+    },
+    {
+     "name": "p00",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p01",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p02",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p03",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p03",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c03_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "p04",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p05",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p06",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p06",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p07",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 23,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p08",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 24,
+      "hits": []
+     }
+    },
+    {
+     "name": "p09",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p09",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c09_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p10",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 22,
+      "hits": []
+     }
+    },
+    {
+     "name": "p11",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 26,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c11_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "p12",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p12",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p13",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p14",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p15",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p15",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c15_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p16",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p17",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c17_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p18",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p18",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p19",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c19_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p20",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p21",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p21",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c21_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p22",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p23",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c23_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p24",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p24",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p25",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c25_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p26",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p27",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p27",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c27_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p28",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p29",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c29_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p30",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p30",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p31",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c31_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p32",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p33",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p33",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "p_c33_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "p34",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p35",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "p_c35_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end_c2_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "end",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "end",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "end",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "end",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kB",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kB",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kB",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kF",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kF",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    },
+    {
+     "name": "kA",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "kA_start_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no button ^start"
+     }
+    },
+    {
+     "name": "kSpace",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "paths": [
+       "/bet/replay/static-shift/31/bonus/23745"
+      ]
+     }
+    },
+    {
+     "name": "kSpace",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 20,
+      "hits": []
+     }
+    }
+   ],
+   "load_ms": 2510
+  },
+  {
+   "name": "fix_keys_idle_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at tO (http://127.0.0.1:49263/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "bet0",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:13",
+       "$1,000.00",
+       "$0.00",
+       "89.4 FM\nREADY TO PLAY",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "up",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:13",
+       "$1,000.00",
+       "$0.00",
+       "$2.00"
+      ]
+     }
+    },
+    {
+     "name": "down",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:13",
+       "$1,000.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "b_open",
+     "kind": "eval",
+     "value": {
+      "buy": true,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "up_in_menu",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "11:13",
+       "$1,000.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "b_close",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "a_open",
+     "kind": "eval",
+     "value": {
+      "buy": false,
+      "auto": true,
+      "ok": true
+     }
+    },
+    {
+     "name": "rules_open",
+     "kind": "text",
+     "value": "× STATIC SHIFT · FIELD GUIDE GAME GUIDE ● MANUAL 1,024 WAYS 10,000× MAX WIN 96.05% BASE RTP THE BASICS SIGNALS FREE SPINS CONTROLS DETAILS 01 / MATCH Match 3 or more reels, starting on the left. 02 / COLLECT Every Relay collects every Signal Pack. 03 / GO LIVE 3 or more Scatters start Free Spins. How to play Static Shift is a 4×5 video slot with 1,024 ways. There are no fixed lines: a symbol counts wherever it lands on a reel. Winning combinations pay left to right on adjacent reels, starting from the leftmost reel, in any position. A combination pays when the same symbol appears on 3 or more "
+    },
+    {
+     "name": "space_plays",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2569
+  },
+  {
+   "name": "fix_buy_then_base",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=120",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=120:1577:25900\n    at tO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "BUY 100× $100.00"
+     }
+    },
+    {
+     "name": "bought",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20
+     }
+    },
+    {
+     "name": "fs_c00_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c01_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c02_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs_c03_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c04_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c05_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c06_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c07_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c08_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c09_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "fs_c10_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c11_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c12_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "fs_c13_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere|appuyez"
+     }
+    },
+    {
+     "name": "after_buy",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "1000000:BONUS"
+      ],
+      "balance": 20.7,
+      "notice": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "step35",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "tap_after_buy",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "1000000:BONUS",
+       "1000000:BASE"
+      ],
+      "balance": 19.7,
+      "notice": false,
+      "ok": true
+     }
+    },
+    {
+     "name": "hold_after_buy",
+     "kind": "eval",
+     "value": {
+      "plays": 3,
+      "ipb": 0,
+      "endRounds": 2,
+      "amounts": [
+       "1000000:BONUS",
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 19,
+      "notice": false,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2920
+  },
+  {
+   "name": "fix_confirm_social_1440",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=XG"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "intro_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10×",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% ·",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "menu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "menu",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST CHOOSE YOUR FEATURE ● ON AIR PLAY AMOUNT 1,000,000.00 GC 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections TOTAL MULTIPLIER 100× PLAY 100× 100,000,000.00 GC 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 TOTAL MULTIPLIER 150× PLAY 150× 150,000,000.00 GC RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    },
+    {
+     "name": "pick",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "text": "PLAY 100× 100,000,000.00 GC"
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "eval",
+     "value": {
+      "btn": [
+       530,
+       586
+      ],
+      "price": [
+       471,
+       502
+      ],
+      "ih": 900,
+      "ok": true
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "scan",
+     "value": {
+      "verdict": "PASS",
+      "social": true,
+      "pixiTexts": 14,
+      "hits": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "confirm",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "confirm",
+     "kind": "text",
+     "value": "× FREE SPINS Enter 10 FREE SPINS directly for 100× your amount, at 96.07% RTP. Every Relay that lands takes every Signal Pack on the board, and at 4, 8 and 12 Relays 10 spins are added and the collect multiplier rises. Maximum win: 10,000× your amount. 100,000,000.00 GC CONFIRM"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "fix_b222_zero",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=0",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1720:5269)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1720:5295)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1720:5316)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1577:25900\n    at tO (http://127.0",
+    "warning     at Object.draw (http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1720:6437)\n    at http://127.0.0.1:49263/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=0:1577:25900\n    at tO (http://127.0"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "space",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "space",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "space",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "space",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "auto",
+     "kind": "text",
+     "value": "× AUTO SPINS NUMBER OF ROUNDS 10 25 50 75 100 250 500 1000 ∞ ADVANCED START AUTOPLAY"
+    },
+    {
+     "name": "auto_start_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 589.5,
+      "text": "START AUTOPLAY"
+     }
+    },
+    {
+     "name": "auto_start",
+     "kind": "eval",
+     "value": {
+      "plays": 0,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [],
+      "balance": 0,
+      "ok": true
+     }
+    },
+    {
+     "name": "auto_start",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_start",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_start",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "buy",
+     "kind": "eval",
+     "value": {
+      "cards": [
+       {
+        "sup": false,
+        "dis": true
+       },
+       {
+        "sup": true,
+        "dis": true
+       }
+      ],
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}

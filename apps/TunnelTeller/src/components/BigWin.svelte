@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stateUrlDerived } from 'state-shared';
 	import PaintedPlate from './PaintedPlate.svelte';
 	/**
 	 * The big-win screen (BIG / SUPER / MEGA / EPIC), as the reference stages it: it opens on a
@@ -26,11 +27,12 @@
 	import { bookEventAmountToCountUpString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { fx, bigWinSkip, pressBigWinSkip } from '../game/stateFx.svelte';
-	import { clock, keyed, progress } from '../game/clock.svelte';
+	import { clock, keyed } from '../game/clock.svelte';
 	import { presentationTiers, bigWinTime } from '../game/winLevelMap';
-	import { tierFx, tierNow, bigWinShake, bigWinScrim, fountain, glints, exitProgress } from '../game/bigWinFx';
+	import { tierFx, tierNow, bigWinShake, bigWinScrim, fountain, glints, exitStep, exitPos, exitRead, EXIT_GONE, EXIT_PLATE, EXIT_RAYS } from '../game/bigWinFx';
+	import { beatAt, beatPos, onBeat, burstKey, drawnTable, drawnCycle } from '../game/drawnTime';
 	import { GREY } from '../game/constants';
-	import { NUMBER_FONT, GAME_FONT } from '../game/fonts';
+	import { NUMBER_FONT, TITLE_FONT, spacingFor } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
 	import BoardScrim from './BoardScrim.svelte';
 	import { ink, fitInk } from '../game/inkCentre';
@@ -75,21 +77,47 @@
 		const f = tierFx(level);
 		return portrait && f.rays2 > 0 ? { ...f, rays: f.rays * 0.88, rays2: f.rays2 * 0.85 } : f;
 	});
-	/** the plate punching in at each tier's start */
-	const punch = $derived(keyed([[0, 0.35], [0.16, 1.14], [0.3, 0.96], [0.42, 1.02], [0.52, 1]], age));
-	/** the white at each tier's start (the first one carries on from the BONUS end flash) */
+	/**
+	 * 12-14, hand-drawn pass: each tier arrives as drawings counted from its own age. Two white frames (the
+	 * impact), then the plate is already most of the way in and overshoots on twos; the rays behind it turn a
+	 * small step every third frame, the wheel steps round on twos, and nothing fades: things arrive and leave on a cut.
+	 */
+	const twos = $derived(onBeat(age, 2));
+	/** the plate punching in at each tier's start (on twos) */
+	const punch = $derived(keyed([[0, 0.35], [0.16, 1.14], [0.3, 0.96], [0.42, 1.02], [0.52, 1]], twos));
+	/** the white at each tier's start: two frames of paper, then a cut. 12-21: the first tier after a BONUS used to
+	 *  hold it one frame longer, carrying on from the BONUS end white; that white is now the drawn burst (below),
+	 *  so every tier gets the same two frames */
 	const flash = $derived.by(() => {
 		if (!presentation || !win) return 0;
-		if (presentation.index === 0 && win.fromFlash && win.skippedAt === undefined) return keyed([[0, 0.95], [0.35, 0]], age);
-		return keyed([[0, 0], [0.06, 0.85], [0.36, 0]], age);
+		return beatAt(age, 1) < 2 ? 1 : 0;
 	});
-	const leaving = $derived(exitProgress(win, now));
-	/** the exit: a wind-up, the plate punches small, then drops off the bottom turning a little */
-	const drop = $derived(Math.max(0, (leaving - 0.38) / 0.62) ** 2);
-	const exitScale = $derived(keyed([[0, 1], [0.16, 1.08], [0.38, 0.62], [1, 0.5]], leaving));
-	const exitAlpha = $derived(leaving < 0.82 ? 1 : 1 - (leaving - 0.82) / 0.18);
+	/** the exit, drawing by drawing (bigWinFx EXIT_PLATE): a wind-up, the plate punches small and the rays are
+	 *  pulled in behind it, then it drops out of the bottom of the picture turning a little */
+	const exitAt = $derived(exitStep(win, now));
+	const gone = $derived(exitAt >= EXIT_GONE);
+	// 12-16: size and drop glide between the exit drawings' values every frame (exitPos); the cuts stay on exitAt
+	const exitP = $derived(exitPos(win, now));
+	const exitPlate = $derived(
+		exitAt < 0 ? { scale: 1, drop: 0 } : { scale: exitRead(EXIT_PLATE, exitP, 'scale'), drop: exitRead(EXIT_PLATE, exitP, 'drop') },
+	);
+	const exitRays = $derived(exitAt < 0 ? 1 : drawnTable(EXIT_RAYS, (exitP * 2) / 24, 2, 0));
+	/** how far down (plate units) takes the whole plate, turned, past the bottom edge of the canvas */
+	const dropFull = $derived((canvas.height / 2 + 0.03 * main.height * main.scale) / (main.scale * fit) + 320 * 0.6);
 	const shake = $derived(bigWinShake(win, now, canvas));
-	const scrim = $derived(bigWinScrim(win, now) * (1 - leaving));
+	const scrim = $derived(bigWinScrim(win, now));
+	/** 12-14 (Stone: draw the boil): the burst is four drawings of the same burst traced again, one every third
+	 *  frame, so its lines live; it still turns its small step with each drawing.
+	 *  The rays turn as drawings, not as a motor: a small step every third frame (the same average speed as
+	 *  before), the outer ring the other way; a pose swapped whole every drawing would flash red and gold
+	 *  across a third of the screen, so the step stays well inside one ray's width. Counted on the screen's
+	 *  own clock so a new tier does not snap them back. The wheel steps round on twos. */
+	// 12-16: the drawing of the burst still changes every third frame (rayStep); its turn and the ring's run every frame
+	const rayStep = $derived(beatAt(t, 3));
+	const rayTurn = $derived((beatPos(t, 3) * look.spin * 3) / 24);
+	const ringTurn = $derived((-beatPos(t, 3) * look.spin * 0.6 * 3) / 24);
+	const ringSize = $derived(drawnCycle([0.97, 1], t, 6));
+	const wheelTurn = $derived(twos * 1.6 + Math.max(0, 0.6 - twos) * 6);
 	const nuggets = $derived(fountain(win, now));
 	const sparkles = $derived(win ? glints(level, t) : []);
 
@@ -118,12 +146,12 @@
 	 *  and a hard ink offset (the press's second impression), no gradient */
 	const DROP = { distance: 7, angle: Math.PI * 0.32 };
 	const titleStyle = $derived({
-		fontFamily: GAME_FONT,
+		fontFamily: TITLE_FONT,
 		fontWeight: '800' as const,
 		fontSize: 92,
 		fill: lay.titleOnRibbon ? GREY.paper : GREY.light,
 		stroke: { color: GREY.ink, width: 11, join: 'round' as const },
-		letterSpacing: 4,
+		letterSpacing: spacingFor(stateUrlDerived.lang(), 4),
 		dropShadow: { color: GREY.ink, alpha: 1, blur: 0, distance: DROP.distance, angle: DROP.angle },
 	});
 	const amountStyle = { fontFamily: NUMBER_FONT, fontSize: 118, fill: GREY.ink, stroke: { color: GREY.paper, width: 7, join: 'round' as const } };
@@ -180,24 +208,24 @@
 		<MainContainer>
 			<Container x={main.width / 2} y={main.height * 0.47} scale={fit}>
 				<!-- the painted ray burst (and from MEGA a larger one turning the other way) and the wheel -->
-				<Container scale={1 - 0.5 * leaving} alpha={Math.max(0, 1 - leaving * 1.6)}>
-					<Sprite key="ttBgHalo" anchor={0.5} width={(look.rays2 || 1) * (0.97 + 0.03 * Math.sin(t * 5))} height={(look.rays2 || 1) * (0.97 + 0.03 * Math.sin(t * 5))} rotation={-t * look.spin * 0.6} tint={look.rays2Tint} alpha={0.95} visible={look.rays2 > 0} />
-					<Sprite key="ttBurst" anchor={0.5} width={look.rays * (0.92 + 0.08 * punch)} height={look.rays * (0.92 + 0.08 * punch)} rotation={t * look.spin} tint={look.rayTint} />
-					<Sprite key="ttObjWheel" anchor={0.5} y={-40} width={look.rays * 0.8} height={look.rays * 0.8} alpha={0.9} rotation={t * 1.6 + Math.max(0, 0.6 - age) * 6} />
+				<Container scale={exitRays || 1} visible={exitRays > 0}>
+					<Sprite key="ttBgHalo" anchor={0.5} width={(look.rays2 || 1) * ringSize} height={(look.rays2 || 1) * ringSize} rotation={ringTurn} tint={look.rays2Tint} visible={look.rays2 > 0} />
+					<Sprite key={burstKey(rayStep)} anchor={0.5} width={look.rays * (0.92 + 0.08 * punch)} height={look.rays * (0.92 + 0.08 * punch)} rotation={rayTurn} tint={look.rayTint} />
+					<Sprite key="ttObjWheel" anchor={0.5} y={-40} width={look.rays * 0.8} height={look.rays * 0.8} rotation={wheelTurn} />
 				</Container>
 				<!-- the fountain: thrown up from behind the plate, falling past it (never over a figure) -->
-				<Container y={110} alpha={1 - leaving}>
+				<Container y={110} visible={!gone}>
 					{#each nuggets as n (n.id)}
-						<Sprite key={n.key} anchor={0.5} x={n.x} y={n.y} rotation={n.rot} scale={{ x: n.sx, y: n.sy }} />
+						<Sprite key={n.key} anchor={0.5} x={n.x} y={n.y} rotation={n.rot} scale={n.s} />
 					{/each}
 				</Container>
-				<Container y={drop * ((main.height * 0.8) / fit)} scale={exitScale} rotation={0.14 * drop} alpha={exitAlpha}>
+				<Container y={exitPlate.drop * dropFull} scale={exitPlate.scale} rotation={0.14 * exitPlate.drop} visible={exitAt < EXIT_PLATE.length}>
 					<Container scale={punch}>
 						<Sprite key={presentation.tier.art} anchor={0.5} width={PLATE_W} height={PLATE_H} />
 						<Text anchor={0.5} x={titleInk.x} y={titleInk.y} scale={titleInk.k} text={title} style={titleStyle} />
 					</Container>
 					<!-- the figure pops around its own ink centre, riding the plate's punch (never larger than its plate) -->
-					<Container y={lay.amount.y * punch} scale={keyed([[0, 1.25], [0.2, 1]], age) * Math.min(1, punch)}>
+					<Container y={lay.amount.y * punch} scale={keyed([[0, 1.25], [0.2, 1]], twos) * Math.min(1, punch)}>
 						<!-- always mounted (a conditional child would be appended over the figure); empty off EPIC -->
 						<!-- EPIC's figure on the painted cream ticket (12-03: was a code-drawn paper rect with an ink stroke) -->
 						<PaintedPlate key="ttUiTicket" centred width={amountInk.w + 96} height={amountInk.h + 56} border={0.5} visible={!!lay.amountPlate} />
@@ -212,9 +240,9 @@
 					</Container>
 				</Container>
 				<!-- glints twinkling round the plate's rim -->
-				<Container alpha={Math.max(0, 1 - leaving * 2)}>
+				<Container visible={exitAt < 2}>
 					{#each sparkles as g (g.i)}
-						<Sprite key={g.key} anchor={0.5} x={g.x} y={g.y} rotation={g.rot} scale={(g.key === 'ttBgGlint1' ? 0.55 : 0.72) * g.s} alpha={g.s} />
+						<Sprite key={g.key} anchor={0.5} x={g.x} y={g.y} rotation={g.rot} scale={(g.key === 'ttBgGlint1' ? 0.55 : 0.72) * (g.s || 1)} visible={g.s > 0} />
 					{/each}
 				</Container>
 			</Container>
@@ -225,7 +253,26 @@
 	{/if}
 {/if}
 
-<!-- the BONUS end flash on its own (no big win after it, or before the big win starts) -->
+<!-- the BONUS end flash on its own (no big win after it, or before the big win starts).
+     12-21 (front v38, Stone 「可以修」): it was a flat paper fill faded up over 0.25 s and then held, so the screen
+     stood blank paper for ~0.36 s before the big win cut in (filmed: 70.82-71.18 s of book 1 at 1024x768, v37 the
+     same). The reference (彩虹寶庫 clip 06, 4.83-5.37 s) never holds a flat white: a light blooms from the middle
+     and the plate comes out of it. Now the light is drawn: the painted burst (the four traced ttBurst drawings,
+     boiling on twos) blooms out of the spot where the plate will stand, to the plate's own ray size (it becomes
+     the rays behind the plate), and the woodcut halo (ttBgHalo) is thrown outward round it, turning the other way.
+     Both are held to the scale the big win already draws them at (a first try blew the 385 px burst up to fill
+     the screen, 5x and more: its ink went soft). The big win's own impact frames (`flash` above) cut in on top.
+     Same TIMING.bonus.endFlash / endFlashOut; with no big win the burst is pulled back in on twos and the halo is
+     cut, as the FxLayer bursts leave (an alpha fade left the rays ghosting over the board). -->
 {#if fx.flash && !win}
-	<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={keyed([[0, 0], [0.55, 0.95], [1, 0.95]], progress(now, fx.flash.start, fx.flash.end)) * (fx.flash.fadeOut ? 1 - progress(now, fx.flash.end, fx.flash.end + 350) : 1)} />
+	{@const ft = Math.max(0, now - fx.flash.start) / 1000}
+	{@const out = fx.flash.fadeOut ? Math.max(0, now - fx.flash.end) / 1000 : -1}
+	{@const burst = 600 * drawnTable([0.14, 0.42, 0.78, 0.98, 1.04, 1.08], ft, 2) * (out < 0 ? 1 : drawnTable([1, 0.72, 0.44, 0.2], out, 2, 0))}
+	{@const halo = 1146 * drawnTable([0, 0.34, 0.62, 0.86, 1.06, 1.22, 1.34], ft, 2)}
+	<MainContainer>
+		<Container x={main.width / 2} y={main.height * 0.47} scale={fit}>
+			<Sprite key="ttBgHalo" anchor={0.5} width={halo} height={halo} rotation={-0.03 * beatPos(ft, 2)} visible={halo > 0 && (out < 0 || beatAt(out, 2) < 1)} />
+			<Sprite key={burstKey(beatAt(ft, 2))} anchor={0.5} width={burst} height={burst} rotation={0.05 * beatPos(ft, 2)} tint={0xf3e4c6} visible={burst > 0} />
+		</Container>
+	</MainContainer>
 {/if}

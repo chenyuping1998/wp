@@ -5,7 +5,7 @@
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
 	import { GAME_BET_MODE_META } from '../../game/betModeMeta';
-	import { MODE_NAMES, modeName } from '../../game/socialTerms';
+	import { modeLabel as modeName } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
 
 	// Replay start card.
@@ -66,8 +66,10 @@
 	const MODE_LABELS: Record<string, string> = {
 		BASE: social ? 'Base Game' : gameText('replayBaseGame'),
 		ANTE: modeName('ANTE'),
-		BUY_FG: MODE_NAMES.BUY_FG,
-		BUY_BONUS: MODE_NAMES.BUY_BONUS,
+		BUY_FG: modeName('BUY_FG'),
+		BUY_BONUS: modeName('BUY_BONUS'),
+		// 12-07: the deluxe buy (250x) was missing here and the replay card read the raw key BUY_FG_DELUXE
+		BUY_FG_DELUXE: modeName('BUY_FG_DELUXE'),
 	};
 
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
@@ -176,10 +178,10 @@
 		padding: 1.25rem;
 		border-radius: 14px;
 		/* the game's screenprint plate: paper on a hard ink rim, red offset print */
-		background: #e6e6e6;
-		border: 3px solid #1a1a1a;
-		box-shadow: 6px 6px 0 #727272;
-		color: #1a1a1a;
+		background: #fbf8f0;
+		border: 3px solid #1d2f4f;
+		box-shadow: 6px 6px 0 #1f8a8c;
+		color: #1d2f4f;
 		font-family: var(--gb-body-font, sans-serif);
 		text-align: center;
 	}
@@ -188,8 +190,8 @@
 		display: inline-block;
 		padding: 0.2rem 0.7rem;
 		border-radius: 999px;
-		background: #484848;
-		color: #e6e6e6;
+		background: #34507a;
+		color: #fbf8f0;
 		font-weight: 800;
 		font-size: 0.7rem;
 		letter-spacing: 0.08em;
@@ -207,7 +209,7 @@
 		padding: 0.85rem;
 		border-radius: 10px;
 		background: rgba(28, 28, 28, 0.06);
-		border: 2px solid #1a1a1a;
+		border: 2px solid #1d2f4f;
 		text-align: left;
 	}
 
@@ -243,10 +245,10 @@
 	}
 
 	.accent {
-		color: #727272;
+		color: #1f8a8c;
 	}
 	.win {
-		color: #484848;
+		color: #34507a;
 	}
 	.big {
 		font-size: 1.05rem;
@@ -259,10 +261,10 @@
 		padding: 0.8rem 1rem;
 		border: none;
 		border-radius: 10px;
-		background: #727272;
-		color: #e6e6e6;
-		border: 3px solid #1a1a1a;
-		box-shadow: 4px 4px 0 #1a1a1a;
+		background: #1f8a8c;
+		color: #fbf8f0;
+		border: 3px solid #1d2f4f;
+		box-shadow: 4px 4px 0 #1d2f4f;
 		font-family: var(--gb-display-font, sans-serif);
 		font-size: 1.05rem;
 		font-weight: 700;
@@ -287,19 +289,17 @@
 	   popout, where the stacked card ran 328px tall in a 195px box and Start
 	   Replay sat below the fold. The six rows go into two columns of three (cost
 	   group | win group), the badge and footnote drop, and everything tightens,
-	   so the whole card and its button fit without scrolling. */
-	@media (max-height: 420px) and (orientation: landscape) {
+	   so the whole card and its button fit without scrolling.
+	   12-06 (Tunnel Teller round 3, ported): up to 560px tall, not 420 - the painted 30px frame made the stacked card
+	   ~485px, so at 1000x452 Start Replay sat below the fold (button bottom 470 of 452); the frame thins to 18px here. */
+	@media (max-height: 560px) and (orientation: landscape) {
 		.replay-backdrop {
 			padding: 0.5rem;
 		}
 		.replay-card {
 			width: min(34rem, 100%);
 			padding: 0.6rem 0.8rem;
-			box-shadow: 4px 4px 0 #727272;
-		}
-		.replay-badge,
-		.replay-foot {
-			display: none;
+			box-shadow: 4px 4px 0 #1f8a8c;
 		}
 		h2 {
 			margin: 0 0 0.4rem;
@@ -331,7 +331,7 @@
 			margin-top: 0.45rem;
 			padding: 0.4rem 0.8rem;
 			font-size: 0.85rem;
-			box-shadow: 3px 3px 0 #1a1a1a;
+			box-shadow: 3px 3px 0 #1d2f4f;
 		}
 	}
 
@@ -347,14 +347,27 @@
 	.replay-start {
 		border: 10px solid transparent !important;
 		border-width: 10px 22px !important;
-		border-image: var(--tt-btn) 70 110 fill / 10px 22px stretch !important;
+		border-image: var(--tt-btn) 81 110 fill / 12px 22px stretch !important;
 		background: none !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
-		color: #f2e6c8 !important;
+		color: #fbf8f0 !important;
 	}
 	.replay-start:hover {
 		border-image-source: var(--tt-btn-hover) !important;
 		filter: none !important;
+	}
+	/* the badge and the "no bets will be placed" line stay wherever they fit; only the 400x225 popout drops them */
+	@media (max-height: 420px) and (orientation: landscape) {
+		.replay-badge,
+		.replay-foot {
+			display: none;
+		}
+	}
+	@media (max-height: 560px) and (orientation: landscape) {
+		.replay-card {
+			border-width: 18px !important;
+			border-image-width: 18px !important;
+		}
 	}
 </style>

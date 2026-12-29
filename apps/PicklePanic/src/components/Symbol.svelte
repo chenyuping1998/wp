@@ -17,7 +17,8 @@
 	import { everyFrame } from '../game/frameLoop';
 	import { stateBet } from 'state-shared';
 	import { untrack } from 'svelte';
-	import { FRAME_ACTS, LAND_ACTS, actOf, startAct, clearAct as clearActClock, frameActAt, frameActPop } from '../game/symbolFrameAct';
+	import { FRAME_ACTS, LAND_ACTS, actOf, startAct, clearAct as clearActClock, frameActAt, frameActPop, frameActMs, WIN_ONLY_ACTS } from '../game/symbolFrameAct';
+	import { winReplay } from '../game/winReplayClock';
 	import { liveActCells } from '../game/frameActLive.svelte';
 	import { stateXstateDerived } from '../game/stateXstate';
 
@@ -108,6 +109,7 @@
 	const ownCell = {};
 	const cell = $derived(props.cell ?? ownCell);
 	const hasAct = $derived(isSprite && props.rawSymbol.name in FRAME_ACTS);
+	const hasIdleAct = $derived(hasAct && !WIN_ONLY_ACTS.has(props.rawSymbol.name));
 	// S / W / P play the act as they land. Not P in the free game: there the Cooks collect the jars right after the
 	// reels stop, the collection lifts a copy of each jar off the board (banditCollect, below) and 46 of 133 jar
 	// landing acts filmed in a bonus on 11-19 were cut mid-lid by it. Those jars keep the part-layer landing squash.
@@ -153,10 +155,12 @@
 	});
 	// the fidget: play the act once, then hand the turn back to the scheduler
 	$effect(() => {
-		if (!(fidgeting && hasAct)) return;
+		if (!(fidgeting && hasIdleAct)) return;
 		// only on a board at rest between rounds: the scheduler can pick a cell in the moment after Spin is pressed,
 		// while the reel winds up with its symbols still 'static' (filmed 11-19: drawing 2 cut by the spin)
-		if (!stateXstateDerived.isIdle()) {
+		// and only when it can finish before the idle win-line replay next lights the board (game/winReplayClock.ts,
+		// ported from Static Shift 12-06): the replay re-wins the cells every 2.7 s and cut acts mid-drawing
+		if (!stateXstateDerived.isIdle() || untrack(() => performance.now() + frameActMs(props.rawSymbol.name, stateBet.isTurbo) + 34 > winReplay.nextShowAt)) {
 			fidgetDone(idleId);
 			return;
 		}
@@ -224,7 +228,7 @@
 		<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="win" {oncomplete} flat={hasAct} {actKey} {actPop}/>
 	{:else if isSprite && props.state === 'land' && !landsWithAct}
 		<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="land" impact={props.impact} {oncomplete}/>
-	{:else if fidgeting && !hasAct}
+	{:else if fidgeting && !hasIdleAct}
 		{#key idleId}
 			<LayeredSymbol {symbolInfo} symbolName={props.rawSymbol.name} mode="idle" oncomplete={() => fidgetDone(idleId)} />
 		{/key}

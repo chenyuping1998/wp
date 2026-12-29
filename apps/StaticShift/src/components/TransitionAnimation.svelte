@@ -2,7 +2,7 @@
  import {onMount} from 'svelte';
  import {Container,Graphics,Text} from 'pixi-svelte';
  import {getContext} from '../game/context';
- import {GAME_FONT} from '../game/fonts';
+ import {GAME_FONT, spaced } from '../game/fonts';
  import {gameText} from '../game/i18nText';
  type Props={oncomplete:()=>void;oncover?:()=>void};const props:Props=$props();const c=getContext();
  const size=$derived(c.stateLayoutDerived.canvasSizes());let t=$state(0);let covered=false;
@@ -14,5 +14,5 @@ const drawWorld=(g: import('pixi.js').Graphics)=>{g.clear();const bands=24,h=siz
 <!-- Broadcast interference wipes horizontally, solid before scene/cast swap. -->
 <Container>
  <Graphics draw={drawWorld} />
- {#if amount>.98}<Text anchor={0.5} x={size.width/2} y={size.height/2} text={gameText('ssTuningIn')} style={{fontFamily:GAME_FONT,fontSize:Math.min(60,size.width*.08),fill:0xb8d080,letterSpacing:7}}/>{/if}
+ {#if amount>.98}<Text anchor={0.5} x={size.width/2} y={size.height/2} text={gameText('ssTuningIn')} style={{fontFamily:GAME_FONT,fontSize:Math.min(60,size.width*.08),fill:0xb8d080,letterSpacing: spaced(7)}}/>{/if}
 </Container>

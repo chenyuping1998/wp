@@ -1,0 +1,4 @@
+{
+ "stub": "dist/yachtparty-playtest",
+ "feedback_args": "--turbo .7913,.9322 --plus .6613,.8967 --minus .54,.8967 --buy .2167,.8967"
+}

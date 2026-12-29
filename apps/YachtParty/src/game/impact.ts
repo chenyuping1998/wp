@@ -7,19 +7,20 @@ import { keyed } from './clock.svelte';
  * The housing taking a hit (polish 2026-12-04, after Sumo Monkey's frame kick and Wild Alchemy's reel
  * dust). Every reel stop knocks the whole base housing - frame and reels together, never the symbols
  * against the frame - a few px down and lets it settle, and a puff of grit comes off that reel's floor
- * (ReelDust.svelte). Bigger hits: dynamite landing, the spark reaching its cell, the BONUS trigger;
- * on the BONUS board, the coins landing (small) and a key / the vault opening (big, one a round).
+ * (ReelDust.svelte). Bigger hits: a scatter landing, the host's card reaching its cell, the feature
+ * trigger; on the BONUS board, a guest dropping into a seat (small) and a booth opening (big).
  *
  * Pure presentation inside the existing beats: nothing here waits or is waited on. The kick is one
- * sided (down, then back, never above its rest): the portrait cast is clipped at the housing's top
- * edge and the teller stands a few px above the BONUS board, so the housing never rises into them.
+ * sided (down, then back, never above its rest): the portrait cast is clipped at the top edge
+ * of the housing (or the BONUS board) and goes down with it (Game.svelte castKick), so no gap opens under them.
  */
 export const KICK = {
 	reelStop: 1,
-	dynamite: 1.6,
-	/** the third dynamite down (the trigger's own landing) */
-	dynamiteThird: 2.1,
-	sparkHit: 2.2,
+	scatter: 1.6,
+	/** the third scatter of a kind down (the trigger's own landing) */
+	scatterThird: 2.1,
+	/** the host's flying card reaching its cell */
+	cardHit: 2.2,
 	trigger: 2.6,
 	bonusCoin: 0.6,
 	bonusOpen: 2.2,
@@ -85,7 +86,7 @@ export const ENTRY = {
 	/** the fall from above the window, then the rebound */
 	fall: 0.26,
 	settle: 0.16,
-	/** the miner's small nod as the reels come down */
+	/** the host's small nod as the reels come down */
 	castAt: 0.35,
 };
 /** when reel `reel` lands, seconds from START */

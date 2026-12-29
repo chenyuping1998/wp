@@ -1,12 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { base } from '$app/paths';
 
 	// Reuse the shared modals for everything except the pay table / game rules,
 	// which we override locally with WildParty-specific content.
-	import ModalError from 'components-ui-html/src/components/ModalError.svelte';
+	// 12-28 self-check: plain words and a way on, instead of the raw error in a box that cannot be closed (local copy)
+	import ModalError from './ModalError.svelte';
 	// bar v3: the amount list opens as a panel beside the BET box
 	import InlineBetMenu from './InlineBetMenu.svelte';
-	import ModalBuyBonusConfirm from 'components-ui-html/src/components/ModalBuyBonusConfirm.svelte';
+	// 12-17 self-check [222]／A14: re-prices the buy on CONFIRM and shows the amount (local copy)
+	import ModalBuyBonusConfirm from './ModalBuyBonusConfirm.svelte';
 	import ModalAutoSpin from 'components-ui-html/src/components/ModalAutoSpin.svelte';
 	import ModalAutoSpinMessage from 'components-ui-html/src/components/ModalAutoSpinMessage.svelte';
 	// Plain notifications — the insufficient-balance notice the bet button
@@ -26,6 +29,19 @@
 	};
 
 	const props: Props = $props();
+
+	// 2026-12-09 (Stone 「面板＋背景都改」, Sumo Monkey's painted panels): every HTML panel hangs in the studio rack's
+	// steel (static/assets/sprites/ssPanel/panel_frame.webp, design/build_panel_frame_1209.py). An ABSOLUTE URL in a
+	// custom property: a relative url() can resolve against the external stylesheet under _app/ and 404 on the
+	// platform's deep sub-path (house-rules D9). Fetched at start, so an early panel is not drawn without its frame.
+	if (typeof document !== 'undefined') {
+		const url = new URL(`${base}/assets/sprites/ssPanel/panel_frame.webp`, document.baseURI).href;
+		new Image().src = url;
+		document.documentElement.style.setProperty('--ss-frame', `url('${url}')`);
+		const close = new URL(`${base}/assets/sprites/staticShiftIcons/menuExit.png`, document.baseURI).href;
+		new Image().src = close;
+		document.documentElement.style.setProperty('--ss-close', `url('${close}')`);
+	}
 </script>
 
 <ModalError />
@@ -713,13 +729,36 @@
 		box-shadow: 3px 3px 0 #15191f !important;
 	}
 
+	/* 12-28 (house-rules B18, as Sold to the Swan): the studio's own drawn cross on a paper knob, not a system font's "x".
+	   Hover turns the knob amber, like every knob on the bar. */
 	:global(html[data-ui-skin='platform'] .close-button) {
-		color: #e6dcc2 !important;
+		position: relative !important;
+		box-sizing: border-box !important;
+		width: 2.75rem !important;
+		height: 2.75rem !important;
+		margin: 0.6rem !important;
+		padding: 0 !important;
+		font-size: 0 !important;
+		border: 3px solid #15191f !important;
+		border-radius: 50% !important;
+		background: #e5e2d6 !important;
+		transition: background-color 0.14s ease, transform 0.1s ease !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .close-button::before) {
+		content: '';
+		position: absolute;
+		inset: 14%;
+		background: var(--ss-close) center / contain no-repeat;
 	}
 
 	:global(html[data-ui-skin='platform'] .close-button:hover) {
-		color: #e7aa53 !important;
+		background: #e7aa53 !important;
 		text-shadow: none !important;
+	}
+
+	:global(html[data-ui-skin='platform'] .close-button:active) {
+		transform: scale(0.94);
 	}
 
 	:global(html[data-ui-skin='platform'] .pop-up-wrap h1),
@@ -932,14 +971,10 @@
 	}
 
 
-	/* The shared Popup renders its children twice: once inside the overlay and
-	   once in a bare <div> just before it, in normal flow under the canvas.
-	   Focus or a click landing in that copy scrolls the page and drags it into
-	   view. Hidden here for this game only (display:none also drops it from
-	   the tab order); the shared component is left for a separate decision. */
-	:global(div:has(+ .pop-up-wrap)) {
-		display: none !important;
-	}
+	/* (2026-12-09) A rule here hid `div:has(+ .pop-up-wrap)`: the shared Popup used to render its children a second
+	   time in a bare <div> just before the overlay. Popup stopped doing that on 12-06 (iPhone 12 memory), and the
+	   element before the overlay became the game's own canvas box: every panel opened over a blank sheet. Removed; the
+	   game now stays in view, dimmed, behind a panel. */
 
 	/* ── PAPER DIALOGS (Static Shift, 2026-10-20) ─────────────────────────────
 	   Bet menu, Auto Spin, Settings and the small message dialogs were a slate
@@ -1043,4 +1078,66 @@
 		cursor: pointer;
 	}
 
+	/* ══ 12-09 PAINTED PANELS ════════════════════════════════════════════════════
+	   Stone 「面板＋背景都改」: every panel (buy menu, buy confirm, pay table, rules, the bet list and the shared
+	   settings / auto spin / notices) hangs in the studio rack's hatched steel with its screwed corners (Sumo Monkey's
+	   panels hang in its reel housing; passed review 12-03), over the game dimmed rather than blacked out. The edges
+	   repeat (round), the paper is clipped to the inside of the rail. No box-shadow and no filter (12-06: a filter on
+	   a scrolling panel crashed an iPhone 12). Each panel's own paper, type and buttons are untouched. */
+	:global(html .pop-up-wrap .menu),
+	:global(html .pop-up-wrap .wp-paytable),
+	:global(html .pop-up-wrap .wp-rules),
+	:global(html .bet-layer .bet-panel),
+	:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+	:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+		box-sizing: border-box !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: 32px !important;
+		border-image: var(--ss-frame) 59 / 1 / 0 round !important;
+		border-radius: 0 !important;
+		background-clip: padding-box !important;
+		box-shadow: none !important;
+		filter: none !important;
+		transform: none !important;
+	}
+	:global(html .pop-up-wrap .ui-popup-standard-content-wrap:has(.bonuses-wrap)) {
+		border-width: 0 !important;
+		border-image: none !important;
+	}
+	:global(html .bet-layer .bet-panel) {
+		border-width: 22px !important;
+	}
+	@media (max-width: 520px), (max-height: 520px) {
+		:global(html .pop-up-wrap .menu),
+		:global(html .pop-up-wrap .wp-paytable),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+			border-width: 21px !important;
+		}
+		:global(html .bet-layer .bet-panel) {
+			border-width: 16px !important;
+		}
+		/* the buy menu fits a 452px-high page with both BUY buttons above the fold: the rail takes the room its own
+		   padding gave up */
+		:global(html .pop-up-wrap .menu) {
+			padding: 6px 12px 8px !important;
+		}
+	}
+	@media (max-height: 420px) {
+		:global(html .pop-up-wrap .menu),
+		:global(html .pop-up-wrap .wp-paytable),
+		:global(html .pop-up-wrap .wp-rules),
+		:global(html .bet-layer .bet-panel),
+		:global(html .pop-up-wrap .ui-popup-standard-content-wrap),
+		:global(html[data-ui-skin='platform'] .pop-up-wrap .ui-popup-standard-content-wrap) {
+			border-width: 9px !important;
+		}
+	}
+	/* the game stays in view behind a panel, dimmed, instead of a near-black sheet */
+	:global(html .blur-layer),
+	:global(html[data-ui-skin='platform'] .blur-layer) {
+		background-color: rgba(21, 25, 31, 0.58) !important;
+	}
 </style>

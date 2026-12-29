@@ -1,4 +1,4 @@
-// Audio cue guard for Tunnel Teller.
+// Audio cue guard for Starboard Sweetheart.
 //
 // The sound set does not go through the pixi asset registry: Sound.svelte
 // fetches `${base}/assets/audio/<file>` at runtime from a plain string map, and
@@ -10,12 +10,13 @@
 //
 //   1. every cue the source raises — cue('x'), cue(a ? 'x' : 'y'),
 //      { type: 'soundOnce', name: 'x' }, and the templated families
-//      reel_stop_${…}, dynamite_land_${…}, big_win_${…} expanded to their
+//      reel_stop_${…}, letter_land_${…}, invite_land_${…}, level_up_${…},
+//      guest_collect_${…}, big_win_${…} expanded to their
 //      members — is a key of CUES in Sound.svelte;
-//   2. every cue the game's contract lists (design/INTERIM.md "Sound") is
+//   2. every cue the game's contract lists (the game's SPEC §5 and EVENTS.md, outside this repo) is
 //      raised somewhere and mapped;
 //   3. every file FILES / MUSIC points at exists under static/assets/audio,
-//      and every file in static/assets/audio/tunnel is one of them (no dead
+//      and every file in static/assets/audio/yacht is one of them (no dead
 //      payload);
 //   4. every name Sound.svelte plays itself — play('x'), playLoop('x'),
 //      stopLoop('x'), and CUES' values — is a key of FILES;
@@ -29,12 +30,6 @@ import { fileURLToPath } from 'url';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// INHERITED GATE (Yacht Party scaffold, 2026-12-04). Everything below models
-// the source app's 42-cue contract (dynamite, ore, sack, vault, teller cues) and its static/assets/audio/tunnel set; this game needs its own cue list (SPEC 5).
-// It passed green on the copied files, which says nothing about this game. Rewrite it
-// for this game (design/INHERITED.md), then delete these lines.
-console.error("check_audio: INHERITED gate - still models the source app (the source app's 42-cue contract (dynamite, ore, sack, vault, teller cues) and its static/assets/audio/tunnel set); rewrite it for this game, see design/INHERITED.md");
-process.exit(1);
 const SOUND = path.join(appRoot, 'src/components/Sound.svelte');
 const AUDIO = path.join(appRoot, 'static/assets/audio');
 const SRC = path.join(appRoot, 'src');
@@ -45,23 +40,30 @@ const fail = (message) => {
 	failures++;
 };
 
-// The cue families raised from a template literal, and their members
-// (reels 1-5; one to three dynamite; win levels 2-5 = BIG / SUPER / MEGA / EPIC).
+// The cue families raised from a template literal, and their members (reels 1-5; one to three of a
+// scatter kind, the letter S1 and the invitation S2; the FREE GAME level-ups x2 / x3 / x10; a guest's
+// reply by her tier 1-4; win levels 2-5 = BIG / SUPER / MEGA / EPIC; a ladder dot's place in its group
+// 1-4; the booth's three cards).
 const FAMILIES = {
 	reel_stop_: [1, 2, 3, 4, 5],
-	dynamite_land_: [1, 2, 3],
+	letter_land_: [1, 2, 3],
+	invite_land_: [1, 2, 3],
+	level_up_: [2, 3, 10],
+	guest_collect_: [1, 2, 3, 4],
 	big_win_: [2, 3, 4, 5],
+	dot_light_: [1, 2, 3, 4],
+	booth_card_: [1, 2, 3],
 };
 
-// The contract: every cue named in design/INTERIM.md "Sound".
+// The contract: every moment the game scores (the game's SPEC §5 and EVENTS.md, outside this repo).
 const CONTRACT = [
-	...FAMILIES.reel_stop_.map((n) => `reel_stop_${n}`),
-	...FAMILIES.dynamite_land_.map((n) => `dynamite_land_${n}`),
-	'sack_land', 'ore_land', 'ore_flip', 'sack_forecast', 'fuse_light', 'spark_fly', 'spark_hit', 'line_win',
-	'ore_prize', 'bonus_trigger', 'panel_bonus_in', 'panel_settle_in', 'transition_in', 'transition_out',
-	'upper_out', 'upper_stop', 'key_fly', 'rock_blast', 'coin_drop', 'coin_upgrade', 'sack_collect',
-	'teller_land', 'teller_collect', 'vault_open', 'vault_collect', 'bonus_end_flash', 'max_win',
-	...FAMILIES.big_win_.map((n) => `big_win_${n}`),
+	...Object.entries(FAMILIES).flatMap(([prefix, members]) => members.map((n) => `${prefix}${n}`)),
+	'host_land', 'guest_land', 'scatter_move', 'card_hook', 'card_fly', 'card_hit', 'line_win', 'bonus_trigger',
+	'panel_bonus_in', 'panel_settle_in', 'transition_in', 'transition_out', 'balloons_in', 'balloon_pop',
+	'balloon_end', 'retrigger', 'cork_pop', 'reel_in', 'spotlight', 'fireworks', 'cell_turn', 'spotlight_hold',
+	'collect_multiply', 'collect_land', 'respins_reset', 'bonus_spin', 'seat_drop', 'tower_build', 'tower_pour',
+	'tower_fall', 'booth_collect', 'bonus_end_flash', 'max_win',
+	'respins_last', 'respin_close', 'tease_miss', 'plaque_miss', 'seat_suspense', 'level_charge', 'level_stamp',
 	'ui_press', 'ui_press_spin', 'ui_hover',
 ];
 
@@ -89,7 +91,7 @@ const CUES = pairs(block(/const CUES: Record<string, FileName> = \{([\s\S]*?)\n\
 const MUSIC = [...block(/const MUSIC = \{([\s\S]*?)\n\t\} as const;/, 'the MUSIC map').matchAll(/file:\s*'([^']+)'/g)].map((m) => m[1]);
 if (!FILES.size) fail('FILES parsed as empty');
 if (!CUES.size) fail('CUES parsed as empty');
-if (MUSIC.length !== 2) fail(`MUSIC should hold the two loops (bgm_base, bgm_bonus), found ${MUSIC.length}`);
+if (MUSIC.length !== 3) fail(`MUSIC should hold the three loops (bgm_base, bgm_fg, bgm_bonus), found ${MUSIC.length}`);
 
 // 3. files on disk, and nothing on disk that the maps do not name
 // the scenes' sound beds ride on the MUSIC entries (ambFile, 12-04)
@@ -98,11 +100,12 @@ for (const file of AMB) if (!fs.existsSync(path.join(AUDIO, file))) fail(`ambien
 const named = new Set([...FILES.values(), ...MUSIC, ...AMB]);
 for (const [key, file] of FILES) if (!fs.existsSync(path.join(AUDIO, file))) fail(`FILES.${key} -> assets/audio/${file} does not exist`);
 for (const file of MUSIC) if (!fs.existsSync(path.join(AUDIO, file))) fail(`music assets/audio/${file} does not exist`);
-const shipped = fs.existsSync(path.join(AUDIO, 'tunnel')) ? fs.readdirSync(path.join(AUDIO, 'tunnel')) : [];
-for (const f of shipped) if (!named.has(`tunnel/${f}`)) fail(`static/assets/audio/tunnel/${f} is shipped but no map names it`);
+const shipped = fs.existsSync(path.join(AUDIO, 'yacht')) ? fs.readdirSync(path.join(AUDIO, 'yacht')) : [];
+for (const f of shipped) if (!named.has(`yacht/${f}`)) fail(`static/assets/audio/yacht/${f} is shipped but no map names it`);
 for (const f of fs.existsSync(AUDIO) ? fs.readdirSync(AUDIO) : []) {
-	if (f !== 'tunnel') fail(`static/assets/audio/${f}: only the tunnel/ folder belongs here`);
+	if (f !== 'yacht') fail(`static/assets/audio/${f}: only the yacht/ folder belongs here`);
 }
+for (const file of named) if (!file.startsWith('yacht/')) fail(`Sound.svelte names ${file}: every file lives in yacht/`);
 
 // 4. every name Sound.svelte plays is a file
 for (const [cue, file] of CUES) if (!FILES.has(file)) fail(`CUES.${cue} -> '${file}' is not a key of FILES`);
@@ -183,7 +186,7 @@ for (const [name, where] of raised) if (!CUES.has(name)) fail(`${where} raises c
 
 // 2. the contract
 for (const name of CONTRACT) {
-	if (!raised.has(name)) fail(`contract cue '${name}' (design/INTERIM.md) is never raised by the source`);
+	if (!raised.has(name)) fail(`contract cue '${name}' (SPEC §5) is never raised by the source`);
 	if (!CUES.has(name)) fail(`contract cue '${name}' has no entry in Sound.svelte CUES`);
 }
 const extra = [...CUES.keys()].filter((k) => !raised.has(k));
@@ -193,8 +196,8 @@ if (failures) {
 	console.error(`check_audio: ${failures} problem(s)`);
 	process.exit(1);
 }
-const bytes = shipped.reduce((s, f) => s + fs.statSync(path.join(AUDIO, 'tunnel', f)).size, 0);
+const bytes = shipped.reduce((s, f) => s + fs.statSync(path.join(AUDIO, 'yacht', f)).size, 0);
 console.log(
-	`OK: ${raised.size} cues raised, all mapped; ${FILES.size} effect files + ${MUSIC.length} music loops on disk ` +
+	`OK: ${raised.size} cues raised, all mapped; ${FILES.size} effect files + ${MUSIC.length} music loops + ${AMB.length} ambience beds on disk ` +
 		`(${(bytes / 1e6).toFixed(2)} MB); ${played.size} names played directly`,
 );

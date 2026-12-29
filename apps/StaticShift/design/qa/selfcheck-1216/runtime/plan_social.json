@@ -1,0 +1,3929 @@
+{
+ "pages": [
+  {
+   "name": "reverse",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "r0_clean",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{const app=globalThis.__PIXI_APP__;if(!app)return {ok:false,why:'no __PIXI_APP__'};let T=null;const walk=o=>{if(!T&&typeof o.text==='string'&&o.constructor&&o.constructor.name!=='Object')T=o.constructor;for(const c of o.children||[])walk(c)};walk(app.stage);const t=new T({text:'a pay-anywhere slot',style:{fontSize:30,fill:0xffffff}});t.label='qa-inject';t.x=200;t.y=200;app.stage.addChild(t);window.__qaT=t;return {ok:true,cls:T.name}})()",
+     "wait": 400,
+     "name": "r1_pixi_injected",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{window.__qaT.destroy();return {ok:true}})()",
+     "wait": 400,
+     "name": "r2_pixi_removed",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{const d=document.createElement('div');d.id='qa-dom';d.textContent='Total bet 1.00';d.style.cssText='position:fixed;left:20px;top:20px;color:#fff;font-size:20px;z-index:99999';document.body.appendChild(d);return {ok:true}})()",
+     "wait": 400,
+     "name": "r3_dom_injected",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{document.getElementById('qa-dom').remove();return {ok:true}})()",
+     "wait": 400,
+     "name": "r4_dom_removed",
+     "scan": true
+    }
+   ]
+  },
+  {
+   "name": "social_1440900",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.083,
+      0.433
+     ],
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s4",
+     "shot": false
+    },
+    {
+     "click": [
+      0.3,
+      0.79
+     ],
+     "wait": 1800,
+     "name": "buyconfirm",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0&&r.ipb===0)})})()"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "Escape",
+     "wait": 300
+    },
+    {
+     "click": [
+      0.66,
+      0.904
+     ],
+     "wait": 1500,
+     "name": "betmenu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.889,
+      0.867
+     ],
+     "wait": 1500,
+     "name": "auto",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=button],summary,label')].find(e=>/advanced/i.test(e.textContent||''));if(b)b.click();return {found:!!b}})()",
+     "wait": 900,
+     "name": "auto_adv",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "wait": 200,
+     "name": "auto_noplay",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0)})})()",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.118,
+      0.904
+     ],
+     "wait": 1500,
+     "name": "menu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.144,
+      0.563
+     ],
+     "wait": 2000,
+     "name": "rules",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s10",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s11",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s12",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s13",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s14",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s15",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s16",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s17",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s18",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=tab]')].find(e=>/^\\s*CONTROLS\\s*$/i.test(e.textContent||''));if(b)b.click();return {ok:!!b}})()",
+     "wait": 1200,
+     "name": "rules_controls",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s6",
+     "shot": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.118,
+      0.904
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.161,
+      0.622
+     ],
+     "wait": 2000,
+     "name": "paytable",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s10",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.118,
+      0.904
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.16,
+      0.68
+     ],
+     "wait": 1800,
+     "name": "settings",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200,
+     "name": "closed",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_390844",
+   "size": "390x844",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.115,
+      0.859
+     ],
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s4",
+     "shot": false
+    },
+    {
+     "click": [
+      0.5,
+      0.718
+     ],
+     "wait": 1800,
+     "name": "buyconfirm",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0&&r.ipb===0)})})()"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "Escape",
+     "wait": 300
+    },
+    {
+     "click": [
+      0.82,
+      0.957
+     ],
+     "wait": 1500,
+     "name": "betmenu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.8,
+      0.861
+     ],
+     "wait": 1500,
+     "name": "auto",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=button],summary,label')].find(e=>/advanced/i.test(e.textContent||''));if(b)b.click();return {found:!!b}})()",
+     "wait": 900,
+     "name": "auto_adv",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "wait": 200,
+     "name": "auto_noplay",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0)})})()",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.077,
+      0.955
+     ],
+     "wait": 1500,
+     "name": "menu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.18,
+      0.697
+     ],
+     "wait": 2000,
+     "name": "rules",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s10",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s11",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s12",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s13",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s14",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s15",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s16",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s17",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s18",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=tab]')].find(e=>/^\\s*CONTROLS\\s*$/i.test(e.textContent||''));if(b)b.click();return {ok:!!b}})()",
+     "wait": 1200,
+     "name": "rules_controls",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s6",
+     "shot": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.077,
+      0.955
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.23,
+      0.744
+     ],
+     "wait": 2000,
+     "name": "paytable",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s10",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.077,
+      0.955
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.23,
+      0.791
+     ],
+     "wait": 1800,
+     "name": "settings",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200,
+     "name": "closed",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_1000452",
+   "size": "1000x452",
+   "query": "currency=XGC&social=true&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.21,
+      0.416
+     ],
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s4",
+     "shot": false
+    },
+    {
+     "click": [
+      0.25,
+      0.73
+     ],
+     "wait": 1800,
+     "name": "buyconfirm",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0&&r.ipb===0)})})()"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "key": "Escape",
+     "wait": 300
+    },
+    {
+     "click": [
+      0.628,
+      0.894
+     ],
+     "wait": 1500,
+     "name": "betmenu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.815,
+      0.852
+     ],
+     "wait": 1500,
+     "name": "auto",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=button],summary,label')].find(e=>/advanced/i.test(e.textContent||''));if(b)b.click();return {found:!!b}})()",
+     "wait": 900,
+     "name": "auto_adv",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "wait": 200,
+     "name": "auto_noplay",
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0)})})()",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1000
+    },
+    {
+     "click": [
+      0.186,
+      0.894
+     ],
+     "wait": 1500,
+     "name": "menu",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.213,
+      0.515
+     ],
+     "wait": 2000,
+     "name": "rules",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s10",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s11",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s12",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s13",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s14",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s15",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s16",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s17",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "rules_s18",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const b=[...document.querySelectorAll('button,[role=tab]')].find(e=>/^\\s*CONTROLS\\s*$/i.test(e.textContent||''));if(b)b.click();return {ok:!!b}})()",
+     "wait": 1200,
+     "name": "rules_controls",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "controls_s6",
+     "shot": true
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.186,
+      0.894
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.225,
+      0.582
+     ],
+     "wait": 2000,
+     "name": "paytable",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s2",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s3",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s4",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s5",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s6",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s7",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s8",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s9",
+     "shot": true
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "paytable_s10",
+     "shot": false
+    },
+    {
+     "key": "Escape",
+     "wait": 1200
+    },
+    {
+     "click": [
+      0.186,
+      0.894
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.225,
+      0.646
+     ],
+     "wait": 1800,
+     "name": "settings",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "key": "Escape",
+     "wait": 1200,
+     "name": "closed",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "juris_social_1440",
+   "size": "1440x900",
+   "query": "currency=XSC&lang=en&jurisdictionSocial=true",
+   "steps": [
+    {
+     "wait": 200,
+     "name": "intro",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    },
+    {
+     "click": [
+      0.083,
+      0.433
+     ],
+     "wait": 1800,
+     "name": "buy",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "({ok: scrollY===0 && document.scrollingElement.scrollHeight<=innerHeight+1, scrollY, sh: document.scrollingElement.scrollHeight, ih: innerHeight})"
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s1",
+     "shot": false
+    },
+    {
+     "eval": "(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0};const c=[...document.querySelectorAll('*')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY));if(!c.length)return {none:true};const e=c.sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];const b=e.scrollTop;e.scrollTop+=e.clientHeight*0.85;return {top:Math.round(e.scrollTop),max:e.scrollHeight-e.clientHeight,moved:Math.round(e.scrollTop-b)}})()",
+     "wait": 450,
+     "scan": true,
+     "overflow": true,
+     "name": "buy_s2",
+     "shot": false
+    }
+   ]
+  },
+  {
+   "name": "lowbal_1440900",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en&bal=0.5",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "key": "Space",
+     "wait": 2500,
+     "name": "notice",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0&&r.ipb===0)})})()"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy_lowbal",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "lowbal_390844",
+   "size": "390x844",
+   "query": "currency=XGC&social=true&lang=en&bal=0.5",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500
+    },
+    {
+     "key": "Space",
+     "wait": 2500,
+     "name": "notice",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true,
+     "eval": "(()=>{const r=(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ipb:p.filter(x=>x.ipb).length,endRounds:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+(x.ipb?'!':'')+':'+x.mode).slice(-8),balance:window.__stub.stats().balance}})();return Object.assign(r,{ok:!!(r.plays===0&&r.ipb===0)})})()"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "buy_lowbal",
+     "scan": true,
+     "center": true,
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "social_rounds_1440",
+   "size": "1440x900",
+   "query": "currency=XGC&social=true&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{window.__stub.force(24776);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs09",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c09",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs10",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs11",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c11",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs12",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs13",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c13",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs14",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs15",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c15",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs16",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs17",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c17",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs18",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs19",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c19",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs20",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs21",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c21",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs22",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs23",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c23",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs24",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs25",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c25",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs26",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs27",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c27",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs28",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs29",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c29",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs30",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs31",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c31",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs32",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs33",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c33",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs34",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs35",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c35",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs36",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs37",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c37",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs38",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs39",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c39",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs40",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs41",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c41",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs42",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs43",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c43",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs44",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs45",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c45",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs46",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs47",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c47",
+     "wait": 400
+    },
+    {
+     "wait": 6000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big09",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c09",
+     "wait": 400
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(1875);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max09",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c09",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max10",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max11",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c11",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max12",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max13",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c13",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max14",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max15",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c15",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max16",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max17",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c17",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max18",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max19",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c19",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max20",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max21",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c21",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max22",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max23",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c23",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max24",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max25",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c25",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max26",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max27",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c27",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max28",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max29",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c29",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max30",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max31",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c31",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max32",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max33",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c33",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max34",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max35",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c35",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max36",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max37",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c37",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max38",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max39",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c39",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max40",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max41",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c41",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max42",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max43",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c43",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max44",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max45",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c45",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max46",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max47",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c47",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max48",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max49",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c49",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max50",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max51",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c51",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max52",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max53",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c53",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max54",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max55",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c55",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max56",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max57",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c57",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max58",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max59",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c59",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max60",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max61",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c61",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max62",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max63",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c63",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max64",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max65",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c65",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max66",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max67",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c67",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max68",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max69",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c69",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max70",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max71",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c71",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max72",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max73",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c73",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max74",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max75",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c75",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "max76",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max77",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c77",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max78",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "max79",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "max_c79",
+     "wait": 400
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(671);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "col00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col01",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "col_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col02",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "col_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "col04",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col05",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "col_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "col07",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "col_c07",
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "social_rounds_390",
+   "size": "390x844",
+   "query": "currency=XGC&social=true&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base",
+     "scan": true
+    },
+    {
+     "eval": "(()=>{window.__stub.force(24776);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs09",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c09",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs10",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs11",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c11",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs12",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs13",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c13",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs14",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs15",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c15",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs16",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs17",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c17",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs18",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs19",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c19",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs20",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs21",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c21",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs22",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs23",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c23",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs24",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs25",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c25",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs26",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs27",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c27",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs28",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs29",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c29",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs30",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs31",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c31",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs32",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs33",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c33",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs34",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs35",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c35",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs36",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs37",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c37",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs38",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs39",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c39",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs40",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs41",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c41",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs42",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs43",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c43",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "fs44",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs45",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c45",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs46",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "fs47",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "fs_c47",
+     "wait": 400
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "eval": "(()=>{window.__stub.force(97154);return {ok:true}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 1500
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big00",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big01",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c01",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big02",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big03",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c03",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big04",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big05",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c05",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big06",
+     "shot": true
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big07",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c07",
+     "wait": 400
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": true,
+     "name": "big08",
+     "shot": false
+    },
+    {
+     "wait": 2500,
+     "scan": true,
+     "overflow": true,
+     "center": false,
+     "name": "big09",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere|appuyez",
+     "name": "big_c09",
+     "wait": 400
+    }
+   ]
+  }
+ ]
+}

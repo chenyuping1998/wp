@@ -1,0 +1,53 @@
+long_EUR_425812 425x812: 37 records, 2 to look at, errors 4, lingui 0, external 0
+    win_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    win_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5272)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5298)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5320)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=EUR&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6483)
+    at ht
+long_USD_1440900 1440x900: 37 records, 3 to look at, errors 4, lingui 0, external 0
+    buy center {"html":[{"text":"10×","dy":-1,"dx":0.1,"box":"65x65"},{"text":"RTP: Free Spins 96.07% ·","dy":5.8,"dx":0,"box":"812x27"}],"overflow":[]}
+    win_c05_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    win_c07_target eval {"ok":false,"why":"no text press anywhere|appuyez"}
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5272)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5298)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:5320)
+    at ht
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_ladder=long&bal=200000000&qa_def=1000000:1720:6483)
+    at ht
+rules_en_1440900 1440x900: 77 records, 1 to look at, errors 4, lingui 0, external 0
+    rules center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+rules_zz_1024576 1024x576: 77 records, 1 to look at, errors 4, lingui 0, external 0
+    rules center {"html":[{"text":"THE BASICS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"SIGNALS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"FREE SPINS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"CONTROLS","dy":-1.9,"dx":0,"box":"154x47"},{"text":"DETAILS","dy":-1.9,"dx":0,"box"
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5272)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5298)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:5320)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=zz:1720:6483)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+rules_de_400225 400x225: 77 records, 1 to look at, errors 4, lingui 0, external 0
+    rules center {"html":[{"text":"THE BASICS","dy":-2.1,"dx":0,"box":"72x47"},{"text":"SIGNALS","dy":-2.1,"dx":0,"box":"72x47"},{"text":"FREE SPINS","dy":-2.1,"dx":0,"box":"72x47"},{"text":"CONTROLS","dy":-2.1,"dx":0,"box":"72x47"},{"text":"DETAILS","dy":-2.1,"dx":0,"box":"72
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5272)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5298)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:5320)
+    at http://127.0.0.1:62591/games/studio/game-slug/
+    ! warning     at Object.draw (http://127.0.0.1:62591/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de:1720:6483)
+    at http://127.0.0.1:62591/games/studio/game-slug/

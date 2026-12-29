@@ -1,0 +1,417 @@
+{
+ "frames": {
+  "ppCastDrawn_cook_rest": {
+   "frame": {
+    "x": 463,
+    "y": 912,
+    "w": 460,
+    "h": 861
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48126,
+    "y": 1.0011
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_r_f2": {
+   "frame": {
+    "x": 2804,
+    "y": 912,
+    "w": 461,
+    "h": 855
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f2": {
+   "frame": {
+    "x": 926,
+    "y": 2634,
+    "w": 461,
+    "h": 819
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f2_f3": {
+   "frame": {
+    "x": 925,
+    "y": 912,
+    "w": 461,
+    "h": 859
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f3": {
+   "frame": {
+    "x": 1393,
+    "y": 1777,
+    "w": 461,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f3_f4": {
+   "frame": {
+    "x": 3267,
+    "y": 912,
+    "w": 461,
+    "h": 855
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f4": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 461,
+    "h": 910
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99995
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f4_f5": {
+   "frame": {
+    "x": 926,
+    "y": 0,
+    "w": 461,
+    "h": 880
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f5": {
+   "frame": {
+    "x": 463,
+    "y": 0,
+    "w": 461,
+    "h": 889
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f5_f6": {
+   "frame": {
+    "x": 1851,
+    "y": 912,
+    "w": 461,
+    "h": 857
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f6": {
+   "frame": {
+    "x": 2319,
+    "y": 1777,
+    "w": 461,
+    "h": 850
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f6_f7": {
+   "frame": {
+    "x": 1388,
+    "y": 912,
+    "w": 461,
+    "h": 859
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_f7": {
+   "frame": {
+    "x": 0,
+    "y": 1777,
+    "w": 461,
+    "h": 855
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_bigwin_m_f7_r": {
+   "frame": {
+    "x": 463,
+    "y": 1777,
+    "w": 461,
+    "h": 853
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_r_f2": {
+   "frame": {
+    "x": 2809,
+    "y": 0,
+    "w": 471,
+    "h": 864
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.49125,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f2": {
+   "frame": {
+    "x": 2334,
+    "y": 0,
+    "w": 473,
+    "h": 865
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.4934,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f2_f3": {
+   "frame": {
+    "x": 0,
+    "y": 912,
+    "w": 461,
+    "h": 863
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f3": {
+   "frame": {
+    "x": 3282,
+    "y": 0,
+    "w": 461,
+    "h": 864
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f3_f4": {
+   "frame": {
+    "x": 1871,
+    "y": 0,
+    "w": 461,
+    "h": 870
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f4": {
+   "frame": {
+    "x": 1389,
+    "y": 0,
+    "w": 480,
+    "h": 872
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.46121,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f4_f5": {
+   "frame": {
+    "x": 3262,
+    "y": 1777,
+    "w": 483,
+    "h": 847
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.45834,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f5": {
+   "frame": {
+    "x": 463,
+    "y": 2634,
+    "w": 461,
+    "h": 828
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f5_f6": {
+   "frame": {
+    "x": 0,
+    "y": 2634,
+    "w": 461,
+    "h": 844
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f6": {
+   "frame": {
+    "x": 2314,
+    "y": 912,
+    "w": 488,
+    "h": 857
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.45365,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f6_f7": {
+   "frame": {
+    "x": 2782,
+    "y": 1777,
+    "w": 478,
+    "h": 850
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.46314,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_f7": {
+   "frame": {
+    "x": 926,
+    "y": 1777,
+    "w": 465,
+    "h": 853
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.47609,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  },
+  "ppCastDrawn_cook_trigger_m_f7_r": {
+   "frame": {
+    "x": 1856,
+    "y": 1777,
+    "w": 461,
+    "h": 851
+   },
+   "rotated": false,
+   "trimmed": false,
+   "anchor": {
+    "x": 0.48022,
+    "y": 0.99994
+   },
+   "scale": 1.0
+  }
+ },
+ "meta": {
+  "image": "cook.png",
+  "size": {
+   "w": 4096,
+   "h": 3478
+  },
+  "note": "review sheet for qc-hub claude-review; the game loads the single webps"
+ }
+}

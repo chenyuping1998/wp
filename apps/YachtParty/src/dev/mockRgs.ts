@@ -5,7 +5,8 @@
  *
  *   http://localhost:3067/?mock=1&sessionID=dev&rgs_url=mock.local&currency=USD&lang=en
  *     &book=<catalogue name>    serve that book every spin (src/dev/devBooks.json,
- *                               written by design/build_playtest_stub_data.py)
+ *                               written by design/build_playtest_stub_data.py, plus the hand-made
+ *                               QA books in src/dev/devBooksExtra.json, which that script leaves alone)
  *     &skipLoading=1            straight past the loading screen
  *
  * A QA driver (CDP) can also queue any book: window.__tt.queue.push(book) - the
@@ -44,7 +45,10 @@ export const installMockRgs = async () => {
 		}, 100);
 	}
 
-	const catalogue = (await import('./devBooks.json')).default as Record<string, Book>;
+	const catalogue = {
+		...((await import('./devBooks.json')).default as Record<string, Book>),
+		...((await import('./devBooksExtra.json')).default as Record<string, Book>),
+	};
 	const resumeBook = params.get('resume') ? catalogue[params.get('resume')!] : undefined;
 	const resumedAmount = Number(params.get('ramt') ?? '0.2');
 	const levels = (params.get('qaLadder') ?? '0.1,0.2,0.5,1,2,5,10,20,50,100').split(',').map(Number).filter((n) => Number.isFinite(n) && n > 0);

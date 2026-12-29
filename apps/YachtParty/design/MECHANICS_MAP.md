@@ -70,7 +70,7 @@ FREE GAME 的收集表演參考 `apps/PicklePanic`（它的 WILD 收集與等級
 - **收集（`wildCollect`）**：PicklePanic `collect` handler 與 `BanditCollect.svelte` 是最接近的：收集者頭上掛總數牌、每個值錢的格子錯開飛過去、由小到大、最大的最後到、到的時候盤框震一下、最後蓋倍數章。要改的：
   - 這款是「Σ 倍數 × 等級倍數 × 型男數」，PicklePanic 是每個收集者各收一次；畫面要讓 ×等級、×型男數看得出來。
   - 每位約 1.2 s（照參考遊戲）；第 4 級（鑽戒盒）出現時全場暗、聚光燈、停 0.6 s 再收（SPEC §0）。turbo 保留 0.6–0.8 倍。
-  - 飛的方式：釣線勾走回應牌（不是拋物線丟過去）；女生留在原地舉杯／揮手。
+  - 飛的方式：拉線勾走回應牌（不是拋物線丟過去）；女生留在原地舉杯／揮手。
   - **最後落在 `wildCollect.win`（數學的值），不是表演時加出來的數字**。來源 `bonusCollector` collect 就是這個寫法（先跑 `steps`，最後 `setCell` 用數學的 `multiplier`）。
   - 金額：PicklePanic 在 `collect` 裡把金額加進 WIN；這款 `wildCollect` 後面還有 `winInfo`（含收集那筆）和 `setTotalWin`，只能在一個地方加，不要加兩次。
 - **等級表（`levelUp`）**：PicklePanic `banditMeter` handler＋`BanditMeter.svelte`（格子填滿、升級演出、角色動作）。改成：左側等級表 0／4／8／12 個型男 → ×1／×2／×3／×10；分級 ×2 小、×3 中、×10 全螢幕震＋停頓；FG 女船長開香檳。payload 只有 `{wilds, multiplier}`，比 PicklePanic 簡單；每局落下的型男數要從 reveal／`reelIn` 自己數來顯示，但以事件的 `wilds` 為準。

@@ -7,6 +7,7 @@
 	import { TUNNEL_TELLER_BET_MODE_META } from '../../game/betModeMeta';
 	import { MODE_NAMES } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
+	import { capNudge } from '../../game/capNudge';
 
 	// Replay start card.
 	//
@@ -146,7 +147,8 @@
 			</div>
 		</dl>
 
-		<button class="replay-start" onclick={props.onstart}>
+		<!-- 12-08: --tt-cap-nudge (game/capNudge.ts) centres a Cyrillic / Hangul caption on the plate -->
+		<button class="replay-start" style:--tt-cap-nudge={capNudge(L.start)} onclick={props.onstart}>
 			▶ {L.start}
 		</button>
 
@@ -256,7 +258,7 @@
 		display: block;
 		width: 100%;
 		margin-top: 1rem;
-		padding: 0.8rem 1rem;
+		padding: calc(0.8rem + var(--tt-cap-nudge, 0em)) 1rem calc(0.8rem - var(--tt-cap-nudge, 0em));
 		border: none;
 		border-radius: 10px;
 		background: #727272;
@@ -287,8 +289,10 @@
 	   popout, where the stacked card ran 328px tall in a 195px box and Start
 	   Replay sat below the fold. The six rows go into two columns of three (cost
 	   group | win group), the badge and footnote drop, and everything tightens,
-	   so the whole card and its button fit without scrolling. */
-	@media (max-height: 420px) and (orientation: landscape) {
+	   so the whole card and its button fit without scrolling.
+	   12-06: up to 560px tall, not 420 — the painted 30px timber frame (12-03) made the stacked card ~480px, so at
+	   1000×452 Start Replay sat below the fold again; the frame also thins to 18px here (below). */
+	@media (max-height: 560px) and (orientation: landscape) {
 		.replay-backdrop {
 			padding: 0.5rem;
 		}
@@ -296,10 +300,6 @@
 			width: min(34rem, 100%);
 			padding: 0.6rem 0.8rem;
 			box-shadow: 4px 4px 0 #727272;
-		}
-		.replay-badge,
-		.replay-foot {
-			display: none;
 		}
 		h2 {
 			margin: 0 0 0.4rem;
@@ -329,7 +329,7 @@
 		}
 		.replay-start {
 			margin-top: 0.45rem;
-			padding: 0.4rem 0.8rem;
+			padding: calc(0.4rem + var(--tt-cap-nudge, 0em)) 0.8rem calc(0.4rem - var(--tt-cap-nudge, 0em));
 			font-size: 0.85rem;
 			box-shadow: 3px 3px 0 #1a1a1a;
 		}
@@ -356,5 +356,18 @@
 	.replay-start:hover {
 		border-image-source: var(--tt-btn-hover) !important;
 		filter: none !important;
+	}
+	/* the badge and the "no bets will be placed" line stay wherever they fit; only the 400×225 popout drops them */
+	@media (max-height: 420px) and (orientation: landscape) {
+		.replay-badge,
+		.replay-foot {
+			display: none;
+		}
+	}
+	@media (max-height: 560px) and (orientation: landscape) {
+		.replay-card {
+			border-width: 18px !important;
+			border-image-width: 18px !important;
+		}
 	}
 </style>

@@ -1,6 +1,7 @@
 import { BOARD_SIZES, SYMBOL_SIZE } from './constants';
 import { barShapes, type BarDisc, type BarRect } from '../components/ui/mummyBarGeometry';
 import { CAST_ART, CAST_THROW_REACH } from './castRig';
+import { drawnAway } from './castDrawn';
 
 /**
  * Board and cast placement under the game's own bet bar (bar v3, the
@@ -44,8 +45,11 @@ type Box = Size & { scale: number };
 export type LayoutType = 'desktop' | 'landscape' | 'tablet' | 'portrait';
 export type GameType = 'basegame' | 'freegame';
 export type BoardPlacement = { x: number; y: number; scale: number };
-/** Mascot.svelte's placement, main-layout units: where his feet stand, his scale, and the strip he performs in. */
-export type CastSpot = { x: number; y: number; scale: number; inner: number; minX: number; maxX: number };
+/** Mascot.svelte's placement, main-layout units: where his feet stand, his scale, and the strip he performs in.
+ *  minX / maxX / top are in his own units (pixi y down, origin at his feet): `top` is the highest anything he draws
+ *  (the laugh's HA!s) may reach - the logo's bottom where it stands over him, else the screen's top (12-22: the
+ *  portrait HA!s ran into the logo, which sits right on his hat there). */
+export type CastSpot = { x: number; y: number; scale: number; inner: number; minX: number; maxX: number; top: number };
 export type Stage = { board: BoardPlacement; grow: number; cast: Record<GameType, CastSpot | null> };
 export type StageInput = { canvas: Size; main: Box; standard: Box; layoutType: LayoutType };
 
@@ -94,7 +98,7 @@ export function boardAtBase(main: Size, standard: Size): BoardPlacement {
 	};
 }
 
-type SpotOptions = { ground?: number; maxHeight?: number; cap?: number; top?: number };
+type SpotOptions = { ground?: number; maxHeight?: number; cap?: number; top?: number; ceil?: number };
 
 /**
  * Mascot.svelte's placement rules for a board, main units. Landscape: he
@@ -112,7 +116,12 @@ export function castSpot(main: Size, layoutType: LayoutType, board: BoardPlaceme
 		// his head stands at `top` (under the logo) and he is cut at the beam
 		const frameTop = board.y - halfH;
 		const height = Math.min(main.width, Math.max(160, (frameTop - (opts.top ?? 0)) / (1 - BURY)));
-		return { x: main.width * 0.76, inner: -Infinity, y: frameTop + height * BURY, scale: height / ART.height, minX: -ART.width * 0.65, maxX: ART.width * 0.65 };
+		const y = frameTop + height * BURY;
+		const k = height / ART.height;
+		const x = portraitCastX(main.width, k);
+		// the strip: the screen's width (nothing he draws is near the board, which is below the beam he stands behind);
+		// the ceiling: the logo's bottom when his head is under it (`top`), else the screen's top
+		return { x, inner: -Infinity, y, scale: k, minX: (8 - x) / k, maxX: (main.width - 8 - x) / k, top: ((opts.top ?? 0) - y) / k };
 	}
 	const gapLeft = board.x + halfW;
 	const gapWidth = main.width - gapLeft;
@@ -129,7 +138,7 @@ export function castSpot(main: Size, layoutType: LayoutType, board: BoardPlaceme
 	);
 	const k = height / ART.height;
 	const x = Math.min(outer - FAR * k, gapLeft + gapWidth / 2);
-	return { x, inner, y, scale: k, minX: (inner - x) / k, maxX: (outer - x) / k };
+	return { x, inner, y, scale: k, minX: (inner - x) / k, maxX: (outer - x) / k, top: ((opts.ceil ?? -Infinity) - y) / k };
 }
 
 export function stageLayout(input: StageInput): Stage {
@@ -143,7 +152,9 @@ function frameOf(input: StageInput) {
 	const ox = canvas.width / 2 - (main.width * ms) / 2;
 	const oy = canvas.height / 2 - (main.height * ms) / 2;
 	const bar = barShapes(canvas, standard);
-	const rects: BarRect[] = [bar.buy, bar.panel];
+	// 12-09: on a wide screen the buy sign hangs left of the board (ui/BuySign.svelte, the free-spin counter's slot
+	// that COUNTER_MIN already keeps) and is no bar piece; upright the buy tile is still in the controls row
+	const rects: BarRect[] = [bar.buy, bar.panel].filter((r): r is BarRect => !!r);
 	const discs: BarDisc[] = bar.discs;
 	return {
 		ms,
@@ -213,6 +224,11 @@ function landscapeStage(input: StageInput): Stage | null {
 			// his head (the middle 60% of his width) under the logo's letters
 			if (logo && f.px(spot.x + ART.width * 0.3 * spot.scale) > logo.x0) maxHeight = Math.min(maxHeight, feet - f.my(logo.bottom));
 			spot = castSpot(main, layoutType, board, who, { cap, ground, maxHeight });
+		}
+		// the ceiling for what he draws over his head: the logo's letters where his head is under them, else the screen's top
+		if (spot) {
+			const ceil = logo && f.px(spot.x + ART.width * 0.3 * spot.scale) > logo.x0 ? f.my(logo.bottom) : f.my(0);
+			spot = { ...spot, top: (ceil - spot.y) / spot.scale };
 		}
 		return spot;
 	};
@@ -301,9 +317,20 @@ function fallbackStage(input: StageInput): Stage {
 		if (!s) return null;
 		const ground = f.my(f.under(f.px(s.x - (CAST_ART[who].width / 2) * s.scale) - f.clear, f.px(main.width - 10) + f.clear) - f.clear);
 		const feet = Math.min(board.y + halfH, ground);
-		return castSpot(main, layoutType, board, who, { ground, maxHeight: (feet - f.my(0)) * 0.94 });
+		return castSpot(main, layoutType, board, who, { ground, maxHeight: (feet - f.my(0)) * 0.94, ceil: f.my(0) });
 	};
 	return { board, grow: g, cast: { basegame: spot('basegame'), freegame: spot('freegame') } };
+}
+
+/**
+ * Portrait: where both casts stand (one spot for the Cook and the Pepper, so the free game does not move him): 0.76 of
+ * the width, but his far side inside the screen's edge. 12-22: the drawn laugh's akimbo elbow (Cook f6) and the
+ * Pepper's big-win fists reach past the rig's half width (castDrawn.drawnAway) and the screen edge cut them at 390x844.
+ * `k` = rig units to main units (the same for both: same art height, same room).
+ */
+const PORTRAIT_FAR = Math.max(CAST_ART.basegame.width / 2, CAST_ART.freegame.width / 2, drawnAway('basegame'), drawnAway('freegame'));
+export function portraitCastX(width: number, k: number): number {
+	return Math.min(width * 0.76, width - 8 - PORTRAIT_FAR * k);
 }
 
 function portraitStage(input: StageInput): Stage {
@@ -323,10 +350,10 @@ function portraitStage(input: StageInput): Stage {
 	const slack = Math.max(0, floor - (inkTop + inkTall * g));
 	// his head keeps under the logo's letters where the two share a column
 	// (Game.svelte puts the logo in the top-right corner, above the board, at
-	// full size): he stands at 0.76 of the box, his head the middle 60% of his
+	// full size): he stands at portraitCastX at his tallest, his head the middle 60% of his
 	// width, at most as wide as at his tallest (the box's width)
 	const headHalf = Math.max(CAST_ART.basegame.width, CAST_ART.freegame.width) * 0.3 * (main.width / CAST_ART.basegame.height) * f.ms;
-	const underLogo = f.px(main.width * 0.76) + headHalf > canvas.width - LOGO.inset - LOGO.width;
+	const underLogo = f.px(portraitCastX(main.width, main.width / CAST_ART.basegame.height)) + headHalf > canvas.width - LOGO.inset - LOGO.width;
 	const headTop = underLogo ? Math.max(0, f.my(1 + LOGO.height * LOGO.ink + LOGO.gap)) : 0;
 	// how far the beam may come down before the cast reaches the screen's width
 	// (Mascot caps him there); up to that, all of it, past it half

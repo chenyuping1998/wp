@@ -1,0 +1,176 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "nobuy_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_nobuy=1",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5269)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5295)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5316)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:6437)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "sign_click",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "shift_b",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "nobuy_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&qa_nobuy=1",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5269)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5295)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:5316)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1720:6437)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_nobuy=1:1577:25900\n    at eO (ht"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "sign_click",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "shift_b",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2507
+  },
+  {
+   "name": "hover_after_fg",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5269)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:63889/g",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5295)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:63889/g",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5316)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:63889/g",
+    "warning     at Object.draw (http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6437)\n    at http://127.0.0.1:63889/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25900\n    at eO (http://127.0.0.1:63889/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step3",
+     "kind": "eval",
+     "value": {
+      "ok": true,
+      "n": 10
+     }
+    },
+    {
+     "name": "t1_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "t2_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 859.6914556962026,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "t3_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "t4_target",
+     "kind": "eval",
+     "value": {
+      "x": 720,
+      "y": 733.411317849461,
+      "text": "PRESS ANYWHERE TO CONTINUE"
+     }
+    },
+    {
+     "name": "t5_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "t6_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "t7_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "t8_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "t9_target",
+     "kind": "eval",
+     "value": {
+      "ok": false,
+      "why": "no text press anywhere"
+     }
+    },
+    {
+     "name": "after",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ends": 1,
+      "amounts": [
+       "1000000:BASE"
+      ]
+     }
+    }
+   ],
+   "load_ms": 2504
+  }
+ ],
+ "missing": []
+}

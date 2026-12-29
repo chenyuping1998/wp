@@ -1,0 +1,19 @@
+{
+ "ypLogo.png": {
+  "sha": "3d25f2c134ece58b",
+  "from": "new-games/yacht-party/art/2026-12-10-logo-ahoy/keyed/logo-ahoy-a.png",
+  "source_sha": "eda2ce6209417372",
+  "size": [
+   1200,
+   450
+  ]
+ },
+ "boot/ypLogoBoot.webp": {
+  "sha": "9172e77c340cc1cc",
+  "from": "ypLogo.png 800x300 webp q88 m6",
+  "size": [
+   800,
+   300
+  ]
+ }
+}

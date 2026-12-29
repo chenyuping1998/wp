@@ -1,6 +1,6 @@
 import { BOARD_SIZES, SYMBOL_SIZE } from './constants';
 import { barShapes, type BarDisc, type BarRect } from '../components/ui/mummyBarGeometry';
-import { CAST_MEASURE } from './castMeasure';
+import { castMeasure } from './castSet';
 
 /**
  * The cast's reach, skeleton units (x right, y UP, the skeleton origin between the
@@ -13,9 +13,11 @@ import { CAST_MEASURE } from './castMeasure';
  *   headLeft / headRight   his head's column at rest
  *   raiseLeft / raiseRight the big win's raised hand's column (it must not rise into the logo)
  *   sole       the soles' y at rest (the stage gives the soles' line; the figure's origin sits this far off it)
+ *   inkProfile the hand-drawn moves' ink at each height (band k = [k*step, (k+1)*step) above the origin: left / right
+ *              reach or null), `pad` the rig idle's sway; the portrait BONUS logo test (bonusStage)
  */
 const castArt = (who: 'basegame' | 'freegame') => {
-	const m = CAST_MEASURE[who];
+	const m = castMeasure(who);
 	return {
 		sole: m.sole,
 		height: m.height,
@@ -28,6 +30,7 @@ const castArt = (who: 'basegame' | 'freegame') => {
 		headRight: m.headRight,
 		raiseLeft: m.raiseLeft,
 		raiseRight: m.raiseRight,
+		inkProfile: m.inkProfile,
 	};
 };
 export const CAST_ART = { basegame: castArt('basegame'), freegame: castArt('freegame') } as const;
@@ -89,14 +92,19 @@ export type StageInput = { canvas: Size; main: Box; standard: Box; layoutType: L
 
 /** the pre-bar board scale (stateGame's old BOARD_SHRINK) */
 export const BASE_SCALE = 0.89;
-/** BoardFrame draws its housing sprite at the board × this */
-export const FRAME_SCALE = 1.1;
-/** the housing's drawn ink (ttBoardFrame: the full sprite), board units about the board's centre */
+/** the housing sprite (ypBoardFrame.png), px: drawn at 2 px a board unit, its opening the board less 2 units a
+ *  side, centred (art/2026-12-06-batch-b/tools/build_board.py; check_assets.mjs checks the file's size) */
+export const FRAME_SPRITE = { width: 1720, height: 1097 };
+/** BoardFrame draws the housing sprite at the board × these (its rope rim is 32 units a side, 36.5 top and
+ *  bottom, as the delivery drew it: the two axes differ) */
+export const FRAME_SCALE_X = FRAME_SPRITE.width / 2 / BOARD_SIZES.width;
+export const FRAME_SCALE_Y = FRAME_SPRITE.height / 2 / BOARD_SIZES.height;
+/** the housing's drawn ink (ypBoardFrame: the full sprite), board units about the board's centre */
 export const FRAME_INK = {
-	left: (-BOARD_SIZES.width / 2) * FRAME_SCALE,
-	right: (BOARD_SIZES.width / 2) * FRAME_SCALE,
-	top: (-BOARD_SIZES.height / 2) * FRAME_SCALE,
-	bottom: (BOARD_SIZES.height / 2) * FRAME_SCALE,
+	left: (-BOARD_SIZES.width / 2) * FRAME_SCALE_X,
+	right: (BOARD_SIZES.width / 2) * FRAME_SCALE_X,
+	top: (-BOARD_SIZES.height / 2) * FRAME_SCALE_Y,
+	bottom: (BOARD_SIZES.height / 2) * FRAME_SCALE_Y,
 };
 /** the shared strip's height the pre-bar board was centred above (standard units) */
 const PRE_BAR_HEIGHT = 140;
@@ -118,12 +126,12 @@ const PORTRAIT_GAP = 3;
 const BW = BOARD_SIZES.width;
 const BH = BOARD_SIZES.height;
 /** FreeSpinCounter.svelte's ticket, left of the frame: width with its edge, gap to the frame, outer margin */
-// Tunnel Teller has no counter left of the board (the BONUS counters sit on the BONUS board),
+// No counter stands left of the board (the FREE GAME level ladder is drawn by YachtFx, the BONUS counters sit on the BONUS board),
 // so it reserves a token width only; the solver divides by it.
 export const COUNTER = { width: 1, gap: 0, margin: SYMBOL_SIZE * 0.15 };
 /** Game.svelte's logo, screen px at scale 1; its letters end at `ink` of its box's height */
 export const LOGO = { width: 220, height: 220 * 0.375, inset: 20, gap: 6, ink: 0.7, hidden: 0.4 };
-/** GameNameClock, screen px: 24px Bungee at x 20 on one 32px line — the frame's corner stays off it */
+/** GameNameClock, screen px: 24px clock face at x 20 on one 32px line — the frame's corner stays off it */
 const CLOCK = { right: 104, bottom: 34 };
 /** Mascot: under this much room right of the frame there is no cast (tablets) */
 const MIN_GAP = 260;
@@ -146,7 +154,7 @@ type SpotOptions = { ground?: number; maxHeight?: number; cap?: number; top?: nu
  * housing, sized so that
  *   - his body (every clip but the point) fits in 86% of the room there,
  *   - the point fits between the housing and the screen edge with a step back
- *     (`lean`), his far side still on the screen (the miner's lit fuse is there:
+ *     (`lean`), his far side still on the screen (the host's lit fuse is there:
  *     the spark leaves from it),
  *   - his crown stays under `maxHeight` / `cap` and his raised hand (the big win)
  *     under `ceiling` (the screen's top),
@@ -155,8 +163,8 @@ type SpotOptions = { ground?: number; maxHeight?: number; cap?: number; top?: nu
  */
 export function castSpot(main: Size, layoutType: LayoutType, board: BoardPlacement, who: GameType, opts: SpotOptions = {}): CastSpot | null {
 	const A = CAST_ART[who];
-	const halfW = (BW * board.scale * FRAME_SCALE) / 2;
-	const halfH = (BH * board.scale * FRAME_SCALE) / 2;
+	const halfW = (BW * board.scale * FRAME_SCALE_X) / 2;
+	const halfH = (BH * board.scale * FRAME_SCALE_Y) / 2;
 	if (layoutType === 'portrait') {
 		// his crown at `top` (under the logo), cut at the beam; at most as tall as the box is wide
 		const frameTop = board.y - halfH;
@@ -242,12 +250,12 @@ function landscapeStage(input: StageInput): Stage | null {
  const centre=canvas.width/2;
  const floor=Math.min(...f.rects.map(r=>r.y0),...f.discs.map(d=>d.y-d.r))-canvas.height*0.025;
  const ceiling=Math.max(36,f.margin);
- const maxWidth=Math.min(canvas.width*0.58,(floor-ceiling)*(BW/BH));
+ const maxWidth=Math.min(canvas.width*0.58,(floor-ceiling)*(BW*FRAME_SCALE_X)/(BH*FRAME_SCALE_Y));
  const minWidth=Math.min(maxWidth,canvas.width*0.40);
  const fit=(width:number):Stage=>{
-  const scale=width/(BW*FRAME_SCALE*f.ms);
+  const scale=width/(BW*FRAME_SCALE_X*f.ms);
   const bottom=f.my(floor);
-  const board={x:f.mx(centre),y:bottom-BH*FRAME_SCALE*scale/2,scale};
+  const board={x:f.mx(centre),y:bottom-BH*FRAME_SCALE_Y*scale/2,scale};
   const inner=f.mx(centre+width/2+canvas.width*0.03);
   const outer=f.mx(canvas.width-Math.max(8,canvas.width*0.008));
   const figure=(who:GameType):CastSpot=>{
@@ -282,7 +290,7 @@ function fallbackStage(input: StageInput): Stage {
 	const g = Math.max(0.5, Math.min(1, (floor - f.margin) / ((FRAME_INK.bottom - FRAME_INK.top) * unit)));
 	const cy = (f.margin + floor) / 2 - ((FRAME_INK.top + FRAME_INK.bottom) / 2) * unit * g;
 	const board = { x: base.x, y: f.my(cy), scale: BASE_SCALE * g };
-	const halfH = (BH * board.scale * FRAME_SCALE) / 2;
+	const halfH = (BH * board.scale * FRAME_SCALE_Y) / 2;
 	const ceiling = f.my(6);
 	const spot = (who: GameType) => {
 		const s = castSpot(main, layoutType, board, who, { ceiling });
@@ -299,7 +307,7 @@ function portraitStage(input: StageInput): Stage {
 	const f = frameOf(input);
 	const base = boardAtBase(main, standard);
 	const unit = BASE_SCALE * f.ms;
-	const halfSprite = (BH / 2) * FRAME_SCALE; // board units
+	const halfSprite = (BH / 2) * FRAME_SCALE_Y; // board units
 	const inkTop = f.py(base.y) + FRAME_INK.top * unit;
 	const inkTall = (FRAME_INK.bottom - FRAME_INK.top) * unit;
 	// the frame spans the width: every control under it counts
@@ -337,34 +345,57 @@ function portraitStage(input: StageInput): Stage {
 	};
 }
 
+/**
+ * The clear room under the base housing, board units: from the frame's outer bottom edge (`top`) down to the
+ * highest bar piece standing under the board's middle (`halfWidth` either side of it). Landscape: the console;
+ * portrait: the Spin disc. WinLines puts the win amount there (Stone 2026-12-23).
+ */
+export function roomUnderFrame(input: StageInput, board: BoardPlacement, halfWidth: number) {
+	const f = frameOf(input);
+	const unit = board.scale * f.ms;
+	const cx = f.px(board.x);
+	const barTop = f.under(cx - halfWidth * unit, cx + halfWidth * unit);
+	const top = BH / 2 + FRAME_INK.bottom;
+	return { top, height: (barTop - f.py(board.y)) / unit - FRAME_INK.bottom };
+}
+
 /** the BONUS board's design size (constants.ts BONUS); repeated here so this module stays free of game state */
 const BONUS_W = 640;
 const BONUS_H = 720;
 /** Stone 2026-11-28: in portrait the BONUS board takes about 85% of the width, standing on the controls */
 const PORTRAIT_BONUS_WIDTH = 0.85;
-/** the teller's half-length figure: the share of her height shown above the board's top edge */
-const PORTRAIT_TELLER_SHOWN = 0.5;
-/** the teller in portrait BONUS: `x` her skeleton origin, `feet` her soles' line, `clipY` nothing of her below it */
+/** the captain's half-length figure: the share of her height shown above the board's top edge */
+const PORTRAIT_CAPTAIN_SHOWN = 0.5;
+/** the portrait BONUS logo's box, screen px (Game.svelte draws it here, upper-left; the logo snippet's container
+ *  sits at the canvas width less 20, ui/MummyBar.svelte) */
+export const portraitBonusLogo = (canvasWidth: number) => {
+	const width = Math.min(200, canvasWidth * 0.47);
+	return { x: 16, y: 36, width, height: width * 0.375 };
+};
+/** where the logo snippet's container sits (ui/MummyBar.svelte), screen px */
+export const LOGO_SNIPPET_X = (canvasWidth: number) => canvasWidth - 20;
+
+/** the captain in portrait BONUS: `x` her skeleton origin, `feet` her soles' line, `clipY` nothing of her below it */
 export type BonusCast = { x: number; feet: number; scale: number; clipY: number };
 export type BonusStage = { board: { x: number; y: number; scale: number }; cast: BonusCast | null };
 
 /**
  * Where the BONUS board stands, main-layout units, and (portrait only) where the
- * teller stands.
+ * captain stands.
  *
  * Landscape: inside the base housing's width, from the top margin down to the bar;
- * the teller keeps the base cast spot beside the housing (castSpot 'freegame').
+ * the captain keeps the base cast spot beside the housing (castSpot 'freegame').
  *
  * Portrait (Stone 2026-11-28): the board is PORTRAIT_BONUS_WIDTH of the screen's
- * width, centred, standing on the controls; the teller's half-length figure stands
+ * width, centred, standing on the controls; the captain's half-length figure stands
  * top-right in the band between the logo and the board's top edge, right-aligned to
- * the margin. `clipY` is the board's top edge less a gap: the figure (and everything
- * she does) is clipped there, so she never overlaps the board.
+ * the margin. The board is drawn over her; `clipY` lies behind it, below the lowest the
+ * bottle in her hand reaches, so she never shows on the board and nothing is cut in the air.
  */
 export function bonusStage(input: StageInput, board: BoardPlacement): BonusStage {
 	const { canvas, layoutType } = input;
 	const f = frameOf(input);
-	const halfW = (BW / 2) * FRAME_SCALE * board.scale;
+	const halfW = (BW / 2) * FRAME_SCALE_X * board.scale;
 	if (layoutType === 'portrait') {
 		const floor = f.my(Math.min(...f.rects.map((r) => r.y0), ...f.discs.map((d) => d.y - d.r)) - f.margin);
 		const left = f.mx(f.margin);
@@ -378,18 +409,48 @@ export function bonusStage(input: StageInput, board: BoardPlacement): BonusStage
 		// the visible half of her figure (and the big win's raised hand over it) fills the band
 		// under the logo; her collecting palm and her far side both stay on the screen
 		const A = CAST_ART.freegame;
-		// The portrait BONUS logo sits at upper-left. Give the teller the full
-		// right column, including the raised hand, instead of shrinking her to
-		// the narrow strip below the old top-right logo on a 320px phone.
-		const topLimit = f.my(6);
-		const castScale = Math.max(0, Math.min((clipY - topLimit) / (A.height * PORTRAIT_TELLER_SHOWN + A.jump - A.height), (right - left) / (A.reachLeft + A.bodyRight)));
+		// The portrait BONUS logo sits at upper-left; she stands in the right column. Yacht Party 2026-12-05: the
+		// captain is mirrored to face the board, so her salute and the big win's raised cap go up-LEFT, toward that
+		// logo. She takes the largest scale up to the band's own limit (screen top, screen width) at which her drawn
+		// ink (every height band of every drawing, castDrawnExtents `_profile`, widened by the rig idle's sway) stays
+		// right of the logo's real box wherever it is level with it; the smallest candidate keeps all of her below
+		// that box, so a clear scale always exists. On a 390 x 844 phone that is 0.614 (all of her below the box:
+		// 0.544; the band's limit 0.83 would put her hand at the brim, her raised cap and her bottle into the logo:
+		// at head height they reach x 80-100 px). Larger needs a smaller logo or BONUS board (qa/2026-12-05-cast-final/
+		// portrait_bonus_options.jpg in the art folder: logo 117 px -> 0.69, board 75 % -> 0.66).
+		const shown = A.height * PORTRAIT_CAPTAIN_SHOWN + A.jump - A.height;
+		const fit = (right - left) / (A.reachLeft + A.bodyRight);
+		const L = portraitBonusLogo(canvas.width);
+		const logoRight = f.mx(L.x + L.width + LOGO.gap);
+		const logoLow = f.my(L.y + L.height + LOGO.gap);
+		const safe = Math.max(0, Math.min((clipY - Math.max(f.my(6), logoLow)) / shown, fit));
+		const most = Math.max(0, Math.min((clipY - f.my(6)) / shown, fit));
+		const ink = A.inkProfile;
+		// her legs always go down behind the board (v23): on an upright tablet the board is narrower than the screen, and
+		// against the margin she stood beside it, cut off in the air. A phone's board reaches far enough: the margin holds.
+		const boardRight = (left + right) / 2 + (BONUS_W * scale) / 2;
+		const standAt = (s: number) => Math.min(right - A.bodyRight * s, boardRight - A.bodyRight * 0.5 * s);
+		const clear = (s: number) => {
+			if (!ink) return false;
+			const x = standAt(s);
+			const origin = clipY + A.height * (1 - PORTRAIT_CAPTAIN_SHOWN) * s + A.sole * s;
+			return ink.left.every((lo, k) => lo === null || origin - ((k + 1) * ink.step + ink.pad) * s >= logoLow || x + (lo - ink.pad) * s >= logoRight);
+		};
+		let castScale = safe;
+		for (let s = most; s > safe; s *= 0.98)
+			if (clear(s)) {
+				castScale = s;
+				break;
+			}
 		const cast =
 			castScale * A.height > 40
 				? {
-						x: right - A.bodyRight * castScale,
-						feet: clipY + A.height * (1 - PORTRAIT_TELLER_SHOWN) * castScale,
+						x: standAt(castScale),
+						feet: clipY + A.height * (1 - PORTRAIT_CAPTAIN_SHOWN) * castScale,
 						scale: castScale,
-						clipY,
+						// v23: she runs on down behind the board (drawn over her); cut at the gap she floated 7 px above it, and the
+						// bottle, which swings out past the board's corner, was cut flat in the air
+						clipY: top + A.height * castScale * 0.14,
 					}
 				: null;
 		return { board: { x: (left + right) / 2, y: floor - (BONUS_H * scale) / 2, scale }, cast };
@@ -398,7 +459,7 @@ export function bonusStage(input: StageInput, board: BoardPlacement): BonusStage
 	const right = board.x + halfW;
 	const top = f.my(f.margin);
 	// Same lower edge as the centred base housing, including its bar clearance.
-	const floor = board.y + (BH / 2) * FRAME_SCALE * board.scale;
+	const floor = board.y + (BH / 2) * FRAME_SCALE_Y * board.scale;
 	const scale = Math.min((right - left) / BONUS_W, (floor - top) / BONUS_H);
 	return { board: { x: board.x, y: floor - BONUS_H * scale / 2, scale }, cast: null };
 }

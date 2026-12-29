@@ -2,15 +2,15 @@ import type { SymbolName } from './types';
 
 /** Individual schedules; cell offsets prevent a whole board acting together. */
 export const SYMBOL_IDLE: Record<SymbolName, { period: number; duration: number; frames: boolean }> = {
-	// greybox: every tile breathes on its own clock (no drawn acts until the art; house rule C1)
-	H1: { period: 6100, duration: 920, frames: false },
-	H2: { period: 6900, duration: 920, frames: false },
-	H3: { period: 7300, duration: 1000, frames: false },
-	H4: { period: 6500, duration: 1000, frames: false },
-	F: { period: 5600, duration: 960, frames: false },
-	W: { period: 5700, duration: 900, frames: false },
-	S1: { period: 6300, duration: 960, frames: false },
-	S2: { period: 6600, duration: 960, frames: false },
+	// premiums, guests, WILD and scatters play their drawn eight as their idle (C1b); the royals breathe and sparkle
+	H1: { period: 6100, duration: 920, frames: true },
+	H2: { period: 6900, duration: 920, frames: true },
+	H3: { period: 7300, duration: 1000, frames: true },
+	H4: { period: 6500, duration: 1000, frames: true },
+	F: { period: 5600, duration: 960, frames: true },
+	W: { period: 5700, duration: 900, frames: true },
+	S1: { period: 6300, duration: 960, frames: true },
+	S2: { period: 6600, duration: 960, frames: true },
 	L1: { period: 5400, duration: 1050, frames: false },
 	L2: { period: 5900, duration: 1150, frames: false },
 	L3: { period: 6700, duration: 1250, frames: false },

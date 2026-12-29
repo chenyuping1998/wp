@@ -143,6 +143,11 @@ def verify(who, crops):
 if __name__ == '__main__':
     for who in (sys.argv[1:] or CAST):
         verify(who, build(who, CAST[who]))
+    # the spin crouch (ready / ready_up, 2026-12-14) is generated on the packed rig: a re-pack must keep it
+    import subprocess
+    subprocess.run(['node', os.path.join(HERE, 'ready', 'add_ready.mjs')], check=True)
+    # the DJ's point: soften the back-arm IK while it comes home (2026-12-15, soften_gaze_ik.mjs)
+    subprocess.run(['node', os.path.join(HERE, 'ready', 'soften_gaze_ik.mjs')], check=True)
 
 if __name__ == '__main__':
     # claude-review:after-render

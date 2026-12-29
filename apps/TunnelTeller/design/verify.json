@@ -1,0 +1,5 @@
+{
+ "stub": "dist/tunnelteller-playtest",
+ "source_names": "PicklePanic,Pickle",
+ "feedback_args": "--turbo .792,.9307 --plus .662,.8702 --minus .662,.9233 --buy .2167,.8953"
+}

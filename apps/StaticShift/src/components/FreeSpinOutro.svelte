@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
+	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT, CARD_TITLE, spaced } from '../game/fonts';
 	import { Container, Text } from 'pixi-svelte';
 	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
 	import { bookEventAmountToCurrencyString, bookEventAmountToCountUpString } from 'utils-shared/amount';
@@ -22,6 +22,7 @@
 	// the title stays inside the paper card, not just the sign's plank area
 	const TITLE_MAX = 0.74;
 	import FreeSpinAnimation from './FreeSpinAnimation.svelte';
+	import CardLife from './CardLife.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import WinCoins from './WinCoins.svelte';
  import BigWinFx from './BigWinFx.svelte';
@@ -83,6 +84,7 @@
 				{#if isMax || winLevelData?.alias==='epic'}<WinCoins emit={!countUpCompleted} levelAlias={winLevelData?.alias} />{/if}
                 {#if isMax}<MainContainer><BigWinFx x={context.stateGameDerived.boardLayout().x} y={context.stateGameDerived.boardLayout().y} intensity={2.2}/></MainContainer>{/if}
 
+				<CardLife layer="back" strength={isMax ? 1.2 : 1} />
 				<FreeSpinAnimation oncontact={contact}>
 					{#snippet children({ sizes })}
 						<!-- the intro plaque's type: a flat green title and the amount in
@@ -91,19 +93,19 @@
 						     total the whole feature built up to was the faintest thing on it. -->
 						<Text
 							anchor={0.5}
-							y={-sizes.height * 0.26}
+							y={-sizes.height * (0.26 - CARD_TITLE.drop)}
 							text={title}
 							style={{
 								fontFamily: GAME_FONT,
-								fontSize: fitFontSize(title, { fontFamily: GAME_FONT, fontSize: sizes.width * 0.12, fontWeight: GAME_FONT_WEIGHT, letterSpacing: 6 }, sizes.width * TITLE_MAX),
+								fontSize: fitFontSize(title, { fontFamily: GAME_FONT, fontSize: sizes.width * 0.12 * CARD_TITLE.scale, fontWeight: GAME_FONT_WEIGHT, letterSpacing: spaced(6) }, sizes.width * TITLE_MAX),
 								fontWeight: GAME_FONT_WEIGHT,
-								letterSpacing: 6,
+								letterSpacing: spaced(6),
 								fill: 0x535e88,
 							}}
 						/>
 						{@const amountText = bookEventAmountToCountUpString(countUpAmount, amount)}
 						{@const amountSize = Math.min(sizes.width * 0.15, (sizes.width * 1.3) / Math.max(1, amountText.length))}
-						{#if isMax}<Text anchor={.5} y={-sizes.height*.045} text={`${config.betModes.base.max_win.toLocaleString()}×`} style={{fontFamily:NUMBER_FONT,fontSize:sizes.width*.075,fill:0x535e88}}/>{/if}
+						{#if isMax}<Text anchor={.5} y={-sizes.height*.045} text={`${config.betModes.base.max_win.toLocaleString('en-US')}×`} style={{fontFamily:NUMBER_FONT,fontSize:sizes.width*.075,fill:0x535e88}}/>{/if}
                         <Container y={sizes.height * (isMax?.18:.1)}>
 							<Text
 								anchor={0.5}
@@ -120,6 +122,7 @@
 						</Container>
 					{/snippet}
 				</FreeSpinAnimation>
+				<CardLife layer="front" />
 
 				<PressToContinue
 					position="betweenBoardAndBottom"

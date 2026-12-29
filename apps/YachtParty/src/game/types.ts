@@ -27,7 +27,7 @@ export type BonusCell = {
 	pop?: boolean;
 };
 
-export type BetMode = 'base' | 'ante' | 'buy_fg' | 'buy_bonus';
+export type BetMode = 'base' | 'ante' | 'buy_fg' | 'buy_bonus' | 'buy_fg_deluxe';
 export type GameType = 'basegame' | 'freegame';
 /** which feature a freegame belongs to (freeSpinTrigger.bonusType) */
 export type Feature = 'FREE' | 'BONUS';

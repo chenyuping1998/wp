@@ -80,6 +80,7 @@
   "controlTurbo": "يختصر عروض البكرات والفوز مع الحفاظ على كشف الميزات.",
   "upDown": "أعلى / أسفل",
   "controlStake": "يغيّر {bet} عبر المستويات المتاحة.",
+  "controlBetBox": "يعرض {bet} لكل جولة. اضغط عليه لاختيار أي مستوى من القائمة الكاملة.",
   "goldLamp": "مصباح ذهبي",
   "pickaxe": "معول",
   "mineCart": "عربة منجم",
@@ -96,6 +97,10 @@
   "baseRulesApply": "الخطوط والأكياس والديناميت كالمعتاد",
   "resetRespins": "{n} من RESPINS، وتعود إلى {n} عند كل هبوط",
   "openDynamite": "يُفتح عند {n} ديناميت",
+  "introOres": "عند توقف البكرات تتحول كل خامة إلى قطعة ذهب WILD أو خامة جائزة بقيمة {min}×–{max}×.",
+  "introSack": "يضرب كل خط يقع عليه في 1 + عدد الخامات على اللوحة.",
+  "introDynamite": "{n} ديناميت أو أكثر تفتح BONUS: {r} من RESPINS، وتعود إلى {r} عند كل هبوط.",
+  "volatility": "التقلب",
   "doubleWeights": "وزن مضاعف للأكياس وTeller",
   "grandWeights": "الأكياس والديناميت ×2، Teller ×12",
   "highVolatility": "أعلى تقلب",
@@ -103,5 +108,6 @@
   "insufficientBalance": "الرصيد غير كافٍ",
   "ready": "جاهز للعب",
   "placeBet": "ضع رهانك",
-  "goodLuck": "حظًا موفقًا"
+  "goodLuck": "حظًا موفقًا",
+  "errorGeneric": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
 }

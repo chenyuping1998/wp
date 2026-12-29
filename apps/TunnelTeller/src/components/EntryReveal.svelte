@@ -20,6 +20,7 @@
 	import { ENTRY, entryLanding, kick, dust, KICK } from '../game/impact';
 	import { BOARD_SIZES, BOARD_DIMENSIONS, SYMBOL_SIZE, GREY } from '../game/constants';
 	import { FRAME_SCALE } from '../game/stageLayout';
+	import { onBeat } from '../game/drawnTime';
 	import { eventEmitter } from '../game/eventEmitter';
 	import BoardContainer from './BoardContainer.svelte';
 
@@ -27,6 +28,9 @@
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
 	const t = $derived(fx.entry ? (clock.now - fx.entry.start) / 1000 : Infinity);
 	const on = $derived(t < ENTRY.total);
+	// 12-14 (hand-drawn timing): the grit, the grains and the paper flash are drawn on twos from START (the reels
+	// themselves fall every frame: they are the machine); the grit streams fall out through the housing instead of fading
+	const td = $derived(fx.entry ? onBeat(Math.max(0, t), 2) : Infinity);
 
 	// the landings and the nod, scheduled once per reveal
 	const timers: ReturnType<typeof setTimeout>[] = [];
@@ -77,7 +81,7 @@
 	<Rectangle isMask x={HOUSING.x} y={HOUSING.y} width={HOUSING.w} height={HOUSING.h} />
 	<Container visible={on && fx.entry !== null}>
 		{#each STREAMS as s, i (i)}
-			{@const u = Math.max(0, t - s.at) / 0.7}
+			{@const u = Math.max(0, td - s.at) / 0.6}
 			<Sprite
 				key="ttBgGrit"
 				anchor={{ x: 0.5, y: 1 }}
@@ -85,11 +89,12 @@
 				y={HOUSING.y + u * (H + C) * s.len}
 				width={C * 0.36}
 				height={C * 1.5}
-				alpha={u <= 0 || u >= 1 ? 0 : Math.min(1, u * 5) * (1 - u) * 0.95}
+				alpha={0.95}
+				visible={u > 0}
 			/>
 		{/each}
 		{#each GRAINS as g (g.i)}
-			{@const a = Math.max(0, t - g.at)}
+			{@const a = Math.max(0, td - g.at)}
 			{@const y = HOUSING.y + a * C * 1.2 * g.v + 0.5 * 4.2 * C * a * a}
 			<Sprite
 				key="ttBgGrain"
@@ -108,5 +113,5 @@
 
 <!-- the paper flash over the cut from the loading screen -->
 {#if on && fx.entry}
-	<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={keyed(ENTRY.flash, t)} />
+	<Rectangle width={canvas.width} height={canvas.height} backgroundColor={GREY.paper} alpha={keyed(ENTRY.flash, td)} />
 {/if}

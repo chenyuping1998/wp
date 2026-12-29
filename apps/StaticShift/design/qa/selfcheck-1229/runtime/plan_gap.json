@@ -1,0 +1,655 @@
+{
+ "dir": "/private/tmp/claude-501/s/390134969743/scratchpad/pkg/StaticShift/frontend",
+ "stub": "/Users/stone/stake-engine/dist/staticshift-playtest",
+ "pages": [
+  {
+   "name": "resume187_BONUS_800450",
+   "size": "800x450",
+   "query": "currency=USD&lang=en&qa_resume=BONUS&qa_book=23745&qa_ramt=5",
+   "loadWait": 16000,
+   "steps": [
+    {
+     "wait": 300,
+     "name": "loaded"
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4000
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k00",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k01",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k02",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k03",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k04",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k05",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k06",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k07",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k08",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k09",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k10",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k11",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k12",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k13",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k14",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k15",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k16",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k17",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k18",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k19",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k20",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k21",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k22",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k23",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k24",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k25",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k26",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k27",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k28",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k29",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k30",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k31",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k32",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k33",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k34",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k35",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k36",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k37",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k38",
+     "shot": false,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 5000,
+     "name": "k39",
+     "shot": true,
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "wait": 3000,
+     "name": "after",
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    },
+    {
+     "key": "Space",
+     "wait": 5000,
+     "name": "next_bet",
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    }
+   ]
+  },
+  {
+   "name": "nobuy_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_nobuy=1",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "click": [
+      0.083,
+      0.433
+     ],
+     "wait": 2200,
+     "name": "sign_click",
+     "eval": "({ok:!document.querySelector('.card .buy')})"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "shift_b",
+     "eval": "({ok:!document.querySelector('.card .buy')})"
+    }
+   ]
+  },
+  {
+   "name": "nobuy_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&qa_nobuy=1",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "click": [
+      0.106,
+      0.668
+     ],
+     "wait": 2200,
+     "name": "sign_click",
+     "eval": "({ok:!document.querySelector('.card .buy')})"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 1800,
+     "name": "shift_b",
+     "eval": "({ok:!document.querySelector('.card .buy')})"
+    }
+   ]
+  },
+  {
+   "name": "hover_after_fg",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "rest"
+    },
+    {
+     "move": [
+      0.083,
+      0.433
+     ],
+     "wait": 1200,
+     "name": "hovered"
+    },
+    {
+     "eval": "(()=>{const b=window.__STUB_DATA__.BASE.books['18118'];const e=b.events,i=e.findIndex(x=>x.type==='updateFreeSpin');b.events=[...e.slice(0,i),...e.slice(-5)].map((x,k)=>({...x,index:k}));window.__stub.force(18118);return {ok:true,n:b.events.length}})()",
+     "wait": 300
+    },
+    {
+     "key": "Space",
+     "wait": 8000,
+     "name": "t0"
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t1",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t2",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t3",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t4",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t5",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t6",
+     "shot": true
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t7",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t8",
+     "shot": false
+    },
+    {
+     "clickText": "press anywhere",
+     "wait": 4000,
+     "name": "t9",
+     "shot": true
+    },
+    {
+     "wait": 2000,
+     "name": "after",
+     "eval": "(()=>{const r=window.__stub.requests;const p=r.filter(x=>x.path==='/wallet/play');return {plays:p.filter(x=>!x.ipb).length,ends:r.filter(x=>x.path==='/wallet/end-round').length,amounts:p.map(x=>x.amount+':'+x.mode).slice(-4)}})()"
+    }
+   ]
+  },
+  {
+   "name": "poor_en_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "poor_en_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "poor_en_800450",
+   "size": "800x450",
+   "query": "currency=MXN&lang=en&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "poor_ru_400225",
+   "size": "400x225",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "poor_ru_320568",
+   "size": "320x568",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  },
+  {
+   "name": "poor_ru_800450",
+   "size": "800x450",
+   "query": "currency=MXN&lang=ru&qa_ladder=long&bal=50000000&qa_def=1000000",
+   "steps": [
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 1500
+    },
+    {
+     "click": [
+      0.5,
+      0.5
+     ],
+     "wait": 4500,
+     "name": "base"
+    },
+    {
+     "key": "B",
+     "shift": true,
+     "wait": 2200,
+     "name": "buy",
+     "eval": "({ok:[...document.querySelectorAll('.card .buy')].every(b=>b.disabled&&b.scrollWidth<=b.clientWidth+1),b:[...document.querySelectorAll('.card .buy')].map(b=>[b.disabled,b.scrollWidth,b.clientWidth,b.innerText.replace(/\\s+/g,' ')])})",
+     "overflow": true,
+     "text": true
+    }
+   ]
+  }
+ ]
+}

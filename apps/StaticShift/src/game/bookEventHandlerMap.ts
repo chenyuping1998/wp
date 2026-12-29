@@ -145,17 +145,24 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Clear the previous spin's collection HERE, one line before the reels are
 		// released, so its flying sacks never sit over a board that is moving.
 		eventEmitter.broadcast({ type: 'banditCollectClear' });
+		// The cast crouches while the reels run and stands up as they stop (12-14, review "Poor animations" on v29;
+		// Stone 「轉輪時人物也要有蓄力動態像相撲猴」: Sumo's mascotReady / mascotReadyEnd). Was a beat nod (12-06).
+		eventEmitter.broadcast({ type: 'mascotSpinStart' });
 
 		const anticipation = gateAnticipation(bookEvent.anticipation, bookEvent.board);
-		await stateGameDerived.enhancedBoard.spin({
-			revealEvent: { ...bookEvent, anticipation },
-			paddingBoard: config.paddingReels[bookEvent.gameType] as RawSymbol[][],
-			// Turbo does not apply to the free game's reels. It still applies to
-			// everything around them — no pre-spin wind-up on autoplay, the short
-			// win-line volley, doubled spine timeScale — so turbo is still faster
-			// here, just not instant. SPIN_OPTIONS_TURBO_FREEGAME carries the pace.
-			isTurboOverride: bookEvent.gameType === 'freegame' ? false : undefined,
-		});
+		try {
+			await stateGameDerived.enhancedBoard.spin({
+				revealEvent: { ...bookEvent, anticipation },
+				paddingBoard: config.paddingReels[bookEvent.gameType] as RawSymbol[][],
+				// Turbo does not apply to the free game's reels. It still applies to
+				// everything around them — no pre-spin wind-up on autoplay, the short
+				// win-line volley, doubled spine timeScale — so turbo is still faster
+				// here, just not instant. SPIN_OPTIONS_TURBO_FREEGAME carries the pace.
+				isTurboOverride: bookEvent.gameType === 'freegame' ? false : undefined,
+			});
+		} finally {
+			eventEmitter.broadcast({ type: 'mascotSpinEnd' });
+		}
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 		// The reels teased the feature and it did not come: the DJ shrugs.
 		if (
@@ -207,11 +214,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
-		// the Scatters celebrate with their drawn act from its first drawing: let the one that just landed finish first
-		{
-			const landing = landActsRemainingMs();
-			if (landing > 0) await waitForTimeout(landing + 17);
-		}
+		// the Scatters celebrate with their drawn act from its first drawing: the one that just landed must finish first.
+		// 12-06b (re-measured against Sumo v50: intro card 8.52 s from the press against 8.48 s): that wait used to come
+		// BEFORE the bell, so the board stood still for ~0.9 s and then held another 0.65 s. Now the bell rings 0.18 s
+		// after the landing (the Scatter's own landing sound speaks first) and the landing act finishes under the bell
+		// hold; the celebration below still starts only once it is done.
+		const landingLeft = landActsRemainingMs();
+		const triggerAt = performance.now();
+		if (landingLeft > 0) await waitForTimeout(180);
 		// The base spin that triggered this may itself have paid, recording its win
 		// lines for the idle replay. But the board is about to become a free game
 		// and then be torn down to base idle, so those lines must not survive to be
@@ -239,8 +249,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		//
 		// It runs during the 3s bell hold, which is the only stretch of the trigger
 		// long enough to watch him do it; the animation is 2.68s and fits.
-		eventEmitter.broadcast({ type: 'mascotChestBeat' });
-		await waitForTimeout(stateBet.activeBetModeKey.toUpperCase()==='BASE'?650:250);
+		// 12-15: its own event (was the collect's mascotChestBeat): the cast plays the hand-drawn trigger move.
+		eventEmitter.broadcast({ type: 'mascotTrigger' });
+		{
+			const hold = stateBet.activeBetModeKey.toUpperCase() === 'BASE' ? 650 : 250;
+			const landingEnd = landingLeft > 0 ? landingLeft + 17 - (performance.now() - triggerAt) : 0;
+			await waitForTimeout(Math.max(hold, landingEnd));
+		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
 		// Three passes of the scatter shake — extended trigger celebration
 		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
@@ -393,6 +408,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
                 // A capped collection bypasses winHide; remove its stale tags under the wipe.
                 eventEmitter.broadcast({type:'banditCollectClear'});
 				stateGame.gameType = 'basegame';
+				// 12-28: the studio's own bed comes back with the studio. winLevelSoundsStop above still sees the feature
+				// scene, so the after-hours track used to play on in the base game until the next win.
+				eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_main' });
 			},
 		});
 		await eventEmitter.broadcastAsync({ type: 'uiShow' });

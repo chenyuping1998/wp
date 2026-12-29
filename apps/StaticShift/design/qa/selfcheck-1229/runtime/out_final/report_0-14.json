@@ -1,0 +1,1012 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "pages": [
+  {
+   "name": "err274_1440900",
+   "size": "1440x900",
+   "query": "rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_10l9riv.app.window.fetch (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:37:12697)\n    at SB (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtes",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/wallet/authenticate",
+    "https://example.com/wallet/authenticate"
+   ],
+   "records": [
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "after_space",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "after_click",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    }
+   ]
+  },
+  {
+   "name": "err274_390844",
+   "size": "390x844",
+   "query": "rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1",
+   "errors": [
+    "error TypeError: Failed to fetch\n    at __sveltekit_10l9riv.app.window.fetch (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:37:12697)\n    at SB (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtes",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=example.com&sessionID=playtest&currency=USD&lang=en&qa_nostub=1:1577:25716\n    at nO"
+   ],
+   "lingui": [],
+   "external": [
+    "https://example.com/wallet/authenticate",
+    "https://example.com/wallet/authenticate"
+   ],
+   "records": [
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "after_space",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    },
+    {
+     "name": "after_click",
+     "kind": "text",
+     "value": "Connection problem The game could not reach its server. Please check your connection and reload the game. RELOAD"
+    }
+   ]
+  },
+  {
+   "name": "play_ERR_VAL_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "error error Response",
+    "error Object"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "NOTIFICATION The game server reported an error. Please reload the game. RELOAD"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "play_ERR_VAL_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "error error Response",
+    "error Object"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "NOTIFICATION The game server reported an error. Please reload the game. RELOAD"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "play_ERR_GEN_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "error error Response",
+    "error Object"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "NOTIFICATION The game server reported an error. Please reload the game. RELOAD"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "play_ERR_GEN_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "error error Response",
+    "error Object"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "error",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "error",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "error",
+     "kind": "text",
+     "value": "NOTIFICATION The game server reported an error. Please reload the game. RELOAD"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "endround_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "zero1",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    },
+    {
+     "name": "step4",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "zero2",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 998,
+      "ok": true
+     }
+    },
+    {
+     "name": "step6",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "win",
+     "kind": "eval",
+     "value": {
+      "plays": 3,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 1058.3,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2502
+  },
+  {
+   "name": "hold222_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&bal=2.5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "after_hold",
+     "kind": "eval",
+     "value": {
+      "plays": 3,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 0.1,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_hold",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_hold",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_hold",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "after_press",
+     "kind": "eval",
+     "value": {
+      "plays": 3,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 0.1,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_press",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_press",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_press",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [
+       {
+        "text": "10×",
+        "dy": -1,
+        "dx": 0.1,
+        "box": "65x65"
+       },
+       {
+        "text": "RTP: Free Spins 96.07% ·",
+        "dy": 5.8,
+        "dx": 0,
+        "box": "812x27"
+       }
+      ],
+      "overflow": []
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET $1.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× INSUFFICIENT BALANCE $100.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× INSUFFICIENT BALANCE $150.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "hold222_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&bal=2.5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&bal=2.5:1577:25716\n    at nO (http://1"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "after_hold",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 0.5,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_hold",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_hold",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_hold",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "after_press",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 0.5,
+      "ok": true
+     }
+    },
+    {
+     "name": "after_press",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "after_press",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "after_press",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "auto_lowbal",
+     "kind": "text",
+     "value": "× NOTIFICATION INSUFFICIENT FUNDS TO PLACE THIS BET. PLEASE ADD FUNDS TO YOUR ACCOUNT OR LOWER THE BET LEVEL."
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "buy_lowbal",
+     "kind": "text",
+     "value": "× STATIC SHIFT · PICK YOUR BROADCAST BUY FEATURE ● ON AIR BASE BET $1.00 10× STUDIO / 01 FREE SPINS RELAY METER STARTS EMPTY 10 free spins 4 / 8 / 12 Relays: +10 spins, bigger collections BASE BET MULTIPLIER 100× INSUFFICIENT BALANCE $100.00 25× ROOFTOP / 02 SUPER FREE SPINS COLLECTIONS START AT ×2 10 free spins Relay meter opens at 4 BASE BET MULTIPLIER 150× INSUFFICIENT BALANCE $150.00 RTP: Free Spins 96.07% · Super Free Spins 96.09% · Max win 10,000×"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "resume187_BASE_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "loaded",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "resumed",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "3×",
+       "1 WAY",
+       "13:14",
+       "$1,306.50",
+       "$306.50",
+       "$5.00"
+      ]
+     }
+    },
+    {
+     "name": "after",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "3×",
+       "48 WAYS",
+       "13:14",
+       "$1,306.50",
+       "$306.50",
+       "89.4 FM\nREADY TO PLAY",
+       "$5.00"
+      ]
+     }
+    },
+    {
+     "name": "next_bet",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "5000000:BASE"
+      ],
+      "balance": 1301.5,
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "resume187_BASE_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resume=BASE&qa_book=97154&qa_ramt=5:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&qa_resu"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "loaded",
+     "kind": "text",
+     "value": ""
+    },
+    {
+     "name": "resumed",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "3×",
+       "1 WAY",
+       "13:15",
+       "$1,306.50",
+       "$306.50",
+       "$5.00"
+      ]
+     }
+    },
+    {
+     "name": "after",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "3×",
+       "48 WAYS",
+       "13:15",
+       "$1,306.50",
+       "$306.50",
+       "$5.00"
+      ]
+     }
+    },
+    {
+     "name": "next_bet",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "5000000:BASE"
+      ],
+      "balance": 1301.5,
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "ladder242_1440900",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en&shortLadder=1",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at "
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "13:15",
+       "$1,000.00",
+       "$0.00",
+       "89.4 FM\nREADY TO PLAY",
+       "$1.50"
+      ]
+     }
+    },
+    {
+     "name": "top",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "13:16",
+       "$1,000.00",
+       "$0.00",
+       "$2.00"
+      ]
+     }
+    },
+    {
+     "name": "bet_top",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "2000000:BASE"
+      ],
+      "balance": 998,
+      "ok": true
+     }
+    },
+    {
+     "name": "bottom",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "3×",
+       "13:16",
+       "$998.00",
+       "$0.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "bet_bottom",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "2000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 997,
+      "ok": true
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "betmenu",
+     "kind": "text",
+     "value": "BET BASE BET $1.00 $1.00 $1.25 $1.50 $2.00 DONE"
+    }
+   ],
+   "load_ms": 2504
+  },
+  {
+   "name": "ladder242_390844",
+   "size": "390x844",
+   "query": "currency=USD&lang=en&shortLadder=1",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at ",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&shortLadder=1:1577:25716\n    at "
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "base",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "13:16",
+       "$1,000.00",
+       "$0.00",
+       "$1.50"
+      ]
+     }
+    },
+    {
+     "name": "top",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "13:16",
+       "$1,000.00",
+       "$0.00",
+       "$2.00"
+      ]
+     }
+    },
+    {
+     "name": "bet_top",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "2000000:BASE"
+      ],
+      "balance": 1000,
+      "ok": true
+     }
+    },
+    {
+     "name": "bottom",
+     "kind": "eval",
+     "value": {
+      "texts": [
+       "89.4 FM",
+       "1,024 WAYS",
+       "1×",
+       "13:16",
+       "$1,000.00",
+       "$2.00",
+       "$1.00"
+      ]
+     }
+    },
+    {
+     "name": "bet_bottom",
+     "kind": "eval",
+     "value": {
+      "plays": 2,
+      "ipb": 0,
+      "endRounds": 1,
+      "amounts": [
+       "2000000:BASE",
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "center",
+     "value": {
+      "html": [],
+      "overflow": []
+     }
+    },
+    {
+     "name": "betmenu",
+     "kind": "overflow",
+     "value": []
+    },
+    {
+     "name": "betmenu",
+     "kind": "text",
+     "value": "BET BASE BET $1.00 $1.00 $1.25 $1.50 $2.00 DONE"
+    }
+   ],
+   "load_ms": 2503
+  },
+  {
+   "name": "space228_1440",
+   "size": "1440x900",
+   "query": "currency=USD&lang=en",
+   "errors": [
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5272)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5298)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:5320)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g",
+    "warning     at Object.draw (http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1720:6483)\n    at http://127.0.0.1:55896/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en:1577:25716\n    at nO (http://127.0.0.1:55896/g"
+   ],
+   "lingui": [],
+   "external": [],
+   "records": [
+    {
+     "name": "step2",
+     "kind": "eval",
+     "value": {
+      "ok": true
+     }
+    },
+    {
+     "name": "space",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    },
+    {
+     "name": "auto_open",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    },
+    {
+     "name": "buy_open",
+     "kind": "eval",
+     "value": {
+      "plays": 1,
+      "ipb": 0,
+      "endRounds": 0,
+      "amounts": [
+       "1000000:BASE"
+      ],
+      "balance": 999,
+      "ok": true
+     }
+    }
+   ],
+   "load_ms": 2503
+  }
+ ],
+ "missing": []
+}
