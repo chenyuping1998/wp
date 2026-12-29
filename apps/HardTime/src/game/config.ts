@@ -21,6 +21,20 @@ export default {
 			"rtp": 0.9605,
 			"max_win": 12000.0
 		},
+		"digger": {
+			"cost": 1.0,
+			"feature": true,
+			"buyBonus": false,
+			"rtp": 0.9605,
+			"max_win": 12000.0
+		},
+		"bruiser": {
+			"cost": 1.0,
+			"feature": true,
+			"buyBonus": false,
+			"rtp": 0.9605,
+			"max_win": 12000.0
+		},
 		"bonus": {
 			"cost": 100.0,
 			"feature": false,
@@ -2229,5 +2243,19 @@ export default {
 				}
 			]
 		]
+	},
+	"inmates": {
+		"base": {
+			"lightMax": 25,
+			"lightOneIn": 3.86
+		},
+		"digger": {
+			"lightMax": 50,
+			"lightOneIn": 6.0
+		},
+		"bruiser": {
+			"lightMax": 250,
+			"lightOneIn": 10.0
+		}
 	}
 } as const;

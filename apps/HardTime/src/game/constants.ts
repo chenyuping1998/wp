@@ -1,4 +1,5 @@
 import _ from 'lodash';
+import { reelLandOptions, spraySpinOptions } from 'utils-slots';
 
 import type { RawSymbol, SymbolState } from './types';
 
@@ -192,6 +193,34 @@ export const SPIN_OPTIONS_FAST_FREEGAME = {
 	reelBounceSizeMulti: 0.08,
 	reelStaggerInTurbo: true,
 };
+
+// Reel FX v1 (2026-12-21, SPEC「轉輪效果第一版要怎麼接」, Stone 選「整套接」): the collaborator's Silver Ricochet
+// timing (wp/tools/reel-fx-v1 on origin/wip/20261129-wp-updates). The three opt-in reel options live in the
+// shared utils-slots (reelStartRamp, reelStopSchedule, reelLandOvershoot); games that do not set them are
+// unchanged. What each profile takes:
+//   normal and base-game turbo: the whole set - the back.in ramp start (pulls up ~0.23 cell), stops on a time
+//     table (260 + 235·i ms after the result; turbo halves it, still reel by reel), and the landing that shoots
+//     past and springs back (+0.06 cell, 170 ms out, 300 ms backOut). landOnImpact stays: the squash and the
+//     stop click are on the impact.
+//   a teased reel and free-game turbo: only the landing. The tease keeps its half-speed padding slowdown, and
+//     the feature's turbo keeps its slower one-reel-at-a-time cadence (the round the player paid for).
+export const SPIN_OPTIONS_DEFAULT_FX = { ...SPIN_OPTIONS_DEFAULT, ...spraySpinOptions(SYMBOL_SIZE, 0) };
+export const SPIN_OPTIONS_FAST_FX = { ...SPIN_OPTIONS_FAST, ...spraySpinOptions(SYMBOL_SIZE, 1) };
+export const SPIN_OPTIONS_ANTICIPATED_FX = {
+	...SPIN_OPTIONS_DEFAULT,
+	reelBounceSizeMulti: 0,
+	reelLandOvershoot: reelLandOptions(0),
+};
+export const SPIN_OPTIONS_FAST_FREEGAME_FX = {
+	...SPIN_OPTIONS_FAST_FREEGAME,
+	reelBounceSizeMulti: 0,
+	reelLandOvershoot: reelLandOptions(1),
+};
+
+// Reel FX v1 light colour (the column beams, frame flash and landing sparks on every spin). Stone 2026-12-21 chose
+// the warm sodium-lamp amber over the searchlight's cold white: ART_AUDIO_BRIEF §0 keeps cold white for the
+// searchlight alone, and the beams light every spin. Side-by-side shots: design/qa/reelfx_1221/beam_colour_compare.jpg.
+export const SPIN_LIGHT_COLOR = 0xf2b661;
 
 export const MOTION_BLUR_VELOCITY = 31;
 

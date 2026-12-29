@@ -65,8 +65,14 @@ const payFor = (symbol, count) => {
 // exactly on the cap, which is also what the rules promise the player.
 const capped = (book) => book.payoutMultiplier === (config.betModes?.[book.mode ?? 'base']?.max_win ?? config.betModes.base.max_win) * 100;
 
-const MODES = ['base', 'bonus', 'bonus_hits', 'bonus_epic'];
+// every mode the frontend offers (Hard Time has three base modes, one per inmate);
+// MODES=digger,bruiser checks only those
+const MODES = process.env.MODES?.split(',') ?? Object.keys(config.betModes);
 const WINS_PER_MODE = Number(process.env.WINS_PER_MODE || 200);
+
+// Retriggers: the rules list what 2, 3, … Scatters add during free spins. Until 2026-12-24 they also listed 4 and 5,
+// which the free-spin reels cannot land. Every retrigger of every book is read (not only the rounds checked below).
+const retriggers = new Map(); // scatters -> added spins
 
 for (const mode of MODES) {
 	const file = path.join(bundle, `books_${mode}.jsonl.zst`);
@@ -75,6 +81,19 @@ for (const mode of MODES) {
 		continue;
 	}
 	const text = zlib.zstdDecompressSync(fs.readFileSync(file)).toString('utf8');
+
+	for (const line of text.split('\n')) {
+		if (!line.includes('freeSpinRetrigger')) continue;
+		let total = 0;
+		for (const event of JSON.parse(line).events) {
+			if (event.type === 'freeSpinTrigger') total = event.totalFs;
+			if (event.type !== 'freeSpinRetrigger') continue;
+			const scatters = event.positions.length, added = event.totalFs - total;
+			if (retriggers.has(scatters) && retriggers.get(scatters) !== added) fail(`${mode}: ${scatters} Scatters add ${added} spins here and ${retriggers.get(scatters)} elsewhere`);
+			retriggers.set(scatters, added);
+			total = event.totalFs;
+		}
+	}
 
 	let checkedWins = 0;
 	let checkedRounds = 0;
@@ -183,6 +202,17 @@ for (const mode of MODES) {
 			` (${framedWins} multiplied by Searchlights, ${collectorWins} Collector sweeps,` +
 			` ${cappedRounds} capped at ${cap / 100}×)`,
 	);
+}
+
+if (!process.env.MODES) {
+	const paid = [...retriggers].sort((a, b) => a[0] - b[0]);
+	const texts = [...fs.readFileSync(path.join(appRoot, 'src/game/rulesCommon.ts'), 'utf8').matchAll(/^\t+retrig:\s*'((?:[^'\\]|\\.)*)'/gm)].map((m) => m[1]);
+	if (texts.length !== 16) fail(`${texts.length} retrigger texts read from rulesCommon.ts, 16 languages expected`);
+	for (const t of texts) {
+		const said = [...t.matchAll(/\+(\d+)/g)].map((m) => Number(m[1]));
+		if (said.join() !== paid.map(([, added]) => added).join()) fail(`the rules say retriggers add ${said.map((n) => `+${n}`)}, the books only have ${paid.map(([n, added]) => `${n} Scatters +${added}`).join(', ')}: ${t.slice(0, 60)}…`);
+	}
+	console.log(`  retriggers  books: ${paid.map(([n, added]) => `${n} Scatters +${added}`).join(', ')}; ${texts.length} languages compared`);
 }
 
 console.log(problems.length === 0 ? 'OK: every checked win matches the pay table and the stated rules' : `${problems.length} rules/maths mismatch(es)`);

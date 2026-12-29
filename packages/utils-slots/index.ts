@@ -6,3 +6,6 @@ export * from './src/createEnhanceBoard';
 export * from './src/createEnhanceBoardSpin';
 export * from './src/createEnhanceBoardPreSpin';
 export * from './src/createGetEmptyPaddedBoard';
+
+export * from './src/sprayReelFx';
+export * from './src/spinPush.svelte';

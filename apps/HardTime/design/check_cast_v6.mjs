@@ -1,5 +1,5 @@
 // Fast build gate for the v6 cast (2026-11-12): what the game mounts is what
-// design/cast_v6 built. Every layer CastFigureV6 lists is a slot of the
+// design/cast_v6 built. Every layer CastFigureV6 lists is a drawing of the
 // installed rig, in the same order, with a registered texture whose PNG size is
 // the rig's crop; the rig is Spine 4.3, overlay-layered, maps every reaction
 // the game sends, and its motion envelope was measured. The full motion gate
@@ -17,7 +17,8 @@ for (const who of ['prisoner', 'warden']) {
   const dir = path.join(app, 'static/assets/castLayers/v6', who);
   const rig = JSON.parse(fs.readFileSync(path.join(dir, 'cast.spine.json'), 'utf8'));
   assert(rig.skeleton.spine.startsWith('4.3.'), `${who}: rig is not Spine 4.3`);
-  assert.deepEqual(rig.slots.map((s) => s.name), layers, `${who}: component layers differ from the rig's slots`);
+  assert.deepEqual(rig.cast.layers.map((l) => l.name), layers, `${who}: component layers differ from the rig's drawings`);
+  assert.deepEqual(Object.values(rig.skins[0].attachments).flatMap((a) => Object.keys(a)).sort(), [...layers].sort(), `${who}: a slot holds a drawing the component does not load`);
   assert.equal(rig.cast.layering, 'overlay', `${who}: reactions must overlay the idle`);
   for (const kind of ['win', 'winBig', 'trigger', 'wild']) assert(rig.animations[rig.cast.reactions[kind]], `${who}: no clip for ${kind}`);
   assert(rig.animations[rig.cast.idle], `${who}: no idle clip`);

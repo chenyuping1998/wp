@@ -1,8 +1,11 @@
 <script lang="ts" module>
 	export type EmitterEventWinLines =
-		| { type: 'winLinesShow'; wins: WinLineData[]; fast?: boolean }
+		/** `thrown`: the base game's own volley, started by the inmate's throw */
+		| { type: 'winLinesShow'; wins: WinLineData[]; fast?: boolean; thrown?: LineThrow }
 		| { type: 'winLinesHide' }
 		| { type: 'winLinesClear' };
+
+	import type { LineThrow } from '../game/castThrow';
 
 	export type WinLineData = {
 		lineIndex: number;
@@ -23,6 +26,7 @@
 
 	import BoardContainer from './BoardContainer.svelte';
 	import WinLineRunner from './WinLineRunner.svelte';
+	import LineHits, { type LineHit } from './LineHits.svelte';
 	import GoldText from './GoldText.svelte';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
@@ -77,8 +81,8 @@
 
 	// volley timings — every winning line runs at once, staggered just enough
 	// that the eye can separate them
-	const NORMAL = { entry: 80, travel: 540, settle: 140, stagger: 28 };
-	const FAST = { entry: 30, travel: 210, settle: 60, stagger: 12 };
+	const NORMAL = { entry: 80, flight: 200, travel: 540, settle: 140, stagger: 28, back: 130 };
+	const FAST = { entry: 30, flight: 110, travel: 210, settle: 60, stagger: 12, back: 115 };
 	const HOLD_AFTER_MS = 220;
 
 	// Hard Time 2026-11-12: ported from Turf War (Stone 「節奏全部學 turf」).
@@ -117,6 +121,10 @@
 		context.stateGame.debugWinLineCount = show ? lines.length : 0;
 	});
 	let timing = $state(NORMAL);
+	let thrown = $state.raw<LineThrow | undefined>(undefined);
+	// thrown from a hand, a line starts with the flight across the board
+	const entryMs = $derived(thrown?.from ? timing.flight : timing.entry);
+	let hits = $state.raw<LineHit[]>([]);
 	// tick forces the trail Graphics to redraw while the runners move
 	let tick = $state(0);
 	let now = $state(0);
@@ -173,8 +181,23 @@
 			crossed[line.lineIndex] ?? 0,
 			reelIndex / Math.max(1, line.points.length - 1),
 		);
-		animatePositions(line.positions.filter((p) => p.reel === reelIndex));
+		const cells = line.positions.filter((p) => p.reel === reelIndex);
+		if (thrown) strike(line, cells, thrown.who);
+		animatePositions(cells);
 	};
+
+	// Each paying cell is struck once, however many lines share it; the line the
+	// throw was for sounds a note there, one step up the scale per cell.
+	const strike = (line: ActiveLine, cells: { reel: number; row: number }[], who: LineThrow['who']) => {
+		for (const p of cells) {
+			if (p.row < 1 || p.row > BOARD_DIMENSIONS.y) continue;
+			if (line === lines[0]) context.eventEmitter.broadcast({ type: 'soundLineHit', who, step: leadHits++ });
+			const id = `${showGeneration}:${posKey(p)}`;
+			if (hits.some((hit) => hit.id === id)) continue;
+			hits = [...hits, { id, who, x: symbolCenterX(p.reel), y: symbolCenterYFromPayline(p.row - 1), at: performance.now(), seed: p.reel * 5 + p.row }];
+		}
+	};
+	let leadHits = 0;
 
 	const startTicker = () => {
 		cancelAnimationFrame(tickRaf);
@@ -187,8 +210,15 @@
 	};
 
 	context.eventEmitter.subscribeOnMount({
-		winLinesShow: async ({ wins, fast }) => {
+		winLinesShow: async ({ wins: asked, fast, thrown: launch }) => {
 			const generation = ++showGeneration;
+			thrown = launch;
+			hits = [];
+			leadHits = 0;
+			// the throw is for the longest line, the best paid of those
+			const wins = launch
+				? [...asked].sort((a, b) => b.symbolCount - a.symbolCount || (b.win ?? 0) - (a.win ?? 0))
+				: asked;
 			animatedKeys = new Set();
 			crossed = {};
 			timing = fast || stateBet.isTurbo ? FAST : NORMAL;
@@ -226,7 +256,9 @@
 					})(),
 					// stagger drifts a little and each grenade rolls at its own pace
 					delay: index * timing.stagger * jitter(win.lineIndex, 0.35),
-					travelMs: timing.travel * jitter(win.lineIndex + 7, 0.08),
+					// the lead one of a throw keeps exact time: a spoon has to be back
+					// in the hand when the figure closes it (its clip's own second)
+					travelMs: timing.travel * (launch && index === 0 ? 1 : jitter(win.lineIndex + 7, 0.08)),
 					done: false,
 				});
 			});
@@ -260,7 +292,7 @@
 			startTicker();
 
 			const volleyMs = Math.max(
-				...built.map((line) => line.delay + timing.entry + line.travelMs + timing.settle),
+				...built.map((line) => line.delay + entryMs + line.travelMs + timing.settle),
 			);
 			await waitForTimeout(volleyMs + HOLD_AFTER_MS + extraMs);
 			// cancelled while the volley ran — do not touch the board
@@ -344,13 +376,16 @@
 	<BoardContainer>
 		<Container zIndex={10}>
 			<Graphics draw={drawTrails} />
-			{#each lines as line (line.lineIndex)}
+			{#each lines as line, index (line.lineIndex)}
 				<WinLineRunner
 					points={line.points}
 					color={line.color}
 					delay={line.delay}
 					scale={lineScale}
-					entryMs={timing.entry}
+					{entryMs}
+					{thrown}
+					lead={index === 0}
+					returnMs={thrown?.who === 'digger' ? timing.back : 0}
 					travelMs={line.travelMs}
 					settleMs={timing.settle}
 					onreel={(reelIndex) => onGrenadeReel(line, reelIndex)}
@@ -358,9 +393,11 @@
 						line.doneAt = performance.now();
 						line.done = true;
 						crossed[line.lineIndex] = 1;
+						if (thrown && index === 0) context.eventEmitter.broadcast({ type: 'soundLineEnd', who: thrown.who });
 					}}
 				/>
 			{/each}
+			{#if thrown}<LineHits {hits} {now} />{/if}
 			<!--
 				What the line actually paid, said on the board: on its last winning
 				cell, once its runner has crossed, with the Frame multiplier when one

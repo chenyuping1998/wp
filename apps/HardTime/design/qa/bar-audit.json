@@ -1,0 +1,305 @@
+{
+ "tool": "bar_audit.mjs",
+ "measured_at": "2026-12-28T09:13:02.210Z",
+ "frontend": "/Users/stone/stake-engine/upload/HardTime/frontend",
+ "frontend_tree_sha256": "b296c8be7d9b7626d008b7b1e6b7cffce3b13811e09fefa802dfa4d071606c4d",
+ "need_buy": true,
+ "fixed_wait": false,
+ "thresholds": {
+  "1000x452": {
+   "caption": 8,
+   "amount": 8,
+   "buy": 8
+  },
+  "390x844": {
+   "caption": 8.5,
+   "amount": 8.5,
+   "buy": 4
+  },
+  "1920x1080": {
+   "caption": 19,
+   "amount": 19,
+   "buy": 19
+  }
+ },
+ "ok": true,
+ "results": [
+  {
+   "size": "1000x452",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 8.79,
+     "amount": 11.72,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 8.79,
+     "amount": 11.72,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 8.79,
+     "amount": 11.13,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 9.08
+   },
+   "load_ms": 5457,
+   "zone": [
+    {
+     "text": "BUY BONUS",
+     "cap": 9.08,
+     "x0": 193.8,
+     "y0": 409.7,
+     "x1": 239.5,
+     "y1": 436.5,
+     "alpha": 1
+    },
+    {
+     "text": "BALANCE",
+     "cap": 8.79,
+     "x0": 315.9,
+     "y0": 387.4,
+     "x1": 374.6,
+     "y1": 401.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 11.72,
+     "x0": 315.9,
+     "y0": 402.2,
+     "x1": 397,
+     "y1": 420.6,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 8.79,
+     "x0": 441.4,
+     "y0": 387.4,
+     "x1": 467.6,
+     "y1": 401.1,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 11.72,
+     "x0": 441.4,
+     "y0": 402.2,
+     "x1": 488.7,
+     "y1": 420.6,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 8.79,
+     "x0": 594.2,
+     "y0": 386.9,
+     "x1": 618.4,
+     "y1": 400.7,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 11.13,
+     "x0": 586,
+     "y0": 399.7,
+     "x1": 626.6,
+     "y1": 417.2,
+     "alpha": 1
+    }
+   ]
+  },
+  {
+   "size": "390x844",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 9.1,
+     "amount": 10.11,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 9.1,
+     "amount": 10.11,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 9.1,
+     "amount": 9.61,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 7.54
+   },
+   "load_ms": 5149,
+   "zone": [
+    {
+     "text": "BUY BONUS",
+     "cap": 7.54,
+     "x0": 27.2,
+     "y0": 729.4,
+     "x1": 65.2,
+     "y1": 751.7,
+     "alpha": 1
+    },
+    {
+     "text": "BALANCE",
+     "cap": 9.1,
+     "x0": 50.6,
+     "y0": 788.8,
+     "x1": 110.9,
+     "y1": 803.1,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 10.11,
+     "x0": 50.6,
+     "y0": 802.8,
+     "x1": 120.6,
+     "y1": 818.7,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 9.1,
+     "x0": 155.3,
+     "y0": 788.8,
+     "x1": 182.3,
+     "y1": 803.1,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 10.11,
+     "x0": 155.3,
+     "y0": 802.8,
+     "x1": 196.1,
+     "y1": 818.7,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 9.1,
+     "x0": 252.6,
+     "y0": 788.1,
+     "x1": 277.5,
+     "y1": 802.4,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 9.61,
+     "x0": 247.5,
+     "y0": 800.4,
+     "x1": 282.6,
+     "y1": 815.4,
+     "alpha": 1
+    }
+   ]
+  },
+  {
+   "size": "1920x1080",
+   "ok": true,
+   "problems": [],
+   "captions": {
+    "BALANCE": {
+     "caption": 21,
+     "amount": 28,
+     "figure": "$1,000.00"
+    },
+    "WIN": {
+     "caption": 21,
+     "amount": 28,
+     "figure": "$0.00"
+    },
+    "BET": {
+     "caption": 21,
+     "amount": 26.6,
+     "figure": "$1.00"
+    }
+   },
+   "buy": {
+    "text": "BUY BONUS",
+    "cap": 21.7
+   },
+   "load_ms": 5047,
+   "zone": [
+    {
+     "text": "BUY BONUS",
+     "cap": 21.7,
+     "x0": 228.4,
+     "y0": 979,
+     "x1": 337.6,
+     "y1": 1043,
+     "alpha": 1
+    },
+    {
+     "text": "BALANCE",
+     "cap": 21,
+     "x0": 520,
+     "y0": 925.5,
+     "x1": 660.3,
+     "y1": 958.5,
+     "alpha": 1
+    },
+    {
+     "text": "$1,000.00",
+     "cap": 28,
+     "x0": 520,
+     "y0": 961,
+     "x1": 713.9,
+     "y1": 1005,
+     "alpha": 1
+    },
+    {
+     "text": "WIN",
+     "cap": 21,
+     "x0": 820,
+     "y0": 925.5,
+     "x1": 882.6,
+     "y1": 958.5,
+     "alpha": 1
+    },
+    {
+     "text": "$0.00",
+     "cap": 28,
+     "x0": 820,
+     "y0": 961,
+     "x1": 933.1,
+     "y1": 1005,
+     "alpha": 1
+    },
+    {
+     "text": "BET",
+     "cap": 21,
+     "x0": 1185.1,
+     "y0": 924.5,
+     "x1": 1242.9,
+     "y1": 957.5,
+     "alpha": 1
+    },
+    {
+     "text": "$1.00",
+     "cap": 26.6,
+     "x0": 1165.4,
+     "y0": 955.1,
+     "x1": 1262.6,
+     "y1": 996.9,
+     "alpha": 1
+    }
+   ]
+  }
+ ],
+ "page_errors": []
+}

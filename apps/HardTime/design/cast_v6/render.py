@@ -33,6 +33,8 @@ def render_frame(slots, header, texs, crop, scale, bg):
   W, H = int(round((x1 - x0) * scale)), int(round((y1 - y0) * scale))
   out = np.zeros((H, W, 3), np.float32); out[...] = np.asarray(bg, np.float32) / 255.0
   for verts, hd, tex in zip(slots, header, texs):
+    if not len(verts):      # swapped out in this frame
+      continue
     V = (np.asarray(verts, np.float32).reshape(-1, 2) - (x0, y0)) * scale
     UV = np.asarray(hd['uvs'], np.float32).reshape(-1, 2)
     T = np.asarray(hd['tris'], np.int32).reshape(-1, 3)

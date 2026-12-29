@@ -14,7 +14,8 @@ Shape (matching what the stub reads):
 
     window.__STUB_DATA__ = {MODE: {cost, pool: [id...], books: {id: book}}}
     window.__STUB_CATALOGUE__ = {MODE: {maxWin, scatter3/4/5, searchlight,
-                                        doubling, fullBeam, deadNoLight}}
+                                        doubling, fullBeam, deadNoLight,
+                                        topLight, bestNoFeature}}
 
 `pool` is drawn WITH the lookup table's weights, so sitting and spinning the
 shell feels like the real game rather than like a uniform walk through the book
@@ -25,6 +26,7 @@ Deterministic: same bundle in, same file out.
 """
 
 import csv
+import io
 import json
 import os
 import random
@@ -41,15 +43,17 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dist", "caponost
 # Enough spins that the pool does not repeat itself in a sitting, small enough
 # that the file stays loadable. The base game gets ten times as many because it
 # is where a player actually spends the session.
-POOL_SIZE = {"base": 2500, "bonus": 250, "bonus_hits": 250, "bonus_epic": 250}
+POOL_SIZE = {"base": 2500, "digger": 1200, "bruiser": 1200, "bonus": 250, "bonus_hits": 250, "bonus_epic": 250}
 SEED = 20260822
 
 
 def read_books(path):
+    """One book at a time: a whole mode parsed at once is over a gigabyte."""
     with open(path, "rb") as handle:
         with zstd.ZstdDecompressor().stream_reader(handle) as reader:
-            data = reader.read().decode("utf-8")
-    return {json.loads(line)["id"]: json.loads(line) for line in data.splitlines() if line}
+            for line in io.TextIOWrapper(reader, encoding="utf-8"):
+                if line.strip():
+                    yield json.loads(line)
 
 
 def read_weights(path):
@@ -66,10 +70,11 @@ def read_weights(path):
 def catalogue_for(books):
     """Named ids so a probe can summon a rare outcome instead of grinding for it."""
     found = {"maxWin": None, "scatter3": None, "scatter4": None, "scatter5": None,
-             "searchlight": None, "doubling": None, "fullBeam": None, "deadNoLight": None}
-    best = -1.0
-    for book_id in sorted(books):
-        book = books[book_id]
+             "searchlight": None, "doubling": None, "fullBeam": None, "deadNoLight": None,
+             "topLight": None, "bestNoFeature": None}
+    best, top, best_plain = -1.0, (0, 0.0), 0.0
+    for book in books:
+        book_id = book["id"]
         payout = float(book["payoutMultiplier"])
         if payout > best:
             best, found["maxWin"] = payout, book_id
@@ -101,6 +106,15 @@ def catalogue_for(books):
         ):
             found["fullBeam"] = book_id
 
+        # An inmate's own peak: the richest single light that pays (the bruiser's
+        # 250x), and the biggest hand that never reaches a feature.
+        if not kinds:
+            carried = max((light["mult"] for e in lights for light in e["lights"]), default=0)
+            if len(lights) == 1 and len(lights[0]["lights"]) == 1 and payout > 0 and (carried, payout) > top:
+                top, found["topLight"] = (carried, payout), book_id
+            if payout > best_plain:
+                best_plain, found["bestNoFeature"] = payout, book_id
+
         # A losing round with no beam at all. Capo Nostra named the opposite
         # case (a dead spin that still showed frames) because frames were an
         # overlay that cost nothing on a loss. A beam turns cells Wild, so it
@@ -117,16 +131,18 @@ def main():
     data, catalogue = {}, {}
     for mode in index["modes"]:
         name = mode["name"]
-        books = read_books(os.path.join(BUNDLE, mode["events"]))
+        path = os.path.join(BUNDLE, mode["events"])
         ids, weights = read_weights(os.path.join(BUNDLE, mode["weights"]))
-        pool = rng.choices(ids, weights=weights, k=POOL_SIZE.get(name, 250))
-        cat = catalogue_for(books)
+        # an inmate's mode draws from its own stream, so adding one moves nobody else's pool
+        draw = random.Random(f"{SEED}:{name}") if name in ("digger", "bruiser") else rng
+        pool = draw.choices(ids, weights=weights, k=POOL_SIZE.get(name, 250))
+        cat = catalogue_for(read_books(path))
         keep = set(pool) | {book_id for book_id in cat.values() if book_id is not None}
         key = name.upper()
         data[key] = {
             "cost": mode["cost"],
             "pool": pool,
-            "books": {str(book_id): books[book_id] for book_id in sorted(keep)},
+            "books": {str(book["id"]): book for book in read_books(path) if book["id"] in keep},
         }
         catalogue[key] = cat
         print(f"  {name:<11} pool={len(pool):<5} books={len(keep):<5} maxWin id={cat['maxWin']}")

@@ -1,5 +1,52 @@
 # What review actually raises — fix these before submitting, not after
 
+## Tunnel Teller front v40，2026-12-24 第六次退件：Low quality assets ×3、Poor animations ×3
+
+> "The character animation frame rate is too low. The symbol win animations could be improved. The background is too static."
+
+六次裡評語最具體的一次。v40 發布版量到的（修正與結果見 `new-games/tunnel-teller/review-1224/README.md`）：
+
+- 人物每手都播的手繪動作平均每秒只換 5～12.5 張圖，最長一張停 0.5 秒。12-21 加的程式彈簧（停格時身體微動）擋不住這句評語：**評審看的是換圖的頻率**。
+- 圖騰中獎：每個圖騰只有整張縮放＋貼圖外的特效，物件本身沒有動作；60 fps 錄下來有一半的格是靜止的。
+- 背景：空白區待機 2 秒內只有 7.5%～9.6% 的面積有變化（過審的 Bounty Blade 24%～26%），而且四張底圖外圈都有 10–15 px 空白紙邊。
+
+v41（12-24）的做法：① 人物每格擺姿勢（`castLive.ts`，整張逐格圖不再出貨）；② 12 種圖騰拆件重做中獎、落地、待機（`symbolRig.ts`；大圖騰四種平塗底色、小圖騰深底，拿掉每格的木框）；③ 底圖重畫成有前中後層次和光、加大型常動物件（纜車吊桶、天輪、咬合齒輪、蒸汽、金礦車）。背景 51%、人物跳格 0。
+變成閘門：B22（`motion_life.py`）、A32（`check_bg_rim.py`）、遊戲端 `design/check_symbol_idle.mjs`。**v41 12-25 已發布（同日 v42 補修自查抓到的三處）、還沒過審，不能當成已證明有效的配方。****12-25 晚：①「人物每格擺姿勢（castLive）」不要照抄**——Stone 看同做法的 Hairpin v26 不接受（「破綻太多了 骨架都分離的」），v42 聳肩那段也有同樣破綻，見 house-rules B22「剪貼手臂被退」。
+做的時候踩到、下一款直接避開的：① 手臂從整張手繪圖切出來，單張看乾淨、進遊戲在**換圖那一格的前後兩格**才露出破洞、頭髮／背帶殘塊、手肘細縫，要逐格看；② 清理步驟是共用的，改完兩隻手都重看；③ 手甩過盤框時不要用硬擋推人（0.1 秒推 38 px＝跳格），讓身體提早慢慢讓開，每種版面各算距離；④ 改了人物程式，A16 複查就作廢，先重錄重審再打包；⑤ 捲動區第一行字的上標會被切，打包後用越南文／波蘭文看設定頁。
+姊妹款用 B22 同一把尺量的結果（Hairpin、Tan Lines、Fishnet、Hypno、Ahoy 落在退件那一側）在 `new-games/tunnel-teller/review-1224/README.md`。
+
+---
+
+## Tan Lines front v8，2026-12-22 第一次退件：Poor animations ×2、Low quality assets ×1
+
+> "The symbol animations could be improved."
+
+Stone：「瘋狂加強圖騰動畫，但不要太亂，參考協作者的 Frenzy 或英雄小隊」。查到的原因（v8 實錄）：
+
+1. 中獎格只長到 1.16 倍、沒有預備動作，還畫在有遮罩的那層：邊排被盤面切掉，也被隔壁的大格蓋住。
+2. 大格（2×2 以上）中獎只脹 9 px，落地後完全不動，但它是盤面上最大的圖。
+3. 字母中獎跟平常幾乎一樣；W／S／H 的中獎動作還是來源遊戲（監獄）寫的那一套。
+4. 落地 0.24 秒、第一格就在最大幅度：錄影上只看到跳一下。
+5. 逐格圖有 5 張合成瑕疵（鬼影線、手臂被柔邊方塊切掉），算在 Low quality assets。
+
+v9 的做法（回合長度不變，HOLD_MS 970）：`cardBeat.ts` 一條共用節拍（蹲 → 彈 → 兩次小跳 → 歸位，1×1 和大格共用，中獎格越多幅度越小）；
+手繪爆光畫在**所有**中獎卡後面（`WinBursts.svelte`），手繪金框跟著卡走；中獎層移到大格之上（`BoardWinLayer.svelte`）；
+字母各一個專屬動作、底卡不動；落地 0.42 秒，turbo 1.6 倍速；瑕疵格用 `LEFT_OUT` 跳過。免費遊戲盤面外圍的光暈原本是三條粗線疊的，1:1 看是一條條橄欖色帶，換成一張柔光圖。**v9 12-22 發布、還沒送審，不能當成已證明有效的配方；Stone：Hard Time／Pickle Panic 等這款過審再移植。**
+
+踩到的坑：
+- 爆光畫在每一格裡面 → 右邊那格的爆光蓋住左邊的卡。要獨立一層。
+- 中獎層移到大格上面後，「這格在大格底下」若即時判斷，按下一轉會先清掉 `bars`，藏住的小圖會冒出來。開演時記住。
+- 整張不透明的人物卡落地歪 12 度，四角會露出暗盤面，看起來亂；改用縮放、寬窄。
+- Scatter 觸發特效每一**格**放一次（2×2 就疊四個），又把 0 起算的列當成有補邊的列，整組高一格；程式畫的細圓圈和灰光斑一併拿掉，一個 Scatter 只放一次星光。
+- 金框照人物卡的尺寸（0.94 格）畫，WILD 卡是 1.08 格 → 框壓在卡面上、切掉「WILD」字。框要跟著卡片的 sizeRatios。
+- 上面兩個在縮圖總覽上看不出來，是免費遊戲中獎取 1:1 近景才抓到：**每種特殊圖騰的中獎都要看原尺寸近景，免費遊戲也要。**
+- 新舊並排影片不能用固定秒數對齊：停輪長度每次不同，要各自量變暗的那一格。
+- **12-22 官方自查才抓到（v9 已發布之後）：重播每次扣殺之後演的是前一轉的盤面**（A29）。12-18 的自查把「播到底、沒有錯誤」當成 [171] PASS，沒拿盤面對牌本；這次是看封頂局截圖，發現少一欄、大格上疊小卡，才追出來。截圖怪就追到底，不要當成「效果太多」。
+- 同一次自查還有一個小的：恢復打到一半的免費遊戲時，`createBonusSnapshot` 會重播 `freeSpinTrigger`，Scatter 慶祝就亮在開場盤面的普通字母上。`freeSpinTrigger` 找不到自己的 reveal 時直接進轉場（TanLines `revealOf(...)` 判斷）。模板共通，沒被審核點過名，其他款下一輪改版時順手改。
+- 量測工具：8 GB 的 Mac 同時跑四個無頭 Chrome 會衝到負載 100、頁面全部逾時（假 FAIL），一個 Chrome 連跑 20 頁 GPU 行程長到 2.9 GB。一次一組、每 8 頁重開（1222-selfcheck/runtime/run_queue.sh、pkg_audit `--max`）；用 `perl alarm` 砍 node 會留下 Chrome，要自己收。
+
+---
+
 ## Sumo Monkey，2026-11-30 收到：玩法深度、美術品質、動畫三項再度退件
 
 Stone 的截圖標籤：**Limited gameplay depth / Low quality assets / Poor animations**。
@@ -888,6 +935,74 @@ Lessons:
 - **Measure the plate rule over every book**, not on the three filmed boards (`plate_scan.py`).
 - `check_review_tags.py` reported 0 Poor animations on v10 as on Tunnel v7; it cannot see a win that is one wash and a hairline.
 
+## Hairpin Heat, 2026-12-06: "Low quality assets", "Poor bet UI bar", no comment (front v13; third rejection; fixed in front v14, published 12-07)
+
+The 12-03 round had replaced the code-drawn parts with a painted 1950s dashboard bar (enamel plate, chrome screws, a
+chrome-bezel BET window, arrow keys) and left the HTML panels (buy window, bet list, pay table, rules, settings, intro cards,
+popups) in CSS frames. Stone picked: rebuild the bar on Sumo Monkey's layout (it passed), replace every UI asset, Codex
+paints and Claude cuts (`new-games/hairpin-heat/art/2026-12-06-ui-kit/`, `tools/cut_kit.py` -> `hud_1206/` + `slices.json`).
+
+| what v13 did | fix (front v14) |
+| :-- | :-- |
+| bar: the 12-03 painted 1950s dashboard (enamel plate, chrome trim, end screws, shaded metal), a chrome-bezel BET window with arrow keys, WIN shown only on a win | Sumo Monkey's order on one full-width ink-line console: BUY BONUS sign at the left end, then menu, BALANCE, WIN, − BET ＋, SPIN, auto, turbo; every readout on a painted plate with its caption on top; WIN always shown (zero until a win, then lit, amount red); no screws, no gradients; portrait follows Sumo (WIN centred, control row, BALANCE｜BET) |
+| buy button: a flag icon, BUY BONUS as one line in a narrow ribbon (cap height 5.1 px at 1000x452, 3.8 at 390x844, German 2.8) | an upright painted sign (racing car over an empty cream plaque, 642x839) with the label on the plaque in two lines (`game/twoLines.ts`: the most even split at a space; CJK split by Intl.Segmenter; split before shaping so Arabic keeps its first word on top): 10 px at 1000x452, 5.5-7.9 px on a 390x844 phone, 24 px at 1920 |
+| HTML panels: CSS borders and gradients | the painted kit as CSS border-image nine-slices (`game/htmlKit.ts` puts `--hh-*` urls and slice numbers on :root): popup frame, programme card, option tiles, red pills, round buttons; a thinner set (`-w-s`, 0.18) under max-width / max-height 500 |
+| buy cards: a laurel behind the multiplier | laurel removed (it crossed 30x / 100x / 200x); icon 46 -> 62 % |
+| pay table and rules 439 px wide on a 390 px phone (content-box + frame) | `box-sizing: border-box` and the thin frame on small screens |
+| settings toggle at a fixed 15 % width (ON cut to "DN" on phones) | flex: the toggle its own width, the slider the rest |
+| rules page controls guide described the old bar (arrow keys, WIN only on a win) with code-drawn icons | the bar's own painted parts per row (`BarIcon.svelte`), − and ＋ as two buttons, the sign with its two-line caption, texts in 16 languages (`rulesCommon.ts`) |
+| buy window: BUY under a 14-line description (GREEN FLAG), so at 1440x900 all four BUY pills sat under the scroll cue | every card is four subgrid rows (sign, BUY, short line, details): BUY right under the sign at every size; `design/ui_shots.json` measures every visible pill against the cue (`"expect": true`) |
+| phone memory (house-rules G10 / B16), already over budget in v12: idle 1,202 MB after GC on a 390x844 @3x WebKit | app-local `textureMemory.ts` (uploaded images released, renderer resolution capped at 2x), the popup ghost `display: none`, panel filters replaced by box-shadow: idle 869 MB under the same probe, 819 with the intro dismissed (`--intro-click`) |
+
+Lessons:
+- **A painted bar is not automatically a better bar.** The dashboard looked richer and was rejected again for the bar: the
+  passed sibling's LAYOUT (labelled plates, − BET ＋, a named buy button, big type, edge to edge) is what reads as a slot bar.
+  Copy the approved layout first, then dress it (house-rules D2 / reskin-ui-matches-approved).
+- **Measure the buy label as cap height at 1000x452 and on a phone**, not at 1920. A one-line label in an ornament's ribbon
+  is limited by the ribbon's width; give the label a plaque with height and split it in two lines.
+- **Check every DOM panel at 1920x1080, 1000x452, 390x844 and 400x225** after a frame change: a border-image frame on a
+  content-box panel widens it past a phone's width, and a fixed-percentage column squeezes its neighbour.
+- **CSS media blocks must come after the base rule they override** (the bet list's small-screen DONE was overridden by a base
+  rule further down).
+- **The rules page shows the bar**: when the bar changes, its controls guide (icons and texts, every language) changes in the
+  same round.
+- **Screenshot the PACKAGE with measurements, not only pictures**: the dev checks ran at 1920, 1000x452, 390x844 and
+  400x225; only the package shots at 1440x900 showed all four BUY pills under the cue. `package_ui_shots.mjs` steps can
+  now carry `"expect": true`, and the buy step measures every pill (house-rules D9).
+- **The phone memory probe must reach the board**: its screenshots stayed on Hairpin's opening card for two runs (the card
+  needs a click, the probe pressed space). Open the five shots every time; `--intro-click` for click-to-close intros (G10).
+- **A worktree whose packages are shared with a live game fixes memory in the app** (Hairpin in wp-bounty, shared with
+  Bounty Blade): copy textureMemory.ts into the app and start it from Game.svelte; never edit the shared package.
+
+
+## Hairpin Heat, 2026-12-11: "Poor animations" x2, "Low quality assets" x2, no comment (front v16; fourth rejection)
+
+The bar tag of 12-03 / 12-06 is gone (v14 copied Sumo Monkey's layout). Neither the API nor the Studio page had a comment.
+Diagnosis `new-games/hairpin-heat/qa/review-1211/` (README, `診斷_1211.jpg`). Stone picked a core-art redraw (symbols, cards,
+backgrounds) plus the spin-start hitch fix; cast, maths and features stay.
+
+| round | build | tags | what changed before it |
+| :-- | :-- | :-- | :-- |
+| 11-27 | v3 | animations | first build (light cards, rig cast, one-cell car) |
+| 12-03 | v10 | assets x2, animations x2, bar x1 | drawn big reactions, full-reel features, dark cards, WILD pennant, FG cards |
+| 12-06 | v13 | assets, bar | win show redone, drawn frames, dashboard bar, chequer cards |
+| 12-11 | v16 | animations x2, assets x2 | Sumo-layout bar, whole UI kit, drawn cast win / trigger acts, anticipation |
+
+Never redrawn in four rounds: the ten symbols, the cards, the MG / FG backgrounds, the cast's own drawing, the car, the logo.
+
+Lessons:
+- **Replacing the periphery round after round does not move a tag that keeps coming back.** Build the table above before the
+  fix: when the same tag survives a round that replaced everything around a part, the part nobody touched is the suspect.
+- **"Share of pixels that changed" measures art texture, not motion.** Sumo Monkey's stippled gorilla scored 24.5 % against
+  Hairpin's flat driver at 7.7 %; tracking the head (template match, `tools/travel.py`) gave 10.6 px against 9.8 px, and
+  Bounty Blade (passed) 4.5 px. Use a flat-art control and a displacement measure before calling a cast "still".
+- **A passed sibling is a control, not a verdict.** Bounty Blade passed with the same bare letters and small symbols, so
+  symbol layout alone does not separate pass from fail; say so on the diagnosis instead of using it as the reason.
+- **Square symbol canvases in a 3:2 cell cap the symbol at about half the cell width** (384 x 384 into 224 x 147: the
+  spark plug filled 20 % of the width). Draw symbols for the cell's aspect.
+- **The package hitches about 100 ms 0.32 s into every spin** (1440x900, cold cache, CPU x4; v11 on 12-03: 50-67 ms).
+  Cause and fix: see the 12-11 jank note in the app HANDOFF once confirmed.
+
 ## Tunnel Teller, 2026-12-02: "Poor animations" x2, "The symbol win animations could be improved." (front v7)
 
 A 彩虹寶庫 (hold-and-win) remake forked from Pickle Panic; its `Symbol.svelte` was rewritten in the greybox pass and the
@@ -928,3 +1043,188 @@ Lessons:
   two expectation beats Stone asked to amplify. Draw the tease over the running reel (painted frame, sparks, embers),
   darken the stopped cells and the wells under them except the trigger symbols, and start it only once the reels before
   the first teasing reel are down (front v9).
+
+
+## Tunnel Teller, 2026-12-07: "Poor animations", "Poor bet UI bar", no comment (front v16; fixed in the next front, not yet resubmitted)
+
+Second rejection; the thread locks until 2026-12-10 07:11 Taipei. Diagnosis in `new-games/tunnel-teller/review-1207/`
+(`診斷_1207.jpg`, bar measurements of eleven packages in `bar_audit/`, slow-clock films `film_tt1207*`, motion heat maps).
+Stone picked: keep the v3 layout, enlarge the type and add WIN; the miner acts on every spin and the BONUS teller every
+round; gate it in preflight and port the bar fix to every unreleased game.
+
+| what v16 did | fix |
+| :-- | :-- |
+| bar captions BALANCE / BET 6.2 / 5.9 px at 1000x452 (14.7 at 1920), no WIN until a win, a long empty span between BALANCE and BET | captions 8.8 px (21 at 1920); WIN always shown ($0.00 at rest, red while counting) next to BALANCE with a divider; `CAPTION`, `WIN_X` in `mummyBarGeometry.ts` |
+| BET box 164 wide; long languages (EINSATZ, APUESTA) and MX$1,000,000.00 crowded the painted frame | box 196 (landscape) / 204 (portrait); caption and figure each in a wrapper Container scaled to the frame's inner width |
+| buy button: an icon with a one-line label of 5.9 px | two lines (split at the last space, player's language), 8.6 px at 1000x452, the icon smaller and raised |
+| the miner moved only on wins, teases and a fidget every ~9 s: between spins of a dead run the cast side was nearly still (mean frame diff 3.1 during spins) | he points at the board on every spin press (`castAct('basegame', 'spin')`, the existing gaze clip; never over a big win, queued if another short act is ending); fidget every 4.5–7 s; 5.5 during spins |
+| BONUS: the teller acted only on coin upgrades, teller landings and the vault opening; most rounds she stood still | every round: odd rounds the collect gesture, even rounds a small reaction (`castAct('freegame', 'respin')`) |
+| BONUS board: empty and locked cells static; the upper row's gold dropped in flat | a glint sweeps the rivets diagonally every 3.4 s; each upper-row nugget hops (0.13 C up, a smaller second bounce) as it lands, 50 ms apart by column |
+
+Lessons:
+- **Measure the bar the way the reviewer sees it**: cap height in CSS px on the package at 1000x452 (the frame inside the
+  Stake page), 390x844 and 1920x1080. `scripts/bar_audit.mjs` reads every Text through pixi's devtools hook; preflight B17
+  refuses a package it has not passed (house-rules D10).
+- **The same layout passed four reviews and failed three.** Bounty, Delft, Pearl and Aurum measure below the gate as well;
+  approval of a sibling is not evidence a bar is fine.
+- **pixi v8 `text.width` includes the Text's own scale**: a fit scale set on the Text and measured through `onresize`
+  feeds back. Put fit scales on a wrapper Container.
+- **"Poor animations" on a hold-and-win game includes the dead spins**: film ten dead hands in a row and look at the cast
+  side; a character that only reacts to wins reads as a still picture for most of a session.
+
+## Ahoy Sweetheart, 2026-12-13: "Low quality assets", "Poor animations", no comment (front v12; first submission, sent 12-11 17:44)
+
+Thread locked until 2026-12-14 20:32 Taipei. The reviewed build is v12; v13 (spin-start hitch fix) was published after the
+review. Tunnel Teller v22 and Hairpin Heat v16 drew the same two tags the same day and none of the three has been re-reviewed
+after a fix, so no recipe for this pair is proven yet. The posted submission text still opens with the old name
+"Starboard Sweetheart" — correct it before resubmitting. Diagnosis in `new-games/yacht-party/qa/review-1213/`.
+
+What the v12 build still had that Tunnel Teller fixed after the same tags on 12-11 (none of these was gated then):
+- win symbols popped to 1.3x and back with a radial burst per cell; win ropes ran through losing reels; the win
+  figure sat in the middle of the board; the scrim was a hard-edged board-sized box;
+- the transition peaks were flat paper-white rectangles (A21 caught only this one);
+- every panel and intro card was ONE empty template plate (`ypPanel`) with a symbol pasted in: FREE GAME entry,
+  BONUS entry, both settlements and the three intro cards all looked the same and unfinished;
+- system-font close ×, the browser's range slider and plain white CSS cards in the HTML panels;
+- no cast reaction to a spin press (the cast only moved on wins).
+
+Fix applied 12-13/14 (front v14, then v15/v16 after the portrait / 4:3 / long-language / slam-stop films; not yet re-reviewed): Tunnel's win/scrim port; a painted card per use (three intro cards,
+a love-letter FREE GAME panel, a VIP-invitation BONUS panel) with the words laid into each card's measured empty
+field; painted transition walls (firework smoke in, sea spray out; flattened opaque, always >= 1.36x cover so no
+edge shows at any ratio) and the BONUS-end flash replaced by the same wall; a four-plate big-win family that grows by
+tier; swallowtail ribbons for feature titles; a cast beat on every spin / round. Art order:
+`new-games/yacht-party/art/2026-12-13-cards-transitions/` (prompts generator `make_prompts.py`: empty fields, no text,
+no people, magenta key). Lesson for every game: one plate per role, never one blank template reused for every card.
+A title at the end of a screen-wide portrait ribbon falls off the screen: film every new card/ribbon at 390 x 844 in a
+long language (ru) and at 4:3 before upload, not only 16:9 English (v14's balloon countdown, fixed in v15).
+A new cast beat on every spin press must be filmed with a slam-stop on a trigger hand too: the throw arrived while
+the hat was still tipped and cut it (v15; v16 finishes the tip sped up first, the same way the tease lowering does).
+
+## Static Shift, 2026-12-14: "Poor animations" x2, no comment (front v29; resubmission locked until 2026-12-17 21:52 Taipei)
+
+Filmed v29 and Sumo Monkey v51 dead spins at the screencast rate (960x540, `wp-banandit/apps/StaticShift/design/qa/reel-1214/`).
+v29's five reels left together with no wind-up and no blur, and the cast stood still through every spin; Sumo winds up,
+staggers the starts 100 ms, blurs each reel by its speed, and crouches (`mascotReady`) while the reels run.
+Fix, front v30 (12-15, not yet re-reviewed): Sumo's reel blur, backIn wind-up, 70 ms stagger; a generated
+`ready` / `ready_up` crouch on both Spine 4.3 rigs (`design/cast_v2/ready/add_ready.mjs`), held 1 s after the stop.
+
+Lessons:
+- **A crouch keyed on bones of a layered rig splits the waist unless it is built from the pelvis.** Lean the pelvis
+  (hip) bone, not the chest: a chest tilt against the hip bares the waist. Squash the chest only along its own bone
+  (scaleX when the bone points up): uneven scale shears the arms. Solve the root x per frame so the front thigh keeps
+  its rest angle *relative to the pelvis*; the world angle is wrong once the pelvis leans. Then the belt and buckle stay shut.
+- **Build a generated clip on idle's first frame, slots included.** The setup pose had a different hand and no mic.
+- **Measure the gap between spins before wiring a per-spin beat.** FG and turbo spins follow 0.5-0.8 s after the stop:
+  standing up in between bobbed the cast every spin. Hold the crouch about 1 s and stand only if no spin came
+  (Sumo stays down through his free game because his end and next start events are 0-1 ms apart).
+- Measure a cast beat with a head track (template match, `tools/track_head.py`), not contact sheets: a 25 px lean
+  reads in the game but not in a strip of 90 px thumbnails.
+
+## Hairpin Heat, 2026-12-16: "Poor animations" x2, no comment (front v19; fifth rejection; locked until 2026-12-18 15:18:19 Taipei)
+
+Low quality assets is gone (the 12-11 core art redraw worked); the animation tag survived a round that already had Sumo
+Monkey's reel motion (staggered starts, wind-up, settle), a per-spin cast crouch, redone symbol frame acts, the spin-start
+hitch fix and the 12-14 board simplification (flat cards, smaller desaturated letters, the letters' big-pop drawing removed).
+That is the same recipe Static Shift v30 / v31 answers its own "Poor animations" x2 with, so the recipe is not proven:
+check what else differs before resubmitting either game. Diagnosis (`new-games/hairpin-heat/qa/review-1216/`, README and
+診斷_1216.jpg, v19 package filmed against Sumo Monkey v51): **no single beat isolated.** v13 is the one round without the
+animation tag, and the candidates (short car drive under smoke, standing-driver duel, standing idle cast that only turns its
+head on sub-1x wins while Sumo throws a whole-body punch on every win) were all already in v13, so each is weak evidence.
+Only in the tagged v16 / v19 and not in v13: drawn cast win and trigger acts, tease breathing, v15 board effects, redone
+symbol acts, board simplification. One free-spin round measured no jank difference against Sumo. Lesson: before calling a
+beat the cause, check it against the round that passed; the duel rules text already said drivers face off (the "cars side
+by side" wording was only in the 11-26 submission note).
+
+**Fix (Stone 12-16: "small code changes, existing art"; PUBLISHED front v20 12-17, math v3; resubmit after the unlock):**
+1. Base wins under 1x (94 % of small wins) play the driver's hand-drawn fist pump on short holds: same 14 drawings,
+   54 frames (0.90 s, from 67); the peak plays the nod sound. The rig nod (cue `winShort` -> `winSmall`) is now only
+   the fallback for a cast with no drawn sheet.
+2. STRAIGHT DASH:
+   - drives at 0.20 s a cell (from 0.14);
+   - all smoke is drawn under the car (it used to cover it);
+   - a car that covers at most one cell (the bottom row) fishtails 0.6 s on the spot (+-0.14 rad, revving drawings)
+     before it drives.
+3. Ship weight (the same day's new B11 FAIL, Tunnel v35 "Performance issues"): `design/slim_assets.py`, 239 PNGs to
+   webp, frontend 62 -> 43 MB.
+Static Shift (same recipe, same tag) is evaluated against points 1-2 before its own resubmission.
+
+| round | build | tags |
+| :-- | :-- | :-- |
+| 11-27 | v3 | animations |
+| 12-03 | v10 | assets x2, animations x2, bar |
+| 12-06 | v13 | assets, bar |
+| 12-11 | v16 | animations x2, assets x2 |
+| 12-16 | v19 | animations x2 |
+
+## Sold to the Swan, 2026-12-27: "Poor animations" x2, "Low quality assets", "Poor bet UI bar"; "The line win animations are too simple and could be improved." (front v5; first submission, sent 12-26 20:42; locked until 2026-12-30 00:24 Taipei)
+
+The comment names the line win; the other tags came without a word. Slow-motion films of v6 (same line win and bar as v5):
+
+- **Line win:** three code-drawn strokes per line, all lines at once in 0.25-0.35 s, then nothing moved until everything left after 1 s.
+  Five and more lines were a lattice of wires with loose ends. WIN on the bar stayed at $0.00 while the prices were up. The two
+  earlier numeric gates (cast motion life, background life) were green and say nothing about this beat.
+- **Bar (our reading, not the reviewer's words):** resting controls went half transparent, so the hall showed through; a white
+  wedge in the corner of every readout plate read as a glitch; upright, the controls floated over the chairs without a console;
+  BUY BONUS was a plain blue rectangle.
+- **Assets (our reading):** the letters stood on the brightest cells of the board and all five premiums on one mint (C7 the wrong way round).
+
+**Fix (front v7, published 12-28, not yet re-reviewed):**
+1. A story per line instead of a stroke: a six-drawing swallow flies the line, pulls a painted silk ribbon (custom mesh, texture
+   repeated by arc length, a wave running from the bird to the free end), the cells spring as she passes, feathers and tokens come
+   loose, she hangs a price ticket on the end and leaves. Lines start 135 ms apart, the best one last; then all cells hop once.
+2. Five and more lines stream past and are gone; one plaque adds the prices up as they come in, on the free side of the board.
+3. WIN counts with every price that is hung, not after the show.
+4. Length: one or two lines +0.1-0.2 s, four lines +0.5 s; 0.12 s was taken back from the dead time before the row push.
+5. Bar: resting = solid under a shade; crested BUY sign; painted upright console; wedge removed; an arrow on BET.
+6. Cells: letters on the dark of the board, each premium its own muted ground, recoloured from the painted cell (grain kept).
+
+A bug this kind of show invites: drawing numbers computed from a clock that is still negative (`swSwallow-2`). `play.mjs`
+prints missing sprite keys; films do not.
+Gates: A36 (code-stroked pay lines FAIL), A37 (half transparent resting controls, INFO: approved games have them too).
+
+| round | build | tags |
+| :-- | :-- | :-- |
+| 12-27 | v5 | animations x2, assets, bar |
+
+
+## Here Be Snails, 2026-12-27: "Low quality assets" x2, "Poor animations" x2, no comment (front v2; first submission; locked until 2026-12-30 16:43:45 Taipei)
+
+No word came with the tags, so all of this is our own reading: v2 filmed slowly next to Delft Tulips (approved, the same kind of
+game: clusters, tumbles, 7 x 5). Every numeric gate was green on v2 (preflight 0 FAIL, motion life, B22 to B24).
+
+What the approved one had and v2 did not:
+- **A place.** v2's main game stood on an empty double page of parchment: 60 % of what shows beside the board had nothing drawn on it
+  (approved games 0 to 33 %). The two feature scenes were full paintings, the page a player sees nine rounds out of ten was not.
+- **A floor under the symbols.** Cells that had gone left one flat beige rectangle; Delft has a printed grid there.
+- **Something that happens to each symbol.** A winning group vanished in one frame and one small bunch of it flew off. Delft bursts
+  every cell.
+- **A win you can see at once.** Every cell had its own double frame and black spikes; the other 30 cells went to 46 % opacity over
+  beige, so the whole board turned to mud.
+- **Drawing that keeps its shape.** The sword's act was warped between drawings that lean differently, and the blade bent into a hook.
+- Beasts 75 to 100 px high, floating in the margin with nothing under their feet; a reaction to a losing spin one time in five.
+
+**Fix (front v3, published 2026-12-28, not yet re-reviewed):** a garden with trees, a hedge and flowers behind the board; a printed floor; each symbol bursts
+on its own cell, jumps off and flies its own arc with a short ink stroke; one outline round the whole group, the rest darkened but
+solid (`DIM_ALPHA` 1); the sword is one rigid piece that swings, with a drawn slash; branches under the beasts' feet, the front row
+larger, the one that is hit comes forward; landing cards no longer squash their paper; WIN counts from the burst on. The page behind
+BIG WIN (the commonest of the five tiers) was bare as well: garden inside its ivy. Resting bar controls solid, as in Sold to the Swan v7.
+
+Things that went wrong while fixing it:
+- A busy garden right behind small figures hides them: trees and hedge are stepped 42 % back toward the sky there.
+- What hangs from a ledge ends up behind the health bars. Wood and one leaf at each end is enough.
+- The first outline was rectangles from code, which is exactly what A28 is about; the gate looks only into `SymbolWinAnim.svelte`
+  and did not see it in `WinBursts.svelte`. It is now three tinted layers of a sheet with a drawn edge.
+- Taking the vine from under the board dropped the moving background from 24.7 % to 16.5 % (B22 warns at 20): blossom now falls from
+  the trees (23.6 %). Its first version faded in across the book's red edge, and single petals read as pebbles at 15 px. Start what
+  falls inside the frame of the picture, and make half of it whole flowers.
+- With every gate green the loading page still had a leaf cut off flat by our own compositing and three smudged ones. During play
+  the board covers that part of the page. **After any change to a background, open the loading page and one 16:9 shot at 1:1.**
+- A brush trail at 0.4 of a symbol's size turns a flight of swords into a flight of brooms: 0.2 and 1.5 long.
+
+Gate: A38 (`check_bg_blank.py`, WARN: it cannot tell an empty page from a soft beach, so somebody has to look). **For every
+unreleased game before it is sent in: film one ordinary win slowly next to an approved game of the same kind and list the
+differences. The gates did not see any of the above.**
+
+| round | build | tags |
+| :-- | :-- | :-- |
+| 12-27 | v2 | assets x2, animations x2 |

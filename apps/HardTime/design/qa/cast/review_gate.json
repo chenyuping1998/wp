@@ -1,0 +1,8 @@
+{
+ "ok": true,
+ "status": "reviewed",
+ "report": "/Users/stone/stake-engine/qc-hub/claude-review/reports/hard-time/20261223-164916-9b1647",
+ "revision": "4f7f8c08cec82749c068a1c37a6120cacba8693d4d5f419e0017694ab14c5aec",
+ "acceptance_note": "/Users/stone/stake-engine/qc-hub/claude-review/acceptance/hard-time.md",
+ "detail": "當前版本 Claude 報告已納入角色驗收；實機與逐格驗收仍依原製程。"
+}

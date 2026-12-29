@@ -1,0 +1,92 @@
+{
+ "bruiser-half-arm-a": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0009,
+  "green_px": 0,
+  "hole_px": 251074,
+  "hole_magenta": 0.226,
+  "seam": 18.2,
+  "holes": [
+   {
+    "bbox": [
+     415,
+     309,
+     1292,
+     845
+    ],
+    "px": 251074,
+    "skin_px": 43773,
+    "magenta": 0.226
+   }
+  ],
+  "crop": [
+   375,
+   269,
+   1332,
+   885
+  ]
+ },
+ "bruiser-half-arm-b": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0025,
+  "green_px": 0,
+  "hole_px": 251074,
+  "hole_magenta": 0.223,
+  "seam": 23.0,
+  "holes": [
+   {
+    "bbox": [
+     415,
+     309,
+     1292,
+     845
+    ],
+    "px": 251074,
+    "skin_px": 41943,
+    "magenta": 0.223
+   }
+  ],
+  "crop": [
+   375,
+   269,
+   1332,
+   885
+  ]
+ },
+ "bruiser-half-arm-c": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0118,
+  "green_px": 0,
+  "hole_px": 251074,
+  "hole_magenta": 0.211,
+  "seam": 40.3,
+  "holes": [
+   {
+    "bbox": [
+     415,
+     309,
+     1292,
+     845
+    ],
+    "px": 251074,
+    "skin_px": 43960,
+    "magenta": 0.211
+   }
+  ],
+  "crop": [
+   375,
+   269,
+   1332,
+   885
+  ]
+ }
+}

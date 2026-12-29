@@ -1,0 +1,15 @@
+{
+ "raw": "../cast_brief/inmates_1221/delivery/inmate-digger-full-r2-a.png",
+ "ground": [
+  252.0,
+  3.0,
+  251.0
+ ],
+ "pieces_kept": 1,
+ "pieces_dropped": 2,
+ "px_dropped": 2,
+ "edge_px": 6836,
+ "tint_px": 1919,
+ "tint_dark_to_ink": 1918,
+ "opaque_px": 307233
+}

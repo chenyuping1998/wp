@@ -481,6 +481,23 @@ found. The page suggests these routes:
   through Watchtowr;
 - paid promotion on Stake through promoteonstake.com.
 
+## Tunnel Teller 2026-12-16 — "Performance issues", the first time for any of our games
+
+Front v35 / math v4, the fourth rejection of this game. Tags: *Low quality assets*, *Poor animations*,
+*Performance issues*; no comment line. Locked until 2026-12-19 04:19 (Taipei).
+
+- v22 (rejected 12-11: Poor animations, Low quality assets) had no performance tag. Between v22 and v35 two things
+  changed that a reviewer could feel as performance: the package grew to 79 MB (passed games 24-58 MB; 40 MB of PNG,
+  every asset preloaded before anything shows), and v29-v35 put every position, size, shake and fade "on twos"
+  (12 places a second) to look hand-drawn. A reviewer who does not know the stepping is a style sees dropped frames.
+- Not measured (Stone chose to fix without a trace). The fix: webp for the PNGs, and motion back on every frame
+  while the drawings themselves still change on twos/threes (`drawnTime.ts` `SMOOTH_MOTION`).
+- Gate (H1c): preflight B11 is a FAIL over 60 MB from now on. Reverse-tested on v35 (82 MB counted, FAIL). It also
+  fails Fishnet Fatale (72) and Hairpin Heat (62), which are not live.
+- The official self-check prompt now lives at `studio.engine.io/docs/ai-review` (`/docs-content/prompt.md`). On
+  2026-12-16 it differs from our copy: USDT and BTC were added to the currency test (BTC 6 decimals; `Intl`
+  currency style throws on USDT).
+
 ## Engine 2026-12-03 — media assets for Network games, distribution, game tiles
 
 **The announcement** (Engine to studios, pasted by Stone 2026-12-03): media assets will soon be required for all

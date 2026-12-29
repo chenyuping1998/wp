@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2a267-1071-7261-9cbe-91f3abfa7798"}
+{"type":"turn.started"}
+{"type":"error","message":"Your workspace is out of credits. Ask your workspace owner to refill in order to continue."}
+{"type":"turn.failed","error":{"message":"Your workspace is out of credits. Ask your workspace owner to refill in order to continue."}}

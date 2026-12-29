@@ -1,0 +1,12 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp/apps/HardTime/design/cast_brief/inmates_1221/batch2/inputs/digger-spoon-input.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Semi-realistic painted illustration, dark ink outline. EDIT the attached input image. It shows one enlarged dented tablespoon on a flat magenta #FF00FF background, matte dull grey steel with a warm grey highlight (never shiny white). The bright pure green #00FF00 areas are HOLES. Keep every pixel outside the green areas exactly as it is: do not move, redraw, recolour, sharpen, blur or restyle anything outside them, and keep the canvas 1024x1536 with everything at the same size and position. Paint only inside the green areas. Where nothing of the figure would be visible inside a hole, fill it with the same flat magenta #FF00FF as the background. No green may remain anywhere. Match the surrounding painting, ink line weight and colours exactly and carry every contour, seam, fold, tattoo line and texture across the edge of a hole without a visible seam. The green area is the middle of the spoon's handle, which was hidden behind fingers: paint the handle there as one straight, continuous piece joining the neck of the spoon at the top to the end of the handle at the bottom, the same width, the same dull grey metal, highlight and dark ink outline as the visible parts; the rest of the hole stays magenta. No hand, no fingers, nothing else. No text, no letters, no numbers, no glow, no light rays, no sparkles, no cold white or cyan light, no new objects, not a 3D render, not a photograph.
+>>>

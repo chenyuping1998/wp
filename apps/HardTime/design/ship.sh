@@ -4,7 +4,7 @@
 if ! /Applications/anaconda3/bin/python3 "/Users/stone/stake-engine/qc-hub/claude-review/check_pipeline.py" "$0"; then
   exit 1
 fi
-# Hard Time — the packaging pipeline, in the one order that works.
+# Rap Sheet (Hard Time until 2026-12-23) — the packaging pipeline, in the one order that works.
 #
 # Written on the FIRST packaging pass rather than after the fifth, because the
 # sequence has a dependency that is easy to get wrong by hand: the playtest stub
@@ -39,7 +39,8 @@ checks() {
   # how a correct source change still ships the old behaviour.
   for term in "Capo Nostra" "capo_nostra" "CapoNostra" "Hot Miami" "hot_miami" \
               "Tommy Gun" "Vault Frame" "Vault Door" "Silverstars Studio" \
-              "Signet Ring" "Black Sedan" "GoBananas" "SOLDIER" "THE DON"; do
+              "Signet Ring" "Black Sedan" "GoBananas" "SOLDIER" "THE DON" \
+              "Hard Time" "HARD TIME"; do   # the game's own old name: RAP SHEET since 2026-12-23
     local n=$(grep -o "$term" $ROOT/upload/$NAME/frontend/index.html 2>/dev/null | wc -l | tr -d ' ')
     [[ "$n" != "0" ]] && { print "  FAIL: '$term' x$n in the upload frontend"; fail=1; }
   done
@@ -121,6 +122,8 @@ if "stub.js" not in s:
 else:
     print("   stub scripts already present")
 PYEOF
+
+$PY "$APP/design/cast_v7/tools/verify_stubs.py"
 
 say "6. deploy the upload frontend"
 $PY "$APP/design/stage_frontend.py"

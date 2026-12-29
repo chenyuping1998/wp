@@ -1,7 +1,8 @@
 import _ from 'lodash';
 
 import { recordBookEvent, checkIsMultipleRevealEvents, type BookEventHandlerMap } from 'utils-book';
-import { stateBet, stateBetDerived, stateUi } from 'state-shared';
+import { stateBet, stateBetDerived, stateUi, stateUrlDerived } from 'state-shared';
+import { startSpraySpinPush } from 'utils-slots';
 import { SECOND } from 'constants-shared/time';
 import { waitForTimeout } from 'utils-shared/wait';
 
@@ -15,6 +16,7 @@ import { BOARD_DIMENSIONS, INITIAL_BOARD, BIG_WIN_UNITS } from './constants';
 import { featureScaled } from './timeScale';
 import config from './config';
 import { FRAME_CLEAR } from './frameTiming';
+import { lineThrowerNow, throwForLines } from './castThrow';
 import {actsRemainingMs,clearFrameRuns} from './symbolFrameAct';
 import {liveActCells} from './frameActLive.svelte';
 
@@ -94,7 +96,8 @@ const ANTICIPATION_MIN_SCATTERS = 2;
 // `bonus_buy` mode (and in superTurbo). Measured here, EVERY bought round arms
 // anticipation — 3,000 of 3,000 books — so this was not an occasional oddity,
 // it was every single purchase.
-const isBoughtRound = () => stateBet.activeBetModeKey.toUpperCase() !== 'BASE';
+// By type, not by name: each inmate is a base mode of his own (game/inmates.ts).
+const isBoughtRound = () => stateBetDerived.activeBetMode()?.type === 'buy';
 
 const gateAnticipation = (anticipation: number[]) =>
 	isBoughtRound()
@@ -190,6 +193,7 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		performance.clearMarks('hardtime:searchlight-cell');
 		if(bookEvent.gameType==='freegame')await waitForTimeout(actsRemainingMs());
 		clearFrameRuns();liveActCells.clear();
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
@@ -241,6 +245,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// teasing reels too — see the note on the tease strip above for why the two
 		// special strips were both removed.
 		const padding = config.paddingReels[bookEvent.gameType];
+		// Reel FX v1: a live bet's first spin already breathed on the press (actor onNewGameStart); every later
+		// reveal of the same bet (each free spin) and every replayed spin breathes here, as the reels start -
+		// the same split Hero Squad uses.
+		const firstReveal = bookEvents.findIndex((event) => event.type === 'reveal') === bookEvent.index;
+		if (!firstReveal || stateUrlDerived.replay()) startSpraySpinPush(stateBet.isTurbo);
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: padding.map((reel) => reel.map((symbol) => ({ ...symbol }))),
@@ -266,8 +275,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			// of game/constants). If the symbol pulls its big-win face while the
 			// character gives the same shrug he gives a 0.4x, one of them is lying
 			// about what just happened.
+			//
+			// An ordinary base-game win is answered with his throw instead of a nod
+			// (SPEC #19), below, where it starts the lines.
 			const kind = bookEvent.totalWin >= BIG_WIN_UNITS ? 'winBig' : 'win';
-			stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1 };
+			if (kind === 'winBig' || !lineThrowerNow())
+				stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1 };
 		}
 
 		// Build win line data — each win has a lineIndex from meta
@@ -293,7 +306,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// reel by reel in each grenade's wake (and dedupes positions shared between
 		// lines, which would otherwise hang waiting for a second completion).
 		const isFreeGame = stateGame.gameType === 'freegame';
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
+		// In the base game his own thing runs along the lines; on a big win he is
+		// busy celebrating, so it comes in by itself.
+		const thrower = winLineData.length > 0 ? lineThrowerNow() : null;
+		const thrown =
+			thrower === null
+				? undefined
+				: bookEvent.totalWin >= BIG_WIN_UNITS
+					? { who: thrower, from: null }
+					: ((await throwForLines(stateBetDerived.timeScale())) ?? undefined);
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame, thrown });
 
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 
@@ -422,15 +444,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.expandedWildReels = bookEvent.reels;
 
 		for (const light of bookEvent.lights) {
-			// A beam that doubles something sounds different from one lighting a
-			// reel for the first time. The player has to be able to tell those
-			// apart without reading the numbers — same board, different event.
-			const doubles = light.cells.some((cell) => cell.doubled);
 			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_light_land' });
 			stateGame.wardenReaction = { seq: stateGame.wardenReaction.seq + 1 };
-			const beamLength = Math.max(1, Math.min(4, light.cells.length)) as 1 | 2 | 3 | 4;
-			eventEmitter.broadcast({ type: 'soundOnce', name: `sfx_light_sweep_${beamLength}` });
-			if (doubles) eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_light_double' });
 
 			// Merge by cell, not by beam: a new beam can overwrite part of an
 			// existing one's footprint while leaving the rest of it alone.
@@ -631,7 +646,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		winLevelSoundsStop();
 		eventEmitter.broadcast({ type: 'winHide' });
 	},
-	finalWin: async (bookEvent: BookEventOfType<'finalWin'>) => {
+	finalWin: async (bookEvent: BookEventOfType<'finalWin'>, { bookEvents }: BookEventContext) => {
+		// a light came down and nothing paid: the boss's nod (SPEC #19)
+		if (
+			bookEvent.amount === 0 &&
+			bookEvents.some((event) => event.type === 'searchlight') &&
+			!bookEvents.some((event) => event.type === 'freeSpinTrigger')
+		)
+			stateGame.castReaction = { kind: 'nearMiss', seq: stateGame.castReaction.seq + 1 };
 
 		// Superspin teardown safety net.
 		//

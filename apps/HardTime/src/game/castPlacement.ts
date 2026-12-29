@@ -1,5 +1,6 @@
 import type { getContext } from './context';
 import { barShapes } from '../components/ui/mummyBarGeometry';
+import { SYMBOL_SIZE } from './constants';
 
 /**
  * Where the cast stands, in the STANDARD layout box (the space CastFigureV6
@@ -17,6 +18,10 @@ const OVERLAP = 10;
 const BLEED = 1.12; // natural size before the envelope fit
 /** the figure's art box, w/h (both rigs' figure boxes are ~0.36 wide) */
 const ASPECT = 0.36;
+
+/** how far into the last reel's cell a strike may end, as a fraction of the cell:
+ *  the gap a picture symbol leaves there (its ink ends at 0.445 of 0.5) */
+const STRIKE_INTO_CELL = 0.05;
 
 /** standard-box units between the figure's feet and the bar piece under them */
 const BAR_CLEAR = 12;
@@ -48,8 +53,12 @@ export const castPlacement = (context: ReturnType<typeof getContext>) => {
 		layout.x + layout.width * layout.scale * FRAME_SCALE * 0.5 * FRAME_INK,
 	);
 	const width = (std.width - (boardInkRight - OVERLAP)) * BLEED;
+	// Stone 2026-12-23, option B of 拳手大小_三選一: the bruiser's punch lands ON the
+	// housing's rail and stops short of the symbols (which are drawn over him).
+	const strikeEdge = toStandard(layout.x + (layout.width * 0.5 - SYMBOL_SIZE * STRIKE_INTO_CELL) * layout.scale);
 	return {
 		boardInkRight,
+		strikeEdge,
 		height: width / ASPECT,
 		topY: std.height * 0.11,
 		x: boardInkRight - OVERLAP + width * 0.5,

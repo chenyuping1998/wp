@@ -8,7 +8,9 @@ import type { getSocialTerms } from './socialTerms';
  * win, the disclaimer), in every locale the UI ships (2026-10-13, P2-C — the
  * rules were English-only while the bet bar and the intro card followed ?lang=).
  *
- * Same file in CapoNostra, TurfWar and HardTime — change all three together.
+ * Same file in CapoNostra, TurfWar and HardTime — change all three together. Except since 2026-12-24: those two
+ * are live and stay as they are, and `retrig` here names 2 and 3 Scatters only. Free-spin reels carry Scatters on
+ * reels 3-5, and no book of any mode retriggers with 4 or 5 (design/check_rules_match_wins.mjs compares the two).
  * Each game's own sections live in its game/rulesText.ts.
  *
  * English is built from socialTerms, so social play keeps its vetted wording
@@ -73,6 +75,7 @@ export type ControlKey =
 	| 'stepper'
 	| 'amount'
 	| 'buy'
+	| 'inmate'
 	| 'auto'
 	| 'turbo'
 	| 'menu'
@@ -147,6 +150,10 @@ const english = (T: Terms, social: boolean): CommonText => ({
 			T.buyBonusName,
 			`Opens the feature menu, where any of the three free-spin features can be ${T.bought} outright for the stated multiple of your ${T.bet}. The ${T.cost} is shown before you confirm.`,
 		],
+		inmate: [
+			'Change inmate',
+			'Opens the choice of inmates: pick who plays beside the reels, then press START. Tapping the inmate beside the reels does the same. Available between rounds, not during autoplay or free spins.',
+		],
 		auto: [
 			'Auto Spin',
 			'Opens the rounds panel: choose how many rounds to play automatically, then press START or Spin. Press it again while it runs to stop early.',
@@ -182,7 +189,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	scatters: (n) => `${n} Scatters`,
 	retrigTitle: 'Retriggers',
 	retrig:
-		'Landing further Scatters together during a feature awards extra free spins: 2 Scatters award +2, 3 Scatters award +4, 4 Scatters award +6 and 5 Scatters award +8. This applies in all three features.',
+		'Landing further Scatters together during a feature awards extra free spins: 2 Scatters award +2 and 3 Scatters award +4. This applies in all three features.',
 	noLimit:
 		'There is no limit to the number of free spins that can be won. A feature ends when its free spins run out or when the maximum win is reached.',
 	entryTitle: 'Feature Entry',
@@ -228,6 +235,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Bonus kaufen',
 				'Öffnet das Feature-Menü, in dem jedes der drei Freispiel-Features direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann. Der Preis wird vor der Bestätigung angezeigt.',
 			],
+			inmate: [
+				'Häftling wechseln',
+				'Öffnet die Auswahl der Häftlinge: Wählen Sie, wer neben den Walzen spielt, und drücken Sie dann START. Ein Tippen auf den Häftling neben den Walzen bewirkt dasselbe. Zwischen den Runden verfügbar, nicht bei Autospin oder in Freispielen.',
+			],
 			auto: [
 				'Autospin',
 				'Öffnet die Rundenauswahl: Wählen Sie, wie viele Runden automatisch gespielt werden, und drücken Sie dann START oder „Drehen“. Erneut drücken, während es läuft, beendet es vorzeitig.',
@@ -262,7 +273,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatter`,
 		retrigTitle: 'Zusätzliche Freispiele',
 		retrig:
-			'Landen während eines Features erneut mehrere Scatter gleichzeitig, gibt es zusätzliche Freispiele: 2 Scatter bringen +2, 3 Scatter +4, 4 Scatter +6 und 5 Scatter +8. Das gilt in allen drei Features.',
+			'Landen während eines Features erneut mehrere Scatter gleichzeitig, gibt es zusätzliche Freispiele: 2 Scatter bringen +2 und 3 Scatter +4. Das gilt in allen drei Features.',
 		noLimit:
 			'Die Anzahl der gewinnbaren Freispiele ist unbegrenzt. Ein Feature endet, wenn seine Freispiele aufgebraucht sind oder der Maximalgewinn erreicht ist.',
 		entryTitle: 'Feature-Einstieg',
@@ -303,6 +314,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Comprar bono',
 				'Abre el menú de funciones, donde cualquiera de las tres funciones de giros gratis puede comprarse directamente por el múltiplo indicado de tu apuesta. El coste se muestra antes de confirmar.',
 			],
+			inmate: [
+				'Cambiar de recluso',
+				'Abre la elección de reclusos: elige quién juega junto a los carretes y pulsa EMPEZAR. Tocar al recluso junto a los carretes hace lo mismo. Disponible entre rondas, no durante el giro automático ni los giros gratis.',
+			],
 			auto: [
 				'Giro automático',
 				'Abre el panel de rondas: elige cuántas rondas jugar automáticamente y pulsa START o Girar. Púlsalo de nuevo mientras está activo para detenerlo antes.',
@@ -336,7 +351,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatters`,
 		retrigTitle: 'Reactivaciones',
 		retrig:
-			'Si caen más Scatters a la vez durante una función, se otorgan giros gratis extra: 2 Scatters dan +2, 3 Scatters +4, 4 Scatters +6 y 5 Scatters +8. Esto se aplica en las tres funciones.',
+			'Si caen más Scatters a la vez durante una función, se otorgan giros gratis extra: 2 Scatters dan +2 y 3 Scatters +4. Esto se aplica en las tres funciones.',
 		noLimit:
 			'No hay límite en el número de giros gratis que se pueden ganar. Una función termina cuando se agotan sus giros gratis o cuando se alcanza la ganancia máxima.',
 		entryTitle: 'Entrada a las funciones',
@@ -378,6 +393,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Acheter bonus',
 				'Ouvre le menu des fonctions, où chacune des trois fonctions de tours gratuits peut être achetée directement pour le multiple indiqué de votre mise. Le coût est affiché avant confirmation.',
 			],
+			inmate: [
+				'Changer de détenu',
+				'Ouvre le choix des détenus : choisissez qui joue à côté des rouleaux, puis appuyez sur COMMENCER. Toucher le détenu à côté des rouleaux a le même effet. Disponible entre les parties, pas pendant le jeu automatique ni les tours gratuits.',
+			],
 			auto: [
 				'Jeu automatique',
 				'Ouvre le panneau des parties : choisissez combien de parties jouer automatiquement, puis appuyez sur START ou Lancer. Appuyez à nouveau pendant le jeu automatique pour l’arrêter plus tôt.',
@@ -411,7 +430,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatters`,
 		retrigTitle: 'Relances',
 		retrig:
-			'Obtenir de nouveaux Scatters ensemble pendant une fonction donne des tours gratuits supplémentaires : 2 Scatters donnent +2, 3 Scatters +4, 4 Scatters +6 et 5 Scatters +8. Cela s’applique aux trois fonctions.',
+			'Obtenir de nouveaux Scatters ensemble pendant une fonction donne des tours gratuits supplémentaires : 2 Scatters donnent +2 et 3 Scatters +4. Cela s’applique aux trois fonctions.',
 		noLimit:
 			'Le nombre de tours gratuits pouvant être gagnés est illimité. Une fonction se termine quand ses tours gratuits sont épuisés ou quand le gain maximal est atteint.',
 		entryTitle: 'Accès aux fonctions',
@@ -453,6 +472,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Comprar bônus',
 				'Abre o menu de recursos, onde qualquer um dos três recursos de rodadas grátis pode ser comprado diretamente pelo múltiplo indicado da sua aposta. O custo é exibido antes de confirmar.',
 			],
+			inmate: [
+				'Trocar detento',
+				'Abre a escolha de detentos: escolha quem joga ao lado dos rolos e toque em COMEÇAR. Tocar no detento ao lado dos rolos faz o mesmo. Disponível entre as rodadas, não durante o giro automático nem as rodadas grátis.',
+			],
 			auto: [
 				'Giro automático',
 				'Abre o painel de rodadas: escolha quantas rodadas jogar automaticamente e toque em START ou Girar. Toque de novo enquanto estiver ativo para parar antes.',
@@ -486,7 +509,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatters`,
 		retrigTitle: 'Reativações',
 		retrig:
-			'Conseguir mais Scatters juntos durante um recurso concede rodadas grátis extras: 2 Scatters dão +2, 3 Scatters +4, 4 Scatters +6 e 5 Scatters +8. Isso vale nos três recursos.',
+			'Conseguir mais Scatters juntos durante um recurso concede rodadas grátis extras: 2 Scatters dão +2 e 3 Scatters +4. Isso vale nos três recursos.',
 		noLimit:
 			'Não há limite para o número de rodadas grátis que podem ser ganhas. Um recurso termina quando suas rodadas grátis acabam ou quando o ganho máximo é atingido.',
 		entryTitle: 'Entrada nos recursos',
@@ -528,6 +551,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Kup bonus',
 				'Otwiera menu funkcji, w którym każdą z trzech funkcji darmowych obrotów można kupić od razu za podaną wielokrotność zakładu. Koszt jest pokazywany przed potwierdzeniem.',
 			],
+			inmate: [
+				'Zmień więźnia',
+				'Otwiera wybór więźniów: wybierz, kto gra obok bębnów, a następnie naciśnij START. Dotknięcie więźnia obok bębnów działa tak samo. Dostępne między rundami, nie podczas autospinu ani darmowych obrotów.',
+			],
 			auto: [
 				'Autospin',
 				'Otwiera panel rund: wybierz, ile rund rozegrać automatycznie, a następnie naciśnij START lub „Zakręć”. Naciśnij ponownie w trakcie, aby przerwać wcześniej.',
@@ -562,7 +589,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} ${n >= 5 ? 'symboli' : 'symbole'} Scatter`,
 		retrigTitle: 'Ponowne aktywacje',
 		retrig:
-			'Wylądowanie kolejnych symboli Scatter naraz podczas funkcji przyznaje dodatkowe darmowe obroty: 2 symbole Scatter dają +2, 3 symbole +4, 4 symbole +6, a 5 symboli +8. Dotyczy to wszystkich trzech funkcji.',
+			'Wylądowanie kolejnych symboli Scatter naraz podczas funkcji przyznaje dodatkowe darmowe obroty: 2 symbole Scatter dają +2, a 3 symbole +4. Dotyczy to wszystkich trzech funkcji.',
 		noLimit:
 			'Liczba darmowych obrotów, które można wygrać, jest nieograniczona. Funkcja kończy się, gdy skończą się jej darmowe obroty lub gdy zostanie osiągnięta maksymalna wygrana.',
 		entryTitle: 'Wejście do funkcji',
@@ -604,6 +631,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Купить бонус',
 				'Открывает меню функций, где любую из трёх функций бесплатных вращений можно сразу купить за указанную кратность вашей ставки. Стоимость показывается до подтверждения.',
 			],
+			inmate: [
+				'Сменить заключённого',
+				'Открывает выбор заключённых: выберите, кто играет рядом с барабанами, и нажмите НАЧАТЬ. Нажатие на заключённого рядом с барабанами делает то же самое. Доступно между раундами, но не во время автовращения и бесплатных вращений.',
+			],
 			auto: [
 				'Автовращение',
 				'Открывает панель раундов: выберите, сколько раундов сыграть автоматически, затем нажмите START или «Вращение». Нажмите ещё раз во время игры, чтобы остановить раньше.',
@@ -637,7 +668,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatter`,
 		retrigTitle: 'Повторный запуск',
 		retrig:
-			'Новые Scatter, выпавшие вместе во время функции, дают дополнительные бесплатные вращения: 2 Scatter — +2, 3 Scatter — +4, 4 Scatter — +6 и 5 Scatter — +8. Это действует во всех трёх функциях.',
+			'Новые Scatter, выпавшие вместе во время функции, дают дополнительные бесплатные вращения: 2 Scatter — +2 и 3 Scatter — +4. Это действует во всех трёх функциях.',
 		noLimit:
 			'Количество бесплатных вращений, которые можно выиграть, не ограничено. Функция завершается, когда заканчиваются её бесплатные вращения или достигнут максимальный выигрыш.',
 		entryTitle: 'Вход в функции',
@@ -679,6 +710,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Bonus satın al',
 				'Özellik menüsünü açar; üç ücretsiz dönüş özelliğinden herhangi biri, bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Onaylamadan önce maliyet gösterilir.',
 			],
+			inmate: [
+				'Mahkûmu değiştir',
+				'Mahkûm seçimini açar: makaraların yanında kimin oynayacağını seçin, ardından BAŞLA düğmesine basın. Makaraların yanındaki mahkûma dokunmak da aynı işi yapar. Turlar arasında kullanılabilir; otomatik döndürme ve ücretsiz dönüşler sırasında kullanılamaz.',
+			],
 			auto: [
 				'Otomatik döndürme',
 				'Tur panelini açar: kaç turun otomatik oynanacağını seçin, ardından START veya Döndür düğmesine basın. Çalışırken tekrar basarak erken durdurun.',
@@ -709,7 +744,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatter`,
 		retrigTitle: 'Yeniden tetikleme',
 		retrig:
-			'Bir özellik sırasında birlikte yeni Scatter’lar gelirse ek ücretsiz dönüşler verilir: 2 Scatter +2, 3 Scatter +4, 4 Scatter +6 ve 5 Scatter +8 verir. Bu, üç özelliğin hepsinde geçerlidir.',
+			'Bir özellik sırasında birlikte yeni Scatter’lar gelirse ek ücretsiz dönüşler verilir: 2 Scatter +2 ve 3 Scatter +4 verir. Bu, üç özelliğin hepsinde geçerlidir.',
 		noLimit:
 			'Kazanılabilecek ücretsiz dönüş sayısında sınır yoktur. Bir özellik, ücretsiz dönüşleri bittiğinde veya maksimum kazanca ulaşıldığında sona erer.',
 		entryTitle: 'Özelliğe giriş',
@@ -750,6 +785,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Osta bonus',
 				'Avaa ominaisuusvalikon, josta minkä tahansa kolmesta ilmaiskierrosominaisuudesta voi ostaa suoraan ilmoitetulla panoksesi kerrannaisella. Hinta näytetään ennen vahvistusta.',
 			],
+			inmate: [
+				'Vaihda vankia',
+				'Avaa vankien valinnan: valitse, kuka pelaa rullien vieressä, ja paina sitten ALOITA. Rullien vieressä olevan vangin napauttaminen tekee saman. Käytettävissä kierrosten välillä, ei automaattipyörityksen tai ilmaiskierrosten aikana.',
+			],
 			auto: [
 				'Automaattipyöritys',
 				'Avaa kierrospaneelin: valitse, montako kierrosta pelataan automaattisesti, ja paina sitten START tai Pyöritä. Paina uudelleen käynnin aikana pysäyttääksesi aikaisemmin.',
@@ -783,7 +822,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatteria`,
 		retrigTitle: 'Uudelleenlaukaisut',
 		retrig:
-			'Kun ominaisuuden aikana osuu samalla kertaa lisää Scattereita, saat lisää ilmaiskierroksia: 2 Scatteria antaa +2, 3 Scatteria +4, 4 Scatteria +6 ja 5 Scatteria +8. Tämä koskee kaikkia kolmea ominaisuutta.',
+			'Kun ominaisuuden aikana osuu samalla kertaa lisää Scattereita, saat lisää ilmaiskierroksia: 2 Scatteria antaa +2 ja 3 Scatteria +4. Tämä koskee kaikkia kolmea ominaisuutta.',
 		noLimit:
 			'Voitettavien ilmaiskierrosten määrää ei ole rajoitettu. Ominaisuus päättyy, kun sen ilmaiskierrokset loppuvat tai kun maksimivoitto saavutetaan.',
 		entryTitle: 'Ominaisuuksiin pääsy',
@@ -824,6 +863,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Beli bonus',
 				'Membuka menu fitur, tempat salah satu dari tiga fitur putaran gratis dapat langsung dibeli seharga kelipatan taruhan Anda yang tertera. Biaya ditampilkan sebelum Anda mengonfirmasi.',
 			],
+			inmate: [
+				'Ganti narapidana',
+				'Membuka pilihan narapidana: pilih siapa yang bermain di samping gulungan, lalu tekan MULAI. Mengetuk narapidana di samping gulungan juga sama. Tersedia di antara ronde, tidak saat putar otomatis atau putaran gratis.',
+			],
 			auto: [
 				'Putar otomatis',
 				'Membuka panel ronde: pilih berapa ronde yang dimainkan otomatis, lalu tekan START atau Putar. Tekan lagi saat berjalan untuk berhenti lebih awal.',
@@ -857,7 +900,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatter`,
 		retrigTitle: 'Pemicuan ulang',
 		retrig:
-			'Mendaratkan Scatter lagi secara bersamaan selama fitur memberikan putaran gratis tambahan: 2 Scatter memberi +2, 3 Scatter +4, 4 Scatter +6, dan 5 Scatter +8. Ini berlaku di ketiga fitur.',
+			'Mendaratkan Scatter lagi secara bersamaan selama fitur memberikan putaran gratis tambahan: 2 Scatter memberi +2 dan 3 Scatter +4. Ini berlaku di ketiga fitur.',
 		noLimit:
 			'Tidak ada batas jumlah putaran gratis yang dapat dimenangkan. Fitur berakhir saat putaran gratisnya habis atau saat kemenangan maksimum tercapai.',
 		entryTitle: 'Masuk fitur',
@@ -898,6 +941,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'Mua thưởng',
 				'Mở menu tính năng, nơi có thể mua ngay bất kỳ tính năng vòng quay miễn phí nào trong ba tính năng với bội số mức cược đã nêu. Chi phí được hiển thị trước khi bạn xác nhận.',
 			],
+			inmate: [
+				'Đổi tù nhân',
+				'Mở phần chọn tù nhân: chọn người chơi bên cạnh các cuộn, rồi nhấn BẮT ĐẦU. Chạm vào tù nhân bên cạnh các cuộn cũng có tác dụng tương tự. Dùng được giữa các lượt, không dùng được khi đang quay tự động hoặc trong vòng quay miễn phí.',
+			],
 			auto: [
 				'Quay tự động',
 				'Mở bảng số lượt: chọn số lượt chơi tự động, rồi nhấn START hoặc Quay. Nhấn lại khi đang chạy để dừng sớm.',
@@ -931,7 +978,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} Scatter`,
 		retrigTitle: 'Kích hoạt lại',
 		retrig:
-			'Khi có thêm Scatter cùng xuất hiện trong lúc chơi tính năng, bạn nhận thêm vòng quay miễn phí: 2 Scatter được +2, 3 Scatter +4, 4 Scatter +6 và 5 Scatter +8. Áp dụng cho cả ba tính năng.',
+			'Khi có thêm Scatter cùng xuất hiện trong lúc chơi tính năng, bạn nhận thêm vòng quay miễn phí: 2 Scatter được +2 và 3 Scatter +4. Áp dụng cho cả ba tính năng.',
 		noLimit:
 			'Không giới hạn số vòng quay miễn phí có thể thắng. Tính năng kết thúc khi hết vòng quay miễn phí hoặc khi đạt mức thắng tối đa.',
 		entryTitle: 'Vào tính năng',
@@ -969,6 +1016,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'ボーナス購入',
 				'フィーチャーメニューを開きます。3種類のフリースピンフィーチャーのいずれも、表示されたベットの倍数ですぐに購入できます。確定前に費用が表示されます。',
 			],
+			inmate: [
+				'囚人を変更',
+				'囚人の選択画面を開きます。リールの横に立つ囚人を選び、スタート を押します。リールの横の囚人をタップしても同じです。ラウンドの合間に使えます。オートスピン中とフリースピン中は使えません。',
+			],
 			auto: [
 				'オートスピン',
 				'ラウンド数のパネルを開きます。自動でプレイする回数を選び、START または「スピン」を押します。実行中にもう一度押すと途中で止まります。',
@@ -996,7 +1047,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `スキャッター${n}個`,
 		retrigTitle: 'リトリガー',
 		retrig:
-			'フィーチャー中にスキャッターが同時に出現すると、フリースピンが追加されます。スキャッター2個で+2、3個で+4、4個で+6、5個で+8。3つのフィーチャーすべてで適用されます。',
+			'フィーチャー中にスキャッターが同時に出現すると、フリースピンが追加されます。スキャッター2個で+2、3個で+4。3つのフィーチャーすべてで適用されます。',
 		noLimit:
 			'獲得できるフリースピンの回数に上限はありません。フィーチャーはフリースピンを使い切るか、最大配当に達すると終了します。',
 		entryTitle: 'フィーチャーの購入',
@@ -1034,6 +1085,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'보너스 구매',
 				'기능 메뉴를 엽니다. 세 가지 프리 스핀 기능 중 어느 것이든 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시됩니다.',
 			],
+			inmate: [
+				'수감자 변경',
+				'수감자 선택 화면을 엽니다. 릴 옆에 설 수감자를 고른 뒤 시작를 누르세요. 릴 옆의 수감자를 탭해도 같습니다. 라운드 사이에 사용할 수 있으며 자동 스핀이나 프리 스핀 중에는 사용할 수 없습니다.',
+			],
 			auto: [
 				'자동 스핀',
 				`라운드 패널을 엽니다. 자동으로 플레이할 횟수를 고른 뒤 START 또는 '스핀'을(를) 누르세요. 진행 중 다시 누르면 일찍 멈춥니다.`,
@@ -1061,7 +1116,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `스캐터 ${n}개`,
 		retrigTitle: '리트리거',
 		retrig:
-			'기능 진행 중 스캐터가 함께 더 나오면 추가 프리 스핀이 주어집니다. 스캐터 2개는 +2, 3개는 +4, 4개는 +6, 5개는 +8입니다. 세 가지 기능 모두에 적용됩니다.',
+			'기능 진행 중 스캐터가 함께 더 나오면 추가 프리 스핀이 주어집니다. 스캐터 2개는 +2, 3개는 +4입니다. 세 가지 기능 모두에 적용됩니다.',
 		noLimit:
 			'획득할 수 있는 프리 스핀 수에는 제한이 없습니다. 기능은 프리 스핀을 모두 쓰거나 최대 당첨에 도달하면 종료됩니다.',
 		entryTitle: '기능 진입',
@@ -1093,6 +1148,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			stepper: ['減少／增加', '在可用的押注級距之間調高或調低押注。'],
 			amount: ['押注金額', '顯示目前押注。點一下可開啟押注選單，直接選擇任一可用級距。'],
 			buy: ['購買獎勵', '開啟特色功能選單，三種免費遊戲功能都可按標示的押注倍數直接購買。確認前會先顯示費用。'],
+			inmate: [
+				'更換囚犯',
+				'開啟囚犯選擇畫面：選擇由誰站在轉輪旁，再按 開始。點選轉輪旁的囚犯也可以。只能在兩局之間使用，自動旋轉和免費遊戲進行中不能更換。',
+			],
 			auto: ['自動旋轉', '開啟局數面板：選擇要自動進行的局數，再按 START 或「旋轉」。進行中再按一次即可提前停止。'],
 			turbo: ['加速', '縮短旋轉與贏分演出。亮起表示加速已開啟。'],
 			menu: ['選單', '開啟賠率表、本規則，以及音效與設定。'],
@@ -1115,7 +1174,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatterTitle: '分散符號與免費遊戲',
 		scatters: (n) => `${n} 個分散符號`,
 		retrigTitle: '再觸發',
-		retrig: '特色功能進行中若同時再出現分散符號，可獲得額外免費遊戲：2 個 +2、3 個 +4、4 個 +6、5 個 +8。三種特色功能都適用。',
+		retrig: '特色功能進行中若同時再出現分散符號，可獲得額外免費遊戲：2 個 +2、3 個 +4。三種特色功能都適用。',
 		noLimit: '可贏得的免費遊戲次數沒有上限。特色功能在免費遊戲用完或達到最高贏分時結束。',
 		entryTitle: '購買特色功能',
 		entry: (v) =>
@@ -1151,6 +1210,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'شراء المكافأة',
 				'يفتح قائمة الميزات، حيث يمكن شراء أي من ميزات الدورات المجانية الثلاث مباشرة مقابل المضاعف المذكور من رهانك. تظهر التكلفة قبل التأكيد.',
 			],
+			inmate: [
+				'تغيير السجين',
+				'يفتح شاشة اختيار السجين: اختر من يلعب بجانب البكرات، ثم اضغط ابدأ. النقر على السجين بجانب البكرات يؤدي الغرض نفسه. متاح بين الجولات، وليس أثناء الدوران التلقائي أو الدورات المجانية.',
+			],
 			auto: [
 				'الدوران التلقائي',
 				'يفتح لوحة الجولات: اختر عدد الجولات التي تُلعب تلقائيًا، ثم اضغط START أو «الدوران». اضغط عليه مرة أخرى أثناء التشغيل لإيقافه مبكرًا.',
@@ -1178,7 +1241,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} رموز Scatter`,
 		retrigTitle: 'إعادة التفعيل',
 		retrig:
-			'ظهور رموز Scatter إضافية معًا أثناء الميزة يمنح دورات مجانية إضافية: رمزان يمنحان +2، و3 رموز +4، و4 رموز +6، و5 رموز +8. ينطبق ذلك على الميزات الثلاث كلها.',
+			'ظهور رموز Scatter إضافية معًا أثناء الميزة يمنح دورات مجانية إضافية: رمزان يمنحان +2، و3 رموز +4. ينطبق ذلك على الميزات الثلاث كلها.',
 		noLimit:
 			'لا يوجد حد لعدد الدورات المجانية التي يمكن ربحها. تنتهي الميزة عند نفاد دوراتها المجانية أو عند بلوغ أقصى ربح.',
 		entryTitle: 'الدخول إلى الميزات',
@@ -1216,6 +1279,10 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 				'बोनस खरीदें',
 				'फ़ीचर मेनू खोलता है, जहाँ तीनों फ्री स्पिन फ़ीचर में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है। पुष्टि से पहले लागत दिखाई जाती है।',
 			],
+			inmate: [
+				'कैदी बदलें',
+				'कैदी चुनने की स्क्रीन खोलता है: चुनें कि रीलों के पास कौन खेलेगा, फिर शुरू करें दबाएँ। रीलों के पास खड़े कैदी पर टैप करने से भी यही होता है। राउंड के बीच उपलब्ध है, ऑटो स्पिन या फ्री स्पिन के दौरान नहीं।',
+			],
 			auto: [
 				'ऑटो स्पिन',
 				`राउंड पैनल खोलता है: चुनें कि कितने राउंड अपने-आप खेलने हैं, फिर START या 'स्पिन' दबाएँ। चलते समय फिर से दबाने पर यह जल्दी रुक जाता है।`,
@@ -1243,7 +1310,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		scatters: (n) => `${n} स्कैटर`,
 		retrigTitle: 'रीट्रिगर',
 		retrig:
-			'फ़ीचर के दौरान एक साथ और स्कैटर आने पर अतिरिक्त फ्री स्पिन मिलते हैं: 2 स्कैटर पर +2, 3 पर +4, 4 पर +6 और 5 पर +8। यह तीनों फ़ीचर में लागू होता है।',
+			'फ़ीचर के दौरान एक साथ और स्कैटर आने पर अतिरिक्त फ्री स्पिन मिलते हैं: 2 स्कैटर पर +2 और 3 पर +4। यह तीनों फ़ीचर में लागू होता है।',
 		noLimit:
 			'जीते जा सकने वाले फ्री स्पिन की संख्या की कोई सीमा नहीं है। फ़ीचर तब समाप्त होता है जब उसके फ्री स्पिन खत्म हो जाएँ या अधिकतम जीत तक पहुँच जाए।',
 		entryTitle: 'फ़ीचर में प्रवेश',

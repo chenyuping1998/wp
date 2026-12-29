@@ -1,0 +1,12 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- do not pass referenced_image_paths or num_last_images_to_include.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Semi-realistic painted prop illustration for a slot game: painted rendering with soft shading, a bold dark ink outline all round, matte, slightly worn, a muted palette. ONE single small object, alone in the middle of a flat magenta #FF00FF background, seen exactly from the side and lying level, as wide as two thirds of the canvas: the short smoked-down end of a cigarette, a fat stubby cylinder about three times as long as it is thick. The RIGHT third is a plain warm tan filter with a rounded end; the middle is slightly crumpled off-white paper; the LEFT end is burnt: a dark uneven char ring and a glowing deep orange ember with a little grey ash. Simple, chunky shapes that still read when the picture is only 20 pixels wide. No smoke, no sparks, no glow around it, no shadow on the background, no hand, no ashtray, no text, no brand, no letters, not a 3D render, not a photograph. The background is one flat pure magenta to the edges.
+>>>

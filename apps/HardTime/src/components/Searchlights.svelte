@@ -5,6 +5,7 @@
 	export type EmitterEventSearchlights =
 		/** One searchlight swept its reel. `cells` carry their RESULTING values. */
 		| { type: 'searchlightSweep'; reel: number; row: number; mult: number; cells: LitCell[] }
+		| { type: 'searchlightCellImpact'; cell: LitCell }
 		/** Sticky beams restated at the start of a free spin. Nothing arrives. */
 		| { type: 'lightsCarry'; cells: LitCell[] }
 		| { type: 'bonusTierEnter'; tier: BonusTier; seedLights: number }
@@ -16,8 +17,6 @@
 	import { Tween } from 'svelte/motion';
 	import { backOut, cubicOut } from 'svelte/easing';
 	import { Container, Sprite, Text } from 'pixi-svelte';
-	import { stateBetDerived } from 'state-shared';
-	import { waitForTimeout } from 'utils-shared/wait';
 
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE } from '../game/constants';
@@ -79,7 +78,6 @@
 	// featureScaled, not timeScale(): the Frames are the headline mechanic, so
 	// turbo shortens them rather than halving them. See game/timeScale.ts.
 	const scaled = (ms: number) => featureScaled(ms);
-	const pause = (ms: number) => waitForTimeout(scaled(ms));
 
 	const makeCell = (cell: LitCell, from: number): ActiveCell => ({
 		...cell,
@@ -99,7 +97,7 @@
 		if (entryRaf) return;
 		let last = performance.now();
 		const tick = (now: number) => {
-			const dt = (now - last) * featureTimeScale();
+			const dt = Math.max(0, now - last) * featureTimeScale();
 			last = now;
 			let live = false;
 			for (const cell of active) {
@@ -156,37 +154,17 @@
 	// the next person concludes the behaviour is configurable.
 
 	context.eventEmitter.subscribeOnMount({
-		searchlightSweep: async ({ cells }) => {
-			// Split by what actually happened to each cell. They arrive in one
-			// event and they are two different things to watch: a cell lighting
-			// for the first time, and a cell that was already lit being doubled
-			// by a second beam. Playing them identically would throw away the
-			// only escalation this mechanic has.
-			const fresh = cells.filter((cell) => !cell.doubled);
-			const doubled = cells.filter((cell) => cell.doubled);
-
-			if (fresh.length > 0) upsert(fresh, 0);
-
-			if (doubled.length > 0) {
-				upsert(doubled, 1);
-				const touched = active.filter((cell) =>
-					doubled.some((candidate) => keyOf(candidate) === keyOf(cell)),
-				);
-				// A harder punch than an arrival: the number on the board did not
-				// appear, it JUMPED, and the gesture has to say so.
-				await Promise.all(
-					touched.map((cell) =>
-						cell.scale.set(1.35, { duration: scaled(T.doubleOutMs), easing: backOut }),
-					),
-				);
-				await Promise.all(
-					touched.map((cell) =>
-						cell.scale.set(1, { duration: scaled(T.doubleInMs), easing: cubicOut }),
-					),
-				);
-			}
-
-			if (fresh.length > 0) await pause(T.entryMs);
+		searchlightCellImpact: async ({ cell }) => {
+			upsert([cell], cell.doubled ? 1 : 0);
+			if (!cell.doubled) return;
+			const tile = active.find((candidate) => keyOf(candidate) === keyOf(cell));
+			if (!tile) return;
+			tile.entryT = -1;
+			const strength = cell.mult >= 25 ? 1.32 : 1.22;
+			void tile.glow.set(0.6, { duration: 0 });
+			void tile.glow.set(1, { duration: scaled(T.doubleInMs), easing: cubicOut });
+			await tile.scale.set(strength, { duration: scaled(T.doubleOutMs / 2), easing: cubicOut });
+			await tile.scale.set(1, { duration: scaled(T.doubleInMs), easing: cubicOut });
 		},
 		lightsCarry: async ({ cells }) => {
 			// Sticky beams restated at the start of a free spin. These are not

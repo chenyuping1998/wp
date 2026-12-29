@@ -1,0 +1,26 @@
+{
+ "canvas": {
+  "width": 1024,
+  "height": 1536
+ },
+ "order": [
+  "leg_l_upper",
+  "leg_l_lower",
+  "foot_l",
+  "pelvis",
+  "leg_r_upper",
+  "leg_r_lower",
+  "foot_r",
+  "neck",
+  "torso",
+  "arm_l_lower",
+  "arm_l_upper",
+  "hand_l_hip",
+  "head_idle",
+  "glasses",
+  "arm_r_lower",
+  "arm_r_upper",
+  "hand_r_pinch"
+ ],
+ "revision": "b2 r6 (12-22): batch-2 underpaint, drawn forearm ends, travelling hand shadows"
+}

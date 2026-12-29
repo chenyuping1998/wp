@@ -1,8 +1,8 @@
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
-import { stateBet } from 'state-shared';
-import { createEnhanceBoard, createReelForSpinning } from 'utils-slots';
+import { stateBet, stateBetDerived } from 'state-shared';
+import { createEnhanceBoard, createReelForSpinning, strikeSprayReel } from 'utils-slots';
 import { createGetWinLevelDataByWinLevelAlias } from 'utils-shared/winLevel';
 
 import { uiTheme } from 'components-ui-pixi';
@@ -19,12 +19,32 @@ import {
 	BOARD_SIZES,
 	INITIAL_BOARD,
 	BOARD_DIMENSIONS,
-	SPIN_OPTIONS_DEFAULT,
-	SPIN_OPTIONS_FAST,
-	SPIN_OPTIONS_FAST_FREEGAME,
+	SPIN_OPTIONS_DEFAULT_FX,
+	SPIN_OPTIONS_FAST_FX,
+	SPIN_OPTIONS_ANTICIPATED_FX,
+	SPIN_OPTIONS_FAST_FREEGAME_FX,
 	INITIAL_SYMBOL_STATE,
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
+
+/** The inmates who can stand beside the board in the base game (SPEC 選角). */
+export const INMATES = ['prisoner', 'digger', 'bruiser'] as const;
+export type Inmate = (typeof INMATES)[number];
+/** Everyone CastFigureV6 can draw: an inmate, or the free games' warden. */
+export type CastWho = Inmate | 'warden';
+
+/**
+ * Who stands there on load. Players always get the crossed-arms prisoner: the
+ * other two come with their own maths and pick screen (SPEC #1-#19), neither
+ * built yet, so until then they are only reachable for looking at, with
+ * `?hmdebug=1&inmate=digger|bruiser` or `__HM_INMATE__('digger')`.
+ */
+const initialInmate = (): Inmate => {
+	if (typeof window === 'undefined') return 'prisoner';
+	const query = new URLSearchParams(window.location.search);
+	const asked = query.get('hmdebug') === '1' ? query.get('inmate') : null;
+	return INMATES.find((name) => name === asked) ?? 'prisoner';
+};
 
 const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelIndex?: number }) => {
 	if (rawSymbol.name === 'S') {
@@ -53,6 +73,9 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		symbolHeight: SYMBOL_SIZE,
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
+		// cells on screen stay mounted through a spin's strip exchanges (BoardBase is keyed by id; Hairpin Heat
+		// review-1211, ported 12-13; guard design/check_board_keyed.mjs)
+		keepCellsMounted: true,
 		onReelStopping: () => {
 			// Every physical reel stop gets one click, including a reel carrying a
 			// sticky Wild. Skipping those reels made free-game spins audibly produce
@@ -71,6 +94,13 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			// still correct at the moment this reel stops, unlike reelState's own
 			// flag which is cleared as part of stopping.
 			const teasing = (stateGame.anticipation[reelIndex] ?? 0) > 0;
+			// Reel FX v1: the landing kicks a little light and grit off the bottom of the reel (SpinBoardLight),
+			// raised for a teased reel and the last one. Hero Squad's rule for turbo: only the last reel in the base
+			// game, every reel in the feature. Not on a reel a sticky Wild covers - it lands under the column art.
+			const lastReel = reelIndex === BOARD_DIMENSIONS.x - 1;
+			if ((!stateBet.isTurbo || lastReel || stateGame.gameType === 'freegame') && !stateGame.stickyWildReels.includes(reelIndex)) {
+				strikeSprayReel(reelIndex, 1, teasing ? 0.5 : lastReel ? 0.42 : 0.28);
+			}
 			eventEmitter.broadcast({
 				type: 'soundOnce',
 				name: teasing ? 'sfx_reel_stop_tease' : 'sfx_reel_stop',
@@ -87,10 +117,12 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
 	});
 
+	// Reel FX v1 (constants.ts): which profile takes the whole set and which only the landing.
 	reel.reelState.spinOptions = () => {
-		if (reel.reelState.spinType !== 'fast') return SPIN_OPTIONS_DEFAULT;
-		if (stateGame.gameType === 'freegame') return SPIN_OPTIONS_FAST_FREEGAME;
-		return SPIN_OPTIONS_FAST;
+		if (reel.reelState.spinType === 'anticipated') return SPIN_OPTIONS_ANTICIPATED_FX;
+		if (reel.reelState.spinType !== 'fast') return SPIN_OPTIONS_DEFAULT_FX;
+		if (stateGame.gameType === 'freegame') return SPIN_OPTIONS_FAST_FREEGAME_FX;
+		return SPIN_OPTIONS_FAST_FX;
 	};
 
 	return reel;
@@ -193,10 +225,12 @@ export const stateGame = $state({
 	// big win (>= BIG_WIN_UNITS, the same threshold the symbols' rare faces use)
 	// is a real gesture, and the free-game trigger stays the biggest beat in the
 	// game. See game/castMotion.ts TIERS for the numbers.
-	castReaction: { kind: 'idle' as 'idle' | CastReactionKind, seq: 0 },
+	castReaction: { kind: 'idle' as 'idle' | CastReactionKind | 'nearMiss', seq: 0 },
 	// The warden (Spine cast) answers the searchlight: each light that lands bumps
 	// this, and he points at the reels. One counter, no payload.
 	wardenReaction: { seq: 0 },
+	/** the base game's figure; free games always show the warden */
+	inmate: initialInmate(),
 });
 
 // The reel housing fills 94% of the box height (BOARD_SIZES is 590 tall and
@@ -371,6 +405,10 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 			// board mid-spin, and reading it off the rendered sprites means reading
 			// motion-blurred art. Names only, and only under ?hmdebug=1.
 			names: reel.reelState.symbols.map((symbol) => symbol.rawSymbol?.name),
+			// [symbolIndex, centre y in board px] per cell. Added 2026-12-21 for design/qa/reelfx_1221/edge_guard.js:
+			// to tell which row a sprite in the unmasked layer belongs to while the landing overshoot carries the
+			// padding row (index 0) into the window.
+			cells: reel.reelState.symbols.map((symbol) => [symbol.symbolIndex, Math.round(symbol.symbolY())]),
 		}));
 
 	// Which game is on screen, and whether turbo is on. `__HM_REELS__` returns an
@@ -380,6 +418,7 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 	// not (SPIN_OPTIONS_FAST_FREEGAME.reelStaggerInTurbo), and a probe that
 	// cannot tell them apart cannot check either.
 	(window as unknown as { __HM_GAME__: () => unknown }).__HM_GAME__ = () => ({
+		lightsLanded: stateGame.wardenReaction.seq,
 		gameType: stateGame.gameType,
 		isTurbo: stateBet.isTurbo,
 		betMode: stateBet.activeBetModeKey,
@@ -402,8 +441,11 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 	// outside the game can find it by label and every probe that wanted to
 	// measure turbo timing had to guess at its coordinates — which is how one of
 	// them ended up reporting "0 spins measured" after the button moved.
+	// Through the same call the bar's turbo button makes (persistent): writing stateBet.isTurbo directly left it
+	// unlocked, so the bar's stopButtonEnable reset it at the next spin and a probe measured one turbo spin and
+	// then normal ones (found 12-21 measuring the Reel FX v1 free-game turbo).
 	(window as unknown as { __HM_TURBO__: (on: boolean) => boolean }).__HM_TURBO__ = (on) => {
-		stateBet.isTurbo = on;
+		stateBetDerived.updateIsTurbo(on, { persistent: true });
 		return stateBet.isTurbo;
 	};
 
@@ -420,6 +462,12 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 		else stateGame.castReaction = { kind: kind as CastReactionKind, seq: stateGame.castReaction.seq + 1 };
 	};
 
+	// Swap the base game's figure (2026-12-22): 'prisoner' | 'digger' | 'bruiser'.
+	(window as unknown as { __HM_INMATE__: (name: Inmate) => Inmate }).__HM_INMATE__ = (name) => {
+		if (INMATES.includes(name)) stateGame.inmate = name;
+		return stateGame.inmate;
+	};
+
 	// Win lines are Graphics, not sprites, so nothing outside the game can see
 	// them — a screenshot catches one instant and the scene-graph probe reads
 	// transforms. This counter is what makes "no line was ever drawn while a reel
@@ -428,5 +476,5 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 		count: stateGame.debugWinLineCount,
 	});
 
-	console.info('[hmdebug] __HM_REELS__, __HM_GAME__, __HM_TURBO__, __HM_EMIT__, __HM_CAST__ and __HM_LINES__ attached (audio: __HM_AUDIO__, __HM_REELSTOP__)');
+	console.info('[hmdebug] __HM_REELS__, __HM_GAME__, __HM_TURBO__, __HM_EMIT__, __HM_CAST__, __HM_INMATE__ and __HM_LINES__ attached (audio: __HM_AUDIO__, __HM_REELSTOP__)');
 }

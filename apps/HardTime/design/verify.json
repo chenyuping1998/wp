@@ -1,0 +1,6 @@
+{
+ "stub": "dist/hardtime-verify/ui",
+ "phone_args": "--intro-click --query rgs_url=stub.local&sessionID=playtest&lang=en&currency=USD&hmdebug=1",
+ "source_names": "Capo Nostra,CapoNostra,Hot Miami,Hard Time",
+ "feedback_args": "--turbo .792,.9322 --plus .662,.8732 --minus .662,.9204 --buy .2167,.8967"
+}

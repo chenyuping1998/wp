@@ -1,0 +1,166 @@
+{
+ "rest_change_px": [
+  155,
+  160,
+  10712,
+  3
+ ],
+ "unclaimed_to_nearest": 3443,
+ "snap": {
+  "hand_r_pinch|torso": 681,
+  "hand_r_pinch|arm_r_lower": 13,
+  "arm_r_upper|arm_r_lower": 232,
+  "arm_r_upper|torso": 162,
+  "arm_r_lower|torso": 566,
+  "head_idle|neck": 5,
+  "head_idle|torso": 13,
+  "neck|torso": 0,
+  "hand_l_hip|torso": 33,
+  "hand_l_hip|arm_l_lower": 8,
+  "arm_l_upper|arm_l_lower": 203,
+  "arm_l_upper|torso": 161,
+  "torso|pelvis": 205,
+  "pelvis|leg_l_upper": 14,
+  "pelvis|leg_r_upper": 8,
+  "leg_l_upper|leg_r_upper": 0,
+  "leg_l_lower|foot_l": 509,
+  "leg_r_lower|foot_r": 539
+ },
+ "hand_r_pinch_overclaim_returned": 1747,
+ "hand_l_hip_overclaim_returned": 783,
+ "spoon_bowl_from_torso": 745,
+ "spoon_bowl_jacket_returned": 0,
+ "arm_l_upper_jacket_strip_returned": 1076,
+ "fragments_moved": 182,
+ "round6_owner": {
+  "cuff": 6975,
+  "wedge": 0
+ },
+ "outline": {
+  "hand_r_pinch": {
+   "read": 905,
+   "of": 1001,
+   "offset": [
+    1.03,
+    1.48,
+    2.36
+   ]
+  },
+  "hand_l_hip": {
+   "read": 364,
+   "of": 397,
+   "offset": [
+    0.72,
+    1.24,
+    2.14
+   ]
+  }
+ },
+ "b2_arm_rim_to_arm": 1639,
+ "torso_b2_body": 21311,
+ "pelvis_b2_body": 0,
+ "neck_b2_body": 0,
+ "head_idle_inpaint_under_glasses": 888,
+ "torso_under_far_sleeve": 0,
+ "torso_under_near_arm": 473,
+ "torso_under_hip_hand": 0,
+ "face_under_rims": 91,
+ "neck_under_head_collar": 17424,
+ "pelvis_under_hem": 16818,
+ "leg_l_upper_under_pelvis": 17083,
+ "leg_r_upper_under_pelvis": 8713,
+ "master_under_px": {
+  "leg_l_upper<leg_l_lower": 2995,
+  "leg_r_upper<leg_r_lower": 3106,
+  "leg_l_lower<foot_l": 1874,
+  "leg_r_lower<foot_r": 1892,
+  "arm_l_lower<hand_l_hip": 735,
+  "arm_r_lower<hand_r_pinch": 958
+ },
+ "underlap_px": {
+  "leg_l_upper": 2884,
+  "leg_l_lower": 804,
+  "foot_l": 0,
+  "pelvis": 2224,
+  "leg_r_upper": 2225,
+  "leg_r_lower": 811,
+  "foot_r": 0,
+  "torso": 669,
+  "hand_l_hip": 0,
+  "head_idle": 0,
+  "glasses": 0,
+  "hand_r_pinch": 0
+ },
+ "smooth_cut": {
+  "hand_r_pinch>arm_r_lower": 7,
+  "hand_l_hip>arm_l_lower": 0
+ },
+ "solidified": {
+  "torso": 8,
+  "arm_r_lower": 8,
+  "arm_l_lower": 4,
+  "pelvis": 10,
+  "leg_l_upper": 0,
+  "leg_r_upper": 0,
+  "leg_r_lower": 4
+ },
+ "edge_continue": {
+  "arm_r_upper>torso": 1068,
+  "arm_l_upper>torso": 1500
+ },
+ "pelvis_up_from_hem": 4561,
+ "forearm_end": {
+  "arm_r_lower": 4783,
+  "arm_l_lower": 1612
+ },
+ "forearm_top_ink": 46,
+ "shadow_piece": {
+  "shadow_r": [
+   3842,
+   0.64
+  ],
+  "shadow_l": [
+   1484,
+   0.66
+  ]
+ },
+ "jacket_side": [
+  9707,
+  14492
+ ],
+ "unmixed": {
+  "arm_l_lower": 0,
+  "arm_l_upper": 136,
+  "hand_l_hip": 258,
+  "arm_r_lower": 26,
+  "arm_r_upper": 352,
+  "hand_r_pinch": 612
+ },
+ "rest_rim": {
+  "px_over_8": 4006,
+  "over_40": 246,
+  "median": 10.0,
+  "max": 139
+ },
+ "composite_diff_px": 0,
+ "pieces": {
+  "leg_l_upper": 1,
+  "leg_l_lower": 1,
+  "foot_l": 1,
+  "pelvis": 1,
+  "leg_r_upper": 1,
+  "leg_r_lower": 1,
+  "foot_r": 1,
+  "neck": 1,
+  "torso": 1,
+  "arm_l_lower": 1,
+  "arm_l_upper": 1,
+  "hand_l_hip": 1,
+  "head_idle": 1,
+  "glasses": 1,
+  "arm_r_lower": 1,
+  "arm_r_upper": 1,
+  "hand_r_pinch": 1
+ },
+ "head_blink_eye_px": 491
+}

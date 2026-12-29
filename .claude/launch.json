@@ -160,6 +160,21 @@
 				"/Users/stone/stake-engine/dist/turf-spine-motion"
 			],
 			"port": 8317
+		},
+		{
+			"name": "hardtime-dev",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": [
+				"--dir",
+				"apps/HardTime",
+				"exec",
+				"vite",
+				"dev",
+				"--host",
+				"--port",
+				"3017"
+			],
+			"port": 3017
 		}
 	]
 }

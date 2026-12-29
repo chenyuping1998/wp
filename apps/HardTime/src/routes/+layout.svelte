@@ -44,6 +44,8 @@
 	build/ and is still served. Keeping it "so restoring it is one line" is
 	precisely what that line forbids (approval-guidelines.md, PreChecks).
 -->
+<!-- Engine [274]: an error notice lies above this card. The card steps under it by itself (IntroFeatures' z-index)
+     instead of being taken away, so that it is still there when the line comes back. -->
 {#if showIntro}
 	<IntroFeatures onclose={() => (showIntro = false)} />
 {/if}

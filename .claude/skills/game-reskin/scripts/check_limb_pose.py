@@ -32,6 +32,7 @@ FINGER_MAX = 12      # drawn index finger vs forearm axis (v19 Static Shift: 19�
 AIM_DOWN = 40        # a pointing finger may aim at most this far below horizontal …
 AIM_UP = 60          # … or this far above it, and must aim toward the board
 WRIST_MIN = 0.72     # hand width just past the wrist / forearm width just before it
+SOLID_MIN = 200      # a layer on the hand bone whose every pixel is more see-through than this is the hand's contact shadow
 BARE_MAX = 0.05      # forearm area past the wrist the hand leaves bare, / forearm width²
 ALPHA = 128
 
@@ -48,6 +49,7 @@ class Textures:
     def __init__(self, a):
         self.cache = {}
         self.step = {}
+        self.shadows = set()  # see-through layers left out, listed in the report
         self.images = a.images
         self.frames = None
         if a.atlas:
@@ -133,6 +135,9 @@ def measure(dump, tex, board):
                 fu = f / L
                 fa = ang(fu)
                 img, pts = tex.get(hs[2])
+                if img[..., 3].max() < SOLID_MIN:  # Hard Time's digger 12-23: shadow_l / shadow_r measured as hands
+                    tex.shadows.add(hs[1])
+                    continue
                 h, w = img.shape[:2]
                 hw = to_world(pts, hs[3], w, h)
                 d = hw - W
@@ -285,6 +290,8 @@ def main():
                  f'手腕後手掌寬 ≥ 前臂 {WRIST_MIN} 倍、手腕後沒被手蓋住的前臂 ≤ {BARE_MAX}×前臂寬²、手肘不反折。')
     if skipped:
         lines.append(f'略過（遊戲不播）：{", ".join(skipped)}')
+    if tex.shadows:
+        lines.append(f'不當手量（整張半透明的影子層）：{", ".join(sorted(tex.shadows))}')
     lines.append('')
     lines.append(f'**結果：{"FAIL" if bad else "PASS"}**（{len(bad)} / {len(rows)} 個手×格有旗標）')
     lines.append('')

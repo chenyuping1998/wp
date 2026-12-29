@@ -1,0 +1,31 @@
+{
+ "digger-glasses-push-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     380,
+     130,
+     780,
+     730
+    ],
+    "scale": 2.56,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "near arm bent up, fingertips on the near rim; hand beside the right cheek; batch 3: spoon bowl at master size, rotated 182.8 deg, centre [549.4, 398.1] (from digger-spoon-b)",
+  "green_px": 452244,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ }
+}

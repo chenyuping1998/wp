@@ -75,6 +75,17 @@
 		src: new URL('../../assets/sprites/hardTimeFx/fx_streak.png', import.meta.url).href,
 		preload: true,
 	},
+	// what the inmates send along the win lines (design/cast_v7/tools/line_props.py)
+	htThrowSpoon: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/hardTimeFx/throw_spoon.png', import.meta.url).href,
+		preload: true,
+	},
+	htThrowButt: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/hardTimeFx/throw_butt.png', import.meta.url).href,
+		preload: true,
+	},
 	// soft light shaft for the big-win sunburst (DeadwoodExpress/design/make_fx_ray.py)
 	fxRay: {
 		type: 'sprite',
@@ -99,6 +110,22 @@
 	hmUiBuyBonus: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/hardTimeUi/buybonus_plate.png', import.meta.url).href,
+		preload: true,
+	},
+	// the inmates' faces on the bet bar's change button (ui/MummyBar.svelte)
+	htPickHead_prisoner: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/hardTimePick/prisoner_head.webp', import.meta.url).href,
+		preload: true,
+	},
+	htPickHead_digger: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/hardTimePick/digger_head.webp', import.meta.url).href,
+		preload: true,
+	},
+	htPickHead_bruiser: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/hardTimePick/bruiser_head.webp', import.meta.url).href,
 		preload: true,
 	},
 	capoUiButton: {
@@ -306,6 +333,11 @@
 	htV6PrisonerForeOver: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/fore_over.png', import.meta.url).href, preload: true },
 	htV6PrisonerHead: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/head.png', import.meta.url).href, preload: true },
 	htV6PrisonerBlink: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/blink.png', import.meta.url).href, preload: true },
+	htV6PrisonerFlickUnder: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/flick_under.png', import.meta.url).href, preload: true },
+	htV6PrisonerFlickMid: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/flick_mid.png', import.meta.url).href, preload: true },
+	htV6PrisonerFlickHold: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/flick_hold.png', import.meta.url).href, preload: true },
+	htV6PrisonerFlickOut: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/flick_out.png', import.meta.url).href, preload: true },
+	htV6PrisonerPropButt: { type: 'sprite', src: new URL('../../assets/castLayers/v6/prisoner/prop_butt.png', import.meta.url).href, preload: true },
 	htV6WardenBatUpper: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/bat_upper.png', import.meta.url).href, preload: true },
 	htV6WardenBody: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/body.png', import.meta.url).href, preload: true },
 	htV6WardenFreeArm: { type: 'sprite', src: new URL('../../assets/castLayers/v6/warden/free_arm.png', import.meta.url).href, preload: true },

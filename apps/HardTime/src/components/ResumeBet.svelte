@@ -2,6 +2,7 @@
 	import { stateBet, stateReplay, stateUrlDerived } from 'state-shared';
 	import { getContext } from '../game/context';
 	import { onMount } from 'svelte';
+	import { startInmatePick } from '../game/inmatePick.svelte';
 
 	const context = getContext();
 
@@ -17,6 +18,7 @@
 
 	onMount(() => {
 		applyResumeMode();
+		startInmatePick(stateBet.betToResume?.active ? stateBet.betToResume.mode : undefined);
 
 		// A replay used to start the instant the canvas appeared, which left the
 		// player no chance to see what round was about to run. In replay mode the

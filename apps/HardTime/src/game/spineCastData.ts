@@ -38,6 +38,12 @@ export type CastSpineJson = {
     /** playback rate per animation (absent = 1) */
     speed?: Record<string, number>;
     envelope: [number, number];
+    /** v7: highest point of any clip (figureBox measures him at rest) */
+    top?: number;
+    /** v7: left edge of the reach without his strike, and the strike's highest
+     *  point beyond it (a punch leaves the space he otherwise needs) */
+    stance?: number;
+    strikeTop?: number;
     generator: string;
     /** 'overlay' (v6): idle never restarts; reactions play on track 1 over it */
     layering?: 'replace' | 'overlay';
@@ -49,6 +55,13 @@ export type CastSpineJson = {
     variantEvery?: [number, number];
     /** slot drawn only during a blink (eyelids over the open eyes) */
     blink?: string;
+    /** v7: attachment drawn in place of `slot`'s setup one during a blink */
+    blinkSwap?: { slot: string; closed: string };
+    /** v7: drawn facing right; the figure is flipped so it faces the board */
+    mirror?: boolean;
+    /** the throw that starts the win lines (SPEC #15/#19): the clip, the second
+     *  the thing leaves the hand, and where the hand is then (drawing px) */
+    throw?: { clip: string; at: number; point: [number, number] };
   };
 };
 

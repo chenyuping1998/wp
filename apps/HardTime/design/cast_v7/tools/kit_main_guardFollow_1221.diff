@@ -1,0 +1,38 @@
+# kit main tree ~/tools/spine-generator (main 6f28baf + its long-standing uncommitted work), Hard Time 12-21: idle guardFollow
+--- /private/tmp/claude-501/s/801917309969/scratchpad/presets.ts.before	2026-12-21 14:36:52
++++ src/presets.ts	2026-12-21 14:36:52
+@@ -148,6 +148,7 @@
+     params: [
+       { name: 'period', default: 2, desc: '循環秒數（實測 1.99）' },
+       { name: 'intensity', default: 1, desc: '動作幅度倍率' },
++      { name: 'guardFollow', default: 0, desc: '後手拳跟頭一起動的比例（0 = Iron Jaw 原本的拳頭起伏，1 = 跟頭同幅同相、護在下巴不動）：護臉手折得很緊的角色用' },
+       HAIR_PARAM,
+     ],
+     build(c) {
+@@ -180,9 +181,13 @@
+       }
+       const fb = c.roleOpt('fistBack');
+       if (fb) {
++        // guardFollow (Hard Time bruiser, 2026-12-21): a guard folded tight against the chin (shoulder-to-wrist
++        // ~0.5 of the arm) turns a 15 px fist bob into a 25 deg upper-arm swing through the IK. 1 = the back fist
++        // moves with the head (same amplitude and phase), so the guard stays at the chin; 0 = Iron Jaw's own bob.
++        const g = Math.max(0, Math.min(1, c.param('guardFollow', 0)));
+         out.screen.push(
+-          { bone: fb, channel: 'x', motion: fwd(12.7, 4) },
+-          { bone: fb, channel: 'y', motion: down(15.4, 39) },
++          { bone: fb, channel: 'x', motion: fwd(12.7 + (8.8 - 12.7) * g, 4 + (2 - 4) * g) },
++          { bone: fb, channel: 'y', motion: down(15.4 + (10.5 - 15.4) * g, 39 + (0 - 39) * g) },
+         );
+       }
+       hairFollow(c, out);
+--- /private/tmp/claude-501/s/801917309969/scratchpad/catalog.ts.before	2026-12-21 14:37:41
++++ src/catalog.ts	2026-12-21 14:37:41
+@@ -32,7 +32,7 @@
+   {
+     id: 'fighter-idle-bounce', confidence: 3, category: 'character', name: 'idle',
+     basis: 'Iron Jaw 左角色逐幀量測（週期 1.99 s、R² 0.998）；在旋轉 90° 與鏡像骨架上重現誤差 < 3%、相位 ≤ 1 幀',
+-    params: { period: r(1.2, 3, 0.05, 's'), intensity: r(0.3, 2, 0.05, '×'), hair: HAIR },
++    params: { period: r(1.2, 3, 0.05, 's'), intensity: r(0.3, 2, 0.05, '×'), guardFollow: r(0, 1, 0.05, '×'), hair: HAIR },
+   },
+   {
+     id: 'fighter-idle-weave', confidence: 3, category: 'character', name: 'idle_weave',

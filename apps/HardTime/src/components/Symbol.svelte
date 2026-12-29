@@ -89,6 +89,7 @@
 		y={props.y}
 		blur={props.state === 'spin' ? (props.blur ?? 1) : 0}
 		landing={props.state === 'land'}
+		landKey={actCell}
 		impact={props.impact}
 		focus={props.focus}
 		cell={props.cell}

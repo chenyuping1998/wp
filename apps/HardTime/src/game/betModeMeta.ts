@@ -5,6 +5,7 @@ import config from './config';
 // The three tiers live in game/featureTiers.ts, so the buy menu and the splash
 // that opens a feature cannot describe the same thing differently.
 import { FEATURE_TIERS, type FeatureTier } from './featureTiers';
+import { INMATE_SPECS, inmateNumbers } from './inmates';
 
 // Capo Nostra ships four math modes: base play plus one feature buy per bonus
 // tier. The shared library ships a template default (ANTE / SUPER ANTE / …)
@@ -84,14 +85,15 @@ const buildTier = (tier: FeatureTier): BetModeData => {
 	};
 };
 
-export const HARD_TIME_BET_MODE_META: Record<string, BetModeData> = {
-	BASE: {
-		mode: 'BASE',
-		costMultiplier: config.betModes.base.cost,
+// Base play, once per inmate whose maths exists (game/inmates.ts): the same 1.0x
+// bet and the same words, his own max win.
+const buildBase = (mode: string, numbers: { cost: number; max_win: number }): BetModeData => ({
+		mode,
+		costMultiplier: numbers.cost,
 		type: 'default',
 		parent: '',
 		children: '',
-		maxWin: config.betModes.base.max_win,
+		maxWin: numbers.max_win,
 		assets: { ...emptyAssets },
 		text: {
 			title: 'BASE',
@@ -104,6 +106,14 @@ export const HARD_TIME_BET_MODE_META: Record<string, BetModeData> = {
 			tickerSpin: 'GOOD LUCK',
 			bannerText: '',
 		},
-	},
+});
+
+export const HARD_TIME_BET_MODE_META: Record<string, BetModeData> = {
+	...Object.fromEntries(
+		INMATE_SPECS.flatMap((spec) => {
+			const numbers = inmateNumbers(spec);
+			return numbers ? [[spec.mode, buildBase(spec.mode, numbers)]] : [];
+		}),
+	),
 	...Object.fromEntries(FEATURE_TIERS.map((tier) => [tier.mode, buildTier(tier)])),
 };

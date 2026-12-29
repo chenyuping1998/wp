@@ -1,0 +1,963 @@
+{
+ "tool": "bar_checks.mjs",
+ "measured_at": "2026-12-07T11:05:37.519Z",
+ "frontend": "/Users/stone/stake-engine/upload/HardTime/frontend",
+ "mode": "BONUS",
+ "event": "5279",
+ "cost": 100,
+ "checks": {
+  "space": {
+   "menu": {
+    "x": 345,
+    "y": 816.75
+   },
+   "rounds_before": 0,
+   "rounds_after": 0,
+   "ok": true,
+   "rounds_after_menu_closed": 1,
+   "space_still_spins": true
+  },
+  "hits": [
+   {
+    "size": "1000x452",
+    "auto": {
+     "x": 792.1,
+     "y": 387.5
+    },
+    "turbo": {
+     "x": 792.1,
+     "y": 421.9
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 792.1,
+      "y": 397.8,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 792.1,
+      "y": 401.3,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 792.1,
+      "y": 403,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 792.1,
+      "y": 406.4,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 792.1,
+      "y": 408.1,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 792.1,
+      "y": 411.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "size": "1440x900",
+    "auto": {
+     "x": 1243.5,
+     "y": 784.5
+    },
+    "turbo": {
+     "x": 1243.5,
+     "y": 846
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 1243.5,
+      "y": 803,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 1243.5,
+      "y": 809.1,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 1243.5,
+      "y": 812.2,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 1243.5,
+      "y": 818.3,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 1243.5,
+      "y": 821.4,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 1243.5,
+      "y": 827.5,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "size": "390x844",
+    "auto": {
+     "x": 296.1,
+     "y": 726.6
+    },
+    "turbo": {
+     "x": 351,
+     "y": 726.6
+    },
+    "pts": [
+     {
+      "f": 0.3,
+      "x": 312.6,
+      "y": 726.6,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.4,
+      "x": 318.1,
+      "y": 726.6,
+      "got": "auto",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.45,
+      "x": 320.8,
+      "y": 726.6,
+      "got": "nothing",
+      "want": "auto",
+      "ok": true
+     },
+     {
+      "f": 0.55,
+      "x": 326.3,
+      "y": 726.6,
+      "got": "nothing",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.6,
+      "x": 329,
+      "y": 726.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     },
+     {
+      "f": 0.7,
+      "x": 334.5,
+      "y": 726.6,
+      "got": "turbo",
+      "want": "turbo",
+      "ok": true
+     }
+    ],
+    "ok": true
+   }
+  ],
+  "replay": [
+   {
+    "lang": "en",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 6.27,
+      "figure": 7.23
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 6.27,
+      "figure": 7.23
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 6.27,
+      "figure": 7.23
+     }
+    ],
+    "after_ms": 22568,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 6.27,
+    "min_figure": 7.23,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "en",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 5.43,
+      "figure": 6.27
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 5.43,
+      "figure": 6.27
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 5.43,
+      "figure": 6.27
+     }
+    ],
+    "after_ms": 22565,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 5.43,
+    "min_figure": 6.27,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "en",
+    "size": "1440x900",
+    "card": {
+     "dts": [
+      "Mode",
+      "Base Bet",
+      "Cost Multiplier",
+      "Total Bet Cost",
+      "Payout Multiplier",
+      "Total Win"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 11.23,
+      "figure": 12.96
+     }
+    ],
+    "after": [
+     {
+      "label": "Mode",
+      "value": "LOCKDOWN",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Base Bet",
+      "value": "$2.00",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Cost Multiplier",
+      "value": "100x",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Total Bet Cost",
+      "value": "$200.00",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Payout Multiplier",
+      "value": "149.1x",
+      "caption": 11.23,
+      "figure": 12.96
+     },
+     {
+      "label": "Total Win",
+      "value": "$298.20",
+      "caption": 11.23,
+      "figure": 12.96
+     }
+    ],
+    "after_ms": 22554,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 11.23,
+    "min_figure": 12.96,
+    "card_values_ok": true,
+    "ok": true
+   },
+   {
+    "lang": "de",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Modus",
+      "Grundeinsatz",
+      "Kostenmultiplikator",
+      "Gesamtkosten des Einsatzes",
+      "Auszahlungsmultiplikator",
+      "Gesamtgewinn"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Modus",
+      "value": "LOCKDOWN",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "149.1x",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$298.20",
+      "caption": 4.58,
+      "figure": 5.28
+     }
+    ],
+    "after": [
+     {
+      "label": "Modus",
+      "value": "LOCKDOWN",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "149.1x",
+      "caption": 4.58,
+      "figure": 5.28
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$298.20",
+      "caption": 4.58,
+      "figure": 5.28
+     }
+    ],
+    "after_ms": 22571,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 4.58,
+    "min_figure": 5.28,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "de",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Modus",
+      "Grundeinsatz",
+      "Kostenmultiplikator",
+      "Gesamtkosten des Einsatzes",
+      "Auszahlungsmultiplikator",
+      "Gesamtgewinn"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Modus",
+      "value": "LOCKDOWN",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "149.1x",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$298.20",
+      "caption": 3.97,
+      "figure": 4.58
+     }
+    ],
+    "after": [
+     {
+      "label": "Modus",
+      "value": "LOCKDOWN",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Grundeinsatz",
+      "value": "$2.00",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Kostenmultiplikator",
+      "value": "100x",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Gesamtkosten des Einsatzes",
+      "value": "$200.00",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Auszahlungsmultiplikator",
+      "value": "149.1x",
+      "caption": 3.97,
+      "figure": 4.58
+     },
+     {
+      "label": "Gesamtgewinn",
+      "value": "$298.20",
+      "caption": 3.97,
+      "figure": 4.58
+     }
+    ],
+    "after_ms": 22565,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 3.97,
+    "min_figure": 4.58,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "ru",
+    "size": "1000x452",
+    "card": {
+     "dts": [
+      "Режим",
+      "Базовая ставка",
+      "Множитель стоимости",
+      "Общая стоимость ставки",
+      "Множитель выплаты",
+      "Общий выигрыш"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Режим",
+      "value": "LOCKDOWN",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "149.1x",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$298.20",
+      "caption": 5.34,
+      "figure": 6.16
+     }
+    ],
+    "after": [
+     {
+      "label": "Режим",
+      "value": "LOCKDOWN",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "149.1x",
+      "caption": 5.34,
+      "figure": 6.16
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$298.20",
+      "caption": 5.34,
+      "figure": 6.16
+     }
+    ],
+    "after_ms": 22563,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 5.34,
+    "min_figure": 6.16,
+    "translated": true,
+    "ok": true
+   },
+   {
+    "lang": "ru",
+    "size": "390x844",
+    "card": {
+     "dts": [
+      "Режим",
+      "Базовая ставка",
+      "Множитель стоимости",
+      "Общая стоимость ставки",
+      "Множитель выплаты",
+      "Общий выигрыш"
+     ],
+     "dds": [
+      "LOCKDOWN",
+      "$2.00",
+      "100x",
+      "$200.00",
+      "149.1x",
+      "$298.20"
+     ],
+     "start": true
+    },
+    "during": [
+     {
+      "label": "Режим",
+      "value": "LOCKDOWN",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "149.1x",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$298.20",
+      "caption": 4.63,
+      "figure": 5.34
+     }
+    ],
+    "after": [
+     {
+      "label": "Режим",
+      "value": "LOCKDOWN",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Базовая ставка",
+      "value": "$2.00",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Множитель стоимости",
+      "value": "100x",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Общая стоимость ставки",
+      "value": "$200.00",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Множитель выплаты",
+      "value": "149.1x",
+      "caption": 4.63,
+      "figure": 5.34
+     },
+     {
+      "label": "Общий выигрыш",
+      "value": "$298.20",
+      "caption": 4.63,
+      "figure": 5.34
+     }
+    ],
+    "after_ms": 22568,
+    "missing_during": [],
+    "missing_after": [],
+    "min_caption": 4.63,
+    "min_figure": 5.34,
+    "translated": true,
+    "ok": true
+   }
+  ]
+ },
+ "page_errors": [
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=de&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)",
+  "DataCloneError: Failed to execute 'mark' on 'Performance': #<Object> could not be cloned.\n    at I (http://127.0.0.1:63833/games/studio/game-slug/1/?rgs_url=stub.local&sessionID=playtest&currency=USD&lang=ru&replay=true&game=game-slug&version=1&mode=BONUS&event=5279&amount=2000000:1524:237759)"
+ ],
+ "ok": true
+}

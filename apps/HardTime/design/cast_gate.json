@@ -1,0 +1,6 @@
+{"_doc": "角色驗收一條龍 wp/.claude/skills/game-reskin/scripts/cast_gate.py 的設定（house-rules G6b）。board＝盤面在骨架畫的哪一邊（拳手的圖畫朝右，遊戲裡鏡像）。囚犯／典獄長是 v6 分片圖，沒有圖集，走 pnpm check:cast-spine。",
+ "characters": [
+  {"id": "digger", "skeleton": "static/assets/castLayers/v7/digger/cast.spine.json", "prefix": "", "board": "left"},
+  {"id": "bruiser", "skeleton": "static/assets/castLayers/v7/bruiser/cast.spine.json", "prefix": "", "board": "right"}],
+ "sheet_scale": 0.4,
+ "baseline": "upload/HardTime/frontend"}

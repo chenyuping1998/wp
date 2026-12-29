@@ -1,0 +1,4 @@
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+Reading additional input from stdin. Close stdin to start the turn.
+2026-12-23T10:16:08.801851Z ERROR codex_core::tools::router: error=image generation failed: http 429 Too Many Requests: Some("{\"error\":{\"type\":\"usage_limit_reached\",\"message\":\"The usage limit has been reached\",\"plan_type\":\"team\",\"resets_at\":1798030886,\"eligible_promo\":null,\"limit_window_minutes\":null,\"resets_in_seconds\":9918}}")
+2026-12-23T10:16:11.806998Z ERROR codex_core::tools::router: error=image generation failed: http 429 Too Many Requests: Some("{\"error\":{\"type\":\"usage_limit_reached\",\"message\":\"The usage limit has been reached\",\"plan_type\":\"team\",\"resets_at\":1798030886,\"eligible_promo\":null,\"limit_window_minutes\":300,\"resets_in_seconds\":9915}}")

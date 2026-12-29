@@ -1,0 +1,23 @@
+{
+ "canvas": {
+  "width": 1024,
+  "height": 1536
+ },
+ "order": [
+  "arm_front_upper",
+  "leg_back_upper",
+  "leg_back_lower",
+  "leg_front_upper",
+  "leg_front_lower",
+  "pelvis",
+  "neck",
+  "torso",
+  "head",
+  "arm_front_lower",
+  "fist_front",
+  "arm_back_upper",
+  "arm_back_lower",
+  "fist_back"
+ ],
+ "revision": "b2 (12-21): batch-2 underpaint where delivered, placeholder fills elsewhere"
+}

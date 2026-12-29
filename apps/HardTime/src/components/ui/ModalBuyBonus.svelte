@@ -67,7 +67,7 @@
 		BONUS: {
 			backdrop: src('hmBgFeature'),
 			crop: '18% 50%',
-			accent: '#655744',
+			accent: '#9A8560', // was #655744: name and button read as switched off (v34 self-check 2026-12-24)
 			glow: 'rgba(101, 87, 68, 0.55)',
 			// The pip row is a STRENGTH indicator, not a literal seed count — it
 			// reads 1/2/3 with the tier. The seeds themselves are 0/1/1
@@ -103,7 +103,7 @@
 
 	const costOf = (multiplier: number) => stateBet.betAmount * multiplier;
 	const affordable = (multiplier: number) =>
-		stateBet.betAmount > 0 && stateBet.balanceAmount >= costOf(multiplier);
+		stateBet.betAmount > 0 && Math.round(stateBet.balanceAmount * 1e6) >= Math.round(costOf(multiplier) * 1e6);
 
 	const choose = (mode: string) => {
 		stateBonus.selectedBetModeKey = mode;
@@ -411,8 +411,12 @@
 		box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 
 		&:disabled {
+			/* one flat dark plate for every tier (v34 self-check 2026-12-24): the tiers' own colours only dimmed, so a
+			   BREAKOUT the balance could not cover still looked brighter than a LOCKDOWN it could */
 			cursor: not-allowed;
-			filter: grayscale(0.8) brightness(0.7);
+			color: #8d8a84;
+			background: #24262a;
+			box-shadow: none;
 		}
 	}
 
@@ -422,6 +426,38 @@
 		font-size: 0.68rem;
 		text-align: center;
 		color: #E8D48B;
+	}
+
+	/* Keep all three buy buttons in view on short landscape screens. */
+	@media (min-width: 47rem) and (max-height: 32rem) {
+		.hm-buy {
+			padding: 0.6rem 1rem 0.8rem;
+		}
+
+		header {
+			margin-bottom: 0.5rem;
+
+			.lede {
+				margin-bottom: 0.45rem;
+			}
+		}
+
+		.card {
+			border-width: 1.15rem;
+			padding: 0.55rem 0.65rem 0.65rem;
+		}
+
+		.art,
+		.gives,
+		.price {
+			margin-bottom: 0.35rem;
+		}
+
+		.scatter,
+		.frame {
+			width: 1.65rem;
+			height: 1.65rem;
+		}
 	}
 
 	@keyframes shine {

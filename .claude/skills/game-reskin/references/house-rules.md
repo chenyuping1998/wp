@@ -20,7 +20,7 @@
 
 ## A. 規格、數學、用語
 
-**A1. RTP 每個模式 96.00–96.10%，同一款內主遊戲最低、購買依價格遞增**（10-11、10-15）。例：96.04／96.05／96.06／96.08。全部模式同一個數字是錯的；主遊戲不要放在 96.10。不同遊戲可以用同一組數字。驗：`scripts/preflight.py --upload`（讀 `stakecli compliance`）。做法見 `math-retarget.md`。
+**A1. RTP 每個模式 96.00–96.10%，同一款內主遊戲最低、購買依價格遞增**（10-11、10-15）。例：96.04／96.05／96.06／96.08。全部模式同一個數字是錯的；主遊戲不要放在 96.10。同一款有幾個同價的主遊戲模式時，那幾個可以同一個 RTP（Rap Sheet 三位囚犯都是 96.05%），購買仍要高過每一個主遊戲。不同遊戲可以用同一組數字。驗：`scripts/preflight.py --upload`（讀 `stakecli compliance`）。做法見 `math-retarget.md`。
 
 **A2. 盤面「A×B」＝ A 列 × B 行**（10-27）。列是橫的 row，行是直的 column（＝輪）。「5×6」＝ 6 輪、每輪 5 格、共 30 格。Hypno Monkey 曾讀反，數學和前端整個重做。收到盤面尺寸先複述「A 列 × B 行（B 輪、每輪 A 格）」再動工。
 
@@ -76,6 +76,23 @@
 - 不追溯：已上線的不動。
 - 參考量法：上傳前用發布檔量平均觸發間隔，數字寫進 SPEC／回報（不擋）。
 
+**A10. 新數學的購買選單照市場價格表**（12-14，Stone 選「照市場全套」；接續並取代 12-11「300–500×＋神秘」的決定）。
+- 出處：`docs/new-providers-study-2026-12-14.md`。Engine 新團隊幾乎同一套：
+  - 加注 3×，常再一檔 5–6×；
+  - 購買 100×／200–300×／500×（常是神秘或隨機）／1,000×（有的到 1,500×）；
+  - 各模式同 RTP、同最高倍數。
+  - 我們原本加注 1.25×、最高 200×。
+- 理由：團隊排名是用 30 天壓量算的，價格表直接影響每位玩家的壓量。玩家數本身不受規格影響，所以這條是拉壓量，不是拉人。
+- 預期效果：幾十個百分比，不是幾倍。同排名帶（50 名外）比較，每人壓量 $48 對 $68（RTP≥96.6 那組，和購買選單深淺綁在一起）。我們 $38 對前段新團隊 $252 的 6.6 倍，是和挑過的強隊比，不能當預期。
+- 目標：
+  - 加注 3×，另加一檔約 6×；
+  - 購買至少 100×、約 250×、500×、1,000× 四檔；
+  - 500× 那檔可做神秘／隨機。做之前先對 Playboy 那批同型機台查抄錄（`docs/playboy-data-2026-12-11/mechanics-2026-12-13.md`）；撞了就做一般購買。
+- RTP 照 A1（每個模式都在 96.00–96.10，主遊戲最低），12-14 Stone 選維持，不跟市場拉到 96.70。
+- 最高倍數 25,000× 以上、主遊戲 SD 照 A8（12-11 Playboy 研究已定 25–50）。
+- 不追溯，例外：Fishnet Fatale（12-14 Stone 點名要改）。Fishnet 的 500× 不做神秘：12-13 為避開 UwU／Can Can 已經拿掉。
+- 驗：`stakecli compliance` 每個模式 PASS；SPEC 的模式表寫價格、RTP、每模式平均與中位數。購買視窗與規則頁 16 語要跟著新模式。
+
 ---
 
 ## B. 角色
@@ -83,6 +100,17 @@
 **B1. 每款兩隻角色：MG 一隻、FG 一隻，兩個不同的人**（09-28）。同一人換打光不算。換人發生在 FG 開場／結束的轉場底下，不在轉動中、不在中獎時。例外要 Stone 明講（Hard Time 10-20：兩隻同時站盤面左右）。兩隻都不是高分符號的肖像。
 
 **B2. 人物一律一眼就是成年人**（11-10，Engine self-check [217]）。需求單和提示詞不寫「學徒、小徒弟、少女、少年、小～」、不寫 apprentice／girl／boy／young；直接寫年齡（三十歲以上）和成人特徵（鬍子、皺紋、成人臉型與比例），提示詞加 `mature adult, not a child, not a teenager`。收圖第一步先看年齡（66 px 和放大都看）；有疑慮整張退、改角色設定重畫，不修臉。Wild Alchemy 的 H3「學徒」、H4「小徒弟」、FG「人造人少女」就是這樣畫成青少年。`scripts/preflight.py` 會掃需求單用字。
+
+**B2a. 性感題材的尺度：下一款起可到 Flashed 那一級**（Stone 12-15 問答選定）。Magpie 的「Flashed」（Engine、Only on Stake、小團隊）已上線，尺度是：微比基尼加丁字褲、背面近乎全露臀、主遊戲待機背對畫面、FS 開場一整張丁字褲背面、商城縮圖敞開風衣露出比基尼。
+- **可以**：上面這些，加上誇張的胸臀比例、俏皮的雙關名稱。
+- **還是不可以**：露點、生殖器、性行為或模仿性行為的姿勢、胯下特寫、直接的性字眼；人物照 B2 一眼成年。
+- **Fishnet Fatale 不改**：照服裝層級送審（SPEC 5.1），放寬從下一款性感換皮開始。
+- **只有一款過審的例子**：評審各自判斷，退一次鎖 3 天換人。所以需求單寫明這一級，送審前照 [217] 逐張看。
+- **不要學 Flashed 特有的東西**：攝影棚題材、閃光燈加相機的玩法、膠卷格升級布景、「露出」雙關（[253]）。
+
+截圖在 `docs/playboy-data-2026-12-11/flashed-2026-12-15-DO-NOT-USE-AS-INPUT/`，不可當生圖輸入。
+
+**第二個例子（Stone 12-21，Tan Lines）**：4R Studio「11:11 Goth Twerk Auto」，Stone 傳截圖說「可以這麼色」。內容是繩綁小三角比基尼加丁字褲、背面臀部幾乎全露、主遊戲角色背對畫面回頭；沒有露點。仍在 B2a 這一級。截圖在 `docs/playboy-data-2026-12-11/goth-twerk-2026-12-21-DO-NOT-USE-AS-INPUT/`，同樣不可當生圖輸入。不要學它的哥德莊園題材、自拍手機、twerk 字眼與動作、亮面乳膠黑紅配色、選角畫面版型。
 
 **B3. 先定動作，再定生圖姿勢**（10-27）。寫需求單前列出每隻要做的動作（預設六個＋這款的 reaction、cut-in、開場卡），照 `~/tools/spine-generator/docs/生圖交付規格.md`「第 0 步」把每個動作對姿勢的要求寫在需求單開頭，並確認模板做得到。相撲猴因為先生圖才想動作，生了兩輪才能動。
 
@@ -94,22 +122,29 @@
 - **不要用原圖、縮圖或裁切圖判斷朝向，也不要用道具或手在哪一邊判斷。** 把角色放進遊戲截圖，原尺寸看**臉（眼睛、鼻子）**朝哪裡。
 - 角色出現的每個地方都要看：盤面旁、feature 卡、loading、開場卡、商店圖。
 
-**B6. 角色本體和它演出的一切都不壓盤面**（09-25、10-04）。固定偏移量不行（手臂寬度每隻不同）。每個 `CastFigureMesh` 用 `innerEdge={boardInkRight}` 夾住墨跡範圍加動作餘量；側欄太窄就不畫，不是縮到看不見。**表演也算**：笑聲的「HA!」字、星星、對話、丟出去的道具都要夾在側欄內，用最大尺寸的半寬去夾（Go Banandit `Mascot.svelte` 的 `placement.minX/maxX`）。出拳可以稍微伸進盤面（Hard Time 10-20），待機和本體不行。驗：16:9、16:10、4:3（側欄最窄）各取動作中的格。
+**B6. 角色本體和它演出的一切都不壓盤面**（09-25、10-04）。固定偏移量不行（手臂寬度每隻不同）。每個 `CastFigureMesh` 用 `innerEdge={boardInkRight}` 夾住墨跡範圍加動作餘量；側欄太窄就不畫，不是縮到看不見。**表演也算**：笑聲的「HA!」字、星星、對話、丟出去的道具都要夾在側欄內，用最大尺寸的半寬去夾（Go Banandit `Mascot.svelte` 的 `placement.minX/maxX`）。出拳可以稍微伸進盤面（Hard Time 10-20），待機和本體不行。範例（Hard Time 拳手，Stone 12-23 選 B）：拳頭壓到盤框金屬邊、停在最右一格的留白內，人畫在盤框與圖騰之間，圖騰永遠在上面。驗：16:9、16:10、4:3（側欄最窄）各取動作中的格。
 
-**B7. 角色不被背景吃掉**（10-01、10-04）。限色畫風的角色和背景用同一組墨色，人會溶進去。MG、FG 背景各看一次。**修背景，不是在人後面墊東西**：把背景往紙色退（整體約 25%，角色站的那三分之一漸進到約 45%，平滑漸層、沒有邊），角色後面的背景不加網點或紋理。Stone 不要人物後面有淡色面板或聚光圈（「怪怪的白底」）；硬邊墨色位移陰影可以。之後若拿掉描邊或陰影，同一次修改要補回別的分離手段。
+**B7. 角色不被背景吃掉**（10-01、10-04、12-23）。限色畫風的角色和背景用同一組墨色，人會溶進去。MG、FG 背景各看一次。**修背景，不是在人後面墊東西**：把背景往紙色退（整體約 25%，角色站的那三分之一漸進到約 45%，平滑漸層、沒有邊），角色後面的背景不加網點或紋理。Stone 不要人物後面有淡色面板或聚光圈（「怪怪的白底」）；硬邊墨色位移陰影可以。之後若拿掉描邊或陰影，同一次修改要補回別的分離手段。 **角色是白色或淺色時，不要往紙色推，要往中間色壓**（12-23 Sold to the Swan，Stone：「要記得人物跟背景不要融在一起」）：白鵜鶘和白天鵝站在米白窗簾、白燈罩、白花盆前面會糊掉。做法是整個場景上面蓋一片平塗中間色（比羽毛暗、比外套亮），從左到右慢慢變濃，角色那一側約 55–60%，濃淡的交界藏在盤面後面，看不到邊；會動的窗簾和燈也一起退後。每個有角色的畫面都要看：MG、每一個 FG 場景、直式、**大獎慶祝的每一級**、開場與結算卡。看的方法：把角色那塊裁下來轉灰階再模糊，輪廓還認得出來才算過。
 
 **B8. 任何動作都不能有不合理的關節角度**（10-29）。手腕後折、手掌接在前臂中段、手肘反折、換手圖後手腕對不上袖口都算。交件或改動作後，用正式 rig 每 0.12 秒渲染全部動作排成表逐張看；數字和檢查器不能代替。修法與 Spine JSON 的坑：
 - bezier `curve` 是**絕對值** `[t1, v1, t2, v2]`：只改 `value` 不改控制點，每段都會盪回舊姿勢（Hypno FG 手臂一圈 85 次反向）。用「每格方向反轉次數」檢查，不是看靜態格。
 - 兩節 IK 把手舉過頭會讓手肘翻面、前臂轉一圈。舉手類動作把 IK mix 設 0、直接 key 上臂和前臂：手肘先上、前臂最後伸；放下時手肘先彎。IK 目標 ≤ 約 1.05 倍臂長。
 - **換圖只能在「畫好的彎度」出現**（2026-12-03 Delft Tulips，Claude 複查 10 項全在換圖格；Stone：「這東西修好以後不能再犯」。取代 11-13 的「同一組骨架角度換圖、骨頭不跳」——那句正是病因：舉手圖在手肘還打直時就換上，再在 0.05 s 快揮裡彎 80°，2–3 格前臂橫出、手離開袖口、肩頭碎片）。舉手、出拳等換圖只畫了一個彎度，所以：① 換上那一格骨頭**一步**到換圖畫的姿勢（前一鍵 `stepped`，沒有中間格），換回那一格一步回到放下圖的姿勢——照黑帝斯「在揮得最快那格換」；② 換圖在畫面上的整段，換圖肢體下一節（手肘、手腕）維持畫的彎度（容許 ±20°），上一節（肩、髖）照動作走；③ 過渡格不准讓換圖肢體在空中僵直甩（11-13 Stone：「人物四肢不可以有任何不合理的角度跟動作」）——放下圖照自己的路徑抬到換圖點，換圖後不再揮。做法 obsidian-sun `art/cast-delft/tools/swap_cut.py`（finish_rig 接在最後）。**preflight A17**（`scripts/check_swap_pose.py`）掃遊戲裡每個 Spine 骨架：換圖期間手肘／手腕偏離超過 20° 就 FAIL；12-03 舊版 Delft 10 FAIL、修好 0；當天 Static Shift、Tunnel Teller 大獎手圖也被抓到。人物不是 Spine JSON 的（相撲猴、Hard Time）照 B8 逐格看換圖前後各兩格。遊戲裡被逐格手繪取代、骨架那段根本不顯示的動作（Static Shift `castBigWin.ts`、Tunnel Teller `castDrawn.ts` 的大獎）寫進 `<app>/design/swap_pose_overrides.json`（骨架路徑 → clips＋why），A17 改報 INFO；宣告前先在程式裡確認逐格圖涵蓋該角色、該動作且開局前已載入。
-- **靜止畫面要逐像素等於核准母圖**，不是等於拆層輸出：拆層的補畫可能把畫在後面的肢體整片蓋掉（Obsidian 11-13 扠腰手臂被直線邊補丁蓋住）。交件前跑「圖層合成 vs 母圖」比對（obsidian `tools/master_diff.py`），再逐格掃一次浮動碎片（`tools/float_check.py`）；手腕、手肘轉到動作的最大角時，被拳頭／道具／前臂蓋住的地方要是連續的肢體，不是碎塊。
-- **切線不能露出來**（Obsidian 11-13 晚：MG 小腿被圍裙多邊形切成直線、豹皮被腿多邊形切開、FG 辮子層帶著肩上羽毛；浮動碎片和靜止比對都抓不到）。拆層的分界要落在畫好的邊上（不同材質之間：用材質分類或分水嶺貼邊，不用多邊形直線）；同一片連續的東西被拆成兩層時（膝蓋、肩披和披風）要有重疊與補底。交件前跑接縫偵測（obsidian `tools/seam_check.py` ＋ `seam_summary.py`）：每格列出露出來的切口／被蓋住的邊，逐一看圖判定，沒有解釋的群不能交件。重拆後清掉舊的「原件」暫存（obsidian `layers_up/orig/`），否則後段工具會把舊圖層蓋回去。
+  - **例外：關節片**（2026-12-25 Here Be Snails 騎士）。上臂和前臂是分開拆的兩片、各有一個圓頭疊在同一個接點上，本來就是拿來彎的，不是「只畫了一種彎度的整條手臂」。在 `design/swap_pose_overrides.json` 用 `"hinged"` 宣告（哪片接哪片＋理由），A17 會改成真的量：兩片在接點上都要有圓頭（離接點不小於半寬的 0.75）、粗細相配、用到的每個彎度都不露底；不合或量不到照樣 FAIL。不可以用 `"clips"`（那是「遊戲不顯示骨架那段」）來填。驗證：接點移開 25 單位 30 處全 FAIL；別款 21 組換圖硬宣告成關節片全被擋；67 個遊戲目錄判定和改之前逐字相同。手肘輪廓還是要照 B8 逐格看。
+  - **例外：網格手臂**（2026-12-27 Hairpin Heat 男女車手，Stone 看過兩個人物回「可以」，問要不要加這條例外並打包上傳發布，回「好 上傳發佈」）。袖子和前臂都是帶權重的網格，手肘是跟著彎的，不是一張只畫了一種彎度的死圖。在 `design/swap_pose_overrides.json` 用 `"mesh"` 宣告（哪片接哪片＋理由），A17 用 Spine 核心算出每一刻的真實頂點（`scripts/swap_mesh_dump.mjs`，每秒 120 格）實際量四件事：① 兩片都是跟著兩根以上骨頭的網格；② 手肘離「畫的時候的彎度」不超過 60°（彎度從網格權重反推，不用人填；核可的兩副最大 56°，被退的第一版 172°）；③ 接點處的厚度不小於手臂寬的 0.94（核可的 0.97 以上；前臂故意往外拉或往側邊偏 25 單位是 0.91 以下）；④ 接點周圍不露底、手臂是一整塊。不合或量不到照樣 FAIL。驗證：外拉 25、左右偏 25、放錯前臂、手肘往一邊多彎 40°、袖子切斷都 FAIL；第一版（單張硬圖）宣告成網格也 FAIL；其他 69 個遊戲目錄判定和改之前相同，別款的 FAIL 硬宣告成網格全被擋。門檻只用一款（兩副骨架）校準，下一款用到時拿新樣本重調；側邊偏 25 只在約三分之一的瞬間量得出來（有一格 FAIL 就算擋下）。**抓不到的**：前臂往袖子裡推（疊得更多、不露縫）、手肘彎度改了但還在畫的彎度 60° 內（往另一邊多彎 25°、40° 都沒擋到）、肩膀接縫、輪廓好不好看——照樣用每 1/60 秒的放大逐格圖看（B8）。改完骨架或手臂圖就重跑這支，不能拿舊版的結果交件（12-26 就是這樣漏報）。
+- **靜止畫面要逐像素等於核准母圖**，不是等於拆層輸出：拆層的補畫可能把畫在後面的肢體整片蓋掉（Obsidian 11-13 扠腰手臂被直線邊補丁蓋住）。交件前跑「圖層合成 vs 母圖」比對（obsidian `tools/master_diff.py`），再逐格掃一次浮動碎片（`tools/float_check.py`）（工具在 `new-games/delft-tulips/art/cast/tools/`；Delft 那份 `cast-delft/tools/` 有 seam／float、沒有 master_diff；它們從自己的位置找 `../<who>/` 的資料，在 `design/cast_gate.json` 寫 `layer_tools` 後由 `cast_gate.py` 一起跑）；手腕、手肘轉到動作的最大角時，被拳頭／道具／前臂蓋住的地方要是連續的肢體，不是碎塊。
+- **切線不能露出來**（Obsidian 11-13 晚：MG 小腿被圍裙多邊形切成直線、豹皮被腿多邊形切開、FG 辮子層帶著肩上羽毛；浮動碎片和靜止比對都抓不到）。拆層的分界要落在畫好的邊上（不同材質之間：用材質分類或分水嶺貼邊，不用多邊形直線）；同一片連續的東西被拆成兩層時（膝蓋、肩披和披風）要有重疊與補底。交件前跑接縫偵測（obsidian `tools/seam_check.py` ＋ `seam_summary.py`；同上，`cast_gate.py` 的 `layer_tools`）：每格列出露出來的切口／被蓋住的邊，逐一看圖判定，沒有解釋的群不能交件。重拆後清掉舊的「原件」暫存（obsidian `layers_up/orig/`），否則後段工具會把舊圖層蓋回去。
 
-- **量畫出來的手，不是骨頭**（2026-11-20 Static Shift，Stone「手平舉的手好像有點怪怪的 主遊戲跟免費遊戲都是 要驗出這種不合理的樣子或角度」）：手腕骨 0°、手肘 5° 也可能是錯的——換上的手圖畫成下垂、或在手臂還垂著時就換上「指」的手（指地板），0.12 秒表剛好有那兩格也被放過。從此每次角色交件、改動作、改手圖、上傳前跑 `scripts/limb_pose_dump.mjs`＋`scripts/check_limb_pose.py`（每 1/60 秒：食指軸對前臂 ≤12°、指向在水平下 40° 到上 60° 且朝盤面、手腕後手掌寬 ≥ 前臂 0.72 倍、手腕後沒被手蓋住的前臂 ≤ 0.05×前臂寬²、手肘不穿過伸直），FAIL 不交件；兩隻角色（MG＋FG）都跑；遊戲不播的動作用 `--skip` 排除並寫明原因。門檻是拿 Static Shift v19（壞）對 v21（好）定的。換手圖只在手臂到位時出現，途中用攤開手；手圖方向錯就把角度畫進圖層；手比前臂細就加一張收窄手腕的前臂一起換，靜止扠腰不動。
+- **量畫出來的手，不是骨頭**（2026-11-20 Static Shift，Stone「手平舉的手好像有點怪怪的 主遊戲跟免費遊戲都是 要驗出這種不合理的樣子或角度」）：手腕骨 0°、手肘 5° 也可能是錯的——換上的手圖畫成下垂、或在手臂還垂著時就換上「指」的手（指地板），0.12 秒表剛好有那兩格也被放過。從此每次角色交件、改動作、改手圖、上傳前跑 `scripts/cast_gate.py <app>`（角色驗收一條龍，見 G6b；手部這一步就是 `scripts/limb_pose_dump.mjs --fps 60`＋`scripts/check_limb_pose.py`，單獨叫也照樣可以）（每 1/60 秒：食指軸對前臂 ≤12°、指向在水平下 40° 到上 60° 且朝盤面、手腕後手掌寬 ≥ 前臂 0.72 倍、手腕後沒被手蓋住的前臂 ≤ 0.05×前臂寬²、手肘不穿過伸直），FAIL 不交件；兩隻角色（MG＋FG）都跑；遊戲不播的動作用 `--skip` 排除並寫明原因。門檻是拿 Static Shift v19（壞）對 v21（好）定的。換手圖只在手臂到位時出現，途中用攤開手；手圖方向錯就把角度畫進圖層；手比前臂細就加一張收窄手腕的前臂一起換，靜止扠腰不動。
 
 **B9. 修關節不可用直線切輪廓；一隻有問題，兩隻同部位一起查**（10-30）。全文在 SKILL.md 開頭。回報完成前，被點名的那隻和另一隻都要在遊戲裡（桌機＋直式）看過。
 - **修一個部件，會被它露出來的鄰居也要查**（相撲猴 11-11「變成手有缺角」）：拿掉軀幹腋下的「葉子」後，原本被它擋住的上臂手肘下凹口在出拳時露出來，我只看了軀幹就上傳。隱藏區被露出的邊也是輪廓，一樣不可直線切，要用一條樣條曲線重畫。
-- **交件、上傳前跑輪廓逐格比對**：`scripts/silhouette_diff.py <上一個發布版的逐格渲染> <新版逐格渲染> <輸出> --mirror`，它把每一格「身體變背景（LOST）／背景變身體（GAINED）」的每一塊都裁成前後並排；按部位分群後**每一群都要看過、說得出是有意的改動**，不能只看被點名的那一處。
+- **交件、上傳前跑輪廓逐格比對**：`scripts/cast_gate.py <app> --baseline <上一發布版>`（預設 `upload/<Game>/frontend`；也收 .tgz 備份與 `git:<rev>`）用 `scripts/cast_frames.py` 把新舊兩版每一格（60 fps）算在同一張畫布上，再跑 `scripts/silhouette_diff.py`；自己有逐格渲染時也可以直接 `scripts/silhouette_diff.py <上一個發布版的逐格渲染> <新版逐格渲染> <輸出> --mirror`。它把每一格「身體變背景（LOST）／背景變身體（GAINED）」的每一塊都裁成前後並排；按部位分群後**每一群都要看過、說得出是有意的改動**，不能只看被點名的那一處。它只比兩邊都有的格：新加的動作段（例如 Hairpin 12-15 的 ready）沒有上一版可比、不會出區塊，`cast_gate.py` 在細節列出這幾段與格數，只能靠每 0.12 秒逐格表看。
+- **局部重畫（胸型、服裝）會吃掉橫過那一區的手臂；手繪逐格要看「手的路徑」**（Fishnet Fatale 12-18，Stone「人物的手好像會錯位 不能發生啊」）。12-15 把每張逐格的胸部重畫大一號，貼回時把飛吻那隻橫過胸前的手臂一起蓋掉：手掛在嘴邊、前臂不見（cast f2、m_f2_f3），另一張的上臂被胸部蓋掉、手臂像從乳溝長出來（f5）。全部 290 張只有這 3 張中，但已發布的 v14 就帶著它。規則：
+  1. 局部重畫後，每一張都把「重畫前｜重畫後」同框排表看一遍，找原本有肢體越過重畫區的格；有就把重畫前的肢體疊回新圖上（照手臂描多邊形，只取兩版不同的像素，接縫落在兩版相同的地方，下緣加接觸陰影；`new-games/fishnet-fatale/art/2026-12-15-bust/tools/restore_arm_1218.py`）。
+  2. 逐格動作量每一步的輪廓位移（輪廓＋膚色的 99.5 百分位距離），超過該段中位數兩倍的那一步**只是「要去看」的記號，不是過關標準**（每補一張中間格中位數就跟著降，門檻會一直移動）。過關看 60 fps 實際播放：手的路徑不回頭、手臂一直接在同一邊肩膀、前後關係不變、身體不平移。生圖補的中間格常會「偷懶」貼近其中一邊，量了才知道有沒有補到；補一輪後只追還看得到的跳，不要無限補下去。
+  3. 看手的路徑，不只看單格：手不可以先到又退回（Fishnet 的 h18_3 手又回到腰上），從另一邊肩膀長出來的手臂（原 f6、m_f6_f7，重畫胸型以前就有）不是補中間格能救的，整段重畫成新的關鍵格。
+  4. 歌手類有道具（麥克風架）的：抽掉生圖畫的道具時，越過道具的前臂會被一起抽掉（手套浮在半空），每張新格都要原尺寸看手臂是否完整。手碰道具的那一段，照播放順序把道具附近裁成一排看：手在道具前面還是後面，相鄰兩張要一樣（Fishnet 歌手 ready 原本手先包在麥克風頭前面、下一張變成從後面握，等於手穿過麥克風）。
 
 **B10.「照抄錄」＝看起來是同一個動作**（09-17）。用抄錄的原始數值，不要「參考後自己詮釋」；本地閘門和抄錄數值衝突時，先懷疑閘門。逐名稱照搬和實際姿勢對不上時，兩種都渲染成並排 GIF 讓 Stone 選。
 
@@ -140,6 +175,7 @@
 
 **B18b. 動畫產出後直接跑 Claude API，報告納入角色驗收**（Stone，2026-11-28）。改完骨架、換手圖、手繪逐格或播放順序，產出遊戲實際用的角色資料後，製程直接呼叫 `qc-hub/claude-review/pipeline.py after-render <game-id>`：先以最新骨架／圖集重新渲染，再用 Claude API 看手腕、肘膝、接縫、換圖、循環與收勢。手繪演出要使用遊戲自己的 sequence／holds，不能只查已被替換的骨架動作。相同內容版本重用報告，不重複扣款；失敗不自動重試，缺金鑰、預算不足、API 中斷、來源又改或格式不支援都記未完成。
 - 現有入口由 `qc-hub/claude-review/install_pipeline.py` 掛 hook（角色 runtime packer、相撲猴 exporter、Hard Time install、共用角色 GIF 與逐格 atlas）；新增遊戲／新產出入口時，同輪確認 hook 位於**最後寫完遊戲角色資料之後**，不要只開監看取代接線。來源尚未同步到遊戲時，不得拿舊 runtime 的報告當新角色證據。
+- **加了新動作，同一輪把它加進 `qc-hub/claude-review/config.json` 那隻角色的 `clips`（循環的也加 `loops`，接段順序加 `routes`）**（2026-12-25 Sold to the Swan）：漏加時報告只在限制欄寫「依 config.clips 未檢查」，A16 照樣過，天鵝的 `bid_up`／`bid_hold` 就這樣隨 v4 發布。0 項待確認也不等於沒破口：同一天逐格量外輪廓，抓到複查寫成「節奏建議」的落槌翅根破口（做法在 `spine-character`「硬翅偶」）。
 - 報告與逐項確認放 `qc-hub/claude-review/acceptance/<game-id>.md`。API 查完不等於角色驗收過；可見缺陷照 B4 修來源再重出，疑似誤報需逐格／實機確認，使用 `pipeline.py resolve <game-id>/<character-id> --finding <id> --note "理由與證據"` 逐項記錄（同一個理由確實適用的多項可重複 `--finding`；`pipeline.py findings <game-id>` 列待確認清單），不可把真缺陷標成非缺陷。
 - **12-01 起（複查器第二版）**：每個疑點再由第二輪查證看大圖、相鄰格與 60 fps 量測；判定「非缺陷」的移到報告的「第二輪查證判定非缺陷」區，**不擋打包但照列**，驗收時仍要掃過。60 fps 量測抓到的關節間隙、部件消失、單格錯位、重疊圖換序、手腕量測明顯超標，就算第一輪沒報也一定送查證；單一肢體一格跳超過身高 2.5% 的不能被第二輪自行排除。風格意見（節奏、預備、表情、腳不動）只進「風格建議」，不擋。逐格證據 SHA-256 完全相同的動作沿用前次結果與人工確認，不再扣款。
 - **12-01 起，複查器自己的程式／提示詞更新不再讓報告失效**：A16 與 hub-accept 只比對遊戲角色內容（骨架、圖、逐格圖集、播放程式）；只有規則變了時 gate 會註明「由較舊的複查規則產生」，下次動畫產出才用新規則重查，要立刻重查就 `after-render <game-id> --force`。
@@ -156,14 +192,22 @@
 - **規格**：一個動作 8 張，第 1、8 張就是現有的圖，生圖只畫第 2–7 張；**8 張就夠，不補中間格**（Stone 看 8 張的並排影片說「好像夠了」）。只會剛體擺動的零件（穗子、吊繩、布尾以外的牌子本體）不畫動作，從原圖切件由程式擺。不動的部位一律用原圖像素。遊戲加在圖上的東西（WILD／SCATTER 緞帶、VS 字、數值牌）不能擋住動作，也不能被動到。
 - **做法與坑**：`references/frame-animation.md`「圖騰也可以用」；實例與腳本 `new-games/bounty-blade/art/2026-11-19-symbol-frames/`；遊戲端 `symbolFrameAct.ts`＋`SymbolArt.svelte`（陰影、描邊要跟著換）。`check_symbol_idle.mjs` 認得 `frames: true`；`preflight.py` A14 沒找到逐格動作會 WARN。
 - **驗收**：先做「現在版｜逐格版」並排影片（1920 實際大小＋放大，放在完整盤面上）；接進遊戲後在真的渲染器看停盤、中獎、落地、turbo，桌機與直式。一個圖騰約 2 張生圖、180 KB、GPU 4 MB。
+  - **換皮後逐個圖騰看「待機特效」還合不合新圖**（2026-12-25 Tan Lines v1–v14）：`SymbolIdleFx.svelte` 的 H4 熱氣是 Rap Sheet 鐵杯用的，跟著樣板搬到 Aurum Tower（工匠）和 Tan Lines（黑髮選手），變成一道灰煙飄在人臉上，每一版都帶著出貨，A9 只查名稱所以抓不到。套樣板時：H1–H5、W、S 各截一張原尺寸 1:1 待機圖看臉和主體上有沒有多東西；新圖用不到的特效整個拿掉，不留 `name === 'H4'` 這種寫死的圖騰代號。Aurum Tower 已上線，不動。
 
 **C2. MG、FG 背景都要有自己會動的東西**（10-20），慢慢平移不算。**背景交件要拆物件**（11-09）：每個會動的東西一張 PNG，共用 1920×1080 畫布（火焰、蒸氣、粒子、擺動的物件、遠景月亮…），前端一層一層動。圖層清單先寫進 ART_REQUEST（範本：`new-games/aurum-tower/SPEC.md` §3.1）。不要再用「從平面底圖裁一塊出來動」的做法。會動的東西不放在盤面後面、不放在角色後面。**每種寬度都要數得到**：桌機、16:10、4:3、直式在 MG 和 FG 各自看得到至少 3 樣在動的東西；直式要有自己的底圖或物件位置（Static Shift 11-13 被評「background too static」：只有側帶兩樣在動、直式全關、MG 和 FG 同一張底圖）。MG、FG 不可共用底圖檔。
 
-**C3. 大圖騰一律有框，和小圖同一款、同樣大小**（10-28），即使參考的原版大圖騰沒框。寫進符號需求單。
+**C3. 大圖騰一律有框，和小圖同一款、同樣大小**（10-28），即使參考的原版大圖騰沒框。寫進符號需求單。**12-14 起「框」＝C7 的平塗格（一條細墨線），不是鍍鉻框、螺絲、花紋。**
 
 **C4. 符號上帶的數值每一階都讀得到**（10-20，Sushi Monkey 銅字在銅盤上＝什麼都看不到）。挑數字圖時就比字色和底色；說明頁列出每一個可能的數值，圖示和盤面上落下的樣子一致（含徽章）。
 
 **C6. Scatter 一眼就要認得出是特殊圖騰**（11-11，Stone：龍潮「sc 辨識度不足，認不出來是特殊圖騰」，同一天 Wild Alchemy「SC 辨識度要高一點，像龍潮那樣，以後要記得」）。Scatter 不可以和其他符號同一種外形（同樣的方卡、同樣的牌框）。做法照龍潮 `wp-pearl/apps/PearlStorm/design/scatter_badge/build_scatter_badge.py`：主圖放在**放射星盤**上（輪廓不是方的），下方加**紅色 SCATTER 緞帶**（用這款的標題字型，淺字墨邊）。顏色從這款自己的色票取；有「金箔只給 WILD」之類的規則時，星盤改用赭色／銅綠，亮度仍要低於 WILD、高於人物。符號需求單第一版就寫進去（外形不同、帶 SCATTER 字），收圖時在 66 px 盤面大小和全部符號並排看。2×2 以上的大 Scatter 用同一張圖放大。驗：盤面截圖（桌機＋直式）裡一眼能指出每一個 Scatter。
+
+**C7. 盤面要簡潔：小圖騰退後、格子平塗，學 Bounty Blade**（12-14，Hairpin Heat v18，Stone：「盤面圖騰太亂了 小圖騰可以不用那麼動那麼醒目，還有整體簡潔一點 學學bounty」→ 問答選「寫成通則」）。v18 每格都是鍍鉻框＋螺絲＋花紋，字母再套一層帶把手的告示板，25 格每格都在搶眼；同樣的待機程式套在整塊告示板上就變得很晃。對照圖 `new-games/hairpin-heat/art/2026-12-14-board-simplify/review/簡化方案_對照.jpg`。
+- **格子**：平塗＋一條細墨線＋很淡的紙紋或筆觸；不要鍍鉻框、斜角、螺絲、鉚釘、內框細線、花紋（方格、月桂、條紋、縫線、刮痕）。大圖騰格可以各自一個降彩度、偏暗的顏色（像 Bounty 的灰綠／灰藍／土黃），小圖騰格＝盤底深色。格子要手繪（生圖），不用程式平塗（「Low quality assets」風險）。亮框只在中獎時出現。
+- **小圖騰（A K Q J 10）**：光字母（手繪、墨邊），不放牌子、告示板、徽章、底板；字高約格高 55 %；顏色比大圖騰低一階（降彩度）；整體不可比大圖騰醒目、面積不可比大圖騰大。
+- **小圖騰動作**：待機照 Bounty 的量，而且套在光字母本身（壓扁 ≤ 6 %、轉 ≤ 4.3°、跳 ≤ 4 %、擠 ≤ 9 %，每 5–8 秒一次）；不做逐格招牌動作（C1b）；中獎可以有逐格，但只動字母。
+- **驗**：style frame 和收圖時把盤面和 Bounty 並排（1440×900＋手機大小），一眼先跳出來的要是大圖騰和特殊圖騰。`preflight.py` A22 量小圖騰檔：墨跡佔外框 > 75 %（放在底板上）或面積比大圖騰大 20 % 以上 → WARN。
+- 已上線的不動（H1）；未上線的其他款下次動到盤面時照這條改。
 
 **C5. 大獎等級對照表要和數學的 winLevel 對上**（11-10，Dragon Tide）。數學用 1–5 級、前端沿用 base 的 10 級對照 → 獎牌顯示錯。換 base 或換數學時查 `setWin.winLevel` 的定義和前端的對照表是同一套，並強制每一級各看一次。
 
@@ -173,16 +217,16 @@
 
 **D1. 換皮的 UI 版面照「最近一款已過審的姊妹作」**（10-25，Stone：「不要每次都不一樣」）。下注列底板與圖示比例（整個畫布的圓盤，圖示才夠大）、Buy Bonus 底板幾何、盤面比例與位置、角色擺放規則都一樣，只有皮（配色、圖、字）不同。FG 開場的盤面大小要和 MG 一樣；feature 長出來的列不能讓開場盤面變小或角色變大。驗：過審款與新款同視窗並排截圖（1280×720、390×844），MG、下注列、FG 開場各一張。
 
-**D2. 下注列預設用第三版（v3 `MummyBar`，像酸黃瓜那樣）**（11-11，Stone：「以後 UI 都先預設那樣」；取代 11-07 的「每款都問，不預設」）。新遊戲和換皮一開始就套 v3，穿上該款自己的配色和圖；Stone 指定別的版本才換。最新、修過最多範本問題的參考實作：酸黃瓜 `wp-banandit/apps/PicklePanic`（沒有共用鉤子的 worktree，自己掛 UI 根）、催眠猴 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`（有共用鉤子）、龍潮 `wp-pearl/apps/PearlStorm`。版本對照：v1 共用 `components-ui-pixi`；v2 GB 系 platformUx；v3 `MummyBar`（連在一起的浮動主控台）；v4 `SplitBar`（左下購買＋選單、底部三塊讀數、右下轉動＋turbo／auto）。Stone 要換成別版時，**先給他看版本截圖確認是哪一版**（催眠猴整套做完 v4、修完範本、打包好，當晚 Stone 看到的參考截圖其實是 v3，整輪改掉）。範本與移植步驟在 yuping 的主線：`git -C wp show origin/main:tools/ui-bar-v4/README.md`（本機 `capo-turf-hardtime` 分支沒有這個資料夾）；修好範本問題的 v3 在 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`。移植需要共用鉤子 `uiTheme.customLayout`（各 worktree 不一定有，逐段移植，不整包複製 packages）。**範本本身的已知問題，套用時一併修**：
+**D2. 下注列預設用第三版（v3 `MummyBar`，像酸黃瓜那樣）**（11-11，Stone：「以後 UI 都先預設那樣」；取代 11-07 的「每款都問，不預設」）。新遊戲和換皮一開始就套 v3，穿上該款自己的配色和圖；Stone 指定別的版本才換。最新、修過最多範本問題的參考實作：酸黃瓜 `wp-banandit/apps/PicklePanic`（沒有共用鉤子的 worktree，自己掛 UI 根）、催眠猴 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`（有共用鉤子）、龍潮 `wp-pearl/apps/PearlStorm`。版本對照：v1 共用 `components-ui-pixi`；v2 GB 系 platformUx；v3 `MummyBar`（連在一起的浮動主控台）；v4 `SplitBar`（左下購買＋選單、底部三塊讀數、右下轉動＋turbo／auto）。Stone 要換成別版時，**先給他看版本截圖確認是哪一版**（催眠猴整套做完 v4、修完範本、打包好，當晚 Stone 看到的參考截圖其實是 v3，整輪改掉）。範本與移植步驟在 yuping 的主線：`git -C wp show origin/main:tools/ui-bar-v4/README.md`（本機 `capo-turf-hardtime` 分支沒有這個資料夾）；修好範本問題的 v3 在 `wp-hypno/apps/HypnoMonkey/src/components/ui/MummyBar.svelte`。移植需要共用鉤子 `uiTheme.customLayout`（各 worktree 不一定有，逐段移植，不整包複製 packages）。**v3 的字級與 WIN 照 D10**（12-07 起：標籤和金額量過門檻、WIN 平常也顯示、買入鈕寫字；原範本的小字版型被退過三次）。**範本本身的已知問題，套用時一併修**：
 1. `{#if open}` 的點擊攔截層會蓋在下注列上面 → 自動轉面板和 Spin 點不到。改成常駐、用 `visible`／`eventMode` 切換。
-2. turbo 第二段的「2」墨色畫在墨色上 → 看不見。
+2. turbo 第二段的「2」墨色畫在墨色上 → 看不見；第一段開著只壓暗、看不出來 → 每一階整面換色（D12）。
 3. hover 用 `e4e4e4` 灰 → 改主題色（`preflight.py` 會掃）。
 4. 餘額不足時按 Spin 沒反應也沒訊息 → 要能按並跳餘額不足提示（[222]）。
 5. 選單用 🔊 emoji、選單面板半透明透出後面的東西。
 6. v3 貼齊「標準框」底部而不是螢幕底 → 16:10 和手機上浮在半空。
 7. 重播時 WIN 疊到 BALANCE 標題上；直式彈出選單太小（約 175 px 寬）。
 8. 範本的 ∞ 字型沒有該字、`.selected` 類別會撞到遊戲的全域彈窗樣式。
-9. 規則頁的操作說明還是舊圖示和「stop conditions」文字 → 要重做。
+9. 規則頁的操作說明還是舊圖示和「stop conditions」文字 → 要重做；INFO、PAYTABLE 還是範本的深色整頁 → 換成和 SETTINGS 同一張卡（D15）。
 10. 每款要有自己題材的購買按鈕圖示（64 px 看得懂）。
 11. 遊戲沒有接手重播（`stateReplay.enabled` 沒設）時，重播畫面用的是範本置中的 WIN／BET 疊層，盤面放大過的遊戲會被它壓到盤框。龍潮的做法：`uiTheme.customLayoutOwnsReplay`（共用包加的旗標，預設關）讓重播也用同一條下注列，下注控制全部拿掉（`MummyBar` 的 `bareReplay`）。
 12. 從別款複製 `MummyBar` 時 `check_string_literals.mjs` 要一起帶（要把 `get／set` 存取子算成宣告，不然 `dialog` 會被誤報）。
@@ -207,6 +251,46 @@
 - 要換哪一版，先做 1:1 示意圖給 Stone 選；Stone 說「做到上傳發佈」時，照推薦的那版做完再附改前改後圖。
 - 細節與陷阱在 `review-findings.md`「Sumo Monkey, 2026-11-26」：小圖要預縮、長語言要縮字、亮起來的狀態也要有手繪版。
 
+**D9. 開場頁、購買視窗和每個 HTML 面板，都要在「打包版、放在跟平台一樣深的路徑」截圖看過**（2026-12-06，Tunnel Teller，Stone：「這太鳥了 你根本沒檢查到 以後檢查都要看這些啊」）。起因：front v10–v13 平台上所有 HTML 面板（購買、購買確認、下注選單、付費表、規則、重播卡）都沒有木框，深色字直接疊在糊掉的遊戲上、陰影變成每個字的疊影；開場頁「點任意處繼續」的吊牌下緣超出畫面、說明卡只有一行像公式的字（「× (1 + Ores)」）。原因是 `Modals.svelte` 用 `new URL('../../../assets/…', import.meta.url)`：開發版對、本機打包版放在網站根目錄時瀏覽器把多的 `../` 停在根目錄所以也對，平台把遊戲放在好幾層資料夾底下就跳出上傳包。我們只看開發版和本機根目錄，所以從沒看過。
+- 閘門（自動）：preflight **B15** 解析打包版每個相對網址（`new URL("…", 打包檔)`、CSS `url(…)`），跳出上傳包或檔案不存在＝FAIL。網址字串放在 `src/` 底下第二層的檔案（`src/game/*.ts`、`src/components/*.svelte`）才會開發版、打包版都對；第三層（`src/components/ui/`）不可以用 `../../../`。
+- 閘門（要人看）：`scripts/package_ui_shots.mjs --dir upload/<Game>/frontend --stub dist/<game>-playtest --steps design/ui_shots.json` 把上傳包放在 `/games/studio/game-slug/1/` 底下用 headless Chrome 開，`report.json` 要 0 個找不到的請求、0 個頁面錯誤。尺寸至少 **1000×452（Stake 頁內框的實際大小）、1440×900、390×844**，逐張看：開場頁（按繼續前）、購買視窗、購買確認、下注選單、自動轉、設定、付費表、規則、重播卡。
+- 閘門（自動，2026-12-07，Hairpin Heat：1440×900 購買視窗四顆 BUY 全被壓在捲動提示下面，開發版截圖沒抓到）：`design/ui_shots.json` 的購買步驟要帶 `"expect": true` 的量測。橫式每顆 BUY 的底邊在捲動提示（沒有提示時是面板可見底邊）上面，面板在畫面內；直式面板在畫面內；下注清單也一樣。`package_ui_shots.mjs` 量到 `ok: false`、量測丟例外或沒有回傳都 exit 1。範例：`wp-bounty/apps/HairpinHeat/design/ui_shots.json`。點擊位置每次改下注列都要重量。
+- 每張看什麼：INFO、PAYTABLE、SETTINGS 和其他面板並排是同一套（D15）；框和底圖都在；字沒有疊影；牌、按鈕、吊牌沒有被畫面邊緣或框切到；面板在矮螢幕不用捲就看得到每個購買的價格和按鈕（直式可以捲）；沒有空白的幣面、佔位圖或只有框的圖；說明卡每張有一句讀得懂的話（照已過審姊妹作的內容：波動度、各 feature 一句話、購買價、線數／最高贏分）；字在 1:1 讀得清楚。
+- 和已過審姊妹作同尺寸並排（D1）。開發版截圖不算這條的證據。
+
+**D10. 下注列的字要大、WIN 一直在、買入鈕寫字，量過才打包**（2026-12-07，Tunnel Teller 退件「Poor bet UI bar」；Stone 選「版型不動，只放大字＋加 WIN」「全部改，preflight 擋」）。同一個 v3 版型三次被點：Hairpin Heat 12-03、12-06，Tunnel Teller 12-07。共同點：BALANCE／BET 標籤在 1000×452（Stake 頁內框）只有 5–6 px、沒中獎就沒有 WIN、買入鈕的名字只有幾 px 或沒有字。相撲猴（12-03 過）和 Hairpin v14 每個數字都有標籤、WIN 一直顯示、買入鈕寫 BUY BONUS。
+- 要做到：BALANCE、WIN、BET 三個標籤和金額都在，**WIN 沒中獎也顯示 0**（中獎時換色）；買入鈕有玩家語言的 BUY BONUS 字（放不下就分兩行，不縮成一條細緞帶）；字級達 `scripts/bar_audit.mjs` 的 `MIN`（1000×452 標籤／金額／買入字 ≥ 8 px、390×844 標籤／金額 ≥ 8.5 px、1920×1080 ≥ 19 px；字高＝字級×世界縮放×0.7）。長語言（德文 EINSATZ、西文 APUESTA）與長金額（MX$399,400,000.00）整組在框內等比縮，不碰框。
+- 閘門（自動）：`node scripts/bar_audit.mjs --dir upload/<Game>/frontend --stub <試玩版> --out <app>/design/qa/bar-audit.json --shots <資料夾>`，把上傳包放在深層路徑量；preflight **B17** 比對檔案指紋（量的是這一包）並用 `MIN` 重判，沒量、量的不是這包、任一尺寸不過都 FAIL。截圖逐張看。
+- 版型二選一：照相撲猴重排（Hairpin v14 的做法），或保留 v3 版型、放大字＋WIN 常駐＋買入鈕寫字（Tunnel v17 的做法：`mummyBarGeometry.ts` 的 `CAPTION`、`WIN_X`、`BETBOX` 加寬，字放在外層 Container 縮放）。下注列一改，`design/ui_shots.json` 的點擊位置與規則頁的控制說明一起重看。
+- 同版型的已過審款（Bounty、Delft、Pearl、Aurum）量起來也不過：同一個版型有的評審放過、有的退，**不要拿「某款這樣過了」當理由**。已上線的不動（H1）。
+- 12-22 補充：B17 只量字級和重疊，**不量字離框多遠**。390×844 的下注列放大 4 倍看一次，標題的字頂、金額的字底不可以貼到框（Tunnel v17–v39 直式的 BALANCE／WIN 一直貼著木框沒人報；v40 把直式紙面加高 12、標題下移 2）。
+
+**D11. 開場卡不放波動度**（2026-12-21，Tan Lines；Stone：「以後把這個波動度拿掉好了 或是都用最大」）。開場卡 logo 下面那排「VOLATILITY＋五格閃電／骷髏」不要了：`IntroFeatures.svelte` 的 `VOLATILITY`／`VOLATILITY_MAX`、`.wa-vol` 那一排和樣式整段拿掉，不留空位。四格不滿看起來比別家弱，又是自己估的不是算出來的。哪一款真的要放，就一律五格全滿，不放四格、三格。
+- 套用範圍：新款一開始就不放；未上線的款下一次打包時順手拿掉；已上線的不動（H1）。
+- 驗：`grep -rn "VOLATILITY" <app>/src/components` 沒有結果（開場卡不一定在 `IntroFeatures.svelte`；Tunnel 寫在 `LoadingScreen.svelte`，v38、v39 因此漏掉），開場卡橫式、直式各看一張。
+
+**D12. 開著的狀態整個鈕面換色，一眼看得出**（2026-12-26，Here Be Snails v1；Stone：「turbo按鈕一階沒有變色看不出來」，四點一起說「這幾個要寫進記憶跟skill不可以再犯」）。v1 的「開著」是同一顆棕色鈕壓暗一點、外圈多一條線，縮到下注列上和沒開一樣。
+- **一定要做到**：turbo 開著時，鈕面大半換成別的顏色，不是壓暗一點、不是只換外圈或加小點。自動轉進行中、加注開著同一個道理。
+- **新款照這樣畫**（從這次推的做法，Stone 沒有逐條講）：平常、一階、二階三種鈕面各一個顏色（這款：棕、黃、朱紅），各有滑鼠移上去的亮版；開著比平常亮，不要比較暗；滑鼠還停在鈕上時也看得出（剛按完滑鼠一定停在上面，hover 色不要蓋掉開著的顏色，和 D4 一起看）。
+- 鈕面變亮後圖示要換深色或留墨線；規則頁 16 語的 turbo 說明要和實際顏色一致。
+- 閘門（自動）：preflight **B23**（`scripts/ui_feedback.py`，約 30 秒，`verify_package.py` 會帶到）在打包版真的按 turbo，比平常和開著的鈕面：換了顏色的面積不到 30% → **FAIL**；只有滑鼠停著時看不出來、開著比平常暗、一二階同色 → WARN，看截圖決定。校準：12 包裡看不出來的 0–24%（v1 17%），看得出的 35% 以上（v2 62%）；被點名的樣本只有一款，有新樣本要重調。下注列沒掛 `bar:…` 標籤的款，`design/verify.json` 要有 `feedback_args`，不然量不到、只會 WARN（12-26 五款都已補上，packaging.md §7b）。
+- 12-26 量到的未上線款（下一次打包時改）：**FAIL**＝Tunnel Teller（Sold to the Swan 原本四項都不過，front v5 已改：turbo 換色 57%、加減聲 +17.9 dB、BUY 色差 42.7、三張面板同一張卡；換色用手繪鈕重上色，見 `new-games/early-bid/art/tools/bar_states.py`）；WARN（剛按完看不出開了沒）＝Static Shift、Pickle Panic、Ahoy Sweetheart、Rap Sheet；WARN（開著反而比較暗）＝Tan Lines、Fishnet Fatale、Hypno Monkey（Hairpin Heat 12-27 已改：turbo 和自動轉進行中都是青綠鈕面，換色 56%，做法 `new-games/hairpin-heat/art/2026-12-27-bar-states/bar_states.py`；顏色 Stone 還沒看）。
+
+**D13. BUY BONUS 牌要從背景跳出來**（2026-12-26，同上；Stone：「buybonus底板顏色感覺可以換」）。v1 的牌是紙色，貼在紙色的書頁上。底板用這款的主題強調色，不和背景、書頁、下注列底板同一個色系，也不要和 Spin 搶成同一顆。定色前拿 3–4 個候選放進**實際畫面**（橫式、直式）比過再畫；平常、hover、不能按、加注 ON 四種都看。B23 量牌面主要顏色和旁邊的色差，< 25 給 WARN（v1 22、v2 59；Fishnet 的珊瑚色牌貼在珊瑚色沙發上只有 2）；好不好看仍要人看。
+
+**D14. 押注加減每按一下都要「聽得到」，不是「有播」就好**（2026-12-26，同上；Stone：「壓住額加減按鈕沒有聲音」）。v1 每一下都有播，但那是一聲輕輕的撥弦，和背景的魯特琴同音色、同音域、又比音樂小聲，等於沒有。
+- 介面音的音色和音域要避開這款的背景音樂（這款改成木頭一敲＋兩個小鐘），加和減聽得出方向；按到最大、最小也要有交代。
+- 下注列和購買選單兩處的加減都要測。**按住不會連續加是審核規定（餘額不足那條、step 4b），不要為了「有反應」改回連跳。**
+- 新增或換背景音樂後，介面音要重量一次。
+- 閘門（自動，只量押注加減，其他介面音靠耳朵）：B23 在音樂放著時真的按六下，按下後新開始的聲音乘上實際音量，逐頻段和音樂最響的一成比；每一下都要有聲音，最突出的頻段要高出 2 dB 以上。校準：v1 −3.2 dB → FAIL，v2 +6.9 dB → PASS。**量過不等於好聽**：音色仍要 Stone 用喇叭聽（v2 的新聲音寫這條時他還沒聽）。
+
+**D15. INFO、PAYTABLE、SETTINGS 是同一套面板**（2026-12-26，同上；Stone：「選項那邊info paytable跟settings風格不符」）。v1 的設定是紙卡，INFO 和 PAYTABLE 還是範本的深色整頁，像兩個遊戲。12-26 當天用同一支檢查掃現有截圖，**Sold to the Swan 也一樣**（範本帶來的，換皮時只換了設定）。
+- 三張面板，加上購買選單、確認卡、自動轉、押注選單、重播卡、錯誤訊息：同一套外框、底色、字色、標題字型、關閉鈕、捲軸。做法是共用同一張卡的類別（`wp-snails/apps/HereBeSnails/src/components/ui/Modals.svelte` 的 `.marg-book`）：框和標題固定，內容在裡面捲。
+- 做的時候會踩到：九宮格 `border-image … fill` 在一倍螢幕有接縫細線，底下墊同色底；捲軸離字至少 8 px；320 px 寬的德文、俄文表格要重看。
+- 閘門（自動）：preflight **B24** 讀打包版截圖（`design/ui_shots.json` 要有 `settings`、`rules`、`paytable` 三步），設定卡的底色在另外兩張的中央要佔 8% 以上，不然 FAIL。框線、字型、購買選單和其他面板靠人並排看。
+
+**D12–D15 的範圍**：新款從第一版就照做，出第一個給 Stone 看的版本之前自己先看過這四點；未上線的款下一次打包時一起改（B23、B24 會擋）；已上線的不動（H1）。
+
 **D6. 文字置中是量出來的**（10-16）。pixi 的 `anchor 0.5` 不是視覺中心。`stake-engine-slot/scripts/ui_center_audit.js`，容許 1 px。
 
 ---
@@ -224,6 +308,7 @@
 **E4. 不用 emoji 當圖示、不用系統字型、不用漸層假底板、字不烤進 SVG**：`check_review_tags.py` 會抓。
 
 **E5. 社交版（social=true）的禁用字，藏在連字號複合字裡也算**（11-18，龍潮被退：規則「a 6×5 pay-anywhere video slot」的 pay 被圈出來）。Stake 的對照表 pay → win，所以社交版寫「win-anywhere」；buy-in、pay-out 同理。
+- **新加或改過的玩家文字，社交版要另外掃一次畫面，數字也要和一般版對**（2026-12-24 Rap Sheet v32：發布後補掃才看到，開場卡一般版「1× to 250×」、社交版還是「1× to 100×」；規則頁新的囚犯說明用了 cost）。原因：社交版畫面另有一份寫死的英文，改數字只改到多語表；`gameTextEn('鍵')` 直接拿多語表的英文，靜態檢查讀不到。做法：打包後、上傳前掃 `?social=true&currency=GC` 的每個畫面（範例 `docs/rap-sheet-release-1224/social_scan.py`）；建置檢查 `wp/apps/HardTime/design/check_social_numbers.mjs [遊戲資料夾]` 比兩邊數字、查共用英文的禁用字，用 `tx('鍵', …)` 寫法的遊戲可以直接跑。12-24 真的比到的有 Capo Nostra、Turf War、Aurum Tower、Bounty Blade、Hairpin Heat、Tan Lines，都沒有錯；其他款不是這種寫法，這支讀不到（印 0 texts compared），**等於沒查**，要靠畫面掃描。
 - 為什麼自檢 0 筆：兩支檢查（各遊戲 `design/check_social_words.mjs`、`stake-engine-slot/scripts/social_text_audit.js`）都用 `(?<![\w-])…(?![\w-])`，把連字號當成字的一部分。現在連字號算斷字，`social_text_audit.js` 也補了動詞變化（buys、costs、payouts、wagers…）。
 - 舊 worktree 的 `check_social_words.mjs` 還是舊寫法：送審前換成新的（`wp-pearl/apps/PearlStorm/design/check_social_words.mjs`），preflight A13 會擋。
 - 相信 PASS 之前先做反向測試：在畫面上塞一段「a pay-anywhere slot」，確定稽核會 FAIL。
@@ -255,9 +340,9 @@
 
 ## G. 商店圖、打包、上傳、送審
 
-**G1. 每款都要封面**（10-04）：1920×1080，BG＋FG 兩層，右上約 16%×14%、左下約 24%×34% 留空。和縮圖分開做。封面可以放兩隻角色。
+**G1. 每款都要封面**（10-04）：1920×1080，BG＋FG 兩層，右上約 16%×14%、左下約 24%×34% 留空。和縮圖分開做。**只放一個人物、不放字**（G1b）。
 
-**G1b. 縮圖（thumbnail）只能放一個角色**（11-10，Stone：「規定是只能一隻」；龍潮第一版縮圖放了龍王＋龍女被退）。MG／FG 兩隻角色是遊戲內和封面的規則，1024×1024 縮圖的 FG 只放一隻，預設主遊戲那隻。生圖單寫商店圖時，縮圖要單人；交件若是兩隻黏在一起，不要硬切開（會切壞袖子、緞帶、四肢），改用那隻角色核准過的全身母圖做縮圖 FG。交件前看一眼縮圖預覽數角色。
+**G1b. 縮圖和封面都只能放一個人物，其他人物圖放 Media 區**（縮圖 11-10，Stone：「規定是只能一隻」，龍潮第一版縮圖放了龍王＋龍女被退；**封面 12-23**，Stone：「封面規定只能放一個人物 但其他人物圖可以放media區」，取代之前「封面可以兩隻」）。MG／FG 兩隻角色是遊戲內的規則；1024×1024 縮圖和 1920×1080 封面的 FG 各只放一隻，預設主遊戲那隻。其他人物（FG 角色、可選的角色）各出一張去背全身圖，放 `media/asset/characters/`（格式見 packaging §6b），在 Studio 的遊戲 Media 分頁上傳；這是選配，沒放不擋送審。生圖單寫商店圖時，縮圖和封面都要單人；交件若是兩隻黏在一起，不要硬切開（會切壞袖子、緞帶、四肢），改用那隻角色核准過的全身母圖做縮圖 FG。交件前看一眼縮圖預覽數角色。
 
 **G2. 縮圖和封面都不可以暗**（10-11）。平台不會退件，會自動調亮 35%，變成沒人選過的灰白圖。`scripts/check_thumbnail.py --upload upload/<Game>`：平均亮度 <80 FAIL、<100 WARN。夜景題材把背景往亮處提，不是壓暗。
 
@@ -276,21 +361,34 @@
 
 **G6. 上傳前先跑 `scripts/preflight.py <app> --upload upload/<Game>`**，FAIL 全部解掉，WARN 逐條說明。它不取代實機試玩。
 
+**G6b. 驗證要快，但檢查一條都不少：一鍵驗包、背景跑、沒變就沿用、截圖看原尺寸總覽**（2026-12-14，Stone：「我想要優化製程整體驗證那些的流程 整體要加速 全部盤一遍 品質要不變」；問答全選推薦。盤點與數字：`docs/verification-speedup-2026-12-14.md`）。
+- **打包後用 `scripts/verify_package.py <app> --upload upload/<Game> [--ship]`**（packaging.md §7b）：手機記憶體（B16）→ 下注列（B17）→ 按鈕反應（B23）→ 打包版深層路徑截圖（D9）→ preflight，一次一個，用 `run_in_background` 跑，結束有通知與 `design/qa/verify/SUMMARY.md`。不再一支一支在前景叫。每款的參數寫進 `<app>/design/verify.json`。從 anaconda Python 叫 node／Chrome（或會跑 node 的 shell 腳本，例如 ship.sh）一定要 `arch -arm64`（anaconda 的 python3 是 Intel 版、靠 Rosetta 跑，叫出來的 Chrome 也被轉譯，遊戲畫不出來＝整頁黑的假 FAIL；12-15 實測，一鍵驗包已內建）。無頭瀏覽器量測跨工作階段一次一個；整張單色的截圖算沒畫出來、量測途中上傳包被改過，都整輪 FAIL、不沿用。
+- **前景不輪詢**：長工作背景跑、等通知；等別人的東西就把等待迴圈也丟背景（tooling-pitfalls「等待長時間工作」）。16 天前景乾等 19 小時。
+- **卡死的無頭瀏覽器不等，等不到的每輪只等一次**（2026-12-20，Stone：「優化製程 以後我這種驗證想瘋狂加速」）。盤 6 款的 `verify/SUMMARY.md`：檢查本身每步只要 10 秒到 2 分鐘，時間都花在「等別的工作階段的無頭瀏覽器」等滿 20 分鐘——Hairpin 12-17 一輪 65 分鐘有 60 分鐘在等、Tan Lines 12-20 一步 30 秒的截圖等了 20 分鐘；等的是一支卡了 8 小時的臨時截圖腳本（父 shell 還活著，不算孤兒）。`verify_package.py` 從此：開了超過 1 小時的無頭瀏覽器／手機探測算卡死、不等，在總表列出 pid、誰開的、`kill` 指令（最長的正常步驟是矩陣錄影約 16 分鐘；不能看 CPU，卡住的頁面還在畫）；正常在跑的照舊等，但等滿 20 分鐘還在的那一批，同一輪後面的步驟不再等。**自己開的無頭瀏覽器腳本，做完或放棄的當輪就確認程序關了**（`ps -Ao pid,etime,command | grep headless`）；臨時截圖腳本要有整體逾時並在結束時關 Chrome。卡死的瀏覽器還會吃 CPU／記憶體、把 B16 原始峰值墊高，看到總表那一行就處理。檢查項目、門檻、量測時間軸都沒動。
+- **沒變就不重量，量測程式改了就作廢**：B16／B17／D9 的結果只有在上傳包指紋、試玩資料、參數、**量測程式本身**都和上次一樣才沿用（`verify/stamps.json`）；`--ship` 依數學檔與產生程式的指紋自動決定 `SKIP_STUB`／`SKIP_MATH_CHECKS`，不再手動設。
+- **實機錄影／截圖用共用的 `scripts/play_matrix.mjs`**（2026-12-15，Stone 在 12-14 問答選「共用實機錄影工具」；packaging.md §7c）：上傳包、深層路徑、真 book，照驗收矩陣的尺寸 × 狀態，計畫寫在 `<app>/design/play_matrix.json`。不再每款複製 `film.mjs`／`film_shots.mjs`／`film_round.mjs` 之類的腳本；舊的不刪。
+- **截圖拼成原尺寸總覽看**（`scripts/contact_sheet.py`，不縮小；每張總覽在 Claude 看圖不會被縮小的範圍內：1000×452 兩張一組、直式三張一組、1440×900 一張）。單張照留，要放大就開單張。要人看的項目（五張手機截圖、每張 D9 截圖、驗收矩陣、角色逐格）一項都不省。
+- **角色驗收用 `scripts/cast_gate.py <app> [--baseline <上一發布版>]`**（2026-12-15，Stone 12-14 問答選的「角色驗收一條龍」）：交件、改動作、改手圖、上傳前，一條指令依序跑 手部姿勢（MG＋FG 每 1/60 秒，B8）→ 換圖姿勢（A17 同一個呼叫）→ 輪廓比對上一發布版（B9）→ 每 0.12 秒逐格表（B8）→ 有設定的拆層工具（接縫／浮動碎片／母圖，B8）→ Claude 複查紀錄（A16，只讀），一次一個、背景跑，結果 `design/qa/cast/SUMMARY.md`＋原尺寸總覽。每款寫 `design/cast_gate.json`（每隻角色的骨架、**盤面在骨架畫的哪一邊**、略過的動作；不寫略過就用 `swap_pose_overrides.json` 宣告的手繪動作）。判定照原工具：只有手部、A17、A16 會 FAIL；接縫、浮動碎片、母圖、輪廓本來只列數字，一樣列在「要看」逐群看。**「未涵蓋／未跑」不是過**（mesh 角色、0 個手×格、沒寫盤面方向、找不到上一發布版）：照 SUMMARY 的人工替代做完。沒變就沿用（`cast/stamps.json`：角色檔＋基準＋量測程式＋參數的指紋），量測程式改了作廢重量；逐格資料和逐格圖跑完就刪（H7）。它不取代亮暗底逐層看、遊戲裡桌機＋直式實玩、Claude 複查逐項確認（SUMMARY 最後一節）。
+- **改任何量測／閘門程式，要證明判定不變**：同一批上傳包新舊輸出比對（preflight 12-14 並行化：13 包逐字相同），並拿已知會壞的版本跑反向測試（相撲猴 v50→B16、Tunnel v22→A21／B18、未過 D10 的已上線款→B17、Delft 舊版→A17、Static Shift v19→手部姿勢、Obsidian 11-13 兩版→接縫／浮動碎片／母圖；重拆版備份只有圖層，照晚版的圖層順序組回去跑母圖比對）。`cast_gate.py` 12-15 的證明：Static Shift／Hairpin／Tunnel 三款舊方法（shell 一支一支叫）和它的輸出逐檔相同（判定、報告、逐格圖、輪廓區塊、0.12 秒表），拆層工具在固定雜湊種子下逐字相同（tooling-pitfalls「cast_gate.py 的坑」）。門檻、預算、`phone_memory_probe.py` 的時間軸不為了加速改。
+
 **G6a. Engine 審核文件（2026-11-25 讀，`studio.engine.io/docs/approval-guidelines/game-quality-rankings`）**：
 - 三位評審，總分 9 分，6 分以上上架。**沒過的話，審核串會鎖 3 天，之後重送時換新的評審。** 每退一次至少多等 3 天，所以不送半修的版本，每個標籤都要修到比過審的姊妹作好。
 - **現在只看得到過或不過＋評語（標籤和一句話），沒有分數**（Stone 2026-11-27 確認；11-23／11-24 那兩次還有分數，之後就沒了）。不要再向 Stone 要分數；評語照抄進 review-findings。
 - New Releases 每週五（澳洲時間）排一次，順序看**團隊**在 Engine Insights 近 30 天的排名。已上線遊戲的表現會決定下一款排的位置。
 - 被點名的扣分項：玩法淺、通用 AI 素材（標準字型、漸層、emoji、**邊框效果**）、畫風不一致、沒有 bonus；好遊戲的條件：多裝置測過、音效不卡、**包要小**。邊框效果由 `check_review_tags.py` 的 code-drawn frame WARN 抓，包大小由 preflight B11 抓（整包超過 60 MB、單張圖超過 3 MB、沒被引用的檔超過 1 MB 都算）。文件沒給數字，這三個門檻是 Claude 11-25 自己訂的（過審款的上傳包最大約 58 MB），「不送半修的版本」也是 Claude 推論的，Stone 可以改。
+- **12-16 起整包超過 60 MB 是 B11 FAIL**（H1c）：Tunnel Teller front v35（79 MB，326 個資源全預載，40 MB 還是 PNG）第一次被標 **Performance issues**（我們所有遊戲第一次）。修法：`design/slim_assets.py`（≥300 KB 有損 webp q90，細線小圖與圖騰無損 webp，PNG 搬 `design/_png_sources/`，`--check` 擋回來）；角色圖集（cast 指紋）不轉。單張 PNG ≥ 1 MB 只列 WARN（已上線款有，不擋）。
+- **動作不要整片「按格」**（同一次退件，Stone 12-16 選「把移動改回每格都動」）：手繪格（換圖）可以按 2／3 格，但位置、大小、旋轉、震動、淡入出要每格都動。v29–v35 把飛行物、震動、彈跳都改成每秒 12 個位置之後，Poor animations 沒消，還多了 Performance issues——不知道是風格的評審會看成掉格。做法見 TunnelTeller `src/game/drawnTime.ts` 的 `SMOOTH_MOTION`、`drawnTable`、`jitterAt`。preflight **A23** FAIL：`drawnTime.ts` 的 `SMOOTH_MOTION` 不是 true、或任何畫面用 `<UiCutContainer>` 硬切下注列（12-16 加）。
 
 **G7. 遊戲名稱開工就查撞名：查全名，也查每一個字**（11-18，龍潮 Dragon Tide 被退：「title contains restricted terminology or appears to reference an existing game, publisher, or established game series」；Wild Alchemy 11-17 撞 *Wild Alchemist* 也被退）。
 - 全名查不到同名不夠：龍潮全網查無同名仍被退。審核沒說撞哪一款，我們推測（未證實）是 Stake 上同為海神題材的 Poseidon's Tide、Atlantis Tides（後者也是 Stake Engine 遊戲）共用了「Tide」。
 - 做法：全名＋每個實字各查一次 `site:stake.com "<字>"` 和 slotcatalog。同題材的 Stake 遊戲已經在用的字不要用；不用系列字（Megaways、XWays、Enhanced、Boosted、RTP、Gates of…、…Bonanza），也不要「題材＋WILD」。候選名附查詢結果，用 AskUserQuestion 讓 Stone 選（問卷第 2 題）。
 - **先查 Stake 上有沒有同名或近同名**（11-25 補）：Stake sitemap 有 Chaos Kings 的 *Dragon Tide*（`chaoskings-dragon-tide`，海龍題材）和 Pulse Gaming 的 *Wild Alchemist*——我們兩次因名字被退都對得上 Stake 上的同名／近同名，比「共用一個字」更像真正原因（Chaos Kings 那款上架日期未查證）。做法：抓 Stake sitemap 的遊戲 slug 清單，全名與每個字都 grep 一次；`site:stake.com` 搜尋常被搜尋引擎忽略，不能當證據。
-- 改名範圍：logo 只重做字（`wp-pearl/apps/PearlStorm/design/logo_pearlstorm/build_logo_pearlstorm.py`，亮底、暗底都放大看，飄帶和捲軸要接回、不留舊字殘片）；名牌、規則標題與內文、購買面板，以及任何沿用舊名的字（例：「THE DRAGON TIDE」）；送審描述、README。ship.sh 的殘字檢查加上舊名，preflight 的 `--source-names` 也帶舊名。Studio 標題由 Stone 在後台改；slug、資料夾、gameID 不動。
+- **第三次撞名：Hard Time → RAP SHEET**（12-23）：Stake 上早有 Orbis 的同名遊戲，我們做到打包前才查。舊案接手或大改時也要補查一次名單（`research/stake-sitemap/` 最新那份），不要以為開工時查過。
+- 改名範圍：logo 只重做字（`wp-pearl/apps/PearlStorm/design/logo_pearlstorm/build_logo_pearlstorm.py`，亮底、暗底都放大看，飄帶和捲軸要接回、不留舊字殘片）；名牌、規則標題與內文、購買面板，以及任何沿用舊名的字（例：「THE DRAGON TIDE」）；送審描述、README。ship.sh 的殘字檢查加上舊名，preflight 的 `--source-names` 也帶舊名。Studio 標題由 Stone 在後台改（或 Stone 指定時 Claude 用 Stone 的 Chrome 在 Studio → 遊戲 → Settings 改 Game name／URL slug，3:4 縮圖在 Media 的 tile 編輯器雙擊標題字改）；資料夾、gameID 不動。slug：上線前改名時問 Stone 要不要一起改（Delft Tulips 11-25、Ahoy Sweetheart 12-10 都改了；改了要同步上傳腳本的預設 slug）。
 
 **G8. Engine Network 遊戲要有媒體素材包，沒有就上不了線**（2026-12-03，Engine 公告「Media assets will soon be required for all Network games」；Stone 當天決定只有走 network 的做）。
 - **先分清發行範圍**（官方 Distribution 頁，12-03 讀）：送審第一次就要選「只上 Stake」（Only on Stake）或「Stake 和 network」；核准後固定，只上 Stake 的之後不能改走 network。**network 遊戲不可以是我們任何一款的換皮或複製**，所以換皮一律只上 Stake，network 只會是全新原創。開工問卷第 2b 題問定，寫進 SPEC，並在 `upload/<Game>/README.md` 寫一行「發行範圍：Only on Stake」或「發行範圍：network」（preflight B12 讀這一行）。
-- **現況**：Stone 12-03 確認目前每一款都只上 Stake → 現在沒有遊戲要補素材包。只上 Stake 的遊戲不做整包；但 logo、角色、背景、大圖騰本來就分層交件（F2、C 段），來源要留著（F3），將來要用時一天內組得出來。
+- **現況**：Stone 12-03 確認目前每一款都只上 Stake → 現在沒有遊戲要補素材包。只上 Stake 的遊戲不做整包（封面放不下的其他人物圖可以單獨放 Media 區，G1b）；但 logo、角色、背景、大圖騰本來就分層交件（F2、C 段），來源要留著（F3），將來要用時一天內組得出來。
 - **公告要的東西**（原文只有清單，沒有尺寸）：
   1. 團隊 Media：工作室 logo，SVG；全彩、白色、單色三種；透明底；不同版型。
   2. 遊戲 tile：方形、直式、橫式三種比例（各家營運商版面不同，不要以為 Stake 用的那張就夠）。
@@ -324,6 +422,27 @@
 - **工具**：`scripts/promo/`。`pick_book.py` 找 book、驗權重、算多常見；`record_clip.mjs` 用無頭 Chrome 開發布版、在頁面裡假裝 RGS 送那一局，逐格錄下來；`cut_clip.py` 剪成 mp4 並出總覽。用法寫在 `scripts/promo/README.md`。
 - **帳號層的東西**（X 自介、置頂、Stake 發行商頁）在 `docs/publisher-profile-and-x-copy-2026-12-03.md`。已上線遊戲的盤點與補做清單在 `docs/x-posts/README.md`。
 
+**G10. 舊 iPhone 不可以當：上傳包在 iPhone 12 大小的 WebKit 裡量過記憶體、截圖看過**（2026-12-06，相撲猴，Stone：「以後製程skill要注意」）。起因：Engine live test 回報 front v50 在 iPhone 12（iOS 18.6.2）**一打開遊戲規則就當掉**。桌機 Chrome、截圖、手機尺寸模擬都看不出來——是記憶體：Mac 的 WebKit 開成 iPhone 12（390×844、3 倍）量到 v50 閒置約 1.4 GB、開規則／賠率表再往上。三個原因，每一款都可能有：
+1. **圖在記憶體裡放兩份**：pixi 把每張載入的圖（已解碼的 ImageBitmap）上 GPU 之後還留著，看過的圖 CPU、GPU 各一份；preload 的圖全部一開始就解碼。
+2. **共用 `Popup.svelte` 把面板內容畫兩次**（彈窗外面多一份看不到的，圖、動畫、熱鍵都在）。12-06 只有 wp-banandit 修了，其他 worktree 還是兩次。
+3. **HTML 面板的大捲動區用 CSS `filter`**（drop-shadow、blur：整塊要另外畫一張）、**清單卡片各自掛 animation**（每張一層）。
+
+- 閘門（自動）：preflight **B16** 讀 `<app>/design/qa/phone-memory.json`：沒量、量的不是這一包（檔案指紋）、超預算、面板沒真的打開、GPU 掉線還原失敗＝**FAIL**。
+- 量法：`scripts/phone_memory_probe.py --frontend upload/<Game>/frontend --stub-from dist/<game>-playtest --out <app>/design/qa/phone-memory.json`（約 2 分鐘，視窗會出現在螢幕上；吃記憶體，**不和 build、模擬、別的量測並行**）。流程：開場 → 規則 → 賠率表 → 轉三手 → 再開規則 → 逼 GPU 掉線再還原（iPhone 切到背景再回來就是這樣），每步截一張在 `phone-memory_shots/`——**五張都要打開看**：圖不可空白、缺塊，畫面要滿版。
+- 數字是 Mac 上的代用量測，不是 iPhone：只拿來和已知會當的版本比（相撲猴 v50 上傳包留在 `_upload_backups/SumoMonkey-front50-math4-20261206/`，反向測試要 FAIL）。三手用試玩 stub 指定同樣的局、亂數固定；**閘門看強制回收 JS 垃圾之後的數字**（原始數字同一包兩次可差 300 MB，只 WARN）。預算取「修好」與「會當」中間：相撲猴回收後 v50 閒置 1,357／開規則 1,452／玩後開規則 1,549，v51 996／1,088／1,212（`phone_memory_probe.py` 的 `BUDGET`）。
+- **開場卡要點一下才關的遊戲加 `--intro-click`**（2026-12-07，Hairpin Heat）：探針預設在第 25 秒按空白鍵過開場卡；要點的卡就一直停在開場頁，量到的不是盤面。`--intro-click` 在 25.5 s、28 s 點畫面中央（畫布除外），JSON 記 `intro_click`。**量完一定打開五張截圖**：閒置那張要是盤面、規則／賠率表要真的打開；停在開場頁的數字不算（Hairpin 前兩次量和 v12 基準都是這樣）。
+- 寫法（新遊戲、改 UI、加素材時就照做，不要等量出來才修）：
+  - `src/game/stateApp.ts` 開 `setTextureMemory({ releaseUploadedImages: true, maxResolution: 2 })`（pixi-svelte `textureMemory.ts`，預設關）。要讀圖 CPU 像素的程式（調色、取色）先 `isReleased(source)`，是的話 `rehydrate(source)`，見相撲猴 `src/game/artFinish.ts`。
+  - 共用 `Popup.svelte` 只畫一次 children（以 wp-banandit 為準）。
+  - 共用 packages 不能改的 worktree（wp-bounty：和已上線的 Bounty Blade 共用）：全部放在 app 裡做——`src/game/textureMemory.ts`（pixi-svelte 版的副本，`renderer.resolution` 在啟動後設上限）＋`src/components/EnableTextureMemory.svelte`（掛在 Game.svelte 的 `<App>` 裡）、app 自己的 `popupGhost.ts` 讓畫面外那份 `display: none`。範例 Hairpin Heat 12-07（同一量法：v12 閒置 1202 → 869 MB）。
+  - HTML 面板的捲動區、長清單用 `box-shadow`，不用 `filter`；卡片進場不各自動畫（要動就整個面板一起動）。
+  - 沒用到的素材從 `assets.ts` 拿掉；超大的圖（2048 以上的逐格表）確認是不是真的要那麼大。
+- 修好的當輪照 **H1c**：每一款未上線遊戲的上傳包都量一次，FAIL 的修好、上傳、發布。
+- 細節與數字：`wp-banandit/apps/SumoMonkey/design/qa/memory_1206/README.md`。
+
+**G11. 送審描述不寫 RTP 和 Max Win**（2026-12-21，Tan Lines；Stone：「以後送審描述不用寫ＲＴＰ跟ＭＡＸＷＩＮ」）。`upload/<Game>/SUBMISSION_TEXT.md` 只有 Base Game → 招牌機制 → Free Spins → Buy Bonus 四段，不放「RTP & Max Win」段，內文也不出現 RTP 百分比和最高倍數。格式照 `SKILL.md` §9。舊款的 SUBMISSION_TEXT 還有那一段，不要照抄。
+- 驗：`grep -n -i "rtp\|max win" upload/<Game>/SUBMISSION_TEXT.md` 的程式區塊內沒有結果。
+
 ---
 
 ## H. 已上線的遊戲、姊妹作、回報方式
@@ -336,7 +455,42 @@
 - **同一輪做三件事**：① 這款修好並發布；② 把它寫成 `scripts/preflight.py` 的 **FAIL** 檢查（原始碼一條、上傳包一條；先拿修之前的版本反向測試要 FAIL），已上線的不算；③ 對**每一款未上線遊戲的 `upload/<Game>/`** 跑這條檢查，FAIL 的就照 G4a 重建、只換程式檔、上傳發布（`docs/review-port-1204/port.py` 是範本：重建前快照 build、只准 index.html／version.json／bundle 變、規範化後的 bundle 差異只能是這次的修改、平台版本對得上、plan 只有程式檔、replan 0）。
 - **以上傳包為準，不以原始碼樹為準**：樹修好了，包還是舊的（12-04 六款包都還是 ج.م）。
 - 停下來問的情況：那款的上傳包或原始碼裡有還沒發布、和這次無關的改動（例：Hard Time 11-27 全面優化做一半，plan 54 檔）——原始碼先修，回報 Stone 決定什麼時候發。
-- 已有的閘門：**A18／B14 幣別表＝官方 85 種**（`references/stake-currencies.json`，12-04 對過文件）、**A19 中獎金額不被兩位小數截掉**（含重播卡 Total Win，app 與樹的共用元件都掃）、**A20 六列重播卡**（Delft 12-03，review-findings §3d；12-04 只有 Hypno Monkey 沒有）。
+- 已有的閘門：**A18／B14 幣別表＝官方 85 種**（`references/stake-currencies.json`，12-04 對過文件）、**A19 中獎金額不被兩位小數截掉**（含重播卡 Total Win，app 與樹的共用元件都掃）、**A20 六列重播卡**（Delft 12-03，review-findings §3d；12-04 只有 Hypno Monkey 沒有）。**A21／B18 程式畫的 UI**（Tunnel v22 12-11 Low quality assets：轉場最高點整片純色、roundRect 牌、描邊圈、白底實線 CSS 卡、系統字 ×；`scripts/check_code_drawn.py`，反向測試 v22 原始碼 6 FAIL、v22 包 2 FAIL；沒人 import 的元件不算；要程式畫的在那段寫 `paint-ok: 理由`；小圖示只 WARN。不涵蓋 Poor animations。**Stone 12-11：已經有系統字 ×／白卡／程式畫牌面的 Pickle、Static、Sumo、Hypno、Ahoy Sweetheart、Hard Time（原始碼 16 處）先只 WARN（preflight.py `CODE_DRAWN_LEGACY`），各自下一輪改版時換手繪件、換好就移出名單；Tunnel 和所有新遊戲照樣 FAIL**（「新遊戲也 FAIL」是 Claude 加的延伸，Stone 只說其他款先提醒）（這條不照 H1c「每款未上線都當輪修好」：審核沒評語點名，是從 Low quality assets 推的）。）
+- **A24／B19 快捷鍵不能繞過視窗與重播、送出前用全價比餘額**（Static Shift 12-17 官方自查 [222]／[171] FAIL，Stone「全部移植，Hairpin 先」）：[222] 購買確認框開著時 Shift+↑ 把下注加倍，CONFIRM 送出餘額不夠的 100× 購買；[171] 重播播完 Shift+B／A 還能開購買選單、自動轉。修法＝`EnableShortcuts.svelte` 的 `betKeysLive = isIdle && stateModal.modal == null && !重播`（改價、開購買、開自動轉都看它；規則、賠率表、turbo、靜音、停止自動轉照常），重播＝`stateReplay.enabled`，**重播用自己下注列（customLayoutOwnsReplay）又不設 enabled 的款（Hypno、Fishnet）要再加 `stateUi.config.mode === 'replay'`**；`createPrimaryMachines.ts` newGame 送出前比 `betAmount × (activeBetMode()?.costMultiplier ?? 1)`（`isBetCostAvailable()` 對 buy 只算 1 倍；不要改 `betCostMultiplier`，那是下注列顯示金額）。A24 掃原始碼、B19 掃上傳包的壓縮程式；反向測試：修之前的 Hairpin 原始碼與 v20 包、Hard Time 原始碼與包都 FAIL。**已上線的款（Bounty Blade 等）B19 也會 FAIL，照 H 節不動、不重打包**；共用 packages 只改原始碼。
+- **A25／B20 lingui 要設 message compiler**（Tan Lines 官方自查 12-18；主控台每頁 4–34 則「Uncompiled message detected」，評審開主控台看得到）：`src/routes/+layout.svelte` 加 `stateI18n.i18n.setMessagesCompiler((message: string) => message)`（目錄是純字串，共用 translate() 原樣回傳，lingui 只是因為沒設 compiler 才警告）。A25 掃原始碼、B20 掃上傳包的呼叫（lingui 自己的方法定義不算）。反向測試：Tan Lines 6db384ef 之前的原始碼、Static Shift v32／Hard Time v28 的包都 FAIL。已上線款照 H 節不動。
+- **A26 每一款都要開地區社交**（Rap Sheet v34 官方自查 12-24 [77]：伺服器回 `jurisdiction.socialCasino: true`、網址沒帶 `social=true` 時，全部畫面還是 BUY BONUS、BET；開關沒設，A26 當時還當成 PASS）。開關在主 wp／wp-aurum／wp-bounty 叫 `useRgsSocialCasino`，其他樹叫 `useJurisdictionSocial`；沒開就 FAIL。12-24 當天還沒開的未上線款：Hairpin Heat、Pickle Panic、Hypno Monkey。
+- **A26（續）地區社交時，<Authenticate> 外面的元件不可在 `<script>` 頂層只讀一次社交用字**（Tan Lines 官方自查 12-18 [77]：開場卡掛在 `+layout.svelte`、`<Authenticate>` 外面，登入回來前就建好，`const T = getSocialTerms()` 讀到一般用字，寫 BUY BONUS、PAYLINES）。共用 `Authenticate.svelte` 要等 authenticate 回來（地區已知）才畫 children，**Game 裡的規則、賠率表、讀取畫面不受影響**（12-20 Static Shift v32、Tunnel Teller、Ahoy、Fishnet 現行包 `?qa_juris=social` 實機掃過 0 命中，不用改）。修法：外面那個元件改 `$derived`，或掛載處用 `{#key stateUrlDerived.social()}` 包住；確定沒問題的寫 `social-once-ok: 理由`；重播（Replay*）不走 authenticate、不算。A26 找出 +layout／+page 在 `<Authenticate>` 外掛的元件和它們再掛的元件，頂層直接呼叫 socialTerms 匯出或 `stateUrlDerived.social()`、又不是 `$derived` 的就 FAIL；共用 Authenticate 沒有 `{#if authenticated}` 時只 WARN 列檔名。反向測試：Tan Lines ff0925cd 之前 FAIL（只抓 IntroFeatures）。**實機一定要另外跑**：`social_text_audit.js` 現在把 `?qa_juris=social` 也當社交（要配假 RGS 回 `socialCasino: true`，工具在 `docs/social-lingui-port-1220/pkg_audit.mjs`），開場、規則各分頁捲到底、賠率表都要掃。
+- **B22 人物動作不可一格一格跳、背景空白區要會動，出包後量**（Tunnel Teller v40 12-24 第六次退件，評語原文：「The character animation frame rate is too low. … The background is too static.」；H1c 閘門）。`scripts/motion_life.py <app> --upload upload/<Game> --stub dist/<game>-playtest`（約 1 分半，用固定 60 fps 錄這一包，機器忙也不影響）：
+  - 人物：按一次 Spin 後，人物框裡「前後都沒動、只有這一格突然變」的次數。0–1 次過，2 次以上 WARN，4 次以上而且間隔 ≥ 60 ms（每秒不到 16 張）FAIL。整張手繪圖一張換一張、中間只用程式晃，就會是一排這種跳格；**程式彈簧擋不住，要每格真的擺姿勢**（**不要再用** `castLive` 那種「身體用站姿骨架、手臂從整張逐格圖剪下來當網格」的接法，見下面「剪貼手臂被退」）。
+  - 背景：盤面、人物、下注列以外的空白區，待機 2 秒內有變化的面積。< 13% FAIL、< 20% WARN。
+  - 校準：v40（退件）跳 6 次、間隔 67 ms、背景 9.6%；Bounty Blade（過審）背景 25.7%，但那次錄影人物幾乎沒動，**不能當人物的過審樣本**；Tunnel v41 0 次、51.4%（還沒過審）。只有一款退件樣本、沒有人物的過審樣本，門檻是目前的估計，之後有新樣本要重調。按 Spin 後人物有動的不到 20 格、也沒有跳格＝沒量到，出 WARN，不算過。
+  - **要指定會讓人物動作的牌局**（Hairpin Heat 12-25）：`design/motion_boxes.json` 加 `"query": "&forceBook=<編號>"`，挑一局有中獎的；不指定常抽到沒中獎的局，人物沒動、量到 0 次不代表過。沒中獎、不到 1 倍、1–10 倍、10 倍以上、免費遊戲各量一局。
+  - **不只看盤面旁邊那個人物**：同一隻人物出現在別處（開場卡、大獎卡、對決或整圈轉輪、結算卡）常常還在播舊的整張逐格圖，要一起換成同一套。
+  - **0 次跳格不等於畫面沒破**：手臂換圖的前後各兩格要放大看（袖子折在一起、只剩半截、手肘鉤形都量不出來）；一半以前就被打斷的動作也要拍（帽子還在手上、旗子張開時按下一手）。
+  - **剪貼手臂被退**（Stone 2026-12-25 看 Hairpin v26：「26的破綻太多了 骨架都分離的」）：`castLive` 用站姿骨架當身體、從整張逐格圖剪手臂接上。站姿原稿沒有舉手用的上臂、前臂、手分層，每張剪下來的肩膀、袖子、手腕都和身體對不上：袖口跟袖子斷開、腋下露背景、脖子黑塊、胯部外框錯位。Tunnel Teller v41–v42 用同一做法，聳肩那段也有（女行員袖箍碎片、兩層袖口、右手和袖口分開，約 0.8 秒；老礦工上臂外框斷掉，放大表 `new-games/tunnel-teller/review-1224/v42破綻放大.jpg`）。跳格 0、Claude 複查 0 項、`swaps.py` 都沒抓到。要連續動作就先畫好舉手用的手臂分層再上骨架。**驗收動作一律逐段放大看六處：手肘、手腕、腋下、脖子、腰、胯下**，不是只看換圖前後那兩格。
+  - **手臂圖有彎的上限**（Hairpin v26，跳格 0 次、複查 0 項，但逐格放大才看到袖口捲成鉤、袖子折在一起）：前臂從下翻到上會指向鏡頭，哪張圖都畫不出來。垂下的手最多彎 52°、舉起的手 38°，超過就在兩格之間直接跳到下一張（`HairpinHeat/src/game/castLive.ts` 的 `skips`、`FOLD`；個別轉折用 `cut` 指定），不要硬彎過去。袖口是照原本前臂挖的凹口，前臂轉開會露出來，要給那幾格一塊補好袖口的袖子（`review-1225/tools/build_live.py` 的 `cuffed`）。驗收用 `swaps.py` 把每次換圖前後各兩格放大到 1.5 倍以上看，縮圖看不出來。
+  - 背景太靜時，先讓「同一陣風」帶動原本就有的東西再考慮生圖（Tan Lines v15）：椰子葉和旗子改成網格逐片彎、樹幹跟著彎、加一串小三角旗、畫面外的樹投在地上的影子、雲放大加快；5.8% → 21%。白天和免費遊戲、橫式和直式都要量。
+  - **骨架人物的手臂換圖也會跳格**（Rap Sheet v38，2 → 0 次）：換上去的手臂圖沒掛前臂骨頭，手就只能站著等下一張；每張圖又各帶一塊重畫的袖口、外套，換一次底下就跳一次。做法：換上去的圖**只留手臂**（沿墨線切），底下露出的衣服拆成一張共用的底圖；手臂掛前臂骨頭，兩張圖之間骨頭先朝下一張的位置走、換圖那格接上（守 A17 的 ±20°）；圖和靜止的手臂一樣亮；原本藏在後面的手跟著滑進滑出，不要憑空出現。照 `HardTime/design/cast_v6/flick.py`。
+  - **室內或夜景沒有東西可以被風吹**（Rap Sheet v36，1.7% → 48.9%）：讓光動。背景圖自己再疊一次（加亮），上面蓋一張 64×36 的光照圖把它壓回原樣，光走到哪裡，哪裡就是原圖的兩倍亮；再疊一張同尺寸的有色薄霧（紅色警示燈、火光）。不用新圖、不用遮罩，照 `HardTime/src/components/SceneLife.svelte`（**12-25 查到 v38 換場景後畫面會凍住，最可能是這支換場景時銷毀光照圖來源，還沒修；先讀 `docs/rap-sheet-release-1224/render-freeze-v38/README.md` 再抄**）。注意：(1) 光照圖要用小畫布當來源（`CanvasSource`），`BufferImageSource` 在這個 Pixi 版本什麼都沒畫，畫面只是整片變亮，看起來像有效果，其實沒在動；量出來的數字和預期差很多時，先把每一層關掉逐層看。(2) 沒照到光的地方亮度要和原圖一樣，人物才不會跟背景混在一起。(3) 光的位置用畫面座標算，直式要另外看，不然會變成細長直條。(4) 直式的空白區只剩一小條，百分比沒有意義，看逐格圖。
+  - 換到骨架待機的那一格也要接平：姿勢只帶角度和位置時，骨架的呼吸縮放會掉，全身跳 1 px（v41 就是這支工具抓到的；修法＝最後 0.24 秒逐漸融到骨架自己的頂點）。
+- **A32 背景底圖四邊要滿版，不可留空白紙邊**（Tunnel Teller v40，12-24 第六次退件 Low quality assets ×3 時查到：四張底圖外圈都有 10–15 px 空白紙色＋圓角，16:9 看得到）。生圖常把整張畫成「印在紙上」。`scripts/check_bg_rim.py <app>`：兩邊以上是淺色空白就 FAIL；設計上就有紙邊的（手抄本頁）在遊戲裡看過後寫進 `design/bg_rim_overrides.json`。修法：外圈約 200 px 往外拉滿（`new-games/tunnel-teller/art/2026-12-24-life/bleed_plates.py`），或提示詞寫明「runs off all four edges: no border, no paper rim, no rounded corners」。
+- **A31 登入失敗時錯誤訊息要在最上層**（Rap Sheet v34 官方自查 12-24，[274] FAIL；`rgs_url` 填錯時審核員先看到開場卡，點過去是選囚犯畫面、餘額 $0.00，像連上了一樣，錯誤訊息一直壓在底下）。開場卡（`zIndex.modal + 20`）和選角畫面（`+ 10`）都疊在彈窗上面，所以掛載的地方要加 `stateModal.modal?.name !== 'error'`：`+layout.svelte` 的開場卡、`Game.svelte` 的選角。共用 `ModalError.svelte` 也要有 `error instanceof Error` 那一段，不然畫面只印 `{}`（12-24 時 wp、wp-tanlines、wp-earlybid、wp-snails 有；wp-bounty、wp-banandit、wp-hypno、wp-fishnet 沒有，Hairpin Heat 用自己的 ModalError）。量測：`held_space.mjs --only connect,silent`（有選角這類畫面的遊戲，替身要用「還沒選過人」的，不然選角畫面不會出現、測不到；`silent` 的「在最上層」是 12-24 新加的，目前只在 Rap Sheet 跑過，別款第一次 FAIL 先看 silent.jpg）（登入直接失敗、登入一直沒回應：點過開場後訊息還要在最上層，按購買和空白鍵都不下注）。只有開場卡、沒有選角的款，點一下就看得到，記 OK 並註明。
+- **A30／B21 選單或面板開著時長按空白鍵不可下注**（Sold to the Swan 官方自查 12-24，[228]；玩家沒要下注卻被扣款）。下注列的選單或自動轉面板開著時，第一下空白鍵（或用滑鼠）關掉面板，手還沒放開，鍵盤自己的重複（keydown repeat）就被 `OnHotkey` 當成新的一下送出下注；回合中打開選單再長按，`EnableSpaceHold` 會在選單後面一直轉。修法三處一起移植（`packages/components-shared/src`）：`types.ts`＋`EnableHotkey.svelte` 把 `e.repeat` 傳出去；`OnHotkey.svelte` 收到重複就不算新按下；`EnableSpaceHold.svelte` 的 `modalOpen` 加 `stateUi.menuOpen`（有 `barPanelOpen` 的樹也要加）。A30 掃原始碼、B21 掃上傳包（keyDown 廣播帶 `repeat`，接的那一頭有讀）。**測試一定要用鍵盤重複**（CDP `Input.dispatchKeyEvent` 的 `autoRepeat: true`，每 33 ms 一次），只按一下測不出來；數打包版送出的 `/wallet/play`，選單開著長按 2.6 秒、中途關掉選單，要是 0。工具 `scripts/held_space.mjs`（`--only menu,round,tap,hold,buy`）。移植後按住空白鍵不再自動穿過進場卡、結算卡，要重新按一下，屬預期。反向測試：wp-aurum／wp-pearl／wp-delft 三棵沒移植的樹 A30 FAIL、12-24 當天 19 個舊上傳包 B21 FAIL，Swan v3 PASS。已上線款照 H 節不動。
+  - **A33 自動轉面板開著時按一下空白鍵也不可以開始自動轉**（[104]／[228]，要玩家自己按 START 或 Spin；Rap Sheet v35、Tunnel Teller v42 修）。A30 抓不到這個：面板的空白鍵走的是 Spin 的快捷鍵。修法：面板開著時 Spin 的 `OnHotkey` 停用、另掛一個只關面板的 `OnHotkey`（**要放在 Spin 那個後面**，不然關掉的同一下會再觸發下注），`EnableSpaceHold` 也不掛（`TunnelTeller/src/components/ui/MummyBar.svelte`、`GameUI.svelte`）。測法：開面板 → 長按 4 秒 0 筆 → 放開再按才 1 筆。`held_space.mjs` 的 `auto` 量這個，有開始就 FAIL。還沒改的款列在工作區的 docs/held-space-port-1224。
+- **A36 贏線不可以是程式描的線，要有起頭、過程、收尾**（Sold to the Swan v5 第一次退件 12-27：「The line win animations are too simple and could be improved.」）。舊做法是每條線三道 `Graphics` 描邊、0.3 秒全部出完就不動。要的是：手繪的帶子（網格，貼圖沿線重複）、有角色或物件帶頭把線拉出來、一條一條出、格子在它經過時才彈、價錢掛在線尾、最後全體再一拍；五條以上改成飛過去就收，用一塊牌子把金額加總，不要整片線疊在盤面上。下注列的 WIN 要跟著每條線加上去。`preflight.py` A36 掃贏線元件裡的 `.stroke(`，Rap Sheet、Tan Lines 先 WARN，下一輪改版時換；Hairpin Heat 也會 WARN，但它出貨的是手繪繩子，描邊只在開發比較用（`?line=code`），下一輪把那段刪掉就好。機械檢查只管「是不是程式描的」，夠不夠看要看慢動作錄影。A37（INFO）：停用的按鈕要實心變暗，不要變半透明。做法見 review-findings「Sold to the Swan 12-27」。
+- **A38 主遊戲背景要是一個場景，不可以是一張空白紙；送審前拿一款過審的同類遊戲並排慢速對照**（Here Be Snails v2 第一次退件 12-27：素材 ×2、動畫 ×2，沒有評語，以下是我們自己對照 Delft Tulips 找出來的差別）。那一版所有數字閘門都過（preflight 0 FAIL、B22–B24 過），所以**閘門全過不等於夠看**：
+  - 盤面兩側 60 % 是空白羊皮紙（過審各款 0–33 %）；消除後的空格只是一塊平塗米色；大獎第一級的底圖也是空白頁。
+  - 中獎格一格就消失，只有一小把飛出去；其他三十格變半透明，整個盤面發灰。過審款是每格自己爆開。
+  - 圖騰逐格動作把剛體（劍）彎成鉤子；角色浮在空中、只有 75–100 px 高。
+  - 送審前必做：同一種玩法的過審款，各錄一局普通小獎，0.25 倍速並排，把差別列出來，每一條寫「改」或「不改，理由」，跟封包一起留檔。
+  - `preflight.py` A38（`check_bg_blank.py`）量兩側空白，**只是 WARN**：它分不出空白紙和柔和的實景（Tan Lines 的沙灘）、也看不懂分層底圖（LakeThing），報出來一定要看圖。A28 同一輪加掃 `WinBursts`／`WinFrame` 這類檔，程式畫的框換個檔名也會抓到。細節見 review-findings「Here Be Snails, 2026-12-27」。
+- **A39 遊戲中銷毀圖源要有空位防護，送審包要玩過「免費遊戲 → 回主遊戲 → 大獎」再放一分鐘**（One Part Missing 12-28 打包版錄影抓到；Rap Sheet v38 同一個錯，最長停 13 秒）。Pixi 8.8.1 的 `BindGroup` 在圖源被銷毀時把那一格留成 null，約 60 秒後閒置貼圖清理讀到 null 丟錯（`Cannot read properties of null (reading '_resourceId')`），Ticker 就不再排下一格：畫面停住，自動轉照樣下注。會踩到的寫法：`BitmapFont.uninstall`、`texture.destroy(true)`、`destroy({ texture: true, textureSource: true })`、`Assets.unload`。修法是 `packages/pixi-svelte` 的 `bindGroupGuard.ts`（空位跳過）＋**同步 dist**（遊戲讀 dist，只改 src 沒有效）。`preflight.py` A39 只看有沒有防護（WARN）；真的量用 `scripts/freeze_probe.mjs`（把清圖從 60 秒加速到 1 秒、先播事件種類最多的牌局；exit 0 過、1 會停、2 證明不了＝不算過；校準：Rap Sheet v38 停 10 次、One Part Missing v1 0 次。**`destroyed` 是 0 的 PASS 不算驗過銷毀這條路**，要另外查那段銷毀在遊戲中會不會執行；換圖尺寸也會觸發同一個錯，工具不計數）或自動轉 100 手，最長停格 ≤0.5 秒、0 錯誤。開發版不一定會中（熱更新會重建），要量打包版。
+  - **先看是不是每一格都在重建**（Rap Sheet 12-28）：報告的 `destroyed` 若遠多於換場景次數，就是 `$effect` 一直重跑。病因：`<X assetKey="…" mode="…" {...parallax} />` 的展開寫在後面，Svelte 查 `assetKey` 會先讀 `parallax`，鏡頭一動就整組銷毀重建（220 秒 1,507 次）；Pixi 又永久留住畫過的每一組圖，玩越久留越多。修法：元件裡用 `$derived(props.assetKey)` 取出來，建圖的 `$effect` 只讀 derived。防護只擋停畫面，擋不住這個累積。 防護現況（12-28）：`wp`、`wp-lake`、`wp-snails` 的 pixi-svelte 有，從這三棵樹重打包的款都會帶到；`wp-bounty`（和已上線的 Bounty Blade 共用）、`wp-hypno` 沒有。
+- **A35 開場卡要等圖載完才放人**（Tan Lines v12／v13，12-25 在平台上實看：開場卡 12 秒一到就讓人點過去，圖還沒載完，後面是全黑；Hairpin Heat v25 用同一寫法，1.2 MB/s 下黑約 20 秒，Rap Sheet 進到沒有人物圖的選角畫面）。`ready` 只能看載完沒有（`stateApp.loaded`，骨架人物另加自己的旗標），不可 `|| timedOut`。等的時候顯示「LOADING 幾 %」；20 秒完全沒有新檔案進來就跳錯誤訊息、開場卡退到訊息後面，線路恢復時自己收掉（`TanLines/src/components/ui/IntroFeatures.svelte`）。本機伺服器太快看不到這個錯，用 `scripts/slow_first_visit.mjs` 量：點完 1 秒後不可以是黑的。**載完還不夠，圖要有人拿著**（Rap Sheet v36）：`new Image()` 抓完就沒人用的圖會被瀏覽器丟掉，開場卡一點，下一個畫面又重抓一次，排在同時開始的五十個音檔後面，線路慢就是空的人物格。把抓好的圖放進一個 Map，並讓用到它的元件真的去讀（沒人讀的陣列，打包工具會整段刪掉）。`slow_first_visit.mjs --then '選擇器|選擇器'` 會往下點並列出還沒來的圖，改完要用打包版再量一次，原始碼看起來對不算。**「選了才下載」的東西也要等**：選角、換場這種點了才抓大圖的地方，按下確定時要等圖到齊（按鈕顯示進度，線路 10 秒沒動靜才先放人），不然手快的玩家會看到空位；v36 本機都過，發布後在平台上點技師、馬上按 START 才看到。量法 `--then '.card.digger>>.start'`（連點兩下）。
+- **A34 下注選單的金額一律單行，用最長的金額量**（[219]，Tunnel Teller v41 官方自查 12-25）。`overflow-wrap: anywhere` 會把 MX$120,000.00 從數字中間斷開，400×225 只剩「MX$1,000,00」。整份清單用同一個縮到放得下的字級＋`white-space: nowrap`（`InlineBetMenu.svelte` 的 `fitAmounts`），用 MXN 和 GC 的 1,000,000 在 425×812、400×225 看過才算。
+- **A29 重播和恢復要演「這一轉自己的盤面」**（Tan Lines v9 官方自查 12-22，[171] FAIL；從 Aurum Tower 模板帶來，v1–v9 每一版重播都錯）。重播／恢復的事件清單前面多一個 `createBonusSnapshot`（`utils.ts` convertTorResumableBet），所以清單位置≠牌本編號；`bookEventHandlerMap.ts` 用 `bookEvents[bookEvent.index + 1]`、`bookEvents.slice(0, index)` 找鄰居，重播時就拿到前一轉的盤面，中獎框和連線畫在錯的圖上。一般下注兩者相等，所以平常玩看不到。修法＝TanLines `src/game/bookOrder.ts`（eventAfter／revealOf，照事件本身找位置）＋`design/check_replay_order.mjs` 接進 build。A29 抓到這種寫法就 FAIL。同一輪移植 **Hairpin Heat**（v24）：它的 helper 用 `slice(0, index + 1)` 找「這一盤」，模擬真實牌本的重播，超過一半的盤面讀到前一盤的贏分、開獎前的期待演出判斷錯，EXTRA LAP 計量條解鎖後不歸零（舊包實拍重現）；改成比 `event.index` 的值（`filter(e => e.index > bookEvent.index)`、`findLastIndex(e => e.type === "reveal" && e.index <= index)`）也可以，不一定要搬 bookOrder.ts。Aurum Tower、Bounty Blade 也是同樣寫法，已上線不動。**重播驗收不能只看有沒有播到底：至少一局有轉換／大格的免費遊戲，拿中獎那一格的盤面對牌本。****第二種寫法（Hypno v33，12-23）**：只比編號 `find((e) => e.index === bookEvent.index)` 也錯，因為快照和第一個 `reveal` 都是 0 號，每局重播的第一盤會讀不到自己的事件（抽樣牌本沒加權：36 % 演錯、16 % 少了手錶）；編號要連 `type` 一起比。拿清單位置和 `bookEvent.index` 互比的，preflight 出 WARN，寫明那一行影響什麼。自查 [171] 要拿**同一局**的下注和重播並排看第一盤，並用真牌本模擬（範例 `new-games/hypno-monkey/qa/replay-1223/simulate_replay_order.py`）。
+- **A28 圖騰中獎演出不可用程式畫的角框、中獎格不可被盤面裁切**（Tan Lines front v8 第一次退件 12-22：Poor animations ×2、Low quality assets，評語「The symbol animations could be improved.」）。`SymbolWinAnim.svelte` 有 `<Graphics>`，或 `ReelSymbol.svelte` 讓中獎格留在有遮罩的那層就 FAIL；認不出寫法只給 INFO；Pickle Panic／Hard Time 先 WARN，下一輪改版時移植。做法與教訓見 review-findings「Tan Lines 12-22」。
+- **A27 手繪逐格動作的下半身不可每張重畫（閃動）**（Tunnel Teller front v37 第五次退件 12-20：Low quality assets＋Poor animations，Stone：「逐格不順的或是 AI 感的都修掉」）。每張手繪圖都是整張生成，沒在動的腿、裙子、靴子每換一張就重畫一次，相鄰兩張下半身 30–70% 的區塊顏色大改＝一看就是 AI 逐張生圖。`scripts/check_drawn_boil.py <app>` 讀 `src/game/castDrawnData.ts` 每段逐格（資產路徑從 assets.ts 解析，找不到檔就 FAIL），把相鄰兩張依錨點擺到同一張畫布（貼圖解析度），比下半身（休息姿勢身高的下 30%）：16 px 區塊在 ±2 px 位移內（半像素一步）都對不上（平均 |dRGB| > 25）就算重畫。**平均 > 2% 或任一步 > 12% FAIL；平均 > 1% 或任一步 > 6% WARN**。反向測試：v37 舊圖礦工 7 段 32–71%、出納 6 段 3.3–9.9% 全 FAIL（`new-games/tunnel-teller/review-1220-fix/a27_old_v37.json`）；12-21 改半像素位移後舊圖仍 13 段 12 段 FAIL（礦工 19–62%、出納 4–8%）。只用整像素位移時，同一張畫的細鞋帶花紋因每張縮圖相位不同＋webp 壓縮雜訊被誤判（重建的礦工 3–6%），所以不要改回整像素。修法：用核可的骨架圖層重拼每張畫（固定的身體全用骨架圖、只取手繪那隻動的手臂和關鍵格的頭，中間格沿用前一張的頭），見 `review-1220-fix/README.md`。其他逐格格式（相撲猴、Static Shift `castBigWin.ts`）還沒涵蓋，照 B8 逐格看。**12-22 補充（Ahoy Sweetheart v20）**：①有陰影、有布紋的畫風不能只切圖層拼，用「一張擺好姿勢的骨架底圖＋`cv2.detail_GraphCutSeamFinder` 一刀」（`new-games/yacht-party/review-1222-cast-hold/README.md`）；②身體真的會蹲的段落（揮帽彎膝）寫進 `<app>/design/drawn_boil_overrides.json` 附理由，寫之前先逐格看圖，並用 `moved_or_redrawn.py` 證明像素是移動不是重畫；③**重拼完一定要跑兩支：`sildiff.py`（新舊輪廓，抓切平的後頸、指尖、手肘）與 `holes.py`（原稿沒有、成品有的封閉透明洞）**——Tunnel Teller v38／v39 就是去背時把嘴唇當成紅襯衫切掉，A27、A16 都沒抓到，嘴唇透出背景發布了兩版。
 
 **H2.「我也移植到姊妹作了」要有證據**：對姊妹作自己的 **build 產物** grep（SKILL.md「Cross-cutting principles」）。資產也要查（音效、圖只存在來源那款）。
 
@@ -347,6 +501,16 @@
 **H5. 發現新的通則就寫回 skill**：Stone 說「以後都要」「記起來」時，同一輪就寫進這份或對應的 skill 段落，並在 memory 留索引。只記在 memory 的規則 Codex 看不到。
 
 **H6. 相撲猴本輪修改一律先看示意再整合**（2026-11-30，Stone：「好 都要先給我看示意圖或示意影片」）。適用本輪核定的六步計畫：基準、美術品質、背景、角色、盤面與玩法期待點、整合驗收。先用實際素材／畫面做對照示意圖、分鏡或示意影片，明確標示哪些是現版、提案、借用既有動作，以及待製作內容；Stone 確認該項方向後才改正式遊戲。對計畫說「好」或「繼續」只授權製作示意，不等於核定尚未看過的具體畫面、動作、數學變更或發布；G4a 不可越過這個本輪先看示意的要求。這是相撲猴本輪的明確範圍，不自行擴張為其他遊戲的新限制。
+
+**H7. 會留下不必要檔案的作業，做完就自己清掉**（2026-12-14，Stone：「以後這種會留不必要檔案的做完要刪掉」，同日再說：「以後這種不需要的檔案製程後要自己刪掉」；起因：複查報告每次 0.5–0.8 GB 累積到 26 GB，硬碟剩 10 GB、打包被卡住）。
+- 適用：每次執行都會新增一份、之後被新版取代的產物——`qc-hub/claude-review/reports/` 的複查 run、錄影與逐格截圖、算圖／預覽暫存、QA 一次性截圖、舊的中間版本，以及 `<遊戲>/qa*`、`review-*`、`revision-*` 這類每輪 QA 資料夾、`dist/` 的試玩／影片建置、`_upload_backups/` 每次打包前的 `<Game>-stage-*.tgz`。
+- 做法：作業做完、新結果驗收後，**同一輪**刪掉被取代的舊產物，不等硬碟滿、不另外問 Stone。複查 run 只留 `qc-hub/claude-review/pipeline-state.json` 引用的那一份（驗收證據；A16、`hub-accept` 要用）和正在修的遊戲最新一份。自己的暫存（scratchpad、錄影逐格）當輪就清。
+- 各類留幾份（12-14 清過一輪的標準）：QA／review 資料夾留每款**最新一輪**；`dist/` 每款留最新的試玩版（Tunnel Teller 另留當前版號與高畫質版）；`_upload_backups/` 的 `stage-*.tgz` 只留每款最新一份。文件裡提到的舊資料夾名不算被引用，刪了也不用改文件。
+- 不刪：任何被引用的驗收證據、上傳包本身、`_upload_backups` 裡「改之前」的回滾備份（尤其已上線遊戲的 LUT／前端備份）、遊戲來源與 `art/` 交件原圖、別款或別人的檔案；已上線遊戲的證據。程式正在跑的 App 快取不碰。拿不準是不是被取代，先查引用再刪；還是拿不準就問。刪之前用 `du` 量大小，刪完回報釋出多少。
+- **綁在複查器的錄影是驗收證據，不能放在會被清的暫存資料夾**（2026-12-17 Hard Time）：`qc-hub/claude-review/pipeline-media/<遊戲>.json` 綁的錄影原本在根目錄 `qa-1207-static-hardtime/cast/`，那個資料夾 12-13 之後被當每輪 QA 清掉，ship.sh 開頭的複查閘門就停在「角色驗收缺少來源」，只能重做錄影、重新 bind-media、重跑 API 複查。清 `qa*` 這類資料夾前先查 `pipeline-media/*.json` 有沒有指到裡面；新綁的錄影一律放在 app 自己的 `design/qa/` 底下（Hard Time 現在在 `wp/apps/HardTime/design/qa/cast_evidence_1217/`，`make_evidence.py` 可重做）。
+- **逐幀即時擺的人物（castLive），複查器自己算不出來**（12-25 Hairpin v26）：它只會重算骨架片段，看不到遊戲裡真正播的畫面。要在開發版把全部骨架片段＋每套動作錄成一支影片（`new-games/hairpin-heat/review-1225/tools/record.sh`），`bind-media` 綁上去，並在 `qc-hub/claude-review/config.json` 該遊戲加 `pipeline_media: [{"path":"static/assets/castLive"}]`，資料一改就會要求重錄。複查 0 項不等於沒問題：它看的是縮小的影格，換圖那一兩格的袖口與前臂要自己放大看（B22）。
+- 刪完檔案空間沒回來時，查 `tmutil listlocalsnapshots /System/Volumes/Data`：Time Machine 本機快照會抓著剛刪的檔案（12-14 就吃掉 30 GB）；刪快照要先問 Stone。
+- 新增會大量寫檔的流程時，同輪把清理接在流程最後。複查器已接好（2026-12-14）：`pipeline.py after-render` 查完就自動刪同遊戲更舊的 run，手動用 `pipeline.py prune [--dry-run]`，說明在 `qc-hub/claude-review/README.md`。
 
 ## 要 Stone 決定的事一律附示意圖（2026-11-11，Wild Alchemy）
 

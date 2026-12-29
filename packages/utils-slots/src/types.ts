@@ -67,6 +67,41 @@ export type SpinningReelSpinOptions = {
 	 * exactly as before.
 	 */
 	reelStaggerInTurbo?: boolean;
+	/**
+	 * Reel FX v1 (Silver Ricochet, wp/tools/reel-fx-v1): start the reel by
+	 * ramping its SPEED from 0 to `reelSpinSpeed` with back.in(`back`) over
+	 * `durationMs`, instead of the fixed-distance backIn slide. back.in dips below
+	 * zero first, so the reel pulls up about 0.23 of a cell before it drops -
+	 * the kick-up comes out of the curve, nothing separate to tune.
+	 *
+	 * Optional: unset keeps the original first slide exactly.
+	 */
+	reelStartRamp?: { durationMs: number; back?: number };
+	/**
+	 * Reel FX v1: land each reel on a time table instead of accumulated padding.
+	 * Reel i lands `firstMs + gapMs * i` after spin() (the result arriving), as
+	 * near as whole padding symbols allow (one symbol = one cell of travel).
+	 * Anticipated reels keep the padding rule, and every reel after one still
+	 * lands at least `gapMs` after the reel before it.
+	 *
+	 * Optional: unset keeps the padding-based stagger exactly.
+	 */
+	reelStopSchedule?: { firstMs: number; gapMs: number };
+	/**
+	 * Reel FX v1: the landing. The reel keeps its spin speed through the stop
+	 * and decelerates evenly so that it is `size` cells past rest after `outMs` -
+	 * at spin speed that means it first shoots well past (about 1.26 cells on
+	 * Silver Ricochet) and is pulled back - then returns to rest over `returnMs`
+	 * with backOut. Replaces the bounceSize placement + sineOut bounce-back, and
+	 * puts the symbols into 'land' between the two halves (unless landOnImpact
+	 * already did it at the impact).
+	 *
+	 * Needs buffer symbols above the window and a mask: the overshoot shows the
+	 * symbol above the top row for a few frames.
+	 *
+	 * Optional: unset keeps the original bounce exactly.
+	 */
+	reelLandOvershoot?: { size: number; outMs: number; returnMs: number };
 };
 
 export type CascadingReelSpinOptions = {
@@ -124,7 +159,19 @@ type ReelCreateOptions<TRawSymbol extends object, TSymbolState extends string> =
 export type SpinningReelCreateOptions<
 	TRawSymbol extends object,
 	TSymbolState extends string,
-> = ReelCreateOptions<TRawSymbol, TSymbolState>;
+> = ReelCreateOptions<TRawSymbol, TSymbolState> & {
+	/**
+	 * Opt-in (12-13, from Hairpin Heat review-1211): for a game whose BoardBase keys its symbol list by
+	 * `reelSymbol.id`. Each strip exchange during a spin then keeps the cells on screen mounted instead of
+	 * tearing their symbol subtrees down and mounting them again (the long frame as the reels reach full speed).
+	 * That needs the new strip and its position in ONE synchronous step, and a stopped board gets fresh ids
+	 * when it goes back into motion. Omit it and the reel behaves exactly as before; turning it on without
+	 * keying BoardBase changes nothing either.
+	 */
+	keepCellsMounted?: boolean;
+	/** Time the main stop callback to the lowest point of the overshoot. */
+	heavyLanding?: () => boolean;
+};
 
 export type CascadingReelCreateOptions<
 	TRawSymbol extends object,

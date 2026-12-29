@@ -6,7 +6,8 @@
 	import { EnablePixiExtension } from 'components-pixi';
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
-	import { App, Container, Sprite, Text, REM } from 'pixi-svelte';
+	import { App, Container, Sprite, Text, REM, anchorToPivot } from 'pixi-svelte';
+	import { BREATH_AMPLITUDE, breathScale, frameFlashAlpha, sprayBoardScale, sprayColumnAlpha, sprayPushScale, sprayReelImpacts, spraySpinElapsed } from 'utils-slots';
 	import { stateModal, stateReplay, stateUi } from 'state-shared';
 
 	import { UiGameName } from 'components-ui-pixi';
@@ -15,6 +16,8 @@
 	import { GameVersion } from 'components-ui-html';
 	import Modals from './ui/Modals.svelte';
 	import ReplayIntro from './ui/ReplayIntro.svelte';
+	import InmatePick from './ui/InmatePick.svelte';
+	import { stateInmatePick } from '../game/inmatePick.svelte';
 
 	import { getContext } from '../game/context';
 	// side-effect import: paints the shared bet bar in the jungle palette
@@ -28,6 +31,9 @@
 	import LoadingScreen from './LoadingScreen.svelte';
 	import BoardFrame from './BoardFrame.svelte';
 	import Board from './Board.svelte';
+	import BoardContainer from './BoardContainer.svelte';
+	import SpinBoardLight from './SpinBoardLight.svelte';
+	import { BOARD_DIMENSIONS, BOARD_SIZES, SPIN_LIGHT_COLOR } from '../game/constants';
 	import ReelDust from './ReelDust.svelte';
 	import EntryReveal from './EntryReveal.svelte';
 	import ScatterBurst from './ScatterBurst.svelte';
@@ -40,31 +46,19 @@
 	import FreeSpinCounter from './FreeSpinCounter.svelte';
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
 	import Transition from './Transition.svelte';
-	import { castTopStd, cornerLogoScale, nameHitsHousing, portraitBand, portraitLogoBox } from '../game/cornerLogo';
+	import { nameHitsHousing, portraitBand, portraitLogoBox } from '../game/cornerLogo';
+	import { CORNER_LOGO, LOGO_INK, cornerLogoFit } from '../game/logoArt';
 	import { stateGame } from '../game/stateGame.svelte';
 
 	const context = getContext();
 
-	// The corner logo yields to the housing and the prisoner's head in a small
-	// popout (game/cornerLogo.ts). hardTimeBrand/logo.png ink: 20%–80% across, down
-	// to 74%; the snippet nudges it REM*2.4 right. Cast.svelte: figure top at 0.11.
-	const CORNER_LOGO = {
-		width: REM * 15,
-		height: REM * 15 * (520 / 1200),
-		offsetX: REM * 2.4,
-		inkLeft: 0.2,
-		inkBottom: 0.744,
-	};
-	const logoScale = $derived(
-		cornerLogoScale(context, CORNER_LOGO, stateGame.featureSplashShow ? null : castTopStd(context, 0.11)),
-	);
-	// "13:42 HARD TIME" ends ~235px in
+	// the corner logo's size and how it yields: game/logoArt.ts
+	const logoScale = $derived(cornerLogoFit(context));
+	// "13:42 RAP SHEET" ends ~235px in
 	// Portrait: the strip above the housing holds the logo (left) and the prisoner's
 	// upper body (right, Cast.svelte). The corner logo and the typed name stand
 	// down there — the strip's logo carries the title, the clock stays.
 	const portrait = $derived(portraitBand(context));
-	// hardTimeBrand/logo.png ink, fractions of its 1200×520 canvas
-	const LOGO_INK = { left: 0.2, top: 0, right: 0.801, bottom: 0.744 };
 	const hideName = $derived(nameHitsHousing(context, 235) || portrait !== null);
 
 	// soft depth-of-field on the jungle scene so the reels read as the subject
@@ -73,6 +67,22 @@
 	const backgroundBlur = $derived(context.stateLayoutDerived.canvasSizes().width < 600 ? mobileBlur : desktopBlur);
 
 	onMount(() => (context.stateLayout.showLoadingScreen = true));
+
+	// Reel FX v1 (SPEC「轉輪效果第一版要怎麼接」): on the press the board breathes (x1.006 for 300 ms) and the scene
+	// pushes in (x1.035, turbo x1.02, ~660 ms), both about the board's centre. The board pivot is in MainContainer
+	// coordinates; the scene's is the same point on the canvas.
+	const spinBoard = $derived(context.stateGameDerived.boardLayout());
+	const spinCamera = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout();
+		const pivot = anchorToPivot({ anchor: main.anchor, sizes: { width: main.width, height: main.height } });
+		return {
+			x: main.x + (spinBoard.x - pivot.x) * main.scale,
+			y: main.y + (spinBoard.y - pivot.y) * main.scale,
+		};
+	});
+	const lightColor = SPIN_LIGHT_COLOR;
+	// the logo takes the press harder than the board (x1.035 over 300 ms), about its own centre
+	const logoBreath = $derived(breathScale(spraySpinElapsed(), BREATH_AMPLITUDE.logo));
 
 	context.eventEmitter.subscribeOnMount({
 		buyBonusConfirm: () => {
@@ -87,8 +97,10 @@
 	<EnableGameActor />
 	<EnablePixiExtension />
 
-	<Container filters={backgroundBlur}>
-		<Background />
+	<Container x={spinCamera.x} y={spinCamera.y} pivot={spinCamera} scale={sprayPushScale()}>
+		<Container filters={backgroundBlur}>
+			<Background />
+		</Container>
 	</Container>
 	<!-- corner vignette seats the blurred scene behind the board -->
 	<Sprite
@@ -114,31 +126,47 @@
 		<Cast />
 
 		<MainContainer>
-			<BoardFrame />
+			<Container x={spinBoard.x} y={spinBoard.y} pivot={{ x: spinBoard.x, y: spinBoard.y }} scale={sprayBoardScale()}>
+				<BoardFrame />
+			</Container>
 		</MainContainer>
 
 		<!-- Portrait: the logo in the strip's left half. A running feature's
 		     counter takes that slot (FreeSpinCounter.svelte), so it stands down. -->
 		{#if portrait && !stateUi.freeSpinCounterShow}
 			{@const logo = portraitLogoBox(portrait, LOGO_INK)}
-			<Sprite key="hmLogo" anchor={0.5} x={logo.x} y={logo.y} width={logo.width} height={logo.height} />
+			<Sprite key="hmLogo" anchor={0.5} x={logo.x} y={logo.y} width={logo.width * logoBreath} height={logo.height * logoBreath} />
 		{/if}
 
 		<MainContainer label="ht-board">
-			<Board />
-			<ReelDust />
-			<WildColumns />
-			<Searchlights />
-			<Anticipations />
-			<ScatterBurst />
-			<WinLines />
+			<Container x={spinBoard.x} y={spinBoard.y} pivot={{ x: spinBoard.x, y: spinBoard.y }} scale={sprayBoardScale()}>
+				<Board />
+				<BoardContainer>
+					<SpinBoardLight
+						width={BOARD_SIZES.width}
+						height={BOARD_SIZES.height}
+						columns={BOARD_DIMENSIONS.x}
+						color={lightColor}
+						impacts={sprayReelImpacts()}
+						elapsed={spraySpinElapsed()}
+						flashAlpha={frameFlashAlpha(spraySpinElapsed())}
+						columnAlpha={sprayColumnAlpha}
+					/>
+				</BoardContainer>
+				<ReelDust />
+				<WildColumns />
+				<Searchlights />
+				<Anticipations />
+				<ScatterBurst />
+				<WinLines />
+			</Container>
 		</MainContainer>
 
 		<EntryReveal />
 
 		<HardTimeUI>
 			{#snippet gameName()}
-				<UiGameName name={hideName ? '' : 'HARD TIME'} />
+				<UiGameName name={hideName ? '' : 'RAP SHEET'} />
 			{/snippet}
 			{#snippet logo()}
 				<!--
@@ -162,12 +190,17 @@
 					<!-- ink is only the middle 60% of the 1200×520 canvas, so draw it wider
 					     than Capo's full-bleed logo to land the letters at the same size -->
 					{#if logoScale > 0 && !portrait}
+						<!-- anchored at its centre (same rest position as the old top-right anchor) so the press breath
+						     grows it in place -->
+						{@const lw = CORNER_LOGO.width * logoScale}
+						{@const lh = CORNER_LOGO.height * logoScale}
 						<Sprite
 							key="hmLogo"
-							anchor={{ x: 1, y: 0 }}
-							x={CORNER_LOGO.offsetX * logoScale}
-							width={CORNER_LOGO.width * logoScale}
-							height={CORNER_LOGO.height * logoScale}
+							anchor={0.5}
+							x={CORNER_LOGO.offsetX * logoScale - lw / 2}
+							y={lh / 2}
+							width={lw * logoBreath}
+							height={lh * logoBreath}
 						/>
 					{/if}
 				{/if}
@@ -189,6 +222,10 @@
 			stateReplay.startRequested = true;
 		}}
 	/>
+{/if}
+
+{#if stateInmatePick.open && !context.stateLayout.showLoadingScreen && stateModal.modal?.name !== 'error'}
+	<InmatePick />
 {/if}
 
 <Modals>

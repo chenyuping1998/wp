@@ -1,0 +1,118 @@
+{
+ "frames": 98,
+ "step": 1,
+ "layers": {
+  "arm_front_punch": {
+   "hidden_px": 59672,
+   "exposed_px": 57916,
+   "hole_px": 80,
+   "first": "punch@0.36",
+   "max_frames": 9
+  },
+  "leg_front_upper": {
+   "hidden_px": 32824,
+   "exposed_px": 4648,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "fist_front": {
+   "hidden_px": 24,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 88
+  },
+  "fist_back": {
+   "hidden_px": 136,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "leg_front_lower": {
+   "hidden_px": 4,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 96
+  },
+  "arm_front_lower": {
+   "hidden_px": 2224,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 88
+  },
+  "arm_back_lower": {
+   "hidden_px": 2848,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "head": {
+   "hidden_px": 8,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 96
+  },
+  "leg_back_lower": {
+   "hidden_px": 16,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 97
+  },
+  "torso": {
+   "hidden_px": 36640,
+   "exposed_px": 3164,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "neck": {
+   "hidden_px": 12540,
+   "exposed_px": 2808,
+   "hole_px": 52,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "arm_front_half": {
+   "hidden_px": 61168,
+   "exposed_px": 58508,
+   "hole_px": 84,
+   "first": "punch@0.72",
+   "max_frames": 1
+  },
+  "arm_front_upper": {
+   "hidden_px": 14168,
+   "exposed_px": 4240,
+   "hole_px": 100,
+   "first": "idle@0.00",
+   "max_frames": 88
+  },
+  "pelvis": {
+   "hidden_px": 2256,
+   "exposed_px": 0,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "arm_back_upper": {
+   "hidden_px": 15364,
+   "exposed_px": 844,
+   "hole_px": 0,
+   "first": "idle@0.00",
+   "max_frames": 98
+  },
+  "leg_back_upper": {
+   "hidden_px": 32428,
+   "exposed_px": 3028,
+   "hole_px": 52,
+   "first": "idle@0.00",
+   "max_frames": 98
+  }
+ }
+}

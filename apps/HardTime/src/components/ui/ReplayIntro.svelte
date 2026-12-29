@@ -5,6 +5,8 @@
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
 	import { HARD_TIME_BET_MODE_META } from '../../game/betModeMeta';
+	import { gameText } from '../../game/i18nText';
+	import { INMATE_SPECS } from '../../game/inmates';
 	import { FEATURE_TIERS } from '../../game/featureTiers';
 
 	// Replay start card.
@@ -30,21 +32,35 @@
 
 	const social = stateUrlDerived.social();
 
-	const L = {
-		badge: 'REPLAY',
-		title: social ? 'Play Replay' : 'Bet Replay',
-		mode: 'Mode',
-		baseBet: social ? 'Base Play' : 'Base Bet',
-		costMultiplier: social ? 'Feature Multiplier' : 'Cost Multiplier',
-		// "Total Play Cost" would still carry the restricted word "cost"
-		totalCost: social ? 'Total Play Amount' : 'Total Bet Cost',
-		payoutMultiplier: social ? 'Final Multiplier' : 'Payout Multiplier',
-		totalWin: 'Total Win',
-		start: 'Start Replay',
-		foot: social
-			? 'This is a replay of a previous round. No plays will be placed.'
-			: 'This is a replay of a previous bet round. No bets will be placed.',
-	};
+	// Engine self-check [172]: the replay applies ?lang=. Social play stays English
+	// (platform rule) with its own wording; everything else reads gameText
+	// (texts ported from Pickle Panic 2026-12-07).
+	const L = social
+		? {
+				badge: 'REPLAY',
+				title: 'Play Replay',
+				mode: 'Mode',
+				baseBet: 'Base Play',
+				costMultiplier: 'Feature Multiplier',
+				// "Total Play Cost" would still carry the restricted word "cost"
+				totalCost: 'Total Play Amount',
+				payoutMultiplier: 'Final Multiplier',
+				totalWin: 'Total Win',
+				start: 'Start Replay',
+				foot: 'This is a replay of a previous round. No plays will be placed.',
+			}
+		: {
+				badge: gameText('replayBadge'),
+				title: gameText('replayTitle'),
+				mode: gameText('replayMode'),
+				baseBet: gameText('replayBaseBet'),
+				costMultiplier: gameText('replayCostMult'),
+				totalCost: gameText('replayTotalCost'),
+				payoutMultiplier: gameText('replayPayoutMult'),
+				totalWin: gameText('replayTotalWin'),
+				start: gameText('replayStart'),
+				foot: gameText('replayFoot'),
+			};
 
 	// The mode label has to read the way the game itself names the mode. The raw
 	// key ("BONUS_HITS") and the buy-card caption ("BUY 500×") are both wrong here
@@ -55,7 +71,8 @@
 	// after the tiers became Soldier / Capo / The Don everywhere else, which is
 	// exactly what a third handwritten list of the same three names gets you.
 	const MODE_LABELS: Record<string, string> = {
-		BASE: 'Base Game',
+		// the three base modes read as their inmate, the name on his card
+		...Object.fromEntries(INMATE_SPECS.map((spec) => [spec.mode, spec.name])),
 		...Object.fromEntries(FEATURE_TIERS.map((tier) => [tier.mode, tier.title])),
 	};
 

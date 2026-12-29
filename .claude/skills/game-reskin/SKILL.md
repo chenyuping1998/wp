@@ -15,7 +15,8 @@ description: >-
 | Stone 說過「以後都要」的固定規則（角色、符號、UI、數字、分工、打包、上傳、用語） | `references/house-rules.md` |
 | 生圖需求單怎麼寫、收圖當天怎麼驗、拆層補底規則 | `references/art-request-rules.md` |
 | 這台 Mac 的環境坑（工作樹、隱藏窗格降速與 headless Chrome、記憶體、排程、stakecli） | `references/tooling-pitfalls.md` |
-| 打包前、上傳前的一鍵檢查 | `scripts/preflight.py <app> --upload upload/<Game>` |
+| 角色交件、改動作／手圖、上傳前的一鍵檢查 | `scripts/cast_gate.py <app> [--baseline <上一發布版>]`（角色驗收一條龍：手部姿勢 MG＋FG → 換圖姿勢 A17 → 輪廓比對上一發布版 → 每 0.12 秒逐格表 → 有設定的拆層工具（接縫／浮動碎片／母圖）→ Claude 複查紀錄 A16；背景跑、沒變就沿用、原尺寸總覽、`design/qa/cast/SUMMARY.md`；設定 `design/cast_gate.json`；house-rules G6b） |
+| 打包前、上傳前的一鍵檢查 | `scripts/verify_package.py <app> --upload upload/<Game> [--ship]`（手機記憶體→下注列→按鈕反應→打包版截圖→preflight，背景跑、沒變就沿用、截圖拼原尺寸總覽；`references/packaging.md` §7b）；只要靜態檢查時 `scripts/preflight.py <app> --upload upload/<Game>` |
 | skill 副本有沒有過期、共用段落有沒有走鐘 | `scripts/skills_doctor.py` |
 
 ### 動工前（每次接手都做）
@@ -59,11 +60,11 @@ description: >-
 | 1 Scaffold（step 1） | 複製 app 與 math、改名、開得起來；列**繼承清單** | 清單逐項標「換／留／刪」：動作表、音效、字型、loader、favicon、rig、符號顯示比例常數、色票、文案、`ship.sh`、每一支 `design/check_*`（讀的是誰的資料）。`ship.sh` 與閘門已改成這款的 |
 | 2 數學（step 2） | 預檢 → 模擬 → 最佳化 → 驗 | 跑之前：`math-retarget.md`「跑之前的預檢」。跑之後：RTP 在帶內且遞增、新做或重跑的數學主遊戲標準差 20–50（house-rules A8）、每個模式到得了最高贏分、自己的機制對 books 斷言、事件對帳、`stakecli compliance` 0 FAIL |
 | 3 畫風與需求單（step 3） | style frame → §0 → 需求單 | Stone 點頭的 style frame；需求單過 `art-request-rules.md` §2–§4；全身定稿圖點頭後才拆層 |
-| 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 → 重新渲染後自動 Claude API 複查 | `art-request-rules.md` §5 的順序走完；B18b 當前版本報告與逐項確認納入驗收；零可見缺陷；全部動作逐格看過 |
+| 4 收圖與角色 | 收圖當天驗收 → 拆層 → rig → 動作 → 重新渲染後自動 Claude API 複查 → `scripts/cast_gate.py <app>` | `art-request-rules.md` §5 的順序走完；B18b 當前版本報告與逐項確認納入驗收；`cast_gate.py` 0 FAIL、沒有「未涵蓋／未跑」（有就照 SUMMARY 的人工替代做完），「要看」的總覽逐張看過；零可見缺陷；全部動作逐格看過 |
 | 5 前端（step 4、4b、5） | 換皮、表現、音效、UI、多語 | 繼承清單清零；每個符號有待機表演、背景有東西在動；每個期待點的表演做完且分級，比一般中獎明顯一級（house-rules A6）；`check_review_tags.py` 0 FAIL。**這一步結束就跑檢查，不是等到送審前** |
 | 6 整合驗收（step 6） | 實機逐尺寸逐狀態 | 下面的驗收矩陣；官方 self-check；文案對 books。**第一次 publish 之前就要跑過**（相撲猴發了 11 版才第一次跑，當天被打 5.3） |
-| 7 商店圖（step 7、7b、7c） | 縮圖三個檔＋封面兩層；**network 遊戲另做媒體素材包**（house-rules G8） | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖 FG 只有一個角色**（封面可以兩隻）；network 遊戲 `media/` 齊全（preflight B12） |
-| 8 打包（step 8） | `ship.sh` → `preflight.py` | preflight 0 FAIL、WARN 逐條說明（含 B11 包大小）；README 寫平台狀態與**發行範圍**。退件會鎖 3 天、下一輪換評審（house-rules G6a），不送半修的版本 |
+| 7 商店圖（step 7、7b、7c） | 縮圖三個檔＋封面兩層；**network 遊戲另做媒體素材包**（house-rules G8） | `check_thumbnail.py` 過；200 px 合成看得出主題；**縮圖和封面的 FG 都只有一個角色**，其他人物圖放 Media 區（G1b）；network 遊戲 `media/` 齊全（preflight B12） |
+| 8 打包（step 8） | `verify_package.py --ship`（＝`ship.sh` → `phone_memory_probe.py` → `bar_audit.mjs` → `ui_feedback.py` → `package_ui_shots.mjs` → `preflight.py`，一次一個、背景跑、結束通知；包和量測程式都沒變的步驟沿用上次結果，house-rules G6b） | preflight 0 FAIL、WARN 逐條說明（含 B11 包大小、**B16 舊 iPhone 記憶體**：上傳包量過、五張截圖看過，house-rules G10；**B17 下注列字級**：BALANCE／WIN／BET／BUY 量過門檻、WIN 常駐，house-rules D10）；README 寫平台狀態與**發行範圍**。退件會鎖 3 天、下一輪換評審（house-rules G6a），不送半修的版本 |
 | 9 上傳與發布 | stakecli（`stake-engine-slot`） | 每一步都有 Stone 當下的同意；回報版本、商店圖換了沒、審核單開著沒；network 遊戲回報 Media 分頁的素材包傳了沒（stakecli 不傳，Stone 手動） |
 | 9b X 宣傳（送審那包定了就做；house-rules G9） | `docs/x-posts/<Game>/`：英文貼文＋期待點影片＋總覽 | 影片錄自發布版前端＋發布版數學的真 book（`scripts/promo/`）；文案 ≤280 字元、18+ 結尾、機制句對規則頁；preflight B13 不缺、影片不比前端舊；核准當天交給 Stone 發 |
 | 10 收尾 | HANDOFF、memory、關掉自己開的 server | 這款學到的通則已寫回 skill |
@@ -71,9 +72,12 @@ description: >-
 ### 驗收矩陣（step 6 用；套範本、換框、換角色、換下注列之後也要重跑）
 
 - **尺寸**：1440×900、16:10（1280×800）、4:3（1024×768）、直式 390×844 與 425×812、320×568、pop-out S（400×225）與 L（800×450）。
-- **狀態**：loading、開場卡、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、每個期待點的每一級（真 book，和一般中獎並排錄）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
-- **每格看什麼**：角色面向盤面、不壓盤面與框、不被背景吃掉；數字在乾淨底上且每一階讀得到；字在底板裡置中；控制項沒壓到道具或角色；沒有來源遊戲的字、圖、顏色；hover 會亮不反灰；文字（不只數字）不橫跨角色；直式角色不裁在膝蓋。
+- **狀態**：loading、開場卡（按繼續前，吊牌整個在畫面內）、待機 10 秒、轉動、小獎、大獎每一級（強制一局 ≥25× 與一局最高級的真 book）、每個期待點的每一級（真 book，和一般中獎並排錄）、FG 開場到結束、重觸發、購買選單與確認、自動轉面板、選單、規則頁、pay table、餘額不足、重播。
+- **並排對照**（A38，12-27 Here Be Snails 退件）：同一種玩法的過審款和這一款各錄一局普通小獎，0.25 倍速並排看，差別逐條寫「改」或「不改，理由」。閘門全過也要做，那一版就是全過被退。
+- **每格看什麼**：角色面向盤面、不壓盤面與框、不被背景吃掉；數字在乾淨底上且每一階讀得到；字在底板裡置中；控制項沒壓到道具或角色；沒有來源遊戲的字、圖、顏色；hover 會亮不反灰；**turbo 每一階、自動轉開著整個鈕面換色，滑鼠停在上面也看得出；BUY BONUS 牌從背景跳出來；押注加減在音樂放著時每一下都聽得到；INFO、PAYTABLE、SETTINGS 是同一套面板（house-rules D12–D15，Stone 12-26「不可以再犯」）**；文字（不只數字）不橫跨角色；直式角色不裁在膝蓋。
 - **怎麼看**：隱藏的窗格量到的時間不能用；用獨立 headless Chrome（`tooling-pitfalls.md`）。AA 等級的細線以遊戲裡的畫面為準，不以離線預覽為準。
+- **用什麼拍**（2026-12-15）：`scripts/play_matrix.mjs` 在上傳包、深層路徑、真 book 上照這張矩陣錄影截圖（每款的狀態與局寫在 `<app>/design/play_matrix.json`；一鍵驗包 `--only …,matrix` 會排隊、沒變就沿用）。慢動作逐格（0.25×、每 33 ms 遊戲時間）和即時錄影兩種，時間軸照舊腳本原值。不要再每款複製 `film.mjs` 之類的腳本（packaging.md §7c）。
+- **打包版那一輪**（house-rules D9，Tunnel Teller 12-06）：開場頁、購買、購買確認、下注選單、自動轉、設定、付費表、規則、重播卡，用 `scripts/package_ui_shots.mjs` 在深層子路徑開**上傳包**截 1000×452／1440×900／390×844 逐張看；preflight B15 擋跳出上傳包的相對網址。開發版和本機根目錄的打包版都看不到這類問題。
 
 ### 修任何一個問題時
 
@@ -582,7 +586,15 @@ are easiest to leave in by accident. Match the NEW theme in:
     collector) gets one 8-drawing act: drawings 1 and 8 are the resting art, 2–7
     are generated; 8 is enough, no in-betweens. It plays as the settled-board
     act, during a win, and when a feature symbol lands; the ambient loop stays
-    procedural. Low symbols keep procedural acts. Order the drawings in the FIRST
+    procedural. Low symbols keep procedural acts.
+  - **The board stays calm (house-rules C7, Stone 2026-12-14, Hairpin Heat:
+    「盤面圖騰太亂了 小圖騰可以不用那麼動那麼醒目 … 學學bounty」).** Cells are flat
+    painted panels with one thin ink line (no chrome rims, screws, patterns); premium
+    cells may each carry one muted colour, low cells are the board's dark colour. Low
+    symbols are bare hand-drawn letters (no plate, sign or badge), about 55 % of the
+    cell height, one step less saturated than the premiums, and their idle is Bounty
+    Blade's amount applied to the letter itself. preflight A22 measures the low symbol
+    files. Order the drawings in the FIRST
     art batch. How: `references/frame-animation.md` 「圖騰也可以用」; reference
     implementation Bounty Blade `src/game/symbolFrameAct.ts` + `SymbolArt.svelte`
     (front v12); `check_symbol_idle.mjs` accepts `frames: true`.
@@ -798,6 +810,8 @@ step 4 的長段落講「怎麼做」；這張表是做完前端時逐條打勾�
 - **盤面夠大**：換下注列或開新遊戲後，量各比例下盤面佔可用高度幾成，先給 Stone 看對照（催眠猴、Dragon Tide 都被說「盤面有點小」，各放大 17–42%）。改了盤面縮放就 grep 所有讀盤面座標的元件（開場蓋板、轉場、讀數、角色夾限），含開場第一幀截圖。
 - **角色面向盤面、身體與表演都不壓盤面與框**（`house-rules.md` B5、B6）。朝向只在遊戲截圖裡看臉判斷。
 - **音效是一條獨立的工作**，不是沿用來源：列「每個 book 事件與 UI 動作 → 音效」的表，來源沒有的機制要新做；音檔與 sprite 不可和任何姊妹作位元組相同（`check_capo_win_audio.py` 的 SIBLINGS 檢查複製進新遊戲的 build）；BGM 是真的音樂（Static Shift 兩條 BGM 是 0.65 秒的四音循環，出貨了 7 版才發現）、每個 cue 不是同一個音移調；大獎音效每級更長（用變調做高一級會變短）；音樂和 100 KB 以上的音效都用 m4a，不用 WAV（相撲猴 11-26：56 個 WAV 共 19 MB，第一次轉之前就全部下載；改成 m4a 後只剩 1.6 MB，起音也一樣），只有很短的點擊聲留 WAV（`references/packaging.md` §6c）。Stone 說「停輪音效」是指停輪瞬間的所有聲音。新音效要給 Stone 試聽檔，沒聽過不算驗收。
+- **按鈕要有反應**（house-rules D12–D14，Stone 12-26 一次點了三個）：turbo 每一階整面換色、BUY BONUS 牌用強調色、押注加減的聲音不可和背景音樂同音色又比它小聲。`scripts/ui_feedback.py` 量，preflight B23 擋。
+- **INFO、PAYTABLE 和 SETTINGS 用同一張卡**（D15）：範本的 INFO、PAYTABLE 是深色整頁，只換設定那張就會變成兩種風格（Here Be Snails、Sold to the Swan）。preflight B24 擋。
 - **規則頁和 pay table 也是美術範圍**：主題卡片版型、實際符號圖、主題字型、每個機制配圖。純文字會被標「poor info tab」（Deadwood 09-26）。操作說明用實際的按鈕圖。
 - **新增任何玩家看得到的字，16 個語言同時補**；pixi 文字的中日韓要 `breakWords: true`；用最長的語言（德文）截選單、按鈕、規則頁看有沒有溢出；字型查有沒有那些字（缺的符號如 ∞ 直接畫向量，不用位移補）。Static Shift 的 intro、下注列、轉場字只有英文，補了三輪。
 - **重寫符號動作不可比原本小**：重寫前後列每個符號的峰值角度、位移、縮放對照（Deadwood 把中獎彈跳 1.45 改成 1.16，Poor animations ×1 變 ×2）。抄姊妹作的動畫數值前先看那個版本的審核結果，被打過 Poor animations 的版本不能當範本。
@@ -1081,7 +1095,7 @@ Treat those layers literally. **FG contains only the main character or single
 theme hero cutout — exactly ONE character, never the MG+FG pair** (Stone,
 2026-11-10: Dragon Tide's first thumbnail had the Dragon King and the Dragon
 Princess side by side and was sent back — 「規定是只能一隻」). The two-cast rule
-is for the game itself and the cover; the square thumbnail shows one. Default
+is for the game itself; the square thumbnail and the cover each show one. Default
 to the MG lead. If the only delivered store art paints the pair touching, do
 not cut them apart (that chord-cuts robes, ribbons, limbs): build the thumbnail
 FG from that character's approved full-body master instead (Dragon Tide
@@ -1125,8 +1139,8 @@ reaching it. Record the measurements in the art status or handoff.
 
 Separate from the thumbnail: the wide banner on the game's Stake Engine page.
 Every game ships one — 1920×1080 as BG + FG layers (like the thumbnail),
-top-right and bottom-left kept clear for the page's overlays. The cover may show
-both cast; the one-character limit is the thumbnail's (step 7). See `references/packaging.md` §6b.
+top-right and bottom-left kept clear for the page's overlays. The cover shows
+exactly ONE character too, and no title (Stone 2026-12-23, house-rules G1b); the other characters' art goes to the game's Media tab. See `references/packaging.md` §6b.
 
 The thumbnail's brightness rules apply to the cover too, and the cover is where
 they were missed: built from a night in-game plate and then "knocked back toward
@@ -1186,11 +1200,13 @@ what the user wants every time, so don't reinvent the format:
   `(FG)` / `(BB)` parenthetical tags on the headers — the header word alone.
 - **Sectioned, in this order**, each header on its own line with a blank line
   under it: `Base Game` → the standalone signature mechanic if it has one
-  (e.g. `The Big Score`) → `Free Spins` → `Buy Bonus` → `RTP & Max Win`.
+  (e.g. `The Big Score`) → `Free Spins` → `Buy Bonus`. **No `RTP & Max Win`
+  section and no RTP or max-win figure anywhere in it** (Stone 2026-12-21:
+  「以後送審描述不用寫 RTP 跟 MAX WIN」; house-rules G11). Older
+  `SUBMISSION_TEXT.md` files still carry that section: do not copy it.
 - **Every number matches the shipped config** — grid size, paylines, each
   multiplier range and cap, spins per tier, scatter counts, retrigger table,
-  buy costs, the full RTP spread (base %  → top-mode %, and the spread
-  figure), Max Win cap. Pull these from `game_config.py` / the optimizer
+  buy costs. Pull these from `game_config.py` / the optimizer
   output, not from memory.
 - **Every CLAIM is checked against the published books, not just the
   numbers.** The config says what *can* happen; the books say what the player
@@ -1216,8 +1232,8 @@ what the user wants every time, so don't reinvent the format:
      covers.
 - **Register:** flat and factual, one paragraph per section, present
   tense, no marketing adjectives.
-- **Length is a hard limit: ~150–190 words total, always** — whether or not
-  the user supplied a reference. The five sections above are the WHOLE
+- **Length is a hard limit: at most ~190 words total, always** — whether or not
+  the user supplied a reference. The sections above are the WHOLE
   deliverable: no "Worth noting for review" appendix, no symbol list, no
   social/replay/controls/fonts/turbo notes, no per-mode hit odds, no QA
   claims. Hard Time's first draft (2026-09-15) ran ~900 words with all of
@@ -1242,10 +1258,6 @@ Three tiers of free spins — Lookout (3 Scatters), Muscle (4 Scatters), and Kin
 Buy Bonus
 
 Every tier can also be entered directly via Buy Bonus at 100×, 500×, or 1000× the bet.
-
-RTP & Max Win
-
-RTP ranges from 96.01% (base) to 96.05% (Kingpin buy mode), with a spread of 0.04% across all four modes. Max Win is capped at 20,000× total bet in every mode.
 ```
 
 ## Cross-cutting principles

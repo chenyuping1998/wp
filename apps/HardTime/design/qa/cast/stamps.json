@@ -1,0 +1,88 @@
+{
+ "limb:digger": {
+  "key": {
+   "files": {
+    "skeleton": "bad17c2f9ed979208664aa214bb018a79238230f97aa7cee610fcb6251d1a9bb",
+    "atlas": "88832a2ba19461c941358e18da6c19627c3f46607b6b8556a90b29f9c95e178c",
+    "texture": "9ff28c6150db877b823250776447b2bf1f7a522e57cd06b177ce104775571bdc",
+    "images": null,
+    "prefix": "",
+    "core": "b9ae0c101868bb7f41d264254699d5b9fff5cc75e69037274c182c8845c866fe"
+   },
+   "board": "left",
+   "skip": [],
+   "fps": 60,
+   "tools": "239781948c03cdeb9ae25f15330ea61618213538e574cb22f2d0f06388ecabc8"
+  },
+  "result_sha": "30183611021fb8e87a7653a1f679e7805517e0d00531b76ad020cd724ac63a66",
+  "at": "12-23 22:32"
+ },
+ "limb:bruiser": {
+  "key": {
+   "files": {
+    "skeleton": "f03210240cf4db43f014c95b2e601352ff56f61bd61bbda8c111e4565bccaf29",
+    "atlas": "45e4a2109e9f64a163488cd661fd58ffb725adae8e9ffcd0c53bbacb86acfd8a",
+    "texture": "ad6631f020cdc87a3bd978a33b743c10bb7dde7a36397e6577d3244443d079ee",
+    "images": null,
+    "prefix": "",
+    "core": "b9ae0c101868bb7f41d264254699d5b9fff5cc75e69037274c182c8845c866fe"
+   },
+   "board": "right",
+   "skip": [],
+   "fps": 60,
+   "tools": "239781948c03cdeb9ae25f15330ea61618213538e574cb22f2d0f06388ecabc8"
+  },
+  "result_sha": "fa4e8a9bb7c157b310fbebf2043ebcc85d608df3de4c02d37d53656b45c5918e",
+  "at": "12-23 22:33"
+ },
+ "swap": {
+  "key": {
+   "skeletons": {
+    "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/castLayers/v6/prisoner/cast.spine.json": "43faad2e162074bf048eb9ef6d586b31f00e7da333caa803fe525ef65926d49b",
+    "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/castLayers/v6/warden/cast.spine.json": "6ee1cc08064dc9f0f0071d997305459daf3d2e0d263966d9a927bad967cfd675",
+    "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/castLayers/v7/bruiser/cast.spine.json": "f03210240cf4db43f014c95b2e601352ff56f61bd61bbda8c111e4565bccaf29",
+    "/Users/stone/stake-engine/wp/apps/HardTime/static/assets/castLayers/v7/digger/cast.spine.json": "bad17c2f9ed979208664aa214bb018a79238230f97aa7cee610fcb6251d1a9bb"
+   },
+   "overrides": null,
+   "tools": "a7eb9d53f43ceaec4bf388195fe8711c556b6ee5266972888f0835d453d4d6c5"
+  },
+  "result_sha": "836924191e8ea966393769da27da89fafb7d117d233556f5002754704ab1ec4c",
+  "at": "12-23 22:33"
+ },
+ "sheet:digger": {
+  "key": {
+   "files": {
+    "skeleton": "bad17c2f9ed979208664aa214bb018a79238230f97aa7cee610fcb6251d1a9bb",
+    "atlas": "88832a2ba19461c941358e18da6c19627c3f46607b6b8556a90b29f9c95e178c",
+    "texture": "9ff28c6150db877b823250776447b2bf1f7a522e57cd06b177ce104775571bdc",
+    "images": null,
+    "prefix": "",
+    "core": "b9ae0c101868bb7f41d264254699d5b9fff5cc75e69037274c182c8845c866fe"
+   },
+   "skip": [],
+   "scale": 0.4,
+   "every": 0.12,
+   "tools": "940236d576b30abecacfd32922a798542ca6e99aadf5f02d2120acfc6ac95350"
+  },
+  "result_sha": "ce983ba5fb5755b89350440a903c8b6749e1943883d036b153bcdd552f5c0bb1",
+  "at": "12-23 22:33"
+ },
+ "sheet:bruiser": {
+  "key": {
+   "files": {
+    "skeleton": "f03210240cf4db43f014c95b2e601352ff56f61bd61bbda8c111e4565bccaf29",
+    "atlas": "45e4a2109e9f64a163488cd661fd58ffb725adae8e9ffcd0c53bbacb86acfd8a",
+    "texture": "ad6631f020cdc87a3bd978a33b743c10bb7dde7a36397e6577d3244443d079ee",
+    "images": null,
+    "prefix": "",
+    "core": "b9ae0c101868bb7f41d264254699d5b9fff5cc75e69037274c182c8845c866fe"
+   },
+   "skip": [],
+   "scale": 0.4,
+   "every": 0.12,
+   "tools": "940236d576b30abecacfd32922a798542ca6e99aadf5f02d2120acfc6ac95350"
+  },
+  "result_sha": "b22761f25e2211dd45b7eb97fe0c2d52f034c3b4356f54b4b2617d71c8e09be6",
+  "at": "12-23 22:33"
+ }
+}

@@ -21,20 +21,28 @@
 	import EnableShortcuts from 'components-ui-pixi/src/components/EnableShortcuts.svelte';
 	import { platformUx } from 'components-ui-pixi/src/platformUx.svelte';
 
+	import { stateInmatePick } from '../../game/inmatePick.svelte';
 	import MummyBar from './MummyBar.svelte';
 
 	const props: { gameName: Snippet; logo: Snippet } = $props();
+	// Engine [228], v34 self-check 2026-12-24: the keyboard belongs to whatever is on top. While the pick screen is up,
+	// Shift+B / Shift+A opened the buy menu and the autoplay panel behind it and Shift+arrows changed the bet unseen;
+	// while the rounds panel is up, the Space that closes it must not turn into a hold that chains rounds. Unmounted
+	// rather than disabled: the key still down when they come back is a repeat, which OnHotkey ignores.
+	let roundsPanelOpen = $state(false);
 	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
 </script>
 
 {#if bareReplay}
 	<UIReplay gameName={props.gameName} logo={props.logo} />
 {:else}
-	<EnableSpaceHold />
-	{#if platformUx()?.shortcuts}
+	{#if !roundsPanelOpen && !stateInmatePick.open}
+		<EnableSpaceHold />
+	{/if}
+	{#if platformUx()?.shortcuts && !stateInmatePick.open}
 		<EnableShortcuts />
 	{/if}
 	<UiFadeContainer>
-		<MummyBar gameName={props.gameName} logo={props.logo} />
+		<MummyBar gameName={props.gameName} logo={props.logo} onroundspanel={(open) => (roundsPanelOpen = open)} />
 	</UiFadeContainer>
 {/if}

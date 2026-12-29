@@ -1,5 +1,222 @@
+# 2026-12-28 免費遊戲後畫面停住：修好，**front v39 已上傳並發布／math v4，未送審** → `upload/HardTime/README.md` 最上面一則
+
+- 改到的檔：`src/components/SceneLife.svelte`（assetKey、mode 改用 `$derived` 取出）、`wp/packages/pixi-svelte`（`bindGroupGuard`，src＋dist）、`design/cast_v7/tools/verify_stubs.py`（替身資料夾補完整，B22 才不會停在選囚犯畫面）。都沒提交 git。
+- 量法：`wp/.claude/skills/game-reskin/scripts/freeze_probe.mjs`（house-rules A39）。結果 `new-games/lake-thing/qa/freeze-1228/HardTime-v38.json`、`HardTime-v39.json`。
+- 還沒做：官方自查重跑（上次是 v35）、X 宣傳包（B13）、Studio 的標題／封面／Media／送審描述（Stone 手動換）、B23 兩條 WARN（等 Stone 決定）。
+
+# 2026-12-25（22:50） front v38 進過免費遊戲後畫面會停住（最長 13.3 秒）— **v39 已修（12-28）** → `/Users/stone/stake-engine/docs/rap-sheet-release-1224/render-freeze-v38/README.md`
+
+- 錄效果影片時發現，兩次錄影位置相同；v35 同一段沒有。最可能是 v37 的 `SceneLife.svelte:150` 銷毀光照圖的來源（推論，還沒用修正版驗）。
+- 效果影片：`docs/rap-sheet-release-1224/RapSheet_實機效果-v38.mp4`（另有 `-手機版`，內容相同、27 MB；149 秒、有聲、發布版前端＋真牌局；凍住的地方剪掉了）。不是 X 宣傳包，B13 還是缺。
+
+# 2026-12-25（晚） 老大彈菸頭的舉手、收手補順，**front v38 已上傳並發布／math v4，未送審**（Stone：「補」）→ `upload/HardTime/README.md` 最上面一則、`design/cast_v7/拆層紀錄.md`「第十四輪」
+
+- 改到的檔：`design/cast_v6/{flick.py,mend_fold.py（新）}`、`design/cast_v6/{src,out}/prisoner/`、`static/assets/castLayers/v6/prisoner/`（多 `flick_under.png`）、`src/components/CastFigureV6.svelte`（`LAYERS.prisoner`）、`src/game/assets.ts`。改之前的檔在 `/Users/stone/stake-engine/docs/rap-sheet-release-1224/before-v38/`。原始碼仍沒提交。
+- 重建老大：`assemble.py prisoner` →（毛巾原圖有換才跑 `mend_fold.py`）→ `flick.py` → `finalize.mjs --install`。最後一步會自動送動畫複查，第一次一定失敗（舊錄影作廢）：重錄 `design/qa/cast_evidence_1217/make_evidence.py prisoner`，四位重綁，再跑 `pipeline.py after-render hard-time`。
+- 加圖層要三處一起改：骨架、`CastFigureV6` 的 `LAYERS`、`assets.ts`；少一處遊戲裡那一層不會出現。
+- 前後對照影片 `docs/rap-sheet-release-1224/老大收手_前後對照-v38.mp4`。下面 v37 那則寫的「老大收手那兩格換圖還在」已解掉。
+- 還沒做：X 宣傳包（B13）；Studio 的標題、封面、Media、送審描述要 Stone 手動換。
+
+# 2026-12-25 慢網路缺圖＋背景會動，**front v37 已上傳並發布／math v4，未送審**（Stone：「修好發佈」）→ `upload/HardTime/README.md` 最上面一則
+
+- 改到的檔：`game/inmatePick.svelte.ts`（開場要等的圖 `openingPiece`、拿著不放的 `heldPictures`、選了才抓的 `fetchInmate`＋進度 `stateSheet`）、`components/ui/InmatePick.svelte`（START 等人到齊）、`components/ui/IntroFeatures.svelte`（等載完、20 秒沒動靜跳訊息）、`game/i18nText.ts`（`loadProgress` 16 語言）、`routes/+layout.svelte`、`components/SceneLife.svelte`（整支重寫）、`design/motion_boxes.json`（新）。改之前的檔在 `/Users/stone/stake-engine/docs/rap-sheet-release-1224/before-v36/`。原始碼仍沒提交。
+- `heldPictures` 一定要有元件去讀（InmatePick 開場跑一圈），不然打包工具會整段刪掉，圖又會被丟掉。
+- `SceneLife` 的光照圖用小畫布（`CanvasSource`）；`BufferImageSource` 在這個 Pixi 版本什麼都沒畫，畫面只會整片變亮。直式要另外看：燈的位置照畫面算，斷電的光束在直式比較寬、比較斜。
+- 沒碰 `CastFigureV6`、`castSheet`（碰了動畫複查 A16 會失效）。老大收手那兩格換圖還在（B22 WARN）。
+- 直式的背景圖本來就是整張壓窄（1920×1080 直接塞滿直式畫面），這次沒動；要改得重選裁切位置。
+- 還沒做：X 宣傳包（B13）；Studio 的標題、封面、Media、送審描述要 Stone 手動換。
+
+# 2026-12-24 官方自查做完，**front v35 已上傳並發布（18:29）／math v4，未送審** → `/Users/stone/stake-engine/docs/rap-sheet-release-1224/selfcheck-v34/REPORT.md`
+
+- 官方清單 41 項：v34 有 3 項 FAIL（[77] 地區設定的社交模式沒換用字、[235] 規則頁缺換囚犯按鈕、[274] 登入失敗時錯誤訊息被開場卡和選囚犯畫面蓋住），v35 修好並重測，現在 0 FAIL；[213] [217] [253] 要人看。
+- 同一包：自動轉面板開著按空白鍵只關面板；選囚犯時快捷鍵不作用；選囚犯卡片的標籤固定一行（德、俄文在 400×225 會掉出框）；Scatter 文字改「主要在第 3–5 輪」；購買選單買不起的一律深灰。
+- 改到的檔：`game/uiTheme.ts`、`rulesCommon.ts`、`rulesText.ts`、`components/Game.svelte`、`components/ui/{IntroFeatures,InmatePick,ModalGameRules,ModalBuyBonus,MummyBar,HardTimeUI}.svelte`、`routes/+layout.svelte`、共用 `components-ui-html/ModalError.svelte`（只多一段，印得出錯誤名稱）。改之前的檔在 `docs/rap-sheet-release-1224/before-v35/`。原始碼仍沒提交。
+- 實機測試可重跑：`docs/rap-sheet-release-1224/selfcheck-v34/runtime/`（`make_plan.py` → `run_all.sh`；做過的頁會跳過，要重跑先把 `out/` 改名）。
+- 還沒做：X 宣傳包（B13）；平台版沒開過；Studio 的標題、封面、Media、送審描述要 Stone 手動換。
+
+# 2026-12-24 **RAP SHEET 已上傳並發布 front v34／math v4，未送審**（Stone：「上傳發佈」）→ `upload/HardTime/README.md` 最上面一則、`/Users/stone/stake-engine/docs/rap-sheet-release-1224/`
+
+- 平台現況＝`upload/HardTime`：選角三位、連線出手、六個模式的數學、改名、下一則的共用修正（長按空白鍵）全部帶上。上傳後比對 0 差異，數學先發布、前端後發布。下面各則寫的「平台仍是 v31」「沒打包」都是當時的狀態。原始碼仍沒提交。
+- **要 Stone 在 Studio 手動做**：遊戲標題改 Rap Sheet、換封面（`upload/HardTime/cover/`）、其他人物圖放 Media（`upload/HardTime/media/asset/characters/`）、送審描述換成 `SUBMISSION_TEXT.md`。縮圖不用換。送審由 Stone 決定。
+- v32（13:51）→ v33（14:16，只有前端）：發布後補掃社交模式才看到開場卡社交版還是「1× to 100×」（應為 250×）、規則頁 `inmatesRule` 用了禁用字 cost；都改了。多一支建置檢查 `design/check_social_numbers.mjs`；整包社交掃描 `docs/rap-sheet-release-1224/social_scan.py`（45 個畫面 0 個；沒開地區社交）。**以後社交掃描要在上傳前跑。**
+- 檢查：preflight 0 FAIL／8 WARN（逐條說明在 README）；手機記憶體 PASS，但這次是螢幕鎖著量的；打包版桌機、直式各走一次（選角 → 三位各一手 → 技師進免費遊戲 → 回來）0 錯誤，圖 `design/cast_v7/qa_game/v32打包版_*.jpg`。
+- preflight B4 改過：同價（最低價）的主遊戲可以同一個 RTP（這款三位都是 96.05%，SPEC 選角 #13），購買仍要高過每一位、越貴越高；其他 24 個包新舊判定相同。
+- 上傳清單有 153 個檔不是異常：平台會清掉放久的上傳暫存檔，只剩 54 個，其餘補傳（`scratch_vs_v31.py` 可查）。
+- **送審前要處理**：官方 self-check 還沒對這版跑；`digger`、`bruiser` 只跑過替身伺服器，沒在平台上玩過。
+- v33 → v34（15:42，只有前端）：規則頁「Retriggers」16 種語言改成只寫 2 個 +2、3 個 +4（Stone：「改」）；免費遊戲只有第 3–5 輪有 Scatter，六個模式的牌本最多只出現 3 個。`check_rules_match_wins.mjs` 會拿文字和牌本對。`rulesCommon.ts` 從此和 Capo Nostra、Turf War 那兩份不同（已上線，不動）。
+- 彈窗在畫面外有一份隱藏副本（`popupGhost.ts`）：測試用 `scrollIntoView` 會把它拉進畫面、看起來像兩份規則頁疊在一起；玩家捲不到（html／body 都鎖住，桌機、直式用滾輪試過）。測試要捲 `.top-layer` 裡那份。
+- 還沒做：X 宣傳包（B13）；自動轉面板開著單按空白鍵就開始自動轉（[228]）；圖集偏大（B11）。
+- 重打包：`design/ship.sh` → `verify_package.py`（設定 `design/verify.json`）→ `docs/rap-sheet-release-1224/upload_publish.py --dry-run`／`--go`（只發前端加 `--front-only`）。上一版備份 `_upload_backups/HardTime-v31-before-rapsheet-20261224.tgz`。
+
+# 2026-12-24 長按空白鍵誤下注＋共用修正移植（來源 Sold to the Swan，`wp-earlybid`）：**只改原始碼，沒打包、沒上傳、沒提交**
+- **長按空白鍵**：下注列選單開著時長按空白鍵，關掉選單後鍵盤的重複會直接下注；回合中開選單再長按，會在選單後面一直轉。`packages/components-shared` 的 `types.ts`、`EnableHotkey`、`OnHotkey`、`EnableSpaceHold` 已改，**現行 `upload/` 的包還有這個錯**。
+- 同一批：放開空白鍵還原玩家原本的加速、買特色後回到原本的模式、下注被拒不停在購買價、已結束的上一局不帶回注額與模式、登入 15 秒沒回應跳通知、讀圖失敗重試（`pixi-svelte` 的 `src`＋`dist`）、注額與餘額用百萬分之一比較、下注列與快捷鍵照地區開關（加速／自動轉／購買／停輪／空白鍵）。
+- 驗證與還沒驗的：見 `/Users/stone/stake-engine/docs/held-space-port-1224/README.md`（含移植前的檔案備份）。
+- `stateBet.leaveBuyMode()` 在這棵樹回到 `baseBetModeKey`（選到的囚犯），不是寫死 BASE。
+---
+
+# 2026-12-23（深夜）**遊戲改名 RAP SHEET（Stone 選）**，打包前檢查做完；**平台仍是 front v31／math v3（還叫 Hard Time），沒打包、沒上傳、沒提交** → `design/cast_v7/拆層紀錄.md`「12-23 第十三輪」
+
+- **名稱**：Stake 上已經有 Orbis 的 *Hard Time*（`orbis-hard-time`，12-04、12-10 兩份遊戲名單都有；https://stake.com/casino/games/orbis-hard-time）。照 G7 前例（Dragon Tide、Wild Alchemy），用原名送審很可能被退。Stone 12-23 選 **RAP SHEET**（另外兩個候選是 LIFE SENTENCE、HEADCOUNT），在 Stake 名單和一般網路搜尋都沒找到同名老虎機；slotcatalog 沒有直接查。逐字查 Stake 名單（12-10）：rap、sentence、headcount 0 款，sheet 只有 Spread Sheets，life／head／count 各有十幾款但沒有監獄題材的。已被用掉的：Lights Out、Lockdown、The Slammer、Contraband、Prison Break。
+- **已改**：logo（`design/logo_rapsheet/build_logo_rapsheet.py --write`，同字型、同材質、同範圍，版面數字不用動；舊的留在同資料夾）、網頁標題、規則頁標題與內文、開場卡、左上角名稱、`build-version.txt`、封面腳本。建置檔裡搜 `Hard Time` 0 處；桌機和直式的開場、遊戲、規則頁都看過（`qa_game/改名後_開場_遊戲_規則.jpg`）。
+- **沒改（內部用，玩家看不到）**：資料夾 `apps/HardTime`、`upload/HardTime`、素材資料夾 `hardTime*`、數學 `hard_time`，和 Pearl Storm、Aurum Tower 改名時一樣。`qc-hub/games.json` 的名稱也先不改：它算在動畫複查的指紋裡，一改關卡就失效，等下次重跑複查時一起改。
+- **Studio 上還要 Stone 改**：遊戲標題（網址代稱 `hard-time` 能不能改要看平台）。打包時 `upload/HardTime/README.md` 的標題、送審描述、封面檔（檔名改成 `RapSheet-Cover-*`）要一起換；preflight 的 `--source-names` 加上 `"Hard Time"`。縮圖沒有名字，不用換。
+- **封面（已定）**：Stone 12-23「封面規定只能放一個人物，其他人物圖可以放 media 區」（house-rules G1b）→ `design/build_cover_art.py` 只放老大、不放字（舊封面把 logo 畫進去，違反「封面不含字」），輸出 `design/cover/RapSheet-Cover-{BG,FG}.png`，亮度 134 PASS。其他人物：`design/build_media_art.py` → `design/media/asset/characters/`（老大、技師、拳手、典獄長各一張去背全身＋三位合照 16:9），由 Stone 在 Studio 的遊戲 Media 分頁上傳、標 `asset`。總覽 `qa_game/封面與media圖_1224.jpg`。都還沒 stage 到 `upload/`。
+- 開場卡維持只放老大（點一下就是選角畫面），對照 `qa_game/開場卡_兩種排法.png`；Stone 沒另外指示。
+- 靜態大圖用拆層前的原稿 `design/cast_parts/crossed_arms/full.png`（腳本補掉脖子 y 387 的 1 px 亮線），**不要用 `cast_v6/src/prisoner/full.png`**：那是拆層疊回去的，放大看得到左手下方袖子的拼接、右手指尖少墨線。遊戲裡的老大就是那些圖層，高解析螢幕原尺寸幾乎看不到，v31 就這樣，這次沒修；下次要動老大圖層時一起修（改了要重錄證據、重跑付費複查）。商店縮圖的 FG 也有那條脖子亮線，200 px 看不到，下次重出時順手換。
+- 囚犯名 THE BOSS／THE DIGGER／THE BRUISER 是遊戲內角色名，不是標題，撞名風險低，建議保留（Hacksaw 有 *Le Digger*；Stake 名單裡十幾款標題有 digger，bruiser 0 款）。
+- 檢查結果：和 v31 的輪廓比對只剩刻意修的地方；老大和典獄長各修了幾處 v31 就有的邊緣瑕疵；老大彈菸頭換圖那幾格的摺痕、選角卡老大浮空都修掉；四位網格／手部檢查通過；動畫複查 `20261223-225734-2d1b20` 0 個待確認。
+- **手機記憶體：PASS**（12-23 23:53，改名後的 `build/`，同一次遊玩裡三位都換過、停在拳手；回收後）：閒置 890／規則 1,061／賠率表 1,051／玩三手 1,177／玩後開規則 1,274 MB，上限 1,150／1,250／1,250／1,350／1,350；v31 是 770／905／869／869／954。最緊的是「玩後開規則」，只剩 76 MB，之後再加圖要先量。掉線還原 OK，五張截圖看過（`qa_game/手機記憶體_三位_1223.jpg`＋`.json`）。量的時候另一個工作階段的無頭 Chrome 中途開了，打包後對正式包還要再量一次（B16）；重量時把 `design/cast_v7/tools/phone_memory_three_prefix.js` 接在 `dist/hardtime-playtest/stub.js` 最前面，才會三位都載入。
+- 記憶體截圖裡規則頁和賠率表會透出後面的盤面：量測工具的截圖不畫 `backdrop-filter` 模糊（別款也一樣），程式和 v31 相同、Chrome 直式截圖是模糊的。沒在實體 iPhone 上看過。
+- **打包前還要**：封面和 media 圖 stage、數學 stage、對正式包重跑手機記憶體（B16）和 preflight。
+
+# 2026-12-23（深夜）三位囚犯做完：選角、連線出手、兩個新模式的數學，**平台仍是 front v31／math v3，沒打包、沒上傳、沒提交** → `SPEC.md`「選角畫面與連線出手：已接」「兩個新模式的數學：已跑」、`design/cast_v7/拆層紀錄.md` 第十一、十二輪
+
+- **下一次打包，玩家第一次進來就會看到選角畫面**（三位的數學都在 `config.ts` 了，不再需要除錯參數）。前端和數學要**一起**上傳：前端會送 `digger`、`bruiser`，平台上的 math v3 沒有這兩個模式。
+- 數學在 `math-sdk/games/hard_time/library/publish_files`，六個模式；四個舊模式和 math v3 逐位元組相同。**還沒 stage 到 `upload/HardTime/math`**。重跑用 `run_inmates.py`，不要用 `run.py`。備份 `_upload_backups/20261223-hardtime-math-v3/`。
+- 連線出手：老大彈菸頭、技師甩湯匙、拳手打出拳風，三位都裝好。圖 `design/cast_v7/qa_game/連線出手_*.jpg`、`選角進場_*.jpg`、`選角畫面_各尺寸.jpg`、`規則頁_三位囚犯.jpg`。
+- 動畫複查 `20261223-220709-76ac66`（四位、含新動作）0 個待確認問題，關卡通過；完整 `pnpm build` 通過。
+- 老大彈的是菸頭：看過遊戲近看圖後 Stone 選「保留菸頭」（12-23），不用再問。
+- 共用套件只加一個選用欄位：`stateBet.baseBetModeKey`（預設 `'BASE'`）；其他遊戲不設就和以前一樣。
+- 老大前臂下面的方角缺口（v31 就有）已修來源圖：`design/cast_v6/mend_cuff.py`，原圖留在 `src/prisoner/*.cut.png`。
+- 試玩：`dist/hardtime-playtest` 是這一版；局號資料用 `build_playtest_stub_data.py <math-sdk 的 publish_files> <輸出>` 重產。
+- 打包前還要的項目見最上面那則（12-23 打包前檢查）。
+
+# 2026-12-23（晚）三個新動作接進遊戲＋兩位的腿部接縫重做，**平台仍是 v31，沒打包、沒上傳、沒提交** → `design/cast_v7/拆層紀錄.md`「12-23 第十輪」
+
+- 拳手大獎＝雙拳敲胸；技師進免費遊戲＝往下挖兩下；技師被探照燈照到＝縮一下從鏡框上方偷看。圖 `design/cast_v7/qa_game/新動作_{桌機,直式}實拍.jpg`、`新動作預覽.gif`。看法同下一則（`&hmdebug=1&inmate=…`），玩家看到的還是抱胸老大。
+- **還在暫代**：技師連線中獎用推眼鏡（要改成甩湯匙，跟出手特效一起開單）；拳手進免費遊戲用舉雙拳、探照燈用受擊。
+- 腿：蹲下時膝蓋旁突出的一條、鞋旁細線、技師褲襠的縫，舊動作也有，一起修掉（`tools/knees.py`；重建腳本已接上，原始腿部圖層在 `<who>/layers_split/`，不可刪）。
+- 動畫複查 `20261223-164916-9b1647` 四位 0 個問題，關卡通過。圖集顯示記憶體變成拳手 13.9 MB、技師 7.9 MB，手機還沒量。
+
+# 2026-12-23 兩位新囚犯接進遊戲（只有除錯開關叫得出來），**平台仍是 v31，沒打包、沒上傳、沒提交** → `design/cast_v7/拆層紀錄.md`「12-23 第九輪」
+
+- 玩家看到的還是抱胸老大。看新囚犯：遊戲網址加 `&hmdebug=1&inmate=digger` 或 `inmate=bruiser`；主控台 `__HM_INMATE__('digger')` 即時換人。模式、選角卡、數學都還沒做（SPEC 選角 #1–#19）。
+- ~~動作有暫代~~（晚上換了三個，現況見上一則）。
+- 順手修掉 v31 就有的一處：直式時老大的鞋尖從盤框右下露出來（人物在盤框上緣以下不畫）。老大在 1440×900、1024×768、390×844、360×640，典獄長在 390×844，位置大小和 v31 逐數字相同；動作錄影逐位元組相同。**近方形的直式視窗（600×800）有刻意的改變**：老大左移 10 px、典獄長左移 33 px（大小不變），不然會站到盤框外側、被切在半空。典獄長桌機沒有跟 v31 對數字，只看過實拍。
+- **拳手大小 Stone 12-23 選 B，已改**：出拳壓到盤框的金屬邊、不蓋圖騰。身高是老大的 76%（16:9 是 82%，4:3 是 66%）；人畫在盤框和圖騰之間，圖騰永遠在他上面；待機和舉雙拳不碰框。800×450 小視窗和橫拿手機沒有變大（舉雙拳會碰到 Logo），只往盤面靠，出拳同樣落在框上。直式不變。圖 `design/cast_v7/qa_game/拳手B_遊戲實拍.jpg`。
+- 重建：`design/cast_v7/tools/build_{bruiser,digger}.sh` → `export_game.py` → `finalize_game.mjs --install`（最後會自動送動畫複查；要先重錄 `design/qa/cast_evidence_1222/make_evidence_v7.py`、四位都重綁錄影）→ `pnpm build`。
+- ~~下一次打包會被擋~~（12-23 深夜解掉：`cast_gate` 技師手部已 PASS；`hub-accept` 只用在動作編輯器存檔的修改，這款沒有待驗收項目，A15 不會擋）。
+- `hmdebug` 開關在發布版也有效（這款一直如此）：下次打包時兩位的圖（約 4 MB）和換人開關會跟著出去，玩家不加網址參數看不到。
+- `dist/hardtime-playtest` 現在是這一版，不是 v31。
+- 打包前還要：手機記憶體量測（兩張圖集只在換到那位時才載入，現在 13.9 MB／7.9 MB 顯示記憶體，量測結果見最上面那則）、開場卡的 VOLATILITY 一排（house-rules D11；已拿掉）。
+
+# 2026-12-22 拳手半舉過渡圖加畫完成，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-22 第八輪」
+
+- `celebrate`：護臉 → 半舉（三格）→ 舉雙拳 → 半舉（三格）→ 護臉。拳頭單格位移最大 478 px → 267 px。第 6 批交件在 `design/cast_brief/inmates_1221/batch6/`（選 a）；重建還是 `design/cast_v7/tools/build_bruiser.sh`。
+- 上線動作和上一版差 0。技師的半舉過渡 Stone 先不做。
+- `check_swap_pose`（A17）跑了，但**沒有量到任何關節**（姿勢圖都是整片掛胸口，工具只量手臂骨上的換圖），不能當通過；A17 靠做法成立：畫好的關節從不彎。其他還剩的見下一則。
+
+# 2026-12-22 三套換圖做完（技師推眼鏡、技師舉湯匙、拳手舉雙拳），**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-22 第七輪」
+
+- 姿勢圖整片換掉胸口那層，沒有肩縫。技師 `idle_fidget`、`win_big`／`win_big_loop`／`win_big_end`，拳手 `celebrate`（改成**播一次**，接遊戲不要設 loop）都用新工具 `design/cast_v7/tools/{poses,add_poses}.py` 重寫，已接進兩支 `build_*.sh`。
+- 60 fps 455 格：沒墨線 0、碎片 0；上線動作（技師 idle、拳手 idle／punch／hit）和上一版差 0。圖：`design/cast_v7/digger/qa/b2/三套換圖_修前修後.png`＋三個 gif。
+- 半舉過渡：Stone 選「拳手加畫」，已做（見上）。
+- 還剩：需求單動作表的新動作（技師敲掌心、甩湯匙、往下挖、縮一下偷看、拋湯匙；拳手敲胸、搖拳等）、`check_limb_pose`、接進遊戲、after-render 複查、兩位的數學（跑之前先問）。
+
+# 2026-12-22 技師湯匙手旁暗影、近袖子暗塊修掉，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-22 第六輪」
+
+- 外套底換成乾淨的一片，接觸陰影拆成跟著手走的半透明層（只在 idle）；兩隻手外框重描、袖口和手腕重新歸屬。待機 25 fps 101 格、60 fps 241 格：外框沒墨線 0、碎片 0。圖：`design/cast_v7/digger/qa/b2/技師_修前修後.png`、`技師_待機.gif`。
+- 重建：`design/cast_v7/tools/build_digger.sh`。共用的 `castsplit.py` 有改，拳手重建後逐位元組相同。
+- kit 報告總結論仍是「需要看一下」：不上線的 idle_fidget、gaze 接縫 ⚠（手肘大彎露底），等換圖；idle 和其他動作 ✓。影子層 `crease_r` 只在 idle 開，其他動作外套近袖子底下有一條透明，換圖時要處理。
+- 還剩：~~兩隻舉手換圖、技師推眼鏡換圖~~（第七輪已做）；其他見最上面。
+
+# 2026-12-22 拳手出拳換成伸直手臂、第 4 批 9 張收完併層，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-22 第五輪」
+- Stone 選「加畫伸直手臂」。出拳 0.35–0.69 s 換整條伸直的手臂（第 4 批選 c），腋下、手肘內側、喉嚨也用新畫的補底；胯下、前髖、後肩、後手肘角、肩帶等動作中的小破綻一起修掉。
+- 重建：`design/cast_v7/tools/build_bruiser.sh`。每格檢查：`design/cast_v7/tools/frame_check.py`（98 格，外框沒墨線 0、碎片 0）。對照圖和動態預覽在 `design/cast_v7/bruiser/qa/b2/`（`拳手_新圖對照.png`、`拳手_待機出拳受擊.gif`、`rest_change_b4.png`）。
+- 靜止姿勢和原圖差 0.9% 像素（接縫旁，腋下陰影變淺最多；後頸、前髖外框動 1–3 px），不再是逐像素相同。
+- Stone 再選「加」半伸過渡：第 5 批 3 張收完選 c，去程 0.317–0.333 s、回程 0.700–0.733 s 各插一段（`拳手_換圖那一格.png`）。
+- 還剩：~~技師湯匙手旁暗影和袖口暗塊~~（第六輪已修）；兩隻舉手換圖、技師推眼鏡換圖；`check_limb_pose`、after-render 複查；然後新動作、接進遊戲、兩位的數學（跑之前先問）。
+
+# 2026-12-22（凌晨）兩位新囚犯第四輪：前臂旁淡邊修掉，拳手靜止合成回到等於原圖，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-22 凌晨 第四輪」
+- 拳手護臉前臂旁一圈淡色硬邊（每格都有）和前腋下一小塊階梯膚色，原因是第 2 批合併時把看得到的像素也往交件提亮 → 只在被擋住的地方用交件、墨線外的暗柔邊歸手臂、手臂底下延續原圖柔影。拳手 `assembled.png` 現在看得到的像素和 `approved/full.png` 逐一相同；技師同樣修了湯匙柄旁和前臂下的淡邊，靜止只剩刻意補的袖子細縫 161 px。
+- 第三輪那兩句更正：技師 kit 八個動作全 ✓（沒有前手腕 ⚠）；拳手「受擊乾淨」只在灰底看過，淡邊是這一輪才修掉的。前臂影子不用等 Stone 決定了（已回到原圖柔影；celebrate 舉手時影子留在背心上，跟 raise-a 換圖一起）。
+- 檢查：兩隻 layers 和 spine images 逐位元組相同、kit 重跑（拳手 idle 90 其他 100；技師全 100）、`check_outline_ink` 兩隻 PASS、逐格表和露出圖都重出。
+- **還不能交件**：拳手出拳的前腋下、吊袖尖／衣襬兩處要補畫，跟兩隻的褲襠／膝蓋／腳踝／褲頭一起開第 4 批（**單子還沒寫、沒送**；查過沒有別的 Codex 在跑）；拳手出拳伸直的前手肘（折角＋刺青接縫）補底救不回來，**要不要加畫伸直的前手臂等 Stone 決定**；拳手出拳時護臉拳頭底下的領口是拆層端的直線切、技師 idle 3.36 s 湯匙手旁的暗影階梯，下一輪自己修；舉手和推眼鏡的換圖、`check_limb_pose`、after-render 複查都還沒做。
+
+# 2026-12-22（凌晨）兩位新囚犯第三輪逐格修完，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「12-21 深夜 第三輪」
+
+- 合成差兩隻都回到 0：刻意改靜止姿勢的兩處（拳手護臉前臂旁的背心影子提亮——**12-22 撤掉**、技師近袖子裡母圖本身的透空細縫補上）併進新的比對基準 `approved/full_b3.png`；對照圖 `design/cast_v7/{bruiser,digger}/qa/b2/rest_change_b3.png`。
+- 拳手修了：袖口縫、前臂吃的背心（右側＋手肘下）、袖尖小舌、上臂翻邊（改一條曲線）、袖洞滾邊、上臂點狀墨線、手肘藏起來的邊；受擊原尺寸 9 格看過（12-22 更正：只在灰底看，前臂旁淡邊第四輪才修）。技師修了：藏起部分補實心、袖子細縫、軀幹在袖子下的洞、前臂上緣缺角；待機透空洞只剩手臂和身體間本來的空隙邊上 14 px（1:1 看不到）。
+- **還不能交件**：拳手出拳時前手腋下、吊袖尖／衣襬壓後大腿兩處 1:1 看得到 → 要補畫，跟兩隻的褲襠／膝蓋／腳踝／褲頭一起開第 4 批（**單子還沒寫、沒送**）；兩隻的舉手換圖、技師推眼鏡換圖還沒做；`check_outline_ink`／`check_limb_pose`／after-render 複查沒跑（12-22：outline_ink 已跑 PASS）。
+
+# 2026-12-21（晚）第 2 批 27 張＋第 3 批 3 張收完、兩位新囚犯併層完，**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`「第 2 批」
+- 額度補上後第 2 批重送、全交；技師推眼鏡的湯匙畫成一半大 → 第 3 批重畫（3 張，選 a）。各項選哪張、為什麼不用另一張，寫在拆層紀錄的表。技師沒眼鏡的臉（face-a）**不用**：遠眼移了約 13 px，從它取會出淡框殘影 → 改用程式從頭自己的像素往內補（cv2 Telea），眼鏡改沿量出的鏡框中心線取窄帶重拆。
+- 交件只放在靜止時被蓋住的地方，看得到的像素一律母圖；洞外圈只抬亮影子（低頻差），所以 `approved/full_b2.png` 是合成比對的基準（和 `full.png` 只差影子那圈）。兩隻合成差異 0。
+- 拳手逐格看（1:1／3×／分層上色）修了六個拆層錯誤（拳頭層吃了喉嚨和脖子刺青、耳朵後半在脖子、前手肘的鰭、腋下那段直線、脖子在頭底下的顏色／上緣／後頸縫、下巴底下的鬍子黑刺），都改在 `design/cast_v7/tools/split_bruiser.py`，細節在拆層紀錄。
+- 套 kit：拳手（main 樹）idle 90、其他 100；技師（stand34 樹）八個動作都 100；接縫、翻面都 ✓（12-22 更正：最終版技師八個動作也全 ✓）。證據 `design/cast_v7/{bruiser,digger}/qa/b2/`（每 0.12 s 的表；露出圖改看 `expose_ship/`）。
+- **還不能交件**：兩隻的褲襠、膝蓋大腿端、腳踝、褲頭露出的還是最近色暫補（拳手褲襠約 2,000 px、技師約 1,700 px 最大）→ 要再開一張單（兩隻一起）或程式補；技師推眼鏡和舉手、拳手舉手的換圖還沒做；`check_outline_ink`／`check_limb_pose` 沒跑；API 動畫複查（after-render）沒跑：qc-hub 的 hard-time 只登記遊戲裡的 v6 兩位，新囚犯進遊戲、登記後才跑得了。
+- 下一步：補褲子那幾塊 → 三套換圖（技師 glasses-push a、技師 raise a、拳手 raise a；拳手畫布往上加約 340 px 用 main 的 `_up` 槽）→ 新動作 → 接進遊戲 → 兩位的數學（跑之前先問）。
+
+# 2026-12-21 新囚犯粗拆＋套 kit、第 2 批生圖備好但**沒畫成：Codex 額度用完**（12 項 27 張，補額度後重送），**前端仍是 v31，沒有改遊戲** → `design/cast_v7/拆層紀錄.md`
+- 拳手 B、技師第 2 輪 A 粗拆完：合成對母圖差異 0、每層一塊，被擋處暫補最近色（只為了套 kit 看哪裡會露，不能交件）。拳手用 main 樹的拳擊架式；**技師用 `~/tools/spine-generator-stand34`**（`claude/stand34-robe`，扠腰手的 `backHandPlant` 只有這棵有；需求單原寫 `-ss`），`digger/kit_tree` 記著。
+- **main 樹加參數 `guardFollow`**（`fighter-idle-bounce`，預設 0）：拳手護臉手折得很緊，待機時上臂擺 ±28° → 設 1 後拳跟頭走、±1°。npm test 81/81，沒提交（main 本來就有一批未提交的修改），差異 `design/cast_v7/tools/kit_main_guardFollow_1221.diff`。
+- 逐格看＋露出圖（`tools/expose_map.py`，新增「洞」偵測）找到的都開進第 2 批（`design/cast_brief/inmates_1221/batch2/`，輸入圖 `cast_v7/tools/order2_inputs.py`、提示詞 `make_prompts_b2.py`）：兩位的身體無手補底、技師舉湯匙過頭＋推眼鏡半舉兩套手臂、技師沒眼鏡的臉＋眨眼、兩隻空手、整支湯匙；拳手兩隻完整上臂、褲頭、雙手舉拳、眨眼。
+- 拆層修了三處：技師眼鏡拆成獨立一層（推眼鏡才有目標）、遠手腕點移到前臂與手交界（第 0 格接縫消失）；拳手護臉手上臂吃到的背心肩帶與斜方肌刺青、軀幹吃到的前手上臂內側一半，都改回正確的層。
+- **拳手舉手**：kit `celebrate` 的後手姿勢會橫過臉（模板的後手在頭後、他的護臉手在頭前），改畫自己的 V 字；這隻手舉起來平面上手肘會反過來，要用換圖＋骨頭直接 key（黑帝斯做法），kit 的翻面檢查要改成換圖期間量那套圖的彎度——收圖後的 kit 工作。
+- 粗拆的套 kit 沒跑 after-render 複查（暫補圖給 API 只會是雜訊），第一版真圖才跑。
+- 下一步：收第 2 批 → 補洞併層 → 套 kit 逐格看 → 新動作（湯匙敲掌心、甩湯匙、往下挖、拋接；拳手搖拳、敲胸）→ 接進遊戲 → 兩位的數學（跑之前先問）。
+
+# 2026-12-21 已上傳並發布前端 v31／math v3（轉輪效果第一版、暖色光柱；v30 同日先發、落地壓扁會重播），**未送審**＋新囚犯母圖點頭
+- **v31（14:17）**：v30 的落地壓扁在第 3、4 排會重播——衝過頭時符號換層、`SymbolSprite` 重新掛載、落地時鐘從頭算。改成用格子物件當鍵接續（`SymbolSprite.svelte` `landClocks`，`Symbol` 傳 `landKey`）；`?hmdebug=1` 的 `__HM_LAND__` 量到 v30 會重播的次數：FG 一般 123、Turbo 285、主遊戲兩手 19、吊輪 11，修後 0。越界、墊格上上層、逐格動作重播都還是 0；兩手間隔拉長後第二手正常開轉（v30 那次第二手沒轉，是按在得獎演出中被吃掉）。閘門：preflight 0 FAIL／同樣 5 WARN；A16 沒失效（這次改的檔名不在角色複查範圍）；下注列、打包版截圖 OK；手機記憶體鎖屏 probe_occ 回收後 770／905／869／869／954 MB、GPU 還原 OK；**數學 plan 0 個動作**（math v3 確定沒變）。上傳只換 bundle、index.html、version.json，重排 0（`design/qa/reelfx_1221/upload_v31.log`）。
+- **沒重跑**：社交文字稽核（social_text_audit）、官方 self-check——這兩版沒有新字串、沒有改玩家看得到的文字，送審前照規定要跑。 → SPEC.md「轉輪效果第一版：已接」、`design/cast_brief/inmates_1221/需求單.md`「收圖紀錄」
+- 共用 `utils-slots` 手動合併第一版（全部選用；Capo／Turf 沒給新參數，走原本的路）；本款 `constants.ts` 四組 FX 設定、`stateGame` 落地閃光、`actor`／`bookEventHandlerMap` 盤面推、`Game.svelte` 盤面縮放＋光柱＋Logo 呼吸、`MummyBar` 按鈕手感、本地 `SpinBoardLight.svelte`。
+- 修掉落地衝過頭時 WILD 露出盤框（`ReelSymbol.svelte` 只讓看得到的四排上上層、`SymbolWrap.svelte` 跨邊緣留在遮罩層）；`design/qa/reelfx_1221/edge_guard.js` 對照版抓得到、修好版越界／墊格上上層／動作重播都 0。
+- **Stone 12-21 定案**：光柱用暖色（冷白留給探照燈，§0；`SPIN_LIGHT_COLOR`，比較用除錯參數已拿掉）；拳手 B、技師第 2 輪 A（第 1 批三張都畫成鏡像退掉）。母圖點頭了、還沒拆層。照 G4a 打包上傳發布轉輪效果。
+- **閘門**：preflight 0 FAIL／5 WARN（A21、A9、B10、B13 舊的；A5 新的＝`SpinBoardLight` 第 27 行是每按一次 0.4 秒的盤框閃光，疊在畫好的盤框上的加色光，不是拿程式畫的框取代美術，留著）；A16 先失效（改了 `bookEventHandlerMap.ts`）→ 重錄 `cast_evidence_1217`（逐位元組和 12-17 相同）、bind-media、after-render 報告 20261221-133541-5f22bf 0 個問題；下注列、打包版截圖 OK（桌機／直式看過）；手機記憶體螢幕鎖著用 probe_occ 量：回收後 761／904／860／871／1004 MB（v28 鎖屏 760／902／869／871／998），GPU 還原 OK，五張截圖看過。量的時候另一個工作階段的 Fishnet play_matrix 無頭 Chrome（pid 65378）卡了兩個多小時沒關，不是我的、沒動。
+- **上傳包實機**（`dist/hardtime-playtest`，bundle 和上傳包同一個）：主遊戲、吊輪、FG 滿燈書都跑 `edge_guard`：越界 0、墊格上上層 0、動作重播 0。
+- **上傳**：只換 bundle、index.html、version.json，刪舊 bundle 1 個，重排 0（`design/qa/reelfx_1221/upload_v30.log`）；approval column new、locked、open false。試玩殼對照版都已刪。
+
+# 2026-12-21 選角第三輪＋轉輪／連線參考 Hero Squad：問答完成，還沒動工 → SPEC.md「選角：三位囚犯」
+- 老大的基準從已發布 base 書量出（探照燈每 3.8 手、倍數平均 ×1.96、FG 每 216 手）。Stone 逐題選推薦：技師每 6 手、到 ×50、平均 ×3.5；拳手每 10 手、到 ×100、平均 ×6；三位 RTP 96.05%、上限 12,000×、自然 FG 一樣；**連線演出依囚犯換**（菸頭／湯匙／拳風＋逐格升調命中音，三組特效六支音效）；動作七個（五個對齊老大＋選角進場＋連線出手，老大補兩個只調動作）；第一次進來選、之後記住；**轉輪整套接協作者的「轉輪效果第一版」**（`tools/reel-fx-v1`，Silver Ricochet 節奏），光柱用探照燈冷白光。
+- 轉輪動工前：共用 `utils-slots` 要跟我們未提交的 `keepCellsMounted` 手動合併、維持 opt-in（Capo／Turf 已上線）、重跑 `design/check_board_keyed.mjs`；落地衝過頭露出約 1.26 格，要對遮罩和 11-19 休息位墊格；`landOnImpact`、期待軸、FG Turbo 三組要對過；stateGame／BoardBase（12-13 盤面鍵）、WildColumns（12-20 別人的重構）都未提交但已在發布版裡，疊上去改、不要還原。Hero Squad 的音樂對拍不接（它自己也沒驗過）。
+- **量出衝突再問（#18、#19）**：老大的變異 82% 來自 FG，FG 三位一樣就到不了 30／48 → Stone 選**起伏目標改約 17／21／26**（FG 仍一樣、拳手加一點 ×250）；**連線出手取代小獎點頭、一手丟一次**（Turbo 兩倍速、最多等 0.3 秒）。老大抱胸、彈菸頭的手還沒確認做得到。
+- 下一步：寫新兩位的需求單（含連線特效與音效）、轉輪移植；數學跑之前先問。
+
+# 2026-12-20 23:3x 選角（三位囚犯、每位一套數學）兩輪問答完成，還沒動工 → SPEC.md「選角：三位囚犯」
+- Stone 逐題答（12-20 兩輪）：MG 囚犯三選一、FG 典獄長不變；每位囚犯自己的 1.0× 模式、購買共用（6 模式）；探照燈多而小／少而大，最高贏分都 12,000×。**抱胸老大＝穩健、沿用現有 base 數學（標準差 16.95）**；新做中等＝越獄技師、暴力＝刺青拳手，用 spine-motion-kit（拳擊架式／stand34）；選角畫面＝三張卡並排。下一步：新兩位的機制數字與動作表。**模式核准後不能再加（合規查核說的，未附原文）：送審前要做完。**
+
+---
+
+# 2026-12-20 已上傳並發布前端 v29／math v3（恢復一局卡死修正＋續玩防呆＋lingui），**未送審**
+- **卡死（既有 bug，v28 就有）**：authenticate 交回未完成的 BONUS（event 為 0／null，真 RGS 的常態）時，恢復後停在免費遊戲 1/8，主控台 `DataCloneError: Failed to execute 'mark' on 'Performance'`。原因是 `src/components/WildColumns.svelte` 的 `performance.mark('hardtime:searchlight-cell', { detail: cell })`：恢復時 cell 是 Svelte 代理物件，瀏覽器複製不了，例外丟在掃光的 rAF 迴圈裡。修法：改成 `detail: $state.snapshot(cell)`，再包 try，量測失敗也不會停掉掃光。**沒提交**：這行在別人未提交的 WildColumns 重構裡（v28 已含），單獨拆不出來，和那段重構一起留在工作區。其他未上線款 grep 過，沒有把 state 當 detail 的 `performance.mark`。
+- 一起出的還有續玩防呆（47396aa7）和 lingui message compiler（216cfc3b，preflight A25／B20）。
+- **實機（上傳包＋假 RGS，`qa_resume=BONUS:5022:5`）**：
+  - 不給 event、event:0、event:40 三種都演完：最後入帳 1631（$5 × 326.2），第一次付分在第 34／34／22 步（不是載入當下就付），主控台 0 錯誤，lingui 警告 0。
+  - 一般觸發的免費遊戲（forceBook=11）入帳 27.4，0 錯誤，沒有退步。
+  - 證據在 `docs/social-lingui-port-1220/out_HardTime_v29/`。
+- **閘門**：
+  - preflight 0 FAIL／4 WARN（A21、A9、B10、B13，都是舊的）。
+  - 下注列 PASS。
+  - 手機記憶體（`--intro-click`）802／955／970／1021／1090 MB，GPU 還原 OK，五張截圖看過。
+- **上傳**：只換 bundle、index.html、version.json，刪舊 bundle 1 個，重排 0。
+---
+
+
 # 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
 `src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
+---
+
+## 2026-12-17 17:0x 台北時間　已上傳並發布前端 v28 ／math v3（快捷鍵修正）
+
+只改快捷鍵（移植 Static Shift 12-17 官方自查 [171]／[222]）：Shift+↑／↓ 改下注、Shift+B／F 開購買、Shift+A 開自動轉，只在空盤面才有作用——開著任何視窗、重播中都不動（主 wp 共用 `packages/components-ui-pixi/src/components/EnableShortcuts.svelte` 的 betKeysLive；已上線的 Capo／Turf War 沒重建，不受影響）；送出前用模式全價比餘額（主 wp 共用 `createPrimaryMachines` 的 playCost，買 100× 就看 100× 下注）。
+- **實機（修正後的上傳包，深層路徑＋假 RGS）**：購買確認視窗按 Shift+↑／↓ 下注不變、照 $1 買 BONUS；重播結束（USD 1440、社交 SC 1440、390）Shift+B／F／A 都不開東西、↑／↓ 不改、空白鍵只重播；空盤面 ↑／↓／B／A 照常；買 BONUS 打完回主遊戲點空白鍵、按住都送一般轉、沒有餘額不足提示；餘額 0 什麼都不送。這款沒有修正前的舊包可以重跑（重建前沒先跑），同樣的問題在 Hairpin v20、Tunnel v36、Ahoy v18 的舊包都重現過。證據 `new-games/hairpin-heat/qa/shortcut-1217/runtime/out_hardtime_*`。重播頁只有 Pixi 文字樣式的舊警告；主控台的 lingui「Uncompiled message」警告（BET、AUTO SPINS、BUY BONUS 等）：v26 備份 bundle 的語系表寫法一模一樣（字串直接放、不預先編譯，各語言字串都在），這次沒動這段；非英文頁這次沒實跑。
+- **閘門**：preflight 0 FAIL／4 WARN（A21 程式畫 UI 16 處＝12-11 先只提醒、A9、B10 一個音檔和 Capo 相同、B13）；新閘門 A24／B19 PASS；下注列、打包版截圖 OK；手機記憶體螢幕鎖著用 probe_occ 量：回收後 760／902／869／871／998 MB（v27 未鎖 816／923／925／936／1020），五張截圖看過。
+- **角色複查證據重做**：ship.sh 開頭的 Claude 複查閘門停在「角色驗收缺少來源」——12-07 綁的錄影在根目錄 `qa-1207-static-hardtime/cast/`，那個資料夾已被清掉。用遊戲自己的 CastDirector（`design/cast_v6/sim.mjs`）＋算圖（`render.py`）重錄囚犯、典獄長各 18 秒（`design/qa/cast_evidence_1217/make_evidence.py`，眨眼照遊戲時間表），重新 bind-media、after-render：報告 20261217-153555-8d3ee0 兩隻 0 個問題，閘門通過。人物、動作都沒改。
+- **上傳**：只換 bundle、index.html、version.json（刪舊 bundle），`new-games/hairpin-heat/qa/shortcut-1217/hardtime/upload_v28.log`；get_game approval column new、locked、open false。**未送審**。
+
+---
+
+## 2026-12-07 04:49:41 台北時間　已上傳並發布前端 v24 ／math v3
+
+發行範圍：Only on Stake
+
+探照燈掃過時逐格翻 Wild 並顯示 book 倍率，暖光和碰撞音提示相疊。加入 8 套圖騰逐格動作，橫式縮窗第一屏完整顯示三檔購買按鈕。
+
+Stake Engine 已核對前端 v24、math v3。上傳 54 檔、移除 3 個舊檔，發布後重排 0。審核單維持關閉，Studio 商店圖沿用平台現況。縮圖與封面已在本機上傳包內。
+
+前端 preflight 3 WARN · 41 PASS。iPhone 12 尺寸 WKWebView 玩三手後開規則 985 MB，WebGL 還原通過。[驗收與警告處理](/Users/stone/stake-engine/qa-1207-static-hardtime/REPORT.md)
+
 ---
 
 # Hard Time — 交接文件
@@ -364,3 +581,8 @@ Stone 11-11 23:3x：「把 hardtime 改造成像 turf 類似，保留規格跟�
 **驗收**：無頭 Chrome `design/turf_port_20261112/qa_cdp.mjs`（16:9／16:10／4:3／21:9／390×844／375×667／320×568、FG、選單、自動面板、hover、重播、社交模式稽核）；試玩 `dist/hardtime-turfport-20261112`（launch `hardtime-turfport-1112`，port 4231）。
 
 **2026-11-12 PUBLISHED front v22**（Stone「上傳發佈看看」；math v3 未動；審核單關閉未更新；receipt `upload/HardTime/RELEASE-RECEIPT-20261112-turfport.json`）。上傳前把 stage 裡 build 已沒有的 58 個舊人物檔移除（stage_frontend.py 只增不刪，日後換掉資產要記得清）。未 commit。
+
+## 2026-12-13 開轉卡頓修正 → PUBLISHED front v27／math v3（未送審）
+
+- 移植 Hairpin Heat review-1211：BoardBase 用 id 當鍵＋共用轉輪 opt-in `keepCellsMounted`（主 wp `packages/utils-slots`，預設關，已上線遊戲不變）；閘門 `design/check_board_keyed.mjs` 接在 build。
+- 量測、畫面驗證、各閘門數字與紀錄位置：`upload/HardTime/README.md` 最上面一段。

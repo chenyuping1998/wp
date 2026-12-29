@@ -1,0 +1,15 @@
+{
+ "raw": "../cast_brief/inmates_1221/delivery/inmate-bruiser-full-b.png",
+ "ground": [
+  252.0,
+  2.0,
+  251.0
+ ],
+ "pieces_kept": 1,
+ "pieces_dropped": 3,
+ "px_dropped": 7,
+ "edge_px": 6332,
+ "tint_px": 1632,
+ "tint_dark_to_ink": 1632,
+ "opaque_px": 472502
+}

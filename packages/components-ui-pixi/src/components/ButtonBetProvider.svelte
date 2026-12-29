@@ -60,7 +60,7 @@
 		}
 
 		markBetPlaced();
-		if (stateBetDerived.activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = 'BASE';
+		if (stateBetDerived.activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = stateBet.baseBetModeKey;
 		context.eventEmitter.broadcast({ type: 'bet' });
 	};
 

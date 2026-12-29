@@ -55,7 +55,7 @@
 	const idleLit = $derived(uiTheme.buyBonusIdleGlow && !disabled && !active);
 
 	const openModal = () => (stateModal.modal = { name: 'buyBonus' });
-	const disableActiveBetMode = () => (stateBet.activeBetModeKey = 'BASE');
+	const disableActiveBetMode = () => (stateBet.activeBetModeKey = stateBet.baseBetModeKey);
 	const onpress = () => {
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
 

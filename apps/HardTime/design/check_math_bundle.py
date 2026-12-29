@@ -88,6 +88,11 @@ def main(bundle):
                 fail(f"{name} is in the bundle but not referenced by index.json")
         modes = sorted(costs)
 
+    # A mode the frontend offers and the bundle does not have is a bet the server
+    # refuses (Hard Time's inmates are three base modes: SPEC 選角).
+    for mode in sorted(set(config['betModes']) - set(modes)):
+        fail(f"{mode}: offered by the frontend, missing from the bundle")
+
     for mode in modes:
         books_path = os.path.join(bundle, f"books_{mode}.jsonl.zst")
         lut_path = os.path.join(bundle, f"lookUpTable_{mode}_0.csv")

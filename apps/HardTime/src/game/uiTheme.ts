@@ -455,6 +455,10 @@ setUiTheme({
 // scaffold copy — the reskin would have shipped the exact finding review has
 // already raised twice on this codebase.
 stateConfig.explainInsufficientBalance = true;
+// Engine [77] (v34 self-check 2026-12-24): the social wording also when only the server says so
+// (config.jurisdiction.socialCasino, no ?social=true in the address). It is known once authenticate answers, so what
+// is drawn before that - the opening card, outside <Authenticate> - reads it through $derived (house rule A26).
+stateConfig.useRgsSocialCasino = true;
 
 const DEFAULT_SKIN: 'hacksaw' | 'capo' = 'capo';
 

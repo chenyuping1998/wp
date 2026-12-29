@@ -456,3 +456,14 @@ How this repo maps onto the self-check, so a run doesn't rediscover it:
      crops, actual runtime motion, previews and staged files are one final
      revision; repair the source/rig and rerun affected motions, not merely
      shrink motion or hide the defect.
+- **[171]/[187]: compare the board, not only "it played to the end"** (Tan Lines, 2026-12-22). A replay or resumed round
+  plays `[createBonusSnapshot, ...events]`, so list position is not `event.index`; handlers that index the list by
+  `bookEvent.index` showed the PREVIOUS spin's board after every conversion, in every replay, for nine published
+  versions. Take one free-game replay with conversions and merged blocks, stop on a paying spin, and check the cells
+  against that reveal in the book. `preflight.py` A29 catches the known pattern in the source.
+- **[228] a plate that hides under the mouse stays lit** (Here Be Snails, 2026-12-28; the same `ui/MummyBar.svelte` is in every
+  bar v3 game). `eventMode={showBuy ? 'static' : 'none'}`: when a feature starts while the mouse rests on BUY BONUS (Space
+  spins, the trigger comes by itself), pixi drops the `pointerout` of a target that is not interactive, `hover` stays `'buy'`,
+  and the plate comes back in its lit colour until the mouse has crossed it again. Fix: clear `hover` in an `$effect` that
+  reads `showBuy` and `stateModal.modal`. A driver that clicks panels with `el.click()` leaves the mouse on the bar and
+  shows this on every purchase; a player with a mouse sees it only in the case above, so do not report it as "every purchase".

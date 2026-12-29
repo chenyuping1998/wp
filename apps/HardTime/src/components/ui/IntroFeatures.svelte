@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { base } from '$app/paths';
-	import { stateUrlDerived } from 'state-shared';
+	import { stateModal, stateUrlDerived } from 'state-shared';
 	import { stateLayout } from '../../game/stateLayout';
 	import { stateApp } from '../../game/stateApp';
 	import { zIndex } from 'constants-shared/zIndex';
@@ -10,8 +10,9 @@
 	import config from '../../game/config';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
+	import { stateOpening } from '../../game/inmatePick.svelte';
 
-	// The whole opening: studio mark, game logo, volatility, what the game does,
+	// The whole opening: studio mark, game logo, what the game does,
 	// and the tap that starts it — one screen.
 	//
 	// It used to be three. The studio loader ran on black for 1.6s, then this
@@ -46,12 +47,14 @@
 	type Props = { onclose?: () => void };
 	const props: Props = $props();
 
-	const T = getSocialTerms();
+	// $derived, not read once: this card is up before authenticate answers, and a region can turn social play on then
+	// (Engine [77], house rule A26)
+	const T = $derived(getSocialTerms());
 	// The card follows ?lang= (game/i18nText.ts, 16 locales). Social play keeps
 	// the English below, which is worded through socialTerms; the translations
 	// are written for the real-money wording and are never checked against the
 	// social restricted list.
-	const social = stateUrlDerived.social();
+	const social = $derived(stateUrlDerived.social());
 	const tx = (key: Parameters<typeof gameText>[0], en: string, vars?: Record<string, string | number>) =>
 		social ? en : gameText(key, vars);
 	const SYMBOLS = `${base}/assets/sprites/hardTimeSymbols`;
@@ -71,23 +74,14 @@
 		config.betModes?.bonus_epic?.cost,
 	];
 
-	// Four of five. A judgement, not a computed figure: a 20,000x cap on a
-	// 94.58% base RTP with a 1-in-13.3m top hit is high but not the top of the
-	// scale. Re-checked 2026-09-04 against library/stats_summary.json after
-	// four retargets that day — base std is 16.3 against Hot Miami's 13.99
-	// (which shipped this same 4/5), so the rating still undersells it if
-	// anything. Change it here if the maths moves again.
-	const VOLATILITY = 4;
-	const VOLATILITY_MAX = 5;
-
-	const panels: { icons: string[]; overlay?: string; title: string; body: string }[] = [
+	const panels: { icons: string[]; overlay?: string; title: string; body: string }[] = $derived([
 		{
 			// Drawn over a symbol because a beam never appears on an empty cell —
 			// it lights whatever the reel dealt.
 			icons: ['h1'],
 			overlay: 'lit_cell_frame',
 			title: tx('htLightTitle', 'THE SEARCHLIGHT'),
-			body: tx('htLightBody', `A Searchlight lights its reel from where it lands <strong>down to the bottom</strong>, turning those positions <strong>Wild</strong> and giving each one a multiplier of <strong>1&times; to 100&times;</strong>. Any ${T.payline} crossing lit positions <strong>adds</strong> together every multiplier above 1&times;.`),
+			body: tx('htLightBody', `A Searchlight lights its reel from where it lands <strong>down to the bottom</strong>, turning those positions <strong>Wild</strong> and giving each one a multiplier of <strong>1&times; to 250&times;</strong>. Any ${T.payline} crossing lit positions <strong>adds</strong> together every multiplier above 1&times;.`),
 		},
 		{
 			icons: ['sw'],
@@ -101,7 +95,7 @@
 			title: tx('freeSpins', 'FREE SPINS'),
 			body: tx('htFreeSpinsBody', `3, 4 or 5 Scatters open <strong>Lockdown</strong>, <strong>Riot</strong> or <strong>Breakout</strong> &mdash; <strong>8 spins each</strong>, with every beam <strong>staying lit for the whole feature</strong> and more Searchlights landing at every tier. ${T.entryVerb} in for ${buyCosts[0]}&times;, ${buyCosts[1]}&times; or ${buyCosts[2]}&times;.`, { a: buyCosts[0] ?? '', b: buyCosts[1] ?? '', c: buyCosts[2] ?? '' }),
 		},
-	];
+	]);
 
 	let show = $state(true);
 
@@ -140,16 +134,27 @@
 	// finished. Letting the tap through early just swapped one opening screen for
 	// another, which is the thing being removed.
 	//
-	// The escape hatch matters. `stateApp.loaded` is set by the asset loader, and
-	// the asset loader lives inside <Authenticate>, which renders nothing until it
-	// has a session. So a failed authenticate — a network blip, a dead RGS — would
-	// otherwise leave the player holding an opening card that cannot be dismissed,
-	// which is strictly worse than the screen this replaced.
-	// After the timeout the tap is allowed through regardless; whatever is behind
-	// it can then show its own error.
-	const LOAD_TIMEOUT_MS = 12_000;
-	let timedOut = $state(false);
-	const ready = $derived(stateApp.loaded || timedOut);
+	// Loaded means loaded (house rule A35). Until v35 the tap was let through after 12 seconds whatever had arrived, as a
+	// way out of a failed connection; on a slow first visit that opened a pick screen with nobody in the cells, over a
+	// black board. A failed connection has its own notice now (Authenticate), and so does a line that stops: no new file
+	// for STALL_MS puts the notice over this card, and the next file that arrives takes it away again.
+	const STALL_MS = 20_000;
+	const arrived = $derived(stateApp.assetsDone + stateOpening.done);
+	const ready = $derived(stateApp.loaded && stateOpening.done >= stateOpening.total);
+	const pct = $derived(stateApp.assetsTotal ? Math.min(99, Math.floor((arrived / (stateApp.assetsTotal + stateOpening.total)) * 100)) : 0);
+	let told = false;
+	$effect(() => {
+		void arrived;
+		if (told) untrack(() => stateModal.modal?.name === 'error' && (stateModal.modal = null));
+		told = false;
+		if (!stateApp.assetsTotal || ready) return;
+		const stall = setTimeout(() => {
+			if (stateModal.modal) return;
+			told = true;
+			stateModal.modal = { name: 'error', error: new Error('the pictures stopped arriving. Check your connection and reload the page.') };
+		}, STALL_MS);
+		return () => clearTimeout(stall);
+	});
 
 	const dismiss = () => {
 		show = false;
@@ -157,7 +162,7 @@
 	};
 
 	const close = () => {
-		if (!show || !ready) return;
+		if (!show || !ready || stateModal.modal?.name === 'error') return;
 		// This tap hands the player straight to the board.
 		//
 		// `showLoadingScreen` is what Game.svelte gates the game body on, and it
@@ -191,7 +196,7 @@
 		// Replay gets out of the way immediately — and via `dismiss`, not `close`,
 		// on purpose. `close` is refused until the assets are loaded, which at mount
 		// they never are, so the replay branch was silently a no-op and the card sat
-		// there until the 12s bail-out. `dismiss` also leaves `showLoadingScreen`
+		// there. `dismiss` also leaves `showLoadingScreen`
 		// alone, so replay keeps the loading screen it has always had rather than
 		// being handed an unloaded board.
 		if (stateUrlDerived.replay()) {
@@ -199,11 +204,7 @@
 			return;
 		}
 		const id = setTimeout(() => (armed = true), 420);
-		const bail = setTimeout(() => (timedOut = true), LOAD_TIMEOUT_MS);
-		return () => {
-			clearTimeout(id);
-			clearTimeout(bail);
-		};
+		return () => clearTimeout(id);
 	});
 </script>
 
@@ -214,7 +215,7 @@
 	<div
 		class="hm-intro"
 		class:armed
-		style:z-index={zIndex.modal + 20}
+		style:z-index={stateModal.modal?.name === 'error' ? zIndex.modal - 1 : zIndex.modal + 20}
 		style:--bg={`url("${BG}/bg_base.jpg")`}
 		onclick={() => armed && ready && close()}
 		transition:fade={{ duration: 320 }}
@@ -241,34 +242,7 @@
 		</div>
 
 		<div class="hm-stage" bind:this={stage} style:transform={fit < 1 ? `scale(${fit})` : undefined}>
-			<img class="hm-logo" src={`${BRAND}/logo.png`} alt="HARD TIME" />
-
-			<div class="hm-vol">
-				<span class="hm-vol-label">{tx('introVolatility', 'VOLATILITY')}</span>
-				<span class="hm-bolts" aria-label={`Volatility ${VOLATILITY} of ${VOLATILITY_MAX}`}>
-					{#each Array(VOLATILITY_MAX) as _, i (i)}
-						<!--
-							Drawn, not typed. This was `&#9889;` — U+26A1 HIGH VOLTAGE SIGN —
-							five times, which every platform renders with its own colour emoji
-							font: on macOS five glossy yellow Apple bolts sitting on a magenta
-							and cyan neon card, ignoring every colour in this stylesheet.
-							Stake's round-1 review named this exact class of thing ("emoji
-							icons") and it was the first item on the opening screen.
-							`filter: grayscale()` on the unlit ones was the tell that it had
-							already gone wrong: you only reach for that when you cannot set
-							the fill.
-						-->
-						<svg
-							class="hm-bolt"
-							class:lit={i < VOLATILITY}
-							viewBox="0 0 24 40"
-							aria-hidden="true"
-						>
-							<path d="M14.6 0 3 22.4h6.9L7.4 40 21 16.2h-7.4L14.6 0Z" />
-						</svg>
-					{/each}
-				</span>
-			</div>
+			<img class="hm-logo" src={`${BRAND}/logo.png`} alt="RAP SHEET" />
 
 			<div class="hm-panels">
 				{#each panels as panel, i (panel.title)}
@@ -302,7 +276,7 @@
 				{tx('introPaylines', `${lineCount} ${T.paylinesUpper}`, { lines: lineCount })} &nbsp;/&nbsp; {tx('introMaxWin', `MAX WIN ${maxWin}×`, { max: maxWin })}
 			</p>
 			<p class="hm-cta" class:waiting={!ready} dir="auto">
-				{ready ? tx('introTap', 'TAP TO CONTINUE') : tx('introLoading', 'LOADING…')}
+				{ready ? tx('introTap', 'TAP TO CONTINUE') : pct ? tx('loadProgress', `LOADING ${pct}%`, { pct }) : tx('introLoading', 'LOADING…')}
 			</p>
 		</div>
 
@@ -588,55 +562,6 @@
 		height: auto;
 		filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.8));
 		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-	}
-
-	.hm-vol {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both 0.06s;
-	}
-
-	.hm-vol-label {
-		font-family: var(--hm-title-font, var(--gb-display-font, sans-serif));
-		font-size: clamp(0.68rem, 1.4vw, 0.92rem);
-		letter-spacing: 0.2em;
-		color: #E6DFD1;
-	}
-
-	.hm-bolts {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.22rem;
-		line-height: 1;
-	}
-
-	/* Unlit bolts stay in place so the scale reads as "4 of 5" rather than
-	   "some bolts" — but now they are drawn as a hollow bolt in the card's own
-	   ink rather than a greyed-out emoji, which is the same distinction the
-	   Vault Frames make between a plain frame and a lit one. */
-	.hm-bolt {
-		height: clamp(0.95rem, 2vw, 1.3rem);
-		width: auto;
-		display: block;
-		overflow: visible;
-	}
-
-	.hm-bolt path {
-		fill: rgba(230, 223, 209, 0.09);
-		stroke: rgba(232, 212, 139, 0.5);
-		stroke-width: 1.6;
-		stroke-linejoin: round;
-	}
-
-	.hm-bolt.lit path {
-		/* the same magenta-to-gold the wordmark and the frame tiers already use,
-		   so the meter belongs to this game rather than to the OS */
-		fill: #B8AD95;
-		stroke: #B8AD95;
-		stroke-width: 2.2;
-		filter: drop-shadow(0 0 6px rgba(232, 212, 139, 0.9))
-			drop-shadow(0 0 2px rgba(201, 162, 39, 0.9));
 	}
 
 	.hm-panels {

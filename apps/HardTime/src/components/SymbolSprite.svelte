@@ -1,3 +1,17 @@
+<script module lang="ts">
+	// Landing clock per board cell (2026-12-21, Reel FX v1). The landing overshoot carries rows 3 and 4 across the
+	// housing's bottom edge and back, and SymbolWrap moves a symbol between the masked and the unmasked layer as it
+	// crosses, which remounts this component. The clock used to start at mount, so the squash, its overlays and the
+	// 'land' -> 'static' hand-off restarted on every crossing. Keyed by the same cell object the frame act uses
+	// (ReelSymbol's reelSymbol), a remount now carries on from the touchdown instead.
+	const landClocks = new WeakMap<object, number>();
+	// ?hmdebug=1 only: how many landings started, and how many remounts carried on (each one a restart before this)
+	const landLog =
+		typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.search)
+			? ((window as unknown as { __HM_LAND__?: { fresh: number; continued: number } }).__HM_LAND__ = { fresh: 0, continued: 0 })
+			: null;
+</script>
+
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { Container, Sprite } from 'pixi-svelte';
@@ -51,6 +65,8 @@
 		 */
 		dim?: boolean;
 		oncomplete?: () => void;
+		/** the board cell this symbol belongs to (Symbol's actCell); keeps the landing clock across remounts */
+		landKey?: object;
 	};
 
 	const props: Props = $props();
@@ -180,8 +196,14 @@
 	let raf = 0;
 	const runLanding = () => {
 		cancelAnimationFrame(raf);
-		const started = performance.now();
 		const landWindow=LAND_ACTS.has(props.symbolName??'')?FRAME_ACT_MS/featureTimeScale():LAND_MS;
+		const key = props.landKey;
+		const now0 = performance.now();
+		const prev = key ? landClocks.get(key) : undefined;
+		const carry = prev !== undefined && now0 - prev < landWindow;
+		const started = carry ? prev : now0;
+		if (key) landClocks.set(key, started);
+		if (landLog) carry ? landLog.continued++ : landLog.fresh++;
 		const tick = (now: number) => {
 			const t = Math.max(0, now - started);
 			if (t >= landWindow) {
@@ -209,6 +231,7 @@
 			cancelAnimationFrame(raf);
 			raf = 0;
 			landT = -1;
+			if (props.landKey) landClocks.delete(props.landKey);
 			props.oncomplete?.();
 		}
 		return () => cancelAnimationFrame(raf);

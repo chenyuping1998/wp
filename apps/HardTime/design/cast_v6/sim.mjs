@@ -6,6 +6,7 @@
 // through director.react; a raw animation name is forced on the overlay.
 import fs from 'node:fs';
 import path from 'node:path';
+import { MeshAttachment } from '@esotericsoftware/spine-core';
 import { readCastSkeleton } from '../../src/game/spineCastData.ts';
 import { CastDirector } from '../../src/game/castDirector.ts';
 
@@ -20,8 +21,12 @@ const json = JSON.parse(fs.readFileSync(path.join(dir, opt('file', 'cast.spine.j
 const [ox, oy] = json.cast.origin;
 const sk = readCastSkeleton(json);
 const director = new CastDirector(sk, json.cast, random);
-const kinds = new Set(['win', 'winBig', 'trigger', 'wild']);
-const header = sk.slots.map((slot) => { const a = slot.getAppliedPose().attachment; return { name: slot.data.name, uvs: Array.from(a.regionUVs), tris: Array.from(a.triangles) }; });
+const kinds = new Set(['win', 'winBig', 'trigger', 'wild', 'nearMiss', 'enter']);
+// one entry per drawing in slot order; a frame lists every entry's points, [] while that drawing is swapped out
+const drawings = sk.slots.flatMap((slot, i) => sk.data.defaultSkin.getAttachments().filter((e) => e.slotIndex === i).map((e) => ({ slot, a: e.attachment })));
+const isMesh = (a) => a instanceof MeshAttachment;
+const header = drawings.map(({ a }) => (isMesh(a) ? { name: a.name, uvs: Array.from(a.regionUVs), tris: Array.from(a.triangles) }
+  : { name: a.name, uvs: [0, 1, 0, 0, 1, 0, 1, 1], tris: [0, 1, 2, 2, 3, 0] }));
 const frames = [];
 let nextSample = from;
 const dt = 1 / simFps;
@@ -34,10 +39,11 @@ for (let i = 0, t = 0; t <= dur + 1e-9; i++, t = i * dt) {
   director.step(i === 0 ? 0 : dt);
   if (t + 1e-9 < nextSample) continue;
   nextSample += 1 / fps;
-  frames.push({ t: +t.toFixed(4), slots: sk.slots.map((slot) => {
-    const a = slot.getAppliedPose().attachment;
-    const o = new Float32Array(a.worldVerticesLength);
-    a.computeWorldVertices(sk, slot, 0, o.length, o, 0, 2);
+  frames.push({ t: +t.toFixed(4), slots: drawings.map(({ slot, a }) => {
+    if (slot.getAppliedPose().attachment !== a) return [];
+    const o = new Float32Array(isMesh(a) ? a.worldVerticesLength : 8);
+    if (isMesh(a)) a.computeWorldVertices(sk, slot, 0, o.length, o, 0, 2);
+    else a.computeWorldVertices(slot, a.getOffsets(slot.getAppliedPose()), o, 0, 2);
     const v = new Array(o.length);
     for (let k = 0; k < o.length; k += 2) { v[k] = +(o[k] + ox).toFixed(2); v[k + 1] = +(oy - o[k + 1]).toFixed(2); }
     return v;

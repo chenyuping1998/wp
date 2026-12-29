@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { Physics, Skeleton, SkeletonJson, Vector2 } from '@esotericsoftware/spine-core';
+import { MeshAttachment, Physics, Skeleton, SkeletonJson, Vector2 } from '@esotericsoftware/spine-core';
 import { castAttachmentLoader, readCastSkeleton } from '../../src/game/spineCastData.ts';
 import { CastDirector } from '../../src/game/castDirector.ts';
 
@@ -44,21 +44,31 @@ for (const who of ['prisoner', 'warden']) {
   delete rig.cast.ship;
   const sk = readCastSkeleton(rig);
   sk.setupPose(); sk.updateWorldTransform(Physics.none);
-  const meshes = rig.cast.layers.map((l) => JSON.parse(fs.readFileSync(path.join(dir, `${l.name}.mesh.json`), 'utf8')));
-  const pose = (fn) => sk.slots.forEach((slot, si) => {
-    const a = slot.getAppliedPose().attachment;
-    const o = new Float32Array(a.worldVerticesLength);
-    a.computeWorldVertices(sk, slot, 0, o.length, o, 0, 2);
-    for (let i = 0; i < o.length; i += 2) fn(si, i / 2, o[i] + ox, oy - o[i + 1]);
+  const meshes = rig.cast.layers.map((l) => {
+    const f = path.join(dir, `${l.name}.mesh.json`);
+    return l.name.startsWith('prop_') ? null : JSON.parse(fs.readFileSync(f, 'utf8'));
+  });
+  // every drawing, swapped-in ones too (flick.py), found by name; a picture that is no mesh has no .mesh.json
+  const index = new Map(rig.cast.layers.map((l, i) => [l.name, i]));
+  const points = (skeleton, slot, a) => {
+    const o = new Float32Array(a instanceof MeshAttachment ? a.worldVerticesLength : 8);
+    if (a instanceof MeshAttachment) a.computeWorldVertices(skeleton, slot, 0, o.length, o, 0, 2);
+    else a.computeWorldVertices(slot, a.getOffsets(slot.getAppliedPose()), o, 0, 2);
+    return o;
+  };
+  const pose = (fn) => sk.data.defaultSkin.getAttachments().forEach(({ slotIndex, attachment }) => {
+    const o = points(sk, sk.slots[slotIndex], attachment);
+    for (let i = 0; i < o.length; i += 2) fn(index.get(attachment.name), i / 2, o[i] + ox, oy - o[i + 1]);
   });
   let bind = 0;
-  pose((si, v, x, y) => { const [vx, vy] = meshes[si].verts[v]; bind = Math.max(bind, Math.hypot(x - vx, y - vy)); });
+  pose((si, v, x, y) => { if (!meshes[si]) return; const [vx, vy] = meshes[si].verts[v]; bind = Math.max(bind, Math.hypot(x - vx, y - vy)); });
   assert(bind < 0.35, `${who}: setup pose moves vertices by ${bind}px`);
   rig.cast.figureBox = [
     Math.min(...rig.cast.layers.map((l) => l.inkBox[0])), Math.min(...rig.cast.layers.map((l) => l.inkBox[1])),
     Math.max(...rig.cast.layers.map((l) => l.inkBox[2])), Math.max(...rig.cast.layers.map((l) => l.inkBox[3]))];
   // visible vertices only (within a cell of ink) count toward the envelope
   const ink = meshes.map((m, si) => {
+    if (!m) return [true, true, true, true];
     const l = rig.cast.layers[si];
     return m.verts.map(([x, y]) => x >= l.inkBox[0] - 2 && x <= l.inkBox[2] + 2 && y >= l.inkBox[1] - 2 && y <= l.inkBox[3] + 2);
   });
@@ -73,10 +83,10 @@ for (const who of ['prisoner', 'warden']) {
       if (reaction) d.react(reaction, 1);
       for (let f = 0; f < 60 * 2.6; f++) {
         d.step(1 / 60);
-        s2.slots.forEach((slot, si) => {
+        s2.slots.forEach((slot) => {
           const a = slot.getAppliedPose().attachment;
-          const o = new Float32Array(a.worldVerticesLength);
-          a.computeWorldVertices(s2, slot, 0, o.length, o, 0, 2);
+          if (!a) return;
+          const si = index.get(a.name), o = points(s2, slot, a);
           for (let i = 0; i < o.length; i += 2) { if (!ink[si][i / 2]) continue; const x = o[i] + ox, y = oy - o[i + 1]; lo = Math.min(lo, x); hi = Math.max(hi, x); top = Math.min(top, y); }
         });
       }
@@ -90,6 +100,7 @@ for (const who of ['prisoner', 'warden']) {
   console.log(who, 'bind', bind.toFixed(4), 'figureBox', rig.cast.figureBox, 'envelope', rig.cast.envelope, 'top', Math.round(top),
     'IK', rig.constraints.map((c) => `${c.name}:${c.bendPositive}`).join(' '));
   if (install) {
+    assert(!rig.cast.standIn, `${who}: stand-in drawings`);
     const dest = path.join(app, 'static/assets/castLayers/v6', who);
     fs.rmSync(dest, { recursive: true, force: true }); fs.mkdirSync(dest, { recursive: true });
     for (const l of rig.cast.layers) fs.copyFileSync(path.join(dir, `${l.name}.png`), path.join(dest, `${l.name}.png`));

@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { sound, type MusicName, type SoundEffectName, type SoundName } from '../game/sound';
+	import type { Inmate } from '../game/stateGame.svelte';
 
 	export type EmitterEventSound =
 		| { type: 'soundMusic'; name: MusicName }
@@ -22,6 +23,10 @@
 		// reel teases, and snapping back open when it resolves.
 		| { type: 'soundMusicDuck' }
 		| { type: 'soundMusicRelease' }
+		// the inmate's thing striking a paying cell (`step`: which one along the
+		// lead line, counted from 0) and arriving at the line's end (SPEC #14)
+		| { type: 'soundLineHit'; who: Inmate; step: number }
+		| { type: 'soundLineEnd'; who: Inmate }
 		| { type: 'soundScatterCounterIncrease' }
 		| { type: 'soundScatterCounterClear' };
 </script>
@@ -32,6 +37,7 @@
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { SECOND } from 'constants-shared/time';
 	import { stateBet, stateSoundDerived } from 'state-shared';
+	import { inmateOfMode } from '../game/inmates';
 	import { base } from '$app/paths';
 
 	import { getContext } from '../game/context';
@@ -50,6 +56,8 @@
 		| 'bigwin_blast'
 		| 'reel_tension'
 		| 'reel_stop'
+		| `line_hit_${Inmate}`
+		| `line_end_${Inmate}`
 		| 'btn'
 		| 'spin'
 		| 'scatter_1'
@@ -94,6 +102,12 @@
 		bigwin_blast: 'hard_time/sfx/bigwin_blast.wav',
 		reel_tension: 'hard_time/sfx/reel_tension.wav',
 		reel_stop: 'hard_time/sfx/reel_stop.wav',
+		line_hit_prisoner: 'hard_time/sfx/line_hit_prisoner.wav',
+		line_end_prisoner: 'hard_time/sfx/line_end_prisoner.wav',
+		line_hit_digger: 'hard_time/sfx/line_hit_digger.wav',
+		line_end_digger: 'hard_time/sfx/line_end_digger.wav',
+		line_hit_bruiser: 'hard_time/sfx/line_hit_bruiser.wav',
+		line_end_bruiser: 'hard_time/sfx/line_end_bruiser.wav',
 		btn: 'hard_time/sfx/btn.wav',
 		spin: 'hard_time/sfx/spin.wav',
 		scatter_1: 'hard_time/sfx/scatter_1.wav',
@@ -213,6 +227,9 @@
 	};
 
 	const cnSfxAudio: Partial<Record<CnSfxName, HTMLAudioElement>> = {};
+
+	const LINE_STEPS = [0, 3, 5, 7, 10];
+	const LINE_VOLUME: Record<Inmate, number> = { prisoner: 0.85, digger: 0.55, bruiser: 0.55 };
 
 	function getCnSfx(name: CnSfxName) {
 		let audio = cnSfxAudio[name];
@@ -628,7 +645,8 @@
 		// freeSpinTrigger switches the music. A bought feature gets a flourish so
 		// the purchase is acknowledged before the reels start.
 		soundBetMode: async ({ betModeKey }) => {
-			if (betModeKey !== 'BASE') {
+			// an inmate's own mode is base play, not a purchase
+			if (inmateOfMode(betModeKey) === null) {
 				playCnSfx('win_gliss_big', 0.7);
 				await waitForTimeout(SECOND);
 			}
@@ -673,6 +691,11 @@
 				sound.players?.once.play({ name, forcePlay });
 			}
 		},
+		// every hit file is tuned to D; a paying cell is one step of D minor
+		// pentatonic above the one before it, and playbackRate is the pitch
+		soundLineHit: ({ who, step }) =>
+			playCnSfx(`line_hit_${who}`, LINE_VOLUME[who], 2 ** (LINE_STEPS[Math.min(step, LINE_STEPS.length - 1)] / 12)),
+		soundLineEnd: ({ who }) => playCnSfx(`line_end_${who}`, LINE_VOLUME[who]),
 		soundFreeGameBell: () => playCnSfx('gong_feature'),
 		soundBigWinBlast: () => playCnSfx('bigwin_blast'),
 		soundFrameBigLand: () => playCnSfx('frame_big_land'),

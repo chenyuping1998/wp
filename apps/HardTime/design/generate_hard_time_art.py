@@ -54,6 +54,15 @@ def bevel_panel(size, radius, border=14, inset=28):
     return im
 
 
+def title_logo():
+    """RAP SHEET since 2026-12-23 (was HARD TIME); painted by design/logo_rapsheet/build_logo_rapsheet.py"""
+    logo = Image.new("RGBA", (1200, 520))
+    centered_text(logo, "RAP", FONT, 235, 12, STEEL_HI, 12, INK)      # 6 lower than HARD stood: its outline was cut flat by the canvas edge
+    centered_text(logo, "SHEET", FONT, 235, 206, KHAKI, 12, INK)
+    ImageDraw.Draw(logo).line((240, 250, 960, 250), fill=RUST, width=10)
+    return logo
+
+
 def main():
     sym = mkdir("hardTimeSymbols")
     bg = mkdir("hardTimeBackground")
@@ -146,11 +155,7 @@ def main():
         recolored.save(icons / src.name, optimize=True)
 
     # Exact runtime typography, rendered deterministically.
-    logo = Image.new("RGBA", (1200, 520))
-    centered_text(logo, "HARD", FONT, 235, 6, STEEL_HI, 12, INK)
-    centered_text(logo, "TIME", FONT, 235, 206, KHAKI, 12, INK)
-    ld = ImageDraw.Draw(logo)
-    ld.line((240, 250, 960, 250), fill=RUST, width=10)
+    logo = title_logo()
     logo.save(brand / "logo.png", optimize=True)
 
     for name, text in (("lockdown", "LOCKDOWN"), ("riot", "RIOT"), ("breakout", "BREAKOUT")):

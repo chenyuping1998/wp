@@ -134,6 +134,9 @@ game's `design/export_upload_art.mjs` or equivalent) rather than copying from
 output is somebody else's: stop and ask. Back up what you replace
 (`_upload_backups/<Game>-<part>-<MMDD-HHMM>.tgz`); the math library is not in
 git, so a LUT that is overwritten without a backup is gone.
+Once the new package is verified, delete the superseded `<Game>-stage-*.tgz`
+and `dist/` playtest builds you made this round, keeping the newest one per game
+(house-rules H7); "before" rollback backups stay.
 
 **Vite bundles every `new URL('…', import.meta.url)` in `assets.ts`
 unconditionally.** Turning `preload` off does not keep a file out of the build
@@ -155,23 +158,43 @@ needs its own (user, 2026-10-04 — it used to be whatever image was at hand).
 The docs (game-tile page, read 2026-12-03) now say the 16:9 cover is composed in the Studio tile editor and
 exported at 640×360 from the layers you upload (see SKILL.md step 7); we keep delivering it at **1920×1080**, as TWO layers like the
 thumbnail: `<Game>-Cover-BG.png` (opaque backdrop) and `<Game>-Cover-FG.png`
-(cast + props on transparency, no title — the page sets the name). Keep clear
+(one character + props on transparency, no title — the page sets the name). Keep clear
 what the page draws over it:
 
 - top-right ~16% × 14%: the star-rating pill
 - bottom-left ~24% × 34%: the square game thumbnail tile
 
-Compose it from the game's own finished art (backdrop, BOTH cast figures — the
-cover may show both; the square THUMBNAIL shows exactly one character, house rule G1b,
-a feature symbol, the title in the game's display face) and separate the figures from the
+Compose it from the game's own finished art (backdrop, **exactly ONE character** — the MG lead by
+default, same limit as the thumbnail — and a feature symbol or prop; no title) and separate the figure from the
 backdrop with a hard ink offset shadow — NOT a pale spotlight panel, which the
 user rejected on Go Banandit as a white slab behind the character. Reference implementation:
 `wp-banandit/apps/GoBanandit/design/build_cover_art.py` (writes
 `design/cover/<Game>-Cover-BG.png`, `-FG.png` + `_preview_overlays.png` with the
 two overlays drawn on — check that preview). Stage both as `upload/<Game>/cover/`.
 
+**The other characters go to Media** (Stone, 2026-12-23: 「封面規定只能放一個人物 但其他人物圖可以放media區」, house rule G1b;
+until then our covers showed two). Export every other character (the FG lead, the characters a player can pick) as a
+full-body cut-out at the master's own resolution, never upscaled: `upload/<Game>/media/asset/characters/<Game>-Character-<Name>.png`.
+A group picture is fine there too. Optional for an Only-on-Stake game; uploaded by hand in Studio → game → Media, tagged `asset`.
+Reference: Rap Sheet `wp/apps/HardTime/design/build_cover_art.py` (cover) and `build_media_art.py` (the rest).
+
 **Store art is not uploaded by stakecli.** Stone places the thumbnail and cover
-by hand in the studio. Every package README and every upload report states
+by hand in the studio, or asks Claude to (Starboard Sweetheart 12-06 「幫我傳商店圖」 — done in Stone's Chrome,
+because the in-app browser cannot fill a file input). The Studio route and its traps, measured 12-06:
+Studio → game → Media → Create tile. Tile 3:4 and Wide 16:9 **share one BG layer and one FG layer** — a file
+loaded in Wide replaces it in 3:4 too — so build and Save 3:4 first ("Tile saved and set as the game cover"),
+then swap layers for Wide and Save ("Wide tile saved"); each Save writes its own `tile-3:4` / `tile-16:9` webp.
+The editor **auto-shrinks a new FG** into its focus box, which leaves the figure's cut-off bottom edge in mid-frame
+(behind the 3:4 title's letter gaps, or plainly visible in Wide): drag a corner handle (scales from the centre)
+until the cut sits outside the frame. The title is two canvas text boxes — double-click a line, select all, type;
+the font-width slider ignores scripted values, so click it and use the arrow keys, and take the widest step that
+stays inside the title guides. Gradient colour is a colour input (set its value directly). Wide has a
+"Foreground focus" square in the centre and no title/gradient by default; Delft Tulips and Starboard (Stone picked
+one figure over the two-figure cover file) use the MG lead alone there. Both tiles show "In review" until Engine
+checks them. Other pictures (`media/asset/`) go in through the Media page's own upload dialog. Filling that page's hidden
+file input by script queues the files but opens no dialog, so a second try queues them twice; what worked (Sold to the
+Swan, 12-24): put the files on a temporary file input, then dispatch dragenter / dragover / drop with them on the page,
+remove duplicates in the dialog, add the tag `asset`, Upload. Every package README and every upload report states
 whether the platform's store art has been changed, and after any change to a
 character the thumbnail, cover, buy card, cut-in and win plaque are redone
 together (Sumo Monkey's store art still showed the old thin-limbed figures after
@@ -300,6 +323,151 @@ before a shared LabelWin fix and nobody noticed; Hard Time's rig fix waited
 three days for a restage). `preflight.py` compares `build/index.html` with the
 staged one and flags a `src/` newer than the build.
 
+
+**Phone memory (B16, house-rules G10, 2026-12-06).** After staging, measure the staged frontend itself in an
+iPhone 12-sized WebKit and look at the five screenshots it writes; preflight B16 FAILs without a record whose
+fingerprint matches the staged `frontend/`:
+
+```bash
+/Applications/anaconda3/bin/python3 wp/.claude/skills/game-reskin/scripts/phone_memory_probe.py \
+  --frontend upload/<Game>/frontend --stub-from dist/<game>-playtest \
+  --out <tree>/apps/<Game>/design/qa/phone-memory.json
+```
+
+Sumo Monkey front v50 crashed on an iPhone 12 the moment the rules opened (Engine live test); nothing on a desktop
+browser showed it. Restaging anything in `frontend/` (even one file) invalidates the record: measure again.
+
+## 7b. One command for the mechanical gates — `verify_package.py` (2026-12-14)
+
+Stone 12-14: 「整體要加速、品質要不變」. The 12-14 audit (`docs/verification-speedup-2026-12-14.md`) found most of
+the packaging time was not the tools but waiting on them in the foreground and calling them one by one. So after
+staging, run the whole mechanical chain as one background job:
+
+```bash
+/Applications/anaconda3/bin/python3 wp/.claude/skills/game-reskin/scripts/verify_package.py <tree>/apps/<Game> \
+  --upload upload/<Game> [--ship] [--source-names "Old1,Old 1"] [--phone-args=--intro-click]
+```
+
+- The character checks are not in this chain: they belong to delivery/motion changes and run before staging, against
+  the last published package. Run `scripts/cast_gate.py <tree>/apps/<Game> [--baseline upload/<Game>/frontend]`
+  first (house-rules G6b: hands B8, A17, silhouette vs the published version B9, the 0.12 s sheets, layer tools, A16);
+  staging first makes `upload/<Game>/frontend` the new version, and its silhouette row then says 同一版.
+- Order, one at a time (8 GB Mac): `--ship` runs `design/ship.sh` → phone memory (B16) → bet bar (B17) → do the
+  buttons answer (B23, `ui_feedback.py`, 30 s: turbo's face changes colour, every bet −/+ press is heard over the music;
+  a bar without `bar:…` labels needs `"feedback_args": "--turbo x,y --plus x,y --minus x,y --buy x,y"` in
+  `design/verify.json`, screen fractions at 1000×452; measured 12-26: Pickle Panic `--turbo .8133,.9336 --plus .6887,.8967
+  --minus .566,.8967`, Static Shift `--turbo .814,.932 --plus .6887,.8967 --minus .566,.8967`, Tunnel Teller `--turbo
+  .792,.9307 --plus .662,.8702 --minus .662,.9233 --buy .2167,.8953`, Ahoy Sweetheart `--turbo .7913,.9322 --plus
+  .6613,.8967 --minus .54,.8967 --buy .2167,.8967`, Rap Sheet `--turbo .792,.9322 --plus .662,.8732 --minus
+  .662,.9204 --buy .2167,.8967`) → packaged UI shots under the deep path (D9, `design/ui_shots.json`;
+  B24 compares its `settings` / `rules` / `paytable` shots) → how alive the package is (B22, `motion_life.py`; needs
+  `design/motion_boxes.json`, boxes read off a 1440×900 screenshot) → `preflight.py` (always) → contact sheets → summary.
+- **Reuse, never guess**: steps 1–3 are skipped only when the staged frontend's fingerprint (the same `tree_hash`
+  B16/B17 use), the playtest stub, the arguments AND the measuring script's own hash all match the last run this
+  tool recorded (`design/qa/verify/stamps.json`), and the result file is still that run's. A changed measuring
+  script re-measures (Stone 12-14 chose 「作廢重量」). Results not produced by this tool are measured again.
+  `--force` re-measures everything.
+- `--ship` runs `design/ship.sh` as `arch -arm64 zsh ship.sh`, exactly like a terminal launch (from the x86_64
+  anaconda Python a plain `zsh` would run the whole build translated). The `--ship` path has been tested on fake
+  games only (12-15); the first real `--ship` run must be watched.
+- **`--ship` decides `SKIP_STUB`／`SKIP_MATH_CHECKS` itself**: only when the math source (`math-sdk/games/<game>/
+  library/publish_files`, read from ship.sh), the stub builder and the stub file (or the math `design/*.py`
+  checks) are byte-identical to the last passing run. Do not set the two variables by hand any more.
+- Per-game arguments go in `<app>/design/verify.json` (`stub`, `phone_args`, `bar_args`, `ui_steps`,
+  `source_names`), so the command is the same every time.
+- Outputs: `design/qa/verify/SUMMARY.md` (every step, reused or rerun, preflight FAIL/WARN, notes),
+  `verify/sheets/` (screenshots tiled at **native size** — no downscale; each sheet stays within what Claude reads
+  without shrinking: 1000×452 in pairs, 390×844 in threes, 1440×900 alone; `scripts/contact_sheet.py`), a Mac
+  notification at the end. Exit 1 on any failed step or preflight FAIL.
+- It does not replace anything a person must look at: open every sheet (single shots when a detail needs a zoom),
+  the phone-memory shots, and the preflight manual list, and report them as before. Launch it with
+  `run_in_background` and do light work meanwhile; do not poll it.
+- `bar_audit.mjs` and `package_ui_shots.mjs` now wait for load + a quiet network (1.5 s) + 3 s instead of always
+  14 s (still capped at `--load-wait`; `--fixed-wait` restores the old wait). `blob:`／`data:` requests are not
+  counted: the games' web workers never report "finished" in headless Chrome, so counting them kept every load at
+  the full 14 s. The intro clicks and the rest before measuring are unchanged. Measured 12-14 on Hairpin Heat and
+  Bounty Blade: every caption/figure/BUY size, every problem, every D9 measure, missing request and page error
+  identical to the fixed wait; the shots show the same states (differences only in which symbol is mid idle-act
+  and the clock); load 7–8 s instead of 14 s, bar audit 68 → 54 s, UI shots 140 → 126 s.
+  `phone_memory_probe.py`'s timeline is untouched (its budget is calibrated on it).
+- Both now start Chrome with `--remote-debugging-port=0` and read the port from the profile's `DevToolsActivePort`
+  (hardening: the old random port, 9600–9789 / 9800–9949, could land on another session's headless Chrome; not
+  observed — the "Chrome did not start" failures on 12-14 were all Rosetta runs, below). Both print a WARNING line
+  when node itself runs under Rosetta.
+- **Never launch these Chrome tools from the anaconda Python without `arch -arm64`.** `/Applications/anaconda3/bin/
+  python3` is an x86_64 build running under Rosetta on this M2. A `node` it starts runs as x64 too, and the headless
+  Chrome that node starts is translated as well: the game cannot draw within the 14 s wait. 12-14/15, same frozen
+  package, nothing else running: from the shell `bar_audit.mjs` passed in 44 s (twice); launched from Python it took
+  170–185 s and failed every size with a black page or the intro card (twice, with or without `LC_CTYPE`, piped or
+  to a file), and `package_ui_shots.mjs` died with "Not attached to an active page"; launched from Python as
+  `arch -arm64 node …` it passed in 49 s with every caption, figure and BUY size identical to the shell run.
+  `verify_package.py` now prefixes every `node` step with `arch -arm64`. (`phone_memory_probe.py` is unaffected: its `wkmem`
+  helper is x86_64 and translated, but the WebKit WebContent/GPU/Networking processes that run the game and are
+  measured are native ARM64 — checked with `vmmap -summary` during a B16 run, 12-15.)
+- Guards in `verify_package.py` that hold whatever the cause: before each browser step that actually runs it waits
+  (up to 20 min) until no other session's headless Chrome or phone probe has been running for 5 s (two at once
+  slow each other), and two `verify_package.py` runs queue on a lock (`~/.cache/stake-verify/browser.lock`); it
+  clears the step's old screenshots first (the tools do not, so a run that dies halfway would mix old shots into the
+  sheets); a new bar/UI shot that is one flat colour (nothing drawn) fails the run and is not recorded for reuse
+  (`package_ui_shots.mjs` itself exits 0 on a black shot); and if the staged frontend's fingerprint changes between
+  the start and the end of the run (12-14: another session re-staged Hairpin Heat mid-run), every browser result is
+  dropped and the run fails. A shot stuck on the intro card is not flat and is only caught by looking at the
+  sheets — look at every one.
+- `preflight.py` runs its checks concurrently and prints exactly what the sequential version printed (13 packages
+  compared byte for byte, 12-14).
+
+## 7c. Films and screenshots of the acceptance matrix — `play_matrix.mjs` (2026-12-15)
+
+Every game used to grow its own capture scripts (`film.mjs`, `film_cmp.mjs`, `film_shots(2).mjs`, `film_from.mjs`,
+`film_round.mjs`, `cap.mjs`, `shots.mjs`, `capture.mjs`, `actlog.mjs`, `symfilm.mjs` … about 14 h of the 16 days
+audited on 12-14), each with its own trap (a fixed 14 s wait, a random debug port, launched from the Intel Python).
+One tool now does it, on the **upload package under the platform's deep path** with **real books** from the playtest
+stub, walking the SKILL.md acceptance matrix (sizes × states):
+
+```bash
+arch -arm64 node wp/.claude/skills/game-reskin/scripts/play_matrix.mjs --dir upload/<Game>/frontend \
+  --stub dist/<game>-playtest --out <dir> --plan <app>/design/play_matrix.json [--ui-steps <app>/design/ui_shots.json]
+# or inside the one-command check (queues behind other browsers, reuses an unchanged result):
+/Applications/anaconda3/bin/python3 wp/.claude/skills/game-reskin/scripts/verify_package.py <app> --upload upload/<Game> \
+  --only phone,bar,ui,matrix,preflight
+```
+
+- **The plan** (`<app>/design/play_matrix.json`, format in the script header) names states, not ids: `"book": "dead"`,
+  `"pay>=25"` (lowest payout ≥ 25×), `"max"`, `"event:freeSpinTrigger"`, `"cat:scatter3"` (the stub catalogue),
+  `"winlevel:each"` (one film per big-win level), or an id. `report.json` records the id and payout each resolved to.
+  Without a plan a generic one runs (idle, dead, small, ≥25×, top, FG trigger, retrigger, insufficient balance,
+  replay, and the `ui_shots.json` panels); anticipation tiers and the buy click-through are game-specific — write them
+  into the plan. Template: `wp-bounty/apps/HairpinHeat/design/play_matrix.json` (buy click-through, turbo button,
+  replay "Start Replay" click, `expectError` for the insufficient-balance scene).
+- **Two capture modes, with the old scripts' own values** (Stone: do not change waits for speed):
+  `"clock": "slow"` is `film_shots2.mjs` (game clock at 0.25×, a JPEG every 33 ms of game time, `f<game ms>.jpg` +
+  `frames.json` — what `reel_trace.py`, `cast_strip.py`, `head_track.py` read); `"clock": "real"` is `film_round.mjs`
+  (CDP screencast at the page's rate, `f_<ms>.jpg` + `index.json` + `calls.json` — what `sheet.py`, `track_head.py`
+  read; ends 3 s after `/wallet/end-round`, a centre click after 5 s without an RGS call). Load is 載好就量 (capped at
+  the old 14 s), then 3 centre clicks 1.5 s apart, as every film script did.
+- **Steps are a superset of `ui_shots.json`**, so `"steps": "@ui"` replays the D9 panel walk verbatim (buy, confirm,
+  bet menu, autoplay, menu, rules, paytable, settings, with their `expect` measures); `"@ui:replay"` runs the file's
+  `replay` list in replay mode (`package_ui_shots.mjs` never read that list).
+- **It fails loudly instead of filming the wrong thing**: a book id that is not in the mode (the stub would silently
+  play a random one), a press that starts no round (card still up, panel open, buy click missed), the game playing a
+  different mode than the forced book's (a BONUS book needs a real buy click-through — tooling-pitfalls, play_matrix traps), a replay scene
+  whose page never fetched the asked `/bet/replay` book, a shot or film that is
+  one flat colour (the loading shot is only noted: a portrait loader can still be black at 1 s), a package re-staged mid-run, any missing request or page error → exit 1. Rosetta prints a WARNING.
+- A film that hits `film.secs` before `/wallet/end-round` on a paying round is noted ("the end of the round is not in
+  it") and the page reloads before the next scene — otherwise the next press lands in that round's tail (a 231× FG
+  needs more than 90 s). Page errors are listed per scene in `report.json` with their text.
+- Outputs: `shots/<size>_<name>.png`, `<size>/<scene>/` frames, `report.json`, `sheets/` (native-size contact sheets
+  of the shots via `contact_sheet.py`; one labelled overview per film — a downscaled index for finding frames,
+  never the 1:1 look). Delete the frames once the sheets and numbers you need are kept (house-rules H7).
+- It does not replace dev-server probes: a packaged bundle has no dev hooks (`window.__ef`, `__HM_TRACE__`, devBooks),
+  so `play_books.mjs`, `timeline_cdp.mjs`, `tt_play.mjs`, `film_dev.mjs` (event-bus timelines, cast logs) stay where they
+  are. Game-specific page probes plug in with `--preload <file.js>` and `"film": {"dump": "__GLOBAL__"}` instead of a fork.
+- Chrome runs with `package_ui_shots.mjs`'s flags — scrollbars shown: the panels' styled scrollbars are part of the
+  screen under review, and hiding them re-wraps the text (`cdp_lib.mjs`, which `film_round.mjs` borrows, hides them).
+- Proof that it reproduces the old scripts (Hairpin film_shots2, Static Shift film_round, Ahoy package_ui_shots, frame
+  by frame): `docs/verification-speedup-2026-12-14.md` §7. Traps found on the way: tooling-pitfalls.md.
+- The old scripts are not deleted (other sessions may be running them); do not copy one for a new game.
+
 ## 8. Zip — only when Stone asks for zips (`ship.sh --zip`)
 
 The staged folder is the deliverable; uploading goes through stakecli, which
@@ -334,3 +502,11 @@ get its "last updated" line and a short section for whatever just changed —
 written at packaging time, with the actual measured before/after numbers,
 while they're still on screen. Reconstructing exact retarget numbers from a
 `git diff` after the fact is much slower than writing two sentences now.
+
+## 平台暫存區約 20 天會清檔（2026-12-24）
+
+Tunnel Teller 12-02 上傳的 8 個數學檔、12-04 前後的音效／字型在 12-24 已不在平台暫存區（同一天的 Hairpin Heat 也只剩一個數學檔），已發布的版本不受影響。所以 `plan_upload` 會多出「沒改過的檔」：
+
+- 前端：多出來的檔要和上一個已發布的暫存包逐位元相同，才算補傳、可以執行；有任何不同或不屬於這款的檔照 G4a 停下。
+- 數學沒動的輪次：數學計畫不是 0/0 時，先用 SHA-256 對上一包，全同就不傳數學、只發布前端。
+- 可照抄 `new-games/tunnel-teller/review-1224/ship/upload_v41.py`（基準一定要是**上一個已發布版本**的暫存包 .tgz；ship.sh 每次重打都會留一份，最新那份可能是沒發布過的，先對版本；`._*` 是這台 Mac 的 tar 附註，要略過）。

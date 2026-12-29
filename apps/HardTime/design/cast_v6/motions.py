@@ -142,6 +142,52 @@ def p_chuckle(who):
   })
 
 
+def p_flick(who):
+  """Line win (SPEC #15): the upper arm comes off the crossed arms, the fingers
+  flick something at the board. The arm itself is three painted drawings that
+  flick.py swaps in (0.0975 half way, 0.1475 pinched, 0.281 let go; back over
+  half way at 0.70-0.77); here only the body behind them: a short lean away
+  while the hand comes up, a dip of the shoulder toward the board with the
+  flick, chin up while it flies."""
+  c = Clip('flick', 1.1)
+  ts = [0, 0.15, 0.30, 0.48, 0.70, 1.1]
+  kinds = ['rest', 'load', 'strike', 'settle', 'hold', 'rest']
+  return beats(c, ts, kinds, {
+    ('hip', 'x'): [0, 4, -5, -4, -3, 0],
+    ('hip', 'y'): [0, -4, -1, -2, -2, 0],
+    ('hip', 'rotate'): [0, -0.8, 1.0, 0.7, 0.5, 0],
+    ('spine', 'rotate'): [0, -0.9, 1.2, 0.8, 0.6, 0],
+    ('chest', 'rotate'): [0, -1.4, 1.8, 1.0, 0.8, 0],
+    ('chest', 'scalex'): [1, 1.012, 1.0, 1.004, 1.0, 1],
+    ('clavR', 'rotate'): [0, 2.6, 0.6, 1.4, 1.0, 0],
+    ('clavL', 'rotate'): [0, -0.8, 0.6, 0.2, 0.2, 0],
+    ('neck', 'rotate'): [0, 0.6, -0.8, -1.4, -1.0, 0],
+    ('head', 'rotate'): [0, 1.6, -1.4, -3.4, -2.6, 0],
+  })
+
+
+def p_enter(who):
+  """Chosen on the pick screen: he comes up out of a slouch, chest out and
+  chin up, looks the board over, and gives it one slow nod."""
+  c = Clip('enter', 1.75)
+  ts = [0, 0.24, 0.42, 0.62, 0.92, 1.08, 1.26, 1.75]
+  kinds = ['rest', 'load', 'strike', 'settle', 'hold', 'strike', 'hold', 'rest']
+  return beats(c, ts, kinds, {
+    ('hip', 'y'): [0, -20, -1, -5, -4, -7, -5, 0],
+    ('hip', 'x'): [0, 5, -4, -2, -2, -4, -3, 0],
+    ('hip', 'rotate'): [0, 1.0, -1.4, -1.0, -1.0, 0.4, 0.3, 0],
+    ('spine', 'rotate'): [0, 1.4, -1.8, -1.2, -1.2, 0.4, 0.3, 0],
+    ('chest', 'rotate'): [0, 1.8, -2.6, -1.8, -1.8, 0.6, 0.4, 0],
+    ('chest', 'scalex'): [1, 0.99, 1.03, 1.02, 1.02, 1.0, 1.0, 1],
+    ('clavL', 'rotate'): [0, 1.4, -5.0, -1.6, -1.2, 0.4, 0.2, 0],
+    ('clavR', 'rotate'): [0, -1.4, 5.0, 1.6, 1.2, -0.4, -0.2, 0],
+    ('upperArmL', 'rotate'): [0, -0.5, 0.9, 0.5, 0.4, 0.2, 0.1, 0],
+    ('upperArmR', 'rotate'): [0, 0.5, -0.9, -0.5, -0.4, -0.2, -0.1, 0],
+    ('neck', 'rotate'): [0, 2.0, -2.6, -2.0, -2.0, 2.0, 1.6, 0],
+    ('head', 'rotate'): [0, 5.0, -5.5, -4.0, -4.0, 5.5, 4.4, 0],
+  })
+
+
 def p_celebrate(who):
   """Feature trigger: drop, then spring up twice — chest out, shoulders back,
   chin up, the crossed arms squeezed tight."""
@@ -282,10 +328,10 @@ def rom(who):
 
 
 CLIPS = {
-  'prisoner': [idle, p_nod, p_chuckle, p_celebrate, p_look, rom],
+  'prisoner': [idle, p_nod, p_chuckle, p_celebrate, p_look, p_flick, p_enter, rom],
   'warden': [idle, w_tap, w_point, w_celebrate, w_look, rom],
 }
 REACTIONS = {
-  'prisoner': {'win': 'nod', 'winBig': 'chuckle', 'trigger': 'celebrate', 'wild': 'look'},
+  'prisoner': {'win': 'flick', 'winBig': 'chuckle', 'trigger': 'celebrate', 'wild': 'look', 'nearMiss': 'nod', 'enter': 'enter'},
   'warden': {'win': 'tap', 'winBig': 'point', 'trigger': 'celebrate', 'wild': 'look'},
 }

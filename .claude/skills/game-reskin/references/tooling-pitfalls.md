@@ -16,6 +16,11 @@
 - [直接叫 Codex 生圖](#直接叫-codex-生圖2026-11-25)
 - [量開場下載量](#量開場下載量2026-11-26)
 - [拍片與找局的小陷阱](#拍片與找局的小陷阱2026-11-26)
+- [角色複查閘門把檔名含 cast 的介面檔也算進去](#角色複查閘門把檔名含-cast-的介面檔也算進去static-shift2026-12-07)
+- [複查 run 不可手動刪](#複查-run-不可手動刪static-shift2026-12-15)
+- [共用實機錄影工具 play_matrix.mjs 的坑](#共用實機錄影工具-play_matrixmjs-的坑2026-12-15)
+- [角色驗收一條龍 cast_gate.py 的坑](#角色驗收一條龍-cast_gatepy-的坑2026-12-15)
+- [會換格數的網格一定要設 batchMode](#會換格數的網格一定要設-batchmodetan-lines2026-12-29)
 
 ## 工作樹與 git
 
@@ -75,6 +80,7 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - 用約 40 行的 Node CDP 腳本驅動（Node 內建 WebSocket；加一個 keep-alive 的 `setInterval`，不然 Node 會在 await 途中結束）：`Runtime.evaluate`（`awaitPromise`）、`Input.dispatchMouseEvent`、`Emulation.setDeviceMetricsOverride`。
 - **`Page.captureScreenshot` 在 WebGL 頁面會卡死。** 改在頁面內用 pixi 取圖再丟給本機小 sink：
   `app.renderer.extract.canvas({target: app.stage, resolution, frame: app.screen}).toDataURL()` → `POST http://127.0.0.1:8799`（python http.server＋CORS）→ 讀 PNG。DOM 疊層（開場卡、彈窗、規則）另外用 innerText 或窗格截圖。
+- **打包版（上傳包）的錄影、截圖一律用共用的 `scripts/play_matrix.mjs`**（2026-12-15，packaging.md §7c）：深層路徑、真 book、驗收矩陣尺寸 × 狀態、慢動作逐格或即時錄影，不要再複製各款的 `film.mjs`／`film_shots.mjs`／`film_round.mjs`。下面兩支是**開發伺服器**用的（要 dev 掛鉤看事件匯流排的時間軸）：
 - **不要每次從頭寫。** 兩支現成、無 npm 相依的 CDP 腳本，複製來改遊戲名與就緒條件就能用：
   - `new-games/pearl-storm/qa-1110/timeline_cdp.mjs`（184 行）：開 headless Chrome → 等遊戲就緒 → 點掉 loading → 播一本 dev book → 印出事件匯流排每一拍的秒數，可在指定事件後 N 秒用 pixi 取圖（`--snap-on`／`--snap-at`）。拿來對時間軸。
   - `new-games/aurum-tower/qa/replay_cdp.mjs`（362 行）＋ `make_sheet.py`、`trace_to_timeline.py`：重播一本 book，`--every N` 每 N 秒取圖、`--probe` 記錄轉輪狀態，排成縮圖總表。拿來看整局表演。說明在同資料夾 `README.md`。
@@ -94,6 +100,12 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 ## 等待長時間工作
 
 - 長腳本用 `run_in_background` 跑，等它自己的完成通知。
+- **前景不輪詢**（2026-12-14 盤點：過去 16 天前景 `until`／`sleep`／`while` 乾等 19 小時，206 個 `until` 迴圈中位數 151 秒，很多卡在 600 秒上限）。自己開的工作：背景跑、等完成通知。等的是別人的東西（Codex 生圖、別的 session、排程）：把等待迴圈本身用 `run_in_background` 丟出去（它結束就是通知），不要在前景迴圈。等的時候做不吃記憶體的事：看上一步的截圖、寫紀錄、準備下一步的參數；吃記憶體的照下一節一次一個。
+- **測試伺服器要支援 Range（206）**（2026-12-29 Static）：`python -m http.server` 和自寫的簡單 server 只回 200，Chrome 的 `<audio loop>` 播完一輪不能跳回 0，之後量到的音樂輸出是 0，看起來像「免費遊戲後音樂不見」。量音樂超過一首的長度（約 27～40 秒）時先確認 server 會回 206；範本 `wp-banandit/apps/StaticShift/design/qa/selfcheck-1229/runtime/pkg_audit.mjs`。剪短的免費遊戲測不到這類問題，音樂要用完整一輪測。
+- **阿拉伯文、印地文的畫布文字**（2026-12-29 Static）：pixi 文字只要有 `letterSpacing` 就逐字畫，阿拉伯文會拆開又左右顛倒；文字框高度照拉丁字量，字下方的點會被切掉。這兩種語言字距設 0、`CanvasTextMetrics.METRICS_STRING` 補上該語言最高最低的字、阿拉伯文用 rtl 方向畫；三段都在 `wp-banandit/apps/StaticShift/src/game/fonts.ts`（方向那段來自 Tunnel Teller）。字型在載入時決定，測語言要用網址重新載入，不能在頁面內切。用無頭瀏覽器截到空白的彈窗，是它畫得慢，到真的瀏覽器看一次再下結論。
+- **臨時的無頭 Chrome 腳本卡住不會自己結束**（2026-12-20）：`pkg_audit.mjs` 之類的一次性截圖腳本等不到頁面就永遠掛著，Chrome 繼續畫遊戲（25% CPU），別的工作階段的一鍵驗包每一步都為它等 20 分鐘。寫這種腳本要有整體逾時（`setTimeout(() => { chrome.kill(); process.exit(2) }, 上限)`）和 `finally` 關 Chrome；跑完用 `ps -Ao pid,etime,command | grep headless` 確認沒留下。一鍵驗包現在不等開超過 1 小時的（house-rules G6b），但它還是佔資源。
+- 打包後的機械閘門用 `scripts/verify_package.py` 一條指令背景跑完（packaging.md §7b），不要一支一支在前景叫。
+- **anaconda 的 `python3` 是 Intel 版（x86_64），在這台 M2 上靠 Rosetta 跑；它叫的東西會跟著變 Intel 版**：`node` 變 x64、node 再開的無頭 Chrome 也被轉譯，Pixi 遊戲 14 秒內畫不出來 → 整頁黑、停在開場卡、下注列讀不到字的**假 FAIL**，打包版截圖掛在 "Not attached to an active page"（12-15 實測：同一包 shell 叫 44 秒 PASS、Python 叫 170–185 秒全 FAIL、Python 叫加 `arch -arm64` 49 秒 PASS 且判定逐項相同）。從 Python 叫 node／Chrome 一律 `["arch", "-arm64", "node", …]`；叫 shell 腳本（ship.sh）也一樣 `["arch", "-arm64", "zsh", …]`，否則整個腳本連裡面的 node 建置都在轉譯下跑（`verify_package.py` 兩者都已內建；`bar_audit.mjs`／`package_ui_shots.mjs` 在 Rosetta 下會印 WARNING）。由它編的 swift 小工具也是 Intel 版（`~/.cache/phone_memory/wkmem`），但它開的 WebKit 網頁程序（WebContent／GPU／Networking）是系統的、照樣原生 ARM64，B16 量到的就是原生數字（12-15 用 `vmmap -summary <pid> | grep "Code Type"` 逐一看過；要查某個程序是不是被轉譯就用這招）。另外無頭瀏覽器量測跨工作階段一次一個：單獨叫 `bar_audit.mjs`／`package_ui_shots.mjs` 前先 `ps -Ao command | grep '[G]oogle Chrome --headless'` 看一眼。
 - **不要用 `pgrep -f "<腳本名>"` 當等待條件**：迴圈自己的命令列也含那個字串，永遠比對得到。2026-10-03 一個這樣的迴圈在 ship.sh 跑完後又空轉了 12 小時。要輪詢就看結果標記（`grep -q done log`）或啟動時記下的 PID（`kill -0 $PID`）。
 
 ## 排程與無人值守
@@ -120,7 +132,8 @@ Browser 窗格被隱藏時：`requestAnimationFrame` 約 1 fps；約 5 分鐘後
 - 讀不可信的下載檔時 python 加 `-I`；抄錄工具照 `xinstar-spec` 寫的 `python -I -X utf8`。
 - Node 24、`pnpm` 在 PATH。spine-motion-kit 要 Node 22.18 以上。
 
-- **pixi-svelte 條件掛載的子物件會加在最上層。** `{#if}` 裡的閃光／掃光晚掛上去，會蓋在本來要在它上面的字與圖上（酸黃瓜 11-18 中獎卡閃白蓋掉字母、大獎掃光蓋掉金額）。要在下層的效果一律常駐，用 `visible`／`alpha` 開關。
+- **pixi-svelte 條件掛載的子物件會加在最上層。** `{#if}` 裡的閃光／掃光晚掛上去，會蓋在本來要在它上面的字與圖上（酸黃瓜 11-18 中獎卡閃白蓋掉字母、大獎掃光蓋掉金額）。要在下層的效果一律常駐，用 `visible`／`alpha` 開關，或把 `{#if}` 包在常駐的空 `<Container>` 裡（Container 先佔好順序，裡面晚掛也在原位；Fishnet 12-15 格卡在消除後才掛上、蓋住圖騰變空卡，`SymbolSprite.svelte`）。探針看「卡在圖之上」要看包裝層的兄弟順序。
+  - **`{#each}` 也一樣，而且開場截圖看不出來**（Tunnel Teller v41，12-25）：纜車吊桶一個一個上場，開場時就在的那幾個排在掛牌後面，十幾秒後才上場的每一個都蓋在掛牌前面，把遊戲名字遮掉；出包截圖和動態檢查都過了，是官方自查看別的項目時才看到。會增減的背景物件整組包進一個 `<Container>`；有東西會經過標誌、下注列或盤面時，出包前要連拍 75 秒（隔 7–8 秒一張）看那一塊，不能只看開場。
 - **音效能不能播，用分析器量，不要用耳朵猜。** headless Chrome 拿掉 `--mute-audio`，攔 `AudioNode.connect` 到 destination 的節點接一個 AnalyserNode，每 50 ms 記 RMS（`wp-banandit/apps/PicklePanic/design/qa/review_1118/tools/audio_probe.mjs`，含靜音滑桿拉到底＝0 的檢查）。
 
 ## 審核分數讀得到（2026-11-24）
@@ -154,8 +167,8 @@ Stone 11-25 定：生圖單不再請他貼，Claude 用 `scripts/codex_imagegen.
 ## 拍片與找局的小陷阱（2026-11-26）
 
 - **大圖縮很小會鋸齒**：pixi 沒有 mipmap。256 px 的獎牌圈畫成約 33 px、2 倍解析度的繩子在畫面上被縮成一半，邊緣都會閃、會糊成條紋。產圖時先用 Lanczos 縮到畫面大小的 1–2 倍（相撲猴計數圈 64 px、繩框 1.25 倍遊戲單位），再放大一格 1:1 的截圖檢查。
-- **`film.mjs` 把語言寫死成 `lang=en`**；在 `params` 後面再加一個 `lang=de` 沒有用，因為讀網址參數時取的是第一個。要拍德文、俄文等長語言，用相撲猴 `design/qa/review_1126/tools/film_lang.mjs`（加了 `--lang=xx`）。字放在框裡的元件，至少要拍 en、de、ru。
-- **指定局號**：試玩版的 `stub-data.js` 最後有 `window.__STUB_CATALOGUE__`，依模式列出有名字的書（例：`BASE.level3` 是會打到 FG 滿級的那局，`BASE.scatter3` 是 3 個 Scatter）。要找有預中的局，在 `stub-data.js` 搜尋 `"anticipation":[0,0,1,2,3]`，往前找它所在的 `"books":{"<id>":` 就是局號，用 `window.__stub.force(<id>)` 指定。
+- **`film.mjs` 把語言寫死成 `lang=en`**；在 `params` 後面再加一個 `lang=de` 沒有用，因為讀網址參數時取的是第一個。要拍德文、俄文等長語言，用 `play_matrix.mjs --lang de`（或計畫裡 scene 的 `"query": "lang=ru"`；舊的是相撲猴 `design/qa/review_1126/tools/film_lang.mjs`）。字放在框裡的元件，至少要拍 en、de、ru。
+- **指定局號**：試玩版的 `stub-data.js` 最後有 `window.__STUB_CATALOGUE__`，依模式列出有名字的書（例：`BASE.level3` 是會打到 FG 滿級的那局，`BASE.scatter3` 是 3 個 Scatter）。要找有預中的局，在 `stub-data.js` 搜尋 `"anticipation":[0,0,1,2,3]`，往前找它所在的 `"books":{"<id>":` 就是局號，用 `window.__stub.force(<id>)` 指定。`play_matrix.mjs` 的計畫可以直接寫條件（`dead`、`pay>=25`、`max`、`event:freeSpinTrigger`、`cat:scatter3`、`winlevel:each`），它從試玩資料挑局並把局號記在 report.json。
 - **蓋掉舊元件做示意圖**：從它出現之前那一格裁一塊乾淨的背景貼上（相撲猴 FS 計數牌約 14.4 s 才淡入），再把新版疊上去，背景就不會透出舊的東西。
 
 
@@ -184,3 +197,112 @@ Stone 11-25 定：生圖單不再請他貼，Claude 用 `scripts/codex_imagegen.
 - **背景物件依底圖座標擺**：物件寫成底圖 px（cover 縮放），執行時算每樣的最大範圍（擺動、光暈、行程），碰到盤框、人物「實測伸手範圍」（CAST_ART，不是整條 inner–outer 帶）、下注列就不畫；窄螢幕少一樣，不會躲到盤面或人物後面。範例 `wp-banandit/apps/TunnelTeller/src/game/backgroundScene.ts`＋`components/Background.svelte`（DEV 有 `window.__ttScenery` 可印每個尺寸畫了哪些）。preflight A6 只認檔名（`backgroundScene`／`*Life.svelte` 等），換名字會被當成沒有背景動態。
 - **大獎可點掉時，角色的慶祝收尾要跟著重排**：handler 把 act.end 提前，Cast 若只在開始時排一次 win_big_end，角色會多舉 3 秒以上。Tunnel Teller `Cast.svelte` scheduleClose 監看 act.end。
 - Codex 生的物件在洋紅底上，鏈環、圈內的封閉洋紅孔洞也要去掉（面積 >12 px 就算背景），否則吊燈鏈子裡會留粉紅。
+
+## 手機記憶體量測與 pixi-svelte dist（相撲猴，2026-12-06）
+
+- **`ResizeObserver` 的回呼裡不可以改被觀察元素自己的大小**（One Part Missing 12-28）：Safari 核心會在 window 丟一筆 `Script error. @:0:0`（沒有檔名、`ev.error` 是 null），Chrome 的主控台不顯示，所以只有手機記憶體探針（`lastErrs`）看得到。改成回呼裡 `requestAnimationFrame(measure)`，拆掉時一起 `cancelAnimationFrame`。查法：在暫存複本的 `CAPTURE_TAG` 包一層 `ResizeObserver` 記時刻，看錯誤前最後一筆是誰。鎖屏量法（probe_occ.py）本身不會產生這筆（Sold to the Swan 同法 0 筆），看到就是遊戲的。**反過來不成立**：同一包用一般量法（螢幕沒鎖）讀到 0 筆，所以舊的 `phone-memory.json` 寫 `errs: 0` 不能證明沒有；要用鎖屏量法加記錄（`new-games/lake-thing/qa/tools/webkit_errors.py`）重量一次才算。只用 `transform: scale` 縮放、不改版面大小的寫法不會觸發。
+- **遊戲吃的是 `packages/pixi-svelte/dist/`，不是 `src/lib/`。** 改了 src 要同步 dist；這台的 `svelte-package` 在 TypeScript 7 下壞掉（`fileExists` 錯誤，`--types false` 也一樣），12-06 是用 esbuild 編 `.ts`、手寫 `.d.ts`、`.svelte` 直接複製。`dist/` 在 `.gitignore` 裡，只有部分檔案被強制追蹤：**新檔（例：`dist/textureMemory.js`）commit 要 `git add -f`**，不然別的 worktree 拉下來會缺檔。
+- **手機記憶體只能用 WebKit 量，桌機 Chrome 不準**：Chrome 用 WebGPU、程序分法不同。`scripts/phone_memory_probe.py` 用 WKWebView＋私有 `_setOverrideDeviceScaleFactor:` 開成 3 倍，量 `footprint`。每筆樣本附前幾大類：`IOSurface (graphics)`＝已解碼的圖（ImageBitmap）、`IOAccelerator (graphics)`＝GL 貼圖、`JS VM Gigacage`＝typed array（`getImageData`、音效）、`WebKit malloc`＝canvas 等。
+- **同一包每次差 ±100 MB 以上**：stub 隨機抽局，轉到大獎或特色的那次會短暫多幾百 MB（幾秒後回落）。比較兩版要固定亂數、同一套局；預算不要訂在修好那版的平均值上。
+- 視窗要在螢幕上（隱藏會被節流），一次只跑一個；量測期間把內建瀏覽器裡開著的遊戲關掉。
+- **螢幕鎖定（或關螢幕）時量不到**（Tunnel Teller 12-06 10:30）：WKWebView 被當成被遮住，遊戲停在工作室 logo——數字低得不合理（閒置 ~680 MB）、`tex` 只有 1 張、`nodes` 30、三個面板都「沒打開」。先查 `ioreg -n Root -d1 | grep CGSSessionScreenIsLocked`。不要叫醒或解鎖螢幕；可用一份關掉 WebKit 遮擋偵測的 wkmem 暫存版（`_setWindowOcclusionDetectionEnabled:` 傳 NO），`phone_memory_probe.py` 本身不改、只換 `BIN`，**而且先拿一款已量過的遊戲校準**（Pickle Panic：差 ≤40 MB；Tunnel Teller 12-25：鎖屏低 23–49 MB，所以離上限不到 50 MB 時要等解鎖重量），在 phone-memory.json 的 note 寫明量法。
+
+- **「規則面板沒打開」可能是開場卡還在載入**（Sold to the Swan 12-25）：探針第 25.5／28 秒點開場卡，那時還在 LOADING 就點不掉，後面全部量到開場畫面。先看 `phone-memory_shots/2_rules.png` 是不是開場卡；是的話量載入時間，不要只當成機器忙重跑。這款的原因是開場卡的雲用 `left` 做動畫：WebKit 每一格重新排版、連 `filter: drop-shadow` 一起重畫，載入 36 秒；改 `transform`、說明牌改 `box-shadow` 後 9 秒內可點（圖約 3.5 秒處理完）。**網頁元素的無限動畫只動 `transform`／`opacity`；裡面有東西在動的框不要用 `filter`。** 同一台機器上 Tan Lines 約 12 秒內可開始，可當對照。
+- **試玩 stub 太大會把手機記憶體灌高**（Tan Lines 12-17）：探針把 `--stub-from` 的 `stub-data.js` 整份載進同一頁，JSON 解析後算在 `WebKit malloc`。Tan Lines 的 stub 69 MB（6×6 大格的 FG 書很大；別款 10–15 MB），回收後閒置 1168／規則 1291 MB → B16 FAIL；主遊戲書全留、其他模式只留目錄局＋12 局的 11.9 MB 版（探針只玩主遊戲）量到 981／1091 MB。stub 超過約 20 MB 先看 `ls -la dist/*-playtest/stub-data.js`，照這個縮法另做一份給探針，兩組數字都記在報告；探針本身、預算不改。
+
+## 可變字型在 WebKit（iPhone）畫錯粗細（Starboard Sweetheart，2026-12-06）
+
+- **@font-face 的 `font-weight` 範圍不可超出字型檔的 wght 軸。** Josefin Sans 可變檔的軸是 100–700、預設 100 Thin，宣告寫 `100 900` 時，WebKit（Safari、所有 iPhone）把要求的 800 畫成 100 Thin：手機上每個標題、標籤、canvas 字都變細線；Chrome 正常，所以桌機截圖看不出來。用 `phone_memory_probe.py` 的五張截圖（WebKit）才看到。
+- **同一個 family 的替代字面（例如 `unicode-range: U+00D7` 拿別的字型補 ×）要和本體用一模一樣的粗細範圍。** 範圍不同時，要求 800 只挑到替代字面那組，Chrome 會把整行標題改用下一個 family（Starboard 修第一次時標題變成 Nunito、破折號變長、行距變大）。
+- 最穩的做法：可變字型轉成幾個靜態檔（fontTools `instancer`，Starboard `design/make_static_fonts.py`），每檔一段粗細範圍、替代字面同範圍；可變檔留在 `design/fonts_src/` 不上傳。驗證：同一頁在 WebKit（`~/.cache/phone_memory/wkmem`）和 headless Chrome 各截一次，新舊字形、寬度要一致。
+- 宣告範圍**比**軸窄（例如 Saira 宣告 300–700、軸 100–900）沒有這個問題。換字型時用 fontTools 讀 `fvar` 核對每個 @font-face。
+
+## 角色複查閘門把檔名含 cast 的介面檔也算進去（Static Shift，2026-12-07）
+
+- `ship.sh` 開頭的 Claude 角色複查閘門（house-rules B18b，`qc-hub/claude-review/check_pipeline.py`）指紋包含 `src/game`、`src/components` 底下**檔名含** cast／motion／timeline／animation／figure／mascot／character／sumo／hypno／dragon／bookeventhandler 的檔。`BroadcastHeading.svelte`（廣播標題，broad**cast**）只改 CSS 也會讓指紋變掉，打包停在「動畫／貼圖／播放程式已變更，缺少這版的 Claude 報告」。
+- 只是介面樣式時，不要為此跑 API 複查；把樣式寫在呼叫它的元件裡（Static Shift：`ModalBuyBonus.svelte` 用 `.menu :global(.broadcast-heading.broadcast-heading)`，雙寫 class 壓過子元件的 scoped 規則），被點名的檔還原。先用 `pipeline.py` 的 `content_hashes` 把那個檔換回備份算一次，確認指紋回到紀錄值、只差它一個。
+- 不要改閘門的關鍵字規則來繞：指紋輸入一改，每款的紀錄都會失效。
+
+## 複查 run 不可手動刪（Static Shift，2026-12-15）
+
+- `qc-hub/claude-review/reports/<game>/<stamp>/` 每份 0.5–0.7 GB，但後面的 run 對「證據逐格相同」的動作是**沿用**：`report.json` 只記 `reused_from` 那份 run 的路徑和原始回覆檔名，不複製。手動 `rm -rf` 一份被沿用的舊 run，閘門（check_pipeline）照樣過，但原始 API 回覆就沒了、證據鏈斷掉，之後每次自動 prune 都回 0 份（它發現沿用的回覆找不到就整個不刪，避免再斷一次），報告越積越多。
+- 清理只用 `pipeline.py prune [--dry-run]`，或讓 `after-render` 查完自動清（它會先把被沿用的回覆複製到最新那份再刪舊的）。這兩條都只刪「比驗收引用那份更舊」的 run（H7）。
+- 已經斷了：**`--force` 不夠**——它只略過「內容沒變」的捷徑，每段仍拿上一份 run 當基準、證據逐格相同就照樣沿用（Static Shift 12-15 16:24 實測：24 段全沿用、鏈還是斷的）。要讓它沒有基準：把 `~/.config/stake-animation-review/last-reviews.json` 裡這款的路徑先備份、改成不存在的路徑，再跑 `pipeline.py after-render <game> --force`，全部段落重新送審（Static Shift 兩隻 24 段約 1 USD），查完它會把新 run 寫回這個檔、自動清掉 5 份舊 run。
+
+## Spine 4.x IK 時間軸的鍵沒寫 softness＝0（Ahoy Sweetheart，2026-12-15）
+
+- `SkeletonJson` 讀 IK 時間軸的每一個鍵：`softness` 沒寫就是 **0**（`bendPositive` 預設 true、`compress`／`stretch` 預設 false），**不是**沿用約束本身的設定值。腳本只寫 `{"mix": 1}`／`{"mix": 0}` 的鍵，播到那段時會把軟 IK（腳站直、目標放在搆不到的地方、softness 60 上下）變成硬 IK。
+- 甜心的蹲低（`new-games/yacht-party/art/cast/tools/add_ready.py`）：從待機混進來的 2–3 格腿一下子打直，0.16 s 交棒給解好的角度時膝蓋一格跳 10–14 骨架單位；站起來混回待機時也反向跳一次。是 Claude 複查的量測候選抓到的（第二輪判非缺陷，自己量才確認），關節逐格表與縫隙量測都看不出來。
+- 寫 IK 鍵一律帶上約束自己的 `softness`（還有用到的 `bendPositive`／`compress`／`stretch`）。改完用每 1/120 s 的骨頭末端位移掃整段「待機 → 蹲 → 站 → 待機」：只有混接本身的量（甜心修後 ≤0.9，待機 0.5），沒有單格跳動（工具 `new-games/yacht-party/qa/2026-12-15-spin-charge/tools/cycle.mjs`）。
+- 反過來的情況：**硬 IK（softness 0）的目標從搆不到回到搆得到時，打直的手肘會一格彎下去**（Static Shift DJ 指盤面 gaze，12-15，複查確認後上臂單格 24 px）。量法同上，每 1/120 s 掃手肘位移找單格尖峰；修法是只在回收那 0.1 s 把該 IK 的 softness 從 0 拉到 20–30 並維持到段尾（搆得到時不改姿勢；指出去那段保持 0，手臂照樣打直）。工具 `wp-banandit/apps/StaticShift/design/cast_v2/ready/soften_gaze_ik.mjs`。
+
+## 共用實機錄影工具 play_matrix.mjs 的坑（2026-12-15）
+
+工具說明在 packaging.md §7c；這裡是做它的時候踩到、會在別的拍法上重演的事。
+
+- **第 1 秒的載入畫面可能還是全黑**：Hairpin 橫式 1 秒已經畫出載入器，直式 390×844 同一秒整張黑。固定在 1 秒拍會得到單色圖，被當成「空白截圖」判 FAIL。改成 1 秒後每 300 ms 重拍、PNG 大於 寬×高／100 位元組才收；到載好都沒有就留最後一張，總覽只記註記不判 FAIL。
+- **死局不會打 end-round**：0 倍的局只有 `/wallet/play`，沒有 `/wallet/end-round`。用「等 end-round 後 3 秒」收片的寫法，死局要靠 `secs` 上限收（`film_round` 原本就這樣）；不要把「沒 end-round」當成卡住。
+- **強制的 book 要和遊戲實際送出的模式同一個**：`__stub.force(id)` 只在遊戲送來的模式的 `DATA[mode]` 裡找，找不到就**默默**換成隨機局。購買模式的局要先走購買流程讓遊戲送 BONUS，再按；play_matrix 會比對實際模式，不一樣判 FAIL。
+- **不要加 `--hide-scrollbars`**：規則、賠率表、購買面板的捲軸是遊戲自己畫的樣式，藏掉不只少一條捲軸，文字欄變寬、換行也跟著變（Ahoy 390×844 規則頁和存檔整頁不同）。`package_ui_shots.mjs` 與 `film_shots2.mjs` 都沒藏；`bounty-blade/.../cdp_lib.mjs`（`film_round` 借用的）有藏，拿它的截圖和閘門截圖比會對不上。
+- **screencast 要先拿焦點**：照 `cdp_lib.mjs`（film_round／cap 家族）先送 `Target.activateTarget`＋`Page.bringToFront`＋`Emulation.setFocusEmulationEnabled`，screencast 才維持全速；新寫的錄影腳本漏了這三個，格數會和舊片對不上。
+- **`verify_package.py --ship` 換了包就停在 ship.sh**（12-21 Tunnel Teller v38，第一次真跑）：ship.sh 結尾自己跑 preflight，剛換的包 B16／B17／B23 還是舊包的量測 → 「手機記憶體／下注列／按鈕反應量的不是這一包」FAIL → ship.sh exit 1 → verify_package 不往下量。照做：先 `--ship` 建置打包（看 ship.log 只有這三項 FAIL；B23 是 12-26 加的），再**不帶 `--ship`** 重跑一次，它會量 B16／B17／B23、截圖、preflight。ship.sh 寫完 `src/dev/devBooks.json`（開發用假伺服器資料，內容通常不變）會讓 preflight 多一條 B3「src 比 build 新」WARN，同輪 B3「暫存包＝目前 build」PASS 就沒事。
+- **`verify_package.py` 的每一步是在 `<app>` 資料夾裡跑的**：命令列給的相對路徑要先轉成絕對路徑。`--ui-steps` 原本沒轉，play_matrix 找不到檔、兩段 `@ui` 失敗，整步不記指紋，下一輪又整個重拍（12-15 修好；package_ui_shots 那步同一個 bug 一起修了）。play_matrix 現在遇到不存在的 `--ui-steps` 一開始就停。
+- **60 fps × 150 s 約 1 GB**：大獎、FG 整段用 `gap: 110`（每 110 ms 留一格）；`nth` 只能整數倍降，`gap` 才控得住長片的大小。拍完 H7 照樣當輪刪逐格，只留總覽。
+
+## 角色驗收一條龍 cast_gate.py 的坑（2026-12-15）
+
+工具說明在 house-rules G6b 與 `scripts/cast_gate.py` 開頭；這裡是做它、證明它和一支一支跑一樣時踩到的事。證明與數字在 `docs/verification-speedup-2026-12-14.md` §8。
+
+- **`seam_check.py` 平手時記哪一層，每次跑都可能不同**：它用 `max(set(who_), key=who_.count)` 決定「被哪一層切到」，兩層票數一樣時看 Python 的雜湊種子（每次啟動都不同）。Obsidian 11-13 晚版同一條路連跑兩次，FG 只跑 cast＋idle 兩段就有 8 行層名不同；群數、位置、像素數、長度不變。比對兩次結果時看數字欄、不看最後的層名；要逐字相同就兩邊都設 `PYTHONHASHSEED=0`（這樣舊方法和 cast_gate 逐字相同，只差印出的總覽路徑）。工具是 Delft／Obsidian 那份，沒改。
+- **`silhouette_diff.py` 只比兩邊都有的格**：新版多出的動作段（Hairpin 12-15 的 ready／ready_loop／ready_end 93 格）沒有上一版可比、不會出區塊；0 區不代表新動作沒問題。cast_gate 在細節列出這幾段，算「要看」，只靠每 0.12 秒逐格表看。
+- **`limb_pose_dump.mjs` 的 JSON 記了骨架的絕對路徑**：從不同地方解壓同一份備份，dump 檔雜湊就不同（Hairpin 等價比對唯一的 2 個不同檔）；比對內容時把 `skeleton` 欄拿掉。
+- **check_limb_pose 是照 spine-motion-kit 的手量的**：Delft 舊 rig 的叉腰手、握杖手比前臂窄，1280 個手×格全旗標（手腕寬比 0.44、0.65 < 0.72）。那是工具在這種畫法上的判定；不為它改門檻，這種 rig 的手照 B8 人工逐格看過，在驗收紀錄寫清楚是哪種手、為什麼不適用。
+- **第一次全跑不比一支一支叫快，省在第二次**：兩隻角色、手部＋A17＋輪廓＋0.12 秒表第一次全跑 Static Shift 17 分、Hairpin 13 分、Tunnel 18 分（shell 一支一支叫是 16／15／19 分），時間大多在 60 fps 輪廓比對；省的是沒變就沿用（Tunnel 第二輪 0.2 分）和基準同一份檔不算圖（Tunnel 0.7 分）。輪廓比對新舊兩版每格一張（約 700 KB），一隻角色約 1 GB 暫存，`_work` 跑完就刪（H7）。
+- **0.12 秒表在 0.5× 一張總覽只放得下兩、三格**：Static Shift 一隻 103 格→52 張、Hairpin 107 格→36 張、Tunnel 90 格→45 張。0.5 是量過的：Static Shift 打包版 1920×1080 人物每骨架單位 0.48 CSS px（2560×1440 是 0.64、1366×768 是 0.34；用 bar_audit 同一套 headless 讀 `ss-cast-*` 節點的 worldTransform）。別款人物在畫面上比例不同就先量再在 `cast_gate.json` 設 `sheet_scale`（遊戲裡多大就用多大，1:1 才看得到缺陷）；不要為了少看幾張調小，也不要叫 contact_sheet 縮圖。
+
+## 第一次用到才卡的 GPU 停頓怎麼量（Ahoy Sweetheart，2026-12-15）
+
+- **無頭 Chrome 在這台也拿到真 GPU**：`--headless=new` 的 WebGPU 拿到的是 apple metal-3，不是 SwiftShader 軟體繪圖。「無頭版卡、真機不會」不能當結論，要在真 GPU 上量（`new-games/yacht-party/qa/2026-12-15-first-spin/tools/gpu_probe.mjs`：有畫面的 Chrome、全新設定檔、`--pref webgl|webgpu`）。
+- **卡多久看快取冷熱**：著色器與管線第一次編譯的成本，看 `DARWIN_USER_CACHE_DIR/com.google.Chrome.helper/com.apple.metal` 與 Chrome 自己的 GPU 快取。同一處停頓量到 18–186 ms 不等，要多跑幾次（冷熱都要有），看最長那格。移開快取資料夾做冷測，量完放回去。
+- **錄影會拖慢計時**：DPR 2 開 screencast，一格會被拉到 1.4 秒。計時用不錄影的那幾次；畫面證據另外用慢速時鐘錄（`film_dev.mjs`）。
+- **剖析器開始的那一格本身會卡**：`Profiler.start` 要在停頓前一秒以上就開，否則量到的是剖析器自己。
+- **點很多的 Graphics 遮罩自己有一支著色器**：15 個圓角矩形畫成一個 `isMask` Graphics，點數超過合批上限，第一次畫時要另外編譯一支程式（WebGL 看得到 `getProgramParameter` 在主執行緒）。預熱時要畫**同一個**遮罩形狀、同一組濾鏡、同一個縮放，只畫一格或一張貼圖不夠。
+- **預熱要放在畫面完全被蓋住的時候**：Ahoy 第一次把預熱放在 BONUS 盤掛上的那一刻（轉場第 3.25 秒），冷快取時那一格卡 352 ms，超出了白牆不透明的時段。改成在白牆全不透明的 3.05–3.25 秒之間，以 1% 透明度畫一次，代價（22–55 ms）就整個藏在牆後面。
+
+## 角色檢查與裁圖的兩個坑（Hard Time，2026-12-23）
+
+- **裝了換圖之後，舊的網格檢查可能一跑就中斷**：Hard Time 老大加了三張換圖（網格）後，`check_spine_motion_cast.mjs` 因為「裝上的圖不是網格」直接丟例外，沒有人發現那一關從此沒過。加圖、加槽之後，把這款自己的檢查全部重跑一次，看最後一行真的是 PASS；修好後在老大身上抓到 16 個摺過去的三角形。
+- **裁角色圖不要用 `getbbox()` 直接裁**：alpha 1–2 的點看不到，但會被算進範圍，人物變小、離地。先用 alpha 門檻（40）再取範圍。
+- **`check_limb_pose.py` 把半透明的接觸陰影當成手**：手骨上最濃不到 200/255 的層現在當陰影跳過，輸出會列出跳過哪幾層；列出來的如果是真的手，就是圖太淡，要查。判定沒變的證明：掃過各工作樹 20 個角色圖集（18 個別款＋拳手一張都沒有；只有技師的 `shadow_l`／`shadow_r`／`shadow_push`），反向測試把技師的手轉 35°，照樣 FAIL（241 個手×格）。
+
+## 檢查和上傳不可以串在同一個指令（Tunnel Teller，2026-12-25）
+
+長按測試有三項沒跑到（工具在下注列上找不到 `bar:menu`、`bar:auto`，回報 FAIL），但背景指令最後接了 `echo`／`tail`，結束碼是 0，我又把「看結果」和「上傳發布」寫在同一條指令，等於沒看就發布了。補跑都過，是運氣。
+
+- 檢查的結果讀完、判斷過，才下上傳指令；兩件事分兩次。
+- 背景跑檢查時保留它自己的結束碼：先 `code=$?` 再 `tail`，最後 `exit $code`。
+- `held_space.mjs` 說 `no bar:menu label` 是工具要你給按鈕位置，那一項等於沒測。Tunnel Teller 1000×452 用 `--menu 0.2906,0.896 --auto 0.7917,0.857`，跑完打開截圖確認面板真的有開。
+
+## 驗包卡死會占住瀏覽器鎖（Here Be Snails，2026-12-25）
+
+`bar_audit.mjs` 和它開的無頭 Chrome 之間的 WebSocket 斷了（`lsof -p <node>` 只剩 LISTEN、沒有已連線的 TCP），送出去的指令永遠等不到回應，程式也沒有逾時。結果卡了 6 小時，占著 `~/.cache/stake-verify/browser.lock`，Tan Lines 的驗包排不進來。
+
+- `verify_package.py` 現在每一步 40 分鐘沒有任何輸出就停掉那一步和它開的瀏覽器，記 exit 124、不記指紋、不沿用（`VERIFY_STALL_SECS` 可改；目前最慢的正常步驟是 1,193 秒）。
+- **為什麼斷**：Node 24.16 內建的 WebSocket 收到解壓後超過 4 MB 的單一訊息就直接斷線（寫死在 undici，不能調），1920×1080 的細紋理 PNG 轉 base64 會超過（Here Be Snails；Tunnel Teller 3.06 MB 的圖只差一點）。每次都停在 `Page.captureScreenshot`，看起來像偶發當機，其實每次都會。`bar_audit.mjs` 改成大圖走 JPEG 95 再用 `sips` 存 PNG，連線一斷就 exit 4。`package_ui_shots.mjs`、`play_matrix.mjs`、`record_clip.mjs` 的 `shot:` 還是直接拿 PNG：用到 1920×1080 或 2 倍像素時照同一個做法改。
+- 直接叫工具（不經過總控）時沒有這層保護：背景跑的時候自己看輸出檔的時間，正常兩三分鐘的步驟超過 10 分鐘沒有新檔就是卡住了。
+- 只等「完成通知」不夠：估一個時間上限，過了就去看。
+
+## 上傳腳本加 `--help` 會真的上傳發布（Sold to the Swan，2026-12-28）
+
+`new-games/*/qa/upload_publish.py` 不認得的參數直接略過，所以 `--help`、打錯的旗標都會跑完整套上傳＋發布。12-28 誤跑一次，剛好沒有檔案變動，版本沒變。
+
+- 想看用法就讀檔案，不要執行；想看計畫用 `--dry-run --only front`。
+- `early-bid` 那支已加防呆（不認得的參數就印說明並停）。`aurum-tower`、`fishnet-fatale`、`hypno-monkey`、`lake-thing`、`marginalia`、`tan-lines`、`yacht-party` 七支還是舊寫法；複製新的一支時從 `early-bid` 複製。
+
+## 會換格數的網格一定要設 batchMode（Tan Lines，2026-12-29）
+
+pixi 8.8.1 預設把 100 點以內的 `MeshGeometry` 併批、超過的單獨畫。同一個 `Mesh` 換了大小不同的網格，而那一格剛好重建繪圖清單時，引擎用舊的方式加進去、用新的方式更新，丟出 `Cannot read properties of undefined (reading 'setTexture')`。這個例外會停掉整個繪圖迴圈：**畫面全黑、不會恢復，但按鍵和下注照常送出**。
+
+- 寫法：每張 `MeshGeometry` 都設 `geometry.batchMode = 'batch'`，換網格時再設 `mesh.parentRenderGroup.structureDidChange = true`（照 `WarpSprite.svelte`）。12-29 查過各款，只有 Tan Lines 的 `drawnMesh.ts` 漏設（12-24 起，v16 也有），v17 修好。
+- 平常很少發生（154 頁自查才 1 頁），正常速度玩幾十手看不到。重現工具 `new-games/tan-lines/qa/1229-smooth/crash.mjs`：`SWAP=1 HICCUP=1` 時 v16 是 20 次黑 6 次。
+- **自查比對工具原本漏掉**：整頁變黑只被列成「多一個主控台錯誤」，頁面判定還是沒問題。`new-games/tan-lines/qa/1228-selfcheck/compare.py` 已加「截圖全黑」和「丟過例外」兩項；下一款複製比對工具時從這份複製。

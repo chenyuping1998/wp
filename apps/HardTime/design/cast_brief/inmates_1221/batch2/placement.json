@@ -1,0 +1,388 @@
+{
+ "digger-body-noarms-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     0,
+     0,
+     1024,
+     1536
+    ],
+    "scale": 1.0,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "both arms, the hand on the hip, the near hand and the spoon removed",
+  "green_px": 94972,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-raise-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     310,
+     -300,
+     950,
+     660
+    ],
+    "scale": 1.6,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "raised near arm: shoulder (648, 430) elbow (665, 225) wrist (722, 62); spoon bowl moved by (195,-575)",
+  "green_px": 231077,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-face-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1024
+  ],
+  "panels": [
+   {
+    "crop": [
+     392,
+     128,
+     632,
+     368
+    ],
+    "scale": 4.266666666666667,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  ],
+  "note": "glasses wire holed",
+  "green_px": 46714,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-blink-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1024
+  ],
+  "panels": [
+   {
+    "crop": [
+     392,
+     128,
+     632,
+     368
+    ],
+    "scale": 4.266666666666667,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  ],
+  "note": "glasses wire holed + both eye openings",
+  "green_px": 49591,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-glasses-push-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     380,
+     130,
+     780,
+     730
+    ],
+    "scale": 2.56,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "near arm bent up, fingertips on the near rim; hand beside the right cheek",
+  "green_px": 470000,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-hands-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     470,
+     375,
+     750,
+     700
+    ],
+    "scale": 1.7857142857142858,
+    "offset": [
+     10,
+     478
+    ],
+    "size": [
+     500,
+     580
+    ]
+   },
+   {
+    "crop": [
+     225,
+     380,
+     505,
+     830
+    ],
+    "scale": 1.7857142857142858,
+    "offset": [
+     522,
+     366
+    ],
+    "size": [
+     500,
+     804
+    ]
+   }
+  ],
+  "note": "left panel: near arm (hand_r_open); right panel: far arm (hand_l_open)",
+  "green_px": 122167,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "digger-spoon-input.png": {
+  "who": "digger",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     470,
+     430,
+     610,
+     690
+    ],
+    "scale": 5.907692307692308,
+    "offset": [
+     98,
+     0
+    ],
+    "size": [
+     827,
+     1536
+    ]
+   }
+  ],
+  "note": "spoon alone; the handle where the fingers covered it holed",
+  "green_px": 79657,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "bruiser-body-noarms-input.png": {
+  "who": "bruiser",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     0,
+     0,
+     1024,
+     1536
+    ],
+    "scale": 1.0,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "guard arm holed; lead arm removed (behind the chest: magenta)",
+  "green_px": 85607,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "_radii": {
+  "arm_back_upper": 88.50075393594899,
+  "arm_front_upper": 69.84
+ },
+ "bruiser-upper-arms-input.png": {
+  "who": "bruiser",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     150,
+     230,
+     460,
+     640
+    ],
+    "scale": 1.6129032258064515,
+    "offset": [
+     8,
+     437
+    ],
+    "size": [
+     500,
+     661
+    ]
+   },
+   {
+    "crop": [
+     500,
+     230,
+     810,
+     640
+    ],
+    "scale": 1.6129032258064515,
+    "offset": [
+     516,
+     437
+    ],
+    "size": [
+     500,
+     661
+    ]
+   }
+  ],
+  "note": "left panel: guard upper arm under its forearm; right panel: lead upper arm under the chest and the forearm",
+  "green_px": 95159,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "bruiser-trousers-input.png": {
+  "who": "bruiser",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     0,
+     0,
+     1024,
+     1536
+    ],
+    "scale": 1.0,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "legs alone; where the tied jacket covered the trousers holed",
+  "green_px": 58582,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "bruiser-raise-input.png": {
+  "who": "bruiser",
+  "canvas": [
+   1024,
+   1536
+  ],
+  "panels": [
+   {
+    "crop": [
+     80,
+     -320,
+     940,
+     970
+    ],
+    "scale": 1.1906976744186046,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1536
+    ]
+   }
+  ],
+  "note": "guard arm raised (300, 318)->(195, 128)->(262, -95); lead arm raised (600, 335)->(800, 192)->(821, 23)",
+  "green_px": 356255,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ },
+ "bruiser-blink-input.png": {
+  "who": "bruiser",
+  "canvas": [
+   1024,
+   1024
+  ],
+  "panels": [
+   {
+    "crop": [
+     380,
+     60,
+     620,
+     300
+    ],
+    "scale": 4.266666666666667,
+    "offset": [
+     0,
+     0
+    ],
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  ],
+  "note": "both eye openings holed",
+  "green_px": 5243,
+  "map_back": "source_xy = crop_xy0 + (canvas_xy - offset) / scale"
+ }
+}

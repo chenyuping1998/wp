@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button, Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateBet, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
+	import { stateBet, stateBetDerived, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 
 	import BaseIcon from './BaseIcon.svelte';
@@ -17,9 +17,12 @@
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
 	const confirm = () => {
+		const previousMode = stateBet.activeBetModeKey;
+		const previousType = stateBetDerived.activeBetMode()?.type;
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
 
 		if (stateBonusDerived.selectedBetModeData().type === 'buy') {
+			stateBet.returnBetModeKey = previousType === 'activate' ? previousMode : null;
 			eventEmitter.broadcast({ type: 'bet' });
 		}
 

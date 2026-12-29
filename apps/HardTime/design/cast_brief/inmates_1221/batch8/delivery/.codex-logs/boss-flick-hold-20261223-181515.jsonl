@@ -1,0 +1,13 @@
+{"type":"thread.started","thread_id":"01a2a265-e18d-7ae0-ac13-6cc056a4af17"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"我會用指定的提示詞和三張參考圖，各生成一張，共三張。","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_2","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_2","type":"tool_call","tool":"image_generation"}}
+{"type":"item.started","item":{"id":"item_3","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_3","type":"tool_call","tool":"image_generation"}}
+{"type":"item.started","item":{"id":"item_4","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_4","type":"tool_call","tool":"image_generation"}}
+{"type":"item.completed","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"error","message":"Your workspace is out of credits. Ask your workspace owner to refill in order to continue."}
+{"type":"turn.failed","error":{"message":"Your workspace is out of credits. Ask your workspace owner to refill in order to continue."}}

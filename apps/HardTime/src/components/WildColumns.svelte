@@ -35,6 +35,7 @@
 	 *
 	 * The dedicated cold beam is authored for Hard Time's prison-searchlight signal.
 	 */
+	import { onDestroy } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { backOut, cubicOut } from 'svelte/easing';
 	import { Container, Sprite } from 'pixi-svelte';
@@ -42,7 +43,8 @@
 
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
-	import { featureScaled } from '../game/timeScale';
+	import { featureScaled, featureTimeScale } from '../game/timeScale';
+	import type { LitCell } from '../game/typesBookEvent';
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
 
@@ -51,12 +53,13 @@
 	// Cold light is exclusive to the searchlight mechanic; red belongs to alarms.
 	const SIGNAL_LIGHT = 0xdce8f0;
 	const HOT = 0x8fb4c8;
+	const OVERLAP_LIGHT = 0xffcf91;
 
 	// Rows are padded by one on the wire, so the drawn column spans the four
 	// playable rows starting at padded row 1 — centres at (r - 0.5) * SYMBOL_SIZE.
 	const ROWS = BOARD_DIMENSIONS.y;
 	/** How long the fill takes to travel the reel, top to bottom. */
-	const SWEEP_MS = 260;
+	const ROW_TRAVEL_MS = 76;
 
 	/**
 	 * Ceiling on the muzzle flash, in cells.
@@ -98,7 +101,9 @@
 		reel: number;
 		row: number;
 		/** 0 -> 1 as the fill sweeps down the reel */
-		sweep: Tween<number>;
+		sweep: number;
+		accent: number;
+		strength: number;
 		/** overall column brightness, held after the sweep then faded */
 		lit: Tween<number>;
 		/** the muzzle flash at the gun's own cell */
@@ -107,56 +112,87 @@
 
 	let columns = $state<Column[]>([]);
 
-	const makeColumn = (wild: { reel: number; row: number }): Column => ({
-		reel: wild.reel,
-		row: wild.row,
-		sweep: new Tween(0, { duration: 0 }),
-		lit: new Tween(0, { duration: 0 }),
-		flash: new Tween(0, { duration: 0 }),
+	const travel = (column: Column, cells: LitCell[]) => new Promise<void>((resolve) => {
+		const covered = ROWS - column.row + 1;
+		const perRow = new Map(cells.map((cell) => [cell.row, cell]));
+		let row = column.row;
+		let elapsed = 0;
+		let last = performance.now();
+		let overlapSoundPlayed = false;
+		const tick = () => {
+			if (columns[0] !== column) {
+				resolve();
+				return;
+			}
+			const now = performance.now();
+			elapsed += (now - last) * featureTimeScale();
+			last = now;
+			column.sweep = Math.min(1, elapsed / (ROW_TRAVEL_MS * covered));
+
+			// The leading edge, Wild, and multiplier arrive on the same frame.
+			while (row <= ROWS && elapsed >= (row - column.row + 0.5) * ROW_TRAVEL_MS) {
+				turnWild(column.reel, row);
+				const cell = perRow.get(row);
+				if (cell) {
+					if (cell.doubled && !overlapSoundPlayed) {
+						overlapSoundPlayed = true;
+						context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_light_double' });
+					}
+					context.eventEmitter.broadcast({ type: 'searchlightCellImpact', cell });
+					// 12-20: a resumed round's cells are Svelte state proxies, which performance.mark cannot clone
+					// (DataCloneError thrown inside this rAF loop froze the resumed BONUS at 1/8). Plain copy, and a
+					// failed measurement never stops the sweep.
+					try {
+						performance.mark('hardtime:searchlight-cell', { detail: $state.snapshot(cell) });
+					} catch {
+						/* measurement only */
+					}
+				}
+				row++;
+			}
+			if (column.sweep < 1) requestAnimationFrame(tick);
+			else resolve();
+		};
+		requestAnimationFrame(tick);
 	});
 
 	context.eventEmitter.subscribeOnMount({
-		searchlightSweep: async ({ reel, row }) => {
-			const column = makeColumn({ reel, row });
-			columns = [column];
-
-			// How many cells this beam actually covers. A light on the top row
-			// sweeps all four; one on the bottom row sweeps a single cell. The
-			// duration scales with that so a short beam is a short gesture — a
-			// one-cell sweep played over the full 260ms reads as a stall.
-			const covered = ROWS - row + 1;
-			const sweepMs = SWEEP_MS * (covered / ROWS);
-
-			await column.flash.set(1, { duration: scaled(90), easing: backOut });
-			void column.flash.set(0, { duration: scaled(240), easing: cubicOut });
-			void column.lit.set(1, { duration: scaled(120), easing: cubicOut });
-
-			// The beam and the substitution run on the same clock: each row turns
-			// Wild as the leading edge reaches it, so the fill is something the
-			// player watches happen rather than a board that was already different
-			// by the time the effect finished.
-			const beam = column.sweep.set(1, { duration: scaled(sweepMs), easing: cubicOut });
-			for (let paddedRow = row; paddedRow <= ROWS; paddedRow += 1) {
-				await waitForTimeout(scaled(sweepMs / covered));
-				turnWild(column.reel, paddedRow);
-			}
-			await beam;
-
-			await waitForTimeout(scaled(380));
-			await column.lit.set(0, { duration: scaled(260), easing: cubicOut });
-			columns = [];
+		searchlightSweep: async ({ reel, row, mult, cells }) => {
+			const doubles = cells.some((cell) => cell.doubled);
+			const peak = Math.max(mult, ...cells.map((cell) => cell.mult));
+			const strength = doubles || peak >= 25 ? 1 : peak >= 10 ? 0.75 : 0.45;
+			columns = [{
+				reel, row, sweep: 0, strength,
+				accent: doubles ? OVERLAP_LIGHT : HOT,
+				lit: new Tween(0, { duration: 0 }),
+				flash: new Tween(0, { duration: 0 }),
+			}];
+			const column = columns[0];
+			if (!column) return;
+			await column.flash.set(1, { duration: scaled(75 + strength * 50), easing: backOut });
+			if (columns[0] !== column) return;
+			const beamLength = Math.max(1, Math.min(4, cells.length)) as 1 | 2 | 3 | 4;
+			context.eventEmitter.broadcast({ type: 'soundOnce', name: `sfx_light_sweep_${beamLength}` });
+			void column.flash.set(0, { duration: scaled(220), easing: cubicOut });
+			void column.lit.set(1, { duration: scaled(78), easing: cubicOut });
+			await travel(column, cells);
+			if (columns[0] !== column) return;
+			await waitForTimeout(scaled(120 + strength * 145));
+			await column.lit.set(0, { duration: scaled(175), easing: cubicOut });
+			if (columns[0] === column) columns = [];
 		},
 		wildColumnClear: async () => {
 			columns = [];
 		},
 	});
+	onDestroy(() => { columns = []; });
 </script>
 
 <BoardContainer>
 	{#each columns as column (column.reel)}
 		{@const x = getSymbolX(column.reel)}
 		{@const lit = column.lit.current}
-		{@const sweep = column.sweep.current}
+		{@const sweep = column.sweep}
 		<!--
 			The beam starts at the TOP EDGE of the cell the light landed on, not at
 			the top of the reel, and is only as tall as the cells below it. Capo
@@ -185,7 +221,7 @@
 					blendMode="screen"
 					width={SYMBOL_SIZE * 1.02}
 					height={beamHeight * sweep}
-					alpha={0.65 * lit}
+					alpha={(0.38 + 0.27 * column.strength) * lit}
 				/>
 				<!-- the leading edge of the fill, brighter than what it leaves behind -->
 				<Sprite
@@ -193,11 +229,11 @@
 					anchor={{ x: 0.5, y: 0.5 }}
 					y={beamTop + beamHeight * sweep}
 					rotation={Math.PI / 2}
-					tint={HOT}
+					tint={column.accent}
 					blendMode="add"
 					width={SYMBOL_SIZE * 0.55}
 					height={SYMBOL_SIZE * 1.6}
-					alpha={0.85 * lit * Math.sin(Math.PI * Math.min(1, sweep))}
+					alpha={(0.62 + 0.30 * column.strength) * lit * Math.sin(Math.PI * sweep)}
 				/>
 			{/if}
 
@@ -207,7 +243,7 @@
 					key="fxGlow"
 					anchor={{ x: 0.5, y: 0.5 }}
 					y={rowCenterY(column.row)}
-					tint={HOT}
+					tint={column.accent}
 					blendMode="screen"
 					width={SYMBOL_SIZE * (0.9 + (FLASH_MAX - 0.9) * column.flash.current)}
 					height={SYMBOL_SIZE * (0.9 + (FLASH_MAX - 0.9) * column.flash.current)}

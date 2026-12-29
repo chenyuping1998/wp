@@ -1,6 +1,7 @@
 import _ from 'lodash';
 
 import { stateBet } from 'state-shared';
+import { startSpraySpinPush } from 'utils-slots';
 import { checkIsMultipleRevealEvents } from 'utils-book';
 import { createPrimaryMachines, createIntermediateMachines, createGameActor } from 'utils-xstate';
 
@@ -26,6 +27,9 @@ const primaryMachines = createPrimaryMachines<Bet>({
 	},
 	onNewGameStart: async () => {
 		if(stateBet.isSpaceHold||stateXstateDerived.isAutoBetting())await waitForTimeout(actsRemainingMs());
+		// Reel FX v1: the press breathes the board and pushes the scene in (Game.svelte), on the same beat as the reels
+		// starting - after the wait above, which holds an autoplay or held-space round back
+		startSpraySpinPush(stateBet.isTurbo);
 		clearFrameRuns();liveActCells.clear();
 		// FIRST, before anything else and before the early returns below: the idle
 		// win-line replay is showing last round's lines on a loop, and the reels

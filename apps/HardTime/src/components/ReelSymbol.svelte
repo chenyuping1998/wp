@@ -116,11 +116,17 @@
 		which is the one moment still inside the 240ms squash window — and turbo's
 		slam stop starts every reel's squash at once.
 	-->
+	<!--
+		Only the four visible rows (symbolIndex 1-4) may go to the unmasked layer (2026-12-21, Reel FX v1 landing).
+		A Wild in the padding row above (index 0) is 'land' too, and the landing overshoot (~1.26 cells) carries
+		its whole cell into the window, so SymbolWrap's inside test alone let its oversized art poke above the
+		housing. Padding rows never win, never idle and never play a land act (Symbol's inView), so they lose nothing.
+	-->
 	{@const forState = props.reelSymbol.symbolState}
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.reelSymbol.symbolY()}
-		animating={props.reelSymbol.symbolState === 'win' || (props.reelSymbol.symbolState === 'land' && LAND_ACTS.has(props.reelSymbol.rawSymbol.name)) || liveActCells.has(props.reelSymbol)}
+		animating={props.reelSymbol.symbolIndex >= 1 && props.reelSymbol.symbolIndex <= 4 && (props.reelSymbol.symbolState === 'win' || (props.reelSymbol.symbolState === 'land' && LAND_ACTS.has(props.reelSymbol.rawSymbol.name)) || liveActCells.has(props.reelSymbol))}
 	>
 		<Symbol
 			state={props.reelSymbol.symbolState}

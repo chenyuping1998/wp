@@ -1,0 +1,92 @@
+{
+ "digger-glasses-push-a": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0178,
+  "green_px": 0,
+  "hole_px": 452244,
+  "hole_magenta": 0.297,
+  "seam": 21.2,
+  "holes": [
+   {
+    "bbox": [
+     266,
+     287,
+     915,
+     1479
+    ],
+    "px": 452179,
+    "skin_px": 39218,
+    "magenta": 0.297
+   }
+  ],
+  "crop": [
+   226,
+   236,
+   955,
+   1519
+  ]
+ },
+ "digger-glasses-push-b": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0293,
+  "green_px": 0,
+  "hole_px": 452244,
+  "hole_magenta": 0.28,
+  "seam": 23.6,
+  "holes": [
+   {
+    "bbox": [
+     266,
+     287,
+     915,
+     1479
+    ],
+    "px": 452179,
+    "skin_px": 51121,
+    "magenta": 0.28
+   }
+  ],
+  "crop": [
+   226,
+   236,
+   955,
+   1519
+  ]
+ },
+ "digger-glasses-push-c": {
+  "shift_xy": [
+   0,
+   0
+  ],
+  "drift": 0.0333,
+  "green_px": 0,
+  "hole_px": 452244,
+  "hole_magenta": 0.286,
+  "seam": 24.8,
+  "holes": [
+   {
+    "bbox": [
+     266,
+     287,
+     915,
+     1479
+    ],
+    "px": 452179,
+    "skin_px": 52426,
+    "magenta": 0.286
+   }
+  ],
+  "crop": [
+   226,
+   236,
+   955,
+   1519
+  ]
+ }
+}

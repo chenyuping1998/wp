@@ -97,6 +97,8 @@ export const getSocialTerms = () => {
 		// "Does not award" next to "Scatters award Free Spins" reads as a
 		// contradiction, so social play states it the other way round.
 		doesNotPay: pick('Does not pay', 'No line win'),
+		// inside a sentence: "The Searchlight ..."
+		doesNotPayVerb: pick('does not pay', 'makes no line win'),
 		doesNotPayAlone: pick('Does not pay on its own', 'No line win on its own'),
 		// Same trap in the Scatter section of the rules, where the sentence
 		// continues "and does not need to land on a payline".

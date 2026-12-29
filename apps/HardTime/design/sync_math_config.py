@@ -36,6 +36,13 @@ def main():
     config["gameName"] = GAME_ID
     config["gameID"] = FRONTEND_GAME_ID
 
+    # What each inmate's searchlights do, measured on the published books by
+    # math-sdk games/hard_time/design/check_inmates.py (written only when it passes).
+    with open(os.path.join(os.path.dirname(source), "inmates.json"), encoding="UTF-8") as handle:
+        config["inmates"] = json.load(handle)
+    if not set(config["inmates"]) <= set(config["betModes"]):
+        raise SystemExit("inmates.json and the bet modes disagree: run design/check_inmates.py again")
+
     flat = {}
     for entry in config["symbols"]:
         flat.update(entry)

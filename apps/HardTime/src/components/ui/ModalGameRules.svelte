@@ -17,6 +17,9 @@
 		type RulesVars,
 	} from '../../game/rulesCommon';
 	import { gameRulesText } from '../../game/rulesText';
+	import { gameText, gameTextEn } from '../../game/i18nText';
+	import { INMATE_SPECS } from '../../game/inmates';
+	import { stateGame } from '../../game/stateGame.svelte';
 
 	// Social play forbids betting terminology in player-facing copy, and the rules
 	// page is the densest concentration of it in the game. The vocabulary lives in
@@ -54,6 +57,8 @@
 		['stepper', ['decrease', 'increase']],
 		['amount', []],
 		['buy', []],
+		// Engine [235] (v34 self-check 2026-12-24): the steel tile with the inmate's face and the two arrows
+		['inmate', []],
 		['auto', ['autoSpin']],
 		['turbo', ['turbo']],
 		['menu', ['menu']],
@@ -68,6 +73,7 @@
 		plate: key === 'amount' ? C.amountPlate : undefined,
 		// bar v3: the buy tile carries the brass padlock (ui/MummyBar.svelte)
 		padlock: key === 'buy',
+		swap: key === 'inmate',
 		name: C.controls[key][0],
 		text: C.controls[key][1],
 	}));
@@ -107,7 +113,7 @@
 	const rowCount = config.numRows?.[0] ?? 4;
 
 	const vars: RulesVars = {
-		game: 'Hard Time',
+		game: 'Rap Sheet',
 		reels: reelCount,
 		rows: rowCount,
 		lines: lineCount,
@@ -133,9 +139,23 @@
 	type BetMode = { cost?: number; rtp?: number; max_win?: number };
 	const buyFor = (cost: number | undefined) =>
 		C.buyFor(lang === 'en' || cost === undefined ? String(cost) : num(cost));
+	// The three base modes (SPEC 選角), one row each. What their lights do is the
+	// maths' own measurement (config.inmates, from design/check_inmates.py).
+	const inmateText = (key: Parameters<typeof gameText>[0], en: string) => (social ? en : gameText(key));
+	const BEAMS = {
+		1: inmateText('pickBeamsLow', 'Searchlights often, smaller multipliers'),
+		2: inmateText('pickBeamsMedium', 'Balanced searchlights and multipliers'),
+		3: inmateText('pickBeamsHigh', 'Searchlights rare, bigger multipliers'),
+	};
+	const inmates = INMATE_SPECS.map((spec) => ({
+		name: spec.name,
+		key: spec.configKey,
+		beams: BEAMS[spec.volatility],
+		range: `1×–${num(config.inmates[spec.configKey].lightMax)}×`,
+	}));
 	const modeRows = (
 		[
-			[C.baseGame, 'base', C.everySpin],
+			...inmates.map((inmate) => [`${inmate.name} (${C.baseGame})`, inmate.key, C.everySpin] as const),
 			[`${TIERS[0][0]} (${C.scatters(TIERS[0][1])})`, 'bonus', buyFor(config.betModes?.bonus?.cost)],
 			[`${TIERS[1][0]} (${C.scatters(TIERS[1][1])})`, 'bonus_hits', buyFor(config.betModes?.bonus_hits?.cost)],
 			[`${TIERS[2][0]} (${C.scatters(TIERS[2][1])})`, 'bonus_epic', buyFor(config.betModes?.bonus_epic?.cost)],
@@ -154,7 +174,7 @@
 {#if stateModal.modal?.name === 'gameRules'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<div class="wp-rules" use:popupGhost dir={C.dir}>
-			<h2>HARD TIME — {C.gameRulesCaps}</h2>
+			<h2>RAP SHEET — {C.gameRulesCaps}</h2>
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{C.howTitle}</h3>
@@ -194,6 +214,17 @@
 										<path d="M-5 18 H5 L7 38 H-7 Z" fill="#0b0c0e" />
 									</svg>
 								{/if}
+								{#if control.swap}
+									<!-- the change-inmate tile as the bar draws it: whoever stands beside the reels now, and the two arrows -->
+									<span class="wp-control-inmate">
+										<img src={`${base}/assets/sprites/hardTimeUi/button_plate.png`} alt="" aria-hidden="true" />
+										<img class="face" src={`${base}/assets/sprites/hardTimePick/${stateGame.inmate}_head.webp`} alt="" aria-hidden="true" />
+										<svg viewBox="-12 -12 24 24" aria-hidden="true">
+											<circle r="10" fill="#0b0c0e" stroke="#d8b24a" stroke-width="1.4" />
+											<path d="M5 -2.7 H-4.6 M-2 -5.1 L-5 -2.7 L-2 -0.3 M-5 2.7 H4.6 M2 0.3 L5 2.7 L2 5.1" fill="none" stroke="#e6e3dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									</span>
+								{/if}
 							</span>
 							<div>
 								<span class="wp-control-name">{control.name}</span>
@@ -227,6 +258,19 @@
 					</tbody>
 				</table>
 				<p class="wp-modes-note">{C.modesNote}</p>
+			</section>
+
+			<section class="wp-card">
+				<h3><span class="wp-accent-bar"></span>{inmateText('inmatesTitle', gameTextEn('inmatesTitle'))}</h3>
+				<p>{inmateText('inmatesRule', gameTextEn('inmatesRule'))}</p>
+				<ul class="wp-controls">
+					{#each inmates as inmate (inmate.key)}
+						<li class="no-icon"><div>
+							<span class="wp-control-name">{inmate.name}</span>
+							<span class="wp-control-text">{inmate.beams} (<bdi>{inmate.range}</bdi>)</span>
+						</div></li>
+					{/each}
+				</ul>
 			</section>
 
 			<section class="wp-card">
@@ -441,6 +485,31 @@
 	.wp-control-padlock {
 		width: 2.1rem;
 		height: 2.1rem;
+	}
+	/* the change-inmate tile: plate, face, arrows, at the padlock's size plus a third so the face can be read */
+	.wp-control-inmate {
+		position: relative;
+		width: 2.8rem;
+		height: 2.8rem;
+	}
+	.wp-controls .wp-control-inmate img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+	}
+	.wp-controls .wp-control-inmate img.face {
+		inset: 13%;
+		width: 74%;
+		height: 74%;
+	}
+	.wp-control-inmate svg {
+		position: absolute;
+		right: 2%;
+		bottom: 2%;
+		width: 40%;
+		height: 40%;
 	}
 	.wp-control-plate {
 		display: flex;
