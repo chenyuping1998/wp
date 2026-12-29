@@ -1,0 +1,6 @@
+{
+	"_comment": "What design/ship.sh writes into static/build-version.txt, which is served with the game. Raise front (or math) before another package goes out, and say what is different.",
+	"front": 1,
+	"math": 1,
+	"what": "first release"
+}

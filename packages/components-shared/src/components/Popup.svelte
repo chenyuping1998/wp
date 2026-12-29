@@ -106,6 +106,8 @@
 
 	.click-to-close-layer {
 		z-index: var(--zIndex);
+		/* it is the whole window: a browser's focus ring round it looks like a fault. The buttons on the card keep theirs */
+		outline: none;
 
 		position: absolute;
 		width: 100%;

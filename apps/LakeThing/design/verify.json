@@ -1,0 +1,7 @@
+{
+	"stub": "dist/lake-playtest",
+	"phone_args": "--intro-click",
+	"bar_args": "",
+	"ui_steps": "design/ui_shots.json",
+	"source_names": "Here Be Snails,HereBeSnails,Sold to the Swan,EarlyBid,Early Bid,Tan Lines,TanLines,Aurum Tower,AurumTower,Wild Alchemy,WildAlchemy"
+}

@@ -18,6 +18,7 @@
 
 	const confirm = () => {
 		const previousMode = stateBet.activeBetModeKey;
+		const previousType = stateBetDerived.activeBetMode()?.type;
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
 		if (!stateBetDerived.isBetCostAvailable()) {
 			stateBet.activeBetModeKey = previousMode;
@@ -26,6 +27,7 @@
 		}
 
 		if (stateBonusDerived.selectedBetModeData().type === 'buy') {
+			stateBet.returnBetModeKey = previousType === 'activate' ? previousMode : 'BASE';
 			eventEmitter.broadcast({ type: 'bet' });
 		}
 

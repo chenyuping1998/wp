@@ -1,0 +1,3 @@
+# what the tools in design/ leave behind: only the files they put into static/ and src/ belong to the game
+design/qa/
+design/_parts/

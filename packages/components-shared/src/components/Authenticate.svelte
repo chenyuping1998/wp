@@ -4,6 +4,7 @@
 	import { requestAuthenticate, requestReplay } from 'rgs-requests';
 	import { stateUrlDerived, stateBet, stateConfig, stateModal, stateUi } from 'state-shared';
 	import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
+	import { answered } from 'utils-shared/wait';
 
 	type Props = { children: Snippet };
 
@@ -11,13 +12,19 @@
 
 	let authenticated = $state(false);
 
+	// A request nobody answers is a failed one: without this the opening card gave way to a black screen that said nothing.
+	const ANSWER_MS = 15_000;
+
 	const authenticate = async () => {
 		try {
-			const authenticateData = await requestAuthenticate({
-				rgsUrl: stateUrlDerived.rgsUrl(),
-				sessionID: stateUrlDerived.sessionID(),
-				language: stateUrlDerived.lang(),
-			});
+			const authenticateData = await answered(
+				requestAuthenticate({
+					rgsUrl: stateUrlDerived.rgsUrl(),
+					sessionID: stateUrlDerived.sessionID(),
+					language: stateUrlDerived.lang(),
+				}),
+				ANSWER_MS,
+			);
 
 			// error
 			if (authenticateData?.error) throw authenticateData;
@@ -59,7 +66,8 @@
 				// 			"minimumRoundDuration": 0
 				// 	}
 				// }
-				stateConfig.jurisdiction = authenticateData?.config?.jurisdiction;
+				// an answer without the block, or without one of its switches, leaves the defaults standing
+				stateConfig.jurisdiction = { ...stateConfig.jurisdiction, ...authenticateData.config.jurisdiction };
 
 				// Every betting parameter the server sent, not just the ladder.
 				// minBet/maxBet bound the stake, stepBet is the increment when a game
@@ -115,7 +123,9 @@
 					stateBet.betToResume =  authenticateData.round;
 				}
 
-				if(authenticateData.round?.amount) {
+				// only an unfinished round brings its stake and mode back: after a finished one the game opens on
+				// defaultBetLevel (Engine [187])
+				if(authenticateData.round?.active && authenticateData.round.amount) {
 					const betAmountValue =
 						authenticateData.round.amount > 0
 							? authenticateData.round.amount / API_AMOUNT_MULTIPLIER
@@ -124,7 +134,7 @@
 					stateBet.wageredBetAmount = betAmountValue;
 				}
 
-				if (authenticateData.round?.mode) {
+				if (authenticateData.round?.active && authenticateData.round.mode) {
 					stateBet.activeBetModeKey = authenticateData.round.mode;
 				};
 			}
@@ -139,6 +149,8 @@
 		// and every amount would render as USD.
 		const replayCurrency = stateUrlDerived.currency();
 		if (replayCurrency) stateBet.currency = replayCurrency;
+		// a social link without a currency must not fall back to $
+		else if (stateUrlDerived.social()) stateBet.currency = 'XSC';
 
 		// Engine [172]: `amount` is optional and may be missing or junk. A replay
 		// then still shows a stake (1.00, the platform's usual base bet) rather
@@ -155,14 +167,17 @@
 		// A replay that cannot be fetched should still land the player in a game
 		// that says so.
 		try {
-			const data = await requestReplay({
-				rgsUrl: stateUrlDerived.rgsUrl(),
-				game: stateUrlDerived.game(),
-				mode: stateUrlDerived.mode(),
-				version: stateUrlDerived.version(),
-				event: stateUrlDerived.event(),
-				language: stateUrlDerived.lang(),
-			});
+			const data = await answered(
+				requestReplay({
+					rgsUrl: stateUrlDerived.rgsUrl(),
+					game: stateUrlDerived.game(),
+					mode: stateUrlDerived.mode(),
+					version: stateUrlDerived.version(),
+					event: stateUrlDerived.event(),
+					language: stateUrlDerived.lang(),
+				}),
+				ANSWER_MS,
+			);
 
 			if (data?.error) throw data;
 

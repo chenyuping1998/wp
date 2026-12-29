@@ -1,0 +1,188 @@
+{
+ "_comment": "Plan for play_matrix.mjs (packaging.md 7c). Books by scenario name from the playtest stub (dist/lake-playtest); the names are those of design/pick_dev_books.py. step 17 = every 60 fps frame of game time, step 33 = 30 fps.",
+ "sizes": [
+  "1440x900",
+  "390x844"
+ ],
+ "scenes": [
+  {
+   "name": "idle",
+   "idle": 10000,
+   "every": 2500,
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "idle_motion",
+   "press": "none",
+   "film": {
+    "clock": "slow",
+    "secs": 6,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "dead",
+   "book": "cat:dead",
+   "film": {
+    "clock": "slow",
+    "secs": 5,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "small",
+   "book": "cat:smallWin",
+   "film": {
+    "clock": "slow",
+    "secs": 7,
+    "step": 33
+   },
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "tumbles",
+   "book": "cat:longTumble",
+   "film": {
+    "clock": "slow",
+    "secs": 14,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "tumbles_portrait",
+   "book": "cat:longTumble",
+   "film": {
+    "clock": "slow",
+    "secs": 14,
+    "step": 33
+   },
+   "sizes": [
+    "390x844"
+   ]
+  },
+  {
+   "name": "two_logs",
+   "book": "cat:twoLogsApart",
+   "film": {
+    "clock": "slow",
+    "secs": 7,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "stir_hit",
+   "book": "cat:stirHit",
+   "film": {
+    "clock": "slow",
+    "secs": 10,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "stir_miss",
+   "book": "cat:stirMiss",
+   "film": {
+    "clock": "slow",
+    "secs": 8,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "stir_two",
+   "book": "cat:stirTwo",
+   "film": {
+    "clock": "slow",
+    "secs": 12,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "jam",
+   "book": "cat:jam",
+   "film": {
+    "clock": "slow",
+    "secs": 9,
+    "step": 17
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "tease",
+   "book": "cat:teaseMiss",
+   "film": {
+    "clock": "slow",
+    "secs": 8,
+    "step": 33
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "holdstill",
+   "book": "cat:trigHold",
+   "film": {
+    "clock": "real",
+    "secs": 80,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "thisbig",
+   "book": "cat:trigBig",
+   "film": {
+    "clock": "real",
+    "secs": 80,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "win",
+   "minLevel": 2,
+   "book": "winlevel:each",
+   "film": {
+    "clock": "real",
+    "secs": 60,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  }
+ ]
+}

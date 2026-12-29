@@ -1,0 +1,632 @@
+{
+	"about": "GREYBOX: the cues the show asks for (src/game/sounds.ts), so that the wiring can be built before any sound is. design/sync_audio.py --greybox makes silent files of these lengths. It goes when SOURCES/audio/cues.py is there.",
+	"pads": {
+		"music": 0.5,
+		"loop": 0.2
+	},
+	"cues": {
+		"bgm_base": {
+			"sec": 8.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bgm_hold": {
+			"sec": 8.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bgm_big": {
+			"sec": 8.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"lake_loop": {
+			"sec": 8.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"wait_loop": {
+			"sec": 3.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"tease_loop": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"lake_hold_loop": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"count_loop": {
+			"sec": 1.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"ui_hover": {
+			"sec": 0.07,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_click": {
+			"sec": 0.12,
+			"voices": 2,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_toggle": {
+			"sec": 0.16,
+			"voices": 2,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_bet_up": {
+			"sec": 0.24,
+			"voices": 3,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_bet_down": {
+			"sec": 0.24,
+			"voices": 3,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_blip": {
+			"sec": 0.34,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"spin_press": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"ui_menu_open": {
+			"sec": 0.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"ui_menu_close": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"buy_open": {
+			"sec": 1.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"buy_confirm": {
+			"sec": 1.3,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"autoplay_stop": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"board_drop": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"reel_stop_1": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_2": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_3": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_4": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_5": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_6": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"reel_stop_all": {
+			"sec": 0.4,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"tumble_land_1": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"tumble_land_2": {
+			"sec": 0.3,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "wav1"
+		},
+		"chain_1": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_2": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_3": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_4": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_5": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_6": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_7": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"chain_8": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"win_mid": {
+			"sec": 1.2,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"win_large": {
+			"sec": 1.8,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"scatter_land_1": {
+			"sec": 0.7,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"scatter_land_2": {
+			"sec": 0.7,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"scatter_land_3": {
+			"sec": 0.7,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"scatter_land_4": {
+			"sec": 0.7,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"scatter_win": {
+			"sec": 1.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"tease_miss": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"lake_rise_1": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_rise_2": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_rise_3": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_rise_4": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_rise_5": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_rise_6": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"lake_sink": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"lake_join": {
+			"sec": 1.1,
+			"voices": 1,
+			"loop": false,
+			"hit": 20,
+			"fmt": "m4a"
+		},
+		"lake_miss": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"jam_swell": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"jam_burst": {
+			"sec": 0.8,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"jam_land": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_1": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_2": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_3": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_4": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_5": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_step_6": {
+			"sec": 0.5,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_log": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 4,
+			"fmt": "m4a"
+		},
+		"pay_total": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"pay_in": {
+			"sec": 0.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"big_grow": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"big_tally": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"final_hush": {
+			"sec": 0.8,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"final_slam": {
+			"sec": 1.4,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"final_slam_top": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": false,
+			"hit": 10,
+			"fmt": "m4a"
+		},
+		"cover_shut": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"cover_open": {
+			"sec": 0.9,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"fs_intro": {
+			"sec": 2.8,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"fs_count": {
+			"sec": 0.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"fs_outro": {
+			"sec": 2.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_start_1": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_loop_1": {
+			"sec": 4.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_start_2": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_loop_2": {
+			"sec": 4.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_start_3": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_loop_3": {
+			"sec": 4.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_start_4": {
+			"sec": 2.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_loop_4": {
+			"sec": 4.0,
+			"voices": 1,
+			"loop": true,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_end": {
+			"sec": 1.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"bigwin_end_top": {
+			"sec": 2.4,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"count_end": {
+			"sec": 0.6,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		},
+		"max_win": {
+			"sec": 6.0,
+			"voices": 1,
+			"loop": false,
+			"hit": null,
+			"fmt": "m4a"
+		}
+	}
+}

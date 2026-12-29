@@ -1,0 +1,392 @@
+{
+ "1000x452": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 5500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.206,
+    0.916
+   ],
+   "wait": 2000,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 800,
+   "name": "buy_scrolled"
+  },
+  {
+   "eval": "(()=>{const b=document.querySelectorAll('.ticket button')[0];b?.click();return {ok:!!b}})()",
+   "expect": true,
+   "wait": 300
+  },
+  {
+   "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');if(!b)return {ok:false,why:'no confirm button'};let e=b,o=1;while(e&&e!==document.body){o*=Number(getComputedStyle(e).opacity);e=e.parentElement}const r=b.getBoundingClientRect();return {ok:o>.95&&r.top>0&&r.bottom<innerHeight&&r.width>40,opacity:o,bottom:Math.round(r.bottom)}})()",
+   "expect": true,
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.287,
+    0.916
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.385,
+    0.423
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 900,
+   "name": "rules_end"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.287,
+    0.916
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.385,
+    0.504
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.287,
+    0.916
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.385,
+    0.584
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.798,
+    0.916
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.619,
+    0.916
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ],
+ "1440x900": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 5500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.134,
+    0.924
+   ],
+   "wait": 2000,
+   "name": "buy",
+   "eval": "(()=>{const shown=b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(b.checkVisibility&&!b.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;return true};const scroller=b=>{let p=b.parentElement;while(p&&p!==document.body&&!(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+2))p=p.parentElement;return (p&&p!==document.body)?p:null};const bs=[...document.querySelectorAll('button,[role=button],.go')].filter(b=>shown(b)&&/\\bBUY\\b/i.test(b.textContent||''));const res=[];for(const b of bs){const r=b.getBoundingClientRect();const p=scroller(b);if((p?p.getBoundingClientRect().top:r.top)>=innerHeight)continue;const lim=p?p.getBoundingClientRect().top+p.clientTop+p.clientHeight:innerHeight;res.push({bottom:Math.round(r.bottom),limit:Math.round(Math.min(lim,innerHeight)),scroll:!!p})}if(!res.length)return {ok:false,why:'no BUY button on screen'};return {ok:res.every(x=>x.bottom<=x.limit+1),res}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 800,
+   "name": "buy_scrolled"
+  },
+  {
+   "eval": "(()=>{const b=document.querySelectorAll('.ticket button')[0];b?.click();return {ok:!!b}})()",
+   "expect": true,
+   "wait": 300
+  },
+  {
+   "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');if(!b)return {ok:false,why:'no confirm button'};let e=b,o=1;while(e&&e!==document.body){o*=Number(getComputedStyle(e).opacity);e=e.parentElement}const r=b.getBoundingClientRect();return {ok:o>.95&&r.top>0&&r.bottom<innerHeight&&r.width>40,opacity:o,bottom:Math.round(r.bottom)}})()",
+   "expect": true,
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.924
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.329,
+    0.553
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 900,
+   "name": "rules_end"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.924
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.329,
+    0.612
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.924
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.329,
+    0.67
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.871,
+    0.924
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.648,
+    0.924
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ],
+ "390x844": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 5500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.843,
+    0.836
+   ],
+   "wait": 2000,
+   "name": "buy",
+   "eval": "(()=>{const p=document.querySelector('.lake-buy');if(!p)return {ok:false,why:'no menu'};const r=p.getBoundingClientRect();const b=p.querySelector('.ticket button')?.getBoundingClientRect();return {ok:r.top>=-1&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1&&!!b&&b.bottom<=innerHeight,top:Math.round(r.top),bottom:Math.round(r.bottom),first:b&&Math.round(b.bottom)}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 800,
+   "name": "buy_scrolled"
+  },
+  {
+   "eval": "(()=>{const b=document.querySelectorAll('.ticket button')[0];b?.click();return {ok:!!b}})()",
+   "expect": true,
+   "wait": 300
+  },
+  {
+   "eval": "(()=>{const b=document.querySelector('[data-test=confirm-button]');if(!b)return {ok:false,why:'no confirm button'};let e=b,o=1;while(e&&e!==document.body){o*=Number(getComputedStyle(e).opacity);e=e.parentElement}const r=b.getBoundingClientRect();return {ok:o>.95&&r.top>0&&r.bottom<innerHeight&&r.width>40,opacity:o,bottom:Math.round(r.bottom)}})()",
+   "expect": true,
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.157,
+    0.836
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.366,
+    0.543
+   ],
+   "wait": 2000,
+   "name": "rules"
+  },
+  {
+   "eval": "(()=>{const s=[...document.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);s.forEach(e=>e.scrollTop=e.scrollHeight);return s.map(e=>(e.className||e.tagName)+' '+e.scrollHeight+'/'+e.clientHeight)})()",
+   "wait": 900,
+   "name": "rules_end"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.157,
+    0.836
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.366,
+    0.594
+   ],
+   "wait": 2000,
+   "name": "paytable"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.157,
+    0.836
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.366,
+    0.645
+   ],
+   "wait": 2000,
+   "name": "settings"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.225,
+    0.902
+   ],
+   "wait": 1800,
+   "name": "autoplay"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.744,
+    0.967
+   ],
+   "wait": 1800,
+   "name": "betmenu"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ]
+}

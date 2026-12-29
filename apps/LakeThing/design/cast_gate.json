@@ -1,0 +1,21 @@
+{
+ "_comment": "cast_gate.py：主角站左邊、盤面在骨架的右邊。兩具都是硬片偶：手和前臂是同一片，沒有單獨的手骨，手部姿勢那一列量不到。第一次發布前沒有基準。",
+ "characters": [
+  {
+   "id": "host",
+   "skeleton": "static/assets/castSpine43/host/cast.json",
+   "atlas": "static/assets/castSpine43/host/cast_atlas.json",
+   "texture": "static/assets/castSpine43/host/cast_atlas.webp",
+   "prefix": "castHost_",
+   "board": "right"
+  },
+  {
+   "id": "neighbour",
+   "skeleton": "static/assets/castSpine43/neighbour/cast.json",
+   "atlas": "static/assets/castSpine43/neighbour/cast_atlas.json",
+   "texture": "static/assets/castSpine43/neighbour/cast_atlas.webp",
+   "prefix": "castNeighbour_",
+   "board": "right"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+/* The painted cards, buttons, tiles and grooves of the HTML panels: a border-image and, under it, the same picture in flat colours (htmlKit.ts, --lake-kit-*-face ...).
+   A picture cut in nine is drawn as nine pictures. Where the page is scaled by a fraction, or the element is pressed or moved by one, the cuts fall between two pixels and
+   what is behind the element shows through as thin lines (design/qa_tools/seams.mjs looks for them); with its own colours behind the cuts there is nothing to be seen.
+   The rectangles stay inside the painted edge, by the 1 px more that they are moved to stand on whole pixels. All other numbers are pixels of the pictures (barKit.ts),
+   drawn at `--cut` for the slice. `$now`: `!important`, for the parts of the shared panels. */
+
+/* a flat colour: `$at` in the element, `$size` */
+@function flat($colour, $at, $size) {
+	@return linear-gradient($colour, $colour) $at / $size no-repeat border-box;
+}
+
+/* `$cut`: how wide the slice is drawn. A smaller card only sets --cut again */
+@mixin card($art, $cut: 50px, $slice: 125, $now: null) {
+	$n: calc(1 / $slice);
+	/* the fold in the middle of the sheet: 540 of 1060, and the middle piece is stretched. The sheet at the foot is narrower than the one on it */
+	$fold: calc((540 - $slice) / (1060 - 2 * $slice));
+	$in: calc(var(--cut) * #{6 * $n} + 1px);
+	$both: calc(100% - var(--cut) * #{12 * $n} - 2px);
+	--cut: #{$cut};
+	border-image: $art $slice fill / var(--cut) stretch $now;
+	background:
+		linear-gradient(90deg, var(--lake-kit-panel-paper) calc(100% * #{$fold} + var(--cut) * #{(1 - 2 * $fold) * (1 - 6 * $n)}), var(--lake-kit-panel-turned) 0) left $in top calc(var(--cut) * #{80 * $n}) / $both
+			calc(100% - var(--cut) * #{113 * $n} - 1px) no-repeat border-box,
+		flat(var(--lake-kit-panel-band), left $in top $in, $both calc(var(--cut) * #{84 * $n})),
+		flat(var(--lake-kit-panel-foot), center bottom calc(var(--cut) * #{7 * $n} + 1px), calc(100% - var(--cut) * #{64 * $n} - 2px) calc(var(--cut) * #{32 * $n})) $now;
+}
+
+/* the red pill: its ends are half circles, so there is an upright piece between the ends and a lying one between the rounds.
+   Both reach a little further than the cuts: a button lower than its two ends has them drawn smaller */
+@mixin pill($now: null) {
+	$x: var(--ends-x);
+	$y: var(--ends-y);
+	$face: var(--face);
+	$foot: var(--foot);
+	--ends-y: 18px;
+	--ends-x: 19.5px;
+	--face: var(--lake-kit-cta-face);
+	--foot: var(--lake-kit-cta-foot);
+	border-image: var(--lake-kit-cta) var(--lake-kit-cta-cut) fill / $y $x stretch $now;
+	background:
+		flat($foot, right calc($x * 0.08 + 1px) center, calc($x * 0.24 - 1px) calc(100% - $y * 1.6)),
+		flat($face, center, calc(100% - $x * 0.16 - 2px) calc(100% - $y * 1.6)),
+		flat($foot, right calc($x * 0.8) bottom calc($y * 0.08 + 1px), calc($x * 0.3) calc($y * 0.6 - 1px)),
+		flat($foot, center bottom calc($y * 0.08 + 1px), calc(100% - $x * 1.6) calc($y * 0.49 - 1px)),
+		flat($face, center, calc(100% - $x * 1.6) calc(100% - $y * 0.18 - 2px)) $now;
+}
+@mixin pill-lit($now: null) {
+	--face: var(--lake-kit-cta-lit-face);
+	--foot: var(--lake-kit-cta-lit-foot);
+	border-image-source: var(--lake-kit-cta-lit) $now;
+}
+
+/* an option tile: one colour, round corners */
+@mixin tile($cut: 12px, $now: null) {
+	$in: calc(100% - var(--cut) * 0.12 - 2px);
+	/* well past the cuts, at any zoom, and still inside the round corner */
+	$between: calc(100% - var(--cut) * 1.55);
+	--cut: #{$cut};
+	--face: var(--lake-kit-tile-face);
+	border-image: var(--lake-kit-tile) 33 fill / var(--cut) stretch $now;
+	background:
+		flat(var(--face), center, $in $between),
+		flat(var(--face), center, $between $in) $now;
+}
+/* `$state`: hover, sel */
+@mixin tile-as($state, $now: null) {
+	--face: var(--lake-kit-tile-#{$state}-face);
+	border-image-source: var(--lake-kit-tile-#{$state}) $now;
+}
+
+/* a slider's groove or what fills it, 20 px high: cut in three */
+@mixin groove($part) {
+	$foot: var(--lake-kit-slider-#{$part}-foot);
+	border-image: var(--lake-kit-slider-#{$part}) 0 22 fill / 0 11px stretch;
+	background:
+		flat($foot, right 10px bottom 2px, 2px 5px),
+		flat($foot, center bottom 2px, calc(100% - 20px) 3px),
+		flat(var(--lake-kit-slider-#{$part}-face), center top 2px, calc(100% - 20px) calc(100% - 4px));
+}
