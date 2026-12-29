@@ -19,7 +19,7 @@
             "tables": [
                 {
                     "file": "lookUpTable_base_0.csv",
-                    "sha256": "1e99cfed8facb0caa599c4817d9f36895149d90b12424300c3f37024e88b3ebe"
+                    "sha256": "9ee1e0e706f0d5601c58c7000b306a6beb6bd8957635a02b8acfcb476630f9f2"
                 }
             ],
             "cost": 1.0,
@@ -44,11 +44,11 @@
             "tables": [
                 {
                     "file": "lookUpTable_bonus_0.csv",
-                    "sha256": "d3c50145793fa5f812a72328ea9881c18e8697ad175787b7d179ceb943b1b33f"
+                    "sha256": "c08f8842087f0f4c7a252892dbf5aa01e5623d69296eb3f543b55b2d6959e95c"
                 }
             ],
             "cost": 100.0,
-            "rtp": 0.9602,
+            "rtp": 0.9605,
             "std": 1.45,
             "bookLength": 50000,
             "feature": false,
@@ -69,11 +69,11 @@
             "tables": [
                 {
                     "file": "lookUpTable_superbonus_0.csv",
-                    "sha256": "6d51544ae9a7913c9b00d7a57504959eaaf4b55cda9bf0a6a0d55a788634b092"
+                    "sha256": "d3800d9a28a1cecc6a0163024d41bc3cf887df1e65df0939925914a4fe98c389"
                 }
             ],
             "cost": 150.0,
-            "rtp": 0.9602,
+            "rtp": 0.9608,
             "std": 1.18,
             "bookLength": 50000,
             "feature": false,

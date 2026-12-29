@@ -1,0 +1,14 @@
+{
+  "base": {
+    "lightMax": 25,
+    "lightOneIn": 3.86
+  },
+  "digger": {
+    "lightMax": 50,
+    "lightOneIn": 6.0
+  },
+  "bruiser": {
+    "lightMax": 250,
+    "lightOneIn": 10.0
+  }
+}

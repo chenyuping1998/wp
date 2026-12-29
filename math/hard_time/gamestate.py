@@ -57,6 +57,7 @@ class GameState(GameStateOverride):
             reveal_event(self)
 
             landed = self.expand_searchlights()
+            self.base_lights = landed
             if landed:
                 searchlight_event(self, landed)
             self.apply_lights_to_board()

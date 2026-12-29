@@ -11,9 +11,11 @@ from src.write_data.write_configs import generate_configs
 
 if __name__ == "__main__":
 
-    num_threads = 10
+    # 8-core / 8 GB Mac: each worker keeps one batch of books in RAM (~270 KB per free-game book),
+    # so threads x batch x 270 KB <= ~1.5 GB; 4 x 1250 divides every mode's sims exactly.
+    num_threads = 4
     rust_threads = 20
-    batching_size = 5000
+    batching_size = 1250
     compression = True
     profiling = False
 

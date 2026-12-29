@@ -19,6 +19,9 @@ class OptimizationSetup:
         wincaps = {}
         for bm in game_config.bet_modes:
             wincaps[bm.get_name()] = bm.get_wincap()
+        mode_rtps = {bm.get_name(): bm.get_rtp() for bm in game_config.bet_modes}
+        base_free_rtp = round(0.355 * (mode_rtps["base"] - 0.01) / (0.945 - 0.01), 5)
+        base_regular_rtp = round(mode_rtps["base"] - 0.01 - base_free_rtp, 5)
         params = lambda test_spins, test_weights: ConstructParameters(
             num_show=5000,
             num_per_fence=10000,
@@ -38,7 +41,7 @@ class OptimizationSetup:
                     "wincap": ConstructConditions(
                         rtp=0.005, av_win=wincaps[name], search_conditions=wincaps[name]
                     ).return_dict(),
-                    "freegame": ConstructConditions(rtp=0.94, hr="x").return_dict(),
+                    "freegame": ConstructConditions(rtp=round(mode_rtps[name] - 0.005, 5), hr="x").return_dict(),
                 },
                 "scaling": ConstructScaling(
                     [
@@ -48,7 +51,7 @@ class OptimizationSetup:
                 "parameters": params([10, 20, 50], [0.6, 0.2, 0.2]),
             }
 
-        # RTP 0.945 (2026-10-03): base 0.01 + 0.355 + 0.58, buys 0.005 + 0.94
+        # Keep max-win slices fixed; other slices follow each mode’s RTP target.
         self.game_config.opt_params = {
             "base": {
                 "conditions": {
@@ -57,9 +60,9 @@ class OptimizationSetup:
                     ).return_dict(),
                     "0": ConstructConditions(rtp=0, av_win=0, search_conditions=0).return_dict(),
                     "freegame": ConstructConditions(
-                        rtp=0.355, hr=276, search_conditions={"symbol": "scatter"}
+                        rtp=base_free_rtp, hr=276, search_conditions={"symbol": "scatter"}
                     ).return_dict(),
-                    "basegame": ConstructConditions(hr=3.5, rtp=0.58).return_dict(),
+                    "basegame": ConstructConditions(hr=3.5, rtp=base_regular_rtp).return_dict(),
                 },
                 # first run: only 3.8% of base spins returned >= the bet; lift 1x-5x
                 "scaling": ConstructScaling(

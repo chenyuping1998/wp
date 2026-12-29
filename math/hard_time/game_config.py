@@ -81,6 +81,61 @@ MID_REELS = {0: 1.2, 1: 1.1, 2: 1.0, 3: 0.9, 4: 0.8}
 STRONG_REELS = {0: 1.5, 1: 1.3, 2: 1.1, 3: 0.8, 4: 0.6}
 
 
+# ----------------------------------------------------------------------
+# The three inmates (SPEC.md "選角：三位囚犯", decisions #4-#18)
+# ----------------------------------------------------------------------
+# The player picks who sits beside the reels, and each inmate is a 1.0x mode of
+# his own. The boss IS `base`, untouched. The digger and the bruiser differ from
+# him in ONE thing: the base-game searchlights - fewer of them, worth more. Their
+# free games are the boss's own books at the boss's own probabilities (copied by
+# design/build_inmates.py), so the warden's yard is the same whoever is picked.
+#
+#   lit      share of all hands a searchlight lands on
+#   lights   how many land on those hands
+#   ladder   what one searchlight carries, in percent
+#   hit      share of the lit hands that pay
+#   small    share of those paying hands that pay under 1x
+#   dark_hit share of the hands without a light that pay
+#   sd       standard deviation of the whole mode
+#
+# These are what design/solve_weights.py solves the lookup table for, and what
+# design/check_inmates.py measures again on the published books.
+INMATES = {
+    "digger": {
+        "lit": 1 / 6,
+        "lights": {1: 0.86, 2: 0.125, 3: 0.015},
+        "ladder": {1: 35, 2: 28, 3: 15, 5: 12, 10: 7, 25: 2.5, 50: 0.5},
+        "hit": 0.65,
+        "small": 0.40,
+        "dark_hit": 0.13,
+        "sd": 21.0,
+    },
+    "bruiser": {
+        "lit": 1 / 10,
+        "lights": {1: 0.90, 2: 0.09, 3: 0.01},
+        "ladder": {1: 18, 2: 24, 3: 18, 5: 17, 10: 12.5, 25: 7, 50: 2.5, 100: 0.7, 250: 0.3},
+        "hit": 0.58,
+        "small": 0.30,
+        "dark_hit": 0.12,
+        "sd": 26.0,
+    },
+}
+# Largest payout of a hand that never reaches the feature. Without a ceiling the
+# standard deviation above would come mostly from 5,000x+ hands nobody ever sees
+# (a third of the bruiser's); under this one it comes from 250x-5,000x.
+INMATE_BASE_MAX = 6000.0
+# Where the light lands, per reel: the boss's published distribution.
+INMATE_REELS = {0: 0.13, 1: 0.26, 2: 0.28, 3: 0.21, 4: 0.12}
+# Books per criteria. `lit_hot` (one light of 25x or better), `lit_big` (pays 500x
+# or more) and `lit_top` (2,500x or more) are extra supply for the rare corners,
+# not extra probability.
+INMATE_BOOKS = {
+    "lit_1": 18000, "lit_2": 6000, "lit_3": 2000, "lit_hot": 6000, "lit_big": 2000, "lit_top": 2000,
+    "dark_win": 8000, "0": 16000,
+}
+INMATE_HOT = 25
+
+
 class GameConfig(Config):
     """Hard Time configuration."""
 
@@ -462,6 +517,8 @@ class GameConfig(Config):
                     ),
                 ],
             ),
+            self._inmate_mode("digger"),
+            self._inmate_mode("bruiser"),
             # Buy prices re-derived for the 12,000x cap (2026-09-14), not
             # inherited. Capo Nostra's 100 / 500 / 1000 bought 200x / 40x / 20x
             # of headroom against 20,000x; against 12,000x the same prices buy
@@ -480,6 +537,53 @@ class GameConfig(Config):
             # 94.58%, so the spread across all four is 0.20%.
             self._buy_mode("bonus_epic", 600.0, 5, base_mult, wincap_mult, rtp=0.9609),
         ]
+
+    def _inmate_mode(self, name):
+        """The digger's or the bruiser's own 1.0x mode: only the hands without a feature.
+
+        Every criteria is the natural game on the boss's strip, conditioned on one
+        cell (GameStateOverride.inmate_hand_ok). The feature hands are added
+        afterwards from the boss's published books, never simulated again.
+        """
+        spec = INMATES[name]
+        hot = {k: v for k, v in spec["ladder"].items() if k >= INMATE_HOT}
+        cells = {
+            "lit_1": ({1: 1}, spec["ladder"], {"lights": [1], "win": (0.0, INMATE_BASE_MAX)}),
+            "lit_2": ({2: 1}, spec["ladder"], {"lights": [2], "win": (0.0, INMATE_BASE_MAX)}),
+            "lit_3": ({3: 1}, spec["ladder"], {"lights": [3], "win": (0.0, INMATE_BASE_MAX)}),
+            "lit_hot": ({1: 1}, hot, {"lights": [1], "min_top": INMATE_HOT, "win": (0.0, INMATE_BASE_MAX)}),
+            "lit_big": (spec["lights"], spec["ladder"], {"lights": [1, 2, 3], "win": (500.0, INMATE_BASE_MAX)}),
+            "lit_top": ({2: 4, 3: 1}, spec["ladder"], {"lights": [2, 3], "win": (2500.0, INMATE_BASE_MAX)}),
+            "dark_win": ({0: 1}, spec["ladder"], {"lights": [0], "win": (0.1, INMATE_BASE_MAX)}),
+            "0": ({0: 1}, spec["ladder"], {"lights": [0], "win": (0.0, 0.1)}),
+        }
+        books = sum(INMATE_BOOKS.values())
+        return BetMode(
+            name=name,
+            cost=1.0,
+            rtp=self.rtp,
+            max_win=self.wincap,
+            auto_close_disabled=False,
+            is_feature=True,
+            is_buybonus=False,
+            distributions=[
+                Distribution(
+                    criteria=criteria,
+                    quota=INMATE_BOOKS[criteria] / books,
+                    win_criteria=0.0 if criteria == "0" else None,
+                    conditions={
+                        "reel_weights": {self.basegame_type: {"BR0": 1}},
+                        "light_counts": {self.basegame_type: counts},
+                        "light_reel_weights": {self.basegame_type: INMATE_REELS},
+                        "mult_values": {self.basegame_type: ladder},
+                        "inmate_hand": want,
+                        "force_wincap": False,
+                        "force_freegame": False,
+                    },
+                )
+                for criteria, (counts, ladder, want) in cells.items()
+            ],
+        )
 
     def _buy_mode(self, name, cost, scatters, base_mult, wincap_mult, rtp=None):
         """Build a feature-buy mode that always enters the given bonus tier."""

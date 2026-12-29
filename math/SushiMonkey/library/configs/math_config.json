@@ -10,13 +10,13 @@
         {
             "bet_mode": "bonus",
             "cost": 100.0,
-            "rtp": 0.9602,
+            "rtp": 0.9605,
             "max_win": 10000
         },
         {
             "bet_mode": "superbonus",
             "cost": 150.0,
-            "rtp": 0.9602,
+            "rtp": 0.9608,
             "max_win": 10000
         }
     ],
@@ -49,7 +49,7 @@
                 {
                     "name": "freegame",
                     "hr": "276",
-                    "rtp": "0.355",
+                    "rtp": "0.36077",
                     "identity_condition": {
                         "search": [
                             {
@@ -65,7 +65,7 @@
                 {
                     "name": "basegame",
                     "hr": "3.5",
-                    "rtp": "0.58",
+                    "rtp": "0.58943",
                     "identity_condition": {
                         "search": [],
                         "win_range_start": -1,
@@ -92,7 +92,7 @@
                 {
                     "name": "freegame",
                     "hr": "x",
-                    "rtp": "0.94",
+                    "rtp": "0.9555",
                     "identity_condition": {
                         "search": [],
                         "win_range_start": -1,
@@ -119,7 +119,7 @@
                 {
                     "name": "freegame",
                     "hr": "x",
-                    "rtp": "0.94",
+                    "rtp": "0.9558",
                     "identity_condition": {
                         "search": [],
                         "win_range_start": -1,

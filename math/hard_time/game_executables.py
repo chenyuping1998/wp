@@ -24,6 +24,11 @@ from src.calculations.statistics import get_random_outcome
 # Doubling compounds, so it needs a ceiling. A single cell can be re-lit at most
 # a handful of times across eight spins, but the cap makes the tail finite rather
 # than relying on that.
+#
+# It is a ceiling on DOUBLING only, which is how the rules page words it. A light
+# may land carrying more: the bruiser's ladder goes to 250x. His and the digger's
+# hands in which a doubling would meet this ceiling are never dealt (see
+# GameStateOverride.inmate_hand_ok), so no 250x cell is ever "doubled" down to 100x.
 MAX_LIGHT_MULTIPLIER = 100
 
 EXPAND_WILD = "SW"
@@ -86,6 +91,8 @@ class GameExecutables(GameCalculations):
         for cell in self.light_cells(reel, row):
             if cell in self.lit:
                 value = min(self.lit[cell] * 2, MAX_LIGHT_MULTIPLIER)
+                if value < self.lit[cell] * 2:
+                    self.light_pinned = True
                 doubled = True
             else:
                 value = mult

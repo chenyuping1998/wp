@@ -28,7 +28,9 @@ class GameConfig(Config):
         self.working_name = "Go Banandit"
         self.wincap = 10000
         self.win_type = "ways"
-        self.rtp = 0.9607  # 2026-10-11: house rule, every game 96.0–96.1 (LUT reweighted)
+        self.rtp = 0.9605  # 2026-10-15: house rule 96.0–96.1, base lowest, buys stepped up (LUT reweighted)
+        self.rtp_bonus = 0.9607
+        self.rtp_superbonus = 0.9609
         self.construct_paths()
 
         self.num_reels = 5
@@ -194,7 +196,7 @@ class GameConfig(Config):
             BetMode(
                 name="bonus",
                 cost=100.0,
-                rtp=self.rtp,
+                rtp=self.rtp_bonus,
                 max_win=mode_maxwins["bonus"],
                 auto_close_disabled=False,
                 is_feature=False,
@@ -204,7 +206,7 @@ class GameConfig(Config):
             BetMode(
                 name="superbonus",
                 cost=150.0,
-                rtp=self.rtp,
+                rtp=self.rtp_superbonus,
                 max_win=mode_maxwins["superbonus"],
                 auto_close_disabled=False,
                 is_feature=False,

@@ -2,16 +2,16 @@
     "workingName": "Hard Time",
     "frontendConfig": {
         "file": "fe_config.json",
-        "sha256": "4ae1ff73b3467094635cc15d23565fb5c17f36e8fdfed0469c48b7b9ca8d73b3"
+        "sha256": "baeda4a2f3ca9dccfa941396baa9eddd18a66db789ef82d4f0fc1d8337130752"
     },
     "gameID": "hard_time",
-    "rtp": 0.9605,
+    "rtp": 96.05,
     "betDenomination": 1000,
     "minDenomination": 10,
     "providerNumber": 0,
     "standardForceFile": {
         "file": "force.json",
-        "sha256": "c6a83ea6fe1091c73bc1a6cffefb0ca789825ee278fc538334e3baa5ab8d9afe"
+        "sha256": "aa557736ff09cb450d300c871c42f896a3ad1a47770860cd82f880d7bd170147"
     },
     "bookShelfConfig": [
         {
@@ -19,12 +19,12 @@
             "tables": [
                 {
                     "file": "lookUpTable_base_0.csv",
-                    "sha256": "c34685e1399783e8cf86fddc6a239e772ac19f84f42ae4be4060ce691377653e"
+                    "sha256": "d21fbc5383a7bde52c079ae8afcc3c2b514d3b79fdd90c81f75e8984faa78036"
                 }
             ],
             "cost": 1.0,
             "rtp": 0.9605,
-            "std": 16.81,
+            "std": 16.95,
             "bookLength": 40000,
             "feature": true,
             "autoEndRoundDisabled": false,
@@ -40,16 +40,66 @@
             }
         },
         {
+            "name": "digger",
+            "tables": [
+                {
+                    "file": "lookUpTable_digger_0.csv",
+                    "sha256": "6435fcef2e319ae7a2689a5f7f6502be63cd34fd135fd693deb9c83cbf15c587"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9605,
+            "std": 21.0,
+            "bookLength": 64038,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 12000.0,
+            "booksFile": {
+                "file": "books_digger.jsonl.zst",
+                "sha256": "a6ae0e2f86c5927e5c3752b72fc324fe3931b13bc6625259461e6def30da5079"
+            },
+            "forceFile": {
+                "file": "force_record_digger.json",
+                "sha256": "9bb524243e99669ef0224333af30348122630f70b274e718787edca53c72467e"
+            }
+        },
+        {
+            "name": "bruiser",
+            "tables": [
+                {
+                    "file": "lookUpTable_bruiser_0.csv",
+                    "sha256": "89149b8ad43787d4d37ef45c71af03c450b6190d435b6aee2183d06caf677cd6"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9605,
+            "std": 26.0,
+            "bookLength": 64038,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 12000.0,
+            "booksFile": {
+                "file": "books_bruiser.jsonl.zst",
+                "sha256": "4ac7032d070b2195418a2216d34adee6a6df8cf33648234453ac1c4a1aa24adc"
+            },
+            "forceFile": {
+                "file": "force_record_bruiser.json",
+                "sha256": "5cbbef8f9576cb72353ad90f79561cd98adacf38b6579061f3610681df8802ba"
+            }
+        },
+        {
             "name": "bonus",
             "tables": [
                 {
                     "file": "lookUpTable_bonus_0.csv",
-                    "sha256": "a40c72aebdd4325021b0e33b4ed7baaba6cf146c5605e3aeca3e8d3f8516006b"
+                    "sha256": "438fa41ab78a6bac21fb93d7b3e5624e735e195cb5d4f755f94fcf97997a2af4"
                 }
             ],
             "cost": 100.0,
             "rtp": 0.9606,
-            "std": 1.68,
+            "std": 1.69,
             "bookLength": 20000,
             "feature": false,
             "autoEndRoundDisabled": false,
@@ -69,12 +119,12 @@
             "tables": [
                 {
                     "file": "lookUpTable_bonus_hits_0.csv",
-                    "sha256": "2c2f3041eef13a36d57468611d865caf8f86d5feb515a93a5580a3da0d4d07f6"
+                    "sha256": "a983238c783e0b4c8cc9bff5d8b210e16e5e586b8bf7c3489f0d5bb5ccf1cd6c"
                 }
             ],
             "cost": 300.0,
             "rtp": 0.9607,
-            "std": 1.46,
+            "std": 1.47,
             "bookLength": 20000,
             "feature": false,
             "autoEndRoundDisabled": false,
@@ -94,12 +144,12 @@
             "tables": [
                 {
                     "file": "lookUpTable_bonus_epic_0.csv",
-                    "sha256": "7095ad8b92e5eeeca487cf177bb116c2ac47f98fd1f27bad4b4444bf918be09b"
+                    "sha256": "07c84bf8a35fa709b6e12781d1132732353fa25bd5099dafc9b6dc4846cb4d1b"
                 }
             ],
             "cost": 600.0,
             "rtp": 0.9609,
-            "std": 1.21,
+            "std": 1.22,
             "bookLength": 20000,
             "feature": false,
             "autoEndRoundDisabled": false,

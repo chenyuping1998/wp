@@ -28,7 +28,8 @@ class GameConfig(Config):
         self.working_name = "Pickle Panic"
         self.wincap = 10000
         self.win_type = "ways"
-        self.rtp = 0.9600  # Pickle Panic: 96.00%, single tilt from original 94.50% LUTs
+        self.rtp = 0.9602  # Pickle Panic base; buys step up (house rule 10-15): single tilt from original 94.50% LUTs
+        self.mode_rtp = {"base": 0.9602, "bonus": 0.9604, "superbonus": 0.9606}
         self.construct_paths()
 
         self.num_reels = 5
@@ -128,7 +129,7 @@ class GameConfig(Config):
             BetMode(
                 name="base",
                 cost=1.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtp["base"],
                 max_win=mode_maxwins["base"],
                 auto_close_disabled=False,
                 is_feature=True,
@@ -195,7 +196,7 @@ class GameConfig(Config):
             BetMode(
                 name="bonus",
                 cost=100.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtp["bonus"],
                 max_win=mode_maxwins["bonus"],
                 auto_close_disabled=False,
                 is_feature=False,
@@ -205,7 +206,7 @@ class GameConfig(Config):
             BetMode(
                 name="superbonus",
                 cost=150.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtp["superbonus"],
                 max_win=mode_maxwins["superbonus"],
                 auto_close_disabled=False,
                 is_feature=False,

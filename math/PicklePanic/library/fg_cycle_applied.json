@@ -1,0 +1,57 @@
+{
+  "profile": "FGCYCLE-120-20261206",
+  "trigger_spins": 120,
+  "fg_rtp": 0.45,
+  "big_x_kept": 100,
+  "policy_sha256": "b4ae8808f78ca0440a1beb1a4f12369048148ccb24bca962aef7578865c4bdc8",
+  "input_sha256": "9ee1e0e706f0d5601c58c7000b306a6beb6bd8957635a02b8acfcb476630f9f2",
+  "book_sha256": "23c0a772841168c3393c3c98e6365bef0d6843b52d21b0688c5792e3191aa9b7",
+  "baseline_archive": "/Users/stone/stake-engine/math-sdk/games/PicklePanic/library/fg_cycle_baselines/FGCYCLE-120-20261206-9ee1e0e706f0",
+  "before": {
+    "rtp": 0.9601999999110674,
+    "sd": 13.12583052738392,
+    "fg_one_in": 249.21840028267167,
+    "fg_mean_x": 92.60440930425993,
+    "fg_median_x": 82.6,
+    "fg_share_zero": 0.0805357454439286,
+    "fg_share_under_10x": 0.10118317770845613,
+    "fg_share_100x_plus": 0.27813074277675864,
+    "fg_100x_plus_one_in_spins": 896.0476565609528,
+    "win_100x_one_in_spins": 896.0476565609528,
+    "fg_level_shares": [
+      0.2892185218446943,
+      0.5491118526400529,
+      0.11697061052729253,
+      0.04469901498796031
+    ],
+    "base_collect_one_in": 13.38474977902555,
+    "hit_one_in": 3.436630691535112,
+    "at_least_1x_one_in": 8.63548094747072,
+    "regular_rtp": 0.5886206574579218,
+    "cap_probability": 1.0180257526464552e-06
+  },
+  "after": {
+    "rtp": 0.9601999999896738,
+    "sd": 13.011404374704572,
+    "fg_one_in": 119.99999996463127,
+    "fg_mean_x": 53.99999999271459,
+    "fg_median_x": 40.5,
+    "fg_share_zero": 0.0966245356053656,
+    "fg_share_under_10x": 0.23336522410196855,
+    "fg_share_100x_plus": 0.13392144835821954,
+    "fg_100x_plus_one_in_spins": 896.0476565609528,
+    "win_100x_one_in_spins": 896.0476565609528,
+    "fg_level_shares": [
+      0.34196650069142487,
+      0.5671924265054473,
+      0.0693182567073243,
+      0.021522816095803518
+    ],
+    "base_collect_one_in": 13.38474977902555,
+    "hit_one_in": 3.3918838653982895,
+    "at_least_1x_one_in": 8.572520101340473,
+    "regular_rtp": 0.5101999999177522,
+    "cap_probability": 1.0180257526464552e-06
+  },
+  "output_sha256": "98e5b1364a8d52dd801d0e641b9d2eae3cd780b1b27727a5672bf9c72d0dd4ec"
+}

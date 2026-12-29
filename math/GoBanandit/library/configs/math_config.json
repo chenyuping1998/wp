@@ -4,7 +4,7 @@
         {
             "bet_mode": "base",
             "cost": 1.0,
-            "rtp": 0.9607,
+            "rtp": 0.9605,
             "max_win": 10000
         },
         {
@@ -16,7 +16,7 @@
         {
             "bet_mode": "superbonus",
             "cost": 150.0,
-            "rtp": 0.9607,
+            "rtp": 0.9609,
             "max_win": 10000
         }
     ],

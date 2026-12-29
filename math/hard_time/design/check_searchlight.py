@@ -16,10 +16,11 @@ So this walks the real books and checks every clause of SPEC.md's rule 3:
   3. A cell NOT flagged `doubled` carries the landing light's own `mult`.
   4. Feature beams are sticky: every cell lit on spin N is still lit on N+1.
   5. Base-game beams are not sticky: no `updateLights` outside a feature.
-  6. Nothing ever exceeds MAX_LIGHT_MULTIPLIER.
+  6. Nothing ever exceeds MAX_LIGHT_MULTIPLIER, except a fresh base-game light off
+     the digger's or the bruiser's own ladder.
 
 Run it on EVERY regeneration:
-    python design/check_searchlight.py
+    python design/check_searchlight.py [books per mode] [mode ...]
 """
 
 import io
@@ -38,7 +39,7 @@ sys.path.insert(0, os.path.join(HERE, os.pardir))
 # entirely its own. A guard that duplicates a constant eventually lies about
 # the code it is guarding.
 from game_executables import MAX_LIGHT_MULTIPLIER  # noqa: E402
-from game_config import GameConfig  # noqa: E402
+from game_config import INMATES, GameConfig  # noqa: E402
 
 _config = GameConfig()
 ROWS = _config.num_rows[0]
@@ -109,8 +110,10 @@ def check_book(book, problems, mode):
                     key = (cell["reel"], cell["row"])
                     value = cell["mult"]
 
-                    # rule 6 — the ceiling
-                    if value > MAX_LIGHT_MULTIPLIER:
+                    # rule 6 — the ceiling. It is a ceiling on doubling: an inmate's own
+                    # ladder may go past it (the bruiser's 250x), fresh and in the base game only.
+                    own = not in_feature and not cell["doubled"] and mult in INMATES.get(mode, {}).get("ladder", {})
+                    if value > MAX_LIGHT_MULTIPLIER and not own:
                         fail("rule 6", f"cell {key} at {value}x exceeds MAX {MAX_LIGHT_MULTIPLIER}x")
 
                     if cell["doubled"]:
@@ -132,12 +135,15 @@ def check_book(book, problems, mode):
 
 
 def main():
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    limit = next((int(a) for a in sys.argv[1:] if a.isdigit()), None)
+    wanted = [a for a in sys.argv[1:] if not a.isdigit()]
     if not os.path.isdir(PUBLISH):
         print(f"!! no books at {PUBLISH} — run run.py first")
         return 1
 
     files = sorted(f for f in os.listdir(PUBLISH) if f.startswith("books_") and f.endswith(".jsonl.zst"))
+    if wanted:
+        files = [f for f in files if f[len("books_"):-len(".jsonl.zst")] in wanted]
     if not files:
         print(f"!! no book files in {PUBLISH}")
         return 1

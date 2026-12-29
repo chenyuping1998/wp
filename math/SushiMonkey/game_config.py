@@ -28,7 +28,8 @@ class GameConfig(Config):
         self.working_name = "Sushi Monkey"
         self.wincap = 10000
         self.win_type = "ways"
-        self.rtp = 0.9602  # 2026-10-11: house rule, every game 96.0–96.1 (LUT reweighted)
+        self.rtp = 0.9602  # Base RTP; per-mode targets below (2026-10-20).
+        self.mode_rtps = {"base": 0.9602, "bonus": 0.9605, "superbonus": 0.9608}
         self.construct_paths()
 
         self.num_reels = 5
@@ -128,7 +129,7 @@ class GameConfig(Config):
             BetMode(
                 name="base",
                 cost=1.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtps["base"],
                 max_win=mode_maxwins["base"],
                 auto_close_disabled=False,
                 is_feature=True,
@@ -195,7 +196,7 @@ class GameConfig(Config):
             BetMode(
                 name="bonus",
                 cost=100.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtps["bonus"],
                 max_win=mode_maxwins["bonus"],
                 auto_close_disabled=False,
                 is_feature=False,
@@ -205,7 +206,7 @@ class GameConfig(Config):
             BetMode(
                 name="superbonus",
                 cost=150.0,
-                rtp=self.rtp,
+                rtp=self.mode_rtps["superbonus"],
                 max_win=mode_maxwins["superbonus"],
                 auto_close_disabled=False,
                 is_feature=False,
