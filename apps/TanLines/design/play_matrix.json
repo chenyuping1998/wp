@@ -1,0 +1,16 @@
+{
+ "_comment": "Tan Lines plan for play_matrix.mjs (packaging.md §7c), 2026-12-20 motion audit. Books by selector from the playtest stub (dist/tanlines-playtest) so the same plan also films upload/AurumTower on dist/wildalchemy-playtest (same machine, approved): cat:transfer = a base spin with the spike (WILD transfer), cat:block3 = a base spin landing a 3x3+ block, cat:trigger = a base spin that starts the free games. Slow films are 0.25x game clock; step 17 = every 60 fps frame of game time (for frame-by-frame motion), step 33 = 30 fps.",
+ "sizes": ["1440x900", "390x844"],
+ "scenes": [
+  {"name": "idle", "idle": 10000, "every": 2500, "sizes": ["1440x900"]},
+  {"name": "idle_motion", "press": "none", "film": {"clock": "slow", "secs": 6, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "dead", "book": "cat:dead|pay=0", "film": {"clock": "slow", "secs": 5, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "small", "book": "pay>=0.5,pay<=3,noevent:freeSpinTrigger,noevent:wildTransfer", "film": {"clock": "slow", "secs": 9, "step": 33}, "sizes": ["1440x900", "390x844"]},
+  {"name": "spike", "book": "cat:transfer", "film": {"clock": "slow", "secs": 16, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "spike_portrait", "book": "cat:transfer", "film": {"clock": "slow", "secs": 16, "step": 33}, "sizes": ["390x844"]},
+  {"name": "block", "book": "cat:block3", "film": {"clock": "slow", "secs": 10, "step": 33}, "sizes": ["1440x900"]},
+  {"name": "fg_intro", "book": "cat:trigger", "film": {"clock": "slow", "secs": 16, "step": 33}, "sizes": ["1440x900"]},
+  {"name": "fg", "book": "cat:trigger", "film": {"clock": "real", "secs": 150, "gap": 110}, "sizes": ["1440x900"]},
+  {"name": "win", "book": "winlevel:each", "minLevel": 2, "film": {"clock": "real", "secs": 90, "gap": 110}, "sizes": ["1440x900"]}
+ ]
+}

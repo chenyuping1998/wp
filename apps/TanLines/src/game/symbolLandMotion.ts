@@ -63,11 +63,15 @@ export type SymbolLandMotion = {
 };
 
 /**
- * How long a landing takes. The old shared squash was 70+90+80 = 240ms of
- * tweens, and that budget is kept: reels stop in a cascade, so lengthening the
- * settle would push each reel's arrival into the next one's.
+ * How long a landing takes. 240 until 12-22, with every move at its widest on the very first frame: on film a landing was
+ * a one-frame jump and then nothing (front v8 came back for its symbol animations). 420 lets the settle be seen. The reels
+ * do not wait for it: a landing runs on its own cell, the next reel stops when it stops, and a win cuts in when it starts.
  */
-export const LAND_MS = 240;
+export const LAND_MS = 420;
+/** turbo keeps the landing, faster (house rule A7) */
+export const LAND_TURBO_PACE = 1.6;
+/** the first moments ease into the move instead of starting at its widest */
+const ATTACK_MS = 50;
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -138,83 +142,22 @@ const dust = (u: number, width: number, strength: number): SymbolLandOverlay[] =
 // ── the table ────────────────────────────────────────────────────────────────
 
 const BASE_LAND_MOTION: Record<string, SymbolLandMotion> = {
-	// H1 — the signet ring. Solid gold, and a ring dropped on a table lands on
-	// its band and TIPS over onto its face: one decisive swing that arrives and
-	// stays, never an oscillation. The gold flashes as the crest comes square to
-	// the light, which is the only thing on this board that is heavy and shiny at
-	// the same time.
-	//
-	// Deliberately the least squashy arrival on the board: the squash was cut to
-	// a quarter of its first draft because with it in, the checker scored H1
-	// against H4 and W at 0.39 and 0.71 — three symbols all reading as "flat
-	// impulse, decay". A symbol whose landing is led by ROTATION has to actually
-	// be led by rotation. Gold barely deforms anyway, which is the same answer
-	// arrived at from the material rather than from the metric.
+	// H1 (12-22) — steps up to the front: arrives a size small, a touch over, and settles. No turn: a whole opaque card
+	// leaning 12 degrees showed the dark board at its corners, and at the new length it looked untidy.
 	H1: {
 		frame: (t) => {
 			const u = p(t);
-			const drop = Math.exp(-6 * u);
-			// Fast out, slow back — NOT the symmetric hump this used to be. A ring
-			// tipping over goes past the balance point quickly and then lowers
-			// itself the rest of the way; a symmetric swing is a pendulum, which is
-			// a hanging object, not a falling one.
-			//
-			// It is also not a damped oscillation: H4 and W both ring down on
-			// impact, and a third ringing symbol is a third copy of the same idea
-			// however different its axis is — the checker had H1/H4/W at 0.53-0.63
-			// while every other pair was over 1.0.
-			const tip =
-				u < 0.25 ? Math.sin((Math.PI / 2) * (u / 0.25)) : Math.cos((Math.PI / 2) * ((u - 0.25) / 0.75));
-			return rest({
-				// Gold barely deforms. The squash is a hint, not a gesture.
-				scaleX: 1 + 0.025 * drop,
-				scaleY: 1 - 0.03 * drop,
-				rotation: -0.15 * tip,
-				// A ring does not slide across the table; it settles onto its own
-				// footprint. Most of the old dx is gone and what is left is the
-				// centre of mass moving as the band goes over.
-				dx: 0.018 * tip,
-				dy: 0.026 * tip,
-				// The crest catching the key light as the face comes square — which
-				// is late, well after the impact. Gone before the landing ends, so
-				// nothing snaps when the symbol goes static.
-				bloomAlpha: 0.6 * hump(u, 0.92),
-				bloomTint: 0xdce8f0,
-			});
+			const size = 1 - 0.16 * Math.cos(Math.PI * 2.5 * u) * Math.exp(-3 * u) * (1 - u);
+			return rest({ scaleX: size, scaleY: size });
 		},
 	},
 
-	// H2 — the skyline. A city block does not bounce and it does not sway: it is
-	// PLANTED. One hard vertical arrival with effectively no rebound — the most
-	// inert landing on the board — and then the light on it comes up in steps,
-	// which is where all its life goes. The staircase of light after a dead stop
-	// is its signature; nothing else here separates its impact from its reaction
-	// like that.
-	//
-	// The steps brighten the whole sprite (an additive copy of its own art), not
-	// individual windows — see the note on H2 in symbolWinMotion.ts.
+	// H2 (12-22) — lands soft: deep into the squash, up tall, and level, like the ball she carries.
 	H2: {
 		frame: (t) => {
 			const u = p(t);
-			// Almost instantaneous: concrete does not absorb, it stops. At -18 the
-			// impact is over inside 40ms and everything the player sees after that
-			// is light. That extreme is deliberate — at a softer -9 this landing
-			// was a vertical impulse with a glow on it, which is also what the spade
-			// chip is, and the checker scored the two at 0.68.
-			const plant = Math.exp(-18 * u);
-			// THREE tiers this time, further apart, so the staircase is the shape of
-			// the trace rather than a detail on the end of an impulse. It has to
-			// reach zero by the end: the symbol goes static the instant the landing
-			// completes.
-			const lights =
-				((step(u, 0.16, 0.04) + step(u, 0.38, 0.04) + step(u, 0.58, 0.04)) / 3) * fade(u, 1);
-			return rest({
-				scaleY: 1 - 0.05 * plant,
-				scaleX: 1 + 0.02 * plant,
-				dy: 0.045 * plant,
-				bloomAlpha: 0.85 * lights,
-				bloomTint: 0xffc46b,
-			});
+			const give = ring(u, 4, 2.4) * (1 - u);
+			return rest({ scaleX: 1 + 0.15 * give, scaleY: 1 - 0.2 * give, dy: 0.03 * give });
 		},
 	},
 
@@ -258,32 +201,11 @@ const BASE_LAND_MOTION: Record<string, SymbolLandMotion> = {
 		},
 	},
 
-	// H4 — the whiskey glass. The only thing on the board that is SET DOWN
-	// rather than dropped: a short firm contact on the base, and then the liquid
-	// keeps going and finds its level, tilting the read of the glass back and
-	// forth as it damps out. Light impact, long settle — the exact inverse of
-	// H3's heavy impact and quick settle, which is the pair this used to be
-	// confused with while it was still a boombox's landing, thudding twice.
+	// H4 (12-22) — turns to face you: narrow, a little too wide, square. Width alone.
 	H4: {
 		frame: (t) => {
 			const u = p(t);
-			// The glass is down almost immediately — a hand places it, it does not
-			// fall — and the impact is deliberately the SMALLEST thing in this
-			// block. What the player sees for the rest of the landing is what is
-			// still moving inside it, which is why both rings are lightly damped
-			// and are still visibly swinging at the end of the window. At a heavier
-			// damping the trace was an impulse decaying away, which is what every
-			// dropped object here is, and the checker scored it 0.86 against the
-			// Wild. Both rings taper to exactly zero at u=1 regardless.
-			const contact = Math.exp(-16 * u);
-			const level = ring(u, 3, 1.6);
-			return rest({
-				scaleX: 1 + 0.03 * contact,
-				scaleY: 1 - 0.035 * contact,
-				rotation: 0.055 * level,
-				dx: 0.035 * ring(u, 2, 1.4),
-				dy: 0.012 * contact,
-			});
+			return rest({ scaleX: 1 - 0.2 * Math.cos(Math.PI * 3.5 * u) * Math.exp(-2.4 * u) * (1 - u) });
 		},
 	},
 
@@ -364,22 +286,14 @@ const BASE_LAND_MOTION: Record<string, SymbolLandMotion> = {
 			});
 		},
 	},
-	// Club — the one that CLATTERS: it rings down in scale, going nowhere, with
-	// the sheen beating in step with the ring.
+	// J (12-22) — hops on its hook: two small hops, the second half the first, tipping one way and then the other.
 	L4: {
 		frame: (t) => {
 			const u = p(t);
-			// Faster and shorter-lived than the buzz it replaces: a chip landing on
-			// its edge clatters flat in a hurry and is then completely still, where
-			// a failing neon tube buzzes on and on.
-			const clatter = Math.exp(-6.5 * u) * Math.abs(Math.sin(u * 41));
-			return rest({
-				scaleX: 1 + 0.085 * clatter,
-				scaleY: 1 - 0.075 * clatter,
-				dx: 0.014 * Math.exp(-6.5 * u) * Math.sin(u * 41),
-				bloomAlpha: 0.72 * clatter,
-				bloomTint: SHEEN.L4,
-			});
+			const first = u < 0.6;
+			const v = first ? u / 0.6 : (u - 0.6) / 0.4;
+			const air = Math.sin(Math.PI * v) * (first ? 1 : 0.45);
+			return rest({ dy: -0.1 * air, rotation: (first ? 0.12 : -0.12) * air });
 		},
 	},
 	// Blank card, reference-book replays only (never dealt by our math). A
@@ -542,8 +456,24 @@ const boostToFloor = (motion: SymbolLandMotion, windowMs: number): SymbolLandMot
 	};
 };
 
+const attack = (motion: SymbolLandMotion): SymbolLandMotion => ({
+	...motion,
+	frame: (t: number) => {
+		const f = motion.frame(t);
+		const k = Math.max(0, Math.min(1, t / ATTACK_MS));
+		return {
+			...f,
+			scaleX: 1 + (f.scaleX - 1) * k,
+			scaleY: 1 + (f.scaleY - 1) * k,
+			rotation: f.rotation * k,
+			dx: f.dx * k,
+			dy: f.dy * k,
+		};
+	},
+});
+
 export const SYMBOL_LAND_MOTION: Record<string, SymbolLandMotion> = Object.fromEntries(
-	Object.entries(BASE_LAND_MOTION).map(([name, motion]) => [name, boostToFloor(motion, LAND_MS)]),
+	Object.entries(BASE_LAND_MOTION).map(([name, motion]) => [name, boostToFloor(attack(motion), LAND_MS)]),
 );
 
 export const getSymbolLandMotion = (name: string): SymbolLandMotion =>

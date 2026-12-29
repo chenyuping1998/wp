@@ -58,6 +58,6 @@
   {#if !stateGame.featureSplashShow && hasSideBand}
     <CastAlchemy who={castWho} {topY} {height} innerEdge={boardInkRight} />
   {:else if !stateGame.featureSplashShow && portrait}
-    <CastAlchemy who={castWho} topY={portrait.topY} height={portrait.height} innerEdge={portrait.innerEdge} />
+    <CastAlchemy who={castWho} topY={portrait.topY} height={portrait.height} innerEdge={portrait.innerEdge} behind={portrait.behind} />
   {/if}
 {/key}

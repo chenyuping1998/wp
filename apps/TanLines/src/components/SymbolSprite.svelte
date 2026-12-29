@@ -3,7 +3,6 @@
 	import { Container, Sprite } from 'pixi-svelte';
 
 	import SymbolArt from './SymbolArt.svelte';
-	import SymbolIdleFx from './SymbolIdleFx.svelte';
 	import { symbolIdleFrame, IDLE_SPECS } from '../game/symbolIdleMotion';
 	import { frameActAt, frameActMs, hasFrameAct, noteFrameActStart, clearFrameAct } from '../game/symbolFrameAct';
 	import { stateXstateDerived } from '../game/stateXstate';
@@ -11,7 +10,8 @@
 	import { getSymbolInfo } from '../game/utils';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
-	import { getSymbolLandMotion, LAND_MS } from '../game/symbolLandMotion';
+	import { getSymbolLandMotion, LAND_MS, LAND_TURBO_PACE } from '../game/symbolLandMotion';
+	import { isTurbo } from '../game/timeScale';
 	import { idlePhase, idleScale } from '../game/idleBreathe';
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
 	import { cardKey, CARD_SHARE } from '../game/symbolCards';
@@ -235,8 +235,9 @@
 	const runLanding = () => {
 		cancelAnimationFrame(raf);
 		const started = performance.now();
+		const pace = untrack(isTurbo) ? LAND_TURBO_PACE : 1;
 		const tick = (now: number) => {
-			const t = now - started;
+			const t = Math.max(0, now - started) * pace;
 			if (t >= LAND_MS) {
 				// Land exactly on rest before reporting done: ReelSymbol flips the
 				// symbol to 'static' on this callback, and any residual transform
@@ -390,9 +391,6 @@
 			swayT={idling ? idleClock.t : undefined}
 			{act}
 		/>
-		{#if idling && props.cell}
-			<SymbolIdleFx name={props.symbolName ?? ''} frame={idle} assetKey={props.symbolInfo.assetKey} {width} {height} />
-		{/if}
 	</Container>
 	<!-- focus bloom: additive copy of the same art, so the teased reel reads as
 	     lit rather than just bigger -->

@@ -594,29 +594,14 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				},
 				{
 					"key": "tld_ace_spike_m_f4_f5",
-					"ax": 0.71709,
+					"ax": 0.68267,
 					"ay": 0.97853,
 					"scale": 2.0,
 					"left": -507.0,
-					"right": 196.0,
+					"right": 231.0,
 					"top": -1269.0,
 					"bottom": 21.0
-				}
-			],
-			"holds": [
-				0.033333,
-				0.05,
-				0.05,
-				0.05,
-				0.066667,
-				0.05,
-				0.133333,
-				0.066667
-			],
-			"loop": false
-		},
-		"trans_loop": {
-			"frames": [
+				},
 				{
 					"key": "tld_ace_spike_f5",
 					"ax": 0.55402,
@@ -629,11 +614,11 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				},
 				{
 					"key": "tld_ace_spike_m_f5_f6",
-					"ax": 0.64612,
+					"ax": 0.62889,
 					"ay": 0.97572,
 					"scale": 2.0,
 					"left": -560.0,
-					"right": 305.0,
+					"right": 329.0,
 					"top": -1280.0,
 					"bottom": 25.0
 				},
@@ -646,23 +631,38 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 399.0,
 					"top": -1199.0,
 					"bottom": 23.0
-				},
-				{
-					"key": "tld_ace_spike_m_f5_f6",
-					"ax": 0.64612,
-					"ay": 0.97572,
-					"scale": 2.0,
-					"left": -560.0,
-					"right": 305.0,
-					"top": -1280.0,
-					"bottom": 25.0
 				}
 			],
 			"holds": [
-				0.3,
-				0.2,
-				0.3,
-				0.2
+				0.033333,
+				0.05,
+				0.05,
+				0.05,
+				0.066667,
+				0.05,
+				0.133333,
+				0.066667,
+				0.1,
+				0.083333,
+				0.1
+			],
+			"loop": false
+		},
+		"trans_loop": {
+			"frames": [
+				{
+					"key": "tld_ace_spike_f6",
+					"ax": 0.54889,
+					"ay": 0.97573,
+					"scale": 2.0,
+					"left": -489.0,
+					"right": 399.0,
+					"top": -1199.0,
+					"bottom": 23.0
+				}
+			],
+			"holds": [
+				1.0
 			],
 			"loop": true
 		},
@@ -727,13 +727,7 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				0.05,
 				0.8
 			],
-			"loop": false,
-			"events": [
-				{
-					"t": 0.2,
-					"name": "cast_release"
-				}
-			]
+			"loop": false
 		},
 		"trans_back": {
 			"frames": [
@@ -809,13 +803,13 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
-				0.166667,
+				0.4,
+				0.083333,
+				0.2,
+				0.083333,
+				0.266667,
 				0.1,
-				0.233333,
-				0.1,
-				0.3,
-				0.133333,
-				0.5
+				0.066667
 			],
 			"loop": false
 		}
@@ -1418,22 +1412,7 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 458.0,
 					"top": -1347.0,
 					"bottom": 17.0
-				}
-			],
-			"holds": [
-				0.033333,
-				0.05,
-				0.05,
-				0.05,
-				0.066667,
-				0.05,
-				0.133333,
-				0.066667
-			],
-			"loop": false
-		},
-		"trans_loop": {
-			"frames": [
+				},
 				{
 					"key": "tld_captain_serve_f5",
 					"ax": 0.42067,
@@ -1463,23 +1442,38 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 					"right": 509.0,
 					"top": -1201.0,
 					"bottom": 18.0
-				},
-				{
-					"key": "tld_captain_serve_m_f5_f6",
-					"ax": 0.38902,
-					"ay": 0.97829,
-					"scale": 2.0,
-					"left": -320.0,
-					"right": 505.0,
-					"top": -1257.0,
-					"bottom": 21.0
 				}
 			],
 			"holds": [
-				0.3,
-				0.2,
-				0.3,
-				0.2
+				0.033333,
+				0.05,
+				0.05,
+				0.05,
+				0.066667,
+				0.05,
+				0.133333,
+				0.066667,
+				0.1,
+				0.083333,
+				0.1
+			],
+			"loop": false
+		},
+		"trans_loop": {
+			"frames": [
+				{
+					"key": "tld_captain_serve_f6",
+					"ax": 0.43516,
+					"ay": 0.98049,
+					"scale": 2.0,
+					"left": -390.0,
+					"right": 509.0,
+					"top": -1201.0,
+					"bottom": 18.0
+				}
+			],
+			"holds": [
+				1.0
 			],
 			"loop": true
 		},
@@ -1544,13 +1538,7 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				0.05,
 				0.8
 			],
-			"loop": false,
-			"events": [
-				{
-					"t": 0.2,
-					"name": "cast_release"
-				}
-			]
+			"loop": false
 		},
 		"trans_back": {
 			"frames": [
@@ -1626,13 +1614,13 @@ export const CAST_DRAWN_DATA: { mg: DrawnSet; fg: DrawnSet } = {
 				}
 			],
 			"holds": [
-				0.166667,
+				0.4,
+				0.083333,
+				0.2,
+				0.083333,
+				0.266667,
 				0.1,
-				0.233333,
-				0.1,
-				0.3,
-				0.133333,
-				0.5
+				0.066667
 			],
 			"loop": false
 		}

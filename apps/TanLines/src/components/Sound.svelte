@@ -64,6 +64,7 @@
 		| 'wild_charge'
 		| 'wild_release'
 		| 'ladder_step'
+		| 'spotlight'
 		| 'plus_spins'
 		| 'line_win'
 		| 'feature_bell'
@@ -93,6 +94,7 @@
 		wild_charge: 'tan_lines/sfx/wild_charge.wav',
 		wild_release: 'tan_lines/sfx/wild_release.wav',
 		ladder_step: 'tan_lines/sfx/ladder_step.wav',
+		spotlight: 'tan_lines/sfx/spotlight.wav',
 		plus_spins: 'tan_lines/sfx/plus_spins.wav',
 		line_win: 'tan_lines/sfx/line_win.wav',
 		feature_bell: 'tan_lines/sfx/feature_bell.wav',
@@ -144,6 +146,9 @@
 		sfx_scatter_win_v2: { name: 'wild_release', volume: 0.85 },
 		// ladder step: scoreboard flips, the bracket climbs, the stand cheers
 		sfx_winlevel_nice: { name: 'ladder_step', volume: 0.85 },
+		// a 4x4-or-bigger player card lands: the floodlights bang on over it, "ooooh", the stand cheers
+		// (BlockSpotlight.svelte, SPEC 期待點 #2)
+		sfx_light_land: { name: 'spotlight', volume: 0.85 },
 		// +3 free spins, and the FG trigger right before the transition
 		sfx_superfreespin: { name: 'plus_spins', volume: 0.8 },
 		// once per winInfo: lines paid

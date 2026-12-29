@@ -31,7 +31,10 @@
 	import EntryReveal from './EntryReveal.svelte';
 	import ScatterBurst from './ScatterBurst.svelte';
 	import Blocks from './Blocks.svelte';
+	import BoardWinLayer from './BoardWinLayer.svelte';
 	import WildTransfer from './WildTransfer.svelte';
+	import BlockSpotlight from './BlockSpotlight.svelte';
+	import StepCelebration from './StepCelebration.svelte';
 	import LadderHud from './LadderHud.svelte';
 	import WideReels from './WideReels.svelte';
 	import WinLines from './WinLines.svelte';
@@ -47,7 +50,7 @@
 	const context = getContext();
 
 	// The corner logo yields to the housing and the cast's head in a small
-	// popout (game/cornerLogo.ts). tanLinesHud/logo.png is 1600x870 (12-17, logo C:
+	// popout (game/cornerLogo.ts). tanLinesHud/logo.webp is 1600x870 (12-17, logo C:
 	// the banner tied between two net posts), ink edge to edge, so no nudge is needed.
 	// Taller than Aurum's 1853x706, so a little narrower to keep about the same height.
 	const CORNER_LOGO = {
@@ -154,13 +157,18 @@
 			<Board />
 			<ReelDust />
 			<Blocks />
+			<BoardWinLayer />
 			<!-- after Blocks: the merge frame lights over the wide reel's big cards -->
 			<WideReels />
 			<WildTransfer />
+			<!-- a 4x4+ player card: the scene dims round it under a floodlight (SPEC 期待點 #2) -->
+			<BlockSpotlight />
 			<ScatterBurst />
 			<WinLines />
 		</MainContainer>
 		<LadderHud />
+		<!-- x5+: the shake and the stand's camera flashes; x12: streamers (SPEC 期待點 #3) -->
+		<StepCelebration />
 
 		<EntryReveal />
 
@@ -186,7 +194,7 @@
 					nothing is lost, the name is still on screen top-left.
 				-->
 				{#if context.stateLayoutDerived.canvasSizes().width >= 480}
-					<!-- The game's logo art (tanLinesHud/logo.png, 1600×870),
+					<!-- The game's logo art (tanLinesHud/logo.webp, 1600×870),
 					     not the name typed in the title font: a plain text title in the
 					     corner is one of the things review's "low quality assets" tag
 					     lists (2026-09-29 audit). -->

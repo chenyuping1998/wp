@@ -2,7 +2,7 @@
  "frames": {
   "tl43cap_arm_l_upper": {
    "frame": {
-    "x": 1583,
+    "x": 1592,
     "y": 0,
     "w": 217,
     "h": 228
@@ -22,10 +22,10 @@
   },
   "tl43cap_leg_l_upper": {
    "frame": {
-    "x": 403,
+    "x": 412,
     "y": 0,
     "w": 233,
-    "h": 447
+    "h": 426
    },
    "rotated": false,
    "trimmed": false,
@@ -33,16 +33,16 @@
     "x": 0,
     "y": 0,
     "w": 233,
-    "h": 447
+    "h": 426
    },
    "sourceSize": {
     "w": 233,
-    "h": 447
+    "h": 426
    }
   },
   "tl43cap_leg_l_lower": {
    "frame": {
-    "x": 823,
+    "x": 832,
     "y": 0,
     "w": 144,
     "h": 404
@@ -62,8 +62,8 @@
   },
   "tl43cap_foot_l": {
    "frame": {
-    "x": 700,
-    "y": 526,
+    "x": 676,
+    "y": 576,
     "w": 101,
     "h": 113
    },
@@ -82,10 +82,10 @@
   },
   "tl43cap_leg_r_upper": {
    "frame": {
-    "x": 638,
+    "x": 647,
     "y": 0,
     "w": 183,
-    "h": 415
+    "h": 405
    },
    "rotated": false,
    "trimmed": false,
@@ -93,16 +93,16 @@
     "x": 0,
     "y": 0,
     "w": 183,
-    "h": 415
+    "h": 405
    },
    "sourceSize": {
     "w": 183,
-    "h": 415
+    "h": 405
    }
   },
   "tl43cap_leg_r_lower": {
    "frame": {
-    "x": 969,
+    "x": 978,
     "y": 0,
     "w": 127,
     "h": 392
@@ -122,8 +122,8 @@
   },
   "tl43cap_foot_r": {
    "frame": {
-    "x": 803,
-    "y": 526,
+    "x": 779,
+    "y": 576,
     "w": 149,
     "h": 109
    },
@@ -138,72 +138,72 @@
    "sourceSize": {
     "w": 149,
     "h": 109
-   }
-  },
-  "tl43cap_pelvis": {
-   "frame": {
-    "x": 162,
-    "y": 526,
-    "w": 236,
-    "h": 153
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 236,
-    "h": 153
-   },
-   "sourceSize": {
-    "w": 236,
-    "h": 153
    }
   },
   "tl43cap_arm_r_upper": {
    "frame": {
-    "x": 0,
-    "y": 526,
-    "w": 160,
-    "h": 193
+    "x": 594,
+    "y": 576,
+    "w": 80,
+    "h": 140
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 160,
-    "h": 193
+    "w": 80,
+    "h": 140
    },
    "sourceSize": {
-    "w": 160,
-    "h": 193
+    "w": 80,
+    "h": 140
    }
   },
   "tl43cap_torso": {
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 401,
-    "h": 524
+    "w": 410,
+    "h": 574
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 401,
-    "h": 524
+    "w": 410,
+    "h": 574
    },
    "sourceSize": {
-    "w": 401,
-    "h": 524
+    "w": 410,
+    "h": 574
+   }
+  },
+  "tl43cap_pelvis": {
+   "frame": {
+    "x": 300,
+    "y": 576,
+    "w": 292,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 292,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 292,
+    "h": 140
    }
   },
   "tl43cap_hair_back_3": {
    "frame": {
-    "x": 400,
-    "y": 526,
+    "x": 0,
+    "y": 576,
     "w": 151,
     "h": 151
    },
@@ -222,8 +222,8 @@
   },
   "tl43cap_hair_back_2": {
    "frame": {
-    "x": 553,
-    "y": 526,
+    "x": 153,
+    "y": 576,
     "w": 145,
     "h": 144
    },
@@ -242,8 +242,8 @@
   },
   "tl43cap_hair_back_1": {
    "frame": {
-    "x": 1100,
-    "y": 526,
+    "x": 1076,
+    "y": 576,
     "w": 141,
     "h": 100
    },
@@ -262,7 +262,7 @@
   },
   "tl43cap_head_idle": {
    "frame": {
-    "x": 1802,
+    "x": 1811,
     "y": 0,
     "w": 176,
     "h": 206
@@ -282,10 +282,10 @@
   },
   "tl43cap_hand_l_hip": {
    "frame": {
-    "x": 954,
-    "y": 526,
+    "x": 930,
+    "y": 576,
     "w": 144,
-    "h": 104
+    "h": 105
    },
    "rotated": false,
    "trimmed": false,
@@ -293,16 +293,16 @@
     "x": 0,
     "y": 0,
     "w": 144,
-    "h": 104
+    "h": 105
    },
    "sourceSize": {
     "w": 144,
-    "h": 104
+    "h": 105
    }
   },
   "tl43cap_arm_l_lower": {
    "frame": {
-    "x": 1217,
+    "x": 1226,
     "y": 0,
     "w": 187,
     "h": 246
@@ -322,7 +322,7 @@
   },
   "tl43cap_arm_r_lower": {
    "frame": {
-    "x": 1098,
+    "x": 1107,
     "y": 0,
     "w": 117,
     "h": 253
@@ -342,7 +342,7 @@
   },
   "tl43cap_hand_r_open": {
    "frame": {
-    "x": 1406,
+    "x": 1415,
     "y": 0,
     "w": 175,
     "h": 234

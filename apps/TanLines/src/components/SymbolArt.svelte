@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { Sprite } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
+	import WarpSprite from './WarpSprite.svelte';
+	import { hasFrameAct } from '../game/symbolFrameAct';
 
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getSymbolInfo } from '../game/utils';
@@ -104,8 +106,13 @@
 
 	const overlay = $derived((props.overlayAlpha ?? 0) > 0.01);
 	// a 'swap' act replaces the art (and its shadow and edge, which are its silhouette); an 'over' act adds to it
-	const swap = $derived(props.act?.mode === 'swap' ? props.act : null);
-	const over = $derived(props.act?.mode === 'over' ? props.act : null);
+	// `key` null = the act's lead-in or settle: the symbol's own art, bent by `act.warp` (game/flowWarp.ts)
+	const swap = $derived(props.act?.mode === 'swap' && props.act.key ? props.act : null);
+	const over = $derived(props.act?.mode === 'over' && props.act.key ? props.act : null);
+	const warp = $derived(props.act?.warp ?? null);
+	// A symbol with a drawn act draws its art as a bendable mesh at all times (one quad while nothing bends it), so
+	// nothing is mounted or unmounted when an act starts: a child created later would be appended on top of its siblings.
+	const meshed = $derived(hasFrameAct(props.symbolInfo.assetKey));
 	const baseKey = $derived(swap?.key ?? props.symbolInfo.assetKey);
 	const actScale = $derived(swap?.scale ?? 1);
 	// The symbol's own light, on only while it is paying. Skipped entirely when
@@ -173,56 +180,77 @@
 	Not drawn for the flash/bloom copies (`overlay`) — those are additive passes
 	of the same art, and a black shadow added to a white flash is a grey smear.
 -->
-{#if !overlay}
-	<Sprite
-		anchor={0.5}
-		key={baseKey}
-		width={width * actScale * SHADOW_SCALE}
-		height={height * actScale * SHADOW_SCALE}
-		x={SHADOW_OFFSET.x}
-		y={SHADOW_OFFSET.y}
-		tint={0x000000}
-		alpha={0.5}
-	/>
-	<Sprite
-		anchor={0.5}
-		key={baseKey}
-		width={width * actScale * EDGE_SCALE}
-		height={height * actScale * EDGE_SCALE}
-		tint={EDGE_COLOR}
-	/>
-	{#if hasRim}
-		<!--
-			The four card-suit chips only. A bright inner edge is what makes a chip
-			read as a struck disc with a milled edge rather than as a flat coloured
-			circle. Warm white rather than pure white, which over the wine-red
-			suits goes pink and looks like a mis-print.
-		-->
-		<Sprite
-			anchor={0.5}
-			key={props.symbolInfo.assetKey}
-			width={width * RIM_SCALE}
-			height={height * RIM_SCALE}
-			tint={RIM_COLOR}
-		/>
+<Container>
+	{#if !overlay}
+		{#if meshed}
+			<!-- a 'swap' act changes the silhouette, so its shadow and edge bend with it; an 'over' card's edge is pinned -->
+			<WarpSprite
+				key={baseKey}
+				width={width * actScale * SHADOW_SCALE}
+				height={height * actScale * SHADOW_SCALE}
+				x={SHADOW_OFFSET.x}
+				y={SHADOW_OFFSET.y}
+				tint={0x000000}
+				alpha={0.5}
+				{warp}
+			/>
+			<WarpSprite key={baseKey} width={width * actScale * EDGE_SCALE} height={height * actScale * EDGE_SCALE} tint={EDGE_COLOR} {warp} />
+		{:else}
+			<Sprite
+				anchor={0.5}
+				key={baseKey}
+				width={width * actScale * SHADOW_SCALE}
+				height={height * actScale * SHADOW_SCALE}
+				x={SHADOW_OFFSET.x}
+				y={SHADOW_OFFSET.y}
+				tint={0x000000}
+				alpha={0.5}
+			/>
+			<Sprite anchor={0.5} key={baseKey} width={width * actScale * EDGE_SCALE} height={height * actScale * EDGE_SCALE} tint={EDGE_COLOR} />
+		{/if}
+		{#if hasRim}
+			<!--
+				The four card-suit chips only. A bright inner edge is what makes a chip
+				read as a struck disc with a milled edge rather than as a flat coloured
+				circle. Warm white rather than pure white, which over the wine-red
+				suits goes pink and looks like a mis-print.
+			-->
+			<Sprite
+				anchor={0.5}
+				key={props.symbolInfo.assetKey}
+				width={width * RIM_SCALE}
+				height={height * RIM_SCALE}
+				tint={RIM_COLOR}
+			/>
+		{/if}
 	{/if}
-{/if}
 
-
-	<Sprite
-		anchor={0.5}
-		key={swap ? swap.key : (poseKey ?? props.symbolInfo.assetKey)}
-		width={width * actScale * (1 + 0.16 * smear)}
-		height={height * actScale * (1 - 0.05 * smear)}
-		tint={overlay ? props.overlayTint : undefined}
-		alpha={overlay ? props.overlayAlpha : 1}
-		blendMode={overlay ? 'add' : undefined}
-	/>
-	{#if over}
-		<!-- the moving part of the card, drawn on the card itself (game/symbolFrameAct.ts) -->
+	{#if meshed}
+		<!-- the art, and on top of it the moving part of an 'over' act: both on the same grid, so the card bends as one
+		     picture and its resting pose never shows through under the drawing -->
+		<WarpSprite
+			key={baseKey}
+			width={width * actScale}
+			height={height * actScale}
+			tint={overlay ? props.overlayTint : undefined}
+			alpha={overlay ? props.overlayAlpha : 1}
+			blendMode={overlay ? 'add' : undefined}
+			{warp}
+		/>
+		<WarpSprite
+			key={over?.key ?? props.symbolInfo.assetKey}
+			visible={!!over}
+			{width}
+			{height}
+			tint={overlay ? props.overlayTint : undefined}
+			alpha={overlay ? props.overlayAlpha : 1}
+			blendMode={overlay ? 'add' : undefined}
+			{warp}
+		/>
+	{:else}
 		<Sprite
 			anchor={0.5}
-			key={over.key}
+			key={poseKey ?? props.symbolInfo.assetKey}
 			width={width * (1 + 0.16 * smear)}
 			height={height * (1 - 0.05 * smear)}
 			tint={overlay ? props.overlayTint : undefined}
@@ -230,3 +258,4 @@
 			blendMode={overlay ? 'add' : undefined}
 		/>
 	{/if}
+</Container>

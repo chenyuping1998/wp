@@ -17,6 +17,8 @@ import { planMerge } from './mergePath';
 import { featureScaled } from './timeScale';
 import config from './config';
 import { FEATURE_RULES } from './featureRules';
+import { eventAfter, revealOf } from './bookOrder';
+import { SPOTLIGHT_MIN_ROWS, SPOTLIGHT_MIN_SIZE, spotlightRows } from '../components/BlockSpotlight.svelte';
 
 /**
  * Every beat here is timed from the reference game's own settings
@@ -89,6 +91,22 @@ const preTransferBoard = (board: RawSymbol[][]): RawSymbol[][] =>
 	board.map((reel) =>
 		reel.map((cell) => (cell.name === 'W' && cell.from ? ({ name: cell.from } as RawSymbol) : cell)),
 	);
+/** the biggest player card (H1-H4) of 4x4 or more with 3+ of its rows on the board, if any */
+const spotlightBlock = (bars: RevealBar[]) => {
+	let best: { reel: number; row: number; size: number; rows: number } | null = null;
+	for (const bar of bars) {
+		if (bar.size < SPOTLIGHT_MIN_SIZE) continue;
+		for (let k = 0; k < bar.symbols.length; k++) {
+			if (!bar.symbols[k].name.startsWith('H')) continue;
+			const row = k * bar.size - bar.offset;
+			const rows = spotlightRows(row, bar.size, BOARD_DIMENSIONS.y).height;
+			if (rows < SPOTLIGHT_MIN_ROWS) continue;
+			if (!best || bar.size > best.size || (bar.size === best.size && rows > best.rows)) best = { reel: bar.reel, row, size: bar.size, rows };
+		}
+	}
+	return best ? { reel: best.reel, row: best.row, size: best.size } : null;
+};
+
 const preTransferBars = (bars: RevealBar[]): RevealBar[] =>
 	bars.map((bar) => ({
 		...bar,
@@ -98,6 +116,11 @@ const preTransferBars = (bars: RevealBar[]): RevealBar[] =>
 	}));
 
 let spinTag = 0;
+/** Mark every cell that lies under a merged block of this spin (stateGame.coverTags). */
+const markUnder = (board: RawSymbol[][], bars: RevealBar[], tag: string): RawSymbol[][] =>
+	board.map((reel, r) =>
+		bars.some((bar) => bar.size > 1 && r >= bar.reel && r < bar.reel + bar.size) ? reel.map((cell) => ({ ...cell, under: tag })) : reel,
+	);
 
 const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	const visiblePositions = positions.filter((p) => p.row >= 0 && p.row < BOARD_DIMENSIONS.y);
@@ -108,12 +131,6 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 		symbolPositions: visiblePositions,
 	});
 };
-
-/** The reveal this event belongs to: the nearest one before it in the book. */
-const revealBefore = (bookEvents: BookEvent[], index: number) =>
-	_.findLast(bookEvents.slice(0, index), (event) => event.type === 'reveal') as
-		| BookEventOfType<'reveal'>
-		| undefined;
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
@@ -135,7 +152,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// One event ahead: does this spin convert? (SPEC §2.3 — the forecast IS
 		// the promise of a WILD, so it can only be shown when one is coming.)
-		const next = bookEvents[bookEvent.index + 1];
+		const next = eventAfter(bookEvents, bookEvent);
 		const transfer = next && next.type === 'wildTransfer' ? next.positions : null;
 		stateGame.pendingTransfer = transfer;
 
@@ -163,7 +180,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Blocks.svelte can find a block's cells on the moving strip and spin the
 		// block in as ONE big symbol (not small cards that turn big on landing).
 		const tag = `s${++spinTag}`;
-		const spinBoard = preTransferBoard(bookEvent.board).map((reel, r) =>
+		const spinBoard = markUnder(preTransferBoard(bookEvent.board), bookEvent.bars, tag).map((reel, r) =>
 			reel.map((cell, row) => ({ ...cell, _cell: `${tag}:${r}:${row}` }) as RawSymbol),
 		);
 		eventEmitter.broadcast({
@@ -209,34 +226,45 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			bars: transfer ? preTransferBars(bookEvent.bars) : bookEvent.bars,
 		});
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
+		// a player card 4x4 or bigger with 3+ rows showing: the floodlight beat before anything else (SPEC 期待點 #2;
+		// a 3x3 only has its merge sound)
+		const spot = spotlightBlock(transfer ? preTransferBars(bookEvent.bars) : bookEvent.bars);
+		if (spot) await eventEmitter.broadcastAsync({ type: 'blockSpotlight', ...spot });
 		await pause(sec(REF_TIMING.showBoard));
 	},
 
 	wildTransfer: async (bookEvent: BookEventOfType<'wildTransfer'>, { bookEvents }: BookEventContext) => {
 		if (bookEvent.positions.length === 0) return;
-		// Reels stopped: the character leaps and dissolves into the swarm, the
-		// swarm covers every person cell from a (seeded) random one outward.
-		cue('transOut');
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		await pause(sec(REF_TIMING.transOutDissolve));
-
+		// Reels stopped: the character takes off, leaves over the top of the screen and spikes the ball down into
+		// a (seeded) random person block; the sand bursts from there over every person cell (SPEC §3 trans_out,
+		// Tan Lines 12-20: the ball used to stay in her hand while she faded out at 0.2 s).
 		const centreBlock = pickSeeded(bookEvent.positions, stateGame.spinRandom);
+		// the block's middle on the part of it that is on the board: a block cut by the top or bottom edge is hit
+		// (and the sand starts) where it shows
+		const top = Math.max(0, centreBlock.row);
+		const bottom = Math.min(BOARD_DIMENSIONS.y, centreBlock.row + centreBlock.size);
 		const centre = {
 			reel: centreBlock.reel + (centreBlock.size - 1) / 2,
-			row: centreBlock.row + (centreBlock.size - 1) / 2,
+			row: bottom > top ? (top + bottom - 1) / 2 : centreBlock.row + (centreBlock.size - 1) / 2,
 		};
-		// trans_back starts 1.5 s after trans_out, while the reveal is running
+		// three or more conversions: the ace turns to the crowd with a victory act after she lands (SPEC 期待點 #1)
+		stateGame.spikeSuccesses = bookEvent.positions.filter((p) => p.success).length;
+		const spikeStart = performance.now();
+		// CastAlchemy plays the spike and its sound and resolves when the ball lands (at once without a figure)
+		await eventEmitter.broadcastAsync({ type: 'castSpike', centre });
+
+		// trans_back starts 1.5 s after the take-off, while the reveal is running
 		const back = setTimeout(
 			() => cue('transBack'),
-			scaled(sec(REF_TIMING.trans.out + 0.5 - REF_TIMING.transOutDissolve)),
+			Math.max(0, scaled(sec(REF_TIMING.trans.out + 0.5)) - (performance.now() - spikeStart)),
 		);
 
 		await eventEmitter.broadcastAsync({ type: 'wildTransferCover', positions: bookEvent.positions, centre });
 
 		// Everything is hidden: put the real (converted) board under the fog.
-		const reveal = revealBefore(bookEvents, bookEvent.index);
+		const reveal = revealOf(bookEvents, bookEvent);
 		if (reveal) {
-			stateGameDerived.enhancedBoard.settle(reveal.board);
+			stateGameDerived.enhancedBoard.settle(markUnder(reveal.board, reveal.bars, `s${spinTag}`));
 			eventEmitter.broadcast({ type: 'blocksSwap', bars: reveal.bars });
 		}
 		await eventEmitter.broadcastAsync({ type: 'wildTransferReveal' });
@@ -265,8 +293,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (!stateGame.featureStarted) return;
 		// the character answers the step (house rule B12: a feature beat never
 		// plays to a still figure; self-check 2026-11-12 found it idling here)
-		cue('win025');
+		// x12, the title: the captain's big cheer instead of the hair whip (SPEC 期待點 #3)
+		cue(bookEvent.globalMult >= 12 ? 'win03' : 'win025');
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_nice' });
+		// x5 and up: the screen shakes and the stand's cameras flash; x12 adds streamers (StepCelebration)
+		if (bookEvent.globalMult >= 5) eventEmitter.broadcast({ type: 'stepCelebrate', mult: bookEvent.globalMult });
 		await eventEmitter.broadcastAsync({ type: 'ladderStep', mult: bookEvent.globalMult });
 	},
 
@@ -293,7 +324,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const random = stateGame.spinRandom;
 		let reaction: CastCue | null = null;
 		if (stateGame.gameType === 'basegame') {
+			// Tan Lines 12-20: the reference's ace only answered 15-25x, so most base-game wins played to a figure
+			// that took no notice. From the bet back up she answers with the fist pump; 15-25x as the reference.
 			if (odds > 15 && odds < 25) reaction = random() < 0.5 ? 'win01' : 'win02';
+			else if (odds >= 1 && odds <= 15) reaction = 'win01';
 		} else if (odds <= 10) reaction = 'win01';
 		else if (odds <= 15) reaction = random() < 0.5 ? 'win025' : 'win02';
 		else if (odds < 25) reaction = random() < 0.5 ? 'win025' : 'win03';
@@ -327,11 +361,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// SPEC §2.6, relative to the last castle landing: frames light at 1.5 s
 		// and burn, the drip falls at 4.0 s and the screen darkens.
-		await featurePause(sec(REF_TIMING.enterFeature.frameIn));
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
-		await featurePause(sec(1.0));
+		// A round resumed inside its feature comes here from the snapshot with the opening board on screen, not the trigger
+		// board: the towers' celebration lit whatever letters stood on their cells (self-check 2026-12-22). It goes
+		// straight to the transition.
+		if (revealOf(bookEvents, bookEvent)) {
+			await featurePause(sec(REF_TIMING.enterFeature.frameIn));
+			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
+			eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
+			await animateSymbols({ positions: bookEvent.positions });
+			await featurePause(sec(1.0));
+		}
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		// Returns at FULL BLACK (Transition.svelte): the scene becomes the feature

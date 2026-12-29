@@ -1,0 +1,11 @@
+{
+ "why": "preflight A27 (check_drawn_boil.py) measures redrawn lower bodies on the assumption that the legs stand still. These transition clips are whole-body volleyball moves (ace spike / captain serve: crouch, jump, land), so the legs move by design; checked 2026-12-21 on the shipped webps. Check them frame by frame instead (house-rules B8).",
+ "clips": {
+  "mg/trans_in": "ace spike: crouch and jump",
+  "mg/trans_out": "ace spike: jump and land",
+  "mg/trans_back": "ace spike walked back",
+  "fg/trans_in": "captain serve: crouch and jump",
+  "fg/trans_out": "captain serve: jump and land",
+  "fg/trans_back": "captain serve walked back"
+ }
+}

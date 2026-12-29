@@ -1,19 +1,27 @@
 <script lang="ts" module>
-	import { stateBet, stateBetDerived, stateModal, stateUi } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateModal, stateUi } from 'state-shared';
 </script>
 
 <script lang="ts">
 	import OnHotkey from './OnHotkey.svelte';
 
+	// the turbo the player had chosen before the hold: letting go gives it back
+	let before: { turbo: boolean; level: 1 | 2 } | null = null;
+
 	const spaceHoldOn = () => {
+		before ??= { turbo: stateBetDerived.isTurboLocked(), level: stateBet.turboLevel };
 		stateBet.autoSpinsCounter = 0;
 		stateBet.isSpaceHold = true;
-		stateBetDerived.updateIsTurbo(true, { persistent: true });
+		// where the region switches turbo off, holding plays on at the normal pace
+		if (!stateConfig.jurisdiction?.disabledTurbo) stateBetDerived.updateIsTurbo(true, { persistent: true });
 	};
 
 	const spaceHoldOff = () => {
+		if (!before) return;
 		stateBet.isSpaceHold = false;
-		stateBetDerived.updateIsTurbo(false, { persistent: true });
+		stateBetDerived.updateIsTurbo(before.turbo, { persistent: true });
+		if (before.turbo) stateBet.turboLevel = before.level;
+		before = null;
 	};
 
 	// The other way to play with the space key, and it needs the same guard as the
@@ -28,4 +36,4 @@
 	const modalOpen = $derived(stateModal.modal !== null || stateUi.menuOpen || stateUi.barPanelOpen);
 </script>
 
-<OnHotkey hotkey="Space" disabled={modalOpen} onhold={spaceHoldOn} onholdend={spaceHoldOff} />
+<OnHotkey hotkey="Space" disabled={modalOpen || !!stateConfig.jurisdiction?.disabledSpacebar} onhold={spaceHoldOn} onholdend={spaceHoldOff} />

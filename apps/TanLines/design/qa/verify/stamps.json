@@ -1,0 +1,65 @@
+{
+ "ship": {
+  "math_sha": "300874923deaa98e8eff475e989e37dd16b601ac61ebb1c91d3a58798c37a32f",
+  "builder_sha": "a308fdca102ae301ca5ecd4407ba823719ec0561cb52f7d6c554afe86e3e274f",
+  "stub_sha": "53e785a0c72141b2ba67eeb48aad3ef9f0e2574ae85702c04912e47a532c5666",
+  "at": "12-25 23:05"
+ },
+ "bar": {
+  "key": {
+   "pkg": "0387967e0cd89770d23cae5af401a3030996de9edd8ba3dbcb2056c1ea9836e3",
+   "stub": "5ea47454e3bbd10b9956e8b3e1c329d96bd0463b1d3c4467c19947c1ba747c2d",
+   "args": [],
+   "tool": "62c12abf22a95a863e983257a58c0ae7d5b721c3e4df48d6b5d4f068e5b02214"
+  },
+  "code": 0,
+  "at": "12-29 06:00",
+  "result_sha": "ec83dab10c3b59d93ce4d7b877a49e8fa2f3325b659d76359bdc5ad66fa50cf6"
+ },
+ "phone": {
+  "key": {
+   "pkg": "0387967e0cd89770d23cae5af401a3030996de9edd8ba3dbcb2056c1ea9836e3",
+   "stub": "5ea47454e3bbd10b9956e8b3e1c329d96bd0463b1d3c4467c19947c1ba747c2d",
+   "args": [
+    "--intro-click"
+   ],
+   "tool": "8e9199dc7e70ea08e69e44da27a0a01a3483c567768881ea85e0f8a98170620d"
+  },
+  "code": 3,
+  "at": "12-29 05:59",
+  "result_sha": "1588beb3ff4ab749dc44bef4906e12499fc47fb50b1cdd0c828fc8f18d249925"
+ },
+ "ui": {
+  "key": {
+   "pkg": "0387967e0cd89770d23cae5af401a3030996de9edd8ba3dbcb2056c1ea9836e3",
+   "stub": "5ea47454e3bbd10b9956e8b3e1c329d96bd0463b1d3c4467c19947c1ba747c2d",
+   "steps": null,
+   "tool": "283ff556373016d1d3650b5744eddae9d7347cfbce5df416109538677c86d52d"
+  },
+  "code": 0,
+  "at": "12-29 06:01",
+  "result_sha": "ccf5c0866211ea77eeddeba8172f4bcdba04457aedb0d3358631171e8db5f91e"
+ },
+ "motion": {
+  "key": {
+   "pkg": "0387967e0cd89770d23cae5af401a3030996de9edd8ba3dbcb2056c1ea9836e3",
+   "stub": "5ea47454e3bbd10b9956e8b3e1c329d96bd0463b1d3c4467c19947c1ba747c2d",
+   "boxes": "f8ff66ee77df4a226caad7fe46086fc20e6c13e601b28283a05ad185c923c306",
+   "tool": "2a9aa31d414908aed2a371edfacedf89df65b7f6ec19c1c6065710a83cbfa7da"
+  },
+  "code": 0,
+  "at": "12-29 06:02",
+  "result_sha": "1d365f836331f46636286bd7c0fa9e0aa2c5e329aa22acafd8d39a7caf9bd87b"
+ },
+ "feedback": {
+  "key": {
+   "pkg": "0387967e0cd89770d23cae5af401a3030996de9edd8ba3dbcb2056c1ea9836e3",
+   "stub": "5ea47454e3bbd10b9956e8b3e1c329d96bd0463b1d3c4467c19947c1ba747c2d",
+   "args": [],
+   "tool": "471b7266f7f9a52e315fe44b86153f8cb20a5e85a25d80675ef8939486f3b57f"
+  },
+  "code": 0,
+  "at": "12-29 06:00",
+  "result_sha": "4214e80eb75b8a4ad8592637ded1133ed3a001fab0d145bf4416828dfd459b9c"
+ }
+}

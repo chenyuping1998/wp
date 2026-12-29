@@ -110,6 +110,22 @@ def feet(fig: Image.Image, x: int, y: int):
     return x + (xs[0] + xs[-1]) / 2, y + fig.height - 4, (xs[-1] - xs[0]) / 2 + 18
 
 
+def drop_cut_shadow(bg: Image.Image, box=(0, 790, 150, 890), shift=230) -> Image.Image:
+    """The thumbnail crop starts right of the volleyball net painted into base.jpg, but the net pole's shadow reaches
+    past the crop edge: a grey-blue streak at the bottom left with nothing to cast it (12-20). Clone the sand from
+    `shift` px to the right over it (the brush strokes run horizontally, so the texture carries on), feathered."""
+    arr = np.asarray(bg).astype(np.float32)
+    x0, y0, x1, y1 = box
+    r, b = arr[..., 0], arr[..., 2]
+    m = np.zeros(arr.shape[:2], np.float32)
+    sub = (r[y0:y1, x0:x1] - b[y0:y1, x0:x1] < 95) & (r[y0:y1, x0:x1] < 235)
+    m[y0:y1, x0:x1] = sub
+    m = ndimage.binary_dilation(m > 0, iterations=6).astype(np.float32)
+    m = ndimage.gaussian_filter(m, 3.0)[..., None]
+    src = np.roll(arr, -shift, axis=1)
+    return Image.fromarray(np.clip(arr * (1 - m) + src * m, 0, 255).astype(np.uint8))
+
+
 def boxes_clear(fg: Image.Image):
     """G1: alpha ink inside the top-right 16% x 14% and the bottom-left 24% x 34% boxes"""
     a = np.asarray(fg.getchannel('A')) > 24
@@ -143,11 +159,31 @@ def main():
     prev = cover_bg.convert('RGBA'); prev.alpha_composite(cover_fg)
     prev.convert('RGB').save(OUT / 'cover/TanLines-Cover-PREVIEW-only.png', optimize=True)
 
+    # --- Studio "Wide 16:9" tile, 1920x1080 (12-20): the ace alone in the middle, as painted. The Wide tile shows
+    # one figure (Delft Tulips / Starboard precedent) but the cover BG carries both figures' contact shadows, so
+    # with only the ace on it the captain's shadow lay on the sand with nobody over it: this BG has one shadow,
+    # under her. Not staged in upload/ (stakecli does not carry store art): Studio -> Media -> Create tile -> Wide,
+    # FG scaled to fill the canvas exactly so the feet sit on the shadow (the editor shrinks a new FG on load).
+    wide_bg = plate.copy()
+    # Studio's "Foreground focus" box on this canvas is the centred square y 107..972: head to toes inside it.
+    w_fig = resize(ace, 860)
+    w_xy = (round(960 - w_fig.width / 2), 970 - w_fig.height)
+    wide_bg = pool(wide_bg, 960, 80, 1060, 360)
+    wide_bg = ground(wide_bg, [feet(w_fig, *w_xy)])
+    wide_fg = Image.new('RGBA', (1920, 1080))
+    wide_fg.alpha_composite(w_fig, w_xy)
+    WIDE = APP / 'design/store_wide'
+    WIDE.mkdir(exist_ok=True)
+    wide_bg.save(WIDE / 'TanLines-Wide-BG.png', optimize=True)
+    wide_fg.save(WIDE / 'TanLines-Wide-FG.png', optimize=True)
+    wp = wide_bg.convert('RGBA'); wp.alpha_composite(wide_fg)
+    wp.convert('RGB').save(WIDE / 'TanLines-Wide-PREVIEW-only.jpg', quality=90)
+
     # --- thumbnail 1024x1024: the ace alone, right of centre, the palm and the left pennant behind
     k = 1024 / 1080
     big = beach(skip_x=300).resize((round(1920 * k), 1024), Image.LANCZOS)
     x0 = 215
-    thumb_bg = big.crop((x0, 0, x0 + 1024, 1024))
+    thumb_bg = drop_cut_shadow(big.crop((x0, 0, x0 + 1024, 1024)))
     fig = resize(ace, 940)
     f_xy = (1024 - fig.width - 70, 1000 - fig.height)
     thumb_bg = pool(thumb_bg, f_xy[0] + fig.width / 2, 30, 1010, 360)

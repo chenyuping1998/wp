@@ -125,11 +125,10 @@ export type SymbolWinMotion = {
 // used to be 620ms of symbol plus 600-2000ms of ticking count-up is now 970ms
 // of symbol and no count-up at all.
 export const HOLD_MS = 970;
+/** the letters' own moves (L1-L4) are over, and at rest, a little before the hold is */
+const LETTER_MS = 880;
 
 // ── helpers ──────────────────────────────────────────────────────────────────
-
-/** Sawtooth 0→1 over `period` ms. */
-const cycle = (t: number, period: number) => (t % period) / period;
 
 /** Sharp attack, exponential decay — a struck thing, not a breathing thing. */
 const strike = (u: number, sharpness: number) => Math.exp(-sharpness * u);
@@ -149,93 +148,6 @@ const rest = (over: Partial<SymbolWinFrame> = {}): SymbolWinFrame => ({
 	...over,
 });
 
-/** Ramps 0→1 between `at` and `at + width`, flat either side. */
-const step = (u: number, at: number, width: number) =>
-	u <= at ? 0 : u >= at + width ? 1 : (u - at) / width;
-
-// The four lows are struck-metal chips with an engraved suit on the face
-// (ART_BRIEF §2), so they take LIGHT rather than emit it. Each gets its own
-// sheen colour, matched to its own art — four medallions all glinting the same
-// way would be the original bug at a smaller scale.
-const SHEEN = {
-	// These used to be neon letters and this table used to ignite pink, cyan and
-	// violet tubes behind them. The 2026-08 rebuild made them engraved suits on
-	// dark chips; the colours were re-grounded then, but the MOTION stayed a
-	// neon-tube switch-on flicker until 2026-09-07. A tube ignites; a metal chip
-	// catches a moving highlight. Same four inks, new grammar.
-	L1: 0xcfd6dc, // Spade  — silver
-	L2: 0xc9484f, // Heart  — wine
-	L3: 0xd8705f, // Diamond — warm copper-red
-	L4: 0xa9b2b9, // Club   — dimmer silver
-} as const;
-
-/**
- * An engraved suit medallion.
- *
- * `shine(t)` is the specular strength on the face in 0..1 — how hard the metal
- * is catching the light. `sweep(t)` is WHERE that highlight sits as it crosses
- * the engraving, 0 at one edge and 1 at the other, or a negative number for the
- * part of the cycle when no glint is crossing. `angle` is the axis it runs
- * along, so no two suits are lit from the same direction. `move(t, shine)` is
- * how the chip itself reacts.
- *
- * `move` exists because of a measurement, not a hunch. The first version gave
- * all four lows the same faint breathe and differed them only by flicker
- * timing and colour — and `design/check_symbol_motion.mjs` scored the four
- * at 0.28-0.61 apart while every other pair on the board was 0.94 or
- * more. Numerically they were still the original bug, at a smaller scale, and
- * colour was doing all the work.
- *
- * So each one also moves on a DIFFERENT AXIS: the spade lifts as it is struck,
- * the heart rocks sideways on its edge, the diamond leans into the facet that
- * flares, the club rings down in scale. Four distinguishable motions, and the
- * check passes on motion alone rather than on tint.
- */
-const suitMedallion = (
-	tint: number,
-	angle: number,
-	shine: (t: number) => number,
-	sweep: (t: number) => number,
-	move: (t: number, shine: number) => Partial<SymbolWinFrame>,
-): SymbolWinMotion => ({
-	hitScale: 0.9,
-	frame: (t) => {
-		const lit = shine(t);
-		const at = sweep(t);
-		// The bloom is the metal brightening under the highlight; the streak is
-		// the highlight itself travelling. One without the other reads as either a
-		// flat tint change or a decal sliding over a dead chip.
-		return rest({
-			// 0.35, not 0.7: the bloom tints the whole flat suit icon
-			bloomAlpha: 0.35 * lit,
-			bloomTint: tint,
-			overlays:
-				at < 0 || at > 1
-					? []
-					: [
-							{
-								key: 'fxStreak',
-								x: Math.cos(angle) * (at * 1.12 - 0.56),
-								y: Math.sin(angle) * (at * 1.12 - 0.56),
-								// fxStreak is a horizontal soft ellipse in a square texture, so
-								// a narrow-and-tall size squeezes it into a VERTICAL bar. The
-								// bar must end up across the direction of travel, and it is
-								// already across a travel of angle=0, so the rotation is the
-								// angle itself — not angle + 90 degrees, which lays the bar
-								// down along its own path and reads as a smear rather than a
-								// glint.
-								width: 0.26,
-								height: 1.02,
-								rotation: angle,
-								alpha: 0.8 * hump(at, 1),
-								tint: 0xfff4dc,
-							},
-						],
-			...move(t, lit),
-		});
-	},
-});
-
 // ── the table ────────────────────────────────────────────────────────────────
 
 // ── Hard Time (2026-09-27) ───────────────────────────────────────────────────
@@ -246,19 +158,12 @@ const suitMedallion = (
 // Deadwood Express was rejected for "Poor animations" with exactly that kind of
 // inherited table, so every entry below is what THIS symbol's object does.
 const STEEL = 0xdfe6ea; // cold metal glint
-const LAMP = 0xffe2a0; // the searchlight's warm beam
-const CHALK = 0xf3ecd9; // tally marks
-const RUST = 0xd8864a; // warm light off old iron
 
 /** Rotation about a point `h` cell-heights above the centre (negative = below). */
 const hang = (theta: number, h: number) => ({
 	rotation: theta,
 	dx: -h * Math.sin(theta),
 	dy: h * (Math.cos(theta) - 1),
-});
-
-const light = (x: number, y: number, size: number, alpha: number, tint: number, behind = true): SymbolWinOverlay => ({
-	key: 'fxGlow', x, y, width: size, height: size, rotation: 0, alpha, tint, behind,
 });
 
 /** One glint travelling across the art over `window` ms (nothing outside it). */
@@ -269,161 +174,140 @@ const glint = (t: number, window: number, tint = STEEL, y = -0.05): SymbolWinOve
 };
 
 const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
-	// W — the prison cap. Tossed up and caught: it rises with a small tip, then
-	// lands flat with a squash. The only symbol whose gesture is a throw.
+	// W, S, H1-H4 (12-22): the CARD moves as one object, on top of the shared spring (game/cardBeat.ts). The moves these
+	// replace were still the ones written for the prison game this was cut from (a cap, a cell gate, a key ring, handcuffs,
+	// a tin, a mug), each with its own code-drawn light. One axis each now, no extra lights, and every one is back at rest
+	// at LETTER_MS, so the cut to the resting card at the end of the hold shows nothing.
+	// W — the gold card swells twice, and shines on each.
 	W: {
 		hitScale: 1.0,
 		frame: (t) => {
-			const u = Math.min(1, t / (HOLD_MS * 0.7));
-			const air = u < 0.55 ? Math.sin((u / 0.55) * Math.PI) : 0;
-			const land = u >= 0.55 ? strike((u - 0.55) / 0.45, 5) : 0;
+			const u = Math.min(1, t / LETTER_MS);
+			const beat = Math.sin(Math.PI * 2 * u) ** 2 * (u < 0.5 ? 1 : 0.7);
 			return rest({
-				dy: -0.09 * air,
-				rotation: -0.1 * air,
-				scaleX: 1 + 0.07 * land,
-				scaleY: 1 - 0.07 * land,
-				overlays: [light(0, 0.35, 0.8, 0.35 * land, RUST), ...glint(t - 120, 620)],
+				scaleX: 1 + 0.09 * beat,
+				scaleY: 1 + 0.09 * beat,
+				bloomAlpha: 0.4 * beat,
+				bloomTint: 0xffe2a0,
+				overlays: glint(t - 120, 620),
 			});
 		},
 	},
 
-	// S — the cell gate. Rattled: a slam, then the bars shake side to side and
-	// settle. It used to rotate like a vault wheel; a gate does not turn.
+	// S — the starburst turns like a wheel let go: quick turns left and right, running down.
 	S: {
 		hitScale: 1.05,
 		frame: (t) => {
-			const damp = Math.exp(-t / 420);
-			const slam = strike(t / 200, 3);
-			return rest({
-				dx: 0.035 * damp * Math.sin(t / 22),
-				scaleX: 1 - 0.05 * slam,
-				scaleY: 1 + 0.03 * slam,
-				bloomAlpha: 0.18 * damp,
-				bloomTint: RUST,
-				overlays: [light(0, 0, 1.25, 0.3 * (0.4 + 0.6 * damp), RUST)],
-			});
+			const u = Math.min(1, t / LETTER_MS);
+			return rest({ rotation: 0.3 * (1 - u) * Math.sin(Math.PI * 7 * u), bloomAlpha: 0.3 * hump(u, 0.5), bloomTint: 0xffe2a0 });
 		},
 	},
 
-	// SW — the searchlight. The lamp head sweeps side to side from its base and
-	// its beam sweeps with it: the mechanic, drawn as the object doing it.
-
-	// H1 — the key ring. Swings from its ring like a pendulum and jangles out:
-	// a damped swing with a quick secondary rattle on top.
+	// H1 — rocks on her card's bottom edge, side to side, twice.
 	H1: {
 		hitScale: 1.05,
 		frame: (t) => {
-			const theta = 0.18 * Math.exp(-t / 650) * Math.sin(t / 120) + 0.02 * Math.exp(-t / 300) * Math.sin(t / 18);
-			return rest({ ...hang(theta, 0.42), overlays: glint(t - 80, 700) });
+			const u = Math.min(1, t / LETTER_MS);
+			return rest(hang(0.17 * (1 - u) * Math.sin(Math.PI * 4 * u), -0.42));
 		},
 	},
 
-	// H2 — the handcuffs. Click-click: two fast horizontal snaps as they close.
+	// H2 — the ball's bounce goes through the card: tall, wide, tall, wide, still.
 	H2: {
 		hitScale: 1.0,
 		frame: (t) => {
-			const snap = strike(cycle(t, 300), 12) * (t < 600 ? 1 : 0);
-			return rest({
-				scaleX: 1 - 0.1 * snap,
-				scaleY: 1 + 0.03 * snap,
-				bloomAlpha: 0.3 * snap,
-				bloomTint: STEEL,
-				overlays: [light(0, 0, 0.9, 0.3 * snap, STEEL)],
-			});
+			const u = Math.min(1, t / LETTER_MS);
+			const wobble = (1 - u) * Math.sin(Math.PI * 6 * u);
+			return rest({ scaleX: 1 - 0.12 * wobble, scaleY: 1 + 0.12 * wobble });
 		},
 	},
 
-	// H3 — the contraband tin. It hops twice, the lid rattling as it lands.
+	// H3 — side-steps: slides right, then left, leaning back against each step.
 	H3: {
 		hitScale: 1.0,
 		frame: (t) => {
-			const u = cycle(t, HOLD_MS * 0.42);
-			const hop = hump(u, 0.55);
-			const rattle = u > 0.55 ? 0.03 * Math.exp(-(u - 0.55) * 12) * Math.sin(t / 15) : 0;
-			return rest({ dy: -0.07 * hop, rotation: rattle, overlays: glint(t - 200, 600, RUST) });
+			const u = Math.min(1, t / LETTER_MS);
+			const slide = Math.sin(Math.PI * 3 * u) * (1 - 0.6 * u);
+			return rest({ dx: 0.1 * slide, rotation: -0.09 * slide });
 		},
 	},
 
-	// H4 — the tin mug. Banged on the bars: three rhythmic knocks, each a sharp
-	// tilt and a ring of warm light.
+	// H4 — one slow, sure lean, held, and back up.
 	H4: {
 		hitScale: 1.0,
 		frame: (t) => {
-			const knock = strike(cycle(t, HOLD_MS / 3), 8);
-			return rest({
-				rotation: -0.12 * knock,
-				dx: -0.03 * knock,
-				overlays: [light(-0.2, -0.1, 0.6, 0.45 * knock, RUST)],
-			});
+			const u = Math.min(1, t / LETTER_MS);
+			const into = Math.min(1, u / 0.28);
+			const out = Math.min(1, Math.max(0, (u - 0.62) / 0.38));
+			const lean = into * into * (3 - 2 * into) - out * out * (3 - 2 * out);
+			return rest({ rotation: -0.125 * lean, dx: -0.03 * lean });
 		},
 	},
 
-	// H5 — the tally patch. Three chalk strokes scratched across it, the patch
-	// pressed a little flatter on each: counting the days.
-
-	// L1-L4 — the four suits. Unchanged in gesture (they were written for card
-	// suits, which these are); only their bloom was halved in suitMedallion.
-	L1: suitMedallion(
-		SHEEN.L1,
-		0,
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return 0.22 + 0.78 * hump(u, 0.46);
+	// L1-L4 — the letters A K Q J (12-22). Until v8 each floated a few px under a passing glint (a motion written for the
+	// card suits of the game this came from) and a paying letter looked the same as a resting one. The letter now plays on
+	// its still card, one beach move each, on a different axis, and is back at rest before the hold ends (LETTER_MS).
+	// A — goes up for the ball, hangs, and slams down flat.
+	L1: {
+		hitScale: 0.7,
+		frame: (t) => {
+			const u = Math.min(1, t / LETTER_MS);
+			const crouch = hump(u, 0.16);
+			const air = u < 0.14 || u > 0.58 ? 0 : Math.sin((Math.PI * (u - 0.14)) / 0.44) ** 0.7;
+			const slam = u < 0.58 ? 0 : strike((u - 0.58) / 0.42, 4) * (1 - u) * 2.4 * Math.min(1, (u - 0.58) / 0.035);
+			return rest({
+				dy: 0.04 * crouch - 0.2 * air + 0.03 * slam,
+				scaleX: 1 + 0.1 * crouch - 0.05 * air + 0.24 * slam,
+				scaleY: 1 - 0.14 * crouch + 0.1 * air - 0.24 * slam,
+			});
 		},
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return u < 0.5 ? u / 0.5 : -1;
+	},
+	// K — a cartwheel: once round, over the top, with a small rock as it finds its feet.
+	L2: {
+		hitScale: 0.7,
+		spins: true,
+		frame: (t) => {
+			const u = Math.min(1, t / LETTER_MS);
+			const turn = u < 0.1 ? 0 : Math.min(1, (u - 0.1) / 0.5);
+			const round = turn * turn * (3 - 2 * turn);
+			const rock = u < 0.6 ? 0 : 0.2 * Math.sin(((u - 0.6) / 0.4) * Math.PI * 2) * (1 - u) * 2.5;
+			// a whole turn is where it started: 2 pi and 0 draw the same, so the end is at rest
+			return rest({ rotation: (turn >= 1 ? 0 : -0.22 * hump(u, 0.1) + Math.PI * 2 * round) + rock, dy: -0.12 * Math.sin(Math.PI * turn) });
 		},
-		(t, lit) => ({ dy: -0.05 * lit + 0.01 * Math.sin(t / 320) }),
-	),
-	// Heart — the chip is rocking on its edge, so the light crosses TWICE, once
-	// each way, and the chip travels sideways with it.
-	L2: suitMedallion(
-		SHEEN.L2,
-		0.42,
-		(t) => 0.18 + 0.82 * Math.abs(Math.sin((Math.PI * 2 * t) / HOLD_MS)),
-		(t) => cycle(t, HOLD_MS / 2),
-		(t) => ({ dx: 0.05 * Math.sin((Math.PI * 2 * t) / HOLD_MS) }),
-	),
-	// Diamond — a cut facet: the sheen builds slowly and then BREAKS in one hard
-	// narrow flash near the top of the lean, which is what a facet does and a
-	// flat face does not.
-	L3: suitMedallion(
-		SHEEN.L3,
-		1.15,
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return 0.12 + 0.28 * hump(u, 1) + 0.6 * (u < 0.42 ? 0 : hump((u - 0.42) / 0.2, 1));
+	},
+	// Q — the round one rolls like the ball: right, back across, home.
+	L3: {
+		hitScale: 0.7,
+		spins: true,
+		frame: (t) => {
+			const u = Math.min(1, t / LETTER_MS);
+			const x = 0.19 * Math.sin(Math.PI * 2 * u) * (1 - 0.35 * u);
+			// rolling without slipping: the letter is about 0.3 of a cell in radius
+			return rest({ dx: x, rotation: x / 0.3 });
 		},
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return u < 0.42 || u > 0.62 ? -1 : (u - 0.42) / 0.2;
+	},
+	// J — bounces on its hook: three hops, each lower, leaning one way and then the other.
+	L4: {
+		hitScale: 0.7,
+		frame: (t) => {
+			const u = Math.min(1, t / LETTER_MS);
+			const k = Math.min(2, Math.floor(u * 3));
+			const v = u * 3 - k;
+			const power = [1, 0.7, 0.4][k];
+			const air = Math.sin(Math.PI * v);
+			const press = u >= 1 ? 0 : Math.max(0, 1 - Math.min(v, 1 - v) / 0.16) * Math.min(1, u / 0.05, (1 - u) / 0.05);
+			return rest({
+				dy: -0.17 * power * air,
+				rotation: 0.34 * power * air * (k % 2 ? -1 : 1),
+				scaleX: 1 + 0.13 * power * press,
+				scaleY: 1 - 0.16 * power * press,
+			});
 		},
-		(t) => ({ rotation: 0.09 * hump(cycle(t, HOLD_MS), 1) }),
-	),
-	// Club — struck and RINGING: the sheen beats down in a decaying oscillation
-	// and the chip rings with it in scale, going nowhere.
-	L4: suitMedallion(
-		SHEEN.L4,
-		-0.5,
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return 0.1 + 0.85 * Math.exp(-3.4 * u) * Math.abs(Math.cos(Math.PI * 5 * u));
-		},
-		(t) => {
-			const u = cycle(t, HOLD_MS);
-			return u < 0.3 ? u / 0.3 : -1;
-		},
-		(t, lit) => ({ scaleX: 1 + 0.06 * lit, scaleY: 1 - 0.045 * lit }),
-	),
-	// Blank card, reference-book replays only (never dealt by our math). Nothing
-	// to shine, so no medallion sheen: one slow lift and settle on dy, the one
-	// axis and the one tempo no paying symbol uses.
+	},
 	B: {
 		hitScale: 0.9,
 		frame: (t) => {
-			const u = cycle(t, HOLD_MS);
-			return rest({ dy: -0.04 * Math.sin(Math.PI * u) });
+			return rest({ dy: -0.04 * Math.sin(Math.PI * Math.min(1, t / HOLD_MS)) });
 		},
 	},
 

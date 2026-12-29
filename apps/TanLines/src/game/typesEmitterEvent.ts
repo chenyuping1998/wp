@@ -12,6 +12,9 @@ import type { EmitterEventBlocks } from '../components/Blocks.svelte';
 import type { EmitterEventWildTransfer } from '../components/WildTransfer.svelte';
 import type { EmitterEventLadderHud } from '../components/LadderHud.svelte';
 import type { EmitterEventWideReels } from '../components/WideReels.svelte';
+import type { EmitterEventCast } from '../components/CastAlchemy.svelte';
+import type { EmitterEventBlockSpotlight } from '../components/BlockSpotlight.svelte';
+import type { EmitterEventStepCelebration } from '../components/StepCelebration.svelte';
 
 export type EmitterEventGame =
 	| EmitterEventBoard
@@ -27,4 +30,7 @@ export type EmitterEventGame =
 	| EmitterEventBlocks
 	| EmitterEventWildTransfer
 	| EmitterEventLadderHud
-	| EmitterEventWideReels;
+	| EmitterEventWideReels
+	| EmitterEventCast
+	| EmitterEventBlockSpotlight
+	| EmitterEventStepCelebration;

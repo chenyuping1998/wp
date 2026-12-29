@@ -103,10 +103,5 @@
 			<BoardBase />
 		</BoardContainer>
 	</BoardContext>
-
-	<BoardContext animate={true}>
-		<BoardContainer>
-			<BoardBase />
-		</BoardContainer>
-	</BoardContext>
+	<!-- the paying cards (animate) are drawn by BoardWinLayer.svelte, above the merged blocks -->
 {/if}

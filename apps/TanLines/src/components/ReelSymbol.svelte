@@ -3,6 +3,7 @@
 	import SymbolWrap from './SymbolWrap.svelte';
 	import { getSymbolInfo, getSymbolX } from '../game/utils';
 	import { stateGame, type ReelSymbol } from '../game/stateGame.svelte';
+	import { BOARD_DIMENSIONS } from '../game/constants';
 	import { symbolFocus } from '../game/anticipationFocus';
 
 	type Props = {
@@ -89,6 +90,11 @@
 			),
 	);
 
+	// Under a merged block (Blocks.svelte draws the one big symbol): stay mounted, the landing and win callbacks are the
+	// round's clock, but draw nothing. Asked per spin tag, so a cell is never left blank once its block is gone.
+	const under = $derived((props.reelSymbol.rawSymbol as { under?: string }).under);
+	const covered = $derived(!!under && stateGame.coverTags.includes(under));
+
 	// This game holds nothing on the board between spins; every cell is drawn.
 	const isHeldDuplicate = false;
 </script>
@@ -115,15 +121,16 @@
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.reelSymbol.symbolY()}
-		animating={'animationName' in symbolInfo &&
-			(props.reelSymbol.symbolState === 'land' || props.reelSymbol.symbolState === 'win')}
+		hidden={covered}
+		animating={props.reelSymbol.symbolState === 'win' ||
+			('animationName' in symbolInfo && props.reelSymbol.symbolState === 'land')}
 	>
 		<Symbol
 			state={props.reelSymbol.symbolState}
 			rawSymbol={props.reelSymbol.rawSymbol}
 			{blur}
 			{focus}
-			cell={{ reel: props.reelIndex, row: props.reelSymbol.symbolIndex }}
+			cell={{ reel: props.reelIndex, row: props.reelSymbol.symbolIndex % BOARD_DIMENSIONS.y }}
 			impact={landingImpact}
 			{dim}
 			oncomplete={() => {

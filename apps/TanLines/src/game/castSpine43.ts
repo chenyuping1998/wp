@@ -1,3 +1,4 @@
+import { torsoGrid } from './castFollow';
 import {
 	AnimationState,
 	AnimationStateData,
@@ -57,7 +58,7 @@ const loader: AttachmentLoader = {
 	},
 };
 
-type Part = { attachment: RegionAttachment; mesh: Mesh; positions: Float32Array };
+type Part = { grid?: ReturnType<typeof torsoGrid>; attachment: RegionAttachment; mesh: Mesh; positions: Float32Array };
 
 export const readCastData = (json: CastRig) => {
 	if (!json.skeleton.spine.startsWith('4.3.')) throw new Error('The cast needs a Spine 4.3 rig');
@@ -118,6 +119,7 @@ export class CastSpine43 {
 	private readonly parts = new Map<RegionAttachment, Part>();
 	private readonly shown: (Part | null)[];
 	private readonly slotLayers: Container[] = [];
+	followY = 0;
 	private lastMs: number | null = null;
 
 	constructor(json: CastRig, data: SkeletonData, texture: (name: string) => Texture | undefined, label: string) {
@@ -151,14 +153,15 @@ export class CastSpine43 {
 				uvs[i + 1] = (y + unit[i + 1] * height) / frame.source.height;
 			}
 			const positions = new Float32Array(8);
+			const grid = attachment.name === 'torso' ? torsoGrid(unit, uvs, json.tanLines.prefix === 'tl43cap_') : undefined;
 			const mesh = new Mesh({
-				geometry: new MeshGeometry({ positions, uvs, indices: new Uint32Array([0, 1, 2, 2, 3, 0]) }),
+				geometry: new MeshGeometry(grid ?? { positions, uvs, indices: new Uint32Array([0, 1, 2, 2, 3, 0]) }),
 				texture: page,
 			});
 			mesh.label = attachment.name;
 			mesh.visible = false;
 			this.slotLayers[slotIndex].addChild(mesh);
-			this.parts.set(attachment, { attachment, mesh, positions });
+			this.parts.set(attachment, { attachment, mesh, positions, grid });
 		}
 		this.shown = this.skeleton.slots.map(() => null);
 		this.skeleton.setupPose();
@@ -189,6 +192,7 @@ export class CastSpine43 {
 			if (!part) continue;
 			part.attachment.computeWorldVertices(slot, part.attachment.getOffsets(pose), part.positions, 0, 2);
 			for (let k = 1; k < 8; k += 2) part.positions[k] = -part.positions[k];
+			if (part.grid) this.followY = part.grid.update(part.positions, delta);
 			part.mesh.alpha = pose.color.a;
 			part.mesh.geometry.getBuffer('aPosition').update();
 		}

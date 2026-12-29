@@ -37,6 +37,7 @@ checks() {
   $PY "$APP/design/check_math_bundle.py" "$ROOT/upload/$NAME/math" || fail=1
   $PY "$APP/design/package_manifest.py" || fail=1
   python3 "$ROOT/wp/.claude/skills/game-reskin/scripts/check_thumbnail.py" --upload "$ROOT/upload/$NAME" || fail=1
+  # the list of cast swaps close enough to blend must match the drawings it was measured from (12-21)
   # Old-game contamination. Greps the BUILT bundle, never src: a stale build is
   # how a correct source change still ships the old behaviour.
   # Wild Alchemy was cut from Hard Time: its words must not survive in the copy
@@ -144,19 +145,12 @@ $PY "$APP/design/check_math_bundle.py" "$ROOT/upload/$NAME/math"
 # Hard Time's check_rules_match_wins.mjs knows Neon Frames and the Collector, not
 # this game; the rules-vs-books gate here is the Aurum-machine regression (50
 # lines, blocks, WILD conversion, ladder) over the same run's plain books.
-# On the books that are actually shipped (library/books is whatever the last
-# smoke run left): decompress the staged zst into a scratch dir, check, delete.
-REGRESS_TMP=$(mktemp -d /tmp/tl-regress-XXXXXX)
-$PY - "$ROOT/upload/$NAME/math" "$REGRESS_TMP" <<'PYEOF'
-import glob, os, sys, zstandard
-src, dst = sys.argv[1], sys.argv[2]
-for f in sorted(glob.glob(os.path.join(src, "books_*.jsonl.zst"))):
-    with open(f, "rb") as fh, open(os.path.join(dst, os.path.basename(f)[:-4]), "wb") as oh:
-        zstandard.ZstdDecompressor().copy_stream(fh, oh)
-PYEOF
+# On the books that are actually shipped (library/books is whatever the last smoke run left), streamed straight from the
+# staged .zst. Until 12-28 this unpacked all seven books first (16 GB in /tmp): that filled the disk, stopped the
+# packaging and, because of `set -e`, left the unpacked copies behind.
 # new-games/tan-lines/qa/regress_books.py (12-16): rules + DRAW start step read from the book + POWER SERVE spike on every paid spin
-python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$REGRESS_TMP" --l4-three 0.1
-rm -rf "$REGRESS_TMP"
+if [[ -n "$SKIP_MATH_CHECKS" ]]; then print "   SKIP_MATH_CHECKS set — books not re-checked here (run regress_books.py on upload/$NAME/math yourself)"
+else python3 -I /Users/stone/stake-engine/new-games/tan-lines/qa/regress_books.py "$ROOT/upload/$NAME/math" --l4-three 0.1; fi
 
 say "3. rebuild the playtest stub data (reads step 2's output)"
 # the folder must exist before the stub is written: on the first packaging pass (12-17) it did not, and step 3 stopped

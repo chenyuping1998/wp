@@ -1,19 +1,19 @@
 {
  "ace": {
   "wind": {
-   "w": 298,
+   "w": 300,
    "h": 900,
-   "feetX": 171.0
+   "feetX": 171.6
   },
   "strike": {
-   "w": 352,
-   "h": 739,
-   "feetX": 76.9,
-   "launchX": 327.9,
+   "w": 353,
+   "h": 738,
+   "feetX": 76.8,
+   "launchX": 328.2,
    "launchY": 1.0
   },
   "ball": {
-   "w": 77,
+   "w": 78,
    "h": 79
   },
   "air": true
@@ -21,53 +21,53 @@
  "captain": {
   "wind": {
    "w": 310,
-   "h": 758,
-   "feetX": 127.8
+   "h": 756,
+   "feetX": 127.6
   },
   "strike": {
-   "w": 405,
+   "w": 404,
    "h": 900,
-   "feetX": 106.8,
-   "launchX": 285.6,
+   "feetX": 106.2,
+   "launchX": 284.7,
    "launchY": 0.0
   },
   "ball": {
-   "w": 90,
-   "h": 92
+   "w": 89,
+   "h": 90
   },
   "air": true
  },
  "h1": {
   "wind": {
    "w": 297,
-   "h": 807,
-   "feetX": 108.1
+   "h": 808,
+   "feetX": 108.4
   },
   "strike": {
-   "w": 227,
+   "w": 228,
    "h": 900,
-   "feetX": 77.5,
-   "launchX": 151.6,
+   "feetX": 78.5,
+   "launchX": 155.1,
    "launchY": 1.0
   },
   "ball": {
    "w": 90,
-   "h": 89
+   "h": 88
   },
   "air": false
  },
  "h3": {
   "wind": {
-   "w": 413,
+   "w": 414,
    "h": 808,
-   "feetX": 145.4
+   "feetX": 145.0
   },
   "strike": {
    "w": 424,
    "h": 900,
-   "feetX": 119.9,
-   "launchX": 422.0,
-   "launchY": 280.0
+   "feetX": 119.6,
+   "launchX": 423.0,
+   "launchY": 280.1
   },
   "ball": {
    "w": 106,

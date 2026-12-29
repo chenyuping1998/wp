@@ -1,14 +1,16 @@
 <script lang="ts">
-	import { Container, Sprite, Graphics } from 'pixi-svelte';
-	import { onMount } from 'svelte';
+	import { Container, Sprite } from 'pixi-svelte';
+	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
-	import { backOut, cubicOut } from 'svelte/easing';
+	import { cubicOut } from 'svelte/easing';
 	import { featureTimeScale } from '../game/timeScale';
 
 	import { SYMBOL_SIZE, BIG_WIN_UNITS } from '../game/constants';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { getSymbolInfo } from '../game/utils';
 	import { getSymbolWinMotion, HOLD_MS } from '../game/symbolWinMotion';
+	import { cardBeat, beatAmount, CARD_BEAT_PEAK_MS } from '../game/cardBeat';
+	import { burstId, winBursts } from '../game/winBursts.svelte';
 	import SymbolArt from './SymbolArt.svelte';
 	import { frameActAt, frameActRunningSince } from '../game/symbolFrameAct';
 	import { cardKey, CARD_SHARE } from '../game/symbolCards';
@@ -18,7 +20,7 @@
 		y?: number;
 		symbolInfo: ReturnType<typeof getSymbolInfo>;
 		/**
-		 * Which symbol this is. The cell furniture below (wash, brackets, sparks)
+		 * Which symbol this is. The cell furniture below (burst, lit card, frame)
 		 * is deliberately identical for every symbol — it marks a POSITION, and
 		 * Neon Frames pay by position. What must not be identical is how the
 		 * symbol itself reacts, and that is looked up from this name.
@@ -31,12 +33,23 @@
 
 	const props: Props = $props();
 
-	// pulse 0→1→0, driving the cell furniture only
-	let pulse = $state(0);
 	// milliseconds since this win started, driving the per-symbol motion
 	let elapsed = $state(0);
 
 	const motion = $derived(getSymbolWinMotion(props.symbolName));
+
+	// A cell under a merged block is not drawn: Blocks.svelte's card is the picture and plays the win. The cell's own
+	// win still runs (its clock ends the volley), but its hit overshoot and the Scatter's 1.18x act reach past the
+	// block's edge, and two rows of little starburst points stood out on either side of a paying 2x2 Scatter
+	// (film of front v3, 12-21; the same in v2).
+	//
+	// Read ONCE, as the win starts (12-22). The next spin's press clears `bars` while the cells may still be mid-win (the idle
+	// replay), and a live value then uncovered the little symbol under the block, now that this layer is above Blocks.
+	const underBlock = untrack(
+		() =>
+			!!props.cell &&
+			stateGame.bars.some((bar) => bar.size > 1 && props.cell!.reel >= bar.reel && props.cell!.reel < bar.reel + bar.size),
+	);
 
 	/**
 	 * Is this a big win? The rarer faces (he pushes his sunglasses down, she winks)
@@ -83,23 +96,32 @@
 	// without flattening it. See game/timeScale.ts.
 	const fs = (ms: number) => ms / featureTimeScale();
 
-	const hit = new Tween(0.86, { duration: fs(220), easing: backOut });
-	const flash = new Tween(0.5, { duration: fs(300), easing: cubicOut });
+	// 12-22: the hit is the shared card beat (game/cardBeat.ts): crouch, spring, two smaller hops, rest. Read once at the
+	// start: the lit count changes as other reels' volleys take over, and the amplitude must not change mid-spring.
+	const amount = beatAmount(stateGame.winningCells.length) * Math.min(1.1, untrack(() => motion.hitScale));
+	const beat = $derived(cardBeat(elapsed, amount));
+	const flash = new Tween(0, { duration: fs(300), easing: cubicOut });
 
-	// A short outward burst of sparks on the hit. Six is enough to read as a
-	// burst at 132px without turning the cell into confetti; they are laid out on
-	// a fixed ring so two adjacent winning cells do not produce the same pattern
-	// twice by chance.
-	const SPARKS = 6;
-	// Motes: soft lights that rise out of the cell and fade. They replaced a
-	// burst of four-point stars flung outward — Hot Miami's neon sparkle.
-	const motes = Array.from({ length: SPARKS }, (_, i) => ({
-		x: ((i + 0.5) / SPARKS - 0.5) * 0.8 + (Math.random() - 0.5) * 0.08,
-		y: 0.25 + Math.random() * 0.2,
-		rise: 0.45 + Math.random() * 0.25,
-		size: 0.1 + Math.random() * 0.07,
-	}));
-	const spark = new Tween(0, { duration: fs(820), easing: cubicOut });
+	// 12-22: the painted sunburst behind the card and the painted gold frame on it (art/2026-12-22-living-cards) replace the
+	// code-drawn corner brackets and the six rising glow motes. The burst opens with the spring, turns a few degrees and is
+	// gone before the second hop; the frame rides on the card and stays until the hold ends. Nothing else flies about.
+	const BURST_MS = 560;
+	const burst = $derived.by(() => {
+		const u = (elapsed - 90) / BURST_MS;
+		if (u <= 0 || u >= 1) return { size: 1, alpha: 0, turn: 0 };
+		const open = 1 - (1 - Math.min(1, u / 0.35)) ** 3;
+		return { size: 1.15 + 0.75 * open * Math.min(1, amount), alpha: u < 0.45 ? 1 : 1 - (u - 0.45) / 0.55, turn: 0.1 * u };
+	});
+	// drawn by WinBursts.svelte, under every paying card
+	$effect(() => {
+		if (!props.cell || underBlock) return;
+		const id = burstId(props.cell);
+		winBursts.cells[id] = burst;
+		return () => {
+			delete winBursts.cells[id];
+		};
+	});
+	const frameAlpha = $derived(Math.min(1, elapsed / 80));
 
 	// How long a winning cell stays lit before it reports done.
 	//
@@ -133,11 +155,6 @@
 
 
 	onMount(() => {
-		// own phase for the cell wash — pulsing every winning cell in sync reads
-		// as one object breathing, not five
-		const phase = Math.random() * Math.PI * 2;
-		const rate = 225 * (0.9 + Math.random() * 0.2);
-
 		// requestAnimationFrame, not the 32ms interval this used to run on. The
 		// whole animation is 480ms, so 32ms steps gave it fifteen frames — enough
 		// for a slow breathe, not enough for a struck beat like the boombox's or
@@ -150,7 +167,6 @@
 		let raf = 0;
 		const tick = (now: number) => {
 			elapsed = (now - started) * featureTimeScale();
-			pulse = 0.5 + 0.5 * Math.sin(now / rate + phase);
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -168,15 +184,11 @@
 		// point: it lifts the winning cell out of the grid.
 		// 1.45 / 1.18 were Hot Miami's cartoon pop, and a winning symbol grew over
 		// its neighbours. Same values as Deadwood Express since 2026-09-27.
-		const overshoot = 1 + (1.16 - 1) * motion.hitScale;
-		const settled = 1 + (1.07 - 1) * motion.hitScale;
-		hit.set(overshoot, { duration: fs(200), easing: backOut });
-		flash.set(0, { duration: fs(320), easing: cubicOut });
-		spark.set(1, { duration: fs(820), easing: cubicOut });
-		const settle = setTimeout(
-			() => hit.set(settled, { duration: fs(240), easing: cubicOut }),
-			fs(200),
-		);
+		// 12-22: superseded by the card beat; the flash now fires as the card reaches the top of its spring.
+		const settle = setTimeout(() => {
+			flash.set(0.5, { duration: 0 });
+			flash.set(0, { duration: fs(260), easing: cubicOut });
+		}, fs(CARD_BEAT_PEAK_MS - 60));
 
 		const done = setTimeout(() => props.oncomplete?.(), WIN_HOLD_MS / featureTimeScale());
 
@@ -192,54 +204,34 @@
 		};
 	});
 
-	// The winning cell is marked with a RECTANGLE on the cell's own footprint, not
-	// the round glow this inherited from the sibling game. Two reasons, and the
-	// second is the whole point of this game:
-	//
-	//  - a circle on a square grid says "this symbol", never "this position";
-	//  - Neon Frames pay by POSITION. Which cells a line runs through is the thing
-	//    the player is reading, because a Frame only multiplies when the line goes
-	//    through its cell. A marker shaped like the cell answers that at a glance.
-	//
-	// It also rhymes with the Neon Frame, which is the same rectangle — so a
-	// winning cell that carries a Frame shows the two nested, which is exactly the
-	// moment worth noticing. They are kept apart by colour rather than by shape:
-	// the Frame is a heavy gold plate, so this is a pale gold keyline — brighter
-	// and thinner than the Frame, which is what keeps the two apart now that the
-	// game has one hue family. It was cyan-white against the old magenta glow.
-	const MARK = 0xf2e0a8;
-	const WHITE = 0xffffff;
-
-	// Inset from the 118 cell pitch so two adjacent winning cells read as two
-	// marks rather than one welded block.
-	const HALF = SYMBOL_SIZE * 0.455;
-	// Corner brackets rather than a closed box: a full outline at this weight
-	// starts to look like a second Neon Frame, and the brackets keep the symbol's
-	// own silhouette readable at 132px.
-	const ARM = SYMBOL_SIZE * 0.2;
-
 	const winCard = $derived(cardKey(props.symbolName, true));
-
-	const corners = [
-		[-1, -1],
-		[1, -1],
-		[1, 1],
-		[-1, 1],
-	] as const;
+	// The WILD card is bigger than its cell (1.08 against a person's 0.94), so its frame is too: at the person's size it lay
+	// inside the card and cut the word WILD in half (film 12-22).
+	const cardFit = $derived(props.symbolInfo.sizeRatios.width / CARD_SHARE);
+	// A letter or the Scatter plays on a card that stays put, so its frame stays put; a painted card IS the symbol and
+	// takes its frame along.
+	const mark = $derived(
+		winCard
+			? { x: 0, y: 0, w: 1, h: 1, rotation: 0 }
+			: {
+					x: frame.dx,
+					y: frame.dy + beat.dy,
+					w: cardFit * beat.scaleX * frame.scaleX,
+					h: cardFit * beat.scaleY * frame.scaleY,
+					rotation: frame.rotation,
+				},
+	);
 </script>
 
 <!--
   Programmatic win animation. Two layers with different jobs:
 
-    the CELL   wash, corner brackets, spark burst — identical for every symbol,
-               because it marks a position and Neon Frames pay by position
+    the CELL   painted burst, lit card and gold frame, the same for every symbol
     the SYMBOL its own motion from game/symbolWinMotion.ts — different for all
                twelve, because that is what got the game rejected
 
-  Uses the existing symbol PNGs and the existing fx sprites. No new art, no
-  Spine skeletons.
 -->
-<Container x={props.x} y={props.y}>
+<Container x={props.x} y={props.y} visible={!underBlock}>
 	<!-- 12-17 (C7, A21): the cell lights as its painted card, brighter (game/symbolCards.ts), BEHIND the symbol. The
 	     code-drawn wash this replaced was a rounded rectangle; the person and WILD cards are opaque and cover the cell. -->
 	{#if winCard}
@@ -267,10 +259,10 @@
 	{/each}
 
 	<Container
-		scale={{ x: hit.current * frame.scaleX, y: hit.current * frame.scaleY }}
+		scale={{ x: beat.scaleX * frame.scaleX, y: beat.scaleY * frame.scaleY }}
 		rotation={frame.rotation}
 		x={frame.dx * SYMBOL_SIZE}
-		y={frame.dy * SYMBOL_SIZE}
+		y={(frame.dy + beat.dy) * SYMBOL_SIZE}
 	>
 		<!--
 			The art itself. SymbolArt draws the flat sprite for most symbols and the
@@ -344,53 +336,15 @@
 		/>
 	{/each}
 
-	<!-- motes rising out of the cell on the hit -->
-	{#if spark.current < 1}
-		{#each motes as mote, i (i)}
-			<Sprite
-				anchor={0.5}
-				key="fxGlow"
-				x={mote.x * SYMBOL_SIZE}
-				y={(mote.y - mote.rise * spark.current) * SYMBOL_SIZE}
-				width={SYMBOL_SIZE * mote.size * (1 + 0.6 * spark.current)}
-				height={SYMBOL_SIZE * mote.size * (1 + 0.6 * spark.current)}
-				tint={0xf3ecd9}
-				alpha={0.8 * Math.sin(Math.PI * spark.current)}
-				blendMode="add"
-			/>
-		{/each}
-	{/if}
-	<!--
-		Corner brackets, IN FRONT of the symbol.
-
-		This is not a style choice. The bracket box is 107px across and the symbol
-		sprite is drawn at up to the full 118px cell, so a marker behind the sprite
-		is completely covered by it — mounted, drawn, and invisible. The round glow
-		this replaced got away with sitting behind because its 127px diameter
-		reached past the symbol's edge; a marker inset inside the cell cannot.
-		Verified by drawing it in a sentinel colour that appears nowhere else in the
-		game and counting pixels: zero behind the sprite, visible in front.
-	-->
-	<Graphics
-		draw={(g) => {
-			g.clear();
-			// Pixi 8 API. `lineStyle` is the v7 call and only sets state — in v8 a
-			// path is not rendered until `stroke()` is called, so the v7 form draws
-			// nothing at all. That is not a style detail: it is why this marker was
-			// invisible even once it was mounted, in front, and held on screen.
-			const bracket = (width: number, color: number, alpha: number) => {
-				for (const [sx, sy] of corners) {
-					const cx = sx * HALF;
-					const cy = sy * HALF;
-					g.moveTo(cx - sx * ARM, cy);
-					g.lineTo(cx, cy);
-					g.lineTo(cx, cy - sy * ARM);
-				}
-				g.stroke({ width, color, alpha });
-			};
-			bracket(4, MARK, 0.55 + 0.45 * pulse);
-			// white core, so the bracket keeps its edge against a bright symbol
-			bracket(1.5, WHITE, 0.3 + 0.5 * pulse);
-		}}
+	<!-- The painted gold frame, on the card and moving with it: which cell is paying, as long as it is paying. -->
+	<Sprite
+		anchor={0.5}
+		key="tlWinFrame"
+		x={mark.x * SYMBOL_SIZE}
+		y={mark.y * SYMBOL_SIZE}
+		width={SYMBOL_SIZE * mark.w}
+		height={SYMBOL_SIZE * mark.h}
+		rotation={mark.rotation}
+		alpha={frameAlpha}
 	/>
 </Container>

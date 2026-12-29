@@ -18,12 +18,17 @@
 	 *   twinkle  a big star pulses
 	 *   rise     steam / smoke: staggered copies drift up, swell and fade
 	 *   bubbles  bubbles rise from a point, grow and pop out
-	 *   flutter  the pennant waves from its bracket
+	 *   flutter  the pennant waves from its bracket: a mesh, the wave runs out along the cloth and grows toward the tip
+	 *   trunk    a palm trunk leans with the wind, its foot stays put (`swing` with `fronds` is its crown: it rides on the
+	 *            trunk's top and every frond bends on its own)
+	 *   shade    the shadow of a cloud passing over the ground; with `light`, a pool of light instead (the night game)
+	 *   bunting  a rope of pennants between two points: the rope sways, every pennant flaps in its turn
+	 *   crowd    the stand: heads bob in a slow wave, then a cheer
 	 *   perch    the raven bobs and now and then turns round
 	 *   dust     motes / star specks rising slowly through the side bands
 	 *   meteor   a shooting star every 8–15 s
 	 */
-	import { Container, Sprite, Texture } from 'pixi.js';
+	import { Container, MeshPlane, Sprite, Texture } from 'pixi.js';
 	import { getContextApp, getContextParent } from 'pixi-svelte';
 	import { onMount, untrack } from 'svelte';
 
@@ -73,15 +78,30 @@
 		zone?: number[];
 		/** fly: seconds per wing beat */
 		flap?: number;
+		/** swing: degrees the tips of the fronds bend, each frond in its own time (a palm crown, drawn as a mesh) */
+		fronds?: number;
+		/** trunk / fronds: plate px the top of the trunk leans over */
+		lean?: number;
+		/** bunting: the ends of the rope and how far it hangs down between them, plate px */
+		from?: number[];
+		to?: number[];
+		sag?: number;
+		/** swing with fronds: squashed to this height and laid on the ground as a shadow */
+		shadow?: number;
+		/** shade: a pool of light instead of a shadow, going to and fro */
+		light?: boolean;
+		/** shade: width and height, plate px */
+		size?: number[];
 		/** crowd: seconds a cheer lasts */
 		hold?: number | number[];
 	};
 	// under: drawn below the cast-band wash (the backdrop behind the cast is
 	// knocked back with the plate). fx: mirrored.
+	// tint: the day's object in the night's light.
 	// maxCrop: left out when the cover fit crops more than this (plate px) off
 	// its side — a narrow (4:3) screen, where the object would sit cut at the
 	// edge or behind the logo.
-	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; under?: boolean; fx?: boolean; maxCrop?: number; motion?: Motion };
+	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; under?: boolean; fx?: boolean; maxCrop?: number; tint?: number; motion?: Motion };
 	// wash: the cast-band wash colour (default paper)
 	type Scene = { base: string; edgeAnchor?: boolean; wash?: number; layers: Layer[] };
 	const SCENES = layout as unknown as Record<SceneName, Scene>;
@@ -102,6 +122,33 @@
 		Array.isArray(v) ? [v[0], v[1] ?? v[0]] : [v ?? fallback, v ?? fallback];
 
 	type Actor = (t: number, dt: number) => void;
+
+	// one wind for everything that hangs in it (12-25, sixth-review lesson from Tunnel Teller "the background is too
+	// static": the palm, its trunk and the flags used to rock a couple of degrees about a point): gusts of 4-9 s
+	const gust = (t: number) => 0.72 + 0.28 * Math.sin(t * 0.71) + 0.16 * Math.sin(t * 1.53 + 1);
+	const leanAt = (t: number) => (0.35 + 0.65 * Math.sin(t * 1.15)) * gust(t);
+
+	/** a picture as a grid whose points can be moved; `bend` gets each point (px of the picture, from its anchor) */
+	const cloth = (texture: Texture, ax: number, ay: number, nx: number, ny: number) => {
+		const mesh = new MeshPlane({ texture, verticesX: nx, verticesY: ny });
+		const w = texture.width;
+		const h = texture.height;
+		mesh.pivot.set(ax * w, ay * h);
+		const buffer = mesh.geometry.getAttribute('aPosition').buffer;
+		const rest = Float32Array.from(buffer.data as Float32Array);
+		const bend = (move: (x: number, y: number, out: { x: number; y: number }) => void) => {
+			const now = buffer.data as Float32Array;
+			const out = { x: 0, y: 0 };
+			for (let i = 0; i < rest.length; i += 2) {
+				out.x = out.y = 0;
+				move(rest[i] - ax * w, rest[i + 1] - ay * h, out);
+				now[i] = rest[i] + out.x;
+				now[i + 1] = rest[i + 1] + out.y;
+			}
+			buffer.update();
+		};
+		return { mesh, bend, w, h };
+	};
 
 	// the cast-band wash: over the plate, under every object layer.
 	//
@@ -404,6 +451,95 @@
 				return;
 			}
 
+			// the shadow of a cloud, sliding over the ground the way the clouds go
+			if (kind === 'shade' && m?.zone && m.size) {
+				const node = sprite('fxGlow');
+				node.tint = m.tint ?? (m.light ? 0xfff0c0 : 0x5b6f9a);
+				node.blendMode = m.light ? 'add' : 'multiply';
+				node.width = m.size[0];
+				node.height = m.size[1];
+				host.addChild(node);
+				const [z0, z1] = m.zone;
+				const speed = range(m.speed, 40)[0];
+				const top = range(m.alpha, 0.4)[0];
+				if (m.light) {
+					// a lamp turned to and fro over the sand
+					const beat = m.period ?? 8;
+					node.alpha = top;
+					actors.push((t) => {
+						const a = (t / beat + (m.phase ?? 0)) * TAU;
+						node.position.set(lerp(z0, z1, 0.5 - 0.5 * Math.cos(a)), (layer.y ?? 0) + (m.amp ?? 0) * Math.sin(a * 0.5));
+					});
+					return;
+				}
+				actors.push((t) => {
+					const x = z0 + frac(((layer.x ?? 0) - z0 + speed * t) / (z1 - z0)) * (z1 - z0);
+					node.position.set(x, layer.y ?? 0);
+					node.alpha = top * Math.max(0, Math.min(1, (x - z0) / 200, (z1 - x) / 200));
+				});
+				return;
+			}
+
+			if (kind === 'bunting' && m?.keys && m.from && m.to) {
+				const [ax0, ay0] = m.from;
+				const [bx, by] = m.to;
+				const n = m.count ?? 7;
+				const sag = m.sag ?? 40;
+				const ps = range(m.s, 0.4)[0];
+				const beat = m.period ?? 1.1;
+				const box = new Container();
+				host.addChild(box);
+				// the rope: one thin piece of the painted flag pole from knot to knot
+				const ropeTex = tex('tlSceneMgPole')!;
+				const ropes = Array.from({ length: n + 1 }, () => {
+					const r = new Sprite(ropeTex);
+					r.anchor.set(0.5, 0);
+					box.addChild(r);
+					return r;
+				});
+				const flags = Array.from({ length: n }, (_, i) => {
+					const c = cloth(tex(m.keys![i % m.keys!.length])!, 0, 0.5, 9, 3);
+					c.mesh.scale.set(ps * 0.92, ps);
+					if (m.tint !== undefined) c.mesh.tint = m.tint;
+					box.addChild(c.mesh);
+					return c;
+				});
+				if (m.tint !== undefined) for (const r of ropes) r.tint = m.tint;
+				const at = (k: number, t: number) => {
+					const u = k / (n + 1);
+					const hang = 4 * u * (1 - u);
+					return {
+						x: lerp(ax0, bx, u) + hang * 5 * leanAt(t - u * 0.5),
+						y: lerp(ay0, by, u) + hang * (sag + 5 * Math.sin(t * 1.3 + u * 3)),
+					};
+				};
+				actors.push((t) => {
+					let from = at(0, t);
+					for (let k = 1; k <= n + 1; k++) {
+						const to = at(k, t);
+						const r = ropes[k - 1];
+						const len = Math.hypot(to.x - from.x, to.y - from.y);
+						r.position.set(from.x, from.y);
+						r.rotation = Math.atan2(to.y - from.y, to.x - from.x) - Math.PI / 2;
+						r.scale.set(0.28, (len + 1) / ropeTex.height);
+						if (k <= n) {
+							const g = gust(t - k * 0.13);
+							const a = (t / beat) * TAU - k * 0.9;
+							const { mesh, bend, w: tw, h: th } = flags[k - 1];
+							mesh.position.set(to.x, to.y);
+							// hangs down, lifted by the wind
+							mesh.rotation = Math.PI / 2 - (0.24 * g + 0.17 * g * Math.sin(a));
+							bend((x, _y, o) => {
+								const q = x / tw;
+								o.y = 0.17 * th * q * g * Math.sin(TAU * 0.8 * q - a * 1.6);
+							});
+						}
+						from = to;
+					}
+				});
+				return;
+			}
+
 			// ── single objects ──────────────────────────────────────────────
 			const ax = layer.ax ?? 0.5;
 			const ay = layer.ay ?? 0.5;
@@ -412,8 +548,11 @@
 			holder.label = layer.key;
 			holder.position.set(shiftX(layer.x ?? 0), layer.y ?? 0);
 			host.addChild(holder);
-			const node = sprite(layer.key, ax, ay);
+			// (keyName: a layer whose own key is no picture, so the opening card leaves it out)
+			const pic = m?.keyName ?? layer.key;
+			const node = sprite(pic, ax, ay);
 			node.scale.set(layer.fx ? -s : s, s);
+			if (layer.tint !== undefined) node.tint = layer.tint;
 
 			const period = m?.period ?? 2;
 			const w = TAU / period;
@@ -435,6 +574,63 @@
 						puff.alpha = top * Math.sin(Math.PI * p) ** 1.3;
 					}
 				});
+				return;
+			}
+
+			if (kind === 'trunk' || kind === 'flutter' || (kind === 'swing' && m?.fronds)) {
+				node.destroy();
+				const long = kind === 'flutter';
+				const { mesh, bend, w: tw, h: th } = cloth(tex(pic)!, ax, ay, long ? 13 : kind === 'trunk' ? 3 : 17, long ? 4 : kind === 'trunk' ? 9 : 14);
+				mesh.scale.set(layer.fx ? -s : s, s * (m?.shadow ?? 1));
+				if (layer.tint !== undefined) mesh.tint = layer.tint;
+				if (m?.shadow) {
+					// what a palm out of the picture throws on the sand: its shape only, so black, thinly
+					mesh.tint = 0x000000;
+					mesh.alpha = range(m.alpha, 0.26)[0];
+				}
+				holder.addChild(mesh);
+				const lean = m?.lean ?? 0;
+				if (kind === 'trunk') {
+					// held at the foot: the further up, the more it leans (the crown reads the same lean)
+					actors.push((t) => {
+						const l = (lean * leanAt(t)) / s;
+						bend((_, y, o) => {
+							o.x = l * (-y / th) ** 1.6;
+						});
+					});
+				} else if (kind === 'flutter') {
+					const amp = (m?.amp ?? 0.16) * th;
+					actors.push((t) => {
+						const g = gust(t);
+						const a = w * t + ph;
+						bend((x, _y, o) => {
+							const u = Math.max(0, x / tw);
+							const k = u ** 0.8 * g;
+							o.y = amp * k * Math.sin(TAU * 1.15 * u - a) + amp * 0.35 * u * Math.sin(a * 0.43 + 1);
+							o.x = -0.05 * tw * k * (1 + Math.cos(TAU * 1.15 * u - a)) * u;
+						});
+					});
+				} else {
+					const amp = (m?.amp ?? 2) * DEG;
+					const tip = (m?.fronds ?? 6) * DEG;
+					const x0 = holder.position.x;
+					const reach = Math.hypot(tw, th) * 0.5;
+					actors.push((t) => {
+						const g = gust(t);
+						holder.position.x = x0 + lean * leanAt(t);
+						const turn = amp * Math.sin(w * t + ph);
+						bend((x, y, o) => {
+							const r = Math.hypot(x, y) / reach;
+							const th0 = Math.atan2(y, x);
+							// whole turns of the angle only, so the picture closes on itself
+							const d = turn + tip * g * r ** 1.5 * (Math.sin(w * 1.6 * t + 2 * th0) + 0.45 * Math.sin(w * 2.7 * t + 5 * th0 + 2));
+							const c = Math.cos(d) - 1;
+							const q = Math.sin(d);
+							o.x = x * c - y * q;
+							o.y = x * q + y * c;
+						});
+					});
+				}
 				return;
 			}
 
@@ -486,12 +682,6 @@
 					holder.rotation = 8 * DEG * Math.sin(a * 0.5);
 					node.alpha = 0.75 + 0.25 * Math.sin(a + 0.7);
 				});
-			} else if (kind === 'flutter') {
-				actors.push((t) => {
-					const a = w * t + ph;
-					holder.skew.y = 0.05 * Math.sin(a);
-					holder.scale.set(1 + 0.035 * Math.sin(a * 2 + 1), 1 + 0.015 * Math.sin(a + 2));
-				});
 			} else if (kind === 'drift') {
 				// clouds: wrap across the zone, fading at its ends (behind the
 				// board or past the screen edge, so the fade is rarely seen)
@@ -500,10 +690,12 @@
 				const speed = range(m?.speed, 10)[0];
 				const x0 = shiftX(layer.x ?? 0);
 				const bob = m?.amp ?? 4;
+				const full = range(m?.alpha, 1)[0];
+				if (m?.tint !== undefined) node.tint = m.tint;
 				actors.push((t) => {
 					const x = z[0] + frac((x0 - z[0] + speed * t) / span) * span;
 					holder.position.set(x, (layer.y ?? 0) + bob * Math.sin(w * t + ph));
-					holder.alpha = Math.max(0, Math.min(1, (x - z[0]) / 140, (z[1] - x) / 140));
+					holder.alpha = full * Math.max(0, Math.min(1, (x - z[0]) / 140, (z[1] - x) / 140));
 				});
 			} else if (kind === 'crowd') {
 				// the stand: arms down, then a cheer (arms up, a little bounce)
@@ -515,6 +707,11 @@
 				let next = 3 + hash(seed) * 4;
 				let from = -10;
 				let until = -10;
+				holder.removeChild(node);
+				node.destroy();
+				const { mesh, bend, w: tw, h: th } = cloth(down ?? tex(layer.key)!, ax, ay, 28, 3);
+				mesh.scale.set(layer.fx ? -s : s, s);
+				holder.addChild(mesh);
 				actors.push((t) => {
 					if (t >= next) {
 						n += 1;
@@ -523,8 +720,17 @@
 						next = until + lerp(e0, e1, hash(seed + n * 1.1));
 					}
 					const on = t < until;
-					node.texture = (on ? up : down) ?? node.texture;
-					node.y = on ? -5 * Math.abs(Math.sin((t - from) * 7)) : 0;
+					const now = on ? up : down;
+					if (now && mesh.texture !== now) mesh.texture = now;
+					mesh.y = on ? -5 * Math.abs(Math.sin((t - from) * 7)) : 0;
+					// their feet stay behind the rail, the heads go up and lean over one after another
+					const big = on ? 1.5 : 1;
+					bend((x, y, o) => {
+						const u = x / tw;
+						const up1 = Math.max(0, Math.min(1, 0.6 - (y + ay * th - th / 2) / th));
+						o.y = -big * up1 * 9 * (0.5 + 0.5 * Math.sin(t * 2.6 - u * 21));
+						o.x = big * up1 * 6 * Math.sin(t * 1.7 - u * 9 + 1);
+					});
 				});
 			} else if (kind === 'halo') {
 				// a lamp's light: an additive glow, breathing

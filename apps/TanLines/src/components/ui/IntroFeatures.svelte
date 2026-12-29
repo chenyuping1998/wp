@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { stateUrlDerived } from 'state-shared';
+	import { stateModal, stateUrlDerived } from 'state-shared';
 	import { stateLayout } from '../../game/stateLayout';
 	import { stateApp } from '../../game/stateApp';
 	import { zIndex } from 'constants-shared/zIndex';
@@ -79,10 +79,7 @@
 	};
 	const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name as keyof typeof vars]) : m));
 
-	// Four of five. A judgement, not a computed figure: a 25,000× cap (math
-	// tan_lines v1, 12-16) on a 6×6 board with an SD of about 26 in base play.
-	const VOLATILITY = 4;
-	const VOLATILITY_MAX = 5;
+	// No volatility meter (Stone 2026-12-21, house-rules D11): the row under the logo is gone.
 
 	type Icon = { key: string; size?: 'sm' | 'lg' };
 	type Panel = { icons: Icon[]; arrow?: boolean; plate?: string; title: string; body: string };
@@ -213,14 +210,28 @@
 		void tick().then(fitTitles);
 	});
 
-	// This card is the ONLY opening screen. The pixi loading screen still runs
-	// underneath it — it is what actually loads the assets — but the tap is
-	// refused until loading has finished. After the timeout the tap is allowed
-	// through regardless (a failed authenticate must not leave a card that
-	// cannot be dismissed); whatever is behind it can then show its own error.
-	const LOAD_TIMEOUT_MS = 12_000;
-	let timedOut = $state(false);
-	const ready = $derived(stateApp.loaded || timedOut);
+	// This card is the ONLY opening screen. The pixi loading screen still runs underneath it (it is what actually loads
+	// the assets) but the tap is refused until loading has finished: the board does not exist before that. Until 12-25
+	// the tap was let through after 12 s whatever had arrived, and a first visit on a slow line looked at a black screen
+	// (seen on the platform with v12 and v13). When nothing at all arrives for STALL_MS (a dead line) the card says so
+	// and offers to load again; if the line comes back the notice goes and the loading runs on. A sign-in that fails or
+	// that nobody answers reports itself (Authenticate.svelte). Any such notice lies over this card (z-index below).
+	const STALL_MS = 20_000;
+	const ready = $derived(stateApp.loaded);
+	const pct = $derived(stateApp.assetsTotal ? Math.min(99, Math.floor((stateApp.assetsDone / stateApp.assetsTotal) * 100)) : 0);
+	let told = false;
+	$effect(() => {
+		void stateApp.assetsDone;
+		if (told) untrack(() => stateModal.modal?.name === 'error' && (stateModal.modal = null));
+		told = false;
+		if (!stateApp.assetsTotal || ready) return;
+		const bail = setTimeout(() => {
+			if (stateModal.modal) return;
+			told = true;
+			stateModal.modal = { name: 'error', error: new Error('the pictures stopped arriving. Check your connection and reload the page.') };
+		}, STALL_MS);
+		return () => clearTimeout(bail);
+	});
 
 	const dismiss = () => {
 		show = false;
@@ -228,7 +239,7 @@
 	};
 
 	const close = () => {
-		if (!show || !ready) return;
+		if (!show || !ready || stateModal.modal?.name === 'error') return;
 		// This tap hands the player straight to the board: it is also the user
 		// gesture the audio autoplay policy needs, and the assets are in.
 		stateLayout.showLoadingScreen = false;
@@ -255,11 +266,7 @@
 		}
 		portrait = window.innerHeight > window.innerWidth;
 		const id = setTimeout(() => (armed = true), 420);
-		const bail = setTimeout(() => (timedOut = true), LOAD_TIMEOUT_MS);
-		return () => {
-			clearTimeout(id);
-			clearTimeout(bail);
-		};
+		return () => clearTimeout(id);
 	});
 </script>
 
@@ -270,7 +277,7 @@
 	<div
 		class="wa-intro"
 		class:armed
-		style:z-index={zIndex.modal + 20}
+		style:z-index={stateModal.modal?.name === 'error' ? zIndex.modal - 1 : zIndex.modal + 20}
 		style:--frame={`url("${src('waPanel')}")`}
 		style:padding-bottom={studioReserve ? `${studioReserve}px` : undefined}
 		onclick={() => armed && ready && close()}
@@ -312,18 +319,6 @@
 		<div class="wa-stage" class:portrait class:compact bind:this={stage} style:transform={fit < 1 ? `scale(${fit})` : undefined}>
 			<img class="wa-logo" src={src('waLogo')} alt="TAN LINES" />
 
-			<div class="wa-vol">
-				<span class="wa-vol-label">{tx('introVolatility', 'VOLATILITY')}</span>
-				<span class="wa-bolts" aria-label={`Volatility ${VOLATILITY} of ${VOLATILITY_MAX}`}>
-					{#each Array(VOLATILITY_MAX) as _, i (i)}
-						<!-- drawn, not typed: a ⚡ glyph renders as a colour emoji -->
-						<svg class="wa-bolt" class:lit={i < VOLATILITY} viewBox="0 0 24 40" aria-hidden="true">
-							<path d="M14.6 0 3 22.4h6.9L7.4 40 21 16.2h-7.4L14.6 0Z" />
-						</svg>
-					{/each}
-				</span>
-			</div>
-
 			<div class="wa-panels">
 				{#each panels as panel, i (i)}
 					<section class="wa-panel" style:--delay={`${i * 90}ms`}>
@@ -359,7 +354,7 @@
 					{tx('introPaylines', `${lineCount} ${T.paylinesUpper}`, { lines: lineCount })} &nbsp;/&nbsp; {tx('introMaxWin', `MAX WIN ${maxWin}×`, { max: maxWin })}
 				</p>
 				<p class="wa-cta" class:waiting={!ready} dir="auto">
-					{ready ? tx('introTap', 'TAP TO CONTINUE') : tx('introLoading', 'LOADING…')}
+					{ready ? tx('introTap', 'TAP TO CONTINUE') : pct ? tx('loadProgress', `LOADING ${pct}%`, { pct }) : tx('introLoading', 'LOADING…')}
 				</p>
 			</div>
 		</div>
@@ -545,7 +540,6 @@
 	   full text is one tap away in the rules), plus the lines and max win and
 	   TAP TO CONTINUE. Logo and volatility step aside too. */
 	.wa-stage.compact :global(.wa-logo),
-	.wa-stage.compact .wa-vol,
 	.wa-stage.compact .wa-panel p {
 		display: none;
 	}
@@ -582,49 +576,6 @@
 
 	.wa-stage.portrait .wa-logo {
 		width: min(80vw, 22rem);
-	}
-
-	.wa-vol {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both 0.06s;
-	}
-
-	.wa-vol-label {
-		font-family: var(--hm-title-font, var(--gb-display-font, sans-serif));
-		font-size: clamp(0.72rem, 1.4vw, 0.95rem);
-		font-weight: 700;
-		letter-spacing: 0.2em;
-		color: var(--capo-ink);
-	}
-
-	.wa-bolts {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.22rem;
-		line-height: 1;
-	}
-
-	.wa-bolt {
-		height: clamp(1rem, 2vw, 1.35rem);
-		width: auto;
-		display: block;
-		overflow: visible;
-	}
-
-	/* unlit: hollow, in the ink; lit: ochre with the ink keyline */
-	.wa-bolt path {
-		fill: transparent;
-		stroke: rgba(var(--capo-ink-rgb), 0.45);
-		stroke-width: 1.8;
-		stroke-linejoin: round;
-	}
-
-	.wa-bolt.lit path {
-		fill: var(--capo-gold);
-		stroke: var(--capo-ink);
-		stroke-width: 2;
 	}
 
 	.wa-panels {

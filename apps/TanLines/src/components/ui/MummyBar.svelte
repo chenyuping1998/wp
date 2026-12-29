@@ -409,7 +409,9 @@
 	// the plate carries an ON tile (as Fishnet's sign does), and pressing it still opens the feature menu, where the
 	// boost is turned off or swapped for the other one ──────────────────────────────────────────────────────────
 	const activation = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
-	const buyDisabled = $derived(!idle);
+	// what the region switches off (authenticate's jurisdiction block): the control stays, dimmed, and does nothing
+	const region = $derived(stateConfig.jurisdiction);
+	const buyDisabled = $derived(!idle || region.disabledBuyFeature);
 	const pressBuy = () => {
 		if (buyDisabled) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
@@ -457,7 +459,7 @@
 
 	// ── autoplay: an inline rounds panel, started from the spin button ───────────────────────────────────────
 	const AUTO_OPTIONS: AutoSpinsText[] = [...AUTO_ROUNDS].filter((o) => o in AUTO_SPINS_TEXT_OPTION_MAP) as AutoSpinsText[];
-	const autoDisabled = $derived(stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
+	const autoDisabled = $derived(region.disabledAutoplay || stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
 	const pressAuto = () => {
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		if (autoRunning) {
@@ -507,7 +509,7 @@
 
 	// ── turbo (ButtonTurbo's rules: cycleTurbo; this game has one tier, uiTheme.turboTiers 1) ──────────────
 	const pressTurbo = () => {
-		if (stateBet.isSpaceHold) return;
+		if (stateBet.isSpaceHold || region.disabledTurbo) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		cycleTurbo();
 	};
@@ -940,6 +942,7 @@
 						{@const explainsShort = key === 'spin_disabled' && cannotAfford && explains && idle}
 						{@const dis = (key === 'spin_disabled' && !explainsShort) || key === 'stop_disabled'}
 						{@const press = () => {
+							if (stopping && region.disabledSlamstop) return;
 							if (autoPanel && idle) {
 								startAuto();
 								return;
@@ -1050,7 +1053,7 @@
 			>
 				<Graphics draw={(g: PixiGraphics) => hitDisc(g, G.AUTO.r + HIT_EXTRA, cutsFor(G.AUTO))} />
 				<Container scale={pressed === 'auto' ? 0.94 : 1}>
-					<!-- hover / press / the panel open: the lit drawing; a run is ON: the face sunk dark, as turbo's -->
+					<!-- hover / press / the panel open: the lit drawing; a run is ON: the sunflower face, as turbo's -->
 					{@const lit = !(autoDisabled && !autoRunning) && (hover === 'auto' || pressed === 'auto' || autoPanel)}
 					{@const f = discArt(BAR_KIT.round, G.AUTO.r).face}
 					<Container visible={!autoRunning}>
@@ -1059,7 +1062,7 @@
 					<Container visible={autoRunning}>
 						{@render disc(BAR_KIT.roundOn, BAR_KIT.roundOnLit, G.AUTO.r, lit)}
 					</Container>
-					{@render faceIcon(I.auto, f, 1)}
+					{@render faceIcon(autoRunning ? I.autoOn : I.auto, f, 1)}
 				</Container>
 			</Container>
 			<Container
@@ -1067,7 +1070,8 @@
 				x={TURBO.x}
 				y={TURBO.y}
 				eventMode="static"
-				cursor="pointer"
+				cursor={region.disabledTurbo ? 'default' : 'pointer'}
+				alpha={region.disabledTurbo ? 0.45 : 1}
 				onpointerover={over('turbo')}
 				onpointerout={() => {
 					out();
@@ -1092,7 +1096,7 @@
 					<Container visible={stateBet.isTurbo}>
 						{@render disc(BAR_KIT.roundOn, BAR_KIT.roundOnLit, TURBO.r, lit)}
 					</Container>
-					{@render faceIcon(I.turbo, f, 1)}
+					{@render faceIcon(stateBet.isTurbo ? I.turboOn : I.turbo, f, 1)}
 				</Container>
 			</Container>
 

@@ -94,6 +94,12 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 	const reelY = new Tween(defaultY);
 	const reelState = $state({
 		symbols: createReelSymbols(reelOptions.initialSymbols),
+		/**
+		 * What stands past the two ends of the strip (12-29). The pre-spin winds up first (backIn lifts the board about
+		 * half a cell) and the stop swings a cell low, then 0.22 of a cell high: all three showed bare board. Drawn by ReelStrip only; never part of the board, never lands.
+		 */
+		above: undefined as ReelSymbol | undefined,
+		below: undefined as ReelSymbol | undefined,
 		motion: 'stopped' as SpinningReelMotion,
 		spinType: 'normal' as SpinType,
 		anticipating: false,
@@ -112,8 +118,9 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 	// spin anyway. Same value as before for every caller - and it keeps creation
 	// free of any call into the caller's state.
 	let targetPaddingPosition = reelOptions.initialSymbols.length - 1;
-	let prevSymbols: ReelSymbol[] = createReelSymbols(reelOptions.initialSymbols);
-	let targetSymbols: ReelSymbol[] = createReelSymbols(reelOptions.initialSymbols);
+	// the very cells on show, so the first spin does not build the board again either (12-29)
+	let prevSymbols: ReelSymbol[] = [...reelState.symbols];
+	let targetSymbols: ReelSymbol[] = [...reelState.symbols];
 	let paddingRawReel: TRawSymbol[] = reelOptions.initialSymbols;
 	let onSpinFinishing: () => void = () => {};
 	let noStop = false;
@@ -146,6 +153,22 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 			return getPaddingRawSymbol({ paddingRawReel, index: targetIndex });
 		});
 
+	/** new cards past both ends of the strip (reelState.above / below) */
+	const placeBeyond = (raw: TRawSymbol[], position: number) => {
+		const at = (index: number) => raw[((index % raw.length) + raw.length) % raw.length];
+		const letters = _.range(raw.length)
+			.map((back) => at(position - 1 - back))
+			.filter((symbol) => /^L\d$/.test((symbol as { name?: string })?.name ?? ''));
+		const card = (rawSymbol: TRawSymbol | undefined, symbolIndex: number) => {
+			if (!rawSymbol) return undefined;
+			const symbol = createReelSymbol({ rawSymbol, symbolIndex });
+			symbol.symbolState = 'spin' as TSymbolState;
+			return symbol;
+		};
+		reelState.above = card(letters[0], -1);
+		reelState.below = card(letters[1], reelState.symbols.length);
+	};
+
 	const addPadding = async (paddingSizeValue: number) => {
 		const paddingRawSymbols = getPaddingRawSymbols({
 			paddingRawReel,
@@ -155,12 +178,19 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 		const paddingSymbols = createReelSymbols(paddingRawSymbols);
 		const symbolsForSpin: ReelSymbol[] = [...targetSymbols, ...paddingSymbols, ...prevSymbols];
 		symbolsForSpin.forEach((symbol, newSymbolIndex) => (symbol.symbolIndex = newSymbolIndex));
+		if (reelState.below) reelState.below.symbolIndex = symbolsForSpin.length;
 		reelState.symbols = [...symbolsForSpin];
 
 		const topY =
 			defaultY -
 			symbolsForSpin.length * reelOptions.symbolHeight +
 			getReelLength() * reelOptions.symbolHeight;
+		// 12-29 (Hairpin Heat review-1211): the strip and its new position land in ONE synchronous step. They were two
+		// awaited steps and Svelte flushes in between, with the new indices at the old reel Y: every cell on screen was
+		// torn down and built again for a cell that had not moved (36 cells, 34 ms at the press and 26 ms at the book).
+		// ReelStrip keys its cells by `id`, so what stays on screen now keeps its instance. The callers' placeY(topY)
+		// is kept for the await sequence.
+		reelY.set(topY, { duration: 0 });
 		return topY;
 	};
 
@@ -211,6 +241,7 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 		preSpinPaddingRawReel: TRawSymbol[];
 	}) => {
 		const randomStart = Math.floor(Math.random() * preSpinPaddingRawReel.length);
+		if (reelState.motion === 'stopped') placeBeyond(preSpinPaddingRawReel, randomStart);
 		prevSymbols = targetSymbols;
 		const targetRawSymbols = getPaddingRawSymbols({
 			paddingRawReel: preSpinPaddingRawReel,
@@ -319,6 +350,7 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 		// no longer "lands" — it used to fire the scatter counter sound on every
 		// stop. The shared engine does this swap inside removePaddingAndBounceBack.
 		reelState.symbols = [...targetSymbols];
+		if (reelState.below) reelState.below.symbolIndex = targetSymbols.length;
 		if (reelState.spinOptions().landOnImpact) updateAllReelSymbolState('land');
 		await removePaddingAndBounceBack();
 		reelState.motion = 'stopped';
@@ -404,6 +436,8 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 		targetPaddingPosition = prepareToSpinOptions.paddingPosition;
 		targetSymbols = createReelSymbols(prepareToSpinOptions.symbols);
 		paddingRawReel = prepareToSpinOptions.paddingReel;
+		// a plain letter, never a Scatter or a person: it shows for a tenth of a second and must not promise anything
+		placeBeyond(paddingRawReel, targetPaddingPosition);
 		onSpinFinishing = prepareToSpinOptions.onSpinFinishing;
 
 		const GET_PADDING_SIZE_MAP = {
@@ -450,6 +484,9 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 
 	const setSymbolsWithRawSymbols = (rawSymbols?: TRawSymbol[]) => {
 		const newSymbols = rawSymbols ? createReelSymbols(rawSymbols) : undefined;
+		// the same board with other cards (the WILD conversion): each cell keeps its instance and swaps its picture
+		if (newSymbols && newSymbols.length === reelState.symbols.length)
+			newSymbols.forEach((symbol, index) => (symbol.id = reelState.symbols[index].id));
 		setSymbolsWithReelSymbols(newSymbols);
 	};
 

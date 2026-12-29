@@ -196,11 +196,11 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		],
 		auto: [
 			'Auto Spin',
-			'The round button with the circular arrow and a play mark, right of Spin (on tall screens, the first button of the row, left of −). Opens a panel to choose how many rounds to play automatically, from {min} up to {max} or unlimited (∞); pick a number, then press {start} or Spin. While it runs, its face dims and Spin counts down the rounds left. Press Auto Spin or Spin again to stop.',
+			'The round button with the circular arrow and a play mark, right of Spin (on tall screens, the first button of the row, left of −). Opens a panel to choose how many rounds to play automatically, from {min} up to {max} or unlimited (∞); pick a number, then press {start} or Spin. While it runs, its face turns yellow and Spin counts down the rounds left. Press Auto Spin or Spin again to stop.',
 		],
 		turbo: [
 			'Turbo',
-			'The round button with the lightning bolt at the right end of the console (on tall screens, right of the + button). Press it to turn turbo on (its face sinks dark): shorter spins and win presentations. Press it again to turn it off.',
+			'The round button with the lightning bolt at the right end of the console (on tall screens, right of the + button). Press it to turn turbo on (its face turns yellow): shorter spins and win presentations. Press it again to turn it off.',
 		],
 	},
 	skipNote: 'While a big win is being counted up, tapping anywhere skips to the final amount.',
@@ -284,11 +284,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Autospin',
-				'Die runde Taste mit Kreispfeil und Abspielzeichen rechts neben Drehen (im Hochformat die erste Taste der Reihe, links von −). Öffnet ein Feld, in dem Sie wählen, wie viele Runden automatisch gespielt werden: von {min} bis {max} oder unbegrenzt (∞); Anzahl wählen, dann {start} oder Drehen drücken. Während des Laufs wird ihre Fläche gedämpft und Drehen zählt die restlichen Runden herunter. Autospin oder Drehen erneut drücken beendet ihn.',
+				'Die runde Taste mit Kreispfeil und Abspielzeichen rechts neben Drehen (im Hochformat die erste Taste der Reihe, links von −). Öffnet ein Feld, in dem Sie wählen, wie viele Runden automatisch gespielt werden: von {min} bis {max} oder unbegrenzt (∞); Anzahl wählen, dann {start} oder Drehen drücken. Während des Laufs ist ihre Fläche gelb und Drehen zählt die restlichen Runden herunter. Autospin oder Drehen erneut drücken beendet ihn.',
 			],
 			turbo: [
 				'Turbo',
-				'Die runde Taste mit dem Blitz am rechten Ende der Konsole (im Hochformat rechts neben +). Ein Druck schaltet Turbo ein (ihre Fläche wird dunkel): kürzere Drehungen und Gewinnanimationen. Ein weiterer Druck schaltet ihn aus.',
+				'Die runde Taste mit dem Blitz am rechten Ende der Konsole (im Hochformat rechts neben +). Ein Druck schaltet Turbo ein (ihre Fläche wird gelb): kürzere Drehungen und Gewinnanimationen. Ein weiterer Druck schaltet ihn aus.',
 			],
 		},
 		skipNote:
@@ -369,11 +369,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Giro automático',
-				'El botón redondo con la flecha circular y el signo de reproducir, a la derecha de Girar (en pantallas verticales, el primer botón de la fila, a la izquierda de −). Abre un panel para elegir cuántas rondas jugar automáticamente, de {min} a {max} o ilimitadas (∞); elige un número y pulsa {start} o Girar. Mientras funciona, su cara se atenúa y Girar cuenta las rondas que quedan. Pulsa Giro automático o Girar de nuevo para detenerlo.',
+				'El botón redondo con la flecha circular y el signo de reproducir, a la derecha de Girar (en pantallas verticales, el primer botón de la fila, a la izquierda de −). Abre un panel para elegir cuántas rondas jugar automáticamente, de {min} a {max} o ilimitadas (∞); elige un número y pulsa {start} o Girar. Mientras funciona, su cara se vuelve amarilla y Girar cuenta las rondas que quedan. Pulsa Giro automático o Girar de nuevo para detenerlo.',
 			],
 			turbo: [
 				'Turbo',
-				'El botón redondo con el rayo en el extremo derecho de la consola (en pantallas verticales, a la derecha de +). Púlsalo para activar el turbo (su cara se oscurece): giros y presentaciones de ganancias más cortos. Púlsalo de nuevo para desactivarlo.',
+				'El botón redondo con el rayo en el extremo derecho de la consola (en pantallas verticales, a la derecha de +). Púlsalo para activar el turbo (su cara se vuelve amarilla): giros y presentaciones de ganancias más cortos. Púlsalo de nuevo para desactivarlo.',
 			],
 		},
 		skipNote: 'Mientras se cuenta una gran ganancia, tocar en cualquier lugar salta al importe final.',
@@ -454,11 +454,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Jeu automatique',
-				'Le bouton rond à flèche circulaire et signe lecture, à droite de Lancer (sur écran vertical, le premier bouton de la rangée, à gauche de −). Ouvre un panneau pour choisir combien de parties jouer automatiquement, de {min} à {max} ou sans limite (∞) ; choisissez un nombre, puis appuyez sur {start} ou Lancer. Pendant la série, sa face s’assombrit et Lancer décompte les parties restantes. Appuyez de nouveau sur Jeu automatique ou Lancer pour l’arrêter.',
+				'Le bouton rond à flèche circulaire et signe lecture, à droite de Lancer (sur écran vertical, le premier bouton de la rangée, à gauche de −). Ouvre un panneau pour choisir combien de parties jouer automatiquement, de {min} à {max} ou sans limite (∞) ; choisissez un nombre, puis appuyez sur {start} ou Lancer. Pendant la série, sa face devient jaune et Lancer décompte les parties restantes. Appuyez de nouveau sur Jeu automatique ou Lancer pour l’arrêter.',
 			],
 			turbo: [
 				'Turbo',
-				'Le bouton rond à l’éclair à l’extrémité droite de la console (sur écran vertical, à droite de +). Un appui active le turbo (sa face s’assombrit) : tours et présentations des gains plus courts. Un nouvel appui le désactive.',
+				'Le bouton rond à l’éclair à l’extrémité droite de la console (sur écran vertical, à droite de +). Un appui active le turbo (sa face devient jaune) : tours et présentations des gains plus courts. Un nouvel appui le désactive.',
 			],
 		},
 		skipNote: 'Pendant le décompte d’un gros gain, toucher n’importe où passe directement au montant final.',
@@ -539,11 +539,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Giro automático',
-				'O botão redondo com a seta circular e o sinal de play, à direita de Girar (em telas verticais, o primeiro botão da fileira, à esquerda de −). Abre um painel para escolher quantas rodadas jogar automaticamente, de {min} a {max} ou ilimitadas (∞); escolha um número e toque em {start} ou Girar. Enquanto funciona, sua face escurece e Girar mostra a contagem regressiva das rodadas restantes. Toque em Giro automático ou Girar de novo para parar.',
+				'O botão redondo com a seta circular e o sinal de play, à direita de Girar (em telas verticais, o primeiro botão da fileira, à esquerda de −). Abre um painel para escolher quantas rodadas jogar automaticamente, de {min} a {max} ou ilimitadas (∞); escolha um número e toque em {start} ou Girar. Enquanto funciona, sua face fica amarela e Girar mostra a contagem regressiva das rodadas restantes. Toque em Giro automático ou Girar de novo para parar.',
 			],
 			turbo: [
 				'Turbo',
-				'O botão redondo com o raio na ponta direita do console (em telas verticais, à direita de +). Toque para ligar o turbo (sua face escurece): giros e apresentações de ganhos mais curtos. Toque de novo para desligar.',
+				'O botão redondo com o raio na ponta direita do console (em telas verticais, à direita de +). Toque para ligar o turbo (sua face fica amarela): giros e apresentações de ganhos mais curtos. Toque de novo para desligar.',
 			],
 		},
 		skipNote: 'Enquanto um grande ganho é contado, tocar em qualquer lugar pula para o valor final.',
@@ -624,11 +624,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Autospin',
-				'Okrągły przycisk z okrągłą strzałką i znakiem odtwarzania, na prawo od Zakręć (na ekranie pionowym pierwszy przycisk w rzędzie, na lewo od −). Otwiera panel wyboru liczby rund rozgrywanych automatycznie: od {min} do {max} lub bez limitu (∞); wybierz liczbę, potem naciśnij {start} lub Zakręć. W trakcie jego tarcza jest przygaszona, a Zakręć odlicza pozostałe rundy. Naciśnij Autospin lub Zakręć ponownie, aby zatrzymać.',
+				'Okrągły przycisk z okrągłą strzałką i znakiem odtwarzania, na prawo od Zakręć (na ekranie pionowym pierwszy przycisk w rzędzie, na lewo od −). Otwiera panel wyboru liczby rund rozgrywanych automatycznie: od {min} do {max} lub bez limitu (∞); wybierz liczbę, potem naciśnij {start} lub Zakręć. W trakcie jego tarcza jest żółta, a Zakręć odlicza pozostałe rundy. Naciśnij Autospin lub Zakręć ponownie, aby zatrzymać.',
 			],
 			turbo: [
 				'Turbo',
-				'Okrągły przycisk z błyskawicą na prawym końcu konsoli (na ekranie pionowym na prawo od +). Naciśnięcie włącza turbo (tarcza ciemnieje): krótsze obroty i prezentacje wygranych. Kolejne naciśnięcie je wyłącza.',
+				'Okrągły przycisk z błyskawicą na prawym końcu konsoli (na ekranie pionowym na prawo od +). Naciśnięcie włącza turbo (tarcza robi się żółta): krótsze obroty i prezentacje wygranych. Kolejne naciśnięcie je wyłącza.',
 			],
 		},
 		skipNote:
@@ -710,11 +710,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Автовращение',
-				'Круглая кнопка с круговой стрелкой и значком воспроизведения, справа от кнопки «Вращение» (на вертикальном экране — первая кнопка ряда, слева от −). Открывает панель выбора числа раундов для автоматической игры: от {min} до {max} или без ограничения (∞); выберите число и нажмите {start} или «Вращение». Пока идёт автоигра, кнопка приглушена, а кнопка «Вращение» отсчитывает оставшиеся раунды. Нажмите «Автовращение» или «Вращение» ещё раз, чтобы остановить.',
+				'Круглая кнопка с круговой стрелкой и значком воспроизведения, справа от кнопки «Вращение» (на вертикальном экране — первая кнопка ряда, слева от −). Открывает панель выбора числа раундов для автоматической игры: от {min} до {max} или без ограничения (∞); выберите число и нажмите {start} или «Вращение». Пока идёт автоигра, кнопка жёлтая, а кнопка «Вращение» отсчитывает оставшиеся раунды. Нажмите «Автовращение» или «Вращение» ещё раз, чтобы остановить.',
 			],
 			turbo: [
 				'Турбо',
-				'Круглая кнопка с молнией на правом конце консоли (на вертикальном экране — справа от +). Нажатие включает турбо (кнопка темнеет): вращения и показ выигрышей короче. Повторное нажатие выключает его.',
+				'Круглая кнопка с молнией на правом конце консоли (на вертикальном экране — справа от +). Нажатие включает турбо (кнопка становится жёлтой): вращения и показ выигрышей короче. Повторное нажатие выключает его.',
 			],
 		},
 		skipNote: 'Пока подсчитывается крупный выигрыш, нажатие в любом месте сразу показывает итоговую сумму.',
@@ -792,11 +792,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Otomatik döndürme',
-				'Döndür’ün sağındaki, dairesel ok ve oynat işaretli yuvarlak düğme (dikey ekranlarda sıranın ilk düğmesi, −’nin solunda). Kaç turun otomatik oynanacağını seçtiğiniz bir panel açar: {min} ile {max} arası veya sınırsız (∞); bir sayı seçin, ardından {start} veya Döndür’e basın. Çalışırken yüzü soluklaşır ve Döndür kalan turları geri sayar. Durdurmak için Otomatik döndürme veya Döndür’e yeniden basın.',
+				'Döndür’ün sağındaki, dairesel ok ve oynat işaretli yuvarlak düğme (dikey ekranlarda sıranın ilk düğmesi, −’nin solunda). Kaç turun otomatik oynanacağını seçtiğiniz bir panel açar: {min} ile {max} arası veya sınırsız (∞); bir sayı seçin, ardından {start} veya Döndür’e basın. Çalışırken yüzü sarıya döner ve Döndür kalan turları geri sayar. Durdurmak için Otomatik döndürme veya Döndür’e yeniden basın.',
 			],
 			turbo: [
 				'Turbo',
-				'Konsolun sağ ucundaki şimşekli yuvarlak düğme (dikey ekranlarda +’nın sağında). Basınca turbo açılır (yüzü kararır): dönüşler ve kazanç gösterimleri kısalır. Yeniden basınca kapanır.',
+				'Konsolun sağ ucundaki şimşekli yuvarlak düğme (dikey ekranlarda +’nın sağında). Basınca turbo açılır (yüzü sarıya döner): dönüşler ve kazanç gösterimleri kısalır. Yeniden basınca kapanır.',
 			],
 		},
 		skipNote: 'Büyük bir kazanç sayılırken herhangi bir yere dokunmak doğrudan son tutara geçer.',
@@ -876,11 +876,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Automaattipyöritys',
-				'Pyöreä painike, jossa on pyöreä nuoli ja toistomerkki, Pyöritä-painikkeen oikealla puolella (pystynäytöllä rivin ensimmäinen painike, −:n vasemmalla puolella). Avaa paneelin, jossa valitaan automaattisesti pelattavien kierrosten määrä: {min}–{max} tai rajaton (∞); valitse määrä ja paina sitten {start} tai Pyöritä. Sen ollessa käynnissä painike himmenee ja Pyöritä laskee jäljellä olevat kierrokset. Pysäytä painamalla Automaattipyöritystä tai Pyöritä uudelleen.',
+				'Pyöreä painike, jossa on pyöreä nuoli ja toistomerkki, Pyöritä-painikkeen oikealla puolella (pystynäytöllä rivin ensimmäinen painike, −:n vasemmalla puolella). Avaa paneelin, jossa valitaan automaattisesti pelattavien kierrosten määrä: {min}–{max} tai rajaton (∞); valitse määrä ja paina sitten {start} tai Pyöritä. Sen ollessa käynnissä painike on keltainen ja Pyöritä laskee jäljellä olevat kierrokset. Pysäytä painamalla Automaattipyöritystä tai Pyöritä uudelleen.',
 			],
 			turbo: [
 				'Turbo',
-				'Pyöreä salamapainike konsolin oikeassa päässä (pystynäytöllä +-painikkeen oikealla puolella). Painallus kytkee turbon päälle (painike tummuu): lyhyemmät pyöräytykset ja voittoesitykset. Uusi painallus kytkee sen pois.',
+				'Pyöreä salamapainike konsolin oikeassa päässä (pystynäytöllä +-painikkeen oikealla puolella). Painallus kytkee turbon päälle (painike muuttuu keltaiseksi): lyhyemmät pyöräytykset ja voittoesitykset. Uusi painallus kytkee sen pois.',
 			],
 		},
 		skipNote: 'Kun suurta voittoa lasketaan, napautus mihin tahansa siirtyy suoraan loppusummaan.',
@@ -960,11 +960,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Putar otomatis',
-				'Tombol bulat dengan panah melingkar dan tanda putar, di kanan Putar (di layar tegak, tombol pertama di baris, di kiri −). Membuka panel untuk memilih berapa ronde yang dimainkan otomatis, dari {min} hingga {max} atau tanpa batas (∞); pilih jumlahnya, lalu tekan {start} atau Putar. Selama berjalan, mukanya meredup dan Putar menghitung mundur ronde yang tersisa. Tekan Putar otomatis atau Putar lagi untuk berhenti.',
+				'Tombol bulat dengan panah melingkar dan tanda putar, di kanan Putar (di layar tegak, tombol pertama di baris, di kiri −). Membuka panel untuk memilih berapa ronde yang dimainkan otomatis, dari {min} hingga {max} atau tanpa batas (∞); pilih jumlahnya, lalu tekan {start} atau Putar. Selama berjalan, mukanya menjadi kuning dan Putar menghitung mundur ronde yang tersisa. Tekan Putar otomatis atau Putar lagi untuk berhenti.',
 			],
 			turbo: [
 				'Turbo',
-				'Tombol bulat bergambar petir di ujung kanan konsol (di layar tegak, di kanan +). Tekan untuk menyalakan turbo (mukanya menjadi gelap): putaran dan tampilan kemenangan lebih singkat. Tekan lagi untuk mematikannya.',
+				'Tombol bulat bergambar petir di ujung kanan konsol (di layar tegak, di kanan +). Tekan untuk menyalakan turbo (mukanya menjadi kuning): putaran dan tampilan kemenangan lebih singkat. Tekan lagi untuk mematikannya.',
 			],
 		},
 		skipNote: 'Saat kemenangan besar sedang dihitung, mengetuk di mana saja langsung menampilkan jumlah akhir.',
@@ -1044,11 +1044,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'Quay tự động',
-				'Nút tròn có mũi tên vòng và dấu phát, ở bên phải nút Quay (trên màn hình dọc, nút đầu tiên của hàng, bên trái nút −). Mở bảng chọn số ván chơi tự động, từ {min} đến {max} hoặc không giới hạn (∞); chọn số rồi nhấn {start} hoặc Quay. Khi đang chạy, mặt nút mờ đi và nút Quay đếm ngược số ván còn lại. Nhấn Quay tự động hoặc Quay lần nữa để dừng.',
+				'Nút tròn có mũi tên vòng và dấu phát, ở bên phải nút Quay (trên màn hình dọc, nút đầu tiên của hàng, bên trái nút −). Mở bảng chọn số ván chơi tự động, từ {min} đến {max} hoặc không giới hạn (∞); chọn số rồi nhấn {start} hoặc Quay. Khi đang chạy, mặt nút chuyển sang màu vàng và nút Quay đếm ngược số ván còn lại. Nhấn Quay tự động hoặc Quay lần nữa để dừng.',
 			],
 			turbo: [
 				'Turbo',
-				'Nút tròn có tia sét ở đầu phải bảng điều khiển (trên màn hình dọc, bên phải nút +). Nhấn để bật turbo (mặt nút tối lại): vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần nữa để tắt.',
+				'Nút tròn có tia sét ở đầu phải bảng điều khiển (trên màn hình dọc, bên phải nút +). Nhấn để bật turbo (mặt nút chuyển sang màu vàng): vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần nữa để tắt.',
 			],
 		},
 		skipNote: 'Khi một khoản thắng lớn đang được đếm, chạm vào bất kỳ đâu sẽ chuyển ngay đến số tiền cuối cùng.',
@@ -1122,11 +1122,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'オートスピン',
-				'スピンの右にある、円形の矢印と再生マークの丸いボタン（縦画面では列の最初のボタン、−の左）。自動で遊ぶラウンド数を選ぶパネルを開きます：{min}〜{max}、または無制限（∞）。数を選んで{start}かスピンを押します。実行中はボタンが暗くなり、スピンボタンが残りラウンド数をカウントダウンします。オートスピンかスピンをもう一度押すと停止します。',
+				'スピンの右にある、円形の矢印と再生マークの丸いボタン（縦画面では列の最初のボタン、−の左）。自動で遊ぶラウンド数を選ぶパネルを開きます：{min}〜{max}、または無制限（∞）。数を選んで{start}かスピンを押します。実行中はボタンが黄色になり、スピンボタンが残りラウンド数をカウントダウンします。オートスピンかスピンをもう一度押すと停止します。',
 			],
 			turbo: [
 				'ターボ',
-				'コンソール右端の稲妻の丸いボタン（縦画面では+の右）。押すとターボがオンになり（ボタンの面が暗く沈みます）、スピンと獲得演出が短くなります。もう一度押すとオフになります。',
+				'コンソール右端の稲妻の丸いボタン（縦画面では+の右）。押すとターボがオンになり（ボタンの面が黄色になります）、スピンと獲得演出が短くなります。もう一度押すとオフになります。',
 			],
 		},
 		skipNote: 'ビッグウィンのカウント中は、どこかをタップすると最終金額までスキップします。',
@@ -1200,11 +1200,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'자동 스핀',
-				'스핀 오른쪽에 있는 원형 화살표와 재생 표시의 둥근 버튼(세로 화면에서는 줄의 첫 번째 버튼, − 왼쪽). 자동으로 플레이할 라운드 수를 고르는 패널을 엽니다: {min}~{max} 또는 무제한(∞). 수를 고른 뒤 {start} 또는 스핀을 누르세요. 진행 중에는 버튼이 어두워지고 스핀 버튼이 남은 라운드를 카운트다운합니다. 자동 스핀이나 스핀을 다시 누르면 멈춥니다.',
+				'스핀 오른쪽에 있는 원형 화살표와 재생 표시의 둥근 버튼(세로 화면에서는 줄의 첫 번째 버튼, − 왼쪽). 자동으로 플레이할 라운드 수를 고르는 패널을 엽니다: {min}~{max} 또는 무제한(∞). 수를 고른 뒤 {start} 또는 스핀을 누르세요. 진행 중에는 버튼이 노란색으로 바뀌고 스핀 버튼이 남은 라운드를 카운트다운합니다. 자동 스핀이나 스핀을 다시 누르면 멈춥니다.',
 			],
 			turbo: [
 				'터보',
-				'콘솔 오른쪽 끝의 번개 모양 둥근 버튼(세로 화면에서는 + 오른쪽). 누르면 터보가 켜집니다(버튼 면이 어둡게 가라앉음): 스핀과 당첨 연출이 짧아집니다. 다시 누르면 꺼집니다.',
+				'콘솔 오른쪽 끝의 번개 모양 둥근 버튼(세로 화면에서는 + 오른쪽). 누르면 터보가 켜집니다(버튼 면이 노란색으로 바뀜): 스핀과 당첨 연출이 짧아집니다. 다시 누르면 꺼집니다.',
 			],
 		},
 		skipNote: '빅 윈 금액이 올라가는 동안 아무 곳이나 탭하면 최종 금액으로 바로 넘어갑니다.',
@@ -1278,11 +1278,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'自動旋轉',
-				'旋轉鈕右邊、有環形箭頭與播放符號的圓形按鈕（直式畫面為按鈕列的第一個，在 − 左邊）。開啟面板選擇自動進行的手數：{min} 到 {max} 手，或不限（∞）；選好後按{start}或旋轉鈕。進行中按鈕會變暗，旋轉鈕倒數剩餘手數。再按一次自動旋轉或旋轉鈕即可停止。',
+				'旋轉鈕右邊、有環形箭頭與播放符號的圓形按鈕（直式畫面為按鈕列的第一個，在 − 左邊）。開啟面板選擇自動進行的手數：{min} 到 {max} 手，或不限（∞）；選好後按{start}或旋轉鈕。進行中按鈕會變成黃色，旋轉鈕倒數剩餘手數。再按一次自動旋轉或旋轉鈕即可停止。',
 			],
 			turbo: [
 				'加速',
-				'主控台右端有閃電的圓形按鈕（直式畫面在 + 右邊）。按一下開啟加速（按鈕表面變暗下沉）：旋轉與贏分演出變短。再按一次關閉。',
+				'主控台右端有閃電的圓形按鈕（直式畫面在 + 右邊）。按一下開啟加速（按鈕表面變成黃色）：旋轉與贏分演出變短。再按一次關閉。',
 			],
 		},
 		skipNote: '大獎贏分跳數時，點畫面任一處即可直接顯示最終金額。',
@@ -1353,11 +1353,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'الدوران التلقائي',
-				'الزر الدائري ذو السهم الدائري وعلامة التشغيل، على يمين زر الدوران (في الشاشات الطولية: أول زر في الصف، على يسار −). يفتح لوحة لاختيار عدد الجولات التي تُلعب تلقائيًا، من {min} إلى {max} أو بلا حد (∞)؛ اختر عددًا ثم اضغط {start} أو زر الدوران. أثناء التشغيل يخفت وجه الزر ويعدّ زر الدوران الجولات المتبقية تنازليًا. اضغط الدوران التلقائي أو زر الدوران مجددًا للإيقاف.',
+				'الزر الدائري ذو السهم الدائري وعلامة التشغيل، على يمين زر الدوران (في الشاشات الطولية: أول زر في الصف، على يسار −). يفتح لوحة لاختيار عدد الجولات التي تُلعب تلقائيًا، من {min} إلى {max} أو بلا حد (∞)؛ اختر عددًا ثم اضغط {start} أو زر الدوران. أثناء التشغيل يصبح وجه الزر أصفر ويعدّ زر الدوران الجولات المتبقية تنازليًا. اضغط الدوران التلقائي أو زر الدوران مجددًا للإيقاف.',
 			],
 			turbo: [
 				'تيربو',
-				'الزر الدائري ذو البرق عند الطرف الأيمن من لوحة التحكم (في الشاشات الطولية: على يمين +). اضغطه لتشغيل التيربو (يغمق وجه الزر): دورات وعروض أرباح أقصر. اضغطه مجددًا لإيقافه.',
+				'الزر الدائري ذو البرق عند الطرف الأيمن من لوحة التحكم (في الشاشات الطولية: على يمين +). اضغطه لتشغيل التيربو (يصبح وجه الزر أصفر): دورات وعروض أرباح أقصر. اضغطه مجددًا لإيقافه.',
 			],
 		},
 		skipNote: 'أثناء احتساب ربح كبير، يؤدي الضغط في أي مكان إلى الانتقال مباشرة إلى المبلغ النهائي.',
@@ -1431,11 +1431,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			auto: [
 				'ऑटो स्पिन',
-				'स्पिन के दाईं ओर गोल तीर और प्ले चिह्न वाला गोल बटन (लंबी स्क्रीन पर पंक्ति का पहला बटन, − के बाईं ओर)। अपने-आप खेले जाने वाले राउंड की संख्या चुनने का पैनल खोलता है: {min} से {max} तक या असीमित (∞); संख्या चुनें, फिर {start} या स्पिन दबाएँ। चलते समय इसका चेहरा धुंधला हो जाता है और स्पिन बचे राउंड गिनता है। रोकने के लिए ऑटो स्पिन या स्पिन फिर दबाएँ।',
+				'स्पिन के दाईं ओर गोल तीर और प्ले चिह्न वाला गोल बटन (लंबी स्क्रीन पर पंक्ति का पहला बटन, − के बाईं ओर)। अपने-आप खेले जाने वाले राउंड की संख्या चुनने का पैनल खोलता है: {min} से {max} तक या असीमित (∞); संख्या चुनें, फिर {start} या स्पिन दबाएँ। चलते समय इसका चेहरा पीला हो जाता है और स्पिन बचे राउंड गिनता है। रोकने के लिए ऑटो स्पिन या स्पिन फिर दबाएँ।',
 			],
 			turbo: [
 				'टर्बो',
-				'कंसोल के दाएँ छोर पर बिजली के निशान वाला गोल बटन (लंबी स्क्रीन पर + के दाईं ओर)। दबाने पर टर्बो चालू होता है (बटन का चेहरा गहरा हो जाता है): स्पिन और जीत की प्रस्तुति छोटी होती है। फिर दबाने पर बंद होता है।',
+				'कंसोल के दाएँ छोर पर बिजली के निशान वाला गोल बटन (लंबी स्क्रीन पर + के दाईं ओर)। दबाने पर टर्बो चालू होता है (बटन का चेहरा पीला हो जाता है): स्पिन और जीत की प्रस्तुति छोटी होती है। फिर दबाने पर बंद होता है।',
 			],
 		},
 		skipNote: 'जब बड़ी जीत गिनी जा रही हो, कहीं भी टैप करने से सीधे अंतिम राशि दिखती है।',

@@ -1,4 +1,4 @@
-import { stateBet, stateBetDerived } from 'state-shared';
+import { stateBet, stateBetDerived, stateConfig } from 'state-shared';
 
 import { uiTheme } from './theme.svelte';
 
@@ -11,7 +11,9 @@ import { uiTheme } from './theme.svelte';
  * that only asks "is turbo on" is unchanged.
  */
 export const cycleTurbo = () => {
-	if (uiTheme.turboTiers < 2) {
+	// the region may switch turbo, or its second tier, off (authenticate's jurisdiction block)
+	if (stateConfig.jurisdiction.disabledTurbo) return;
+	if (uiTheme.turboTiers < 2 || stateConfig.jurisdiction.disabledSuperTurbo) {
 		stateBetDerived.updateIsTurbo(!stateBet.isTurbo, { persistent: true });
 		return;
 	}

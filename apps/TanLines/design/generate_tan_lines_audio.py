@@ -990,6 +990,24 @@ def s_wild_release():
     return finish(bus.x, dur, make_room(0.8, 0.6, r), 0.1, fade=0.3)
 
 
+def s_spotlight():
+    """The portrait spotlight (SPEC 期待點 #2, 12-20): a 4x4-or-bigger player card lands, the floodlights bang on
+    over it - a low clunk - and the stand goes "ooooh" into a cheer, with two bright pan notes. 1.0 s: the light
+    holds 0.6 s, and the set may not grow past the one it replaced (check_tan_lines_audio.py)."""
+    r = rng_for("spotlight")
+    dur = 1.0
+    bus = Bus(dur + 0.3)
+    bus.add(surdo(48, 0.6, r), 0.0, 0.85)
+    for k in range(3):
+        bus.add(flap(r), 0.012 * k, 0.45, 0.35 - 0.3 * k)
+    bus.add(whoosh(0.35, 2400, 600, r, 0.4, 0.8), 0.0, 0.18, 0.25)
+    bus.add(ooh(0.6, 36, r, 1.1), 0.05, 0.55)
+    bus.add(cheer(0.85, 2, r, spread=0.2), 0.2, 0.5)
+    bus.add(steelpan(hz(79), 0.6, r, 0.6), 0.1, 0.22, -0.25)
+    bus.add(steelpan(hz(84), 0.6, r, 0.6), 0.22, 0.22, 0.25)
+    return finish(bus.x, dur, make_room(0.8, 0.8, r), 0.15, fade=0.3)
+
+
 def s_ladder_step():
     """Free-spin ladder step: the scoreboard flips, then at 0.3 s the bracket
     climbs - drum, pan chord, strum - and the stand cheers."""
@@ -1605,6 +1623,8 @@ ONE_SHOT_TARGETS = {
     # sets it up (the old one was 0.3 over); 2 dB more puts it level with it
     "wild_release": -14.2,
     "ladder_step": -10.3,
+    # between the forecast and the ladder step: a beat of its own, under a ladder step
+    "spotlight": -11.8,
     "plus_spins": -10.3,
     "feature_bell": -11.7,
     "transition": -12.6,
@@ -1621,6 +1641,7 @@ BUILDERS = {
     "wild_charge": s_wild_charge,
     "wild_release": s_wild_release,
     "ladder_step": s_ladder_step,
+    "spotlight": s_spotlight,
     "plus_spins": s_plus_spins,
     "feature_bell": s_feature_bell,
     "transition": s_transition,

@@ -27,6 +27,26 @@ export default {
 		src: new URL('../../assets/sprites/tanLines/fx/fx_glow.png', import.meta.url).href,
 		preload: true,
 	},
+	tlWinBurst: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/tanLines/fx/fx_win_burst.png', import.meta.url).href,
+		preload: true,
+	},
+	tlBoardHalo: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/tanLines/fx/fx_board_halo.png', import.meta.url).href,
+		preload: true,
+	},
+	tlWinFrameBig: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/tanLines/fx/fx_win_frame_big.png', import.meta.url).href,
+		preload: true,
+	},
+	tlWinFrame: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/tanLines/fx/fx_win_frame.png', import.meta.url).href,
+		preload: true,
+	},
 	fxStar: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/tanLines/fx/fx_star.png', import.meta.url).href,

@@ -49,7 +49,7 @@ export default {
 	waBlockFrameMerge: scene(new URL('../../assets/sprites/tanLinesHud/block_frame_merge.png', import.meta.url).href),
 
 	// ── brand ───────────────────────────────────────────────────────────────
-	waLogo: scene(new URL('../../assets/sprites/tanLinesHud/logo.png', import.meta.url).href),
+	waLogo: scene(new URL('../../assets/sprites/tanLinesHud/logo.webp', import.meta.url).href),
 
 	// ── MG↔FG transition (TransitionAnimation; art batch E, export_E.py: sand wave b, ball emblem a, ray wheel a) ──
 	tlTransWave: scene(new URL('../../assets/sprites/tanLinesScene/transition/sand_wave.webp', import.meta.url).href),

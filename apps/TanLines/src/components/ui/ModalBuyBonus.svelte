@@ -88,7 +88,7 @@
 	// 1,000×, not 1000×: the multiple grouped the player's way, Latin digits
 	const fmtX = (n: number) => formatNumberIn(lang, n);
 	const costOf = (multiplier: number) => stateBet.betAmount * multiplier;
-	const affordable = (multiplier: number) => stateBet.betAmount > 0 && stateBet.balanceAmount >= costOf(multiplier);
+	const affordable = (multiplier: number) => stateBet.betAmount > 0 && Math.round(stateBet.balanceAmount * 1e6) >= Math.round(costOf(multiplier) * 1e6);
 
 	const choose = (mode: string) => {
 		stateBonus.selectedBetModeKey = mode;

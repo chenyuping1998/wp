@@ -19,16 +19,16 @@
    "maxY": 24.0
   },
   "trans_in": {
-   "minX": -507.0,
+   "minX": -560.0,
    "maxX": 489.0,
    "minY": -1441.0,
    "maxY": 25.0
   },
   "trans_loop": {
-   "minX": -560.0,
+   "minX": -489.0,
    "maxX": 399.0,
-   "minY": -1300.0,
-   "maxY": 25.0
+   "minY": -1199.0,
+   "maxY": 23.0
   },
   "trans_out": {
    "minX": -489.0,
@@ -64,15 +64,15 @@
   },
   "trans_in": {
    "minX": -466.0,
-   "maxX": 458.0,
+   "maxX": 509.0,
    "minY": -1517.0,
    "maxY": 21.0
   },
   "trans_loop": {
    "minX": -390.0,
    "maxX": 509.0,
-   "minY": -1277.0,
-   "maxY": 21.0
+   "minY": -1201.0,
+   "maxY": 18.0
   },
   "trans_out": {
    "minX": -458.0,

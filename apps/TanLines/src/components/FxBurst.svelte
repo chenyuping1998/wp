@@ -14,6 +14,8 @@
 		delay?: number;
 		// 'gold' celebration vs 'neon' (cyan/magenta shards mixed in) for blasts
 		flavour?: 'gold' | 'neon';
+		/** only the painted stars: no rings, no central glow */
+		starsOnly?: boolean;
 		oncomplete?: () => void;
 	};
 
@@ -106,17 +108,19 @@
 
 <Container x={props.x ?? 0} y={props.y ?? 0}>
 	{#if t >= 0 && t < 1}
-		<!-- soft central flash -->
-		<Sprite
-			key="fxGlow"
-			anchor={0.5}
-			tint={0xffe9a8}
-			blendMode="add"
-			width={150 * (props.scale ?? 1) * easeOut(Math.min(1, t * 3))}
-			height={150 * (props.scale ?? 1) * easeOut(Math.min(1, t * 3))}
-			alpha={(1 - t) ** 1.6}
-		/>
-		<Graphics draw={drawRings} />
+		{#if !props.starsOnly}
+			<!-- soft central flash -->
+			<Sprite
+				key="fxGlow"
+				anchor={0.5}
+				tint={0xffe9a8}
+				blendMode="add"
+				width={150 * (props.scale ?? 1) * easeOut(Math.min(1, t * 3))}
+				height={150 * (props.scale ?? 1) * easeOut(Math.min(1, t * 3))}
+				alpha={(1 - t) ** 1.6}
+			/>
+			<Graphics draw={drawRings} />
+		{/if}
 		{#each sparks as spark, index (index)}
 			{@const state = sparkState(spark, t)}
 			{#if state}

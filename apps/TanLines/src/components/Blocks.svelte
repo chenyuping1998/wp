@@ -32,12 +32,21 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { BlurFilter } from 'pixi.js';
 	import { Container, Rectangle, Sprite } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
 	import { cardKey } from '../game/symbolCards';
+	import { frameActAt } from '../game/symbolFrameAct';
+	import WarpSprite from './WarpSprite.svelte';
+	import { cardBeat, CARD_BEAT_MS } from '../game/cardBeat';
+	import { getSymbolWinMotion } from '../game/symbolWinMotion';
+	import { getSymbolLandMotion, LAND_MS, LAND_TURBO_PACE } from '../game/symbolLandMotion';
+	import { symbolIdleFrame } from '../game/symbolIdleMotion';
+	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
+	import { idlePhase } from '../game/idleBreathe';
+	import { isTurbo } from '../game/timeScale';
 	import BoardMask from './BoardMask.svelte';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, symbolInfoOf } from '../game/constants';
@@ -89,6 +98,160 @@
 	// switched by `visible` so it can never be appended above the letter.
 	const blockCard = (symbol: RawSymbol) => cardKey(symbol.name);
 
+	// ── a paying block answers (Tan Lines 12-20) ────────────────────────────────
+	// The 1x1 cells under a block run their win in SymbolWinAnim, hidden by this layer: the big card on top of them,
+	// the picture the whole machine is about, stood dead still through its own win. Now a block with any of its
+	// cells in the volley swells once and settles into a slow breath, plays its person's drawn act (the same
+	// drawings as the 1x1 card, on the same 512 canvas) and keeps its light; the blocks that are not paying stand
+	// down with the cells (ReelSymbol's dim).
+	// A block is paying while a cell under it is in the volley (`winningCells`) OR still running its win
+	// (`symbolState === 'win'`, the rule ReelSymbol's dim follows): in the idle replay each reel's volley replaces
+	// `winningCells` as the runner crosses, so going by the array alone a block lit on reel 3 dropped to the dim and
+	// lost its act the moment the runner reached reel 5, 0.2 s into a 0.97 s win.
+	const cellsUnder = (block: Block): ReelSymbolRef[] => {
+		const out: ReelSymbolRef[] = [];
+		for (let reel = block.reel; reel < block.reel + block.size; reel++) {
+			const symbols = context.stateGame.board[reel]?.reelState.symbols;
+			if (!symbols) continue;
+			for (let row = Math.max(0, block.row); row < Math.min(BOARD_DIMENSIONS.y, block.row + block.size); row++) {
+				if (symbols[row]) out.push(symbols[row]);
+			}
+		}
+		return out;
+	};
+	const paying = (block: Block) =>
+		context.stateGame.winningCells.some(
+			(cell) => cell.reel >= block.reel && cell.reel < block.reel + block.size && cell.row >= block.row && cell.row < block.row + block.size,
+		) ||
+		(!block.anchor && cellsUnder(block).some((symbol) => symbol.symbolState === 'win'));
+
+	let winNow = $state(0);
+	let winRaf = 0;
+	const winStart = new Map<string, number>();
+	// A block that has just stopped paying lets its swell go over RELEASE_MS instead of snapping back: the breath is
+	// wherever it is when the cells' hold ends (filmed 12-21: a 1.3 px jump of every edge on the last frame).
+	const RELEASE_MS = 150;
+	const winOut = new Map<string, { start: number; end: number }>();
+	// The stand-down of the blocks that are NOT paying, the same as a cell's (SymbolSprite: 140 ms ease to alpha 0.38
+	// and the violet tint; released at once under a full-screen celebration). It was a one-frame cut to a plain 0.42
+	// next to cells that eased and tinted.
+	// Each block eases on its OWN value. One shared amount (the first 12-21 build) made a paying block take the whole
+	// dim the moment its volley ended, since it stopped being "paying" in the same tick the dim began to lift: filmed
+	// as a one-frame drop to dark and a climb back. A cell never does that, because its sprite eases by itself.
+	const DIM_MS = 140;
+	const DIM_ALPHA = 0.38;
+	const DIM_TINT = 0x6a5aa0;
+	let dimBy = $state<Record<string, number>>({});
+	let stepAt = 0;
+	const dimming = () => context.stateGame.winningCells.length > 0 && !context.stateGame.winCelebrationShow;
+	const dimTargetOf = (block: Block, on: boolean) => (on && !block.anchor && !paying(block) ? 1 : 0);
+	$effect(() => {
+		const on = dimming();
+		const now = performance.now();
+		if (context.stateGame.winCelebrationShow && untrack(() => Object.keys(dimBy).length > 0)) dimBy = {};
+		let any = false;
+		let moving = false;
+		// a block that left the board while still paying (the next spin began inside its hold) would keep the loop
+		// below running for good: its key is never visited again
+		for (const key of winStart.keys()) if (!blocks.some((block) => block.key === key)) winStart.delete(key);
+		for (const block of blocks) {
+			if (paying(block)) {
+				any = true;
+				if (!winStart.has(block.key)) winStart.set(block.key, now);
+				winOut.delete(block.key);
+			} else if (winStart.has(block.key)) {
+				winOut.set(block.key, { start: winStart.get(block.key)!, end: now });
+				winStart.delete(block.key);
+			}
+			if (untrack(() => dimBy[block.key] ?? 0) !== dimTargetOf(block, on)) moving = true;
+		}
+		if (!any && !moving && !(landAt > 0 && (now - landAt) * landPace < LAND_MS)) return;
+		if (winRaf) return;
+		const step = (t: number) => {
+			const dt = Math.max(0, t - stepAt);
+			stepAt = t;
+			winNow = t;
+			const active = dimming();
+			let unsettled = false;
+			for (const block of blocks) {
+				const target = dimTargetOf(block, active);
+				const current = dimBy[block.key] ?? 0;
+				if (current === target) continue;
+				const next = current < target ? Math.min(target, current + dt / DIM_MS) : Math.max(target, current - dt / DIM_MS);
+				dimBy[block.key] = next;
+				if (next !== target) unsettled = true;
+			}
+			for (const [key, out] of winOut) if (t - out.end >= RELEASE_MS) winOut.delete(key);
+			for (const key of winStart.keys()) if (!blocks.some((block) => block.key === key)) winStart.delete(key);
+			const landing = landAt > 0 && (t - landAt) * landPace < LAND_MS;
+			winRaf = winStart.size > 0 || winOut.size > 0 || unsettled || landing ? requestAnimationFrame(step) : 0;
+		};
+		winNow = now;
+		stepAt = now;
+		winRaf = requestAnimationFrame(step);
+	});
+	onDestroy(() => cancelAnimationFrame(winRaf));
+	/** ms into this block's win, or -1 */
+	const winMs = (block: Block) => {
+		// `winNow` is read FIRST, whatever the answer: the Map is not reactive, so a template that found no start on
+		// its first pass had read nothing that changes and never asked again. The block stood still through every
+		// win (filmed 12-21: its picture identical to the frame for 330 ms of a win it was lit for).
+		const at = winNow;
+		const start = winStart.get(block.key);
+		return start !== undefined && paying(block) ? Math.max(0, at - start) : -1;
+	};
+	/**
+	 * A paying block takes the same beat as a 1x1 card (game/cardBeat.ts), sized so the spring is about as many pixels
+	 * proud as it can be without covering its neighbours: a 2x2 gets half a cell card's share, a 6x6 a sixth.
+	 */
+	const REST_BEAT = { scaleX: 1, scaleY: 1, dy: 0 };
+	const beatOf = (block: Block, ms: number) => {
+		const at = winNow; // read first, as in winMs: the Maps are not reactive
+		const amount = Math.min(0.6, 1.2 / block.size);
+		if (ms >= 0) return cardBeat(ms, amount);
+		const out = winOut.get(block.key);
+		if (!out || out.end - out.start >= CARD_BEAT_MS) return REST_BEAT;
+		// cut short: let what is left of the beat go over RELEASE_MS
+		return cardBeat(out.end - out.start, amount * (1 - Math.min(1, Math.max(0, at - out.end) / RELEASE_MS)));
+	};
+	/**
+	 * The symbol's own win move (game/symbolWinMotion.ts), which a block never played. A letter has room to move on its
+	 * still card and plays it whole; a painted card fills the block, so it only leans into it.
+	 */
+	let landAt = 0;
+	let landPace = 1;
+	const REST_MOVE = { scaleX: 1, scaleY: 1, rotation: 0, dx: 0, dy: 0 };
+	const moveOf = (block: Block, ms: number) => {
+		const letter = block.symbol.name.startsWith('L');
+		if (ms < 0) {
+			if (block.anchor) return REST_MOVE;
+			// just landed: the symbol's own landing, as its 1x1 has (a block used to arrive and freeze)
+			const landed = winNow - landAt;
+			if (landAt > 0 && landed >= 0 && landed * landPace < LAND_MS)
+				return scaled(getSymbolLandMotion(block.symbol.name).frame(landed * landPace), letter ? 0.8 : 1 / block.size);
+			// settled: its idle, the same few pixels whatever the block's size (C7), and still while the board is dimmed
+			if (!idling || dimOf(block) > 0) return REST_MOVE;
+			return scaled(symbolIdleFrame(block.symbol.name, idleClock.t, idlePhase(block.reel, Math.max(0, block.row))), letter ? 0.8 : 1 / block.size);
+		}
+		return scaled(getSymbolWinMotion(block.symbol.name).frame(ms), letter ? 1 : 0.6 / block.size);
+	};
+	const scaled = (frame: typeof REST_MOVE, k: number) => {
+		return {
+			scaleX: 1 + (frame.scaleX - 1) * k,
+			scaleY: 1 + (frame.scaleY - 1) * k,
+			rotation: frame.rotation * k,
+			dx: frame.dx * k,
+			dy: frame.dy * k,
+		};
+	};
+	/** how far this block stands down, 0..1 */
+	const dimOf = (block: Block) => (block.anchor ? 0 : (dimBy[block.key] ?? 0));
+	const dimTint = (d: number) => {
+		if (d < 0.01) return 0xffffff;
+		const channel = (shift: number) => Math.round(0xff + (((DIM_TINT >> shift) & 0xff) - 0xff) * d);
+		return (channel(16) << 16) | (channel(8) << 8) | channel(0);
+	};
+
 	const reelsAtRest = (list: Block[]) =>
 		list.every((block) =>
 			Array.from({ length: block.size }, (_, k) => context.stateGame.board[block.reel + k]).every(
@@ -130,6 +293,11 @@
 	// ── arriving: the wide reel ─────────────────────────────────────────────
 	type Arrive = { bars: RevealBar[]; groups: MergeGroup[]; tag: string; t0: number };
 	let arrive = $state.raw<Arrive | null>(null);
+	// settled and nothing arriving or leaving: the blocks idle (moveOf)
+	const idling = $derived(show && blocks.length > 0 && !arrive && !blocks.some((block) => block.anchor));
+	$effect(() => {
+		if (idling) return useIdleClock();
+	});
 	let now = $state(0);
 	let raf = 0;
 	const tick = (t: number) => {
@@ -257,16 +425,30 @@
 	});
 	onDestroy(() => blurFilter.destroy());
 
+	// the cells under these spins' blocks are not drawn (stateGame.coverTags)
+	let landedTag: string | undefined;
+	const cover = (...tags: (string | undefined)[]) => {
+		context.stateGame.coverTags = tags.filter((tag): tag is string => !!tag);
+	};
+
 	context.eventEmitter.subscribeOnMount({
 		blocksSet: ({ bars }) => {
+			// only blocks that spun in land; a restored or resumed board is simply there
+			landAt = arrive ? performance.now() : 0;
+			landPace = isTurbo() ? LAND_TURBO_PACE : 1;
+			landedTag = arrive?.tag;
+			cover(landedTag);
 			arrive = null;
 			stopTicker();
+			dimBy = {};
 			blocks = toBlocks(bars);
 			show = true;
 		},
 		blocksArrive: ({ bars, plan, tag }) => {
 			if (!bars.some((bar) => bar.size > 1)) return;
 			arrive = { bars, groups: plan.groups, tag, t0: performance.now() };
+			// last spin's block may still be riding off
+			cover(blocks.length > 0 ? landedTag : undefined, tag);
 			show = true;
 			stopTicker();
 			raf = requestAnimationFrame(tick);
@@ -284,6 +466,7 @@
 				// started without a press): nothing to follow, so just go
 				show = false;
 				blocks = [];
+				cover();
 			}
 		},
 		blocksRestore: () => {
@@ -291,12 +474,15 @@
 			stopTicker();
 			blocks = blocks.map(({ anchor: _anchor, ...block }) => block);
 			show = blocks.length > 0;
+			cover(show ? landedTag : undefined);
 		},
 		blocksClear: () => {
 			arrive = null;
 			stopTicker();
+			dimBy = {};
 			show = false;
 			blocks = [];
+			cover();
 		},
 	});
 </script>
@@ -326,23 +512,56 @@
 						     art carries its own frame, the same one the 1x1 cards have -->
 						<Rectangle width={span} height={visibleBottom - visibleTop} backgroundColor={0x2a2430} />
 					</Container>
-					<Container x={block.reel * SYMBOL_SIZE} y={block.row * SYMBOL_SIZE + dy}>
+					{@const ms = winMs(block)}
+					{@const beat = beatOf(block, ms)}
+					{@const move = moveOf(block, ms)}
+					{@const act = ms >= 0 ? frameActAt(assetKeyOf(block.symbol), ms) : null}
+					{@const dim = dimOf(block)}
+					<Container x={block.reel * SYMBOL_SIZE} y={block.row * SYMBOL_SIZE + dy + beat.dy * SYMBOL_SIZE} alpha={1 - (1 - DIM_ALPHA) * dim}>
 						<Sprite
-							key={blockCard(block.symbol) ?? 'tlCardLow'}
+							key={cardKey(block.symbol.name, ms >= 0) ?? 'tlCardLow'}
 							visible={!!blockCard(block.symbol)}
+							tint={dimTint(dim)}
 							anchor={0.5}
 							x={span * 0.5}
 							y={span * 0.5}
 							width={span * 0.985}
 							height={span * 0.985}
 						/>
+						{@const swapKey = act?.mode === 'swap' ? act.key : null}
+						<!-- the art and, on top, the moving part of an 'over' act: bendable meshes on one grid (game/flowWarp.ts),
+						     always mounted (a child created later is appended on top) -->
+						<WarpSprite
+							key={swapKey ?? assetKeyOf(block.symbol)}
+							tint={dimTint(dim)}
+							x={span * (0.5 + move.dx)}
+							y={span * (0.5 + move.dy)}
+							rotation={move.rotation}
+							width={span * fitOf(block.symbol) * beat.scaleX * move.scaleX * (swapKey ? act!.scale : 1)}
+							height={span * fitOf(block.symbol) * beat.scaleY * move.scaleY * (swapKey ? act!.scale : 1)}
+							warp={act?.warp ?? null}
+						/>
+						<WarpSprite
+							key={act?.mode === 'over' && act.key ? act.key : 'tlCardLow'}
+							visible={act?.mode === 'over' && !!act.key}
+							x={span * (0.5 + move.dx)}
+							y={span * (0.5 + move.dy)}
+							rotation={move.rotation}
+							width={span * fitOf(block.symbol) * beat.scaleX * move.scaleX}
+							height={span * fitOf(block.symbol) * beat.scaleY * move.scaleY}
+							warp={act?.warp ?? null}
+						/>
+						<!-- the same painted gold frame a paying 1x1 card wears; on the card when the card moves, still when it does not -->
 						<Sprite
-							key={assetKeyOf(block.symbol)}
+							key="tlWinFrameBig"
+							visible={ms >= 0}
+							alpha={Math.min(1, Math.max(0, ms) / 80)}
 							anchor={0.5}
-							x={span * 0.5}
-							y={span * 0.5}
-							width={span * fitOf(block.symbol)}
-							height={span * fitOf(block.symbol)}
+							x={span * (0.5 + (blockCard(block.symbol) ? 0 : move.dx))}
+							y={span * (0.5 + (blockCard(block.symbol) ? 0 : move.dy))}
+							rotation={blockCard(block.symbol) ? 0 : move.rotation}
+							width={span * (blockCard(block.symbol) ? 1 : beat.scaleX * move.scaleX)}
+							height={span * (blockCard(block.symbol) ? 1 : beat.scaleY * move.scaleY)}
 						/>
 					</Container>
 				{/if}

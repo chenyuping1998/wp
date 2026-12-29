@@ -28,7 +28,7 @@
 
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 
-	// tanLinesHud/logo.png's own proportions (1600x870), so the mark is never stretched
+	// tanLinesHud/logo.webp's own proportions (1600x870), so the mark is never stretched
 	const LOGO_W = 1600;
 	const LOGO_H = 870;
 	const logoWidth = $derived(layout.height > layout.width ? layout.width * 0.78 : Math.min(layout.width * 0.36, layout.height * 0.62));

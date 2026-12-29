@@ -30,6 +30,7 @@
 	import { REF_TIMING, refCellDistance } from '../game/refTiming';
 	import { featureScaled } from '../game/timeScale';
 	import type { SoundEffectName } from '../game/sound';
+	import { SPOTLIGHT_MIN_ROWS, SPOTLIGHT_MIN_SIZE, spotlightRows } from './BlockSpotlight.svelte';
 
 	const context = getContext();
 
@@ -242,6 +243,10 @@
 						successes += 1;
 						// a rising chime per WILD in this reveal
 						sound(`sfx_scatter_stop_${Math.min(5, successes)}` as SoundEffectName);
+						// a spotlit card (4x4+, 3+ rows showing) turning WILD gets one more beat, in gold (SPEC 期待點 #2)
+						if (cell.size >= SPOTLIGHT_MIN_SIZE && spotlightRows(cell.row, cell.size, BOARD_DIMENSIONS.y).height >= SPOTLIGHT_MIN_ROWS) {
+							context.eventEmitter.broadcast({ type: 'blockSpotlightGold', reel: cell.reel, row: cell.row, size: cell.size });
+						}
 						await pause(REVEAL.success);
 					} else {
 						setPhase(cell, 'fail');

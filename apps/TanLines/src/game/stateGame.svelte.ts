@@ -165,6 +165,13 @@ export const stateGame = $state({
 	anticipation: [] as number[],
 	/** the reveal's wide reels, for the big-symbol layer (SPEC §1.1) */
 	bars: [] as RevealBar[],
+	/**
+	 * Spins whose merged blocks are on screen right now (Blocks.svelte writes it: the arriving one, the landed one, the
+	 * one riding off). A cell marked `under` one of them is not drawn: the block is its picture. The Scatter and the
+	 * WILD reach past their cell, and their tips stood out as rows of little points beside a landed 2x2 (12-28; the
+	 * win had been fixed on 12-21, SymbolWinAnim's `underBlock`).
+	 */
+	coverTags: [] as string[],
 	/** per-reel extra travel (cells) for the current spin's merging blocks; -1 = no padding of its own */
 	mergeExtra: [] as number[],
 	/** 0..1 scene tint while a conversion runs (WildTransfer drives it, Game.svelte draws it) */
@@ -177,6 +184,8 @@ export const stateGame = $state({
 	 * 0.4 s into the spin, before the reels have stopped (SPEC §2.3).
 	 */
 	pendingTransfer: null as null | WildTransferPosition[],
+	/** conversions of the spike being shown (3+: the victory act after the landing, CastAlchemy) */
+	spikeSuccesses: 0,
 	/** a seeded generator for this spin's cosmetic choices (game/seeded.ts) */
 	spinRandom: (() => 0.5) as () => number,
 	/** free-game ladder: running points, step reached, multiplier in force */

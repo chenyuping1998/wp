@@ -121,7 +121,7 @@ export const nameHitsHousing = (context: Context, nameRight: number) => {
  *  Was 110; 100 = stateGame.svelte.ts PORTRAIT_BAND_MIN, which the portrait
  *  board fit keeps free above the housing (320x568 had no strip at all). */
 const MIN_PORTRAIT_BAND = 100;
-/** The logo art's canvas: tanLinesHud/logo.png (assetsScene waLogo), 1600x870. 12-17: was still the inherited
+/** The logo art's canvas: tanLinesHud/logo.webp (assetsScene waLogo), 1600x870. 12-17: was still the inherited
  *  logo's 1853x706, which squashed the portrait logo to 70 % of its height (the ball drawn as an ellipse). */
 const LOGO_ASPECT = 1600 / 870;
 
@@ -176,6 +176,9 @@ export const portraitCast = (context: Context, band: PortraitBand, visible = 0.5
 		height: inkHeight / (std.scale * 0.82),
 		innerEdge: toStdX(band.width * 0.5),
 		groundY: toStdY(band.bottom),
+		// 12-29: the figure is usually narrowed to fit the half strip, so its feet cannot be worked out from
+		// `height`; CastAlchemy places it from these at the size it really gets
+		behind: { edgeY: toStdY(band.bottom + GAP), rightX: toStdX(housingRect(context).right), visible },
 	};
 };
 

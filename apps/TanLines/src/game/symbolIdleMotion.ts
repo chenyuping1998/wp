@@ -19,7 +19,6 @@ type Spec = {
   cycleMs: number;
   actMs: number;
   frame: (u: number, l: number) => Partial<IdleFrame>;
-  overlay?: boolean;
   /** the act window plays the symbol's hand-drawn act (game/symbolFrameAct.ts, C1b): SymbolSprite draws it */
   frames?: boolean;
 };
@@ -68,7 +67,6 @@ export const IDLE_SPECS: Record<string, Spec> = {
     loopMs: 4000,
     cycleMs: 6500,
     actMs: 1400,
-    overlay: true,
     frame: (u, l) => ({
       ...pivot(0.022 * ring(u, 3), 0.22),
       dy: -0.003 * Math.sin(TAU * l),

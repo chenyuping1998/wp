@@ -1,15 +1,13 @@
 <script lang="ts">
-	import ReelSymbol from './ReelSymbol.svelte';
+	import ReelStrip from './ReelStrip.svelte';
 	import ReelMotion from './ReelMotion.svelte';
 	import { getContext } from '../game/context';
 
 	const context = getContext();
 </script>
 
-{#each context.stateGame.board as reel, reelIndex (reelIndex)}
+{#each context.stateGame.board as _reel, reelIndex (reelIndex)}
 	<ReelMotion {reelIndex}>
-		{#each reel.reelState.symbols as reelSymbol}
-			<ReelSymbol {reelIndex} {reelSymbol} />
-		{/each}
+		<ReelStrip {reelIndex} />
 	</ReelMotion>
 {/each}

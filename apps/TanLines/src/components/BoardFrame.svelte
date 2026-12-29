@@ -8,8 +8,7 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Graphics, Rectangle } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Rectangle } from 'pixi-svelte';
 	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
@@ -49,11 +48,11 @@
 		};
 	});
 
-	// mode ambience: in the free games the housing breathes in the alchemy
-	// gold of its brass trim; the base game stays clean.
+	// mode ambience: in the free games the housing breathes in warm floodlight gold; the base game stays clean.
+	const HALO_GOLD = 0xffb347;
 	const isSuperspin = $derived(stateBet.activeBetModeKey === 'SUPERSPIN');
 	const ambienceColor = $derived(
-		isSuperspin ? 0x9fd0ff : context.stateGame.gameType === 'freegame' ? 0xC9A227 : null,
+		isSuperspin ? 0x9fd0ff : context.stateGame.gameType === 'freegame' ? HALO_GOLD : null,
 	);
 
 	let pulse = $state(0);
@@ -112,35 +111,18 @@
 		impactRaf = requestAnimationFrame(step);
 	};
 
-	const drawAmbience = (g: PixiGraphics) => {
-		g.clear();
-		// The feature glow can be lit while gameType is still 'basegame' — the
-		// trigger fires boardFrameGlowShow before the free game starts — so fall
-		// back to the feature magenta rather than bailing out on a null colour.
-		const colour = ambienceColor ?? 0xC9A227;
-		if (ambienceColor === null && featureGlow <= 0) return;
-		const layout = context.stateGameDerived.boardLayout();
-		const w = layout.width * layout.scale * HOUSING_INK;
-		const h = layout.height * layout.scale * HOUSING_INK;
-		const x = layout.x - w / 2;
-		const y = layout.y - h / 2;
-		// `featureGlow` adds a second, much brighter set of the same three strokes
-		// on top of the idle ambience, and widens them, so the housing visibly
-		// lights up on the trigger instead of only changing hue.
-		const lift = featureGlow;
-		const layers: [number, number][] = [
-			[34 + 22 * lift, (0.05 + 0.06 * pulse) * (1 + 2.2 * lift)],
-			[20 + 14 * lift, (0.09 + 0.09 * pulse) * (1 + 2.4 * lift)],
-			[10 + 8 * lift, (0.14 + 0.12 * pulse) * (1 + 2.6 * lift)],
-		];
-		// Pixi 8: the path has to be stroked explicitly. Under v7's `lineStyle`
-		// these three layers drew nothing, which is why the reel housing read as a
-		// flat panel with a hairline edge — its ambient glow was never rendered.
-		for (const [width, alpha] of layers) {
-			g.roundRect(x, y, w, h, 40);
-			g.stroke({ width, color: colour, alpha });
-		}
-	};
+	// The free-spin halo: ONE soft painted-light texture (fx_board_halo.png, nine-sliced round the housing), tinted. Until
+	// 12-22 this was three stroked rounded rectangles on top of each other, which read as three olive bands at 1:1.
+	// Always mounted, alpha 0 in the base game. `featureGlow` lights it on the trigger, while gameType is still 'basegame'.
+	const HALO = { slice: 156, margin: 96, reach: 0.085 };
+	const halo = $derived.by(() => {
+		const base = ambienceColor === null ? 0 : 0.6 + 0.16 * pulse;
+		return {
+			k: (HALO.reach * Math.min(housing.width, housing.height)) / HALO.margin,
+			alpha: Math.min(1, Math.max(base, featureGlow * (0.8 + 0.2 * pulse))),
+			tint: ambienceColor ?? HALO_GOLD,
+		};
+	});
 
 	// Feature glow — drawn, not a Spine.
 	//
@@ -151,12 +133,9 @@
 	// submission is an originality problem before it is an aesthetic one, and
 	// Stake's guidelines make asset IP grounds for rejection outright.
 	//
-	// The replacement is the ambience pass that was already here, driven harder:
-	// same three concentric strokes, same palette, ramped up on show and down on
-	// hide. It is one number rather than three animation states, so there is no
-	// completion callback to miss and no way for the glow to get stuck on — which
-	// the Spine version could, since `reelhouse_glow_exit` only cleared the track
-	// if its `complete` listener ever fired.
+	// The replacement is the halo above, ramped up on show and down on hide. It is one number rather than three animation
+	// states, so there is no completion callback to miss and no way for the glow to get stuck on — which the Spine version
+	// could, since `reelhouse_glow_exit` only cleared the track if its `complete` listener ever fired.
 	const GLOW_IN_MS = 520;
 	const GLOW_OUT_MS = 420;
 	let featureGlow = $state(0);
@@ -184,7 +163,7 @@
 	});
 </script>
 
-<Graphics zIndex={-2} draw={drawAmbience} />
+<NineSlice key="tlBoardHalo" zIndex={-2} x={housing.x} y={housing.y} width={housing.width} height={housing.height} k={halo.k} slice={HALO.slice} margin={HALO.margin} tint={halo.tint} alpha={halo.alpha} blendMode="add" />
 
 
 <!-- walnut backing behind the reels: the frame art's window is transparent -->

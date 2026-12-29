@@ -81,7 +81,9 @@ const kitUrl = {
 	minus: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_minus.png', import.meta.url).href,
 	plus: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_plus.png', import.meta.url).href,
 	auto: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_auto.png', import.meta.url).href,
+	autoOn: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_auto_on.png', import.meta.url).href,
 	turbo: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_turbo.png', import.meta.url).href,
+	turboOn: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_turbo_on.png', import.meta.url).href,
 	info: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_info.png', import.meta.url).href,
 	paytable: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_paytable.png', import.meta.url).href,
 	settings: new URL('../../assets/sprites/tanLinesUi/bar_kit/icon_settings.png', import.meta.url).href,
@@ -124,7 +126,8 @@ const round = {
 	face: 0.852,
 };
 const roundLit = { ...round, key: 'tlBarRoundLit', src: kitUrl.roundLit };
-/** turbo ON: the same painting with its face sunk dark / lit for hover */
+/** turbo ON, autoplay running (D12, 12-28): the same painting with a SUNFLOWER face, brighter than the teal of OFF / lit for hover
+ * (new-games/tan-lines/art/2026-12-28-bar-states/bar_states.py) */
 const roundOn = { ...round, key: 'tlBarRoundOn', src: kitUrl.roundOn };
 const roundOnLit = { ...round, key: 'tlBarRoundOnLit', src: kitUrl.roundOnLit };
 /** Spin: a flat navy centre (0.668 of the width) inside a coral-and-cream volleyball ring; lit = the centre lifted */
@@ -186,7 +189,7 @@ export const BAR_KIT = {
 	plateLit: plateLit as KitPlate,
 	round: round as KitDisc,
 	roundLit: roundLit as KitDisc,
-	/** turbo ON (dark face) / ON under the pointer */
+	/** ON (sunflower face) / ON under the pointer */
 	roundOn: roundOn as KitDisc,
 	roundOnLit: roundOnLit as KitDisc,
 	spin: spin as KitDisc,
@@ -211,7 +214,11 @@ export const BAR_KIT = {
 		minus: icon('minus', kitUrl.minus),
 		plus: icon('plus', kitUrl.plus),
 		auto: icon('auto', kitUrl.auto),
+		/** the navy mark for the sunflower face (ON / running) */
+		autoOn: icon('auto_on', kitUrl.autoOn),
 		turbo: icon('turbo', kitUrl.turbo),
+		/** the navy mark for the sunflower face (ON / running) */
+		turboOn: icon('turbo_on', kitUrl.turboOn),
 		/** one turbo tier in this game (uiTheme.turboTiers 1): turbo 2 is never shown, so icon_turbo2 is not loaded */
 		turbo2: null as KitIcon,
 		/** the menu pop-up's rows */

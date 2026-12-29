@@ -42,7 +42,7 @@
 /** mirrors HOLD_MS in symbolWinMotion.ts */
 const HOLD_MS = 970;
 /** mirrors LAND_MS in symbolLandMotion.ts */
-const LAND_MS = 240;
+const LAND_MS = 420;
 
 export type PartFrame = {
 	/** cell fractions, added to whatever the whole symbol is doing */

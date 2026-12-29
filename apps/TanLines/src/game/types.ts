@@ -8,6 +8,8 @@ export type RawSymbol = {
 	wild?: boolean;
 	/** a WILD made from a person symbol: which one, so the right WILD card is drawn */
 	from?: SymbolName;
+	/** this cell lies under a merged block of the spin with this tag (see stateGame.coverTags) */
+	under?: string;
 };
 export type BetMode = keyof typeof config.betModes;
 export type GameType = keyof typeof config.paddingReels;

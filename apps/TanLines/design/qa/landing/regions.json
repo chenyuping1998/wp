@@ -1,0 +1,16480 @@
+[
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 58,
+"x": 247,
+"y": 98
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 11,
+"x": 264,
+"y": 99
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 44,
+"x": 220,
+"y": 109
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 18,
+"x": 235,
+"y": 107
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 11,
+"x": 197,
+"y": 135
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 8,
+"x": 208,
+"y": 135
+},
+{
+"frame": "f0533.png",
+"kind": "LOST",
+"px": 17,
+"x": 188,
+"y": 136
+},
+{
+"frame": "f0533.png",
+"kind": "GAINED",
+"px": 8,
+"x": 274,
+"y": 167
+},
+{
+"frame": "f0533.png",
+"kind": "GAINED",
+"px": 13,
+"x": 257,
+"y": 184
+},
+{
+"frame": "f0533.png",
+"kind": "GAINED",
+"px": 14,
+"x": 249,
+"y": 187
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 11,
+"x": 285,
+"y": 144
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 552,
+"x": 257,
+"y": 192
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 25,
+"x": 174,
+"y": 200
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 72,
+"x": 182,
+"y": 213
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 120,
+"x": 140,
+"y": 286
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 230,
+"x": 234,
+"y": 308
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 124,
+"x": 278,
+"y": 320
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 172,
+"x": 102,
+"y": 325
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 17,
+"x": 345,
+"y": 326
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 115,
+"x": 336,
+"y": 337
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 21,
+"x": 300,
+"y": 340
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 99,
+"x": 319,
+"y": 349
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 8,
+"x": 76,
+"y": 347
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 23,
+"x": 21,
+"y": 351
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 104,
+"x": 37,
+"y": 355
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 31,
+"x": 64,
+"y": 360
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 30,
+"x": 53,
+"y": 366
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 161,
+"x": 128,
+"y": 390
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 87,
+"x": 214,
+"y": 405
+},
+{
+"frame": "f0534.png",
+"kind": "LOST",
+"px": 10,
+"x": 275,
+"y": 422
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 370,
+"x": 261,
+"y": 123
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 276,
+"x": 226,
+"y": 129
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 290,
+"x": 195,
+"y": 156
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 21,
+"x": 287,
+"y": 154
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 22,
+"x": 174,
+"y": 175
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 341,
+"x": 161,
+"y": 233
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 222,
+"x": 242,
+"y": 231
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 49,
+"x": 128,
+"y": 259
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 136,
+"x": 105,
+"y": 289
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 62,
+"x": 279,
+"y": 288
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 176,
+"x": 133,
+"y": 315
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 120,
+"x": 316,
+"y": 323
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 47,
+"x": 335,
+"y": 321
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 16,
+"x": 343,
+"y": 322
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 11,
+"x": 74,
+"y": 326
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 163,
+"x": 49,
+"y": 335
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 8,
+"x": 211,
+"y": 332
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 131,
+"x": 234,
+"y": 352
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 10,
+"x": 24,
+"y": 344
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 16,
+"x": 328,
+"y": 345
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 8,
+"x": 260,
+"y": 371
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 11,
+"x": 236,
+"y": 417
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 11,
+"x": 231,
+"y": 422
+},
+{
+"frame": "f0534.png",
+"kind": "GAINED",
+"px": 8,
+"x": 228,
+"y": 427
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 805,
+"x": 258,
+"y": 202
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 124,
+"x": 180,
+"y": 215
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 467,
+"x": 113,
+"y": 316
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 349,
+"x": 235,
+"y": 315
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 385,
+"x": 298,
+"y": 334
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 157,
+"x": 339,
+"y": 344
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 34,
+"x": 18,
+"y": 356
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 149,
+"x": 35,
+"y": 361
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 104,
+"x": 57,
+"y": 367
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 255,
+"x": 126,
+"y": 391
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 153,
+"x": 217,
+"y": 410
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 200,
+"x": 262,
+"y": 443
+},
+{
+"frame": "f0535.png",
+"kind": "LOST",
+"px": 20,
+"x": 185,
+"y": 428
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 960,
+"x": 248,
+"y": 136
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 412,
+"x": 194,
+"y": 168
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 20,
+"x": 289,
+"y": 166
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 32,
+"x": 174,
+"y": 184
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 1084,
+"x": 107,
+"y": 287
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 335,
+"x": 243,
+"y": 241
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 139,
+"x": 278,
+"y": 289
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 280,
+"x": 130,
+"y": 323
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 21,
+"x": 300,
+"y": 323
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 279,
+"x": 325,
+"y": 329
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 241,
+"x": 240,
+"y": 363
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 17,
+"x": 20,
+"y": 349
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 20,
+"x": 331,
+"y": 351
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 40,
+"x": 144,
+"y": 421
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 51,
+"x": 233,
+"y": 425
+},
+{
+"frame": "f0535.png",
+"kind": "GAINED",
+"px": 13,
+"x": 224,
+"y": 436
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 65,
+"x": 281,
+"y": 193
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 108,
+"x": 249,
+"y": 211
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 14,
+"x": 226,
+"y": 223
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 32,
+"x": 183,
+"y": 224
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 14,
+"x": 235,
+"y": 310
+},
+{
+"frame": "f0536.png",
+"kind": "LOST",
+"px": 8,
+"x": 332,
+"y": 346
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 111,
+"x": 255,
+"y": 132
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 99,
+"x": 226,
+"y": 142
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 36,
+"x": 280,
+"y": 143
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 113,
+"x": 196,
+"y": 168
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 8,
+"x": 179,
+"y": 173
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 105,
+"x": 166,
+"y": 237
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 36,
+"x": 231,
+"y": 236
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 17,
+"x": 242,
+"y": 240
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 8,
+"x": 249,
+"y": 241
+},
+{
+"frame": "f0536.png",
+"kind": "GAINED",
+"px": 14,
+"x": 140,
+"y": 250
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 356,
+"x": 263,
+"y": 136
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 259,
+"x": 226,
+"y": 142
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 257,
+"x": 195,
+"y": 168
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 17,
+"x": 289,
+"y": 166
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 14,
+"x": 175,
+"y": 184
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 315,
+"x": 161,
+"y": 241
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 211,
+"x": 242,
+"y": 240
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 52,
+"x": 127,
+"y": 269
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 129,
+"x": 103,
+"y": 297
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 61,
+"x": 280,
+"y": 294
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 175,
+"x": 132,
+"y": 321
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 118,
+"x": 318,
+"y": 329
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 44,
+"x": 338,
+"y": 327
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 16,
+"x": 346,
+"y": 328
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 167,
+"x": 48,
+"y": 340
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 8,
+"x": 212,
+"y": 338
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 114,
+"x": 233,
+"y": 356
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 8,
+"x": 21,
+"y": 349
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 19,
+"x": 331,
+"y": 351
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 8,
+"x": 253,
+"y": 368
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 14,
+"x": 236,
+"y": 422
+},
+{
+"frame": "f0537.png",
+"kind": "LOST",
+"px": 8,
+"x": 229,
+"y": 430
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 470,
+"x": 261,
+"y": 197
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 25,
+"x": 174,
+"y": 211
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 45,
+"x": 227,
+"y": 221
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 71,
+"x": 182,
+"y": 223
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 106,
+"x": 139,
+"y": 295
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 126,
+"x": 242,
+"y": 306
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 113,
+"x": 279,
+"y": 326
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 140,
+"x": 104,
+"y": 328
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 60,
+"x": 219,
+"y": 321
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 14,
+"x": 348,
+"y": 333
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 110,
+"x": 339,
+"y": 343
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 25,
+"x": 301,
+"y": 345
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 21,
+"x": 80,
+"y": 347
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 96,
+"x": 322,
+"y": 355
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 8,
+"x": 74,
+"y": 353
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 21,
+"x": 18,
+"y": 356
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 108,
+"x": 34,
+"y": 361
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 34,
+"x": 62,
+"y": 365
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 29,
+"x": 50,
+"y": 371
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 145,
+"x": 128,
+"y": 396
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 33,
+"x": 206,
+"y": 407
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 11,
+"x": 218,
+"y": 410
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 8,
+"x": 228,
+"y": 412
+},
+{
+"frame": "f0537.png",
+"kind": "GAINED",
+"px": 10,
+"x": 277,
+"y": 425
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 1467,
+"x": 247,
+"y": 131
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 712,
+"x": 192,
+"y": 171
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 21,
+"x": 289,
+"y": 165
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 1687,
+"x": 104,
+"y": 286
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 505,
+"x": 243,
+"y": 239
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 702,
+"x": 306,
+"y": 303
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 447,
+"x": 130,
+"y": 322
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 11,
+"x": 212,
+"y": 337
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 409,
+"x": 243,
+"y": 365
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 11,
+"x": 330,
+"y": 350
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 75,
+"x": 142,
+"y": 424
+},
+{
+"frame": "f0538.png",
+"kind": "LOST",
+"px": 118,
+"x": 229,
+"y": 432
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 1225,
+"x": 258,
+"y": 197
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 146,
+"x": 180,
+"y": 210
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 734,
+"x": 113,
+"y": 315
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 1038,
+"x": 273,
+"y": 328
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 236,
+"x": 339,
+"y": 340
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 288,
+"x": 33,
+"y": 358
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 157,
+"x": 57,
+"y": 366
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 407,
+"x": 127,
+"y": 388
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 321,
+"x": 208,
+"y": 418
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 348,
+"x": 258,
+"y": 447
+},
+{
+"frame": "f0538.png",
+"kind": "GAINED",
+"px": 26,
+"x": 165,
+"y": 460
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 3045,
+"x": 231,
+"y": 144
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 2133,
+"x": 105,
+"y": 280
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 684,
+"x": 242,
+"y": 235
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 921,
+"x": 304,
+"y": 298
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 566,
+"x": 130,
+"y": 320
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 16,
+"x": 344,
+"y": 327
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 604,
+"x": 242,
+"y": 362
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 77,
+"x": 142,
+"y": 422
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 118,
+"x": 228,
+"y": 429
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 23,
+"x": 137,
+"y": 498
+},
+{
+"frame": "f0539.png",
+"kind": "LOST",
+"px": 32,
+"x": 138,
+"y": 512
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 1575,
+"x": 257,
+"y": 190
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 178,
+"x": 180,
+"y": 203
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 1125,
+"x": 101,
+"y": 321
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 1277,
+"x": 272,
+"y": 325
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 282,
+"x": 337,
+"y": 337
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 340,
+"x": 35,
+"y": 355
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 559,
+"x": 127,
+"y": 385
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 338,
+"x": 215,
+"y": 406
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 373,
+"x": 257,
+"y": 446
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 82,
+"x": 185,
+"y": 424
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 27,
+"x": 162,
+"y": 461
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 11,
+"x": 120,
+"y": 470
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 38,
+"x": 117,
+"y": 486
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 84,
+"x": 107,
+"y": 513
+},
+{
+"frame": "f0539.png",
+"kind": "GAINED",
+"px": 8,
+"x": 111,
+"y": 528
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 3184,
+"x": 230,
+"y": 131
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 1831,
+"x": 105,
+"y": 276
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 754,
+"x": 240,
+"y": 230
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 928,
+"x": 301,
+"y": 290
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 452,
+"x": 130,
+"y": 315
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 749,
+"x": 242,
+"y": 362
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 33,
+"x": 325,
+"y": 341
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 9,
+"x": 53,
+"y": 355
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 40,
+"x": 143,
+"y": 418
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 52,
+"x": 228,
+"y": 423
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 269,
+"x": 143,
+"y": 505
+},
+{
+"frame": "f0540.png",
+"kind": "LOST",
+"px": 23,
+"x": 233,
+"y": 503
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 1474,
+"x": 255,
+"y": 185
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 234,
+"x": 179,
+"y": 194
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 932,
+"x": 103,
+"y": 316
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 1096,
+"x": 269,
+"y": 320
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 190,
+"x": 333,
+"y": 332
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 17,
+"x": 25,
+"y": 346
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 179,
+"x": 41,
+"y": 350
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 581,
+"x": 128,
+"y": 384
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 393,
+"x": 215,
+"y": 405
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 8,
+"x": 272,
+"y": 421
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 13,
+"x": 182,
+"y": 425
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 450,
+"x": 114,
+"y": 484
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 46,
+"x": 257,
+"y": 453
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 29,
+"x": 216,
+"y": 453
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 8,
+"x": 247,
+"y": 468
+},
+{
+"frame": "f0540.png",
+"kind": "GAINED",
+"px": 23,
+"x": 198,
+"y": 515
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 2038,
+"x": 248,
+"y": 124
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 576,
+"x": 190,
+"y": 145
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 1225,
+"x": 260,
+"y": 262
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 471,
+"x": 160,
+"y": 222
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 409,
+"x": 101,
+"y": 283
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 157,
+"x": 130,
+"y": 310
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 10,
+"x": 222,
+"y": 301
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 27,
+"x": 323,
+"y": 310
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 52,
+"x": 336,
+"y": 313
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 856,
+"x": 241,
+"y": 379
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 8,
+"x": 336,
+"y": 321
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 20,
+"x": 342,
+"y": 322
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 144,
+"x": 31,
+"y": 337
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 63,
+"x": 322,
+"y": 338
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 60,
+"x": 56,
+"y": 351
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 73,
+"x": 186,
+"y": 411
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 121,
+"x": 169,
+"y": 443
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 8,
+"x": 260,
+"y": 444
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 483,
+"x": 143,
+"y": 497
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 143,
+"x": 236,
+"y": 500
+},
+{
+"frame": "f0541.png",
+"kind": "LOST",
+"px": 40,
+"x": 255,
+"y": 521
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 945,
+"x": 252,
+"y": 181
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 274,
+"x": 178,
+"y": 188
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 50,
+"x": 152,
+"y": 273
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 48,
+"x": 135,
+"y": 283
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 11,
+"x": 154,
+"y": 288
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 472,
+"x": 287,
+"y": 316
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 10,
+"x": 245,
+"y": 294
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 241,
+"x": 98,
+"y": 324
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 24,
+"x": 51,
+"y": 327
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 11,
+"x": 63,
+"y": 354
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 473,
+"x": 129,
+"y": 386
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 380,
+"x": 214,
+"y": 404
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 691,
+"x": 115,
+"y": 479
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 431,
+"x": 207,
+"y": 475
+},
+{
+"frame": "f0541.png",
+"kind": "GAINED",
+"px": 11,
+"x": 225,
+"y": 525
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 1102,
+"x": 261,
+"y": 129
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 265,
+"x": 221,
+"y": 112
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 191,
+"x": 190,
+"y": 138
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 23,
+"x": 259,
+"y": 178
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 919,
+"x": 254,
+"y": 248
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 282,
+"x": 122,
+"y": 291
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 549,
+"x": 227,
+"y": 307
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 549,
+"x": 322,
+"y": 327
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 754,
+"x": 49,
+"y": 344
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 1468,
+"x": 248,
+"y": 433
+},
+{
+"frame": "f0542.png",
+"kind": "LOST",
+"px": 1149,
+"x": 159,
+"y": 465
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 82,
+"x": 205,
+"y": 127
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 340,
+"x": 176,
+"y": 174
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 49,
+"x": 270,
+"y": 169
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 155,
+"x": 239,
+"y": 186
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 8,
+"x": 141,
+"y": 223
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 8,
+"x": 131,
+"y": 242
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 59,
+"x": 109,
+"y": 275
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 252,
+"x": 136,
+"y": 297
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 61,
+"x": 261,
+"y": 297
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 313,
+"x": 314,
+"y": 309
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 392,
+"x": 57,
+"y": 322
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 8,
+"x": 285,
+"y": 322
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 1242,
+"x": 125,
+"y": 454
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 1172,
+"x": 212,
+"y": 457
+},
+{
+"frame": "f0542.png",
+"kind": "GAINED",
+"px": 23,
+"x": 223,
+"y": 525
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 816,
+"x": 267,
+"y": 133
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 80,
+"x": 253,
+"y": 184
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 116,
+"x": 216,
+"y": 196
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 2255,
+"x": 299,
+"y": 286
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 323,
+"x": 132,
+"y": 272
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 152,
+"x": 229,
+"y": 285
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 2046,
+"x": 72,
+"y": 326
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 214,
+"x": 211,
+"y": 320
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 2360,
+"x": 245,
+"y": 432
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 126,
+"x": 122,
+"y": 382
+},
+{
+"frame": "f0543.png",
+"kind": "LOST",
+"px": 2472,
+"x": 167,
+"y": 454
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 1525,
+"x": 199,
+"y": 147
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 27,
+"x": 266,
+"y": 174
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 150,
+"x": 235,
+"y": 190
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 1646,
+"x": 139,
+"y": 243
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 119,
+"x": 234,
+"y": 212
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 1042,
+"x": 127,
+"y": 311
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 299,
+"x": 242,
+"y": 299
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 1889,
+"x": 121,
+"y": 467
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 1427,
+"x": 209,
+"y": 462
+},
+{
+"frame": "f0543.png",
+"kind": "GAINED",
+"px": 52,
+"x": 219,
+"y": 524
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 1439,
+"x": 198,
+"y": 118
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 1302,
+"x": 129,
+"y": 223
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 333,
+"x": 224,
+"y": 192
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 282,
+"x": 130,
+"y": 264
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 155,
+"x": 226,
+"y": 276
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 335,
+"x": 108,
+"y": 313
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 76,
+"x": 212,
+"y": 327
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 861,
+"x": 110,
+"y": 459
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 920,
+"x": 197,
+"y": 456
+},
+{
+"frame": "f0544.png",
+"kind": "LOST",
+"px": 15,
+"x": 208,
+"y": 525
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 1241,
+"x": 234,
+"y": 149
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 25,
+"x": 161,
+"y": 173
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 98,
+"x": 247,
+"y": 223
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 289,
+"x": 127,
+"y": 248
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 1255,
+"x": 228,
+"y": 273
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 136,
+"x": 219,
+"y": 261
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 258,
+"x": 105,
+"y": 280
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 1236,
+"x": 231,
+"y": 433
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 1096,
+"x": 145,
+"y": 448
+},
+{
+"frame": "f0544.png",
+"kind": "GAINED",
+"px": 62,
+"x": 239,
+"y": 522
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 85,
+"x": 217,
+"y": 82
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 469,
+"x": 179,
+"y": 113
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 34,
+"x": 152,
+"y": 149
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 706,
+"x": 128,
+"y": 221
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 126,
+"x": 220,
+"y": 186
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 147,
+"x": 131,
+"y": 259
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 138,
+"x": 223,
+"y": 268
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 210,
+"x": 108,
+"y": 306
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 28,
+"x": 108,
+"y": 363
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 23,
+"x": 173,
+"y": 370
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 631,
+"x": 108,
+"y": 446
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 381
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 624,
+"x": 194,
+"y": 454
+},
+{
+"frame": "f0545.png",
+"kind": "LOST",
+"px": 22,
+"x": 90,
+"y": 526
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 51,
+"x": 247,
+"y": 92
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 614,
+"x": 237,
+"y": 140
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 42,
+"x": 203,
+"y": 171
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 13,
+"x": 162,
+"y": 172
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 60,
+"x": 245,
+"y": 216
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 159,
+"x": 126,
+"y": 245
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 663,
+"x": 226,
+"y": 270
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 121,
+"x": 219,
+"y": 261
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 127,
+"x": 105,
+"y": 277
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 803,
+"x": 229,
+"y": 431
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 749,
+"x": 143,
+"y": 448
+},
+{
+"frame": "f0545.png",
+"kind": "GAINED",
+"px": 35,
+"x": 237,
+"y": 521
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 12,
+"x": 183,
+"y": 99
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 11,
+"x": 154,
+"y": 121
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 11,
+"x": 151,
+"y": 132
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 14,
+"x": 151,
+"y": 139
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 35,
+"x": 154,
+"y": 155
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 14,
+"x": 241,
+"y": 157
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 25,
+"x": 206,
+"y": 167
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 11,
+"x": 158,
+"y": 166
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 11,
+"x": 215,
+"y": 172
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 173,
+"x": 113,
+"y": 366
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 154,
+"x": 189,
+"y": 384
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 245,
+"x": 100,
+"y": 459
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 10,
+"x": 200,
+"y": 417
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 98,
+"x": 194,
+"y": 439
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 8,
+"x": 190,
+"y": 462
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 8,
+"x": 188,
+"y": 471
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 480
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 51,
+"x": 86,
+"y": 513
+},
+{
+"frame": "f0546.png",
+"kind": "LOST",
+"px": 16,
+"x": 90,
+"y": 526
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 274,
+"x": 238,
+"y": 93
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 64,
+"x": 200,
+"y": 81
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 17,
+"x": 178,
+"y": 103
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 8,
+"x": 169,
+"y": 105
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 59,
+"x": 258,
+"y": 132
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 18,
+"x": 203,
+"y": 174
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 15,
+"x": 211,
+"y": 179
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 15,
+"x": 218,
+"y": 183
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 40,
+"x": 238,
+"y": 195
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 20,
+"x": 249,
+"y": 232
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 8,
+"x": 254,
+"y": 259
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 8,
+"x": 254,
+"y": 275
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 17,
+"x": 219,
+"y": 331
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 24,
+"x": 226,
+"y": 340
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 130,
+"x": 238,
+"y": 369
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 17,
+"x": 166,
+"y": 366
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 60,
+"x": 166,
+"y": 383
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 13,
+"x": 246,
+"y": 400
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 18,
+"x": 161,
+"y": 403
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 43,
+"x": 242,
+"y": 413
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 62,
+"x": 148,
+"y": 430
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 10,
+"x": 239,
+"y": 427
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 10,
+"x": 236,
+"y": 436
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 10,
+"x": 126,
+"y": 466
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 87,
+"x": 119,
+"y": 487
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 12,
+"x": 206,
+"y": 496
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 32,
+"x": 118,
+"y": 512
+},
+{
+"frame": "f0546.png",
+"kind": "GAINED",
+"px": 13,
+"x": 125,
+"y": 522
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 475,
+"x": 229,
+"y": 156
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 104,
+"x": 156,
+"y": 156
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 104,
+"x": 127,
+"y": 237
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 101,
+"x": 219,
+"y": 253
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 194,
+"x": 104,
+"y": 269
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 314,
+"x": 223,
+"y": 280
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 171,
+"x": 111,
+"y": 361
+},
+{
+"frame": "f0547.png",
+"kind": "LOST",
+"px": 116,
+"x": 182,
+"y": 376
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 723,
+"x": 219,
+"y": 85
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 253,
+"x": 168,
+"y": 104
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 11,
+"x": 256,
+"y": 124
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 307,
+"x": 220,
+"y": 183
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 303,
+"x": 140,
+"y": 183
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 41,
+"x": 110,
+"y": 214
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 16,
+"x": 98,
+"y": 236
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 89,
+"x": 124,
+"y": 257
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 108,
+"x": 218,
+"y": 261
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 45,
+"x": 112,
+"y": 286
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 8,
+"x": 195,
+"y": 300
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 103,
+"x": 210,
+"y": 321
+},
+{
+"frame": "f0547.png",
+"kind": "GAINED",
+"px": 13,
+"x": 224,
+"y": 338
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 20,
+"x": 255,
+"y": 112
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 656,
+"x": 229,
+"y": 153
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 137,
+"x": 156,
+"y": 152
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 188,
+"x": 127,
+"y": 233
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 148,
+"x": 217,
+"y": 250
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 320,
+"x": 104,
+"y": 267
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 636,
+"x": 224,
+"y": 272
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 278,
+"x": 110,
+"y": 354
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 216,
+"x": 184,
+"y": 375
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 37,
+"x": 155,
+"y": 409
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 8,
+"x": 240,
+"y": 410
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 103,
+"x": 180,
+"y": 503
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 11,
+"x": 89,
+"y": 500
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 15,
+"x": 85,
+"y": 510
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 8,
+"x": 85,
+"y": 521
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 16,
+"x": 90,
+"y": 526
+},
+{
+"frame": "f0548.png",
+"kind": "LOST",
+"px": 8,
+"x": 205,
+"y": 524
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 866,
+"x": 218,
+"y": 83
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 350,
+"x": 167,
+"y": 101
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 10,
+"x": 151,
+"y": 124
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 728,
+"x": 127,
+"y": 205
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 407,
+"x": 220,
+"y": 181
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 21,
+"x": 135,
+"y": 246
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 158,
+"x": 125,
+"y": 255
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 155,
+"x": 218,
+"y": 261
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 113,
+"x": 110,
+"y": 290
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 341,
+"x": 213,
+"y": 320
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 68,
+"x": 119,
+"y": 401
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 34,
+"x": 203,
+"y": 408
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 83,
+"x": 214,
+"y": 500
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 25,
+"x": 115,
+"y": 504
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 17,
+"x": 118,
+"y": 514
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 34,
+"x": 236,
+"y": 521
+},
+{
+"frame": "f0548.png",
+"kind": "GAINED",
+"px": 44,
+"x": 127,
+"y": 525
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 1214,
+"x": 180,
+"y": 80
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 1895,
+"x": 131,
+"y": 170
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 1080,
+"x": 224,
+"y": 175
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 222,
+"x": 127,
+"y": 228
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 12,
+"x": 209,
+"y": 248
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 1410,
+"x": 214,
+"y": 307
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 724,
+"x": 110,
+"y": 412
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 163,
+"x": 199,
+"y": 393
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 1798,
+"x": 242,
+"y": 480
+},
+{
+"frame": "f0549.png",
+"kind": "LOST",
+"px": 154,
+"x": 121,
+"y": 497
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 1167,
+"x": 236,
+"y": 101
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 227,
+"x": 157,
+"y": 131
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 1182,
+"x": 230,
+"y": 241
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 1011,
+"x": 110,
+"y": 239
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 188,
+"x": 139,
+"y": 230
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 914,
+"x": 109,
+"y": 313
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 1920,
+"x": 157,
+"y": 393
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 519,
+"x": 236,
+"y": 385
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 2191,
+"x": 208,
+"y": 471
+},
+{
+"frame": "f0549.png",
+"kind": "GAINED",
+"px": 473,
+"x": 94,
+"y": 502
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 1159,
+"x": 180,
+"y": 78
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 1705,
+"x": 132,
+"y": 168
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 1127,
+"x": 223,
+"y": 174
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 288,
+"x": 127,
+"y": 225
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 56,
+"x": 216,
+"y": 237
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 8,
+"x": 207,
+"y": 243
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 1349,
+"x": 214,
+"y": 304
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 616,
+"x": 110,
+"y": 410
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 161,
+"x": 198,
+"y": 392
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 1583,
+"x": 243,
+"y": 480
+},
+{
+"frame": "f0550.png",
+"kind": "LOST",
+"px": 94,
+"x": 121,
+"y": 498
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 1056,
+"x": 236,
+"y": 100
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 12,
+"x": 150,
+"y": 117
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 204,
+"x": 158,
+"y": 131
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 1212,
+"x": 118,
+"y": 233
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 1043,
+"x": 228,
+"y": 238
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 958,
+"x": 109,
+"y": 310
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 1788,
+"x": 156,
+"y": 394
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 488,
+"x": 235,
+"y": 385
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 2012,
+"x": 206,
+"y": 470
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 422,
+"x": 95,
+"y": 501
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 36,
+"x": 134,
+"y": 527
+},
+{
+"frame": "f0550.png",
+"kind": "GAINED",
+"px": 17,
+"x": 232,
+"y": 527
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 1125,
+"x": 181,
+"y": 77
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 1517,
+"x": 131,
+"y": 165
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 1153,
+"x": 223,
+"y": 174
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 313,
+"x": 126,
+"y": 221
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 104,
+"x": 213,
+"y": 235
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 1275,
+"x": 214,
+"y": 300
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 495,
+"x": 109,
+"y": 407
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 155,
+"x": 198,
+"y": 390
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 1304,
+"x": 244,
+"y": 480
+},
+{
+"frame": "f0551.png",
+"kind": "LOST",
+"px": 14,
+"x": 121,
+"y": 500
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 932,
+"x": 236,
+"y": 100
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 195,
+"x": 157,
+"y": 130
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 2219,
+"x": 118,
+"y": 280
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 878,
+"x": 227,
+"y": 237
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 1648,
+"x": 156,
+"y": 395
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 442,
+"x": 235,
+"y": 384
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 1801,
+"x": 205,
+"y": 467
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 374,
+"x": 96,
+"y": 499
+},
+{
+"frame": "f0551.png",
+"kind": "GAINED",
+"px": 101,
+"x": 134,
+"y": 524
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 41,
+"x": 183,
+"y": 58
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 250,
+"x": 161,
+"y": 78
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 26,
+"x": 149,
+"y": 101
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 1628,
+"x": 134,
+"y": 181
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 389,
+"x": 127,
+"y": 269
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 709,
+"x": 219,
+"y": 294
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 739,
+"x": 107,
+"y": 390
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 109,
+"x": 196,
+"y": 397
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 1406,
+"x": 246,
+"y": 477
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 8,
+"x": 98,
+"y": 460
+},
+{
+"frame": "f0552.png",
+"kind": "LOST",
+"px": 306,
+"x": 125,
+"y": 508
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 281,
+"x": 219,
+"y": 79
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 69,
+"x": 160,
+"y": 131
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 79,
+"x": 245,
+"y": 141
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 898,
+"x": 229,
+"y": 211
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 426,
+"x": 128,
+"y": 233
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 172,
+"x": 175,
+"y": 340
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 560,
+"x": 148,
+"y": 392
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 8,
+"x": 230,
+"y": 369
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 1092,
+"x": 219,
+"y": 488
+},
+{
+"frame": "f0552.png",
+"kind": "GAINED",
+"px": 177,
+"x": 97,
+"y": 513
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 264,
+"x": 167,
+"y": 71
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 13,
+"x": 149,
+"y": 101
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 1090,
+"x": 134,
+"y": 163
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 132,
+"x": 108,
+"y": 211
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 199,
+"x": 133,
+"y": 249
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 524,
+"x": 219,
+"y": 288
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 93,
+"x": 116,
+"y": 287
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 500,
+"x": 106,
+"y": 390
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 16,
+"x": 194,
+"y": 386
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 8,
+"x": 199,
+"y": 401
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 985,
+"x": 248,
+"y": 482
+},
+{
+"frame": "f0553.png",
+"kind": "LOST",
+"px": 210,
+"x": 126,
+"y": 511
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 93,
+"x": 220,
+"y": 67
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 11,
+"x": 233,
+"y": 94
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 69,
+"x": 160,
+"y": 129
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 34,
+"x": 244,
+"y": 146
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 685,
+"x": 229,
+"y": 211
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 359,
+"x": 127,
+"y": 231
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 115,
+"x": 174,
+"y": 338
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 395,
+"x": 149,
+"y": 386
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 778,
+"x": 220,
+"y": 490
+},
+{
+"frame": "f0553.png",
+"kind": "GAINED",
+"px": 114,
+"x": 97,
+"y": 515
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 262,
+"x": 170,
+"y": 69
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 8,
+"x": 148,
+"y": 100
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 784,
+"x": 133,
+"y": 159
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 14,
+"x": 108,
+"y": 202
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 50,
+"x": 107,
+"y": 213
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 140,
+"x": 133,
+"y": 247
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 337,
+"x": 219,
+"y": 280
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 57,
+"x": 117,
+"y": 282
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 11,
+"x": 231,
+"y": 319
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 212,
+"x": 105,
+"y": 398
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 14,
+"x": 237,
+"y": 442
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 571,
+"x": 250,
+"y": 489
+},
+{
+"frame": "f0554.png",
+"kind": "LOST",
+"px": 112,
+"x": 127,
+"y": 517
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 56,
+"x": 158,
+"y": 127
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 31,
+"x": 244,
+"y": 145
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 60,
+"x": 247,
+"y": 184
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 415,
+"x": 226,
+"y": 221
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 273,
+"x": 126,
+"y": 229
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 46,
+"x": 172,
+"y": 332
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 25,
+"x": 161,
+"y": 345
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 18,
+"x": 177,
+"y": 345
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 171,
+"x": 146,
+"y": 387
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 389,
+"x": 213,
+"y": 491
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 11,
+"x": 99,
+"y": 513
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 41,
+"x": 97,
+"y": 523
+},
+{
+"frame": "f0554.png",
+"kind": "GAINED",
+"px": 61,
+"x": 235,
+"y": 529
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 117,
+"x": 196,
+"y": 53
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 180,
+"x": 162,
+"y": 73
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 470,
+"x": 133,
+"y": 151
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 20,
+"x": 101,
+"y": 176
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 20,
+"x": 141,
+"y": 235
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 63,
+"x": 131,
+"y": 250
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 41,
+"x": 214,
+"y": 261
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 74,
+"x": 223,
+"y": 286
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 155,
+"x": 246,
+"y": 495
+},
+{
+"frame": "f0555.png",
+"kind": "LOST",
+"px": 48,
+"x": 265,
+"y": 526
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 52,
+"x": 158,
+"y": 126
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 16,
+"x": 244,
+"y": 145
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 28,
+"x": 246,
+"y": 183
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 239,
+"x": 225,
+"y": 225
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 13,
+"x": 140,
+"y": 214
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 21,
+"x": 109,
+"y": 228
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 120,
+"x": 124,
+"y": 234
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 11,
+"x": 147,
+"y": 381
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 128,
+"x": 216,
+"y": 502
+},
+{
+"frame": "f0555.png",
+"kind": "GAINED",
+"px": 12,
+"x": 234,
+"y": 528
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 192,
+"x": 202,
+"y": 58
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 138,
+"x": 163,
+"y": 71
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 10,
+"x": 237,
+"y": 114
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 197,
+"x": 139,
+"y": 140
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 8,
+"x": 111,
+"y": 148
+},
+{
+"frame": "f0556.png",
+"kind": "LOST",
+"px": 8,
+"x": 244,
+"y": 153
+},
+{
+"frame": "f0556.png",
+"kind": "GAINED",
+"px": 10,
+"x": 146,
+"y": 91
+},
+{
+"frame": "f0556.png",
+"kind": "GAINED",
+"px": 40,
+"x": 158,
+"y": 125
+},
+{
+"frame": "f0556.png",
+"kind": "GAINED",
+"px": 45,
+"x": 120,
+"y": 238
+},
+{
+"frame": "f0556.png",
+"kind": "GAINED",
+"px": 45,
+"x": 216,
+"y": 238
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 317,
+"x": 206,
+"y": 68
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 156,
+"x": 163,
+"y": 71
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 88,
+"x": 238,
+"y": 119
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 229,
+"x": 137,
+"y": 142
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 22,
+"x": 244,
+"y": 154
+},
+{
+"frame": "f0557.png",
+"kind": "LOST",
+"px": 11,
+"x": 135,
+"y": 243
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 14,
+"x": 146,
+"y": 92
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 61,
+"x": 157,
+"y": 125
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 15,
+"x": 103,
+"y": 189
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 22,
+"x": 108,
+"y": 226
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 73,
+"x": 219,
+"y": 237
+},
+{
+"frame": "f0557.png",
+"kind": "GAINED",
+"px": 57,
+"x": 122,
+"y": 237
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 329,
+"x": 205,
+"y": 69
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 156,
+"x": 163,
+"y": 71
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 105,
+"x": 237,
+"y": 119
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 230,
+"x": 137,
+"y": 142
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 31,
+"x": 244,
+"y": 156
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 8,
+"x": 106,
+"y": 156
+},
+{
+"frame": "f0558.png",
+"kind": "LOST",
+"px": 8,
+"x": 216,
+"y": 261
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 15,
+"x": 146,
+"y": 92
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 8,
+"x": 150,
+"y": 111
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 63,
+"x": 157,
+"y": 126
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 20,
+"x": 103,
+"y": 188
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 23,
+"x": 108,
+"y": 226
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 32,
+"x": 118,
+"y": 238
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 11,
+"x": 127,
+"y": 237
+},
+{
+"frame": "f0558.png",
+"kind": "GAINED",
+"px": 67,
+"x": 218,
+"y": 239
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 278,
+"x": 205,
+"y": 70
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 133,
+"x": 163,
+"y": 72
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 82,
+"x": 235,
+"y": 121
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 196,
+"x": 137,
+"y": 142
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 8,
+"x": 241,
+"y": 136
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 30,
+"x": 243,
+"y": 156
+},
+{
+"frame": "f0559.png",
+"kind": "LOST",
+"px": 8,
+"x": 216,
+"y": 261
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 8,
+"x": 150,
+"y": 111
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 51,
+"x": 157,
+"y": 125
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 10,
+"x": 164,
+"y": 136
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 17,
+"x": 109,
+"y": 227
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 47,
+"x": 120,
+"y": 238
+},
+{
+"frame": "f0559.png",
+"kind": "GAINED",
+"px": 55,
+"x": 218,
+"y": 239
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 1093,
+"x": 214,
+"y": 116
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 57,
+"x": 166,
+"y": 69
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 24,
+"x": 151,
+"y": 79
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 423,
+"x": 134,
+"y": 151
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 1675,
+"x": 129,
+"y": 211
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 137,
+"x": 224,
+"y": 213
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 161,
+"x": 224,
+"y": 295
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 15,
+"x": 138,
+"y": 395
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 10,
+"x": 134,
+"y": 404
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 35,
+"x": 132,
+"y": 414
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 376,
+"x": 123,
+"y": 479
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 8,
+"x": 236,
+"y": 439
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 171,
+"x": 235,
+"y": 475
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 34,
+"x": 243,
+"y": 509
+},
+{
+"frame": "f0560.png",
+"kind": "LOST",
+"px": 33,
+"x": 262,
+"y": 526
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 4035,
+"x": 118,
+"y": 140
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 3525,
+"x": 241,
+"y": 234
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 10,
+"x": 121,
+"y": 269
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 10,
+"x": 172,
+"y": 330
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 15,
+"x": 95,
+"y": 414
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 53,
+"x": 97,
+"y": 492
+},
+{
+"frame": "f0560.png",
+"kind": "GAINED",
+"px": 33,
+"x": 96,
+"y": 510
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 64,
+"x": 198,
+"y": 59
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 13,
+"x": 167,
+"y": 68
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 15,
+"x": 122,
+"y": 81
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 37,
+"x": 141,
+"y": 81
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 8,
+"x": 140,
+"y": 139
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 21,
+"x": 150,
+"y": 142
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 8,
+"x": 93,
+"y": 160
+},
+{
+"frame": "f0561.png",
+"kind": "LOST",
+"px": 8,
+"x": 96,
+"y": 164
+},
+{
+"frame": "f0561.png",
+"kind": "GAINED",
+"px": 8,
+"x": 100,
+"y": 130
+},
+{
+"frame": "f0561.png",
+"kind": "GAINED",
+"px": 24,
+"x": 106,
+"y": 135
+},
+{
+"frame": "f0561.png",
+"kind": "GAINED",
+"px": 10,
+"x": 112,
+"y": 145
+},
+{
+"frame": "f0561.png",
+"kind": "GAINED",
+"px": 10,
+"x": 86,
+"y": 196
+},
+{
+"frame": "f0564.png",
+"kind": "GAINED",
+"px": 17,
+"x": 222,
+"y": 206
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 11,
+"x": 137,
+"y": 121
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 14,
+"x": 163,
+"y": 134
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 10,
+"x": 109,
+"y": 136
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 8,
+"x": 114,
+"y": 144
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 11,
+"x": 119,
+"y": 144
+},
+{
+"frame": "f0565.png",
+"kind": "LOST",
+"px": 8,
+"x": 272,
+"y": 266
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 93,
+"x": 192,
+"y": 59
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 39,
+"x": 168,
+"y": 69
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 83,
+"x": 135,
+"y": 81
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 8,
+"x": 100,
+"y": 106
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 11,
+"x": 143,
+"y": 138
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 8,
+"x": 161,
+"y": 140
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 10,
+"x": 150,
+"y": 142
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 8,
+"x": 156,
+"y": 142
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 11,
+"x": 222,
+"y": 206
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 8,
+"x": 150,
+"y": 231
+},
+{
+"frame": "f0565.png",
+"kind": "GAINED",
+"px": 11,
+"x": 138,
+"y": 243
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 1189,
+"x": 94,
+"y": 132
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 117,
+"x": 157,
+"y": 127
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 328,
+"x": 100,
+"y": 136
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 41,
+"x": 105,
+"y": 160
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 32,
+"x": 137,
+"y": 183
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 110,
+"x": 265,
+"y": 267
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 33,
+"x": 221,
+"y": 277
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 979,
+"x": 239,
+"y": 404
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 1135,
+"x": 143,
+"y": 428
+},
+{
+"frame": "f0566.png",
+"kind": "LOST",
+"px": 44,
+"x": 259,
+"y": 526
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 2345,
+"x": 211,
+"y": 119
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 15,
+"x": 136,
+"y": 79
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 34,
+"x": 142,
+"y": 117
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 250,
+"x": 123,
+"y": 130
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 157,
+"x": 89,
+"y": 149
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 72,
+"x": 140,
+"y": 141
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 8,
+"x": 249,
+"y": 188
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 107,
+"x": 97,
+"y": 190
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 85,
+"x": 261,
+"y": 204
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 1562,
+"x": 124,
+"y": 376
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 879,
+"x": 196,
+"y": 425
+},
+{
+"frame": "f0566.png",
+"kind": "GAINED",
+"px": 11,
+"x": 232,
+"y": 529
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 1273,
+"x": 93,
+"y": 131
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 134,
+"x": 157,
+"y": 126
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 338,
+"x": 100,
+"y": 136
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 36,
+"x": 105,
+"y": 159
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 32,
+"x": 137,
+"y": 183
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 134,
+"x": 261,
+"y": 270
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 22,
+"x": 221,
+"y": 274
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 1011,
+"x": 239,
+"y": 404
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 1170,
+"x": 144,
+"y": 427
+},
+{
+"frame": "f0567.png",
+"kind": "LOST",
+"px": 45,
+"x": 260,
+"y": 526
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 2446,
+"x": 213,
+"y": 122
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 31,
+"x": 136,
+"y": 78
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 24,
+"x": 142,
+"y": 117
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 249,
+"x": 123,
+"y": 130
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 176,
+"x": 89,
+"y": 148
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 94,
+"x": 139,
+"y": 141
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 86,
+"x": 95,
+"y": 189
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 104,
+"x": 262,
+"y": 205
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 1627,
+"x": 125,
+"y": 376
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 900,
+"x": 197,
+"y": 425
+},
+{
+"frame": "f0567.png",
+"kind": "GAINED",
+"px": 15,
+"x": 233,
+"y": 529
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 1357,
+"x": 91,
+"y": 131
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 146,
+"x": 156,
+"y": 126
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 338,
+"x": 100,
+"y": 136
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 31,
+"x": 104,
+"y": 158
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 42,
+"x": 137,
+"y": 182
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 150,
+"x": 262,
+"y": 268
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 38,
+"x": 222,
+"y": 276
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 1014,
+"x": 239,
+"y": 403
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 1216,
+"x": 145,
+"y": 428
+},
+{
+"frame": "f0568.png",
+"kind": "LOST",
+"px": 48,
+"x": 261,
+"y": 527
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 2643,
+"x": 223,
+"y": 136
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 39,
+"x": 135,
+"y": 78
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 27,
+"x": 141,
+"y": 116
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 250,
+"x": 123,
+"y": 130
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 185,
+"x": 88,
+"y": 147
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 101,
+"x": 139,
+"y": 140
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 80,
+"x": 95,
+"y": 188
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 1676,
+"x": 125,
+"y": 376
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 923,
+"x": 198,
+"y": 425
+},
+{
+"frame": "f0568.png",
+"kind": "GAINED",
+"px": 17,
+"x": 234,
+"y": 529
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 23,
+"x": 80,
+"y": 98
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 27,
+"x": 201,
+"y": 107
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 60,
+"x": 147,
+"y": 117
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 61,
+"x": 132,
+"y": 115
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 8,
+"x": 194,
+"y": 121
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 208,
+"x": 71,
+"y": 153
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 116,
+"x": 92,
+"y": 137
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 58,
+"x": 157,
+"y": 131
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 21,
+"x": 111,
+"y": 139
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 10,
+"x": 127,
+"y": 178
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 13,
+"x": 134,
+"y": 180
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 15,
+"x": 119,
+"y": 181
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 8,
+"x": 96,
+"y": 184
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 138,
+"x": 257,
+"y": 271
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 13,
+"x": 176,
+"y": 326
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 35,
+"x": 169,
+"y": 341
+},
+{
+"frame": "f0569.png",
+"kind": "LOST",
+"px": 8,
+"x": 151,
+"y": 380
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 428,
+"x": 156,
+"y": 69
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 38,
+"x": 102,
+"y": 79
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 22,
+"x": 204,
+"y": 82
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 19,
+"x": 91,
+"y": 85
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 15,
+"x": 120,
+"y": 125
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 142,
+"x": 141,
+"y": 141
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 106,
+"x": 87,
+"y": 149
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 34,
+"x": 199,
+"y": 142
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 35,
+"x": 113,
+"y": 151
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 34,
+"x": 223,
+"y": 153
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 34,
+"x": 264,
+"y": 210
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 100,
+"x": 146,
+"y": 240
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 12,
+"x": 131,
+"y": 260
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 13,
+"x": 128,
+"y": 268
+},
+{
+"frame": "f0569.png",
+"kind": "GAINED",
+"px": 10,
+"x": 125,
+"y": 275
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 20,
+"x": 79,
+"y": 98
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 29,
+"x": 201,
+"y": 106
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 61,
+"x": 146,
+"y": 117
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 57,
+"x": 131,
+"y": 115
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 8,
+"x": 193,
+"y": 121
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 212,
+"x": 71,
+"y": 153
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 113,
+"x": 92,
+"y": 137
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 52,
+"x": 156,
+"y": 131
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 13,
+"x": 110,
+"y": 139
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 10,
+"x": 124,
+"y": 179
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 54,
+"x": 108,
+"y": 182
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 98,
+"x": 261,
+"y": 272
+},
+{
+"frame": "f0570.png",
+"kind": "LOST",
+"px": 18,
+"x": 176,
+"y": 327
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 409,
+"x": 156,
+"y": 69
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 32,
+"x": 100,
+"y": 79
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 24,
+"x": 204,
+"y": 83
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 16,
+"x": 90,
+"y": 84
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 12,
+"x": 120,
+"y": 125
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 106,
+"x": 86,
+"y": 147
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 129,
+"x": 143,
+"y": 140
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 51,
+"x": 200,
+"y": 142
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 14,
+"x": 212,
+"y": 148
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 37,
+"x": 112,
+"y": 151
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 29,
+"x": 222,
+"y": 152
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 37,
+"x": 263,
+"y": 210
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 103,
+"x": 146,
+"y": 240
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 11,
+"x": 132,
+"y": 259
+},
+{
+"frame": "f0570.png",
+"kind": "GAINED",
+"px": 10,
+"x": 129,
+"y": 267
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 25,
+"x": 200,
+"y": 106
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 50,
+"x": 146,
+"y": 117
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 62,
+"x": 131,
+"y": 114
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 10,
+"x": 193,
+"y": 121
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 58,
+"x": 62,
+"y": 137
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 18,
+"x": 81,
+"y": 129
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 49,
+"x": 156,
+"y": 131
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 85,
+"x": 93,
+"y": 139
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 18,
+"x": 109,
+"y": 140
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 8,
+"x": 65,
+"y": 152
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 8,
+"x": 66,
+"y": 157
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 156,
+"x": 88,
+"y": 172
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 10,
+"x": 132,
+"y": 176
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 28,
+"x": 121,
+"y": 179
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 57,
+"x": 267,
+"y": 271
+},
+{
+"frame": "f0571.png",
+"kind": "LOST",
+"px": 19,
+"x": 251,
+"y": 279
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 393,
+"x": 154,
+"y": 69
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 39,
+"x": 99,
+"y": 80
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 16,
+"x": 203,
+"y": 82
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 21,
+"x": 89,
+"y": 84
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 8,
+"x": 75,
+"y": 103
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 15,
+"x": 119,
+"y": 123
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 90,
+"x": 86,
+"y": 146
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 127,
+"x": 141,
+"y": 140
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 48,
+"x": 205,
+"y": 145
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 38,
+"x": 111,
+"y": 151
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 30,
+"x": 221,
+"y": 152
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 8,
+"x": 229,
+"y": 159
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 29,
+"x": 264,
+"y": 211
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 8,
+"x": 155,
+"y": 230
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 17,
+"x": 149,
+"y": 237
+},
+{
+"frame": "f0571.png",
+"kind": "GAINED",
+"px": 34,
+"x": 140,
+"y": 247
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 14,
+"x": 199,
+"y": 107
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 8,
+"x": 142,
+"y": 110
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 59,
+"x": 130,
+"y": 114
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 25,
+"x": 146,
+"y": 119
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 17,
+"x": 81,
+"y": 129
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 37,
+"x": 156,
+"y": 131
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 8,
+"x": 60,
+"y": 132
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 70,
+"x": 93,
+"y": 140
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 13,
+"x": 109,
+"y": 139
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 29,
+"x": 70,
+"y": 167
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 16,
+"x": 129,
+"y": 175
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 26,
+"x": 77,
+"y": 179
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 18,
+"x": 118,
+"y": 180
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 8,
+"x": 95,
+"y": 183
+},
+{
+"frame": "f0572.png",
+"kind": "LOST",
+"px": 11,
+"x": 268,
+"y": 270
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 341,
+"x": 153,
+"y": 68
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 40,
+"x": 98,
+"y": 80
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 11,
+"x": 203,
+"y": 81
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 20,
+"x": 88,
+"y": 84
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 10,
+"x": 74,
+"y": 103
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 112,
+"x": 139,
+"y": 141
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 61,
+"x": 85,
+"y": 148
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 82,
+"x": 210,
+"y": 147
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 33,
+"x": 111,
+"y": 150
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 9,
+"x": 94,
+"y": 159
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 8,
+"x": 263,
+"y": 210
+},
+{
+"frame": "f0572.png",
+"kind": "GAINED",
+"px": 8,
+"x": 267,
+"y": 214
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 19,
+"x": 199,
+"y": 106
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 15,
+"x": 135,
+"y": 113
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 26,
+"x": 126,
+"y": 115
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 12,
+"x": 80,
+"y": 129
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 8,
+"x": 152,
+"y": 131
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 44,
+"x": 91,
+"y": 141
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 19,
+"x": 78,
+"y": 180
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 15,
+"x": 121,
+"y": 179
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 8,
+"x": 140,
+"y": 191
+},
+{
+"frame": "f0573.png",
+"kind": "LOST",
+"px": 8,
+"x": 227,
+"y": 209
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 61,
+"x": 188,
+"y": 62
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 224,
+"x": 141,
+"y": 69
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 32,
+"x": 98,
+"y": 79
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 8,
+"x": 202,
+"y": 81
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 25,
+"x": 87,
+"y": 85
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 50,
+"x": 151,
+"y": 138
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 29,
+"x": 132,
+"y": 140
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 28,
+"x": 84,
+"y": 147
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 30,
+"x": 202,
+"y": 145
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 16,
+"x": 115,
+"y": 149
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 32,
+"x": 217,
+"y": 150
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 10,
+"x": 107,
+"y": 151
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 8,
+"x": 90,
+"y": 155
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 8,
+"x": 247,
+"y": 190
+},
+{
+"frame": "f0573.png",
+"kind": "GAINED",
+"px": 10,
+"x": 220,
+"y": 218
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 15,
+"x": 87,
+"y": 140
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 17,
+"x": 141,
+"y": 192
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 10,
+"x": 145,
+"y": 198
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 10,
+"x": 148,
+"y": 203
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 8,
+"x": 151,
+"y": 208
+},
+{
+"frame": "f0574.png",
+"kind": "LOST",
+"px": 36,
+"x": 225,
+"y": 209
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 8,
+"x": 182,
+"y": 60
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 25,
+"x": 194,
+"y": 63
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 8,
+"x": 174,
+"y": 62
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 10,
+"x": 130,
+"y": 76
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 8,
+"x": 202,
+"y": 81
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 28,
+"x": 202,
+"y": 145
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 35,
+"x": 219,
+"y": 151
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 19,
+"x": 229,
+"y": 161
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 10,
+"x": 235,
+"y": 169
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 25,
+"x": 244,
+"y": 187
+},
+{
+"frame": "f0574.png",
+"kind": "GAINED",
+"px": 18,
+"x": 223,
+"y": 216
+},
+{
+"frame": "f0575.png",
+"kind": "LOST",
+"px": 82,
+"x": 145,
+"y": 199
+},
+{
+"frame": "f0575.png",
+"kind": "LOST",
+"px": 40,
+"x": 225,
+"y": 209
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 11,
+"x": 196,
+"y": 64
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 11,
+"x": 117,
+"y": 123
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 25,
+"x": 202,
+"y": 145
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 29,
+"x": 220,
+"y": 151
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 52,
+"x": 232,
+"y": 166
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 28,
+"x": 245,
+"y": 187
+},
+{
+"frame": "f0575.png",
+"kind": "GAINED",
+"px": 18,
+"x": 223,
+"y": 216
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 27,
+"x": 107,
+"y": 76
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 19,
+"x": 93,
+"y": 82
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 47,
+"x": 80,
+"y": 92
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 8,
+"x": 142,
+"y": 113
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 112,
+"x": 145,
+"y": 200
+},
+{
+"frame": "f0576.png",
+"kind": "LOST",
+"px": 41,
+"x": 225,
+"y": 209
+},
+{
+"frame": "f0576.png",
+"kind": "GAINED",
+"px": 63,
+"x": 118,
+"y": 125
+},
+{
+"frame": "f0576.png",
+"kind": "GAINED",
+"px": 10,
+"x": 205,
+"y": 147
+},
+{
+"frame": "f0576.png",
+"kind": "GAINED",
+"px": 11,
+"x": 223,
+"y": 153
+},
+{
+"frame": "f0576.png",
+"kind": "GAINED",
+"px": 115,
+"x": 237,
+"y": 174
+},
+{
+"frame": "f0576.png",
+"kind": "GAINED",
+"px": 13,
+"x": 225,
+"y": 215
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 62,
+"x": 147,
+"y": 71
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 235,
+"x": 98,
+"y": 88
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 29,
+"x": 68,
+"y": 108
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 8,
+"x": 142,
+"y": 113
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 16,
+"x": 82,
+"y": 134
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 122,
+"x": 145,
+"y": 201
+},
+{
+"frame": "f0577.png",
+"kind": "LOST",
+"px": 46,
+"x": 225,
+"y": 209
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 10,
+"x": 199,
+"y": 68
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 8,
+"x": 204,
+"y": 87
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 38,
+"x": 201,
+"y": 100
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 31,
+"x": 135,
+"y": 113
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 13,
+"x": 194,
+"y": 116
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 134,
+"x": 113,
+"y": 129
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 11,
+"x": 223,
+"y": 153
+},
+{
+"frame": "f0577.png",
+"kind": "GAINED",
+"px": 124,
+"x": 237,
+"y": 174
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 22,
+"x": 179,
+"y": 61
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 122,
+"x": 148,
+"y": 70
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 328,
+"x": 100,
+"y": 88
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 73,
+"x": 65,
+"y": 114
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 24,
+"x": 145,
+"y": 117
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 14,
+"x": 148,
+"y": 126
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 19,
+"x": 82,
+"y": 134
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 11,
+"x": 158,
+"y": 135
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 61,
+"x": 123,
+"y": 144
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 42,
+"x": 103,
+"y": 154
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 135,
+"x": 146,
+"y": 203
+},
+{
+"frame": "f0578.png",
+"kind": "LOST",
+"px": 45,
+"x": 225,
+"y": 209
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 42,
+"x": 199,
+"y": 72
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 142,
+"x": 197,
+"y": 105
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 55,
+"x": 134,
+"y": 113
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 186,
+"x": 113,
+"y": 129
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 8,
+"x": 76,
+"y": 130
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 18,
+"x": 191,
+"y": 135
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 8,
+"x": 195,
+"y": 142
+},
+{
+"frame": "f0578.png",
+"kind": "GAINED",
+"px": 143,
+"x": 236,
+"y": 173
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 36,
+"x": 181,
+"y": 61
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 2401,
+"x": 111,
+"y": 117
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 8,
+"x": 159,
+"y": 135
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 39,
+"x": 104,
+"y": 153
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 126,
+"x": 145,
+"y": 200
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 27,
+"x": 224,
+"y": 209
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 33,
+"x": 153,
+"y": 232
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 8,
+"x": 147,
+"y": 239
+},
+{
+"frame": "f0579.png",
+"kind": "LOST",
+"px": 8,
+"x": 140,
+"y": 247
+},
+{
+"frame": "f0579.png",
+"kind": "GAINED",
+"px": 225,
+"x": 197,
+"y": 95
+},
+{
+"frame": "f0579.png",
+"kind": "GAINED",
+"px": 509,
+"x": 113,
+"y": 128
+},
+{
+"frame": "f0579.png",
+"kind": "GAINED",
+"px": 10,
+"x": 193,
+"y": 138
+},
+{
+"frame": "f0579.png",
+"kind": "GAINED",
+"px": 107,
+"x": 237,
+"y": 174
+},
+{
+"frame": "f0579.png",
+"kind": "GAINED",
+"px": 2067,
+"x": 99,
+"y": 211
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 44,
+"x": 181,
+"y": 61
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 2396,
+"x": 114,
+"y": 117
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 25,
+"x": 156,
+"y": 136
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 46,
+"x": 104,
+"y": 153
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 54,
+"x": 145,
+"y": 198
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 17,
+"x": 222,
+"y": 209
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 35,
+"x": 154,
+"y": 231
+},
+{
+"frame": "f0580.png",
+"kind": "LOST",
+"px": 8,
+"x": 147,
+"y": 239
+},
+{
+"frame": "f0580.png",
+"kind": "GAINED",
+"px": 39,
+"x": 200,
+"y": 73
+},
+{
+"frame": "f0580.png",
+"kind": "GAINED",
+"px": 160,
+"x": 198,
+"y": 103
+},
+{
+"frame": "f0580.png",
+"kind": "GAINED",
+"px": 508,
+"x": 114,
+"y": 129
+},
+{
+"frame": "f0580.png",
+"kind": "GAINED",
+"px": 77,
+"x": 239,
+"y": 177
+},
+{
+"frame": "f0580.png",
+"kind": "GAINED",
+"px": 2082,
+"x": 99,
+"y": 211
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 2382,
+"x": 124,
+"y": 116
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 16,
+"x": 158,
+"y": 136
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 43,
+"x": 106,
+"y": 153
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 8,
+"x": 141,
+"y": 191
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 11,
+"x": 144,
+"y": 195
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 11,
+"x": 221,
+"y": 209
+},
+{
+"frame": "f0581.png",
+"kind": "LOST",
+"px": 34,
+"x": 153,
+"y": 232
+},
+{
+"frame": "f0581.png",
+"kind": "GAINED",
+"px": 22,
+"x": 202,
+"y": 76
+},
+{
+"frame": "f0581.png",
+"kind": "GAINED",
+"px": 122,
+"x": 199,
+"y": 106
+},
+{
+"frame": "f0581.png",
+"kind": "GAINED",
+"px": 476,
+"x": 115,
+"y": 129
+},
+{
+"frame": "f0581.png",
+"kind": "GAINED",
+"px": 2090,
+"x": 99,
+"y": 211
+},
+{
+"frame": "f0581.png",
+"kind": "GAINED",
+"px": 11,
+"x": 243,
+"y": 185
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 409,
+"x": 143,
+"y": 83
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 54,
+"x": 89,
+"y": 121
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 34,
+"x": 156,
+"y": 136
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 11,
+"x": 138,
+"y": 137
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 34,
+"x": 128,
+"y": 140
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 103,
+"x": 100,
+"y": 156
+},
+{
+"frame": "f0582.png",
+"kind": "LOST",
+"px": 8,
+"x": 65,
+"y": 180
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 8,
+"x": 203,
+"y": 76
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 60,
+"x": 202,
+"y": 101
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 62,
+"x": 134,
+"y": 118
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 19,
+"x": 194,
+"y": 120
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 37,
+"x": 123,
+"y": 136
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 11,
+"x": 158,
+"y": 131
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 64,
+"x": 107,
+"y": 145
+},
+{
+"frame": "f0582.png",
+"kind": "GAINED",
+"px": 10,
+"x": 91,
+"y": 145
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 343,
+"x": 144,
+"y": 81
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 20,
+"x": 91,
+"y": 117
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 27,
+"x": 157,
+"y": 136
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 35,
+"x": 128,
+"y": 140
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 20,
+"x": 115,
+"y": 148
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 36,
+"x": 103,
+"y": 155
+},
+{
+"frame": "f0583.png",
+"kind": "LOST",
+"px": 10,
+"x": 81,
+"y": 168
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 25,
+"x": 201,
+"y": 107
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 51,
+"x": 136,
+"y": 117
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 11,
+"x": 194,
+"y": 121
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 10,
+"x": 128,
+"y": 132
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 8,
+"x": 159,
+"y": 131
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 11,
+"x": 123,
+"y": 138
+},
+{
+"frame": "f0583.png",
+"kind": "GAINED",
+"px": 31,
+"x": 112,
+"y": 145
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 55,
+"x": 186,
+"y": 61
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 87,
+"x": 153,
+"y": 71
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 117,
+"x": 115,
+"y": 89
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 11,
+"x": 92,
+"y": 117
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 13,
+"x": 161,
+"y": 135
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 8,
+"x": 134,
+"y": 138
+},
+{
+"frame": "f0584.png",
+"kind": "LOST",
+"px": 11,
+"x": 117,
+"y": 146
+},
+{
+"frame": "f0584.png",
+"kind": "GAINED",
+"px": 23,
+"x": 202,
+"y": 107
+},
+{
+"frame": "f0584.png",
+"kind": "GAINED",
+"px": 10,
+"x": 139,
+"y": 117
+},
+{
+"frame": "f0584.png",
+"kind": "GAINED",
+"px": 11,
+"x": 123,
+"y": 139
+},
+{
+"frame": "f0588.png",
+"kind": "GAINED",
+"px": 11,
+"x": 221,
+"y": 207
+},
+{
+"frame": "f0589.png",
+"kind": "GAINED",
+"px": 17,
+"x": 222,
+"y": 207
+},
+{
+"frame": "f0590.png",
+"kind": "GAINED",
+"px": 23,
+"x": 222,
+"y": 206
+},
+{
+"frame": "f0591.png",
+"kind": "GAINED",
+"px": 14,
+"x": 221,
+"y": 205
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 60,
+"x": 248,
+"y": 96
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 8,
+"x": 234,
+"y": 96
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 8,
+"x": 263,
+"y": 101
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 8,
+"x": 231,
+"y": 102
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 51,
+"x": 222,
+"y": 119
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 22,
+"x": 185,
+"y": 120
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 44,
+"x": 200,
+"y": 121
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 8,
+"x": 239,
+"y": 120
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 13,
+"x": 174,
+"y": 124
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 14,
+"x": 168,
+"y": 129
+},
+{
+"frame": "f1111.png",
+"kind": "LOST",
+"px": 13,
+"x": 270,
+"y": 171
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 30,
+"x": 232,
+"y": 110
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 8,
+"x": 272,
+"y": 161
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 15,
+"x": 164,
+"y": 184
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 11,
+"x": 171,
+"y": 187
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 10,
+"x": 262,
+"y": 188
+},
+{
+"frame": "f1111.png",
+"kind": "GAINED",
+"px": 10,
+"x": 242,
+"y": 190
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 85,
+"x": 234,
+"y": 129
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 128,
+"x": 274,
+"y": 173
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 8,
+"x": 157,
+"y": 176
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 18,
+"x": 160,
+"y": 188
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 468,
+"x": 246,
+"y": 197
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 76,
+"x": 168,
+"y": 200
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 339,
+"x": 100,
+"y": 294
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 37,
+"x": 143,
+"y": 275
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 365,
+"x": 260,
+"y": 314
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 75,
+"x": 210,
+"y": 310
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 22,
+"x": 351,
+"y": 326
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 15,
+"x": 100,
+"y": 332
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 32,
+"x": 352,
+"y": 335
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 111,
+"x": 24,
+"y": 340
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 32,
+"x": 50,
+"y": 338
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 20,
+"x": 7,
+"y": 338
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 98,
+"x": 319,
+"y": 341
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 72,
+"x": 341,
+"y": 340
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 38,
+"x": 39,
+"y": 346
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 166,
+"x": 117,
+"y": 384
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 66,
+"x": 202,
+"y": 402
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 23,
+"x": 223,
+"y": 410
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 11,
+"x": 277,
+"y": 418
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 15,
+"x": 272,
+"y": 427
+},
+{
+"frame": "f1112.png",
+"kind": "LOST",
+"px": 8,
+"x": 256,
+"y": 456
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 371,
+"x": 250,
+"y": 120
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 684,
+"x": 200,
+"y": 147
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 35,
+"x": 278,
+"y": 143
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 65,
+"x": 272,
+"y": 185
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 576,
+"x": 121,
+"y": 250
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 221,
+"x": 233,
+"y": 221
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 102,
+"x": 274,
+"y": 283
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 194,
+"x": 123,
+"y": 308
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 225,
+"x": 39,
+"y": 313
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 247,
+"x": 322,
+"y": 313
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 12,
+"x": 206,
+"y": 327
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 13,
+"x": 352,
+"y": 330
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 14,
+"x": 210,
+"y": 331
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 8,
+"x": 8,
+"y": 334
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 144,
+"x": 233,
+"y": 349
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 14,
+"x": 257,
+"y": 366
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 14,
+"x": 229,
+"y": 423
+},
+{
+"frame": "f1112.png",
+"kind": "GAINED",
+"px": 11,
+"x": 221,
+"y": 433
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 56,
+"x": 237,
+"y": 142
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 162,
+"x": 276,
+"y": 181
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 44,
+"x": 158,
+"y": 194
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 669,
+"x": 247,
+"y": 209
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 98,
+"x": 167,
+"y": 209
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 560,
+"x": 103,
+"y": 301
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 923,
+"x": 279,
+"y": 327
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 8,
+"x": 356,
+"y": 332
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 27,
+"x": 99,
+"y": 338
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 117,
+"x": 44,
+"y": 347
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 36,
+"x": 355,
+"y": 341
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 188,
+"x": 19,
+"y": 345
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 255,
+"x": 115,
+"y": 386
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 171,
+"x": 210,
+"y": 409
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 10,
+"x": 185,
+"y": 406
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 205,
+"x": 260,
+"y": 445
+},
+{
+"frame": "f1113.png",
+"kind": "LOST",
+"px": 31,
+"x": 174,
+"y": 422
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 540,
+"x": 252,
+"y": 134
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 999,
+"x": 199,
+"y": 160
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 59,
+"x": 280,
+"y": 155
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 27,
+"x": 271,
+"y": 200
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 1158,
+"x": 90,
+"y": 274
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 342,
+"x": 234,
+"y": 231
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 582,
+"x": 305,
+"y": 298
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 286,
+"x": 121,
+"y": 315
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 49,
+"x": 208,
+"y": 335
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 8,
+"x": 355,
+"y": 336
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 242,
+"x": 239,
+"y": 359
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 10,
+"x": 96,
+"y": 351
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 8,
+"x": 133,
+"y": 416
+},
+{
+"frame": "f1113.png",
+"kind": "GAINED",
+"px": 80,
+"x": 225,
+"y": 432
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 40,
+"x": 235,
+"y": 143
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 22,
+"x": 278,
+"y": 187
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 18,
+"x": 271,
+"y": 194
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 151,
+"x": 251,
+"y": 212
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 14,
+"x": 222,
+"y": 210
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 32,
+"x": 168,
+"y": 213
+},
+{
+"frame": "f1114.png",
+"kind": "LOST",
+"px": 21,
+"x": 209,
+"y": 320
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 121,
+"x": 253,
+"y": 133
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 21,
+"x": 231,
+"y": 136
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 258,
+"x": 202,
+"y": 157
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 8,
+"x": 279,
+"y": 156
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 17,
+"x": 274,
+"y": 199
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 46,
+"x": 164,
+"y": 222
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 8,
+"x": 218,
+"y": 223
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 54,
+"x": 140,
+"y": 227
+},
+{
+"frame": "f1114.png",
+"kind": "GAINED",
+"px": 55,
+"x": 230,
+"y": 229
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 355,
+"x": 252,
+"y": 134
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 660,
+"x": 200,
+"y": 159
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 33,
+"x": 280,
+"y": 155
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 61,
+"x": 273,
+"y": 196
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 391,
+"x": 141,
+"y": 237
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 214,
+"x": 233,
+"y": 230
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 111,
+"x": 95,
+"y": 272
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 20,
+"x": 258,
+"y": 269
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 90,
+"x": 276,
+"y": 290
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 52,
+"x": 75,
+"y": 293
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 170,
+"x": 121,
+"y": 316
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 212,
+"x": 37,
+"y": 319
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 11,
+"x": 295,
+"y": 310
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 228,
+"x": 326,
+"y": 323
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 33,
+"x": 209,
+"y": 335
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 13,
+"x": 355,
+"y": 337
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 8,
+"x": 5,
+"y": 340
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 135,
+"x": 233,
+"y": 354
+},
+{
+"frame": "f1115.png",
+"kind": "LOST",
+"px": 23,
+"x": 231,
+"y": 424
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 83,
+"x": 235,
+"y": 142
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 124,
+"x": 276,
+"y": 184
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 8,
+"x": 157,
+"y": 187
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 8,
+"x": 159,
+"y": 197
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 442,
+"x": 247,
+"y": 208
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 8,
+"x": 161,
+"y": 202
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 68,
+"x": 167,
+"y": 211
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 304,
+"x": 101,
+"y": 300
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 16,
+"x": 143,
+"y": 286
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 350,
+"x": 262,
+"y": 322
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 40,
+"x": 211,
+"y": 316
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 8,
+"x": 60,
+"y": 332
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 18,
+"x": 355,
+"y": 332
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 8,
+"x": 7,
+"y": 336
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 15,
+"x": 99,
+"y": 339
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 31,
+"x": 355,
+"y": 341
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 108,
+"x": 21,
+"y": 345
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 35,
+"x": 49,
+"y": 344
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 17,
+"x": 4,
+"y": 344
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 168,
+"x": 331,
+"y": 347
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 30,
+"x": 36,
+"y": 352
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 162,
+"x": 116,
+"y": 388
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 62,
+"x": 202,
+"y": 406
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 11,
+"x": 220,
+"y": 412
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 10,
+"x": 228,
+"y": 415
+},
+{
+"frame": "f1115.png",
+"kind": "GAINED",
+"px": 11,
+"x": 274,
+"y": 429
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 892,
+"x": 255,
+"y": 136
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 1503,
+"x": 199,
+"y": 154
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 1737,
+"x": 91,
+"y": 272
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 529,
+"x": 234,
+"y": 229
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 868,
+"x": 304,
+"y": 298
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 434,
+"x": 122,
+"y": 313
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 484,
+"x": 238,
+"y": 356
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 26,
+"x": 97,
+"y": 349
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 42,
+"x": 133,
+"y": 415
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 128,
+"x": 224,
+"y": 433
+},
+{
+"frame": "f1116.png",
+"kind": "LOST",
+"px": 20,
+"x": 118,
+"y": 434
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 18,
+"x": 239,
+"y": 136
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 231,
+"x": 275,
+"y": 178
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 178,
+"x": 164,
+"y": 197
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 975,
+"x": 247,
+"y": 207
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 1053,
+"x": 89,
+"y": 310
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 1398,
+"x": 282,
+"y": 325
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 35,
+"x": 99,
+"y": 337
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 280,
+"x": 19,
+"y": 343
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 394,
+"x": 115,
+"y": 384
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 374,
+"x": 200,
+"y": 414
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 353,
+"x": 255,
+"y": 450
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 11,
+"x": 94,
+"y": 507
+},
+{
+"frame": "f1116.png",
+"kind": "GAINED",
+"px": 20,
+"x": 88,
+"y": 524
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 3218,
+"x": 218,
+"y": 136
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 2192,
+"x": 91,
+"y": 267
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 590,
+"x": 233,
+"y": 225
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 1021,
+"x": 304,
+"y": 294
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 538,
+"x": 123,
+"y": 309
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 588,
+"x": 238,
+"y": 354
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 28,
+"x": 97,
+"y": 346
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 51,
+"x": 133,
+"y": 414
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 145,
+"x": 223,
+"y": 431
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 32,
+"x": 120,
+"y": 430
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 8,
+"x": 121,
+"y": 502
+},
+{
+"frame": "f1117.png",
+"kind": "LOST",
+"px": 60,
+"x": 122,
+"y": 518
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 1480,
+"x": 248,
+"y": 188
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 210,
+"x": 165,
+"y": 189
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 1319,
+"x": 90,
+"y": 306
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 1646,
+"x": 281,
+"y": 321
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 39,
+"x": 351,
+"y": 330
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 28,
+"x": 100,
+"y": 333
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 341,
+"x": 22,
+"y": 340
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 515,
+"x": 116,
+"y": 382
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 471,
+"x": 200,
+"y": 411
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 435,
+"x": 252,
+"y": 453
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 11,
+"x": 153,
+"y": 456
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 26,
+"x": 146,
+"y": 464
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 16,
+"x": 105,
+"y": 474
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 13,
+"x": 103,
+"y": 482
+},
+{
+"frame": "f1117.png",
+"kind": "GAINED",
+"px": 100,
+"x": 91,
+"y": 515
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 3274,
+"x": 218,
+"y": 127
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 1822,
+"x": 93,
+"y": 260
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 594,
+"x": 232,
+"y": 218
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 658,
+"x": 302,
+"y": 288
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 445,
+"x": 123,
+"y": 304
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 423,
+"x": 237,
+"y": 350
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 35,
+"x": 99,
+"y": 341
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 31,
+"x": 134,
+"y": 410
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 90,
+"x": 223,
+"y": 428
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 14,
+"x": 120,
+"y": 429
+},
+{
+"frame": "f1118.png",
+"kind": "LOST",
+"px": 139,
+"x": 122,
+"y": 512
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 1360,
+"x": 247,
+"y": 182
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 243,
+"x": 164,
+"y": 181
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 1079,
+"x": 92,
+"y": 300
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 769,
+"x": 254,
+"y": 309
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 16,
+"x": 352,
+"y": 321
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 25,
+"x": 102,
+"y": 328
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 52,
+"x": 350,
+"y": 329
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 217,
+"x": 25,
+"y": 334
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 271,
+"x": 328,
+"y": 335
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 451,
+"x": 117,
+"y": 379
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 309,
+"x": 210,
+"y": 402
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 65,
+"x": 273,
+"y": 419
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 37,
+"x": 173,
+"y": 417
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 18,
+"x": 265,
+"y": 435
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 139,
+"x": 247,
+"y": 460
+},
+{
+"frame": "f1118.png",
+"kind": "GAINED",
+"px": 299,
+"x": 99,
+"y": 485
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 1160,
+"x": 252,
+"y": 120
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 1290,
+"x": 197,
+"y": 131
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 40,
+"x": 267,
+"y": 178
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 491,
+"x": 231,
+"y": 211
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 455,
+"x": 141,
+"y": 214
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 279,
+"x": 82,
+"y": 272
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 149,
+"x": 121,
+"y": 303
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 10,
+"x": 288,
+"y": 313
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 8,
+"x": 347,
+"y": 313
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 118,
+"x": 309,
+"y": 324
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 28,
+"x": 17,
+"y": 318
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 14,
+"x": 348,
+"y": 323
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 20,
+"x": 13,
+"y": 325
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 62,
+"x": 337,
+"y": 328
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 40,
+"x": 42,
+"y": 331
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 22,
+"x": 17,
+"y": 329
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 29,
+"x": 101,
+"y": 336
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 29,
+"x": 275,
+"y": 398
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 10,
+"x": 275,
+"y": 408
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 10,
+"x": 266,
+"y": 427
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 49,
+"x": 161,
+"y": 436
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 8,
+"x": 262,
+"y": 436
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 209,
+"x": 123,
+"y": 506
+},
+{
+"frame": "f1119.png",
+"kind": "LOST",
+"px": 14,
+"x": 225,
+"y": 506
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 11,
+"x": 235,
+"y": 117
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 97,
+"x": 270,
+"y": 161
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 287,
+"x": 164,
+"y": 174
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 820,
+"x": 243,
+"y": 189
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 11,
+"x": 138,
+"y": 255
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 306,
+"x": 97,
+"y": 292
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 11,
+"x": 292,
+"y": 292
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 77,
+"x": 307,
+"y": 304
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 44,
+"x": 343,
+"y": 309
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 8,
+"x": 329,
+"y": 310
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 8,
+"x": 324,
+"y": 311
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 32,
+"x": 348,
+"y": 318
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 25,
+"x": 48,
+"y": 333
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 198,
+"x": 121,
+"y": 384
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 159,
+"x": 210,
+"y": 401
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 363,
+"x": 100,
+"y": 483
+},
+{
+"frame": "f1119.png",
+"kind": "GAINED",
+"px": 50,
+"x": 210,
+"y": 451
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 854,
+"x": 254,
+"y": 130
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 344,
+"x": 205,
+"y": 124
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 66,
+"x": 270,
+"y": 176
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 30,
+"x": 263,
+"y": 171
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 69,
+"x": 212,
+"y": 190
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 440,
+"x": 106,
+"y": 278
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 22,
+"x": 143,
+"y": 265
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 2047,
+"x": 277,
+"y": 307
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 72,
+"x": 104,
+"y": 321
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 630,
+"x": 36,
+"y": 327
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 189,
+"x": 106,
+"y": 360
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 838,
+"x": 248,
+"y": 449
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 717,
+"x": 152,
+"y": 459
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 45,
+"x": 209,
+"y": 399
+},
+{
+"frame": "f1120.png",
+"kind": "LOST",
+"px": 31,
+"x": 247,
+"y": 524
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 8,
+"x": 225,
+"y": 106
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 184,
+"x": 229,
+"y": 115
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 236,
+"x": 159,
+"y": 156
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 61,
+"x": 220,
+"y": 185
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 500,
+"x": 127,
+"y": 229
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 1300,
+"x": 300,
+"y": 278
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 278,
+"x": 127,
+"y": 292
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 374,
+"x": 43,
+"y": 303
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 534,
+"x": 231,
+"y": 334
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 513,
+"x": 114,
+"y": 463
+},
+{
+"frame": "f1120.png",
+"kind": "GAINED",
+"px": 574,
+"x": 209,
+"y": 466
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 2195,
+"x": 257,
+"y": 147
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 65,
+"x": 207,
+"y": 181
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 219,
+"x": 245,
+"y": 228
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 1415,
+"x": 108,
+"y": 259
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 3197,
+"x": 281,
+"y": 301
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 1302,
+"x": 44,
+"y": 317
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 33,
+"x": 82,
+"y": 300
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 716,
+"x": 115,
+"y": 368
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 1716,
+"x": 248,
+"y": 429
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 2497,
+"x": 170,
+"y": 446
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 23,
+"x": 227,
+"y": 508
+},
+{
+"frame": "f1121.png",
+"kind": "LOST",
+"px": 23,
+"x": 248,
+"y": 524
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 2258,
+"x": 193,
+"y": 132
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 3213,
+"x": 284,
+"y": 208
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 3725,
+"x": 110,
+"y": 237
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 31,
+"x": 219,
+"y": 187
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 251,
+"x": 225,
+"y": 201
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 475,
+"x": 124,
+"y": 296
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 40,
+"x": 106,
+"y": 290
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 43,
+"x": 98,
+"y": 297
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 28,
+"x": 89,
+"y": 302
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 477,
+"x": 222,
+"y": 325
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 79,
+"x": 99,
+"y": 331
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 1508,
+"x": 111,
+"y": 462
+},
+{
+"frame": "f1121.png",
+"kind": "GAINED",
+"px": 993,
+"x": 210,
+"y": 465
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 451,
+"x": 219,
+"y": 74
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 1281,
+"x": 177,
+"y": 102
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 1087,
+"x": 280,
+"y": 147
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 60,
+"x": 236,
+"y": 153
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 1704,
+"x": 109,
+"y": 191
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 66,
+"x": 206,
+"y": 171
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 8,
+"x": 215,
+"y": 180
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 29,
+"x": 227,
+"y": 185
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 552,
+"x": 249,
+"y": 209
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 666,
+"x": 98,
+"y": 258
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 443,
+"x": 126,
+"y": 273
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 366,
+"x": 225,
+"y": 307
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 238,
+"x": 119,
+"y": 402
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 716,
+"x": 203,
+"y": 452
+},
+{
+"frame": "f1122.png",
+"kind": "LOST",
+"px": 8,
+"x": 183,
+"y": 519
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 521,
+"x": 238,
+"y": 126
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 87,
+"x": 153,
+"y": 148
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 33,
+"x": 198,
+"y": 150
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 19,
+"x": 204,
+"y": 157
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 296,
+"x": 232,
+"y": 171
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 2406,
+"x": 259,
+"y": 218
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 27,
+"x": 257,
+"y": 178
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 1096,
+"x": 115,
+"y": 227
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 1134,
+"x": 77,
+"y": 262
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 67,
+"x": 107,
+"y": 279
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 431,
+"x": 116,
+"y": 346
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 327,
+"x": 191,
+"y": 361
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 1040,
+"x": 236,
+"y": 434
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 655,
+"x": 145,
+"y": 427
+},
+{
+"frame": "f1122.png",
+"kind": "GAINED",
+"px": 31,
+"x": 243,
+"y": 525
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 159,
+"x": 214,
+"y": 69
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 561,
+"x": 177,
+"y": 98
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 478,
+"x": 279,
+"y": 143
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 53,
+"x": 236,
+"y": 152
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 832,
+"x": 109,
+"y": 187
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 68,
+"x": 207,
+"y": 165
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 18,
+"x": 225,
+"y": 175
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 280,
+"x": 251,
+"y": 203
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 43,
+"x": 237,
+"y": 205
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 375,
+"x": 99,
+"y": 249
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 213,
+"x": 128,
+"y": 267
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 27,
+"x": 211,
+"y": 285
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 109,
+"x": 224,
+"y": 306
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 117,
+"x": 120,
+"y": 398
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 354,
+"x": 207,
+"y": 430
+},
+{
+"frame": "f1123.png",
+"kind": "LOST",
+"px": 11,
+"x": 194,
+"y": 476
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 10,
+"x": 239,
+"y": 87
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 291,
+"x": 237,
+"y": 120
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 49,
+"x": 154,
+"y": 148
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 194,
+"x": 231,
+"y": 163
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 13,
+"x": 203,
+"y": 157
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 1235,
+"x": 258,
+"y": 213
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 14,
+"x": 256,
+"y": 175
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 564,
+"x": 115,
+"y": 223
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 469,
+"x": 69,
+"y": 256
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 36,
+"x": 111,
+"y": 272
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 91,
+"x": 93,
+"y": 280
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 44,
+"x": 103,
+"y": 280
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 172,
+"x": 116,
+"y": 343
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 127,
+"x": 187,
+"y": 356
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 552,
+"x": 235,
+"y": 420
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 331,
+"x": 153,
+"y": 409
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 18,
+"x": 129,
+"y": 458
+},
+{
+"frame": "f1123.png",
+"kind": "GAINED",
+"px": 8,
+"x": 214,
+"y": 489
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 10,
+"x": 203,
+"y": 64
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 27,
+"x": 205,
+"y": 73
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 8,
+"x": 144,
+"y": 111
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 11,
+"x": 202,
+"y": 153
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 13,
+"x": 234,
+"y": 198
+},
+{
+"frame": "f1124.png",
+"kind": "LOST",
+"px": 64,
+"x": 246,
+"y": 206
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 20,
+"x": 207,
+"y": 61
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 175,
+"x": 228,
+"y": 80
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 36,
+"x": 184,
+"y": 79
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 11,
+"x": 203,
+"y": 77
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 13,
+"x": 228,
+"y": 142
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 61,
+"x": 210,
+"y": 247
+},
+{
+"frame": "f1124.png",
+"kind": "GAINED",
+"px": 8,
+"x": 245,
+"y": 247
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 10,
+"x": 205,
+"y": 67
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 141,
+"x": 234,
+"y": 120
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 151,
+"x": 150,
+"y": 128
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 55,
+"x": 201,
+"y": 145
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 141,
+"x": 229,
+"y": 155
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 8,
+"x": 209,
+"y": 152
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 368,
+"x": 284,
+"y": 178
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 46,
+"x": 255,
+"y": 166
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 303,
+"x": 112,
+"y": 208
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 286,
+"x": 73,
+"y": 250
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 201,
+"x": 236,
+"y": 242
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 41,
+"x": 112,
+"y": 265
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 64,
+"x": 96,
+"y": 274
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 39,
+"x": 106,
+"y": 273
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 170,
+"x": 118,
+"y": 343
+},
+{
+"frame": "f1125.png",
+"kind": "LOST",
+"px": 142,
+"x": 191,
+"y": 356
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 402,
+"x": 221,
+"y": 71
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 531,
+"x": 175,
+"y": 81
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 449,
+"x": 278,
+"y": 130
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 108,
+"x": 232,
+"y": 142
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 648,
+"x": 108,
+"y": 179
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 59,
+"x": 200,
+"y": 153
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 11,
+"x": 209,
+"y": 161
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 41,
+"x": 223,
+"y": 167
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 58,
+"x": 254,
+"y": 183
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 218,
+"x": 101,
+"y": 250
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 138,
+"x": 128,
+"y": 261
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 15,
+"x": 108,
+"y": 269
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 19,
+"x": 209,
+"y": 276
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 11,
+"x": 213,
+"y": 283
+},
+{
+"frame": "f1125.png",
+"kind": "GAINED",
+"px": 78,
+"x": 223,
+"y": 300
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 16,
+"x": 204,
+"y": 64
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 205,
+"x": 233,
+"y": 118
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 167,
+"x": 149,
+"y": 127
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 57,
+"x": 201,
+"y": 142
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 173,
+"x": 229,
+"y": 153
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 8,
+"x": 209,
+"y": 150
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 881,
+"x": 261,
+"y": 203
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 57,
+"x": 253,
+"y": 163
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 473,
+"x": 116,
+"y": 214
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 397,
+"x": 73,
+"y": 248
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 19,
+"x": 207,
+"y": 242
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 44,
+"x": 112,
+"y": 262
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 90,
+"x": 96,
+"y": 272
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 57,
+"x": 106,
+"y": 271
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 175,
+"x": 117,
+"y": 340
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 10,
+"x": 172,
+"y": 335
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 18,
+"x": 176,
+"y": 342
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 75,
+"x": 189,
+"y": 356
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 23,
+"x": 247,
+"y": 364
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 108,
+"x": 163,
+"y": 384
+},
+{
+"frame": "f1126.png",
+"kind": "LOST",
+"px": 218,
+"x": 240,
+"y": 411
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 471,
+"x": 220,
+"y": 69
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 690,
+"x": 174,
+"y": 81
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 620,
+"x": 277,
+"y": 129
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 118,
+"x": 232,
+"y": 140
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 840,
+"x": 109,
+"y": 175
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 59,
+"x": 200,
+"y": 151
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 10,
+"x": 209,
+"y": 160
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 47,
+"x": 224,
+"y": 168
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 127,
+"x": 249,
+"y": 190
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 14,
+"x": 233,
+"y": 192
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 21,
+"x": 86,
+"y": 224
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 310,
+"x": 102,
+"y": 245
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 193,
+"x": 129,
+"y": 258
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 175,
+"x": 220,
+"y": 292
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 85,
+"x": 122,
+"y": 391
+},
+{
+"frame": "f1126.png",
+"kind": "GAINED",
+"px": 132,
+"x": 205,
+"y": 403
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 180,
+"x": 190,
+"y": 60
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 8,
+"x": 172,
+"y": 61
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 455,
+"x": 151,
+"y": 93
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 568,
+"x": 264,
+"y": 127
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 8,
+"x": 224,
+"y": 125
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 11,
+"x": 227,
+"y": 129
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 44,
+"x": 200,
+"y": 139
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 770,
+"x": 104,
+"y": 177
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 8,
+"x": 208,
+"y": 147
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 420,
+"x": 242,
+"y": 179
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 8,
+"x": 126,
+"y": 192
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 352,
+"x": 107,
+"y": 242
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 490,
+"x": 218,
+"y": 273
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 692,
+"x": 117,
+"y": 372
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 960,
+"x": 194,
+"y": 385
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 204,
+"x": 97,
+"y": 438
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 70,
+"x": 192,
+"y": 437
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 519,
+"x": 234,
+"y": 495
+},
+{
+"frame": "f1127.png",
+"kind": "LOST",
+"px": 11,
+"x": 86,
+"y": 527
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 791,
+"x": 219,
+"y": 82
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 85,
+"x": 192,
+"y": 128
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 856,
+"x": 271,
+"y": 181
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 98,
+"x": 230,
+"y": 140
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 306,
+"x": 103,
+"y": 202
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 33,
+"x": 210,
+"y": 230
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 450,
+"x": 90,
+"y": 252
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 11,
+"x": 233,
+"y": 242
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 10,
+"x": 117,
+"y": 254
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 331,
+"x": 116,
+"y": 291
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 1663,
+"x": 233,
+"y": 381
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 1199,
+"x": 151,
+"y": 388
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 703,
+"x": 195,
+"y": 490
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 157,
+"x": 90,
+"y": 501
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 47,
+"x": 118,
+"y": 523
+},
+{
+"frame": "f1127.png",
+"kind": "GAINED",
+"px": 22,
+"x": 220,
+"y": 528
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 673,
+"x": 167,
+"y": 88
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 567,
+"x": 264,
+"y": 125
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 32,
+"x": 224,
+"y": 124
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 803,
+"x": 105,
+"y": 174
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 41,
+"x": 199,
+"y": 137
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 8,
+"x": 207,
+"y": 145
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 410,
+"x": 241,
+"y": 177
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 24,
+"x": 126,
+"y": 190
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 15,
+"x": 141,
+"y": 219
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 330,
+"x": 107,
+"y": 240
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 487,
+"x": 218,
+"y": 273
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 568,
+"x": 117,
+"y": 370
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 761,
+"x": 194,
+"y": 383
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 132,
+"x": 96,
+"y": 437
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 463,
+"x": 235,
+"y": 495
+},
+{
+"frame": "f1128.png",
+"kind": "LOST",
+"px": 23,
+"x": 86,
+"y": 526
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 715,
+"x": 217,
+"y": 80
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 70,
+"x": 190,
+"y": 126
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 797,
+"x": 271,
+"y": 178
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 79,
+"x": 229,
+"y": 138
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 306,
+"x": 102,
+"y": 201
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 30,
+"x": 209,
+"y": 228
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 413,
+"x": 92,
+"y": 253
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 8,
+"x": 234,
+"y": 240
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 11,
+"x": 117,
+"y": 252
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 350,
+"x": 116,
+"y": 290
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 1417,
+"x": 232,
+"y": 382
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 13,
+"x": 171,
+"y": 329
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 1007,
+"x": 150,
+"y": 388
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 667,
+"x": 196,
+"y": 489
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 160,
+"x": 91,
+"y": 500
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 67,
+"x": 119,
+"y": 523
+},
+{
+"frame": "f1128.png",
+"kind": "GAINED",
+"px": 11,
+"x": 221,
+"y": 527
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 709,
+"x": 165,
+"y": 85
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 576,
+"x": 264,
+"y": 122
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 43,
+"x": 223,
+"y": 123
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 855,
+"x": 104,
+"y": 175
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 8,
+"x": 196,
+"y": 135
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 11,
+"x": 205,
+"y": 143
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 394,
+"x": 240,
+"y": 175
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 46,
+"x": 127,
+"y": 191
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 21,
+"x": 141,
+"y": 217
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 314,
+"x": 108,
+"y": 240
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 488,
+"x": 218,
+"y": 272
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 17,
+"x": 113,
+"y": 254
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 435,
+"x": 118,
+"y": 366
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 598,
+"x": 193,
+"y": 382
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 74,
+"x": 95,
+"y": 435
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 401,
+"x": 237,
+"y": 495
+},
+{
+"frame": "f1129.png",
+"kind": "LOST",
+"px": 31,
+"x": 87,
+"y": 526
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 616,
+"x": 215,
+"y": 79
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 15,
+"x": 188,
+"y": 117
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 40,
+"x": 189,
+"y": 128
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 764,
+"x": 270,
+"y": 176
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 64,
+"x": 229,
+"y": 136
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 331,
+"x": 102,
+"y": 201
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 28,
+"x": 209,
+"y": 227
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 8,
+"x": 233,
+"y": 239
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 333,
+"x": 89,
+"y": 253
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 64,
+"x": 108,
+"y": 255
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 396,
+"x": 117,
+"y": 289
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 40,
+"x": 172,
+"y": 332
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 1178,
+"x": 230,
+"y": 382
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 810,
+"x": 150,
+"y": 388
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 629,
+"x": 197,
+"y": 488
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 175,
+"x": 91,
+"y": 500
+},
+{
+"frame": "f1129.png",
+"kind": "GAINED",
+"px": 88,
+"x": 120,
+"y": 523
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 64,
+"x": 187,
+"y": 51
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 253,
+"x": 151,
+"y": 73
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 356,
+"x": 260,
+"y": 117
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 15,
+"x": 137,
+"y": 101
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 51,
+"x": 193,
+"y": 124
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 443,
+"x": 111,
+"y": 155
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 14,
+"x": 196,
+"y": 138
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 178,
+"x": 243,
+"y": 170
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 19,
+"x": 230,
+"y": 176
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 31,
+"x": 61,
+"y": 188
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 17,
+"x": 82,
+"y": 207
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 261,
+"x": 104,
+"y": 226
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 28,
+"x": 209,
+"y": 243
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 24,
+"x": 120,
+"y": 246
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 123,
+"x": 221,
+"y": 274
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 8,
+"x": 114,
+"y": 293
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 1053,
+"x": 108,
+"y": 398
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 1023,
+"x": 187,
+"y": 392
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 390,
+"x": 238,
+"y": 502
+},
+{
+"frame": "f1130.png",
+"kind": "LOST",
+"px": 57,
+"x": 115,
+"y": 524
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 565,
+"x": 220,
+"y": 99
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 69,
+"x": 188,
+"y": 120
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 492,
+"x": 275,
+"y": 153
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 39,
+"x": 146,
+"y": 123
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 8,
+"x": 226,
+"y": 169
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 383,
+"x": 113,
+"y": 204
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 14,
+"x": 250,
+"y": 191
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 346,
+"x": 78,
+"y": 232
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 242,
+"x": 227,
+"y": 229
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 21,
+"x": 122,
+"y": 241
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 24,
+"x": 119,
+"y": 252
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 48,
+"x": 110,
+"y": 255
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 783,
+"x": 228,
+"y": 382
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 1056,
+"x": 145,
+"y": 400
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 254,
+"x": 200,
+"y": 504
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 20,
+"x": 83,
+"y": 526
+},
+{
+"frame": "f1130.png",
+"kind": "GAINED",
+"px": 32,
+"x": 222,
+"y": 528
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 97,
+"x": 189,
+"y": 50
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 266,
+"x": 152,
+"y": 72
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 355,
+"x": 262,
+"y": 113
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 14,
+"x": 135,
+"y": 100
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 29,
+"x": 191,
+"y": 118
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 507,
+"x": 104,
+"y": 161
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 24,
+"x": 195,
+"y": 137
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 157,
+"x": 242,
+"y": 169
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 16,
+"x": 230,
+"y": 176
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 14,
+"x": 82,
+"y": 206
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 235,
+"x": 105,
+"y": 227
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 21,
+"x": 210,
+"y": 243
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 28,
+"x": 120,
+"y": 245
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 54,
+"x": 217,
+"y": 261
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 8,
+"x": 105,
+"y": 255
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 35,
+"x": 225,
+"y": 284
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 8,
+"x": 112,
+"y": 325
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 726,
+"x": 107,
+"y": 400
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 731,
+"x": 185,
+"y": 392
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 271,
+"x": 239,
+"y": 505
+},
+{
+"frame": "f1131.png",
+"kind": "LOST",
+"px": 31,
+"x": 116,
+"y": 525
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 287,
+"x": 220,
+"y": 84
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 12,
+"x": 187,
+"y": 113
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 46,
+"x": 146,
+"y": 122
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 26,
+"x": 188,
+"y": 124
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 450,
+"x": 275,
+"y": 151
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 120,
+"x": 224,
+"y": 137
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 8,
+"x": 225,
+"y": 168
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 363,
+"x": 112,
+"y": 203
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 14,
+"x": 250,
+"y": 187
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 325,
+"x": 79,
+"y": 232
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 224,
+"x": 227,
+"y": 228
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 24,
+"x": 122,
+"y": 240
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 54,
+"x": 110,
+"y": 253
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 28,
+"x": 118,
+"y": 251
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 775,
+"x": 146,
+"y": 397
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 573,
+"x": 227,
+"y": 386
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 180,
+"x": 201,
+"y": 506
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 10,
+"x": 83,
+"y": 527
+},
+{
+"frame": "f1131.png",
+"kind": "GAINED",
+"px": 21,
+"x": 224,
+"y": 528
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 110,
+"x": 192,
+"y": 50
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 239,
+"x": 154,
+"y": 68
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 304,
+"x": 263,
+"y": 110
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 9,
+"x": 190,
+"y": 114
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 403,
+"x": 110,
+"y": 154
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 22,
+"x": 194,
+"y": 136
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 123,
+"x": 241,
+"y": 168
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 17,
+"x": 229,
+"y": 174
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 25,
+"x": 62,
+"y": 185
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 197,
+"x": 105,
+"y": 228
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 8,
+"x": 209,
+"y": 240
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 21,
+"x": 120,
+"y": 244
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 8,
+"x": 112,
+"y": 332
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 23,
+"x": 112,
+"y": 339
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 428,
+"x": 186,
+"y": 394
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 351,
+"x": 105,
+"y": 396
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 32,
+"x": 224,
+"y": 495
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 61,
+"x": 237,
+"y": 510
+},
+{
+"frame": "f1132.png",
+"kind": "LOST",
+"px": 48,
+"x": 254,
+"y": 524
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 13,
+"x": 226,
+"y": 77
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 116,
+"x": 225,
+"y": 97
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 17,
+"x": 187,
+"y": 113
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 47,
+"x": 145,
+"y": 121
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 11,
+"x": 187,
+"y": 121
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 95,
+"x": 293,
+"y": 138
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 79,
+"x": 223,
+"y": 140
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 246,
+"x": 270,
+"y": 164
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 319,
+"x": 112,
+"y": 202
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 279,
+"x": 79,
+"y": 231
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 172,
+"x": 228,
+"y": 229
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 14,
+"x": 208,
+"y": 222
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 26,
+"x": 122,
+"y": 240
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 50,
+"x": 110,
+"y": 252
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 24,
+"x": 119,
+"y": 250
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 469,
+"x": 148,
+"y": 391
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 347,
+"x": 227,
+"y": 380
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 94,
+"x": 202,
+"y": 510
+},
+{
+"frame": "f1132.png",
+"kind": "GAINED",
+"px": 8,
+"x": 225,
+"y": 527
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 344,
+"x": 173,
+"y": 58
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 256,
+"x": 264,
+"y": 106
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 245,
+"x": 125,
+"y": 140
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 24,
+"x": 193,
+"y": 135
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 48,
+"x": 244,
+"y": 159
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 111,
+"x": 82,
+"y": 167
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 23,
+"x": 228,
+"y": 174
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 31,
+"x": 236,
+"y": 177
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 19,
+"x": 62,
+"y": 184
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 158,
+"x": 106,
+"y": 228
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 22,
+"x": 121,
+"y": 244
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 379
+},
+{
+"frame": "f1133.png",
+"kind": "LOST",
+"px": 19,
+"x": 192,
+"y": 404
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 42,
+"x": 224,
+"y": 102
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 16,
+"x": 187,
+"y": 111
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 46,
+"x": 145,
+"y": 120
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 58,
+"x": 293,
+"y": 139
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 48,
+"x": 222,
+"y": 141
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 14,
+"x": 245,
+"y": 146
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 186,
+"x": 270,
+"y": 161
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 152,
+"x": 101,
+"y": 189
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 11,
+"x": 122,
+"y": 187
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 73,
+"x": 130,
+"y": 202
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 11,
+"x": 54,
+"y": 204
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 203,
+"x": 81,
+"y": 237
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 24,
+"x": 140,
+"y": 220
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 125,
+"x": 229,
+"y": 229
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 8,
+"x": 208,
+"y": 222
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 24,
+"x": 122,
+"y": 239
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 46,
+"x": 110,
+"y": 252
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 21,
+"x": 119,
+"y": 249
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 53,
+"x": 224,
+"y": 371
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 35,
+"x": 153,
+"y": 371
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 27,
+"x": 146,
+"y": 386
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 11,
+"x": 221,
+"y": 392
+},
+{
+"frame": "f1133.png",
+"kind": "GAINED",
+"px": 10,
+"x": 139,
+"y": 402
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 373,
+"x": 178,
+"y": 57
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 205,
+"x": 265,
+"y": 103
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 13,
+"x": 223,
+"y": 119
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 185,
+"x": 125,
+"y": 139
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 20,
+"x": 191,
+"y": 134
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 11,
+"x": 218,
+"y": 149
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 14,
+"x": 244,
+"y": 156
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 78,
+"x": 82,
+"y": 166
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 25,
+"x": 228,
+"y": 173
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 17,
+"x": 62,
+"y": 184
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 101,
+"x": 108,
+"y": 231
+},
+{
+"frame": "f1134.png",
+"kind": "LOST",
+"px": 8,
+"x": 121,
+"y": 243
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 8,
+"x": 133,
+"y": 94
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 46,
+"x": 144,
+"y": 119
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 32,
+"x": 222,
+"y": 141
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 18,
+"x": 291,
+"y": 143
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 14,
+"x": 245,
+"y": 146
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 127,
+"x": 270,
+"y": 160
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 119,
+"x": 102,
+"y": 188
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 34,
+"x": 129,
+"y": 199
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 13,
+"x": 135,
+"y": 209
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 13,
+"x": 60,
+"y": 219
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 65,
+"x": 71,
+"y": 233
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 8,
+"x": 240,
+"y": 226
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 43,
+"x": 224,
+"y": 236
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 20,
+"x": 123,
+"y": 239
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 32,
+"x": 86,
+"y": 247
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 14,
+"x": 107,
+"y": 249
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 10,
+"x": 95,
+"y": 249
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 16,
+"x": 120,
+"y": 249
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 23,
+"x": 101,
+"y": 255
+},
+{
+"frame": "f1134.png",
+"kind": "GAINED",
+"px": 17,
+"x": 113,
+"y": 255
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 471,
+"x": 182,
+"y": 62
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 273,
+"x": 267,
+"y": 104
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 25,
+"x": 223,
+"y": 119
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 206,
+"x": 126,
+"y": 138
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 38,
+"x": 190,
+"y": 133
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 25,
+"x": 219,
+"y": 152
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 13,
+"x": 244,
+"y": 156
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 93,
+"x": 81,
+"y": 168
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 46,
+"x": 229,
+"y": 176
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 15,
+"x": 63,
+"y": 183
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 8,
+"x": 82,
+"y": 205
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 173,
+"x": 105,
+"y": 227
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 15,
+"x": 208,
+"y": 238
+},
+{
+"frame": "f1135.png",
+"kind": "LOST",
+"px": 22,
+"x": 121,
+"y": 244
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 16,
+"x": 132,
+"y": 94
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 102,
+"x": 143,
+"y": 113
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 26,
+"x": 192,
+"y": 130
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 32,
+"x": 221,
+"y": 142
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 44,
+"x": 243,
+"y": 143
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 16,
+"x": 291,
+"y": 143
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 147,
+"x": 270,
+"y": 161
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 228,
+"x": 110,
+"y": 195
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 267,
+"x": 79,
+"y": 230
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 26,
+"x": 140,
+"y": 218
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 8,
+"x": 208,
+"y": 221
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 79,
+"x": 220,
+"y": 231
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 24,
+"x": 122,
+"y": 239
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 20,
+"x": 119,
+"y": 249
+},
+{
+"frame": "f1135.png",
+"kind": "GAINED",
+"px": 36,
+"x": 111,
+"y": 253
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 477,
+"x": 181,
+"y": 64
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 276,
+"x": 266,
+"y": 106
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 37,
+"x": 222,
+"y": 120
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 190,
+"x": 126,
+"y": 137
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 39,
+"x": 189,
+"y": 133
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 29,
+"x": 219,
+"y": 153
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 8,
+"x": 95,
+"y": 156
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 8,
+"x": 244,
+"y": 157
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 32,
+"x": 87,
+"y": 163
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 44,
+"x": 229,
+"y": 176
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 35,
+"x": 72,
+"y": 175
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 8,
+"x": 63,
+"y": 184
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 16,
+"x": 82,
+"y": 205
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 176,
+"x": 105,
+"y": 228
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 8,
+"x": 208,
+"y": 239
+},
+{
+"frame": "f1136.png",
+"kind": "LOST",
+"px": 21,
+"x": 121,
+"y": 244
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 17,
+"x": 132,
+"y": 95
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 38,
+"x": 135,
+"y": 108
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 69,
+"x": 144,
+"y": 122
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 26,
+"x": 192,
+"y": 130
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 54,
+"x": 242,
+"y": 143
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 12,
+"x": 224,
+"y": 139
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 11,
+"x": 219,
+"y": 144
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 8,
+"x": 290,
+"y": 145
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 144,
+"x": 269,
+"y": 162
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 141,
+"x": 128,
+"y": 201
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 91,
+"x": 97,
+"y": 191
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 276,
+"x": 78,
+"y": 230
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 78,
+"x": 219,
+"y": 231
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 21,
+"x": 122,
+"y": 239
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 19,
+"x": 118,
+"y": 250
+},
+{
+"frame": "f1136.png",
+"kind": "GAINED",
+"px": 37,
+"x": 111,
+"y": 253
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 234,
+"x": 201,
+"y": 63
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 168,
+"x": 158,
+"y": 58
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 229,
+"x": 267,
+"y": 105
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 26,
+"x": 222,
+"y": 120
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 36,
+"x": 188,
+"y": 133
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 171,
+"x": 125,
+"y": 138
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 18,
+"x": 218,
+"y": 152
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 28,
+"x": 89,
+"y": 161
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 8,
+"x": 82,
+"y": 167
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 37,
+"x": 227,
+"y": 174
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 8,
+"x": 75,
+"y": 173
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 11,
+"x": 69,
+"y": 177
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 21,
+"x": 81,
+"y": 207
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 164,
+"x": 104,
+"y": 226
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 19,
+"x": 120,
+"y": 244
+},
+{
+"frame": "f1137.png",
+"kind": "LOST",
+"px": 8,
+"x": 104,
+"y": 252
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 12,
+"x": 131,
+"y": 95
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 97,
+"x": 142,
+"y": 116
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 24,
+"x": 191,
+"y": 131
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 42,
+"x": 241,
+"y": 144
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 14,
+"x": 222,
+"y": 141
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 10,
+"x": 286,
+"y": 154
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 116,
+"x": 268,
+"y": 164
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 51,
+"x": 122,
+"y": 188
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 53,
+"x": 90,
+"y": 195
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 252,
+"x": 78,
+"y": 231
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 15,
+"x": 134,
+"y": 208
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 68,
+"x": 219,
+"y": 231
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 18,
+"x": 121,
+"y": 240
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 12,
+"x": 117,
+"y": 250
+},
+{
+"frame": "f1137.png",
+"kind": "GAINED",
+"px": 28,
+"x": 110,
+"y": 254
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 203,
+"x": 201,
+"y": 64
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 129,
+"x": 155,
+"y": 59
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 240,
+"x": 265,
+"y": 107
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 87,
+"x": 132,
+"y": 133
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 22,
+"x": 188,
+"y": 136
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 15,
+"x": 219,
+"y": 157
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 14,
+"x": 87,
+"y": 163
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 29,
+"x": 70,
+"y": 177
+},
+{
+"frame": "f1138.png",
+"kind": "LOST",
+"px": 176,
+"x": 107,
+"y": 233
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 8,
+"x": 131,
+"y": 95
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 34,
+"x": 143,
+"y": 122
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 31,
+"x": 189,
+"y": 130
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 56,
+"x": 240,
+"y": 145
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 42,
+"x": 220,
+"y": 144
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 26,
+"x": 289,
+"y": 146
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 16,
+"x": 283,
+"y": 158
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 102,
+"x": 265,
+"y": 166
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 13,
+"x": 53,
+"y": 208
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 8,
+"x": 205,
+"y": 225
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 11,
+"x": 64,
+"y": 228
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 34,
+"x": 73,
+"y": 238
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 348,
+"x": 119,
+"y": 252
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 61,
+"x": 90,
+"y": 251
+},
+{
+"frame": "f1138.png",
+"kind": "GAINED",
+"px": 21,
+"x": 114,
+"y": 285
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 19,
+"x": 185,
+"y": 49
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 37,
+"x": 197,
+"y": 51
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 30,
+"x": 171,
+"y": 54
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 19,
+"x": 157,
+"y": 55
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 8,
+"x": 271,
+"y": 100
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 10,
+"x": 249,
+"y": 104
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 11,
+"x": 280,
+"y": 105
+},
+{
+"frame": "f1139.png",
+"kind": "LOST",
+"px": 8,
+"x": 137,
+"y": 134
+},
+{
+"frame": "f1139.png",
+"kind": "GAINED",
+"px": 8,
+"x": 136,
+"y": 116
+},
+{
+"frame": "f1142.png",
+"kind": "GAINED",
+"px": 8,
+"x": 149,
+"y": 57
+},
+{
+"frame": "f1143.png",
+"kind": "LOST",
+"px": 21,
+"x": 142,
+"y": 123
+},
+{
+"frame": "f1143.png",
+"kind": "LOST",
+"px": 11,
+"x": 220,
+"y": 145
+},
+{
+"frame": "f1143.png",
+"kind": "LOST",
+"px": 27,
+"x": 289,
+"y": 149
+},
+{
+"frame": "f1143.png",
+"kind": "LOST",
+"px": 67,
+"x": 272,
+"y": 165
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 202,
+"x": 168,
+"y": 58
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 8,
+"x": 204,
+"y": 56
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 127,
+"x": 256,
+"y": 110
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 14,
+"x": 141,
+"y": 133
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 28,
+"x": 127,
+"y": 135
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 28,
+"x": 113,
+"y": 138
+},
+{
+"frame": "f1143.png",
+"kind": "GAINED",
+"px": 8,
+"x": 240,
+"y": 163
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 68,
+"x": 141,
+"y": 119
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 58,
+"x": 291,
+"y": 147
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 8,
+"x": 220,
+"y": 146
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 143,
+"x": 268,
+"y": 167
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 49,
+"x": 90,
+"y": 196
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 177,
+"x": 80,
+"y": 238
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 20,
+"x": 239,
+"y": 224
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 31,
+"x": 231,
+"y": 233
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 8,
+"x": 109,
+"y": 262
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 13,
+"x": 118,
+"y": 262
+},
+{
+"frame": "f1144.png",
+"kind": "LOST",
+"px": 85,
+"x": 118,
+"y": 513
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 166,
+"x": 193,
+"y": 58
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 137,
+"x": 152,
+"y": 62
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 235,
+"x": 259,
+"y": 114
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 11,
+"x": 221,
+"y": 122
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 160,
+"x": 124,
+"y": 138
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 24,
+"x": 188,
+"y": 137
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 8,
+"x": 99,
+"y": 149
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 86,
+"x": 238,
+"y": 170
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 114,
+"x": 74,
+"y": 176
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 8,
+"x": 55,
+"y": 196
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 8,
+"x": 81,
+"y": 208
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 8,
+"x": 208,
+"y": 220
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 15,
+"x": 87,
+"y": 225
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 63,
+"x": 134,
+"y": 238
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 15,
+"x": 96,
+"y": 237
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 17,
+"x": 95,
+"y": 509
+},
+{
+"frame": "f1144.png",
+"kind": "GAINED",
+"px": 13,
+"x": 91,
+"y": 516
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 78,
+"x": 141,
+"y": 120
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 262,
+"x": 273,
+"y": 159
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 17,
+"x": 221,
+"y": 145
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 57,
+"x": 90,
+"y": 196
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 258,
+"x": 82,
+"y": 237
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 108,
+"x": 233,
+"y": 225
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 13,
+"x": 118,
+"y": 263
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 10,
+"x": 122,
+"y": 469
+},
+{
+"frame": "f1145.png",
+"kind": "LOST",
+"px": 102,
+"x": 119,
+"y": 512
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 391,
+"x": 175,
+"y": 60
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 304,
+"x": 261,
+"y": 116
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 19,
+"x": 222,
+"y": 123
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 211,
+"x": 122,
+"y": 140
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 23,
+"x": 188,
+"y": 137
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 114,
+"x": 239,
+"y": 171
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 151,
+"x": 73,
+"y": 177
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 24,
+"x": 82,
+"y": 210
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 97,
+"x": 97,
+"y": 230
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 76,
+"x": 134,
+"y": 238
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 8,
+"x": 113,
+"y": 236
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 8,
+"x": 127,
+"y": 249
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 10,
+"x": 118,
+"y": 270
+},
+{
+"frame": "f1145.png",
+"kind": "GAINED",
+"px": 57,
+"x": 94,
+"y": 509
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 10,
+"x": 130,
+"y": 97
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 84,
+"x": 141,
+"y": 119
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 320,
+"x": 274,
+"y": 161
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 19,
+"x": 221,
+"y": 146
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 89,
+"x": 94,
+"y": 194
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 8,
+"x": 249,
+"y": 195
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 292,
+"x": 81,
+"y": 236
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 131,
+"x": 234,
+"y": 223
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 13,
+"x": 118,
+"y": 263
+},
+{
+"frame": "f1146.png",
+"kind": "LOST",
+"px": 226,
+"x": 124,
+"y": 488
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 432,
+"x": 175,
+"y": 61
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 331,
+"x": 261,
+"y": 118
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 30,
+"x": 222,
+"y": 122
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 223,
+"x": 122,
+"y": 140
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 31,
+"x": 188,
+"y": 136
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 132,
+"x": 240,
+"y": 171
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 156,
+"x": 74,
+"y": 177
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 31,
+"x": 82,
+"y": 211
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 125,
+"x": 99,
+"y": 229
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 77,
+"x": 134,
+"y": 238
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 8,
+"x": 127,
+"y": 249
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 10,
+"x": 118,
+"y": 270
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 9,
+"x": 100,
+"y": 464
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 11,
+"x": 101,
+"y": 477
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 11,
+"x": 102,
+"y": 488
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 82,
+"x": 97,
+"y": 506
+},
+{
+"frame": "f1146.png",
+"kind": "GAINED",
+"px": 17,
+"x": 203,
+"y": 502
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 8,
+"x": 130,
+"y": 96
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 109
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 8,
+"x": 183,
+"y": 116
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 78,
+"x": 141,
+"y": 120
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 357,
+"x": 275,
+"y": 159
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 41,
+"x": 221,
+"y": 144
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 88,
+"x": 94,
+"y": 193
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 14,
+"x": 250,
+"y": 193
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 8,
+"x": 249,
+"y": 202
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 149,
+"x": 234,
+"y": 222
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 317,
+"x": 85,
+"y": 237
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 10,
+"x": 140,
+"y": 403
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 8,
+"x": 134,
+"y": 442
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 83,
+"x": 127,
+"y": 464
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 11,
+"x": 120,
+"y": 486
+},
+{
+"frame": "f1147.png",
+"kind": "LOST",
+"px": 10,
+"x": 121,
+"y": 498
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 466,
+"x": 176,
+"y": 61
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 298,
+"x": 263,
+"y": 115
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 11,
+"x": 220,
+"y": 120
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 212,
+"x": 123,
+"y": 139
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 22,
+"x": 188,
+"y": 137
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 104,
+"x": 242,
+"y": 170
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 111,
+"x": 75,
+"y": 176
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 188,
+"x": 103,
+"y": 223
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 29,
+"x": 132,
+"y": 241
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 8,
+"x": 127,
+"y": 249
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 20,
+"x": 102,
+"y": 419
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 21,
+"x": 102,
+"y": 475
+},
+{
+"frame": "f1147.png",
+"kind": "GAINED",
+"px": 75,
+"x": 101,
+"y": 497
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 8,
+"x": 130,
+"y": 96
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 10,
+"x": 132,
+"y": 106
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 109
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 66,
+"x": 142,
+"y": 121
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 321,
+"x": 275,
+"y": 163
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 37,
+"x": 221,
+"y": 144
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 11,
+"x": 106,
+"y": 185
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 70,
+"x": 91,
+"y": 196
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 8,
+"x": 250,
+"y": 196
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 11,
+"x": 249,
+"y": 203
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 133,
+"x": 234,
+"y": 223
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 302,
+"x": 85,
+"y": 238
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 8,
+"x": 206,
+"y": 227
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 15,
+"x": 131,
+"y": 451
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 13,
+"x": 128,
+"y": 461
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 40,
+"x": 124,
+"y": 474
+},
+{
+"frame": "f1148.png",
+"kind": "LOST",
+"px": 11,
+"x": 121,
+"y": 486
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 458,
+"x": 176,
+"y": 62
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 284,
+"x": 262,
+"y": 116
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 8,
+"x": 221,
+"y": 121
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 196,
+"x": 123,
+"y": 138
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 21,
+"x": 188,
+"y": 137
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 89,
+"x": 244,
+"y": 168
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 46,
+"x": 84,
+"y": 166
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 56,
+"x": 68,
+"y": 183
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 19,
+"x": 81,
+"y": 211
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 159,
+"x": 105,
+"y": 230
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 31,
+"x": 132,
+"y": 241
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 8,
+"x": 127,
+"y": 249
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 13,
+"x": 105,
+"y": 414
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 13,
+"x": 103,
+"y": 476
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 22,
+"x": 104,
+"y": 488
+},
+{
+"frame": "f1148.png",
+"kind": "GAINED",
+"px": 21,
+"x": 102,
+"y": 500
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 109
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 66,
+"x": 141,
+"y": 120
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 10,
+"x": 190,
+"y": 133
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 236,
+"x": 275,
+"y": 160
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 32,
+"x": 221,
+"y": 144
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 69,
+"x": 92,
+"y": 195
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 261,
+"x": 85,
+"y": 238
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 97,
+"x": 234,
+"y": 226
+},
+{
+"frame": "f1149.png",
+"kind": "LOST",
+"px": 8,
+"x": 127,
+"y": 246
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 402,
+"x": 175,
+"y": 61
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 239,
+"x": 264,
+"y": 113
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 173,
+"x": 123,
+"y": 139
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 22,
+"x": 188,
+"y": 137
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 29,
+"x": 246,
+"y": 160
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 28,
+"x": 88,
+"y": 163
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 13,
+"x": 242,
+"y": 169
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 14,
+"x": 80,
+"y": 170
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 29,
+"x": 67,
+"y": 183
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 10,
+"x": 81,
+"y": 210
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 137,
+"x": 105,
+"y": 232
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 11,
+"x": 129,
+"y": 241
+},
+{
+"frame": "f1149.png",
+"kind": "GAINED",
+"px": 10,
+"x": 135,
+"y": 242
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 11,
+"x": 129,
+"y": 96
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 8,
+"x": 186,
+"y": 109
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 52,
+"x": 140,
+"y": 119
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 20,
+"x": 220,
+"y": 145
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 29,
+"x": 294,
+"y": 150
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 121,
+"x": 274,
+"y": 166
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 10,
+"x": 87,
+"y": 199
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 8,
+"x": 83,
+"y": 201
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 20,
+"x": 53,
+"y": 215
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 8,
+"x": 243,
+"y": 222
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 134,
+"x": 75,
+"y": 240
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 20,
+"x": 234,
+"y": 233
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 10,
+"x": 221,
+"y": 233
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 8,
+"x": 127,
+"y": 246
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 19,
+"x": 103,
+"y": 258
+},
+{
+"frame": "f1150.png",
+"kind": "LOST",
+"px": 8,
+"x": 111,
+"y": 264
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 302,
+"x": 180,
+"y": 61
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 28,
+"x": 138,
+"y": 64
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 175,
+"x": 266,
+"y": 110
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 141,
+"x": 123,
+"y": 138
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 19,
+"x": 187,
+"y": 136
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 16,
+"x": 247,
+"y": 159
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 10,
+"x": 85,
+"y": 165
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 11,
+"x": 78,
+"y": 171
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 8,
+"x": 70,
+"y": 181
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 10,
+"x": 86,
+"y": 226
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 69,
+"x": 100,
+"y": 235
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 16,
+"x": 119,
+"y": 236
+},
+{
+"frame": "f1150.png",
+"kind": "GAINED",
+"px": 10,
+"x": 129,
+"y": 241
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 40,
+"x": 141,
+"y": 121
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 8,
+"x": 220,
+"y": 146
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 8,
+"x": 292,
+"y": 153
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 13,
+"x": 287,
+"y": 161
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 31,
+"x": 276,
+"y": 167
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 11,
+"x": 259,
+"y": 171
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 11,
+"x": 125,
+"y": 194
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 8,
+"x": 129,
+"y": 199
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 8,
+"x": 62,
+"y": 231
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 17,
+"x": 77,
+"y": 246
+},
+{
+"frame": "f1151.png",
+"kind": "LOST",
+"px": 8,
+"x": 83,
+"y": 252
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 189,
+"x": 174,
+"y": 53
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 23,
+"x": 139,
+"y": 63
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 17,
+"x": 206,
+"y": 62
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 8,
+"x": 211,
+"y": 68
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 126,
+"x": 269,
+"y": 107
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 50,
+"x": 135,
+"y": 134
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 24,
+"x": 115,
+"y": 136
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 11,
+"x": 187,
+"y": 137
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 16,
+"x": 105,
+"y": 141
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 8,
+"x": 249,
+"y": 157
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 11,
+"x": 224,
+"y": 172
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 8,
+"x": 117,
+"y": 236
+},
+{
+"frame": "f1151.png",
+"kind": "GAINED",
+"px": 8,
+"x": 94,
+"y": 238
+},
+{
+"frame": "f1152.png",
+"kind": "LOST",
+"px": 8,
+"x": 110,
+"y": 182
+},
+{
+"frame": "f1152.png",
+"kind": "LOST",
+"px": 40,
+"x": 128,
+"y": 198
+},
+{
+"frame": "f1153.png",
+"kind": "LOST",
+"px": 8,
+"x": 124,
+"y": 194
+},
+{
+"frame": "f1153.png",
+"kind": "LOST",
+"px": 11,
+"x": 127,
+"y": 198
+},
+{
+"frame": "f1153.png",
+"kind": "LOST",
+"px": 13,
+"x": 131,
+"y": 204
+},
+{
+"frame": "f1153.png",
+"kind": "GAINED",
+"px": 8,
+"x": 223,
+"y": 172
+},
+{
+"frame": "f1154.png",
+"kind": "LOST",
+"px": 23,
+"x": 125,
+"y": 195
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 10,
+"x": 186,
+"y": 49
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 23,
+"x": 197,
+"y": 55
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 11,
+"x": 205,
+"y": 64
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 8,
+"x": 209,
+"y": 69
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 10,
+"x": 212,
+"y": 73
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 63,
+"x": 286,
+"y": 114
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 8,
+"x": 217,
+"y": 120
+},
+{
+"frame": "f1155.png",
+"kind": "LOST",
+"px": 14,
+"x": 184,
+"y": 136
+},
+{
+"frame": "f1155.png",
+"kind": "GAINED",
+"px": 8,
+"x": 134,
+"y": 121
+},
+{
+"frame": "f1155.png",
+"kind": "GAINED",
+"px": 10,
+"x": 238,
+"y": 143
+},
+{
+"frame": "f1155.png",
+"kind": "GAINED",
+"px": 14,
+"x": 245,
+"y": 153
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 180,
+"x": 196,
+"y": 67
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 25,
+"x": 161,
+"y": 55
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 23,
+"x": 147,
+"y": 57
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 148,
+"x": 283,
+"y": 120
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 53,
+"x": 217,
+"y": 122
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 25,
+"x": 184,
+"y": 136
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 14,
+"x": 120,
+"y": 135
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 11,
+"x": 126,
+"y": 135
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 8,
+"x": 287,
+"y": 156
+},
+{
+"frame": "f1156.png",
+"kind": "LOST",
+"px": 10,
+"x": 220,
+"y": 278
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 10,
+"x": 125,
+"y": 96
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 39,
+"x": 134,
+"y": 119
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 27,
+"x": 186,
+"y": 132
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 67,
+"x": 241,
+"y": 145
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 15,
+"x": 232,
+"y": 184
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 11,
+"x": 217,
+"y": 231
+},
+{
+"frame": "f1156.png",
+"kind": "GAINED",
+"px": 14,
+"x": 116,
+"y": 266
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 360,
+"x": 177,
+"y": 65
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 367,
+"x": 282,
+"y": 133
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 70,
+"x": 217,
+"y": 124
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 38,
+"x": 182,
+"y": 133
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 135,
+"x": 119,
+"y": 139
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 28,
+"x": 213,
+"y": 154
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 20,
+"x": 84,
+"y": 165
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 11,
+"x": 266,
+"y": 167
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 17,
+"x": 76,
+"y": 172
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 86,
+"x": 249,
+"y": 184
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 124,
+"x": 58,
+"y": 197
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 8,
+"x": 245,
+"y": 206
+},
+{
+"frame": "f1157.png",
+"kind": "LOST",
+"px": 211,
+"x": 111,
+"y": 241
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 16,
+"x": 128,
+"y": 109
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 205,
+"x": 240,
+"y": 132
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 20,
+"x": 135,
+"y": 122
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 14,
+"x": 143,
+"y": 123
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 19,
+"x": 185,
+"y": 133
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 107,
+"x": 236,
+"y": 172
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 8,
+"x": 101,
+"y": 189
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 62,
+"x": 87,
+"y": 199
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 70,
+"x": 84,
+"y": 221
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 59,
+"x": 216,
+"y": 228
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 29,
+"x": 138,
+"y": 231
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 17,
+"x": 133,
+"y": 239
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 113,
+"x": 99,
+"y": 262
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 213,
+"x": 110,
+"y": 294
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 8,
+"x": 169,
+"y": 331
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 20,
+"x": 109,
+"y": 339
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 13,
+"x": 172,
+"y": 339
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 11,
+"x": 110,
+"y": 347
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 10,
+"x": 176,
+"y": 352
+},
+{
+"frame": "f1157.png",
+"kind": "GAINED",
+"px": 9,
+"x": 111,
+"y": 353
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 367,
+"x": 177,
+"y": 65
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 17,
+"x": 134,
+"y": 64
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 355,
+"x": 281,
+"y": 133
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 66,
+"x": 217,
+"y": 125
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 46,
+"x": 182,
+"y": 134
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 150,
+"x": 118,
+"y": 140
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 19,
+"x": 212,
+"y": 153
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 43,
+"x": 77,
+"y": 171
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 93,
+"x": 248,
+"y": 186
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 124,
+"x": 58,
+"y": 197
+},
+{
+"frame": "f1158.png",
+"kind": "LOST",
+"px": 214,
+"x": 111,
+"y": 241
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 10,
+"x": 124,
+"y": 97
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 20,
+"x": 127,
+"y": 109
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 196,
+"x": 238,
+"y": 132
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 43,
+"x": 138,
+"y": 123
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 14,
+"x": 185,
+"y": 134
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 91,
+"x": 234,
+"y": 173
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 87,
+"x": 90,
+"y": 196
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 72,
+"x": 84,
+"y": 222
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 8,
+"x": 206,
+"y": 219
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 64,
+"x": 216,
+"y": 229
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 15,
+"x": 138,
+"y": 231
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 8,
+"x": 131,
+"y": 241
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 112,
+"x": 99,
+"y": 262
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 131,
+"x": 110,
+"y": 282
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 81,
+"x": 106,
+"y": 316
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 8,
+"x": 167,
+"y": 326
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 17,
+"x": 108,
+"y": 334
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 10,
+"x": 171,
+"y": 338
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 14,
+"x": 110,
+"y": 350
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 8,
+"x": 111,
+"y": 358
+},
+{
+"frame": "f1158.png",
+"kind": "GAINED",
+"px": 8,
+"x": 189,
+"y": 403
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 362,
+"x": 176,
+"y": 66
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 11,
+"x": 132,
+"y": 66
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 321,
+"x": 280,
+"y": 133
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 64,
+"x": 216,
+"y": 124
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 38,
+"x": 181,
+"y": 135
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 160,
+"x": 118,
+"y": 140
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 21,
+"x": 212,
+"y": 154
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 57,
+"x": 78,
+"y": 170
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 56,
+"x": 247,
+"y": 182
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 130,
+"x": 57,
+"y": 197
+},
+{
+"frame": "f1159.png",
+"kind": "LOST",
+"px": 218,
+"x": 111,
+"y": 241
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 9,
+"x": 126,
+"y": 109
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 13,
+"x": 237,
+"y": 113
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 157,
+"x": 238,
+"y": 136
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 42,
+"x": 138,
+"y": 123
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 78,
+"x": 233,
+"y": 174
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 97,
+"x": 90,
+"y": 196
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 69,
+"x": 84,
+"y": 223
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 39,
+"x": 216,
+"y": 231
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 8,
+"x": 137,
+"y": 232
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 11,
+"x": 132,
+"y": 240
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 116,
+"x": 99,
+"y": 262
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 135,
+"x": 109,
+"y": 284
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 59,
+"x": 105,
+"y": 316
+},
+{
+"frame": "f1159.png",
+"kind": "GAINED",
+"px": 11,
+"x": 108,
+"y": 339
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 278,
+"x": 176,
+"y": 66
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 11,
+"x": 133,
+"y": 65
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 148,
+"x": 266,
+"y": 112
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 25,
+"x": 214,
+"y": 123
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 93,
+"x": 120,
+"y": 138
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 24,
+"x": 182,
+"y": 137
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 8,
+"x": 210,
+"y": 153
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 16,
+"x": 109,
+"y": 245
+},
+{
+"frame": "f1160.png",
+"kind": "LOST",
+"px": 10,
+"x": 103,
+"y": 246
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 13,
+"x": 123,
+"y": 98
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 61,
+"x": 133,
+"y": 118
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 8,
+"x": 185,
+"y": 136
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 42,
+"x": 236,
+"y": 146
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 25,
+"x": 218,
+"y": 234
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 14,
+"x": 67,
+"y": 237
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 14,
+"x": 82,
+"y": 252
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 8,
+"x": 87,
+"y": 256
+},
+{
+"frame": "f1160.png",
+"kind": "GAINED",
+"px": 13,
+"x": 92,
+"y": 260
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 233,
+"x": 174,
+"y": 62
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 8,
+"x": 132,
+"y": 67
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 14,
+"x": 253,
+"y": 101
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 62,
+"x": 270,
+"y": 106
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 8,
+"x": 214,
+"y": 124
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 45,
+"x": 124,
+"y": 137
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 14,
+"x": 181,
+"y": 138
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 18,
+"x": 106,
+"y": 141
+},
+{
+"frame": "f1161.png",
+"kind": "LOST",
+"px": 10,
+"x": 111,
+"y": 245
+},
+{
+"frame": "f1161.png",
+"kind": "GAINED",
+"px": 19,
+"x": 128,
+"y": 115
+},
+{
+"frame": "f1161.png",
+"kind": "GAINED",
+"px": 29,
+"x": 135,
+"y": 124
+},
+{
+"frame": "f1161.png",
+"kind": "GAINED",
+"px": 14,
+"x": 238,
+"y": 151
+},
+{
+"frame": "f1161.png",
+"kind": "GAINED",
+"px": 11,
+"x": 82,
+"y": 252
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 68,
+"x": 187,
+"y": 57
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 24,
+"x": 170,
+"y": 55
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 60,
+"x": 153,
+"y": 58
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 8,
+"x": 132,
+"y": 67
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 23,
+"x": 203,
+"y": 69
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 8,
+"x": 266,
+"y": 102
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 16,
+"x": 271,
+"y": 105
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 14,
+"x": 278,
+"y": 110
+},
+{
+"frame": "f1162.png",
+"kind": "LOST",
+"px": 8,
+"x": 114,
+"y": 138
+},
+{
+"frame": "f1162.png",
+"kind": "GAINED",
+"px": 19,
+"x": 134,
+"y": 124
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 13,
+"x": 180,
+"y": 52
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 33,
+"x": 169,
+"y": 56
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 8,
+"x": 188,
+"y": 54
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 11,
+"x": 155,
+"y": 57
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 8,
+"x": 149,
+"y": 58
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 22,
+"x": 141,
+"y": 61
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 8,
+"x": 133,
+"y": 67
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 8,
+"x": 240,
+"y": 108
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 13,
+"x": 138,
+"y": 134
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 9,
+"x": 128,
+"y": 137
+},
+{
+"frame": "f1163.png",
+"kind": "LOST",
+"px": 8,
+"x": 76,
+"y": 174
+},
+{
+"frame": "f1163.png",
+"kind": "GAINED",
+"px": 11,
+"x": 213,
+"y": 147
+},
+{
+"frame": "f1164.png",
+"kind": "LOST",
+"px": 10,
+"x": 174,
+"y": 54
+},
+{
+"frame": "f1164.png",
+"kind": "LOST",
+"px": 10,
+"x": 169,
+"y": 57
+},
+{
+"frame": "f1164.png",
+"kind": "LOST",
+"px": 10,
+"x": 144,
+"y": 60
+},
+{
+"frame": "f1164.png",
+"kind": "GAINED",
+"px": 11,
+"x": 214,
+"y": 147
+},
+{
+"frame": "f1164.png",
+"kind": "GAINED",
+"px": 8,
+"x": 110,
+"y": 183
+}
+]
