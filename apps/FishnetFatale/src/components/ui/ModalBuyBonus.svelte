@@ -31,7 +31,7 @@
 	const art=(file:string)=>`${base}/assets/sprites/${file}`;
 	// 1,000x, not 1000x: the price multiple reads with a thousands comma like every amount on the card
 	const fmtX=(n:number)=>n.toLocaleString('en-US');
-	const affordable=(cost:number)=>stateBet.betAmount>0&&stateBet.balanceAmount>=stateBet.betAmount*cost;
+	const affordable=(cost:number)=>stateBet.betAmount>0&&Math.round(stateBet.balanceAmount*1e6)>=Math.round(stateBet.betAmount*cost*1e6);
 	// self-check 12-13: the length guess (--k) still let a 16-character social price (50,000,000.00 GC) run 30 px off
 	// the PLAY button on the four-across 1440x900 cards. Measure it: a price that does not fit beside PLAY goes under it
 	// (the whole button width), and only if it still does not fit does it shrink (--fit). Re-measured on resize / new price.

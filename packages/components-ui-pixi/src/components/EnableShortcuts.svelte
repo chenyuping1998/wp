@@ -122,7 +122,8 @@
 				// exactly the rule ButtonBuyBonus already uses to disable itself.
 				// Shift+B on the open buy menu still closes it.
 				if (stateModal.modal?.name === 'buyBonus') stateModal.modal = null;
-				else if (betKeysLive) stateModal.modal = { name: 'buyBonus' };
+				// nor where the region switches buying off: the bar's button is disabled there
+				else if (betKeysLive && !stateConfig.jurisdiction.disabledBuyFeature) stateModal.modal = { name: 'buyBonus' };
 				break;
 			case 'arrowup':
 				// A held key auto-repeats; the stake may only move one step per

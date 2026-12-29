@@ -1,0 +1,1127 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "package": {
+  "dir": "/Users/stone/stake-engine/upload/FishnetFatale/frontend",
+  "tree_sha256": "d599df627c378dbc9262b1a5dd9d0f10a029d237b68ac3bea3b1df4d9f61fc4c",
+  "changed_during_run": false
+ },
+ "stub": {
+  "dir": "/Users/stone/stake-engine/dist/fishnetfatale-playtest",
+  "sha256": "57faff24ea3500716adb2829e5941f9d33adfbdeda4403a2580bbf038ed6f7a2"
+ },
+ "plan": "default",
+ "query": "rgs_url=stub.local&sessionID=playtest&currency=USD&lang=en",
+ "rosetta": false,
+ "notes": [
+  "1440x900 win25: film stopped at film.secs before /wallet/end-round — the end of the round is not in it; raise \"secs\" to see it (the page reloads before the next scene)",
+  "1440x900 lowbal: expected page error (ERR_IPB|insufficient): Object {error: Object} {\"error\":{\"code\":\"ERR_IPB\",\"message\":\"insufficient balance\"}}",
+  "390x844 win25: film stopped at film.secs before /wallet/end-round — the end of the round is not in it; raise \"secs\" to see it (the page reloads before the next scene)",
+  "390x844 lowbal: expected page error (ERR_IPB|insufficient): Object {error: Object} {\"error\":{\"code\":\"ERR_IPB\",\"message\":\"insufficient balance\"}}"
+ ],
+ "load_ms": {
+  "1440x900": 5995,
+  "1280x800": 5998,
+  "1024x768": 6126,
+  "390x844": 5886,
+  "425x812": 5579,
+  "320x568": 5806,
+  "400x225": 5826,
+  "800x450": 5427
+ },
+ "scenes": [
+  {
+   "size": "1440x900",
+   "name": "ui",
+   "t": "23:03:17",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "idle",
+   "t": "23:03:38",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "dead",
+   "t": "23:03:59",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "1440x900/dead",
+   "frames": 183,
+   "secs": 6.1,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "small",
+   "t": "23:04:06",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "1440x900/small",
+   "frames": 245,
+   "secs": 8.1,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "win25",
+   "t": "23:04:15",
+   "mode": "BASE",
+   "book": 34464,
+   "payout": 29.4,
+   "selector": "pay>=25",
+   "kind": "film:real",
+   "dir": "1440x900/win25",
+   "frames": 752,
+   "secs": 90,
+   "cut": true,
+   "calls": [
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "top",
+   "t": "23:05:45",
+   "mode": "BASE",
+   "book": 7,
+   "payout": 25000,
+   "selector": "max",
+   "kind": "film:real",
+   "dir": "1440x900/top",
+   "frames": 464,
+   "secs": 54.1,
+   "calls": [
+    "/wallet/authenticate",
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "fg",
+   "t": "23:06:50",
+   "mode": "BASE",
+   "book": 13267,
+   "payout": 14.1,
+   "selector": "cat:trigger|cat:scatter3|event:freeSpinTrigger",
+   "kind": "film:real",
+   "dir": "1440x900/fg",
+   "frames": 757,
+   "secs": 88.7,
+   "calls": [
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "retrigger",
+   "t": "23:08:20",
+   "mode": "BASE",
+   "book": 59141,
+   "payout": 45.9,
+   "selector": "cat:retrigger|event:freeSpinRetrigger",
+   "kind": "film:real",
+   "dir": "1440x900/retrigger",
+   "frames": 1074,
+   "secs": 127.7,
+   "calls": [
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1440x900",
+   "name": "lowbal",
+   "t": "23:10:28",
+   "kind": "steps",
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/balance"
+   ],
+   "endRound": false,
+   "expectedErrors": [
+    "Object {error: Object} {\"error\":{\"code\":\"ERR_IPB\",\"message\":\"insufficient balance\"}}"
+   ],
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1280x800",
+   "name": "ui",
+   "t": "23:10:37",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1280x800",
+   "name": "idle",
+   "t": "23:10:59",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1280x800",
+   "name": "dead",
+   "t": "23:11:20",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "1280x800/dead",
+   "frames": 181,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1280x800",
+   "name": "small",
+   "t": "23:11:27",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "1280x800/small",
+   "frames": 249,
+   "secs": 8.3,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1024x768",
+   "name": "ui",
+   "t": "23:11:42",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1024x768",
+   "name": "idle",
+   "t": "23:12:04",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1024x768",
+   "name": "dead",
+   "t": "23:12:25",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "1024x768/dead",
+   "frames": 182,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "1024x768",
+   "name": "small",
+   "t": "23:12:31",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "1024x768/small",
+   "frames": 245,
+   "secs": 8.1,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "ui",
+   "t": "23:12:46",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "idle",
+   "t": "23:13:07",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "dead",
+   "t": "23:13:28",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "390x844/dead",
+   "frames": 182,
+   "secs": 6.1,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "small",
+   "t": "23:13:34",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "390x844/small",
+   "frames": 245,
+   "secs": 8.1,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "win25",
+   "t": "23:13:43",
+   "mode": "BASE",
+   "book": 34464,
+   "payout": 29.4,
+   "selector": "pay>=25",
+   "kind": "film:real",
+   "dir": "390x844/win25",
+   "frames": 770,
+   "secs": 89.9,
+   "cut": true,
+   "calls": [
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "top",
+   "t": "23:15:14",
+   "mode": "BASE",
+   "book": 7,
+   "payout": 25000,
+   "selector": "max",
+   "kind": "film:real",
+   "dir": "390x844/top",
+   "frames": 465,
+   "secs": 54.2,
+   "calls": [
+    "/wallet/authenticate",
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "fg",
+   "t": "23:16:18",
+   "mode": "BASE",
+   "book": 13267,
+   "payout": 14.1,
+   "selector": "cat:trigger|cat:scatter3|event:freeSpinTrigger",
+   "kind": "film:real",
+   "dir": "390x844/fg",
+   "frames": 756,
+   "secs": 88.4,
+   "calls": [
+    "/wallet/play BASE",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/bet/event",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "390x844",
+   "name": "lowbal",
+   "t": "23:17:47",
+   "kind": "steps",
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/balance"
+   ],
+   "endRound": false,
+   "expectedErrors": [
+    "Object {error: Object} {\"error\":{\"code\":\"ERR_IPB\",\"message\":\"insufficient balance\"}}"
+   ],
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "425x812",
+   "name": "ui",
+   "t": "23:17:56",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "425x812",
+   "name": "idle",
+   "t": "23:18:17",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "425x812",
+   "name": "dead",
+   "t": "23:18:38",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "425x812/dead",
+   "frames": 180,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "425x812",
+   "name": "small",
+   "t": "23:18:44",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "425x812/small",
+   "frames": 246,
+   "secs": 8.2,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "320x568",
+   "name": "ui",
+   "t": "23:18:59",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "320x568",
+   "name": "idle",
+   "t": "23:19:20",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "320x568",
+   "name": "dead",
+   "t": "23:19:40",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "320x568/dead",
+   "frames": 180,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "320x568",
+   "name": "small",
+   "t": "23:19:47",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "320x568/small",
+   "frames": 248,
+   "secs": 8.2,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "400x225",
+   "name": "ui",
+   "t": "23:20:01",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "400x225",
+   "name": "idle",
+   "t": "23:20:23",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "400x225",
+   "name": "dead",
+   "t": "23:20:43",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "400x225/dead",
+   "frames": 181,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "400x225",
+   "name": "small",
+   "t": "23:20:50",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "400x225/small",
+   "frames": 247,
+   "secs": 8.2,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "800x450",
+   "name": "ui",
+   "t": "23:21:04",
+   "kind": "steps",
+   "calls": [],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "800x450",
+   "name": "idle",
+   "t": "23:21:25",
+   "kind": "idle",
+   "calls": [
+    "/wallet/authenticate"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "800x450",
+   "name": "dead",
+   "t": "23:21:46",
+   "mode": "BASE",
+   "book": 41,
+   "payout": 0,
+   "selector": "dead",
+   "kind": "film:real",
+   "dir": "800x450/dead",
+   "frames": 181,
+   "secs": 6,
+   "calls": [
+    "/wallet/play BASE"
+   ],
+   "endRound": false,
+   "pageErrors": 0,
+   "failed": 0
+  },
+  {
+   "size": "800x450",
+   "name": "small",
+   "t": "23:21:52",
+   "mode": "BASE",
+   "book": 7906,
+   "payout": 0.2,
+   "selector": "pay>0,pay<1",
+   "kind": "film:real",
+   "dir": "800x450/small",
+   "frames": 244,
+   "secs": 8.1,
+   "calls": [
+    "/wallet/play BASE",
+    "/wallet/end-round"
+   ],
+   "endRound": true,
+   "pageErrors": 0,
+   "failed": 0
+  }
+ ],
+ "shots": [
+  "1440x900_loading.png",
+  "1440x900_intro.png",
+  "1440x900_rules.png",
+  "1440x900_rules_modes.png",
+  "1440x900_paytable.png",
+  "1440x900_idle_00000.png",
+  "1440x900_idle_02500.png",
+  "1440x900_idle_05000.png",
+  "1440x900_idle_07500.png",
+  "1440x900_idle_10000.png",
+  "1440x900_lowbal.png",
+  "1280x800_loading.png",
+  "1280x800_intro.png",
+  "1280x800_rules.png",
+  "1280x800_rules_modes.png",
+  "1280x800_paytable.png",
+  "1280x800_idle_00000.png",
+  "1280x800_idle_02500.png",
+  "1280x800_idle_05000.png",
+  "1280x800_idle_07500.png",
+  "1280x800_idle_10000.png",
+  "1024x768_loading.png",
+  "1024x768_intro.png",
+  "1024x768_rules.png",
+  "1024x768_rules_modes.png",
+  "1024x768_paytable.png",
+  "1024x768_idle_00000.png",
+  "1024x768_idle_02500.png",
+  "1024x768_idle_05000.png",
+  "1024x768_idle_07500.png",
+  "1024x768_idle_10000.png",
+  "390x844_loading.png",
+  "390x844_intro.png",
+  "390x844_rules.png",
+  "390x844_rules_modes.png",
+  "390x844_paytable.png",
+  "390x844_idle_00000.png",
+  "390x844_idle_02500.png",
+  "390x844_idle_05000.png",
+  "390x844_idle_07500.png",
+  "390x844_idle_10000.png",
+  "390x844_lowbal.png",
+  "425x812_loading.png",
+  "425x812_intro.png",
+  "425x812_rules.png",
+  "425x812_rules_modes.png",
+  "425x812_paytable.png",
+  "425x812_idle_00000.png",
+  "425x812_idle_02500.png",
+  "425x812_idle_05000.png",
+  "425x812_idle_07500.png",
+  "425x812_idle_10000.png",
+  "320x568_loading.png",
+  "320x568_intro.png",
+  "320x568_rules.png",
+  "320x568_rules_modes.png",
+  "320x568_paytable.png",
+  "320x568_idle_00000.png",
+  "320x568_idle_02500.png",
+  "320x568_idle_05000.png",
+  "320x568_idle_07500.png",
+  "320x568_idle_10000.png",
+  "400x225_loading.png",
+  "400x225_intro.png",
+  "400x225_rules.png",
+  "400x225_rules_modes.png",
+  "400x225_paytable.png",
+  "400x225_idle_00000.png",
+  "400x225_idle_02500.png",
+  "400x225_idle_05000.png",
+  "400x225_idle_07500.png",
+  "400x225_idle_10000.png",
+  "800x450_loading.png",
+  "800x450_intro.png",
+  "800x450_rules.png",
+  "800x450_rules_modes.png",
+  "800x450_paytable.png",
+  "800x450_idle_00000.png",
+  "800x450_idle_02500.png",
+  "800x450_idle_05000.png",
+  "800x450_idle_07500.png",
+  "800x450_idle_10000.png"
+ ],
+ "sheets": [
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_idle_00000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_idle_02500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_idle_05000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_idle_07500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_idle_10000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_intro.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_loading.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_paytable.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_rules.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1024x768_rules_modes.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_idle_00000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_idle_02500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_idle_05000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_idle_07500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_idle_10000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_intro.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_loading.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_paytable.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_rules.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1280x800_rules_modes.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_idle_00000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_idle_02500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_idle_05000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_idle_07500.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_idle_10000.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_intro.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_loading.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_lowbal.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_paytable.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_rules.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/shots/1440x900_rules_modes.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_01_320x568.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_02_320x568.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_03_320x568.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_04_390x844.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_05_390x844.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_06_390x844.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_07_390x844.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_08_400x225.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_09_400x225.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_10_425x812.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_11_425x812.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_12_425x812.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_13_425x812.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_14_800x450.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_15_800x450.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_16_800x450.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/shots_17_800x450.png",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1024x768_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1024x768_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1280x800_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1280x800_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_fg.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_retrigger.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_top.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_1440x900_win25.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_320x568_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_320x568_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_390x844_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_390x844_fg.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_390x844_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_390x844_top.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_390x844_win25.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_400x225_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_400x225_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_425x812_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_425x812_small.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_800x450_dead.jpg",
+  "/Users/stone/stake-engine/wp-fishnet/apps/FishnetFatale/design/qa/verify/matrix/sheets/film_800x450_small.jpg"
+ ],
+ "missing": [],
+ "errors": [],
+ "failed": [],
+ "measures": [
+  {
+   "size": "1440x900",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1280x800",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1280x800",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "1280x800",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1024x768",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1024x768",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1024x768",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "1024x768",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "425x812",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "425x812",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "425x812",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "425x812",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "320x568",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "320x568",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "320x568",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "320x568",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "400x225",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "400x225",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "400x225",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "400x225",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "800x450",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "800x450",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "800x450",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "800x450",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  }
+ ],
+ "fixed_wait": false
+}

@@ -1,0 +1,94 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "missing": [],
+ "errors": [],
+ "failed": [],
+ "shots": [
+  "1000x452_intro.png",
+  "1000x452_rules.png",
+  "1000x452_rules_modes.png",
+  "1000x452_paytable.png",
+  "1440x900_intro.png",
+  "1440x900_rules.png",
+  "1440x900_rules_modes.png",
+  "1440x900_paytable.png",
+  "390x844_intro.png",
+  "390x844_rules.png",
+  "390x844_rules_modes.png",
+  "390x844_paytable.png"
+ ],
+ "measures": [
+  {
+   "size": "1000x452",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1000x452",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "1000x452",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "({ok: !!document.querySelector('.wp-mode",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "document.querySelector('.wp-modes').scro",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "window.dispatchEvent(new KeyboardEvent('",
+   "value": true
+  }
+ ],
+ "load_ms": {
+  "1000x452": 6141,
+  "1440x900": 6164,
+  "390x844": 6041
+ },
+ "fixed_wait": false
+}

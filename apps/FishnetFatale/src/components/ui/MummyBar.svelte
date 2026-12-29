@@ -351,7 +351,9 @@
 	};
 
 	// ── the BUY BONUS sign (ButtonBuyBonus's rules) ─────────────────────────────────────────────────────────
-	const buyDisabled = $derived(!idle);
+	// what the region switches off (authenticate's jurisdiction block): the control stays, dimmed, and does nothing
+	const region = $derived(stateConfig.jurisdiction);
+	const buyDisabled = $derived(!idle || region.disabledBuyFeature);
 	const pressBuy = () => {
 		if (buyDisabled) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
@@ -405,7 +407,7 @@
 
 	// ── autoplay: an inline rounds panel, started from the spin button ───────────────────────────────────────
 	const AUTO_OPTIONS: AutoSpinsText[] = [...AUTO_ROUNDS].filter((o) => o in AUTO_SPINS_TEXT_OPTION_MAP) as AutoSpinsText[];
-	const autoDisabled = $derived(stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
+	const autoDisabled = $derived(region.disabledAutoplay || stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
 	const pressAuto = () => {
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		if (autoRunning) {
@@ -444,7 +446,7 @@
 	// ── turbo (ButtonTurbo's rules: cycleTurbo through the theme's tiers) ──────────────────────────────────
 	const turbo2 = $derived(stateBet.isTurbo && uiTheme.turboTiers > 1 && stateBet.turboLevel > 1);
 	const pressTurbo = () => {
-		if (stateBet.isSpaceHold) return;
+		if (stateBet.isSpaceHold || region.disabledTurbo) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		cycleTurbo();
 	};
@@ -975,6 +977,7 @@
 						{@const explainsShort = key === 'spin_disabled' && cannotAfford && explains && idle}
 						{@const dis = (key === 'spin_disabled' && !explainsShort) || key === 'stop_disabled'}
 						{@const press = () => {
+							if (stopping && region.disabledSlamstop) return;
 							if (autoPanel && idle) {
 								startAuto();
 								return;
@@ -1085,7 +1088,8 @@
 				x={TURBO.x}
 				y={TURBO.y}
 				eventMode="static"
-				cursor="pointer"
+				cursor={region.disabledTurbo ? 'default' : 'pointer'}
+				alpha={region.disabledTurbo ? 0.45 : 1}
 				onpointerover={over('turbo')}
 				onpointerout={() => {
 					out();

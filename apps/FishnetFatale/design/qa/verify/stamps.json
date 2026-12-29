@@ -1,0 +1,55 @@
+{
+ "phone": {
+  "key": {
+   "pkg": "9897dc0dff409d3773b493200f8d0a42640648bbe669123333e06ce3377344fd",
+   "stub": "763150c15e178967281896c40fd5a7ddded986f9bc6e53827ee1f9a89135fb6c",
+   "args": [
+    "--intro-click"
+   ],
+   "tool": "8e9199dc7e70ea08e69e44da27a0a01a3483c567768881ea85e0f8a98170620d"
+  },
+  "code": 0,
+  "at": "12-20 23:00",
+  "result_sha": "e8657c05bb1052d1a09c0a134e8e5475e82a456efd8d04abe82815660a592220"
+ },
+ "bar": {
+  "key": {
+   "pkg": "9897dc0dff409d3773b493200f8d0a42640648bbe669123333e06ce3377344fd",
+   "stub": "763150c15e178967281896c40fd5a7ddded986f9bc6e53827ee1f9a89135fb6c",
+   "args": [],
+   "tool": "cf51fe843357245ae1fa031b166ad739a93b2101ec41a69e020fa199907ecf8a"
+  },
+  "code": 0,
+  "at": "12-20 22:35",
+  "result_sha": "20353b755cc65ad31efa1cbef6236121391c7575cf06e4794a06ced192aed7d0"
+ },
+ "ui": {
+  "key": {
+   "pkg": "9897dc0dff409d3773b493200f8d0a42640648bbe669123333e06ce3377344fd",
+   "stub": "763150c15e178967281896c40fd5a7ddded986f9bc6e53827ee1f9a89135fb6c",
+   "steps": "ad2f4431b938ad31eae69cfc2e721c22e450b4b6359fad5e12bd6eb1152564ab",
+   "tool": "283ff556373016d1d3650b5744eddae9d7347cfbce5df416109538677c86d52d"
+  },
+  "code": 0,
+  "at": "12-20 22:57",
+  "result_sha": "fce3f2ce4e3dab0f1780050918a07e640ca7c33e1f61242d735ccc8413ab1a54"
+ },
+ "ship": {
+  "math_sha": "0247a1ba0e28ceaa0f51bcdae15d275066f58229d885f170175decbd3f9bc6d8",
+  "builder_sha": "8c71369af246dbc41b924154fe1fb7d6f373c9e0cd1d5de87e00c21d1abfb12b",
+  "stub_sha": "f4eafb1971400886e9ea9c59ace3f32508f331b455457a79e84ffa5d61a3bfc8",
+  "at": "12-20 22:06"
+ },
+ "matrix": {
+  "key": {
+   "pkg": "9897dc0dff409d3773b493200f8d0a42640648bbe669123333e06ce3377344fd",
+   "stub": "763150c15e178967281896c40fd5a7ddded986f9bc6e53827ee1f9a89135fb6c",
+   "plan": null,
+   "ui": "ad2f4431b938ad31eae69cfc2e721c22e450b4b6359fad5e12bd6eb1152564ab",
+   "tool": "3098cab3b5a79ff2410a8117e7d1e7a69f27da08473d6b1022a6c90f597db3d9"
+  },
+  "code": 0,
+  "at": "12-20 23:22",
+  "result_sha": "81e3bff95c8841bc8b002ac8ff0f2661d3f0257e6242ec5bdb1e5e28b50cc67e"
+ }
+}
