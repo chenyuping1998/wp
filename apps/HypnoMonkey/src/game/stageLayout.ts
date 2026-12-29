@@ -4,8 +4,8 @@ import { CAST_OUTLINE, type CastOutline } from './castOutline';
 import { propsRight, propsTop } from './propsRow';
 
 /**
- * Board and cast placement under the game's own bet bar (v3 console,
- * ui/MummyBar.svelte). Hypno, 2026-11-09.
+ * Board and cast placement under the game's own bet bar (ui/MummyBar.svelte;
+ * 12-09: Sumo / Hairpin v14 layout, every piece from mummyBarGeometry.barShapes). Hypno, 2026-11-09.
  *
  * The pre-bar board was scaled for the shared full-width strip, which left a
  * wide band of empty ground between the frame and the console (Stone: 「空位
@@ -89,14 +89,16 @@ function screen(input: StageInput) {
 	const cx = canvas.width / 2 + (base.x - main.width / 2) * ms;
 	const cy = canvas.height / 2 + (base.y - main.height / 2) * ms;
 	const bar = barShapes(canvas, standard);
-	const props = propsAnchor(canvas, standard);
+	// the props row sized as Background.svelte draws it (the pre-bar figure height), so the bar knows which of
+	// its pieces the row stands on (12-09 relayout)
+	const props = propsAnchor(canvas, standard, FIGURE_HEIGHT * unit);
 	return {
 		ms,
 		ss: standard.scale,
 		unit,
 		cx,
 		cy,
-		rects: [bar.buy, bar.panel] as BarRect[],
+		rects: bar.rects as BarRect[],
 		discs: bar.discs as BarDisc[],
 		props,
 		/** the props keep their pre-bar size (Background.svelte), so their row does too */

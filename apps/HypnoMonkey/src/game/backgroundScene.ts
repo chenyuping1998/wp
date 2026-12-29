@@ -1,5 +1,5 @@
 import { BufferImageSource, Container, Mesh, MeshGeometry, Rectangle, Sprite, Texture } from 'pixi.js';
-import { BACKGROUND_SIZE, ease, mixTint } from './backgroundMotion';
+import { BACKGROUND_SIZE, cloudPosition, ease, mixTint } from './backgroundMotion';
 import { circusPropPose, circusBuntingPose, circusLightPose } from './circusBackgroundMotion';
 import { PROPS } from './propsRow';
 
@@ -57,6 +57,22 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 	}
 	stage.alpha = 0;
 
+	// 12-09 overhaul: the moving pieces of the new backgrounds (design/art-1209/install/build_bg.py).
+	// Day: three clouds drift across the sky, a bunch of balloons bobs above the ticket wagon.
+	// Big top: two spotlight beams sweep from the canopy, a string of bulbs replaces the bunting.
+	const clouds = ([['mgBgCloud1', 260, .075, .17, 1], ['mgBgCloud2', 1180, .135, .125, .72], ['mgBgCloud3', 1760, .045, .09, 1.35]] as const).map(([key, start, y, width, speed]) => {
+		const sprite = new Sprite({ texture: textures[key], anchor: .5, label: 'Drifting cloud' });
+		root.addChild(sprite);
+		return { sprite, start, y, width, speed };
+	});
+	const floatBalloons = new Sprite({ texture: textures.mgBgBalloonsFloat, anchor: { x: .5, y: .1 }, label: 'Balloon bunch over the wagon' });
+	root.addChild(floatBalloons);
+	const beams = (['mgBgBeamL', 'mgBgBeamR'] as const).map((key, i) => {
+		const sprite = new Sprite({ texture: textures[key], anchor: { x: i ? .78 : .22, y: .02 }, blendMode: 'add', label: 'Big-top spotlight beam' });
+		root.addChild(sprite);
+		return sprite;
+	});
+
 	const falloff = createFalloffTexture();
 	const pool = (label: string, tint: number, blendMode: 'normal' | 'add') => {
 		const sprite = new Sprite({ texture: falloff, label, tint, blendMode, anchor: .5 });
@@ -73,6 +89,8 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 
 	const bunting = cloth(textures.mgBgCloud, BUNTING_COLUMNS, BUNTING_ROWS, 'Cloth pennants / fixed rope');
 	root.addChild(bunting.mesh);
+	const bulbs = cloth(textures.mgBgBulbs, BUNTING_COLUMNS, BUNTING_ROWS, 'Big-top bulb string / fixed ties');
+	root.addChild(bulbs.mesh);
 	const sign = new Container({ label: 'Rotating spiral sign' });
 	root.addChild(sign);
 	// The face rotates at its own axle while the painted wooden stand stays fixed.
@@ -118,23 +136,26 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 	let propScale = 1;
 	let bannerWidth = 1650;
 	let bannerHeight = 145;
+	let bulbHeight = 145;
+	let balloonFloatX = 120;
+	let balloonFloatY = 200;
 	let portrait = false;
 
-	function wavePennants(time: number) {
+	function wavePennants(time: number, string = bunting, height = bannerHeight, swing = 1) {
 		const wind = circusBuntingPose(time * 1.8) / .008;
-		for (let i = 0; i < bunting.uvs.length; i += 2) {
-			const u = bunting.uvs[i];
-			const v = bunting.uvs[i + 1];
+		for (let i = 0; i < string.uvs.length; i += 2) {
+			const u = string.uvs[i];
+			const v = string.uvs[i + 1];
 			// Weight starts below the sagging rope and goes to zero at the two ties.
 			const tieHeight = .13 + .28 * Math.sin(Math.PI * u);
 			const clothWeight = ease((v - tieHeight) / .48) * Math.sin(Math.PI * u) ** .55;
 			const wave = Math.sin(time * (2.65 - nightness * .5) - u * 13 + nightness * 1.4);
 			const fold = Math.sin(time * 5.05 + u * 23 + v * 3);
-			bunting.positions[i] = (u - .5) * bannerWidth + clothWeight * bannerHeight * (.085 * wave + .032 * wind);
-			bunting.positions[i + 1] = v * bannerHeight + clothWeight * bannerHeight * (.155 * wave + .049 * fold);
+			string.positions[i] = (u - .5) * bannerWidth + clothWeight * height * swing * (.085 * wave + .032 * wind);
+			string.positions[i + 1] = v * height + clothWeight * height * swing * (.155 * wave + .049 * fold);
 		}
-		bunting.geometry.getBuffer('aPosition').update();
-		buntingRotation = wind;
+		string.geometry.getBuffer('aPosition').update();
+		if (string === bunting) buntingRotation = wind;
 	}
 
 	function swayBalloons(time: number, ring: number) {
@@ -207,7 +228,26 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 		bunting.mesh.tint = mixTint(0xffffff, 0xffdbbe, nightness * .5);
 		balloons.mesh.tint = mixTint(0xffffff, 0xffe1bb, nightness * .45);
 		sign.tint = mixTint(0xffffff, 0xffe6ca, nightness * .45);
-		wavePennants(time);
+		bunting.mesh.alpha = 1 - nightness;
+		bulbs.mesh.alpha = nightness;
+		if (bunting.mesh.alpha > .001) wavePennants(time);
+		if (bulbs.mesh.alpha > .001) wavePennants(time, bulbs, bulbHeight, .45);
+		bulbs.mesh.tint = mixTint(0xffffff, 0xfff0c4, .5 + .5 * Math.sin(time * 2.2));
+		for (const cloud of clouds) {
+			const w = viewWidth * cloud.width * (portrait ? 1.6 : 1);
+			cloud.sprite.width = w;
+			cloud.sprite.height = w * cloud.sprite.texture.height / cloud.sprite.texture.width;
+			cloud.sprite.position.set(cloudPosition(time * cloud.speed, cloud.start, w), top + viewHeight * cloud.y);
+			cloud.sprite.alpha = 1 - nightness;
+		}
+		floatBalloons.position.set(balloonFloatX, balloonFloatY + Math.sin(time * .9) * 7 + response * 10);
+		floatBalloons.rotation = Math.sin(time * .7 + .4) * .045 + response * .06;
+		floatBalloons.alpha = 1 - nightness;
+		beams.forEach((beam, i) => {
+			beam.rotation = (i ? -1 : 1) * (.2 + .13 * Math.sin(time * .42 + i * 1.9)); // time stands still when reduced
+			beam.alpha = nightness * (.2 + .08 * Math.sin(time * 1.3 + i) + accent * .2);
+			beam.visible = beam.alpha > .001;
+		});
 		swayBalloons(time, response);
 		lightStage(time, accent);
 	}
@@ -224,8 +264,21 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 		ground = (groundY - root.y) / scale;
 		propScale = figureHeight * PROPS.size / (PROPS.balloonHeight * scale);
 		bannerWidth = viewWidth * (portrait ? .91 : .96);
-		bannerHeight = Math.min(bannerWidth * .235, viewHeight * (portrait ? .105 : .142));
+		// strings keep their painted proportions (the 12-09 strings are long and shallow)
+		bannerHeight = Math.min(bannerWidth * textures.mgBgCloud.height / textures.mgBgCloud.width, viewHeight * (portrait ? .105 : .142));
+		bulbHeight = Math.min(bannerWidth * textures.mgBgBulbs.height / textures.mgBgBulbs.width, viewHeight * (portrait ? .105 : .142));
 		bunting.mesh.position.set(left + viewWidth / 2, top + viewHeight * (portrait ? .036 : .012));
+		bulbs.mesh.position.set(left + viewWidth / 2, top + viewHeight * (portrait ? .036 : .012));
+		const floatHeight = viewHeight * (portrait ? .1 : .2);
+		floatBalloons.height = floatHeight;
+		floatBalloons.width = floatHeight * textures.mgBgBalloonsFloat.width / textures.mgBgBalloonsFloat.height;
+		balloonFloatX = left + viewWidth * (portrait ? .1 : .055);
+		balloonFloatY = top + viewHeight * (portrait ? .1 : .17);
+		beams.forEach((beam, i) => {
+			beam.height = viewHeight * (portrait ? .62 : .95);
+			beam.width = beam.height * beam.texture.width / beam.texture.height;
+			beam.position.set(left + viewWidth * (i ? .84 : .16), top - viewHeight * .01);
+		});
 
 		if (clearLeft > 0) {
 			const signWidth = PROPS.signWidth * propScale;
@@ -283,6 +336,7 @@ export function createBackgroundScene(textures: Record<string, Texture>) {
 			disposed = true;
 			root.destroy({ children: true });
 			bunting.geometry.destroy();
+			bulbs.geometry.destroy();
 			balloons.geometry.destroy();
 			faceTexture.destroy();
 			standTexture.destroy();

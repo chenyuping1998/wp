@@ -81,9 +81,13 @@
 		max-width: calc(100vw - 32px);
 		box-sizing: border-box;
 		padding: 6px 10px 6px 20px;
-		border-radius: 999px;
-		background: rgba(23, 35, 41, 0.94);
-		box-shadow: 0 6px 18px #0009;
+		/* 12-09: the painted readout plate's look: a cream option tile in its red rim (game/panelKit.ts tile) */
+		border-style: solid;
+		border-color: transparent;
+		border-width: var(--hm-tile-w);
+		border-image: var(--hm-tile);
+		background: transparent;
+		filter: drop-shadow(0 6px 14px #0009);
 		font-family: var(--bar-font);
 		animation: in 120ms ease-out;
 		user-select: none;
@@ -108,14 +112,14 @@
 	.label {
 		font-size: 11px;
 		font-weight: 700;
-		color: #ecc254;
+		color: #8a1c1c;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
 	.value {
 		font-size: 18px;
 		font-weight: 900;
-		color: #fff;
+		color: #2a1410;
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
@@ -125,13 +129,13 @@
 		height: 3px;
 		margin-top: 3px;
 		border-radius: 2px;
-		background: #ffffff33;
+		background: #2a141022;
 		overflow: hidden;
 	}
 	.fill {
 		display: block;
 		height: 100%;
-		background: #ecc254;
+		background: #c8242a;
 	}
 	/* 44 px targets; colour only, never a scale. Hypno (2026-11-09): under the
 	   cursor the chevron turns gold like the bar's own steppers — the
@@ -157,7 +161,7 @@
 	}
 	.chev path {
 		fill: none;
-		stroke: #fff;
+		stroke: #8a1c1c;
 		stroke-width: 9;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -165,21 +169,18 @@
 	}
 	@media (hover: hover) {
 		.chev:hover:not(:disabled) path {
-			stroke: #ecc254;
-		}
-		.chev:hover:not(:disabled) {
-			background: #ffffff14;
+			stroke: #d8262c;
 		}
 	}
 	.chev:active:not(:disabled) path {
-		stroke: #4a4a4a;
+		stroke: #5a0e10;
 	}
 	.chev:disabled {
 		cursor: default;
 		opacity: 0.35;
 	}
 	.chev:focus-visible {
-		outline: 2px solid #ecc254;
+		outline: 2px solid #8a1c1c;
 		outline-offset: -2px;
 	}
 </style>

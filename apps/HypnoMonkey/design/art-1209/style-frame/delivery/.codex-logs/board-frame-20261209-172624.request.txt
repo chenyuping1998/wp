@@ -1,0 +1,17 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/art-1209/style-frame/refs/style-anchor.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Canvas 1536x1024 px (keep the generator's native size if it differs; do not stretch or crop).
+Reference image 1: refs/style-anchor.png (this game's two cartoon monkeys: copy their ink outlines, flat colours and one-tone cel shading exactly; do NOT copy the monkeys or anything else from it into the image).
+
+Original slot game UI art: one empty frame for a game board, drawn as a 2D circus cartoon illustration. THE IMAGE CONTAINS ONLY THE ONE FRAME DESCRIBED BELOW. Absolutely NO scenery, NO landscape, NO sky, NO tent, NO crowd, NO people, NO animals, NO extra objects and NO extra illustration of any kind anywhere in the image. Even dark brown-black #1e1614 ink outlines with one line weight everywhere, exactly like the two cartoon monkeys in reference image 1; flat cartoon colours, each with at most one flat shadow tone and one small hard-edged highlight shape, the same cel shading as those monkeys. NO gradients, NO airbrush, NO soft shading, NO glow, NO bevel or emboss effect, NO glossy plastic or metal shine, NO 3D render look, NO painterly brush strokes, NO texture noise. Colours (flat): ink #1e1614, cream #f5ecd6, circus red #c81e2a, deep red #7a1820, brass gold #e2a83c, dark gold #a8702c, wood brown #6e3a20, dusty teal #3f7f7c, pale sky #d6ebee, and hypno violet #6a3c9c used only where something hypnotic is shown. No lettering, no numbers, no logos, no brand marks, no signature, no watermark.
+
+THE FRAME: one rectangular frame, straight on, outer size about 1060 px wide and 900 px tall, centred, with a big rectangular opening in the middle exactly 6 units wide to 5 units tall (about 930 px wide and 775 px tall) that shows the flat magenta background (nothing inside the opening). The frame band is about 64 px wide all round: flat brass gold #e2a83c with one thin circus red #c81e2a pinstripe along its inner edge, ink outlines, and one flat dark gold #a8702c shadow band along the inner edge so the opening looks set back. Each of the four corners carries one round circus rosette (about 150 px across): a red-and-cream starburst disc with one small brass marquee bulb in its centre, ink outlined. The straight rails between the corner rosettes are perfectly uniform along their whole length (the game stretches them): no bulbs, no dots, no decoration in the middle of any rail. BACKGROUND: one perfectly uniform flat magenta #ff00ff everywhere around the object(s), no floor, no cast shadow, no gradient.
+>>>

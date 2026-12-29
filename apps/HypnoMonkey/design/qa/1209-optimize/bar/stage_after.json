@@ -1,0 +1,8 @@
+{
+ "_note": "12-09 after the bar relayout, mock dev build, en/USD, idle at rest; same measure as pre/stage_before.json (stateGameDerived.stage())",
+ "390x844":   {"grow": 1.338, "board": {"x": 400, "y": 742.433, "scale": 1.191}, "cast": {"mg": {"k": 1, "dx": 0, "dy": 0}, "fg": {"k": 1, "dx": 0, "dy": 0}}},
+ "1000x452":  {"grow": 1.399, "board": {"x": 800, "y": 417.499, "scale": 1.179}, "cast": {"mg": {"k": 1, "dx": 98.971, "dy": 129.913}, "fg": {"k": 1, "dx": 119.855, "dy": 101.875}}},
+ "1440x900":  {"grow": 1.414, "board": {"x": 711, "y": 375.827, "scale": 1.192}, "cast": {"mg": {"k": 1, "dx": 102.563, "dy": 132.83}, "fg": {"k": 1, "dx": 123.839, "dy": 103.644}}},
+ "1920x1080": {"grow": 1.244, "board": {"x": 711, "y": 371.11, "scale": 1.048}, "cast": {"mg": {"k": 1, "dx": 60.444, "dy": 88.429}, "fg": {"k": 1, "dx": 80.668, "dy": 59.24}}},
+ "1024x768":  {"grow": 1.45, "board": {"x": 711, "y": 376.824, "scale": 1.222}, "cast": {"mg": {"k": 1, "dx": 111.484, "dy": 142.232}, "fg": {"k": 1, "dx": 133.73, "dy": 142.232}}}
+}

@@ -41,12 +41,14 @@
 	const LOGO_Y = 0.24;
 
 	// the 16:9 scene fills the screen at its own aspect, cropped about the centre
-	const bgCover = $derived(
-		Math.max(
-			context.stateLayoutDerived.mainLayout().width / 1920,
-			context.stateLayoutDerived.mainLayout().height / 1080,
-		),
-	);
+	// (the main layout is a 16:9-ish box inside the canvas: at 16:10 and 4:3 the canvas is taller, so cover the CANVAS,
+	// or a strip of the game shows above and below the loading scene with a hard edge)
+	const bgCover = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout();
+		const canvas = context.stateLayoutDerived.canvasSizes();
+		const k = Math.max(1e-4, main.scale);
+		return Math.max(main.width / 1920, main.height / 1080, canvas.width / k / 1920, canvas.height / k / 1080) * 1.01;
+	});
 </script>
 
 <FadeContainer show={loadingType === 'start'}>
@@ -66,8 +68,8 @@
 				const w = context.stateLayoutDerived.mainLayout().width;
 				const h = context.stateLayoutDerived.mainLayout().height;
 				g.clear();
-				g.rect(0, 0, w, h).fill({ color: 0x1e4950, alpha: 0.28 });
-				g.rect(0, h * 0.72, w, h * 0.28).fill({ color: 0x1e4950, alpha: 0.18 });
+				// paint-ok: a scrim. One even wash over the whole canvas (overscanned), no band: a band's edge reads as a box
+				g.rect(-w, -h, w * 3, h * 3).fill({ color: 0x1e4950, alpha: 0.3 });
 			}}
 		/>
 
@@ -99,7 +101,7 @@
 			y={context.stateLayoutDerived.mainLayout().height * LOGO_Y + logoWidth * 0.26}
 			draw={(g) => {
 				const barWidth = Math.min(400, context.stateLayoutDerived.mainLayout().width * 0.6);
-				const barHeight = Math.max(8, barWidth / 16);
+				const barHeight = Math.max(8, barWidth / 16); // paint-ok: the house loading bar, one thin bar
 				g.clear();
 				g.rect(-barWidth / 2, -barHeight / 2, barWidth, barHeight).fill({ color: 0x2a1f24, alpha: 1 });
 				const fillWidth = (barWidth * animatedProgress) / 100;

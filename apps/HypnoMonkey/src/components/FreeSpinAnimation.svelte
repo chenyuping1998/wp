@@ -23,17 +23,18 @@
 	const props: Props = $props();
 
 	const context = getContext();
-	// Inner marble measured on the installed transparent 1706x922 scroll.
-	const SIGN_SOURCE = { width: 1706, height: 922 };
+	// 12-09: the painted marquee sign (hypnoUi/fs_sign.png 1200x811): its cream field is 0.84 x 0.51 of it, centred
+	// 0.021 above the middle (design/art-1209/install/build_plates.py)
+	const SIGN_SOURCE = { width: 1200, height: 811 };
 	const SIGN_RATIO = SIGN_SOURCE.width / SIGN_SOURCE.height;
 	const SIGN_WIDTH = SYMBOL_SIZE * BOARD_DIMENSIONS.x * 1.06;
 	const SIGN_SIZES = { width: SIGN_WIDTH, height: SIGN_WIDTH / SIGN_RATIO };
 	const TEXT_AREA = {
-		width: SIGN_SIZES.width * 0.74,
-		height: SIGN_SIZES.height * 0.52,
+		width: SIGN_SIZES.width * 0.8,
+		height: SIGN_SIZES.height * 0.5,
 	};
 	// how far the interior's centre sits below the sprite's centre
-	const TEXT_OFFSET_Y = SIGN_SIZES.height * 0.035;
+	const TEXT_OFFSET_Y = -SIGN_SIZES.height * 0.021;
 
 	const DEG = Math.PI / 180;
 	let ms = $state(0);

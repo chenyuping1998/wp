@@ -17,6 +17,9 @@
 	import ModalSettings from 'components-ui-html/src/components/ModalSettings.svelte';
 
 	import ModalPayTable from './ModalPayTable.svelte';
+	import { installPanelKit } from '../../game/panelKit';
+	// the painted panel kit's border-image variables (--hm-popup, --hm-cta …) on <html>, before any panel opens
+	if (typeof document !== 'undefined') installPanelKit();
 	import ModalGameRules from './ModalGameRules.svelte';
 
 	type Props = {
@@ -146,32 +149,40 @@
 		}
 	}
 
-	/* Button face (the rounded rectangle inside buttons) */
+	/* Button face (the rounded rectangle inside buttons): the painted red push button (game/panelKit.ts cta), its
+	   own lit drawing on hover (12-09, D8) */
 	:global(.rectangle) {
-		background: #1e4950 !important;
-		border: 2px solid #2a1f24 !important;
-		border-radius: 10px !important;
-		box-shadow: 0 3px 0 #2a1f24 !important;
-		transition: transform 0.12s ease, background 0.12s ease !important;
+		background: transparent !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: var(--hm-cta-w) !important;
+		border-image: var(--hm-cta) !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		transition: transform 0.12s ease !important;
 	}
 
 	:global(.button:hover .rectangle) {
-		background: #24555d !important;
+		border-image: var(--hm-ctaLit) !important;
 	}
 
 	:global(.button:active .rectangle) {
 		transform: translateY(2px) scale(0.98);
-		box-shadow: 0 1px 0 #2a1f24 !important;
 	}
 
 	/* Close button (×) */
+	/* the painted round button with the painted close mark (bar kit); the system-font × is hidden */
 	:global(.close-button) {
-		color: #2a1f24 !important;
-		transition: color 0.15s ease !important;
+		color: transparent !important;
+		font-size: 0 !important;
+		width: 3rem !important;
+		height: 3rem !important;
+		margin: 0.35rem !important;
+		background: var(--hm-close-mark) center / 58% no-repeat, var(--hm-close) center / contain no-repeat !important;
 	}
 
 	:global(.close-button:hover) {
-		color: #e8725e !important;
+		background: var(--hm-close-mark) center / 58% no-repeat, var(--hm-close-lit) center / contain no-repeat !important;
 	}
 
 	/* Modal backdrop */
@@ -188,14 +199,19 @@
 		padding: 0 !important;
 	}
 
-	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */
+	/* Content wrapper in modals (Buy Bonus confirm, Auto Spin, Settings, messages…): the painted circus popup
+	   frame (game/panelKit.ts popup, 12-09, D8), dark words on its cream field */
 	:global(.ui-popup-standard-content-wrap) {
-		background: #efe8d8 !important;
+		background: transparent !important;
 		color: #2a1f24 !important;
-		border: 4px solid #2a1f24 !important;
-		border-radius: 16px !important;
-		padding: 1.5rem !important;
-		box-shadow: 0 6px 0 rgba(42, 31, 36, 0.55) !important;
+		border-style: solid !important;
+		border-color: transparent !important;
+		border-width: var(--hm-popup-w) !important;
+		border-image: var(--hm-popup) !important;
+		border-radius: 0 !important;
+		padding: 0.6rem 0.9rem !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 8px 18px rgba(18, 12, 15, 0.5));
 	}
 
 	/* Buy Bonus cards: marble plate, ink outline, gold title */

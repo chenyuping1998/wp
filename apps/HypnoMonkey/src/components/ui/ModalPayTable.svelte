@@ -15,15 +15,15 @@
 	type PayRow = { name: string; img: string; label: string; tiers: PayTier[] };
 
 	const SYMBOL_ASSET: Record<string, keyof typeof assets> = {
-		H1: 'mgH1',
-		H2: 'mgH2',
-		H3: 'mgH3',
-		H4: 'mgH4',
-		H5: 'mgH5',
-		L1: 'mgL1',
-		L2: 'mgL2',
-		L3: 'mgL3',
-		L4: 'mgL4',
+		H1: 'mgTileH1',
+		H2: 'mgTileH2',
+		H3: 'mgTileH3',
+		H4: 'mgTileH4',
+		H5: 'mgTileH5',
+		L1: 'mgTileL1',
+		L2: 'mgTileL2',
+		L3: 'mgTileL3',
+		L4: 'mgTileL4',
 		S: 'mgS',
 	};
 
@@ -35,10 +35,10 @@
 		H3: 'Crystal Ball',
 		H4: 'Hand Bell',
 		H5: 'Banana',
-		L1: 'Star Ticket',
-		L2: 'Moon Ticket',
-		L3: 'Diamond Ticket',
-		L4: 'Heart Ticket',
+		L1: 'Star Card',
+		L2: 'Moon Card',
+		L3: 'Diamond Card',
+		L4: 'Heart Card',
 		S: 'Hypno Spiral — Scatter',
 	};
 
@@ -235,10 +235,14 @@
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		background: #efe8d8;
-		border: 5px solid #2a1f24;
-		border-radius: 18px;
+		padding: 0.9rem 1.1rem;
+		/* 12-09: the painted circus popup frame (game/panelKit.ts, D8) round the cream field */
+		background: transparent;
+		border-style: solid;
+		border-color: transparent;
+		border-width: var(--hm-popup-w);
+		border-image: var(--hm-popup);
+		filter: drop-shadow(0 10px 22px rgba(18, 12, 15, 0.55));
 		color: #2a1f24;
 		text-align: center;
 		animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Graphics, Sprite } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite } from 'pixi-svelte';
 
 	import FxBurst from './FxBurst.svelte';
 
-	// Ambient bed under a big-win presentation: slowly turning sun rays, drifting
-	// bokeh and celebration bursts popping around the plaque.
+	// Ambient bed under a big-win presentation: the painted red-and-cream ray burst turning slowly (12-09 kit,
+	// design/art-1209/install/build_fx.py), painted confetti falling, drifting bokeh and celebration bursts
+	// popping around the plaque.
 	type Props = {
 		x?: number;
 		y?: number;
@@ -36,6 +36,18 @@
 		speed: 0.6 + Math.random() * 0.5,
 	}));
 
+	// painted confetti: each piece falls its own lane on a loop, swaying and turning
+	let fall = $state(0);
+	const confetti = Array.from({ length: 26 }, (_, i) => ({
+		key: `fxConfetti${(i % 4) + 1}`,
+		lane: ((i * 0.6180339887) % 1) * 2 - 1,
+		offset: (i * 0.3819660113) % 1,
+		speed: 0.16 + ((i * 7) % 5) * 0.022,
+		size: 26 + ((i * 5) % 4) * 7,
+		spin: (i % 2 ? 1 : -1) * (1.2 + ((i * 3) % 5) * 0.35),
+		sway: 0.5 + ((i * 11) % 7) * 0.1,
+	}));
+
 	onMount(() => {
 		const media = matchMedia('(prefers-reduced-motion: reduce)');
 		let raf = 0, last = performance.now(), elapsed = 0, sinceBurst = 0;
@@ -45,6 +57,7 @@
 			elapsed += dt; sinceBurst += dt;
 			rotation += .0045 * dt / 16;
 			moteDrift += .0016 * dt / 16;
+			fall = elapsed / 1000;
 			pulse = .5 + .5 * Math.sin(elapsed / 420);
 			if (sinceBurst >= 700 / intensity) {
 				sinceBurst = 0;
@@ -65,27 +78,6 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
-	// 12 golden wedges radiating from the centre, alternating length
-	const drawRays = (g: PixiGraphics) => {
-		g.clear();
-		const rayCount = 12;
-		const alpha = (0.14 + 0.08 * pulse) * intensity;
-		for (let i = 0; i < rayCount; i++) {
-			const angle = (i / rayCount) * Math.PI * 2;
-			const reach = radius * (i % 2 === 0 ? 1 : 0.78);
-			const halfWidth = Math.PI / rayCount / 1.9;
-			g.poly([
-				0,
-				0,
-				Math.cos(angle - halfWidth) * reach,
-				Math.sin(angle - halfWidth) * reach,
-				Math.cos(angle + halfWidth) * reach,
-				Math.sin(angle + halfWidth) * reach,
-			]).fill({ color: i % 2 === 0 ? 0xffd75e : 0xffb64d, alpha });
-		}
-		// warm core so the rays melt into the count-up area
-		g.circle(0, 0, radius * .34).fill({ color: 0xffe9a8, alpha: Math.min(1, (.14 + .1 * pulse) * intensity) });
-	};
 </script>
 
 <Container x={props.x ?? 0} y={props.y ?? 0}>
@@ -106,9 +98,24 @@
 			/>
 		{/each}
 	</Container>
-	<Container {rotation}>
-		<Graphics draw={drawRays} />
+	<!-- warm core, then the painted burst turning behind the plaque -->
+	<Sprite key="fxGlow" anchor={0.5} tint={0xffe9a8} blendMode="add" width={radius * 2.2} height={radius * 2.2} alpha={Math.min(1, (0.3 + 0.15 * pulse) * intensity)} />
+	<Container {rotation} scale={1 + 0.03 * pulse}>
+		<Sprite key="fxRayBurst" anchor={0.5} width={radius * 1.45} height={radius * 1.45} alpha={0.92} />
 	</Container>
+	{#each confetti as piece, index (index)}
+		{@const t = (fall * piece.speed + piece.offset) % 1}
+		<Sprite
+			key={piece.key}
+			anchor={0.5}
+			x={piece.lane * radius * 1.25 + Math.sin(fall * piece.sway * 2 + index) * 26}
+			y={(t * 2.3 - 1.15) * radius}
+			rotation={fall * piece.spin + index}
+			width={piece.size}
+			height={piece.size}
+			alpha={Math.min(1, t * 8, (1 - t) * 8)}
+		/>
+	{/each}
 	{#each bursts as burst (burst.id)}
 		<FxBurst x={burst.x} y={burst.y} scale={burst.scale} />
 	{/each}

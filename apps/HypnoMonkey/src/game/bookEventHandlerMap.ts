@@ -91,6 +91,14 @@ const winLevelSoundsStop = () => {
 };
 
 /**
+ * Where an event stands in the list being played. Number AND type: a replay or a resumed round plays
+ * `[createBonusSnapshot, ...events]` and the snapshot also carries index 0, so by number alone the first reveal of
+ * every replay found the snapshot, read itself as the next reveal, and lost its watches (self-check [171], 12-23).
+ */
+const positionOf = (bookEvents: BookEvent[], bookEvent: BookEvent) =>
+	bookEvents.findIndex((event) => event.index === bookEvent.index && event.type === bookEvent.type);
+
+/**
  * The multipliers of the applied throw that this tumble is the last refill
  * before. hypnoThrow only arrives once the chain is over, but the watches are
  * shown riding this refill (research/goo1000_rhythm), so read ahead in the book.
@@ -99,7 +107,7 @@ const watchesForLastRefill = (
 	bookEvent: BookEventOfType<'tumbleBoard'>,
 	bookEvents: BookEvent[],
 ): number[] => {
-	const start = bookEvents.findIndex((event) => event.index === bookEvent.index);
+	const start = positionOf(bookEvents, bookEvent);
 	if (start < 0) return [];
 	for (const next of bookEvents.slice(start + 1)) {
 		if (next.type === 'tumbleBoard' || next.type === 'reveal') return [];
@@ -122,6 +130,13 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 /** Share of base-game spins without watches on which the hypnotist still throws. */
 const EMPTY_THROW_CHANCE = 0.4;
+/**
+ * 12-09 (approved games act on every spin and every win; Tunnel 12-07, Sumo 11-26): a spin with no
+ * watches reacts on its first win (react_small); before 12-09 a plain win had no cast act at all
+ * (22 % of base spins, math v5). Set by reveal, read by winInfo. Never fired over a throw: cutting
+ * a gaze would put the hip drawing on a pointing arm (A17).
+ */
+let castReactsOnWin = false;
 
 /** Pace tier shared by the win marks and anything else that has four speeds. */
 const currentPace = () =>
@@ -157,7 +172,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'hypnoWatchClear' });
 
 		// No-win multipliers also enter with the initial board, never over a landed totem.
-		const start = bookEvents.findIndex((event) => event.index === bookEvent.index);
+		const start = positionOf(bookEvents, bookEvent);
 		let throwEvent: BookEventOfType<'hypnoThrow'> | undefined;
 		for (const next of bookEvents.slice(start + 1)) {
 			if (next.type === 'reveal' || next.type === 'tumbleBoard') break;
@@ -172,15 +187,29 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				if (slot) revealBoard[slot.reel][slot.row].watchValue = value;
 			});
 			eventEmitter.broadcast({ type: 'hypnoWatchReveal', pace: currentPace(), count: throwEvent.multipliers.length });
-		} else if (bookEvent.gameType === 'basegame' && Math.random() < EMPTY_THROW_CHANCE) {
-			// Stone 11-03: MG throws more often, an empty throw is fine. Pure
-			// cast acting, never on a spin that throws for real.
+		}
+		{
+			// this reveal up to the next one: does a watch come in, does anything pay
 			const reveals = bookEvents.slice(start + 1);
 			const end = reveals.findIndex((event) => event.type === 'reveal');
-			if (!(end < 0 ? reveals : reveals.slice(0, end)).some((event) => event.type === 'hypnoThrow')) {
-				const fast = stateBet.isTurbo;
-				eventEmitter.broadcast({ type: 'medusaAction', animation: fast ? 'gaze_turbo' : 'gaze' });
-				eventEmitter.broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+			const own = end < 0 ? reveals : reveals.slice(0, end);
+			const throws = own.some((event) => event.type === 'hypnoThrow');
+			const pays = own.some((event) => event.type === 'winInfo');
+			// a Scatter trigger has its own act (react_small, then win_big): do not play it twice
+			castReactsOnWin = !throws && pays && !own.some((event) => event.type === 'freeSpinTrigger' || event.type === 'freeSpinRetrigger');
+			if (import.meta.env.DEV) ((window as any).__castLog ??= []).push({ spin: bookEvent.gameType, throws, pays, react: castReactsOnWin, t: Math.round(performance.now()) }); // DEVLOG-1209
+			if (!throws && !pays && bookEvent.gameType === 'basegame') {
+				if (Math.random() < EMPTY_THROW_CHANCE) {
+					// Stone 11-03: MG throws more often, an empty throw is fine. Pure
+					// cast acting, never on a spin that throws for real.
+					const fast = stateBet.isTurbo;
+					eventEmitter.broadcast({ type: 'medusaAction', animation: fast ? 'gaze_turbo' : 'gaze' });
+					eventEmitter.broadcast({ type: 'soundMedusa', cue: 'gaze', speed: fast ? 1.5 : 1 });
+				} else {
+					// 12-09: the rest of the dead spins get the fidget (MG's has no drawing swap, so the
+					// next spin's gaze may cut it anywhere)
+					eventEmitter.broadcast({ type: 'medusaAction', animation: 'idle_fidget' });
+				}
 			}
 		}
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
@@ -210,6 +239,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 */
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
 		stateGame.tumbleChain += 1;
+		if (castReactsOnWin) {
+			castReactsOnWin = false;
+			eventEmitter.broadcast({ type: 'medusaAction', animation: 'react_small' });
+		}
 
 		const wins: ScatterWinDatum[] = bookEvent.wins.map((win) => ({
 			symbol: win.symbol,

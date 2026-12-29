@@ -1,37 +1,37 @@
 {
   "big": {
     "width": 1500,
-    "height": 462,
-    "textY": 0,
-    "textHeight": 0.4,
-    "textWidth": 0.72
+    "height": 453,
+    "textY": 0.0,
+    "textHeight": 0.5894,
+    "textWidth": 0.68
   },
   "superwin": {
     "width": 1500,
-    "height": 462,
-    "textY": 0.025,
-    "textHeight": 0.36,
-    "textWidth": 0.68
+    "height": 509,
+    "textY": -0.1375,
+    "textHeight": 0.4853,
+    "textWidth": 0.712
   },
   "mega": {
     "width": 1500,
-    "height": 520,
-    "textY": -0.015,
-    "textHeight": 0.35,
-    "textWidth": 0.62
+    "height": 471,
+    "textY": -0.0679,
+    "textHeight": 0.482,
+    "textWidth": 0.6733
   },
   "epic": {
     "width": 1500,
-    "height": 580,
-    "textY": 0.02,
-    "textHeight": 0.33,
-    "textWidth": 0.65
+    "height": 714,
+    "textY": 0.1204,
+    "textHeight": 0.4258,
+    "textWidth": 0.7233
   },
   "max": {
     "width": 1500,
-    "height": 624,
-    "textY": 0.005,
-    "textHeight": 0.3,
-    "textWidth": 0.6
+    "height": 995,
+    "textY": 0.0704,
+    "textHeight": 0.2965,
+    "textWidth": 0.724
   }
 }

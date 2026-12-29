@@ -93,7 +93,7 @@
 		draw={(g) => {
 			g.clear();
 
-			// a wash over the whole teasing column
+			// a wash over the whole teasing column (paint-ok: a light wash, not a plate)
 			g.roundRect(LEFT + 3, 3, SYMBOL_SIZE - 6, H - 6, 12).fill({ color: 0x9b3df5, alpha: 0.12 + 0.1 * pulse });
 
 			// one bright rim, not nested strokes — the wisps carry the edge

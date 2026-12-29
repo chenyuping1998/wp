@@ -1,5 +1,96 @@
 # Hypno Monkey
 
+## 2026-12-23 重播第一盤修正｜已發布 front v34／math v5
+
+發行範圍：Only on Stake
+
+平台現況：**front v34／math v5 已發布（2026-12-23 02:15 台北）**＝這一包（數學沒動）。上傳 3 檔（程式、index.html、version.json）、移除 1 個舊程式檔，發布後重排 0。**沒有送審**：v31 的退件鎖到約 12-24 00:50 台北，要不要送由 Stone 決定。**Studio 商店圖沒換**：新縮圖與封面在這包的 `thumbnail/`、`cover/`，要 Stone 在 Studio 手動換。前一版 front v33／math v5。
+
+修的缺陷（自查 [171]，v33 以前就有）：重播或恢復一局時，第一盤讀不到自己的事件。事件清單前面多一個 `createBonusSnapshot`，它和第一個 `reveal` 都是 0 號；`bookEventHandlerMap.ts` 只比編號，找到的是快照。結果：沒中的手錶整盤不出現，催眠師在有中獎或有手錶的盤面上亂做空動作。派彩金額沒有錯，一般下注也沒有錯。
+- 量：每個模式抽 2,000 局真牌本模擬（沒有照出現機率加權），36 % 的重播第一盤演錯，16 % 的重播少了手錶；改完 0。工具與輸出：`new-games/hypno-monkey/qa/replay-1223/`。
+- 改法：找位置時編號和類型一起比（`positionOf`）。只動這一個檔，美術、音效、數學都沒動。
+- 閘門：preflight A29 補上「只比編號」這種寫法，會擋。
+- 驗證（都在這一包上）：實拍 book 31155 的下注和重播，v33 重播 0 只手錶、v34 和下注一樣 15 只（`replay_v33_vs_v34.jpg`）；B16 PASS（回收後閒置 851、規則 929、賠率表 958、玩三手 888、玩後開規則 950 MB）；B17、D9 PASS；截圖 29 張、頁面錯誤 0；動畫複查證據逐格和 v33 相同，0 項未結；preflight 0 FAIL、5 WARN（A21、A5、A9、B11、B13，和 v33 同一批，處置見下一節）。
+- 還沒做：官方自查沒有在這一款重跑。
+
+## 2026-12-22 全面優化（照 Delft Tulips）＋空白卡修正｜已發布 front v33／math v5
+
+發行範圍：Only on Stake
+
+平台現況：**front v33／math v5 已發布（2026-12-22 09:03 台北）**＝這一包，發布後重排 0（v32 是 00:15 發的全面優化版；v33 只多空白卡修正，數學沒動）。**沒有送審**：v31 的退件（Low quality assets ×2、Poor animations ×2、Bad sound design）鎖到約 12-24 00:50 台北，要不要送由 Stone 決定。**Studio 商店圖沒換**：新縮圖與封面在這包的 `thumbnail/`、`cover/`，要 Stone 在 Studio 手動換。前一版 front v32／math v5。
+
+v33 修的缺陷：同一輪先有 Scatter 落地、之後那一格換成大圖騰（禮帽、鈴鐺…）時，圖案消失只剩空白底卡，留到這一手結束（v31 送審版就有）。原因：Scatter 沒底卡，`SymbolSprite.svelte` 的底卡在 `{#if card}` 裡，換圖騰時才建立，被加在圖案上面。改成底卡永遠先建、只切顯示。重現用 BASE book 43677（開發版與打包版都重播確認）。圖：`design/qa/1209-optimize/1222_空白卡_修正前後.jpg`。
+
+量測（都在這一包上）：手機記憶體 B16 PASS（v33 重量：回收後閒置 841、規則 933、賠率表 943、玩三手 875、玩後開規則 936 MB）；下注列 B17 PASS；打包版截圖 29 張、頁面錯誤 0、購買鈕第一屏（1000×452 底邊 333／上限 348；手繪框變厚後矮螢幕規則重收）；preflight 0 FAIL、5 WARN；動畫 API 複查 18 段查完，2 項（團長大獎後手一格換手圖）逐格看過結案。
+WARN 處置：A21 程式畫的小圖示 4 處（灰塵小圖示、下注列兩個小圖示、共用設定視窗的原生滑桿）待換手繪件；A5 的 5 條是註解或備援字元裡的 emoji，不會出貨；A9 原始碼內部仍有來源遊戲的識別字（玩家看不到，出貨檢查 all clean）；B11 包 47 MB 偏大（B16 有過）；B13 X 宣傳包還沒錄。
+還沒做：1000×452 與直式的購買確認截圖沒點到（`design/ui_shots.json` 點擊座標是舊版面的，1440×900 那張正常）；和 Delft 發布版的並排比對 12-22 做了（REPORT 最後一節）：動的量不輸 Delft，抓到並修掉空白卡；沒比到的是大獎（抽樣沒有不進免費遊戲的大獎 book），Delft 大獎每級有專屬場景圖，催眠猴沒有。更正（12-22）：Fishnet（12-15，606d68b52，已在發布的 v14）和 Tan Lines（12-17）早就修過同一個問題（底卡放在永遠掛載的容器裡），不用移植；是當時沒移植到催眠猴。還沒寫成 preflight 閘門（H1c）。
+
+這一包和 v31 的差別（細節 `design/qa/1209-optimize/REPORT.md`）：
+- 美術：除兩隻角色外全部照角色的卡通描線畫風重畫：圖騰卡（大圖奶油卡、小圖四種花色卡）、盤框、MG／FG 背景拆層會動、懷錶五階、下注列、彈窗、牌子、大獎牌五級、開場頁三張、特效貼圖（手繪星芒、裂紋、彩紙、放射光）、商店縮圖與封面。
+- 程式畫的零件換成手繪件：開場卡框、轉場最高點（整片米白 → 手繪布幕合上）、關閉鈕、音量滑桿、爆開彩紙、懷錶外圈。
+- 音效：整套錄音版（`design/audio-1209/`），不再載入任何和梅杜莎相同的檔。
+- 數學 v5：只重排主遊戲權重（FG 每 240 → 130 手、標準差 8.7 → 22.5、RTP 96.03 不變；book 與 bonus／super 表不動）。
+- 角色：沒中沒懷錶的手也有動作；骨架與逐格圖沒動。
+
+## 2026-12-07 購買視窗第一屏看得到購買鈕（D9）｜已發布 front v31／math v4
+
+發行範圍：Only on Stake
+
+平台現況：**front v31／math v4 已發布（2026-12-07 21:03 台北）**＝這一包（數學沒動）。上傳 5 檔、移除 3 個舊檔，發布後重排 0。審核單關閉、未送審，Studio 商店圖沿用平台現況。前一版 front v30。
+
+起因：v30 打包版截圖時，1000×452 的購買視窗要往下捲才看得到 BUY FEATURE（house-rules D9）。Stone 選「兩款都改」（Static Shift＋催眠猴），照 Hard Time 的做法處理。
+- 只在高 421–500、寬 > 600 的橫式畫面生效（1000×452、pop-out L 800×450）；高 ≤ 420 原本的規則不動。
+- 內容不變，只收緊：
+  - 插圖條高 90 → 52。
+  - 懷錶縮小、移到插圖條中間，避開節目名牌。
+  - 招牌、卡片內距、算式、分隔線跟著縮。
+- 兩個購買鈕底邊 350：1000×452 畫面可用到 371，800×450 可用到 369，都在發布的這一包上量的。鈕下面那行「96.06% RTP／CONFIRM ON NEXT SCREEN」也完整在畫面內（第一版只收到 60 px 時被切一半，所以再收）。
+- 1440×900 和直式不變。
+- `design/ui_shots.json` 1000×452 購買確認的點擊位置改到 (0.28, 0.65)。
+
+量測（最終版）：
+- `design/qa/bar-checks.json` PASS（en／de／ru）。
+- `bar-audit.json` PASS。
+- `phone-memory.json` PASS（鎖屏版探針），回收後最高 879 MB（預算 1350），原始峰值 897 MB；五張截圖看過。
+- 打包版介面 29 張，0 錯誤，D9 量測這次過了。
+- preflight 0 FAIL，4 WARN 同 v30：9 個程式畫的框、4 檔有來源名稱、X 宣傳包未做、1 組相同音檔。
+
+---
+
+## 2026-12-07 晚 Starboard 自查兩項移植｜已發布 front v30／math v4
+
+發行範圍：Only on Stake
+
+平台現況：**front v30／math v4 已發布（2026-12-07 19:52 台北）**＝這一包（數學沒動）。上傳 3 檔、移除 1 個舊檔，發布後重排 0。審核單關閉、未送審，Studio 商店圖沿用平台現況。前一版 front v29。
+
+起因：Starboard Sweetheart 12-07 跑官方 self-check，找到下注列的問題。Tunnel Teller v18 先修，這款補其中兩項（new-games/tunnel-teller/review-1207/peer/port_hits_space.py）：
+- 自動轉與加速的觸控圈不再重疊（[193–195]）：兩圈相碰時，各自在中線切平。
+- 選單開著時，按空白鍵不再開轉；管轄區關掉空白鍵時也停用。
+- 下注列的選單、自動轉、加速三顆鈕加了 `bar:menu／bar:auto／bar:turbo` 標籤，玩家看不到，給量測工具找按鈕用（這款的圖示是畫的，不是貼圖）。
+- 重播列（[174]）、重播卡多語（[172]）、規則頁 Bet amount（[235]）原本就有，不用改。重播列德文 1000×452 標籤 6.2 px、直式 5.3 px，五款裡最大。
+
+量測（最終版）：
+- `design/qa/bar-checks.json` PASS（en／de／ru）。觸控圈測試先用「模擬整圈」反向測過，確定會 FAIL。
+- `bar-audit.json` PASS。
+- `phone-memory.json` PASS（鎖屏版探針），五張截圖看過。
+- 打包版介面 29 張，0 錯誤。**只有 1000×452 購買鈕要捲動（D9）沒過**，等 Stone 決定。
+- preflight 0 FAIL，4 WARN 和 v29 相同。
+
+---
+
+## 2026-12-07 下注列放大字＋WIN 常駐＋買入鈕寫字（Tunnel Teller 退件移植）｜已發布 front v29／math v4
+
+發行範圍：Only on Stake
+
+平台現況（當時）：front v29／math v4 已發布（2026-12-07 16:06 台北），只改下注列與規則頁「Balance and win」一行；上傳 3 檔、移除 1 個舊檔，發布後重排 0。審核單關閉、未送審，Studio 商店圖沿用平台現況。preflight 0 FAIL／4 WARN（A5 v3 下注列範本的程式畫框與 emoji 備用字、A9 內部名稱、B9 一組重複音檔、B13 X 宣傳包，都是舊的）；B16 回收後玩後開規則 897 MB（預算 1350），WebGL 還原通過。前一版 front v28（12-04：v27 幣別表、v28 六列重播卡＋開場黑塊；這兩版之前沒寫進這份 README）。
+
+起因：Tunnel Teller 12-07 退件「Poor bet UI bar」；Stone 選「版型不動，只放大字＋加 WIN」「全部改，preflight 擋」（house-rules D10、preflight B17）。
+- BALANCE／WIN／BET 標籤 1000×452 到 8.8 px、1920×1080 到 21 px；WIN 平常也顯示（$0.00），中獎時轉金色；BET 框加寬；BALANCE 與 WIN 之間一條細分隔線。
+- 買入鈕：懷錶圖示縮小上移，墨色標籤兩行「BUY／BONUS」（玩家語言），1000×452 字 9.1 px。
+- 量測 `design/qa/bar-audit.json`、手機記憶體 `design/qa/phone-memory.json`（鎖屏版探針）、打包版 UI 截圖步驟 `design/ui_shots.json`；紀錄 new-games/tunnel-teller/review-1207/port/HypnoMonkey/（含本機 RGS 測試殼 stub/，真 book 抽樣）。
+
+---
+
 **PUBLISHED 2026-12-01 — front v26 / math v4.** Anchored fabric pennants, grounded balloon sway, a faster spiral sign and moving stage lights. Matched desktop, 4:3 and portrait browser captures, plus a complete 15-spin feature return. Updated 3 front files and removed one old bundle. Re-plan 0, preflight 0 FAIL / 3 WARN. The package includes the current thumbnail and cover. Platform gallery and approval have not been updated. Evidence and the 34.5s film are in design/qa/1201-background/.
 
 <!-- pearl-motion-release:start -->

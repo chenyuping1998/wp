@@ -1,0 +1,17 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/art-1209/style-frame/refs/style-anchor.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Canvas 1024x1024 px (keep the generator's native size if it differs; do not stretch or crop).
+Reference image 1: refs/style-anchor.png (this game's two cartoon monkeys: copy their ink outlines, flat colours and one-tone cel shading exactly; do NOT copy the monkeys or anything else from it into the image).
+
+Original slot game UI art: one low-value symbol card, drawn as a 2D circus cartoon illustration. THE IMAGE CONTAINS ONLY THE ONE CARD DESCRIBED BELOW. Absolutely NO scenery, NO landscape, NO sky, NO tent, NO crowd, NO people, NO animals, NO extra objects and NO extra illustration of any kind anywhere in the image. Even dark brown-black #1e1614 ink outlines with one line weight everywhere, exactly like the two cartoon monkeys in reference image 1; flat cartoon colours, each with at most one flat shadow tone and one small hard-edged highlight shape, the same cel shading as those monkeys. NO gradients, NO airbrush, NO soft shading, NO glow, NO bevel or emboss effect, NO glossy plastic or metal shine, NO 3D render look, NO painterly brush strokes, NO texture noise. Colours (flat): ink #1e1614, cream #f5ecd6, circus red #c81e2a, deep red #7a1820, brass gold #e2a83c, dark gold #a8702c, wood brown #6e3a20, dusty teal #3f7f7c, pale sky #d6ebee, and hypno violet #6a3c9c used only where something hypnotic is shown. No lettering, no numbers, no logos, no brand marks, no signature, no watermark.
+
+THE CARD: one square card about 880 px wide and 880 px tall, centred, seen straight on, corner radius about 80 px. It is plainer than a poster: its frame band is about 60 px wide, flat cream #f5ecd6 with one deep red #7a1820 pinstripe along the middle of the band, ink outlines outside and inside, no bulbs and no corner decoration. Inside the band: a flat dusty teal #3f7f7c field with one flat darker teal shadow band (about 30 px) along the inside of its top edge. In the centre of the field: one big playing-card diamond shape about 560 px tall and 420 px wide, flat cream #f5ecd6 with an ink outline and one flat pale shadow tone on its lower right half, nothing else on the field. LINE SIZES ON THIS CANVAS (the card is shown very small in the game, so these are deliberately thick): every ink outline about 14 px thick; every pinstripe about 12 px thick; no detail thinner than 10 px anywhere. BACKGROUND: one perfectly uniform flat magenta #ff00ff everywhere around the object(s), no floor, no cast shadow, no gradient.
+>>>

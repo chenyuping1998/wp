@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics } from 'pixi.js';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
 
@@ -8,6 +7,8 @@
 	import { GAME_FONT, TITLE_FONT, GAME_FONT_WEIGHT, BODY_FONT } from '../game/fonts';
 	import { socialTerms } from '../game/socialTerms';
 	import config from '../game/config';
+	import { BAR_KIT } from '../game/barKit';
+	import BarSlice from './ui/BarSlice.svelte';
 
 	/**
 	 * The loading-screen feature cards: the title wordmark and three illustrated
@@ -65,11 +66,11 @@
 	];
 
 	const INK = 0x2a1f24;
-	const drawCard = (g: PixiGraphics) => {
-		g.clear();
-		g.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 18).fill({ color: 0xefe8d8 }).stroke({ width: 5, color: INK });
-		g.roundRect(-cardW / 2 + 9, -cardH / 2 + 9, cardW - 18, cardH - 18, 12).stroke({ width: 2.5, color: 0xf2b632 });
-	};
+	// the card is the painted pop-up frame (12-09 kit: red-and-gold rails, candy knobs), nine-sliced; its corners
+	// are drawn at `frameK` of the texture so the rails stay the same weight on every card size
+	const frameK = $derived(Math.max(0.3, Math.min(0.5, cardW / 1000)));
+	// intro_3's empty TOTAL ring (design/art-1209/install/build_intro.py prints these fractions of the picture)
+	const RING = { cx: 0.2861, cy: 0.5051, r: 0.1457 };
 </script>
 
 <MainContainer>
@@ -85,19 +86,17 @@
 		{@const sceneY = stacked ? 0 : -cardH * 0.16}
 		{@const textX = stacked ? cardW * 0.2 : 0}
 		<Container x={cx} y={cy - 34 * tail} rotation={(i - 1) * 0.02 * tail} alpha={1 - tail}>
-			<Graphics draw={drawCard} />
+			<BarSlice part={BAR_KIT.popPanel} x={-cardW / 2} y={-cardH / 2} width={cardW} height={cardH} k={frameK} />
 			<Sprite key={panel.key} anchor={0.5} x={sceneX} y={sceneY} width={pw} height={pw * 0.75} />
-			{#if i === 1}
-                <Text text="×100" anchor={0.5} x={sceneX - pw * 0.25} y={sceneY - pw / 24} rotation={-0.1} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.055,fill:0x3a2021}} />
-                <Container x={sceneX-pw*.26} y={sceneY+pw*.245}>
-                    <Sprite key="mgFsPanel" anchor={0.5} width={pw*.45} height={pw*.21}/>
-                    {#each Array.from({length:30},(_,n)=>n) as n}
-                        <Sprite key={['mgH1','mgL1','mgH2','mgL2','mgH3','mgH4','mgL3','mgH5','mgL4','mgS'][n%10]} anchor={0.5} x={(n%6-2.5)*pw*.069} y={(Math.floor(n/6)-2)*pw*.037} width={pw*.034} height={pw*.034}/>
-                    {/each}
-                </Container>
-            {:else if i === 2}
-                <Text text="TOTAL ×250" anchor={0.5} x={sceneX+pw*.245} y={sceneY-pw*.02} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:pw*.042,fill:0xffebbc}} />
-            {/if}
+			{#if i === 2}
+				<Text
+					text={'TOTAL\n×250'}
+					anchor={0.5}
+					x={sceneX + (RING.cx - 0.5) * pw}
+					y={sceneY + (RING.cy - 0.5) * pw * 0.75}
+					style={{ fontFamily: GAME_FONT, fontWeight: GAME_FONT_WEIGHT, fontSize: pw * 0.062, lineHeight: pw * 0.068, fill: 0x7a1820, align: 'center' }}
+				/>
+			{/if}
 			<Text
 				text={panel.title}
 				anchor={0.5}

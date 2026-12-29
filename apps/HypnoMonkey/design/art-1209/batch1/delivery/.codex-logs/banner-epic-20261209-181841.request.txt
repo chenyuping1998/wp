@@ -1,0 +1,18 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/art-1209/batch1/refs/style-anchor.png", "/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/art-1209/batch1/refs/kit-anchor.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Canvas 1536x1024 px (keep the generator's native size if it differs; do not stretch or crop).
+Reference image 1: refs/style-anchor.png (this game's two cartoon monkeys: copy their ink outlines, flat colours and one-tone cel shading; do NOT draw the monkeys or anything else from it).
+Reference image 2: refs/kit-anchor.png (this game's approved UI parts: symbol card, low symbol card, board frame with red-and-cream rosette corners, bet-bar strip, readout plate. The new art must look like part of this same set: same ink line weight, same colours, same red band with a brass gold pinstripe, same rosettes; do NOT copy these parts into the image unless asked).
+
+Original slot game art: a win banner, drawn as a 2D circus cartoon illustration. THE IMAGE CONTAINS ONLY THE ONE BANNER DESCRIBED BELOW. Absolutely NO scenery, NO landscape, NO sky, NO tent, NO crowd, NO people, NO animals, NO extra objects and NO extra illustration of any kind anywhere in the image. Even dark brown-black #1e1614 ink outlines, flat cartoon colours, each with at most one flat shadow tone and one small hard-edged highlight shape, exactly like reference images 1 and 2. NO gradients, NO airbrush, NO soft shading, NO glow, NO bevel or emboss effect, NO glossy plastic or metal shine, NO 3D render look, NO painterly brush strokes, NO texture noise. Colours (flat): ink #1e1614, cream #f5ecd6, circus red #c81e2a, deep red #7a1820, brass gold #e2a83c, dark gold #a8702c, wood brown #6e3a20, dusty teal #3f7f7c, pale sky #d6ebee, and hypno violet #6a3c9c used only where something hypnotic is shown. No lettering, no numbers, no logos, no brand marks, no signature, no watermark.
+
+THE BANNER: one wide empty win banner plaque about 1400 px wide, centred, straight on, with a flat cream #f5ecd6 centre field about 1000 px wide and 260 px tall that is completely EMPTY (the game writes the win title and amount on it). A scalloped circus red plaque with a brass gold rim, a row of cream marquee bulbs all round it, a red and cream rosette at each end, and a crest at the top centre with one brass star; striped ribbon tails. LINE SIZES ON THIS CANVAS (shown small in the game, so deliberately thick): every ink outline about 12 px thick; no detail thinner than 10 px. BACKGROUND: one perfectly uniform flat magenta #ff00ff everywhere around the object(s), no floor, no cast shadow, no gradient.
+>>>

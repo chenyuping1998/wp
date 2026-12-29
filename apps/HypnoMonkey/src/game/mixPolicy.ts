@@ -55,7 +55,11 @@ export const CUE_CAP: Record<string, number> = {
 	sfx_gaze_beam: 2,
 	sfx_orb_crack: 3,
 	sfx_orb_crack_2: 3,
-	sfx_scatter_land: 2,
+	sfx_scatter_land_1: 2,
+	sfx_scatter_land_2: 2,
+	sfx_scatter_land_3: 2,
+	sfx_scatter_land_4: 2,
+	sfx_scatter_land_5: 2,
 	sfx_win_mark: 2,
 };
 export const CAP_FADE_S = 0.04;

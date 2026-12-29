@@ -11,6 +11,7 @@
 	import { getContext } from '../game/context';
 	import { tumbleTiming } from '../game/animationTimeline';
 	import { landingPose } from '../game/symbolMotion';
+	import { cardKey, CARD_SIZE } from '../game/symbolCards';
 	type Props = { name?:string; cell?:{reel:number;row:number}; idle?:boolean; x?: number; y?: number; symbolInfo: ReturnType<typeof getSymbolInfo>; blur?: number; landing?: boolean; impact?: number; oncomplete?: () => void;
 		// Hand-drawn frame act (game/symbolFrameAct.ts): the drawing to show INSTEAD of the resting art, its canvas on the
 		// resting sprite, any drawing of the same act (what the hidden drawing sprite holds between acts; all six share
@@ -28,6 +29,8 @@
  const ambientOnly=$derived((FRAME_ACT_SYMBOLS as readonly string[]).includes(props.name??''));
  const idle=$derived(symbolIdleFrame(props.name??'',symbolIdleClock.seconds,idleCellPhase(props.cell?.reel??0,props.cell?.row??0),idling,ambientOnly));
  const pop=$derived(1+(props.actPop??0));
+ // the cell's card (game/symbolCards.ts): drops and squashes with the landing, stretches with the spin, never sways
+ const card=$derived(cardKey(props.name));
  $effect(()=>{if(clockEnabled)return useSymbolIdleClock();});
 	$effect(() => {
 		props.symbolInfo.assetKey;
@@ -41,6 +44,9 @@
 	});
 </script>
 
+<!-- 12-22: ALWAYS mounted, only hidden for a symbol without a card (Scatter). Under {#if card} the card was created
+     late when a tumble re-pointed a Scatter's cell at a totem, so pixi added it ABOVE the art: a blank card, no hat. -->
+<Sprite x={props.x} y={(props.y??0)+height*pose.y} anchor={0.5} key={card??'mgCardHigh'} width={CARD_SIZE*pose.sx} height={CARD_SIZE*pose.sy*(1+.15*blur)} alpha={1-.07*blur} visible={!!card}/>
 {#if blur > 0.01}
 	<Sprite x={props.x} y={(props.y ?? 0) - height * 0.21 * blur} anchor={0.5} key={props.symbolInfo.assetKey} width={width * 0.98} height={height * (1 + 0.16 * blur)} alpha={0.16 * blur} />
 {/if}

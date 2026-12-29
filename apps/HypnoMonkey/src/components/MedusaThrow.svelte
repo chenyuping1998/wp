@@ -64,7 +64,7 @@
 	import MultiplierFx from './MultiplierFx.svelte';
 	import type { MultiplierFxController } from '../game/multiplierFxScene';
 	import { flightPose,gazePose,recoil,orbColor,type OrbVisual } from '../game/multiplierPerformance';
-	import { drawMultiplierReadout } from '../game/multiplierReadout';
+	import { drawMultiplierReadout, READOUT_PLAQUE } from '../game/multiplierReadout';
 	import { medusaAnchors } from '../game/medusaAnchors.svelte';
 	import BoardContainer from './BoardContainer.svelte';
 	import InkText from './InkText.svelte';
@@ -118,33 +118,15 @@
 		if (document.fonts?.check?.(`100px "${NUMBER_FACE_NAME}"`)) numberSizes.set(value, size);
 		return size;
 	};
-	// dial: centre at the sprite anchor, radius 135/512 of the sprite; the gem
-	// runs over the inner bezel so its colour still shows around the number
-	const DIAL_R = WATCH_SIZE * (135 / 512) * 1.18;
+	// 12-09 overhaul: the watches are painted whole (design/art-1209/install/build_watches.py): the tier is the
+	// colour of the case, the dial is painted cream (no code-drawn gem, D8). 640 canvas, dial centre (320, 340),
+	// radius 128 px; the number sits on the dial centre.
+	const WATCH_CANVAS = 640 / 512;
+	const WATCH_ANCHOR_Y = 340 / 640;
+	const DIAL_R = WATCH_SIZE * WATCH_CANVAS * (128 / 640);
 	const shade = (color: number, k: number) => {
 		const ch = (shift: number) => Math.max(0, Math.min(255, Math.round(((color >> shift) & 255) * k)));
 		return (ch(16) << 16) | (ch(8) << 8) | ch(0);
-	};
-	// The top tier is a prism, not a gold gem (天使奧丁's 1000x eye is a rainbow
-	// crystal): a gold number on a gold dial vanished. Its case stays gold.
-	const PRISM = [0xd94be0, 0x8a4cf0, 0x3a8cff, 0x2fc7d9, 0x7be06a, 0xffb02e];
-	const drawPrism = (g: PixiGraphics) => {
-		const step = (Math.PI * 2) / PRISM.length;
-		g.circle(0, 0, DIAL_R).fill(0x4a2a7a);
-		PRISM.forEach((color, i) => {
-			const a = -Math.PI / 2 + i * step;
-			g.moveTo(0, 0).arc(0, 0, DIAL_R * 0.94, a, a + step).closePath().fill(shade(color, 0.85));
-		});
-		g.circle(0, 0, DIAL_R * 0.42).fill({ color: 0xffffff, alpha: 0.35 });
-		g.ellipse(-DIAL_R * 0.34, -DIAL_R * 0.46, DIAL_R * 0.24, DIAL_R * 0.13).fill({ color: 0xffffff, alpha: 0.85 });
-	};
-	const drawGem = (g: PixiGraphics, color: number, prism = false) => {
-		g.clear();
-		if (prism) return drawPrism(g);
-		g.circle(0, 0, DIAL_R).fill(shade(color, 0.62));
-		g.circle(-DIAL_R * 0.08, -DIAL_R * 0.1, DIAL_R * 0.8).fill(color);
-		g.circle(-DIAL_R * 0.18, -DIAL_R * 0.22, DIAL_R * 0.48).fill({ color: shade(color, 1.35), alpha: 0.85 });
-		g.ellipse(-DIAL_R * 0.34, -DIAL_R * 0.46, DIAL_R * 0.24, DIAL_R * 0.13).fill({ color: 0xffffff, alpha: 0.8 });
 	};
 	let watchesLanded: Promise<unknown> = Promise.resolve();
 	// ×100 and up land like a thunderclap: a bolt rides the watch down its
@@ -152,8 +134,6 @@
 	const HEAVY = 100;
 	// a wasted watch dulls to a cold lavender-grey before its glass cracks
 	const DUD_TINT = 0xa79cbc;
-	// a blank watch before its value is struck in: a plain cream dial
-	const BLANK_DIAL = 0xe8dcc0;
 	// and a plain silver case, so the tier colour is not given away before the beam
 	const BLANK_WATCH = 'mgOrbPurple';
 	let heavy = $state<{ x: number; y: number; bolt: number; ring: number; flash: number; dim: number; color: number; seed: number } | null>(null);
@@ -200,13 +180,17 @@
 	const origin = $derived(medusaAnchors.ready?medusaAnchors.center:context.stateGameDerived.castLayout(context.stateGame.gameType==='freegame').eyes);
 	const eyePoints=$derived(medusaAnchors.ready?[medusaAnchors.left,medusaAnchors.right]:[{x:origin.x-7,y:origin.y},{x:origin.x+7,y:origin.y}]);
 	const center = { x: BOARD_SIZES.width / 2, y: BOARD_SIZES.height / 2 };
-	// drawMultiplierReadout's plaque: 416 x 238 around the board centre
-	const READOUT_TOP = center.y - 119;
-	const READOUT_HALF_WIDTH = 208;
-	const READOUT_HEIGHT = 238;
+	// the painted plaque (READOUT_PLAQUE, 12-09) round the board centre
+	const READOUT_TOP = center.y + READOUT_PLAQUE.y - READOUT_PLAQUE.height / 2;
+	const READOUT_HALF_WIDTH = READOUT_PLAQUE.width / 2;
+	const READOUT_HEIGHT = READOUT_PLAQUE.height;
 
 	const PLATE_WIDTH = 200;
+	// layout height of the plate's body (the 12-09 painted tiers share a 512x630 canvas so the top tier's burst
+	// fits; the body is ~0.62 of the width as before, the field centred: design/art-1209/install/build_plates.py)
 	const PLATE_HEIGHT = PLATE_WIDTH * (320 / 512);
+	const PLATE_ART_HEIGHT = PLATE_WIDTH * (630 / 512);
+	const PLATE_FIELD_X = 0;
 	// Landscape: left of the board, below the free-spin counter. Portrait: above
 	// the wordmark on the frame's top-left, clear of the counter centred above it.
 	// The game's bet bar grows the portrait board downward from a fixed top beam
@@ -222,9 +206,8 @@
 				}
 			: { x: -PLATE_WIDTH * 0.62, y: BOARD_SIZES.height * 0.45 },
 	);
-	// the ×N sits on the right-hand two thirds; the cameo is on the left
-	// Writable art area: source x198..476, y124..225 on the 512×320 plate.
-	const plateValue = $derived({ x: plate.x + PLATE_WIDTH * (337 / 512 - 0.5) * plateScale, y: plate.y + 11 * plateScale });
+	// the ×N on the cream field (0.72 x 0.34 of the canvas, centred)
+	const plateValue = $derived({ x: plate.x + PLATE_FIELD_X * plateScale, y: plate.y + 10 * plateScale });
 
 	// A hidden tab must complete each beat exactly once, even without rAF.
 	const tween = (ms: number, step: (t: number) => void) =>
@@ -807,12 +790,12 @@
 		>
 			{#if plateLevel >= 3}
 				<!-- level 3 lights a fire behind the plate, level 4 a hotter, faster one -->
-				<Sprite key="fxGlow" anchor={0.5} x={PLATE_WIDTH*(337/512-.5)} width={PLATE_WIDTH*(plateLevel>3?1.25:1.05)*(1+0.08*plateBreath)} height={PLATE_HEIGHT*(plateLevel>3?1.9:1.6)*(1+0.08*plateBreath)} tint={plateLevel>3?0xffb02e:0xff7a1f} alpha={(plateLevel>3?0.75:0.5)*(0.7+0.3*plateBreath)}/>
+				<Sprite key="fxGlow" anchor={0.5} x={PLATE_FIELD_X} width={PLATE_WIDTH*(plateLevel>3?1.25:1.05)*(1+0.08*plateBreath)} height={PLATE_HEIGHT*(plateLevel>3?1.9:1.6)*(1+0.08*plateBreath)} tint={plateLevel>3?0xffb02e:0xff7a1f} alpha={(plateLevel>3?0.75:0.5)*(0.7+0.3*plateBreath)}/>
 			{/if}
-			<Sprite key={plateLevel > 2 ? 'mgTotalPlateHigh' : plateLevel > 0 ? 'mgTotalPlateMid' : 'mgTotalPlate'} anchor={0.5} width={PLATE_WIDTH} height={PLATE_HEIGHT} />
-			<InkText x={PLATE_WIDTH*(337/512-.5)} y={-8} text="TOTAL" fontSize={12} maxWidth={104} maxHeight={10} stroke={2} fill={0xffedc1} fontFamily={TITLE_FONT}/>
-			<Container x={PLATE_WIDTH*(337/512-.5)} y={11} scale={1-0.05*plateBreath}>
-				<InkText x={0} y={0} text={`×${totalValue}`} fontSize={40} maxWidth={104} maxHeight={25}/>
+			<Sprite key={plateLevel > 2 ? 'mgTotalPlateHigh' : plateLevel > 0 ? 'mgTotalPlateMid' : 'mgTotalPlate'} anchor={0.5} width={PLATE_WIDTH} height={PLATE_ART_HEIGHT} />
+			<InkText x={PLATE_FIELD_X} y={-21} text="TOTAL" fontSize={14} maxWidth={120} maxHeight={12} stroke={0} fill={0x8a1c1c} fontFamily={TITLE_FONT}/>
+			<Container x={PLATE_FIELD_X} y={10} scale={1-0.05*plateBreath}>
+				<InkText x={0} y={0} text={`×${totalValue}`} fontSize={44} maxWidth={128} maxHeight={34}/>
 			</Container>
 		</Container>
 	{/if}
@@ -823,6 +806,9 @@
 			<Sprite key="fxGlow" anchor={0.5} x={center.x} y={center.y} width={600 * (1 + 0.12 * scoreBump)} height={360 * (1 + 0.12 * scoreBump)}
 				tint={0xb877ef} blendMode="add" alpha={pop.alpha * (0.3 + 0.5 * scoreBump)} />
 		{/if}
+		{#if pop}
+			<Sprite key="mgReadoutPlaque" anchor={0.5} x={center.x} y={center.y + READOUT_PLAQUE.y} width={READOUT_PLAQUE.width} height={READOUT_PLAQUE.height} alpha={pop.alpha} />
+		{/if}
 		<Graphics x={center.x} y={center.y} draw={drawReadoutBack} />
 		{#if pop && sheen >= 0}
 			<!-- a band of light crossing the plaque's face -->
@@ -830,7 +816,7 @@
 				rotation={0.35} tint={0xfff4d0} blendMode="add" alpha={pop.alpha * 0.55 * Math.sin(Math.PI * sheen)} />
 		{/if}
 		{#if pop}
-			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:0xffedc1,stroke:{color:0x3d1918,width:3}}}/>
+			<Text anchor={0.5} x={center.x} y={center.y-88} alpha={pop.alpha} text={pop.text?'MULTIPLIER':'BASE WIN'} style={{fontFamily:TITLE_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:23,fill:0x8a1c1c}}/>
 			<Text
 				anchor={0.5}
 				x={center.x}
@@ -847,7 +833,7 @@
 				}}
 			/>
 			{#if pop.text}
-				<Text anchor={0.5} x={center.x} y={center.y+25} alpha={pop.alpha} text={`${baseAmount} ${pop.text}${formulaDone ? ' =' : ''}`} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:baseAmount.length>10?22:27,fill:0xf0ead2,stroke:{color:0x3d1918,width:3}}}/>
+				<Text anchor={0.5} x={center.x} y={center.y+25} alpha={pop.alpha} text={`${baseAmount} ${pop.text}${formulaDone ? ' =' : ''}`} style={{fontFamily:GAME_FONT,fontWeight:GAME_FONT_WEIGHT,fontSize:baseAmount.length>10?22:27,fill:0x3a1a12}}/>
 			{/if}
 		{/if}
 		{#if amount}
@@ -883,17 +869,15 @@
 			{/if}
 			<Sprite
 				key={(orb.reveal ?? 1) < 0.5 ? BLANK_WATCH : orbKeyFor(orb.value)}
-				anchor={{x:0.5,y:300/512}}
-				width={WATCH_SIZE}
-				height={WATCH_SIZE}
+				anchor={{x:0.5,y:WATCH_ANCHOR_Y}}
+				width={WATCH_SIZE*WATCH_CANVAS}
+				height={WATCH_SIZE*WATCH_CANVAS}
 				tint={orb.stone > 0 ? DUD_TINT : 0xffffff}
 				filters={orb.stone>0?[stoneMaterial]:[]}
 			/>
-			<!-- the dial as a coloured gem in the gold bezel (ref. GoO 1000 orbs) -->
-			<Graphics draw={(g) => drawGem(g, orb.stone > 0 ? DUD_TINT : (orb.reveal ?? 1) < 0.5 ? BLANK_DIAL : orbColor(orb.value), orb.stone === 0 && (orb.reveal ?? 1) >= 0.5 && watchTier(orb.value) === 5)} />
 			{#if orb.stone === 0 && (orb.reveal ?? 1) > 0}
 				<!-- Odin's eye rim flares on the same 1.43 s loop as the halo -->
-				<Graphics draw={(g) => { g.clear(); g.circle(0, 0, DIAL_R * 1.32).stroke({ color: shade(orbColor(orb.value), 1.2), width: 5, alpha: (0.45 + 0.4 * haloBreath) * (orb.reveal ?? 1) }); }} />
+				<Sprite key="fxGlow" anchor={0.5} blendMode="add" tint={shade(orbColor(orb.value), 1.2)} width={DIAL_R * 3.9} height={DIAL_R * 3.9} alpha={(0.2 + 0.28 * haloBreath) * (orb.reveal ?? 1)} />
 			{/if}
 			{#if orb.crack > 0}
 				<Sprite

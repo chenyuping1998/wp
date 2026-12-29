@@ -116,8 +116,7 @@
 			{@const state = sparkState(spark, t)}
 			{#if state}
 				{#if spark.chip}
-					<Graphics x={state.x} y={state.y} rotation={state.rot} alpha={state.alpha}
-						draw={g=>{g.clear();g.rect(-state.size*.36,-state.size*.17,state.size*.72,state.size*.34).fill(spark.color).stroke({color:0x351b19,width:1.5});}}/>
+					<Sprite key={`fxConfetti${(index % 4) + 1}`} anchor={.5} x={state.x} y={state.y} rotation={state.rot} alpha={state.alpha} width={state.size*.9} height={state.size*.9}/>
 				{:else}
 					<Sprite key="fxStar" anchor={.5} x={state.x} y={state.y} rotation={state.rot} tint={spark.color} blendMode="add" width={state.size} height={state.size} alpha={state.alpha}/>
 				{/if}

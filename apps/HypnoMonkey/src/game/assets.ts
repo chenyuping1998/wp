@@ -1,8 +1,11 @@
 ﻿// Approved-style imagegen art: symbols, background, character, UI and brand.
 // Character poses are evaluated by the app-owned Spine 4.3 renderer.
 // Paths stay literal: Vite only bundles new URL() with a static string.
+import { barKitAssets } from './barKit';
 
 export default {
+	// the bet bar's kit (2026-12-09): keys, files and nine-slice numbers live in game/barKit.ts
+	...barKitAssets,
 	mgHypnoCastAtlas: { type:'sprite', src:new URL('../../assets/sprites/hypnoCast/mg-atlas.png',import.meta.url).href, preload:true },
 	mgHypnoAssistantAtlas: { type:'sprite', src:new URL('../../assets/sprites/hypnoCast/fg-atlas.png',import.meta.url).href, preload:true },
 	mgLoader: { type:'sprite', src:new URL('../../assets/sprites/hypnoSymbols/s.png',import.meta.url).href, preload:true },
@@ -15,46 +18,46 @@ export default {
 		},
 	},
 
-	// soft FX textures — every particle in the game is one of these, tinted and
-	// usually drawn additively
+	// FX textures (12-09: the game's own set, design/art-1209/install/build_fx.py): soft light shapes tinted and
+	// added, the painted star, the painted dial cracks, the big-win ray burst and confetti
+	fxRayBurst: { type: 'sprite', src: new URL('../../assets/sprites/hypnoFx/ray_burst.png', import.meta.url).href, preload: true },
+	fxConfetti1: { type: 'sprite', src: new URL('../../assets/sprites/hypnoFx/confetti_1.png', import.meta.url).href, preload: true },
+	fxConfetti2: { type: 'sprite', src: new URL('../../assets/sprites/hypnoFx/confetti_2.png', import.meta.url).href, preload: true },
+	fxConfetti3: { type: 'sprite', src: new URL('../../assets/sprites/hypnoFx/confetti_3.png', import.meta.url).href, preload: true },
+	fxConfetti4: { type: 'sprite', src: new URL('../../assets/sprites/hypnoFx/confetti_4.png', import.meta.url).href, preload: true },
 	fxGlow: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_glow.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_glow.png', import.meta.url).href,
 		preload: true,
 	},
 	fxStar: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_star.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_star.png', import.meta.url).href,
 		preload: true,
 	},
 	fxStreak: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_streak.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_streak.png', import.meta.url).href,
 		preload: true,
 	},
 	fxVignette: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_vignette.png', import.meta.url).href,
-		preload: true,
-	},
-	fxRubble: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_rubble.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_vignette.png', import.meta.url).href,
 		preload: true,
 	},
 	fxCrack1: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_crack_1.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_crack_1.png', import.meta.url).href,
 		preload: true,
 	},
 	fxCrack2: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_crack_2.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_crack_2.png', import.meta.url).href,
 		preload: true,
 	},
 	fxCrack3: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaFx/fx_crack_3.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/hypnoFx/fx_crack_3.png', import.meta.url).href,
 		preload: true,
 	},
 
@@ -74,6 +77,14 @@ export default {
 		src: new URL('../../assets/sprites/hypnoBackground/bunting.png', import.meta.url).href,
 		preload: true,
 	},
+	// 12-09 overhaul: moving pieces split out of the new backgrounds (design/art-1209/install/build_bg.py)
+	mgBgCloud1: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/cloud_1.png', import.meta.url).href, preload: true },
+	mgBgCloud2: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/cloud_2.png', import.meta.url).href, preload: true },
+	mgBgCloud3: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/cloud_3.png', import.meta.url).href, preload: true },
+	mgBgBalloonsFloat: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/balloons_float.png', import.meta.url).href, preload: true },
+	mgBgBulbs: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/bulbs.png', import.meta.url).href, preload: true },
+	mgBgBeamL: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/beam_l.png', import.meta.url).href, preload: true },
+	mgBgBeamR: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/beam_r.png', import.meta.url).href, preload: true },
 	mgBgTourist: {
 		type: 'sprite',
 		src: new URL('../../assets/sprites/hypnoBackground/prop_spiral_sign.png', import.meta.url).href,
@@ -153,21 +164,30 @@ export default {
 		src: new URL('../../assets/sprites/hypnoUi/total_plate_high.png', import.meta.url).href,
 		preload: true,
 	},
-	mgFrameCapital: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/hypnoFrame/corner.png', import.meta.url).href,
-		preload: true,
-	},
-	mgFrameLintel: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/hypnoFrame/top.png', import.meta.url).href,
-		preload: true,
-	},
-	mgFrameColumn: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/hypnoFrame/side.png', import.meta.url).href,
-		preload: true,
-	},
+	// 12-09: the painted BASE WIN / MULTIPLIER plaque (game/multiplierReadout.ts READOUT_PLAQUE)
+	mgReadoutPlaque: { type: 'sprite', src: new URL('../../assets/sprites/hypnoUi/readout_plaque.png', import.meta.url).href, preload: true },
+	// 12-09 overhaul (style frame A): the board frame and the cards under the totems (game/symbolCards.ts)
+	mgBoardFrame: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/board_frame.png', import.meta.url).href, preload: true },
+	mgCardHigh: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_high.png', import.meta.url).href, preload: true },
+	mgCardHighLit: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_high_lit.png', import.meta.url).href, preload: true },
+	mgCardL1: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l1.png', import.meta.url).href, preload: true },
+	mgCardL2: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l2.png', import.meta.url).href, preload: true },
+	mgCardL3: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l3.png', import.meta.url).href, preload: true },
+	mgCardL4: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l4.png', import.meta.url).href, preload: true },
+	mgCardL1Lit: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l1_lit.png', import.meta.url).href, preload: true },
+	mgCardL2Lit: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l2_lit.png', import.meta.url).href, preload: true },
+	mgCardL3Lit: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l3_lit.png', import.meta.url).href, preload: true },
+	mgCardL4Lit: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/card_l4_lit.png', import.meta.url).href, preload: true },
+	// card + totem in one picture, for the pay table and the intro card (a cream suit alone vanishes on a pale panel)
+	mgTileH1: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_h1.png', import.meta.url).href, preload: true },
+	mgTileH2: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_h2.png', import.meta.url).href, preload: true },
+	mgTileH3: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_h3.png', import.meta.url).href, preload: true },
+	mgTileH4: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_h4.png', import.meta.url).href, preload: true },
+	mgTileH5: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_h5.png', import.meta.url).href, preload: true },
+	mgTileL1: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_l1.png', import.meta.url).href, preload: true },
+	mgTileL2: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_l2.png', import.meta.url).href, preload: true },
+	mgTileL3: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_l3.png', import.meta.url).href, preload: true },
+	mgTileL4: { type: 'sprite', src: new URL('../../assets/sprites/hypnoCards/tile_l4.png', import.meta.url).href, preload: true },
 	mgTransitionCurtain: { type: 'sprite', src: new URL('../../assets/sprites/hypnoBackground/curtain.png', import.meta.url).href, preload: true },
 	mgFsSign: {
 		type: 'sprite',
@@ -336,57 +356,6 @@ export default {
 		preload: true,
 	},
 
-	// bet-bar button icons in place of the template's text/emoji glyphs
-	mgIconMenu: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/menu.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconMenuExit: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/menuExit.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconSettings: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/settings.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconInfo: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/info.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconPayTable: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/payTable.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconSoundOn: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/soundOn.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconSoundOff: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/soundOff.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconIncrease: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/increase.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconDecrease: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/decrease.png', import.meta.url).href,
-		preload: true,
-	},
-	mgIconAutoSpin: {
-		type: 'sprite',
-		src: new URL('../../assets/sprites/medusaUiIcons/autoSpin.png', import.meta.url).href,
-		preload: true,
-	},
 
 	anticipation: {
 		type: 'spine',

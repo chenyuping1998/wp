@@ -24,6 +24,8 @@
 	import BigWinFx from './BigWinFx.svelte';
 	import FxBurst from './FxBurst.svelte';
 	import GoldText from './GoldText.svelte';
+	import BarSlice from './ui/BarSlice.svelte';
+	import { BAR_KIT } from '../game/barKit';
 	import { TITLE_FONT } from '../game/fonts';
 	import PressToContinue from './PressToContinue.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
@@ -289,6 +291,7 @@
 							x={context.stateGameDerived.boardLayout().x}
 							y={context.stateGameDerived.boardLayout().y}
 							intensity={fx.mult}
+							radius={Math.min(520, (context.stateLayoutDerived.canvasSizes().width / Math.max(1e-4, context.stateLayoutDerived.mainLayout().scale)) * 0.66)}
 						/>
 					</MainContainer>
 				{/if}
@@ -311,7 +314,11 @@
 								It reads fine on a celebration overlay, which already dims
 								everything behind it.
 							-->
-							{@const bw = SYMBOL_SIZE * 9}
+							<!-- 12-09 painted plaques: EPIC and MAX carry crests and ray bursts, so they are taller; no plaque
+								stands taller than 3.9 cells (the old MAX's height) or the amount below it reaches the bar -->
+							<!-- …and never wider than the screen (portrait: the ribbon tails ran off both edges, 12-21) -->
+							{@const screenW = context.stateLayoutDerived.canvasSizes().width / Math.max(1e-4, context.stateLayoutDerived.mainLayout().scale)}
+							{@const bw = Math.min(SYMBOL_SIZE * 9, (SYMBOL_SIZE * 3.9 * src.width) / src.height, screenW * 0.9)}
 							{@const bh = bw * (src.height / src.width)}
 							{@const amountSize = SYMBOL_SIZE}
 							<Container scale={bannerPose.scale}>
@@ -326,7 +333,8 @@
 									alpha={bannerPose.glow}
 								/>
 								<Sprite key={bannerKey} anchor={0.5} width={bw} height={bh} />
-								<GoldText text={shownData?.text ?? 'BIG WIN'} fontFamily={TITLE_FONT} y={bh * src.textY}
+								<!-- 12-09 painted plaques: circus red lettering with a dark rim on the cream field -->
+								<GoldText text={shownData?.text ?? 'BIG WIN'} fontFamily={TITLE_FONT} y={bh * src.textY} fill={0xd8262c} stroke={0x3a1208}
 									fontSize={Math.min(SYMBOL_SIZE * 0.84,bh * src.textHeight * 0.62)} maxWidth={bw * src.textWidth * 0.82} />
 								<!-- additive self-copy = the whole plaque flares -->
 								{#if bannerPose.blink > 0}
@@ -362,12 +370,21 @@
 								plaques change height between tiers. It stays out of the bar's entrance
 								pose, so the pose's overshoot never pushes it into the press prompt.
 							-->
-							{@const amountY = bh * 0.5 + amountSize * 0.62}
+							{@const amountY = bh * 0.5 + amountSize * 0.78}
+							<!-- the amount sits on its own painted plate (the bar's readout plate): the ray burst turns behind
+								it, and a number is never drawn across art. The plate is drawn at the texture's own height (no
+								vertical stretch); its cream field's centre is 13 texture px below the plate's -->
+							{@const plateK = (amountSize * 1.75) / BAR_KIT.plate.size[1]}
+							{@const plateW = Math.max(amountSize * 5.2, bw * 0.56)}
+							{@const plateH = amountSize * 1.75}
+							<BarSlice part={BAR_KIT.plate} x={-plateW / 2} y={amountY - plateH / 2 - 13 * plateK} width={plateW} height={plateH} k={plateK} />
 							<GoldText
 								y={amountY}
-								maxWidth={bw * 0.86}
+								maxWidth={plateW - 150 * plateK}
 								text={bookEventAmountToCountUpString(Math.round(countUpAmount), amount)}
-								fontSize={amountSize}
+								fontSize={amountSize * 0.86}
+								fill={0xb8201a}
+								stroke={0x3a1208}
 							/>
 							{#if flare < 1}
 								<Sprite

@@ -63,13 +63,15 @@
 		{#snippet children({ sizes, ms })}
 			<Text
 				anchor={0.5}
-				y={-sizes.height * 0.34}
+				y={-sizes.height * 0.25}
 				scale={keyframes(ms, TITLE_SCALE)}
 				alpha={keyframes(ms, TITLE_ALPHA)}
 				text={title}
 				style={{
 					fontFamily: TITLE_FONT,
-					fontSize: Math.min(sizes.height * 0.21,sizes.width * 0.11, (sizes.width * 1.5) / title.length),
+					// 12-09 painted sign: the cream field's top is scalloped under the swirl medallion, so the title
+					// sits lower and a little smaller than on the old scroll
+					fontSize: Math.min(sizes.height * 0.19,sizes.width * 0.1, (sizes.width * 1.4) / title.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 6,
 					fill: 0xf2b632,
@@ -84,7 +86,7 @@
 				numeral's descender box ran straight through AWARDED.
 			-->
 			<!-- the count beats with the plaque's loop after it lands -->
-			<Container y={sizes.height * 0.02} scale={keyframes(ms, COUNT_SCALE) * (1 + (ms > 850 ? 0.07 * Math.max(0, Math.sin(((ms - 850) / 850) * Math.PI)) : 0))}>
+			<Container y={sizes.height * 0.05} scale={keyframes(ms, COUNT_SCALE) * (1 + (ms > 850 ? 0.07 * Math.max(0, Math.sin(((ms - 850) / 850) * Math.PI)) : 0))}>
 				<GoldText
 					text={freeSpinsFromEvent}
 					fontSize={Math.min(sizes.width * 0.2, sizes.height * 0.29)}
@@ -101,8 +103,8 @@
 					fontSize: Math.min(sizes.width * 0.045, (sizes.width * 1.1) / subtitle.length),
 					fontWeight: GAME_FONT_WEIGHT,
 					letterSpacing: 4,
-					fill: 0xf5e3c3,
-					stroke: { color: 0x2c1c08, width: 3 },
+					// dark on the painted sign's cream field (12-09)
+					fill: 0x7a1820,
 				}}
 			/>
 		{/snippet}

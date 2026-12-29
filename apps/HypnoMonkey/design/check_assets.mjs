@@ -10,10 +10,10 @@ const appRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const source = fs.readFileSync(
-  path.join(appRoot, "src/game/assets.ts"),
-  "utf8",
-);
+// the bet bar's kit table (src/game/barKit.ts, spread into assets.ts) carries its own file paths (2026-12-09)
+const source = ["src/game/assets.ts", "src/game/barKit.ts"]
+  .map((file) => fs.readFileSync(path.join(appRoot, file), "utf8"))
+  .join("\n");
 
 let missing = 0;
 let checked = 0;
@@ -47,7 +47,7 @@ const manifestSource = fs.readFileSync(
 );
 const audioMap = manifestSource.match(/=\s*(\{[\s\S]*\});/);
 if (!audioMap) {
-  console.log("  !! could not parse MEDUSA_AUDIO in audioManifest.ts");
+  console.log("  !! could not parse CIRCUS_AUDIO in audioManifest.ts");
   missing++;
 } else {
   const deliveredFiles = [
@@ -57,10 +57,10 @@ if (!audioMap) {
   ].map((m) => m[2]);
   for (const file of deliveredFiles) {
     checked++;
-    if (fs.existsSync(path.join(appRoot, "static/assets/audio/medusa", file)))
+    if (fs.existsSync(path.join(appRoot, "static/assets/audio/circus1209", file)))
       continue;
     console.log(
-      `  !! missing (audio): ${file}  →  static/assets/audio/medusa/${file}`,
+      `  !! missing (audio): ${file}  →  static/assets/audio/circus1209/${file}`,
     );
     missing++;
   }

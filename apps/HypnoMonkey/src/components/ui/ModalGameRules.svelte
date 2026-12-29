@@ -6,6 +6,9 @@
 	import config from '../../game/config';
 	import { socialTerms } from '../../game/socialTerms';
 	import { MEDUSA_GAZE_BET_MODE_META } from '../../game/betModeMeta';
+	import { i18nDerived } from 'components-ui-pixi';
+	import { CONTROL_ORDER, controlsLang, controlsText, fillControl, type ControlKey } from '../../game/rulesControls';
+	import { AUTO_ROUNDS } from './mummyBarGeometry';
 	import BarIcon from './BarIcon.svelte';
 
 	// One vocabulary map for this page and the pay table (game/socialTerms), so
@@ -13,77 +16,49 @@
 	const T = socialTerms();
 	const social = T.social;
 
-	// Controls guide, in the order the controls sit on the bet bar (bar v3,
-	// ui/MummyBar.svelte): the buy tile, then along the console the menu bars
-	// (and the menu panel's rows), BALANCE, the BET box and its arrows, Spin,
-	// and Auto Spin over Turbo at the right end. Each row shows the control as
-	// the bar draws it (ui/BarIcon.svelte), so a player matches what they read
-	// to what they see. Every pressable control is listed — a guide that leaves
-	// one out fails the engine guideline.
-	type Icon = { kind: 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'step' | 'spin' | 'auto' | 'turbo'; label?: string };
-	type Control = { icons: Icon[]; name: string; text: string };
-	const controls: Control[] = [
-		{
-			icons: [{ kind: 'buy' }],
-			name: T.buyBonusName,
-			text: `The yellow tile at the left end of the bar, marked with the Hypnotist's pocket watch. Opens the feature menu, where Free Spins can be ${T.bought} outright for the stated multiple of your ${T.bet}; the amount is shown before you confirm, and the ${T.bet} can still be changed from the strip at the foot of that menu. It is unlit while a round is playing and hidden during Free Spins.`,
-		},
-		{
-			icons: [{ kind: 'menu' }],
-			name: 'Menu',
-			text: `The three bars at the left of the console. Opens a panel with Info, the ${T.payTable} and Settings, and sliders for the sound and music volume. While the panel is open the bars show an X: press it again, or Esc, to close it.`,
-		},
-		{
-			icons: [{ kind: 'info' }],
-			name: 'Info',
-			text: 'Opens these game rules.',
-		},
-		{
-			icons: [{ kind: 'paytable' }],
-			name: T.payTableLabel,
-			text: `Lists every symbol and what each count of it ${T.pays}.`,
-		},
-		{
-			icons: [{ kind: 'settings' }],
-			name: 'Settings',
-			text: 'Opens the volume controls: master volume, music and sound effects, each set separately.',
-		},
-		{
-			icons: [{ kind: 'sfx' }, { kind: 'music' }],
-			name: 'Sound and music',
-			text: 'The two sliders in the menu panel: the speaker sets the volume of the sound effects, the note the music. Drag a slider all the way to the left to silence it.',
-		},
-		{
-			icons: [{ kind: 'readout', label: 'BALANCE' }],
-			name: 'Balance and win',
-			text: 'BALANCE, beside the menu bars, shows what you have. While a round has a win to show, WIN appears next to it in gold and counts up as each chain and multiplier lands.',
-		},
-		{
-			icons: [{ kind: 'bet', label: T.betPanel.toUpperCase() }],
-			name: social ? 'Amount' : 'Bet amount',
-			text: `The box on the console shows the current ${T.bet}; the line along its foot shows where it sits among the ${T.betLevels}. Press it to open the ${T.betMenu} beside it and choose any level directly.`,
-		},
-		{
-			icons: [{ kind: 'step' }],
-			name: 'Decrease / increase',
-			text: `The two arrows right of that box step the ${T.bet} up or down one level per press, through the available ${T.betLevels}.`,
-		},
-		{
-			icons: [{ kind: 'spin' }],
-			name: 'Spin',
-			text: `The large white button near the right end of the console. Starts a round for the current ${T.bet}; the space bar does the same. Its arrows turn while the board is moving — press it again then to play the rest of the round at Turbo speed.`,
-		},
-		{
-			icons: [{ kind: 'auto' }],
-			name: 'Auto Spin',
-			text: 'The upper small button at the right end of the console. Opens a panel to choose how many rounds to play automatically, from 10 up to 1000 or unlimited (∞); pick a number, then press START or Spin. While it runs, Spin counts down the rounds left. Press Auto Spin or Spin again to stop.',
-		},
-		{
-			icons: [{ kind: 'turbo' }],
-			name: 'Turbo',
-			text: "The lower small button at the right end of the console. Press once for Turbo (the button turns black with a gold bolt): quicker drops and win presentations. Press again for Turbo 2 (two gold bolts): the board drops quicker still and each chain step is shorter. A third press turns turbo off. The Hypnotist's watches are always shown at a readable speed.",
-		},
-	];
+	// Controls guide (2026-12-09): the bet bar was re-laid out in Sumo Monkey / Hairpin Heat v14's arrangement
+	// (ui/MummyBar.svelte), and the guide follows it in the player's language (game/rulesControls.ts: 16
+	// languages; social play English, socialTerms' wording). Each row shows the control as the bar draws it — the
+	// kit's own drawing with the bar's mark (ui/BarIcon.svelte) — and names it with the bar's own labels, so a
+	// player matches what they read to what they see. Every pressable control is listed: a guide that leaves one
+	// out fails the engine guideline.
+	type Icon = { kind: 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'minus' | 'plus' | 'spin' | 'auto' | 'turbo'; label?: string };
+	const CT = controlsText(T, social);
+	const autoCounts = AUTO_ROUNDS.filter((o) => o !== '∞').map(Number);
+	const barWords: Record<string, string> = {
+		buy: i18nDerived.buyBonus(),
+		balance: i18nDerived.balance(),
+		win: i18nDerived.win(),
+		bet: i18nDerived.betAmount(),
+		start: 'START',
+		info: i18nDerived.info(),
+		paytable: i18nDerived.payTable(),
+		settings: i18nDerived.settings(),
+		min: String(Math.min(...autoCounts)),
+		max: String(Math.max(...autoCounts)),
+		fg: 'Free Spins',
+		sfg: 'Super Free Spins',
+	};
+	const ICONS: Record<ControlKey, Icon[]> = {
+		buy: [{ kind: 'buy', label: barWords.buy }],
+		menu: [{ kind: 'menu' }],
+		info: [{ kind: 'info' }],
+		paytable: [{ kind: 'paytable' }],
+		settings: [{ kind: 'settings' }],
+		sound: [{ kind: 'sfx' }, { kind: 'music' }],
+		readout: [{ kind: 'readout', label: barWords.balance }],
+		amount: [{ kind: 'bet', label: barWords.bet }],
+		stepper: [{ kind: 'minus' }, { kind: 'plus' }],
+		spin: [{ kind: 'spin' }],
+		auto: [{ kind: 'auto' }],
+		turbo: [{ kind: 'turbo' }],
+	};
+	const controls = CONTROL_ORDER.map((key) => ({
+		key,
+		icons: ICONS[key],
+		name: CT.controls[key][0],
+		text: fillControl(CT.controls[key][1], barWords),
+	}));
 
 	// Every figure is read from the maths config (design/sync_math_config.mjs),
 	// never typed in, so the rules cannot drift from what the game pays.
@@ -158,14 +133,14 @@
 				</p>
 			</section>
 
-			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>Controls</h3>
+			<section class="wp-card" dir={CT.dir} lang={social ? 'en' : controlsLang()}>
+				<h3><span class="wp-accent-bar"></span>{CT.title}</h3>
 				<ul class="wp-controls">
-					{#each controls as control (control.name)}
+					{#each controls as control (control.key)}
 						<li>
 							<span class="wp-control-icons" aria-hidden="true">
 								{#each control.icons as icon, i (i)}
-									<span class={icon.kind === 'readout' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
+									<span class={icon.kind === 'readout' || icon.kind === 'bet' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
 										><BarIcon kind={icon.kind} label={icon.label} /></span
 									>
 								{/each}
@@ -177,7 +152,7 @@
 						</li>
 					{/each}
 				</ul>
-				<p class="wp-modes-note">Where a win presentation is playing, tapping anywhere skips to the end of it. Esc closes the menu and Auto Spin panels.</p>
+				<p class="wp-modes-note">{CT.note}</p>
 			</section>
 
 			<section class="wp-card">
@@ -337,10 +312,14 @@
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		overscroll-behavior: contain;
-		padding: 1.5rem 1.75rem;
-		background: #efe8d8;
-		border: 5px solid #2a1f24;
-		border-radius: 18px;
+		padding: 0.9rem 1.1rem;
+		/* 12-09: the painted circus popup frame (game/panelKit.ts, D8) round the cream field */
+		background: transparent;
+		border-style: solid;
+		border-color: transparent;
+		border-width: var(--hm-popup-w);
+		border-image: var(--hm-popup);
+		filter: drop-shadow(0 10px 22px rgba(18, 12, 15, 0.55));
 		color: #2a1f24;
 		text-align: left;
 		animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -424,7 +403,7 @@
 		gap: 0.3rem;
 	}
 
-	/* the bar's own controls (ui/BarIcon.svelte), drawn as the v3 bar draws them */
+	/* the bar's own controls (ui/BarIcon.svelte): the kit's drawings with the bar's marks (12-09 bar) */
 	.wp-bar-icon {
 		width: 2.2rem;
 		height: 2.2rem;
@@ -433,9 +412,11 @@
 		margin-top: -0.1rem;
 	}
 
-	/* the BALANCE readout is wider than it is tall: give it the whole column */
+	/* a readout plate is wider than it is tall (the kit's own proportion): give it the whole column */
 	.wp-bar-plate {
 		width: 4.4rem;
+		height: 1.9rem;
+		margin-top: 0.05rem;
 	}
 
 	.wp-control-name {

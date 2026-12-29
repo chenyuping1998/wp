@@ -83,14 +83,14 @@
 					{#snippet children({ sizes })}
 						<Text
 							anchor={0.5}
-							y={-sizes.height * 0.26}
+							y={-sizes.height * 0.2}
 							text={title}
 							style={{
 								// The carved face, matching the plaque tier names and the
 								// loading title. Non-Latin locales fall through per character
 								// exactly as they do for GAME_FONT — same stack behind it.
 								fontFamily: TITLE_FONT,
-								fontSize: Math.min(sizes.height * 0.26,sizes.width * 0.12, (sizes.width * 1.5) / title.length),
+								fontSize: Math.min(sizes.height * 0.22,sizes.width * 0.11, (sizes.width * 1.4) / title.length),
 								fontWeight: GAME_FONT_WEIGHT,
 								letterSpacing: 6,
 								fill: 0xf2b632,

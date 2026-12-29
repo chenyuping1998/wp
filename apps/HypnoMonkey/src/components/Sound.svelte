@@ -1,8 +1,7 @@
 <script lang="ts" module>
   import { base } from "$app/paths";
   import type { MusicName, SoundEffectName, SoundName } from "../game/sound";
-  import { MEDUSA_AUDIO } from "../game/audioManifest";
-  import { HYPNO_AUDIO } from "../game/hypnoAudioManifest";
+  import { CIRCUS_AUDIO } from "../game/audioManifest";
 
   export type MedusaCue =
     | "gaze"
@@ -223,21 +222,15 @@
   }
 
   function load(cue: string) {
-    const circusAliases: Record<string,string> = {
-      bgm_base: 'bgm_circus_base', bgm_feature: 'bgm_circus_feature',
-      amb_plaza: 'amb_circus_plaza', amb_night: 'amb_circus_stage',
-      sfx_gaze_charge: 'sfx_hypno_charge', sfx_gaze_beam: 'sfx_hypno_spiral',
-      sfx_crumble: 'sfx_paper_burst',
-    };
-    const circus = HYPNO_AUDIO[circusAliases[cue] ?? cue];
-    const file = circus ?? MEDUSA_AUDIO[cue];
+    // 12-09: one recorded circus set (design/audio-1209), file name = cue name
+    const file = CIRCUS_AUDIO[cue];
     if (!file) return null;
     const audioContext = getEngine();
     if (!audioContext) return null;
     if (!buffers.has(cue)) {
       buffers.set(
         cue,
-        fetch(`${base}/assets/audio/${circus ? 'hypno' : 'medusa'}/${file}`)
+        fetch(`${base}/assets/audio/circus1209/${file}`)
           .then((response) => {
             if (!response.ok)
               throw new Error(`Audio ${cue}: ${response.status}`);
@@ -394,11 +387,12 @@
     sfx_reel_stop_3: { cue: "sfx_reel_stop", rate: 1 },
     sfx_reel_stop_4: { cue: "sfx_reel_stop", rate: 1.025 },
     sfx_reel_stop_5: { cue: "sfx_reel_stop", rate: 1.05 },
-    sfx_scatter_stop_1: { cue: "sfx_scatter_land", rate: 1 },
-    sfx_scatter_stop_2: { cue: "sfx_scatter_land", rate: 1.06 },
-    sfx_scatter_stop_3: { cue: "sfx_scatter_land", rate: 1.12 },
-    sfx_scatter_stop_4: { cue: "sfx_scatter_land", rate: 1.19 },
-    sfx_scatter_stop_5: { cue: "sfx_scatter_land", rate: 1.26 },
+    // 12-09: one recorded file per Scatter count, louder and brighter each step (A6)
+    sfx_scatter_stop_1: { cue: "sfx_scatter_land_1", rate: 1 },
+    sfx_scatter_stop_2: { cue: "sfx_scatter_land_2", rate: 1 },
+    sfx_scatter_stop_3: { cue: "sfx_scatter_land_3", rate: 1 },
+    sfx_scatter_stop_4: { cue: "sfx_scatter_land_4", rate: 1 },
+    sfx_scatter_stop_5: { cue: "sfx_scatter_land_5", rate: 1 },
     sfx_scatter_win: { cue: "sfx_scatter_trigger" },
     sfx_scatter_win_v2: { cue: "sfx_scatter_trigger" },
     sfx_scatter_reveal: { cue: "sfx_gaze_charge" },
@@ -569,7 +563,7 @@
     window.addEventListener("keydown", resume, true);
     document.addEventListener("visibilitychange", visibility);
     void playMusic("bgm_main");
-    for (const cue of Object.keys(MEDUSA_AUDIO).filter(
+    for (const cue of Object.keys(CIRCUS_AUDIO).filter(
       (name) => !name.startsWith("bgm_") && !name.startsWith("amb_"),
     ))
       void load(cue)?.catch(() => {});

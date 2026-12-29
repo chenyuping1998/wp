@@ -1,0 +1,73 @@
+Hypno Monkey - recorded sound set, audition reel 2026-12-09
+Built by wp-hypno/apps/HypnoMonkey/design/audio-1209/tools/build_hypno_rec.py. Every file at the volume Sound.svelte plays
+it (its primary call site), 0.6 s apart; then the runtime gestures at the code's playback rates, the stacks, the big-win
+climb, and both music loops across their wrap. [OPTIONAL] = not heard until the frontend wires it.
+Whole reel lowered 2.35 dB so its true peak is -1 dBTP.
+Column 1: start (s); column 2: length.
+Length 269.5 s.
+
+    0.60    8.00s  amb_plaza.wav x0.32 (first 8 s, at the bus's 0.32)
+    9.20    8.00s  amb_night.wav x0.32 (first 8 s, at the bus's 0.32)
+   17.80    0.10s  sfx_button.wav x0.7
+   18.50    0.36s  sfx_spin.wav x1.0
+   19.46    0.26s  sfx_reel_stop.wav x1.0
+   20.32    0.17s  sfx_drop.wav x1.0
+   21.09    0.76s  sfx_scatter_land.wav x1.0
+   22.45    1.20s  sfx_scatter_trigger.wav x1.0
+   24.25    6.40s  sfx_scatter_tease.wav x0.5 (looped)
+   31.25    0.36s  sfx_gaze_charge.wav x0.8
+   32.21    0.38s  sfx_gaze_beam.wav x0.75
+   33.19    0.20s  sfx_glasses_on.wav x0.8
+   33.99    0.45s  sfx_orb_fly.wav x0.8
+   35.04    0.60s  sfx_orb_hit_s.wav x1.0
+   36.23    0.75s  sfx_orb_hit_m.wav x1.0
+   37.58    1.00s  sfx_orb_hit_l.wav x1.0
+   39.18    0.52s  sfx_orb_crack.wav x0.85
+   40.31    0.56s  sfx_orb_crack_2.wav x0.85
+   41.46    0.55s  sfx_total_mult_up.wav x1.0
+   42.61    4.80s  sfx_mult_count.wav x0.6 (looped)
+   48.01    0.55s  sfx_crumble.wav x0.7
+   49.16    0.52s  sfx_paper_1.wav x0.7
+   50.28    0.57s  sfx_paper_2.wav x0.7
+   51.45    0.62s  sfx_paper_3.wav x0.7
+   52.67    0.67s  sfx_paper_4.wav x0.7
+   53.94    0.67s  sfx_paper_5.wav x0.7
+   55.21    0.32s  sfx_win_mark.wav x1.0
+   56.13    1.25s  sfx_fg_plus5.wav x1.0
+   57.98    3.60s  stinger_fg_intro.wav x1.0
+   62.18    3.70s  stinger_fg_outro.wav x1.0
+   66.48    0.95s  sfx_buybonus_confirm.wav x0.7
+   68.03    2.35s  sfx_bigwin_1.wav x1.0
+   70.98    2.45s  sfx_bigwin_2.wav x1.0
+   74.03    2.55s  sfx_bigwin_3.wav x1.0
+   77.18    2.65s  sfx_bigwin_4.wav x1.0
+   80.43    2.75s  sfx_bigwin_5.wav x1.0
+   83.78    8.00s  sfx_bigwin_1_loop.wav x0.45 (looped)
+   92.38    8.00s  sfx_bigwin_2_loop.wav x0.45 (looped)
+  100.98    8.00s  sfx_bigwin_3_loop.wav x0.45 (looped)
+  109.58    8.00s  sfx_bigwin_4_loop.wav x0.45 (looped)
+  118.18    8.00s  sfx_bigwin_5_loop.wav x0.45 (looped)
+  126.78    0.69s  optional/vo_gasp.wav x0.8  [OPTIONAL]
+  128.07    1.15s  optional/vo_laugh.wav x0.8  [OPTIONAL]
+  129.82    0.70s  optional/vo_annoyed.wav x0.8  [OPTIONAL]
+  131.13    0.76s  optional/sfx_scatter_land_1.wav x1.0  [OPTIONAL]
+  132.49    0.80s  optional/sfx_scatter_land_2.wav x1.0  [OPTIONAL]
+  133.89    0.84s  optional/sfx_scatter_land_3.wav x1.0  [OPTIONAL]
+  135.33    0.88s  optional/sfx_scatter_land_4.wav x1.0  [OPTIONAL]
+  136.81    0.92s  optional/sfx_scatter_land_5.wav x1.0  [OPTIONAL]
+  138.33    2.00s  GESTURE spin, then six reel stops 0.1 s apart at the code's rates 0.96..1.05
+  140.93    3.70s  GESTURE Scatter 1..5 (rates 1..1.26) 0.5 s apart, the trigger after
+  145.23    3.40s  GESTURE optional sfx_scatter_land_1..5 (rate 1) 0.5 s apart  [OPTIONAL]
+  149.23    3.00s  GESTURE tumble chain: paper 1..5 x0.7, 0.5 s apart
+  152.83    4.60s  GESTURE beam + watch hit s / m / l, then the same in turbo (beam x1.5, hit x1.25)
+  158.03    2.40s  GESTURE a wasted throw: gaze, three beams, the watches crack (crack / crack_2 x0.85)
+  161.03    2.60s  STACK mass throw: 6 x sfx_orb_hit_l (cap 2) + 6 beams x0.75 + crumble x0.7 + paper_5 x0.7 over bgm_feature
+  164.23    4.20s  STACK FG end: stinger_fg_outro + sfx_bigwin_1 + sfx_bigwin_1_loop x0.45 over bgm_feature
+  169.03    4.20s  STACK FG end: stinger_fg_outro + sfx_bigwin_2 + sfx_bigwin_2_loop x0.45 over bgm_feature
+  173.83    4.20s  STACK FG end: stinger_fg_outro + sfx_bigwin_3 + sfx_bigwin_3_loop x0.45 over bgm_feature
+  178.63    4.20s  STACK FG end: stinger_fg_outro + sfx_bigwin_4 + sfx_bigwin_4_loop x0.45 over bgm_feature
+  183.43    4.20s  STACK FG end: stinger_fg_outro + sfx_bigwin_5 + sfx_bigwin_5_loop x0.45 over bgm_feature
+  188.23   17.25s  CLIMB setWin BIG..MAX over bgm_base: tier 1 + loop 1 x0.45, then each tier as reached
+  206.08   13.58s  CLIMB setWin BIG..MAX over bgm_base (turbo): tier 1 + loop 1 x0.45, then each tier as reached
+  220.25   24.00s  MUSIC bgm_base.wav: its last 12 s into its first 12 s (the wrap at 12.0 s)
+  244.85   24.00s  MUSIC bgm_feature.wav: its last 12 s into its first 12 s (the wrap at 12.0 s)

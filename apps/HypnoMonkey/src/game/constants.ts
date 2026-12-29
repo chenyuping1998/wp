@@ -100,7 +100,7 @@ export const INITIAL_SYMBOL_STATE: SymbolState = 'static';
 
 // High symbols are a size up on low ones (MEDUSA_美術需求單 §4). The Aegis
 // deliberately overflows its cell: it is what the player is hunting.
-const HIGH_SYMBOL_SIZE = 0.98;
+const HIGH_SYMBOL_SIZE = 0.84; // on its card (12-09, style frame A): the art's 0.82 extent fills 72 % of the 0.96 card
 const LOW_SYMBOL_SIZE = 0.84;
 const SPECIAL_SYMBOL_SIZE = 1.1; // the scatter sits on its sunburst plate (C6, 11-18); its act was calmed so the plate stays inside the cell (check_symbol_idle)
 

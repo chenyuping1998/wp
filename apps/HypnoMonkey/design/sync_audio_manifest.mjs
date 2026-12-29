@@ -1,9 +1,9 @@
 /**
- * List the delivered original Medusa Gaze audio for Sound.svelte.
+ * List the recorded circus audio (design/audio-1209, 12-09) for Sound.svelte.
  *
  *   node design/sync_audio_manifest.mjs
  *
- * Runtime files live in static/assets/audio/medusa/. Sound.svelte decodes them
+ * Runtime files live in static/assets/audio/circus1209/ (the folder name also busts old caches). Sound.svelte decodes them
  * into Web Audio buffers for overlapping effects and sample-accurate loops.
  * The old template sprite is archived under design/source/audio/legacy-template
  * and is no longer shipped or loaded. Missing cues are not requested.
@@ -17,7 +17,7 @@ const appRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const DIR = path.join(appRoot, "static/assets/audio/medusa");
+const DIR = path.join(appRoot, "static/assets/audio/circus1209");
 const OUT = path.join(appRoot, "src/game/audioManifest.ts");
 
 const files = fs.existsSync(DIR)
@@ -40,9 +40,9 @@ for (const file of files) {
 }
 
 const body = `// GENERATED FILE - do not edit by hand.
-// Delivered audio in static/assets/audio/medusa/, as cue -> file.
+// Delivered audio in static/assets/audio/circus1209/, as cue -> file.
 // Regenerate with: node design/sync_audio_manifest.mjs (pnpm build runs it).
-export const MEDUSA_AUDIO: Record<string, string> = ${JSON.stringify(byCue, null, "\t")};
+export const CIRCUS_AUDIO: Record<string, string> = ${JSON.stringify(byCue, null, "\t")};
 `;
 fs.writeFileSync(OUT, body, "utf8");
 console.log(

@@ -169,6 +169,8 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		await leaving;
 		const result = await requested;
 		if (result.failed) {
+			// a refused purchase never reaches endGame: without this BET kept showing its price and Spin asked for it again
+			stateBetDerived.leaveBuyMode();
 			onNewGameError();
 			throw result.error;
 		}
@@ -244,9 +246,7 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 			// the round they bought (Boat's hold-and-spin scenery). Activate modes
 			// stay on — they are meant to. Replays keep theirs: the URL sets it and a
 			// replay can be run again.
-			if (!stateUrlDerived.replay() && stateBetDerived.activeBetMode()?.type === 'buy') {
-				stateBet.activeBetModeKey = 'BASE';
-			}
+			if (!stateUrlDerived.replay()) stateBetDerived.leaveBuyMode();
 		},
 	);
 

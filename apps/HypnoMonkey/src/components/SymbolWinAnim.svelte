@@ -21,6 +21,7 @@
 	 * breathe while the amount floats out, two shine sweeps, and a warm glow behind it that
 	 * swells with the pop and again as it gathers before the burst.
 	 */
+	import { cardKey, CARD_SIZE } from '../game/symbolCards';
 	type Props = { x?: number; y?: number; name: string; symbolInfo: ReturnType<typeof getSymbolInfo>; oncomplete?: () => void; petrify?: boolean;
 		// HAND-DRAWN WIN ACT (Stone 2026-11-20, game/symbolFrameAct.ts): for H1-H5 / S the drawings play INSTEAD of the
 		// mesh warp; Symbol.svelte runs the act clock (keyed to the cell) and passes the drawing to show, its canvas,
@@ -58,6 +59,7 @@
 	// The drawings replace only the local mesh deformation. The full-mark hop,
 	// rock, breathing and final gather still follow Pearl Storm's win envelope.
 	const pose = $derived(symbolPose(props.name, action));
+	const winCard = cardKey(props.name, true);
 	// the glow: in with the pop, a slow breathe, and up again as the symbol gathers
 	const glow = $derived(
 		scatter ? 0 : clamp01(action / 0.1) * (0.4 + 0.12 * Math.sin(action * Math.PI * 4)) + clamp01((action - 0.8) / 0.2) * 0.25,
@@ -74,6 +76,10 @@
 			blendMode="add"
 			alpha={glow}
 		/>
+	{#if winCard}
+		<!-- the lit card stays put under the acting totem (game/symbolCards.ts) -->
+		<Sprite key={winCard} anchor={0.5} width={CARD_SIZE} height={CARD_SIZE} />
+	{/if}
 	{#if drawn && props.actCanvas && props.actFirst}
 		<!-- One picture on the cell: the drawing, or the resting sprite before / after it, never both and never a warp
 		     copy. The winner keeps its pop (a whole-sprite scale, not a warp) and its glow; a Scatter only the act's pop. -->

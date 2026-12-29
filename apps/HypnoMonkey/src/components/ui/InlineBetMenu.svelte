@@ -45,14 +45,18 @@
  </div>
 {/if}
 <style>
- .bet-layer{position:fixed;inset:0;pointer-events:none;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#fff}
+ /* 12-09 painted panel kit (game/panelKit.ts, house-rules D8): the circus popup frame, cream option tiles, the
+    selected tile and DONE on the red faces. Dark words on cream, cream words on red. Every hover lights the part's
+    own drawing, never a grey or white box. */
+ .bet-layer{position:fixed;inset:0;pointer-events:none;font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#2a1410}
  .bet-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:auto}
- .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:16px;border:1px solid #a48747;border-radius:12px;background:#2e2f32;box-shadow:0 12px 40px #0009;overflow:hidden}
- header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font:800 21px/1.2 'Nunito','Segoe UI',Arial,sans-serif}.bet-close{border:0;color:#fff;background:transparent;font:700 28px/1 'Nunito','Segoe UI',Arial,sans-serif;cursor:pointer;min-width:36px;min-height:36px}
- .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;color:#d4d4d4}.bet-current strong{font-size:21px;color:#ecc254;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;color:#cfcbc0;margin:-4px 0 10px}
- .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ecc254 #202124;padding:2px 6px 2px 2px}
- .bet-amount-grid button{border:1px solid #3a3b3f;border-radius:8px;background:#06070a;color:#fff;min-height:52px;padding:13px 6px 11px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
- .bet-amount-grid button.selected{background:#ecc254;border-color:#ecc254;color:#0a0804}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #fff;outline-offset:-3px}
- @media(hover:hover){.bet-amount-grid button:hover{border-color:#ecc254;background:#1a1c22}.bet-amount-grid button.selected:hover{background:#f3d278;color:#0a0804}}
- footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;letter-spacing:.5px;color:#cacaca}.bet-done{border:0;border-radius:8px;padding:10px 24px;background:#ecc254;color:#0a0804;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
+ .bet-panel{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;pointer-events:auto;padding:6px 8px;border-style:solid;border-color:transparent;border-width:var(--hm-popup-w);border-image:var(--hm-popup);background:transparent;filter:drop-shadow(0 10px 22px #0008);overflow:hidden}
+ header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font:400 21px/1.2 var(--gb-title-font,'Nunito'),'Segoe UI',Arial,sans-serif;color:#8a1c1c}.bet-close{border:0;color:#8a1c1c;background:transparent;font:700 28px/1 'Nunito','Segoe UI',Arial,sans-serif;cursor:pointer;min-width:36px;min-height:36px}
+ .bet-close:hover{color:#d8262c}
+ .bet-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:12px;font-weight:700;color:#6b3a2c}.bet-current strong{font-size:21px;color:#8a1c1c;font-variant-numeric:tabular-nums}.bet-total{font-size:12px;font-weight:700;color:#6b3a2c;margin:-4px 0 10px}
+ .bet-amount-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:90px;max-height:312px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#c8242a #ead9b8;padding:2px 6px 2px 2px}
+ .bet-amount-grid button{border-style:solid;border-color:transparent;border-width:var(--hm-tile-w);border-image:var(--hm-tile);background:transparent;color:#2a1410;min-height:52px;padding:3px 4px 1px;font:800 18px/1.2 'Nunito','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;cursor:pointer}
+ .bet-amount-grid button.selected{border-image:var(--hm-tileSel);color:#fff4dc}.bet-amount-grid button:focus-visible,.bet-done:focus-visible{outline:2px solid #2a1410;outline-offset:2px}
+ @media(hover:hover){.bet-amount-grid button:hover{filter:brightness(1.07) saturate(1.15);color:#8a1c1c}.bet-amount-grid button.selected:hover{color:#fff4dc}.bet-done:hover{border-image:var(--hm-ctaLit)}}
+ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;flex-shrink:0}footer span{font-size:10px;font-weight:700;letter-spacing:.5px;color:#6b3a2c}.bet-done{border-style:solid;border-color:transparent;border-width:var(--hm-cta-w);border-image:var(--hm-cta);background:transparent;padding:0 18px;color:#fff4dc;font:900 16px 'Nunito','Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
 </style>

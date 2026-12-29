@@ -1,47 +1,36 @@
 <script lang="ts">
-	// THE BET BAR, rebuilt after the floating console of the 2026-11-07 reference
-	// capture (C:\Users\cheny\Videos\Captures\…08-15-56.mp4). Measured off that
-	// capture at 1920x1020 with the game frame 960x540 inside it, so every number
-	// below is "capture pixels x 2" in the standard 1920x1080 box:
+	// THE BET BAR. 2026-12-09 relayout (Stone: 「照相撲猴版型重排＋馬戲團手繪零件」): the v3 console this game
+	// had was rejected three times as "Poor bet UI bar" on Hairpin Heat (12-03, 12-06) and Tunnel Teller (12-07);
+	// Sumo Monkey's full-width console passed (12-03) and Hairpin Heat v14 ported it. This is Hairpin v14's
+	// arrangement (mummyBarGeometry.ts header):
 	//
-	//   buy tile      174 x 172, yellow #ecc254, 6 black rim, 22 corner, left
-	//   console       x 200..1528 of a 1528-wide group, 142 tall, 40 off the floor,
-	//                 #172329 at 92%, 16 corner
-	//   menu          three 68 x 10 bars at x 264
-	//   balance       label (gold, 22) over value (white, 38) from x 324; the win
-	//                 amount appears beside it in gold while a win is showing
-	//   bet box       164 x 110 #111111, label / value / a level track under it
-	//   up / down     56-wide chevrons at x 1152, 28 above / below the centre
-	//   spin          r 96 white disc, 8 black rim, centre 1314 — overhangs the
-	//                 console top and bottom
-	//   auto / turbo  r 34 white discs stacked at x 1462
+	//   landscape  BUY BONUS sign | console: menu · BALANCE · WIN · − · BET · + · Spin · Auto Spin · Turbo
+	//   portrait   WIN / menu · auto · − · Spin · + · turbo · BUY BONUS sign / BALANCE · BET
 	//
-	// Uses uiTheme.customLayout (components-ui-pixi): the package hands this
-	// component the same snippets every built-in layout gets, and the shared
-	// behaviour pieces (ButtonBetProvider, cycleTurbo, createBetRepeat,
-	// markBetChanged) so the rules certification already settled — the
-	// insufficient-balance message, the stake-change cooldown, stopping an
-	// autoplay — are the package's, not re-derived here. Only the FACE is ours.
+	// Every figure stands on its own readout plate, caption over amount (house-rules D10 sizes). WIN is always
+	// there ($0.00 between wins); while a win shows its plate is drawn lit and the figure turns gold. − and + are
+	// round buttons either side of BET (the stake ladder's rules: dead at either end, in a round, in the free
+	// games); BET itself still opens the stake list (InlineBetMenu). Free spins: no buy sign, no − / +. Every
+	// texture, nine-slice margin and word colour comes from ONE table, game/barKit.ts (placeholders until the
+	// painted circus kit is drawn); hover and press swap a control's lit drawing in the same place at the same size.
 	//
+	// Kept from the v3 bar (house-rules D2 items 1-11, and the 12-07 fixes): the click-catcher mounted for good
+	// (item 1); turbo 2 shows two bolts (item 2); hover lights a control's own drawing and never greys it
+	// (item 3); Spin stays pressable when the balance is short so the player is told why (item 4); the menu's
+	// speaker is drawn and its panel opaque (item 5); the group stands on the SCREEN's floor (item 6); portrait
+	// pop-ups 1.6x (item 7); ∞ drawn (item 8); a replay keeps this bar with the replay card's six rows (item 11);
+	// touch circles of neighbouring buttons cut flat at the midline; Space does nothing while the menu is open;
+	// the button containers carry `bar:*` labels (the packaged-bar checks find the controls by them).
 	//
-	// Hypno Monkey (2026-11-09): bet bar v3, ported from Mummy Mayhem
-	// (apps/MummyMayhem木乃伊, origin/main f1f4992a) when Stone picked the
-	// connected console over v4's split pieces. The face is the template's;
-	// the changes, each marked "Hypno" where it is made: the click-catcher is
-	// mounted for good (the {#if} one was added above the bar and swallowed
-	// Spin and the autoplay panel), turbo 2 shows two gold bolts (the "2" was
-	// ink on the ink face), hover warms the white discs to pale gold instead of
-	// greying them, Spin stays pressable when the balance is short so the player
-	// is told why, the menu's speaker is drawn (no emoji) and its panel is
-	// opaque, and the bar tells the background where the props' row starts.
-	import { GraphicsPath, Matrix, CanvasTextMetrics, TextStyle } from 'pixi.js';
-	import { BUY_ICON } from '../../game/buyIcon';
+	// Uses uiTheme.customLayout (components-ui-pixi): the package hands this component the same snippets every
+	// built-in layout gets, and the shared behaviour pieces (ButtonBetProvider, cycleTurbo, createBetRepeat,
+	// markBetChanged), so the rules certification already settled are the package's. Only the FACE is ours.
+	import { CanvasTextMetrics, TextStyle, fontStringFromTextStyle, type Texture } from 'pixi.js';
+	import type { Graphics as PixiGraphics, FederatedPointerEvent } from 'pixi.js';
 	import { Tween } from 'svelte/motion';
 	import { MainContainer } from 'components-layout';
 	import { OnHotkey } from 'components-shared';
-	import { Container, Graphics, Rectangle, Text, Sprite,getContextApp } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics,FederatedPointerEvent } from 'pixi.js';
-	import {inlineBetAnchor} from '../../game/inlineBetAnchor.svelte';
+	import { Container, Graphics, Rectangle, Text, Sprite, getContextApp } from 'pixi-svelte';
 	import {
 		stateBet,
 		stateBetDerived,
@@ -68,67 +57,85 @@
 
 	import { getContext } from '../../game/context';
 	import { BAR_FONT } from '../../game/fonts';
+	import { BUY_ICON } from '../../game/buyIcon';
+	import { BOARD_SIZES } from '../../game/constants';
+	import { BAR_KIT, type KitDisc, type KitPlate } from '../../game/barKit';
+	import { twoLines } from '../../game/twoLines';
 	import { barFootprint } from '../../game/barFootprint.svelte';
-	import { barGroup, propsAnchor } from './mummyBarGeometry';
+	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
+	import BarSlice from './BarSlice.svelte';
+	import {
+		AUTO_ROUNDS,
+		barGroup,
+		consoleK,
+		fieldOf,
+		plateK,
+		propsAnchor,
+		type BarMode,
+		type Disc,
+		type Rect,
+	} from './mummyBarGeometry';
 
 	const props: LayoutUiProps = $props();
 	const context = getContext();
-	const pixiApp=getContextApp();
+	const pixiApp = getContextApp();
 
-	// ── palette (sampled from the capture) ─────────────────────────────────────
-	const GOLD = 0xecc254;
-	const INK = 0x0a0804;
-	const CONSOLE = 0x172329;
-	const BOX = 0x111111;
-	const WHITE = 0xffffff;
-	const POPUP = 0x2e2f32;
-	const CELL = 0x06070a;
+	// ── the kit's word / mark colours (game/barKit.ts) ──────────────────────────────────────────────────────
+	const C = BAR_KIT.colors;
 	// Nunito (static/fonts, OFL) — CJK labels fall through to the system's
 	const FONT = BAR_FONT;
 
-	// ── geometry ── tables and placement in ./mummyBarGeometry.ts (WIDE /
-	// PORTRAIT, barGroup), shared with game/stageLayout.ts and the props
-	const box = $derived(context.stateLayoutDerived.mainLayoutStandard());
-	const group = $derived(barGroup(context.stateLayoutDerived.canvasSizes(), box));
-	const portrait = $derived(group.portrait);
-	const G = $derived(group.G);
-	const s = $derived(group.s);
-	const gx = $derived(group.gx);
-	const gy = $derived(group.gy);
-
-	const BUY = $derived(G.BUY);
-	// Hypno: tell the background where its props' row stands (game/barFootprint)
-	$effect(() => {
-		const at = propsAnchor(context.stateLayoutDerived.canvasSizes(), box);
-		barFootprint.left = at.left;
-		barFootprint.ground = at.ground;
-	});
-	const PANEL = $derived(G.PANEL);
-	const MID = $derived(G.MID);
-	const MENU_X = $derived(G.MENU_X);
-	const BAL_X = $derived(G.BAL_X);
-	const BETBOX = $derived(G.BETBOX);
-	const CHEV_X = $derived(G.CHEV_X);
-	const SPIN = $derived(G.SPIN);
-	const SMALL_R = $derived(G.SMALL_R);
-	// touch targets reach past the drawn disc: ~44 CSS px on a phone either way
-	const HIT_R = $derived(SMALL_R + 18);
-
-	// ── state that decides how everything looks ───────────────────────────────
+	// ── state that decides what is drawn ──────────────────────────────────────────────────────────────────
 	const idle = $derived(context.stateXstateDerived.isIdle());
 	const autoRunning = $derived(stateBetDerived.hasAutoBetCounter());
-	// A replay the game has not taken over (the ReplayIntro card starts the round, there is no
-	// replay-again control) still shows THIS bar — menu, the replay card's six rows, Turbo — with
-	// every betting control gone (uiTheme.customLayoutOwnsReplay; Delft Tulips port 2026-12-04)
+	// A replay the game has not taken over (the ReplayIntro card starts the round, there is no replay-again
+	// control) still shows THIS bar — menu, the replay card's six rows, Turbo — with every betting control gone
+	// (uiTheme.customLayoutOwnsReplay; Delft Tulips port 2026-12-04)
 	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
 	const replay = $derived(stateReplay.enabled || bareReplay);
+	const replaySpin = $derived(replay && !bareReplay);
 	const activation = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
 	const hideBuy = $derived(uiTheme.buyBonusHideInFreeSpins && stateUi.freeSpinCounterShow);
 	const cannotAfford = $derived(!stateBetDerived.isBetCostAvailable());
 	const explains = $derived(stateConfig.explainInsufficientBalance);
+	// Engine [174] (Stake review of Delft Tulips, 2026-12-03: "all required information is clearly visible during
+	// the replay"): ReplayIntro.svelte publishes Mode / Base Bet / Cost Multiplier / Total Bet Cost / Payout
+	// Multiplier / Total Win in stateReplay.summary; while a replay is on screen they take the plates' place.
+	const replaySummary = $derived(replay ? stateReplay.summary : []);
+	const hasSummary = $derived(replaySummary.length > 0);
+	const mode: BarMode = $derived(hasSummary ? 'replay' : stateUi.freeSpinCounterShow || replay ? 'fg' : 'base');
+
+	// ── where the group stands (mummyBarGeometry.ts, shared with game/stageLayout.ts and the props row) ──────
+	const box = $derived(context.stateLayoutDerived.mainLayoutStandard());
+	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const group = $derived(barGroup(canvas, box, mode, replaySpin));
+	const portrait = $derived(group.portrait);
+	// the layout's plates, re-shared when a long amount needs it (plateFit, Engine [219])
+	const G = $derived.by(() => plateFit.G);
+	const s = $derived(group.s);
+	const gx = $derived(group.gx);
+	const gy = $derived(group.gy);
+	const PANEL = $derived(G.PANEL);
+	const SPIN = $derived(G.SPIN);
+	const BUY = $derived(G.BUY);
+	const CAP = $derived(G.CAPTION);
+	const AMT = $derived(G.AMOUNT);
+	const showBuy = $derived(mode === 'base' && !hideBuy && !replay);
+	const showSteppers = $derived(mode === 'base' && !replay);
+	const showPlates = $derived(mode !== 'replay');
+
+	// Hypno: tell the background where its props' row stands (game/barFootprint), from the same numbers
+	// stageLayout uses: the row sized off the pre-bar figure height (Background.svelte draws it so)
+	$effect(() => {
+		const base = context.stateGameDerived.boardLayoutBase();
+		const figure = BOARD_SIZES.height * 0.98 * base.scale * context.stateLayoutDerived.mainLayout().scale;
+		const at = propsAnchor(canvas, box, figure);
+		barFootprint.left = at.left;
+		barFootprint.ground = at.ground;
+	});
 
 	let autoPanel = $state(false);
-	// both pop-ups fade in over ~70 ms (the capture: three frames at 50 fps)
+	// both pop-ups fade in over ~70 ms
 	let panelFade = $state(1);
 	const fadeIn = () => {
 		panelFade = 0;
@@ -139,33 +146,85 @@
 		};
 		requestAnimationFrame(tick);
 	};
-	// the run's size, for the pill under the count while autoplay runs
+	// the run's size, for the line under the count while autoplay runs
 	let autoRunSize = $state('');
 	let hover = $state<string | null>(null);
 	// the control under a finger or a held mouse button: drawn a step smaller
 	let pressed = $state<string | null>(null);
 	const down = (k: string) => () => (pressed = k);
 	const up = () => (pressed = null);
-	// The reference never scales a control on hover or press — every feedback is
-	// a colour or a state change (50 fps frame study of the capture, 2026-11-07).
-	// Kept as a function so every control stays wired the same way.
-	const look = (_k: string, _dis = false) => 1;
-	// small round buttons: white idle, light grey under the cursor, a dark flash
-	// for the ~0.1 s the press is held, then whatever state the press set
-	const SMALL_IDLE = 0xffffff;
-	// Hypno: the template's 0xe4e4e4 greyed the white disc under the cursor; the
-	// house rule is that hover lights a control in the game's own colour and
-	// never greys it, so the disc warms to a pale gold instead.
-	const SMALL_HOVER = 0xf8e3a3;
-	const SMALL_PRESS = 0x4a4a4a;
-	const SMALL_PRESS_ICON = 0x6b6233;
-	const SPIN_GREY = 0x6f6f6f;
 	const over = (k: string) => (e: { pointerType?: string }) => {
 		if (e.pointerType !== 'touch') hover = k;
 	};
 	const out = () => (hover = null);
 
-	// ── readouts ───────────────────────────────────────────────────────────────
+	// ── words ──────────────────────────────────────────────────────────────────────────────────────────────
+	const text = (size: number, fill: number, weight = '800') => ({
+		fontFamily: FONT,
+		fontWeight: weight as '800',
+		fontSize: size,
+		fill,
+	});
+
+	// ── ink metrics: the plates centre their words' INK, not pixi's line boxes (Hairpin v14) ──────────────
+	// Measured with the face's own metrics (canvas measureText: actual ascent / descent / width) and pixi's font
+	// ascent (where pixi puts the baseline in a Text), so a caption and its figure sit as one block in the middle
+	// of the plate's field whatever the language.
+	let fontsTick = $state(0);
+	$effect(() => {
+		if (typeof document !== 'undefined') void document.fonts?.ready.then(() => fontsTick++);
+	});
+	const measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+	type Ink = { w: number; asc: number; desc: number; fontAsc: number };
+	const inkOf = (str: string, size: number, weight = '800'): Ink => {
+		void fontsTick;
+		const font = fontStringFromTextStyle(new TextStyle(text(size, 0, weight)));
+		const fontAsc = CanvasTextMetrics.measureFont(font).ascent;
+		if (!measureCtx) return { w: str.length * size * 0.55, asc: size * 0.7, desc: 0, fontAsc };
+		measureCtx.font = font;
+		const m = measureCtx.measureText(str);
+		return { w: m.width, asc: m.actualBoundingBoxAscent, desc: Math.max(0, m.actualBoundingBoxDescent), fontAsc };
+	};
+	// every figure is centred on its digits' ink (a comma's tail and the dollar sign's overshoot hang into the field's margin),
+	// so the block does not move when a count-up gains a comma
+	const REF_AMOUNT = '0';
+	type PlateText = { cx: number; capBase: number; amtBase: number; cs: number; as: number; capTop: number; amtTop: number };
+	/**
+	 * A caption over a figure inside a plate's text field `f`: both as large as `capSize` / `amtSize` allow, each
+	 * shrunk on its own to the field's width (a long figure never runs onto the frame: Engine [219]), the pair
+	 * shrunk together to the field's height, the ink block centred in the field.
+	 */
+	const plateText = (f: Rect, cap: string, amt: string, capSize: number, amtSize: number, maxAs = 1): PlateText => {
+		const c = inkOf(cap, capSize, '700');
+		const a = inkOf(amt, amtSize);
+		const ref = inkOf(REF_AMOUNT, amtSize);
+		const gap = amtSize * 0.14;
+		const v = Math.min(1, f.h / Math.max(1, c.asc + c.desc + gap + ref.asc));
+		const room = f.w - amtSize * 0.2;
+		const cs = Math.min(v, room / Math.max(1, c.w));
+		const as = Math.min(v, maxAs, room / Math.max(1, a.w));
+		const g = gap * Math.min(cs, as);
+		const total = (c.asc + c.desc) * cs + g + (ref.asc + ref.desc) * as;
+		const top = f.y + f.h / 2 - total / 2;
+		const capBase = top + c.asc * cs;
+		const amtBase = capBase + c.desc * cs + g + ref.asc * as;
+		return { cx: f.x + f.w / 2, capBase, amtBase, cs, as, capTop: -c.fontAsc, amtTop: -a.fontAsc };
+	};
+
+	// ── the kit's drawings, sized from their own textures ──────────────────────────────────────────────────
+	/** a disc drawing (round button, Spin) of radius `r`: the texture -> bar scale, its size and centre offset */
+	const discArt = (e: KitDisc, r: number) => {
+		const k = (2 * r) / Math.max(1, e.size[0] - e.pad.l - e.pad.r);
+		return { k, w: e.size[0] * k, h: e.size[1] * k, ox: ((e.pad.l - e.pad.r) / 2) * -k, oy: ((e.pad.t - e.pad.b) / 2) * -k, face: (e.face * e.size[0] * k) / 2 };
+	};
+	const PLATE = BAR_KIT.plate as KitPlate;
+	const PLATE_LIT = BAR_KIT.plateLit as KitPlate;
+	const PLATE_K = $derived(plateK(PLATE, G.BAL.h));
+	const SUM_K = $derived(plateK(PLATE, G.SUM.h));
+	const CONSOLE_K = consoleK();
+	const plateField = (r: Rect): Rect => fieldOf({ x: 0, y: 0, w: r.w, h: r.h }, PLATE, PLATE_K);
+
+	// ── readouts ───────────────────────────────────────────────────────────────────────────────────────────
 	const balanceTween = new Tween(stateBet.balanceAmount);
 	$effect(() => {
 		balanceTween.set(stateBet.balanceAmount);
@@ -175,34 +234,79 @@
 		winTween.set(stateBet.winBookEventAmount);
 	});
 	const balanceText = $derived(numberToCurrencyString(balanceTween.current));
-	const winText = $derived(
-		bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount),
-	);
 	const showWin = $derived(stateBet.winBookEventAmount > 0);
-	let balanceWidth = $state(150);
-	let balanceLabelWidth = $state(0);
-	let winWidth = $state(0);
-	// WIN starts past the wider of BALANCE's caption and its amount: with a dash
-	// for the amount (replay) the template's WIN sat on the caption (fixed in
-	// Pickle Panic's copy first, 2026-11-10)
-	const winX = $derived(Math.max(balanceWidth, balanceLabelWidth) + 26);
-	// Certification has sent back "labels overlapping on large amounts" before: a
-	// nine-figure Gold Coin balance plus a win can outgrow the span up to the bet
-	// box, so both shrink together when they would.
-	const readoutRoom = $derived(BETBOX.x - 28 - BAL_X);
-	const readoutScale = $derived(
-		Math.min(1, readoutRoom / Math.max(1, stateBet.winBookEventAmount > 0 ? winX + winWidth : Math.max(balanceWidth, balanceLabelWidth))),
-	);
+	// house-rules D10: WIN is always on the bar, at 0 between wins (four decimals for a win, decided once from its final amount)
+	const winText = $derived(showWin ? bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount) : numberToCurrencyString(0));
+	const winFinalText = $derived(showWin ? bookEventAmountToCountUpString(stateBet.winBookEventAmount, stateBet.winBookEventAmount) : numberToCurrencyString(0));
+	const betText = $derived(numberToCurrencyString(stateBetDerived.betCost()));
 
-	// bet level track: where the stake sits on the server's ladder
-	const options = $derived([...stateConfig.betAmountOptions].sort((a, b) => a - b));
-	const levelFrac = $derived.by(() => {
-		if (options.length < 2) return 1;
-		const i = Math.max(0, options.findIndex((o) => o >= stateBet.betAmount));
-		return (i + 1) / options.length;
+	// ── long amounts (Engine [219]: MX$399,400,000.00 balances, MX$1,000,000.00 bets; Hairpin v14) ──────────
+	// The three figures shrink TOGETHER, never one alone: when a figure does not fit its plate at full size the
+	// plates' combined width is shared out by what each figure needs (landscape: BALANCE, WIN, BET; portrait:
+	// BALANCE and BET share their row, WIN may widen up to the bar's width), and if even that is not enough all
+	// three are drawn at one scale (`k`). The − button slides with BET; + and Spin never move. WIN is sized for
+	// the win's FINAL figure, so a count-up does not re-share the plates every frame.
+	const share = (D: number[], nat: number[], fixed: number) => {
+		const need = nat.map((w) => fixed + w);
+		if (need.every((n, i) => n <= D[i])) return { w: D, k: 1, same: true };
+		const T = D.reduce((a, b) => a + b, 0);
+		if (need.reduce((a, b) => a + b, 0) <= T) {
+			const extra = need.reduce((a, n, i) => a + Math.max(0, n - D[i]), 0);
+			const spare = need.reduce((a, n, i) => a + Math.max(0, D[i] - n), 0);
+			return { w: D.map((d, i) => (need[i] > d ? need[i] : d - ((d - need[i]) * extra) / Math.max(1e-6, spare))), k: 1, same: false };
+		}
+		const k = Math.max(0.05, (T - fixed * D.length) / Math.max(1, nat.reduce((a, b) => a + b, 0)));
+		return { w: nat.map((w) => fixed + w * k), k, same: false };
+	};
+	const plateFit = $derived.by(() => {
+		const G0 = group.G;
+		if (G0.mode === 'replay' || replay) return { G: G0, k: 1 };
+		const k0 = plateK(PLATE, G0.BAL.h);
+		// a plate's width beyond its figure: the frame either side of the field, and plateText's air (0.2 x AMT)
+		const fixed = (PLATE.field.l - PLATE.pad.l + PLATE.field.r - PLATE.pad.r) * k0 + G0.AMOUNT * 0.2;
+		const nat = (str: string) => inkOf(str, G0.AMOUNT).w;
+		const wB = nat(balanceText);
+		const wW = nat(winFinalText);
+		const wT = nat(betText);
+		if (!G0.portrait) {
+			const r = share([G0.BAL.w, G0.WIN.w, G0.BET.w], [wB, wW, wT], fixed);
+			if (r.same) return { G: G0, k: 1 };
+			const [b, w, t] = r.w;
+			const gapBW = G0.WIN.x - (G0.BAL.x + G0.BAL.w);
+			const d1 = b + w - G0.BAL.w - G0.WIN.w;
+			return {
+				G: {
+					...G0,
+					BAL: { ...G0.BAL, w: b },
+					WIN: { ...G0.WIN, x: G0.BAL.x + b + gapBW, w },
+					MINUS: { ...G0.MINUS, x: G0.MINUS.x + d1 },
+					BET: { ...G0.BET, x: G0.BET.x + d1, w: t },
+				},
+				k: r.k,
+			};
+		}
+		const row = share([G0.BAL.w, G0.BET.w], [wB, wT], fixed);
+		const winW = Math.min(G0.W, Math.max(G0.WIN.w, fixed + wW));
+		const kW = Math.min(1, (winW - fixed) / Math.max(1, wW));
+		if (row.same && winW === G0.WIN.w) return { G: G0, k: 1 };
+		const gap = G0.BET.x - (G0.BAL.x + G0.BAL.w);
+		const [b, t] = row.w;
+		return {
+			G: {
+				...G0,
+				BAL: { ...G0.BAL, w: b },
+				BET: { ...G0.BET, x: G0.BAL.x + b + gap, w: t },
+				WIN: { ...G0.WIN, x: G0.W / 2 - winW / 2, w: winW },
+			},
+			k: Math.min(row.k, kW),
+		};
 	});
+	const balText = $derived(plateText(plateField(G.BAL), i18nDerived.balance(), replay ? '—' : balanceText, CAP, AMT, plateFit.k));
+	const winPlateText = $derived(plateText(plateField(G.WIN), i18nDerived.win(), winText, CAP, AMT, plateFit.k));
+	const betPlateText = $derived(plateText(plateField(G.BET), i18nDerived.betAmount(), betText, CAP, AMT, plateFit.k));
 
-	// ── stake up / down (ButtonIncrease / ButtonDecrease's rules) ──────────────
+	// ── stake − / + (ButtonIncrease / ButtonDecrease's rules) ──────────────────────────────────────────────
+	const options = $derived([...stateConfig.betAmountOptions].sort((a, b) => a - b));
 	const biggest = $derived(options.length ? options[options.length - 1] : stateConfig.maxBet);
 	const smallest = $derived(options.length ? options[0] : stateConfig.minBet);
 	const canStep = $derived(options.length > 0 || stateConfig.stepBet > 0);
@@ -225,47 +329,95 @@
 	const upRepeat = createBetRepeat(() => (upDisabled ? upRepeat.stop() : step(1)));
 	const downRepeat = createBetRepeat(() => (downDisabled ? downRepeat.stop() : step(-1)));
 	const steppers = $derived([
-		{ dir: 1 as const, y: MID - 28, dis: upDisabled, rep: upRepeat, k: 'up' },
-		{ dir: -1 as const, y: MID + 28, dis: downDisabled, rep: downRepeat, k: 'down' },
+		{ dir: -1 as const, d: G.MINUS, dis: downDisabled, rep: downRepeat, k: 'minus' },
+		{ dir: 1 as const, d: G.PLUS, dis: upDisabled, rep: upRepeat, k: 'plus' },
 	]);
 
-	// While the feature-buy menu is open the console fades out over ~0.12 s and
-	// the menu's own bet pill (BuyMenuBetPill) takes over, as the reference does.
+	// While the feature-buy menu is open the bar fades out over ~0.12 s and the menu's own bet pill
+	// (BuyMenuBetPill) takes over, as the reference does.
 	const buyMenuOpen = $derived(stateModal.modal?.name === 'buyBonus');
 	const barFade = new Tween(1, { duration: 120 });
 	$effect(() => {
 		barFade.set(buyMenuOpen ? 0 : 1);
 	});
 
-	let betValueWidth = $state(100);
-	const betValueScale = $derived(Math.min(1, (BETBOX.w - 18) / Math.max(1, betValueWidth)));
-
-	const openBetMenu = (event:FederatedPointerEvent) => {
+	const betLit = $derived(idle && !replay && (hover === 'bet' || pressed === 'bet'));
+	// the stake list opens as a DOM panel beside the BET plate (ui/InlineBetMenu.svelte)
+	const openBetMenu = (event: FederatedPointerEvent) => {
 		if (!idle || replay) return;
-		autoPanel=false;
-		stateUi.menuOpen=false;
-		const target=event.currentTarget;
-		inlineBetAnchor.measure=()=>{const bounds=target.getBounds(),app=pixiApp.stateApp.pixiApplication!,canvas=app.canvas.getBoundingClientRect(),sx=canvas.width/app.screen.width,sy=canvas.height/app.screen.height;return{left:canvas.left+bounds.x*sx,top:canvas.top+bounds.y*sy,width:bounds.width*sx,height:bounds.height*sy};};
+		autoPanel = false;
+		stateUi.menuOpen = false;
+		const target = event.currentTarget;
+		inlineBetAnchor.measure = () => {
+			const bounds = target.getBounds();
+			const app = pixiApp.stateApp.pixiApplication!;
+			const rect = app.canvas.getBoundingClientRect();
+			const sx = rect.width / app.screen.width;
+			const sy = rect.height / app.screen.height;
+			return { left: rect.left + bounds.x * sx, top: rect.top + bounds.y * sy, width: bounds.width * sx, height: bounds.height * sy };
+		};
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		stateModal.modal = { name: 'betAmountMenu' };
 	};
 
-	// ── buy tile (ButtonBuyBonus's rules) ──────────────────────────────────────
-	// the tile's face colour, which the glyph's cut-outs also take
-	const buyTileFill = $derived(activation ? 0xc99b2e : GOLD);
-	const buyDisabled = $derived(!idle);
+	// ── the BUY BONUS sign (ButtonBuyBonus's rules) ─────────────────────────────────────────────────────────
+	// what the region switches off (authenticate's jurisdiction block): the control stays, dimmed, and does nothing
+	const region = $derived(stateConfig.jurisdiction);
+	const buyDisabled = $derived(!idle || region.disabledBuyFeature);
 	const pressBuy = () => {
 		if (buyDisabled) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		if (activation) stateBet.activeBetModeKey = 'BASE';
 		else stateModal.modal = { name: 'buyBonus' };
 	};
+	const buyLit = $derived(!buyDisabled && (hover === 'buy' || pressed === 'buy'));
+	/** the sign drawn into BUY (its opaque shape fills the box), relative to BUY's centre */
+	const buyArt = $derived.by(() => {
+		const e = BAR_KIT.buy;
+		const k = BUY.w / Math.max(1, e.size[0] - e.pad.l - e.pad.r);
+		const x0 = -BUY.w / 2 - e.pad.l * k;
+		const y0 = -BUY.h / 2 - e.pad.t * k;
+		return { k, w: e.size[0] * k, h: e.size[1] * k, cx: x0 + (e.size[0] * k) / 2, cy: y0 + (e.size[1] * k) / 2, x0, y0 };
+	});
+	// BUY BONUS (social: the shared i18n's own word) in the player's language, on the kit's label band: two lines
+	// (twoLines: BUY / BONUS; a label without a space breaks between words), the ink block centred in the band,
+	// each line centred on its own, as large as the band lets it
+	const buyLabel = $derived.by(() => {
+		const e = BAR_KIT.buy;
+		const L = e.label;
+		const band = {
+			x: buyArt.x0 + L.x * buyArt.w + (L.w * buyArt.w) / 2,
+			y: buyArt.y0 + L.y * buyArt.h + (L.h * buyArt.h) / 2,
+			w: L.w * buyArt.w,
+			h: L.h * buyArt.h,
+		};
+		const raw = i18nDerived.buyBonus();
+		const parts = e.lines > 1 ? twoLines(raw) : [raw];
+		const size = 40;
+		const gap = size * 0.18;
+		const ms = parts.map((p) => ({ str: p, m: inkOf(p, size) }));
+		const inkH = ms.reduce((a, { m }) => a + m.asc + m.desc, 0) + gap * (ms.length - 1);
+		const inkW = Math.max(1, ...ms.map(({ m }) => m.w));
+		const sc = Math.min((band.h * (ms.length > 1 ? 0.9 : 0.7)) / Math.max(1, inkH), (band.w * 0.92) / inkW);
+		let y = band.y - (inkH * sc) / 2;
+		const lines = ms.map(({ str, m }) => {
+			const base = y + m.asc * sc;
+			y = base + (m.desc + gap) * sc;
+			return { str, base, top: -m.fontAsc };
+		});
+		return { size, sc, lines, band };
+	});
+	/** the theme glyph above the band, when the kit's sign has room for it (barKit buy.drawsIcon) */
+	const buyIcon = $derived.by(() => {
+		const top = buyArt.y0 + buyArt.h * 0.12;
+		const bottom = buyLabel.band.y - buyLabel.band.h / 2;
+		const size = Math.max(1, Math.min((bottom - top) * 0.95, buyArt.w * 0.55));
+		return { y: (top + bottom) / 2, size };
+	});
 
-	// ── autoplay: an inline rounds panel, started from the spin button ────────
-	const AUTO_OPTIONS: AutoSpinsText[] = ['∞', '10', '25', '50', '100', '250', '500', '1000'].filter(
-		(o) => o in AUTO_SPINS_TEXT_OPTION_MAP,
-	) as AutoSpinsText[];
-	const autoDisabled = $derived(stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
+	// ── autoplay: an inline rounds panel, started from the spin button ───────────────────────────────────────
+	const AUTO_OPTIONS: AutoSpinsText[] = [...AUTO_ROUNDS].filter((o) => o in AUTO_SPINS_TEXT_OPTION_MAP) as AutoSpinsText[];
+	const autoDisabled = $derived(region.disabledAutoplay || stateBet.isSpaceHold || (!idle && !autoRunning) || (cannotAfford && !explains));
 	const pressAuto = () => {
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		if (autoRunning) {
@@ -273,7 +425,7 @@
 			return;
 		}
 		if (autoDisabled) return;
-		stateUi.menuOpen=false;
+		stateUi.menuOpen = false;
 		autoPanel = !autoPanel;
 		if (autoPanel) fadeIn();
 	};
@@ -282,15 +434,15 @@
 		stateUi.autoSpinsText = o;
 	};
 	const startAuto = () => {
-		if(!idle||replay||autoDisabled)return;
+		if (!idle || replay || autoDisabled) return;
 		if (cannotAfford && explains) {
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
 			return;
 		}
 		stateBet.autoSpinsCounter = AUTO_SPINS_TEXT_OPTION_MAP[stateUi.autoSpinsText];
 		autoRunSize = stateUi.autoSpinsText === '∞' ? '∞' : `+${stateUi.autoSpinsText}`;
-		// Rounds only, as in the reference: no loss or single-win limit (decided
-		// 2026-11-07). Set explicitly so nothing left over can cap a run.
+		// Rounds only, as in the reference: no loss or single-win limit (decided 2026-11-07). Set explicitly so
+		// nothing left over can cap a run.
 		stateBet.autoSpinsLossLimitAmount = Infinity;
 		stateBet.autoSpinsSingleWinLimitAmount = Infinity;
 		if (stateBetDerived.activeBetMode().type === 'buy') stateBet.activeBetModeKey = 'BASE';
@@ -301,20 +453,22 @@
 		if (!idle) autoPanel = false;
 	});
 
-	// ── turbo (ButtonTurbo's rules) ────────────────────────────────────────────
+	// ── turbo (ButtonTurbo's rules: cycleTurbo through the theme's tiers) ──────────────────────────────────
 	const turbo2 = $derived(stateBet.isTurbo && uiTheme.turboTiers > 1 && stateBet.turboLevel > 1);
-	const boltColor = $derived(pressed === 'turbo' ? SMALL_PRESS_ICON : stateBet.isTurbo ? GOLD : INK);
 	const pressTurbo = () => {
-		if (stateBet.isSpaceHold) return;
+		if (stateBet.isSpaceHold || region.disabledTurbo) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		cycleTurbo();
 	};
+	// pressing Spin while the reels run plays the rest of the round at turbo speed
 	context.eventEmitter.subscribeOnMount({
 		stopButtonClick: () => stateBetDerived.updateIsTurbo(true, { persistent: false }),
 		stopButtonEnable: () => stateBetDerived.updateIsTurbo(false, { persistent: false }),
 	});
+	// a replay's turbo stands in Auto Spin's slot (landscape); portrait's replay layout closes it up beside Spin
+	const TURBO = $derived(G.TURBO);
 
-	// ── menu ───────────────────────────────────────────────────────────────────
+	// ── menu ───────────────────────────────────────────────────────────────────────────────────────────────
 	const pressMenu = () => {
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		stateUi.menuOpen = !stateUi.menuOpen;
@@ -326,13 +480,28 @@
 		stateUi.menuOpen = false;
 		stateModal.modal = { name };
 	};
-	// on a phone held upright the template's pop-ups came out ~175px wide with
-	// ~20px rows, under a thumb's reach: there they are drawn 1.6x, still rising
-	// from the console (menu) and over the controls row (autoplay) — 2026-11-10
+
+	// ── the two pop-ups (menu, autoplay rounds): opaque panels in the kit's colours ─────────────────────────
+	// On a phone held upright the pop-ups came out ~175 px wide (D2 item 7): there they are drawn 1.6x, still
+	// rising from the bar.
 	const POP = $derived(portrait ? 1.6 : 1);
-	const MENU = $derived({ x: G.MENU_X0, w: 380, row: 70 });
+	/** where both pop-ups rise from: the console's top, or (portrait) the bar's top */
+	const riseY = $derived(PANEL ? PANEL.y : G.TOP);
+	const MENU = { w: 380, row: 70 };
 	const MENU_ROWS = 5;
-	const menuTop = $derived(PANEL.y - 16 - (MENU.row * MENU_ROWS + 24) * POP);
+	const menuTop = $derived(riseY - 16 - (MENU.row * MENU_ROWS + 24) * POP);
+	const AUTO_P = { w: 488, h: 288 };
+	// the pop-ups' painted kit (12-09): the frame stands POP_RIM out round a panel's box, its 90 px corner slice drawn
+	// at POP_K; the tiles' and START's rims at about 10 / 14 units
+	const POP_RIM = 22;
+	const POP_K = 0.42;
+	const TILE_K = 0.45;
+	const CTA_K = 0.4;
+	const autoAt = $derived(
+		portrait
+			? { x: G.W / 2 - (AUTO_P.w * POP) / 2, y: riseY - 16 - AUTO_P.h * POP }
+			: { x: (PANEL ? PANEL.x + PANEL.w : G.W) - AUTO_P.w, y: riseY - 16 - AUTO_P.h },
+	);
 	// volume sliders: drag along the track, 0..100
 	let dragging = $state<'sfx' | 'music' | null>(null);
 	const SLIDER = { x0: 96, x1: 340 };
@@ -341,9 +510,9 @@
 		{ k: 'music' as const, glyph: '♪', value: stateSound.volumeValueMusic },
 	]);
 	const menuRows = $derived([
-		{ k: 'gameRules' as const, label: i18nDerived.info(), glyph: 'i' },
-		{ k: 'payTable' as const, label: i18nDerived.payTable(), glyph: '≡' },
-		{ k: 'settings' as const, label: i18nDerived.settings(), glyph: '⚙' },
+		{ k: 'gameRules' as const, label: i18nDerived.info(), glyph: 'i', icon: BAR_KIT.icons.info },
+		{ k: 'payTable' as const, label: i18nDerived.payTable(), glyph: '≡', icon: BAR_KIT.icons.paytable },
+		{ k: 'settings' as const, label: i18nDerived.settings(), glyph: '⚙', icon: BAR_KIT.icons.settings },
 	]);
 	const setVolume = (which: 'sfx' | 'music', localX: number) => {
 		const v = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
@@ -351,9 +520,8 @@
 		else stateSound.volumeValueMusic = v;
 	};
 
-	// ── spin icon rotation: turns while the reels run, rests upright after ────
+	// ── spin icon rotation: turns while the reels run, rests upright after ──────────────────────────────────
 	let spinAngle = $state(0);
-	// the reels run whenever the machine is not idle (ButtonBetProvider's stop_* keys)
 	const spinning = $derived(!idle);
 	$effect(() => {
 		const id = setInterval(() => {
@@ -366,69 +534,65 @@
 		return () => clearInterval(id);
 	});
 
-	// ── drawing helpers ────────────────────────────────────────────────────────
-	const text = (size: number, fill: number, weight = '800') => ({
-		fontFamily: FONT,
-		fontWeight: weight as '800',
-		fontSize: size,
-		fill,
-	});
-	// widths measured from the string and its style (a Text's onresize reports the previous,
-	// scaled width — Delft self-check 2026-11-17)
-	const measure = (str: string, style: ReturnType<typeof text>) =>
-		typeof document === 'undefined' ? 0 : CanvasTextMetrics.measureText(str, new TextStyle(style)).width;
-
-	// ── replay: the card's six rows stay on the bar ──────────────────────────
-	// Stake review of Delft Tulips, 2026-12-03: "all required information is
-	// clearly visible during the replay". ReplayIntro.svelte publishes Mode / Base
-	// Bet / Cost Multiplier / Total Bet Cost / Payout Multiplier / Total Win in
-	// stateReplay.summary; while a replay is on screen they take the span of
-	// balance + bet box as a 3×2 grid (Wild Alchemy's bar does the same; 3×2 at
-	// every size keeps the type readable on Popout S too). Ported 2026-12-04.
-	const replaySummary = $derived(replay ? stateReplay.summary : []);
-	const hasSummary = $derived(replaySummary.length > 0);
-	const SUM_X0 = $derived(BAL_X);
-	const SUM_X1 = $derived(CHEV_X + 48);
+	// ── replay: the card's six rows on one plate, a 3 x 2 grid at every size ───────────────────────────────
+	// column by column, so each column reads as a pair: mode / base bet, cost multiplier / total cost, payout
+	// multiplier / total win (Wild Alchemy's bar does the same; 3 x 2 keeps the type readable on Popout S too)
+	const sumField = $derived(fieldOf(G.SUM, PLATE, SUM_K));
 	const SUM_COLS = 3;
 	const sumRows = $derived(Math.max(1, Math.ceil(replaySummary.length / SUM_COLS)));
-	const sumCellW = $derived((SUM_X1 - SUM_X0) / SUM_COLS);
-	const SUM_WIN = 0x4fd88a;
-	const sumCaptionStyle = $derived(text(21, GOLD, '700'));
-	const sumValueStyle = (tone?: 'win') => text(31, tone === 'win' ? SUM_WIN : WHITE);
-	// one caption size for the whole grid: the one the longest caption needs
+	const sumCellW = $derived(sumField.w / SUM_COLS);
+	const sumPitch = $derived(sumField.h / sumRows);
+	// caption + value as large as a row's pitch allows (caption 0.4 of it, value 0.56)
+	const SUM_CAP = $derived(Math.min(portrait ? 34 : 24, sumPitch * 0.4));
+	const SUM_VAL = $derived(Math.min(portrait ? 46 : 32, sumPitch * 0.56));
 	const sumCaptionScale = $derived(
-		Math.min(1, ...replaySummary.map((row) => (sumCellW - 18) / Math.max(1, measure(row.label, sumCaptionStyle)))),
+		Math.min(1, ...replaySummary.map((row) => (sumCellW - 18) / Math.max(1, inkOf(row.label, SUM_CAP, '700').w))),
 	);
-	const sumValueScale = (value: string, tone?: 'win') =>
-		Math.min(1, (sumCellW - 18) / Math.max(1, measure(value, sumValueStyle(tone))));
+	const sumValueScale = (value: string) => Math.min(1, (sumCellW - 18) / Math.max(1, inkOf(value, SUM_VAL).w));
 	const sumCell = (i: number) => {
-		// column by column, so each column reads as a pair: mode / base bet, cost
-		// multiplier / total cost, payout multiplier / total win
 		const col = Math.floor(i / sumRows);
 		const row = i % sumRows;
-		// as large as the panel allows (balance + bet box are hidden): Popout S
-		// (400×225) still has to read it
-		const cy = MID + (row - (sumRows - 1) / 2) * 62;
-		return { x: SUM_X0 + sumCellW * (col + 0.5), captionY: cy - 16, valueY: cy + 13 };
+		const cy = sumField.y + sumPitch * (row + 0.5);
+		return { x: sumField.x + sumCellW * (col + 0.5), captionY: cy - sumPitch * 0.21, valueY: cy + sumPitch * 0.19 };
 	};
 
-	// ── icons, redrawn off the reference at 5-8x zoom (2026-11-07) ────────────
-
-	// A chevron at a right angle with round caps: the reference's arms meet at
-	// ~90°, not the shallow 55° first drawn.
-	const drawChevron = (g: PixiGraphics, up: boolean, color: number) => {
+	// ── touch circles: a little past the drawn disc, cut flat halfway to a neighbour ─────────────────────────
+	// (self-check 12-07 [193], found on Starboard Sweetheart's bar: two whole touch discs overlapped and the later
+	// one took the other's rim.) Every neighbour in the control row — round button, Spin or plate — cuts a round
+	// button's circle at the middle of the gap between their drawings.
+	const HIT_EXTRA = 18;
+	type Cut = { l?: number; r?: number };
+	const cutsFor = (d: Disc): Cut => {
+		const discs = [G.MENU, G.AUTO, TURBO, SPIN, ...(showSteppers ? [G.MINUS, G.PLUS] : [])].filter((o) => o !== d && Math.abs(o.y - d.y) < 1);
+		const rects = [...(showPlates ? [G.BAL, G.WIN, G.BET] : [G.SUM]), ...(showBuy ? [BUY] : [])].filter((q) => q.y < d.y && q.y + q.h > d.y);
+		const reach = d.r + HIT_EXTRA;
+		const cut: Cut = {};
+		const side = (dx: number, edgeGap: number) => {
+			const c = d.r + edgeGap / 2;
+			if (c >= reach) return;
+			if (dx > 0) cut.r = Math.min(cut.r ?? reach, c);
+			else cut.l = Math.min(cut.l ?? reach, c);
+		};
+		for (const o of discs) side(o.x - d.x, Math.abs(o.x - d.x) - d.r - o.r);
+		for (const q of rects) {
+			if (q.x >= d.x) side(1, q.x - (d.x + d.r));
+			else if (q.x + q.w <= d.x) side(-1, d.x - d.r - (q.x + q.w));
+		}
+		return cut;
+	};
+	const hitDisc = (g: PixiGraphics, r: number, c: Cut = {}) => {
 		g.clear();
-		const w = 22;
-		const h = 20 * (up ? -1 : 1);
-		g.moveTo(-w, -h / 2);
-		g.lineTo(0, h / 2);
-		g.lineTo(w, -h / 2);
-		g.stroke({ width: 11, color, cap: 'round', join: 'round' });
+		const pts: number[] = [];
+		for (let i = 0; i < 48; i++) {
+			const a = (i / 48) * Math.PI * 2;
+			pts.push(Math.max(-(c.l ?? r), Math.min(c.r ?? r, Math.cos(a) * r)), Math.sin(a) * r);
+		}
+		g.poly(pts).fill({ color: 0x000000, alpha: 0.001 });
 	};
 
-	// One arrow of the refresh mark: a crescent that is a hairline at its tail and
-	// thickens towards a broad triangular head. Angles in radians, screen
-	// convention (y down); a0 -> a1 runs anticlockwise on screen (a1 < a0).
+	// ── vector icons: the placeholders until the kit's painted icons are in (BAR_KIT.icons null) ─────────────
+	// One arrow of the refresh mark: a crescent that is a hairline at its tail and thickens towards a broad
+	// triangular head. Angles in radians, y down; a0 -> a1 runs anticlockwise on screen (a1 < a0).
 	const crescent = (g: PixiGraphics, r: number, a0: number, a1: number, wMax: number, color: number) => {
 		const N = 28;
 		const outer: number[] = [];
@@ -436,7 +600,6 @@
 		for (let i = 0; i <= N; i++) {
 			const k = i / N;
 			const a = a0 + (a1 - a0) * k;
-			// tail -> head: 7% of the max at the tail, full width at the head
 			const w = wMax * (0.07 + 0.93 * Math.pow(k, 0.6));
 			outer.push(Math.cos(a) * (r + w / 2), Math.sin(a) * (r + w / 2));
 			inner.unshift(Math.sin(a) * (r - w / 2));
@@ -444,8 +607,6 @@
 		}
 		g.poly([...outer, ...inner]);
 		g.fill({ color });
-		// head: a wide triangle whose base straddles the arc at a1 and whose tip
-		// runs on along the circle
 		const span = wMax * 0.92;
 		const tipA = a1 - (wMax * 1.45) / r;
 		g.poly([
@@ -455,11 +616,7 @@
 		]);
 		g.fill({ color });
 	};
-
-	// The refresh mark: two anticlockwise crescents, the top one from 2 o'clock
-	// over the top to a head at half past 9, the bottom one from 8 under the
-	// bottom to a head at half past 3 (matched to the reference at 8x zoom). `play`
-	// adds the centred triangle shown while autoplay is armed.
+	// the refresh mark; `play` adds the centred triangle shown while the autoplay panel is open
 	const drawSpinIcon = (g: PixiGraphics, r: number, color: number, play: boolean) => {
 		g.clear();
 		const wMax = r * 0.5;
@@ -471,18 +628,37 @@
 			g.fill({ color });
 		}
 	};
-
-	// A slanted bolt with sharp tips: wide shoulder up right, long tail down left.
+	const drawAutoIcon = (g: PixiGraphics, r: number, color: number) => drawSpinIcon(g, r, color, true);
+	// a slanted bolt with sharp tips: wide shoulder up right, long tail down left
 	const drawBolt = (g: PixiGraphics, r: number, color: number) => {
 		g.clear();
 		const p = [0.12, -1, 0.62, -1, 0.22, -0.18, 0.58, -0.18, -0.32, 1, -0.06, 0.14, -0.44, 0.14];
 		g.poly(p.map((v) => v * r));
 		g.fill({ color });
 	};
-
-	// ∞, drawn (2026-11-10): Nunito has no ∞ and the fallback face's sat small
-	// and low beside the figures (on the 1.6x portrait panel it read as a dot).
-	// A lemniscate `w` wide, as Pickle Panic's bar draws it.
+	// menu: three bars, an X while the menu is open (`f` = the face's radius)
+	const drawMenuIcon = (g: PixiGraphics, f: number, open: boolean, color: number) => {
+		g.clear();
+		if (open) {
+			const q = f * 0.48;
+			g.moveTo(-q, -q).lineTo(q, q).moveTo(q, -q).lineTo(-q, q);
+			g.stroke({ width: f * 0.2, color, cap: 'round' });
+			return;
+		}
+		const w = f * 1.2;
+		const h = f * 0.18;
+		for (const y of [-f * 0.4, 0, f * 0.4]) g.roundRect(-w / 2, y - h / 2, w, h, h / 2);
+		g.fill({ color });
+	};
+	// − and +: round-capped bars about the face's own centre (a glyph sits low in its line box)
+	const drawSign = (g: PixiGraphics, f: number, plus: boolean, color: number) => {
+		g.clear();
+		const q = f * 0.55;
+		g.moveTo(-q, 0).lineTo(q, 0);
+		if (plus) g.moveTo(0, -q).lineTo(0, q);
+		g.stroke({ width: f * 0.24, color, cap: 'round' });
+	};
+	// ∞, drawn: Nunito has no ∞ and the fallback face's sat small and low beside the figures. A lemniscate `w` wide.
 	const drawInfinity = (g: PixiGraphics, w: number, color: number) => {
 		g.clear();
 		const a = w / 2;
@@ -495,12 +671,10 @@
 		g.poly(pts, true);
 		g.stroke({ width: w * 0.16, color, join: 'round' });
 	};
-
-	// A loudspeaker, `s` tall, centred: cone + two sound arcs (Hypno: replaces the
-	// 🔊 emoji in the menu's effects-volume row, see the sliders below).
-	const drawSpeaker = (g: PixiGraphics, s: number, color: number) => {
+	// a loudspeaker, `size` tall, centred: cone + two sound arcs (replaces the 🔊 emoji in the menu)
+	const drawSpeaker = (g: PixiGraphics, size: number, color: number) => {
 		g.clear();
-		const k = s / 24;
+		const k = size / 24;
 		g.poly([-11, -4, -6, -4, 0, -10, 0, 10, -6, 4, -11, 4].map((v) => v * k));
 		g.fill({ color });
 		for (const r of [5.5, 10]) {
@@ -510,38 +684,61 @@
 			g.stroke({ width: 2.4 * k, color, cap: 'round' });
 		}
 	};
-
-	// Autoplay: the same refresh mark at the small button's size, with the play
-	// triangle always in it.
-	const drawAutoIcon = (g: PixiGraphics, r: number, color: number) => drawSpinIcon(g, r, color, true);
-
-	// The buy tile's theme glyph (src/game/buyIcon.ts, 100 units = `size`): ink
-	// shapes, and 'tile' shapes cut back out in the tile's own colour, so the
-	// glyph reads as one black stamp with holes. Same shapes as ui/BarIcon.svelte.
-	const drawBuyIcon = (g: PixiGraphics, size: number, color: number, tileColor: number) => {
+	// The theme glyph (game/buyIcon.ts, 100 units = `size`): its paths are M/L(/Z) only, so they are read as
+	// point lists — pixi's GraphicsPath.transform() warns "unknown transform action closePath" on Z.
+	const pathPoints = (d: string, k: number) => (d.match(/-?\d*\.?\d+/g) ?? []).map((v) => Number(v) * k);
+	const drawBuyIcon = (g: PixiGraphics, size: number, ink: number, cut: number) => {
 		g.clear();
 		const k = size / 100;
-		const m = new Matrix().scale(k, k);
 		for (const sh of BUY_ICON) {
-			const c = sh.fill === 'ink' ? color : tileColor;
+			const c = sh.fill === 'ink' ? ink : cut;
 			if ('c' in sh) {
 				g.circle(sh.c[0] * k, sh.c[1] * k, sh.c[2] * k);
 				g.fill({ color: c });
 			} else if ('s' in sh) {
-				g.path(new GraphicsPath(sh.s).transform(m));
+				const p = pathPoints(sh.s, k);
+				g.moveTo(p[0], p[1]);
+				for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]);
 				g.stroke({ width: sh.w * k, color: c, cap: 'round', join: 'round' });
 			} else {
-				g.path(new GraphicsPath(sh.d).transform(m));
+				g.poly(pathPoints(sh.d, k), true);
 				g.fill({ color: c });
 			}
 		}
 	};
+	/** texture loaded? (a kit slot whose file failed would otherwise draw nothing, silently) */
+	const has = (key: string | null) => !!key && !!(pixiApp.stateApp.loadedAssets?.[key] as Texture | undefined);
 </script>
+
+<!-- a round button's drawing: the normal face, or its lit drawing on hover / press (never a white box) -->
+{#snippet disc(slot: KitDisc, litSlot: KitDisc, r: number, lit: boolean, tint: number)}
+	{@const art = discArt(slot, r)}
+	{@const lart = discArt(litSlot, r)}
+	<Sprite key={slot.key} anchor={0.5} x={art.ox} y={art.oy} width={art.w} height={art.h} visible={!lit} {tint} />
+	<Sprite key={litSlot.key} anchor={0.5} x={lart.ox} y={lart.oy} width={lart.w} height={lart.h} visible={lit} {tint} />
+{/snippet}
+
+<!-- a painted icon across a face (BAR_KIT.icons), when the kit has one -->
+{#snippet faceIcon(key: string | null, f: number, alpha: number)}
+	{#if key && has(key)}
+		<Sprite {key} anchor={0.5} width={f * 1.56} height={f * 1.56} {alpha} />
+	{/if}
+{/snippet}
+
+<!-- a caption over a figure on a readout plate (positions from plateText) -->
+{#snippet plateWords(L: PlateText, cap: string, amt: string, capFill: number, amtFill: number)}
+	<Container x={L.cx} y={L.capBase} scale={L.cs}>
+		<Text anchor={{ x: 0.5, y: 0 }} y={L.capTop} text={cap} style={text(CAP, capFill, '700')} />
+	</Container>
+	<Container x={L.cx} y={L.amtBase} scale={L.as}>
+		<Text anchor={{ x: 0.5, y: 0 }} y={L.amtTop} text={amt} style={text(AMT, amtFill)} />
+	</Container>
+{/snippet}
 
 <Container x={20}>
 	{@render props.gameName()}
 </Container>
-<Container x={context.stateLayoutDerived.canvasSizes().width - 20}>
+<Container x={canvas.width - 20}>
 	{@render props.logo()}
 </Container>
 
@@ -568,10 +765,10 @@
 	alpha={0.001}
 	anchor={0.5}
 	backgroundColor={0x000000}
-	width={context.stateLayoutDerived.canvasSizes().width}
-	height={context.stateLayoutDerived.canvasSizes().height}
-	x={context.stateLayoutDerived.canvasSizes().width * 0.5}
-	y={context.stateLayoutDerived.canvasSizes().height * 0.5}
+	width={canvas.width}
+	height={canvas.height}
+	x={canvas.width * 0.5}
+	y={canvas.height * 0.5}
 	onpointerup={() => {
 		stateUi.menuOpen = false;
 		autoPanel = false;
@@ -580,17 +777,24 @@
 />
 
 <Container zIndex={2}>
-<MainContainer standard>
-	<Container x={gx} y={gy} scale={s} alpha={barFade.current} visible={barFade.current > 0.01}>
-		<!-- ── buy tile ───────────────────────────────────────────────────── -->
-		{#if !replay && !hideBuy}
+	<MainContainer standard>
+		<Container x={gx} y={gy} scale={s} alpha={barFade.current} visible={barFade.current > 0.01}>
+			<!-- ── console (landscape): the kit's strip, its end caps never stretched ── -->
+			<Container label="bar:console" visible={!!PANEL}>
+				{#if PANEL}
+					<BarSlice part={BAR_KIT.console} x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} k={CONSOLE_K} />
+				{/if}
+			</Container>
+
+			<!-- ── the BUY BONUS sign: its two lines written on the kit's label band ── -->
 			<Container
+				label="bar:buy"
 				x={BUY.x + BUY.w / 2}
 				y={BUY.y + BUY.h / 2}
-				eventMode="static"
+				visible={showBuy}
+				eventMode={showBuy ? 'static' : 'none'}
 				cursor={buyDisabled ? 'default' : 'pointer'}
 				alpha={buyDisabled ? 0.45 : 1}
-				scale={look('buy', buyDisabled)}
 				onpointerover={over('buy')}
 				onpointerout={() => {
 					out();
@@ -603,193 +807,136 @@
 					pressBuy();
 				}}
 			>
-				{#if hover === 'buy' && !buyDisabled}
-					<Graphics
-						draw={(g: PixiGraphics) => {
-							g.clear();
-							for (let k = 6; k >= 1; k--) {
-								const e = k * 4;
-								g.roundRect(-BUY.w / 2 - e, -BUY.h / 2 - e, BUY.w + e * 2, BUY.h + e * 2, BUY.r + e);
-								g.fill({ color: GOLD, alpha: 0.09 });
-							}
-						}}
-					/>
-				{/if}
+				<Rectangle anchor={0.5} width={BUY.w} height={BUY.h} alpha={0.001} backgroundColor={0x000000} />
+				<Container scale={pressed === 'buy' && !buyDisabled ? 0.95 : 1}>
+					<Sprite key={BAR_KIT.buy.key} anchor={0.5} x={buyArt.cx} y={buyArt.cy} width={buyArt.w} height={buyArt.h} visible={!buyLit} />
+					<Sprite key={BAR_KIT.buyLit.key} anchor={0.5} x={buyArt.cx} y={buyArt.cy} width={buyArt.w} height={buyArt.h} visible={buyLit} />
+					<Container visible={BAR_KIT.buy.drawsIcon} y={buyIcon.y}>
+						<Graphics draw={(g: PixiGraphics) => drawBuyIcon(g, buyIcon.size, C.buyLabel, C.panel)} />
+					</Container>
+					{#each buyLabel.lines as line, i (i)}
+						<Container x={buyLabel.band.x} y={line.base} scale={buyLabel.sc}>
+							<Text anchor={{ x: 0.5, y: 0 }} y={line.top} text={line.str} style={text(buyLabel.size, buyLit ? C.buyLabelLit : C.buyLabel)} />
+						</Container>
+					{/each}
+					{#if activation}
+						<!-- an activation is running: the sign turns it off -->
+						<Container y={buyArt.y0 + buyArt.h * 0.88}>
+							<BarSlice part={BAR_KIT.popCta} x={-44} y={-15} width={88} height={30} k={0.27} />
+							<Text anchor={0.5} text="ON" style={text(20, C.onSpin)} />
+						</Container>
+					{/if}
+				</Container>
+			</Container>
+
+			<!-- ── menu ── -->
+			<Container
+				label="bar:menu"
+				x={G.MENU.x}
+				y={G.MENU.y}
+				eventMode="static"
+				cursor="pointer"
+				onpointerover={over('menu')}
+				onpointerout={() => {
+					out();
+					up();
+				}}
+				onpointerdown={down('menu')}
+				onpointerup={() => {
+					up();
+					pressMenu();
+				}}
+			>
+				<Graphics draw={(g: PixiGraphics) => hitDisc(g, G.MENU.r + HIT_EXTRA, cutsFor(G.MENU))} />
+				<Container scale={pressed === 'menu' ? 0.94 : 1}>
+					{@const lit = hover === 'menu' || pressed === 'menu' || stateUi.menuOpen}
+					{@const f = discArt(BAR_KIT.round, G.MENU.r).face}
+					{@render disc(BAR_KIT.round, BAR_KIT.roundLit, G.MENU.r, lit, 0xffffff)}
+					{#if has(stateUi.menuOpen ? (BAR_KIT.icons.menuClose?.key ?? null) : (BAR_KIT.icons.menu?.key ?? null))}
+						{@render faceIcon(stateUi.menuOpen ? (BAR_KIT.icons.menuClose?.key ?? null) : (BAR_KIT.icons.menu?.key ?? null), f, 1)}
+					{:else}
+						<Graphics draw={(g: PixiGraphics) => drawMenuIcon(g, f, stateUi.menuOpen, lit ? C.iconLit : C.icon)} />
+					{/if}
+				</Container>
+			</Container>
+
+			<!-- ── BALANCE / WIN / BET plates ── -->
+			<Container label="bar:balance" x={G.BAL.x} y={G.BAL.y} visible={showPlates}>
+				<BarSlice part={PLATE} x={0} y={0} width={G.BAL.w} height={G.BAL.h} k={PLATE_K} />
+				{@render plateWords(balText, i18nDerived.balance(), replay ? '—' : balanceText, C.caption, C.figure)}
+			</Container>
+			<!-- WIN is always there; while a win shows the plate's lit drawing is shown and the figure turns gold -->
+			<Container label="bar:win" x={G.WIN.x} y={G.WIN.y} visible={showPlates}>
+				<BarSlice part={PLATE} x={0} y={0} width={G.WIN.w} height={G.WIN.h} k={PLATE_K} visible={!showWin} />
+				<BarSlice part={PLATE_LIT} x={0} y={0} width={G.WIN.w} height={G.WIN.h} k={PLATE_K} visible={showWin} />
+				{@render plateWords(winPlateText, i18nDerived.win(), winText, C.caption, showWin ? C.winFigure : C.figure)}
+			</Container>
+			<Container
+				label="bar:bet"
+				x={G.BET.x}
+				y={G.BET.y}
+				visible={showPlates}
+				eventMode={showPlates ? 'static' : 'none'}
+				cursor={idle && !replay ? 'pointer' : 'default'}
+				alpha={idle || autoRunning ? 1 : 0.55}
+				onpointerover={over('bet')}
+				onpointerout={() => {
+					out();
+					up();
+				}}
+				onpointerdown={down('bet')}
+				onpointerupoutside={up}
+				onpointerup={(e) => {
+					up();
+					openBetMenu(e);
+				}}
+			>
+				<Rectangle width={G.BET.w} height={G.BET.h} alpha={0.001} backgroundColor={0x000000} />
+				<!-- hover: the plate's lit drawing, never a pale block -->
+				<BarSlice part={PLATE} x={0} y={0} width={G.BET.w} height={G.BET.h} k={PLATE_K} visible={!betLit} />
+				<BarSlice part={PLATE_LIT} x={0} y={0} width={G.BET.w} height={G.BET.h} k={PLATE_K} visible={betLit} />
+				{@render plateWords(betPlateText, i18nDerived.betAmount(), betText, C.caption, C.figure)}
+			</Container>
+
+			<!-- ── replay: mode, base bet, multiplier, real cost, payout, total win (mounted for good) ── -->
+			<Container label="bar:replay-summary" visible={hasSummary}>
+				<BarSlice part={PLATE} x={G.SUM.x} y={G.SUM.y} width={G.SUM.w} height={G.SUM.h} k={SUM_K} />
 				<Graphics
 					draw={(g: PixiGraphics) => {
 						g.clear();
-						g.roundRect(-BUY.w / 2, -BUY.h / 2, BUY.w, BUY.h, BUY.r);
-						g.fill({ color: buyTileFill });
-						g.stroke({ width: 6, color: INK });
-						g.roundRect(-BUY.w / 2 + 9, -BUY.h / 2 + 9, BUY.w - 18, BUY.h - 18, BUY.r - 8);
-						g.stroke({ width: 2, color: INK, alpha: 0.35 });
+						for (let c = 1; c < SUM_COLS; c++) {
+							const x = sumField.x + sumCellW * c;
+							g.moveTo(x, sumField.y + sumField.h * 0.08);
+							g.lineTo(x, sumField.y + sumField.h * 0.92);
+						}
+						g.stroke({ width: 2, color: C.caption, alpha: 0.4 });
 					}}
 				/>
-				<Graphics draw={(g: PixiGraphics) => drawBuyIcon(g, BUY.h * 0.72, INK, buyTileFill)} />
-				{#if activation}
-					<!-- an activation is running: the tile turns it off -->
-					<Container y={BUY.h / 2 - 22}>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								g.roundRect(-44, -15, 88, 30, 15);
-								g.fill({ color: INK });
-							}}
-						/>
-						<Text anchor={0.5} text="ON" style={text(20, GOLD)} />
+				{#each replaySummary as row, i (i)}
+					{@const cell = sumCell(i)}
+					<Container x={cell.x} y={cell.captionY} scale={sumCaptionScale}>
+						<Text anchor={0.5} text={row.label} style={text(SUM_CAP, C.caption, '700')} />
 					</Container>
-				{/if}
+					<Container x={cell.x} y={cell.valueY} scale={sumValueScale(row.value)}>
+						<Text anchor={0.5} text={row.value} style={text(SUM_VAL, row.tone === 'win' ? C.winFigure : C.figure)} />
+					</Container>
+				{/each}
 			</Container>
-		{/if}
 
-		<!-- ── console ────────────────────────────────────────────────────── -->
-		<Graphics
-			draw={(g: PixiGraphics) => {
-				g.clear();
-				g.roundRect(PANEL.x, PANEL.y, PANEL.w, PANEL.h, PANEL.r);
-				g.fill({ color: CONSOLE, alpha: 0.92 });
-				g.stroke({ width: 2, color: 0x2b3a42, alpha: 0.9 });
-			}}
-		/>
-
-		<!-- menu: three bars, an X while the menu is open -->
-		<Container
-			x={MENU_X}
-			y={MID}
-			eventMode="static"
-			cursor="pointer"
-			onpointerover={over('menu')}
-			onpointerout={out}
-			onpointerup={pressMenu}
-		>
-			<Rectangle anchor={0.5} width={90} height={90} alpha={0.001} backgroundColor={0x000000} />
-			<Graphics
-				draw={(g: PixiGraphics) => {
-					g.clear();
-					const c = hover === 'menu' ? GOLD : 0xe8e8e8;
-					if (stateUi.menuOpen) {
-						g.moveTo(-26, -26);
-						g.lineTo(26, 26);
-						g.moveTo(26, -26);
-						g.lineTo(-26, 26);
-						g.stroke({ width: 11, color: c, cap: 'round' });
-						return;
-					}
-					for (const y of [-22, 0, 22]) g.roundRect(-34, y - 5, 68, 10, 5);
-					g.fill({ color: c });
-				}}
-			/>
-		</Container>
-
-		<!-- balance, and the win beside it while one is showing -->
-		<Container x={BAL_X} y={MID} scale={readoutScale} visible={!hasSummary}>
-			<Text
-				y={-26}
-				anchor={{ x: 0, y: 0.5 }}
-				text={i18nDerived.balance()}
-				style={text(22, GOLD, '700')}
-				onresize={({ width }) => (balanceLabelWidth = width)}
-			/>
-			<Text
-				y={12}
-				anchor={{ x: 0, y: 0.5 }}
-				text={replay ? '—' : balanceText}
-				style={text(38, WHITE)}
-				onresize={({ width }) => (balanceWidth = width)}
-			/>
-			{#if showWin}
-				<Text x={winX} y={-26} anchor={{ x: 0, y: 0.5 }} text={i18nDerived.win()} style={text(22, GOLD, '700')} />
-				<Text
-					x={winX}
-					y={12}
-					anchor={{ x: 0, y: 0.5 }}
-					text={winText}
-					style={text(38, GOLD)}
-					onresize={({ width }) => (winWidth = width)}
-				/>
-			{/if}
-		</Container>
-
-		<!-- bet box: label, stake, level track -->
-		<Container
-			x={BETBOX.x}
-			y={BETBOX.y}
-			visible={!hasSummary}
-			eventMode="static"
-			cursor={idle && !replay ? 'pointer' : 'default'}
-			alpha={idle || autoRunning ? 1 : 0.55}
-			onpointerover={over('bet')}
-			onpointerout={() => {out();up();}}
-			onpointerdown={down('bet')}
-			onpointerupoutside={up}
-			onpointerup={(e) => {up();openBetMenu(e);}}
-		>
-			<Graphics
-				draw={(g: PixiGraphics) => {
-					g.clear();
-					g.roundRect(0, 0, BETBOX.w, BETBOX.h, BETBOX.r);
-					g.fill({ color: idle&&!replay&&(hover==='bet'||pressed==='bet') ? WHITE : BOX });
-					// level track
-					const tx = 0;
-					const tw = BETBOX.w;
-					g.roundRect(tx, BETBOX.h - 9, tw, 7, 3.5);
-					g.fill({ color: 0x2a2a2a });
-					g.roundRect(tx, BETBOX.h - 9, Math.max(14, tw * levelFrac), 7, 3.5);
-					g.fill({ color: idle&&!replay&&(hover==='bet'||pressed==='bet') ? INK : WHITE });
-				}}
-			/>
-			<Text x={BETBOX.w / 2} y={28} anchor={0.5} text={i18nDerived.betAmount()} style={text(22, idle&&!replay&&(hover==='bet'||pressed==='bet')?INK:GOLD, '700')} />
-			<Text
-				x={BETBOX.w / 2}
-				y={64}
-				anchor={0.5}
-				scale={betValueScale}
-				text={numberToCurrencyString(stateBetDerived.betCost())}
-				style={text(36, idle&&!replay&&(hover==='bet'||pressed==='bet')?INK:WHITE)}
-				onresize={({ width }) => (betValueWidth = width)}
-			/>
-		</Container>
-
-		<!-- replay: mode, base bet, multiplier, real cost, payout, total win -->
-		<Container label="bar:replay-summary" visible={hasSummary}>
-			<Graphics
-				draw={(g: PixiGraphics) => {
-					g.clear();
-					for (let c = 1; c < SUM_COLS; c++) {
-						const x = SUM_X0 + sumCellW * c;
-						g.moveTo(x, MID - 60);
-						g.lineTo(x, MID + 60);
-					}
-					g.stroke({ width: 2, color: GOLD, alpha: 0.4 });
-				}}
-			/>
-			{#each replaySummary as row, i (i)}
-				{@const cell = sumCell(i)}
-				<Text x={cell.x} y={cell.captionY} anchor={0.5} scale={sumCaptionScale} text={row.label} style={sumCaptionStyle} />
-				<Text
-					x={cell.x}
-					y={cell.valueY}
-					anchor={0.5}
-					scale={sumValueScale(row.value, row.tone)}
-					text={row.value}
-					style={sumValueStyle(row.tone)}
-				/>
-			{/each}
-		</Container>
-
-		<!-- stake up / down -->
-		{#if !replay}
+			<!-- ── stake − / + ── -->
 			{#each steppers as c (c.k)}
 				<Container
-					x={CHEV_X}
-					y={c.y}
-					eventMode="static"
+					label={`bar:${c.k}`}
+					x={c.d.x}
+					y={c.d.y}
+					visible={showSteppers}
+					eventMode={showSteppers ? 'static' : 'none'}
 					cursor={c.dis ? 'default' : 'pointer'}
-					alpha={c.dis ? 0.35 : 1}
-					scale={look(c.k, c.dis)}
+					alpha={c.dis ? 0.4 : 1}
 					onpointerover={over(c.k)}
 					onpointerout={() => {
 						out();
+						up();
 						c.rep.stop();
 					}}
 					onpointerdown={() => {
@@ -802,125 +949,122 @@
 						step(c.dir);
 					}}
 				>
-					<Rectangle anchor={0.5} width={96} height={56} alpha={0.001} backgroundColor={0x000000} />
-					<Graphics draw={(g: PixiGraphics) => drawChevron(g, c.dir > 0, hover === c.k && !c.dis ? GOLD : WHITE)} />
-				</Container>
-			{/each}
-		{/if}
-
-		<!-- ── spin ───────────────────────────────────────────────────────── -->
-		{#if bareReplay}
-			<!-- nothing to press: the round plays from the replay card, which comes back after each run -->
-		{:else if replay}
-			<Container x={SPIN.x} y={SPIN.y} scale={0.9}>
-				<ButtonReplay anchor={0.5} />
-			</Container>
-		{:else}
-			<ButtonBetProvider>
-				{#snippet children({ key, onpress })}
-					{@const stopping = key === 'stop_default' || key === 'stop_disabled'}
-					<!-- Hypno: a player who cannot afford the bet is TOLD SO
-					     (stateConfig.explainInsufficientBalance, #222), so the disc
-					     stays pressable then, as the shared ButtonBet does — the
-					     template dropped the press, leaving a grey disc and no word
-					     why on the button route (Space already explained). -->
-					{@const explainsShort = key === 'spin_disabled' && cannotAfford && explains && idle}
-					{@const dis = (key === 'spin_disabled' && !explainsShort) || key === 'stop_disabled'}
-					{@const press = () => {
-						if (autoPanel && idle) {
-							startAuto();
-							return;
-						}
-						if (cannotAfford && explains && idle) {
-							stateModal.modal = { name: 'message', message: 'insufficientFunds' };
-							return;
-						}
-						onpress();
-					}}
-					<OnHotkey hotkey="Space" disabled={stateModal.modal !== null || (cannotAfford && !explains)} onpress={press} />
-					<Container
-						x={SPIN.x}
-						y={SPIN.y}
-						eventMode="static"
-						cursor={dis ? 'default' : 'pointer'}
-						scale={look('spin', dis)}
-						onpointerover={over('spin')}
-						onpointerout={() => {
-							out();
-							up();
-						}}
-						onpointerdown={down('spin')}
-						onpointerup={(e) => {
-							up();
-							if (e.pointerType === 'touch') hover = null;
-							if (!dis) press();
-						}}
-					>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								g.circle(0, 0, SPIN.r);
-								g.fill({ color: WHITE });
-								g.stroke({ width: 8, color: INK });
-							}}
-						/>
-						{#if autoRunning}
-							<Graphics
-								draw={(g: PixiGraphics) => {
-									g.clear();
-									const q = SPIN.r * 0.62;
-									g.roundRect(-q, -q, q * 2, q * 2, SPIN.r * 0.16);
-									g.fill({ color: hover === 'spin' ? GOLD : INK });
-									g.roundRect(-SPIN.r * 0.34, SPIN.r * 0.7, SPIN.r * 0.68, SPIN.r * 0.34, SPIN.r * 0.17);
-									g.fill({ color: INK });
-								}}
-							/>
-							{#if stateBet.autoSpinsCounter === Infinity}
-								<Graphics draw={(g: PixiGraphics) => drawInfinity(g, SPIN.r * 0.78, hover === 'spin' ? INK : WHITE)} />
-							{:else}
-								<Text
-									anchor={0.5}
-									text={String(stateBet.autoSpinsCounter)}
-									style={text(stateBet.autoSpinsCounter > 99 ? SPIN.r * 0.4 : SPIN.r * 0.52, hover === 'spin' ? INK : WHITE, '900')}
-								/>
-							{/if}
-							{#if autoRunSize === '∞'}
-								<Graphics y={SPIN.r * 0.87} draw={(g: PixiGraphics) => drawInfinity(g, SPIN.r * 0.3, WHITE)} />
-							{:else}
-								<Text
-									y={SPIN.r * 0.87}
-									anchor={0.5}
-									text={autoRunSize}
-									style={text(SPIN.r * 0.22, WHITE, '900')}
-								/>
-							{/if}
+					<Graphics draw={(g: PixiGraphics) => hitDisc(g, c.d.r + HIT_EXTRA, cutsFor(c.d))} />
+					<Container scale={pressed === c.k && !c.dis ? 0.94 : 1}>
+						{@const lit = !c.dis && (hover === c.k || pressed === c.k)}
+						{@const f = discArt(BAR_KIT.round, c.d.r).face}
+						{@const iconKey = c.dir > 0 ? (BAR_KIT.icons.plus?.key ?? null) : (BAR_KIT.icons.minus?.key ?? null)}
+						{@render disc(BAR_KIT.round, BAR_KIT.roundLit, c.d.r, lit, 0xffffff)}
+						{#if has(iconKey)}
+							{@render faceIcon(iconKey, f, 1)}
 						{:else}
-							<Container rotation={spinAngle}>
-								<Graphics
-									draw={(g: PixiGraphics) =>
-										drawSpinIcon(
-											g,
-											SPIN.r * 0.54,
-											stopping || dis ? SPIN_GREY : hover === 'spin' ? GOLD : INK,
-											autoPanel && !stopping,
-										)}
-								/>
-							</Container>
+							<Graphics draw={(g: PixiGraphics) => drawSign(g, f, c.dir > 0, lit ? C.iconLit : C.icon)} />
 						{/if}
 					</Container>
-				{/snippet}
-			</ButtonBetProvider>
-		{/if}
+				</Container>
+			{/each}
 
-		<!-- ── autoplay + turbo ───────────────────────────────────────────── -->
-		{#if !replay}
+			<!-- ── Spin ── -->
+			{#if bareReplay}
+				<!-- nothing to press: the round plays from the replay card, which comes back after each run -->
+			{:else if replay}
+				<Container label="bar:spin" x={SPIN.x} y={SPIN.y} scale={0.9}>
+					<ButtonReplay anchor={0.5} />
+				</Container>
+			{:else}
+				<ButtonBetProvider>
+					{#snippet children({ key, onpress })}
+						{@const stopping = key === 'stop_default' || key === 'stop_disabled'}
+						<!-- Hypno: a player who cannot afford the bet is TOLD SO
+						     (stateConfig.explainInsufficientBalance, #222), so the disc
+						     stays pressable then, as the shared ButtonBet does — the
+						     template dropped the press, leaving a grey disc and no word
+						     why on the button route (Space already explained). -->
+						{@const explainsShort = key === 'spin_disabled' && cannotAfford && explains && idle}
+						{@const dis = (key === 'spin_disabled' && !explainsShort) || key === 'stop_disabled'}
+						{@const press = () => {
+							if (stopping && region.disabledSlamstop) return;
+							if (autoPanel && idle) {
+								startAuto();
+								return;
+							}
+							if (cannotAfford && explains && idle) {
+								stateModal.modal = { name: 'message', message: 'insufficientFunds' };
+								return;
+							}
+							onpress();
+						}}
+						{@const lit = (hover === 'spin' || pressed === 'spin') && !dis}
+						{@const art = discArt(BAR_KIT.spin, SPIN.r)}
+						<!-- nor while the bar's menu is open (12-07: Space started a round behind it), nor where the jurisdiction
+						     turns the spacebar off -->
+						<OnHotkey hotkey="Space" disabled={stateConfig.jurisdiction.disabledSpacebar || stateModal.modal !== null || stateUi.menuOpen || (cannotAfford && !explains)} onpress={press} />
+						<Container
+							label="bar:spin"
+							x={SPIN.x}
+							y={SPIN.y}
+							eventMode="static"
+							cursor={dis ? 'default' : 'pointer'}
+							onpointerover={over('spin')}
+							onpointerout={() => {
+								out();
+								up();
+							}}
+							onpointerdown={down('spin')}
+							onpointerup={(e) => {
+								up();
+								if (e.pointerType === 'touch') hover = null;
+								if (!dis) press();
+							}}
+						>
+							<Graphics draw={(g: PixiGraphics) => hitDisc(g, SPIN.r)} />
+							<Container scale={pressed === 'spin' && !dis ? 0.95 : 1}>
+								<!-- hover / press: the button's own lit drawing, never a white box -->
+								{@render disc(BAR_KIT.spin, BAR_KIT.spinLit, SPIN.r, lit, 0xffffff)}
+								{#if autoRunning}
+									{@const well = art.face}
+									{#if stateBet.autoSpinsCounter === Infinity}
+										<Graphics y={-well * 0.12} draw={(g: PixiGraphics) => drawInfinity(g, well * 1.15, lit ? C.onSpinLit : C.onSpin)} />
+									{:else}
+										<Text
+											y={-well * 0.12}
+											anchor={0.5}
+											text={String(stateBet.autoSpinsCounter)}
+											style={text(stateBet.autoSpinsCounter > 99 ? well * 0.62 : well * 0.82, lit ? C.onSpinLit : C.onSpin, '900')}
+										/>
+									{/if}
+									{#if autoRunSize === '∞'}
+										<Graphics y={well * 0.62} draw={(g: PixiGraphics) => drawInfinity(g, well * 0.42, C.onSpinSub)} />
+									{:else}
+										<Text y={well * 0.62} anchor={0.5} text={autoRunSize} style={text(well * 0.32, C.onSpinSub, '900')} />
+									{/if}
+								{:else if has((BAR_KIT.icons.spin?.key ?? null))}
+									<Container rotation={spinAngle}>
+										{@render faceIcon((BAR_KIT.icons.spin?.key ?? null), art.face, stopping || dis ? 0.5 : 1)}
+									</Container>
+								{:else}
+									<Container rotation={spinAngle}>
+										<Graphics
+											draw={(g: PixiGraphics) =>
+												drawSpinIcon(g, art.face * 0.62, stopping || dis ? C.iconMuted : lit ? C.onSpinLit : C.onSpin, autoPanel && !stopping)}
+										/>
+									</Container>
+								{/if}
+							</Container>
+						</Container>
+					{/snippet}
+				</ButtonBetProvider>
+			{/if}
+
+			<!-- ── autoplay + turbo ── -->
 			<Container
+				label="bar:auto"
 				x={G.AUTO.x}
 				y={G.AUTO.y}
-				eventMode="static"
+				visible={!replay}
+				eventMode={replay ? 'none' : 'static'}
 				cursor={autoDisabled && !autoRunning ? 'default' : 'pointer'}
 				alpha={autoDisabled && !autoRunning ? 0.45 : 1}
-				scale={look('auto', autoDisabled && !autoRunning)}
 				onpointerover={over('auto')}
 				onpointerout={() => {
 					out();
@@ -932,195 +1076,189 @@
 					pressAuto();
 				}}
 			>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						g.circle(0, 0, HIT_R);
-						g.fill({ color: 0x000000, alpha: 0.001 });
-						g.circle(0, 0, SMALL_R);
-						g.fill({
-							color: pressed === 'auto' ? SMALL_PRESS : autoRunning ? 0xbdbdbd : hover === 'auto' ? SMALL_HOVER : SMALL_IDLE,
-						});
-						g.stroke({ width: 5, color: INK });
-					}}
-				/>
-				<Graphics draw={(g: PixiGraphics) => drawAutoIcon(g, SMALL_R * 0.5, pressed === 'auto' ? SMALL_PRESS_ICON : autoRunning ? 0x6f6f6f : INK)} />
+				<Graphics draw={(g: PixiGraphics) => hitDisc(g, G.AUTO.r + HIT_EXTRA, cutsFor(G.AUTO))} />
+				<Container scale={pressed === 'auto' ? 0.94 : 1}>
+					<!-- hover / press / the panel open: the lit drawing; a run dims the face warm -->
+					{@const lit = !(autoDisabled && !autoRunning) && (hover === 'auto' || pressed === 'auto' || autoPanel)}
+					{@const f = discArt(BAR_KIT.round, G.AUTO.r).face}
+					{@render disc(BAR_KIT.round, BAR_KIT.roundLit, G.AUTO.r, lit, autoRunning ? 0xd9b9a6 : 0xffffff)}
+					{#if has((BAR_KIT.icons.auto?.key ?? null))}
+						{@render faceIcon((BAR_KIT.icons.auto?.key ?? null), f, autoRunning ? 0.75 : 1)}
+					{:else}
+						<Graphics draw={(g: PixiGraphics) => drawAutoIcon(g, f * 0.62, autoRunning ? C.iconMuted : lit ? C.iconLit : C.icon)} />
+					{/if}
+				</Container>
 			</Container>
-		{/if}
-		<Container
-			x={replay && !portrait ? G.AUTO.x : G.TURBO.x}
-			y={replay && !portrait ? MID : G.TURBO.y}
-			eventMode="static"
-			cursor="pointer"
-			scale={look('turbo')}
-			onpointerover={over('turbo')}
-			onpointerout={() => {
-				out();
-				up();
-			}}
-			onpointerdown={down('turbo')}
-			onpointerup={() => {
-				up();
-				pressTurbo();
-			}}
-		>
-			<Graphics
-				draw={(g: PixiGraphics) => {
-					g.clear();
-					g.circle(0, 0, HIT_R);
-					g.fill({ color: 0x000000, alpha: 0.001 });
-					g.circle(0, 0, SMALL_R);
-					if (pressed === 'turbo') {
-						g.fill({ color: SMALL_PRESS });
-						g.stroke({ width: 5, color: 0x6b5a2a });
-					} else if (stateBet.isTurbo) {
-						g.fill({ color: INK });
-						g.stroke({ width: 5, color: GOLD });
-					} else {
-						g.fill({ color: hover === 'turbo' ? SMALL_HOVER : SMALL_IDLE });
-						g.stroke({ width: 5, color: INK });
-					}
+			<Container
+				label="bar:turbo"
+				x={TURBO.x}
+				y={TURBO.y}
+				eventMode="static"
+				cursor={region.disabledTurbo ? 'default' : 'pointer'}
+				alpha={region.disabledTurbo ? 0.45 : 1}
+				onpointerover={over('turbo')}
+				onpointerout={() => {
+					out();
+					up();
 				}}
-			/>
-			<!-- Hypno: turbo 2 shows TWO bolts, as the rules page says. The
-			     template marked it with a "2" drawn in INK on the INK face of the
-			     lit button, which could not be seen. -->
-			{#if turbo2}
-				<Container x={-SMALL_R * 0.24}>
-					<Graphics draw={(g: PixiGraphics) => drawBolt(g, SMALL_R * 0.46, boltColor)} />
+				onpointerdown={down('turbo')}
+				onpointerup={() => {
+					up();
+					pressTurbo();
+				}}
+			>
+				<!-- in a replay Turbo stands alone (Auto Spin's slot): its circle is cut only by what stands beside it -->
+				<Graphics draw={(g: PixiGraphics) => hitDisc(g, TURBO.r + HIT_EXTRA, cutsFor(TURBO))} />
+				<Container scale={pressed === 'turbo' ? 0.94 : 1}>
+					{@const lit = hover === 'turbo' || pressed === 'turbo'}
+					{@const f = discArt(BAR_KIT.round, TURBO.r).face}
+					{@render disc(BAR_KIT.round, BAR_KIT.roundLit, TURBO.r, lit, 0xffffff)}
+					<!-- ON: a dark face inside the ring, gold bolt(s); turbo 2 shows TWO bolts, as the rules page says -->
+					<Graphics
+						visible={stateBet.isTurbo}
+						draw={(g: PixiGraphics) => {
+							g.clear();
+							g.circle(0, 0, f * 1.02);
+							g.fill({ color: C.turboOnFace });
+						}}
+					/>
+					{#if has((BAR_KIT.icons.turbo?.key ?? null)) && !turbo2}
+						{@render faceIcon((BAR_KIT.icons.turbo?.key ?? null), f, 1)}
+					{:else if turbo2 && has((BAR_KIT.icons.turbo2?.key ?? null))}
+						{@render faceIcon((BAR_KIT.icons.turbo2?.key ?? null), f, 1)}
+					{:else if turbo2}
+						<Container x={-f * 0.3}>
+							<Graphics draw={(g: PixiGraphics) => drawBolt(g, f * 0.62, C.turboBolt)} />
+						</Container>
+						<Container x={f * 0.3}>
+							<Graphics draw={(g: PixiGraphics) => drawBolt(g, f * 0.62, C.turboBolt)} />
+						</Container>
+					{:else}
+						<Graphics draw={(g: PixiGraphics) => drawBolt(g, f * 0.78, stateBet.isTurbo ? C.turboBolt : lit ? C.iconLit : C.icon)} />
+					{/if}
 				</Container>
-				<Container x={SMALL_R * 0.24}>
-					<Graphics draw={(g: PixiGraphics) => drawBolt(g, SMALL_R * 0.46, boltColor)} />
+			</Container>
+
+			<!-- ── autoplay rounds panel ── -->
+			{#if autoPanel}
+				<Container label="bar:autoPanel" x={autoAt.x} y={autoAt.y} scale={POP} eventMode="static" alpha={panelFade} onpointerup={(e) => e.stopPropagation()}>
+					<!-- the painted pop-up frame round the panel (BAR_KIT.popPanel), opaque cream field -->
+					<BarSlice part={BAR_KIT.popPanel} x={-POP_RIM} y={-POP_RIM} width={AUTO_P.w + 2 * POP_RIM} height={AUTO_P.h + 2 * POP_RIM} k={POP_K} />
+					<Text x={AUTO_P.w / 2} y={30} anchor={0.5} text={i18nDerived.autoSpin()} style={text(26, C.panelText)} />
+					<Text x={AUTO_P.w / 2} y={58} anchor={0.5} text={stateI18nDerived.translate('ROUNDS')} style={text(18, C.panelSub, '700')} />
+					{#each AUTO_OPTIONS as o, i (o)}
+						{@const cx = 16 + (i % 3) * 156}
+						{@const cy = 84 + Math.floor(i / 3) * 66}
+						{@const sel = stateUi.autoSpinsText === o}
+						<Container
+							x={cx}
+							y={cy}
+							eventMode="static"
+							cursor="pointer"
+							onpointerover={over(`r${o}`)}
+							onpointerout={out}
+							onpointertap={(e) => {
+								e.stopPropagation();
+								pickRounds(o);
+							}}
+						>
+							<!-- painted tiles; under the pointer the words turn red (never a grey box) -->
+							<BarSlice part={sel ? BAR_KIT.popTileSel : BAR_KIT.popTile} x={0} y={0} width={148} height={56} k={TILE_K} />
+							{#if o === '∞'}
+								<!-- drawn: Nunito has no ∞ (see drawInfinity) -->
+								<Graphics x={74} y={28} draw={(g: PixiGraphics) => drawInfinity(g, 34, sel ? C.tileSelText : hover === `r${o}` ? C.tileSel : C.panelText)} />
+							{:else}
+								<Text x={74} y={28} anchor={0.5} text={o} style={text(22, sel ? C.tileSelText : hover === `r${o}` ? C.tileSel : C.panelText)} />
+							{/if}
+						</Container>
+					{/each}
+					<Container
+						x={328}
+						y={216}
+						eventMode="static"
+						cursor="pointer"
+						onpointerover={over('rSTART')}
+						onpointerout={out}
+						onpointertap={(e) => {
+							e.stopPropagation();
+							startAuto();
+						}}
+					>
+						<BarSlice part={hover === 'rSTART' ? BAR_KIT.popCtaLit : BAR_KIT.popCta} x={0} y={0} width={148} height={56} k={CTA_K} />
+						<Text x={74} y={28} anchor={0.5} text="START" style={text(22, C.tileSelText)} />
+					</Container>
 				</Container>
-			{:else}
-				<Graphics draw={(g: PixiGraphics) => drawBolt(g, SMALL_R * 0.6, boltColor)} />
 			{/if}
 		</Container>
-
-		<!-- ── autoplay rounds panel ──────────────────────────────────────── -->
-		{#if autoPanel}
-			{@const P = { w: 488, h: 288, ...(portrait ? { x: G.W / 2 - 244 * POP, y: G.SPIN.y - G.SPIN.r - 24 - 288 * POP } : G.AUTOPANEL) }}
-			<Container x={P.x} y={P.y} scale={POP} eventMode="static" alpha={panelFade} onpointerup={(e)=>e.stopPropagation()}>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						g.roundRect(0, 0, P.w, P.h, 12);
-						g.fill({ color: POPUP, alpha: 0.96 });
-					}}
-				/>
-				<Text x={P.w / 2} y={30} anchor={0.5} text={i18nDerived.autoSpin()} style={text(26, WHITE)} />
-				<Text x={P.w / 2} y={58} anchor={0.5} text={stateI18nDerived.translate('ROUNDS')} style={text(18, 0xb8b8b8, '600')} />
-				{#each AUTO_OPTIONS as o, i (o)}
-					{@const cx = 16 + (i % 3) * 156}
-					{@const cy = 84 + Math.floor(i / 3) * 66}
-					{@const sel = stateUi.autoSpinsText === o}
-					<Container
-						x={cx}
-						y={cy}
-						eventMode="static"
-						cursor="pointer"
-						onpointerover={over(`r${o}`)}
-						onpointerout={out}
-						onpointertap={(e) => {e.stopPropagation();pickRounds(o);}}
-					>
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								g.roundRect(0, 0, 148, 56, 8);
-								g.fill({ color: sel ? GOLD : hover === `r${o}` ? 0x1a1c22 : CELL });
-							}}
-						/>
-						{#if o === '∞'}
-							<!-- drawn: Nunito has no ∞ (see drawInfinity) -->
-							<Graphics x={74} y={28} draw={(g: PixiGraphics) => drawInfinity(g, 34, sel ? INK : WHITE)} />
-						{:else}
-							<Text x={74} y={28} anchor={0.5} text={o} style={text(22, sel ? INK : WHITE)} />
-						{/if}
-					</Container>
-				{/each}
-				<Container x={328} y={216} eventMode="static" cursor="pointer" onpointertap={(e)=>{e.stopPropagation();startAuto();}}>
-					<Rectangle width={148} height={56} backgroundColor={GOLD}/>
-					<Text x={74} y={28} anchor={.5} text="START" style={text(22,INK)}/>
-				</Container>
-			</Container>
-		{/if}
-	</Container>
-</MainContainer>
+	</MainContainer>
 </Container>
 
-<!-- ── menu panel: rises out of the console above the menu button ───────── -->
+<!-- ── menu panel: rises out of the bar above the menu button ─────────────────────────────────────────────── -->
 {#if stateUi.menuOpen}
 	<Container zIndex={3}>
-	<MainContainer standard>
-		<Container x={gx} y={gy} scale={s}>
-			<Container x={MENU.x} y={menuTop} scale={POP} eventMode="static" alpha={panelFade}>
-				<Graphics
-					draw={(g: PixiGraphics) => {
-						g.clear();
-						g.roundRect(0, 0, MENU.w, MENU.row * MENU_ROWS + 24, 12);
-						// Hypno: opaque — at 0.96 the board's symbols showed through
-						g.fill({ color: CONSOLE });
-						g.stroke({ width: 2, color: 0x2b3a42 });
-					}}
-				/>
-				{#each menuRows as row, i (row.k)}
-					<Container
-						y={12 + i * MENU.row}
-						eventMode="static"
-						cursor="pointer"
-						onpointerover={over(row.k)}
-						onpointerout={out}
-						onpointerup={() => openModal(row.k)}
-					>
-						<Rectangle width={MENU.w} height={MENU.row} alpha={hover === row.k ? 0.08 : 0.001} backgroundColor={WHITE} />
-						<Text x={44} y={MENU.row / 2} anchor={0.5} text={row.glyph} style={text(28, WHITE)} />
-						<Text x={86} y={MENU.row / 2} anchor={{ x: 0, y: 0.5 }} text={row.label} style={text(24, hover === row.k ? GOLD : WHITE, '700')} />
-					</Container>
-				{/each}
-				{#each sliders as sl, j (sl.k)}
-					{@const ry = 12 + (3 + j) * MENU.row}
-					<Container
-						y={ry}
-						eventMode="static"
-						cursor="pointer"
-						onpointerdown={(e) => {
-							dragging = sl.k;
-							setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
-						}}
-						onpointermove={(e) => {
-							if (dragging === sl.k) setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
-						}}
-						onpointerup={() => (dragging = null)}
-						onpointerupoutside={() => (dragging = null)}
-					>
-						<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={WHITE} />
-						{#if sl.k === 'sfx'}
-							<!-- Hypno: drawn, not the 🔊 emoji — an emoji renders as a grey
-							     colour picture that differs per OS, beside white text glyphs -->
-							<Container x={44} y={MENU.row / 2}>
-								<Graphics draw={(g: PixiGraphics) => drawSpeaker(g, 26, WHITE)} />
-							</Container>
-						{:else}
-							<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, WHITE)} />
-						{/if}
-						<Graphics
-							draw={(g: PixiGraphics) => {
-								g.clear();
-								const y = MENU.row / 2;
-								g.roundRect(SLIDER.x0, y - 4, SLIDER.x1 - SLIDER.x0, 8, 4);
-								g.fill({ color: 0x3a464d });
-								const x = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100;
-								g.roundRect(SLIDER.x0, y - 4, x - SLIDER.x0, 8, 4);
-								g.fill({ color: WHITE });
-								g.circle(x, y, 13);
-								g.fill({ color: WHITE });
-								g.stroke({ width: 3, color: INK });
+		<MainContainer standard>
+			<Container x={gx} y={gy} scale={s}>
+				<Container label="bar:menuPanel" x={G.MENU_X0} y={menuTop} scale={POP} eventMode="static" alpha={panelFade}>
+					<!-- the painted pop-up frame (BAR_KIT.popPanel): its cream field is opaque (D2 item 5) -->
+					<BarSlice part={BAR_KIT.popPanel} x={-POP_RIM} y={-POP_RIM} width={MENU.w + 2 * POP_RIM} height={MENU.row * MENU_ROWS + 24 + 2 * POP_RIM} k={POP_K} />
+					{#each menuRows as row, i (row.k)}
+						<Container
+							y={12 + i * MENU.row}
+							eventMode="static"
+							cursor="pointer"
+							onpointerover={over(row.k)}
+							onpointerout={out}
+							onpointerup={() => openModal(row.k)}
+						>
+							<Rectangle width={MENU.w} height={MENU.row} alpha={hover === row.k ? 0.18 : 0.001} backgroundColor={C.tileSel} />
+							{#if has(row.icon?.key ?? null)}
+								<Sprite key={row.icon!.key} anchor={0.5} x={44} y={MENU.row / 2} width={50} height={50} />
+							{:else}
+								<Text x={44} y={MENU.row / 2} anchor={0.5} text={row.glyph} style={text(28, C.panelText)} />
+							{/if}
+							<Text x={86} y={MENU.row / 2} anchor={{ x: 0, y: 0.5 }} text={row.label} style={text(24, hover === row.k ? C.tileSel : C.panelText, '700')} />
+						</Container>
+					{/each}
+					{#each sliders as sl, j (sl.k)}
+						{@const ry = 12 + (3 + j) * MENU.row}
+						<Container
+							y={ry}
+							eventMode="static"
+							cursor="pointer"
+							onpointerdown={(e) => {
+								dragging = sl.k;
+								setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
 							}}
-						/>
-					</Container>
-				{/each}
+							onpointermove={(e) => {
+								if (dragging === sl.k) setVolume(sl.k, e.getLocalPosition(e.currentTarget).x);
+							}}
+							onpointerup={() => (dragging = null)}
+							onpointerupoutside={() => (dragging = null)}
+						>
+							<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={0x000000} />
+							{#if sl.k === 'sfx'}
+								<!-- Hypno: drawn, not the 🔊 emoji — an emoji renders as a grey
+								     colour picture that differs per OS, beside white text glyphs -->
+								{#if has(BAR_KIT.icons.sound?.key ?? null)}
+									<Sprite key={BAR_KIT.icons.sound!.key} anchor={0.5} x={44} y={MENU.row / 2} width={50} height={50} />
+								{:else}
+									<Container x={44} y={MENU.row / 2}>
+										<Graphics draw={(g: PixiGraphics) => drawSpeaker(g, 26, C.panelText)} />
+									</Container>
+								{/if}
+							{:else}
+								<Text x={44} y={MENU.row / 2} anchor={0.5} text={sl.glyph} style={text(24, C.panelText)} />
+							{/if}
+							<!-- painted slider (12-21): the kit's option tile as the track, the selected (red) tile as the fill and
+								the painted round button as the knob -->
+							{@const sx = SLIDER.x0 + ((SLIDER.x1 - SLIDER.x0) * sl.value) / 100}
+							<BarSlice part={BAR_KIT.popTile} x={SLIDER.x0 - 6} y={MENU.row / 2 - 8} width={SLIDER.x1 - SLIDER.x0 + 12} height={16} k={0.3} />
+							<BarSlice part={BAR_KIT.popTileSel} x={SLIDER.x0 - 6} y={MENU.row / 2 - 8} width={Math.max(16, sx - SLIDER.x0 + 12)} height={16} k={0.3} visible={sl.value > 0} />
+							<Sprite key={BAR_KIT.round.key} anchor={0.5} x={sx} y={MENU.row / 2} width={34} height={34} />
+						</Container>
+					{/each}
+				</Container>
 			</Container>
-		</Container>
-	</MainContainer>
+		</MainContainer>
 	</Container>
 {/if}

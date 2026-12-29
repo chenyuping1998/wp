@@ -13,6 +13,7 @@
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
 	import { tumbleTiming } from '../game/animationTimeline';
+	import { CARD_SIZE } from '../game/symbolCards';
 	import { smooth } from '../game/symbolMotion';
 	import { getSymbolX } from '../game/utils';
 	import BoardContainer from './BoardContainer.svelte';
@@ -34,17 +35,15 @@
 		const entrance = smooth(k / 0.08);
 		const grow = 1 + 0.14 * (1 - smooth(k / 0.12));
 		const flare = Math.max(0, 1 - k / 0.14);
-		const pulse = 0.5 + 0.5 * Math.sin(age / 110);
 		const heat = Math.min(3, Math.max(0, context.stateGame.tumbleChain - 1));
-		const side = SYMBOL_SIZE * 0.94 * grow, r = 12;
+		// 12-09 cards: the winner's own painted lit card is the mark (SymbolWinAnim, D8); this only adds the entrance
+		// flash on the card and the bead running once round its edge
+		const side = CARD_SIZE * grow, r = 12;
 		for (const win of wins) for (const pos of win.positions) {
 			if (pos.row < 1 || pos.row > BOARD_DIMENSIONS.y) continue;
 			const x = getSymbolX(pos.reel) - side / 2;
 			const y = slotY(pos.row) - side / 2;
-			g.roundRect(x - 3, y - 3, side + 6, side + 6, r + 3).stroke({ color: 0xb877ef, width: 10 + heat * 2, alpha: entrance * (0.3 + 0.22 * pulse + 0.4 * flare) });
-			g.roundRect(x, y, side, side, r).stroke({ color: 0x7a2fd0, width: 6 + heat, alpha: entrance });
-			g.roundRect(x + 1, y + 1, side - 2, side - 2, r - 1).stroke({ color: heat >= 2 ? 0xffd75e : 0xf3e4ff, width: 2.5, alpha: entrance * (0.75 + 0.25 * pulse) });
-			if (flare > 0) g.roundRect(x, y, side, side, r).fill({ color: 0xf6eaff, alpha: 0.35 * flare });
+			if (flare > 0) g.roundRect(x, y, side, side, r).fill({ color: 0xfff4d6, alpha: 0.35 * flare });
 			// the bead: one lap of the frame over the first 70 % of the mark
 			const lap = Math.min(1, k / 0.7);
 			if (lap < 1) {
@@ -81,13 +80,13 @@
 {#if visible}
 	<BoardContainer>
 		<Graphics draw={(g) => {
-			g.clear();
+			g.clear(); // paint-ok: the dim over the cells that did not win
 			const winning = new Set(wins.flatMap((win) => win.positions.map((p) => `${p.reel}:${p.row}`)));
 			for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) for (let row = 1; row <= BOARD_DIMENSIONS.y; row++) {
 				if (!winning.has(`${reel}:${row}`)) g.rect(getSymbolX(reel) - SYMBOL_SIZE / 2, slotY(row) - SYMBOL_SIZE / 2, SYMBOL_SIZE, SYMBOL_SIZE).fill({ color: 0x000000, alpha: 0.4 });
 			}
 		}} />
-		<!-- the violet win frame (Stone 11-04 kept it violet), solid for the whole mark -->
+		<!-- the entrance flash and the bead (the frame itself is the lit card since 12-09; was a violet stroke, 11-04) -->
 		<Graphics draw={drawFrames} />
 		{#each wins as win, index (index)}
 			<Container x={getSymbolX(win.overlay.reel)} y={slotY(win.overlay.row)} alpha={amountAlpha}>

@@ -1,0 +1,17 @@
+Generate images with your built-in image generation tool image_gen.imagegen (tools.image_gen__imagegen in code mode).
+Do not run shell commands. Do not read, create, move, copy or edit any files. Do not post-process the images.
+Call the tool exactly 2 time(s), one image per call. In every call pass:
+- prompt: the PROMPT text below, exactly as written, character for character. Do not rewrite, shorten, translate, summarise or add to it.
+- referenced_image_paths: ["/Users/stone/stake-engine/wp-hypno/apps/HypnoMonkey/design/art-1209/style-frame/refs/style-anchor.png"] (exactly these paths, in this order; they are also attached so you can see them). How to use these images is stated in the PROMPT.
+- transparent_background: false
+When finished, reply with only the absolute file paths of the 2 generated image(s), one per line, nothing else.
+
+PROMPT:
+<<<
+Canvas 1536x1024 px (keep the generator's native size if it differs; do not stretch or crop).
+Reference image 1: refs/style-anchor.png (this game's two cartoon monkeys: copy their ink outlines, flat colours and one-tone cel shading exactly; do NOT copy the monkeys or anything else from it into the image).
+
+Original slot game background: an empty travelling-circus fairground on a bright afternoon, drawn as a 2D cartoon illustration in exactly the style of the two monkeys in reference image 1. Even dark brown-black #1e1614 ink outlines with one line weight everywhere, exactly like the two cartoon monkeys in reference image 1; flat cartoon colours, each with at most one flat shadow tone and one small hard-edged highlight shape, the same cel shading as those monkeys. NO gradients, NO airbrush, NO soft shading, NO glow, NO bevel or emboss effect, NO glossy plastic or metal shine, NO 3D render look, NO painterly brush strokes, NO texture noise. Colours (flat): ink #1e1614, cream #f5ecd6, circus red #c81e2a, deep red #7a1820, brass gold #e2a83c, dark gold #a8702c, wood brown #6e3a20, dusty teal #3f7f7c, pale sky #d6ebee, and hypno violet #6a3c9c used only where something hypnotic is shown. NO people, NO animals, NO monkeys, NO characters of any kind. No lettering anywhere: every sign, banner and poster is blank. No lettering, no numbers, no logos, no brand marks, no signature, no watermark.
+
+THE SCENE, seen straight on at eye level: packed pale sandy ground in the lower quarter; a pale warm sky with a few flat cartoon clouds; in the middle distance one big red-and-cream striped circus big top tent with a pennant on its pole, smaller striped tents beside it. Along the very top edge, two strings of small triangular bunting flags (red, cream, gold, teal) hang across the whole width. On the LEFT side (left quarter of the image): a red-and-gold ticket booth wagon with a striped awning and a blank sign board, a cluster of balloons tied to it, a lamp post; keep its bottom-left corner (the lowest 30% of the left quarter) plain ground. The MIDDLE half of the image (from 25% to 75% of the width, from the top bunting down to the ground) will be covered by the game board: keep it simple and calm, only the distant tent, sky and ground, nothing small or busy. The RIGHT quarter is where a character stands in the game: keep it calm and pale, colours knocked back toward cream, only plain ground, a low wooden fence and a faded distant tent. Bright and light overall, never dark, no night, no dusk. The game crops the top 80 px and the bottom 80 px: keep the bunting and everything important inside the band between them.
+>>>

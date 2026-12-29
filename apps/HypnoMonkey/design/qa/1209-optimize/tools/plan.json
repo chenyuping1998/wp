@@ -1,0 +1,8 @@
+{"sizes":["1440x900"],"scenes":[
+{"name":"idle","idle":10000,"every":500},
+{"name":"dead","book":"dead","film":{"clock":"real","secs":6,"nth":2}},
+{"name":"small","book":"pay>=1,pay<5,noevent:freeSpinTrigger","film":{"clock":"real","secs":25,"nth":2}},
+{"name":"mid","book":"pay>=20,pay<45,noevent:freeSpinTrigger","film":{"clock":"real","secs":45,"gap":66}},
+{"name":"big","book":"pay>=100,noevent:freeSpinTrigger,noevent:wincap","film":{"clock":"real","secs":60,"gap":66}},
+{"name":"fg","book":"event:freeSpinTrigger,noevent:freeSpinRetrigger","film":{"clock":"real","secs":110,"gap":110}}
+]}

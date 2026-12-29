@@ -21,10 +21,12 @@
  const COVER_MS=$derived(portal?1500:450);
  const REVEAL_MS=$derived(portal?1650:900);
  const GROW_MS=1400;
- const cover=$derived(elapsed<450?1-(1-elapsed/450)**3:elapsed<1000?1:(1-Math.min(1,(elapsed-1000)/500))**3);
- const white=$derived(portal
-  ?(elapsed<1100?0:elapsed<1500?((elapsed-1100)/400)**2:Math.max(0,1-(elapsed-1500)/830)**1.6)
-  :(elapsed<800||elapsed>1050?0:Math.sin(Math.PI*(elapsed-800)/250)));
+ // the painted curtain hides the scene swap in both kinds (12-21: the flat cream flash at the peak is gone). Curtain kind:
+ // shut by 0.45 s, open from 1.0 s. Portal kind: the spiral grows first, the curtain sweeps shut over it 1.1-1.5 s
+ // (the swap is at 1.5-1.65 s), then opens on the new scene by 2.33 s.
+ const cover=$derived(portal
+  ?(elapsed<1100?0:elapsed<1500?1-(1-(elapsed-1100)/400)**3:elapsed<1700?1:(1-Math.min(1,(elapsed-1700)/630))**3)
+  :(elapsed<450?1-(1-elapsed/450)**3:elapsed<1000?1:(1-Math.min(1,(elapsed-1000)/500))**3));
  const sizes=$derived(context.stateLayoutDerived.canvasSizes());
  const board=$derived(context.stateGameDerived.boardLayout());
  const main=$derived(context.stateLayoutDerived.mainLayout());
@@ -79,9 +81,9 @@
     <Sprite key="fxGlow" anchor={0.5} x={board.x} y={board.y} width={radius*2.1} height={radius*2.1} tint={props.tone==='gold'?0xffd36b:0xc9a2ff} blendMode="add" alpha={.55} visible={elapsed<COVER_MS+100&&radius>0}/>
     <Sprite key="fxGlow" anchor={0.5} x={board.x} y={board.y} width={radius*.8} height={radius*.8} tint={0xfff8e8} blendMode="add" alpha={.85} visible={elapsed<COVER_MS+100&&radius>0}/>
   </MainContainer>
- {:else}
+ {/if}
+ {#if cover>0}
   <Sprite key="mgTransitionCurtain" x={-(sizes.width/2+8)*(1-cover)} y={-2} width={sizes.width/2+8} height={sizes.height+4}/>
   <Sprite key="mgTransitionCurtain" x={sizes.width-(sizes.width/2+8)*cover} y={-2} width={sizes.width/2+8} height={sizes.height+4}/>
  {/if}
- <Graphics draw={(g)=>{g.clear();if(white>0)g.rect(-4,-4,sizes.width+8,sizes.height+8).fill({color:0xfff8e8,alpha:white});}}/>
 </Container>

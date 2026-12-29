@@ -1,3 +1,17 @@
+# 2026-12-24 長按空白鍵誤下注＋共用修正移植（來源 Sold to the Swan，`wp-earlybid`）：**只改原始碼，沒打包、沒上傳、沒提交**
+- **長按空白鍵**：下注列選單開著時長按空白鍵，關掉選單後鍵盤的重複會直接下注；回合中開選單再長按，會在選單後面一直轉。`packages/components-shared` 的 `types.ts`、`EnableHotkey`、`OnHotkey`、`EnableSpaceHold` 已改，**現行 `upload/` 的包還有這個錯**。
+- 同一批：放開空白鍵還原玩家原本的加速、買特色後回到原本的模式、下注被拒不停在購買價、已結束的上一局不帶回注額與模式、登入 15 秒沒回應跳通知、讀圖失敗重試（`pixi-svelte` 的 `src`＋`dist`）、注額與餘額用百萬分之一比較、下注列與快捷鍵照地區開關（加速／自動轉／購買／停輪／空白鍵）。
+- 驗證與還沒驗的：見 `/Users/stone/stake-engine/docs/held-space-port-1224/README.md`（含移植前的檔案備份）。
+---
+
+# 2026-12-21 審核退件＋12-09 全面優化接著做：**只改原始碼與素材，沒建置、沒打包、沒上傳**
+平台 front v31／math v4 退件（Low quality assets ×2、Poor animations ×2、Bad sound design；約 12-24 00:50 台北解鎖）。被評的是 12-09 優化之前的版本。12-21 接了開場頁三張、特效貼圖（hypnoFx）、大獎放射光與彩紙、清掉 33 MB 舊檔、重出商店圖；**全部還沒在瀏覽器看過**（Stone 選先做不吃記憶體的）。清單、證據、還沒做的事：`design/qa/1209-optimize/REPORT.md` 最後一節。
+---
+
+# 2026-12-20 lingui message compiler：**只在原始碼，還沒進任何包**（Stone 12-20：先擱著，不打包不發布）
+`src/routes/+layout.svelte` 設定 `stateI18n.i18n.setMessagesCompiler`（a2740517＋89c562b5），主控台的 lingui「Uncompiled message」警告歸零（preflight A25 PASS）。上傳包仍是舊版，B20 FAIL。沒出包的原因：重建後和上傳包差 323 段（12-09 全面優化進行中），混著別的未發布改動，照 H1c 停下。這個修正和上面的續玩防呆一起，等這款下次因為自己的原因出包時才會帶上。`build/` 已重建，比上傳包新。
+---
+
 # 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
 `src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
 ---
@@ -13,6 +27,10 @@ amount.ts 換官方幣別表（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XC
 ---
 
 # Hypno Monkey — 更新至 2026-12-01
+
+## 2026-12-22 00:15 已發布 front v32／math v5（全面優化；沒送審）
+
+細節 `design/qa/1209-optimize/REPORT.md` 最後一節與 `design/UPLOAD_README.md`。送審由 Stone 決定（約 12-24 00:50 解鎖）；Studio 商店圖還沒換。
 
 ## 2026-12-01 — 背景動態（front v26 已發布）
 

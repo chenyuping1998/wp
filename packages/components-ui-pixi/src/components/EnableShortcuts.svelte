@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateModal, stateSound } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateModal, stateReplay, stateSound, stateUi } from 'state-shared';
 
 	import { getContext } from '../context';
 	import { markBetChanged, platformUx } from '../platformUx.svelte';
@@ -76,6 +76,18 @@
 		if (now - lastTriggerAt < ux.keybindThrottleMs) return;
 
 		const isIdle = context.stateXstateDerived.isIdle();
+		// Keys that change what the next round costs, or open a way to place one,
+		// only act on the bare board. Static Shift self-check 2026-12-17:
+		//   [222] with the buy confirm open, Shift+↑ doubled the stake behind the
+		//         dialog and CONFIRM sent a buy the balance could not cover;
+		//   [171] after a replay, Shift+B / Shift+A still opened the buy menu and
+		//         autoplay ("all betting controls are hidden or disabled").
+		// Rules, pay table, turbo, sound and stopping autoplay stay live.
+		// This game plays a replay on its own bar (uiTheme.customLayoutOwnsReplay)
+		// without setting stateReplay.enabled, so the replay URL mode counts too.
+		const panelOpen = stateModal.modal != null;
+		const replaying = stateReplay.enabled || stateUi.config.mode === 'replay';
+		const betKeysLive = isIdle && !panelOpen && !replaying;
 		const key = event.key.toLowerCase();
 		let handled = true;
 
@@ -93,7 +105,7 @@
 				// Hacksaw's `#StopAutoplayBtn` skips the `_uiEnabled` check for the
 				// same reason: a player wanting to stop must never be told to wait.
 				if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
-				else if (isIdle) stateModal.modal = { name: 'autoSpin' };
+				else if (betKeysLive) stateModal.modal = { name: 'autoSpin' };
 				break;
 			case 'i':
 			case 'g':
@@ -108,19 +120,21 @@
 				// covers Hacksaw's separate "not during a free game" guard here: the
 				// state machine is not idle for the length of a feature, which is
 				// exactly the rule ButtonBuyBonus already uses to disable itself.
-				if (!isIdle) break;
-				stateModal.modal = stateModal.modal?.name === 'buyBonus' ? null : { name: 'buyBonus' };
+				// Shift+B on the open buy menu still closes it.
+				if (stateModal.modal?.name === 'buyBonus') stateModal.modal = null;
+				// nor where the region switches buying off: the bar's button is disabled there
+				else if (betKeysLive && !stateConfig.jurisdiction.disabledBuyFeature) stateModal.modal = { name: 'buyBonus' };
 				break;
 			case 'arrowup':
 				// A held key auto-repeats; the stake may only move one step per
 				// deliberate press (Stake review, 2026-10-04 — same rule as the
 				// on-screen steppers).
 				if (event.repeat) break;
-				if (isIdle) stepBet(1);
+				if (betKeysLive) stepBet(1);
 				break;
 			case 'arrowdown':
 				if (event.repeat) break;
-				if (isIdle) stepBet(-1);
+				if (betKeysLive) stepBet(-1);
 				break;
 			default:
 				handled = false;

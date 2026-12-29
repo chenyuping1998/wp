@@ -18,8 +18,9 @@
 
 	const context = getContext();
 
-	// Circus timber plaque left of the board (fs_counter_panel.png, 512×320)
-	const PANEL_RATIO = 512 / 320;
+	// 12-09: the painted marquee (fs_counter_panel.png, 512×269): bulbs round a cream field, 0.78 x 0.50 of the
+	// plaque, centred 0.537 down (design/art-1209/install/build_plates.py); dark lettering on the cream
+	const PANEL_RATIO = 512 / 269;
 	const panelWidth = $derived(SYMBOL_SIZE * 2.1);
 	const panelSizes = $derived({ width: panelWidth, height: panelWidth / PANEL_RATIO });
 	const isPortrait = $derived(context.stateLayoutDerived.layoutType() === 'portrait');
@@ -77,17 +78,16 @@
 		<Text
 			anchor={0.5}
 			x={panelSizes.width * 0.5}
-			y={panelSizes.height * 0.33}
+			y={panelSizes.height * 0.4}
 			text={title}
 			style={{
 				fontFamily: TITLE_FONT,
 				// Rye runs ~7% wider than the old rounded face: keep the title off the rim
-				fontSize: Math.min(panelSizes.width * 0.105, (panelSizes.width * 1.22) / Math.max(1, title.length)),
+				fontSize: Math.min(panelSizes.height * 0.15, (panelSizes.width * 1.1) / Math.max(1, title.length)),
 				fontWeight: GAME_FONT_WEIGHT,
 				letterSpacing: 2,
-				// Ivory lettering on the dark timber; a single colour, because a fill array
-				// renders as plain white in pixi v8
-				fill: 0xffedc2,
+				// circus red on the cream field; a single colour, because a fill array renders as plain white in pixi v8
+				fill: 0x8a1c1c,
 				wordWrap: false,
 			}}
 		/>
@@ -95,10 +95,10 @@
 		<!-- free game: current spin of total -->
 		<GoldText
 			x={panelSizes.width * 0.5}
-			y={panelSizes.height * 0.58}
+			y={panelSizes.height * 0.645}
 			text={`${Math.min(current, total)} / ${total}`}
-			fontSize={panelSizes.width * 0.19}
-			maxWidth={panelSizes.width * 0.72}
+			fontSize={panelSizes.height * 0.27}
+			maxWidth={panelSizes.width * 0.7}
 		/>
 	</FadeContainer>
 </MainContainer>

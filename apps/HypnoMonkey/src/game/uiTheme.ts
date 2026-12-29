@@ -152,16 +152,16 @@ setUiTheme({
 	},
 
 	icons: {
-		menu: 'mgIconMenu',
-		menuExit: 'mgIconMenuExit',
-		settings: 'mgIconSettings',
-		info: 'mgIconInfo',
-		payTable: 'mgIconPayTable',
-		soundOn: 'mgIconSoundOn',
-		soundOff: 'mgIconSoundOff',
-		autoSpin: 'mgIconAutoSpin',
-		increase: 'mgIconIncrease',
-		decrease: 'mgIconDecrease',
+		menu: 'hmBarIcon_menu',
+		menuExit: 'hmBarIcon_close',
+		settings: 'hmBarIcon_settings',
+		info: 'hmBarIcon_info',
+		payTable: 'hmBarIcon_paytable',
+		soundOn: 'hmBarIcon_sound',
+		soundOff: 'hmBarIcon_sound',
+		autoSpin: 'hmBarIcon_auto',
+		increase: 'hmBarIcon_plus',
+		decrease: 'hmBarIcon_minus',
 		// turbo omitted: UiButton draws it as a vector bolt so it can be hollow
 		// when off and filled (one or two bolts) when on
 	},
@@ -172,21 +172,21 @@ setUiTheme({
 // button, spacebar, Autoplay). Paired with <ModalMessage /> in ui/Modals.svelte.
 stateConfig.explainInsufficientBalance = true;
 
-// BET BAR V3 (2026-11-09): the connected console Mummy Mayhem uses
-// (components/ui/MummyBar.svelte, ported from apps/MummyMayhem木乃伊 at
-// origin/main f1f4992a) — the yellow buy tile, then one console holding the
-// menu, BALANCE (and WIN beside it while a win shows), the BET box, the ▲/▼
-// steppers, Spin, and Auto Spin over Turbo. Stone picked it over v4's split
-// pieces ("連在一起"). uiTheme.customLayout replaces the shared layout in every
-// orientation; the buy menu swaps its header stake toggle for the foot pill
-// while it is set (ui/ModalBuyBonus.svelte). To go back to the old bar,
-// delete this call.
+// THE BET BAR (components/ui/MummyBar.svelte). 2026-11-09 it was the v3 console ported from Mummy Mayhem;
+// 2026-12-09 it was re-laid out in Sumo Monkey / Hairpin Heat v14's arrangement (Stone: 「照相撲猴版型重排」):
+// an upright BUY BONUS sign beside one full-width console holding menu · BALANCE · WIN · − · BET · + · Spin ·
+// Auto Spin · Turbo, every figure on its own readout plate (portrait: WIN / the round buttons and the sign /
+// BALANCE · BET). Its drawings, nine-slice margins and word colours are one table, game/barKit.ts
+// (placeholders until the painted circus kit lands). uiTheme.customLayout replaces the shared layout in every
+// orientation; the buy menu swaps its header stake toggle for the foot pill while it is set
+// (ui/ModalBuyBonus.svelte). To go back to the shared bar, delete this call.
 setUiTheme({
 	customLayout: MummyBar,
 	// replay links show this bar too, stripped of its bet controls, with the replay card's six rows
 	// where balance + bet box sit (Delft Tulips review 2026-12-03, ported 2026-12-04)
 	customLayoutOwnsReplay: true,
-	// Mummy's figure: the console and its buy tile take 882..1080 of the 1080
-	// box (198), the spin disc's overhang sitting over the board's foot margin
+	// the PRE-bar board size the stage layout grows from (game/stageLayout.ts then sizes the board and the cast
+	// against the bar's real pieces, mummyBarGeometry.barShapes); kept at the v3 console's figure on 12-09 so
+	// the base board and the cast's base scale did not move with the relayout
 	barHeight: 190,
 });

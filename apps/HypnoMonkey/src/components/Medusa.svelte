@@ -21,6 +21,7 @@
 	let action=$state<{name:string;token:number;hold?:boolean;rate?:number}>({name:'rest',token:0});
 	context.eventEmitter.subscribeOnMount({
 		medusaAction:({animation,holdMs,releaseMs})=>{
+			if(import.meta.env.DEV)((window as any).__castLog??=[]).push({a:animation,t:Math.round(performance.now())}); // DEVLOG-1209
 			let rate=1;
 			const clip=medusaAnimations[animation];
 			if(releaseMs&&'releaseAtMs' in clip)rate=clip.releaseAtMs/releaseMs;

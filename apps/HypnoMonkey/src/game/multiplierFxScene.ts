@@ -3,6 +3,10 @@ import { gazePose,orbColor, type OrbVisual, type Point } from './multiplierPerfo
 export type MultiplierFxState={orbs:OrbVisual[];eyes:Point[];gaze:number;gazeProgress?:number;target:Point;transfer:number;plate:Point;score:Point};
 type Burst=Point&{age:number;color:number;strength:number;frame:'score'|'plate'|'orb'};
 type Shard={mesh:Mesh;geometry:MeshGeometry;x:number;y:number;vx:number;vy:number;spin:number;age:number;life:number};
+// 12-09 watches (design/art-1209/install/build_watches.py): 640 canvas, dial centre (320, 340); the case reaches
+// ~0.26 of the texture from it. A shard samples the case, not the empty canvas round it.
+const WATCH_DIAL_V = 340 / 640;
+const WATCH_CASE_UV = 0.26;
 export function createMultiplierFxScene(textures:{green:Texture;purple:Texture;gold:Texture}){
  const root=new Container(),trails=new Graphics(),eyes=new Graphics(),flashes=new Graphics(),pieces=new Container();root.eventMode='none';root.label='Medusa multiplier / charge, slipstream, impact and painted shards';root.addChild(trails,eyes,flashes,pieces);
  // Shader compilation needs a browser GL context; Node replays geometry only.
@@ -67,7 +71,7 @@ export function createMultiplierFxScene(textures:{green:Texture;purple:Texture;g
   shatter(at:Point,value:number){
    if(reduced)return;const texture=value>=100?textures.gold:value>=15?textures.purple:textures.green;
    for(let k=0;k<8;k++){const aa=k*Math.PI/4,bb=(k+1)*Math.PI/4,r=47,vertices=[0,0,Math.cos(aa)*r,Math.sin(aa)*r,Math.cos(bb)*r,Math.sin(bb)*r],cx=(vertices[2]+vertices[4])/3,cy=(vertices[3]+vertices[5])/3;
-    const geometry=new MeshGeometry({positions:new Float32Array(vertices.map((v,i)=>v-(i%2?cy:cx))),uvs:new Float32Array(vertices.map(v=>v/94+.5)),indices:new Uint32Array([0,1,2])});const mesh=new Mesh({geometry,texture});mesh.tint=0xb3a8c4;pieces.addChild(mesh);
+    const geometry=new MeshGeometry({positions:new Float32Array(vertices.map((v,i)=>v-(i%2?cy:cx))),uvs:new Float32Array(vertices.map((v,i)=>(i%2?WATCH_DIAL_V:.5)+v/r*WATCH_CASE_UV)),indices:new Uint32Array([0,1,2])});const mesh=new Mesh({geometry,texture});mesh.tint=0xb3a8c4;pieces.addChild(mesh);
     mesh.position.set(at.x+cx,at.y+cy);const angle=(aa+bb)/2;shards.push({mesh,geometry,x:at.x+cx,y:at.y+cy,vx:Math.cos(angle)*115,vy:Math.sin(angle)*75-105,spin:(k%2?1:-1)*(1.8+k*.25),age:0,life:.32});
    }
   },

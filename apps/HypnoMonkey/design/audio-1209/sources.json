@@ -1,0 +1,5889 @@
+{
+ "generated_by": "wp-hypno/apps/HypnoMonkey/design/audio-1209/tools/build_hypno_rec.py",
+ "seed": 20261209,
+ "render_rate": 44100,
+ "written": "WAV PCM 16-bit, 32000 Hz; mono unless listed stereo",
+ "stereo_files": [
+  "bgm_base",
+  "bgm_feature",
+  "sfx_bigwin_1",
+  "sfx_bigwin_2",
+  "sfx_bigwin_3",
+  "sfx_bigwin_4",
+  "sfx_bigwin_5",
+  "stinger_fg_intro",
+  "stinger_fg_outro"
+ ],
+ "folder": "wp-hypno/apps/HypnoMonkey/design/audio-1209/out (+ optional/)",
+ "total_bytes": 13968732,
+ "optional_bytes": 432040,
+ "synthesized_layers": [],
+ "processing_not_recorded": "a room reverb whose impulse response is generated decaying noise (an effect, never a layer)",
+ "voices": "vo_gasp / vo_laugh / vo_annoyed are instrument calls (muted trumpet, flute, trombone), not a character voice; optional: Sound.svelte playMedusa breaks on gasp / laugh / annoyed today",
+ "levels": {
+  "played_targets": {
+   "sfx_button": -23.0,
+   "sfx_spin": -19.0,
+   "sfx_drop": -22.0,
+   "sfx_scatter_trigger": -14.0,
+   "sfx_scatter_tease": -20.0,
+   "sfx_gaze_charge": -18.5,
+   "sfx_gaze_beam": -20.0,
+   "sfx_glasses_on": -21.0,
+   "sfx_orb_fly": -21.0,
+   "sfx_orb_crack": -20.0,
+   "sfx_orb_crack_2": -20.0,
+   "sfx_total_mult_up": -15.5,
+   "sfx_mult_count": -24.0,
+   "sfx_crumble": -18.0,
+   "sfx_win_mark": -16.5,
+   "sfx_fg_plus5": -16.0,
+   "stinger_fg_intro": -14.5,
+   "stinger_fg_outro": -15.5,
+   "sfx_buybonus_confirm": -17.0,
+   "vo_gasp": -20.0,
+   "vo_laugh": -19.0,
+   "vo_annoyed": -21.0
+  },
+  "reel_played_board": -17.7,
+  "scatter_rate1": -16.3,
+  "scatter_optional": [
+   -17.5,
+   -16.5,
+   -15.2,
+   -14.2,
+   -13.2
+  ],
+  "watch_hits": [
+   -19.0,
+   -17.0,
+   -14.5
+  ],
+  "paper": [
+   -19.5,
+   -18.5,
+   -17.5,
+   -16.5,
+   -15.5
+  ],
+  "tiers_played": [
+   -16.0,
+   -15.0,
+   -14.0,
+   -13.0,
+   -12.3
+  ],
+  "tier_loops_played": [
+   -23.5,
+   -22.5,
+   -21.5,
+   -20.5,
+   -19.5
+  ],
+  "music_lufs_i": -20.0,
+  "ambience_played_lufs_i": -37.0,
+  "rule": "file = played - 20 log10(volume at the primary call site)"
+ },
+ "ladders": {
+  "reel_stop (columns 1..6, x1.0, rates 0.96..1.05)": [
+   {
+    "step": "col 1 rate 0.96",
+    "lufs_i": -16.41,
+    "lufs_m_max": -16.41,
+    "lufs_m_phone": -19.44,
+    "centroid_left_hz": 2053,
+    "seconds": 0.271
+   },
+   {
+    "step": "col 2 rate 0.98",
+    "lufs_i": -16.48,
+    "lufs_m_max": -16.48,
+    "lufs_m_phone": -19.4,
+    "centroid_left_hz": 2098,
+    "seconds": 0.265
+   },
+   {
+    "step": "col 3 rate 1.0",
+    "lufs_i": -16.56,
+    "lufs_m_max": -16.56,
+    "lufs_m_phone": -19.37,
+    "centroid_left_hz": 2139,
+    "seconds": 0.26
+   },
+   {
+    "step": "col 4 rate 1.025",
+    "lufs_i": -16.64,
+    "lufs_m_max": -16.64,
+    "lufs_m_phone": -19.32,
+    "centroid_left_hz": 2192,
+    "seconds": 0.254
+   },
+   {
+    "step": "col 5 rate 1.05",
+    "lufs_i": -16.73,
+    "lufs_m_max": -16.73,
+    "lufs_m_phone": -19.28,
+    "centroid_left_hz": 2246,
+    "seconds": 0.248
+   },
+   {
+    "step": "col 6 rate 1.05",
+    "lufs_i": -16.73,
+    "lufs_m_max": -16.73,
+    "lufs_m_phone": -19.28,
+    "centroid_left_hz": 2246,
+    "seconds": 0.248
+   }
+  ],
+  "scatter_land (Scatter 1..5, x1.0, rates 1..1.26)": [
+   {
+    "step": "1 rate 1.0",
+    "lufs_i": -19.45,
+    "lufs_m_max": -16.29,
+    "lufs_m_phone": -18.28,
+    "centroid_left_hz": 1727,
+    "seconds": 0.76
+   },
+   {
+    "step": "2 rate 1.06",
+    "lufs_i": -19.73,
+    "lufs_m_max": -16.43,
+    "lufs_m_phone": -18.33,
+    "centroid_left_hz": 1830,
+    "seconds": 0.717
+   },
+   {
+    "step": "3 rate 1.12",
+    "lufs_i": -18.95,
+    "lufs_m_max": -16.56,
+    "lufs_m_phone": -18.36,
+    "centroid_left_hz": 1931,
+    "seconds": 0.679
+   },
+   {
+    "step": "4 rate 1.19",
+    "lufs_i": -19.22,
+    "lufs_m_max": -16.71,
+    "lufs_m_phone": -18.4,
+    "centroid_left_hz": 2055,
+    "seconds": 0.639
+   },
+   {
+    "step": "5 rate 1.26",
+    "lufs_i": -19.46,
+    "lufs_m_max": -16.85,
+    "lufs_m_phone": -18.41,
+    "centroid_left_hz": 2173,
+    "seconds": 0.603
+   }
+  ],
+  "optional sfx_scatter_land_1..5 (x1.0, rate 1)": [
+   {
+    "step": "sfx_scatter_land_1",
+    "lufs_i": -20.65,
+    "lufs_m_max": -17.49,
+    "lufs_m_phone": -19.48,
+    "centroid_left_hz": 1727,
+    "seconds": 0.76
+   },
+   {
+    "step": "sfx_scatter_land_2",
+    "lufs_i": -19.67,
+    "lufs_m_max": -16.49,
+    "lufs_m_phone": -17.59,
+    "centroid_left_hz": 1754,
+    "seconds": 0.8
+   },
+   {
+    "step": "sfx_scatter_land_3",
+    "lufs_i": -19.15,
+    "lufs_m_max": -15.19,
+    "lufs_m_phone": -16.5,
+    "centroid_left_hz": 1590,
+    "seconds": 0.84
+   },
+   {
+    "step": "sfx_scatter_land_4",
+    "lufs_i": -18.14,
+    "lufs_m_max": -14.19,
+    "lufs_m_phone": -15.95,
+    "centroid_left_hz": 1672,
+    "seconds": 0.88
+   },
+   {
+    "step": "sfx_scatter_land_5",
+    "lufs_i": -17.66,
+    "lufs_m_max": -13.19,
+    "lufs_m_phone": -14.08,
+    "centroid_left_hz": 3578,
+    "seconds": 0.92
+   }
+  ],
+  "watch hits s / m / l (x1.0)": [
+   {
+    "step": "sfx_orb_hit_s",
+    "lufs_i": -21.21,
+    "lufs_m_max": -19.0,
+    "lufs_m_phone": -19.0,
+    "centroid_left_hz": 3228,
+    "seconds": 0.595
+   },
+   {
+    "step": "sfx_orb_hit_m",
+    "lufs_i": -20.66,
+    "lufs_m_max": -16.99,
+    "lufs_m_phone": -18.2,
+    "centroid_left_hz": 2366,
+    "seconds": 0.75
+   },
+   {
+    "step": "sfx_orb_hit_l",
+    "lufs_i": -19.51,
+    "lufs_m_max": -14.49,
+    "lufs_m_phone": -15.47,
+    "centroid_left_hz": 2998,
+    "seconds": 1.0
+   }
+  ],
+  "watch hits s / m / l in turbo (x1.0, rate 1.25)": [
+   {
+    "step": "sfx_orb_hit_s @1.25",
+    "lufs_i": -19.84,
+    "lufs_m_max": -19.84,
+    "lufs_m_phone": -19.84,
+    "centroid_left_hz": 4033,
+    "seconds": 0.476
+   },
+   {
+    "step": "sfx_orb_hit_m @1.25",
+    "lufs_i": -20.52,
+    "lufs_m_max": -17.55,
+    "lufs_m_phone": -18.38,
+    "centroid_left_hz": 2954,
+    "seconds": 0.6
+   },
+   {
+    "step": "sfx_orb_hit_l @1.25",
+    "lufs_i": -19.85,
+    "lufs_m_max": -14.96,
+    "lufs_m_phone": -15.86,
+    "centroid_left_hz": 3747,
+    "seconds": 0.8
+   }
+  ],
+  "paper 1..5 (tumble chain, x0.7)": [
+   {
+    "step": "sfx_paper_1",
+    "lufs_i": -20.27,
+    "lufs_m_max": -19.72,
+    "lufs_m_phone": -19.75,
+    "centroid_left_hz": 4576,
+    "seconds": 0.52
+   },
+   {
+    "step": "sfx_paper_2",
+    "lufs_i": -19.83,
+    "lufs_m_max": -18.5,
+    "lufs_m_phone": -18.85,
+    "centroid_left_hz": 4886,
+    "seconds": 0.57
+   },
+   {
+    "step": "sfx_paper_3",
+    "lufs_i": -19.1,
+    "lufs_m_max": -17.62,
+    "lufs_m_phone": -18.14,
+    "centroid_left_hz": 5070,
+    "seconds": 0.62
+   },
+   {
+    "step": "sfx_paper_4",
+    "lufs_i": -18.75,
+    "lufs_m_max": -16.56,
+    "lufs_m_phone": -17.43,
+    "centroid_left_hz": 4629,
+    "seconds": 0.67
+   },
+   {
+    "step": "sfx_paper_5",
+    "lufs_i": -18.26,
+    "lufs_m_max": -15.55,
+    "lufs_m_phone": -15.75,
+    "centroid_left_hz": 5117,
+    "seconds": 0.67
+   }
+  ],
+  "big-win tiers 1..5 (x1.0)": [
+   {
+    "step": "sfx_bigwin_1",
+    "lufs_i": -19.42,
+    "lufs_m_max": -15.99,
+    "lufs_m_phone": -16.44,
+    "centroid_left_hz": 3088,
+    "seconds": 2.35
+   },
+   {
+    "step": "sfx_bigwin_2",
+    "lufs_i": -18.9,
+    "lufs_m_max": -14.99,
+    "lufs_m_phone": -15.38,
+    "centroid_left_hz": 3316,
+    "seconds": 2.45
+   },
+   {
+    "step": "sfx_bigwin_3",
+    "lufs_i": -18.03,
+    "lufs_m_max": -13.99,
+    "lufs_m_phone": -14.37,
+    "centroid_left_hz": 3367,
+    "seconds": 2.55
+   },
+   {
+    "step": "sfx_bigwin_4",
+    "lufs_i": -17.07,
+    "lufs_m_max": -12.99,
+    "lufs_m_phone": -13.36,
+    "centroid_left_hz": 3330,
+    "seconds": 2.65
+   },
+   {
+    "step": "sfx_bigwin_5",
+    "lufs_i": -16.62,
+    "lufs_m_max": -12.29,
+    "lufs_m_phone": -12.6,
+    "centroid_left_hz": 3313,
+    "seconds": 2.75
+   }
+  ],
+  "big-win loops 1..5 (x0.45)": [
+   {
+    "step": "sfx_bigwin_1_loop",
+    "lufs_i": -25.04,
+    "lufs_m_max": -23.5,
+    "lufs_m_phone": -28.8,
+    "centroid_left_hz": 2876,
+    "seconds": 4.5
+   },
+   {
+    "step": "sfx_bigwin_2_loop",
+    "lufs_i": -23.66,
+    "lufs_m_max": -22.5,
+    "lufs_m_phone": -27.42,
+    "centroid_left_hz": 2874,
+    "seconds": 4.5
+   },
+   {
+    "step": "sfx_bigwin_3_loop",
+    "lufs_i": -22.48,
+    "lufs_m_max": -21.5,
+    "lufs_m_phone": -25.81,
+    "centroid_left_hz": 3435,
+    "seconds": 4.5
+   },
+   {
+    "step": "sfx_bigwin_4_loop",
+    "lufs_i": -21.41,
+    "lufs_m_max": -20.5,
+    "lufs_m_phone": -23.21,
+    "centroid_left_hz": 3327,
+    "seconds": 4.5
+   },
+   {
+    "step": "sfx_bigwin_5_loop",
+    "lufs_i": -20.35,
+    "lufs_m_max": -19.5,
+    "lufs_m_phone": -21.39,
+    "centroid_left_hz": 3232,
+    "seconds": 4.5
+   }
+  ]
+ },
+ "stacks": [
+  {
+   "stack": "spin + six reel stops (rates) over bgm_base, 120 placements",
+   "peak_dbfs_max": 1.07,
+   "peak_dbfs_median": -0.52,
+   "share_over_-3dBFS": 1.0,
+   "share_over_0dBFS": 0.217
+  },
+  {
+   "stack": "spin + six reel stops (rates) over bgm_feature, 120 placements",
+   "peak_dbfs_max": 1.91,
+   "peak_dbfs_median": -0.35,
+   "share_over_-3dBFS": 1.0,
+   "share_over_0dBFS": 0.342
+  },
+  {
+   "stack": "mass throw: 6 x sfx_orb_hit_l (cap 2) + 6 beams x0.75 + crumble x0.7 + paper_5 x0.7 over bgm_feature",
+   "peak_dbfs_max": 1.24,
+   "true_peak_dbtp": 1.35,
+   "lufs_m_max": -7.57
+  },
+  {
+   "stack": "FG end: stinger_fg_outro + sfx_bigwin_1 + sfx_bigwin_1_loop x0.45 over bgm_feature",
+   "peak_dbfs_max": -2.34,
+   "true_peak_dbtp": -2.27,
+   "lufs_m_max": -12.74
+  },
+  {
+   "stack": "FG end: stinger_fg_outro + sfx_bigwin_2 + sfx_bigwin_2_loop x0.45 over bgm_feature",
+   "peak_dbfs_max": -1.58,
+   "true_peak_dbtp": -1.48,
+   "lufs_m_max": -12.72
+  },
+  {
+   "stack": "FG end: stinger_fg_outro + sfx_bigwin_3 + sfx_bigwin_3_loop x0.45 over bgm_feature",
+   "peak_dbfs_max": -1.49,
+   "true_peak_dbtp": -1.36,
+   "lufs_m_max": -12.04
+  },
+  {
+   "stack": "FG end: stinger_fg_outro + sfx_bigwin_4 + sfx_bigwin_4_loop x0.45 over bgm_feature",
+   "peak_dbfs_max": -1.31,
+   "true_peak_dbtp": -1.15,
+   "lufs_m_max": -11.25
+  },
+  {
+   "stack": "FG end: stinger_fg_outro + sfx_bigwin_5 + sfx_bigwin_5_loop x0.45 over bgm_feature",
+   "peak_dbfs_max": -1.83,
+   "true_peak_dbtp": -1.59,
+   "lufs_m_max": -10.59
+  }
+ ],
+ "climbs": [
+  {
+   "turbo": false,
+   "windows": [
+    {
+     "tier": 1,
+     "at_s": 0.0,
+     "fx_lufs_m_max": -15.55,
+     "with_music_lufs_m_max": -14.76
+    },
+    {
+     "tier": 2,
+     "at_s": 3.25,
+     "fx_lufs_m_max": -14.57,
+     "with_music_lufs_m_max": -13.61
+    },
+    {
+     "tier": 3,
+     "at_s": 6.25,
+     "fx_lufs_m_max": -13.7,
+     "with_music_lufs_m_max": -12.11
+    },
+    {
+     "tier": 4,
+     "at_s": 9.25,
+     "fx_lufs_m_max": -12.75,
+     "with_music_lufs_m_max": -12.07
+    },
+    {
+     "tier": 5,
+     "at_s": 12.25,
+     "fx_lufs_m_max": -12.09,
+     "with_music_lufs_m_max": -11.45
+    }
+   ],
+   "overlap": [
+    {
+     "tier": 1,
+     "rings_into_next_s": 0.0,
+     "tail_rms_left_db": null
+    },
+    {
+     "tier": 2,
+     "rings_into_next_s": 0.0,
+     "tail_rms_left_db": null
+    },
+    {
+     "tier": 3,
+     "rings_into_next_s": 0.0,
+     "tail_rms_left_db": null
+    },
+    {
+     "tier": 4,
+     "rings_into_next_s": 0.0,
+     "tail_rms_left_db": null
+    }
+   ],
+   "peak_dbfs_max": -1.1
+  },
+  {
+   "turbo": true,
+   "windows": [
+    {
+     "tier": 1,
+     "at_s": 0.0,
+     "fx_lufs_m_max": -15.55,
+     "with_music_lufs_m_max": -14.76
+    },
+    {
+     "tier": 2,
+     "at_s": 2.27,
+     "fx_lufs_m_max": -14.59,
+     "with_music_lufs_m_max": -13.78
+    },
+    {
+     "tier": 3,
+     "at_s": 4.37,
+     "fx_lufs_m_max": -13.69,
+     "with_music_lufs_m_max": -12.95
+    },
+    {
+     "tier": 4,
+     "at_s": 6.47,
+     "fx_lufs_m_max": -12.79,
+     "with_music_lufs_m_max": -11.54
+    },
+    {
+     "tier": 5,
+     "at_s": 8.57,
+     "fx_lufs_m_max": -12.12,
+     "with_music_lufs_m_max": -10.99
+    }
+   ],
+   "overlap": [
+    {
+     "tier": 1,
+     "rings_into_next_s": 0.08,
+     "tail_rms_left_db": -73.0
+    },
+    {
+     "tier": 2,
+     "rings_into_next_s": 0.35,
+     "tail_rms_left_db": -44.5
+    },
+    {
+     "tier": 3,
+     "rings_into_next_s": 0.45,
+     "tail_rms_left_db": -42.6
+    },
+    {
+     "tier": 4,
+     "rings_into_next_s": 0.55,
+     "tail_rms_left_db": -37.2
+    }
+   ],
+   "peak_dbfs_max": -1.1
+  }
+ ],
+ "music_stems_lufs_i": {
+  "bgm_base": {
+   "bed": -25.12,
+   "drums": -28.38,
+   "lead": -22.42
+  },
+  "bgm_feature": {
+   "bed": -25.97,
+   "drums": -30.06,
+   "lead": -21.77
+  }
+ },
+ "sibling_sweep": {
+  "compared": 5885,
+  "own": 51,
+  "matches": 0,
+  "internal": 0
+ },
+ "overlap_with_rec_1206": {
+  "recordings_used_here": 91,
+  "static-shift": {
+   "recordings_shared": 42,
+   "cut_stretches_shared": 2,
+   "shared_cuts": [
+    "375494__sgossner__cymbals-crash_hit_ff_tight.wav 0.0-2.2",
+    "Timpani1_Hit_v3_rr2_Sum.wav 0.0-3.5"
+   ]
+  },
+  "pickle-panic": {
+   "recordings_shared": 40,
+   "cut_stretches_shared": 3,
+   "shared_cuts": [
+    "375494__sgossner__cymbals-crash_hit_ff_tight.wav 0.0-2.2",
+    "375494__sgossner__cymbals-crash_hit_ff_tight.wav 0.0-2.4",
+    "Timpani1_Hit_v3_rr2_Sum.wav 0.0-3.5"
+   ]
+  },
+  "recordings_only_here": [
+   "128256__rebeat__dainty-break.aiff",
+   "165526__felixblume__wind-singing-in-the-mountain-some-night-cricket-in-background.wav",
+   "428337__zembacraftworks__canvas-dropcloth-snap-1.wav",
+   "453159__canoecg__german-clock-tic-toc.wav",
+   "70174__folkman__music-box-g-1.wav",
+   "70175__folkman__music-box-a-1.wav",
+   "70177__folkman__music-box-b-1.wav",
+   "70178__folkman__music-box-b-2.wav",
+   "70179__folkman__music-box-c-1.wav",
+   "70180__folkman__music-box-c-2.wav",
+   "70181__folkman__music-box-d-1.wav",
+   "70182__folkman__music-box-d-2.wav",
+   "70184__folkman__music-box-e-1.wav",
+   "70186__folkman__music-box-e-3.wav",
+   "70187__folkman__music-box-f-2.wav",
+   "817354__sailor55__music-box-comb.wav",
+   "822745__nox_sound__foley_creak_wood_floor_sequence_stereo.wav",
+   "874685__loganzsound__36-bar-chimes-sweep-ascend-01.wav",
+   "874686__loganzsound__36-bar-chimes-sweep-ascend-02.wav",
+   "LDFlute_susNV_A3_v1_1.wav",
+   "NT5_Man3Quiet_164_rr1.wav",
+   "Timpani1_Hit_v3_rr1_Sum.wav",
+   "card-fan-1.ogg",
+   "card-shove-1.ogg",
+   "card-shove-2.ogg",
+   "card-shove-3.ogg",
+   "card-shove-4.ogg",
+   "cards-pack-open-1.ogg",
+   "cards-pack-open-2.ogg",
+   "glock_medium_C6.wav",
+   "glock_medium_G4.wav",
+   "handleCoins.ogg",
+   "handleCoins2.ogg"
+  ]
+ },
+ "trimmed_after_writing_db": {},
+ "not_played": [
+  [
+   "sfx_glasses_slide (soundMedusa 'peek')",
+   "`peek` 沒有任何地方 broadcast"
+  ],
+  [
+   "sfx_total_to_win (soundMedusa 'plateBeam')",
+   "`plateBeam` 只是 MedusaThrow 的變數名，沒有 broadcast 這個音效"
+  ],
+  [
+   "sfx_buybonus_hover",
+   "只有 MedusaBuyBonusButton.svelte 會發，這個元件沒有被掛上"
+  ],
+  [
+   "sfx_watch_tick (sfx_snake_yawn)",
+   "只有 MedusaRigView.svelte 會發，這個元件沒有被掛上"
+  ],
+  [
+   "sfx_balloon_squeak (sfx_statues_crack)",
+   "`sfx_statues_crack` 沒有任何地方 broadcast（也沒有真的氣球錄音）"
+  ],
+  [
+   "sfx_petrify_1..5、sfx_snakes_hiss、sfx_snakes_laugh、sfx_snake_yawn、sfx_statues_crack",
+   "梅杜莎專用，SPRITE_TO_CUE 沒對到或沒人 broadcast"
+  ],
+  [
+   "vo_medusa_hmm、vo_medusa_peek、vo_medusa_laugh_2、vo_medusa_cry_happy",
+   "`hmm`／`peek` 沒人 broadcast；另外兩個沒有對應的 case"
+  ],
+  [
+   "sfx_scatter_win、sfx_fs_respins、sfx_royals_landing、sfx_scatter_reveal、sfx_multiplier_combine_a/b、sfx_multiplier_landing、sfx_multiplier_explosion_a/b/c、sfx_multiplier_reset、sfx_multiplier_up、sfx_multiplier_win、sfx_winlevel_nice/small/substantial、tumble_win_1..4",
+   "SPRITE_TO_CUE 有對照，但沒有任何地方 broadcast（tumble_win_* 本來就是 SILENT）"
+  ],
+  [
+   "winLevelMap 的 sound.sfx",
+   "全部是 undefined，winLevelSoundsPlay 不會發 soundOnce"
+  ]
+ ],
+ "files": {
+  "amb_plaza.wav": {
+   "seconds": 12.0,
+   "peak_dbfs": -8.58,
+   "true_peak_dbtp": -8.58,
+   "lufs_i": -27.1,
+   "lufs_m_max": -24.78,
+   "lufs_m_max_phone": -27.13,
+   "rms_left_db": -29.34,
+   "centroid_left_hz": 1021,
+   "samples_32k": 384000,
+   "channels": 1,
+   "volume_in_game": 0.32,
+   "played_lufs_m_max": -34.68,
+   "played_lufs_i": -37.0,
+   "played_target": null,
+   "seam_ratio_written": 0.171,
+   "seam_level_jump_db": 3.06,
+   "interior_step_grid_s": 0.1,
+   "interior_step_db_median": 1.26,
+   "interior_step_db_max": 7.2,
+   "seam_ratio_decoded_44k": 0.406,
+   "seam_level_jump_decoded_44k_db": 3.07,
+   "seam_ratio_decoded_48k": 0.491,
+   "seam_level_jump_decoded_48k_db": 3.07,
+   "bytes": 768044,
+   "call_site": "with bgm_base (playMusic), on the ambience bus (volumeMusic() x 0.32)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_fs/725630__nicotep__larrun_mountains_medwind.aiff",
+     "from_s": 30.0,
+     "to_s": 42.6,
+     "role": "mountain wind (nicotep), low-passed: the breeze"
+    },
+    {
+     "source": "hairpin/386796__richiemcmullen__flag_flap_3.wav",
+     "from_s": 1.5,
+     "to_s": 3.5,
+     "role": "flag flapping (richiemcmullen): the bunting"
+    },
+    {
+     "source": "hairpin/386796__richiemcmullen__flag_flap_3.wav",
+     "from_s": 3.6,
+     "to_s": 5.8,
+     "role": "flag flapping (richiemcmullen): the bunting"
+    },
+    {
+     "source": "hairpin/386796__richiemcmullen__flag_flap_3.wav",
+     "from_s": 4.5,
+     "to_s": 6.5,
+     "role": "flag flapping (richiemcmullen): the bunting"
+    },
+    {
+     "source": "delft_1126/freesound/822745__nox_sound__foley_creak_wood_floor_sequence_stereo.wav",
+     "from_s": 2.19,
+     "to_s": 2.99,
+     "role": "wooden floor creaking (Nox_Sound): the ring's boards"
+    },
+    {
+     "source": "delft_1126/freesound/822745__nox_sound__foley_creak_wood_floor_sequence_stereo.wav",
+     "from_s": 4.59,
+     "to_s": 5.39,
+     "role": "wooden floor creaking (Nox_Sound): the ring's boards"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/amb_circus_plaza.wav",
+    "seconds": 6.0,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -56.75,
+    "lufs_m_max": -56.61,
+    "true_peak_dbtp": -38.91,
+    "bytes": 264644,
+    "played_lufs_m_max": -66.5,
+    "played_lufs_i": -66.64
+   },
+   "sha256": "b4b841df88077b23ba92eddca18e4a2557571d52d7115b5869637e07b3d1abcf"
+  },
+  "amb_night.wav": {
+   "seconds": 12.0,
+   "peak_dbfs": -15.51,
+   "true_peak_dbtp": -15.51,
+   "lufs_i": -27.1,
+   "lufs_m_max": -25.78,
+   "lufs_m_max_phone": -31.06,
+   "rms_left_db": -29.35,
+   "centroid_left_hz": 1398,
+   "samples_32k": 384000,
+   "channels": 1,
+   "volume_in_game": 0.32,
+   "played_lufs_m_max": -35.68,
+   "played_lufs_i": -37.0,
+   "played_target": null,
+   "seam_ratio_written": 0.01,
+   "seam_level_jump_db": 1.66,
+   "interior_step_grid_s": 0.1,
+   "interior_step_db_median": 1.46,
+   "interior_step_db_max": 5.61,
+   "seam_ratio_decoded_44k": 0.296,
+   "seam_level_jump_decoded_44k_db": 1.67,
+   "seam_ratio_decoded_48k": 0.403,
+   "seam_level_jump_decoded_48k_db": 1.67,
+   "bytes": 768044,
+   "call_site": "with bgm_feature (playMusic), on the ambience bus (volumeMusic() x 0.32)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_fs/165526__felixblume__wind-singing-in-the-mountain-some-night-cricket-in-background.wav",
+     "from_s": 103.0,
+     "to_s": 115.6,
+     "role": "night crickets and wind (felix.blume)"
+    },
+    {
+     "source": "delft_fs/725630__nicotep__larrun_mountains_medwind.aiff",
+     "from_s": 70.0,
+     "to_s": 82.6,
+     "role": "mountain wind (nicotep), low-passed: a draught"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 10.246,
+     "to_s": 10.389,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 10.741,
+     "to_s": 10.884,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 11.246,
+     "to_s": 11.389,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 11.74,
+     "to_s": 11.883,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 12.246,
+     "to_s": 12.389,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 12.74,
+     "to_s": 12.883,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 13.248,
+     "to_s": 13.391,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 13.741,
+     "to_s": 13.884,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 14.248,
+     "to_s": 14.391,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 14.742,
+     "to_s": 14.885,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 15.247,
+     "to_s": 15.39,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 15.741,
+     "to_s": 15.884,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 16.247,
+     "to_s": 16.39,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 16.741,
+     "to_s": 16.884,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 17.248,
+     "to_s": 17.391,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/453159__canoecg__german-clock-tic-toc.wav",
+     "from_s": 17.741,
+     "to_s": 17.884,
+     "role": "German clock tick (canoeCG)"
+    },
+    {
+     "source": "delft_1126/freesound/822745__nox_sound__foley_creak_wood_floor_sequence_stereo.wav",
+     "from_s": 6.13,
+     "to_s": 6.93,
+     "role": "wooden floor creaking (Nox_Sound)"
+    },
+    {
+     "source": "delft_1126/freesound/822745__nox_sound__foley_creak_wood_floor_sequence_stereo.wav",
+     "from_s": 3.41,
+     "to_s": 4.21,
+     "role": "wooden floor creaking (Nox_Sound)"
+    }
+   ],
+   "picks": [
+    "crickets 103.0-115.0s (steadiest 12.6 s, 50 ms level std)",
+    "German clock ticks at 10.25, 10.74, 11.25, 11.74, 12.25, 12.74, 13.25, 13.74, 14.25, 14.75"
+   ],
+   "old": {
+    "file": "hypno/amb_circus_stage.wav",
+    "seconds": 6.0,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -55.89,
+    "lufs_m_max": -55.75,
+    "true_peak_dbtp": -38.86,
+    "bytes": 264644,
+    "played_lufs_m_max": -65.64,
+    "played_lufs_i": -65.78
+   },
+   "sha256": "79f7bf61b5c98b00293e3a117153389fd91003c845e19f9238fe2d1ad87b58de"
+  },
+  "sfx_button.wav": {
+   "seconds": 0.1,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.28,
+   "lufs_i": -20.14,
+   "lufs_m_max": -20.14,
+   "lufs_m_max_phone": -20.15,
+   "rms_left_db": -20.14,
+   "centroid_left_hz": 4498,
+   "samples_32k": 3200,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -23.24,
+   "played_lufs_i": -23.24,
+   "played_target": -23.0,
+   "bytes": 6444,
+   "call_site": "soundPressGeneral (MummyBar, bet menu, buy modal, settings, turbo, autoplay...)",
+   "other_call_sites": "sfx_btn_general x0.7 (ReplayIntro.svelte:105)",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.485,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "kenney/rpg-audio/Audio/metalClick.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "metal click (Kenney): the watch crown"
+    }
+   ],
+   "picks": [
+    "pocket watch ticks at 0.085, 0.245, 0.418, 0.573, 0.750, 0.906, 1.084, 1.244, 1.416, 1.577, 1.749, 1.911",
+    "crest tamed to 20 dB over RMS to reach -19.9",
+    "crest tamed to 17 dB over RMS to reach -19.9",
+    "crest tamed to 14 dB over RMS to reach -19.9"
+   ],
+   "old": {
+    "file": "medusa/sfx_button.wav",
+    "seconds": 0.09,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -28.73,
+    "lufs_m_max": -28.73,
+    "true_peak_dbtp": -18.0,
+    "bytes": 8016,
+    "played_lufs_m_max": -31.83,
+    "played_lufs_i": -31.83
+   },
+   "sha256": "f780f3a6d8a3fd9f9c6e2197dd581975a5b74d300c4cf26e1b86126c7fb3902f"
+  },
+  "sfx_spin.wav": {
+   "seconds": 0.36,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.47,
+   "lufs_i": -19.2,
+   "lufs_m_max": -19.2,
+   "lufs_m_max_phone": -21.85,
+   "rms_left_db": -21.0,
+   "centroid_left_hz": 2413,
+   "samples_32k": 11520,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -19.2,
+   "played_lufs_i": -19.2,
+   "played_target": -19.0,
+   "bytes": 23084,
+   "call_site": "soundPressBet (ButtonBetProvider)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.8,
+     "to_s": 1.408,
+     "role": "pocket watch run at a changing rate (winding / running down)"
+    },
+    {
+     "source": "delft_1126/vsco/Snare2-HitSN_v5_rr1_Sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare hit (VSCO 2 CE)"
+    },
+    {
+     "source": "kenney/rpg-audio/Audio/cloth2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "cloth swish (Kenney): the tailcoat / the throw"
+    },
+    {
+     "source": "kenney/impact-sounds/Audio/impactSoft_medium_001.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "soft impact (Kenney)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_spin.wav",
+    "seconds": 0.32,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.42,
+    "lufs_m_max": -23.42,
+    "true_peak_dbtp": -13.01,
+    "bytes": 28302,
+    "played_lufs_m_max": -23.42,
+    "played_lufs_i": -23.42
+   },
+   "sha256": "77503ffe2ba5049acf252d186640e9d3f5021fe29955106eb7bdd145c8cf4765"
+  },
+  "sfx_reel_stop.wav": {
+   "seconds": 0.26,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.45,
+   "lufs_i": -16.56,
+   "lufs_m_max": -16.56,
+   "lufs_m_max_phone": -19.37,
+   "rms_left_db": -17.14,
+   "centroid_left_hz": 2139,
+   "samples_32k": 8320,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.56,
+   "played_lufs_i": -16.56,
+   "played_target": null,
+   "bytes": 16684,
+   "call_site": "sfx_reel_stop_1..5 (stateGame.svelte.ts:57 onReelStopping, columns 1..6)",
+   "other_call_sites": "",
+   "rates": [
+    0.96,
+    0.98,
+    1.0,
+    1.025,
+    1.05,
+    1.05
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "light wood hit (Kenney): the boards"
+    },
+    {
+     "source": "delft_1126/vsco/tenorH_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drum (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/614387__jannevse__snare_brushes1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "brush snare (jannevse)"
+    }
+   ],
+   "picks": [
+    "concert bass drum rings at 96.2 Hz: re-pitched x0.9073 to F2 (x0.9613 to F#2 under the D-major Scatter trigger)",
+    "crest tamed to 20 dB over RMS to reach -17.7",
+    "crest tamed to 17 dB over RMS to reach -17.7",
+    "crest tamed to 14 dB over RMS to reach -17.7"
+   ],
+   "old": {
+    "file": "medusa/sfx_reel_stop.wav",
+    "seconds": 0.135,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.27,
+    "lufs_m_max": -25.27,
+    "true_peak_dbtp": -14.01,
+    "bytes": 11986,
+    "played_lufs_m_max": -25.27,
+    "played_lufs_i": -25.27
+   },
+   "sha256": "82ba9a9bf2326a42fc57b975d98cd3f3bbad6daa6f49a43fc109117156df2a0b"
+  },
+  "sfx_drop.wav": {
+   "seconds": 0.17,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.46,
+   "lufs_i": -22.29,
+   "lufs_m_max": -22.29,
+   "lufs_m_max_phone": -24.51,
+   "rms_left_db": -21.38,
+   "centroid_left_hz": 2125,
+   "samples_32k": 5440,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -22.29,
+   "played_lufs_i": -22.29,
+   "played_target": -22.0,
+   "bytes": 10924,
+   "call_site": "sfx_symbols_landing (TumbleLayer.svelte:180, each refill column)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/card-place-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card set down (Kenney): a poster lands"
+    },
+    {
+     "source": "kenney/impact-sounds/Audio/impactWood_light_003.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "light wood hit (Kenney)"
+    }
+   ],
+   "picks": [
+    "crest tamed to 20 dB over RMS to reach -22.0"
+   ],
+   "old": {
+    "file": "medusa/sfx_drop.wav",
+    "seconds": 0.17,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -31.83,
+    "lufs_m_max": -31.83,
+    "true_peak_dbtp": -20.0,
+    "bytes": 15072,
+    "played_lufs_m_max": -31.83,
+    "played_lufs_i": -31.83
+   },
+   "sha256": "c7f98b0622c2e21c9d5f845ce5431bfc18516c8451d0396d6b8bacae78fa33ea"
+  },
+  "sfx_scatter_land.wav": {
+   "seconds": 0.76,
+   "peak_dbfs": -7.26,
+   "true_peak_dbtp": -7.17,
+   "lufs_i": -19.45,
+   "lufs_m_max": -16.29,
+   "lufs_m_max_phone": -18.28,
+   "rms_left_db": -22.35,
+   "centroid_left_hz": 1727,
+   "samples_32k": 24320,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.29,
+   "played_lufs_i": -19.45,
+   "played_target": -16.3,
+   "bytes": 48684,
+   "call_site": "sfx_scatter_stop_1..5 (stateGame.svelte.ts:32 onSymbolLand, Scatter count on the board)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.06,
+    1.12,
+    1.19,
+    1.26
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49
+   },
+   "sha256": "fdc4962faf0ae1dcbde2c0d03c2d73db04f7e37d40bd46acc0a59f91fab7d7ae"
+  },
+  "sfx_scatter_trigger.wav": {
+   "seconds": 1.2,
+   "peak_dbfs": -4.26,
+   "true_peak_dbtp": -4.15,
+   "lufs_i": -16.83,
+   "lufs_m_max": -13.99,
+   "lufs_m_max_phone": -15.3,
+   "rms_left_db": -21.66,
+   "centroid_left_hz": 3046,
+   "samples_32k": 38400,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -13.99,
+   "played_lufs_i": -16.83,
+   "played_target": -14.0,
+   "bytes": 76844,
+   "call_site": "soundFreeGameBell (freeSpinTrigger :304, freeSpinRetrigger :398)",
+   "other_call_sites": "sfx_scatter_win_v2 x1 (scatterWin :288)",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.9,
+     "to_s": 6.02,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_D2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/200318__webbfilmsuk__hand-bell.wav",
+     "from_s": 5.6,
+     "to_s": 6.7,
+     "role": "hand bell rung (WebbFilmsUK): the ringmaster's bell"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.2,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [
+    "timpani Timpani1_Hit_v3_rr2_Sum: measured root 41.70"
+   ],
+   "old": {
+    "file": "medusa/sfx_scatter_trigger.wav",
+    "seconds": 0.92,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -21.73,
+    "lufs_m_max": -19.82,
+    "true_peak_dbtp": -12.0,
+    "bytes": 81222,
+    "played_lufs_m_max": -19.82,
+    "played_lufs_i": -21.73
+   },
+   "sha256": "2f13efaba03b1f61df787b9f8c422a30197a4f999dc249ac15ffd87b5d303981"
+  },
+  "sfx_scatter_tease.wav": {
+   "seconds": 1.6,
+   "peak_dbfs": -3.5,
+   "true_peak_dbtp": -3.51,
+   "lufs_i": -15.51,
+   "lufs_m_max": -13.98,
+   "lufs_m_max_phone": -19.16,
+   "rms_left_db": -17.85,
+   "centroid_left_hz": 3152,
+   "samples_32k": 51200,
+   "channels": 1,
+   "volume_in_game": 0.5,
+   "played_lufs_m_max": -20.0,
+   "played_lufs_i": -21.53,
+   "played_target": -20.0,
+   "seam_ratio_written": 0.051,
+   "seam_level_jump_db": 8.51,
+   "interior_step_grid_s": 0.2,
+   "interior_step_db_median": 3.93,
+   "interior_step_db_max": 10.09,
+   "seam_ratio_decoded_44k": 0.014,
+   "seam_level_jump_decoded_44k_db": 8.52,
+   "seam_ratio_decoded_48k": 0.002,
+   "seam_level_jump_decoded_48k_db": 8.52,
+   "bytes": 102444,
+   "call_site": "sfx_anticipation soundLoop x0.5 + soundReelTensionStart x0.5 (Anticipations.svelte:48, :57)",
+   "other_call_sites": "the soundFade 0->1 that follows finds no voice yet (playCue is async), so it stays 0.5",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.9,
+     "to_s": 7.75,
+     "role": "snare roll (VSCO 2), soft, looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.31,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.637,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.97,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr1_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    }
+   ],
+   "picks": [
+    "timpani Timpani1_Hit_v3_rr1_Sum: measured root 41.71"
+   ],
+   "old": {
+    "file": "medusa/sfx_scatter_tease.wav",
+    "seconds": 0.76,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -32.71,
+    "lufs_m_max": -30.54,
+    "true_peak_dbtp": -21.01,
+    "bytes": 67110,
+    "played_lufs_m_max": -36.56,
+    "played_lufs_i": -38.73
+   },
+   "sha256": "f07a825598344c3087c85fc041fd51ceb6cc29edc34e22037af17a8c84d082cf"
+  },
+  "sfx_gaze_charge.wav": {
+   "seconds": 0.36,
+   "peak_dbfs": -5.47,
+   "true_peak_dbtp": -5.55,
+   "lufs_i": -16.55,
+   "lufs_m_max": -16.55,
+   "lufs_m_max_phone": -16.76,
+   "rms_left_db": -19.47,
+   "centroid_left_hz": 3913,
+   "samples_32k": 11520,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -18.49,
+   "played_lufs_i": -18.49,
+   "played_target": -18.5,
+   "bytes": 23084,
+   "call_site": "soundMedusa 'gaze' (MedusaThrow.svelte:396, :568; bookEventHandlerMap.ts:183, :336)",
+   "other_call_sites": "soundEntryReveal x0.7 (EntryReveal.svelte:23)",
+   "rates": [
+    1.0,
+    1.5
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_1126/freesound/817354__sailor55__music-box-comb.wav",
+     "from_s": 2.2,
+     "to_s": 3.7,
+     "role": "music-box comb scraped (Sailor55): the spiral"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 2.0,
+     "to_s": 3.15,
+     "role": "pocket watch run at a changing rate (winding / running down)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70182__folkman__music-box-d-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [
+    "music-box comb 2.20-3.40s"
+   ],
+   "old": {
+    "file": "hypno/sfx_hypno_charge.wav",
+    "seconds": 0.3,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -25.1,
+    "lufs_m_max": -25.1,
+    "true_peak_dbtp": -19.52,
+    "bytes": 13274,
+    "played_lufs_m_max": -27.04,
+    "played_lufs_i": -27.04
+   },
+   "sha256": "e930ddf615b10790fc4ced572761dc64dfbcf9bea5685c1ab90cdd1f8f5b5d07"
+  },
+  "sfx_gaze_beam.wav": {
+   "seconds": 0.38,
+   "peak_dbfs": -3.57,
+   "true_peak_dbtp": -3.57,
+   "lufs_i": -17.55,
+   "lufs_m_max": -17.55,
+   "lufs_m_max_phone": -17.58,
+   "rms_left_db": -22.51,
+   "centroid_left_hz": 6973,
+   "samples_32k": 12160,
+   "channels": 1,
+   "volume_in_game": 0.75,
+   "played_lufs_m_max": -20.05,
+   "played_lufs_i": -20.05,
+   "played_target": -20.0,
+   "bytes": 24364,
+   "call_site": "soundMedusa 'gazeBeam' (MedusaThrow.svelte:374, every watch revealed)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.5
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_fs/874685__loganzsound__36-bar-chimes-sweep-ascend-01.wav",
+     "from_s": 0.533,
+     "to_s": 1.623,
+     "role": "mark-tree chime sweep (loganzsound): the hypnotic beam"
+    },
+    {
+     "source": "kenney/rpg-audio/Audio/cloth3.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "cloth swish (Kenney): the tailcoat / the throw"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [
+    "chimes_a sweep starts 0.53s"
+   ],
+   "old": {
+    "file": "hypno/sfx_hypno_spiral.wav",
+    "seconds": 0.4,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -23.7,
+    "lufs_m_max": -23.7,
+    "true_peak_dbtp": -19.52,
+    "bytes": 17684,
+    "played_lufs_m_max": -26.2,
+    "played_lufs_i": -26.2
+   },
+   "sha256": "34c39d2f533cc766ae24ac7328da160a003aea764ddc456b4f4d2967d8b0c74f"
+  },
+  "sfx_glasses_on.wav": {
+   "seconds": 0.1972,
+   "peak_dbfs": -3.44,
+   "true_peak_dbtp": -2.93,
+   "lufs_i": -19.19,
+   "lufs_m_max": -19.19,
+   "lufs_m_max_phone": -19.22,
+   "rms_left_db": -22.07,
+   "centroid_left_hz": 5534,
+   "samples_32k": 6309,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -21.13,
+   "played_lufs_i": -21.13,
+   "played_target": -21.0,
+   "bytes": 12662,
+   "call_site": "soundMedusa 'glassesOn' (bookEventHandlerMap.ts:440, freeSpinEnd)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/rpg-audio/Audio/metalLatch.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "metal latch (Kenney): the watch lid shut"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.144,
+     "role": "pocket watch tick"
+    }
+   ],
+   "picks": [
+    "crest tamed to 20 dB over RMS to reach -19.1",
+    "crest tamed to 17 dB over RMS to reach -19.1"
+   ],
+   "old": {
+    "file": "medusa/sfx_glasses_on.wav",
+    "seconds": 0.12,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -35.56,
+    "lufs_m_max": -35.56,
+    "true_peak_dbtp": -16.96,
+    "bytes": 10662,
+    "played_lufs_m_max": -37.5,
+    "played_lufs_i": -37.5
+   },
+   "sha256": "63ce1762471ba88e58faff67bc48fd22eb43b165f0498c1eb7c2f2110df10a74"
+  },
+  "sfx_orb_fly.wav": {
+   "seconds": 0.45,
+   "peak_dbfs": -3.51,
+   "true_peak_dbtp": -3.31,
+   "lufs_i": -19.09,
+   "lufs_m_max": -19.09,
+   "lufs_m_max_phone": -19.17,
+   "rms_left_db": -23.98,
+   "centroid_left_hz": 4851,
+   "samples_32k": 14400,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -21.03,
+   "played_lufs_i": -21.03,
+   "played_target": -21.0,
+   "bytes": 28844,
+   "call_site": "soundMedusa 'orbFly' (MedusaThrow.svelte:291 flyBetween; rate 450/flight ms, panned)",
+   "other_call_sites": "",
+   "rates": [
+    0.75,
+    1.0,
+    1.5
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/rpg-audio/Audio/cloth2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "cloth swish (Kenney): the tailcoat / the throw"
+    },
+    {
+     "source": "kenney/rpg-audio/Audio/handleCoins.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "coins handled (Kenney): the watch chain"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70184__folkman__music-box-e-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_fly.wav",
+    "seconds": 0.45,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -24.99,
+    "lufs_m_max": -24.99,
+    "true_peak_dbtp": -16.0,
+    "bytes": 39768,
+    "played_lufs_m_max": -26.93,
+    "played_lufs_i": -26.93
+   },
+   "sha256": "8dde6fb9aa30626b5d03eaa5c2e3871c62c82eb5d8ae3830f9cc99ddb4bc742c"
+  },
+  "sfx_orb_hit_s.wav": {
+   "seconds": 0.595,
+   "peak_dbfs": -8.33,
+   "true_peak_dbtp": -8.31,
+   "lufs_i": -21.21,
+   "lufs_m_max": -19.0,
+   "lufs_m_max_phone": -19.0,
+   "rms_left_db": -26.83,
+   "centroid_left_hz": 3228,
+   "samples_32k": 19040,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -19.0,
+   "played_lufs_i": -21.21,
+   "played_target": -19.0,
+   "bytes": 38124,
+   "call_site": "soundMedusa 'orbHit' value < 15 (MedusaThrow.svelte:383 reveal, :492 arrival)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.25
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.304,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_hit_s.wav",
+    "seconds": 0.42,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.7,
+    "lufs_m_max": -25.7,
+    "true_peak_dbtp": -13.99,
+    "bytes": 37122,
+    "played_lufs_m_max": -25.7,
+    "played_lufs_i": -25.7
+   },
+   "sha256": "110ac5553200bfa56c77a8a15ee5288a536f0e3d79fb07f6b7d1da7e9571c6b1"
+  },
+  "sfx_orb_hit_m.wav": {
+   "seconds": 0.75,
+   "peak_dbfs": -6.66,
+   "true_peak_dbtp": -6.56,
+   "lufs_i": -20.66,
+   "lufs_m_max": -16.99,
+   "lufs_m_max_phone": -18.2,
+   "rms_left_db": -23.37,
+   "centroid_left_hz": 2366,
+   "samples_32k": 24000,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.99,
+   "played_lufs_i": -20.66,
+   "played_target": -17.0,
+   "bytes": 48044,
+   "call_site": "soundMedusa 'orbHit' 15 <= value < 100 (MedusaThrow.svelte:383, :492)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.25
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.48,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.7,
+     "role": "ride cymbal (pjcohen)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_hit_m.wav",
+    "seconds": 0.5,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -27.76,
+    "lufs_m_max": -25.71,
+    "true_peak_dbtp": -13.01,
+    "bytes": 44178,
+    "played_lufs_m_max": -25.71,
+    "played_lufs_i": -27.76
+   },
+   "sha256": "a170ab37f7572d8736bc8f55d12d40886e2ceb2af3cd2fee1d067f862a638eef"
+  },
+  "sfx_orb_hit_l.wav": {
+   "seconds": 1.0,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.43,
+   "lufs_i": -19.51,
+   "lufs_m_max": -14.49,
+   "lufs_m_max_phone": -15.47,
+   "rms_left_db": -22.0,
+   "centroid_left_hz": 2998,
+   "samples_32k": 32000,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -14.49,
+   "played_lufs_i": -19.51,
+   "played_target": -14.5,
+   "bytes": 64044,
+   "call_site": "soundMedusa 'orbHit' value >= 100 (MedusaThrow.svelte:383, :492)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.25
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.647,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.7,
+     "role": "ride cymbal (pjcohen)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.05,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_hit_l.wav",
+    "seconds": 0.58,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -26.69,
+    "lufs_m_max": -24.65,
+    "true_peak_dbtp": -11.99,
+    "bytes": 51234,
+    "played_lufs_m_max": -24.65,
+    "played_lufs_i": -26.69
+   },
+   "sha256": "2ccaaff2b9fee0fded6153bde82cc4735064fcae031392624d13890d4794afb0"
+  },
+  "sfx_orb_crack.wav": {
+   "seconds": 0.5232,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.49,
+   "lufs_i": -21.24,
+   "lufs_m_max": -18.64,
+   "lufs_m_max_phone": -18.64,
+   "rms_left_db": -24.84,
+   "centroid_left_hz": 4584,
+   "samples_32k": 16741,
+   "channels": 1,
+   "volume_in_game": 0.85,
+   "played_lufs_m_max": -20.05,
+   "played_lufs_i": -22.65,
+   "played_target": -20.0,
+   "bytes": 33526,
+   "call_site": "soundMedusa 'orbCrack' odd (MedusaThrow.svelte:700, a wasted watch)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.5
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_1126/freesound/8012__rebeat__breaking-dishes/128270__rebeat__sharp-hit.aiff",
+     "from_s": null,
+     "to_s": null,
+     "role": "dish sharp hit (rebeat): the watch glass cracks"
+    },
+    {
+     "source": "kenney/impact-sounds/Audio/impactGlass_light_001.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "light glass impact (Kenney)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.4,
+     "to_s": 1.709,
+     "role": "pocket watch run at a changing rate (winding / running down)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70174__folkman__music-box-g-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman) (bent)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_crack.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -33.42,
+    "lufs_m_max": -33.42,
+    "true_peak_dbtp": -14.96,
+    "bytes": 42414,
+    "played_lufs_m_max": -34.83,
+    "played_lufs_i": -34.83
+   },
+   "sha256": "3f599186e126ac13af9c8c0ecbe88e4b36da13bec74470b18d1ca03dec691234"
+  },
+  "sfx_orb_crack_2.wav": {
+   "seconds": 0.5566,
+   "peak_dbfs": -5.32,
+   "true_peak_dbtp": -5.08,
+   "lufs_i": -20.02,
+   "lufs_m_max": -18.58,
+   "lufs_m_max_phone": -18.58,
+   "rms_left_db": -23.48,
+   "centroid_left_hz": 3975,
+   "samples_32k": 17810,
+   "channels": 1,
+   "volume_in_game": 0.85,
+   "played_lufs_m_max": -19.99,
+   "played_lufs_i": -21.43,
+   "played_target": -20.0,
+   "bytes": 35664,
+   "call_site": "soundMedusa 'orbCrack' even (MedusaThrow.svelte:700)",
+   "other_call_sites": "",
+   "rates": [
+    1.0,
+    1.5
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_1126/freesound/8012__rebeat__breaking-dishes/128256__rebeat__dainty-break.aiff",
+     "from_s": null,
+     "to_s": null,
+     "role": "dainty dish break (rebeat): the watch glass cracks"
+    },
+    {
+     "source": "kenney/impact-sounds/Audio/impactGlass_light_003.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "light glass impact (Kenney)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.9,
+     "to_s": 3.209,
+     "role": "pocket watch run at a changing rate (winding / running down)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70184__folkman__music-box-e-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman) (bent)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_orb_crack_2.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -31.57,
+    "lufs_m_max": -31.57,
+    "true_peak_dbtp": -15.01,
+    "bytes": 42414,
+    "played_lufs_m_max": -32.98,
+    "played_lufs_i": -32.98
+   },
+   "sha256": "61786daab4ba0ebe640446f4851badc16d6e1e86fa0f157aa418c44162bc67d2"
+  },
+  "sfx_total_mult_up.wav": {
+   "seconds": 0.55,
+   "peak_dbfs": -3.38,
+   "true_peak_dbtp": -3.08,
+   "lufs_i": -16.5,
+   "lufs_m_max": -15.49,
+   "lufs_m_max_phone": -16.25,
+   "rms_left_db": -21.24,
+   "centroid_left_hz": 4893,
+   "samples_32k": 17600,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -15.49,
+   "played_lufs_i": -16.5,
+   "played_target": -15.5,
+   "bytes": 35244,
+   "call_site": "soundMedusa 'totalUp' (MedusaThrow.svelte:514, FG billboard total)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.131,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.29,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.461,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.615,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.7,
+     "role": "ride cymbal (pjcohen)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_total_mult_up.wav",
+    "seconds": 0.42,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -26.43,
+    "lufs_m_max": -26.43,
+    "true_peak_dbtp": -16.0,
+    "bytes": 37122,
+    "played_lufs_m_max": -26.43,
+    "played_lufs_i": -26.43
+   },
+   "sha256": "a35e73d0d8f1af69470eec575b38d54eb815447599c31682cd9ba71f327fcc3a"
+  },
+  "sfx_mult_count.wav": {
+   "seconds": 0.6,
+   "peak_dbfs": -3.5,
+   "true_peak_dbtp": -3.35,
+   "lufs_i": -19.89,
+   "lufs_m_max": -19.6,
+   "lufs_m_max_phone": -19.6,
+   "rms_left_db": -25.99,
+   "centroid_left_hz": 6136,
+   "samples_32k": 19200,
+   "channels": 1,
+   "volume_in_game": 0.6,
+   "played_lufs_m_max": -24.04,
+   "played_lufs_i": -24.33,
+   "played_target": -24.0,
+   "seam_ratio_written": 0.0,
+   "seam_level_jump_db": 52.38,
+   "interior_step_grid_s": 0.1,
+   "interior_step_db_median": 48.16,
+   "interior_step_db_max": 52.7,
+   "seam_ratio_decoded_44k": 0.0,
+   "seam_level_jump_decoded_44k_db": 52.38,
+   "seam_ratio_decoded_48k": 0.0,
+   "seam_level_jump_decoded_48k_db": 52.38,
+   "bytes": 38444,
+   "call_site": "sfx_multiplier_update soundLoop x0.6 (MedusaThrow.svelte:506; stopped :521, :79)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.626,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.811,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.959,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.145,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.298,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.477,
+     "role": "pocket watch tick"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_mult_count.wav",
+    "seconds": 0.24,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -38.41,
+    "lufs_m_max": -38.41,
+    "true_peak_dbtp": -25.0,
+    "bytes": 21246,
+    "played_lufs_m_max": -42.85,
+    "played_lufs_i": -42.85
+   },
+   "sha256": "f3e144d3bcc4d4b563467b9246aa7e2cd8a2da1989fe5175c89bc929d686ec26"
+  },
+  "sfx_crumble.wav": {
+   "seconds": 0.55,
+   "peak_dbfs": -4.31,
+   "true_peak_dbtp": -4.31,
+   "lufs_i": -16.3,
+   "lufs_m_max": -14.9,
+   "lufs_m_max_phone": -21.36,
+   "rms_left_db": -18.09,
+   "centroid_left_hz": 4097,
+   "samples_32k": 17600,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -18.0,
+   "played_lufs_i": -19.4,
+   "played_target": -18.0,
+   "bytes": 35244,
+   "call_site": "sfx_wild_explode x0.7 (TumbleLayer.svelte:124 the winners burst)",
+   "other_call_sites": "MedusaThrow.svelte:318 x100+ strike, :351 mass shock; Symbol.svelte:181 spine event",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/428337__zembacraftworks__canvas-dropcloth-snap-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "canvas drop-cloth snapped (zembacraftworks): the confetti popper"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/card-fan-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card fan (Kenney): confetti fluttering"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_burst.wav",
+    "seconds": 0.55,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -26.56,
+    "lufs_m_max": -24.37,
+    "true_peak_dbtp": -14.68,
+    "bytes": 24298,
+    "played_lufs_m_max": -27.47,
+    "played_lufs_i": -29.66
+   },
+   "sha256": "eb4cf69afb7b7dc79fb88cd58f812aeadebe6cd713beab16bde85c5b9c8a1432"
+  },
+  "sfx_paper_1.wav": {
+   "seconds": 0.52,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.31,
+   "lufs_i": -17.17,
+   "lufs_m_max": -16.62,
+   "lufs_m_max_phone": -16.65,
+   "rms_left_db": -21.74,
+   "centroid_left_hz": 4576,
+   "samples_32k": 16640,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -19.72,
+   "played_lufs_i": -20.27,
+   "played_target": -19.5,
+   "bytes": 33324,
+   "call_site": "soundTumbleHit chain 1 (ScatterWins.svelte:76)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/cards-pack-open-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70181__folkman__music-box-d-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_1.wav",
+    "seconds": 0.2,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -32.98,
+    "lufs_m_max": -32.98,
+    "true_peak_dbtp": -18.42,
+    "bytes": 8864,
+    "played_lufs_m_max": -36.08,
+    "played_lufs_i": -36.08
+   },
+   "sha256": "eda2ed5dfbd8dfbf0fa41d7cc6526e166ba02f9891a7708672899f64da7e6d17"
+  },
+  "sfx_paper_2.wav": {
+   "seconds": 0.57,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.41,
+   "lufs_i": -16.74,
+   "lufs_m_max": -15.4,
+   "lufs_m_max_phone": -15.76,
+   "rms_left_db": -20.5,
+   "centroid_left_hz": 4886,
+   "samples_32k": 18240,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -18.5,
+   "played_lufs_i": -19.84,
+   "played_target": -18.5,
+   "bytes": 36524,
+   "call_site": "soundTumbleHit chain 2",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70184__folkman__music-box-e-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_2.wav",
+    "seconds": 0.2,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -32.27,
+    "lufs_m_max": -32.27,
+    "true_peak_dbtp": -16.99,
+    "bytes": 8864,
+    "played_lufs_m_max": -35.37,
+    "played_lufs_i": -35.37
+   },
+   "sha256": "e212e1e43fecdcad643e2958475e0759cb32ef5d095a7e369826cc69783c8327"
+  },
+  "sfx_paper_3.wav": {
+   "seconds": 0.62,
+   "peak_dbfs": -3.47,
+   "true_peak_dbtp": -2.99,
+   "lufs_i": -16.01,
+   "lufs_m_max": -14.52,
+   "lufs_m_max_phone": -15.04,
+   "rms_left_db": -21.66,
+   "centroid_left_hz": 5070,
+   "samples_32k": 19840,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -17.62,
+   "played_lufs_i": -19.11,
+   "played_target": -17.5,
+   "bytes": 39724,
+   "call_site": "soundTumbleHit chain 3",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/cards-pack-open-2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-3.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_3.wav",
+    "seconds": 0.2,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -32.41,
+    "lufs_m_max": -32.41,
+    "true_peak_dbtp": -16.8,
+    "bytes": 8864,
+    "played_lufs_m_max": -35.51,
+    "played_lufs_i": -35.51
+   },
+   "sha256": "52cf1e1dca76928651e8ca42589e03bcec9efd75a06ff95806a8ca18b1d8b718"
+  },
+  "sfx_paper_4.wav": {
+   "seconds": 0.67,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.11,
+   "lufs_i": -15.65,
+   "lufs_m_max": -13.46,
+   "lufs_m_max_phone": -14.34,
+   "rms_left_db": -20.16,
+   "centroid_left_hz": 4629,
+   "samples_32k": 21440,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -16.56,
+   "played_lufs_i": -18.75,
+   "played_target": -16.5,
+   "bytes": 42924,
+   "call_site": "soundTumbleHit chain 4",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-4.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/cards-pack-open-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_4.wav",
+    "seconds": 0.2,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -31.78,
+    "lufs_m_max": -31.78,
+    "true_peak_dbtp": -18.13,
+    "bytes": 8864,
+    "played_lufs_m_max": -34.88,
+    "played_lufs_i": -34.88
+   },
+   "sha256": "08f923fcbabd73d99131f7aa8ab9658be7fd8fb38691ba83370159ba584a4a5d"
+  },
+  "sfx_paper_5.wav": {
+   "seconds": 0.67,
+   "peak_dbfs": -3.36,
+   "true_peak_dbtp": -3.13,
+   "lufs_i": -15.16,
+   "lufs_m_max": -12.45,
+   "lufs_m_max_phone": -12.65,
+   "rms_left_db": -19.68,
+   "centroid_left_hz": 5117,
+   "samples_32k": 21440,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -15.55,
+   "played_lufs_i": -18.26,
+   "played_target": -15.5,
+   "bytes": 42924,
+   "call_site": "soundTumbleHit chain 5+",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-1.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70182__folkman__music-box-d-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.55,
+     "role": "ride cymbal (pjcohen)"
+    },
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-3.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70178__folkman__music-box-b-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/sfx_paper_5.wav",
+    "seconds": 0.2,
+    "format": "22050 Hz mono int16",
+    "lufs_i": -31.52,
+    "lufs_m_max": -31.52,
+    "true_peak_dbtp": -18.38,
+    "bytes": 8864,
+    "played_lufs_m_max": -34.62,
+    "played_lufs_i": -34.62
+   },
+   "sha256": "29674da36eecbc30c8c7c4b4d616d7e9bd480075dd71216a154a78e8d2dcc8e6"
+  },
+  "sfx_win_mark.wav": {
+   "seconds": 0.32,
+   "peak_dbfs": -4.83,
+   "true_peak_dbtp": -4.75,
+   "lufs_i": -16.49,
+   "lufs_m_max": -16.49,
+   "lufs_m_max_phone": -19.25,
+   "rms_left_db": -18.2,
+   "centroid_left_hz": 1275,
+   "samples_32k": 10240,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.49,
+   "played_lufs_i": -16.49,
+   "played_target": -16.5,
+   "bytes": 20524,
+   "call_site": "sfx_winlevel_standard (bookEventHandlerMap.ts:223, every tumble win)",
+   "other_call_sites": "sfx_winlevel_end x0.5 (wincap :503)",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70182__folkman__music-box-d-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.952,
+     "role": "pocket watch tick"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_win_mark.wav",
+    "seconds": 0.28,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.38,
+    "lufs_m_max": -25.38,
+    "true_peak_dbtp": -14.99,
+    "bytes": 24774,
+    "played_lufs_m_max": -25.38,
+    "played_lufs_i": -25.38
+   },
+   "sha256": "8c7d7e6ad6cba008aa39aab353e268f60e1c52f9b799fa0bd18a1eec2e02f8bd"
+  },
+  "sfx_fg_plus5.wav": {
+   "seconds": 1.25,
+   "peak_dbfs": -4.22,
+   "true_peak_dbtp": -4.09,
+   "lufs_i": -18.5,
+   "lufs_m_max": -15.99,
+   "lufs_m_max_phone": -16.5,
+   "rms_left_db": -23.7,
+   "centroid_left_hz": 3640,
+   "samples_32k": 40000,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -15.99,
+   "played_lufs_i": -18.5,
+   "played_target": -16.0,
+   "bytes": 80044,
+   "call_site": "sfx_superfreespin (bookEventHandlerMap.ts:322 trigger, :410 retrigger with extra spins)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/rpg-audio/Audio/bookPlace2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "book set down (Kenney): the ticket stamp"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.2,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_fg_plus5.wav",
+    "seconds": 0.95,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -18.64,
+    "lufs_m_max": -17.93,
+    "true_peak_dbtp": -11.0,
+    "bytes": 83868,
+    "played_lufs_m_max": -17.93,
+    "played_lufs_i": -18.64
+   },
+   "sha256": "a3babe030fe78d18269a2d71629aabc8dd28a628b281147d834ff96a5fd0423d"
+  },
+  "stinger_fg_intro.wav": {
+   "seconds": 3.6,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.4,
+   "lufs_i": -19.83,
+   "lufs_m_max": -14.49,
+   "lufs_m_max_phone": -15.27,
+   "rms_left_db": -23.81,
+   "centroid_left_hz": 3254,
+   "samples_32k": 115200,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -14.49,
+   "played_lufs_i": -19.83,
+   "played_target": -14.5,
+   "bytes": 460844,
+   "call_site": "jng_intro_fs (bookEventHandlerMap.ts:330, the FS plaque)",
+   "other_call_sites": "soundTransitionBlast x1 (TransitionAnimation.svelte:62: violet portal in, gold portal out, loading curtain)",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/200318__webbfilmsuk__hand-bell.wav",
+     "from_s": 5.6,
+     "to_s": 6.6,
+     "role": "hand bell rung (WebbFilmsUK): the ringmaster's bell"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.1,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/817354__sailor55__music-box-comb.wav",
+     "from_s": 0.6,
+     "to_s": 2.9,
+     "role": "music-box comb scraped (Sailor55): the spiral"
+    },
+    {
+     "source": "delft_fs/874686__loganzsound__36-bar-chimes-sweep-ascend-02.wav",
+     "from_s": 0.076,
+     "to_s": 1.936,
+     "role": "mark-tree chime sweep (loganzsound): the hypnotic beam"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.9,
+     "to_s": 7.1,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr1_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 2.2,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [
+    "music-box comb 0.60-2.60s",
+    "chimes_b sweep starts 0.08s"
+   ],
+   "old": {
+    "file": "medusa/stinger_fg_intro.wav",
+    "seconds": 3.5,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -19.71,
+    "lufs_m_max": -17.97,
+    "true_peak_dbtp": -11.02,
+    "bytes": 308778,
+    "played_lufs_m_max": -17.97,
+    "played_lufs_i": -19.71
+   },
+   "sha256": "87924f411e26493a7d9f09f15c17a7006fee180bf39001e1d2162aeaa08c4cb4"
+  },
+  "stinger_fg_outro.wav": {
+   "seconds": 3.7,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.31,
+   "lufs_i": -20.0,
+   "lufs_m_max": -15.49,
+   "lufs_m_max_phone": -16.28,
+   "rms_left_db": -26.55,
+   "centroid_left_hz": 3640,
+   "samples_32k": 118400,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -15.49,
+   "played_lufs_i": -20.0,
+   "played_target": -15.5,
+   "bytes": 473644,
+   "call_site": "sfx_youwon_panel (bookEventHandlerMap.ts:445, FG end plaque)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_B1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 2.4,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.8,
+     "to_s": 7.14,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/200318__webbfilmsuk__hand-bell.wav",
+     "from_s": 5.6,
+     "to_s": 7.3,
+     "role": "hand bell rung (WebbFilmsUK): the ringmaster's bell"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/stinger_fg_outro.wav",
+    "seconds": 3.65,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -20.93,
+    "lufs_m_max": -18.58,
+    "true_peak_dbtp": -12.0,
+    "bytes": 322008,
+    "played_lufs_m_max": -18.58,
+    "played_lufs_i": -20.93
+   },
+   "sha256": "8aa1dd3162a92f730a56bf664efc2cebf540cf40c6b7906f5fd19b63f8a5f5eb"
+  },
+  "sfx_buybonus_confirm.wav": {
+   "seconds": 0.95,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.41,
+   "lufs_i": -15.47,
+   "lufs_m_max": -13.89,
+   "lufs_m_max_phone": -13.91,
+   "rms_left_db": -22.18,
+   "centroid_left_hz": 3146,
+   "samples_32k": 30400,
+   "channels": 1,
+   "volume_in_game": 0.7,
+   "played_lufs_m_max": -16.99,
+   "played_lufs_i": -18.57,
+   "played_target": -17.0,
+   "bytes": 60844,
+   "call_site": "sfx_buybonus_confirm (Game.svelte:60, a buy picked in the buy modal)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "kenney/casino-audio/Audio/card-shove-2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "card pack torn open / card shoved (Kenney): the poster tear"
+    },
+    {
+     "source": "hairpin/200318__webbfilmsuk__hand-bell.wav",
+     "from_s": 5.6,
+     "to_s": 6.4,
+     "role": "hand bell rung (WebbFilmsUK): the ringmaster's bell"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "kenney/rpg-audio/Audio/handleCoins2.ogg",
+     "from_s": null,
+     "to_s": null,
+     "role": "coins handled (Kenney): the fare"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_buybonus_confirm.wav",
+    "seconds": 0.82,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -21.23,
+    "lufs_m_max": -18.25,
+    "true_peak_dbtp": -12.95,
+    "bytes": 72402,
+    "played_lufs_m_max": -21.35,
+    "played_lufs_i": -24.33
+   },
+   "sha256": "77bc279046eee7a8d5bc8b138d511d730c02df6d0855d18acb25de94d59d2e31"
+  },
+  "sfx_bigwin_1.wav": {
+   "seconds": 2.35,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.42,
+   "lufs_i": -19.42,
+   "lufs_m_max": -15.99,
+   "lufs_m_max_phone": -16.44,
+   "rms_left_db": -24.29,
+   "centroid_left_hz": 3088,
+   "samples_32k": 75200,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -15.99,
+   "played_lufs_i": -19.42,
+   "played_target": -16.0,
+   "bytes": 300844,
+   "call_site": "soundBigWinBlast tier 1 (bookEventHandlerMap.ts:70, Win.svelte:197 each tier reached)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.3,
+     "to_s": 6.66,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_1.wav",
+    "seconds": 2.25,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -21.3,
+    "lufs_m_max": -18.9,
+    "true_peak_dbtp": -11.0,
+    "bytes": 198528,
+    "played_lufs_m_max": -18.9,
+    "played_lufs_i": -21.3
+   },
+   "sha256": "9a63146e9af896a29007a9771e3281153c967b40e08e67db22d72826ef8a8983"
+  },
+  "sfx_bigwin_2.wav": {
+   "seconds": 2.45,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.36,
+   "lufs_i": -18.9,
+   "lufs_m_max": -14.99,
+   "lufs_m_max_phone": -15.38,
+   "rms_left_db": -24.03,
+   "centroid_left_hz": 3316,
+   "samples_32k": 78400,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -14.99,
+   "played_lufs_i": -18.9,
+   "played_target": -15.0,
+   "bytes": 313644,
+   "call_site": "soundBigWinBlast tier 2 (bookEventHandlerMap.ts:70, Win.svelte:197 each tier reached)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.3,
+     "to_s": 6.66,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.77,
+     "role": "crash cymbal (VSCO 2)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_2.wav",
+    "seconds": 2.5,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -20.58,
+    "lufs_m_max": -18.49,
+    "true_peak_dbtp": -11.01,
+    "bytes": 220578,
+    "played_lufs_m_max": -18.49,
+    "played_lufs_i": -20.58
+   },
+   "sha256": "a1fb2990bcca83bf3e72cdda17d2ce418cf0f2d89b2b6c713a6627376b306706"
+  },
+  "sfx_bigwin_3.wav": {
+   "seconds": 2.55,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.39,
+   "lufs_i": -18.03,
+   "lufs_m_max": -13.99,
+   "lufs_m_max_phone": -14.37,
+   "rms_left_db": -23.21,
+   "centroid_left_hz": 3367,
+   "samples_32k": 81600,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -13.99,
+   "played_lufs_i": -18.03,
+   "played_target": -14.0,
+   "bytes": 326444,
+   "call_site": "soundBigWinBlast tier 3 (bookEventHandlerMap.ts:70, Win.svelte:197 each tier reached)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.3,
+     "to_s": 6.66,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.87,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr1_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_3.wav",
+    "seconds": 2.75,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -20.36,
+    "lufs_m_max": -18.26,
+    "true_peak_dbtp": -11.01,
+    "bytes": 242628,
+    "played_lufs_m_max": -18.26,
+    "played_lufs_i": -20.36
+   },
+   "sha256": "eaeb871540ece6729795e0f9f194e8493c97ed50bc4085988a64d09546416a45"
+  },
+  "sfx_bigwin_4.wav": {
+   "seconds": 2.65,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.23,
+   "lufs_i": -17.07,
+   "lufs_m_max": -12.99,
+   "lufs_m_max_phone": -13.36,
+   "rms_left_db": -22.18,
+   "centroid_left_hz": 3330,
+   "samples_32k": 84800,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -12.99,
+   "played_lufs_i": -17.07,
+   "played_target": -13.0,
+   "bytes": 339244,
+   "call_site": "soundBigWinBlast tier 4 (bookEventHandlerMap.ts:70, Win.svelte:197 each tier reached)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.3,
+     "to_s": 6.66,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70178__folkman__music-box-b-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.97,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr1_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/397434__foolboymedia__crowd-cheer.wav",
+     "from_s": 3.0,
+     "to_s": 4.67,
+     "role": "adult crowd cheering (short)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_4.wav",
+    "seconds": 3.0,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -20.15,
+    "lufs_m_max": -18.31,
+    "true_peak_dbtp": -10.97,
+    "bytes": 264678,
+    "played_lufs_m_max": -18.31,
+    "played_lufs_i": -20.15
+   },
+   "sha256": "b309bcb8491d566666662c359b29912ec35f737d4464c3dc4f2694bb7af62765"
+  },
+  "sfx_bigwin_5.wav": {
+   "seconds": 2.75,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.37,
+   "lufs_i": -16.62,
+   "lufs_m_max": -12.29,
+   "lufs_m_max_phone": -12.6,
+   "rms_left_db": -21.61,
+   "centroid_left_hz": 3313,
+   "samples_32k": 88000,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -12.29,
+   "played_lufs_i": -16.62,
+   "played_target": -12.3,
+   "bytes": 352044,
+   "call_site": "soundBigWinBlast tier 5 (bookEventHandlerMap.ts:70, Win.svelte:197 each tier reached)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E1_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 6.3,
+     "to_s": 6.66,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70180__folkman__music-box-c-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 2.07,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr1_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/397434__foolboymedia__crowd-cheer.wav",
+     "from_s": 15.6,
+     "to_s": 17.37,
+     "role": "adult crowd cheering (short)"
+    },
+    {
+     "source": "hairpin/500977__nervousneal__applause-small-audience.wav",
+     "from_s": 4.9,
+     "to_s": 6.45,
+     "role": "applause, small audience (nervousneal)"
+    },
+    {
+     "source": "delft_1126/freesound/817354__sailor55__music-box-comb.wav",
+     "from_s": 2.2,
+     "to_s": 3.7,
+     "role": "music-box comb scraped (Sailor55): the spiral"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_5.wav",
+    "seconds": 3.25,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -19.83,
+    "lufs_m_max": -18.2,
+    "true_peak_dbtp": -10.97,
+    "bytes": 286728,
+    "played_lufs_m_max": -18.2,
+    "played_lufs_i": -19.83
+   },
+   "sha256": "44ddd1ba0652a47ec571664061cfa96ddb27dda5a0bfb950f4c1852e25f83950"
+  },
+  "sfx_bigwin_1_loop.wav": {
+   "seconds": 4.0,
+   "peak_dbfs": -7.26,
+   "true_peak_dbtp": -7.2,
+   "lufs_i": -18.1,
+   "lufs_m_max": -16.56,
+   "lufs_m_max_phone": -21.87,
+   "rms_left_db": -20.48,
+   "centroid_left_hz": 2876,
+   "samples_32k": 128000,
+   "channels": 1,
+   "volume_in_game": 0.45,
+   "played_lufs_m_max": -23.5,
+   "played_lufs_i": -25.04,
+   "played_target": -23.5,
+   "seam_ratio_written": 0.241,
+   "seam_level_jump_db": 5.6,
+   "interior_step_grid_s": 0.25,
+   "interior_step_db_median": 5.01,
+   "interior_step_db_max": 7.7,
+   "seam_ratio_decoded_44k": 0.215,
+   "seam_level_jump_decoded_44k_db": 5.6,
+   "seam_ratio_decoded_48k": 0.202,
+   "seam_level_jump_decoded_48k_db": 5.6,
+   "bytes": 256044,
+   "call_site": "soundLoop sfx_bigwin_coinloop x0.45 while tier 1 is the active tier at the loop's start (bookEventHandlerMap.ts:78; stopped :83, FreeSpinOutro.svelte:52)",
+   "other_call_sites": "setWin always starts tier 1's loop; loops 2..5 only from freeSpinEnd",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.6,
+     "to_s": 7.85,
+     "role": "snare roll (VSCO 2), looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.636,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.969,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.307,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.472,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.641,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.805,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.974,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_1_loop.wav",
+    "seconds": 1.6,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.06,
+    "true_peak_dbtp": -17.0,
+    "bytes": 141198,
+    "played_lufs_m_max": -31.0,
+    "played_lufs_i": -32.12
+   },
+   "sha256": "65789b6bd6f7555cf67b1884d63300cb7fe8aeae3e179f4e3aa8d39a7338167e"
+  },
+  "sfx_bigwin_2_loop.wav": {
+   "seconds": 4.0,
+   "peak_dbfs": -5.75,
+   "true_peak_dbtp": -5.68,
+   "lufs_i": -16.73,
+   "lufs_m_max": -15.56,
+   "lufs_m_max_phone": -20.48,
+   "rms_left_db": -19.14,
+   "centroid_left_hz": 2874,
+   "samples_32k": 128000,
+   "channels": 1,
+   "volume_in_game": 0.45,
+   "played_lufs_m_max": -22.5,
+   "played_lufs_i": -23.67,
+   "played_target": -22.5,
+   "seam_ratio_written": 0.28,
+   "seam_level_jump_db": 4.11,
+   "interior_step_grid_s": 0.25,
+   "interior_step_db_median": 4.3,
+   "interior_step_db_max": 7.89,
+   "seam_ratio_decoded_44k": 0.246,
+   "seam_level_jump_decoded_44k_db": 4.11,
+   "seam_ratio_decoded_48k": 0.233,
+   "seam_level_jump_decoded_48k_db": 4.11,
+   "bytes": 256044,
+   "call_site": "soundLoop sfx_bigwin_coinloop x0.45 while tier 2 is the active tier at the loop's start (bookEventHandlerMap.ts:78; stopped :83, FreeSpinOutro.svelte:52)",
+   "other_call_sites": "setWin always starts tier 1's loop; loops 2..5 only from freeSpinEnd",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.6,
+     "to_s": 7.85,
+     "role": "snare roll (VSCO 2), looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.636,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.969,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.307,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.472,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.641,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.805,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.974,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_2_loop.wav",
+    "seconds": 1.6,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.06,
+    "true_peak_dbtp": -17.0,
+    "bytes": 141198,
+    "played_lufs_m_max": -31.0,
+    "played_lufs_i": -32.12
+   },
+   "sha256": "b49d9ae670d4a134f6de09e205792f910f679bcc265666693c920179e3e5a138"
+  },
+  "sfx_bigwin_3_loop.wav": {
+   "seconds": 4.0,
+   "peak_dbfs": -3.45,
+   "true_peak_dbtp": -2.95,
+   "lufs_i": -15.54,
+   "lufs_m_max": -14.56,
+   "lufs_m_max_phone": -18.87,
+   "rms_left_db": -18.15,
+   "centroid_left_hz": 3435,
+   "samples_32k": 128000,
+   "channels": 1,
+   "volume_in_game": 0.45,
+   "played_lufs_m_max": -21.5,
+   "played_lufs_i": -22.48,
+   "played_target": -21.5,
+   "seam_ratio_written": 0.114,
+   "seam_level_jump_db": 4.03,
+   "interior_step_grid_s": 0.25,
+   "interior_step_db_median": 4.76,
+   "interior_step_db_max": 7.69,
+   "seam_ratio_decoded_44k": 0.104,
+   "seam_level_jump_decoded_44k_db": 4.03,
+   "seam_ratio_decoded_48k": 0.103,
+   "seam_level_jump_decoded_48k_db": 4.03,
+   "bytes": 256044,
+   "call_site": "soundLoop sfx_bigwin_coinloop x0.45 while tier 3 is the active tier at the loop's start (bookEventHandlerMap.ts:78; stopped :83, FreeSpinOutro.svelte:52)",
+   "other_call_sites": "setWin always starts tier 1's loop; loops 2..5 only from freeSpinEnd",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.6,
+     "to_s": 7.85,
+     "role": "snare roll (VSCO 2), looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.636,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.969,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.307,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.472,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.641,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.805,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.974,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.8,
+     "role": "ride cymbal (pjcohen)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_3_loop.wav",
+    "seconds": 1.6,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.06,
+    "true_peak_dbtp": -17.0,
+    "bytes": 141198,
+    "played_lufs_m_max": -31.0,
+    "played_lufs_i": -32.12
+   },
+   "sha256": "95bca58ab40ffcb51549128654c6cb6df5666de1035ccf9d8312494e8b64ff6f"
+  },
+  "sfx_bigwin_4_loop.wav": {
+   "seconds": 4.0,
+   "peak_dbfs": -3.45,
+   "true_peak_dbtp": -2.94,
+   "lufs_i": -14.48,
+   "lufs_m_max": -13.56,
+   "lufs_m_max_phone": -16.27,
+   "rms_left_db": -17.67,
+   "centroid_left_hz": 3327,
+   "samples_32k": 128000,
+   "channels": 1,
+   "volume_in_game": 0.45,
+   "played_lufs_m_max": -20.5,
+   "played_lufs_i": -21.42,
+   "played_target": -20.5,
+   "seam_ratio_written": 0.098,
+   "seam_level_jump_db": 3.1,
+   "interior_step_grid_s": 0.25,
+   "interior_step_db_median": 4.51,
+   "interior_step_db_max": 7.73,
+   "seam_ratio_decoded_44k": 0.109,
+   "seam_level_jump_decoded_44k_db": 3.1,
+   "seam_ratio_decoded_48k": 0.115,
+   "seam_level_jump_decoded_48k_db": 3.1,
+   "bytes": 256044,
+   "call_site": "soundLoop sfx_bigwin_coinloop x0.45 while tier 4 is the active tier at the loop's start (bookEventHandlerMap.ts:78; stopped :83, FreeSpinOutro.svelte:52)",
+   "other_call_sites": "setWin always starts tier 1's loop; loops 2..5 only from freeSpinEnd",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.6,
+     "to_s": 7.85,
+     "role": "snare roll (VSCO 2), looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.636,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.969,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.307,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.472,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.641,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.805,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.974,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.8,
+     "role": "ride cymbal (pjcohen)"
+    },
+    {
+     "source": "hairpin/500977__nervousneal__applause-small-audience.wav",
+     "from_s": 0.6,
+     "to_s": 2.85,
+     "role": "applause, small audience (nervousneal), looped"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_4_loop.wav",
+    "seconds": 1.6,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.06,
+    "true_peak_dbtp": -17.0,
+    "bytes": 141198,
+    "played_lufs_m_max": -31.0,
+    "played_lufs_i": -32.12
+   },
+   "sha256": "9d24c3e077ddc9e37f5c2f063e2a8829d78c01a0f6538be222dd117470d9f755"
+  },
+  "sfx_bigwin_5_loop.wav": {
+   "seconds": 4.0,
+   "peak_dbfs": -3.45,
+   "true_peak_dbtp": -2.9,
+   "lufs_i": -13.41,
+   "lufs_m_max": -12.57,
+   "lufs_m_max_phone": -14.45,
+   "rms_left_db": -16.94,
+   "centroid_left_hz": 3232,
+   "samples_32k": 128000,
+   "channels": 1,
+   "volume_in_game": 0.45,
+   "played_lufs_m_max": -19.51,
+   "played_lufs_i": -20.35,
+   "played_target": -19.5,
+   "seam_ratio_written": 0.085,
+   "seam_level_jump_db": 2.65,
+   "interior_step_grid_s": 0.25,
+   "interior_step_db_median": 2.26,
+   "interior_step_db_max": 7.15,
+   "seam_ratio_decoded_44k": 0.117,
+   "seam_level_jump_decoded_44k_db": 2.65,
+   "seam_ratio_decoded_48k": 0.129,
+   "seam_level_jump_decoded_48k_db": 2.65,
+   "bytes": 256044,
+   "call_site": "soundLoop sfx_bigwin_coinloop x0.45 while tier 5 is the active tier at the loop's start (bookEventHandlerMap.ts:78; stopped :83, FreeSpinOutro.svelte:52)",
+   "other_call_sites": "setWin always starts tier 1's loop; loops 2..5 only from freeSpinEnd",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "sources": [
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": 5.6,
+     "to_s": 7.85,
+     "role": "snare roll (VSCO 2), looped"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.141,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.309,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.474,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.636,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.807,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.969,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.14,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.307,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.472,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.641,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.805,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.974,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2"
+    },
+    {
+     "source": "hairpin/93905__pjcohen__kzildjianistanbul20ride2220gramsskibamodifiedbow.wav",
+     "from_s": 0.0,
+     "to_s": 0.8,
+     "role": "ride cymbal (pjcohen)"
+    },
+    {
+     "source": "hairpin/500977__nervousneal__applause-small-audience.wav",
+     "from_s": 0.6,
+     "to_s": 2.85,
+     "role": "applause, small audience (nervousneal), looped"
+    },
+    {
+     "source": "hairpin/397434__foolboymedia__crowd-cheer.wav",
+     "from_s": 11.0,
+     "to_s": 15.3,
+     "role": "adult crowd cheering (FoolBoyMedia), looped"
+    },
+    {
+     "source": "delft_1126/vsco/tenor_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drum (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_bigwin_5_loop.wav",
+    "seconds": 1.6,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.06,
+    "true_peak_dbtp": -17.0,
+    "bytes": 141198,
+    "played_lufs_m_max": -31.0,
+    "played_lufs_i": -32.12
+   },
+   "sha256": "150fc75b8b46f15df921c3b2eb83e8126864b1205917f0d33c6e94b1568204d6"
+  },
+  "optional/vo_gasp.wav": {
+   "seconds": 0.6905,
+   "peak_dbfs": -10.44,
+   "true_peak_dbtp": -10.44,
+   "lufs_i": -18.84,
+   "lufs_m_max": -18.06,
+   "lufs_m_max_phone": -20.1,
+   "rms_left_db": -23.63,
+   "centroid_left_hz": 1817,
+   "samples_32k": 22096,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -20.0,
+   "played_lufs_i": -20.78,
+   "played_target": -20.0,
+   "bytes": 44236,
+   "call_site": "suggested: playMedusa 'gasp' (bookEventHandlerMap.ts:305, freeSpinTrigger) - a `break` today",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2) (bent)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_E4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE) (bent)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/vo_medusa_gasp.wav",
+    "seconds": 0.74,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -25.18,
+    "lufs_m_max": -24.13,
+    "true_peak_dbtp": -15.82,
+    "bytes": 65346,
+    "played_lufs_m_max": -26.07,
+    "played_lufs_i": -27.12,
+    "note": "never played (playMedusa breaks)"
+   },
+   "sha256": "20136753f3c06ec8dd4353734a465998dd6f972f9a6709a1d94c9df272bd297a"
+  },
+  "optional/vo_laugh.wav": {
+   "seconds": 1.15,
+   "peak_dbfs": -7.69,
+   "true_peak_dbtp": -7.66,
+   "lufs_i": -18.45,
+   "lufs_m_max": -17.05,
+   "lufs_m_max_phone": -19.76,
+   "rms_left_db": -21.73,
+   "centroid_left_hz": 1758,
+   "samples_32k": 36800,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -18.99,
+   "played_lufs_i": -20.39,
+   "played_target": -19.0,
+   "bytes": 73644,
+   "call_site": "suggested: playMedusa 'laugh' (bookEventHandlerMap.ts:73, every big-win plaque) - a `break` today",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2) (bent)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/vo_medusa_laugh.wav",
+    "seconds": 1.75,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -28.91,
+    "lufs_m_max": -26.24,
+    "true_peak_dbtp": -16.0,
+    "bytes": 154428,
+    "played_lufs_m_max": -28.18,
+    "played_lufs_i": -30.85,
+    "note": "never played (playMedusa breaks)"
+   },
+   "sha256": "1dfb1803b86ed15ef97fe4036ab4dc9e4876b9022cc412f1696df098a5b6a4ee"
+  },
+  "optional/vo_annoyed.wav": {
+   "seconds": 0.7046,
+   "peak_dbfs": -5.79,
+   "true_peak_dbtp": -5.79,
+   "lufs_i": -19.71,
+   "lufs_m_max": -19.05,
+   "lufs_m_max_phone": -19.89,
+   "rms_left_db": -23.86,
+   "centroid_left_hz": 1459,
+   "samples_32k": 22548,
+   "channels": 1,
+   "volume_in_game": 0.8,
+   "played_lufs_m_max": -20.99,
+   "played_lufs_i": -21.65,
+   "played_target": -21.0,
+   "bytes": 45140,
+   "call_site": "suggested: playMedusa 'annoyed' (MedusaThrow.svelte:693, a wasted throw) - a `break` today",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3) (bent)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/vo_medusa_annoyed.wav",
+    "seconds": 0.55,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -21.07,
+    "lufs_m_max": -20.52,
+    "true_peak_dbtp": -16.0,
+    "bytes": 48588,
+    "played_lufs_m_max": -22.46,
+    "played_lufs_i": -23.01,
+    "note": "never played (playMedusa breaks)"
+   },
+   "sha256": "7e0f1e327b2d65cf15bff064373f1006a5fe946b7aeb70d5076972c33c93b656"
+  },
+  "optional/sfx_scatter_land_1.wav": {
+   "seconds": 0.76,
+   "peak_dbfs": -8.46,
+   "true_peak_dbtp": -8.37,
+   "lufs_i": -20.65,
+   "lufs_m_max": -17.49,
+   "lufs_m_max_phone": -19.48,
+   "rms_left_db": -23.55,
+   "centroid_left_hz": 1727,
+   "samples_32k": 24320,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -17.49,
+   "played_lufs_i": -20.65,
+   "played_target": -17.5,
+   "bytes": 48684,
+   "call_site": "suggested: sfx_scatter_stop_1 -> this file at rate 1 (instead of sfx_scatter_land at rate 1.0)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49,
+    "note": "the one old Scatter file"
+   },
+   "sha256": "3a6aad272325185ad14449eafd959fa0579123c1acae88f103d0dbd6c2ab502d"
+  },
+  "optional/sfx_scatter_land_2.wav": {
+   "seconds": 0.8,
+   "peak_dbfs": -7.68,
+   "true_peak_dbtp": -7.68,
+   "lufs_i": -19.67,
+   "lufs_m_max": -16.49,
+   "lufs_m_max_phone": -17.59,
+   "rms_left_db": -22.35,
+   "centroid_left_hz": 1754,
+   "samples_32k": 25600,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.49,
+   "played_lufs_i": -19.67,
+   "played_target": -16.5,
+   "bytes": 51244,
+   "call_site": "suggested: sfx_scatter_stop_2 -> this file at rate 1 (instead of sfx_scatter_land at rate 1.06)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70177__folkman__music-box-b-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49,
+    "note": "the one old Scatter file"
+   },
+   "sha256": "47af28a93aeb0271b13600358ec905017d733a701911be3032896d997e08f495"
+  },
+  "optional/sfx_scatter_land_3.wav": {
+   "seconds": 0.84,
+   "peak_dbfs": -5.13,
+   "true_peak_dbtp": -5.12,
+   "lufs_i": -19.15,
+   "lufs_m_max": -15.19,
+   "lufs_m_max_phone": -16.5,
+   "rms_left_db": -21.3,
+   "centroid_left_hz": 1590,
+   "samples_32k": 26880,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -15.19,
+   "played_lufs_i": -19.15,
+   "played_target": -15.2,
+   "bytes": 53804,
+   "call_site": "suggested: sfx_scatter_stop_3 -> this file at rate 1 (instead of sfx_scatter_land at rate 1.12)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70177__folkman__music-box-b-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70187__folkman__music-box-f-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49,
+    "note": "the one old Scatter file"
+   },
+   "sha256": "d18b6d9094cec7bf1830124ce7c9a1d33a0a717982ee515bd574669d538a11f1"
+  },
+  "optional/sfx_scatter_land_4.wav": {
+   "seconds": 0.88,
+   "peak_dbfs": -3.49,
+   "true_peak_dbtp": -3.46,
+   "lufs_i": -18.14,
+   "lufs_m_max": -14.19,
+   "lufs_m_max_phone": -15.95,
+   "rms_left_db": -20.57,
+   "centroid_left_hz": 1672,
+   "samples_32k": 28160,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -14.19,
+   "played_lufs_i": -18.14,
+   "played_target": -14.2,
+   "bytes": 56364,
+   "call_site": "suggested: sfx_scatter_stop_4 -> this file at rate 1 (instead of sfx_scatter_land at rate 1.19)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70187__folkman__music-box-f-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49,
+    "note": "the one old Scatter file"
+   },
+   "sha256": "ba3f53714b82b513a1be8548acf4ee9ec4d98cb9d15d3cbb83fbb8b70894f6f5"
+  },
+  "optional/sfx_scatter_land_5.wav": {
+   "seconds": 0.92,
+   "peak_dbfs": -3.48,
+   "true_peak_dbtp": -3.4,
+   "lufs_i": -17.66,
+   "lufs_m_max": -13.19,
+   "lufs_m_max_phone": -14.08,
+   "rms_left_db": -20.48,
+   "centroid_left_hz": 3578,
+   "samples_32k": 29440,
+   "channels": 1,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -13.19,
+   "played_lufs_i": -17.66,
+   "played_target": -13.2,
+   "bytes": 58924,
+   "call_site": "suggested: sfx_scatter_stop_5 -> this file at rate 1 (instead of sfx_scatter_land at rate 1.26)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": true,
+   "sources": [
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.81,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C5_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70187__folkman__music-box-f-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": 0.0,
+     "to_s": 1.1,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "medusa/sfx_scatter_land.wav",
+    "seconds": 0.48,
+    "format": "44100 Hz mono int16",
+    "lufs_i": -23.49,
+    "lufs_m_max": -23.49,
+    "true_peak_dbtp": -12.98,
+    "bytes": 42414,
+    "played_lufs_m_max": -23.49,
+    "played_lufs_i": -23.49,
+    "note": "the one old Scatter file"
+   },
+   "sha256": "bfd1aeb45837fc52bf59a5d4b39d638f230fc50d784303e713c3517b9881e22e"
+  },
+  "bgm_base.wav": {
+   "seconds": 28.8,
+   "peak_dbfs": -6.12,
+   "true_peak_dbtp": -5.8,
+   "lufs_i": -20.0,
+   "lufs_m_max": -16.66,
+   "lufs_m_max_phone": -17.48,
+   "rms_left_db": -22.63,
+   "centroid_left_hz": 2293,
+   "samples_32k": 921600,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -16.66,
+   "played_lufs_i": -20.0,
+   "played_target": null,
+   "seam_ratio_written": 0.121,
+   "seam_level_jump_db": 8.09,
+   "interior_step_grid_s": 0.4,
+   "interior_step_db_median": 3.16,
+   "interior_step_db_max": 18.35,
+   "seam_ratio_decoded_44k": 0.064,
+   "seam_level_jump_decoded_44k_db": 8.09,
+   "seam_ratio_decoded_48k": 0.049,
+   "seam_level_jump_decoded_48k_db": 8.09,
+   "wrap": {
+    "wrap_step_db": 8.09,
+    "interior_bar_step_db_median": 11.16,
+    "interior_bar_step_db_max": 18.35,
+    "last_eighth_vs_median_beat_db": -0.33
+   },
+   "bytes": 3686444,
+   "call_site": "playMusic('bgm_main'): soundBetMode, soundMusic bgm_main (bookEventHandlerMap.ts:88, :458), onMount",
+   "other_call_sites": "music bus = volumeMusic(); 0.45 s fade-in, crossfade on change",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "stems_lufs_i": {
+    "bed": -25.12,
+    "drums": -28.38,
+    "lead": -22.42
+   },
+   "sources": [
+    {
+     "source": "hairpin/373055__sgossner__solo-contrabass-pizzicato-e2-bkctbss_pizz_e1_v3_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "contrabass pizzicato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2, muffled"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/44859__stomachache__hihatbrushtight2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "brush hi-hat (stomachache)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.083,
+     "to_s": 0.155,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.243,
+     "to_s": 0.321,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.416,
+     "to_s": 0.493,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.571,
+     "to_s": 0.643,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.748,
+     "to_s": 0.826,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 0.904,
+     "to_s": 0.981,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/373052__sgossner__solo-contrabass-pizzicato-a1-bkctbss_pizz_a0_v3_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "contrabass pizzicato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.082,
+     "to_s": 1.154,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.242,
+     "to_s": 1.319,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.414,
+     "to_s": 1.491,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.575,
+     "to_s": 1.647,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.747,
+     "to_s": 1.824,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/706551__nistuggner__pocket-watch.wav",
+     "from_s": 1.909,
+     "to_s": 1.986,
+     "role": "pocket watch tick"
+    },
+    {
+     "source": "hairpin/374311__sgossner__upright-piano-a4-player_dyn2_rr1_024.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "upright piano (VSCO 2, A4)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_G3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/tenor_mf_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/tenor_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/tenorH_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_A3_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_E4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_C4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_A4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G4.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70182__folkman__music-box-d-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70175__folkman__music-box-a-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70184__folkman__music-box-e-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70181__folkman__music-box-d-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70179__folkman__music-box-c-1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70186__folkman__music-box-e-3.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/freesound/4540__folkman__music-box-in-the-key-of-d/70187__folkman__music-box-f-2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "music box, single notes (folkman)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_C4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/bgm_circus_base.wav",
+    "seconds": 18.0,
+    "format": "22050 Hz stereo int16",
+    "lufs_i": -28.89,
+    "lufs_m_max": -26.54,
+    "true_peak_dbtp": -21.63,
+    "bytes": 1587644,
+    "played_lufs_m_max": -26.54,
+    "played_lufs_i": -28.89
+   },
+   "sha256": "caf26812044e2660be55a91b5aaf8a8f88b45e08eb0d9db0455f3e236d977ba4"
+  },
+  "bgm_feature.wav": {
+   "seconds": 30.0,
+   "peak_dbfs": -4.87,
+   "true_peak_dbtp": -4.77,
+   "lufs_i": -20.0,
+   "lufs_m_max": -17.62,
+   "lufs_m_max_phone": -18.84,
+   "rms_left_db": -23.35,
+   "centroid_left_hz": 2670,
+   "samples_32k": 960000,
+   "channels": 2,
+   "volume_in_game": 1.0,
+   "played_lufs_m_max": -17.62,
+   "played_lufs_i": -20.0,
+   "played_target": null,
+   "seam_ratio_written": 0.018,
+   "seam_level_jump_db": 10.17,
+   "interior_step_grid_s": 0.4688,
+   "interior_step_db_median": 12.39,
+   "interior_step_db_max": 20.09,
+   "seam_ratio_decoded_44k": 0.034,
+   "seam_level_jump_decoded_44k_db": 10.18,
+   "seam_ratio_decoded_48k": 0.04,
+   "seam_level_jump_decoded_48k_db": 10.18,
+   "wrap": {
+    "wrap_step_db": 10.17,
+    "interior_bar_step_db_median": 14.18,
+    "interior_bar_step_db_max": 20.09,
+    "last_eighth_vs_median_beat_db": -2.38
+   },
+   "bytes": 3840044,
+   "call_site": "playMusic('bgm_freespin'): soundMusic bgm_freespin (bookEventHandlerMap.ts:86, :350 portal onreveal, :406)",
+   "other_call_sites": "",
+   "rates": [
+    1
+   ],
+   "optional": false,
+   "stems_lufs_i": {
+    "bed": -25.97,
+    "drums": -30.06,
+    "lead": -21.77
+   },
+   "sources": [
+    {
+     "source": "hairpin/373055__sgossner__solo-contrabass-pizzicato-e2-bkctbss_pizz_e1_v3_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "contrabass pizzicato (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3)"
+    },
+    {
+     "source": "hairpin/373052__sgossner__solo-contrabass-pizzicato-a1-bkctbss_pizz_a0_v3_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "contrabass pizzicato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_A2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_158_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_C3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_E3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_164_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "delft_1126/vsco/Snare2-HitSN_v3_rr1_Sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare hits (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Snare2-HitSN_v5_rr1_Sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare hits (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/Snare2-HitSN_v7_rr1_Sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare hits (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/375262__sgossner__bass-drum-bdrum_mp_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "concert bass drum (VSCO 2), retuned to F2, muffled"
+    },
+    {
+     "source": "hairpin/375494__sgossner__cymbals-crash_hit_ff_tight.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "crash cymbal (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/Timpani1_Hit_v3_rr2_Sum.wav",
+     "from_s": 0.0,
+     "to_s": 3.5,
+     "role": "timpani (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_G3_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/pizzT_F2_v2_RR1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "cello section pizzicato (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/NT5_Man3Quiet_152_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "pipe organ, quiet stop (VSCO 2 CE): the carousel organ"
+    },
+    {
+     "source": "hairpin/373487__sgossner__percussion-d2-snare2-rollsn_v5_rr1_sum.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "snare roll (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/tenor_mf_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/tenor_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/tenorH_ff_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tenor drums (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/374108__sgossner__trumpet-staccato-c4-sum_shtrumpet_stac_c3_v2_rr2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "open trumpet staccato (VSCO 2)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_C4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "hairpin/373364__sgossner__glockenspiel-c5-glock_medium_c5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_E4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_G5.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_A4_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/LDFlute_susNV_C5_v1_1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "flute, long notes (VSCO 2 CE)"
+    },
+    {
+     "source": "delft_1126/vsco/glock_medium_C6.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "glockenspiel (VSCO 2 / 2 CE)"
+    },
+    {
+     "source": "hairpin/374056__sgossner__trumpet-harmon-mute-sustain-c4-sum_shtrumpet_harmonm-sus_c3_v3_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "harmon-muted trumpet sustain (VSCO 2)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone (VSCO 2, sounds G3) (bent)"
+    },
+    {
+     "source": "hairpin/374942__sgossner__oldtrombone-g2-trombone_short_g2_v3_2.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "trombone smear (bent)"
+    },
+    {
+     "source": "delft_1126/vsco/TB_hit_G4_v4_rr1.wav",
+     "from_s": null,
+     "to_s": null,
+     "role": "tubular bells (VSCO 2 CE)"
+    }
+   ],
+   "picks": [],
+   "old": {
+    "file": "hypno/bgm_circus_feature.wav",
+    "seconds": 18.0,
+    "format": "22050 Hz stereo int16",
+    "lufs_i": -28.7,
+    "lufs_m_max": -26.54,
+    "true_peak_dbtp": -21.63,
+    "bytes": 1587644,
+    "played_lufs_m_max": -26.54,
+    "played_lufs_i": -28.7
+   },
+   "sha256": "08c2f49bb759bc81e7bb1371ab85fefad042f9d1d52b769662c6d5a198fc0de9"
+  }
+ }
+}
