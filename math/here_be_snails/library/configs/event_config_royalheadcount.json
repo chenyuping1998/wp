@@ -1,0 +1,374 @@
+{
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 12,
+        "feature": "season",
+        "startMult": 10,
+        "perKill": 10,
+        "source": "buy",
+        "positions": []
+    },
+    "beastSpawn": {
+        "type": "beastSpawn",
+        "beasts": [
+            {
+                "slot": 0,
+                "symbol": "L2",
+                "hp": 60,
+                "maxHp": 60
+            },
+            {
+                "slot": 1,
+                "symbol": "L1",
+                "hp": 80,
+                "maxHp": 80
+            },
+            {
+                "slot": 2,
+                "symbol": "M2",
+                "hp": 100,
+                "maxHp": 100
+            },
+            {
+                "slot": 3,
+                "symbol": "M1",
+                "hp": 110,
+                "maxHp": 110
+            },
+            {
+                "slot": 4,
+                "symbol": "H1",
+                "hp": 200,
+                "maxHp": 200
+            },
+            {
+                "slot": 5,
+                "symbol": "H2",
+                "hp": 200,
+                "maxHp": 200
+            }
+        ]
+    },
+    "updateGlobalMult": {
+        "type": "updateGlobalMult",
+        "globalMult": 10
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 12
+    },
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M2"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "M2"
+                }
+            ],
+            [
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L1"
+                }
+            ]
+        ],
+        "gameType": "freegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 500,
+        "wins": [
+            {
+                "symbol": "H2",
+                "clusterSize": 5,
+                "win": 500,
+                "positions": [
+                    {
+                        "reel": 3,
+                        "row": 4
+                    },
+                    {
+                        "reel": 4,
+                        "row": 2
+                    },
+                    {
+                        "reel": 4,
+                        "row": 3
+                    },
+                    {
+                        "reel": 4,
+                        "row": 4
+                    },
+                    {
+                        "reel": 5,
+                        "row": 2
+                    }
+                ],
+                "meta": {
+                    "globalMult": 10,
+                    "winWithoutMult": 50
+                }
+            }
+        ]
+    },
+    "beastDamage": {
+        "type": "beastDamage",
+        "hits": [
+            {
+                "slot": 5,
+                "symbol": "H2",
+                "damage": 50,
+                "hp": 150
+            }
+        ]
+    },
+    "updateTumbleWin": {
+        "type": "updateTumbleWin",
+        "amount": 500
+    },
+    "tumbleBoard": {
+        "type": "tumbleBoard",
+        "explodingSymbols": [
+            {
+                "reel": 3,
+                "row": 4
+            },
+            {
+                "reel": 4,
+                "row": 2
+            },
+            {
+                "reel": 4,
+                "row": 3
+            },
+            {
+                "reel": 4,
+                "row": 4
+            },
+            {
+                "reel": 5,
+                "row": 2
+            }
+        ],
+        "newSymbols": [
+            [],
+            [],
+            [],
+            [
+                {
+                    "name": "M2"
+                }
+            ],
+            [
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "M2"
+                }
+            ],
+            [
+                {
+                    "name": "H1"
+                }
+            ],
+            []
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 500,
+        "winLevel": 1
+    },
+    "strikeOut": {
+        "type": "strikeOut",
+        "slot": 0,
+        "symbol": "L2",
+        "damage": 10,
+        "hp": 0
+    },
+    "beastReward": {
+        "type": "beastReward",
+        "slot": 0,
+        "symbol": "L2",
+        "reward": "symbols",
+        "toSymbol": "L1",
+        "positions": [
+            {
+                "reel": 1,
+                "row": 4
+            },
+            {
+                "reel": 2,
+                "row": 4
+            },
+            {
+                "reel": 3,
+                "row": 0
+            },
+            {
+                "reel": 4,
+                "row": 1
+            },
+            {
+                "reel": 4,
+                "row": 2
+            },
+            {
+                "reel": 5,
+                "row": 1
+            }
+        ]
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 31200,
+        "winLevel": 5
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 31200
+    },
+    "bossPrize": {
+        "type": "bossPrize",
+        "boss": "OWL",
+        "slot": 5,
+        "damage": 70,
+        "stage": 1,
+        "prize": 80
+    },
+    "freeSpinRetrigger": {
+        "type": "freeSpinRetrigger",
+        "totalFs": 15,
+        "added": 3
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2500000
+    }
+}

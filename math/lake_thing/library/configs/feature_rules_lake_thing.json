@@ -1,0 +1,48 @@
+{
+ "ways": 4096,
+ "minReels": 3,
+ "breadValues": [
+  2,
+  10
+ ],
+ "jamValues": [
+  1,
+  6
+ ],
+ "maxJars": 4,
+ "logPaysTenthOfNumber": true,
+ "stirsPerSpin": 1,
+ "scatters": {
+  "hold": 3,
+  "big": 4
+ },
+ "features": {
+  "natural": {
+   "hold": {
+    "spins": 8,
+    "open": 0
+   },
+   "big": {
+    "spins": 8,
+    "start": 1
+   }
+  },
+  "holdstill": {
+   "feature": "hold",
+   "spins": 12,
+   "open": 3
+  },
+  "thisbig": {
+   "feature": "big",
+   "spins": 8,
+   "start": 1
+  },
+  "evenbigger": {
+   "feature": "big",
+   "spins": 12,
+   "start": 1
+  }
+ },
+ "endtoendMinimum": 64,
+ "wincap": 25000
+}

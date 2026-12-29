@@ -1,0 +1,118 @@
+{
+    "workingName": "Obsidian Sun",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "29f4bb9c75f10a392fbb541c1ed3e8009c6805cbbdb5960d6ba511d701c08ba3"
+    },
+    "gameID": "obsidian_sun",
+    "rtp": 96.03,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 1,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "bbb96a31071d918a4fc60566acfe0c3fb702b62556cbae152245ec04c9eb1742"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "c042c6ccd6ffcac52fcf1c4e27426d6abf17b9150a79e73b39a6c601314c15fc"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "std": 33.53,
+            "bookLength": 99999,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "0d8500f4a6f6986fd3ae587c84410ae243b79fca5e61cf4795db91f3256189ff"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "dbc6e0a3b060a84d5bd1b73d491e5128f8fb54ff6d5054c90466ad86f415c035"
+            }
+        },
+        {
+            "name": "ante",
+            "tables": [
+                {
+                    "file": "lookUpTable_ante_0.csv",
+                    "sha256": "7aa2e0dfbd056458867b99d66056dbaac9a5187dbef917b20f17f80d9ca8356b"
+                }
+            ],
+            "cost": 1.25,
+            "rtp": 0.9604,
+            "std": 28.6,
+            "bookLength": 99999,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_ante.jsonl.zst",
+                "sha256": "04bbbc2bcf18cd48178e54e584ff3a25f5553b3e0f78e87651f13a845e968306"
+            },
+            "forceFile": {
+                "file": "force_record_ante.json",
+                "sha256": "cebbfd547c8bf9fc5dd57ce20188b71ac6e4e2a33533e5a48b97c9e870060e39"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "66f93bf9efce49790cb6592ce508323f2c5dd4e0276156e7f7b29334476ec9d5"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "std": 3.09,
+            "bookLength": 49998,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "460288e7e2d4a4d9180303784e7ca51d1580ce12248f846a47242caba9f6d495"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "19ed1bf49409363751162b17bb7af3d46168c1a83132270db2f69f0502e58f2c"
+            }
+        },
+        {
+            "name": "super_bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_super_bonus_0.csv",
+                    "sha256": "29968765a9b14170c0af7ad13826f7f2d414b374e17ebfff15538550dbea1186"
+                }
+            ],
+            "cost": 200.0,
+            "rtp": 0.9608,
+            "std": 2.61,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_super_bonus.jsonl.zst",
+                "sha256": "54d8e602b9a3c1126ea4889171329c8e29c61af1a222d4c0d54bb27434edbf92"
+            },
+            "forceFile": {
+                "file": "force_record_super_bonus.json",
+                "sha256": "40c699f202c1eedddfbf4b8defea2ba151308beeebdfd1ca11ef62ecaeab503c"
+            }
+        }
+    ]
+}

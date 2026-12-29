@@ -1,0 +1,28 @@
+{
+ "reserveSpins": 10,
+ "reserveTarget": 5,
+ "retrigger": {
+  "2": 2,
+  "3": 4,
+  "4": 4,
+  "5": 4
+ },
+ "reserveStart": {
+  "natural": 1,
+  "reserve": 2,
+  "grandreserve": 3
+ },
+ "saleTarget": 20,
+ "saleOpen": 2,
+ "saleStart": {
+  "natural": 1,
+  "glove": 1,
+  "grandglove": 4
+ },
+ "saleMaxSteps": 60,
+ "scattersReserve": 3,
+ "scattersSale": 4,
+ "digitMin": 1,
+ "digitMax": 9,
+ "wincap": 25000
+}

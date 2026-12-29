@@ -1,0 +1,357 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                }
+            ],
+            [
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                }
+            ]
+        ],
+        "paddingPositions": [
+            38,
+            40,
+            31,
+            35,
+            36
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            1,
+            2,
+            3
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 10,
+        "positions": [
+            {
+                "reel": 0,
+                "row": 4
+            },
+            {
+                "reel": 1,
+                "row": 3
+            },
+            {
+                "reel": 3,
+                "row": 4
+            },
+            {
+                "reel": 4,
+                "row": 3
+            }
+        ],
+        "bonusType": "SFG"
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 10
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 120,
+        "wins": [
+            {
+                "symbol": "H5",
+                "kind": 3,
+                "win": 50,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 2
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 2
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 1,
+                    "multiplier": 1,
+                    "winWithoutMult": 50,
+                    "globalMult": 1,
+                    "lineMultiplier": 1,
+                    "reelMultipliers": []
+                }
+            },
+            {
+                "symbol": "L3",
+                "kind": 3,
+                "win": 10,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 5
+                    },
+                    {
+                        "reel": 1,
+                        "row": 5
+                    },
+                    {
+                        "reel": 2,
+                        "row": 5
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 4,
+                    "multiplier": 1,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 1,
+                    "reelMultipliers": []
+                }
+            },
+            {
+                "symbol": "L3",
+                "kind": 4,
+                "win": 50,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 5
+                    },
+                    {
+                        "reel": 1,
+                        "row": 4
+                    },
+                    {
+                        "reel": 2,
+                        "row": 5
+                    },
+                    {
+                        "reel": 3,
+                        "row": 4
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 12,
+                    "multiplier": 1,
+                    "winWithoutMult": 50,
+                    "globalMult": 1,
+                    "lineMultiplier": 1,
+                    "reelMultipliers": []
+                }
+            },
+            {
+                "symbol": "L3",
+                "kind": 3,
+                "win": 10,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 5
+                    },
+                    {
+                        "reel": 1,
+                        "row": 4
+                    },
+                    {
+                        "reel": 2,
+                        "row": 3
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 16,
+                    "multiplier": 1,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 1,
+                    "reelMultipliers": []
+                }
+            }
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 120,
+        "winLevel": 1
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 170,
+        "winLevel": 1
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 170
+    },
+    "fireReel": {
+        "type": "fireReel",
+        "reel": 4,
+        "multiplier": 6,
+        "wilds": [
+            {
+                "reel": 2,
+                "row": 5
+            },
+            {
+                "reel": 0,
+                "row": 2
+            }
+        ]
+    },
+    "duelProgress": {
+        "type": "duelProgress",
+        "added": 2,
+        "points": 2,
+        "positions": [
+            {
+                "reel": 2,
+                "row": 5
+            },
+            {
+                "reel": 0,
+                "row": 2
+            }
+        ]
+    },
+    "freeSpinRetrigger": {
+        "type": "freeSpinRetrigger",
+        "totalFs": 13,
+        "positions": []
+    },
+    "duelSpin": {
+        "type": "duelSpin",
+        "count": 1,
+        "level": 1,
+        "kills": 2
+    },
+    "duelReel": {
+        "type": "duelReel",
+        "reel": 0,
+        "symbol": "KILL",
+        "multiplier": 2,
+        "expanded": true
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2000000
+    }
+}

@@ -1,0 +1,193 @@
+{
+    "workingName": "Sold to the Swan",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "448ffb50c955abe38585c9e47dcc404a61536c08ebf70a3564c73c4b0bf9f4b6"
+    },
+    "gameID": "early_bid",
+    "rtp": 96.02000000000001,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "38542da4dedef3bcb5d24bd9cd3d6b57037b01ddfd679d9d34cae94ac97a1370"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "6bc7e698624aefee67604dfcf35a9ca8c454fd81a34eab513d0615f35c54729c"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9602,
+            "std": 22.75,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "2076e1c2788c5b33235955f90a123df58886bf16bd081c24651ef1025546ec10"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "4a0daf390388085d0b8e8aa0bceb8f4010cfb512f3e34f6ca2df377e7290ba19"
+            }
+        },
+        {
+            "name": "warm",
+            "tables": [
+                {
+                    "file": "lookUpTable_warm_0.csv",
+                    "sha256": "132994506be62b7b90507682598667c0f5d233b4bd46c67439783441be35ae73"
+                }
+            ],
+            "cost": 3.0,
+            "rtp": 0.9603,
+            "std": 15.34,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_warm.jsonl.zst",
+                "sha256": "0b1d7f6b0aa09413c0d095118c6470c271eacd690d120235ae1b0915e742c338"
+            },
+            "forceFile": {
+                "file": "force_record_warm.json",
+                "sha256": "61295a380ddf65f2c6915bfa85aa44bb6aefdb7ca186ea085ba2900f5694aabd"
+            }
+        },
+        {
+            "name": "packed",
+            "tables": [
+                {
+                    "file": "lookUpTable_packed_0.csv",
+                    "sha256": "8918945b53b1b1884dd286794ecbeba6420c682bdb5ad3a3a393ee5e64b77ace"
+                }
+            ],
+            "cost": 6.0,
+            "rtp": 0.9604,
+            "std": 10.13,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_packed.jsonl.zst",
+                "sha256": "694afb2e625fc30505bdf7166b1649fe7b416e376268c05f69e4a169f1c2916a"
+            },
+            "forceFile": {
+                "file": "force_record_packed.json",
+                "sha256": "f0e515a7485fd24916c33a96fca181bada4fe216e0bfcf827031abbf2c97ea56"
+            }
+        },
+        {
+            "name": "reserve",
+            "tables": [
+                {
+                    "file": "lookUpTable_reserve_0.csv",
+                    "sha256": "3089673b392e69e6141ce467378d4d525ed5dda53fbd05972a5ec2a1ec505deb"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9605,
+            "std": 2.26,
+            "bookLength": 100000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_reserve.jsonl.zst",
+                "sha256": "4ab2e6634837d30ab68d23d5dae7b309b04edb729833de12a47bd5540a5f1b98"
+            },
+            "forceFile": {
+                "file": "force_record_reserve.json",
+                "sha256": "db325be52d01706634d37428c21718a3fcac9991bd107c4668faeb69b1e59cc9"
+            }
+        },
+        {
+            "name": "glove",
+            "tables": [
+                {
+                    "file": "lookUpTable_glove_0.csv",
+                    "sha256": "af39f18e36802eb910a83149bcc4c3ac4a6c20f0fd27f7b709dea149705b22f1"
+                }
+            ],
+            "cost": 250.0,
+            "rtp": 0.9606,
+            "std": 2.44,
+            "bookLength": 100000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_glove.jsonl.zst",
+                "sha256": "c5108e516fbc04faab775c5cc4f6cfec2dbc9603c7ae336d9e80ea2f00b0cd94"
+            },
+            "forceFile": {
+                "file": "force_record_glove.json",
+                "sha256": "70900e27a844d74bae14d8e2cada87ae6ff0361dd8b0fb12277880f877b752d7"
+            }
+        },
+        {
+            "name": "grandreserve",
+            "tables": [
+                {
+                    "file": "lookUpTable_grandreserve_0.csv",
+                    "sha256": "214b4fafcf3eb04a52948d78419b1c8703312d42136bf13750f536ee74648ba4"
+                }
+            ],
+            "cost": 500.0,
+            "rtp": 0.9607,
+            "std": 1.43,
+            "bookLength": 100000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_grandreserve.jsonl.zst",
+                "sha256": "34bfefa4675f6537aa57fd3c8e1a101955d39eee3002d64e7ace4ae631a58a82"
+            },
+            "forceFile": {
+                "file": "force_record_grandreserve.json",
+                "sha256": "db325be52d01706634d37428c21718a3fcac9991bd107c4668faeb69b1e59cc9"
+            }
+        },
+        {
+            "name": "grandglove",
+            "tables": [
+                {
+                    "file": "lookUpTable_grandglove_0.csv",
+                    "sha256": "e50e82a60812c9530487dfe0d8461af056fc1fd6fa134c05d3720ced3f8755cb"
+                }
+            ],
+            "cost": 1000.0,
+            "rtp": 0.9608,
+            "std": 2.15,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_grandglove.jsonl.zst",
+                "sha256": "3980803e5027391db2bead6460d2f454f7f3275092daf49599d1e66374e7bd11"
+            },
+            "forceFile": {
+                "file": "force_record_grandglove.json",
+                "sha256": "85d9a4323b6a2945f434173c0e5b6b4904c83e8daceecc41edb0abbe802e4ed4"
+            }
+        }
+    ]
+}

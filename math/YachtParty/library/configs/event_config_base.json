@@ -1,0 +1,332 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L4"
+                }
+            ],
+            [
+                {
+                    "name": "S2",
+                    "scatter": true
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L5"
+                }
+            ],
+            [
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "H4"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L5"
+                },
+                {
+                    "name": "S2",
+                    "scatter": true
+                }
+            ]
+        ],
+        "paddingPositions": [],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 0
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 100,
+        "wins": [
+            {
+                "symbol": "F",
+                "kind": 3,
+                "win": 100,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 2
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 2
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 2,
+                    "multiplier": 1,
+                    "winWithoutMult": 100,
+                    "globalMult": 1,
+                    "lineMultiplier": 1
+                }
+            }
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 100,
+        "winLevel": 1
+    },
+    "scatterRespin": {
+        "type": "scatterRespin",
+        "respin": 1,
+        "moves": [
+            {
+                "reel": 0,
+                "row": 1,
+                "toRow": 2,
+                "symbol": "S1"
+            },
+            {
+                "reel": 1,
+                "row": 0,
+                "toRow": 1,
+                "symbol": "S1"
+            }
+        ]
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 10,
+        "positions": [
+            {
+                "reel": 1,
+                "row": 2
+            },
+            {
+                "reel": 2,
+                "row": 2
+            },
+            {
+                "reel": 4,
+                "row": 2
+            }
+        ],
+        "bonusType": "FREE"
+    },
+    "balloonPick": {
+        "type": "balloonPick",
+        "prizes": [
+            "end"
+        ]
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 10
+    },
+    "wildCollect": {
+        "type": "wildCollect",
+        "wilds": [
+            {
+                "reel": 1,
+                "row": 0
+            }
+        ],
+        "guests": [
+            {
+                "reel": 3,
+                "row": 2,
+                "multiplier": 2
+            }
+        ],
+        "levelMultiplier": 1,
+        "win": 200
+    },
+    "spotlight": {
+        "type": "spotlight",
+        "cells": [
+            {
+                "reel": 3,
+                "row": 1,
+                "fromSymbol": "L3",
+                "multiplier": 5
+            },
+            {
+                "reel": 4,
+                "row": 0,
+                "fromSymbol": "L2",
+                "multiplier": 5
+            }
+        ]
+    },
+    "levelUp": {
+        "type": "levelUp",
+        "wilds": 4,
+        "multiplier": 2
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 1920,
+        "winLevel": 1
+    },
+    "reelIn": {
+        "type": "reelIn",
+        "reel": 2,
+        "fromSymbols": [
+            "L3",
+            "H4",
+            "L4"
+        ],
+        "toSymbols": [
+            "L4",
+            "H4",
+            "W"
+        ]
+    },
+    "bonusRespins": {
+        "type": "bonusRespins",
+        "respins": 3
+    },
+    "seatDrop": {
+        "type": "seatDrop",
+        "guests": [
+            {
+                "reel": 1,
+                "row": 1,
+                "multiplier": 1
+            },
+            {
+                "reel": 2,
+                "row": 1,
+                "multiplier": 1
+            },
+            {
+                "reel": 3,
+                "row": 1,
+                "multiplier": 1
+            },
+            {
+                "reel": 3,
+                "row": 2,
+                "multiplier": 2
+            }
+        ]
+    },
+    "champagneTower": {
+        "type": "champagneTower",
+        "reel": 1,
+        "success": true,
+        "guests": [
+            {
+                "reel": 1,
+                "row": 1,
+                "multiplier": 2
+            }
+        ]
+    },
+    "boothCollect": {
+        "type": "boothCollect",
+        "reel": 3,
+        "guests": [
+            {
+                "reel": 3,
+                "row": 0,
+                "multiplier": 2
+            },
+            {
+                "reel": 3,
+                "row": 1,
+                "multiplier": 2
+            },
+            {
+                "reel": 3,
+                "row": 2,
+                "multiplier": 4
+            }
+        ],
+        "booth": 8
+    },
+    "cardHook": {
+        "type": "cardHook",
+        "reel": 3,
+        "row": 0,
+        "fromSymbol": "L5",
+        "toSymbol": "S2"
+    },
+    "freeSpinRetrigger": {
+        "type": "freeSpinRetrigger",
+        "totalFs": 12
+    },
+    "fireworks": {
+        "type": "fireworks",
+        "cells": [
+            {
+                "reel": 0,
+                "row": 0,
+                "fromSymbol": "H3",
+                "multiplier": 5
+            },
+            {
+                "reel": 1,
+                "row": 2,
+                "fromSymbol": "L3",
+                "multiplier": 5
+            },
+            {
+                "reel": 2,
+                "row": 2,
+                "fromSymbol": "H2",
+                "multiplier": 15
+            },
+            {
+                "reel": 4,
+                "row": 1,
+                "fromSymbol": "L1",
+                "multiplier": 2
+            }
+        ]
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2000000
+    }
+}

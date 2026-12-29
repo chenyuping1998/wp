@@ -1,0 +1,473 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L4"
+                }
+            ],
+            [
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                }
+            ],
+            [
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L1"
+                }
+            ],
+            [
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L1"
+                }
+            ]
+        ],
+        "paddingPositions": [
+            39,
+            40,
+            89,
+            69,
+            89
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 0
+    },
+    "fireReel": {
+        "type": "fireReel",
+        "reel": 2,
+        "multiplier": 4,
+        "wilds": [
+            {
+                "reel": 1,
+                "row": 2
+            }
+        ]
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 960,
+        "wins": [
+            {
+                "symbol": "L4",
+                "kind": 3,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 2
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 2
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 1,
+                    "multiplier": 4,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "H4",
+                "kind": 3,
+                "win": 200,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 1
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 1
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 5,
+                    "multiplier": 4,
+                    "winWithoutMult": 50,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "L4",
+                "kind": 3,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 3
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 3
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 10,
+                    "multiplier": 4,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "L1",
+                "kind": 5,
+                "win": 400,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 5
+                    },
+                    {
+                        "reel": 1,
+                        "row": 4
+                    },
+                    {
+                        "reel": 2,
+                        "row": 5
+                    },
+                    {
+                        "reel": 3,
+                        "row": 4
+                    },
+                    {
+                        "reel": 4,
+                        "row": 5
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 12,
+                    "multiplier": 4,
+                    "winWithoutMult": 100,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "H4",
+                "kind": 3,
+                "win": 200,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 1
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 3
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 13,
+                    "multiplier": 4,
+                    "winWithoutMult": 50,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "L1",
+                "kind": 3,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 5
+                    },
+                    {
+                        "reel": 1,
+                        "row": 4
+                    },
+                    {
+                        "reel": 2,
+                        "row": 3
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 16,
+                    "multiplier": 4,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "symbol": "L4",
+                "kind": 3,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 3
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 1
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 18,
+                    "multiplier": 4,
+                    "winWithoutMult": 10,
+                    "globalMult": 1,
+                    "lineMultiplier": 4,
+                    "reelMultipliers": [
+                        {
+                            "reel": 2,
+                            "multiplier": 4
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 960,
+        "winLevel": 1
+    },
+    "duelReel": {
+        "type": "duelReel",
+        "reel": 2,
+        "symbol": "VS",
+        "multiplier": 2,
+        "expanded": true
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 10,
+        "positions": [
+            {
+                "reel": 1,
+                "row": 1
+            },
+            {
+                "reel": 2,
+                "row": 5
+            },
+            {
+                "reel": 3,
+                "row": 1
+            },
+            {
+                "reel": 4,
+                "row": 4
+            }
+        ],
+        "bonusType": "SFG"
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 10
+    },
+    "duelProgress": {
+        "type": "duelProgress",
+        "added": 3,
+        "points": 3,
+        "positions": [
+            {
+                "reel": 0,
+                "row": 4
+            },
+            {
+                "reel": 4,
+                "row": 4
+            },
+            {
+                "reel": 3,
+                "row": 2
+            }
+        ]
+    },
+    "freeSpinRetrigger": {
+        "type": "freeSpinRetrigger",
+        "totalFs": 13,
+        "positions": []
+    },
+    "duelSpin": {
+        "type": "duelSpin",
+        "count": 1,
+        "level": 1,
+        "kills": 2
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 620,
+        "winLevel": 1
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2000000
+    }
+}

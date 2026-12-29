@@ -1,0 +1,28 @@
+{
+    "modes": [
+        {
+            "name": "base",
+            "cost": 1.0,
+            "events": "books_base.jsonl.zst",
+            "weights": "lookUpTable_base_0.csv"
+        },
+        {
+            "name": "ante",
+            "cost": 1.5,
+            "events": "books_ante.jsonl.zst",
+            "weights": "lookUpTable_ante_0.csv"
+        },
+        {
+            "name": "buy_fg",
+            "cost": 65.0,
+            "events": "books_buy_fg.jsonl.zst",
+            "weights": "lookUpTable_buy_fg_0.csv"
+        },
+        {
+            "name": "buy_bonus",
+            "cost": 39.0,
+            "events": "books_buy_bonus.jsonl.zst",
+            "weights": "lookUpTable_buy_bonus_0.csv"
+        }
+    ]
+}

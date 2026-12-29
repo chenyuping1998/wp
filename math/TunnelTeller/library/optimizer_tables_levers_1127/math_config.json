@@ -1,0 +1,348 @@
+{
+    "game_id": "TunnelTeller",
+    "bet_modes": [
+        {
+            "bet_mode": "base",
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "max_win": 15000.0
+        },
+        {
+            "bet_mode": "buy_coin",
+            "cost": 30.0,
+            "rtp": 0.9604,
+            "max_win": 15000.0
+        },
+        {
+            "bet_mode": "bonus",
+            "cost": 55.0,
+            "rtp": 0.9605,
+            "max_win": 15000.0
+        },
+        {
+            "bet_mode": "bonus_plus",
+            "cost": 79.0,
+            "rtp": 0.9607,
+            "max_win": 15000.0
+        }
+    ],
+    "fences": [
+        {
+            "bet_mode": "base",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "15000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 15000.0,
+                        "win_range_end": 15000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "200",
+                    "rtp": "0.26355",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "3.4",
+                    "rtp": "0.69575",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_coin",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "15000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 15000.0,
+                        "win_range_end": 15000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "200",
+                    "rtp": "0.01333",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "x",
+                    "rtp": "0.94607",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "15000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 15000.0,
+                        "win_range_end": 15000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9595",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus_plus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "15000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 15000.0,
+                        "win_range_end": 15000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9597",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        }
+    ],
+    "dresses": [
+        {
+            "bet_mode": "base",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.2",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        10,
+                        25
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        100,
+                        499
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        500,
+                        14999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_coin",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        100,
+                        499
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        500,
+                        14999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        100,
+                        499
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        500,
+                        14999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus_plus",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        100,
+                        499
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        500,
+                        14999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        }
+    ],
+    "bias": [
+        {
+            "bet_mode": "base",
+            "bias": [
+                {
+                    "criteria": "basegame",
+                    "range": [
+                        1.0,
+                        3.0
+                    ],
+                    "prob": 0.7
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_coin",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus_plus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,267 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                }
+            ],
+            [
+                {
+                    "name": "C"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "H3"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "C"
+                },
+                {
+                    "name": "H3"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L3"
+                }
+            ]
+        ],
+        "paddingPositions": [],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            1
+        ]
+    },
+    "coinReveal": {
+        "type": "coinReveal",
+        "coins": [
+            {
+                "reel": 1,
+                "row": 0,
+                "type": "wild"
+            },
+            {
+                "reel": 2,
+                "row": 1,
+                "type": "multiplier",
+                "multiplier": 5
+            }
+        ]
+    },
+    "cloverKey": {
+        "type": "cloverKey",
+        "reel": 4,
+        "row": 2,
+        "fromSymbol": "L3",
+        "toSymbol": "S"
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 500,
+        "wins": [
+            {
+                "symbol": "C",
+                "kind": 1,
+                "win": 500,
+                "positions": [
+                    {
+                        "reel": 2,
+                        "row": 1
+                    }
+                ],
+                "meta": {
+                    "coinPrize": true,
+                    "multiplier": 5,
+                    "winWithoutMult": 100,
+                    "globalMult": 1,
+                    "coinMultipliers": [
+                        {
+                            "reel": 2,
+                            "row": 1,
+                            "multiplier": 5
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 500,
+        "winLevel": 1
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 500
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 3,
+        "positions": [
+            {
+                "reel": 0,
+                "row": 2
+            },
+            {
+                "reel": 3,
+                "row": 2
+            },
+            {
+                "reel": 4,
+                "row": 2
+            }
+        ],
+        "bonusType": "BONUS"
+    },
+    "bonusRespins": {
+        "type": "bonusRespins",
+        "respins": 2,
+        "totalMultiplier": 0
+    },
+    "bonusDrop": {
+        "type": "bonusDrop",
+        "coins": [
+            {
+                "reel": 1,
+                "row": 2,
+                "multiplier": 4,
+                "coin": "bronze",
+                "fromReel": 1
+            },
+            {
+                "reel": 5,
+                "row": 2,
+                "multiplier": 5,
+                "coin": "bronze",
+                "fromReel": 5
+            }
+        ]
+    },
+    "bonusCollect": {
+        "type": "bonusCollect",
+        "pot": {
+            "reel": 2,
+            "row": 1,
+            "fromReel": 2
+        },
+        "collected": [
+            {
+                "reel": 1,
+                "row": 2,
+                "multiplier": 4
+            },
+            {
+                "reel": 5,
+                "row": 2,
+                "multiplier": 5
+            }
+        ],
+        "multiplier": 9
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 3000,
+        "winLevel": 2
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 3500
+    },
+    "potMultiplier": {
+        "type": "potMultiplier",
+        "pots": [
+            {
+                "reel": 3,
+                "row": 0,
+                "multiplier": 2
+            }
+        ],
+        "coins": 1
+    },
+    "bonusUnlock": {
+        "type": "bonusUnlock",
+        "keys": [
+            {
+                "reel": 1,
+                "row": 0
+            }
+        ],
+        "positions": [
+            {
+                "reel": 5,
+                "row": 3
+            },
+            {
+                "reel": 3,
+                "row": 3
+            }
+        ]
+    },
+    "bonusCollector": {
+        "type": "bonusCollector",
+        "action": "land",
+        "position": {
+            "reel": 1,
+            "row": 1
+        },
+        "fromReel": 1,
+        "multiplier": 0
+    },
+    "bonusVault": {
+        "type": "bonusVault",
+        "action": "open",
+        "vaults": [
+            {
+                "reel": 0
+            },
+            {
+                "reel": 2
+            },
+            {
+                "reel": 3
+            }
+        ]
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 1500000
+    }
+}

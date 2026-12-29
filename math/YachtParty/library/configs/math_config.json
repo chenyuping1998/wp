@@ -1,0 +1,347 @@
+{
+    "game_id": "YachtParty",
+    "bet_modes": [
+        {
+            "bet_mode": "base",
+            "cost": 1.0,
+            "rtp": 0.9602,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "ante",
+            "cost": 1.5,
+            "rtp": 0.9603,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "buy_fg",
+            "cost": 100.0,
+            "rtp": 0.9605,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "buy_bonus",
+            "cost": 80.0,
+            "rtp": 0.9605,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "buy_fg_deluxe",
+            "cost": 250.0,
+            "rtp": 0.9607,
+            "max_win": 20000.0
+        }
+    ],
+    "fences": [
+        {
+            "bet_mode": "base",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.0015",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "120.0",
+                    "rtp": "0.59333",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "feature",
+                                "value": "FREE"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "bonus",
+                    "hr": "220.0",
+                    "rtp": "0.17045",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "feature",
+                                "value": "BONUS"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "5.0",
+                    "rtp": "0.19492",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "73.6738703339882",
+                    "rtp": "0.64428",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "feature",
+                                "value": "FREE"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "bonus",
+                    "hr": "135.0687622789784",
+                    "rtp": "0.18509",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "feature",
+                                "value": "BONUS"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "5.0",
+                    "rtp": "0.12993",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fg",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9595",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "bonus",
+                    "hr": "x",
+                    "rtp": "0.9595",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fg_deluxe",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9597",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        }
+    ],
+    "dresses": [
+        {
+            "bet_mode": "base",
+            "dresses": []
+        },
+        {
+            "bet_mode": "ante",
+            "dresses": []
+        },
+        {
+            "bet_mode": "buy_fg",
+            "dresses": []
+        },
+        {
+            "bet_mode": "buy_bonus",
+            "dresses": []
+        },
+        {
+            "bet_mode": "buy_fg_deluxe",
+            "dresses": []
+        }
+    ],
+    "bias": [
+        {
+            "bet_mode": "base",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fg",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_bonus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fg_deluxe",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        }
+    ]
+}

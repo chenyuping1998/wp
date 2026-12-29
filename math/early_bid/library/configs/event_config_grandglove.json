@@ -1,0 +1,237 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "H4"
+                }
+            ],
+            [
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "L3"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "H2"
+                }
+            ]
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            1,
+            2,
+            3
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 0,
+        "positions": [
+            {
+                "reel": 0,
+                "row": 0
+            },
+            {
+                "reel": 1,
+                "row": 1
+            },
+            {
+                "reel": 3,
+                "row": 3
+            },
+            {
+                "reel": 4,
+                "row": 2
+            }
+        ],
+        "feature": "glove",
+        "reserveStart": 4
+    },
+    "saleStart": {
+        "type": "saleStart",
+        "target": 20,
+        "digits": [
+            4,
+            4,
+            0,
+            0,
+            0
+        ],
+        "reserveStart": 4
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 40,
+        "wins": [
+            {
+                "symbol": "H1",
+                "kind": 3,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 1
+                    },
+                    {
+                        "reel": 1,
+                        "row": 1
+                    },
+                    {
+                        "reel": 2,
+                        "row": 0
+                    }
+                ],
+                "meta": {
+                    "lineIndex": 17
+                }
+            }
+        ]
+    },
+    "updateTumbleWin": {
+        "type": "updateTumbleWin",
+        "amount": 40
+    },
+    "saleCount": {
+        "type": "saleCount",
+        "count": 1,
+        "target": 20,
+        "added": 1
+    },
+    "rowPush": {
+        "type": "rowPush",
+        "newRow": [
+            {
+                "name": "P"
+            },
+            {
+                "name": "H5"
+            },
+            {
+                "name": "H1"
+            },
+            {
+                "name": "H5"
+            },
+            {
+                "name": "H5"
+            }
+        ]
+    },
+    "paddleRaise": {
+        "type": "paddleRaise",
+        "paddles": [
+            {
+                "reel": 0,
+                "row": 0,
+                "digit": 5,
+                "kind": "raise"
+            }
+        ],
+        "digits": [
+            5,
+            4,
+            0,
+            0,
+            0
+        ]
+    },
+    "bidRead": {
+        "type": "bidRead",
+        "digits": [
+            7,
+            5,
+            0,
+            0,
+            0
+        ],
+        "length": 2,
+        "value": 75,
+        "lineWin": 1520,
+        "amount": 114000
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 114000,
+        "winLevel": 5
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 114000,
+        "winLevel": 5
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 114000
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2500000
+    }
+}

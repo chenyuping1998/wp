@@ -1,0 +1,143 @@
+{
+    "workingName": "Hairpin Heat",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "5eb70e83b67b9f58cb65ea0161d8afe7a929dc0c72dd1b18152a308819cdfc8f"
+    },
+    "gameID": "hairpin_heat",
+    "rtp": 96.03,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "dd3d73d9f8ab8dc7965eab02ed8cbde08dbf9ec890fdfafc6f245daeb19c83fc"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "47839b9717cda154de96476638cd120c0634430b6b700e6f4d6ab90b24747553"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "std": 17.54,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "5d13d27fd63d9830df749e2af29be562c74395f77f4fb2d05f162c77a48c0691"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "7bd992fed2b25d52a755b18a9fee9b40dd80ab644a17cb96decdc2d44fb1f88a"
+            }
+        },
+        {
+            "name": "buy_car",
+            "tables": [
+                {
+                    "file": "lookUpTable_buy_car_0.csv",
+                    "sha256": "87b9bb302b588aebce9d872a33873d345d436b6de78b66751a04c7f2477161cb"
+                }
+            ],
+            "cost": 30.0,
+            "rtp": 0.9604,
+            "std": 2.73,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_buy_car.jsonl.zst",
+                "sha256": "da011ddace848076bdddc8d67340d8d66afedb456e43b74f359de7d4fe1e81bf"
+            },
+            "forceFile": {
+                "file": "force_record_buy_car.json",
+                "sha256": "1491830a15ec4024df7cdad056b25ff17e7cf377d409e6f9b854946c8924e7c0"
+            }
+        },
+        {
+            "name": "buy_vs",
+            "tables": [
+                {
+                    "file": "lookUpTable_buy_vs_0.csv",
+                    "sha256": "187a3e19356925c546fc41c04d0a95e3a2316ec1969f2d2e9129fdf015b5cd70"
+                }
+            ],
+            "cost": 60.0,
+            "rtp": 0.9605,
+            "std": 2.31,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_buy_vs.jsonl.zst",
+                "sha256": "24166a6c28405ff10fb0b86b6dc78f0f0c6b70968029a36b9c414cf2aa6d1c6c"
+            },
+            "forceFile": {
+                "file": "force_record_buy_vs.json",
+                "sha256": "4d13c648fce3f2c9d122987774cd33fcb5b7d10690f20c1a65b0b3c0c34bce6b"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "c7a67022212adbe96d30de5b571fdb0d4499fc5b613366d412dc13e954d15686"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "std": 2.05,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "8a181cf36b755d7fe7b788e2569d13dc098867ca89c2f584c7c7f65c4b3ada27"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "9b3b8d21ed7b9107daf824759676c398d19019689ce6efa93eb5322cbbb85488"
+            }
+        },
+        {
+            "name": "super_bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_super_bonus_0.csv",
+                    "sha256": "2a280b2e6511d6e7864ca6e254eb2ee2d20aa990bebf47aef04ce9155bd40a78"
+                }
+            ],
+            "cost": 200.0,
+            "rtp": 0.9608,
+            "std": 1.88,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_super_bonus.jsonl.zst",
+                "sha256": "befaf39a2be68630b0f0445fa51c53744a18b1b21eede1747e1ac67a9cb53e43"
+            },
+            "forceFile": {
+                "file": "force_record_super_bonus.json",
+                "sha256": "8b13c9d6743d2429ea0cd0a6562e2814b4161803be65a35d0041e7c5dd3d8f68"
+            }
+        }
+    ]
+}

@@ -1,0 +1,465 @@
+{
+    "game_id": "bounty_blade",
+    "bet_modes": [
+        {
+            "bet_mode": "base",
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "buy_fire",
+            "cost": 60.0,
+            "rtp": 0.9604,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "buy_vs",
+            "cost": 60.0,
+            "rtp": 0.9605,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "bonus",
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "max_win": 20000.0
+        },
+        {
+            "bet_mode": "super_bonus",
+            "cost": 200.0,
+            "rtp": 0.9608,
+            "max_win": 20000.0
+        }
+    ],
+    "fences": [
+        {
+            "bet_mode": "base",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "superfreegame",
+                    "hr": "1500",
+                    "rtp": "0.1",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter_sfg"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "200",
+                    "rtp": "0.3",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter_fg"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "3.0",
+                    "rtp": "0.5593",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fire",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "1.08",
+                    "rtp": "0.9594",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_vs",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "1.22",
+                    "rtp": "0.9595",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9596",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "20000.0",
+                    "rtp": "0.001",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 20000.0,
+                        "win_range_end": 20000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "superfreegame",
+                    "hr": "x",
+                    "rtp": "0.9598",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        }
+    ],
+    "dresses": [
+        {
+            "bet_mode": "base",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.2",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.5",
+                    "identity_condition_win_range": [
+                        10,
+                        25
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "superfreegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "superfreegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fire",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "basegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_vs",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "basegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "dresses": [
+                {
+                    "fence": "superfreegame",
+                    "scale_factor": "0.6",
+                    "identity_condition_win_range": [
+                        5000,
+                        9999
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "superfreegame",
+                    "scale_factor": "0.25",
+                    "identity_condition_win_range": [
+                        10000,
+                        19999
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        }
+    ],
+    "bias": [
+        {
+            "bet_mode": "base",
+            "bias": [
+                {
+                    "criteria": "basegame",
+                    "range": [
+                        1.0,
+                        3.0
+                    ],
+                    "prob": 0.7
+                },
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        30.0,
+                        100.0
+                    ],
+                    "prob": 0.2
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_fire",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "buy_vs",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        }
+    ]
+}

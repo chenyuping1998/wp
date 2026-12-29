@@ -1,0 +1,117 @@
+{
+    "base": {
+        "count": [
+            "4",
+            "1",
+            "2",
+            "3"
+        ],
+        "symbol": [
+            "cardHook",
+            "respin",
+            "spotlight",
+            "fireworks",
+            "S1",
+            "reelIn",
+            "level",
+            "S2"
+        ],
+        "feature": [
+            "FREE",
+            "BONUS"
+        ],
+        "gametype": [
+            "basegame"
+        ],
+        "kind": [
+            "4",
+            "5",
+            "3"
+        ],
+        "toSymbol": [
+            "S2",
+            "S1"
+        ],
+        "multiplier": [
+            "10",
+            "2",
+            "3"
+        ]
+    },
+    "ante": {
+        "feature": [
+            "FREE",
+            "BONUS"
+        ],
+        "gametype": [
+            "basegame"
+        ],
+        "kind": [
+            "4",
+            "5",
+            "3"
+        ],
+        "symbol": [
+            "cardHook",
+            "respin",
+            "spotlight",
+            "fireworks",
+            "S1",
+            "reelIn",
+            "level",
+            "S2"
+        ],
+        "count": [
+            "4",
+            "1",
+            "2",
+            "3"
+        ],
+        "multiplier": [
+            "10",
+            "2",
+            "3"
+        ],
+        "toSymbol": [
+            "S2",
+            "S1"
+        ]
+    },
+    "buy_fg": {
+        "feature": [
+            "FREE"
+        ],
+        "gametype": [
+            "basegame"
+        ],
+        "kind": [
+            "3"
+        ],
+        "symbol": [
+            "spotlight",
+            "fireworks",
+            "S1",
+            "reelIn",
+            "level"
+        ],
+        "multiplier": [
+            "10",
+            "2",
+            "3"
+        ]
+    },
+    "buy_bonus": {
+        "feature": [
+            "BONUS"
+        ],
+        "gametype": [
+            "basegame"
+        ],
+        "kind": [
+            "3"
+        ],
+        "symbol": [
+            "S2"
+        ]
+    }
+}

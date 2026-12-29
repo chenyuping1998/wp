@@ -1,0 +1,143 @@
+{
+    "workingName": "Bounty Blade",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "6df83254ffe38f803d6232d50b91962605a5192a4748858e3e62b8e2417632b9"
+    },
+    "gameID": "bounty_blade",
+    "rtp": 96.03,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "5da4464ca732e21a3ec9a4f064f0daaacfbbafa6898bede1c5d91e2b248fc32f"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "54bdb97f3155c6d931cdec6c3e3d64cb15fa2315b0cf0a2e24a891bf91d361d2"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "std": 13.42,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "18d67979174552883c77f98d50e8d2632f941e9b1ed35e2a93e860eaa6199c5f"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "c51c68f0740be48a6d9205eca50cf1c457773a1f4b61448d7eedfb0df26ebcbb"
+            }
+        },
+        {
+            "name": "buy_fire",
+            "tables": [
+                {
+                    "file": "lookUpTable_buy_fire_0.csv",
+                    "sha256": "297e64e238b9e6a43f5b7b7fdcda420fbbe5f1f07d38e7605824a2747ee22588"
+                }
+            ],
+            "cost": 60.0,
+            "rtp": 0.9604,
+            "std": 1.81,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_buy_fire.jsonl.zst",
+                "sha256": "bfec3e5e943cdeda04f7cbfa2456713653e9e2e45894677cb9a1646457469c91"
+            },
+            "forceFile": {
+                "file": "force_record_buy_fire.json",
+                "sha256": "ccc5bfdeceaee957c5c8e29a6625269ec83ca2adcac5a2dad89dffffbc2ee06a"
+            }
+        },
+        {
+            "name": "buy_vs",
+            "tables": [
+                {
+                    "file": "lookUpTable_buy_vs_0.csv",
+                    "sha256": "4dc407107dccbf4c2832cd0ac1655e853234e70f5f0ab834f61388866fd74d6c"
+                }
+            ],
+            "cost": 60.0,
+            "rtp": 0.9605,
+            "std": 1.91,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_buy_vs.jsonl.zst",
+                "sha256": "e5f43f26782aa338c5c3f9ac6feb20e0e293c37e139fbcef51a17e33e92e6464"
+            },
+            "forceFile": {
+                "file": "force_record_buy_vs.json",
+                "sha256": "b7304ea9e4c82e149caefec4f00cafbf53490cafdc9a60ea4ebb937ee597fa5c"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "046128eb6956167580260a343faf17e0402bd7bb9ed7bee58b0e1cd38db28d78"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "std": 1.4,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "603b72dd2b204c0f5181e744809aad9a7b636ced6b21671b460b155ec4dae698"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "0b6e57035a0830ab592f00da9af6a1935257e98f50b436a6db78ba3d48955115"
+            }
+        },
+        {
+            "name": "super_bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_super_bonus_0.csv",
+                    "sha256": "53fec1f53a7f561ce73df9ba480f954a122d9cb5ff80e4437678d18173d5666d"
+                }
+            ],
+            "cost": 200.0,
+            "rtp": 0.9608,
+            "std": 1.88,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_super_bonus.jsonl.zst",
+                "sha256": "e6ee2f8f87691076060d6bb9f78cdec927a172e3233f2ab15f6ac7b8a4102345"
+            },
+            "forceFile": {
+                "file": "force_record_super_bonus.json",
+                "sha256": "58ad89bf009f8f5a71607eca59132ec212c9ac4f34d32a7b8e5661e22921c10a"
+            }
+        }
+    ]
+}

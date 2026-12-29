@@ -1,0 +1,218 @@
+{
+    "workingName": "Fishnet Fatale",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "b7bed043185f8a5db0e58414c6d217896367f9b8468112debda11c4246190b2f"
+    },
+    "gameID": "fishnet_fatale",
+    "rtp": 96.03,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 1,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "03f8cbdb7311e1f18be10d566c6956956e1653ceb5063b3e5eeb250531cbc0d6"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "502e68270c4a74bdd4ad10373affda9a17388607e394db1cd1ff2bbf38beacad"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "std": 36.05,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "c4e812ce3df969542d72b0caccad894f50c3c22ef9ca049a0c49af19de64dadd"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "acd94baeb6e6efb2bb81b3e14a63deb6d819d57bd20bedbf94c1a0b17f921795"
+            }
+        },
+        {
+            "name": "ante",
+            "tables": [
+                {
+                    "file": "lookUpTable_ante_0.csv",
+                    "sha256": "fa779564ac6a887a6adb2485e4f73c520d2917822af570ce26089b0337389d47"
+                }
+            ],
+            "cost": 3.0,
+            "rtp": 0.9604,
+            "std": 24.87,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_ante.jsonl.zst",
+                "sha256": "9dcbf76fbb687d6087f4e78c01feeddd0655d072556cc2a7e8508df721a20117"
+            },
+            "forceFile": {
+                "file": "force_record_ante.json",
+                "sha256": "6d3651d934ebef8af0c3ef7ca15afeb417e33faab34d51c83597e5828351470b"
+            }
+        },
+        {
+            "name": "ante_vip",
+            "tables": [
+                {
+                    "file": "lookUpTable_ante_vip_0.csv",
+                    "sha256": "3e5dc69f6fb98057b88eaa43c2e77262cc67bb507299a9e1a19eaecb2391d41e"
+                }
+            ],
+            "cost": 6.0,
+            "rtp": 0.96045,
+            "std": 17.91,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_ante_vip.jsonl.zst",
+                "sha256": "9961b413b101baafbe27a811cb984da8f2b7a474d96b56eab572d90da31233b3"
+            },
+            "forceFile": {
+                "file": "force_record_ante_vip.json",
+                "sha256": "230563a97a02a146223a541d7c91be4ad9f6130b7e25805041b3b70d942745aa"
+            }
+        },
+        {
+            "name": "matinee",
+            "tables": [
+                {
+                    "file": "lookUpTable_matinee_0.csv",
+                    "sha256": "a576b2fbce6b5025f13d8f25214320226f9fba11436e6fba5942b786a0b1f87c"
+                }
+            ],
+            "cost": 50.0,
+            "rtp": 0.9605,
+            "std": 3.37,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_matinee.jsonl.zst",
+                "sha256": "1ce5c0ca8cc3524f06f3e260ca6993168c415952a33ac6f1bb4f46030aa7040c"
+            },
+            "forceFile": {
+                "file": "force_record_matinee.json",
+                "sha256": "91848c479bb373fd51ef1d98aa3c05aa447af2c3cb6b384240d7da78349eaee5"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "fd1b33d3de11d89142319658ce96a874d5aabeb054d8dc134e649e835f23f227"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "std": 2.87,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "a546cd0a1f6e1edf97da56505c5cf7aa1f413ba85922d559f8517fad26a41201"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "f91fc55204606e555bcc0610b917838f9a460b6a8660e5ba30bdcb83c8c2ea0f"
+            }
+        },
+        {
+            "name": "super_bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_super_bonus_0.csv",
+                    "sha256": "af0cbca0528211ae2e1110ac8b3ed3ef1ba9e2769c21055afcbaf685f5e38a40"
+                }
+            ],
+            "cost": 200.0,
+            "rtp": 0.9607,
+            "std": 2.49,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_super_bonus.jsonl.zst",
+                "sha256": "f8b09eb128ca5c318449c866f7537303a556f018411b11bfa760c7e67a609cd7"
+            },
+            "forceFile": {
+                "file": "force_record_super_bonus.json",
+                "sha256": "f428bed5abc09399904201b34d47be708c082487845092f3529a051757c5de08"
+            }
+        },
+        {
+            "name": "gala",
+            "tables": [
+                {
+                    "file": "lookUpTable_gala_0.csv",
+                    "sha256": "3214bd34494b611901ef74a483d08f57c11912f6ea19fe9ee491113c74f689b8"
+                }
+            ],
+            "cost": 500.0,
+            "rtp": 0.9608,
+            "std": 1.89,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_gala.jsonl.zst",
+                "sha256": "3e7a41c89d3aabc9e6e00594469480f4b82c02c6c1dbeeeb5a50caa6c9068b23"
+            },
+            "forceFile": {
+                "file": "force_record_gala.json",
+                "sha256": "637d5f906e8c1531a2bc6ae4a16e36002f11f9b4ab3f2210d69409261e331600"
+            }
+        },
+        {
+            "name": "revue",
+            "tables": [
+                {
+                    "file": "lookUpTable_revue_0.csv",
+                    "sha256": "aab5822b84f818f371bab342762f7764903cbb9c1f6fbbee9d765b135b474401"
+                }
+            ],
+            "cost": 1000.0,
+            "rtp": 0.9609,
+            "std": 1.12,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_revue.jsonl.zst",
+                "sha256": "b5782b8e968da1671f96fa17fbd0ff19fb55f951652e1e5fdb9b5cd3d1993a30"
+            },
+            "forceFile": {
+                "file": "force_record_revue.json",
+                "sha256": "f878b37516f21e1f737628cfaebe1b4274bfbd22d62daecd2704e90c16bd27b3"
+            }
+        }
+    ]
+}

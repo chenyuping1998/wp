@@ -1,0 +1,311 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L4"
+                }
+            ],
+            [
+                {
+                    "name": "L5"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                }
+            ],
+            [
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                }
+            ],
+            [
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L5"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "L5"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "H3"
+                },
+                {
+                    "name": "H5"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                }
+            ]
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "lake": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 12,
+        "feature": "big",
+        "source": "buy",
+        "positions": [
+            {
+                "reel": 1,
+                "row": 3
+            },
+            {
+                "reel": 2,
+                "row": 0
+            },
+            {
+                "reel": 4,
+                "row": 1
+            },
+            {
+                "reel": 5,
+                "row": 3
+            }
+        ],
+        "lake": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+        ]
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 12
+    },
+    "backsGrow": {
+        "type": "backsGrow",
+        "added": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        "lake": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1
+        ],
+        "product": 2
+    },
+    "jamBurst": {
+        "type": "jamBurst",
+        "jars": [
+            {
+                "reel": 3,
+                "row": 0,
+                "value": 1,
+                "hits": [
+                    {
+                        "reel": 3,
+                        "row": 1,
+                        "value": 2
+                    }
+                ]
+            }
+        ],
+        "lake": [
+            1,
+            1,
+            1,
+            3,
+            2,
+            1
+        ]
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 10,
+        "wins": [
+            {
+                "symbol": "L5",
+                "kind": 3,
+                "ways": 1,
+                "win": 10,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 0
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 3
+                    }
+                ]
+            }
+        ]
+    },
+    "updateTumbleWin": {
+        "type": "updateTumbleWin",
+        "amount": 10
+    },
+    "tumbleBoard": {
+        "type": "tumbleBoard",
+        "explodingSymbols": [
+            {
+                "reel": 0,
+                "row": 0
+            },
+            {
+                "reel": 1,
+                "row": 2
+            },
+            {
+                "reel": 2,
+                "row": 3
+            }
+        ],
+        "newSymbols": [
+            [
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "H4"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                }
+            ],
+            [],
+            [],
+            []
+        ],
+        "lake": [
+            2,
+            2,
+            3,
+            3,
+            4,
+            2
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 10,
+        "winLevel": 1
+    },
+    "lakePay": {
+        "type": "lakePay",
+        "amount": 129600,
+        "segments": [
+            {
+                "from": 0,
+                "to": 5,
+                "values": [
+                    4,
+                    3,
+                    3,
+                    3,
+                    4,
+                    3
+                ],
+                "product": 1296,
+                "amount": 129600
+            }
+        ]
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 129610,
+        "winLevel": 5
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 129610
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2500000
+    }
+}

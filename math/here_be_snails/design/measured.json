@@ -1,0 +1,2235 @@
+{
+ "base": {
+  "books": 100000,
+  "cost": 1.0,
+  "rtp": 0.960200000956399,
+  "sdBet": 25.935,
+  "sdPrice": 25.935,
+  "hit": 0.3034188823781909,
+  "mean": 0.9602000009563988,
+  "median": 0.0,
+  "returnsPriceShare": 0.08109736677807906,
+  "atLeast5xPriceShare": 0.021389670535475865,
+  "min": 0.0,
+  "maxWinOneIn": 3125000,
+  "capBooks": 101,
+  "distinctPayouts": 3135,
+  "percentiles": {
+   "p1": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.2,
+   "p90": 0.7,
+   "p95": 2.0,
+   "p99": 10.5
+  },
+  "atLeastOneIn": {
+   "5": 46.75,
+   "10": 90.13,
+   "25": 187.35,
+   "50": 355.3,
+   "100": 645.31,
+   "200": 1156.86,
+   "500": 10599.64,
+   "1000": 35647.08,
+   "5000": 368067.5,
+   "10000": 1087874.99
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 396.34,
+    "paidSpinOneIn": 655.01
+   },
+   "3": {
+    "roundTotalOneIn": 790.57,
+    "paidSpinOneIn": 5431.31
+   },
+   "4": {
+    "roundTotalOneIn": 1459.37,
+    "paidSpinOneIn": 3794.65
+   },
+   "5": {
+    "roundTotalOneIn": 1156.86,
+    "paidSpinOneIn": 1623.9
+   }
+  },
+  "rtpFrom40xPrice": 0.53269,
+  "events": {
+   "p50": 4.0,
+   "p99": 30.0,
+   "max": 900
+  },
+  "beats": {
+   "anyBeast": {
+    "oneIn": 12.85,
+    "meanSpinWin": 5.7864
+   },
+   "beast_DRAGON": {
+    "oneIn": 20.14,
+    "meanSpinWin": 4.8146
+   },
+   "beast_HARE": {
+    "oneIn": 27.07,
+    "meanSpinWin": 8.7125
+   },
+   "beast_CAT": {
+    "oneIn": 91.72,
+    "meanSpinWin": 24.7792
+   },
+   "beast_SNAIL": {
+    "oneIn": 149.99,
+    "meanSpinWin": 25.3388
+   },
+   "kills2plus": {
+    "oneIn": 48.77,
+    "meanSpinWin": 15.4631
+   },
+   "kills3plus": {
+    "oneIn": 150.58,
+    "meanSpinWin": 28.5557
+   },
+   "kills4plus": {
+    "oneIn": 386.82,
+    "meanSpinWin": 38.5891
+   },
+   "kills2": {
+    "oneIn": 72.13,
+    "meanSpinWin": 9.1916
+   },
+   "kills3": {
+    "oneIn": 246.55,
+    "meanSpinWin": 22.1605
+   },
+   "kills4": {
+    "oneIn": 626.13,
+    "meanSpinWin": 32.6398
+   },
+   "chain2plus": {
+    "oneIn": 54.05,
+    "meanSpinWin": 16.6024
+   },
+   "chain3plus": {
+    "oneIn": 193.38,
+    "meanSpinWin": 30.8216
+   },
+   "chain4plus": {
+    "oneIn": 640.59,
+    "meanSpinWin": 41.0294
+   },
+   "dragonHareCatSnail": {
+    "oneIn": 1929.65,
+    "meanSpinWin": 52.0346
+   },
+   "strikeOut": {
+    "oneIn": 25.66,
+    "meanSpinWin": 6.9528
+   },
+   "nearMiss": {
+    "oneIn": 18.19,
+    "meanSpinWin": 0.4868
+   },
+   "snailTwice": {
+    "oneIn": 18554.04,
+    "meanSpinWin": 121.8779
+   },
+   "boss_stage1": {
+    "oneIn": 28.94,
+    "meanSpinWin": 4.5075
+   },
+   "boss_stage2": {
+    "oneIn": 239.86,
+    "meanSpinWin": 17.4476
+   },
+   "boss_stage3": {
+    "oneIn": 2800.38,
+    "meanSpinWin": 54.4067
+   },
+   "boss_stage4": {
+    "oneIn": 18529.93,
+    "meanSpinWin": 158.6208
+   },
+   "boss_any": {
+    "oneIn": 26.07,
+    "meanSpinWin": 6.0268
+   },
+   "wildReward": {
+    "oneIn": 34.85,
+    "meanSpinWin": 5.8919
+   },
+   "bigWildReward": {
+    "oneIn": 528.0,
+    "meanSpinWin": 22.8197
+   },
+   "symbolsReward": {
+    "oneIn": 24.26,
+    "meanSpinWin": 7.706
+   },
+   "prizeReward": {
+    "oneIn": 56.05,
+    "meanSpinWin": 9.0252
+   },
+   "twoKillsInOneTumble": {
+    "oneIn": 700.94,
+    "meanSpinWin": 25.9404
+   },
+   "snailDirectPrize": {
+    "oneIn": 18554.04,
+    "meanSpinWin": 121.8779
+   },
+   "quillPeeks": {
+    "oneIn": 7.08,
+    "meanSpinWin": 2.6886
+   },
+   "twoClustersAtOnce": {
+    "oneIn": 23.81,
+    "meanSpinWin": 6.015
+   },
+   "tumbles3plus": {
+    "oneIn": 35.26,
+    "meanSpinWin": 10.839
+   },
+   "tumbles5plus": {
+    "oneIn": 175.78,
+    "meanSpinWin": 23.4691
+   }
+  },
+  "quillPaidSpin": {
+   "tumblesLeaving1to30Hp_perSpin": 0.161515,
+   "oneInSpins_peek": 7.08,
+   "oneInSpins_strikeOut": 25.66,
+   "strikeOutPerPeek": 0.2653
+  },
+  "features": {
+   "cycle": 149.99,
+   "seasonOneIn": 214.27,
+   "goldOneIn": 499.99,
+   "seasonShare": 0.7000086964477056,
+   "meanSeason": 41.3653,
+   "meanGold": 80.5995,
+   "medianSeason": 18.5,
+   "medianGold": 28.8,
+   "meanWholeRoundSeason": 66.5522,
+   "meanWholeRoundGold": 106.2927
+  },
+  "rtpSplit": {
+   "cap": 0.008,
+   "seasonRounds": 0.30355,
+   "goldRounds": 0.21164,
+   "noFeature": 0.43701,
+   "wonInsideFeatures": 0.35425,
+   "wonInPaidSpins": 0.60595
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 32,
+    "mean": 0.4745,
+    "median": 0.0,
+    "p95": 2.0,
+    "p99": 4.0,
+    "max": 130
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 24,
+    "mean": 0.1228,
+    "median": 0.0,
+    "p95": 1.0,
+    "p99": 2.0,
+    "max": 87
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 20,
+    "mean": 1.0673,
+    "median": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "max": 31
+   },
+   "clustersPerTumble": {
+    "mean": 1.1318,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 3.0,
+    "max": 10,
+    "maxNotMaxWin": 9,
+    "share": {
+     "1": 0.887066,
+     "2": 0.100748,
+     "3": 0.007717,
+     "4": 0.002633,
+     "5": 0.001496,
+     "6": 0.00031,
+     "7": 2.4e-05,
+     "8": 4e-06
+    }
+   },
+   "paidSpin": {
+    "tumbles": {
+     "mean": 0.4349,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 17
+    },
+    "kills": {
+     "mean": 0.1093,
+     "median": 0.0,
+     "p95": 1.0,
+     "p99": 2.0,
+     "max": 16
+    },
+    "rewardSettles": {
+     "mean": 0.1037,
+     "median": 0.0,
+     "p95": 1.0,
+     "p99": 2.0,
+     "max": 10
+    }
+   }
+  },
+  "season": {
+   "meanWin": 41.3653,
+   "medianWin": 18.5,
+   "spins": 10.1293,
+   "winningSpins": 4.0357,
+   "finalMult": 3.8895,
+   "finalMultMedian": 4.0,
+   "finalMultMax": 87,
+   "kills": 2.8895,
+   "killsMedian": 3.0,
+   "killsMax": 86,
+   "killsByBeast": {
+    "DRAGON": 1.4011,
+    "HARE": 1.2173,
+    "CAT": 0.1797,
+    "SNAIL": 0.0915
+   },
+   "shareNoKill": 0.0793,
+   "shareKills5plus": 0.18,
+   "shareKills10plus": 0.009,
+   "strikeOuts": 0.3558,
+   "shareAddedSpins": 0.0488,
+   "addedSpins": 0.1296,
+   "spinsMax": 30,
+   "shareBossStage": {
+    "1": 0.2121,
+    "2": 0.158,
+    "3": 0.0359,
+    "4": 0.0079
+   },
+   "shareAnyBossPrize": 0.3765,
+   "bossPrizeMean": 2.3791,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 28,
+     "mean": 6.0954,
+     "median": 6.0,
+     "p95": 12.0,
+     "p99": 16.0,
+     "max": 123
+    },
+    "tumblesPerSpin": {
+     "mean": 0.6018,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 31,
+     "maxNotMaxWin": 14,
+     "share": {
+      "0": 0.601588,
+      "1": 0.271204,
+      "2": 0.081365,
+      "3": 0.028189,
+      "4": 0.010528,
+      "5": 0.004087,
+      "6": 0.001721,
+      "7": 0.000742
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1609,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 9,
+     "maxNotMaxWin": 7,
+     "share": {
+      "1": 0.863636,
+      "2": 0.120556,
+      "3": 0.009839,
+      "4": 0.003721,
+      "5": 0.0018,
+      "6": 0.000419,
+      "7": 2.7e-05,
+      "8": 1e-06
+     }
+    },
+    "killsPerRound": {
+     "maxNotMaxWin": 18,
+     "mean": 2.8895,
+     "median": 3.0,
+     "p95": 7.0,
+     "p99": 9.0,
+     "max": 86
+    },
+    "killsPerSpin": {
+     "mean": 0.2853,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 27,
+     "maxNotMaxWin": 11,
+     "share": {
+      "0": 0.787172,
+      "1": 0.159612,
+      "2": 0.04045,
+      "3": 0.008769,
+      "4": 0.002551,
+      "5": 0.000871,
+      "6": 0.000373,
+      "7": 9.3e-05
+     }
+    }
+   },
+   "quill": {
+    "perSpin": {
+     "shareWithPeek": 0.20049,
+     "shareWithStrikeOut": 0.03395,
+     "tumblesLeaving1to30Hp": 0.22239
+    },
+    "perRound": {
+     "shareWithPeek": 0.9431,
+     "shareWithStrikeOut": 0.2942,
+     "peeks": 2.2526,
+     "strikeOuts": 0.3558
+    },
+    "strikeOutPerPeek": 0.1579
+   },
+   "beats": {
+    "twoKillsInOneTumble_shareOfRounds": 0.0901,
+    "twoKillsInOneTumble_shareOfSpins": 0.009714,
+    "anyKill_shareOfSpins": 0.21283,
+    "snailDirectPrize_shareOfRounds": 0.0427,
+    "addSpinsReward_shareOfRounds": 0.0488,
+    "addSpinsRewardsPerRound": 0.0519
+   }
+  },
+  "gold": {
+   "meanWin": 80.5995,
+   "medianWin": 28.8,
+   "spins": 10.0,
+   "winningSpins": 4.3869,
+   "finalMult": 73.817,
+   "finalMultMedian": 32.0,
+   "finalMultMax": 2048,
+   "winningPages": 4.3869,
+   "winningPagesShare": {
+    "1": 0.0256,
+    "2": 0.0847,
+    "3": 0.1788,
+    "4": 0.2431,
+    "5": 0.2302,
+    "6": 0.1542,
+    "7": 0.0629,
+    "8": 0.0183,
+    "9": 0.0021,
+    "10": 0.0001
+   },
+   "longestRunMean": 2.4349,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 16,
+     "mean": 5.6069,
+     "median": 5.0,
+     "p95": 10.0,
+     "p99": 12.0,
+     "max": 16
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5607,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 7,
+     "maxNotMaxWin": 7,
+     "share": {
+      "0": 0.56131,
+      "1": 0.341621,
+      "2": 0.076969,
+      "3": 0.016185,
+      "4": 0.003217,
+      "5": 0.000522,
+      "6": 0.000131,
+      "7": 4.5e-05
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1495,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "max": 4,
+     "maxNotMaxWin": 4,
+     "share": {
+      "1": 0.858877,
+      "2": 0.132985,
+      "3": 0.007947,
+      "4": 0.000191
+     }
+    }
+   }
+  }
+ },
+ "salted": {
+  "books": 100000,
+  "cost": 3.0,
+  "rtp": 0.9603000001194995,
+  "sdBet": 43.098,
+  "sdPrice": 14.366,
+  "hit": 0.30258102710152723,
+  "mean": 2.880900000358498,
+  "median": 0.0,
+  "returnsPriceShare": 0.06708114953116175,
+  "atLeast5xPriceShare": 0.03160981963614823,
+  "min": 0.0,
+  "maxWinOneIn": 1041667,
+  "capBooks": 101,
+  "distinctPayouts": 2668,
+  "percentiles": {
+   "p1": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.2,
+   "p90": 1.5,
+   "p95": 5.9,
+   "p99": 57.6
+  },
+  "atLeastOneIn": {
+   "5": 18.66,
+   "10": 25.37,
+   "25": 43.85,
+   "50": 84.85,
+   "100": 183.92,
+   "200": 433.95,
+   "500": 2172.95,
+   "1000": 6258.13,
+   "5000": 177325.98,
+   "10000": 1041666.65
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 90.76,
+    "paidSpinOneIn": 688.09
+   },
+   "3": {
+    "roundTotalOneIn": 157.51,
+    "paidSpinOneIn": 3047.16
+   },
+   "4": {
+    "roundTotalOneIn": 319.21,
+    "paidSpinOneIn": 2847.53
+   },
+   "5": {
+    "roundTotalOneIn": 433.95,
+    "paidSpinOneIn": 1549.72
+   }
+  },
+  "rtpFrom40xPrice": 0.45071,
+  "events": {
+   "p50": 4.0,
+   "p99": 104.0,
+   "max": 991
+  },
+  "beats": {
+   "anyBeast": {
+    "oneIn": 9.12,
+    "meanSpinWin": 4.6844
+   },
+   "beast_DRAGON": {
+    "oneIn": 19.89,
+    "meanSpinWin": 4.9833
+   },
+   "beast_HARE": {
+    "oneIn": 26.73,
+    "meanSpinWin": 9.2089
+   },
+   "beast_CAT": {
+    "oneIn": 95.42,
+    "meanSpinWin": 27.4989
+   },
+   "beast_SNAIL": {
+    "oneIn": 21.99,
+    "meanSpinWin": 6.0323
+   },
+   "kills2plus": {
+    "oneIn": 39.68,
+    "meanSpinWin": 14.1295
+   },
+   "kills3plus": {
+    "oneIn": 117.44,
+    "meanSpinWin": 26.5737
+   },
+   "kills4plus": {
+    "oneIn": 318.72,
+    "meanSpinWin": 36.2321
+   },
+   "kills2": {
+    "oneIn": 59.93,
+    "meanSpinWin": 7.7798
+   },
+   "kills3": {
+    "oneIn": 185.97,
+    "meanSpinWin": 20.9382
+   },
+   "kills4": {
+    "oneIn": 530.38,
+    "meanSpinWin": 28.6825
+   },
+   "chain2plus": {
+    "oneIn": 49.68,
+    "meanSpinWin": 16.7039
+   },
+   "chain3plus": {
+    "oneIn": 176.39,
+    "meanSpinWin": 32.1928
+   },
+   "chain4plus": {
+    "oneIn": 620.26,
+    "meanSpinWin": 42.1998
+   },
+   "dragonHareCatSnail": {
+    "oneIn": 1431.17,
+    "meanSpinWin": 39.3651
+   },
+   "strikeOut": {
+    "oneIn": 20.95,
+    "meanSpinWin": 6.1163
+   },
+   "nearMiss": {
+    "oneIn": 13.7,
+    "meanSpinWin": 0.4921
+   },
+   "snailTwice": {
+    "oneIn": 2955.03,
+    "meanSpinWin": 108.2111
+   },
+   "boss_stage1": {
+    "oneIn": 26.58,
+    "meanSpinWin": 4.5821
+   },
+   "boss_stage2": {
+    "oneIn": 229.33,
+    "meanSpinWin": 17.4801
+   },
+   "boss_stage3": {
+    "oneIn": 3120.33,
+    "meanSpinWin": 54.0164
+   },
+   "boss_stage4": {
+    "oneIn": 15754.22,
+    "meanSpinWin": 169.8425
+   },
+   "boss_any": {
+    "oneIn": 24.02,
+    "meanSpinWin": 6.0313
+   },
+   "wildReward": {
+    "oneIn": 34.67,
+    "meanSpinWin": 6.0548
+   },
+   "bigWildReward": {
+    "oneIn": 591.46,
+    "meanSpinWin": 23.5456
+   },
+   "symbolsReward": {
+    "oneIn": 24.71,
+    "meanSpinWin": 8.4864
+   },
+   "prizeReward": {
+    "oneIn": 49.92,
+    "meanSpinWin": 10.0987
+   },
+   "twoKillsInOneTumble": {
+    "oneIn": 339.46,
+    "meanSpinWin": 18.1945
+   },
+   "snailDirectPrize": {
+    "oneIn": 2955.03,
+    "meanSpinWin": 108.2111
+   },
+   "quillPeeks": {
+    "oneIn": 5.96,
+    "meanSpinWin": 2.518
+   },
+   "twoClustersAtOnce": {
+    "oneIn": 23.37,
+    "meanSpinWin": 6.3155
+   },
+   "tumbles3plus": {
+    "oneIn": 34.99,
+    "meanSpinWin": 11.4447
+   },
+   "tumbles5plus": {
+    "oneIn": 186.1,
+    "meanSpinWin": 24.7007
+   }
+  },
+  "quillPaidSpin": {
+   "tumblesLeaving1to30Hp_perSpin": 0.195161,
+   "oneInSpins_peek": 5.96,
+   "oneInSpins_strikeOut": 20.95,
+   "strikeOutPerPeek": 0.2664
+  },
+  "features": {
+   "cycle": 21.99,
+   "seasonOneIn": 25.58,
+   "goldOneIn": 156.72,
+   "seasonShare": 0.8596736118836136,
+   "meanSeason": 43.0062,
+   "meanGold": 85.9311,
+   "medianSeason": 19.1,
+   "medianGold": 30.6,
+   "meanWholeRoundSeason": 48.9662,
+   "meanWholeRoundGold": 92.4057
+  },
+  "rtpSplit": {
+   "cap": 0.008,
+   "seasonRounds": 0.6305,
+   "goldRounds": 0.19606,
+   "noFeature": 0.12574,
+   "wonInsideFeatures": 0.74313,
+   "wonInPaidSpins": 0.21717
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 29,
+    "mean": 0.7139,
+    "median": 0.0,
+    "p95": 3.0,
+    "p99": 10.0,
+    "max": 139
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 18,
+    "mean": 0.2646,
+    "median": 0.0,
+    "p95": 2.0,
+    "p99": 6.0,
+    "max": 104
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 18,
+    "mean": 1.46,
+    "median": 1.0,
+    "p95": 1.0,
+    "p99": 11.0,
+    "max": 31
+   },
+   "clustersPerTumble": {
+    "mean": 1.1415,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 3.0,
+    "max": 11,
+    "maxNotMaxWin": 8,
+    "share": {
+     "1": 0.878067,
+     "2": 0.108995,
+     "3": 0.008483,
+     "4": 0.002669,
+     "5": 0.001451,
+     "6": 0.000294,
+     "7": 3e-05,
+     "8": 1e-05
+    }
+   },
+   "paidSpin": {
+    "tumbles": {
+     "mean": 0.4354,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 16
+    },
+    "kills": {
+     "mean": 0.1487,
+     "median": 0.0,
+     "p95": 1.0,
+     "p99": 2.0,
+     "max": 13
+    },
+    "rewardSettles": {
+     "mean": 0.1376,
+     "median": 0.0,
+     "p95": 1.0,
+     "p99": 2.0,
+     "max": 10
+    }
+   }
+  },
+  "season": {
+   "meanWin": 43.0062,
+   "medianWin": 19.1,
+   "spins": 10.1363,
+   "winningSpins": 4.0531,
+   "finalMult": 3.9633,
+   "finalMultMedian": 4.0,
+   "finalMultMax": 103,
+   "kills": 2.9633,
+   "killsMedian": 3.0,
+   "killsMax": 102,
+   "killsByBeast": {
+    "DRAGON": 1.4307,
+    "HARE": 1.2404,
+    "CAT": 0.1932,
+    "SNAIL": 0.099
+   },
+   "shareNoKill": 0.0757,
+   "shareKills5plus": 0.1944,
+   "shareKills10plus": 0.0103,
+   "strikeOuts": 0.3677,
+   "shareAddedSpins": 0.0519,
+   "addedSpins": 0.1364,
+   "spinsMax": 30,
+   "shareBossStage": {
+    "1": 0.2074,
+    "2": 0.1596,
+    "3": 0.0364,
+    "4": 0.0098
+   },
+   "shareAnyBossPrize": 0.3746,
+   "bossPrizeMean": 2.5925,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 27,
+     "mean": 6.1896,
+     "median": 6.0,
+     "p95": 12.0,
+     "p99": 16.0,
+     "max": 137
+    },
+    "tumblesPerSpin": {
+     "mean": 0.6106,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 30,
+     "maxNotMaxWin": 13,
+     "share": {
+      "0": 0.600138,
+      "1": 0.268724,
+      "2": 0.083165,
+      "3": 0.029367,
+      "4": 0.011022,
+      "5": 0.004327,
+      "6": 0.002081,
+      "7": 0.0006
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1623,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 11,
+     "maxNotMaxWin": 7,
+     "share": {
+      "1": 0.862255,
+      "2": 0.121901,
+      "3": 0.009989,
+      "4": 0.003415,
+      "5": 0.002033,
+      "6": 0.000356,
+      "7": 5.1e-05,
+      "8": 0.0
+     }
+    },
+    "killsPerRound": {
+     "maxNotMaxWin": 17,
+     "mean": 2.9633,
+     "median": 3.0,
+     "p95": 7.0,
+     "p99": 10.0,
+     "max": 102
+    },
+    "killsPerSpin": {
+     "mean": 0.2923,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 31,
+     "maxNotMaxWin": 10,
+     "share": {
+      "0": 0.784349,
+      "1": 0.160152,
+      "2": 0.041842,
+      "3": 0.009003,
+      "4": 0.002867,
+      "5": 0.001079,
+      "6": 0.000456,
+      "7": 0.000171
+     }
+    }
+   },
+   "quill": {
+    "perSpin": {
+     "shareWithPeek": 0.20118,
+     "shareWithStrikeOut": 0.03511,
+     "tumblesLeaving1to30Hp": 0.22368
+    },
+    "perRound": {
+     "shareWithPeek": 0.9515,
+     "shareWithStrikeOut": 0.3014,
+     "peeks": 2.2673,
+     "strikeOuts": 0.3677
+    },
+    "strikeOutPerPeek": 0.1622
+   },
+   "beats": {
+    "twoKillsInOneTumble_shareOfRounds": 0.0927,
+    "twoKillsInOneTumble_shareOfSpins": 0.009849,
+    "anyKill_shareOfSpins": 0.21565,
+    "snailDirectPrize_shareOfRounds": 0.0443,
+    "addSpinsReward_shareOfRounds": 0.0519,
+    "addSpinsRewardsPerRound": 0.0543
+   }
+  },
+  "gold": {
+   "meanWin": 85.9311,
+   "medianWin": 30.6,
+   "spins": 10.0,
+   "winningSpins": 4.4745,
+   "finalMult": 80.0269,
+   "finalMultMedian": 32.0,
+   "finalMultMax": 2048,
+   "winningPages": 4.4745,
+   "winningPagesShare": {
+    "1": 0.0224,
+    "2": 0.076,
+    "3": 0.1725,
+    "4": 0.2452,
+    "5": 0.2334,
+    "6": 0.1478,
+    "7": 0.0768,
+    "8": 0.0227,
+    "9": 0.0028,
+    "10": 0.0004
+   },
+   "longestRunMean": 2.48,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 17,
+     "mean": 5.7327,
+     "median": 6.0,
+     "p95": 10.0,
+     "p99": 12.0,
+     "max": 17
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5733,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 8,
+     "maxNotMaxWin": 8,
+     "share": {
+      "0": 0.552545,
+      "1": 0.348487,
+      "2": 0.077653,
+      "3": 0.016828,
+      "4": 0.003614,
+      "5": 0.000755,
+      "6": 8.5e-05,
+      "7": 1.6e-05
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1472,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "max": 4,
+     "maxNotMaxWin": 4,
+     "share": {
+      "1": 0.860673,
+      "2": 0.131577,
+      "3": 0.007581,
+      "4": 0.00017
+     }
+    }
+   }
+  }
+ },
+ "wounded": {
+  "books": 100000,
+  "cost": 6.0,
+  "rtp": 0.9603999999507398,
+  "sdBet": 52.167,
+  "sdPrice": 8.695,
+  "hit": 0.3024761465059188,
+  "mean": 5.76239999970444,
+  "median": 0.0,
+  "returnsPriceShare": 0.1026071447961854,
+  "atLeast5xPriceShare": 0.03855939936439387,
+  "min": 0.0,
+  "maxWinOneIn": 968992,
+  "capBooks": 100,
+  "distinctPayouts": 2995,
+  "percentiles": {
+   "p1": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.3,
+   "p90": 6.3,
+   "p95": 22.5,
+   "p99": 117.3
+  },
+  "atLeastOneIn": {
+   "5": 9.13,
+   "10": 12.45,
+   "25": 21.9,
+   "50": 41.18,
+   "100": 83.34,
+   "200": 165.27,
+   "500": 1161.14,
+   "1000": 3162.85,
+   "5000": 159095.18,
+   "10000": 968992.25
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 46.76,
+    "paidSpinOneIn": 135.98
+   },
+   "3": {
+    "roundTotalOneIn": 81.42,
+    "paidSpinOneIn": 766.22
+   },
+   "4": {
+    "roundTotalOneIn": 168.1,
+    "paidSpinOneIn": 1026.71
+   },
+   "5": {
+    "roundTotalOneIn": 165.27,
+    "paidSpinOneIn": 297.09
+   }
+  },
+  "rtpFrom40xPrice": 0.36984,
+  "events": {
+   "p50": 4.0,
+   "p99": 124.0,
+   "max": 833
+  },
+  "beats": {
+   "anyBeast": {
+    "oneIn": 4.8,
+    "meanSpinWin": 9.5912
+   },
+   "beast_DRAGON": {
+    "oneIn": 9.75,
+    "meanSpinWin": 11.0779
+   },
+   "beast_HARE": {
+    "oneIn": 8.57,
+    "meanSpinWin": 13.0789
+   },
+   "beast_CAT": {
+    "oneIn": 14.07,
+    "meanSpinWin": 23.0292
+   },
+   "beast_SNAIL": {
+    "oneIn": 12.59,
+    "meanSpinWin": 16.5603
+   },
+   "kills2plus": {
+    "oneIn": 10.2,
+    "meanSpinWin": 17.6295
+   },
+   "kills3plus": {
+    "oneIn": 20.04,
+    "meanSpinWin": 26.023
+   },
+   "kills4plus": {
+    "oneIn": 41.9,
+    "meanSpinWin": 34.979
+   },
+   "kills2": {
+    "oneIn": 20.77,
+    "meanSpinWin": 8.93
+   },
+   "kills3": {
+    "oneIn": 38.4,
+    "meanSpinWin": 17.815
+   },
+   "kills4": {
+    "oneIn": 71.97,
+    "meanSpinWin": 24.7565
+   },
+   "chain2plus": {
+    "oneIn": 11.86,
+    "meanSpinWin": 19.6127
+   },
+   "chain3plus": {
+    "oneIn": 31.13,
+    "meanSpinWin": 29.9761
+   },
+   "chain4plus": {
+    "oneIn": 102.17,
+    "meanSpinWin": 43.4589
+   },
+   "dragonHareCatSnail": {
+    "oneIn": 294.82,
+    "meanSpinWin": 38.575
+   },
+   "strikeOut": {
+    "oneIn": 29.46,
+    "meanSpinWin": 17.5757
+   },
+   "nearMiss": {
+    "oneIn": 25.1,
+    "meanSpinWin": 0.5156
+   },
+   "snailTwice": {
+    "oneIn": 499.96,
+    "meanSpinWin": 110.212
+   },
+   "boss_stage1": {
+    "oneIn": 19.82,
+    "meanSpinWin": 9.9097
+   },
+   "boss_stage2": {
+    "oneIn": 84.72,
+    "meanSpinWin": 27.6251
+   },
+   "boss_stage3": {
+    "oneIn": 617.26,
+    "meanSpinWin": 61.0402
+   },
+   "boss_stage4": {
+    "oneIn": 2860.85,
+    "meanSpinWin": 166.7529
+   },
+   "boss_any": {
+    "oneIn": 16.42,
+    "meanSpinWin": 13.848
+   },
+   "wildReward": {
+    "oneIn": 12.68,
+    "meanSpinWin": 12.7698
+   },
+   "bigWildReward": {
+    "oneIn": 83.56,
+    "meanSpinWin": 26.1958
+   },
+   "symbolsReward": {
+    "oneIn": 9.18,
+    "meanSpinWin": 14.6398
+   },
+   "prizeReward": {
+    "oneIn": 18.34,
+    "meanSpinWin": 16.0893
+   },
+   "twoKillsInOneTumble": {
+    "oneIn": 44.96,
+    "meanSpinWin": 25.5209
+   },
+   "snailDirectPrize": {
+    "oneIn": 499.96,
+    "meanSpinWin": 110.212
+   },
+   "quillPeeks": {
+    "oneIn": 8.48,
+    "meanSpinWin": 9.0699
+   },
+   "twoClustersAtOnce": {
+    "oneIn": 14.11,
+    "meanSpinWin": 15.7295
+   },
+   "tumbles3plus": {
+    "oneIn": 13.91,
+    "meanSpinWin": 19.9599
+   },
+   "tumbles5plus": {
+    "oneIn": 49.73,
+    "meanSpinWin": 33.8694
+   }
+  },
+  "quillPaidSpin": {
+   "tumblesLeaving1to30Hp_perSpin": 0.138233,
+   "oneInSpins_peek": 8.48,
+   "oneInSpins_strikeOut": 29.46,
+   "strikeOutPerPeek": 0.2649
+  },
+  "features": {
+   "cycle": 12.59,
+   "seasonOneIn": 13.69,
+   "goldOneIn": 156.9,
+   "seasonShare": 0.919767312408718,
+   "meanSeason": 42.8341,
+   "meanGold": 84.7955,
+   "medianSeason": 18.6,
+   "medianGold": 29.8,
+   "meanWholeRoundSeason": 59.37,
+   "meanWholeRoundGold": 101.6361
+  },
+  "rtpSplit": {
+   "cap": 0.0043,
+   "seasonRounds": 0.7187,
+   "goldRounds": 0.10792,
+   "noFeature": 0.12949,
+   "wonInsideFeatures": 0.61167,
+   "wonInPaidSpins": 0.34873
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 29,
+    "mean": 1.0691,
+    "median": 0.0,
+    "p95": 7.0,
+    "p99": 13.0,
+    "max": 121
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 24,
+    "mean": 0.6135,
+    "median": 0.0,
+    "p95": 4.0,
+    "p99": 8.0,
+    "max": 85
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 17,
+    "mean": 1.8043,
+    "median": 1.0,
+    "p95": 11.0,
+    "p99": 11.0,
+    "max": 31
+   },
+   "clustersPerTumble": {
+    "mean": 1.203,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 4.0,
+    "max": 10,
+    "maxNotMaxWin": 10,
+    "share": {
+     "1": 0.849432,
+     "2": 0.120612,
+     "3": 0.015006,
+     "4": 0.008857,
+     "5": 0.004829,
+     "6": 0.001176,
+     "7": 5.5e-05,
+     "8": 2.3e-05
+    }
+   },
+   "paidSpin": {
+    "tumbles": {
+     "mean": 0.5837,
+     "median": 0.0,
+     "p95": 3.0,
+     "p99": 5.0,
+     "max": 18
+    },
+    "kills": {
+     "mean": 0.3988,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 15
+    },
+    "rewardSettles": {
+     "mean": 0.3387,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 10
+    }
+   }
+  },
+  "season": {
+   "meanWin": 42.8341,
+   "medianWin": 18.6,
+   "spins": 10.1354,
+   "winningSpins": 4.0467,
+   "finalMult": 3.9379,
+   "finalMultMedian": 4.0,
+   "finalMultMax": 85,
+   "kills": 2.9379,
+   "killsMedian": 3.0,
+   "killsMax": 84,
+   "killsByBeast": {
+    "DRAGON": 1.4232,
+    "HARE": 1.2221,
+    "CAT": 0.1936,
+    "SNAIL": 0.099
+   },
+   "shareNoKill": 0.0811,
+   "shareKills5plus": 0.1917,
+   "shareKills10plus": 0.0111,
+   "strikeOuts": 0.3608,
+   "shareAddedSpins": 0.051,
+   "addedSpins": 0.1354,
+   "spinsMax": 30,
+   "shareBossStage": {
+    "1": 0.2054,
+    "2": 0.1635,
+    "3": 0.0371,
+    "4": 0.0098
+   },
+   "shareAnyBossPrize": 0.3799,
+   "bossPrizeMean": 2.6494,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 26,
+     "mean": 6.1484,
+     "median": 6.0,
+     "p95": 12.0,
+     "p99": 16.0,
+     "max": 118
+    },
+    "tumblesPerSpin": {
+     "mean": 0.6066,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 35,
+     "maxNotMaxWin": 13,
+     "share": {
+      "0": 0.60073,
+      "1": 0.271098,
+      "2": 0.080622,
+      "3": 0.029279,
+      "4": 0.010785,
+      "5": 0.004292,
+      "6": 0.001689,
+      "7": 0.00083
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1649,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 10,
+     "maxNotMaxWin": 10,
+     "share": {
+      "1": 0.861116,
+      "2": 0.122413,
+      "3": 0.0101,
+      "4": 0.003682,
+      "5": 0.002239,
+      "6": 0.000424,
+      "7": 1.3e-05,
+      "8": 0.0
+     }
+    },
+    "killsPerRound": {
+     "maxNotMaxWin": 20,
+     "mean": 2.9379,
+     "median": 3.0,
+     "p95": 7.0,
+     "p99": 10.0,
+     "max": 84
+    },
+    "killsPerSpin": {
+     "mean": 0.2899,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 31,
+     "maxNotMaxWin": 12,
+     "share": {
+      "0": 0.785977,
+      "1": 0.159742,
+      "2": 0.040582,
+      "3": 0.008912,
+      "4": 0.00297,
+      "5": 0.001092,
+      "6": 0.000429,
+      "7": 0.000166
+     }
+    }
+   },
+   "quill": {
+    "perSpin": {
+     "shareWithPeek": 0.20083,
+     "shareWithStrikeOut": 0.03429,
+     "tumblesLeaving1to30Hp": 0.2233
+    },
+    "perRound": {
+     "shareWithPeek": 0.9487,
+     "shareWithStrikeOut": 0.293,
+     "peeks": 2.2632,
+     "strikeOuts": 0.3608
+    },
+    "strikeOutPerPeek": 0.1594
+   },
+   "beats": {
+    "twoKillsInOneTumble_shareOfRounds": 0.0946,
+    "twoKillsInOneTumble_shareOfSpins": 0.010305,
+    "anyKill_shareOfSpins": 0.21402,
+    "snailDirectPrize_shareOfRounds": 0.0421,
+    "addSpinsReward_shareOfRounds": 0.051,
+    "addSpinsRewardsPerRound": 0.0535
+   }
+  },
+  "gold": {
+   "meanWin": 84.7955,
+   "medianWin": 29.8,
+   "spins": 10.0,
+   "winningSpins": 4.4416,
+   "finalMult": 80.0864,
+   "finalMultMedian": 32.0,
+   "finalMultMax": 2048,
+   "winningPages": 4.4416,
+   "winningPagesShare": {
+    "1": 0.0209,
+    "2": 0.0857,
+    "3": 0.1793,
+    "4": 0.2368,
+    "5": 0.2268,
+    "6": 0.1575,
+    "7": 0.0643,
+    "8": 0.0237,
+    "9": 0.0045,
+    "10": 0.0005
+   },
+   "longestRunMean": 2.4531,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 18,
+     "mean": 5.6845,
+     "median": 6.0,
+     "p95": 10.0,
+     "p99": 12.0,
+     "max": 18
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5684,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 7,
+     "maxNotMaxWin": 7,
+     "share": {
+      "0": 0.555842,
+      "1": 0.345892,
+      "2": 0.077452,
+      "3": 0.016522,
+      "4": 0.003561,
+      "5": 0.000565,
+      "6": 0.000149,
+      "7": 1.7e-05
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.151,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "max": 4,
+     "maxNotMaxWin": 4,
+     "share": {
+      "1": 0.857445,
+      "2": 0.134178,
+      "3": 0.00826,
+      "4": 0.000117
+     }
+    }
+   }
+  }
+ },
+ "headcount": {
+  "books": 100000,
+  "cost": 100.0,
+  "rtp": 0.9605000000052785,
+  "sdBet": 227.74,
+  "sdPrice": 2.277,
+  "hit": 1.0000000000000002,
+  "mean": 96.05000000052786,
+  "median": 52.8,
+  "returnsPriceShare": 0.23983372294139724,
+  "atLeast5xPriceShare": 0.02048951527454702,
+  "min": 0.6,
+  "maxWinOneIn": 250000,
+  "capBooks": 101,
+  "distinctPayouts": 6033,
+  "percentiles": {
+   "p1": 1.2,
+   "p10": 9.2,
+   "p25": 25.9,
+   "p50": 52.8,
+   "p75": 97.0,
+   "p90": 175.8,
+   "p95": 261.2,
+   "p99": 879.0
+  },
+  "atLeastOneIn": {
+   "5": 1.06,
+   "10": 1.12,
+   "25": 1.32,
+   "50": 1.91,
+   "100": 4.17,
+   "200": 12.51,
+   "500": 48.81,
+   "1000": 130.47,
+   "5000": 8420.0,
+   "10000": 73726.02
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 4.22
+   },
+   "3": {
+    "roundTotalOneIn": 3.53
+   },
+   "4": {
+    "roundTotalOneIn": 6.25
+   },
+   "5": {
+    "roundTotalOneIn": 12.51
+   }
+  },
+  "rtpFrom40xPrice": 0.01758,
+  "events": {
+   "p50": 72.0,
+   "p99": 141.0,
+   "max": 941
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 30,
+    "mean": 6.1,
+    "median": 6.0,
+    "p95": 12.0,
+    "p99": 16.0,
+    "max": 130
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 18,
+    "mean": 2.8984,
+    "median": 3.0,
+    "p95": 7.0,
+    "p99": 9.0,
+    "max": 96
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 18,
+    "mean": 10.1327,
+    "median": 10.0,
+    "p95": 12.0,
+    "p99": 13.0,
+    "max": 30
+   },
+   "clustersPerTumble": {
+    "mean": 1.1606,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 3.0,
+    "max": 10,
+    "maxNotMaxWin": 9,
+    "share": {
+     "1": 0.86368,
+     "2": 0.120797,
+     "3": 0.0096,
+     "4": 0.003611,
+     "5": 0.001874,
+     "6": 0.000388,
+     "7": 3.8e-05,
+     "8": 1.1e-05
+    }
+   }
+  },
+  "season": {
+   "meanWin": 96.05,
+   "medianWin": 52.8,
+   "spins": 10.1327,
+   "winningSpins": 4.03,
+   "finalMult": 8.8984,
+   "finalMultMedian": 9.0,
+   "finalMultMax": 102,
+   "kills": 2.8984,
+   "killsMedian": 3.0,
+   "killsMax": 96,
+   "killsByBeast": {
+    "DRAGON": 1.4112,
+    "HARE": 1.21,
+    "CAT": 0.1845,
+    "SNAIL": 0.0927
+   },
+   "shareNoKill": 0.0784,
+   "shareKills5plus": 0.1849,
+   "shareKills10plus": 0.0094,
+   "strikeOuts": 0.3604,
+   "shareAddedSpins": 0.0508,
+   "addedSpins": 0.1328,
+   "spinsMax": 30,
+   "shareBossStage": {
+    "1": 0.2097,
+    "2": 0.1576,
+    "3": 0.0352,
+    "4": 0.0081
+   },
+   "shareAnyBossPrize": 0.3745,
+   "bossPrizeMean": 2.406,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 30,
+     "mean": 6.1,
+     "median": 6.0,
+     "p95": 12.0,
+     "p99": 16.0,
+     "max": 130
+    },
+    "tumblesPerSpin": {
+     "mean": 0.602,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 41,
+     "maxNotMaxWin": 16,
+     "share": {
+      "0": 0.602279,
+      "1": 0.270239,
+      "2": 0.080847,
+      "3": 0.028757,
+      "4": 0.010734,
+      "5": 0.004221,
+      "6": 0.001708,
+      "7": 0.000666
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1606,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 10,
+     "maxNotMaxWin": 9,
+     "share": {
+      "1": 0.86368,
+      "2": 0.120797,
+      "3": 0.0096,
+      "4": 0.003611,
+      "5": 0.001874,
+      "6": 0.000388,
+      "7": 3.8e-05,
+      "8": 1.1e-05
+     }
+    },
+    "killsPerRound": {
+     "maxNotMaxWin": 18,
+     "mean": 2.8984,
+     "median": 3.0,
+     "p95": 7.0,
+     "p99": 9.0,
+     "max": 96
+    },
+    "killsPerSpin": {
+     "mean": 0.286,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 33,
+     "maxNotMaxWin": 12,
+     "share": {
+      "0": 0.787305,
+      "1": 0.159578,
+      "2": 0.039784,
+      "3": 0.009051,
+      "4": 0.002692,
+      "5": 0.000984,
+      "6": 0.000352,
+      "7": 0.000156
+     }
+    }
+   },
+   "quill": {
+    "perSpin": {
+     "shareWithPeek": 0.20035,
+     "shareWithStrikeOut": 0.03436,
+     "tumblesLeaving1to30Hp": 0.22184
+    },
+    "perRound": {
+     "shareWithPeek": 0.9481,
+     "shareWithStrikeOut": 0.2955,
+     "peeks": 2.2478,
+     "strikeOuts": 0.3604
+    },
+    "strikeOutPerPeek": 0.1603
+   },
+   "beats": {
+    "twoKillsInOneTumble_shareOfRounds": 0.0911,
+    "twoKillsInOneTumble_shareOfSpins": 0.00979,
+    "anyKill_shareOfSpins": 0.2127,
+    "snailDirectPrize_shareOfRounds": 0.0414,
+    "addSpinsReward_shareOfRounds": 0.0508,
+    "addSpinsRewardsPerRound": 0.0531
+   }
+  }
+ },
+ "gilt": {
+  "books": 100000,
+  "cost": 250.0,
+  "rtp": 0.9606000000395138,
+  "sdBet": 937.079,
+  "sdPrice": 3.748,
+  "hit": 1.0,
+  "mean": 240.15000000987848,
+  "median": 84.6,
+  "returnsPriceShare": 0.19877713399550315,
+  "atLeast5xPriceShare": 0.0243063549538706,
+  "min": 0.6,
+  "maxWinOneIn": 2208,
+  "capBooks": 147,
+  "distinctPayouts": 3922,
+  "percentiles": {
+   "p1": 3.0,
+   "p10": 15.0,
+   "p25": 34.8,
+   "p50": 84.6,
+   "p75": 198.0,
+   "p90": 457.8,
+   "p95": 760.2,
+   "p99": 2423.4
+  },
+  "atLeastOneIn": {
+   "5": 1.02,
+   "10": 1.07,
+   "25": 1.22,
+   "50": 1.53,
+   "100": 2.23,
+   "200": 4.05,
+   "500": 11.01,
+   "1000": 28.31,
+   "5000": 279.27,
+   "10000": 568.42
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 6.14
+   },
+   "3": {
+    "roundTotalOneIn": 4.83
+   },
+   "4": {
+    "roundTotalOneIn": 4.97
+   },
+   "5": {
+    "roundTotalOneIn": 4.05
+   }
+  },
+  "rtpFrom40xPrice": 0.13063,
+  "events": {
+   "p50": 59.0,
+   "p99": 83.0,
+   "max": 107
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 19,
+    "mean": 5.6009,
+    "median": 5.0,
+    "p95": 10.0,
+    "p99": 12.0,
+    "max": 19
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 10,
+    "mean": 9.9996,
+    "median": 10.0,
+    "p95": 10.0,
+    "p99": 10.0,
+    "max": 10
+   },
+   "clustersPerTumble": {
+    "mean": 1.1488,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 2.0,
+    "max": 4,
+    "maxNotMaxWin": 4,
+    "share": {
+     "1": 0.859137,
+     "2": 0.133024,
+     "3": 0.007725,
+     "4": 0.000113
+    }
+   }
+  },
+  "gold": {
+   "meanWin": 240.15,
+   "medianWin": 84.6,
+   "spins": 9.9996,
+   "winningSpins": 4.3814,
+   "finalMult": 222.6751,
+   "finalMultMedian": 96.0,
+   "finalMultMax": 6144,
+   "winningPages": 4.3814,
+   "winningPagesShare": {
+    "1": 0.0236,
+    "2": 0.0859,
+    "3": 0.1797,
+    "4": 0.248,
+    "5": 0.232,
+    "6": 0.1456,
+    "7": 0.0638,
+    "8": 0.0183,
+    "9": 0.003,
+    "10": 0.0002
+   },
+   "longestRunMean": 2.4096,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 19,
+     "mean": 5.6009,
+     "median": 5.0,
+     "p95": 10.0,
+     "p99": 12.0,
+     "max": 19
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5601,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 9,
+     "maxNotMaxWin": 9,
+     "share": {
+      "0": 0.561843,
+      "1": 0.341265,
+      "2": 0.07692,
+      "3": 0.015877,
+      "4": 0.003291,
+      "5": 0.000652,
+      "6": 0.000121,
+      "7": 2.4e-05
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1488,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "max": 4,
+     "maxNotMaxWin": 4,
+     "share": {
+      "1": 0.859137,
+      "2": 0.133024,
+      "3": 0.007725,
+      "4": 0.000113
+     }
+    }
+   }
+  }
+ },
+ "royalheadcount": {
+  "books": 50000,
+  "cost": 500.0,
+  "rtp": 0.9606999999913581,
+  "sdBet": 1218.725,
+  "sdPrice": 2.437,
+  "hit": 1.0,
+  "mean": 480.3499999956791,
+  "median": 230.8,
+  "returnsPriceShare": 0.22294913196996244,
+  "atLeast5xPriceShare": 0.0218341206770477,
+  "min": 1.0,
+  "maxWinOneIn": 2404,
+  "capBooks": 75,
+  "distinctPayouts": 5530,
+  "percentiles": {
+   "p1": 3.0,
+   "p10": 39.0,
+   "p25": 104.0,
+   "p50": 230.8,
+   "p75": 453.0,
+   "p90": 942.8,
+   "p95": 1479.0,
+   "p99": 4388.8
+  },
+  "atLeastOneIn": {
+   "5": 1.02,
+   "10": 1.04,
+   "25": 1.08,
+   "50": 1.14,
+   "100": 1.32,
+   "200": 1.81,
+   "500": 4.49,
+   "1000": 10.77,
+   "5000": 115.78,
+   "10000": 265.96
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 18.93
+   },
+   "3": {
+    "roundTotalOneIn": 8.63
+   },
+   "4": {
+    "roundTotalOneIn": 4.85
+   },
+   "5": {
+    "roundTotalOneIn": 1.81
+   }
+  },
+  "rtpFrom40xPrice": 0.04311,
+  "events": {
+   "p50": 85.0,
+   "p99": 160.0,
+   "max": 261
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 33,
+    "mean": 7.1384,
+    "median": 7.0,
+    "p95": 13.0,
+    "p99": 17.0,
+    "max": 33
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 20,
+    "mean": 3.4251,
+    "median": 3.0,
+    "p95": 8.0,
+    "p99": 10.0,
+    "max": 20
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 22,
+    "mean": 12.1644,
+    "median": 12.0,
+    "p95": 14.0,
+    "p99": 15.0,
+    "max": 22
+   },
+   "clustersPerTumble": {
+    "mean": 1.1599,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 3.0,
+    "max": 8,
+    "maxNotMaxWin": 8,
+    "share": {
+     "1": 0.864728,
+     "2": 0.119655,
+     "3": 0.009555,
+     "4": 0.003616,
+     "5": 0.001997,
+     "6": 0.00039,
+     "7": 4.6e-05,
+     "8": 1.4e-05
+    }
+   }
+  },
+  "season": {
+   "meanWin": 480.35,
+   "medianWin": 230.8,
+   "spins": 12.1644,
+   "winningSpins": 4.7503,
+   "finalMult": 44.251,
+   "finalMultMedian": 40.0,
+   "finalMultMax": 210,
+   "kills": 3.4251,
+   "killsMedian": 3.0,
+   "killsMax": 20,
+   "killsByBeast": {
+    "DRAGON": 1.6538,
+    "HARE": 1.4329,
+    "CAT": 0.2246,
+    "SNAIL": 0.1138
+   },
+   "shareNoKill": 0.0461,
+   "shareKills5plus": 0.255,
+   "shareKills10plus": 0.0172,
+   "strikeOuts": 0.406,
+   "shareAddedSpins": 0.0633,
+   "addedSpins": 0.1658,
+   "spinsMax": 22,
+   "shareBossStage": {
+    "1": 0.222,
+    "2": 0.1977,
+    "3": 0.0508,
+    "4": 0.0138
+   },
+   "shareAnyBossPrize": 0.4339,
+   "bossPrizeMean": 3.5049,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 33,
+     "mean": 7.1384,
+     "median": 7.0,
+     "p95": 13.0,
+     "p99": 17.0,
+     "max": 33
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5868,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 4.0,
+     "max": 16,
+     "maxNotMaxWin": 16,
+     "share": {
+      "0": 0.609496,
+      "1": 0.267002,
+      "2": 0.079175,
+      "3": 0.027428,
+      "4": 0.010193,
+      "5": 0.003948,
+      "6": 0.001598,
+      "7": 0.000637
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1599,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 8,
+     "maxNotMaxWin": 8,
+     "share": {
+      "1": 0.864728,
+      "2": 0.119655,
+      "3": 0.009555,
+      "4": 0.003616,
+      "5": 0.001997,
+      "6": 0.00039,
+      "7": 4.6e-05,
+      "8": 1.4e-05
+     }
+    },
+    "killsPerRound": {
+     "maxNotMaxWin": 20,
+     "mean": 3.4251,
+     "median": 3.0,
+     "p95": 8.0,
+     "p99": 10.0,
+     "max": 20
+    },
+    "killsPerSpin": {
+     "mean": 0.2816,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 13,
+     "maxNotMaxWin": 13,
+     "share": {
+      "0": 0.789789,
+      "1": 0.158386,
+      "2": 0.039111,
+      "3": 0.008587,
+      "4": 0.002563,
+      "5": 0.000927,
+      "6": 0.000366,
+      "7": 0.000149
+     }
+    }
+   },
+   "quill": {
+    "perSpin": {
+     "shareWithPeek": 0.19304,
+     "shareWithStrikeOut": 0.03229,
+     "tumblesLeaving1to30Hp": 0.21304
+    },
+    "perRound": {
+     "shareWithPeek": 0.9676,
+     "shareWithStrikeOut": 0.3254,
+     "peeks": 2.5915,
+     "strikeOuts": 0.406
+    },
+    "strikeOutPerPeek": 0.1567
+   },
+   "beats": {
+    "twoKillsInOneTumble_shareOfRounds": 0.1078,
+    "twoKillsInOneTumble_shareOfSpins": 0.009729,
+    "anyKill_shareOfSpins": 0.21021,
+    "snailDirectPrize_shareOfRounds": 0.0493,
+    "addSpinsReward_shareOfRounds": 0.0633,
+    "addSpinsRewardsPerRound": 0.0663
+   }
+  }
+ },
+ "royalgilt": {
+  "books": 50000,
+  "cost": 1000.0,
+  "rtp": 0.9608000000031377,
+  "sdBet": 2272.597,
+  "sdPrice": 2.273,
+  "hit": 1.0000000000000002,
+  "mean": 960.8000000031377,
+  "median": 337.2,
+  "returnsPriceShare": 0.21940614380584128,
+  "atLeast5xPriceShare": 0.03143952500501124,
+  "min": 1.2,
+  "maxWinOneIn": 337,
+  "capBooks": 203,
+  "distinctPayouts": 4593,
+  "percentiles": {
+   "p1": 10.8,
+   "p10": 55.2,
+   "p25": 132.0,
+   "p50": 337.2,
+   "p75": 858.0,
+   "p90": 2095.2,
+   "p95": 3498.0,
+   "p99": 10968.0
+  },
+  "atLeastOneIn": {
+   "5": 1.0,
+   "10": 1.01,
+   "25": 1.04,
+   "50": 1.1,
+   "100": 1.24,
+   "200": 1.55,
+   "500": 2.57,
+   "1000": 4.56,
+   "5000": 31.81,
+   "10000": 85.09
+  },
+  "bigWinLevels": {
+   "2": {
+    "roundTotalOneIn": 18.69
+   },
+   "3": {
+    "roundTotalOneIn": 9.4
+   },
+   "4": {
+    "roundTotalOneIn": 6.19
+   },
+   "5": {
+    "roundTotalOneIn": 1.55
+   }
+  },
+  "rtpFrom40xPrice": 0.0,
+  "events": {
+   "p50": 70.0,
+   "p99": 97.0,
+   "max": 122
+  },
+  "length": {
+   "tumblesPerRound": {
+    "maxNotMaxWin": 21,
+    "mean": 6.7817,
+    "median": 7.0,
+    "p95": 11.0,
+    "p99": 14.0,
+    "max": 21
+   },
+   "killsPerRound": {
+    "maxNotMaxWin": 0,
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+   },
+   "spinsPerRound": {
+    "maxNotMaxWin": 12,
+    "mean": 11.9956,
+    "median": 12.0,
+    "p95": 12.0,
+    "p99": 12.0,
+    "max": 12
+   },
+   "clustersPerTumble": {
+    "mean": 1.1491,
+    "median": 1.0,
+    "p95": 2.0,
+    "p99": 2.0,
+    "max": 4,
+    "maxNotMaxWin": 4,
+    "share": {
+     "1": 0.858896,
+     "2": 0.133224,
+     "3": 0.007761,
+     "4": 0.000118
+    }
+   }
+  },
+  "gold": {
+   "meanWin": 960.8,
+   "medianWin": 337.2,
+   "spins": 11.9956,
+   "winningSpins": 5.3044,
+   "finalMult": 967.2946,
+   "finalMultMedian": 384.0,
+   "finalMultMax": 49152,
+   "winningPages": 5.3044,
+   "winningPagesShare": {
+    "1": 0.0084,
+    "2": 0.0384,
+    "3": 0.0984,
+    "4": 0.1811,
+    "5": 0.2258,
+    "6": 0.2052,
+    "7": 0.1409,
+    "8": 0.071,
+    "9": 0.0242,
+    "10": 0.0057,
+    "11": 0.0009,
+    "12": 0.0
+   },
+   "longestRunMean": 2.6416,
+   "length": {
+    "tumblesPerRound": {
+     "maxNotMaxWin": 21,
+     "mean": 6.7817,
+     "median": 7.0,
+     "p95": 11.0,
+     "p99": 14.0,
+     "max": 21
+    },
+    "tumblesPerSpin": {
+     "mean": 0.5654,
+     "median": 0.0,
+     "p95": 2.0,
+     "p99": 3.0,
+     "max": 9,
+     "maxNotMaxWin": 9,
+     "share": {
+      "0": 0.557805,
+      "1": 0.344235,
+      "2": 0.077874,
+      "3": 0.016014,
+      "4": 0.003238,
+      "5": 0.000673,
+      "6": 0.000135,
+      "7": 1.8e-05
+     }
+    },
+    "clustersPerTumble": {
+     "mean": 1.1491,
+     "median": 1.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "max": 4,
+     "maxNotMaxWin": 4,
+     "share": {
+      "1": 0.858896,
+      "2": 0.133224,
+      "3": 0.007761,
+      "4": 0.000118
+     }
+    }
+   }
+  }
+ },
+ "featureMultiples": {
+  "salted": 6.821,
+  "wounded": 11.913
+ }
+}

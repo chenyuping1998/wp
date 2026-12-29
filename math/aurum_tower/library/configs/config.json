@@ -1,0 +1,93 @@
+{
+    "workingName": "Wild Alchemy",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "2a555b951426378b8cf0da54154e39d48aa801b4c73db1100d961a142b85735b"
+    },
+    "gameID": "wild_alchemy",
+    "rtp": 96.02000000000001,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "c4af2bfdba5ee13d76f30f4b5f6b7277722df491ea9f299f6a2bf7cf60e64036"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "2d42095f50f7842e7930d232914f540b1a4bfb51057c9f5a8826e251aa35f641"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9602,
+            "std": 8.71,
+            "bookLength": 40000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "d3cefb03dccf63157f9ee7910e5e91230af31f18b4744b74150aa1bcb284c174"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "c12b1031826e65a287131a64cc97f21373ee766e5c8a6f2f6a35ec21ad102839"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "049ebc7c9e202c5392835d6a9a56503e968af6b68f3ca7c18986291d1326d1eb"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9605,
+            "std": 1.04,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "727826b47657d6ab5c6a0c5cb5bff9e1b0dcb5f26207ff9c476e8b72fa112858"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "4b84c3282c78416e12fe22764d0621666cc6da9bd4b93578bd2b718bd89a9467"
+            }
+        },
+        {
+            "name": "super_bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_super_bonus_0.csv",
+                    "sha256": "927b767a72029f01fdb07c730ddbdc2e4ba75feb9e4b3bb35194abbab9411179"
+                }
+            ],
+            "cost": 250.0,
+            "rtp": 0.9608,
+            "std": 1.22,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 20000.0,
+            "booksFile": {
+                "file": "books_super_bonus.jsonl.zst",
+                "sha256": "358cba8e78173de3e50c4785ec3f366c65135abfa767c3bb9c9482829576bef3"
+            },
+            "forceFile": {
+                "file": "force_record_super_bonus.json",
+                "sha256": "1264e2b76c0cd17c11392c93375baceb0b8206567252fddef4b9261003402f61"
+            }
+        }
+    ]
+}

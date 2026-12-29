@@ -1,0 +1,42 @@
+{
+  "profile": "FGCYCLE-120-20261204",
+  "trigger_spins": 120,
+  "fg_rtp": 0.42,
+  "policy_sha256": "cacb8fb970be457be5e92558896fa0b4b790e2f9bf8e6cfee9db410df626a9e8",
+  "input_sha256": "47839b9717cda154de96476638cd120c0634430b6b700e6f4d6ab90b24747553",
+  "book_sha256": "5d13d27fd63d9830df749e2af29be562c74395f77f4fb2d05f162c77a48c0691",
+  "baseline_archive": "/Users/stone/stake-engine/math-sdk/games/hairpin_heat/library/fg_cycle_baselines/FGCYCLE-120-20261204-47839b9717cd",
+  "before": {
+    "rtp": 0.9603000000895889,
+    "sd": 17.539375461331314,
+    "fg_one_in": 222.21975311947827,
+    "fg_mean_x": 89.11012101984554,
+    "fg_median_x": 14.3,
+    "fg_share_under_10x": 0.447519664123695,
+    "sfg_one_in_spins": 1999.8000200145611,
+    "win_100x_one_in_spins": 677.7670504181718,
+    "base_car_one_in": 13.999999999851122,
+    "base_duel_one_in": 22.000000000321332,
+    "hit_one_in": 3.3346831415203386,
+    "at_least_1x_one_in": 12.701673440312096,
+    "regular_rtp": 0.5593000000043783,
+    "cap_probability": 5.0000004137195414e-08
+  },
+  "after": {
+    "rtp": 0.9603000001060509,
+    "sd": 17.535368322610417,
+    "fg_one_in": 119.99999999027136,
+    "fg_mean_x": 50.399999997974135,
+    "fg_median_x": 5.3,
+    "fg_share_under_10x": 0.607228533747587,
+    "sfg_one_in_spins": 1202.8940986666762,
+    "win_100x_one_in_spins": 677.7670504181718,
+    "base_car_one_in": 14.034208629539604,
+    "base_duel_one_in": 22.029292879843247,
+    "hit_one_in": 3.2925946115216056,
+    "at_least_1x_one_in": 14.155141099148556,
+    "regular_rtp": 0.5403000000888786,
+    "cap_probability": 5.0000004137195414e-08
+  },
+  "output_sha256": "82ee4f233529304bdd82b151286db6db9644652a148589314b21f252d3716118"
+}

@@ -1,0 +1,597 @@
+{
+    "game_id": "tan_lines",
+    "bet_modes": [
+        {
+            "bet_mode": "base",
+            "cost": 1.0,
+            "rtp": 0.9602,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "ante",
+            "cost": 3.0,
+            "rtp": 0.9603,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "power",
+            "cost": 6.0,
+            "rtp": 0.9604,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "bonus",
+            "cost": 100.0,
+            "rtp": 0.9605,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "round16",
+            "cost": 250.0,
+            "rtp": 0.9606,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "draw",
+            "cost": 500.0,
+            "rtp": 0.9607,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "semifinal",
+            "cost": 1000.0,
+            "rtp": 0.9608,
+            "max_win": 25000.0
+        }
+    ],
+    "fences": [
+        {
+            "bet_mode": "base",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.008",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "150",
+                    "rtp": "0.62",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "2.5",
+                    "rtp": "0.3322",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "36.6",
+                    "rtp": "0.84657",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "2.5",
+                    "rtp": "0.11073",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "power",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "120",
+                    "rtp": "0.12917",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "1.3228",
+                    "rtp": "0.82823",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.002",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9585",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "round16",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9576",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "draw",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw0",
+                    "hr": "3.3335",
+                    "rtp": "0.05203",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "0"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw1",
+                    "hr": "3.3335",
+                    "rtp": "0.18594",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "1"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw2",
+                    "hr": "5.0003",
+                    "rtp": "0.25511",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "2"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw3",
+                    "hr": "8.3338",
+                    "rtp": "0.24026",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "3"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw4",
+                    "hr": "16.6677",
+                    "rtp": "0.159",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "4"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "draw5",
+                    "hr": "50.003",
+                    "rtp": "0.06536",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "draw_step",
+                                "value": "5"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "semifinal",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9578",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        }
+    ],
+    "dresses": [
+        {
+            "bet_mode": "base",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "power",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "round16",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "draw",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "semifinal",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "1.0",
+                    "identity_condition_win_range": [
+                        1,
+                        2
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        }
+    ],
+    "bias": [
+        {
+            "bet_mode": "base",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "power",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "round16",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "draw",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "semifinal",
+            "bias": [
+                {
+                    "criteria": "",
+                    "range": [
+                        0.0,
+                        0.0
+                    ],
+                    "prob": 0.0
+                }
+            ]
+        }
+    ]
+}

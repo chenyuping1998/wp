@@ -1,0 +1,700 @@
+{
+ "base": {
+  "books": 100000,
+  "cost": 1.0,
+  "rtp": 0.9602000007669842,
+  "sdBet": 22.74780065787369,
+  "hit": 0.25792688375582623,
+  "mean": 0.9602000007669842,
+  "maxWinOneIn": 3125000,
+  "capBooks": 101,
+  "min": 0.0,
+  "breakEven": 0.07668366424502893,
+  "atLeast5xPrice": 0.0223775506189173,
+  "distinctPayouts": 3406,
+  "sdPrice": 22.74780065787369,
+  "p01": 0.0,
+  "p10": 0.0,
+  "p25": 0.0,
+  "p50": 0.0,
+  "p75": 0.1,
+  "p90": 0.6,
+  "p99": 18.0,
+  "atLeast": {
+   "10": 65.6,
+   "20": 109.82,
+   "50": 292.72,
+   "100": 778.4,
+   "250": 3688.79,
+   "1000": 27825.65,
+   "5000": 496719.21
+  },
+  "rtpFrom40x": 0.52139,
+  "beats": {
+   "paddleUp": {
+    "oneIn": 7.8,
+    "meanSpinWin": 3.17574898826728
+   },
+   "paddleNoWin": {
+    "oneIn": 17.29,
+    "meanSpinWin": 0.0
+   },
+   "twoOrMorePaddles": {
+    "oneIn": 119.43,
+    "meanSpinWin": 19.804192944194295
+   },
+   "raisePlus1": {
+    "oneIn": 411.17,
+    "meanSpinWin": 16.81283964626848
+   },
+   "digits1": {
+    "oneIn": 31.61,
+    "meanSpinWin": 1.150532931197231
+   },
+   "digits1_value2up": {
+    "oneIn": 131.42,
+    "meanSpinWin": 2.238793520491779
+   },
+   "digits2": {
+    "oneIn": 44.23,
+    "meanSpinWin": 14.134179908213762
+   },
+   "digits2plus": {
+    "oneIn": 43.94,
+    "meanSpinWin": 15.731151366285067
+   },
+   "digits3": {
+    "oneIn": 6567.07,
+    "meanSpinWin": 249.86675787508202
+   },
+   "digits4plus": {
+    "oneIn": 6859967.98,
+    "meanSpinWin": 3110.8
+   },
+   "swanBeat": {
+    "oneIn": 28.7,
+    "meanSpinWin": 7.198942177972063
+   },
+   "swanWakes": {
+    "oneIn": 53.13,
+    "meanSpinWin": 12.646371181274997
+   },
+   "swanStays": {
+    "oneIn": 62.41,
+    "meanSpinWin": 0.7996141282422922
+   },
+   "gapAfterRead": {
+    "oneIn": 696.68,
+    "meanSpinWin": 1.8794819258067506
+   },
+   "paddleUpButNoMultiplier": {
+    "oneIn": 62.41,
+    "meanSpinWin": 0.7996141282422922
+   },
+   "scatterTease": {
+    "oneIn": 22.83,
+    "meanSpinWin": 0.3695846491461253
+   },
+   "scatterTeaseMissed": {
+    "oneIn": 27.01,
+    "meanSpinWin": 0.3837442211784959
+   },
+   "push3plus": {
+    "oneIn": 8.87,
+    "meanSpinWin": 3.7036274865805834
+   }
+  },
+  "swanWakeShare": 0.5401755114148793,
+  "features": {
+   "A": 0.006450063363684326,
+   "B": 0.0003332566341185799,
+   "any": 0.0067833199978029075,
+   "cycle": 147.42,
+   "Acycle": 155.04,
+   "Bcycle": 3000.69,
+   "meanA": 56.67915767319703,
+   "meanB": 250.30512151739333,
+   "medianA": 28.5,
+   "medianB": 140.5
+  },
+  "rtpSplit": {
+   "cap": 0.008,
+   "A": 0.364,
+   "B": 0.077,
+   "noDigit": 0.11822,
+   "digits1": 0.03622,
+   "digits2": 0.31832,
+   "digits3plus": 0.03844
+  },
+  "reserve": {
+   "spins": 10.4857,
+   "anyRetrigger": 0.1999,
+   "reserveEnd": 1.8834,
+   "paddles": 6.4233,
+   "spinsWithPaddle": 4.9351,
+   "spinsWon": 3.865,
+   "swanBeats": 1.4517,
+   "spins2digits": 2.1567,
+   "spins3digits": 0.0272,
+   "roundsWith3digits": 0.0268,
+   "roundsWith4digits": 0.0004,
+   "roundsRetiringANumber": 0.7604,
+   "reserveEndShare": {
+    "1": 0.2396,
+    "2": 0.6433,
+    "3": 0.1115,
+    "4": 0.0054,
+    "5": 0.0002
+   }
+  },
+  "sale": {
+   "pushes": 16.3028,
+   "wins": 21.3146,
+   "newPaddles": 2.0942,
+   "roundsWithNewPaddle": 0.8863,
+   "stopAt18or19": 0.6739,
+   "paddleAt18or19": 0.1598,
+   "digits2": 0.959,
+   "digits3": 0.0397,
+   "digits4plus": 0.0013,
+   "stepCapOneIn": 2409.14,
+   "exactly20": 0.4113
+  }
+ },
+ "warm": {
+  "books": 100000,
+  "cost": 3.0,
+  "rtp": 0.9603000000582051,
+  "sdBet": 46.0252406748101,
+  "hit": 0.2710535101017373,
+  "mean": 2.8809000001746154,
+  "maxWinOneIn": 2777778,
+  "capBooks": 104,
+  "min": 0.0,
+  "breakEven": 0.054292501516581236,
+  "atLeast5xPrice": 0.03083102830621972,
+  "distinctPayouts": 3391,
+  "sdPrice": 15.341746891603366,
+  "p01": 0.0,
+  "p10": 0.0,
+  "p25": 0.0,
+  "p50": 0.0,
+  "p75": 0.1,
+  "p90": 0.9,
+  "p99": 66.3,
+  "atLeast": {
+   "10": 27.36,
+   "20": 37.65,
+   "50": 74.64,
+   "100": 166.33,
+   "250": 770.46,
+   "1000": 5907.35,
+   "5000": 68086.08
+  },
+  "rtpFrom40x": 0.46828,
+  "beats": {
+   "paddleUp": {
+    "oneIn": 7.8,
+    "meanSpinWin": 2.999678922535165
+   },
+   "paddleNoWin": {
+    "oneIn": 16.8,
+    "meanSpinWin": 0.0
+   },
+   "twoOrMorePaddles": {
+    "oneIn": 123.63,
+    "meanSpinWin": 20.081357120430827
+   },
+   "raisePlus1": {
+    "oneIn": 444.22,
+    "meanSpinWin": 18.79934316563601
+   },
+   "digits1": {
+    "oneIn": 32.81,
+    "meanSpinWin": 1.0814653983874165
+   },
+   "digits1_value2up": {
+    "oneIn": 137.81,
+    "meanSpinWin": 2.1255825133663944
+   },
+   "digits2": {
+    "oneIn": 45.53,
+    "meanSpinWin": 13.782475919979536
+   },
+   "digits2plus": {
+    "oneIn": 45.23,
+    "meanSpinWin": 15.323770619495981
+   },
+   "digits3": {
+    "oneIn": 6959.26,
+    "meanSpinWin": 245.86931206301247
+   },
+   "digits4plus": {
+    "oneIn": 2290523.33,
+    "meanSpinWin": 1674.6303946306532
+   },
+   "swanBeat": {
+    "oneIn": 28.97,
+    "meanSpinWin": 6.755015238064008
+   },
+   "swanWakes": {
+    "oneIn": 54.4,
+    "meanSpinWin": 11.978046328070732
+   },
+   "swanStays": {
+    "oneIn": 61.98,
+    "meanSpinWin": 0.804137468254993
+   },
+   "gapAfterRead": {
+    "oneIn": 632.04,
+    "meanSpinWin": 1.98883649531939
+   },
+   "paddleUpButNoMultiplier": {
+    "oneIn": 61.98,
+    "meanSpinWin": 0.804137468254993
+   },
+   "scatterTease": {
+    "oneIn": 8.02,
+    "meanSpinWin": 0.39544909318212296
+   },
+   "scatterTeaseMissed": {
+    "oneIn": 11.1,
+    "meanSpinWin": 0.41649928406163345
+   },
+   "push3plus": {
+    "oneIn": 9.33,
+    "meanSpinWin": 3.652451306035351
+   }
+  },
+  "swanWakeShare": 0.5325690270492457,
+  "features": {
+   "A": 0.03260009692337423,
+   "B": 0.002000263075609347,
+   "any": 0.034600359998983574,
+   "cycle": 28.9,
+   "Acycle": 30.67,
+   "Bcycle": 499.93,
+   "meanA": 59.35005778392687,
+   "meanB": 236.80525961692558,
+   "medianA": 29.6,
+   "medianB": 144.0
+  },
+  "rtpSplit": {
+   "cap": 0.003,
+   "A": 0.64413,
+   "B": 0.1557,
+   "noDigit": 0.03658,
+   "digits1": 0.01067,
+   "digits2": 0.09821,
+   "digits3plus": 0.01201
+  },
+  "reserve": {
+   "spins": 10.4984,
+   "anyRetrigger": 0.2036,
+   "reserveEnd": 1.8968,
+   "paddles": 6.4668,
+   "spinsWithPaddle": 4.9654,
+   "spinsWon": 3.8845,
+   "swanBeats": 1.4697,
+   "spins2digits": 2.1726,
+   "spins3digits": 0.0302,
+   "roundsWith3digits": 0.0299,
+   "roundsWith4digits": 0.0006,
+   "roundsRetiringANumber": 0.7724,
+   "reserveEndShare": {
+    "1": 0.2276,
+    "2": 0.6535,
+    "3": 0.1138,
+    "4": 0.0048,
+    "5": 0.0003
+   }
+  },
+  "sale": {
+   "pushes": 16.2576,
+   "wins": 21.3337,
+   "newPaddles": 2.1461,
+   "roundsWithNewPaddle": 0.8864,
+   "stopAt18or19": 0.6769,
+   "paddleAt18or19": 0.1594,
+   "digits2": 0.9575,
+   "digits3": 0.0415,
+   "digits4plus": 0.0011,
+   "stepCapOneIn": 2459.98,
+   "exactly20": 0.3952
+  }
+ },
+ "packed": {
+  "books": 100000,
+  "cost": 6.0,
+  "rtp": 0.9603999999488514,
+  "sdBet": 60.76825374042271,
+  "hit": 0.5496912601277409,
+  "mean": 5.762399999693108,
+  "maxWinOneIn": 1388889,
+  "capBooks": 103,
+  "min": 0.0,
+  "breakEven": 0.13258592895377352,
+  "atLeast5xPrice": 0.036297796569979335,
+  "distinctPayouts": 3559,
+  "sdPrice": 10.128042290070452,
+  "p01": 0.0,
+  "p10": 0.0,
+  "p25": 0.0,
+  "p50": 0.2,
+  "p75": 1.2,
+  "p90": 9.6,
+  "p99": 89.9,
+  "atLeast": {
+   "10": 10.36,
+   "20": 18.55,
+   "50": 48.42,
+   "100": 115.29,
+   "250": 392.22,
+   "1000": 3552.27,
+   "5000": 42773.26
+  },
+  "rtpFrom40x": 0.27424,
+  "beats": {
+   "paddleUp": {
+    "oneIn": 1.0,
+    "meanSpinWin": 4.49514344212824
+   },
+   "paddleNoWin": {
+    "oneIn": 2.17,
+    "meanSpinWin": 0.0
+   },
+   "twoOrMorePaddles": {
+    "oneIn": 4.83,
+    "meanSpinWin": 19.22329457419766
+   },
+   "raisePlus1": {
+    "oneIn": 18.51,
+    "meanSpinWin": 29.278066545358268
+   },
+   "digits1": {
+    "oneIn": 2.98,
+    "meanSpinWin": 0.9999824135136092
+   },
+   "digits1_value2up": {
+    "oneIn": 15.37,
+    "meanSpinWin": 2.3444063233606545
+   },
+   "digits2": {
+    "oneIn": 6.38,
+    "meanSpinWin": 16.973922341027105
+   },
+   "digits2plus": {
+    "oneIn": 6.2,
+    "meanSpinWin": 25.6036567631104
+   },
+   "digits3": {
+    "oneIn": 222.59,
+    "meanSpinWin": 273.34384203037905
+   },
+   "digits4plus": {
+    "oneIn": 17941.47,
+    "meanSpinWin": 4331.423265993545
+   },
+   "swanBeat": {
+    "oneIn": 11.65,
+    "meanSpinWin": 6.583009059703633
+   },
+   "swanWakes": {
+    "oneIn": 23.49,
+    "meanSpinWin": 12.589114755121724
+   },
+   "swanStays": {
+    "oneIn": 23.1,
+    "meanSpinWin": 0.6753547720137415
+   },
+   "gapAfterRead": {
+    "oneIn": 34.2,
+    "meanSpinWin": 3.88768330199322
+   },
+   "paddleUpButNoMultiplier": {
+    "oneIn": 23.1,
+    "meanSpinWin": 0.6753547720137415
+   },
+   "scatterTease": {
+    "oneIn": 11.81,
+    "meanSpinWin": 3.5996159548282334
+   },
+   "scatterTeaseMissed": {
+    "oneIn": 14.97,
+    "meanSpinWin": 3.66657460901406
+   },
+   "push3plus": {
+    "oneIn": 3.72,
+    "meanSpinWin": 14.196655601119682
+   }
+  },
+  "swanWakeShare": 0.49586816387656835,
+  "features": {
+   "A": 0.016609096798122946,
+   "B": 0.001283876213121894,
+   "any": 0.017892973011244845,
+   "cycle": 55.89,
+   "Acycle": 60.21,
+   "Bcycle": 778.89,
+   "meanA": 61.25263619083867,
+   "meanB": 241.33130641905458,
+   "medianA": 31.8,
+   "medianB": 144.7
+  },
+  "rtpSplit": {
+   "cap": 0.003,
+   "A": 0.16895,
+   "B": 0.04928,
+   "noDigit": 0.00481,
+   "digits1": 0.0551,
+   "digits2": 0.43729,
+   "digits3plus": 0.24198
+  },
+  "reserve": {
+   "spins": 10.4962,
+   "anyRetrigger": 0.2036,
+   "reserveEnd": 1.8861,
+   "paddles": 6.4161,
+   "spinsWithPaddle": 4.9343,
+   "spinsWon": 3.8743,
+   "swanBeats": 1.4769,
+   "spins2digits": 2.1755,
+   "spins3digits": 0.0343,
+   "roundsWith3digits": 0.034,
+   "roundsWith4digits": 0.0003,
+   "roundsRetiringANumber": 0.7668,
+   "reserveEndShare": {
+    "1": 0.2332,
+    "2": 0.6524,
+    "3": 0.1095,
+    "4": 0.0046,
+    "5": 0.0002
+   }
+  },
+  "sale": {
+   "pushes": 16.4073,
+   "wins": 21.3035,
+   "newPaddles": 2.0836,
+   "roundsWithNewPaddle": 0.8899,
+   "stopAt18or19": 0.6761,
+   "paddleAt18or19": 0.1539,
+   "digits2": 0.9607,
+   "digits3": 0.0386,
+   "digits4plus": 0.0006,
+   "stepCapOneIn": 4898.96,
+   "exactly20": 0.4095
+  }
+ },
+ "reserve": {
+  "books": 100000,
+  "cost": 100.0,
+  "rtp": 0.9604999999804984,
+  "sdBet": 226.4998657437209,
+  "hit": 0.9999999999999999,
+  "mean": 96.04999999804983,
+  "maxWinOneIn": 83333,
+  "capBooks": 100,
+  "min": 0.1,
+  "breakEven": 0.2801629384631321,
+  "atLeast5xPrice": 0.01879722640045075,
+  "distinctPayouts": 6030,
+  "sdPrice": 2.264998657437209,
+  "p01": 0.4,
+  "p10": 6.4,
+  "p25": 21.7,
+  "p50": 54.0,
+  "p75": 109.5,
+  "p90": 193.0,
+  "p99": 774.2,
+  "atLeast": {
+   "10": 1.16,
+   "20": 1.31,
+   "50": 1.9,
+   "100": 3.57,
+   "250": 16.44,
+   "1000": 156.18,
+   "5000": 4341.83
+  },
+  "rtpFrom40x": 0.02438,
+  "reserve": {
+   "spins": 10.4931,
+   "anyRetrigger": 0.2031,
+   "reserveEnd": 2.9143,
+   "paddles": 6.5589,
+   "spinsWithPaddle": 4.9897,
+   "spinsWon": 3.928,
+   "swanBeats": 1.4867,
+   "spins2digits": 2.2237,
+   "spins3digits": 0.0351,
+   "roundsWith3digits": 0.0345,
+   "roundsWith4digits": 0.0003,
+   "roundsRetiringANumber": 0.7763,
+   "reserveEndShare": {
+    "2": 0.2237,
+    "3": 0.6443,
+    "4": 0.126,
+    "5": 0.0059,
+    "6": 0.0001,
+    "7": 0.0,
+    "8": 0.0
+   }
+  }
+ },
+ "glove": {
+  "books": 100000,
+  "cost": 250.0,
+  "rtp": 0.9605999999753592,
+  "sdBet": 608.8231444481014,
+  "hit": 1.0,
+  "mean": 240.14999999383977,
+  "maxWinOneIn": 5376,
+  "capBooks": 124,
+  "min": 35.2,
+  "breakEven": 0.18868030840293312,
+  "atLeast5xPrice": 0.02556606975327011,
+  "distinctPayouts": 5535,
+  "sdPrice": 2.4352925777924055,
+  "p01": 50.6,
+  "p10": 72.0,
+  "p25": 98.9,
+  "p50": 145.2,
+  "p75": 217.8,
+  "p90": 336.6,
+  "p99": 2166.0,
+  "atLeast": {
+   "10": 1.0,
+   "20": 1.0,
+   "50": 1.01,
+   "100": 1.34,
+   "250": 5.3,
+   "1000": 31.47,
+   "5000": 895.55
+  },
+  "rtpFrom40x": 0.04483,
+  "sale": {
+   "pushes": 16.1162,
+   "wins": 21.3058,
+   "newPaddles": 2.0998,
+   "roundsWithNewPaddle": 0.8907,
+   "stopAt18or19": 0.6713,
+   "paddleAt18or19": 0.154,
+   "digits2": 0.9577,
+   "digits3": 0.0416,
+   "digits4plus": 0.0007,
+   "stepCapOneIn": 5161.74,
+   "exactly20": 0.4121
+  }
+ },
+ "grandreserve": {
+  "books": 100000,
+  "cost": 500.0,
+  "rtp": 0.9607000000099412,
+  "sdBet": 713.6378625917764,
+  "hit": 0.9999999999999997,
+  "mean": 480.3500000049705,
+  "maxWinOneIn": 7143,
+  "capBooks": 113,
+  "min": 0.6,
+  "breakEven": 0.28789953264582985,
+  "atLeast5xPrice": 0.015232483449918847,
+  "distinctPayouts": 15905,
+  "sdPrice": 1.4272757251835528,
+  "p01": 26.4,
+  "p10": 106.8,
+  "p25": 190.5,
+  "p50": 329.8,
+  "p75": 544.6,
+  "p90": 880.6,
+  "p99": 3204.8,
+  "atLeast": {
+   "10": 1.0,
+   "20": 1.01,
+   "50": 1.03,
+   "100": 1.1,
+   "250": 1.57,
+   "1000": 13.01,
+   "5000": 256.96
+  },
+  "rtpFrom40x": 0.00788,
+  "reserve": {
+   "spins": 10.4975,
+   "anyRetrigger": 0.2035,
+   "reserveEnd": 6.1086,
+   "paddles": 17.5673,
+   "spinsWithPaddle": 10.4975,
+   "spinsWon": 6.4315,
+   "swanBeats": 1.164,
+   "spins2digits": 4.5167,
+   "spins3digits": 0.0644,
+   "roundsWith3digits": 0.0627,
+   "roundsWith4digits": 0.0004,
+   "roundsRetiringANumber": 1.0,
+   "reserveEndShare": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.2127,
+    "6": 0.5232,
+    "7": 0.2143,
+    "8": 0.0421,
+    "9": 0.0076
+   }
+  }
+ },
+ "grandglove": {
+  "books": 50000,
+  "cost": 1000.0,
+  "rtp": 0.9607999999916892,
+  "sdBet": 2149.719821806187,
+  "hit": 1.0000000000000002,
+  "mean": 960.7999999916892,
+  "maxWinOneIn": 229,
+  "capBooks": 261,
+  "min": 164.0,
+  "breakEven": 0.122414159940058,
+  "atLeast5xPrice": 0.03570419885245334,
+  "distinctPayouts": 6029,
+  "sdPrice": 2.1497198218061873,
+  "p01": 180.6,
+  "p10": 253.0,
+  "p25": 321.3,
+  "p50": 435.5,
+  "p75": 637.0,
+  "p90": 1372.8,
+  "p99": 8535.8,
+  "atLeast": {
+   "10": 1.0,
+   "20": 1.0,
+   "50": 1.0,
+   "100": 1.0,
+   "250": 1.11,
+   "1000": 8.17,
+   "5000": 28.01
+  },
+  "rtpFrom40x": 0.0,
+  "sale": {
+   "pushes": 14.6084,
+   "wins": 21.4242,
+   "newPaddles": 2.5283,
+   "roundsWithNewPaddle": 0.9332,
+   "stopAt18or19": 0.6412,
+   "paddleAt18or19": 0.1757,
+   "digits2": 0.9053,
+   "digits3": 0.09,
+   "digits4plus": 0.0047,
+   "stepCapOneIn": 24604.16,
+   "exactly20": 0.3897
+  }
+ },
+ "multiples": {
+  "warm": {
+   "A": 5.054228940900327,
+   "B": 6.002170312077299,
+   "any": 5.100800199635356
+  },
+  "packed": {
+   "A": 2.5750284705165596,
+   "B": 3.8525150940132917,
+   "any": 2.6377899048018247
+  }
+ }
+}

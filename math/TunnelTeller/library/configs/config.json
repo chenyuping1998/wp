@@ -1,0 +1,118 @@
+{
+    "workingName": "Tunnel Teller",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "1a6ac8a08a6d94361810b73181284c496cea1854ac2f560209b375d08faa8b3d"
+    },
+    "gameID": "TunnelTeller",
+    "rtp": 96.03,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "4e90d0097e5471a323fa54745c73d6d36f2b44d0680569a721349385337fae3c"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "2322ffc23582ff1437ffbfce90b1c7f7817949cdae41eda691da5b0a65c84557"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "std": 9.49,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 15000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "ebbd9da255b7e73f6e6069c505e19038c5f7542d4aab31d51708024dd6e4dfbc"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "a4b416eb2e2e1cad16f1f833e54e520037c97878db93775029c976a0d0f050fe"
+            }
+        },
+        {
+            "name": "buy_coin",
+            "tables": [
+                {
+                    "file": "lookUpTable_buy_coin_0.csv",
+                    "sha256": "2e8620a7fde5eda2c1220e60857c6b468c675f3b0fb8d06a8838d449c115b4f8"
+                }
+            ],
+            "cost": 30.0,
+            "rtp": 0.9604,
+            "std": 1.05,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 15000.0,
+            "booksFile": {
+                "file": "books_buy_coin.jsonl.zst",
+                "sha256": "7c91a71d5449bda46fe07de797fbf47b71e2539efee32c28577d7a18ee38123e"
+            },
+            "forceFile": {
+                "file": "force_record_buy_coin.json",
+                "sha256": "c8712e95cfdca648ae0098c04076dd88f63d80467024b0429f70724d7904d375"
+            }
+        },
+        {
+            "name": "bonus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_0.csv",
+                    "sha256": "5402d9a2d9a91d56d2d06ce3fd1c701561be4b88b0541e2a981f4ff3a1998f2c"
+                }
+            ],
+            "cost": 80.0,
+            "rtp": 0.9605,
+            "std": 3.19,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 15000.0,
+            "booksFile": {
+                "file": "books_bonus.jsonl.zst",
+                "sha256": "fe2a186236457e9495bebea898f9dd61aeab531b71915379632fde2880099906"
+            },
+            "forceFile": {
+                "file": "force_record_bonus.json",
+                "sha256": "78613dddf802922dc4ea69593a7824fd8528dac5ae6ad79fdff0458c4b1a3263"
+            }
+        },
+        {
+            "name": "bonus_plus",
+            "tables": [
+                {
+                    "file": "lookUpTable_bonus_plus_0.csv",
+                    "sha256": "0768e11f05780602b40f408fd5d4fc823da67a5be6a626181781abfae07a2694"
+                }
+            ],
+            "cost": 250.0,
+            "rtp": 0.9607,
+            "std": 3.36,
+            "bookLength": 20000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 15000.0,
+            "booksFile": {
+                "file": "books_bonus_plus.jsonl.zst",
+                "sha256": "5b9874d876531fec12f7865197345a10b0df0851d09ff805d1666a3540d8f937"
+            },
+            "forceFile": {
+                "file": "force_record_bonus_plus.json",
+                "sha256": "ad052bf78ffc42b17bd61d54856c53c5692b0b46a46bd48eb1906a3268d0f606"
+            }
+        }
+    ]
+}

@@ -1,0 +1,392 @@
+{
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "L3"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L4"
+                }
+            ],
+            [
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "S",
+                    "scatter": true
+                },
+                {
+                    "name": "B",
+                    "value": 2
+                },
+                {
+                    "name": "H4"
+                }
+            ],
+            [
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L1"
+                }
+            ],
+            [
+                {
+                    "name": "H5"
+                },
+                {
+                    "name": "B",
+                    "value": 2
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "H1"
+                }
+            ],
+            [
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "H3"
+                }
+            ]
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "lake": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            0
+        ]
+    },
+    "lakeStir": {
+        "type": "lakeStir",
+        "reels": [
+            2
+        ],
+        "explodingSymbols": [
+            {
+                "reel": 2,
+                "row": 0
+            },
+            {
+                "reel": 2,
+                "row": 1
+            },
+            {
+                "reel": 2,
+                "row": 2
+            },
+            {
+                "reel": 2,
+                "row": 3
+            }
+        ],
+        "newSymbols": [
+            [],
+            [],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "L4"
+                },
+                {
+                    "name": "L1"
+                }
+            ],
+            [],
+            [],
+            []
+        ],
+        "lake": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            0
+        ]
+    },
+    "lakePay": {
+        "type": "lakePay",
+        "amount": 40,
+        "segments": [
+            {
+                "from": 1,
+                "to": 1,
+                "values": [
+                    2
+                ],
+                "product": 2,
+                "amount": 20
+            },
+            {
+                "from": 3,
+                "to": 3,
+                "values": [
+                    2
+                ],
+                "product": 2,
+                "amount": 20
+            }
+        ]
+    },
+    "updateTumbleWin": {
+        "type": "updateTumbleWin",
+        "amount": 40
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 40,
+        "winLevel": 1
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 40
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 40
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 8,
+        "feature": "big",
+        "source": "scatter",
+        "positions": [
+            {
+                "reel": 1,
+                "row": 0
+            },
+            {
+                "reel": 2,
+                "row": 1
+            },
+            {
+                "reel": 3,
+                "row": 3
+            },
+            {
+                "reel": 5,
+                "row": 1
+            }
+        ],
+        "lake": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+        ]
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 8
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 40,
+        "wins": [
+            {
+                "symbol": "L5",
+                "kind": 4,
+                "ways": 2,
+                "win": 40,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 3
+                    },
+                    {
+                        "reel": 1,
+                        "row": 1
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 2,
+                        "row": 2
+                    },
+                    {
+                        "reel": 3,
+                        "row": 3
+                    }
+                ]
+            }
+        ]
+    },
+    "tumbleBoard": {
+        "type": "tumbleBoard",
+        "explodingSymbols": [
+            {
+                "reel": 0,
+                "row": 3
+            },
+            {
+                "reel": 1,
+                "row": 1
+            },
+            {
+                "reel": 1,
+                "row": 2
+            },
+            {
+                "reel": 2,
+                "row": 2
+            },
+            {
+                "reel": 3,
+                "row": 3
+            },
+            {
+                "reel": 5,
+                "row": 2
+            }
+        ],
+        "newSymbols": [
+            [
+                {
+                    "name": "H4"
+                }
+            ],
+            [
+                {
+                    "name": "H4"
+                },
+                {
+                    "name": "L3"
+                }
+            ],
+            [
+                {
+                    "name": "L3"
+                }
+            ],
+            [
+                {
+                    "name": "H3"
+                }
+            ],
+            [],
+            [
+                {
+                    "name": "L1"
+                }
+            ]
+        ],
+        "lake": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+        ]
+    },
+    "backsGrow": {
+        "type": "backsGrow",
+        "added": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "lake": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+        ],
+        "product": 2
+    },
+    "jamBurst": {
+        "type": "jamBurst",
+        "jars": [
+            {
+                "reel": 2,
+                "row": 2,
+                "value": 1,
+                "hits": []
+            }
+        ],
+        "lake": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            1
+        ]
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 7700,
+        "winLevel": 3
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2500000
+    }
+}

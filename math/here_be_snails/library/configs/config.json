@@ -1,0 +1,193 @@
+{
+    "workingName": "Here Be Snails",
+    "frontendConfig": {
+        "file": "fe_config.json",
+        "sha256": "38e44f9d00f92b2190960857eeed0ad34e602034c93197125614e08f91fcf783"
+    },
+    "gameID": "here_be_snails",
+    "rtp": 96.02000000000001,
+    "betDenomination": 1000,
+    "minDenomination": 10,
+    "providerNumber": 0,
+    "standardForceFile": {
+        "file": "force.json",
+        "sha256": "dee4fe648772473792656e8ba15ea57fd42a0f013901798b541fb3d2f2eef14e"
+    },
+    "bookShelfConfig": [
+        {
+            "name": "base",
+            "tables": [
+                {
+                    "file": "lookUpTable_base_0.csv",
+                    "sha256": "d3f5392492ae42341dcaf431653bc1594a75d4d45501997dd47d566040b6282e"
+                }
+            ],
+            "cost": 1.0,
+            "rtp": 0.9602,
+            "std": 25.94,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_base.jsonl.zst",
+                "sha256": "1445fa7caa4452348f6f0bd978e200ea004219dfbb128387b8b6e98a9539139d"
+            },
+            "forceFile": {
+                "file": "force_record_base.json",
+                "sha256": "e409676a2b51b1c124b19dc4e7db357219915495dd4c68bda960c2471ea8e178"
+            }
+        },
+        {
+            "name": "salted",
+            "tables": [
+                {
+                    "file": "lookUpTable_salted_0.csv",
+                    "sha256": "55d8bd430ce6f4e2fa572a333f9a48ae51de57a448f3d9e539a9e443287f671a"
+                }
+            ],
+            "cost": 3.0,
+            "rtp": 0.9603,
+            "std": 14.37,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_salted.jsonl.zst",
+                "sha256": "1454b872893fa0cd9e8f462101980f5f013ee99b9045ccacd8133b8edc6e0060"
+            },
+            "forceFile": {
+                "file": "force_record_salted.json",
+                "sha256": "533521bbe4fd186d7556c04d31c5cb03a50b7453dabd674a6dac80ad7ed415f7"
+            }
+        },
+        {
+            "name": "wounded",
+            "tables": [
+                {
+                    "file": "lookUpTable_wounded_0.csv",
+                    "sha256": "a5971e3b90120855fecac999d43232f9cd546328e95c5eb23d0c5e2e9521051e"
+                }
+            ],
+            "cost": 6.0,
+            "rtp": 0.9604,
+            "std": 8.69,
+            "bookLength": 100000,
+            "feature": true,
+            "autoEndRoundDisabled": false,
+            "buyBonus": false,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_wounded.jsonl.zst",
+                "sha256": "c4508d993475041c6c51eb692332e9850287e09d81d328701f3013b3da99f756"
+            },
+            "forceFile": {
+                "file": "force_record_wounded.json",
+                "sha256": "9d2825acbee4f400e6f459088526f2783792cfd61852df2040f481e4e4f3e326"
+            }
+        },
+        {
+            "name": "headcount",
+            "tables": [
+                {
+                    "file": "lookUpTable_headcount_0.csv",
+                    "sha256": "fab12aa0514106aa8e9bae5e7327d8a8643d050af3cb40b27f701c17c9096f92"
+                }
+            ],
+            "cost": 100.0,
+            "rtp": 0.9605,
+            "std": 2.28,
+            "bookLength": 100000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_headcount.jsonl.zst",
+                "sha256": "aeb6f582e175616d048a8a4b65a23320cff9b78ee982f682f788f9187dddc2c5"
+            },
+            "forceFile": {
+                "file": "force_record_headcount.json",
+                "sha256": "a4fa541247806517f054bc99b081e028f7fbb38a5d02093c54ece2984c565901"
+            }
+        },
+        {
+            "name": "gilt",
+            "tables": [
+                {
+                    "file": "lookUpTable_gilt_0.csv",
+                    "sha256": "2eaaa4dd4ccd5adcfad07e7c2ca84f2f8319a064beebc84b0f755b468666cb53"
+                }
+            ],
+            "cost": 250.0,
+            "rtp": 0.9606,
+            "std": 3.75,
+            "bookLength": 100000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_gilt.jsonl.zst",
+                "sha256": "26b909a910e1cff56d19db3a65b650980b279bb46e2d9b49775cd80f6ac00946"
+            },
+            "forceFile": {
+                "file": "force_record_gilt.json",
+                "sha256": "be121ace2f35dc57ecf597c3ee786395ef2fbba6994d0d18e9657c0b9ed72fe7"
+            }
+        },
+        {
+            "name": "royalheadcount",
+            "tables": [
+                {
+                    "file": "lookUpTable_royalheadcount_0.csv",
+                    "sha256": "704d91774d03356e9e758de65a141b99c1968c48d1b7dd44335712419dd1580d"
+                }
+            ],
+            "cost": 500.0,
+            "rtp": 0.9607,
+            "std": 2.44,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_royalheadcount.jsonl.zst",
+                "sha256": "35af0c966d9f970e4ae9db79e6e4121bad0839b824b677a612d7e6be46b91bec"
+            },
+            "forceFile": {
+                "file": "force_record_royalheadcount.json",
+                "sha256": "d030e190af1e40d362a21b6d796cdd27a5258249abaffb76d10fe43701f855ed"
+            }
+        },
+        {
+            "name": "royalgilt",
+            "tables": [
+                {
+                    "file": "lookUpTable_royalgilt_0.csv",
+                    "sha256": "5d1fe11806e821fef7fd2535460cfce32e08782770f8a2eac28fb7ad12edb6a5"
+                }
+            ],
+            "cost": 1000.0,
+            "rtp": 0.9608,
+            "std": 2.27,
+            "bookLength": 50000,
+            "feature": false,
+            "autoEndRoundDisabled": false,
+            "buyBonus": true,
+            "maxWin": 25000.0,
+            "booksFile": {
+                "file": "books_royalgilt.jsonl.zst",
+                "sha256": "4f8063c25262eb47ac964cedb1f28b8ff9932d656e0f61600527c320e16170d8"
+            },
+            "forceFile": {
+                "file": "force_record_royalgilt.json",
+                "sha256": "69f2fd33d9bcc48bd6f24834140b05e0e26d32eb81bf4d00eae38dc2656c770d"
+            }
+        }
+    ]
+}

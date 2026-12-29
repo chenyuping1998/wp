@@ -1,0 +1,788 @@
+{
+    "game_id": "fishnet_fatale",
+    "bet_modes": [
+        {
+            "bet_mode": "base",
+            "cost": 1.0,
+            "rtp": 0.9603,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "ante",
+            "cost": 3.0,
+            "rtp": 0.9604,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "ante_vip",
+            "cost": 6.0,
+            "rtp": 0.96045,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "matinee",
+            "cost": 50.0,
+            "rtp": 0.9605,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "bonus",
+            "cost": 100.0,
+            "rtp": 0.9606,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "super_bonus",
+            "cost": 200.0,
+            "rtp": 0.9607,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "gala",
+            "cost": 500.0,
+            "rtp": 0.9608,
+            "max_win": 25000.0
+        },
+        {
+            "bet_mode": "revue",
+            "cost": 1000.0,
+            "rtp": 0.9609,
+            "max_win": 25000.0
+        }
+    ],
+    "fences": [
+        {
+            "bet_mode": "base",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "140",
+                    "rtp": "0.6",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "4.3",
+                    "rtp": "0.3573",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "34",
+                    "rtp": "0.8383",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "4.3",
+                    "rtp": "0.1191",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante_vip",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "0",
+                    "avg_win": "0",
+                    "rtp": "0",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 0,
+                        "win_range_end": 0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "15",
+                    "rtp": "0.8979",
+                    "identity_condition": {
+                        "search": [
+                            {
+                                "name": "symbol",
+                                "value": "scatter"
+                            }
+                        ],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "basegame",
+                    "hr": "4.3",
+                    "rtp": "0.05955",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "matinee",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.002",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9585",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.002",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9586",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9577",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "gala",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9578",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        },
+        {
+            "bet_mode": "revue",
+            "fences": [
+                {
+                    "name": "wincap",
+                    "avg_win": "25000.0",
+                    "rtp": "0.003",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": 25000.0,
+                        "win_range_end": 25000.0,
+                        "opposite": false
+                    }
+                },
+                {
+                    "name": "freegame",
+                    "hr": "x",
+                    "rtp": "0.9579",
+                    "identity_condition": {
+                        "search": [],
+                        "win_range_start": -1,
+                        "win_range_end": -1,
+                        "opposite": false
+                    }
+                }
+            ]
+        }
+    ],
+    "dresses": [
+        {
+            "bet_mode": "base",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        100.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "2.0",
+                    "identity_condition_win_range": [
+                        0.0,
+                        40.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        300.0,
+                        500.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "15.0",
+                    "identity_condition_win_range": [
+                        500.0,
+                        1000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "100.0",
+                    "identity_condition_win_range": [
+                        1000.0,
+                        3000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "220.0",
+                    "identity_condition_win_range": [
+                        3000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        100.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "2.0",
+                    "identity_condition_win_range": [
+                        0.0,
+                        40.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        300.0,
+                        500.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "15.0",
+                    "identity_condition_win_range": [
+                        500.0,
+                        1000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "100.0",
+                    "identity_condition_win_range": [
+                        1000.0,
+                        3000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "220.0",
+                    "identity_condition_win_range": [
+                        3000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante_vip",
+            "dresses": [
+                {
+                    "fence": "basegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        100.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "2.0",
+                    "identity_condition_win_range": [
+                        0.0,
+                        40.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "5.0",
+                    "identity_condition_win_range": [
+                        300.0,
+                        500.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "15.0",
+                    "identity_condition_win_range": [
+                        500.0,
+                        1000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "100.0",
+                    "identity_condition_win_range": [
+                        1000.0,
+                        3000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "220.0",
+                    "identity_condition_win_range": [
+                        3000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "matinee",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.4",
+                    "identity_condition_win_range": [
+                        0.0,
+                        30.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "6.0",
+                    "identity_condition_win_range": [
+                        500.0,
+                        1250.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "30.0",
+                    "identity_condition_win_range": [
+                        1250.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.4",
+                    "identity_condition_win_range": [
+                        0.0,
+                        60.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "6.0",
+                    "identity_condition_win_range": [
+                        1000.0,
+                        3000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "30.0",
+                    "identity_condition_win_range": [
+                        3000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.4",
+                    "identity_condition_win_range": [
+                        0.0,
+                        120.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "6.0",
+                    "identity_condition_win_range": [
+                        2000.0,
+                        5000.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "30.0",
+                    "identity_condition_win_range": [
+                        5000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "gala",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.4",
+                    "identity_condition_win_range": [
+                        0.0,
+                        300.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "6.0",
+                    "identity_condition_win_range": [
+                        5000.0,
+                        12500.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "30.0",
+                    "identity_condition_win_range": [
+                        12500.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        },
+        {
+            "bet_mode": "revue",
+            "dresses": [
+                {
+                    "fence": "freegame",
+                    "scale_factor": "0.4",
+                    "identity_condition_win_range": [
+                        0.0,
+                        600.0
+                    ],
+                    "prob": 1.0
+                },
+                {
+                    "fence": "freegame",
+                    "scale_factor": "6.0",
+                    "identity_condition_win_range": [
+                        10000.0,
+                        25000.0
+                    ],
+                    "prob": 1.0
+                }
+            ]
+        }
+    ],
+    "bias": [
+        {
+            "bet_mode": "base",
+            "bias": [
+                {
+                    "criteria": "basegame",
+                    "range": [
+                        3.0,
+                        8.0
+                    ],
+                    "prob": 0.5
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante",
+            "bias": [
+                {
+                    "criteria": "basegame",
+                    "range": [
+                        3.0,
+                        8.0
+                    ],
+                    "prob": 0.5
+                }
+            ]
+        },
+        {
+            "bet_mode": "ante_vip",
+            "bias": [
+                {
+                    "criteria": "basegame",
+                    "range": [
+                        3.0,
+                        8.0
+                    ],
+                    "prob": 0.5
+                }
+            ]
+        },
+        {
+            "bet_mode": "matinee",
+            "bias": [
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        40.0,
+                        75.0
+                    ],
+                    "prob": 0.1
+                }
+            ]
+        },
+        {
+            "bet_mode": "bonus",
+            "bias": [
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        80.0,
+                        150.0
+                    ],
+                    "prob": 0.1
+                }
+            ]
+        },
+        {
+            "bet_mode": "super_bonus",
+            "bias": [
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        160.0,
+                        300.0
+                    ],
+                    "prob": 0.1
+                }
+            ]
+        },
+        {
+            "bet_mode": "gala",
+            "bias": [
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        400.0,
+                        750.0
+                    ],
+                    "prob": 0.1
+                }
+            ]
+        },
+        {
+            "bet_mode": "revue",
+            "bias": [
+                {
+                    "criteria": "freegame",
+                    "range": [
+                        800.0,
+                        1500.0
+                    ],
+                    "prob": 0.1
+                }
+            ]
+        }
+    ]
+}

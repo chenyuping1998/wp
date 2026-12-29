@@ -1,0 +1,357 @@
+{
+    "beastSpawn": {
+        "type": "beastSpawn",
+        "beasts": [
+            {
+                "slot": 0,
+                "symbol": "L2",
+                "hp": 60,
+                "maxHp": 60
+            },
+            {
+                "slot": 1,
+                "symbol": "L1",
+                "hp": 80,
+                "maxHp": 80
+            },
+            {
+                "slot": 2,
+                "symbol": "M2",
+                "hp": 100,
+                "maxHp": 100
+            },
+            {
+                "slot": 3,
+                "symbol": "M1",
+                "hp": 110,
+                "maxHp": 110
+            },
+            {
+                "slot": 4,
+                "symbol": "H1",
+                "hp": 200,
+                "maxHp": 200
+            },
+            {
+                "slot": 5,
+                "symbol": "H2",
+                "hp": 200,
+                "maxHp": 200
+            }
+        ]
+    },
+    "reveal": {
+        "type": "reveal",
+        "board": [
+            [
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "H2"
+                },
+                {
+                    "name": "M1"
+                }
+            ],
+            [
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "L1"
+                }
+            ],
+            [
+                {
+                    "name": "L2"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "M1"
+                }
+            ],
+            [
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "H1"
+                }
+            ],
+            [
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L1"
+                },
+                {
+                    "name": "L2"
+                }
+            ],
+            [
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "M2"
+                }
+            ]
+        ],
+        "gameType": "basegame",
+        "anticipation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "setTotalWin": {
+        "type": "setTotalWin",
+        "amount": 0
+    },
+    "finalWin": {
+        "type": "finalWin",
+        "amount": 0
+    },
+    "winInfo": {
+        "type": "winInfo",
+        "totalWin": 30,
+        "wins": [
+            {
+                "symbol": "M1",
+                "clusterSize": 5,
+                "win": 30,
+                "positions": [
+                    {
+                        "reel": 0,
+                        "row": 2
+                    },
+                    {
+                        "reel": 0,
+                        "row": 3
+                    },
+                    {
+                        "reel": 0,
+                        "row": 4
+                    },
+                    {
+                        "reel": 1,
+                        "row": 2
+                    },
+                    {
+                        "reel": 1,
+                        "row": 3
+                    }
+                ],
+                "meta": {
+                    "globalMult": 1,
+                    "winWithoutMult": 30
+                }
+            }
+        ]
+    },
+    "beastDamage": {
+        "type": "beastDamage",
+        "hits": [
+            {
+                "slot": 3,
+                "symbol": "M1",
+                "damage": 50,
+                "hp": 60
+            }
+        ]
+    },
+    "updateTumbleWin": {
+        "type": "updateTumbleWin",
+        "amount": 30
+    },
+    "tumbleBoard": {
+        "type": "tumbleBoard",
+        "explodingSymbols": [
+            {
+                "reel": 0,
+                "row": 2
+            },
+            {
+                "reel": 0,
+                "row": 3
+            },
+            {
+                "reel": 0,
+                "row": 4
+            },
+            {
+                "reel": 1,
+                "row": 2
+            },
+            {
+                "reel": 1,
+                "row": 3
+            }
+        ],
+        "newSymbols": [
+            [
+                {
+                    "name": "M2"
+                },
+                {
+                    "name": "M1"
+                },
+                {
+                    "name": "M1"
+                }
+            ],
+            [
+                {
+                    "name": "H1"
+                },
+                {
+                    "name": "H2"
+                }
+            ],
+            [],
+            [],
+            [],
+            [],
+            []
+        ]
+    },
+    "setWin": {
+        "type": "setWin",
+        "amount": 80,
+        "winLevel": 1
+    },
+    "beastReward": {
+        "type": "beastReward",
+        "slot": 0,
+        "symbol": "L2",
+        "reward": "wild",
+        "toSymbol": "W",
+        "positions": [
+            {
+                "reel": 0,
+                "row": 3
+            },
+            {
+                "reel": 1,
+                "row": 2
+            }
+        ]
+    },
+    "strikeOut": {
+        "type": "strikeOut",
+        "slot": 2,
+        "symbol": "M2",
+        "damage": 30,
+        "hp": 0
+    },
+    "freeSpinTrigger": {
+        "type": "freeSpinTrigger",
+        "totalFs": 10,
+        "feature": "season",
+        "startMult": 1,
+        "perKill": 1,
+        "source": "snail",
+        "positions": []
+    },
+    "updateGlobalMult": {
+        "type": "updateGlobalMult",
+        "globalMult": 1
+    },
+    "updateFreeSpin": {
+        "type": "updateFreeSpin",
+        "amount": 1,
+        "total": 10
+    },
+    "freeSpinEnd": {
+        "type": "freeSpinEnd",
+        "amount": 2170,
+        "winLevel": 1
+    },
+    "bossPrize": {
+        "type": "bossPrize",
+        "boss": "LION",
+        "slot": 4,
+        "damage": 70,
+        "stage": 1,
+        "prize": 80
+    },
+    "freeSpinRetrigger": {
+        "type": "freeSpinRetrigger",
+        "totalFs": 12,
+        "added": 2
+    },
+    "wincap": {
+        "type": "wincap",
+        "amount": 2500000
+    }
+}

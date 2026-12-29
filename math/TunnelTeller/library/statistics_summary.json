@@ -1,0 +1,396 @@
+{
+    "cost_mapping": {
+        "base": 1.0,
+        "buy_coin": 30.0,
+        "bonus": 80.0,
+        "bonus_plus": 250.0
+    },
+    "mode_fence_info": {
+        "base": {
+            "freegame": {
+                "hr": 200.0,
+                "rtp": 0.26355,
+                "av_win": 52.71
+            },
+            "basegame": {
+                "hr": 3.4,
+                "rtp": 0.69575,
+                "av_win": 2.37
+            }
+        },
+        "buy_coin": {
+            "freegame": {
+                "hr": 200.0,
+                "rtp": 0.01333,
+                "av_win": 79.98
+            },
+            "basegame": {}
+        },
+        "bonus": {
+            "freegame": {}
+        },
+        "bonus_plus": {
+            "freegame": {}
+        }
+    },
+    "hr_summary": {
+        "base": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "buy_coin": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus_plus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        }
+    },
+    "av_win_summary": {
+        "base": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "buy_coin": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus_plus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        }
+    },
+    "sim_count_summary": {
+        "base": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "buy_coin": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        },
+        "bonus_plus": {
+            "{'kind': '3', 'symbol': 'H1'}": 0,
+            "{'kind': '4', 'symbol': 'H1'}": 0,
+            "{'kind': '5', 'symbol': 'H1'}": 0,
+            "{'kind': '3', 'symbol': 'H2'}": 0,
+            "{'kind': '4', 'symbol': 'H2'}": 0,
+            "{'kind': '5', 'symbol': 'H2'}": 0,
+            "{'kind': '3', 'symbol': 'H3'}": 0,
+            "{'kind': '4', 'symbol': 'H3'}": 0,
+            "{'kind': '5', 'symbol': 'H3'}": 0,
+            "{'kind': '3', 'symbol': 'H4'}": 0,
+            "{'kind': '4', 'symbol': 'H4'}": 0,
+            "{'kind': '5', 'symbol': 'H4'}": 0,
+            "{'kind': '3', 'symbol': 'L1'}": 0,
+            "{'kind': '4', 'symbol': 'L1'}": 0,
+            "{'kind': '5', 'symbol': 'L1'}": 0,
+            "{'kind': '3', 'symbol': 'L2'}": 0,
+            "{'kind': '4', 'symbol': 'L2'}": 0,
+            "{'kind': '5', 'symbol': 'L2'}": 0,
+            "{'kind': '3', 'symbol': 'L3'}": 0,
+            "{'kind': '4', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'L3'}": 0,
+            "{'kind': '5', 'symbol': 'W'}": 0
+        }
+    },
+    "custom_hr_summary": {
+        "base": {
+            "{'symbol': 'scatter'}": 9.939826171084144,
+            "{'symbol': 'teller'}": 459.20442963474585,
+            "{'symbol': 'vault'}": 659.0805886237641
+        },
+        "buy_coin": {
+            "{'symbol': 'scatter'}": 2.5177726125528053,
+            "{'symbol': 'teller'}": 150.89251941546118,
+            "{'symbol': 'vault'}": 352.39492974528054
+        },
+        "bonus": {
+            "{'symbol': 'scatter'}": 1.0,
+            "{'symbol': 'teller'}": 37.00454327787062,
+            "{'symbol': 'vault'}": 129.70393795193695
+        },
+        "bonus_plus": {
+            "{'symbol': 'scatter'}": 1.0,
+            "{'symbol': 'teller'}": 5.9841331029736455,
+            "{'symbol': 'vault'}": 18.462677473009855
+        }
+    },
+    "custom_av_win_summary": {
+        "base": {
+            "{'symbol': 'scatter'}": 94.882558262536,
+            "{'symbol': 'teller'}": 102.98842937680503,
+            "{'symbol': 'vault'}": 107.10580312540513
+        },
+        "buy_coin": {
+            "{'symbol': 'scatter'}": 2891.4733726547097,
+            "{'symbol': 'teller'}": 2987.432994187409,
+            "{'symbol': 'vault'}": 2894.1223428885814
+        },
+        "bonus": {
+            "{'symbol': 'scatter'}": 7683.999999977358,
+            "{'symbol': 'teller'}": 6229.386778894619,
+            "{'symbol': 'vault'}": 8191.565512109806
+        },
+        "bonus_plus": {
+            "{'symbol': 'scatter'}": 24017.499999926502,
+            "{'symbol': 'teller'}": 25233.64293909463,
+            "{'symbol': 'vault'}": 21606.299254527377
+        }
+    },
+    "custom_sim_count_summary": {
+        "base": {
+            "{'symbol': 'scatter'}": 10100,
+            "{'symbol': 'teller'}": 210,
+            "{'symbol': 'vault'}": 153
+        },
+        "buy_coin": {
+            "{'symbol': 'scatter'}": 8020,
+            "{'symbol': 'teller'}": 135,
+            "{'symbol': 'vault'}": 52
+        },
+        "bonus": {
+            "{'symbol': 'scatter'}": 20000,
+            "{'symbol': 'teller'}": 540,
+            "{'symbol': 'vault'}": 154
+        },
+        "bonus_plus": {
+            "{'symbol': 'scatter'}": 20000,
+            "{'symbol': 'teller'}": 3342,
+            "{'symbol': 'vault'}": 1079
+        }
+    }
+}
