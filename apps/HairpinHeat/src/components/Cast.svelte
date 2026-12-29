@@ -72,7 +72,9 @@
 			const pFoot = dialTop - main.height * 0.004;
 			const room = pFoot - boardBottom - main.height * 0.012;
 			const pLeft = main.width * 0.12;
-			const pRight = main.width * 0.88;
+			// 12-29: the BUY BONUS sign stands right of him in the base game (mummyBarGeometry buySignBox): keep clear of it
+			const signLeft = barFootprint.signLeft > 0 ? (barFootprint.signLeft - 6 - main.x) / main.scale + main.width * main.anchor : Infinity;
+			const pRight = Math.min(main.width * 0.88, signLeft);
 			return {
 				show: dialTop > 0 && room * main.scale >= 100,
 				left: pLeft,

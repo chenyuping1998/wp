@@ -1,5 +1,6 @@
 import { Assets, type Spritesheet, type Texture } from 'pixi.js';
 import type { SkeletonData } from '../vendor/spine-core-4.3.13/index.js';
+import { castSpineOn } from './castSet';
 import { measureClip, readCastData, type CastRig } from './castSpine43';
 
 /**
@@ -51,17 +52,28 @@ export type CastLoaded = {
 	clips: Set<string>;
 	/** the rig's drawings by atlas frame name (CAST_PREFIX + attachment name) */
 	texture: (name: string) => Texture | undefined;
+	/** 12-26: true = this rig plays the big moves itself (castSet.ts), no drawn sheets */
+	spine: boolean;
 };
 
 type CastIndex = { figures: Partial<Record<CastWho, { rig: string; atlas: string; prefix: string; sha1?: string }>> };
-const INDEX_URL = new URL('../../assets/cast43/index.json', import.meta.url).href;
+const V25_INDEX = new URL('../../assets/cast43/index.json', import.meta.url).href;
+/** 12-26: the figures whose rig plays every move (castSet.ts) */
+const SPINE_INDEX = new URL('../../assets/castSpine/index.json', import.meta.url).href;
+const indexUrl = (who: CastWho) => (castSpineOn(who) ? SPINE_INDEX : V25_INDEX);
 
-let index: Promise<CastIndex> | null = null;
-const loadIndex = () =>
-	(index ??= fetch(INDEX_URL).then((response) => {
-		if (!response.ok) throw new Error(`Unable to load the cast index: ${response.status}`);
-		return response.json() as Promise<CastIndex>;
-	}));
+const indexes = new Map<string, Promise<CastIndex>>();
+const loadIndex = (url: string) => {
+	let pending = indexes.get(url);
+	if (!pending) {
+		pending = fetch(url).then((response) => {
+			if (!response.ok) throw new Error(`Unable to load the cast index: ${response.status}`);
+			return response.json() as Promise<CastIndex>;
+		});
+		indexes.set(url, pending);
+	}
+	return pending;
+};
 
 const loads = new Map<CastWho, Promise<CastLoaded | null>>();
 /**
@@ -71,12 +83,13 @@ const loads = new Map<CastWho, Promise<CastLoaded | null>>();
 export const loadCast = (who: CastWho) => {
 	let pending = loads.get(who);
 	if (!pending) {
-		pending = loadIndex().then(async (list) => {
+		const from = indexUrl(who);
+		pending = loadIndex(from).then(async (list) => {
 			const entry = list.figures[who];
 			if (!entry) return null;
 			if (entry.prefix !== CAST_PREFIX[who]) throw new Error(`Cast ${who}: atlas prefix ${entry.prefix} != ${CAST_PREFIX[who]}`);
-			const rigUrl = new URL(entry.rig, INDEX_URL).href;
-			const atlasUrl = new URL(entry.atlas, INDEX_URL).href;
+			const rigUrl = new URL(entry.rig, from).href;
+			const atlasUrl = new URL(entry.atlas, from).href;
 			const [rig, sheet] = await Promise.all([
 				fetch(rigUrl).then((response) => {
 					if (!response.ok) throw new Error(`Unable to load the ${who} cast rig: ${response.status}`);
@@ -86,6 +99,11 @@ export const loadCast = (who: CastWho) => {
 			]);
 			const data = readCastData(rig);
 			const clips = new Set(data.animations.map((a) => a.name));
+			const textures = sheet.textures as Record<string, Texture>;
+			const texture = (name: string) => textures[name];
+			// a 12-26 rig stands exactly where and as large as the figure's v25 rig: those numbers came with it
+			const place = rig.castPack.place;
+			if (place) return { who, rig, data, measure: { ...place }, clips, texture, spine: true };
 			const boxes = new Map([...clips].map((clip) => [clip, measureClip(data, clip)]));
 			const all = [...boxes.values()];
 			const travels = [...boxes.entries()].filter(([clip]) => clip !== 'enter').map(([, box]) => box);
@@ -101,8 +119,7 @@ export const loadCast = (who: CastWho) => {
 				away: Math.max(...placed.map(awayOf)),
 				top: Math.max(...all.map((b) => b.maxY)),
 			};
-			const textures = sheet.textures as Record<string, Texture>;
-			return { who, rig, data, measure, clips, texture: (name: string) => textures[name] };
+			return { who, rig, data, measure, clips, texture, spine: false };
 		});
 		loads.set(who, pending);
 	}
@@ -121,7 +138,7 @@ export const preloadCast = () => {
 	const one = (who: CastWho) =>
 		loadCast(who).catch(() => {
 			loads.delete(who);
-			index = null;
+			indexes.delete(indexUrl(who));
 			return null;
 		});
 	void one('driver').then(() => one('rival'));

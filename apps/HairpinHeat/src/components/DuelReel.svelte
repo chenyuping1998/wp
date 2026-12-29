@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import * as PIXI from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
 
@@ -10,6 +11,9 @@
 	import { reelCenterX, rowCenterY, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
 	import { DUEL_FPS, DUEL_REEL, DUEL_TIME, DUEL_FALL_HOLD, DUEL_CUT_FRAME, DUEL_PEOPLE, duelPeopleOn, duelDuration, type DuelWinner } from '../game/duelTimeline';
 	import { castBigSequence, castBigHolds, castBigDrawingAt, CAST_BIG_FPS } from '../game/castBigTimeline';
+	import { castSpineOn, SPINE_MOVES } from '../game/castSet';
+	import { CastFilm } from '../game/castFilm';
+	import { loadCast, type CastWho } from '../game/castRig43';
 	import { CAR_SHEET, CAR_STAGE, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
 	import {
 		createStage,
@@ -330,10 +334,15 @@
 	// ── 12-02 people (DUEL_PEOPLE) ───────────────────────────────────────────
 	const PEOPLE = duelPeopleOn();
 	const P = DUEL_PEOPLE;
+	// 12-26 (castSet.ts): each figure's own rig, drawn into one picture, instead of the drawn sheet; until it has loaded
+	// (it loads with the opening card) the still stands in
+	let gone = false;
+	const FILM_CLIP = SPINE_MOVES.big.low ?? SPINE_MOVES.big.high;
 	const panels = new PIXI.Graphics();
-	type Fig = { side: DuelWinner; frames: PIXI.Texture[]; lose: PIXI.Texture[]; seq: readonly number[]; holds: readonly number[]; shadow: PIXI.Sprite; body: PIXI.Sprite };
+	type Fig = { side: DuelWinner; who: CastWho; spine: boolean; film: CastFilm | null; frames: PIXI.Texture[]; lose: PIXI.Texture[]; seq: readonly number[]; holds: readonly number[]; shadow: PIXI.Sprite; body: PIXI.Sprite };
 	const makeFig = (side: DuelWinner, key: string, who: 'driver' | 'rival'): Fig => {
-		const frames = sheet(key);
+		const spine = castSpineOn(who);
+		const frames = spine ? [tex(who === 'driver' ? 'hhDriver' : 'hhRival')] : sheet(key);
 		const lose = sheet(who === 'driver' ? 'hhCastLoseDriver' : 'hhCastLoseRival');
 		const seq = castBigSequence(who, frames.length);
 		const holds = castBigHolds(who, frames.length);
@@ -342,14 +351,38 @@
 		shadow.alpha = 0.35;
 		const body = new PIXI.Sprite(frames[0] ?? PIXI.Texture.EMPTY);
 		shadow.visible = body.visible = false;
-		return { side, frames, lose, seq, holds, shadow, body };
+		return { side, who, spine, film: null, frames, lose, seq, holds, shadow, body };
 	};
 	const figTop = makeFig('top', 'hhCastBigDriver', 'driver');
 	const figBot = makeFig('bottom', 'hhCastBigRival', 'rival');
 	const figs = [figTop, figBot];
+	for (const f of figs) {
+		if (!PEOPLE || !f.spine) continue;
+		void loadCast(f.who).then(
+			(loaded) => {
+				const renderer = app.stateApp.pixiApplication?.renderer;
+				if (loaded?.spine && renderer && !gone) f.film = new CastFilm(f.who, loaded, renderer as PIXI.Renderer, `hh-duel-${f.who}`);
+			},
+			() => {},
+		);
+	}
+	onDestroy(() => {
+		gone = true;
+		for (const f of figs) {
+			if (!f.film) continue;
+			for (const s of [f.shadow, f.body]) s.texture = PIXI.Texture.EMPTY;
+			f.film.destroy();
+			f.film = null;
+		}
+	});
 	const peopleLayer = new PIXI.Container();
-	peopleLayer.addChild(panels, figTop.shadow, figTop.body, figBot.shadow, figBot.body);
-	peopleLayer.visible = PEOPLE;
+	// 12-26: the winner stands in front of the reel's gold frame (it used to cut across the waving arm and the cap);
+	// the loser stays behind it, because it leaves through the reel's edge
+	const figLayer = new PIXI.Container();
+	const [front, behind] = props.winner === 'top' ? [figTop, figBot] : [figBot, figTop];
+	peopleLayer.addChild(panels, behind.shadow, behind.body);
+	figLayer.addChild(front.shadow, front.body);
+	peopleLayer.visible = figLayer.visible = PEOPLE;
 	/** the winner's share of the reel after the decision (0 = its half, 1 = the whole reel) */
 	const winGrow = (t: number) => (t <= tDecide ? 0 : smooth(clamp01((t - tDecide - P.growDelay) / P.grow)));
 	/** the people layer's alpha: gone before the end so the WILD road reads under the plate */
@@ -367,13 +400,24 @@
 			drawing = step < f.seq.length ? f.seq[step] : (f.seq[0] ?? 0);
 		}
 		let texture = f.frames[drawing] ?? f.frames[0];
+		const live = f.film;
+		let rest = f.frames[0]?.height ?? texture?.height ?? 1;
+		if (live) {
+			// 12-26: the same beats on the rig: idle until the decision, then the cap / flag waved, whole, twice
+			const wave = live.seconds(FILM_CLIP);
+			const u = t - tDecide;
+			if (peopleAlpha(t) > 0.01 && (winner || u <= 0)) live.pose(winner && u > 0 ? FILM_CLIP : 'idle', winner && u > 0 ? (u >= wave ? u - wave : u) : Math.max(0, t));
+			texture = live.texture;
+			rest = live.rest;
+		}
 		// the loser's hand-drawn reaction from the decision (shock, then the sulk it holds while it leaves)
 		if (!winner && t > tDecide && f.lose.length > 1) {
 			const step = castBigDrawingAt(P.loseHolds, (t - tDecide) * CAST_BIG_FPS);
 			texture = f.lose[Math.min(f.lose.length - 1, 1 + step)] ?? texture;
+			if (f.spine) rest = f.lose[0].height;
 		}
 		if (!texture) return void (f.body.visible = f.shadow.visible = false);
-		const an = texture.defaultAnchor ?? { x: 0.5, y: 1 };
+		const an = live && texture === live.texture ? live.anchor : (texture.defaultAnchor ?? { x: 0.5, y: 1 });
 		const halfGround = (top ? RH / 2 : RH) - P.groundInset;
 		const halfH = (RH / 2) * P.halfHeight;
 		let h = halfH;
@@ -395,10 +439,11 @@
 		gy += (top ? -1 : 1) * (RH / 2) * (1 - e);
 		// tension from the start flash to the decision
 		if (t >= T.flash && t < tDecide) x += P.jitter * Math.sin(wall * 61 + (top ? 0 : 1.9));
-		const breathe = 1 + P.breathe.amp * Math.sin((wall * 2 * Math.PI) / P.breathe.period + (top ? 0 : 1.3));
+		// the rig breathes by itself
+		const breathe = live && texture === live.texture ? 1 : 1 + P.breathe.amp * Math.sin((wall * 2 * Math.PI) / P.breathe.period + (top ? 0 : 1.3));
 		// one scale for every drawing of the figure: the rest drawing's height is the figure's height (a raised
 		// arm makes a drawing taller; per-drawing heights would shrink the body whenever the arm goes up)
-		const k = h / (f.frames[0]?.height ?? texture.height);
+		const k = h / rest;
 		for (const s of [f.shadow, f.body]) {
 			s.texture = texture;
 			s.anchor.set(an.x, an.y);
@@ -435,7 +480,7 @@
 	stage.addChild(roadLayer, skidLayer, ...streaks.map((s) => s.s));
 	for (const car of cars) stage.addChild(car.shadow, car.edge, car.body);
 	// the two car plates over the frame lines and the white flashes: the numbers stay readable through the start
-	stage.addChild(smokeLayer, peopleLayer, plateWin.c, lines, flash, plateL.c, plateR.c);
+	stage.addChild(smokeLayer, peopleLayer, lines, figLayer, plateWin.c, flash, plateL.c, plateR.c);
 
 	// ── road travel: piecewise speed, integrated once, rescaled so it ends on the cell grid ─────────────
 	const roadV = (t: number) => {
@@ -636,7 +681,7 @@
 		if (PEOPLE) {
 			drawPanels(t, yTop, yBot);
 			for (const f of figs) placeFig(f, t, wall);
-			peopleLayer.alpha = peopleAlpha(t);
+			peopleLayer.alpha = figLayer.alpha = peopleAlpha(t);
 		}
 
 		// the cars

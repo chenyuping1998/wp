@@ -5,7 +5,9 @@
 	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
-	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
+	import { BOARD_DIMENSIONS } from '../game/constants';
+	import { reelRect } from '../game/featureStage';
+	import BoardContainer from './BoardContainer.svelte';
 	import FxBurst from './FxBurst.svelte';
 
 	// Entry reveal, played once when the loading screen hands over: a quick
@@ -37,16 +39,17 @@
 
 	const flashAlpha = $derived(t < 0.16 ? 0.45 * (1 - t / 0.16) : 0);
 
+	// 12-09: drawn in the board's own space (BoardContainer, reelRect: as the tease frames). The covers used the
+	// layout's already-scaled size inside the unscaled main container, so in portrait (board scale ~0.63) they came
+	// out ~1.6x too big, a reel to the left, and hung over the sky and the side figure for the first second.
 	const drawCovers = (g: PixiGraphics) => {
-		const board = context.stateGameDerived.boardLayout();
-		const left = board.x - board.width * 0.5;
-		const top = board.y - board.height * 0.5;
 		g.clear();
 		for (let column = 0; column < BOARD_DIMENSIONS.x; column++) {
 			const begin = FIRST_COLUMN_AT + column * COLUMN_DELAY;
 			const alpha = 0.9 * (1 - Math.min(1, Math.max(0, (t - begin) / COLUMN_FADE)));
 			if (alpha <= 0.01) continue;
-			g.rect(left + column * SYMBOL_SIZE, top, SYMBOL_SIZE, board.height);
+			const r = reelRect(column);
+			g.rect(r.x, r.y, r.width, r.height);
 			g.fill({ color: 0x0a1508, alpha: alpha });
 		}
 	};
@@ -54,7 +57,10 @@
 
 {#if t < T_TOTAL}
 	<MainContainer>
-		<Graphics draw={drawCovers} />
+		<!-- as Anticipations (Game.svelte: MainContainer > BoardContainer) -->
+		<BoardContainer>
+			<Graphics draw={drawCovers} />
+		</BoardContainer>
 		{#if t > 0.03}
 			<FxBurst
 				x={context.stateGameDerived.boardLayout().x}

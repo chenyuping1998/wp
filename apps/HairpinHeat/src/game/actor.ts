@@ -12,6 +12,9 @@ import { eventEmitter } from './eventEmitter';
 import config from './config';
 import { landActsRemainingMs } from './symbolFrameAct';
 
+/** the board as it stood when the round was asked for: what a refused bet goes back to (see onNewGameError) */
+let boardAtPress: ReturnType<typeof stateGameDerived.boardRaw> | undefined;
+
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
 	onResumeGameInactive: (betToResume) => {
@@ -30,6 +33,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		// win lines, and lit symbols, over a board that was already spinning.
 		// Reported as "lines appearing from nowhere before the reels stop".
 		stopWinLineReplay();
+		boardAtPress = stateGameDerived.boardRaw().map((reel) => reel.map((symbol) => ({ ...symbol })));
 		// Autoplay and Space-hold start the next round the moment the last one ends: let a Scatter, Wild or reel
 		// feature still in its drawn landing act show its last drawing first (symbolFrameAct.ts). A round the
 		// player starts with a press is never held back.
@@ -64,7 +68,9 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			isTurboBeforeAllOverride: forceNormalPreSpin ? false : undefined,
 		});
 	},
-	onNewGameError: () => stateGameDerived.enhancedBoard.settle(),
+	// The RGS refused the bet (loss limit, balance, session): the reels are already in their pre-spin. settle() without a
+	// board handed every reel an empty list, so the grid stayed bare until the next spin (self-check 12-27).
+	onNewGameError: () => stateGameDerived.enhancedBoard.settle(boardAtPress),
 	onPlayGame: async (bet) => {
 		await playBet(bet);
 	},

@@ -170,7 +170,42 @@ export const stateGame = $state({
  *             winSmall, as the lines are drawn); any board of 10x and more (setWin: the board number /
  *             first big-win level starts, race board or not); a free-game total of 10x and more
  */
-export type CastCue = 'idle' | 'enter' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig';
+/*
+ * 12-09 (Stone): hand-drawn moves for the driver / rival (castBigTimeline.ts CAST_DRAWN):
+ *   tease     a scatter tease starts: the figure reaches for its goggles (the trigger move's drawing 2) and
+ *             holds there, breathing, until the result
+ *   teaseMiss the tease came to nothing (no trigger / retrigger on the board): the hand comes back down
+ *   trigger   free games are won (freeSpinTrigger: the driver) or extended (freeSpinRetrigger: the rival):
+ *             the trigger move, carried on from the held goggles when a tease came first
+ *   winDrawn  instead of winSmall, for a base-game line win of 1x-10x with no car / duel on the board
+ *             (under 1x keeps the rig's nod: 94 % of small wins pay less than the bet) and for every
+ *             free-game line win under 10x (no losing rounds there)
+ */
+/*
+ * 12-14 (Stone 「轉輪時人物也要有蓄力動態像相撲猴」):
+ *   ready     every spin as the reels start (not the SLASH SPIN board): the figure drops into a crouch, leans in and
+ *             clenches the free hand (rig clips ready → ready_loop), held while the reels run; it counts as watching,
+ *             so watchEnd, a win or a tease takes the figure out of it through ready_end (stand up, fist opens)
+ */
+/*
+ * 12-16 (Stone 「程式小改、用現有圖」, fifth rejection "Poor animations"):
+ *   winShort  instead of winSmall, for a base-game line win under 1x with no car / duel on the board: the drawn fist
+ *             pump on shorter holds (castBigTimeline.ts WIN_SHORT_HOLDS) with the nod's sound; winSmall (the rig's nod)
+ *             is left for a figure without the drawn win
+ */
+export type CastCue =
+	| 'idle'
+	| 'enter'
+	| 'ready'
+	| 'watch'
+	| 'watchEnd'
+	| 'winSmall'
+	| 'winShort'
+	| 'winBig'
+	| 'tease'
+	| 'teaseMiss'
+	| 'trigger'
+	| 'winDrawn';
 
 // The reel housing fills 94% of the box height (BOARD_SIZES is 590 tall and
 // BoardFrame draws it at FRAME_SCALE 1.28 → 755 of 800), so a strip along the
@@ -478,7 +513,8 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 
 	// Side-character cues on demand (QA): a big win or a tease is a matter of
 	// luck in the stub, so each reaction could not be looked at deliberately.
-	//     __HM_CAST__('enter' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig')
+	//     __HM_CAST__('enter' | 'ready' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig'
+	//                 | 'tease' | 'teaseMiss' | 'trigger' | 'winDrawn' | 'winShort')   (12-09: the drawn win / trigger / tease hold; 12-16 short win)
 	(window as unknown as { __HM_CAST__: (kind: string) => void }).__HM_CAST__ = (kind) => {
 		stateGame.castReaction = { kind: kind as CastCue, seq: stateGame.castReaction.seq + 1 };
 	};

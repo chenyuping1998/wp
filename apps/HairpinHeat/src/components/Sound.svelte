@@ -4,7 +4,11 @@
 	export type EmitterEventSound =
 		| { type: 'soundMusic'; name: MusicName }
 		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean }
-		| { type: 'soundLoop'; name: SoundEffectName }
+		// `rate` (sfx_anticipation only): playbackRate of the tease bed as it starts (12-09 B2: a SUPER-chance reel revs higher)
+		| { type: 'soundLoop'; name: SoundEffectName; rate?: number }
+		// 12-09 B2: bend a RUNNING loop's playbackRate to `rate` (a short glide, no restart, volume untouched); no-op when
+		// the loop is not playing. Anticipations.svelte: the tease bed revs up for a SUPER-chance reel
+		| { type: 'soundLoopRetune'; name: SoundEffectName; rate: number; glide?: number }
 		| { type: 'soundStop'; name: SoundName }
 		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
 		| { type: 'soundFreeGameBell' }
@@ -90,7 +94,11 @@
 		// the drivers' Spine rig events (CastSpine): nod, pump, land
 		| 'cast_nod'
 		| 'cast_pump'
-		| 'cast_land';
+		| 'cast_land'
+		// 12-10: the tease that came to nothing / a car plate no line used (SPUTTER_SOUND), and TITLE CHASE one or
+		// two short as a free spin starts (SlashMeter NEAR_FULL.rev); both cut from the engine recordings
+		| 'tease_miss'
+		| 'meter_rev';
 </script>
 
 <script lang="ts">
@@ -177,6 +185,8 @@
 		cast_nod: 'hairpin_heat/sfx/cast_nod.wav',
 		cast_pump: 'hairpin_heat/sfx/cast_pump.wav',
 		cast_land: 'hairpin_heat/sfx/cast_land.wav',
+		tease_miss: 'hairpin_heat/sfx/tease_miss.wav',
+		meter_rev: 'hairpin_heat/sfx/meter_rev.wav',
 	};
 
 
@@ -497,6 +507,25 @@
 		playCnLoopElement(name, volumeScale, rate);
 	}
 
+	/** 12-09 B2: glide a running loop's rate (soundLoopRetune); volume and position untouched */
+	function retuneCnLoop(name: CnSfxName, rate: number, glide = 0.12) {
+		const running = sfxLoops[name];
+		if (running) {
+			const param = running.source.playbackRate;
+			const now = running.gain.context.currentTime;
+			try {
+				param.cancelScheduledValues(now);
+				param.setValueAtTime(param.value, now);
+				param.setTargetAtTime(rate, now, glide);
+			} catch {
+				param.value = rate;
+			}
+			return;
+		}
+		const audio = cnSfxAudio[name];
+		if (audio && audio.loop && !audio.paused) audio.playbackRate = rate;
+	}
+
 	function stopCnSfx(name: CnSfxName) {
 		const running = sfxLoops[name];
 		if (running) {
@@ -726,13 +755,13 @@
 				sound.players?.music.play({ name });
 			}
 		},
-		soundLoop: ({ name }) => {
+		soundLoop: ({ name, rate }) => {
 			if (name === 'sfx_bigwin_coinloop') {
 				playCnLoop('coin_shimmer', 0.8);
 			} else if (name === 'sfx_anticipation') {
 				// Anticipations: a teased reel starts spinning; soundStop sfx_anticipation (below) ends it when the
 				// last teased reel stops (or a quick-stop lands it), and soundScatterCounterClear after the spin
-				playCnLoop('reel_tension', 0.7, 1, 0.6);
+				playCnLoop('reel_tension', 0.7, rate ?? 1, 0.6);
 			} else {
 				sound.players?.loop.play({ name });
 			}
@@ -748,6 +777,9 @@
 			} else {
 				sound.players?.once.play({ name, forcePlay });
 			}
+		},
+		soundLoopRetune: ({ name, rate, glide }) => {
+			if (name === 'sfx_anticipation') retuneCnLoop('reel_tension', rate, glide);
 		},
 		soundCue: ({ name, volume, delay, rate }) => playCnSfx(name, volume ?? 1, rate ?? 1, delay ?? 0),
 		// SLASH SPIN has its own loop; the free-game loop comes back after the board

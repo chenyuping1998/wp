@@ -37,6 +37,7 @@
 	// a Storybook story that mounts a modal without the game would otherwise render
 	// every rule against an unset var and fall back to transparent.
 	import '../../game/palette';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 
 	type Props = {
 		version: Snippet;
@@ -194,7 +195,7 @@
 	   Bonus heading are — the shared panels' were left white. The indent
 	   balances the letter-spacing that trails the last glyph. */
 	:global(.pop-up-wrap .ui-modal-title-wrap) {
-		color: var(--capo-gold) !important;
+		color: var(--capo-wine) !important;
 		text-indent: 0.06em;
 	}
 
@@ -267,33 +268,23 @@
 	}
 
 	/* Button icon background (the rounded rectangle inside buttons) */
+	/* 12-06 (third review: Low quality assets): the painted option tile (hud_1206/option_tile.png), nine-sliced; no
+	   gradient, CSS border or glow */
 	:global(.rectangle) {
-		background: linear-gradient(
-			160deg,
-			rgba(var(--capo-ink-rgb), 0.95) 0%,
-			rgba(var(--capo-ink-deep-rgb), 0.98) 45%,
-			rgba(var(--capo-ink-rgb), 0.95) 100%
-		) !important;
-		border: 1px solid rgba(var(--capo-gold-rgb), 0.4) !important;
-		border-radius: 10px !important;
-		box-shadow:
-			0 2px 10px rgba(0, 0, 0, 0.45),
-			inset 0 1px 0 rgba(var(--capo-bone-rgb), 0.07) !important;
-		transition: all 0.2s ease !important;
+		background: none !important;
+		border: solid transparent !important;
+		border-width: var(--hh-opt-w) !important;
+		border-image: var(--hh-opt) var(--hh-opt-cut) fill / var(--hh-opt-w) stretch !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		transition: transform 0.12s ease !important;
 	}
 
 	:global(.button:hover .rectangle) {
-		border-color: rgba(var(--capo-gold-rgb), 0.7) !important;
-		box-shadow:
-			0 4px 18px rgba(var(--capo-gold-rgb), 0.28),
-			inset 0 1px 0 rgba(var(--capo-bone-rgb), 0.12) !important;
+		transform: translateY(-2px);
 	}
 
 	:global(.button:active .rectangle) {
-		border-color: rgba(var(--capo-gold-light-rgb), 0.85) !important;
-		box-shadow:
-			0 1px 6px rgba(var(--capo-gold-rgb), 0.35),
-			inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
 		transform: scale(0.97);
 	}
 
@@ -308,11 +299,7 @@
 	   selected look is keyed off it. Attribute + class outranks the plain class
 	   rule, !important against !important. */
 	:global(.rectangle[style*='white solid']) {
-		background: linear-gradient(180deg, var(--capo-wine) 0%, var(--capo-wine-deep) 100%) !important;
-		border: 2px solid var(--capo-gold) !important;
-		box-shadow:
-			0 0 14px rgba(var(--capo-gold-rgb), 0.4),
-			inset 0 1px 0 rgba(var(--capo-gold-light-rgb), 0.2) !important;
+		border-image-source: var(--hh-opt-on) !important;
 	}
 
 	/* Chip labels: the number face, line-height 1 so the line box is the em box
@@ -321,11 +308,12 @@
 		font-family: var(--hm-number-font) !important;
 		font-weight: 700;
 		line-height: 1;
-		color: var(--capo-bone);
+		color: var(--capo-ink);
 	}
 
+	/* the chosen option sits on the red tile: cream type */
 	:global(.base-button-content span.selected) {
-		color: var(--capo-gold-light) !important;
+		color: var(--capo-bone) !important;
 		text-shadow: none !important;
 	}
 
@@ -341,20 +329,26 @@
 
 	/* Auto Spin's ADVANCED box: an inline white 2px frame from the template. */
 	:global(.pop-up-wrap [style*='2px solid white']) {
-		border: 1px solid rgba(var(--capo-gold-rgb), 0.45) !important;
-		background: rgba(var(--capo-ink-deep-rgb), 0.5);
+		border: 2px solid var(--capo-ink) !important;
+		background: rgba(var(--capo-ink-rgb), 0.05);
 	}
 
 	/* The full-width action under a panel (START AUTOPLAY): the same wine plate,
 	   edge and title-face caps as the Bet menu's CONFIRM. */
+	/* the painted red pill (hud_1206/cta_btn.png; lit on hover) */
 	:global(.ui-modal-button-wrap .rectangle) {
-		background: linear-gradient(180deg, var(--capo-wine) 0%, var(--capo-wine-deep) 100%) !important;
-		border: 2px solid var(--capo-gold) !important;
+		border-width: var(--hh-btn-w) !important;
+		border-image: var(--hh-btn) var(--hh-btn-cut) fill / var(--hh-btn-w) stretch !important;
+	}
+
+	:global(.ui-modal-button-wrap .button:hover .rectangle) {
+		border-image-source: var(--hh-btn-lit) !important;
+		transform: none;
 	}
 
 	:global(.ui-modal-button-wrap .base-button-content span) {
 		font-family: var(--hm-title-font) !important;
-		color: var(--capo-gold-light);
+		color: var(--capo-bone);
 		letter-spacing: 0.16em;
 		/* letter-spacing trails the last glyph too; the indent balances it. */
 		text-indent: 0.16em;
@@ -369,44 +363,33 @@
 	:global(.close-button) {
 		position: relative !important;
 		font-size: 0 !important;
-		width: 2.5rem !important;
-		height: 2.5rem !important;
+		width: 2.75rem !important;
+		height: 2.75rem !important;
 		margin: 0.6rem !important;
 		padding: 0 !important;
+		border: 0 !important;
 		border-radius: 50% !important;
-		border: 2px solid rgba(var(--capo-gold-rgb), 0.75) !important;
-		background: radial-gradient(
-			circle at 50% 35%,
-			rgba(var(--capo-wine-rgb), 0.95) 0%,
-			rgba(var(--capo-ink-deep-rgb), 1) 78%
-		) !important;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
-		transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
-	}
-
-	:global(.close-button::before),
-	:global(.close-button::after) {
-		content: '';
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 46%;
-		height: 3px;
-		border-radius: 2px;
-		background: var(--capo-gold-light);
+		/* 12-06: the bar's painted round button with the drawn close icon (no CSS ring, gradient or glow) */
+		background: var(--hh-disc) center / contain no-repeat !important;
+		box-shadow: none !important;
+		filter: drop-shadow(0 3px 0 rgba(var(--capo-ink-deep-rgb), 0.3));
+		transition: transform 0.12s ease !important;
 	}
 
 	:global(.close-button::before) {
-		transform: translate(-50%, -50%) rotate(45deg);
+		content: '';
+		position: absolute;
+		inset: 24%;
+		background: var(--hh-ic-close) center / contain no-repeat;
 	}
 
 	:global(.close-button::after) {
-		transform: translate(-50%, -50%) rotate(-45deg);
+		content: none;
 	}
 
 	:global(.close-button:hover) {
-		border-color: var(--capo-gold-light) !important;
-		box-shadow: 0 0 14px rgba(var(--capo-gold-rgb), 0.55) !important;
+		background-image: var(--hh-disc-lit) !important;
+		transform: scale(1.06);
 	}
 
 	/* Modal backdrop — warm near-black. Was a jungle shade carried over from
@@ -429,19 +412,48 @@
 		padding: 0 !important;
 	}
 
+	/* 12-06 (third review: Low quality assets): every shared panel (Settings, Auto Spin, the buy confirm, messages) in
+	   the painted popup frame, cream paper, the palette turned for it (cream type → ink, gold accents → racing blue) */
 	:global(.ui-popup-standard-content-wrap) {
-		background: linear-gradient(
-			180deg,
-			rgba(var(--capo-ink-rgb), 0.97) 0%,
-			rgba(var(--capo-ink-deep-rgb), 0.98) 100%
-		) !important;
-		border: 1px solid rgba(var(--capo-gold-rgb), 0.3) !important;
-		border-radius: 14px !important;
-		padding: 1.5rem !important;
-		box-shadow:
-			0 12px 40px rgba(0, 0, 0, 0.75),
-			0 0 70px rgba(var(--capo-gold-light-rgb), 0.07),
-			inset 0 1px 0 rgba(var(--capo-bone-rgb), 0.06) !important;
+		--capo-bone: #1c1c22;
+		--capo-bone-rgb: 28, 28, 34;
+		--capo-gold: #24457d;
+		--capo-gold-rgb: 36, 69, 125;
+		--capo-gold-light: #24457d;
+		--capo-gold-light-rgb: 36, 69, 125;
+		background: none !important;
+		border: solid transparent !important;
+		border-width: var(--hh-frame-w) !important;
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / var(--hh-frame-w) stretch !important;
+		border-radius: 0 !important;
+		padding: 0.6rem 1rem 1rem !important;
+		/* 12-07 phone memory (house-rules G10): box-shadow, not a filter layer, under the panel */
+		box-shadow: 0 8px 0 rgba(var(--capo-ink-deep-rgb), 0.35) !important;
+		color: var(--capo-ink) !important;
+	}
+
+	/* 12-07: phones and short windows: the thinner frame, tiles and pill (htmlKit KIT_SCALE_S); at 0.3 the frame took
+	   67 px of a 225 px pop-out S and the buy confirm lost its text under CONFIRM */
+	@media (max-width: 500px), (max-height: 500px) {
+		:global(.ui-popup-standard-content-wrap) {
+			border-width: var(--hh-frame-w-s) !important;
+			border-image-width: var(--hh-frame-w-s) !important;
+			padding: 0.3rem 0.6rem 0.5rem !important;
+		}
+		:global(.rectangle) {
+			border-width: var(--hh-opt-w-s) !important;
+			border-image-width: var(--hh-opt-w-s) !important;
+		}
+		:global(.ui-modal-button-wrap .rectangle) {
+			border-width: var(--hh-btn-w-s) !important;
+			border-image-width: var(--hh-btn-w-s) !important;
+		}
+	}
+
+	/* the turned palette's selected / button type stays cream on the red tiles */
+	:global(.ui-popup-standard-content-wrap .base-button-content span.selected),
+	:global(.ui-popup-standard-content-wrap .ui-modal-button-wrap .base-button-content span) {
+		color: #f4ead2 !important;
 	}
 
 	/* Buy Bonus cards (components-ui-html/BonusCard.svelte → .bonus-card-wrap):
@@ -519,11 +531,11 @@
 		border-radius: 3px;
 	}
 	:global(::-webkit-scrollbar-thumb) {
-		background: linear-gradient(180deg, rgba(var(--capo-gold-rgb), 0.55), rgba(var(--capo-gold-dark-rgb), 0.5));
+		background: var(--capo-wine);
 		border-radius: 3px;
 	}
 	:global(::-webkit-scrollbar-thumb:hover) {
-		background: linear-gradient(180deg, rgba(var(--capo-gold-rgb), 0.75), rgba(var(--capo-gold-dark-rgb), 0.7));
+		background: var(--capo-wine-deep);
 	}
 
 	/* Toggle / checkbox / select inputs in modals */
@@ -532,18 +544,18 @@
 		/* accent-color is what paints a range slider's filled track and thumb. It
 		   was never set, so the Settings volume sliders rendered in the browser's
 		   default blue — the one bright blue in a game with no blue in it. */
-		accent-color: var(--capo-gold) !important;
-		background: rgba(var(--capo-ink-rgb), 0.85) !important;
-		border: 1px solid rgba(var(--capo-gold-rgb), 0.3) !important;
+		accent-color: var(--capo-wine) !important;
+		background: rgba(var(--capo-ink-rgb), 0.06) !important;
+		border: 2px solid var(--capo-ink) !important;
 		border-radius: 6px !important;
-		color: var(--capo-bone) !important;
+		color: var(--capo-ink) !important;
 		transition: border-color 0.2s ease !important;
 	}
 
 	:global(.pop-up-wrap input:focus),
 	:global(.pop-up-wrap select:focus) {
-		border-color: rgba(var(--capo-gold-rgb), 0.6) !important;
+		border-color: var(--capo-wine) !important;
 		outline: none !important;
-		box-shadow: 0 0 8px rgba(var(--capo-gold-rgb), 0.28) !important;
+		box-shadow: none !important;
 	}
 </style>

@@ -1,0 +1,14 @@
+{
+  "static/assets/castSpine/driver/cast.json": {
+    "mesh": [
+      {"parent": ["sleeve_across"], "child": ["forearm_across", "forearm_curl"], "why": "袖子和前臂都是帶權重的網格，手肘是跟著彎的（12-26 手臂重做，Stone「可以」）；每個彎度由 check_swap_pose.py 實際量"}
+    ]
+  },
+  "static/assets/castSpine/rival/cast.json": {
+    "mesh": [
+      {"parent": ["sleeve_clap"], "child": ["forearm_clap"], "why": "袖子和前臂都是帶權重的網格，手肘是跟著彎的（12-27 Stone「可以」）；每個彎度由 check_swap_pose.py 實際量"},
+      {"parent": ["sleeve_curl"], "child": ["forearm_curl"], "why": "同上"},
+      {"parent": ["forearm_r_clap"], "child": ["sleeve_r_clap"], "why": "同上（右手拍手；圖槽名稱上下對調，兩片都是網格）"}
+    ]
+  }
+}

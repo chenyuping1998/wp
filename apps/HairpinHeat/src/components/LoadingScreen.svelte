@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { GAME_FONT, GAME_FONT_WEIGHT, BODY_FONT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT, TITLE_FONT, TITLE_FONT_WEIGHT } from '../game/fonts';
-	import { Container, Graphics, Text, Sprite } from 'pixi-svelte';
+	import { Container, Text, Sprite } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 	import { onMount } from 'svelte';
@@ -13,6 +13,7 @@
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
 	import NineSlice from './NineSlice.svelte';
+	import { meterGeom, socketFill, SOCKET_INDICES } from '../game/meterArt';
 
 	type Props = {
 		onloaded: () => void;
@@ -70,14 +71,19 @@
 	// The tip hangs from a fixed top under the bar (and under the LOADING n% line while that
 	// is up). It used to be centred on that line, so a tip that wraps to three lines (the
 	// 1123E STRAIGHT DASH tip in de at 390x844) grew upward across the progress bar.
-	const tipY = $derived(context.stateApp.loaded ? 16 : 46);
+	// 12-11 (preflight A21): the bar is the EXTRA LAP meter's painted holder (game/meterArt.ts), a socket per 10 %,
+	// taller than the old 10 px drawn channel, so the LOADING line and the tips hang from its bottom edge
+	const holderW = $derived(barWidth * 0.86);
+	const meter = $derived(meterGeom(-holderW / 2, 0, holderW));
+	const holderTop = $derived(-meter.h / 2);
+	const tipY = $derived(meter.h / 2 + (context.stateApp.loaded ? 12 : 40));
 	let subtitleWidth = $state(0);
 	const plate = $derived.by(() => {
 		const padX = portrait ? 36 : 30;
 		const width = Math.min(layout.width * 0.96, Math.max(barWidth, tipWrap, subtitleWidth) + padX * 2);
 		const top = plateTop;
 		const tipTop = barY + tipY;
-		const bottom = Math.max(barY + 44, tipTop + Math.max(tipHeight, tipSize * 2.6)) + PAD_Y;
+		const bottom = Math.max(barY + meter.h / 2 + 34, tipTop + Math.max(tipHeight, tipSize * 2.6)) + PAD_Y;
 		return { x: layout.width * 0.5 - width / 2, y: top, width, height: bottom - top };
 	});
 	// panel.png 1318x607: frame corners within 120 texture px; drawn at a scale
@@ -152,35 +158,26 @@
 		/>
 
 		<Container x={layout.width * 0.5} y={barY}>
-			<!--
-				The bar in the plates' own inks: an ink channel with an old-gold
-				fill and a paler head. Drawn rather than tinted from art so it is
-				correct at any width.
-			-->
-			<Graphics
-				draw={(g) => {
-					const w = barWidth;
-					const h = 10;
-					g.clear();
-					g.roundRect(-w / 2, -h / 2, w, h, h / 2);
-					g.fill({ color: 0x3b2a1e, alpha: 0.95 });
-					g.stroke({ width: 2, color: 0x2a1d14, alpha: 0.9 });
-					const fill = (w - 6) * (animatedProgress / 100);
-					if (fill > 2) {
-						g.roundRect(-w / 2 + 3, -h / 2 + 3, fill, h - 6, (h - 6) / 2);
-						g.fill({ color: 0xd19b3e, alpha: 0.95 });
-						// the leading 40% is paler, so the bar has a direction
-						const head = Math.min(fill, fill * 0.4);
-						g.roundRect(-w / 2 + 3 + fill - head, -h / 2 + 3, head, h - 6, (h - 6) / 2);
-						g.fill({ color: 0xf0d58a, alpha: 0.9 });
-					}
-				}}
-			/>
+			<!-- the progress bar: hud/meter_holder.png with its ten pips (the EXTRA LAP meter's art), each socket's lit pip
+			     fading in over its 10 % — painted parts, not a drawn channel (house-rules D8, preflight A21) -->
+			<Sprite key="bbMeterHolder" x={-holderW / 2} y={holderTop} width={holderW} height={meter.h} />
+			{#each SOCKET_INDICES as i (i)}
+				<Sprite key="bbMeterPipUnlit" anchor={0.5} x={meter.pipX(i)} y={holderTop + meter.pipY} width={meter.pipW} height={meter.pipH} />
+				<Sprite
+					key="bbMeterPipLit"
+					anchor={0.5}
+					x={meter.pipX(i)}
+					y={holderTop + meter.pipY}
+					width={meter.pipW}
+					height={meter.pipH}
+					alpha={socketFill(i, animatedProgress)}
+				/>
+			{/each}
 
 			{#if !context.stateApp.loaded}
 				<Text
 					anchor={0.5}
-					y={30}
+					y={meter.h / 2 + 18}
 					text={canvasLine(gameText('loadProgress', { pct: Math.round(animatedProgress) }))}
 					style={{
 						fontFamily: BODY_FONT,

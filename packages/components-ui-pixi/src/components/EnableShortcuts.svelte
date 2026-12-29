@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateModal, stateSound } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateModal, stateReplay, stateSound } from 'state-shared';
 
 	import { getContext } from '../context';
 	import { markBetChanged, platformUx } from '../platformUx.svelte';
@@ -75,13 +75,22 @@
 		if (now - lastTriggerAt < ux.keybindThrottleMs) return;
 
 		const isIdle = context.stateXstateDerived.isIdle();
+		// Keys that change what the next round costs, or open a way to place one,
+		// only act on the bare board. Static Shift self-check 2026-12-17:
+		//   [222] with the buy confirm open, Shift+↑ doubled the stake behind the
+		//         dialog and CONFIRM sent a buy the balance could not cover;
+		//   [171] after a replay, Shift+B / Shift+A still opened the buy menu and
+		//         autoplay ("all betting controls are hidden or disabled").
+		// Rules, pay table, turbo, sound and stopping autoplay stay live.
+		const panelOpen = stateModal.modal != null;
+		const betKeysLive = isIdle && !panelOpen && !stateReplay.enabled;
 		const key = event.key.toLowerCase();
 		let handled = true;
 
 		switch (key) {
 			case 't':
 				// Two states here, not Hacksaw's three — there is no Super Turbo.
-				stateBetDerived.updateIsTurbo(!stateBet.isTurbo, { persistent: true });
+				if (!stateConfig.jurisdiction.disabledTurbo) stateBetDerived.updateIsTurbo(!stateBet.isTurbo, { persistent: true });
 				break;
 			case 's':
 				stateSound.volumeValueMaster = stateSound.volumeValueMaster === 0 ? 50 : 0;
@@ -91,7 +100,7 @@
 				// Hacksaw's `#StopAutoplayBtn` skips the `_uiEnabled` check for the
 				// same reason: a player wanting to stop must never be told to wait.
 				if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
-				else if (isIdle) stateModal.modal = { name: 'autoSpin' };
+				else if (betKeysLive) stateModal.modal = { name: 'autoSpin' };
 				break;
 			case 'i':
 			case 'g':
@@ -106,8 +115,10 @@
 				// covers Hacksaw's separate "not during a free game" guard here: the
 				// state machine is not idle for the length of a feature, which is
 				// exactly the rule ButtonBuyBonus already uses to disable itself.
-				if (!isIdle) break;
-				stateModal.modal = stateModal.modal?.name === 'buyBonus' ? null : { name: 'buyBonus' };
+				// Shift+B on the open buy menu still closes it.
+				if (stateModal.modal?.name === 'buyBonus') stateModal.modal = null;
+				// nor where the region switches buying off: the bar's button is disabled there
+				else if (betKeysLive && !stateConfig.jurisdiction.disabledBuyFeature) stateModal.modal = { name: 'buyBonus' };
 				break;
 			case 'arrowup':
 				// A held key auto-repeats; the stake may only move one step per
@@ -116,12 +127,12 @@
 				if (event.repeat) break;
 				// never under an open dialog: a buy confirm shows its total from the
 				// live stake, so stepping it there changed what CONFIRM would buy
-				// (Engine [222], Wild Alchemy self-check 2026-11-12)
-				if (isIdle && stateModal.modal === null) stepBet(1);
+				// (Engine [222], Wild Alchemy self-check 2026-11-12); nor in a replay
+				if (betKeysLive) stepBet(1);
 				break;
 			case 'arrowdown':
 				if (event.repeat) break;
-				if (isIdle && stateModal.modal === null) stepBet(-1);
+				if (betKeysLive) stepBet(-1);
 				break;
 			default:
 				handled = false;

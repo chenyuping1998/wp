@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { stateUrlDerived } from 'state-shared';
+	import { stateModal, stateUrlDerived } from 'state-shared';
 	import { stateLayout } from '../../game/stateLayout';
 	import { stateApp } from '../../game/stateApp';
 	import { loadCast } from '../../game/castRig43';
@@ -10,10 +10,12 @@
 	import config from '../../game/config';
 	import assets from '../../game/assets';
 	import { FEATURE_NAMES, featureTextVars } from '../../game/featureRules';
+	import { twoLines } from '../../game/twoLines';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText } from '../../game/i18nText';
 	import { numberIn, rulesLang } from '../../game/rulesCommon';
 	import { gameRulesText } from '../../game/rulesText';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 
 	// The opening card: studio mark, game name, volatility, the four things the
 	// game does, and the tap that starts it. Art through the asset registry
@@ -24,11 +26,12 @@
 	type Props = { onclose?: () => void };
 	const props: Props = $props();
 
-	const T = getSocialTerms();
+	// $derived: this card is drawn before authenticate answers, and only then is a social region known (A26)
+	const T = $derived(getSocialTerms());
 	// The card follows ?lang= (game/i18nText.ts, 16 locales). Social play keeps
 	// the English below, which is worded through socialTerms.
-	const social = stateUrlDerived.social();
-	const lang = rulesLang();
+	const social = $derived(stateUrlDerived.social());
+	const lang = $derived(rulesLang());
 	const tx = (key: Parameters<typeof gameText>[0], en: string, vars?: Record<string, string | number>) =>
 		social ? en : gameText(key, vars);
 
@@ -36,9 +39,9 @@
 	const src = (key: string) => (assets as unknown as Registry)[key]?.src ?? '';
 
 	// grouped the player's way (20.000 in de); Latin digits, no Lingui needed
-	const maxWin = lang === 'en' ? config.betModes.base.max_win.toLocaleString('en-US') : numberIn(lang, config.betModes.base.max_win);
+	const maxWin = $derived(lang === 'en' ? config.betModes.base.max_win.toLocaleString('en-US') : numberIn(lang, config.betModes.base.max_win));
 	const lineCount = Object.keys(config.paylines).length;
-	const V = featureTextVars(lang);
+	const V = $derived(featureTextVars(lang));
 	const cost = (key: keyof typeof config.betModes) => config.betModes[key].cost;
 
 	// Five of five (Stone 2026-11-24). A judgement, not a computed figure: the source
@@ -48,14 +51,14 @@
 	const VOLATILITY_MAX = 5;
 
 	// Panel texts are the rules' own short lines (game/rulesText.ts, 16 languages; English in social play).
-	const G = gameRulesText(lang, T, social);
+	const G = $derived(gameRulesText(lang, T, social));
 	// The buy control's name in the player's language (i18nText `introBuyTitle`; social play reads English).
 	// Not from rulesCommon's commonText: that table calls the shared catalogue, which is not active yet
 	// when this card is first drawn (it threw and left a black screen in every language but English).
-	const buyName = tx('introBuyTitle', T.buyBonusName.toUpperCase());
+	const buyName = $derived(tx('introBuyTitle', T.buyBonusName.toUpperCase()));
 	type Icon = { key: string; size?: 'sm' | 'lg' };
 	type Panel = { icons: Icon[]; arrow?: boolean; plate?: string; title: string; body: string };
-	const panels: Panel[] = [
+	const panels: Panel[] = $derived([
 		{
 			icons: [{ key: 'hhCarRest', size: 'lg' }],
 			title: FEATURE_NAMES.car,
@@ -88,7 +91,7 @@
 				.map(([name, key]) => `${name} ${cost(key)}×`.replace(/ /g, '\u00a0'))
 				.join(' · '),
 		},
-	];
+	]);
 
 	// ── the backdrop behind the card: the base-game scene plate ──────────────
 	type Layer = { key?: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; motion?: { type?: string; period?: number; amp?: number; phase?: number; dist?: number } };
@@ -122,6 +125,18 @@
 	// height is kept clear below the stage — the card's bottom padding grows by it
 	// and the fit leaves it out. Landscape keeps the mark beside the centred stage.
 	let studioReserve = $state(0);
+	// Landscape Pop-out S (400x225, self-check 12-10): the centred TAP TO CONTINUE strip reaches the bottom-left
+	// corner and covered the end of SILVERSTARS STUDIO. When the mark would touch the strip only the words step
+	// aside (visibility, so the mark keeps its width and the test does not flip back); the star stays.
+	let foot = $state<HTMLElement>();
+	let studioWordless = $state(false);
+	const checkStudio = () =>
+		requestAnimationFrame(() => {
+			if (portrait || !studio || !foot) return (studioWordless = false);
+			const s = studio.getBoundingClientRect();
+			const f = foot.getBoundingClientRect();
+			studioWordless = s.right > f.left - 6 && f.bottom > s.top - 30;
+		});
 	const measure = () => {
 		portrait = window.innerHeight > window.innerWidth;
 		compact = !portrait && window.innerHeight < COMPACT_H;
@@ -138,6 +153,7 @@
 		// 1.13x at 1920: the card row is already 55 % wide at 1x)
 		const up = !portrait && !compact ? Math.min(1.5, (window.innerWidth * 0.82) / w) : 1;
 		fit = Math.min(Math.max(1, up), (window.innerHeight - padY) / h, (window.innerWidth * 0.98) / w);
+		checkStudio();
 	};
 	$effect(() => {
 		if (!stage) return;
@@ -151,19 +167,33 @@
 		};
 	});
 
-	// This card is the ONLY opening screen. The pixi loading screen still runs
-	// underneath it — it is what actually loads the assets — but the tap is
-	// refused until loading has finished. After the timeout the tap is allowed
-	// through regardless (a failed authenticate must not leave a card that
-	// cannot be dismissed); whatever is behind it can then show its own error.
-	const LOAD_TIMEOUT_MS = 12_000;
-	let timedOut = $state(false);
+	// This card is the ONLY opening screen. The pixi loading screen still runs underneath it (it is what actually loads
+	// the assets) but the tap is refused until loading has finished: the board does not exist before that. Until 12-25
+	// the tap was let through after 12 s whatever had arrived, and a first visit on a slow line looked at a black screen
+	// (Tan Lines v12-v13 on the platform; v25 here: about 20 s of black at 1.2 MB/s). When nothing at all arrives for
+	// STALL_MS (a dead line) the card says so and offers to load again; if the line comes back the notice goes and the
+	// loading runs on. A sign-in that fails reports itself; any such notice lies over this card (z-index below).
+	const STALL_MS = 20_000;
 	// The tap also waits for the driver (side figure, ~0.9 MB). Stone 2026-12-02 「有時候開場進去後人物會很慢
 	//才出來」: the board came up 2.0 s in and the driver 5.6 s (20 Mbit/s, tapped as soon as the card allowed,
 	// qa/1202-cast-late) — his atlas was still downloading under the audio and the rest. A failed load
-	// does not hold the card (CastSpine reports it); the timeout still lets the tap through.
+	// does not hold the card (CastSpine reports it).
 	let castReady = $state(false);
-	const ready = $derived((stateApp.loaded && castReady) || timedOut);
+	const ready = $derived(stateApp.loaded && castReady);
+	const pct = $derived(stateApp.assetsTotal ? Math.min(99, Math.floor((stateApp.assetsDone / stateApp.assetsTotal) * 100)) : 0);
+	let told = false;
+	$effect(() => {
+		void stateApp.assetsDone;
+		if (told) untrack(() => stateModal.modal?.name === 'error' && (stateModal.modal = null));
+		told = false;
+		if (!stateApp.assetsTotal || ready) return;
+		const bail = setTimeout(() => {
+			if (stateModal.modal) return;
+			told = true;
+			stateModal.modal = { name: 'error', error: new Error('the pictures stopped arriving. Check your connection and reload the page.') };
+		}, STALL_MS);
+		return () => clearTimeout(bail);
+	});
 
 	const dismiss = () => {
 		show = false;
@@ -171,7 +201,7 @@
 	};
 
 	const close = () => {
-		if (!show || !ready) return;
+		if (!show || !ready || stateModal.modal?.name === 'error') return;
 		// This tap hands the player straight to the board: it is also the user
 		// gesture the audio autoplay policy needs, and the assets are in.
 		stateLayout.showLoadingScreen = false;
@@ -202,11 +232,7 @@
 			() => (castReady = true),
 		);
 		const id = setTimeout(() => (armed = true), 420);
-		const bail = setTimeout(() => (timedOut = true), LOAD_TIMEOUT_MS);
-		return () => {
-			clearTimeout(id);
-			clearTimeout(bail);
-		};
+		return () => clearTimeout(id);
 	});
 </script>
 
@@ -217,7 +243,7 @@
 	<div
 		class="wa-intro"
 		class:armed
-		style:z-index={zIndex.modal + 20}
+		style:z-index={stateModal.modal?.name === 'error' ? zIndex.modal - 1 : zIndex.modal + 20}
 		style:padding-bottom={studioReserve ? `${studioReserve}px` : undefined}
 		onclick={() => armed && ready && close()}
 		transition:fade={{ duration: 320 }}
@@ -273,6 +299,7 @@
 			<div class="wa-panels">
 				{#each panels as panel, i (i)}
 					<section class="wa-panel" style:--delay={`${i * 90}ms`}>
+						<span class="wa-band" aria-hidden="true"></span>
 						<div class="wa-panel-icons">
 							{#each panel.icons as icon, k (k)}
 								{#if panel.arrow && k > 0}
@@ -283,8 +310,8 @@
 								<img class={`wa-icon ${icon.size ?? ''}`} src={src(icon.key)} alt="" aria-hidden="true" />
 							{/each}
 							{#if panel.plate}
-								<!-- the bar's own Buy sign (hud/buy_plate.png) in miniature, ink on its paper -->
-								<span class="wa-buy-plate" style:background-image={`url("${src('bbUiBuy')}")`}><span>{panel.plate}</span></span>
+								<!-- the bar's own BUY BONUS plate (hud_1206/buy_btn.png: the racing car) in miniature, its name in ink on the ribbon -->
+								<span class="wa-buy-plate"><span>{#each twoLines(panel.plate) as line, i (i)}{#if i}<br />{/if}{line}{/each}</span></span>
 							{/if}
 						</div>
 						<div class="wa-panel-text">
@@ -301,18 +328,18 @@
 				live from the maths config. The line count and the cap sit on their own
 				parchment strip — numbers never sit on the illustration.
 			-->
-			<div class="wa-foot">
+			<div class="wa-foot" bind:this={foot}>
 				<p class="wa-stats" dir="auto">
 					{tx('introPaylines', `${lineCount} ${T.paylinesUpper}`, { lines: lineCount })} &nbsp;/&nbsp; {tx('introMaxWin', `MAX WIN ${maxWin}×`, { max: maxWin })}
 				</p>
 				<p class="wa-cta" class:waiting={!ready} dir="auto">
-					{ready ? tx('introTap', 'TAP TO CONTINUE') : tx('introLoading', 'LOADING…')}
+					{ready ? tx('introTap', 'TAP TO CONTINUE') : pct ? tx('loadProgress', `LOADING ${pct}%`, { pct }) : tx('introLoading', 'LOADING…')}
 				</p>
 			</div>
 		</div>
 
 		<!-- The studio mark. It stays while the platform splash goes. -->
-		<div class="wa-studio" bind:this={studio}>
+		<div class="wa-studio" class:wordless={studioWordless} bind:this={studio}>
 			<svg class="wa-studio-star" viewBox="0 0 100 100" role="img" aria-label="Silverstars 777">
 				<polygon
 					points="50,7 61,38 94,38 67,57 77,89 50,70 23,89 33,57 6,38 39,38"
@@ -593,20 +620,19 @@
 		gap: 0.45rem;
 	}
 
-	/* The feature cards: cream paper (--capo-bone) with the old-gold rule and ink
-	   edge of the HUD panels (hud/panel.png). */
+	/* The feature cards: the painted race-programme card (hud_1206/feature_card.png, nine-sliced; 12-06, third review
+	   "Low quality assets": no CSS border, outline or radius), its checker band across the top. */
 	.wa-panel {
 		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.35rem;
-		padding: 0.35rem 0.4rem 0.45rem;
+		padding: 0 0.4rem 0.45rem;
 		box-sizing: border-box;
-		border: 3px solid var(--capo-gold);
-		outline: 2px solid var(--capo-ink);
-		border-radius: 10px;
-		background: var(--capo-bone);
+		border: solid transparent;
+		border-width: var(--hh-card-w);
+		border-image: var(--hh-card) var(--hh-card-cut) fill / var(--hh-card-w) stretch;
 		color: var(--capo-ink);
 		text-align: center;
 		filter: drop-shadow(0 5px 10px rgba(var(--capo-ink-deep-rgb), 0.28));
@@ -621,7 +647,27 @@
 		gap: 0.55rem;
 		padding: 0.15rem 0.3rem;
 		border-width: 12px;
+		border-image-width: 12px;
 		text-align: start;
+	}
+
+	/* the programme's checker band, as painted (stretched to the card's inner width, square kept) */
+	.wa-band {
+		display: block;
+		align-self: stretch;
+		aspect-ratio: 774 / 88;
+		margin: -6px -0.4rem 0;
+		background: var(--hh-card-band) center / 100% 100% no-repeat;
+	}
+
+	/* portrait cards are short rows: a thin band along the top edge only */
+	.wa-stage.portrait .wa-band {
+		grid-column: 1 / -1;
+		aspect-ratio: auto;
+		height: 0.55rem;
+		margin: -0.15rem -0.3rem 0;
+		background-size: auto 100%;
+		background-repeat: repeat-x;
 	}
 
 	.wa-panel-icons {
@@ -688,15 +734,15 @@
 		stroke-linejoin: round;
 	}
 
-	/* the bar's own Buy plate in miniature, its label set in ink on it */
+	/* the bar's own BUY BONUS sign in miniature (hud_1206/buy_btn.png, 12-07 upright), BUY / BONUS in ink on its plaque */
 	.wa-buy-plate {
 		position: relative;
 		display: block;
-		width: 4.6rem;
-		aspect-ratio: 789 / 862;
-		background: center / 100% 100% no-repeat;
+		width: 4.4rem;
+		aspect-ratio: var(--hh-buy-aspect, 642 / 839);
+		background: var(--hh-buy) center / 100% 100% no-repeat;
 		font-family: var(--hm-title-font, var(--gb-display-font, sans-serif));
-		font-size: 0.62rem;
+		font-size: 0.74rem;
 		font-weight: 800;
 		line-height: 1.05;
 		letter-spacing: 0.03em;
@@ -704,22 +750,23 @@
 		text-transform: uppercase;
 		color: var(--capo-ink);
 
-		/* the sign's paper: 14-83 % across, 30-85 % down */
+		/* the empty plaque (slices.json buy_btn.label, in --hh-buy-label-*) */
 		span {
 			position: absolute;
-			left: 14%;
-			right: 17%;
-			top: 30%;
-			bottom: 15%;
+			left: calc(var(--hh-buy-label-x) - var(--hh-buy-label-w) / 2);
+			width: var(--hh-buy-label-w);
+			top: calc(var(--hh-buy-label-y) - var(--hh-buy-label-h) / 2);
+			height: var(--hh-buy-label-h);
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			white-space: nowrap;
 		}
 	}
 
 	.wa-stage.portrait .wa-buy-plate {
-		width: 3.4rem;
-		font-size: 0.48rem;
+		width: 3.3rem;
+		font-size: 0.56rem;
 	}
 
 	.wa-panel-text {
@@ -755,16 +802,16 @@
 		line-height: 1.35;
 	}
 
+	/* the lines / max win / TAP TO CONTINUE strip in the painted popup frame (at half its panel rail) */
 	.wa-foot {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.2rem;
-		padding: 0.15rem 1.2rem;
-		border: 3px solid var(--capo-gold);
-		outline: 2px solid var(--capo-ink);
-		border-radius: 10px;
-		background: var(--capo-bone);
+		padding: 0 1rem;
+		border: solid transparent;
+		border-width: 18px 16px 16px 16px;
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / 18px 16px 16px 16px stretch;
 		color: var(--capo-ink);
 		filter: drop-shadow(0 4px 8px rgba(var(--capo-ink-deep-rgb), 0.25));
 		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both 0.36s;
@@ -809,6 +856,10 @@
 		font-size: clamp(0.55rem, 1vw, 0.7rem);
 		font-weight: 700;
 		letter-spacing: 0.14em;
+	}
+
+	.wa-studio.wordless span {
+		visibility: hidden;
 	}
 
 	.wa-studio-star {

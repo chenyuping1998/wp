@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Popup } from 'components-shared';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
@@ -344,11 +345,9 @@
 		border: 7px solid transparent;
 		border-radius: 0.75rem;
 		background: rgba(var(--capo-bone-rgb), 0.04);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		/* 12-07 phone memory: no backdrop blur and no per-row entrance animation (one more layer per row) */
 		border: 1px solid rgba(var(--capo-bone-rgb), 0.06);
 		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 
 		&:hover {
 			background: rgba(var(--capo-gold-rgb), 0.1);
@@ -510,6 +509,73 @@
 				justify-content: flex-start;
 				text-align: start;
 			}
+		}
+	}
+
+	/* ── 12-06 (third review: Low quality assets): the painted kit ────────────
+	   The panel sits in the painted popup frame (hud_1206/popup_frame.png via game/htmlKit.ts), cream paper with ink
+	   type and racing-blue accents; every gradient in this panel (title shimmer, lit payline cells, the pay figures,
+	   the hover glow, the scrollbar) is a flat colour now. */
+	.wp-paytable {
+		/* 12-07: the frame's widths count inside the panel's width (content-box put 439 px on a 390 px phone) */
+		box-sizing: border-box;
+		/* the palette turned for cream paper inside this panel: cream type → ink, gold accents → racing blue */
+		--capo-bone: #1c1c22;
+		--capo-bone-rgb: 28, 28, 34;
+		--capo-gold: #24457d;
+		--capo-gold-rgb: 36, 69, 125;
+		--capo-gold-light: #24457d;
+		--capo-gold-light-rgb: 36, 69, 125;
+		--capo-gold-dark: #172e55;
+		--capo-gold-dark-rgb: 23, 46, 85;
+		color: var(--capo-ink);
+		border: solid transparent;
+		border-width: var(--hh-frame-w);
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / var(--hh-frame-w) stretch;
+		/* 12-07 phone memory (house-rules G10): box-shadow, not filter, on the scrolling panel (a filter paints the whole
+		   scroll area into one more layer; the Sumo Monkey rules crashed an iPhone 12) */
+		box-shadow: 0 8px 0 rgba(var(--capo-ink-deep-rgb), 0.35);
+		scrollbar-width: thin;
+		scrollbar-color: var(--capo-wine) rgba(var(--capo-ink-rgb), 0.1);
+
+		&::-webkit-scrollbar-thumb {
+			background: var(--capo-wine);
+		}
+
+		h2 {
+			background: none;
+			-webkit-text-fill-color: currentColor;
+			color: var(--capo-wine);
+			animation: none;
+			filter: none;
+		}
+		padding: 0.4rem 1rem 0.8rem;
+	}
+
+	.wp-cell.lit {
+		background: var(--capo-wine);
+	}
+
+	.wp-symbol-glow::after {
+		background: none;
+	}
+
+	.wp-row:hover .wp-symbol-glow img {
+		filter: none;
+	}
+
+	.wp-pay-chip em {
+		background: none;
+		-webkit-text-fill-color: currentColor;
+		color: #d8352a;
+	}
+
+	/* 12-07: phones and short windows: the thinner frame (htmlKit KIT_SCALE_S) and less padding */
+	@media (max-width: 500px), (max-height: 500px) {
+		.wp-paytable {
+			border-width: var(--hh-frame-w-s);
+			border-image-width: var(--hh-frame-w-s);
+			padding: 0.3rem 0.55rem 0.6rem;
 		}
 	}
 </style>

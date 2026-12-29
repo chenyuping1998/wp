@@ -32,6 +32,8 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 		}
 	} catch (error) {
 		onError();
+		// a refused purchase never reaches endGame: back to the mode it was made from
+		stateBetDerived.leaveBuyMode();
 		stateBet.autoSpinsCounter = 0;
 		stateBet.isSpaceHold = false;
 		// A refusal the player can act on gets the player-facing notice, not the
@@ -191,7 +193,9 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 		// self-check 2026-11-12: buy confirm open, Shift+Up, CONFIRM).
 		const mode = stateBetDerived.activeBetMode?.();
 		const realCost = stateBet.betAmount * (mode && mode.type !== 'activate' ? (mode.costMultiplier ?? 1) : 1);
-		if (!stateBetDerived.isBetCostAvailable() || realCost > stateBet.balanceAmount) {
+		// Half a millionth of slack: 1.1 x 100 is 110.00000000000001 and must pass with exactly 110 left.
+		if (!stateBetDerived.isBetCostAvailable() || realCost > stateBet.balanceAmount + 5e-7) {
+			stateBetDerived.leaveBuyMode();
 			stateBet.autoSpinsCounter = 0;
 			stateBet.isSpaceHold = false;
 			stateModal.modal = { name: 'message', message: 'insufficientFunds' };
@@ -262,6 +266,8 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 				const betType = getBetType({ bet: targetBet });
 				await BET_TYPE_METHODS_MAP[betType].endGame();
 			}
+			// a bought round is over: back to the mode it was bought from. Replays keep theirs, the URL sets it.
+			if (!stateUrlDerived.replay()) stateBetDerived.leaveBuyMode();
 		},
 	);
 

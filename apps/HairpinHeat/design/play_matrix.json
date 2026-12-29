@@ -1,0 +1,229 @@
+{
+ "_comment": "Hairpin Heat acceptance-matrix plan for play_matrix.mjs (packaging.md §7c; 2026-12-15, ran clean on upload/HairpinHeat). Books from new-games/hairpin-heat/qa/reel-1214: 5 dead, 305 small 0.2x, 4006 tease that misses, 2 car, 288 dead (turbo), 912 replay 1.6x; FG and big-win tiers resolve from the stub data (cat:trigger = BASE book 1; win L4 = 231x FG, needs 150 s). Game-specific parts: turbo button at 1203,830 of 1440x900 (MummyBar has no T shortcut); buy = the sign opens .hm-buy, 3rd card is the BONUS, the confirm button reads CONFIRM/PLAY/START; replay = Space closes the intro card, then click 'Start Replay'; lowbal expects ERR_IPB.",
+ "sizes": [
+  "1440x900",
+  "1280x800",
+  "1024x768",
+  "390x844",
+  "425x812",
+  "320x568",
+  "400x225",
+  "800x450"
+ ],
+ "scenes": [
+  {
+   "name": "ui",
+   "enter": false,
+   "steps": "@ui",
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "idle",
+   "idle": 10000,
+   "every": 2500
+  },
+  {
+   "name": "dead",
+   "book": 5,
+   "film": {
+    "clock": "real",
+    "secs": 6,
+    "nth": 2
+   }
+  },
+  {
+   "name": "small",
+   "book": 305,
+   "film": {
+    "clock": "real",
+    "secs": 30,
+    "nth": 2
+   },
+   "sizes": [
+    "1440x900",
+    "390x844",
+    "400x225"
+   ]
+  },
+  {
+   "name": "tease_miss",
+   "book": 4006,
+   "film": {
+    "clock": "slow",
+    "secs": 7
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "car",
+   "book": 2,
+   "film": {
+    "clock": "real",
+    "secs": 40,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "win",
+   "book": "winlevel:each",
+   "minLevel": 2,
+   "film": {
+    "clock": "real",
+    "secs": 150,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "win25",
+   "book": "pay>=25",
+   "film": {
+    "clock": "real",
+    "secs": 90,
+    "gap": 110
+   },
+   "sizes": [
+    "390x844"
+   ]
+  },
+  {
+   "name": "fg",
+   "book": "cat:trigger",
+   "film": {
+    "clock": "real",
+    "secs": 150,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ]
+  },
+  {
+   "name": "retrigger",
+   "book": "cat:retrigger",
+   "film": {
+    "clock": "real",
+    "secs": 150,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "turbo",
+   "book": 288,
+   "steps": [
+    {
+     "click": [
+      0.8354,
+      0.9222
+     ],
+     "wait": 800
+    }
+   ],
+   "film": {
+    "clock": "slow",
+    "secs": 2.8
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "buy_bonus",
+   "mode": "BONUS",
+   "book": "cat:trigger",
+   "fresh": true,
+   "steps": {
+    "1440x900": [
+     {
+      "click": [
+       0.054,
+       0.9
+      ],
+      "wait": 1800,
+      "name": "buy_open"
+     },
+     {
+      "js": "(()=>{const g=[...document.querySelectorAll('.hm-buy .go')].filter(e=>e.getBoundingClientRect().width>0)[2];if(!g)throw Error('no 3rd buy card');g.scrollIntoView({block:'center'});g.click();return true})()",
+      "wait": 1500,
+      "name": "buy_confirm"
+     }
+    ]
+   },
+   "press": [
+    {
+     "js": "(()=>{const b=[...document.querySelectorAll('button')].filter(e=>/^(CONFIRM|PLAY|START)$/i.test(e.innerText.trim())&&e.getBoundingClientRect().width>0);const e=b[b.length-1];if(!e)throw Error('no confirm button');e.click();return true})()",
+     "wait": 0
+    }
+   ],
+   "film": {
+    "clock": "real",
+    "secs": 150,
+    "gap": 110
+   },
+   "sizes": [
+    "1440x900"
+   ]
+  },
+  {
+   "name": "lowbal",
+   "balance": 0,
+   "steps": [
+    {
+     "spin": true,
+     "wait": 2500,
+     "name": "lowbal"
+    }
+   ],
+   "sizes": [
+    "1440x900",
+    "390x844"
+   ],
+   "expectError": "ERR_IPB|insufficient"
+  },
+  {
+   "name": "replay",
+   "replay": {
+    "mode": "BASE",
+    "book": 912
+   },
+   "steps": [
+    {
+     "wait": 2000,
+     "name": "replay_intro"
+    },
+    {
+     "key": "Space",
+     "wait": 2500,
+     "name": "replay_card"
+    },
+    {
+     "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/start replay/i.test(e.innerText)&&e.getBoundingClientRect().width>0);if(!b)throw Error('no Start Replay button');b.click();return true})()",
+     "wait": 6000,
+     "name": "replay_playing"
+    },
+    {
+     "wait": 20000,
+     "name": "replay_later"
+    }
+   ],
+   "sizes": [
+    "1440x900"
+   ]
+  }
+ ]
+}

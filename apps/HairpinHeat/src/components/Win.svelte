@@ -16,7 +16,7 @@
 	import PressToContinue from './PressToContinue.svelte';
 	import WinFigure from './WinFigure.svelte';
 	import CardCast from './CardCast.svelte';
-	import { preloadCardCast } from '../game/cardCast';
+	import { cardReach, preloadCardCast } from '../game/cardCast';
 	import { pushAt } from '../game/winFigureMotion';
 	import Petals from './Petals.svelte';
 	import FxBurst from './FxBurst.svelte';
@@ -186,6 +186,9 @@
 		const panelH = (panelW * PANEL.h) / PANEL.w;
 		const cx = portrait ? main.width / 2 : main.width * (2 / 3);
 		const titleY = portrait ? main.height * 0.16 : main.height * 0.3;
+		// the screen's left edge in the card's units: his swung cap stays inside it (12-26; 1.06 = the slow push-in and a little air)
+		const edge = main.width * main.anchor - main.x / main.scale;
+		const standX = Math.max(portrait ? main.width / 2 : main.width / 6, edge + cardReach(who, ph) * 1.06 + main.width * 0.008);
 		return {
 			level,
 			bg: LEVEL_BG[level],
@@ -195,7 +198,7 @@
 			who,
 			pw,
 			ph,
-			px: portrait ? main.width / 2 : main.width / 6,
+			px: standX,
 			py: main.height + 10,
 			cx,
 			titleY,

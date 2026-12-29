@@ -42,6 +42,7 @@
 	import { CastSpine43 } from '../game/castSpine43';
 	import { CAST_MIRROR, boardDir, type CastWho } from '../game/castRig43';
 	import { CAST_BIG, CAST_BIG_FPS, castBigDrawingAt, castBigHolds, castBigSequence } from '../game/castBigTimeline';
+	import { SPINE_MOVES } from '../game/castSet';
 	import { cardCastNow, cardClipChain, inheritedAlpha, inkTop, type CardAct } from '../game/cardCast';
 
 	type Props = {
@@ -94,11 +95,20 @@
 		return Array.isArray(frames) && frames.length > 0 ? (frames as Texture[]) : null;
 	};
 	/** the sequence playing on the card's clock (seconds since its start), or null */
-	let big: { t: number; frames: Texture[]; holds: readonly number[]; sequence: readonly number[] } | null = null;
+	let big: { t: number; frames: Texture[]; holds: readonly number[]; sequence: readonly number[]; seconds?: number } | null = null;
+	/** 12-26 (castSet.ts): the rig's own clip for the big reaction; the low one, as high as the v25 drawings on these cards */
+	const bigClip = loaded?.spine ? (SPINE_MOVES.big.low ?? SPINE_MOVES.big.high) : null;
 	/** card-clock seconds of idle left before the reaction plays again (props.again), or null */
 	let againIn: number | null = null;
 	let bigSprite: Sprite | null = null;
 	const poseBig = () => {
+		if (big?.seconds !== undefined) {
+			if (big.t < big.seconds || !figure) return;
+			big = null;
+			figure.play('idle', [], true, true);
+			againIn = props.again !== undefined && props.act.clip === 'win_big' ? props.again : null;
+			return;
+		}
 		if (!big || !bigSprite || !sheet || !figure) return;
 		const step = castBigDrawingAt(big.holds, Math.floor(big.t * CAST_BIG_FPS + 1e-6));
 		if (step >= big.holds.length) {
@@ -118,6 +128,11 @@
 	};
 	/** start the drawings from their first frame; false when there is no loaded sheet (the rig's clip plays) */
 	const startBig = () => {
+		if (bigClip && figure && loaded?.clips.has(bigClip)) {
+			big = { t: 0, frames: [], holds: [], sequence: [], seconds: figure.clipSeconds(bigClip) };
+			figure.playMove(bigClip);
+			return true;
+		}
 		const frames = bigFrames();
 		if (!frames || !figure || !bigSprite) return false;
 		big = { t: 0, frames, holds: castBigHolds(who, frames.length), sequence: castBigSequence(who, frames.length) };
@@ -139,7 +154,7 @@
 		const pixi = app.stateApp.pixiApplication;
 		if (!loaded || !holder || !pixi) return;
 		const mounted = new CastSpine43(loaded.rig, loaded.data, loaded.texture, `hh-card-cast-${who}-rig`);
-		restTop = inkTop(mounted.view) || loaded.measure.height;
+		restTop = loaded.rig.castPack.restTop ?? (inkTop(mounted.view) || loaded.measure.height);
 		mounted.view.visible = false;
 		const sprite = new Sprite(Texture.EMPTY);
 		sprite.label = `hh-card-cast-big-${who}`;

@@ -27,6 +27,8 @@
 		| { type: 'slashPlay'; reel: number; row: number; multiplier: number; lead: number }
 		| { type: 'specialReveal'; cells: { reel: number; row: number }[]; seconds: number }
 		| { type: 'featureReelsClear' }
+		/** 12-09 B4: these reels' car plates (10x and up, no paying line used the road) go grey until the next clear */
+		| { type: 'carPlateDim'; reels: number[] }
 		/** the chequered flag over the housing (FlagWave.svelte): waves `seconds` of the caller's clock at `speed` */
 		| { type: 'flagWave'; seconds: number; speed: number }
 		/** CarRun's beats, broadcast for QA capture and anything that wants to follow the car (no-op otherwise) */
@@ -69,6 +71,8 @@
 
 	let entries = $state<Entry[]>([]);
 	let nextId = 1;
+	/** reels whose car plate went grey this board (carPlateDim) */
+	let dimmedReels = $state<number[]>([]);
 
 	const add = (entry: Omit<Entry, 'id' | 'done'>) =>
 		new Promise<void>((resolve) => {
@@ -85,10 +89,12 @@
 			await add({ kind: 'reveal', ...rest });
 			entries = entries.filter((entry) => entry.id !== id);
 		},
+		carPlateDim: ({ reels }) => (dimmedReels = [...dimmedReels, ...reels]),
 		featureReelsClear: () => {
 			// anything still playing (an interrupted round) must not leave its await hanging
 			entries.forEach((entry) => entry.done());
 			entries = [];
+			dimmedReels = [];
 			// the cells CarRun drew itself go back to the reels
 			context.stateGame.carCells = [];
 		},
@@ -107,6 +113,7 @@
 					second={entry.second}
 					onCell={entry.onCell}
 					ondone={entry.done}
+					dimmed={dimmedReels.includes(entry.reel)}
 				/>
 			{:else if entry.kind === 'duel'}
 				<DuelReel

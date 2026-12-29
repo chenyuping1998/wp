@@ -252,6 +252,8 @@
 	<Graphics
 		alpha={winScrim.current}
 		draw={(g) => {
+			// paint-ok: a translucent dim over the panel's seams while a win shows; every edge sits under the painted
+			// frame (bbBoardFrame, zIndex 30), so no drawn shape is ever seen — only the seams going darker
 			const w = housing.win;
 			g.clear().rect(w.x - 4, w.y - 4, w.width + 8, w.height + 8).fill({ color: WIN_SCRIM.color, alpha: WIN_SCRIM.alpha });
 		}}

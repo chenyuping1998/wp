@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Popup } from 'components-shared';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
@@ -40,19 +41,18 @@
 	const C = commonText(lang, T, social);
 	const G = gameRulesText(lang, T, social);
 
-	// Controls guide, in the order the controls sit on the bet bar (bar v3,
-	// ui/MummyBar.svelte, 2026-11-11): the buy tile, then along the console the
-	// menu bars and the menu panel's rows, BALANCE / WIN, the BET box and its
-	// arrows, Spin, and Auto Spin over Turbo. Each row shows the control as the
-	// bar draws it (ui/BarIcon.svelte), so a player matches what they read to
-	// what they see; every pressable control is listed (house-rules D2 item 9:
-	// the old guide still showed the shared bar's icons and promised autoplay
-	// stop conditions this bar does not have).
-	type BarKind = 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'step' | 'spin' | 'auto' | 'turbo';
+	// Controls guide, in the order the controls sit on the bet bar in landscape (12-06 bar, ui/MummyBar.svelte):
+	// the upright BUY BONUS sign, then along the console the menu button and the menu panel's rows, the BALANCE and
+	// WIN plates, the BET plate and the − / + buttons either side of it, Spin, Auto Spin, Turbo. Each row shows the
+	// control in the bar's own painted parts (ui/BarIcon.svelte: hud_1206 round button + drawn icon, the sign, the
+	// readout plate), so a player matches what they read to what they see; every pressable control is listed
+	// (house-rules D2 item 9).
+	type BarKind = 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'step' | 'minus' | 'plus' | 'spin' | 'auto' | 'turbo';
 	const balanceLabel = i18nDerived.balance();
 	const betLabel = i18nDerived.betAmount();
 	const CONTROL_ICONS: Record<ControlKey, { kind: BarKind; label?: string }[]> = {
-		buy: [{ kind: 'buy' }],
+		// the sign with the bar's own BUY BONUS caption on its plaque
+		buy: [{ kind: 'buy', label: i18nDerived.buyBonus() }],
 		menu: [{ kind: 'menu' }],
 		info: [{ kind: 'info' }],
 		paytable: [{ kind: 'paytable' }],
@@ -60,7 +60,8 @@
 		sound: [{ kind: 'sfx' }, { kind: 'music' }],
 		readout: [{ kind: 'readout', label: balanceLabel }],
 		amount: [{ kind: 'bet', label: betLabel }],
-		stepper: [{ kind: 'step' }],
+		// two buttons at full size (one cell with both drew each about 16 px)
+		stepper: [{ kind: 'minus' }, { kind: 'plus' }],
 		spin: [{ kind: 'spin' }],
 		auto: [{ kind: 'auto' }],
 		turbo: [{ kind: 'turbo' }],
@@ -183,7 +184,12 @@
 						<li>
 							<span class="wp-control-icons" aria-hidden="true">
 								{#each control.icons as icon, i (i)}
-									<span class={icon.kind === 'readout' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
+									<span
+										class={icon.kind === 'readout' || icon.kind === 'bet'
+											? 'wp-bar-icon wp-bar-plate'
+											: icon.kind === 'buy'
+												? 'wp-bar-icon wp-bar-sign'
+												: 'wp-bar-icon'}
 										><BarIcon kind={icon.kind} label={icon.label} /></span
 									>
 								{/each}
@@ -411,7 +417,7 @@
 		gap: 0.4rem;
 	}
 
-	/* the bar's own controls (ui/BarIcon.svelte), drawn as the v3 bar draws them */
+	/* the bar's own controls (ui/BarIcon.svelte), in the 12-06 bar's painted parts */
 	.wp-bar-icon {
 		width: 2.1rem;
 		height: 2.1rem;
@@ -420,9 +426,19 @@
 		margin-top: -0.1rem;
 	}
 
-	/* the BALANCE readout is wider than it is tall: it takes the whole column */
+	/* the BALANCE and BET plates are wider than they are tall: they take the whole column (a long caption such as
+	   EINSATZ read about 5 px in a square cell) */
 	.wp-bar-plate {
 		width: 4.6rem;
+	}
+
+	/* the upright BUY BONUS sign keeps its own shape (642 x 839) and is drawn large enough for its caption to read:
+	   in a 2.1 rem square it was 25 px tall with an empty plaque */
+	.wp-bar-sign {
+		width: 3.4rem;
+		height: auto;
+		aspect-ratio: var(--hh-buy-aspect, 642 / 839);
+		margin-top: -0.3rem;
 	}
 
 	.wp-control-name {
@@ -491,6 +507,26 @@
 		border-bottom: none;
 	}
 
+	/* narrow phones (320-375 px; self-check 12-27): the max win column ran out of the panel in 9 languages at 360.
+	   Mode names wrap between words, headings break where they must, the columns stand closer. */
+	@media (max-width: 24.3rem) {
+		.wp-modes {
+			font-size: 0.78rem;
+		}
+		.wp-modes th,
+		.wp-modes td {
+			padding-inline: 0.22rem;
+		}
+		.wp-modes thead th {
+			font-size: 0.64rem;
+			letter-spacing: 0;
+			overflow-wrap: anywhere;
+		}
+		.wp-modes tbody th {
+			white-space: normal;
+		}
+	}
+
 	.wp-modes-note {
 		margin-top: 0.5rem;
 		font-size: 0.76rem;
@@ -502,11 +538,10 @@
 		border: 8px solid transparent;
 		border-radius: 0.75rem;
 		background: rgba(var(--capo-bone-rgb), 0.03);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
+		/* 12-07 phone memory: no backdrop blur and no per-card entrance animation (each made one more layer per card;
+		   the panel slides in as one) */
 		border: 1px solid rgba(var(--capo-bone-rgb), 0.05);
 		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 
 		&:nth-child(2) { animation-delay: 0.05s; }
 		&:nth-child(3) { animation-delay: 0.1s; }
@@ -551,7 +586,6 @@
 		border-radius: 2px;
 		background: linear-gradient(180deg, var(--capo-gold), var(--capo-gold-dark));
 		flex-shrink: 0;
-		animation: accentPulse 3s ease-in-out infinite;
 	}
 
 	.wp-divider {
@@ -568,5 +602,61 @@
 		text-align: center;
 		line-height: 1.45;
 		letter-spacing: 0.02em;
+	}
+
+	/* ── 12-06 (third review: Low quality assets): the painted kit ────────────
+	   The panel sits in the painted popup frame (hud_1206/popup_frame.png via game/htmlKit.ts), cream paper with ink
+	   type and racing-blue accents; the title shimmer, the accent bars and the divider fades are flat now. */
+	.wp-rules {
+		/* 12-07: the frame's widths count inside the panel's width (content-box put 439 px on a 390 px phone) */
+		box-sizing: border-box;
+		/* the palette turned for cream paper inside this panel: cream type → ink, gold accents → racing blue */
+		--capo-bone: #1c1c22;
+		--capo-bone-rgb: 28, 28, 34;
+		--capo-gold: #24457d;
+		--capo-gold-rgb: 36, 69, 125;
+		--capo-gold-light: #24457d;
+		--capo-gold-light-rgb: 36, 69, 125;
+		--capo-gold-dark: #172e55;
+		--capo-gold-dark-rgb: 23, 46, 85;
+		color: var(--capo-ink);
+		border: solid transparent;
+		border-width: var(--hh-frame-w);
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / var(--hh-frame-w) stretch;
+		/* 12-07 phone memory (house-rules G10): box-shadow, not filter, on the scrolling panel (a filter paints the whole
+		   scroll area into one more layer; the Sumo Monkey rules crashed an iPhone 12) */
+		box-shadow: 0 8px 0 rgba(var(--capo-ink-deep-rgb), 0.35);
+		scrollbar-width: thin;
+		scrollbar-color: var(--capo-wine) rgba(var(--capo-ink-rgb), 0.1);
+
+		&::-webkit-scrollbar-thumb {
+			background: var(--capo-wine);
+		}
+
+		h2 {
+			background: none;
+			-webkit-text-fill-color: currentColor;
+			color: var(--capo-wine);
+			animation: none;
+			filter: none;
+		}
+		padding: 0.4rem 1rem 0.8rem;
+	}
+
+	.wp-accent-bar {
+		background: var(--capo-wine);
+	}
+
+	.wp-divider {
+		background: rgba(var(--capo-ink-rgb), 0.35);
+	}
+
+	/* 12-07: phones and short windows: the thinner frame (htmlKit KIT_SCALE_S) and less padding */
+	@media (max-width: 500px), (max-height: 500px) {
+		.wp-rules {
+			border-width: var(--hh-frame-w-s);
+			border-image-width: var(--hh-frame-w-s);
+			padding: 0.3rem 0.55rem 0.6rem;
+		}
 	}
 </style>

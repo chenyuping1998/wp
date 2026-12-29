@@ -4,7 +4,7 @@ import { getContextApp, getContextParent } from 'pixi-svelte';
 
 import { DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from './fonts';
 import { SYMBOL_WIDTH, SYMBOL_HEIGHT, BOARD_SIZES, reelCenterX, rowCenterY } from './constants';
-import { UI_COLORS } from './palette';
+import { UI_COLORS, GOLD_DARK, GOLD_LIGHT } from './palette';
 
 /**
  * Shared plumbing for the expanded-reel presentations (CarRun, DuelReel,
@@ -171,6 +171,65 @@ export const drawKerbFrame = (
 		const [bx, by] = at(d1 - 0.001);
 		g.moveTo(ax, ay).lineTo(bx, by).stroke({ width: w, color: blockColour, alpha, cap: 'butt' });
 		d1 = 0;
+	}
+};
+
+/**
+ * 12-09 B2: the SUPER-chance tease frame (superChance.svelte.ts), the gold chequered-flag kerb — richer than
+ * drawKerbFrame's gold-and-cream blocks: a pulsing old-gold halo outside, an ink bed, two old-gold rails and between
+ * them two lanes of ink-and-cream chequers (offset by one square: a real chequered flag) crawling round clockwise,
+ * and a gold corner block with an ink edge where the sides meet. Only strokes and the band: nothing is laid over the
+ * reel's middle. `strength` scales it. Normal blend.
+ */
+/** board units at strength 1 (a reel is 224 wide; ~0.67 px a unit at 1440x900): chequer square, rail, halo rings */
+export const CHEQUER_KERB = { square: 8, rail: 4.5, halo: [22, 14, 7] as const, haloAlpha: [0.14, 0.24, 0.4] as const, haloHz: 1.6 } as const;
+export const drawCheckerKerbFrame = (
+	g: PIXI.Graphics,
+	rect: { x: number; y: number; width: number; height: number },
+	t: number,
+	alpha: number,
+	strength = 1,
+) => {
+	g.clear();
+	if (alpha <= 0.01) return;
+	const C = CHEQUER_KERB;
+	const q = C.square * strength;
+	const rail = C.rail * strength;
+	const half = q + rail;
+	const { x, y, width: W, height: H } = rect;
+	const pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * C.haloHz);
+	// halo: soft gold rings outside the frame, breathing
+	C.halo.forEach((extra, i) => {
+		const e = half + extra / 2;
+		g.rect(x - e, y - e, W + 2 * e, H + 2 * e).stroke({ width: extra, color: GOLD_LIGHT, alpha: alpha * C.haloAlpha[i] * (0.55 + 0.45 * pulse) });
+	});
+	// ink bed, the gold rails, the cream chequer band (all centred on the edge line)
+	g.rect(x, y, W, H).stroke({ width: 2 * half + 4, color: UI_COLORS.ink, alpha });
+	g.rect(x, y, W, H).stroke({ width: 2 * half, color: UI_COLORS.gold, alpha });
+	g.rect(x, y, W, H).stroke({ width: 2 * q, color: UI_COLORS.paper, alpha });
+	// the ink chequers: each side runs clockwise from its start corner; square k is inked in the outer lane when k is
+	// even and in the inner lane when it is odd (the cream band shows through the other)
+	const crawl = (t * 40) % (2 * q);
+	const side = (len: number, square: (d0: number, d1: number, outer: boolean) => void) => {
+		for (let k = 0, d = crawl - 2 * q; d < len; k++, d += q) {
+			const d0 = Math.max(0, d);
+			const d1 = Math.min(len, d + q);
+			if (d1 > d0) square(d0, d1, k % 2 === 0);
+		}
+	};
+	side(W, (d0, d1, outer) => g.rect(x + d0, outer ? y - q : y, d1 - d0, q));
+	side(H, (d0, d1, outer) => g.rect(outer ? x + W : x + W - q, y + d0, q, d1 - d0));
+	side(W, (d0, d1, outer) => g.rect(x + W - d1, outer ? y + H : y + H - q, d1 - d0, q));
+	side(H, (d0, d1, outer) => g.rect(outer ? x - q : x, y + H - d1, q, d1 - d0));
+	g.fill({ color: UI_COLORS.ink, alpha });
+	// thin ink lines between the rails and the band
+	g.rect(x - q, y - q, W + 2 * q, H + 2 * q).stroke({ width: 1.2 * strength, color: UI_COLORS.ink, alpha });
+	g.rect(x + q, y + q, W - 2 * q, H - 2 * q).stroke({ width: 1.2 * strength, color: UI_COLORS.ink, alpha });
+	// gold corner blocks with an ink edge and a light highlight
+	for (const [cx, cy] of [[x, y], [x + W, y], [x + W, y + H], [x, y + H]]) {
+		g.rect(cx - half - 1, cy - half - 1, 2 * half + 2, 2 * half + 2).fill({ color: UI_COLORS.gold, alpha }).stroke({ width: 2 * strength, color: UI_COLORS.ink, alpha });
+		g.rect(cx - half + 2 * strength, cy - half + 2 * strength, 2 * half - 4 * strength, 2 * half - 4 * strength).stroke({ width: 1.4 * strength, color: GOLD_LIGHT, alpha: alpha * 0.9 });
+		g.circle(cx, cy, 1.6 * strength).fill({ color: GOLD_DARK, alpha });
 	}
 };
 

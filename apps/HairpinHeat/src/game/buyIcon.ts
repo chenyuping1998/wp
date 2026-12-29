@@ -1,5 +1,6 @@
-// Buy-tile glyph for Hairpin Heat, drawn by the bet bar (ui/MummyBar.svelte,
-// bar v3) and by the rules page's controls guide (ui/BarIcon.svelte). viewBox
+// Buy-tile glyph for Hairpin Heat: the placeholder sign's chequered flag. Since 12-06 only the bet bar can draw it
+// (ui/MummyBar.svelte, when slices.json buy_btn.drawsIcon is true; the painted sign draws its own car); the rules
+// page shows the painted sign (ui/BarIcon.svelte). viewBox
 // -50..50; 'ink' is the stamp, 'tile' is cut back out in the tile's own colour,
 // 'accent' is the second colour. Shapes: d = filled path (M/L only), c = circle
 // [cx, cy, r], s = round-capped stroke of width w. House rule D2 item 10: every

@@ -90,6 +90,8 @@ LENGTHS = {
     "feature_bell": (0.8, 1.8), "fs_intro": (1.4, 2.2), "fs_outro": (1.4, 2.2), "wild_release": (0.9, 1.5),
     "win_tier_big": (1.0, 1.8), "win_tier_super": (1.2, 2.0), "win_tier_mega": (1.4, 2.3), "win_tier_max": (1.8, 3.0),
     "coin_shimmer": (1.4, 2.4), "reel_tension": (1.2, 2.0), "cast_nod": (0.12, 0.4), "cast_pump": (0.25, 0.6), "cast_land": (0.15, 0.45),
+    "tease_miss": (0.7, 1.2),         # the reveal after a tease that missed / a car plate greying (nothing follows at once)
+    "meter_rev": (0.5, 1.0),          # under a free spin's start, over before its first reel stops (~0.6 s turbo)
 }
 MUSIC = {"bgm_base": 32 * 4 * 60 / 112, "bgm_feature": 32 * 4 * 60 / 140, "bgm_slash": 16 * 4 * 60 / 168}
 BUDGET = 12e6

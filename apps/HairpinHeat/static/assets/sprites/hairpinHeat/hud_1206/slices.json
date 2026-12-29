@@ -1,0 +1,181 @@
+{
+ "_note": "12-06 UI kit cut by new-games/hairpin-heat/art/2026-12-06-ui-kit/tools/cut_kit.py from the Codex delivery. l/r/t/b = nine-slice margins (texture px); field = flat text area insets (texture px); face = empty disc face diameter / image width; label = the empty ribbon as fractions of the image; size = texture size.",
+ "bar_console": {
+  "l": 118,
+  "r": 118,
+  "t": 94,
+  "b": 95,
+  "size": [
+   284,
+   218
+  ]
+ },
+ "readout_plate": {
+  "l": 108,
+  "r": 107,
+  "t": 124,
+  "b": 100,
+  "field": {
+   "l": 78,
+   "r": 79,
+   "t": 124,
+   "b": 81
+  },
+  "size": [
+   263,
+   272
+  ]
+ },
+ "round_btn": {
+  "face": 0.718,
+  "size": [
+   709,
+   727
+  ]
+ },
+ "spin_btn": {
+  "face": 0.66,
+  "size": [
+   755,
+   764
+  ]
+ },
+ "buy_btn": {
+  "label": {
+   "x": 0.499,
+   "y": 0.738,
+   "w": 0.78,
+   "h": 0.331
+  },
+  "lines": 2,
+  "drawsIcon": false,
+  "size": [
+   642,
+   839
+  ]
+ },
+ "popup_frame": {
+  "l": 105,
+  "r": 108,
+  "t": 116,
+  "b": 108,
+  "field": {
+   "l": 104,
+   "r": 84,
+   "t": 115,
+   "b": 90
+  },
+  "size": [
+   261,
+   272
+  ]
+ },
+ "option_tile": {
+  "l": 57,
+  "r": 57,
+  "t": 56,
+  "b": 61,
+  "field": {
+   "l": 39,
+   "r": 40,
+   "t": 40,
+   "b": 57
+  },
+  "size": [
+   162,
+   165
+  ]
+ },
+ "option_tile_sel": {
+  "l": 57,
+  "r": 56,
+  "t": 57,
+  "b": 61,
+  "field": {
+   "l": 40,
+   "r": 39,
+   "t": 40,
+   "b": 57
+  },
+  "size": [
+   161,
+   166
+  ]
+ },
+ "feature_card": {
+  "l": 80,
+  "r": 80,
+  "t": 83,
+  "b": 84,
+  "field": {
+   "l": 56,
+   "r": 57,
+   "t": 56,
+   "b": 57
+  },
+  "size": [
+   208,
+   215
+  ]
+ },
+ "feature_band": {
+  "size": [
+   774,
+   88
+  ]
+ },
+ "feature_laurel": {
+  "size": [
+   275,
+   145
+  ]
+ },
+ "cta_btn": {
+  "l": 70,
+  "r": 70,
+  "t": 70,
+  "b": 72,
+  "field": {
+   "l": 32,
+   "r": 33,
+   "t": 34,
+   "b": 60
+  },
+  "size": [
+   188,
+   190
+  ]
+ },
+ "cta_btn_lit": {
+  "l": 71,
+  "r": 70,
+  "t": 70,
+  "b": 72,
+  "field": {
+   "l": 33,
+   "r": 32,
+   "t": 34,
+   "b": 60
+  },
+  "size": [
+   189,
+   190
+  ]
+ },
+ "amount_plate": {
+  "l": 171,
+  "r": 171,
+  "t": 167,
+  "b": 188,
+  "field": {
+   "l": 171,
+   "r": 171,
+   "t": 99,
+   "b": 63
+  },
+  "size": [
+   390,
+   421
+  ]
+ }
+}

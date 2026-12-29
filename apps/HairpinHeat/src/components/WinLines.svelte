@@ -28,7 +28,7 @@
 	import { UI_COLORS } from '../game/palette';
 	import { Graphics, Container, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { turboPick } from '../game/timeScale';
+	import { turboPick, isTurbo } from '../game/timeScale';
 	import { waitForTimeout } from 'utils-shared/wait';
 
 	import BoardContainer from './BoardContainer.svelte';
@@ -136,6 +136,8 @@
 		import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('line') === 'code' ? 'code' : 'rope';
 
 	const lineScale = $derived(lines.length >= 6 ? 0.7 : 1);
+	// 12-21: the line that paid most says so — the painted ray burst opens behind its plate and the plate pops harder
+	const topLine = $derived(lines.reduce<ActiveLine | undefined>((best, line) => ((line.win ?? 0) > (best?.win ?? 0) ? line : best), undefined)?.lineIndex);
 
 	// Symbol centre X: same formula as getSymbolX in utils.ts
 	const symbolCenterX = (reel: number) => SYMBOL_WIDTH * (reel + REEL_PADDING);
@@ -204,12 +206,38 @@
 		}, Math.max(0, at - now));
 	};
 
+	// 12-21 (sixth review, Poor animations x3): each reel a line lights rings one glockenspiel note, a step up the
+	// C major arpeggio per reel (the collaborator's Fang Frenzy ladder: a five-of-a-kind climbs a full octave and
+	// a third, a three-of-a-kind stops on the fifth). One voice per symbol group, not per line; turbo keeps the
+	// first and the last note; the idle replay is silent (its sounds never repeat, utils.ts).
+	const HIT_LADDER = [0, 4, 7, 12, 16];
+	let hitSounded = new Set<string>();
+	let showSilent = false;
+	const hitNote = (line: ActiveLine, reelIndex: number) => {
+		if (showSilent) return;
+		const reels = [...new Set(line.positions.filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y).map((p) => p.reel))].sort((a, b) => a - b);
+		const step = reels.indexOf(reelIndex);
+		if (step < 0) return;
+		const key = `${line.group}:${step}`;
+		if (hitSounded.has(key)) return;
+		hitSounded.add(key);
+		const last = step === reels.length - 1;
+		if (isTurbo() && step !== 0 && !last) return;
+		context.eventEmitter.broadcast({
+			type: 'soundCue',
+			name: 'meter_fill',
+			volume: last ? 0.5 : 0.38,
+			rate: 2 ** (HIT_LADDER[Math.min(step, HIT_LADDER.length - 1)] / 12),
+		});
+	};
+
 	const onGrenadeReel = (line: ActiveLine, reelIndex: number) => {
 		crossed[line.lineIndex] = Math.max(
 			crossed[line.lineIndex] ?? 0,
 			reelIndex / Math.max(1, line.points.length - 1),
 		);
 		animatePositions(line.positions.filter((p) => p.reel === reelIndex));
+		hitNote(line, reelIndex);
 	};
 
 	const startTicker = () => {
@@ -222,8 +250,10 @@
 	};
 
 	context.eventEmitter.subscribeOnMount({
-		winLinesShow: async ({ wins, total }) => {
+		winLinesShow: async ({ wins, total, replay }) => {
 			const generation = ++showGeneration;
+			hitSounded = new Set();
+			showSilent = !!replay;
 			capTotal = total;
 			animatedKeys = new Set();
 			crossed = {};
@@ -303,6 +333,7 @@
 			winShow.id += 1;
 			winShow.cells = new Set(showCells.map(cellKeyOf));
 			winShow.releaseAt = Infinity;
+			winShow.holdUntil = 0;
 			context.stateGame.winningCells = [...new Map(showCells.map((p) => [cellKeyOf(p), { reel: p.reel, row: p.row }])).values()];
 
 			// Lines that end on the same cell would put their value plates exactly
@@ -341,6 +372,9 @@
 			// crossed (multiplied lines: raw amount, then xN, then the total).
 			const nextMs = turboPick(REF_TIMING.lines.nextSymbol) * 1000;
 			const holdMs = turboPick(REF_TIMING.lines.hold) * 1000;
+			// the waits below, added up: lit cells may hop on the beat until then (SymbolWinAnim)
+			winShow.holdUntil =
+				performance.now() + nextMs * (symbolOrder.length - 1) + growMs + (built.some((line) => (line.multiplier ?? 1) > 1) ? holdMs * 0.4 : 0) + holdMs;
 			for (let g = 0; g < symbolOrder.length; g++) {
 				if (generation !== showGeneration) return;
 				groupsShown = g + 1;
@@ -493,7 +527,22 @@
 			-->
 			{#each visibleLines.filter((line) => line.win && line.plate && line.done) as line (`v${line.lineIndex}`)}
 				{@const age = tick >= 0 ? (performance.now() - (line.doneAt ?? 0)) / 1000 : 0}
-				{@const pop = age < 0.28 ? 1 + 0.45 * Math.sin((age / 0.28) * Math.PI) * (1 - age / 0.28) : 1}
+				{@const top = line.lineIndex === topLine}
+				{@const pop = age < 0.28 ? 1 + (top ? 0.62 : 0.45) * Math.sin((age / 0.28) * Math.PI) * (1 - age / 0.28) : 1}
+				{@const flareU = Math.min(1, age / 0.75)}
+				{#if top && flareU < 1}
+					<Sprite
+						key="hhWinBurst"
+						anchor={0.5}
+						x={line.plate!.x}
+						y={line.plate!.y}
+						zIndex={19}
+						width={PLATE.w * (1.3 + 1.1 * (1 - (1 - flareU) ** 3))}
+						height={PLATE.w * (1.3 + 1.1 * (1 - (1 - flareU) ** 3))}
+						rotation={age * 1.4}
+						alpha={(1 - flareU) ** 1.3}
+					/>
+				{/if}
 				<!-- the painted hanging tag (hud/tag_plate.png), popped in, ink figures -->
 				<Container x={line.plate!.x} y={line.plate!.y} zIndex={20} scale={Math.min(1, age / 0.08) * pop}>
 					<Sprite key="bbTagPlate" anchor={0.5} width={PLATE.w} height={PLATE.h} />

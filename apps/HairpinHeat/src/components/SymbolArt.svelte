@@ -141,7 +141,9 @@
 	// rather than as a printed circle. The premiums are already illustrations
 	// with their own painted outlines, so they need a border to separate them
 	// from the panel and nothing more.
-	const RIM_SYMBOLS = ['L1', 'L2', 'L3', 'L4'];
+	// Hairpin Heat 12-14 (house-rules C7, Stone「小圖騰可以不用那麼動那麼醒目」): the lows are bare hand-drawn letters with
+	// their own ink line now; a cream rim and the heavier edge made them stickers that outshine the premiums. None here.
+	const RIM_SYMBOLS: string[] = [];
 	const hasRim = $derived(RIM_SYMBOLS.includes(props.symbolName ?? ''));
 	const EDGE_SCALE = $derived(hasRim ? 1.105 : 1.05);
 	const RIM_SCALE = 1.055;

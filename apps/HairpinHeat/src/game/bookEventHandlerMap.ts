@@ -18,6 +18,8 @@ import { pickLoserMultiplier, pickDuelWinner } from './duelPick';
 import config from './config';
 import { FEATURE_RULES } from './featureRules';
 import { landActsRemainingMs } from './symbolFrameAct';
+import { stateSuperChance, superChanceReels } from './superChance.svelte';
+import { CAR_PLATE_DIM } from './carTimeline';
 
 /**
  * Hairpin Heat's book events, in the math's order (SPEC §6; the board is still Bounty Blade's
@@ -108,9 +110,15 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
-/** Events of the board this event belongs to: from its reveal up to the next one. */
+/**
+ * Events of the board this event belongs to: from its reveal up to the next one.
+ *
+ * `index` is an event's number in the maths book, NOT its place in `bookEvents`: a replay and a resumed round play
+ * `[createBonusSnapshot, ...events]` (utils.ts), so places are shifted. Compare numbers, never slice by them (Tan Lines
+ * self-check 2026-12-22 [171]: every reveal of a replay read the board before it; preflight A29).
+ */
 const boardEvents = (bookEvents: BookEvent[], index: number) => {
-	const start = _.findLastIndex(bookEvents.slice(0, index + 1), (event) => event.type === 'reveal');
+	const start = _.findLastIndex(bookEvents, (event) => event.type === 'reveal' && event.index <= index);
 	const rest = bookEvents.slice(start + 1);
 	const end = rest.findIndex((event) => event.type === 'reveal' || event.type === 'updateFreeSpin');
 	return end < 0 ? rest : rest.slice(0, end);
@@ -128,7 +136,7 @@ const boardSeed = (bookEvents: BookEvent[], index: number) => {
 	const roundId = hashString(
 		`${first ? first.board.map((reel) => reel.map((cell) => cell.name).join(',')).join('/') : ''}|${final?.amount ?? 0}`,
 	);
-	const boardIndex = bookEvents.slice(0, index + 1).filter((event) => event.type === 'reveal').length;
+	const boardIndex = bookEvents.filter((event) => event.type === 'reveal' && event.index <= index).length;
 	return (roundId ^ Math.imul(boardIndex, 0x9e3779b1)) >>> 0;
 };
 
@@ -169,11 +177,53 @@ const featureAhead = (bookEvents: BookEvent[], index: number) =>
 		(event) => event.index > index && (event.type === 'carReel' || (event.type === 'duelReel' && event.expanded)),
 	);
 
+/** this board wins free games, or more of them by scatters (12-09 B1: a held tease carries on into the trigger move) */
+const triggerAhead = (bookEvents: BookEvent[], index: number) =>
+	boardEvents(bookEvents, index).some(
+		(event) =>
+			event.index > index &&
+			(event.type === 'freeSpinTrigger' || (event.type === 'freeSpinRetrigger' && event.positions.length > 0)),
+	);
+
+/**
+ * 12-09 (Stone): the side figure's hand-drawn win plays for a base-game line win of 1x-10x with no car / duel on
+ * the board, and for every free-game line win under 10x; a base-game win under 1x (94 % of small wins: less than
+ * the bet came back) kept the rig's short nod, so a loss was not celebrated.
+ * 12-16 (Stone, after the fifth "Poor animations"): that one gets the same drawn fist pump on shorter holds (cue
+ * winShort, with the nod's quiet sound instead of the crowd's "hey"): the figure answers every win, like Sumo Monkey's.
+ */
+const drawnWin = (totalWin: number) => stateGame.gameType === 'freegame' || multiple(totalWin) >= 1;
+
+/** 12-09 B1 tease miss / B4 car without a line: the tease car comes off the throttle and coughs twice (12-10
+ *  recorded cue tease_miss; at 0.8 it sits about 2 dB under line_win) */
+export const SPUTTER_SOUND = { name: 'tease_miss', volume: 0.8, rate: 1 } as const;
+
+/**
+ * 12-09 B4: the cars of CAR_PLATE_DIM.from (10x) and up on this board whose road no paying line runs over (a line's
+ * meta.reelMultipliers lists the car road it ran over by reel) get a grey plate and one engine sputter for the board.
+ * Called as the lines are drawn (winInfo) or, when the board pays nothing, once its last reel presentation is over.
+ * Broadcast only: nothing waits on it.
+ */
+const dimDryCarPlates = (bookEvents: BookEvent[], index: number) => {
+	const events = boardEvents(bookEvents, index);
+	const win = events.find((event) => event.type === 'winInfo') as BookEventOfType<'winInfo'> | undefined;
+	const used = new Set(
+		(win?.wins ?? []).flatMap((line) => (line.meta.reelMultipliers ?? []).filter((cell) => cell.multiplier > 0).map((cell) => cell.reel)),
+	);
+	const reels = events
+		.filter((event): event is BookEventOfType<'carReel'> => event.type === 'carReel')
+		.filter((car) => car.multiplier >= CAR_PLATE_DIM.from && !used.has(car.reel))
+		.map((car) => car.reel);
+	if (reels.length === 0) return;
+	eventEmitter.broadcast({ type: 'carPlateDim', reels });
+	eventEmitter.broadcast({ type: 'soundCue', name: SPUTTER_SOUND.name, volume: SPUTTER_SOUND.volume, rate: SPUTTER_SOUND.rate });
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		// a free spin (not the round's first board): the last board's landing acts finish first
-		if (isBonusGame && bookEvents.findIndex((event) => event.type === 'reveal') !== bookEvent.index) await landActsDone();
+		if (isBonusGame && bookEvents.find((event) => event.type === 'reveal')?.index !== bookEvent.index) await landActsDone();
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
 			recordBookEvent({ bookEvent });
@@ -201,21 +251,34 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const anticipation = slash ? bookEvent.anticipation.map(() => 0) : bookEvent.anticipation;
 		stateGame.anticipation = slash ? bookEvent.anticipation.map(() => 1) : [...bookEvent.anticipation];
 		stateGame.teaseFrames = bookEvent.board.map(() => slash);
+		// 12-09 B2: a reel teased with three SCATTERs already down chases SUPER free games (gold chequered frame, higher revs)
+		stateSuperChance.reels = superChanceReels(bookEvent.board, bookEvent.anticipation, { basegame: bookEvent.gameType === 'basegame', slash });
 
 		const padding = config.paddingReels[bookEvent.gameType];
 		// 12-02 (audit qa/1202-vs-bounty: on 57-67 % of spins nothing pays and the side figure only idled; Sumo's
-		// 11-30 review named the characters): the figure leans in to watch every spin while the reels run
-		if (!slash) cue('watch');
+		// 11-30 review named the characters): the figure leans in to watch every spin while the reels run.
+		// 12-14 (Stone 「轉輪時人物也要有蓄力動態像相撲猴」): it crouches into Sumo Monkey's charge instead (cue
+		// `ready`, rig ready → ready_loop), held until the board's result takes it out (watchEnd / a win / a tease)
+		if (!slash) cue('ready');
+		// 12-09 B5: a free spin starts (not the SLASH SPIN board, which moves no meter): the lap meter revs if it stands 1-2 short
+		if (bookEvent.gameType === 'freegame' && !slash) eventEmitter.broadcast({ type: 'slashMeterSpin' });
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: padding.map((reel) => reel.map((symbol) => ({ ...symbol }) as RawSymbol)),
 		});
 		stateGame.teaseFrames = bookEvent.board.map(() => false);
 		stateGame.board.forEach((reel) => (reel.reelState.anticipating = false));
-		// the scatter tease (cued as it starts, Anticipations.svelte) is over with
-		// the reels; a reel presentation right after keeps the character watching
-		if (!slash && bookEvent.anticipation.some((value) => value > 0) && !featureAhead(bookEvents, bookEvent.index)) cue('watchEnd');
-		// ...and stands down when the board brings nothing (a win's cue or a reel presentation takes over otherwise)
+		// the scatter tease (cued as it starts, Anticipations.svelte: the figure holds its goggles) is over with the
+		// reels: a trigger / retrigger on this board carries the move on (its handler cues `trigger`); otherwise the
+		// hand comes back down with an engine sputter (12-09 B1), and a win or reel presentation after it takes over
+		const teased = !slash && bookEvent.anticipation.some((value) => value > 0);
+		if (teased) {
+			if (!triggerAhead(bookEvents, bookEvent.index)) {
+				cue('teaseMiss');
+				eventEmitter.broadcast({ type: 'soundCue', name: SPUTTER_SOUND.name, volume: SPUTTER_SOUND.volume, rate: SPUTTER_SOUND.rate });
+			}
+		}
+		// ...and the figure stands down when the board brings nothing (a win's cue or a reel presentation takes over otherwise)
 		else if (!slash && !featureAhead(bookEvents, bookEvent.index) && !boardEvents(bookEvents, bookEvent.index).some((event) => event.type === 'winInfo')) cue('watchEnd');
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 
@@ -268,6 +331,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			onCell: (position: Position) => setBoardCell(position, { name: 'W', wild: true } as RawSymbol),
 		});
 		if (!featureAhead(bookEvents, bookEvent.index)) cue('watchEnd');
+		// 12-09 B4: a board that pays nothing draws no lines: its 10x+ plates go grey now, when the lines would have been
+		if (!featureAhead(bookEvents, bookEvent.index) && !boardEvents(bookEvents, bookEvent.index).some((event) => event.type === 'winInfo')) {
+			dimDryCarPlates(bookEvents, bookEvent.index);
+		}
 	},
 
 	duelReel: async (bookEvent: BookEventOfType<'duelReel'>, { bookEvents }: BookEventContext) => {
@@ -333,13 +400,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			multiplier: lineMultiplier(win.meta),
 		}));
 		const total = capped ? bookEvent.totalWin : undefined;
-		// a line win under 10x, once per board, as the lines are drawn: a small nod — or the big reaction
+		// a line win under 10x, once per board, as the lines are drawn: the drawn fist pump (short under 1x) — or the big reaction
 		// when a car drove or a duel was raced on this board. A board of 10x and more gets win_big from
 		// setWin's number instead (cueing it here too played it twice, 0.15 s apart: bigWin book, 1125G)
 		if (multiple(bookEvent.totalWin) < BOARD_NUMBER_MULTIPLE && bookEvent.totalWin > 0 && !castWinCuedThisBoard) {
 			castWinCuedThisBoard = true;
-			cue(castRaceThisBoard ? 'winBig' : 'winSmall');
+			cue(castRaceThisBoard ? 'winBig' : drawnWin(bookEvent.totalWin) ? 'winDrawn' : 'winShort');
 		}
+		// 12-09 B4: as the lines are drawn, a 10x+ car road none of them runs over goes grey
+		dimDryCarPlates(bookEvents, bookEvent.index);
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total });
 		lastWinLines = winLineData;
 		lastWinTotal = total;
@@ -376,6 +445,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
+		// the driver's drawn trigger move (12-09; on from the held goggles after a tease): it plays out over the
+		// scatter flash and fly, before the cover (1.6 s+), and the cover's `enter` ends it if it ran long
+		cue('trigger');
 		clearLastWinLines();
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
@@ -447,6 +519,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>, { bookEvents }: BookEventContext) => {
+		// the rival's drawn 加局 move (12-09): scatter retrigger (on from a held tease) and EXTRA LAP unlock alike
+		cue('trigger');
 		const added = Math.max(0, bookEvent.totalFs - stateUi.freeSpinCounterTotal);
 		if (bookEvent.positions.length > 0) {
 			// BOUNTY HUNT: the scatters glow and fly to the spin counter, +2 / +4 (after the last one's landing act).
@@ -463,7 +537,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			// holds 2 s, shrinks into the meter; the counter takes +3 (SPEC §2.4).
 			// Another unlock in the same spin keeps the meter full; otherwise it
 			// settles on the remainder (points % FEATURE_RULES.slashStep, 10).
-			const after = bookEvents.slice(bookEvent.index + 1);
+			const after = bookEvents.filter((event) => event.index > bookEvent.index);
 			const until = after.findIndex((event) => event.type === 'reveal' || event.type === 'updateFreeSpin' || event.type === 'freeSpinEnd');
 			const more = (until < 0 ? after : after.slice(0, until)).some(
 				(event) => event.type === 'freeSpinRetrigger' && event.positions.length === 0,
@@ -489,7 +563,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Each cell a car drove this spin is a point (positions = those cells); the meter shows
 		// points % FEATURE_RULES.slashStep (10). When this spin unlocks, the meter fills and the unlock
 		// (freeSpinRetrigger with no positions) drains it.
-		const after = bookEvents.slice(bookEvent.index + 1);
+		const after = bookEvents.filter((event) => event.index > bookEvent.index);
 		const until = after.findIndex((event) => event.type === 'reveal' || event.type === 'updateFreeSpin' || event.type === 'freeSpinEnd');
 		const unlocks = (until < 0 ? after : after.slice(0, until)).filter(
 			(event) => event.type === 'freeSpinRetrigger' && event.positions.length === 0,

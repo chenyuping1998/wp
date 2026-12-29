@@ -303,14 +303,16 @@ const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
 	// The royals are slot-in letters on a pit board, each mounted its own way and each caught by the wind.
 	// 12-03: each letter now has a DRAWN win act first (symbolFrameAct.ts WIN_ONLY_ACTS, 633 ms); the code motion
 	// below waits for it to end (LOW_DRAWN_MS) so the two never move the letter at once
+	// 12-21 (sixth review; Stone: 「中獎時放大」): the letters hit as hard as the premiums while they WIN (hitScale
+	// 0.8 -> 1: overshoot 1.24 -> 1.3, settled 1.10 -> 1.12); idle and landing stay receded (C7)
 	// A hangs from a hook at its top: it swings and settles
 	L1: {
-		hitScale: 0.8,
+		hitScale: 1,
 		frame: (t) => (t < LOW_DRAWN_MS ? rest({}) : rest(about(0.17 * ringFrom(t - LOW_DRAWN_MS, 0, 430, 380) * closing(t), -0.42))),
 	},
 	// K stands in a spring clip at its foot: a gust leans it over, it springs back past upright and settles
 	L2: {
-		hitScale: 0.8,
+		hitScale: 1,
 		frame: (t0) => {
 			if (t0 < LOW_DRAWN_MS) return rest({});
 			const t = t0 - LOW_DRAWN_MS;
@@ -320,7 +322,7 @@ const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
 	},
 	// Q turns on a pin to face the track, and flashes in the sun as it comes square again
 	L3: {
-		hitScale: 0.8,
+		hitScale: 1,
 		frame: (t) =>
 			t < LOW_DRAWN_MS
 				? rest({})
@@ -328,7 +330,7 @@ const BASE_WIN_MOTION: Record<string, SymbolWinMotion> = {
 	},
 	// J is hinged along its top edge: the wind lifts its foot twice and lets it drop back, the top staying put
 	L4: {
-		hitScale: 0.8,
+		hitScale: 1,
 		frame: (t0) => {
 			if (t0 < LOW_DRAWN_MS) return rest({});
 			const t = t0 - LOW_DRAWN_MS;

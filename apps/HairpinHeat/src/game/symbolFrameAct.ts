@@ -17,11 +17,9 @@
  * How a frame's canvas sits on the flat symbol sprite (384 px square): its size as a multiple of the sprite's,
  * and the anchor that puts the sprite's centre where it belongs.
  *   WIDE  512 x 512: 64 px of room on every side (goggles, a wheel yanked, a flag whipped)
- *   BIG   640 x 640: 128 px on every side (H4's lid flies 117 px above the symbol square, H5's sparks 64 px below)
  */
 export type FrameCanvas = { sx: number; sy: number; ax: number; ay: number };
 const WIDE: FrameCanvas = { sx: 512 / 384, sy: 512 / 384, ax: 0.5, ay: 0.5 };
-const BIG: FrameCanvas = { sx: 640 / 384, sy: 640 / 384, ax: 0.5, ay: 0.5 };
 
 const FRAME_MS = 1000 / 60;
 
@@ -40,6 +38,8 @@ type Spec = {
 };
 const six = (prefix: string) => [2, 3, 4, 5, 6, 7].map((n) => `${prefix}f${n}`);
 
+// 12-11 core redraw: all twelve acts redrawn on the new symbols (art 2026-12-11-core-batch, tools/acts.py,
+// letter_acts.py, export_frames.py), every one inside the WIDE 512 canvas.
 // Hairpin Heat (brief 1124F): eight symbols, six drawings each (symbolFrames/<code>_f2..f7.webp, registered in
 // assetsBounty.ts as hh<code>f2..f7). One timing for all eight — the one in the preview Stone approved on 11-24:
 // 38 frames at 60 fps = 633 ms, the peak drawing (5th of 8) up at 233 ms and held 200 ms.
@@ -49,8 +49,8 @@ export const FRAME_ACTS: Record<string, Spec> = {
 	H1: act('H1', WIDE), // leather helmet: the goggles snap down, the ear flaps fling out
 	H2: act('H2', WIDE), // steering wheel: yanked left, then slammed right
 	H3: act('H3', WIDE), // stopwatch: the crown is pressed, the case jumps, the hand sweeps round (30 px below the square)
-	H4: act('H4', BIG), // oil can: the lid pops off (117 px above the square), the can tips, a drop of oil jumps out
-	H5: act('H5', BIG), // spark plug: sparks fire from its tip (64 px below the square) and it kicks up
+	H4: act('H4', WIDE), // jerry can (12-11): it tips, the cap swings off on its chain, fuel splashes from the spout
+	H5: act('H5', WIDE), // spark plug (12-11): it kicks up and a big jagged spark fires from its tip
 	S: act('S', WIDE), // trophy: lifted high (43 px above the square) and rocked side to side
 	VS: act('VS', WIDE), // WHEEL TO WHEEL badge: the red car and the blue car lunge forward in turn
 	KILL: act('KILL', WIDE), // EXTRA LAP chequered flag: whipped hard to the right
@@ -62,11 +62,15 @@ export const FRAME_ACTS: Record<string, Spec> = {
  * springs, K leans back and lunges, Q rolls and whips its tail, J hops and swings its hook; art
  * new-games/hairpin-heat/art/2026-12-03-review-fix). Win only: idle and landing stay code motion (the lows recede).
  */
+// 12-14 (house-rules C7, Stone「小圖騰可以不用那麼動那麼醒目」): bare letters, no pit board
+// (art new-games/hairpin-heat/art/2026-12-14-board-simplify, tools/bare_letters.py). Drawing 4 — the letter flung
+// out past its board at its biggest — is dropped: drawing 3 is held in its slot, so the timing table is unchanged.
+const lowAct = (code: string): Spec => ({ ...act(code, WIDE), keys: [2, 3, 3, 5, 6, 7].map((n) => `hh${code}f${n}`) });
 export const WIN_ONLY_ACTS: Record<string, Spec> = {
-	L1: act('L1', WIDE),
-	L2: act('L2', WIDE),
-	L3: act('L3', WIDE),
-	L4: act('L4', WIDE),
+	L1: lowAct('L1'),
+	L2: lowAct('L2'),
+	L3: lowAct('L3'),
+	L4: lowAct('L4'),
 };
 
 const sum = (a: readonly number[], n = a.length) => a.slice(0, n).reduce((x, y) => x + y, 0);

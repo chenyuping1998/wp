@@ -44,7 +44,7 @@ for (const [re, what] of wants) if (!re.test(svelte)) bad.push(`TransitionAnimat
 
 // smoke frame sizes (PNG IHDR), for the puffs' on-screen boxes
 const smoke = Array.from({ length: 12 }, (_, i) => {
-	const png = readFileSync(path.join(app, `static/assets/sprites/hairpinHeat/fx/smoke_${String(i).padStart(2, '0')}.png`));
+	const png = readFileSync(path.join(app, `design/_png_sources/assets/sprites/hairpinHeat/fx/smoke_${String(i).padStart(2, '0')}.png`));
 	return { w: png.readUInt32BE(16), h: png.readUInt32BE(20) };
 });
 if (smoke[0].h !== SMOKE_BASE_HEIGHT) bad.push(`smoke_00 is ${smoke[0].h} px tall, transitionFlag.ts SMOKE_BASE_HEIGHT says ${SMOKE_BASE_HEIGHT}`);

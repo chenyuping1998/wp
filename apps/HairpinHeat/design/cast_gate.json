@@ -1,0 +1,5 @@
+{"_doc": "角色驗收一條龍 wp/.claude/skills/game-reskin/scripts/cast_gate.py 的設定（house-rules G6b）。board＝盤面在骨架畫的哪一邊。",
+ "characters": [
+  {"id": "driver", "skeleton": "static/assets/cast43/driver/cast.json", "board": "left"},
+  {"id": "rival", "skeleton": "static/assets/cast43/rival/cast.json", "board": "left"}],
+ "baseline": "upload/HairpinHeat/frontend"}

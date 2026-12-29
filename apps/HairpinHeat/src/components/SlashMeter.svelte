@@ -6,7 +6,9 @@
 		| { type: 'slashMeterHide' }
 		| { type: 'slashMeterAdd'; positions: Position[]; points: number; full: boolean }
 		| { type: 'slashUnlock'; added: number; after: number }
-		| { type: 'slashSpinStart'; kills: number; count: number };
+		| { type: 'slashSpinStart'; kills: number; count: number }
+		/** 12-09 B5: a free spin (not a SLASH SPIN board) starts: the rev layer plays if the meter stands 1-2 short */
+		| { type: 'slashMeterSpin' };
 </script>
 
 <script lang="ts">
@@ -23,6 +25,8 @@
 	import { featureScaled } from '../game/timeScale';
 	import { FEATURE_NAMES, FEATURE_RULES } from '../game/featureRules';
 	import { reelCenterX, rowCenterY, BOARD_SIZES } from '../game/constants';
+	import { GOLD_LIGHT } from '../game/palette';
+	import { HOLDER_ART, METER_SOCKETS } from '../game/meterArt';
 	import GoldText from './GoldText.svelte';
 	import FlameFrame from './FlameFrame.svelte';
 
@@ -39,6 +43,11 @@
 	 *                   spread over the pips, the last 1.0 s), then shrinks into the meter
 	 *   slashSpinStart  a flame line burns along the bottom of the board; the
 	 *                   five reels then spin framed (Anticipations.svelte)
+	 *   12-09 B5        one or two short (NEAR_FULL): resting at 8 or 9 of 10 after a spin's sparks, after an unlock's
+	 *                   drain, or on a resumed round, the holder gets a pulsing gold glow OUTSIDE its edge (pips
+	 *                   untouched) and each missing pip's socket a red / gold outline blinking round it; the next
+	 *                   free spin starts with an engine-rev layer (slashMeterSpin, NEAR_FULL.rev: meter_rev).
+	 *                   Off once the meter fills (or drains, or hides). No time added, no text.
 	 *
 	 * Dress (1123C): the ten-socket holder hud/meter_holder.png (1561x198; its
 	 * sockets from manifest_1123.json, METER_SOCKETS below) with meter_pip_unlit /
@@ -70,6 +79,32 @@
 	let fireLine = $state(0);
 	let ready = $state(false);
 
+	/** 12-09 B5: 1-2 pips short. `nearArmed` is set only where the meter comes to rest (the end of a spin's sparks,
+	 *  of an unlock, a resume), so the pips passing 8 / 9 mid-fill or mid-drain never light it */
+	const NEAR_FULL = {
+		short: 2,
+		/** glow and blink, per second */
+		hz: 1.4,
+		blinkHz: 2.6,
+		/** 12-10 recorded cue meter_rev: a V8 blipped twice on the grid, about 7 dB under the spin sound */
+		rev: { name: 'meter_rev', volume: 0.3, rate: 1 },
+	} as const;
+	let nearArmed = $state(false);
+	const armNear = (points: number) => (nearArmed = points < STEP && points >= STEP - NEAR_FULL.short);
+	const near = $derived(show && nearArmed && lit >= STEP - NEAR_FULL.short && lit < STEP);
+	let nearT = $state(0);
+	$effect(() => {
+		if (!near) return;
+		let raf = 0;
+		const start = performance.now();
+		const tick = (now: number) => {
+			nearT = (now - start) / 1000;
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	});
+
 	const animate = (ms: number, step: (p: number) => void) =>
 		new Promise<void>((resolve) => {
 			const start = performance.now();
@@ -90,12 +125,7 @@
 			y: b.y + (rowCenterY(position.row) - b.pivot.y) * b.scale,
 		};
 	};
-	/** hud/meter_holder.png and its ten sockets [x, y, w, h] (manifest_1123.json `sockets`, art px) */
-	const HOLDER_ART = { w: 1561, h: 198 };
-	const METER_SOCKETS = [
-		[81, 39, 112, 117], [211, 39, 111, 117], [339, 39, 112, 117], [470, 39, 111, 117], [599, 39, 111, 117],
-		[728, 39, 111, 117], [858, 39, 111, 117], [987, 39, 111, 117], [1116, 39, 111, 117], [1246, 39, 111, 117],
-	] as const;
+	/** hud/meter_holder.png and its ten sockets (game/meterArt.ts, shared with the loading bar and the volume sliders) */
 	/** the holder at the box's width and its own aspect (1561x198: flatter than the box was laid out
 	 *  for), centred in the room between the label and the box's bottom */
 	const holder = $derived.by(() => {
@@ -111,6 +141,13 @@
 	const pipX = (i: number) => holder.x + (socketOf(i)[0] + socketOf(i)[2] / 2) * k;
 	const pipY = $derived(holder.y + (METER_SOCKETS[0][1] + METER_SOCKETS[0][3] / 2) * k);
 	const pip = $derived({ w: 112 * k, h: 117 * k });
+	/** near full: 0..1 blink of the missing pips, and white -> racing red (UI_COLORS.vermilion) as a tint */
+	const nearBlink = $derived(0.5 + 0.5 * Math.sin(nearT * Math.PI * 2 * NEAR_FULL.blinkHz));
+	const towardRed = (b: number) => {
+		const c = UI_COLORS.vermilion;
+		const ch = (sh: number) => Math.round(255 + (((c >> sh) & 255) - 255) * b);
+		return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+	};
 	/** the unlock drain keeps the source's length (6 pips: 5 x meterPip + 1.0 s) whatever STEP is */
 	const DRAIN_PIP = (REF_TIMING.meterPip * 5) / Math.max(1, STEP - 1);
 
@@ -121,9 +158,11 @@
 			lit = points % STEP;
 			ready = false;
 			show = true;
+			armNear(lit);
 		},
 		slashMeterHide: () => {
 			show = false;
+			nearArmed = false;
 			panel = 0;
 			fireLine = 0;
 		},
@@ -146,8 +185,10 @@
 			}
 			lit = target;
 			ready = full;
+			armNear(full ? STEP : lit);
 		},
 		slashUnlock: async ({ added, after }) => {
+			nearArmed = false;
 			panelAdded = added;
 			panelShrink = 0;
 			const drain = (async () => {
@@ -163,6 +204,10 @@
 			await drain;
 			lit = after;
 			ready = after >= STEP;
+			armNear(after);
+		},
+		slashMeterSpin: () => {
+			if (near) context.eventEmitter.broadcast({ type: 'soundCue', ...NEAR_FULL.rev });
 		},
 		slashSpinStart: async () => {
 			await animate(featureScaled(REF_TIMING.unlock.fireLine * 1000), (p) => (fireLine = p));
@@ -197,6 +242,21 @@
 
 <MainContainer>
 	<FadeContainer {show}>
+		{#if near}
+			<!-- 12-09 B5: the gold glow, drawn first (behind the label and the holder) so only what is outside the holder's edge shows.
+			     12-11 (preflight A21): the soft fx glow sprite stretched round the holder, no longer stroked round rects -->
+			<Sprite
+				key="fxGlow"
+				anchor={0.5}
+				x={holder.x + holder.w / 2}
+				y={holder.y + holder.h / 2}
+				width={holder.w * 1.18}
+				height={holder.h * 2.6}
+				tint={GOLD_LIGHT}
+				blendMode="add"
+				alpha={0.85 * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(nearT * Math.PI * 2 * NEAR_FULL.hz)))}
+			/>
+		{/if}
 		<GoldText
 			x={box.x + box.width / 2}
 			y={label.y}
@@ -211,21 +271,28 @@
 		<!-- the ten-socket holder, a pip in every socket (lit / unlit art) -->
 		<Sprite key="bbMeterHolder" x={holder.x} y={holder.y} width={holder.w} height={holder.h} />
 		{#each Array.from({ length: STEP }, (_, i) => i) as i (i)}
-			<Sprite key={i < lit ? 'bbMeterPipLit' : 'bbMeterPipUnlit'} anchor={0.5} x={pipX(i)} y={pipY} width={pip.w} height={pip.h} />
+			{@const flash = near && i >= lit ? nearBlink : 0}
+			<!-- 12-09 B5 near full: each missing pip's own unlit art blinks toward racing red and swells a little (12-11, preflight
+			     A21: no stroked outline round the socket; the pip stays an empty one, so the count still reads at a glance) -->
+			<Sprite
+				key={i < lit ? 'bbMeterPipLit' : 'bbMeterPipUnlit'}
+				anchor={0.5}
+				x={pipX(i)}
+				y={pipY}
+				width={pip.w * (1 + 0.07 * flash)}
+				height={pip.h * (1 + 0.07 * flash)}
+				tint={flash > 0 ? towardRed(flash) : 0xffffff}
+			/>
 		{/each}
-		<Graphics
-			draw={(g) => {
-				g.clear();
-				for (const spark of sparks) {
-					const p = spark.t;
-					const tx = pipX(Math.min(STEP - 1, lit));
-					const x = spark.from.x + (tx - spark.from.x) * p;
-					const y = spark.from.y + (pipY - spark.from.y) * p - Math.sin(p * Math.PI) * 80;
-					g.circle(x, y, 10).fill({ color: 0xfff0c0, alpha: 0.9 });
-					g.circle(x, y, 18).fill({ color: 0xffb040, alpha: 0.35 });
-				}
-			}}
-		/>
+		<!-- the sparks flying into the meter: the soft fx glow (a warm halo and a pale core), 12-11 instead of drawn dots (A21) -->
+		{#each sparks as spark (spark.id)}
+			{@const p = spark.t}
+			{@const tx = pipX(Math.min(STEP - 1, lit))}
+			{@const sx = spark.from.x + (tx - spark.from.x) * p}
+			{@const sy = spark.from.y + (pipY - spark.from.y) * p - Math.sin(p * Math.PI) * 80}
+			<Sprite key="fxGlow" anchor={0.5} x={sx} y={sy} width={64} height={64} tint={0xffb040} alpha={0.6} blendMode="add" />
+			<Sprite key="fxGlow" anchor={0.5} x={sx} y={sy} width={30} height={30} tint={0xfff0c0} alpha={1} blendMode="add" />
+		{/each}
 		{#if fireLine > 0}
 			{@const f = fireLineBox}
 			<!-- the kerb line runs along the bottom edge of the board, left to right -->

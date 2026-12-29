@@ -169,13 +169,9 @@
 </div>
 
 <style lang="scss">
-	/* Capo Nostra palette: near-black card, gold trim, and the tier titles in
-	   Cinzel — the same treatment as the Buy Bonus card and the panel headings.
-	   What was here was Hot Miami's: indigo card, hot-magenta cost side, cyan win
-	   side. Replay is a screen the operator opens from a round history, so it is
-	   as player-facing as the paytable and cannot be the one panel still in the
-	   old game's colours. Cost stays the muted gold and the win the bright cream,
-	   so the two halves still separate without a second hue. */
+	/* 12-29: the same painted card as every other panel (game/htmlKit.ts: popup frame, red action pill), house-rules
+	   D8 / D15. It was the template's near-black gradient card with a turquoise button, the first thing a reviewer
+	   opening a replay link saw. */
 	.replay-backdrop {
 		position: fixed;
 		inset: 0;
@@ -183,51 +179,49 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1rem;
-		background: rgba(6, 5, 4, 0.86);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		/* as components-shared Popup's blur layer, behind the other panels */
+		background: rgba(0, 0, 0, 0.5);
+		backdrop-filter: blur(30px);
+		-webkit-backdrop-filter: blur(30px);
 		overflow-y: auto;
 	}
 
 	.replay-card {
-		width: min(24rem, 100%);
+		width: min(27rem, 100%);
 		max-height: 100%;
 		overflow-y: auto;
 		box-sizing: border-box;
-		padding: 1.25rem;
-		border-radius: 14px;
-		background: linear-gradient(180deg, rgba(34, 27, 20, 0.98) 0%, rgba(14, 11, 8, 0.99) 100%);
-		border: 1px solid rgba(232, 212, 139, 0.4);
-		box-shadow: 0 14px 44px rgba(0, 0, 0, 0.8);
-		color: #fff;
-		font-family: var(--gb-body-font, sans-serif);
+		padding: 0.5rem 1rem 0.9rem;
+		border: solid transparent;
+		border-width: var(--hh-frame-w);
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / var(--hh-frame-w) stretch;
+		box-shadow: 0 8px 0 rgba(var(--capo-ink-deep-rgb), 0.35);
+		color: var(--capo-ink);
+		font-family: var(--gb-body-font);
 		text-align: center;
 	}
 
 	.replay-badge {
-		display: inline-block;
-		padding: 0.2rem 0.7rem;
-		border-radius: 999px;
-		background: var(--capo-gold);
-		color: #150f06;
+		display: block;
+		font-family: var(--hm-title-font);
 		font-weight: 800;
-		font-size: 0.7rem;
-		letter-spacing: 0.08em;
+		font-size: 0.85rem;
+		letter-spacing: 0.14em;
+		color: var(--capo-ink);
 	}
 
 	h2 {
-		margin: 0.55rem 0 1rem;
-		font-family: var(--hm-title-font, serif);
-		font-weight: 400;
-		font-size: 1.5rem;
+		margin: 0.1rem 0 0.7rem;
+		font-family: var(--hm-title-font);
+		font-weight: 800;
+		font-size: 1.7rem;
+		letter-spacing: 0.04em;
+		line-height: 1.1;
+		color: var(--capo-wine);
 	}
 
 	.replay-rows {
 		margin: 0;
-		padding: 0.85rem;
-		border-radius: 10px;
-		background: rgba(0, 0, 0, 0.35);
-		border: 1px solid rgba(255, 255, 255, 0.05);
 		text-align: left;
 	}
 
@@ -236,40 +230,40 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 0.32rem 0;
-		font-size: 0.85rem;
+		padding: 0.34rem 0.55rem;
+		font-size: 0.95rem;
 	}
 
 	/* a blank line between the cost group and the win group, so the two read as
 	   separate halves rather than one long list */
 	.row.spacer {
-		margin-top: 0.7rem;
+		margin-top: 0.6rem;
 	}
 
 	.row.highlight {
-		margin-top: 0.15rem;
-		padding: 0.45rem 0.55rem;
-		border-radius: 8px;
-		background: rgba(var(--capo-gold-light-rgb), 0.09);
+		margin-top: 0.1rem;
+		padding: 0.42rem 0.55rem;
+		background: rgba(var(--capo-ink-rgb), 0.09);
 	}
 
 	dt {
-		opacity: 0.75;
+		font-weight: 600;
 	}
 
 	dd {
 		margin: 0;
-		font-weight: 700;
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.accent {
-		color: var(--capo-gold);
+		color: var(--capo-ink);
 	}
 	.win {
-		color: #FFF3D0;
+		color: #d8352a;
 	}
 	.big {
-		font-size: 1.05rem;
+		font-size: 1.15rem;
 	}
 
 	.replay-start {
@@ -278,19 +272,27 @@
 		justify-content: center;
 		gap: 0.5rem;
 		width: 100%;
-		margin-top: 1rem;
-		padding: 0.8rem 1rem;
-		border: none;
-		border-radius: 10px;
-		background: linear-gradient(180deg, var(--capo-gold-light) 0%, var(--capo-gunmetal) 100%);
-		color: #150f06;
-		font-family: var(--hm-title-font, serif);
-		font-size: 1.05rem;
-		font-weight: 700;
+		min-height: 3.2rem;
+		margin-top: 0.9rem;
+		padding: 0 0.6rem;
+		border: solid transparent;
+		border-width: var(--hh-btn-w);
+		border-image: var(--hh-btn) var(--hh-btn-cut) fill / var(--hh-btn-w) stretch;
+		border-radius: 0;
+		background: none;
+		color: var(--capo-bone);
+		font-family: var(--hm-title-font);
+		font-size: 1.15rem;
+		font-weight: 800;
+		letter-spacing: 0.05em;
 		cursor: pointer;
-		transition:
-			filter 0.2s ease,
-			transform 0.1s ease;
+		transition: transform 0.1s ease;
+
+		&:hover,
+		&:focus-visible {
+			border-image-source: var(--hh-btn-lit);
+			outline: none;
+		}
 	}
 
 	/* Sized off the label rather than in rem, so the mark tracks the button text
@@ -303,17 +305,28 @@
 		flex: none;
 	}
 
-	.replay-start:hover {
-		filter: brightness(1.08);
-	}
 	.replay-start:active {
 		transform: scale(0.985);
 	}
 
 	.replay-foot {
-		margin: 0.7rem 0 0;
-		font-size: 0.7rem;
-		opacity: 0.6;
+		margin: 0.6rem 0 0;
+		font-size: 0.8rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	/* phones held upright: the thinner rail (htmlKit KIT_SCALE_S) */
+	@media (max-width: 500px) {
+		.replay-card {
+			padding: 0.6rem 0.8rem 0.8rem;
+			border-width: var(--hh-frame-w-s);
+			border-image-width: var(--hh-frame-w-s);
+		}
+		.replay-start {
+			border-width: var(--hh-btn-w-s);
+			border-image-width: var(--hh-btn-w-s);
+		}
 	}
 
 	/* Short landscape windows (pop-out L 800x450, pop-out S 400x225): the card
@@ -326,12 +339,14 @@
 			padding: 0.5rem;
 		}
 		.replay-card {
-			width: min(36rem, 100%);
-			padding: 0.8rem 1rem;
+			width: min(40rem, 100%);
+			padding: 0.2rem 0.8rem 0.5rem;
+			border-width: var(--hh-frame-w-s);
+			border-image-width: var(--hh-frame-w-s);
 		}
 		h2 {
-			margin: 0.3rem 0 0.55rem;
-			font-size: 1.2rem;
+			margin: 0 0 0.4rem;
+			font-size: 1.3rem;
 		}
 		.replay-rows {
 			display: grid;
@@ -339,22 +354,23 @@
 			grid-template-rows: repeat(4, auto);
 			grid-auto-flow: column;
 			column-gap: 1.2rem;
-			padding: 0.55rem 0.7rem;
 			align-content: start;
 		}
 		.row,
 		.row.spacer {
 			margin-top: 0;
-			padding: 0.22rem 0;
-			font-size: 0.8rem;
+			padding: 0.24rem 0.45rem;
+			font-size: 0.88rem;
 		}
 		.row.highlight {
 			margin-top: 0.1rem;
-			padding: 0.3rem 0.45rem;
+			padding: 0.32rem 0.45rem;
 		}
 		.replay-start {
+			min-height: 2.7rem;
 			margin-top: 0.6rem;
-			padding: 0.55rem 1rem;
+			border-width: var(--hh-btn-w-s);
+			border-image-width: var(--hh-btn-w-s);
 		}
 		.replay-foot {
 			margin-top: 0.4rem;
@@ -366,41 +382,42 @@
 			padding: 0.25rem;
 		}
 		.replay-card {
-			padding: 0.4rem 0.7rem 0.45rem;
-			border-radius: 10px;
+			padding: 0 0.4rem 0.1rem;
+			border-width: 12px 10px 10px 11px;
+			border-image-width: 12px 10px 10px 11px;
 		}
 		.replay-badge {
-			font-size: 0.6rem;
-			padding: 0.1rem 0.5rem;
+			font-size: 0.72rem;
 		}
 		h2 {
-			margin: 0.15rem 0 0.3rem;
-			font-size: 0.95rem;
+			margin: 0 0 0.2rem;
+			font-size: 1.15rem;
 		}
 		.replay-rows {
-			padding: 0.3rem 0.5rem;
-			column-gap: 0.8rem;
+			column-gap: 0.6rem;
 		}
 		.row,
 		.row.spacer {
-			padding: 0.1rem 0;
-			font-size: 0.66rem;
-			gap: 0.5rem;
+			padding: 0.12rem 0.25rem;
+			font-size: 0.86rem;
+			gap: 0.4rem;
 		}
 		.row.highlight {
-			padding: 0.15rem 0.35rem;
+			padding: 0.16rem 0.25rem;
 		}
 		.big {
-			font-size: 0.78rem;
+			font-size: 0.96rem;
 		}
 		.replay-start {
-			margin-top: 0.35rem;
-			padding: 0.35rem 0.8rem;
-			font-size: 0.85rem;
+			min-height: 2.3rem;
+			margin-top: 0.3rem;
+			border-width: 6px 8px;
+			border-image-width: 6px 8px;
+			font-size: 1rem;
 		}
 		.replay-foot {
-			margin-top: 0.2rem;
-			font-size: 0.58rem;
+			margin-top: 0.25rem;
+			font-size: 0.74rem;
 		}
 	}
 </style>

@@ -13,9 +13,9 @@ export const PENNANT = {
 	keys: [2, 3, 4, 5, 6, 7].map((n) => `hhWildPennant${n}`),
 	/** frames at 60 fps per drawing (2..7) */
 	holds: [4, 5, 5, 6, 5, 5],
-	/** the wordmark's ink top in its own px (wild_wordmark.png 753x282, bbox from y 4) */
+	/** the wordmark's ink top in its own px (wild_wordmark.png 753x313 since the 12-11 redraw, bbox from y 4) */
 	wordTop: 4,
-	wordH: 282,
+	wordH: 313,
 } as const;
 
 export const PENNANT_S = PENNANT.holds.reduce((a, b) => a + b, 0) / 60;

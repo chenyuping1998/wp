@@ -20,6 +20,7 @@
 	import { fitBuyBonusLabel } from '../game/uiTheme';
 	import EnableSound from './EnableSound.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
+	import EnableTextureMemory from './EnableTextureMemory.svelte';
 	import ResumeBet from './ResumeBet.svelte';
 	import Sound from './Sound.svelte';
 	import Background from './Background.svelte';
@@ -75,6 +76,8 @@
 </script>
 
 <App>
+	<!-- phone memory (house-rules G10): release decoded images after upload, cap a 3x phone at 2x -->
+	<EnableTextureMemory />
 	<EnableSound />
 	<EnableHotkey />
 	<EnableGameActor />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import * as PIXI from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
 	import { stateBet } from 'state-shared';
@@ -7,6 +8,9 @@
 	import { UI_COLORS } from '../game/palette';
 	import { reelCenterX, BOARD_SIZES, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
 	import { SLASH_TIME, SLASH_TURBO_RATE, SLASH_PEOPLE, slashPeopleOn } from '../game/slashTimeline';
+	import { castSpineOn, SPINE_MOVES } from '../game/castSet';
+	import { CastFilm } from '../game/castFilm';
+	import { loadCast } from '../game/castRig43';
 	import { CAST_BIG, CAST_BIG_FPS, castBigSequence, castBigHolds, castBigDrawingAt } from '../game/castBigTimeline';
 	import { CAR_SHEET, CAR_STAGE, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
 	import {
@@ -177,7 +181,13 @@
 	// ── 12-02 the person over the reel ──
 	const PEOPLE = slashPeopleOn();
 	const who = blue ? 'rival' : 'driver';
-	const figFrames = sheet(blue ? 'hhCastBigRival' : 'hhCastBigDriver');
+	// 12-26 (castSet.ts): the figure's own rig, drawn into one picture, instead of the drawn sheet; until it has loaded
+	// (it loads with the opening card) the still stands in
+	let film: CastFilm | null = null;
+	let gone = false;
+	const FILM_CLIP = SPINE_MOVES.big.low ?? SPINE_MOVES.big.high;
+	const spine = castSpineOn(who);
+	const figFrames = spine ? [tex(blue ? 'hhRival' : 'hhDriver')] : sheet(blue ? 'hhCastBigRival' : 'hhCastBigDriver');
 	const figSeq = castBigSequence(who, figFrames.length);
 	const figHolds = castBigHolds(who, figFrames.length);
 	const peak = CAST_BIG[who]?.peakS ?? 0.5;
@@ -188,6 +198,21 @@
 	const fig = new PIXI.Sprite(figFrames[0] ?? PIXI.Texture.EMPTY);
 	figShadow.visible = fig.visible = false;
 	if (PEOPLE) for (const s of [carShadow, carEdge, car]) s.renderable = false;
+	if (PEOPLE && spine)
+		void loadCast(who).then(
+			(loaded) => {
+				const renderer = app.stateApp.pixiApplication?.renderer;
+				if (loaded?.spine && renderer && !gone) film = new CastFilm(who, loaded, renderer as PIXI.Renderer, `hh-lap-${who}`);
+			},
+			() => {},
+		);
+	onDestroy(() => {
+		gone = true;
+		if (!film) return;
+		for (const s of [figShadow, fig]) s.texture = PIXI.Texture.EMPTY;
+		film.destroy();
+		film = null;
+	});
 
 	// the burnout is drawn over the car and the banner (as CarRun draws its smoke over the car): the car's tail
 	// stands under the banner, so under them the plume was hidden (1123D stepped capture)
@@ -199,6 +224,7 @@
 	let doorSound = false;
 	let startleSound = false;
 	let flagged = false;
+	let frameBehind = false;
 
 	const root = createStage((wall) => {
 		const t = (wall - props.lead) * rate;
@@ -255,14 +281,15 @@
 			let step = 0;
 			if (t >= figStart) step = castBigDrawingAt(figHolds, (t - figStart) * CAST_BIG_FPS);
 			const drawing = step < figSeq.length ? figSeq[step] : (figSeq[0] ?? 0);
-			const ft = figFrames[drawing] ?? figFrames[0];
+			const ft = film?.texture ?? figFrames[drawing] ?? figFrames[0];
 			const P = SLASH_PEOPLE;
 			const a = 1 - clamp01((t - (S.multiplier + P.fadeStart)) / P.fade);
 			if (ft) {
-				const an = ft.defaultAnchor ?? { x: 0.5, y: 1 };
+				const an = film?.anchor ?? ft.defaultAnchor ?? { x: 0.5, y: 1 };
 				// one scale for every drawing: the rest drawing's height (a raised flag must not shrink her)
-				const kk = (RH * P.height) / (figFrames[0]?.height ?? ft.height);
-				const breathe = 1 + P.breathe.amp * Math.sin((wall * 2 * Math.PI) / P.breathe.period);
+				if (film && a > 0.01) film.pose(t >= figStart ? FILM_CLIP : 'idle', t >= figStart ? t - figStart : 0);
+				const kk = (RH * P.height) / (film?.rest ?? figFrames[0]?.height ?? ft.height);
+				const breathe = film ? 1 : 1 + P.breathe.amp * Math.sin((wall * 2 * Math.PI) / P.breathe.period);
 				const gy = RH - P.groundInset + (1 - smooth(clamp01(t / P.rise))) * RH * 0.4;
 				for (const sp of [figShadow, fig]) {
 					sp.texture = ft;
@@ -311,8 +338,14 @@
 			p.s.alpha = 1 - clamp01((u - 0.8) / 0.4);
 		});
 
-		// reel frame
-		frame.position.set(r.x, r.y);
+		// reel frame. 12-26: once the reel is full height the figure stands in front of it (the thin gold line used to
+		// cut across the elbow and the flag); while the reel grows the line stays on top, over the figure's clipped edge
+		if (PEOPLE && !frameBehind && t >= S.expand) {
+			frameBehind = true;
+			stage.addChildAt(frame, stage.getChildIndex(figShadow));
+		}
+		// inside the stage it must not take the cut's shake
+		frame.position.set(frameBehind ? r.x - stage.x : r.x, r.y);
 		frame.width = r.width / FRAME_K;
 		frame.height = r.height / FRAME_K;
 

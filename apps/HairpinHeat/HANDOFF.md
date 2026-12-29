@@ -1,6 +1,99 @@
+# 2026-12-29 front v27（程式改好，**還沒打包、還沒上傳**；平台仍是 front v26／math v3；沒提交 git）
+v26 第七次退件（動畫 ×2、素材、下注列；2027-01-01 01:32 解鎖）。Stone：BUY BONUS 移到盤面左邊（12-29 選 A）＋官方自查五件一起修，修好驗過就發布 v27；送審 Stone 自己按。
+- **卡在**：動作複查的 API 金鑰失效（401，Static Shift 同一把）。要 Stone 雙擊 `qc-hub/設定Claude金鑰.command` 換新的。`Cast.svelte` 有改（直式車手讓開牌子），所以一定要新報告；不要繞過這關。
+- **換好後照順序**：① `pipeline.py after-render hairpin-heat --retry`（兩支新錄影 `new-games/hairpin-heat/spine-1226/films/{driver,rival}-1229.mp4` 已綁好；`src` 的人物程式或貼圖再改就要重錄重綁）→ ② `verify_package.py … --ship` → ③ 對最後那包重看規則表、重播卡、拒絕下注、購買選單 → ④ `new-games/hairpin-heat/qa/upload/upload_publish.py --only front`（先 `--dry-run`；預期會多補傳 `assets/sprites/hairpinHeat/hud_1206/slices.json`，平台暫存區掉檔）→ ⑤ 更新 `upload/HairpinHeat/README.md`。
+- **BUY BONUS 牌**：`mummyBarGeometry.ts` 的 `buySignBox`。橫式在招牌和下注列之間、盤面左邊；直式在 WIN 右邊那欄、車手旁。選單／自動轉／押注面板蓋到時淡出，轉動時整塊壓暗（不透明）。直式選單鈕移到 WIN 左邊（我加的重排，要告訴 Stone）。16 語規則頁的位置文字同步。
+- **長金額（直式）**：WIN 牌變寬時停在 BUY 牌左邊，選單鈕往左讓（`MummyBar.svelte` 的 `plateFit`）。`signPx` 只能讀 `group.G`，讀 `G`／`PANEL` 會變成循環，遊戲直接起不來（svelte-check 抓不到）。
+- **五件自查**：矮橫式購買選單 BUY 不再被「SCROLL FOR MORE」蓋住；伺服器拒絕下注後放回上一手盤面（`actor.ts`、`createBountyReel.svelte.ts`）；360 px 以下規則表不出界；重播開始卡換成手繪面板；`SUBMISSION_TEXT.md` 拿掉 RTP／Max Win 段。
+- 閘門輸入改了一處：`design/motion_boxes.json` 的 `solid` 多了牌子的框；`design/ui_shots.json` 的點擊座標重量、多三個矮橫式尺寸。
+- 改之前的檔：`_upload_backups/HairpinHeat-1229-pre-v27/`。改前改後圖：`new-games/hairpin-heat/qa/buy-move-1229/`。
+- **沒處理**：動畫 ×2、素材兩個標籤；X 宣傳包（B13）。
+
+# 2026-12-27 front v26／math v3 已發布（男、女車手完整 Spine；沒送審、沒提交 git）
+
+**2026-12-28 停畫面實測（front v26，沒改程式、沒重發）**：Pixi 清閒置圖時若同組有被銷毀的圖，畫面會停住（Rap Sheet v38、One Part Missing 開發中都中過；house-rules A39）。這款 `src/game/castFilm.ts` 的 `texture.destroy(true)` 會留下那種空位，但用 `freeze_probe.mjs` 量兩次（英文 1280×720、中文 390×844，各 220 秒、每種事件都播到）都是 0 停格、0 錯誤；圖源銷毀 2 次，閒置清圖 0 次。同組的圖被清掉或換尺寸都會觸發，換尺寸工具沒有計數，也沒測轉向／縮放視窗。工具判「證明不了」，不是通過。要不要補上防護重發 v27，或等下次改版，**等 Stone 決定**；補法：把 `wp-lake/packages/pixi-svelte/src/lib/bindGroupGuard.ts` 放進本款 `src/game/` 並在 `EnableTextureMemory.svelte` import（共用套件和已上線的 Bounty Blade 同一份，不要改那邊）。結果檔：`new-games/lake-thing/qa/freeze-1228/HairpinHeat-v26*.json`。
+
+Stone 對兩個人物都回「可以」，12-27 回「好 上傳發佈」。`upload/HairpinHeat/` 就是平台上的 v26（再比對 0 差異）；12-25 被退的那個「v26」從沒上傳過，備份在還原點。
+- 和 v25 比：人物、開場卡等圖載完、地區社交用語、turbo 與自動轉進行中的鈕面改青綠（D12，16 語規則文字同步；顏色 Stone 還沒看）。數學、縮圖、封面沒變。
+- preflight 0 FAIL／3 WARN（A21 三個程式畫的小圖示、A9 內部檔名、B13 X 宣傳包還沒做）。A17 走新的「網格手臂」例外（`design/swap_pose_overrides.json`，house-rules B8）；改骨架或手臂圖要重跑。
+- 手機記憶體鎖屏量：回收後 800–904 MB（鎖屏讀數可能偏低 15–140 MB，加上去仍在預算內）。
+- 平台暫存區又少了 10 個 12-02 的舊素材，這次一起補傳。
+- **官方自查 12-27 做完（v26）**：36 PASS／**1 FAIL**／3 要人看／1 不適用。報告 `new-games/hairpin-heat/qa/1227-selfcheck/REPORT.md`。只查沒改，等 Stone 決定要不要修：
+  - FAIL [193]：1024×576、844×390、667×375 等矮橫式，購買選單的 BUY 被「SCROLL FOR MORE」蓋住（D9 沒量這些尺寸）。
+  - 另四件：伺服器拒絕下注後盤面變空（`actor.ts:67`，共用範本都這樣）；360 px 以下規則表最高獎那欄超出面板；重播開始卡還是舊的深色卡；`SUBMISSION_TEXT.md` 還有 RTP／Max Win 段（G11）。
+- **送審前還欠**：上面五件、在平台上實際轉幾局（12-27 內建瀏覽器沒登入 Studio，沒做）、X 宣傳包。
+- 重做人物的細節在下一節。
+
+# 2026-12-26 男、女車手重做成完整 Spine（男 12-26、女 12-27 Stone 都回「可以」；12-27 已隨 v26 發布）
+Stone 退掉 v26（「骨架都分離的」），選「重做成完整 Spine，但要保留還原空間」。（當時平台是 front v25／math v3。）
+- **開關**：`src/game/castSet.ts` 的 `ON = { driver: true, rival: true }`；開發版網址加 `?cast=v25` 看舊的。哪一個改成 false，那個人就回到 v25（轉輪裡的疊放順序例外，見還原說明）。
+- **人物來源**：`new-games/hairpin-heat/art/2026-12-26-spine-cast/driver/`（圖層、`tools/cast_set.ts` 動作、`tools/build_rig.py` 重建骨架）→ `design/build_cast_spine.py` 打包到 `static/assets/castSpine/driver/`。骨架每次重建後兩支都要跑。不可手改 JSON。女車手在隔壁 `rival/`，做法相同（動作在 `tools/cast_base.ts`＋`cast_new.ts`，旗子在 `tools/flag.py`）。
+- **關卡**：`new-games/hairpin-heat/spine-1226/tools/all_gates.sh <暫存> driver|rival`。
+- **改過的程式**：`castSet.ts`、`castFilm.ts`（新）、`castSpine43.ts`、`castRig43.ts`、`assets.ts`、`cardCast.ts`（`cardReach`）、`CastSpine`／`CardCast`／`DuelReel`／`SlashReel`／`Win.svelte`。`DuelReel`、`SlashReel` 另外改了一處 Stone 沒要求的：轉輪裡的人物站到金框細線前面（原本線會切過手肘和旗子）。v26 專用檔（`castLive*`、`reelFigure`）已移出。
+- **還原**：`_upload_backups/HairpinHeat-還原點-1225/`；步驟在它的 README 和 `new-games/hairpin-heat/spine-1226/還原說明.md`。
+- 做了什麼、量測、還沒做的：`new-games/hairpin-heat/spine-1226/進度.md`；影片與關節放大表在同一個資料夾的 `films/`。
+- **12-26 晚：第一版被 Stone 退（抬手放手時接縫分離），手臂已重做**：補了兩個彎肘姿勢的圖，抬手時袖子＋前臂是同一張、和身體共用同一套網格。原因與新檢查（`bend_gate.py`、`wrist_gate.py`）見 `進度.md` 最後一節。第一版備份 `_upload_backups/HairpinHeat-還原點-1225/driver-1226-第一版/`。
+- 已知限制：`cast_gate.py`、`check_limb_pose.py`、`pose_dump.mjs` 讀不懂網格骨架（標「未涵蓋」），改用自己的 `bend_gate.py`／`wrist_gate.py`／`fold.py`／`scan_frames.py`／`ends.py`／`closeup.py` 逐格看。
+---
+
+# 2026-12-24 長按空白鍵誤下注＋共用修正移植（來源 Sold to the Swan，`wp-earlybid`）：**PUBLISHED front v25（12-24；math v3 不動；未送審，Stone 12-24 22:46 解鎖後按）；程式沒提交**。驗證：`/Users/stone/stake-engine/new-games/hairpin-heat/qa/heldspace-1224/README.md`
+- **長按空白鍵**：下注列選單開著時長按空白鍵，關掉選單後鍵盤的重複會直接下注；回合中開選單再長按，會在選單後面一直轉。`packages/components-shared` 的 `types.ts`、`EnableHotkey`、`OnHotkey`、`EnableSpaceHold` 已改，v24 有這個錯，v25 已修。
+- 同一批：放開空白鍵還原玩家原本的加速、買特色後回到原本的模式、下注被拒不停在購買價、已結束的上一局不帶回注額與模式、登入 15 秒沒回應跳通知、讀圖失敗重試（`pixi-svelte` 的 `src`＋`dist`）、注額與餘額用百萬分之一比較、下注列與快捷鍵照地區開關（加速／自動轉／購買／停輪／空白鍵）。
+- 驗證與還沒驗的：見 `/Users/stone/stake-engine/docs/held-space-port-1224/README.md`（含移植前的檔案備份）。
+---
+
+# 2026-12-21 第六次退件（審 front v21／math v3：Low quality assets ×3、Poor animations ×3，無評語；解鎖 12-24 22:46 台北）→ 連線＋圖騰中獎加料＋字母中獎放大＋大圖改回無損：**PUBLISHED front v22 → v23（12-21 深夜；math v3 不動；未送審，Stone 12-24 22:46 解鎖後按）**
+
+Stone：「來優化連線動畫跟圖騰動畫 可以參考協作者推的 fangfrenzy 或是英雄小隊」。協作者分支 `origin/wip/20261129-wp-updates`（12-21 31ddb87e）讀過：Fang Frenzy 實際上場的是 Spine 中獎（這台 Mac 重建不了，缺 spine-generator `src/rig`），Hero Squad 是從本款分出去的舊版；兩款都沒過審。所以只挑手法、不整份搬。
+
+- **逐輪升音**（`WinLines.svelte` `hitNote`，Fang 的音階做法）：線點亮每一輪響一聲 `meter_fill`（鐘琴 C），音高 0／4／7／12／16 半音（playbackRate），每種圖騰一組、最後一輪音量 0.5 其餘 0.38；turbo 只留頭尾；閒置重播不響。
+- **沿線小車殘影**（`WinLineRunner.svelte`，Hero 的做法）：每 34 ms 一張、透明度 .55／.35／.2／.12、每張小 8 %、染線色。
+- **最大那條線的金額牌**（`WinLines.svelte` `topLine`）：牌後開一次放射光（`hhWinBurst`，0.75 s 轉開淡掉），彈出幅度 .45 → .62。位置不變。
+- **亮著等待時跟拍彈跳**（`SymbolWinAnim.svelte` `beat`，Fang 三拍彈跳的壓扁／拉長）：自己的動作演完（970 ms）後還亮著的格子（第二種圖騰的線還在長時）每 430 ms 腳底固定跳一下；feature ×1.1、大圖騰 ×1、字母 ×0.35（C7）。單一種圖騰的中獎 970 ms 就放開，看不到這段。
+- 節奏：`winLinesShow` 的等待長度沒動。
+- 驗：svelte-check 0 錯、check_symbol_motion／check_sounds OK；開發版無頭實拍 line63927、line912（1440×900，`new-games/hairpin-heat/qa/review-1221/`：`sheet_*.jpg`、`zoom_1to1.jpg`、`film/*.json`；工具 `tools/win_film.mjs`）：0 錯誤、WIN 欄對、音高 1／1.26／1.5／2 依序、殘影與放射光看得到、彈跳用像素差確認有動（1050–1350 ms）。**沒驗**：turbo、直式、FG、打包版、聲音沒人聽過、after-render 複查、preflight。改前備份 `qa/review-1221/backup_pre/`。
+- 12-20 的續玩防呆也還沒出包，下次打包會一起帶出去。
+- **Stone 12-21 問答**：字母「中獎時放大」→ `symbolWinMotion.ts` L1–L4 hitScale 0.8 → 1（彈出 1.24 → 1.3、停 1.10 → 1.12），跟拍彈跳字母也用 ×1；待機、落地仍退後（C7）。素材「改回無損再量包大小」→ 34 張原本有損 q90 的大圖改無損 webp（+9.5 MB，前端包 43 → 52 MB，低於 60 MB），`design/slim_assets.py` `LOSSY_FROM` 改成全部無損。「兩題定了就出」。
+- **打包／發布 v22**：after-render 複查 `qc-hub/claude-review/reports/hairpin-heat/20261221-230924-ecde92`（人物全沿用）；`verify_package.py --ship`：ship、下注列、打包版截圖 OK；手機記憶體第一次**又沒帶 `--intro-click`** → 寫進 `design/verify.json`（以後自動帶）重量：回收後 886／934／953／979／1019 MB PASS；preflight 0 FAIL／2 WARN（A21、B13 既有）。plan：傳 34 webp＋bundle＋index.html＋version.json、刪舊 bundle，和改動相符；`new-games/hairpin-heat/qa/upload/upload_1221_v22.log`。v21 前端包備份 `_upload_backups/HairpinHeat-frontend-v21-before-1221`。
+- **v22 → v23（同晚）**：v22 的跟拍彈跳有漏洞（複查時讀程式發現）：一般中獎時先亮的格子已過 970 ms，會在全部放開那一刻才起跳、跳到一半淡掉。改成 `winShow.holdUntil`（WinLines 把這次 show 的等待加總）＋ `beatsFit`：整拍（300 ms）放得下才跳、show 以外的格子（Scatter 慶祝）不跳。結果：單一圖騰與兩種圖騰的中獎都沒有彈跳，三種以上或帶倍數的線才有一拍，實際很少出現。重跑 verify_package --ship 全 OK（B16 877／930／953／983／1024 PASS、preflight 0 FAIL／2 WARN）；**打包版實拍** `qa/review-1221/film_v23/`（play_matrix `plan_v23.json`，book 297＝A 三連 0.1×，1440×900 慢動作：0 錯誤、0 缺回應、WIN $0.10、放射光有出；390×844 與字母書 2860 沒拍成，2860 已不在試玩資料的 BASE）；plan 3 傳 1 刪、publish v23、再 plan 0（`upload_1221_v23.log`、`upload_1221_replan.log`）。
+- **12-22 補拍（Stone「補拍」；v23 上傳包，play_matrix `qa/review-1221/plan_v23b.json` → `film_v23b/`）**：0 頁面錯誤、0 缺回應。直式 390×844 小獎（book 297 慢動作）：線、放射光、金額牌、WIN $0.10、閒置重播都對；turbo 小獎（1440×900 慢動作）：照常演完、WIN 對；免費遊戲整場（cat:trigger＝book 1，0.6×，14 手含一次再觸發）：觸發→方格旗→開場卡→14 手→結算卡→回主遊戲，再觸發的 Scatter 慶祝沒有方框、沒有半拍彈跳（`fg_win_v23.jpg`）。多線中獎第一輪沒拍成（book 912 不在試玩資料的 BASE），同日第二輪補上（`plan_v23c.json` → `film_v23c/`，選書用 `find_multi` 式的掃描：6241＝兩條線 L2＋L1 0.2×、76968＝五條線 H4＋L4＋L3 3.1×＋車輪 WILD ×5）：桌機兩段、直式一段，0 頁面錯誤、0 缺回應、failed 0；五條線的金額牌 0.50／1.50／0.10／0.50／0.50＝$3.10 與 WIN 一致、最大線（$1.50）牌後有放射光、沿線小賽車有殘影、牌互不相疊、字母放大、閒置重播照演（`five_lines_zoom_v23.jpg` 原尺寸）。跟拍彈跳（這本是允許跳的情況）逐格 33 ms 看了第一格油桶與第 4 列 J：各跳完整一拍後站定，放開前十幾格都靜止，沒有 v22 那種放開瞬間起跳。免費遊戲裡的線獎也放大逐格看了一手（油桶三連 $0.50，`fg_line_a_v23.jpg`）：線、小賽車、金額牌、WIN 累加都正常。
+- **仍沒驗**：聲音沒人聽過（新的逐輪升音請 Stone 聽；和 TITLE CHASE 的 meter_fill 會不會同時響沒查）、12-20 續玩防呆沒在打包版跑、官方 self-check 沒重跑、turbo 多線與直式兩條線小獎沒單獨拍。
+---
+
 # 2026-12-20 續玩防呆移植（Tan Lines 12-18 自查）：只改原始碼，沒打包、沒上傳
 `src/game/utils.ts` convertTorResumableBet：authenticate 交回沒有 `event` 欄位的未完成局時 `Number(undefined)`＝NaN，每個事件都被前後兩個篩選丟掉，這局沒演就直接結算付分。改成沒有可用的事件編號就從第 0 個事件開始演（同 wp-tanlines b8a9ebf8）。真 RGS 多半會給 event 或 null（null 本來就是 0），屬防呆；平台上的版本不變，下次出包才生效。驗證：讀程式（函式與 Tan Lines 範本同邏輯）＋邏輯單元測試（undefined／null／'abc'／'-2'→0、'3'→3）；沒重建、沒用 qa_resume 實機跑。
 ---
+
+# 2026-12-17 快捷鍵修正（Static Shift 官方自查 [171]／[222] 移植）：**PUBLISHED front v21**（數學 v3 不動；未送審，Stone 12-18 15:18:19 解鎖後**送 v21**）
+
+起因：Static Shift 12-17 官方 self-check 兩項 FAIL——[222] 確認框開著按 Shift+↑ 改了下注、送出的價錢和畫面不同；[171] 重播播完按 Shift+B 打開購買。Stone 選「全部移植，Hairpin 先」，在這個工作階段做。
+
+- **v20 實機重現**（上傳包深路徑＋stub，`new-games/hairpin-heat/qa/shortcut-1217/runtime/`，`out_repro/`）：[222] 本來就擋住（確認框後 ↑／↓ 送出仍是 `1000000:BONUS`、$1）；**[171] 重現**：重播後 Shift+B／F 打開購買選單；Shift+A、空白鍵按住／點一下本來就沒反應。
+- **修法**（共用 `packages/components-ui-pixi/src/components/EnableShortcuts.svelte`；這棵 packages 和已上線 Bounty Blade 共用，只改原始碼、Bounty 不重建）：`betKeysLive = isIdle && stateModal.modal == null && !stateReplay.enabled`，Shift+↑／↓ 改注、Shift+A 自動轉、Shift+B／F 開購買都要它；Shift+B 關已開的購買選單、規則／賠率表／turbo／音量／停自動轉照舊。送出前用模式全價比餘額本來就有（`realCost`），沒動。確認框的價錢列（A14）這次不加，送審前改動越少越好。
+- **閘門**：preflight 新增 A24（原始碼）＋B19（上傳包），house-rules H1c 一條；反向測試修前樹／v20 包都 FAIL。
+- **v21 驗**：`verify_package.py --ship`：ship OK、B17、D9 OK；螢幕鎖著 → B16 用 `new-games/yacht-party/qa/tools/locked-screen-probe/probe_occ.py --intro-click` 量：回收後 885／934／924／987／1005 MB PASS（v20 解鎖量 886／952／1022／976／1007），五張截圖看過；preflight 0 FAIL／3 WARN（同 v20）、A24／B19 PASS。實機（`out_hairpin_repro`、`out_hairpin_regress`、`out_hairpin_btb`，0 錯誤、0 缺 RGS 回應）：重播 USD 1440／社交 XSC 1440／390 三種，B／F／A 都不開、空白鍵只重播；確認框＋↑／↓ 仍送 $1 BONUS；空盤面 ↑／↓ 改注、B 開關購買、A 開自動轉（對照組）都照舊；買 GREEN FLAG 打完回主遊戲（餘額 $20）按住空白鍵送 5 手 BASE、沒有餘額不足；餘額 0 按空白鍵不送。
+- **上傳**：plan 只有 bundle＋index.html＋version.json（刪舊 bundle 1）；審核單 open:false；publish front v21、再 plan 0。紀錄 `new-games/hairpin-heat/qa/upload/upload_1217_v21.log`。
+
+# 2026-12-16 第五次退件（v19：Poor animations ×2）後的程式小改＋瘦包：**PUBLISHED front v20（12-17）**（數學 v3 不動；未送審，Stone 12-18 15:18:19 解鎖後按）
+
+診斷 `new-games/hairpin-heat/qa/review-1216/`（README、診斷_1216.jpg）：找不到單一原因，每條都是弱證據。Stone 選「程式小改、用現有圖」兩項：
+
+- **小獎人物**：主遊戲 <1 倍的線獎（佔小獎 94 %）原本只有骨架 win_small 點頭；現在送新 cue `winShort`（`bookEventHandlerMap.ts`、`stateGame.svelte.ts`），`CastSpine.svelte` 放手繪舉拳同 14 張、同順序、短 hold（`castBigTimeline.ts` `WIN_SHORT_HOLDS`：67 → 54 格、1.12 → 0.90 s；不跳張，換圖頭尾和完整版同一張），最高點音效用 cast_nod（不是群眾 "hey"）。沒有手繪表的人物退回 winSmall。1 倍以上照舊 winDrawn 完整版；FG 照舊。
+- **賽車**（`carTimeline.ts`、`CarRun.svelte`）：一般速度每格 0.14 → 0.20 s（同盤第二台 0.08 → 0.14；turbo 不動）；**煙（尾煙、起步噴煙、每格留煙）全部畫在車子底下**（原本整個蓋在車上）；最多鋪 1 格的車（最下排）在起步第 5 步後**原地甩尾** `CAR_FISHTAIL`：0.6 s（turbo／第二台 0.4），起步表的轉速對 2↔3 張交替、以前輪接地點為軸 ±0.14 rad 2.5 Hz（整數個半擺、結束回正），噴煙同時開始；之後照原本 step 6 起步往下開。`carBeats` 多回傳 `burn`、`burnAt`、`launchClock`。
+- **瘦包（Stone 12-16 選「照 Tunnel 的做法瘦身再上傳」）**：當天 Tunnel v35 被標 Performance issues 後，preflight B11 改成整包 >60 MB 就 FAIL，本款 62 MB。`design/slim_assets.py`（Tunnel 版移植）：`static/assets/sprites/hairpinHeat/**/*.png` 239 張全改 webp——≥300 KB 有損 q90（34 張：hud 板、卡片底、場景），其餘與 `people/` 無損；PNG 搬到 `design/_png_sources/`（**要讀原圖的 builder 從那裡讀；寫 PNG 進 static 的 builder 跑完要再跑一次 slim_assets.py**，build 鏈的 `slim_assets.py --check` 會擋）。29.9 → 11.5 MB。改了 assets.ts／assetsBounty.ts／htmlKit.ts／assetsScene.ts 的路徑和 check_transition_cover.mjs 讀煙圖的位置。cast43、castbig、car／flag、symbolFrames 本來就是 webp 或角色驗收件，沒動。最差的幾張（board_frame 29 dB、title_super、logo）放大 3 倍和原圖並排看不出差別。
+- **打包／發布 v20**：Claude 動畫複查 `qc-hub/claude-review/reports/hairpin-heat/20261216-204855-b0849e`（28 項沿用、待確認 0）；`verify_package.py --ship`：ship.sh、手機記憶體、下注列、打包版截圖 OK，preflight 0 FAIL／3 WARN（A21 程式小圖示 3 處、A9 內部識別字、B13 X 宣傳包，都是 v19 就有）；上傳包 62 → 43 MB。plan：刪 239 PNG＋舊 bundle、傳 239 webp＋新 bundle＋index.html＋version.json，和這次修改相符；publish 後再 plan＝0。紀錄 `new-games/hairpin-heat/qa/upload/upload_1217_v20.log`。
+- **發布後補驗（12-17）**：v20 上傳包實拍（play_matrix，1440／390）小獎短版與最下排甩尾都對、0 錯誤；小獎中途再按轉不跳（下一手 ready 排在動作後）、按鍵到開轉 0.44–0.54 s 和 v19 的完整版一樣；直式放短版；FG 不變；打包版 9 張 UI 總覽全看過（彈窗手繪框都在）。前後對照 `new-games/hairpin-heat/qa/review-1216/v20_前後對照.jpg`、細節同資料夾 README。**官方 self-check 這版沒重跑**（只動人物動作、賽車時間、圖檔格式；規則、文字、下注、幣別、RGS 都沒動）。
+- 驗：svelte-check 0 錯；開發版無頭實跑 baseCar1／baseCar4／baseCarTwo（一般）、baseCar1／baseCarTwo／buyCar（turbo）、baseCar1（390×844）全部跑完、WIN 欄＝book；逐格（2/60 s）看過甩尾、煙在車後、出框；小獎 baseWin（0.1×）cue 流程 ready → winShort → ready_end → 手繪 0–13（0.91 s）→ idle，換圖頭尾沒跳；turbo 0.82 s；1.6× 照舊完整版。工具 `new-games/hairpin-heat/qa/review-1216/tools/cast_short.mjs`、`qa/1123d/tools/car_cdp.mjs`；結果 `review-1216/fix/`。v19 原檔備份在本輪 scratchpad（會清）。
+
+# 2026-12-14 轉輪動態＋車手蓄力照相撲猴、盤面簡化收格子圖：**PUBLISHED front v18 → v19**（數學 v3 不動）
+
+Stone「幫我轉輪動態像相撲猴那樣 然後轉輪時人物也要有蓄力動態向相撲猴」。量測、片子、對照都在 `new-games/hairpin-heat/qa/reel-1214/README.md`。
+
+- **轉輪**（`src/game/constants.ts` 轉輪那一段，改成以格／秒、秒寫）：五輪間隔 0.1 s 依序起轉（turbo 同時）、全速 30 格／秒、落下前減速到 20 格／秒、多衝 0.12 格後以 1.57 格／秒慢慢回正（原本整格回彈；`createBountyReel.svelte.ts` 的 `removePaddingAndBounceBack` 加回正那一段）、停輪間隔 0.3 → 0.2 s、`FIRST_STOP_LEAD = -0.1`。實拍：第 1 輪約 1.24–1.28 s、第 5 輪約 2.03–2.06 s 停（相撲猴 v51 1.19–1.26／1.99–2.02 s）。turbo：35.7 格／秒、回彈 0.05 格、一起停。聽牌每輪多 1.5 s（turbo 0.9 s）照舊。
+- **蓄力**：`castReaction` 新 cue `ready`（`stateGame.svelte.ts`）；reveal 每手（SLASH SPIN 那盤除外）原本送 `watch`，改送 `ready`（`bookEventHandlerMap.ts`）。`CastSpine.svelte`：ready → ready_loop 循環、和 watch 同一家族（`FAMILIES`、`endClip()`、`inFirstClip()`），watchEnd／中獎／聽牌都先播 ready_end 再接；賽車與對決的 watch 在蹲著時不打斷。骨架三段動作由 kit 加在兩位車手上（`art/2026-11-23-side-cast/*/狀態.md` 12-14 段；舊 7 段逐位元不變，遊戲匯出圖集不變）。起蹲在按下後約 0.45 s，和相撲猴一樣（兩款都在 reveal 送出）。
+- **盤面格子圖**：Codex 重畫的平塗格（`art/2026-12-14-board-simplify/README.md`「格子收圖」）裝進 `cards/`、`cards_dark/`。
+- 驗收：check_limb_pose PASS、check_swap_pose 0 FAIL、Claude 動畫複查待確認 0 項（風格意見處理寫在 qa README）；實機死局／小獎／聽牌／賽車／turbo／免費遊戲都拍過，0 錯誤；手機記憶體（`--intro-click`）與下注列重量 PASS；preflight 0 FAIL、4 WARN 皆既有。12-15 00:5x 上傳發布 front v19（44 傳、5 刪）。
+- 發布後補驗（12-15 凌晨）：1.6× 中獎接手繪舉拳、免費遊戲連續 10 手女車手每手都蹲（除錯版記 cue 確認，站起途中再轉會直接再蹲）、主遊戲連續 13 手每手都蹲、直式 390×844 蹲站正常、起轉盤面上下緣沒黑格、開轉卡頓 20 手 0 次 ≥100 ms（v18 1–2 次）。不用改，v19 不動。
 
 # 2026-12-04 相撲猴審核問題移植：**PUBLISHED front v12 → **v13****（數學不動）
 amount.ts 換官方幣別表（EGP 原本顯示阿拉伯字 ج.م、缺 AUD…XCD／加密幣／XRC／WRW）。只換 index.html／version.json／bundle，規範化後 bundle 差異只有這次修改；preflight 0 FAIL（新閘門 A18／A19／B14 PASS）；plan 3 傳 1 刪、replan 0。做法與紀錄 `/Users/stone/stake-engine/docs/review-port-1204/`，規則 house-rules H1c。未 commit。
@@ -1119,3 +1212,355 @@ Stone：「有時候開場進去後人物會很慢才出來」。量測 `new-gam
   - 修：對決車手倍數牌的紅／藍邊 v11 只有 10 px（遊戲裡約 2 單位，看起來是素米白牌）→ `build_d8_parts.py` 加寬到 26 px＋內側深線、吊牌被裁掉的上緣也算邊（`qa3/duel_plates.jpg`、`film_v12/sheet_1296.jpg`）；`winLinesClear`（重播開始清盤）也放開中獎格、清登記；空中獎不登記 show。
   - 補看：Scatter 慶祝不套方框（C6，`qa3/scatter_celebration.jpg`）；額外一圈輪框＝手繪金框（superSlash2，`qa3/slash_frame.jpg`；superSlash1 的 KILL 本來就不在中獎線上、不展開，不是壞掉）；turbo、直式總覽；A K Q J 打包版逐 32 ms 放大（`qa3/A_act_zoom.jpg`：A 拉高→傾斜放大帶反光→落地擠壓，第 7 張回靜止圖沒跳），開發版舞台上 L1_f2–f7 都出現（`qa_tools/actprobe.mjs`）；CPU×4 掉幀（`tools/hitch.mjs`）：最滿盤面、四線、K 三連、賽車，最大一格 50–67 ms 都在開轉那一刻，中獎演出中 0 格超過 40 ms。
   - 沒畫到：封頂總額牌（開發版 wincap 局沒有走到封頂顯示；程式只是把圓角矩形換成 `amount_plate` 九宮格）。
+
+## 1206 下注列重排（相撲猴版型；前端子代理，開發版，未打包未上傳未 commit）
+
+**先看這兩條**：
+1. **用一般設定（`hairpinheat-dev`）開發版目前整頁打不開。** 主線的 `src/game/htmlKit.ts:23` 用 `import` 讀 `static/.../hud_1206/slices.json`，Vite 開發伺服器回 403（`static/` 是 public 資料夾，不能從 JS import）。
+   - 這個檔不是我的，我沒動。
+   - 我所有的驗證都用 QA 專用設定跑：`new-games/hairpin-heat/qa/review-1206/bar/tools/vite.qa.config.mjs`，也就是 app 設定加上 `server.fs.allow: [static]`；repo 的 `vite.config.js` 沒改。
+   - 要修得由主線選一種：htmlKit 改成 fetch，或在 `vite.config.js` 加 `server.fs.allow`。
+   - 下注列自己也因為同一個原因，改成在執行時 fetch `slices.json`（見下）。`vite build` 沒試。
+2. **買入鈕的 BUY BONUS 字太小，要美術決定。** 字只能寫在美術 ribbon 帶裡，ribbon 窄，字是被寬度卡住的。
+   - 墨高：1920 為 12.4 px、1000×452 為 5.1、390×844 為 3.8、400×225 為 2.9；德文 BONUS KAUFEN 在 390×844 只有 2.8。
+   - 「沒寫 BUY BONUS」是退件點名的原因之一，所以要換寬 ribbon 的圖，或放大買入鈕。橫式左邊已貼螢幕邊 12 px，沒有空間。
+
+**依據**：`design/FRONTEND_BRIEF_1206_BAR.md`（第三次退件 Poor bet UI bar；Stone 12-06 選照相撲猴重排）。
+
+**改了哪些檔**（只在 `apps/HairpinHeat`；改前備份在 `new-games/hairpin-heat/qa/review-1206/bar/pre/`）：
+- `src/components/ui/mummyBarGeometry.ts`（重寫）：
+  - 橫式由左到右：BUY BONUS｜底板內：選單、BALANCE、WIN、−、BET、＋、SPIN、自動轉、加速。
+  - 直式由上到下：WIN（置中）→ 控制列（選單、自動轉、−、SPIN、＋、加速、小 BUY BONUS）→ BALANCE｜BET 並排。
+  - FG：沒有買入和 −／＋。橫式的 BET 吃下 −／＋ 的位置；直式其餘按鈕往 SPIN 靠攏。
+  - 重播：六列放在讀數牌上，turbo 站到 SPIN 旁；直式的選單和 turbo 靠攏 SPIN。
+  - 跟圖有關的尺寸都由 `slices.json` 算出（`consoleK`、`plateK`、底板端蓋寬）。
+- `src/components/ui/MummyBar.svelte`（重寫）：
+  - 讀數牌：小標籤在上、金額在下，用墨高置中在 `field` 內。金額以數字的墨為準，逗號尾巴與 $ 落在留白。
+  - WIN 一直顯示：中獎時牌子調亮、金額改紅；橫式另加暖光，直式不加，因為人物就站在 WIN 牌上。
+  - −／＋ 是圓鈕，沿用 stepper 規則（到頂或到底變淡、FG 中沒有、長按連跳）。點 BET 牌仍打開 InlineBetMenu。
+  - 買入鈕：ribbon 帶寫玩家語言的 BUY BONUS；`drawsIcon` 為 true 才畫方格旗。
+  - hover／按下換 `_lit` 圖，不反灰；圖示是全彩，不上色，停用時只調透明度。
+  - 自動轉面板與選單面板換成 `popup_frame`／`option_tile(_sel)` 九宮格，選中的格子用米白字；滑桿保留。
+  - 長金額（Engine [219]）：三塊牌依各自需要重新分配寬度，還不夠就用同一比例一起縮（`plateFit`）。− 鈕跟著 BET 滑動，＋ 與 SPIN 不動；普通金額完全不改版面。
+  - pop-out S（含 1000×452）重播側面板的字收在框的 field 內。
+- `src/components/ui/HudSlice.svelte`（新）：NineSliceSprite，四邊邊距可以不同。
+- `src/components/ui/MummyBarGate.svelte`（新）＋`src/game/hudSlices.svelte.ts`（新）：`slices.json` 在執行時 fetch（做法同 `castRig43.ts` 的 index.json），數字到了才掛上下注列；容器先掛，所以疊放順序不變。主線換 PNG 和 JSON 時，程式不用改。
+- `src/game/assetsBounty.ts`：加 11 個鍵 `hhBarConsole`…`hhOptionTileSel`，都指向 `hud_1206/`。
+- `src/game/uiTheme.ts`：`customLayout` 改成 `MummyBarGate`。
+- `barFootprint`、`stateGame`、`Cast.svelte` 都沒改。直式頂端在 −428，比舊的 −431 還低，所以人物位置和大小不變。
+
+**和簡報不同的地方**：
+- 簡報說 `slices.json` 用 import 讀，我改用 fetch，理由見上面第 1 條。
+- 起點數字依驗收表調過：
+  - 底板高 142，讀數牌高 110（直式 120）。
+  - 牌寬：BALANCE 284、WIN 208、BET 196。
+  - 小圓鈕直徑 84（直式 120）。
+  - SPIN 半徑 82（直式 84）。簡報寫 96，但那會讓 1000×452 在盤框下方被迫整組縮小（現在 s＝0.99）。
+
+**量測**（canvas px，墨高＝字母或數字實際筆畫高度。改前＝12-03 儀表板版，同一開發版同一工具；改後＝最後一版程式）：
+
+| 尺寸 | 標籤 改前→改後 | 金額 改前→改後 | 圓鈕直徑 改前→改後 | 門檻 |
+|---|---|---|---|---|
+| 1920×1080 | 14.4–16.1 → **21.3–21.8** | 24.1–28.1 → **35.2** | 49.4–67.2 → **84** | 16／30／64 |
+| 1000×452 | 5.2–5.8 → **8.8–9.0** | 8.7–10.1 → **14.6** | 17.8–24.3 → **34.8** | 8／13／30 |
+| 390×844 | 5.5–6.1 → **9.2–9.4** | 9.2–10.7 → **15.3** | 18.8–37.6 → **43.3** | 9／15／40 |
+
+其他尺寸，格式為「標籤／金額／圓鈕」：
+
+| 尺寸 | 改後 |
+|---|---|
+| 1440×900 | 16.0–16.4／26.4／63 |
+| 1280×720 | 14.2–14.5／23.5／56 |
+| 400×225 | 5.6–5.7／9.1／19.3 |
+| 425×812 | 10.0–10.3／16.6／47.2 |
+| 320×568 | 7.5–7.7／12.5／35.5 |
+
+- 阿拉伯文：標籤墨高較高；金額 1920 為 35.2、1000×452 為 14.6、390×844 為 15.3，都過門檻。
+- 置中：用讀數牌像素掃描（`tools/plate_scan.py`，作法同 ui_center_audit 的 plate()），最後一版八個尺寸、三塊牌。
+  - 最大偏移是 1440×900 BALANCE 左右 1.0 px。
+  - 其餘上下、左右都在 ±0.5 px 內。
+  - ui_center_audit 的容許值是 1 px。
+- ui_center_audit 的 glyphs() 會標出所有 $ 金額「比大寫低 7%」：`$` 字形比大寫高。我是以數字的墨置中，像素掃描確認沒有偏。
+- 人物 bounds 改前改後一樣（±1 px 是待機呼吸）：
+  - 1920 是 (1609,229,263,645)。
+  - 1000×452 是 (841,107,110,270)。
+  - 390×844 是 (165,529,61,151)。
+  - 425×812 是 (190,523,45,111)。
+  - 320×568 和 400×225 改前改後都不畫人物。
+- 腳底在下注列頂之上：1920 是 874／907，1000×452 是 377／380，390×844 是 681／684，425×812 是 635／637。
+- 盤框避讓照舊（keep-out fit 加 8 單位間距，沒改邏輯）。
+
+**看過的**（開發版埠 3065，用上面的 QA 設定，一次一個 headless Chrome；工具在 `new-games/hairpin-heat/qa/review-1206/bar/tools/`，圖在同一層與 `out/`）：
+- 改前改後並排圖：`下注列_改前改後_1206_{1920x1080,1000x452,390x844}.jpg`。
+- 八個尺寸都用最後一版程式跑過：待機、hover（SPIN、BET、選單、自動轉、加速、＋、買入）、按住 −、選單開、自動轉面板開、押注清單開、中獎計數中、中獎結束、自動轉進行中（開始 10 手，按 SPIN 停到 0）。
+- FG（買入局）：1920、1000×452、390×844、400×225。沒有孤零零的控制項。
+- 重播：
+  - BASE midWin：1920、1000×452（左側面板）、400×225（兩側面板）、390×844。
+  - BONUS bonus：1920。
+  - 每一場都跑完，WIN＝finalWin，沒有卡住的 handler。
+- MX$ 長金額（selfcheck amounts，4 尺寸）：下注列與中獎後 0 溢出。
+- 語言：阿拉伯文、德文、芬蘭文，各在 1920、1000×452、390×844 看過。
+- selfcheck：
+  - center：1920、390×844。
+  - zero：餘額 0 時按 SPIN 或空白鍵，0 次下注，出現提示。
+  - spacehold：餘額 2.5，長按 20 秒共 2 次下注，與 1126o 相同。
+  - social：USD 社交模式在 1920、390×844，4 個畫面都 PASS。
+- `drawsIcon=true`：只在頁面記憶體裡改，JSON 沒動。方格旗會出現，改回 false 就消失（`買入鈕_drawsIcon_true與false.jpg`）。
+- 所有實跑的 console 都 0 錯誤、0 失敗請求。
+- 檢查：`svelte-check` 0 錯誤（1 個警告在 tsconfig，原本就有）；`check_sprite_keys`、`check_assets_exist`、`check_undefined_refs` 都 OK。
+- 美術：最後一輪截圖時 `slices.json` 的 sha 與現在相同（9f377a0ca5），`hud_1206/*.png` 從 00:01 後沒變。
+
+**沒做／沒驗**：
+- 沒打包、沒 build、沒 preflight、沒上傳；真手機沒看。
+- 沒重測：Shift+A、觸控 hover、餘額不足時按自動轉的提示。
+- 400×225 的 MX$ 九位數金額，三塊一起縮後約 5 px（和 1126o 記錄的舊版一樣小），沒有溢出。
+- 不是我的範圍、沒動，請相關的人接手：
+  - InlineBetMenu：USD 有 9 個金額超出格子 5.2 px（center，1920 與 390×844）；MX$ 有 8–14 個超出 1.6 px。
+  - 購買視窗：「SCROLL FOR MORE」dy −6.1；MX$ 在 390、400 有 4 個溢出。
+  - 規則頁的操作說明（`rulesCommon.ts`、`BarIcon.svelte`）還在描述舊下注列（上下箭頭、WIN 只在中獎時出現）。
+- `slices.json` 裡的 `amount_plate` 下注列沒用到。
+
+## 1207 買入招牌兩行字＋面板四尺寸驗收（主線，開發版）
+
+- **開發版 htmlKit 403 已修**（12-06 晚）：`slices.json` 改成執行時 fetch（`game/hudSlices.svelte.ts` 的 loader），一般 `hairpinheat-dev` 設定可開。開發版測試網址用 mock RGS：`?mock=1&sessionID=qa&rgs_url=mock.local&currency=USD&lang=en&skipLoading=1&hmdebug=1`（`stub.local` 只在 playtest 打包版有效，開發版會跳 Connection problem）。
+- **買入鈕**：舊方牌的單行緞帶字太小（1000×452 5.1 px、390×844 3.8、德文 2.8）→ Codex 補畫直立招牌（`new-games/hairpin-heat/art/2026-12-06-ui-kit/delivery/buy-sign-a.png`，選 a；b 棋盤格糊）。`tools/cut_kit.py --pick buy-sign=a --only buy-sign --export` 寫 `hud_1206/buy_btn(_lit).png`（642×839）＋`slices.json buy_btn {label, lines: 2}`。
+  - `mummyBarGeometry.ts`：橫式 `W_BUY_W/H` 178×232 立在原地板（−8）往上長；直式 150×196，往上伸進 WIN 右邊的空欄（離 BET 列 8 單位）。
+  - `MummyBar.svelte` buyLabel：`game/twoLines.ts` 分兩行（空白處最平均；沒空白的中日文用 Intl.Segmenter 斷詞；先拆邏輯字串再 canvasLine，阿拉伯第一個字在上）；寬度填 0.92、高度 0.78。
+  - 字高（cap）：1920 24 px、1024×768 13、1000×452 10、400×225 5.5、390×844 英 7.9／德 6.8／西葡 5.5／日 約 6（原本最小 2.8）。
+  - `IntroFeatures.svelte` 開場卡的小招牌：比例跟 `--hh-buy-aspect`、字兩行。
+- **面板**（`qa/review-1206/tools/dom_shots.mjs`，四尺寸 × 買入、確認、下注清單、賠付表、規則、設定、通知；圖在 `qa/review-1206/dom_1207b/`）。修了：
+  - 買入卡：倍數後的桂冠拿掉（葉子壓到 30×／100×／200×）；圖示 46→62%（短橫式 30%，否則 1000×452 的 BUY 被捲動提示蓋住）。
+  - 小螢幕（寬或高 ≤500）：框、選項牌、紅膠囊用 htmlKit 新的 `--hh-*-w-s`（0.18 倍）；原本 400×225 確認購買的字被擠掉、設定開關只剩 14 px。
+  - 賠付表／規則加 `box-sizing: border-box`（原本 390 寬手機上 439 px，框左右被切）。
+  - 設定列（`ModalSettingsSound.svelte`）開關不再固定 15% 寬（手機 ON 被切成 DN）。
+  - 通知 OK 改紅膠囊（原本墨色 CSS 框鈕）。
+  - 400×225 下注清單標題縮小、DONE 變小。
+  - 量測注意：`.hm-buy` 等面板有一份 popupGhost 的複本在畫面外（top＝視窗高），量位置要取 `.top-layer` 那份。
+- 改前改後（已傳 Stone）：`new-games/hairpin-heat/qa/review-1206/改前改後_1207_{1920縮半,下注列_1920原尺寸,手機原尺寸}.jpg`。
+- **規則頁操作說明換成新下注列**（子代理改 `game/rulesCommon.ts` 16 語、`components/ui/BarIcon.svelte`；主線收尾 `ModalGameRules.svelte`）：
+  - 圖示都用下注列自己的手繪零件：圓鈕＋手繪圖示、紅色 Spin＋兩支箭頭、BALANCE／BET 讀數牌九宮格、直立 BUY BONUS 招牌。
+  - −／＋ 拆成兩顆，各自原大小。原本一格塞兩顆，每顆約 16 px。
+  - 文字改成新位置：招牌在左端，直式在按鈕列右端；WIN 牌一直顯示，下一回合歸零；turbo 開時是金圈深色面紅閃電；turbo 關時再按 Spin 可提早停。
+  - 購買招牌原本塞在 2.1 rem 方格裡，只有 25 px 高、牌子空白。改成照招牌比例 3.4 rem 寬，加上兩行字（`BarIcon` buyText，同 twoLines）。800×1000 是 54×71、字 17.5 px；390×844 阿拉伯文是 41×53、字 10.5 px。
+  - 看過：800×1000 英文、390×844 阿拉伯文，從頭捲到 RTP 表，右到左正確、0 溢出。
+- **打包版截圖抓到的（`package_ui_shots.mjs`，深層路徑，新的點擊步驟 `design/ui_shots.json`：base／buy／confirm／betmenu／auto／menu）**：
+  - **1440×900 購買視窗四顆 BUY 都被壓在捲動提示下面**：GREEN FLAG 說明 14 行，加上這輪圖示放大到 62%。改成每個尺寸都讓 BUY 緊接在招牌下面、說明放在 BUY 下面。卡片改 grid＋`grid-template-rows: subgrid`（每張卡跨四列：招牌／BUY／餘額不足／說明），同一排的 BUY 在同一條線上。1920、1440、1280×720、1000×452、390×844、400×225 都看過（`qa/review-1206/dom_1207c/`）。
+  - subgrid 帶出來的：卡片欄寬變 auto，被不換行的長金額撐寬（MX$30,000,000.00 在 390×844 把卡名、價格、說明推出卡片右框）。改 `grid-template-columns: minmax(0, 1fr)`。另外價格太寬時，四張卡一起縮同一個比例（`fitMoney`，`--money-k`，最小 0.55）。
+  - selfcheck amounts MXN：390／400／1000 買入視窗 0 溢出（原本 4 個）。
+- **置中稽核（selfcheck center 1920、390×844）**：
+  - 下注清單每個金額都標「超出格子 4–5 px」。原因有兩個：九宮格邊距比奶油色底寬（option_tile slice t56／b61，field t40／b57）；Saira 的字框是 1.58 em，比字本身高很多。放大看，字都在奶油色底中間，沒碰到框。
+  - 改：選項格的 border-width 用奶油色底的邊距（`htmlKit --hh-opt-fw(-s)`），圖照原寬畫（border-image-width -w）。內容框現在就是奶油色底，能放金額的寬度也大了 10 px。改完還是 4.2 px，那是字框高度造成的，量測方法的假陽性，不是溢出。
+  - 「SCROLL FOR MORE」dy −6：文字和下面的箭頭疊成一組，所以字本來就在組的中心上方，不改。
+- **舊手機記憶體（house-rules G10／preflight B16）**：第一次量就 FAIL。回收後：閒置 1256／開規則 1426／賠率表 1393／玩三手 1367／玩後開規則 1521 MB，預算 1150／1250／1250／1350／1350；相撲猴 v50 當機那版是 1357／1452／1549。
+  - 基準：本機沒有 v13 的副本。ship.sh 01:50 把 upload 覆蓋掉，打包前我沒先備份。改用 `_upload_backups/HairpinHeat-frontend-before-currency-20261204-092258.tgz`（v12，和 v13 只差幣別表）量：1202／1400／1396／1308／1504，一樣 FAIL。**超標是原本就有的**，這輪約多 50 MB。
+  - 改法照相撲猴 v51，全部只在 apps/HairpinHeat。wp-bounty/packages 和已上線的 Bounty Blade 共用，沒動。
+    1. `game/textureMemory.ts`（wp-banandit pixi-svelte 版的副本）＋`components/EnableTextureMemory.svelte`，掛在 Game.svelte 的 `<App>` 裡：圖上 GPU 後放掉 CPU 那份 ImageBitmap；GPU 掉線還原時從網址重新解碼。另外 `renderer.resolution` 上限 2（3 倍手機改用 2 倍畫）。app 和 packages 都沒有讀圖 CPU 像素的程式（drawImage／getImageData／source.resource，12-07 查過）。
+    2. `popupGhost.ts`：共用 Popup 畫在畫面外的那份面板改成 `display: none`，原本只設 inert。
+    3. 捲動面板（規則、賠率表、購買、Modals 標準框）的 `filter: drop-shadow` 改 box-shadow。規則卡拿掉 backdrop blur 和逐張進場動畫；accent 條不再脈動；賠率表每列的 blur 和進場動畫拿掉。購買卡的 filter 改 box-shadow（border-radius 1.1rem）；卡片圖示的 filter 和上下浮動拿掉。
+  - 同一輪順手修：購買卡四列用 `grid-row` 明確指定，這樣有「餘額不足」那行時，同一排的說明仍然對齊（selfcheck lowbal 40 看過）。捲動提示往下蓋住面板底部留白（`--pad-b`），下面不再露出一條字。
+  - `design/ui_shots.json` 加上選單走一圈：INFO（規則）／PAYTABLE／SETTINGS，每個都量「面板在畫面內」（expect）。
+- **記憶體重量（探針加 `--intro-click`）**：原本探針在第 25 秒按空白鍵過開場卡，賽車的開場卡要點一下才關，所以之前五張截圖都停在開場頁（v12 基準那次也一樣）。`phone_memory_probe.py` 加了選用的 `--intro-click`（25.5 s、28 s 在畫面中央點一下，畫布除外；預設不開），JSON 記 `intro_click`。第四版打包重量：回收後 閒置 819／規則 874／賠率表 876／玩三手 877／玩後開規則 929 MB → **PASS**；GPU 掉線還原 OK；五張截圖是盤面、規則、玩三手後、還原後，都正常。
+- **打包版驗收（第四版，ship_1207d）**：
+  - package_ui_shots（深層路徑、三尺寸、選單走一圈）：30 張、0 缺檔、0 頁面錯誤、0 個 expect 失敗。`new-games/hairpin-heat/qa/review-1206/pkg_v14d/`（sheet_*.jpg）。
+  - preflight：0 FAIL／2 WARN（A9 原始碼註解裡的舊名稱；B13 X 宣傳包沒做）。B16 PASS。
+  - 實玩（`qa/review-1206/tools/pkg_play.mjs`，打包版＋playtest stub，深層路徑）：1440×900 五手＋買 GREEN FLAG 玩完（`pkg_play_1440`）、390×844 三手＋買 TITLE CHASE 玩完（`pkg_play_390`，SUPER WIN、EXTRA LAP 都有）、BONUS 重播 194× 玩完（`pkg_replay_1440_bonus39`）。圖放掉之後每個畫面都正常，0 錯誤、0 缺檔；餘額對得上（997.20 − 100 + 0.30 = 897.50；997 − 200 + 142 = 939）。
+  - 開場卡的「10」：直式那次截圖沒有數字，是截圖太早（數字在蓋板拿掉後約 0.5 s 才落下）。`--hold` 在 +0.6／+1.5／+3 s 各截一張，三種組合 +1.5 s 都有「10」（`pkg_hold_*`）。數字是 pixi Text（畫在 canvas），不會被放掉。
+  - 「全部換」範圍核對：盤框（hud/board_frame_1120x735.png）、WILD 路面（fx/road_tile.png）、金額牌（hud/amount_plate.png）、FG 計數牌（hud/fs_counter.png）都在 12-07 00:01 由 cut_kit.py 從新零件重建，打包版 sha256 和原始碼一致。
+- **PUBLISHED 2026-12-07 03:04 front v14（math v3 不動，未送審）**：`upload_publish.py --only front`；先 dry-run 看計畫（dry-run 現在會列出要傳／要刪的檔：刪 3 個舊 bundle／style、傳 62 個，全是這輪的程式與零件），再正式傳；scratch 442 檔；再 plan 0。紀錄 `new-games/hairpin-heat/qa/upload/upload_1207_v14.log`。upload/HairpinHeat/README.md 已更新。重送審由 Stone 決定，12-09 17:54 後才能送。
+- **社交模式（發布後補跑，打包版 v14）**：`qa/review-1206/tools/pkg_social.mjs`（?social=true&currency=GC，social_text_audit.js 每個畫面掃：開場、盤面、購買視窗捲到底、確認、押注清單、自動轉、選單、規則捲到底、賠付表捲到底、設定、買 TITLE CHASE 的開場／結算卡與 FG、重播卡）。1440×900 51 個畫面、390×844 50 個，全部 PASS、0 命中；反向測試（塞「a pay-anywhere slot」）有抓到。截圖確認社交字樣：招牌 PLAY BONUS、AMOUNT 牌、GET A FEATURE、WIN TABLE、Play Replay、GC。`pkg_social_1440`、`pkg_social_390`。
+- 記憶體比較要同一量法：舊量法（開場卡沒點掉）v12 閒置 1202 → v14 869；新量法（--intro-click）v14 819，v12 沒用新量法重量。
+
+## 1209 優化輪（主線，開工；未打包未上傳）
+
+Stone 12-09：「賽車還有什麼能優化的嗎」→ 選「送審前檢查＋小修」「角色手繪補齊＋期待感」；重送審等這輪全部改完再送（17:54 解鎖但不送）。不做：數學 A 版、音效試聽、X 宣傳包。
+- 起點：平台 front v14／math v3；上傳包備份 `_upload_backups/HairpinHeat-v14-before-1209-20261209-172624`。
+- 小修：押注清單上限 460→560、錯誤畫面不印 RGS 代碼、lingui compiler 警告、build-version.txt。
+- 角色：兩位車手補中獎舉拳、觸發的手繪逐格（生圖單 `new-games/hairpin-heat/art/2026-12-09-cast-moves/`）。
+- 期待感：從 math v3 publish_files 量數字 → 示意圖 → 一題一題問 Stone。
+- 收尾：官方 self-check 全跑在最後的包、B16／B17／D9、preflight、Claude 動畫複查。
+
+### 1209 靜態 self-check（v14 上傳包，stake-compliance 子代理 17:49）
+- Engine 41 項：29 PASS／0 FAIL／0 AT RISK／8 NEEDS RUN／3 NEEDS A HUMAN／1 N/A。數學 v3、stakecli 2★3★、16 語系全齊。
+- 唯一沒過：Stone 指定「錯誤框不印 RGS 代碼」— v14 包會印；原始碼 ModalError 17:29 已改、未打包未驗。
+- 打包後要跑（深層路徑、打包版）：幣別×尺寸（1024×576、400×225、800×450、425×812；押注清單 560）、規則頁 320/400×225 de/fi/ru/ar、重播 BASE/BUY_CAR/BUY_VS/SUPER × 1440/400×225（EUR amount=5000000、XSC）、rgs_url=example.com＋play 回 ERR_VAL/ERR_GEN、面板開著不捲動、主控台無 lingui 警告／無外部請求。
+- 要順手修：A10 未知重播模式要保留「這一局不能重播」的說明（新 ModalError 只說伺服器錯誤）；上傳包過時檔（frontend/build-version.txt、MATH-CHECK.txt、FEATURE-FLOW-CHECK.txt 還是 math v2 數字、README 11-26 檢查段、SUBMISSION_TEXT 開頭「math v2」＋字數 191>190 要刪 1 字）。
+- 顧問（不擋）：?hmdebug=1 掛 13 個 window.__HM_*；Shift 快捷鍵沒寫進規則；resume snapshot 清單沒有 duelSpin（utils.ts:147-153）；買入招牌字 400×225 約 5.5 px；hud/ 19 張 bundle 沒用到（963 KB）。
+- 要人看：[213] 名稱每字搜 Stake；[217] 原尺寸看 v14 UI／車手成年；[253] 和 Duel at Dawn 並排。
+
+### 1209 手繪關鍵格＋期待感示意（等 Stone 決定）
+- 關鍵格四組全收（new-games/hairpin-heat/art/2026-12-09-cast-moves/：driver-win、driver-trigger、rival-win、rival-trigger，各 8 格、頭尾＝骨架站姿），build_frames.py 切好對齊（站寬一致、洋紅 0、淡雜點清掉），近看 review/closeup_*.jpg 亮暗底都乾淨；總表 review/keys_for_stone.jpg。
+- 量到（measure_cues.py，math v3 加權）：主遊戲小獎 cue 每 4.47 手，其中 94% 贏不到押注（<1×，每 4.7 手）；1–10× 每約 85 手；大獎 cue 每 13.7 手；觸發每 120 手；FG 每場小獎 1.85（買）／2.28（超級）、加局 0.61／1.14。
+- 高度：男車手觸發 k4 拳比站姿頭頂高 11.5%（11-27 揮帽最多 1.2%）→ 接進遊戲時 16:10、4:3、直式要看拳頭會不會被人物帶的遮罩切掉；女車手新動作都 ≤2.1%。
+- 補間（之後）：k2→k3、k6→k7 風鏡換位置，補間提示詞要寫明「風鏡在額頭、手還握著」。
+- 期待感示意 new-games/hairpin-heat/qa/opt-1209/anticipation/mock/B1–B5（mock.py）；時間核對：聽牌每輪 1.5 s（加速 0.9），探身收回 0.4 s＋握風鏡約 0.3 s 能在第一輪內到位；觸發到遮罩前至少 1.6 s（閃 1.0＋飛 0.6），觸發動作放得下；落空只發生在聽第 3 個。
+- **Stone 12-09 決定**：關鍵格可以→補間；男車手手繪中獎只在 1–10× 的小獎（<1× 保留骨架點頭；≥10× 和賽車／對決盤照舊 11-27 揮帽）；女車手手繪中獎＝FG 小獎（FG 沒有輸錢局，全部演）；男車手觸發＝freeSpinTrigger；女車手加局＝freeSpinRetrigger；B1 做（停住時程式呼吸，不畫新圖；落空倒放回站姿＋熄火聲；只在聽第 3 個時有落空）；B2 做（已 3 個時最後一輪金色方格框＋高轉速聽牌聲，停完一定接觸發）；B3 做（倍數牌在車上方跳數字、車衝過後落定、×10 以上最後幾跳變慢）；B4 做（沒接到線的賽車路，牌 0.3 s 褪灰＋輕熄火聲）；B5 做（里程表差 1–2 格外圈脈動＋缺格閃＋下一手加引擎聲層）。
+
+## 1209 手繪動作接進遊戲（中獎／觸發／聽牌握風鏡）＋小修
+
+- 訊號（game/bookEventHandlerMap.ts）：
+  - 聽牌開始 → `tease`（Anticipations.svelte）：手扶風鏡，停在 k2 呼吸，每 1.7 s 一次、約 ±1 %。最多停 12 s，訊號丟了也不會卡住。
+  - 聽牌沒中 → `teaseMiss`＋熄火聲。熄火聲暫代為 `reel_stop_block` rate 0.62（`SPUTTER_SOUND`），之後換錄音。
+  - 觸發／加局（含 EXTRA LAP）→ `trigger`：從握風鏡那張接著演；沒有聽牌就整段演。
+  - 主遊戲贏 ≥1 倍且盤面沒有賽車／對決，或免費遊戲每一手中獎 → `winDrawn`。<1 倍照舊點頭（rig win_small）。
+- 播放（components/CastSpine.svelte）：一般化成「片段播放」，可以正放、停在某張、倒放回第 0 張。
+  - 第 0 張＝rig 的休息畫，交回 idle t=0，沒有跳動。
+  - 停住時忽略 watch / watchEnd / 中獎訊號；`enter` 一律停。
+  - 中獎播放中來了觸發 → 排在後面演。
+- 圖表（game/castBigTimeline.ts `CAST_DRAWN`）：
+  - 目前先接 8 張關鍵畫（7 張：rest＋k2..k7），補間到了換 14 張的表（表已寫好）。
+  - atlas 用 art/2026-12-09-cast-moves/export_atlas.py 產生（`--keys-only`／完整），assets.ts 的 key 是 hhCastWin*／hhCastTrigger*。
+  - 第 0 張和 11-27 大獎表的休息畫對齊在 2 個 rig 單位內，fit 沿用。
+- 大小：每張表各自選高／低版。
+  - 車手觸發的舉拳（k4，高出頭 11.5 %）在有天花板時（直式主遊戲）改演低版，略過舉拳，所以維持 v3 大小。
+  - 高出頭 ≤2 % 的畫（女車手上勾拳 +1.6 %）不算天花板，不縮人。
+  - 四種版面（1440×900／390×844 × 主遊戲／免費遊戲）實測人物大小＝rig 本身允許的大小，沒有縮。
+- 驗證：
+  - 證據在 qa/opt-1209/cast/：cue_test_1209.mjs（A–L 十二種訊號組合）、grab_moves.mjs＋sheet_*.jpg（各版面每張畫的遊戲內截圖）。
+  - 型別檢查 0 error。
+- **開場揭幕修正（v9 起就有的錯）**：components/EntryReveal.svelte 的五條暗色蓋板用了已縮放的 layout 尺寸，畫在沒縮放的 main container 裡。直式時大了約 1.6 倍、偏左一輪，開場第一秒蓋在天空和車手身上。
+  - 改成 MainContainer > BoardContainer > reelRect()，和聽牌框同一套。修好的證據：qa/opt-1209/cast/reveal_*/strip.jpg。
+- 錯誤視窗：未知重播模式改顯示「這一局無法重播。請檢查重播連結。」＋OK（16 語 `errorReplay`）。原本會顯示「伺服器錯誤，請重新載入」，但重新載入同一個連結沒用。
+- 上傳包：SUBMISSION_TEXT 191→190 字（刪 video、"a 0.05% spread"→"within 0.05%"、"3 more"→"3 more spins"）。開頭的 math v3 說明等打包時 MATH-CHECK／FEATURE-FLOW-CHECK 用 v3 重跑後再寫（ship.sh 不加 SKIP_MATH_CHECKS）。
+- 12-09 晚 複查修正：聽牌落空倒放中（約 10 格）來的中獎訊號改排隊，播完再演；qa/opt-1209/cast/cue_test_1209.mjs M/N/O 通過。
+- **12-09 晚續做（已做）**：
+  - 補間 28 張收圖、切圖、洋蔥皮看過（art/2026-12-09-cast-moves/review/inb_close_*.jpg），export_atlas.py 完整版 → 四張 14 張表（GPU 9.8／10.5／10.3／10.2 MB）；28 張 m_ 的淡霧碎點清掉（最高 alpha 10）。
+  - 直式低版另生 1 張 dtl_k3_k5（build_inb_low.py；舉高的拳頭省掉，拳在肩高）→ 車手觸發表第 15 張，只在低版播：低版 15 張順序 0,1,2,3,4,14,8…13（castBigTimeline.ts `15:`）。高 752（k5 750）、不出帽頂。
+  - 遊戲內四種版面逐張截（qa/opt-1209/cast/sheet_*.jpg，腳本 grab_moves.mjs → shots/），大小四種都 = sRig，直式車手觸發播低版、直式 FG 女車手大獎播低版。
+  - 真實 book 跑 normal＋turbo（qa/opt-1209/cast/flowlog.mjs → flow/*.txt）：聽牌落空＋小獎、自然觸發、FG 加局、<1×（winSmall）、1.6×（winDrawn）、≥10×（winBig）、有車盤（winBig）都對；turbo 聽牌到 k2 約 0.68 s、normal 約 0.59 s。
+  - **找到並修好**：turbo FG 中獎動作排隊等開始時又來加局，下一手的 watch 蓋掉排隊的 trigger，加局動作沒演。CastSpine.svelte 加 `THEN_RANK`／`queueThen`（trigger＞winBig＞winDrawn/winSmall＞watch，後來的低等不蓋高等）；winBig 碰到小獎／觸發動作改成排隊接著演（原本丟掉）。cue_test 加 P／Q／R 三案，全過；重跑 naturalFg turbo 加局有演。
+  - B2–B5 代理回報收了，截圖看過（anticipation/impl/）。B5 差 1–2 格每手都加引擎聲：照 PROPOSALS 定的「下一手開始時加一層」不改（每場 0.49 次）。
+- **Claude 複查**：第一次 after-render 只看到舊動作（複查器只讀 CAST_BIG）→ qc-hub/claude-review/runtime_actions.mjs 加讀 CAST_DRAWN（win／trigger 每個變體，用遊戲的 drawnSequence／drawnHolds；備份 install-backups/runtime_actions.mjs.before-cast-drawn-20261209；單元測試 24 過；沒動 prompt／evidence，所以不必跑 eval_replay）→ 重跑：新 5 個動作（車手 win-high、trigger-high、trigger-low；女車手 win-high、trigger-high）0 項待確認，報告 reports/hairpin-heat/20261209-213645-256ec9，gate ok。
+- **打包**：SKIP_STUB=1 ./design/ship.sh（不跳數學檢查）exit 0；MATH-CHECK／FEATURE-FLOW-CHECK 用 v3 重跑全過；RTP 由 lookup 算 96.03／96.04／96.05／96.06／96.08（不變），SUBMISSION_TEXT 開頭已改 v3。preflight 0 FAIL／2 WARN（A9 同前、B13 X 宣傳包＝核准前才要）。B16 回收後 854／906／921／921／960 MB PASS（v14 819–929），五張截圖看過；B17 PASS；D9 30 張、0 缺檔 0 錯誤，看過。上傳前備份 `_upload_backups/HairpinHeat-before-opt1209-*.tgz`。
+- **PUBLISHED front v15（math v3 不動，未送審）**：upload_publish.py --only front，dry-run 刪 3 傳 14（全是這輪的程式＋四張動作表），scratch 450，再 plan 0；紀錄 new-games/hairpin-heat/qa/upload/upload_1209_v15.log。
+- **發布後補驗（advisor 提醒）**：1024×768／1920×1080／1000×452 MG＋FG 大小都 = sRig、舉拳和手肘離盤框都有空隙（cast/sheet_1024x768*.jpg、sheet_1000x452*.jpg）；1:1 看換手：FG 女車手站姿↔第 0 張垂手差約 16 px＝11-27 大獎同一張站姿（v7 起已上線），聽牌呼吸兩端不跳、直式 FG 頭不碰盤框墨線；直式第 15 張（k3→14）複查器量重疊 68%／重心 26 px，和完整版最大一步（70%／23 px）同級、判換姿勢不擋，收下。**打包版實玩**：package_ui_shots 加 steps（qa/opt-1209/pkg_play/steps.json，`__stub.force(912)` 1.6× 中獎、`force(22380)` 聽牌觸發；stub 是 11-26 的資料＝v2 book，只拿來驗前端）橫直各一輪：中獎握拳、聽牌風鏡停住、觸發接著演（直式低版含第 15 張）、進 FG 卡，0 缺檔 0 錯誤。cue_test A–J 修後重看一致。對照圖 qa/opt-1209/cast/直式觸發省舉拳_對照.png。
+- **送審前還沒做**：runtime 稽核（social_text_audit 含新的重播錯誤卡、ui_center_audit）、官方 self-check 重跑；暫代音效三個（熄火、聽牌升音、里程表引擎層）要換錄音；B5 差 1–2 格每手都響（照 PROPOSALS 原定）。
+
+## 1209 B2–B5 實作（期待感：超級機會框、倍數牌跳數字、沒接到線褪灰、里程表差 1–2 格）
+
+只改開發版，沒打包、沒上傳、沒 commit；packages/ 沒動；CastSpine／castBigTimeline／cast 素材／stateGame.svelte.ts 沒動；沒有新文字。
+
+- **B2 超級機會**（盤面已 3 個 SCATTER、被聽的輪追第 4 個＝中了是超級免費）
+  - game/superChance.svelte.ts（新）：`superChanceReels()` 用 reveal 的盤面數「這輪左邊可見列的 S」＝3 才算；只在主遊戲、非 SLASH SPIN。book 的 anticipation 是聽牌順序（0,0,1,2,3），不是 scatter 數，不能拿來判斷。已 4 個還在聽第 5 輪（math v3 每 10 萬手約 364 次）維持普通框。
+  - bookEventHandlerMap.ts:246 reveal 寫入 `stateSuperChance.reels`。
+  - 框：featureStage.ts:185 `CHEQUER_KERB`／`drawCheckerKerbFrame`（金色雙軌＋黑白方格兩道錯開＋金色角塊＋外圈金光脈動）；flameFrame.ts:15 變體 `chequer`（火花 1.5 倍、放大、金色）；FlameFrame.svelte `variant`；Anticipations.svelte:90。
+  - 聲音：聽牌循環（reel_tension）在這一輪開始時滑到 rate 1.26（約高 4 個半音，0.12 s 滑音），不重開、不改音量：Sound.svelte 新事件 `soundLoopRetune`（:11、:505、:775），`soundLoop` 加 `rate`（:8、:758）；Anticipations.svelte:32–51、:72。
+  - 時間不變。實測聽第 5 輪：一般 2.1 s、加速約 0.9 s 是金框。
+- **B3 倍數牌開車途中跳數字**
+  - carTimeline.ts:196 `CAR_PLATE_ROLL`、:217 `plateRollTicks()`（純函數，重播一樣）。從車開始動（move step）起，一塊小牌（×1–×9 牌圖 0.86 倍、原本的紅字樣式）跟在車尾上方 6 單位、不出盤面上緣。數字一路往上、永遠小於結果；追到落牌位置就停在那裡等，車照開出去。砸牌那格改由原本的牌接手，照舊依 ≥10／≥50／200 放大＋震動。×10 以上最後三跳間隔 1.6／2.4／3.4 倍。
+  - CarRun.svelte:300（小牌）、:633（每格位置／數字），QA 記錄 `__HM_CARLOG__` 多了 ride／rideY／dim。
+  - 不加時間：跳數字填滿 move→砸牌；加速用加速自己的視窗。
+- **B4 ×10 以上的車沒接到線 → 牌褪灰**
+  - bookEventHandlerMap.ts:198 `dimDryCarPlates()`：判斷用 winInfo 每條線的 meta.reelMultipliers 有沒有這台車的 reel（和 measure.py 的 line_uses_car 同一個依據，改成逐台）。
+  - 觸發時機有兩個：
+    - 畫線開始時（:400）；
+    - 整盤 0 元、不畫線時，在最後一個盤面表演之後（:325）。
+  - 只廣播、不等待。每盤一聲熄火（`SPUTTER_SOUND`）。
+  - FeatureReels.svelte:31／:92／:116 → CarRun `dimmed`（:85、:647）：ColorMatrixFilter 去飽和＋亮度 0.62，0.3 s 混入（加速 0.21 s），留到下一手清掉。
+  - carTimeline.ts:246 `CAR_PLATE_DIM`。
+- **B5 TITLE CHASE 差 1–2 格**
+  - SlashMeter.svelte:83 `NEAR_FULL`。只在停下來時判斷（一手火花飛完、解鎖倒數完、續玩），中途經過 8／9 不算。
+    - 外框金光脈動：畫在標籤和表座後面，只露出表外，不蓋格子。
+    - 缺的格子：外緣紅／金框閃。
+  - 下一手開始時（bookEventHandlerMap.ts:253 `slashMeterSpin`，FG 非 SLASH SPIN）加一層引擎聲。滿格、倒數、隱藏時關掉。
+  - 停在 8／9 的那幾手每手都會有這聲（superSlash2 停在 8 連 5 手都響）。
+- **暫代音效**（之後換錄音）：
+  - B2：`reel_tension` 循環 rate 1.26；
+  - B4：`SPUTTER_SOUND`＝`reel_stop_block` vol 0.45 rate 0.62；
+  - B5：`reel_tension` 單發 vol 0.35 rate 1.32（1.6 s 檔，約 1.2 s）。
+- **dev books**（src/dev/devBooks.json，取自發布版 books_base）：
+  - `baseSuperChance` [0]＝id 19：第 4 輪普通框、第 5 輪金框，沒中 → FG；[1]＝id 154：第 5 輪中 → SFG。
+  - `baseCarBigNoLine`＝id 337、442：×15／×20 車、整盤 0.1×、線沒經過。
+  - `baseCarBigLine`＝id 183：×25 車有線經過，牌要維持亮。
+  - 產生腳本：qa/opt-1209/anticipation/impl/tools/add_super_chance_books.py、add_car_noline_book.py。math-sdk 的 make_dev_books.py 重產會蓋掉這三個 key（line* 也是），重產後要重跑這兩支。
+- **驗證**（dev :3065、mock RGS、一次一個 headless Chrome、HMR 擋掉、虛擬時鐘逐格截）：
+  - 證據在 new-games/hairpin-heat/qa/opt-1209/anticipation/impl/。
+  - 截圖對照：
+    - sheet_B3B4_car_normal_1440.jpg／_turbo_1440.jpg：×8→×15→×28→×38→×42→×46→×48→砸 ×50→褪灰。
+    - sheet_B4_lines_normal_1440.jpg：畫線時褪灰。
+    - zoom_B2_reel4_vs_reel5.jpg、sheet_B2_tease_normal／turbo_1440.jpg。
+    - zoom_B5_meter_normal／turbo_1440.jpg、zoom_B5_meter8_normal_1440.jpg（差 2 格）。
+    - 直式 sheet_portrait_390x844.jpg／_tease_／_meter_、zoom_B5_meter_portrait.jpg：都在盤面／表上，不碰人物和 HUD。
+  - 反向：baseCarBigLine 不褪灰、沒有 carPlateDim。
+  - 截圖跑的每回合都跑完，problems 是空的。
+  - 實時量時間有三輪出現 castbig/*.webp「無法解碼」：baseCarBigMult 加速兩輪（21:11）、naturalFg 一般兩輪（21:12、21:14）。
+    - 原因沒查清：主線的角色匯出正在改寫這些檔（現在的修改時間 21:16／21:17，就在那幾輪之後），也可能是記憶體不足（當時另一個 session 的 headless Chrome 在跑）。
+    - 之後重跑的 baseCarBigMult 加速兩輪和 naturalFg 加速一輪都沒有錯誤。
+  - 截圖模式：
+    - 一般＋加速：baseCarBigMult、baseSuperChance [0]、superSlash1；
+    - 只有一般：baseCarBigNoLine、baseCarBigLine、baseSuperChance [1]、superSlash2。
+  - 橫式第 5 輪金框和外圈光沒出盤框（zoom_B2_reel4_vs_reel5.jpg）。
+  - sheet_B4_lines f03933：線停在賽車那輪旁邊、×15 已褪灰，這是對的。那是 3 連線，WILD 沒用到。
+  - 回合長度：roundtime.jsonl（before／after），工具 tools/roundtime.mjs。
+  - 型別檢查 0 error。13 支 design/check_*.mjs＋check_hairpin_audio.py 全 OK。tools/check_roll.mjs OK。
+- **沒驗到**：
+  - 沒人耳聽（headless 靜音）：rate 1.26 的滑音、B5 單發結尾會不會喀一聲（循環檔切斷）都要實聽。
+  - B4 畫線那條路（:400）沒截加速，加速只看過不畫線的 baseCarBigMult。
+  - B2 只看了 1440×900（16:10）和 390×844，沒看 16:9、4:3。
+  - B3 兩台車同盤（baseCarTwo）沒截圖；B3 ×100／×200 只用函數測過。
+  - B5 解鎖後剩 8／9 的情況沒截到。
+
+## 1210 暫代音效換錄音＋打包版 runtime self-check → PUBLISHED front v16（math v3，未送審）
+
+- **音效**（`new-games/hairpin-heat/audio/tools/build_hairpin_audio.py`，備份 `.before-1210`）：
+  - `tease_miss`（聽牌落空、沒接到線的車牌褪灰）：kyles 性能車收油（4.30–5.20 s，降 0.92 倍），加兩聲 Pól 回火咳。
+    - 第一版太悶：過手機喇叭（350 Hz 高通）掉 15.3 dB，`check_hairpin_audio.py` 擋下（上限 10）。
+    - 改成高通 160／低通 5200＋presence 後掉 4.8 dB。
+  - `meter_rev`（TITLE CHASE 差 1–2 格的那手開始）：overmedium V8 兩下油門（0.59 s 的短催＋2.17 s 長催的開頭，第二下高 5%）。
+  - 接線：`SPUTTER_SOUND = tease_miss 0.8`、`SlashMeter NEAR_FULL.rev = meter_rev 0.3`，rate 都是 1。Sound.svelte 加兩個名字。
+  - **實際播放音量**（檔案×程式音量，check_hairpin_audio 的 lufs()，瞬間響度）：
+    - tease_miss 0.8 是 −20.9（手機 −25.8），比最小的中獎 line_win 0.72 的 −21.4（手機 −22.6）**大 0.5 dB**，比 12-09 暫代（reel_stop_block 0.45 rate 0.62）的 −23.4 大 2.5 dB；
+    - meter_rev 0.3 是 −28.0（手機 −36.6），比 spin 0.9 的 −16.5 小約 11.5 dB，和暫代（reel_tension 0.35 rate 1.32）的 −28.4 差不多。
+    - **原始碼註解寫的「比 line_win 小 2 dB」「比 spin 小 7 dB」不對**（拿 0.84 的 line_win 比、用 RMS）。下次改程式時一起改（現在改註解會讓複查指紋失效、要重打包）。
+    - 要不要把 tease_miss 降到 0.7（約 −22.1，比最小中獎小）等 Stone 試聽決定。
+  - **聽牌升音（reel_tension rate 1.26）沒換檔，是刻意的**：Web Audio playbackRate＝重新取樣錄音，和 授權.md 寫的處理一樣，沒有合成層。換成第二個循環檔要在 B2 加交叉淡入，聽起來不會更好。
+  - 工具的 Kenney 路徑 `new-games/obsidian-sun/...` → `new-games/delft-tulips/...`（12-04 改名後就跑不動了）。
+  - 全量重建：只多兩個檔，其他 53 檔 md5 全同；55 檔對其他遊戲 5578 檔 0 相同。`check_hairpin_audio.py` 加了兩個長度規則。
+  - 開發版實跑（`qa/opt-1210/sound/sound_check.mjs`）：
+    - baseScatter2 → tease_miss；
+    - baseCarBigNoLine 一般／加速 → carPlateDim＋tease_miss；
+    - superSlash1 → 只有差 8／9 那一手 meter_rev；
+    - 三種都有 fetch 200、解碼、真的開始播。
+  - **沒人耳聽**（headless 靜音）。
+- **開場卡 400×225 橫式**（`ui/IntroFeatures.svelte`）：TAP TO CONTINUE 條蓋住 SILVERSTARS STUDIO 最後一個字 → 量到會碰就只隱藏字（visibility），星星留著。640×360 以上、ar 400×225、直式照常。
+- **打包版 runtime self-check**：`new-games/hairpin-heat/SELF_CHECK_1210_v16.md`（工具 `qa/opt-1210/runtime/pkg_audit.mjs`＋`make_plan.py`）。
+  - 社交反向測試＋每個畫面＋回合＋重播 0 違規。
+  - 重播四模式 × 兩尺寸演完、數字對 book。
+  - 不能重播的連結 4 語、[274]、ERR_VAL／ERR_GEN 都沒有代碼。
+  - 長金額 9 種尺寸、規則 de／fi／ru／ar 兩尺寸、面板不捲動：PASS。
+  - 坑：重播一進來也是「按任意處繼續」的載入頁，要先點一下才有 Start Replay。stub 會接任何 rgs_url，所以 [274] 要 `qa_nostub=1`。
+- 閘門（同一包）：
+  - Claude 複查 20261210-110157-5a3a56（22 個動作全部沿用，待確認 0）。
+  - ship OK、preflight 0 FAIL／2 WARN（A9、B13）。
+  - B16 PASS（847／904／908／905／943）、B17 PASS、D9 30 張 0 問題。
+- 發布：front v16（`qa/upload/upload_1210_v16.log`），重新規劃 0 個動作。
+- **送審前還剩**：
+  - Stone 真手機開一次；
+  - Stone 聽 tease_miss／meter_rev；
+  - X 宣傳包（B13，送審包定了就做）；
+  - NEEDS A HUMAN 三項（[213]／[217]／[253]）；
+  - 送不送由 Stone 決定。
+- **12-10 13:2x Stone 決定現在送審 v16**（沒先試聽、沒真手機）。送審由 Stone 在 Studio 按；審核串 12-09 17:54 已解鎖，重送不用新描述。送出後用 stakecli `get_conversation` 確認 frontVersion＝16。
+
+## 1211 第四次退件 → 核心美術重畫（主線，開工）
+
+- 退件：審 front v16／math v3，Poor animations ×2、Low quality assets ×2，API 與 Studio 都沒有評語；12-14 02:01 台灣解鎖。下注列標籤消失。
+- 診斷 `new-games/hairpin-heat/qa/review-1211/`（README、診斷_1211.jpg）：四輪沒重畫的是圖騰、格子、背景、人物本人、賽車、logo；人物動作量不是原因（頭部追蹤：本款 9.8 px、Bounty 4.5、相撲猴 10.6）；每手開轉 +0.32 s 卡約 100 ms（v11 50–67）。
+- **Stone 12-11 選核心美術重畫**：圖騰（新構圖 3:2，現況 384 正方形畫布只佔格寬 20–54 %）、格子底、MG／FG／超級免費背景（加層次＋會動物件）；人物、數學、玩法不動。
+- 步驟：① 定調樣張 `new-games/hairpin-heat/art/2026-12-11-core-sf/`（H1、H5、字母 A 兩種牌、格子兩種、MG 背景）→ 真畫面合成給 Stone 挑；② 整批（其餘圖騰、SCATTER、VS／KILL、WILD 字、背景與物件層、直式）；③ 圖騰逐格動作重做（C1b；舊 symbolFrames 是舊圖畫的）；④ SymbolSprite 改按寬高 fit；⑤ QA、打包、上傳、發布，Stone 12-14 後送。
+- 卡頓另由子代理查（textureMemory 嫌疑；輸出 qa/review-1211/jank/）。
+- **12-11 11:4x Stone 挑定調**（看真畫面合成：盤面四種原尺寸、手機大小、只換背景、大圖騰 a/b 放大）：
+  - 盤面 ④：飽和色格子（大圖騰放彩色板：H1 藍、H2 水藍、H3 綠、H4 棕、H5 金；字母放灰板）＋字母放深色告示板。
+  - 主遊戲背景 a（黃白遮陽棚維修站）。
+  - 大圖騰程度照頭盔 a／火星塞 a。
+  - 合成工具 `art/2026-12-11-core-sf/tools/mock.py` 已加遊戲的背景模糊＋暗角（對 v16 截圖校正，平坦區色差 0.4）；比較表 `tools/sheets.py`。
+- 整批第一階段 `new-games/hairpin-heat/art/2026-12-11-core-batch/`（build_order.py → 27 張，11:5x 開跑）：H2–H4、K Q J 告示板（同一塊板只換字；K 綠、Q 天藍、J 米白，A 金）、SCATTER（緞帶留白）、VS、KILL、WILD 字、特殊格、MG 底圖定稿（照 a 拿掉旗、雲、鳥；塔不動）、FG、超級免費底圖。
+- 第二階段（挑完底圖）：物件層只訂能獨立動的（雲、鳥、船、旗串等），遮陽棚／棕櫚從底圖自己切；先讀 game/sceneLayout.json 與 SceneLife 的 actor 鍵和張數再寫單；直式底圖；圖騰逐格動作（C1b）。
+- 第二～三階段（物件層、直式、圖騰逐格、字母牌）細節都在 art 批次 README；裝進遊戲用 `tools/install_to_app.py`。
+- **12-11 晚 front v17 → 同晚 PUBLISHED front v18／math v3（現況，未送審；12-14 02:01 解鎖後 Stone 決定重送）**：v18 只差設定面板音量條的觸控（見下）。
+  - 開發版慢動作錄影驗過：盤面、字母牌、賽車 WILD、對決、SCATTER、FG／超級免費觸發與場景、直式、賠率表；0 錯誤。修 edgeAnchor（三場景 false；從底圖切的塔遮擋層原本會錯開）；主遊戲遮陽棚垂簾切出來會掀（SceneLife `billow`，只做橫式）。
+  - preflight A21（Tunnel 12-11 新閘門）擋 6 處程式畫 UI → 全換這款的手繪零件：載入條、選單音量條＝EXTRA LAP 十格槽（`src/game/meterArt.ts`）；加速開啟＝圓鈕圓盤兩層（金邊）；快滿外框光、火花＝fxGlow；缺格閃爍＝暗燈本身閃紅（亮燈閃會看成已滿）；中獎暗幕標 paint-ok。設定面板（HTML）三條音量也換成同一個十格槽（原本瀏覽器原生細線；ModalSettings 手機加最小寬，否則條只剩 35 px；v18：拖動改讀槽本身的 pointer 事件——隱形 range 把手 1 px、iOS 只能拖把手——手機觸控拖／點、桌機滑鼠、鍵盤都量過）。剩 3 WARN（FG 卡吊繩、重播表兩組分隔細線）。前後對照 `new-games/hairpin-heat/qa/review-1211/art-1211/a21/A21_前後對照.jpg`。
+  - check_code_drawn.py 加 WARN「range」：本地原生滑桿、或用共用 ModalSettings（其他 7 款未上線都用共用的 → 都是原生細線）。
+  - 每手開轉卡頓（卡頓子代理：BoardBase 清單用 id 當鍵＋換條帶一步完成）加建置閘門 `design/check_board_keyed.mjs`（反向測試過）。同條件對照（上傳包＋同一份 stub、v16 與新版交替各兩輪、CPU×4、1440×900、line912 共 20 次）：v16 每次開轉都有 50–67 ms 的長格、100 ms 2/20；新版 11/20 次完全沒有長格、中位 0，但 100 ms 仍 2/20（偶發那格沒消失）。觸發 FG 那格 83 ms（v16 117–133，單次）。紀錄 `qa/review-1211/jank/hitch_P{1,2}_{v16,art}.log`、shell `jank/shells/v16_pkg`、`art1211_pkg`。
+  - 打包：ship 全過（439 雜湊一致、Claude 複查閘門過）；preflight 0 FAIL／4 WARN（A21 小圖示 3、A9 來源名、B11 62 MB、B13 X 宣傳包）；B16 鎖屏量（probe_occ）回收後 v18：860／902／905／932／967 MB PASS（v17：854／904／896／916／957）、五張截圖看過；B17 三尺寸 PASS；D9 30 張 0 缺檔 0 錯誤。build-version.txt 改 12-11。上傳紀錄 `new-games/hairpin-heat/qa/upload/upload_1211_v17.log`、`upload_1211_v18.log`（434 檔）。v18 前在打包版又驗：turbo 四手、轉到一半停（turbo 開／關各三手）盤面都對 book（只有 CAR 格變 WILD）；超級免費一整輪（觸發卡、EXTRA LAP 槽填滿／快滿閃紅／+3 後清空、對決、大獎、結束卡 $231.20、回主遊戲餘額對）。截圖 `qa/review-1211/art-1211/pkgqa/`。B16 是鎖屏量（probe_occ），解鎖後要用原版探針再量一次。
+  - 上傳前備份 `_upload_backups/HairpinHeat-before-art1211-20261211-140734.tgz`。
+- **12-13 偶發 100 ms 那一格（Stone「做 先修這款」）**：原因是轉動中 178 格條帶 × 兩層 ≈ 356 個 ReelSymbol，書到那格一次生約 216 個，偶發再碰垃圾回收。試做「BoardBase 只掛視窗附近的格子」：沒缺格，但同條件各 60 手（負載 ≤ 7）≥100 ms 5/60 對 2/60、最長格中位同為 66.7 ms——這個負載下分不出來；主執行緒總工作量沒減少、掛格子時間兩輪都變多（掛／拆攤成持續工作）→ 不採用（今晚 v18 基準比 12-11 差，兩晚絕對數字不能互比），原始碼已還原 v18、平台仍 front v18／math v3。數字與工具見 `new-games/hairpin-heat/qa/review-1211/README.md`「12-13」。要再往下修只剩改條帶長度（墊格少＝轉動距離變）或只畫一層（遮罩做法要改），兩個都會動到畫面，要 Stone 決定。還原後重建過 `build/`：bundle 內容與上傳包 v18 相同、只差建置編號與檔名雜湊，所以 preflight 多一個 B3 WARN（staged index.html ≠ build/）——上傳包就是平台上的 v18，不要為了消 WARN 重打包；下次真的要出新版時 ship 會重建。preflight 12-13：0 FAIL／5 WARN（A21、A9、B11、B13＋這個 B3）。

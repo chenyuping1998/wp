@@ -4,6 +4,7 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 
 	/**
 	 * The − amount + stepper, this game's own.
@@ -64,6 +65,10 @@
 </div>
 
 <style lang="scss">
+	/* 12-06: the bar's own painted round buttons (hud_1206/round_btn.png, the lit face on hover) carrying the drawn −
+	   and ＋ icons (hud/icon_decrease / icon_increase), the amount in racing blue on the cream panel; no CSS-drawn
+	   discs, gradients or glows (third review: Low quality assets). The icons are images centred by their box, so
+	   the old reason for CSS bars (a "+" glyph sitting low in its line box) still holds. */
 	.bet-stepper {
 		display: flex;
 		align-items: center;
@@ -77,41 +82,43 @@
 		min-width: 7.5rem;
 		text-align: center;
 		font-family: var(--hm-number-font, sans-serif);
-		font-weight: 700;
-		font-size: 1.25rem;
+		font-weight: 800;
+		font-size: 1.6rem;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
-		color: var(--capo-gold-light);
-		text-shadow: 0 0 10px rgba(var(--capo-gold-rgb), 0.35);
+		color: var(--capo-wine);
 	}
 
 	.sign {
 		position: relative;
 		flex: none;
-		width: 2.75rem;
-		height: 2.75rem;
+		width: 3.2rem;
+		height: 3.2rem;
 		padding: 0;
+		border: 0;
 		border-radius: 50%;
-		border: 2px solid rgba(var(--capo-gold-rgb), 0.75);
-		background: radial-gradient(
-			circle at 50% 35%,
-			rgba(var(--capo-wine-rgb), 0.95) 0%,
-			rgba(var(--capo-ink-deep-rgb), 1) 78%
-		);
-		box-shadow:
-			0 2px 8px rgba(0, 0, 0, 0.5),
-			inset 0 1px 0 rgba(var(--capo-gold-light-rgb), 0.18);
+		background: var(--hh-disc) center / contain no-repeat;
+		filter: drop-shadow(0 3px 0 rgba(var(--capo-ink-deep-rgb), 0.3));
 		cursor: pointer;
-		transition:
-			border-color 0.15s ease,
-			box-shadow 0.15s ease,
-			transform 0.1s ease;
+		transition: transform 0.1s ease;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 24%;
+			background: center / contain no-repeat;
+		}
+
+		&[data-test='down-button']::after {
+			background-image: var(--hh-ic-decrease);
+		}
+
+		&[data-test='up-button']::after {
+			background-image: var(--hh-ic-increase);
+		}
 
 		&:hover:not(:disabled) {
-			border-color: var(--capo-gold-light);
-			box-shadow:
-				0 0 14px rgba(var(--capo-gold-rgb), 0.45),
-				inset 0 1px 0 rgba(var(--capo-gold-light-rgb), 0.25);
+			background-image: var(--hh-disc-lit);
 		}
 
 		&:active:not(:disabled) {
@@ -120,29 +127,16 @@
 
 		&:disabled {
 			cursor: not-allowed;
-			opacity: 0.35;
+			opacity: 0.4;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--capo-gold-light);
+			outline: 2px solid var(--capo-wine);
 			outline-offset: 2px;
 		}
 	}
 
-	// Both bars are positioned from the button's centre with a translate, so
-	// they are centred by geometry, never by font metrics.
 	.bar {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 42%;
-		height: 3px;
-		border-radius: 2px;
-		background: var(--capo-gold-light);
-		transform: translate(-50%, -50%);
-
-		&.vertical {
-			transform: translate(-50%, -50%) rotate(90deg);
-		}
+		display: none;
 	}
 </style>

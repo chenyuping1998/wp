@@ -20,10 +20,12 @@ const LEAD_CELLS = FIRST_STOP_LEAD * CELLS_PER_SECOND;
 export type SpinningReelSymbolState = 'static' | 'land' | 'spin';
 
 /**
- * The shared spinning reel (utils-slots createReelForSpinning) with three local
- * changes: the reference's stop rebound curve, the landed board swapped in
- * before the land state goes out (so padding scatters never 'land'), and
- * LEAD_CELLS on reel 1. Books carry one padding row above and below.
+ * The shared spinning reel (utils-slots createReelForSpinning) with four local
+ * changes: the stop squash on impact (landOnImpact), the landed board swapped in
+ * before the land state goes out (so padding scatters never 'land'),
+ * LEAD_CELLS on reel 1, and (review-1211) a strip exchange that keeps the cells
+ * on screen mounted (addPadding, renewKeysAtRest; BoardBase keys its list by
+ * `id`). Books carry one padding row above and below.
  */
 export function createBountyReel<TRawSymbol extends object, TSymbolState extends string>(
 	reelOptions: SpinningReelCreateOptions<TRawSymbol, TSymbolState>,
@@ -148,6 +150,26 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 			return getPaddingRawSymbol({ paddingRawReel, index: targetIndex });
 		});
 
+	// review-1211 (jank/): the frame in which the reels reach full speed took ~100 ms at CPU x4. In it every reel
+	// exchanged its strip once or twice (the pre-spin loop's next 7 cells, then the book's strip), and BoardBase's
+	// UNKEYED list handed each cell on screen to a different list slot: 50-55 symbol subtrees (SymbolWrap ->
+	// SymbolSprite and its parts) torn down and mounted again in that one frame, for cells that did not move.
+	// BoardBase now keys the list by `id`, so a cell that stays on screen keeps its instance. That needs the
+	// exchange and the new strip position to land in ONE synchronous step: they were two awaited steps (addPadding,
+	// then placeY), and Svelte flushes in the microtask between them, with the new indices at the old reel Y, which
+	// would tear every kept cell down and mount it again a microtask later. Measured on the packaged build: 50-55
+	// mounts in that frame -> 25-35 (the cells the strip still brings in), and that frame back to v12's cost.
+	//
+	// A stopped board is the exception (renewKeysAtRest): when it goes back into motion its cells get new ids, so
+	// they are drawn by fresh instances exactly as the unkeyed list drew them at the press or the free spin's start
+	// (whatever a cell had running, a landing squash or act, an idle act, a dim easing back, ends there as before).
+	let atRest = true;
+	const renewKeysAtRest = () => {
+		if (!atRest) return;
+		atRest = false;
+		reelState.symbols.forEach((symbol) => (symbol.id = {}));
+	};
+
 	const addPadding = async (paddingSizeValue: number) => {
 		const paddingRawSymbols = getPaddingRawSymbols({
 			paddingRawReel,
@@ -163,6 +185,8 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 			defaultY -
 			symbolsForSpin.length * reelOptions.symbolHeight +
 			getReelLength() * reelOptions.symbolHeight;
+		// the new strip's position in the same step as the strip (see above); Tween.set with duration 0 is synchronous
+		reelY.set(topY, { duration: 0 });
 		return topY;
 	};
 
@@ -188,20 +212,10 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 		reelState.symbols = [...targetSymbols];
 		const amplitude = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
 		await placeY(defaultY + amplitude);
-		if (amplitude > 0) {
-			const frames = [[0, 1], [0.083, -0.064], [0.14, -0.22], [0.28, 0]];
-			await reelY.set(defaultY, {
-				duration: 280,
-				easing: (progress) => {
-					const t = progress * 0.28;
-					const end = frames.findIndex((frame) => frame[0] >= t);
-					if (end <= 0) return progress >= 1 ? 1 : 0;
-					const [a, b] = [frames[end - 1], frames[end]];
-					const y = a[1] + (b[1] - a[1]) * ((t - a[0]) / (b[0] - a[0]));
-					return 1 - y;
-				},
-			});
-		}
+		// Sumo Monkey's stop (12-14, Stone 「轉輪動態像相撲猴那樣」): the strip comes in slowed (reelSpinSpeedBeforeBounce),
+		// overshoots by reelBounceSizeMulti and eases back at reelBounceBackSpeed — the shared engine's settle. It was the
+		// reference's kick: a full cell past, then 0.22 of a cell back up, over a fixed 280 ms.
+		if (amplitude > 0) await slideY({ reelY: defaultY, speed: reelState.spinOptions().reelBounceBackSpeed, easing: sineOut });
 		setSymbolsWithReelSymbols(targetSymbols);
 	};
 
@@ -219,6 +233,8 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 		});
 		targetSymbols = createReelSymbols(targetRawSymbols);
 		const topY = await addPadding(0);
+		// already placed by addPadding; kept so the await sequence (and the order of the pre-spin loop against
+		// spin()) is the one it always was
 		await placeY(topY);
 	};
 
@@ -260,6 +276,7 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 
 		isPreSpinning = true;
 		reelState.spinType = isTurboBeforeAll ? 'fast' : 'normal';
+		renewKeysAtRest();
 		await preSpinPadding({ preSpinPaddingRawReel });
 		if (!isTurboBeforeAll || reelState.spinOptions().reelStaggerInTurbo) {
 			await delaySpinByReelIndex();
@@ -270,7 +287,10 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 	const generalSpinWith = async ({ slideDown }: { slideDown: () => Promise<void> }) => {
 		const isSpinning = reelState.motion === 'spinning';
 
+		// a free spin (no pre-spin) starts from the stopped board here
+		renewKeysAtRest();
 		const topY = await addPadding(paddingSize);
+		// already placed by addPadding; kept for the same await sequence as before
 		await placeY(topY);
 
 		if (!isSpinning) {
@@ -435,6 +455,7 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 
 	const setSymbolsWithReelSymbols = (reelSymbols?: ReelSymbol[]) => {
 		reelState.motion = 'stopped';
+		atRest = true;
 		placeY(defaultY);
 		if (reelSymbols) {
 			prevSymbols = [...reelSymbols];
@@ -445,6 +466,8 @@ export function createBountyReel<TRawSymbol extends object, TSymbolState extends
 	};
 
 	const setSymbolsWithRawSymbols = (rawSymbols?: TRawSymbol[]) => {
+		// a refused bet settles the board in the middle of the pre-spin: its loop must not take another turn
+		isPreSpinning = false;
 		const newSymbols = rawSymbols ? createReelSymbols(rawSymbols) : undefined;
 		setSymbolsWithReelSymbols(newSymbols);
 	};

@@ -1,0 +1,298 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "missing": [],
+ "errors": [],
+ "failed": [],
+ "shots": [
+  "1000x452_intro.png",
+  "1000x452_base.png",
+  "1000x452_buy.png",
+  "1000x452_confirm.png",
+  "1000x452_betmenu.png",
+  "1000x452_auto.png",
+  "1000x452_menu.png",
+  "1000x452_rules.png",
+  "1000x452_paytable.png",
+  "1000x452_settings.png",
+  "1440x900_intro.png",
+  "1440x900_base.png",
+  "1440x900_buy.png",
+  "1440x900_confirm.png",
+  "1440x900_betmenu.png",
+  "1440x900_auto.png",
+  "1440x900_menu.png",
+  "1440x900_rules.png",
+  "1440x900_paytable.png",
+  "1440x900_settings.png",
+  "390x844_intro.png",
+  "390x844_base.png",
+  "390x844_buy.png",
+  "390x844_confirm.png",
+  "390x844_betmenu.png",
+  "390x844_auto.png",
+  "390x844_menu.png",
+  "390x844_rules.png",
+  "390x844_paytable.png",
+  "390x844_settings.png"
+ ],
+ "measures": [
+  {
+   "size": "1000x452",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "limit": 366,
+    "pills": [
+     360,
+     360,
+     360,
+     360
+    ],
+    "inView": true,
+    "box": [
+     20,
+     9,
+     960,
+     434
+    ]
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "(()=>{const b=[...document.querySelector",
+   "value": true
+  },
+  {
+   "size": "1000x452",
+   "name": "betmenu",
+   "value": {
+    "ok": true,
+    "box": [
+     208,
+     12,
+     408,
+     356
+    ],
+    "scroll": 316,
+    "client": 316
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "rules",
+   "value": {
+    "ok": true,
+    "box": [
+     212,
+     45,
+     576,
+     362
+    ],
+    "scroll": 4054,
+    "client": 322
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "paytable",
+   "value": {
+    "ok": true,
+    "box": [
+     212,
+     45,
+     576,
+     362
+    ],
+    "scroll": 1795,
+    "client": 322
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "settings",
+   "value": {
+    "ok": true,
+    "box": [
+     231,
+     16,
+     537,
+     420
+    ],
+    "scroll": 380,
+    "client": 380
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "limit": 769,
+    "pills": [
+     552,
+     552,
+     552,
+     552
+    ],
+    "inView": true,
+    "box": [
+     192,
+     36,
+     1056,
+     828
+    ]
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "(()=>{const b=[...document.querySelector",
+   "value": true
+  },
+  {
+   "size": "1440x900",
+   "name": "betmenu",
+   "value": {
+    "ok": true,
+    "box": [
+     525,
+     194,
+     408,
+     548
+    ],
+    "scroll": 481,
+    "client": 481
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "rules",
+   "value": {
+    "ok": true,
+    "box": [
+     432,
+     90,
+     576,
+     720
+    ],
+    "scroll": 4176,
+    "client": 653
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "paytable",
+   "value": {
+    "ok": true,
+    "box": [
+     432,
+     90,
+     576,
+     720
+    ],
+    "scroll": 1882,
+    "client": 653
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "settings",
+   "value": {
+    "ok": true,
+    "box": [
+     432,
+     199,
+     576,
+     502
+    ],
+    "scroll": 435,
+    "client": 435
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "box": [
+     8,
+     34,
+     374,
+     776
+    ],
+    "scroll": 1131,
+    "client": 709
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "(()=>{const b=[...document.querySelector",
+   "value": true
+  },
+  {
+   "size": "390x844",
+   "name": "betmenu",
+   "value": {
+    "ok": true,
+    "box": [
+     12,
+     212,
+     366,
+     440
+    ],
+    "scroll": 400,
+    "client": 400
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "rules",
+   "value": {
+    "ok": true,
+    "box": [
+     20,
+     84,
+     351,
+     675
+    ],
+    "scroll": 3700,
+    "client": 635
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "paytable",
+   "value": {
+    "ok": true,
+    "box": [
+     20,
+     84,
+     351,
+     675
+    ],
+    "scroll": 1713,
+    "client": 635
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "settings",
+   "value": {
+    "ok": true,
+    "box": [
+     21,
+     250,
+     349,
+     345
+    ],
+    "scroll": 305,
+    "client": 305
+   }
+  }
+ ],
+ "load_ms": {
+  "1000x452": 5571,
+  "1440x900": 5269,
+  "390x844": 5367
+ },
+ "fixed_wait": false
+}

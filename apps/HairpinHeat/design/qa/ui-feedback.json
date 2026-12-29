@@ -1,0 +1,70 @@
+{
+ "tool": "ui_feedback.py",
+ "format": 2,
+ "measured_at": "2026-12-27T06:29:12.476869+00:00",
+ "frontend_tree_sha256": "c2a7271a3d06adf5947027cc3c158010d0a1ba78074628489a487ef6a61aa3e3",
+ "turbo": {
+  "tiers": 1,
+  "changed": {
+   "off_1": 0.56,
+   "off_2": 0.0,
+   "1_2": 0.56,
+   "off_1_hover": 0.56,
+   "off_2_hover": 0.0,
+   "1_2_hover": 0.56
+  },
+  "pairs": [
+   "off_1",
+   "off_1_hover"
+  ],
+  "light": {
+   "off": 77.3,
+   "1": 73.1,
+   "2": 77.3
+  }
+ },
+ "buy": {
+  "plate": [
+   92,
+   0,
+   16
+  ],
+  "around": [
+   37,
+   36,
+   24
+  ],
+  "diff": 66.7
+ },
+ "bet": {
+  "presses": 6,
+  "silent": [],
+  "margin": 7.2,
+  "margins": [
+   7.2,
+   7.2,
+   7.2,
+   7.2,
+   7.2,
+   7.2
+  ]
+ },
+ "music": {
+  "stems": [
+   {
+    "secs": 68.6,
+    "gain": 0.563
+   }
+  ],
+  "p90": [
+   -27.8,
+   -40.9,
+   -48.4,
+   -35.1,
+   -39.2
+  ]
+ },
+ "missing": [],
+ "page_errors": [],
+ "ok": true
+}

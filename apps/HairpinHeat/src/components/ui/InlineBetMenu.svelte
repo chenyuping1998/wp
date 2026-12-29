@@ -21,6 +21,7 @@
 	import { inlineBetLayout } from '../../game/inlineBetLayout';
 	import { gameText } from '../../game/i18nText';
 	import { inkCentreGroup, whenLaidOut } from '../../game/inkCentreHtml';
+	import '../../game/htmlKit'; // the painted kit's --hh-* urls on :root (12-06)
 
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 	const open = $derived(stateModal.modal?.name === 'betAmountMenu');
@@ -187,7 +188,7 @@
 		inset: 0;
 		pointer-events: none;
 		font-family: var(--hm-title-font, 'Saira', 'Arial Narrow', Arial, sans-serif);
-		color: var(--capo-bone);
+		color: var(--capo-ink);
 	}
 	.bet-backdrop {
 		position: absolute;
@@ -204,15 +205,16 @@
 		flex-direction: column;
 		box-sizing: border-box;
 		pointer-events: auto;
-		padding: 16px;
-		border: 2px solid var(--capo-gold);
-		border-radius: 12px;
-		/* opaque: no board showing through (house-rules D3) */
-		background: var(--capo-ink-deep);
-		box-shadow:
-			inset 0 0 0 5px var(--capo-ink-deep),
-			inset 0 0 0 6px rgba(63, 138, 110, 0.75),
-			0 12px 40px rgba(0, 0, 0, 0.55);
+		/* 12-06: the painted popup frame (hud_1206/popup_frame.png: blue rail, gold pinstripe, checker corners, cream
+		   field), nine-sliced; opaque, no board showing through (house-rules D3); an ink offset shadow, no blur glow */
+		padding: 2px 4px 4px;
+		border: solid transparent;
+		border-width: var(--hh-frame-w);
+		border-image: var(--hh-frame) var(--hh-frame-cut) fill / var(--hh-frame-w) stretch;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		filter: drop-shadow(0 6px 0 rgba(var(--capo-ink-deep-rgb), 0.35));
 		overflow: hidden;
 	}
 	header {
@@ -223,8 +225,8 @@
 	}
 	h2 {
 		margin: 0;
-		font: 700 21px/1.2 var(--hm-title-font, 'Saira', Arial, sans-serif);
-		color: var(--capo-gold);
+		font: 800 22px/1.2 var(--hm-title-font, 'Saira', Arial, sans-serif);
+		color: var(--capo-wine);
 		letter-spacing: 0.04em;
 	}
 	:global([dir='rtl']) h2 {
@@ -239,36 +241,34 @@
 		min-width: 40px;
 		min-height: 40px;
 		padding: 0;
+		/* the drawn close icon (hud/icon_menuExit.png) instead of a stroked svg */
+		background: var(--hh-ic-close) center / 28px no-repeat;
+		transition: transform 0.12s ease-out;
 	}
 	.bet-close svg {
-		width: 18px;
-		height: 18px;
-		stroke: var(--capo-bone);
-		stroke-width: 2.6;
-		stroke-linecap: round;
-		fill: none;
+		display: none;
 	}
-	.bet-close:hover svg {
-		stroke: var(--capo-gold-light);
+	.bet-close:hover {
+		transform: scale(1.12);
 	}
 	.bet-current {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 10px;
-		margin: 8px 0 12px;
-		font-size: 13px;
-		font-weight: 600;
-		color: #cdbb94;
+		margin: 6px 0 10px;
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--capo-ink);
 	}
 	.bet-current strong {
-		font-size: 21px;
-		color: var(--capo-gold-light);
+		font-size: 22px;
+		color: var(--capo-wine);
 		font-variant-numeric: tabular-nums;
 	}
 	.bet-total {
-		font-size: 13px;
-		color: #cdbb94;
+		font-size: 14px;
+		color: var(--capo-ink);
 		margin: -4px 0 10px;
 	}
 	.bet-amount-grid {
@@ -282,16 +282,21 @@
 		overscroll-behavior: contain;
 		touch-action: pan-y;
 		scrollbar-width: thin;
-		scrollbar-color: var(--capo-gold) var(--capo-ink);
+		scrollbar-color: var(--capo-wine) rgba(var(--capo-ink-rgb), 0.12);
 		padding: 2px 6px 2px 2px;
 	}
+	/* 12-06: the painted option tiles (cream on navy; the chosen one red on gold) */
 	.bet-amount-grid button {
-		border: 1px solid var(--capo-gunmetal);
-		border-radius: 8px;
-		background: var(--capo-ink);
-		color: var(--capo-bone);
-		min-height: 52px;
-		padding: 13px 6px 11px;
+		border: solid transparent;
+		/* the content box on the cream field (-fw), the painted tile drawn at its own width (-w) */
+		border-width: var(--hh-opt-fw);
+		border-image: var(--hh-opt) var(--hh-opt-cut) fill / var(--hh-opt-w) stretch;
+		border-radius: 0;
+		background: none;
+		color: var(--capo-ink);
+		min-height: 54px;
+		padding: 2px 2px 0;
+		transition: transform 0.1s ease-out;
 		font: 700 var(--amt-size, 18px) / 1.2 var(--hm-number-font, 'Saira', Arial, sans-serif);
 		font-variant-numeric: tabular-nums;
 		/* one line, never broken inside the number (1126L; was overflow-wrap: anywhere): the script
@@ -300,9 +305,8 @@
 		cursor: pointer;
 	}
 	.bet-amount-grid button.on {
-		background: var(--capo-gold);
-		border-color: var(--capo-gold-light);
-		color: var(--capo-ink-deep);
+		border-image-source: var(--hh-opt-on);
+		color: var(--capo-bone);
 	}
 	.bet-amount-grid button:focus-visible,
 	.bet-done:focus-visible,
@@ -310,18 +314,17 @@
 		outline: 2px solid var(--capo-gold-light);
 		outline-offset: -3px;
 	}
-	/* hover warms a chip toward ochre, never a grey (house-rules D4) */
+	/* hover: the tile itself lifts and its type turns racing blue; never a grey box (house-rules D4) */
 	@media (hover: hover) {
 		.bet-amount-grid button:hover {
-			border-color: var(--capo-gold);
-			background: var(--capo-wine);
+			transform: translateY(-2px);
+			color: var(--capo-wine);
 		}
 		.bet-amount-grid button.on:hover {
-			background: var(--capo-gold-light);
-			color: var(--capo-ink-deep);
+			color: var(--capo-bone);
 		}
 		.bet-done:hover {
-			background: var(--capo-gold-light);
+			border-image-source: var(--hh-btn-lit);
 		}
 	}
 	footer {
@@ -333,18 +336,70 @@
 		flex-shrink: 0;
 	}
 	footer span {
-		font-size: 11px;
+		font-size: 12px;
+		font-weight: 700;
 		letter-spacing: 0.04em;
-		color: #b9a682;
+		color: var(--capo-ink);
 	}
+	/* the painted red pill (hud_1206/cta_btn.png; cta_btn_lit on hover) */
 	.bet-done {
-		border: 1px solid var(--capo-ink-deep);
-		border-radius: 8px;
-		padding: 10px 24px;
-		background: var(--capo-gold);
-		color: var(--capo-ink-deep);
-		font: 700 16px var(--hm-title-font, 'Saira', Arial, sans-serif);
-		min-height: 44px;
+		border: solid transparent;
+		border-width: var(--hh-btn-w);
+		border-image: var(--hh-btn) var(--hh-btn-cut) fill / var(--hh-btn-w) stretch;
+		border-radius: 0;
+		padding: 0 14px;
+		background: none;
+		color: var(--capo-bone);
+		font: 800 17px var(--hm-title-font, 'Saira', Arial, sans-serif);
+		letter-spacing: 0.05em;
+		min-height: 48px;
 		cursor: pointer;
+	}
+	/* 12-07: phones and short windows: the thinner frame and tiles (htmlKit KIT_SCALE_S) */
+	@media (max-width: 500px), (max-height: 500px) {
+		.bet-panel {
+			border-width: var(--hh-frame-w-s);
+			border-image-width: var(--hh-frame-w-s);
+		}
+		.bet-amount-grid button {
+			border-width: var(--hh-opt-fw-s);
+			border-image-width: var(--hh-opt-w-s);
+			min-height: 40px;
+		}
+		.bet-done {
+			border-width: var(--hh-btn-w-s);
+			border-image-width: var(--hh-btn-w-s);
+		}
+	}
+	/* pop-out S (225 px tall): the heading rows step down so the list keeps room */
+	@media (max-height: 300px) {
+		h2,
+		.bet-current strong {
+			font-size: 15px;
+		}
+		.bet-current {
+			margin: 0 0 4px;
+			font-size: 12px;
+		}
+		.bet-close {
+			min-width: 28px;
+			min-height: 28px;
+			background-size: 20px;
+		}
+		.bet-amount-grid {
+			min-height: 44px;
+			gap: 5px;
+		}
+		.bet-amount-grid button {
+			min-height: 32px;
+		}
+		footer {
+			padding-top: 4px;
+		}
+		.bet-done {
+			min-height: 0;
+			padding: 0 12px;
+			font-size: 13px;
+		}
 	}
 </style>

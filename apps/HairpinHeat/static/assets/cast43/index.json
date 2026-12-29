@@ -4,13 +4,13 @@
    "rig": "driver/cast.json",
    "atlas": "driver/cast_atlas.json",
    "prefix": "hh43mg_",
-   "sha1": "eaff097b6f11fa62cc23eb7a2905583a649ee986"
+   "sha1": "db9bcadc16e3757488b4ced061177a807260c0cc"
   },
   "rival": {
    "rig": "rival/cast.json",
    "atlas": "rival/cast_atlas.json",
    "prefix": "hh43fg_",
-   "sha1": "aae93d51aacfdb97152c7cdd6d08b2119033fe8d"
+   "sha1": "7789c3121b9154e84dca798588655c9e285d597f"
   }
  }
 }

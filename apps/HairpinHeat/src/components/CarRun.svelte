@@ -6,7 +6,22 @@
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, BOARD_SIZES, BOARD_DIMENSIONS, reelCenterX, rowCenterY } from '../game/constants';
 	import type { Position } from '../game/types';
-	import { CAR_STAGE, CAR_SHEET, CAR_KEYS, CAR_FPS, CAR_BIG, bigCarOn, carBeats, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
+	import {
+		CAR_STAGE,
+		CAR_SHEET,
+		CAR_KEYS,
+		CAR_FPS,
+		CAR_BIG,
+		CAR_PLATE_ROLL,
+		CAR_PLATE_DIM,
+		bigCarOn,
+		carBeats,
+		carLaunchStepAt,
+		carDriveDrawingAt,
+		fishtailAngle,
+		fishtailDrawing,
+		plateRollTicks,
+	} from '../game/carTimeline';
 	import {
 		createStage,
 		cellRect,
@@ -42,11 +57,17 @@
 	 *          from under the tail; the mask's edge rides under three tail puffs (fx/smoke_00..11).
 	 *          Burnout plumes (fx/burnout_0..7, bottom-anchored, normal blend) rise off the tail where it
 	 *          started; each cell gets a fading puff when the edge passes its
-	 *          middle, and becomes road on the board (onCell, W) once it is wholly uncovered
+	 *          middle, and becomes road on the board (onCell, W) once it is wholly uncovered.
+	 *          12-09 B3: a small plate (multiplier_plate_0, the same lettering) rides just above the tail rolling
+	 *          numbers up toward the multiplier, never reaching it (carTimeline.ts CAR_PLATE_ROLL / plateRollTicks);
+	 *          it parks on the plate's spot once it gets there while the car drives on
 	 *   exit   on under the board's bottom edge: the car, the road and the smoke are masked to the board
-	 *   plate  the multiplier plate (hud/multiplier_plate_0/1/2 by grade) slams onto the middle of the road
-	 *          strip, the number typeset on its plain face in racing red with an ink edge (size and shake by grade),
-	 *          holds, then ondone: the handler moves on to the lines
+	 *   plate  the rolling plate gives way and the multiplier plate (hud/multiplier_plate_0/1/2 by grade) slams onto
+	 *          the middle of the road strip on the result, the number typeset on its plain face in racing red with an
+	 *          ink edge (size and shake by grade), holds, then ondone: the handler moves on to the lines
+	 *
+	 * 12-16 (carTimeline.ts header): every puff and plume is drawn UNDER the car (the drive read as a cut under the
+	 * smoke), the cruise is slower, and a bottom-row car fishtails on the spot before it moves (CAR_FISHTAIL).
 	 *
 	 * 12-02 (CAR_BIG, carTimeline.ts): as the launch starts the whole reel becomes a road stage and the car grows
 	 * to CAR_BIG.scale, breaking out over the neighbouring reels, ending in a slam (freeze + board kick); the plate
@@ -54,6 +75,8 @@
 	 *
 	 * The road and the plate stay until the next spin clears the feature reels. While lines are
 	 * drawn, a road tile on a paying line pulses and the others step back (tinted, never see-through).
+	 * 12-09 B4: `dimmed` (FeatureReels, from bookEventHandlerMap dimDryCarPlates: a 10x+ road no paying line used)
+	 * fades the plate and its number to grey over CAR_PLATE_DIM.fade (turbo x0.7); it stays grey until cleared.
 	 */
 	type Props = {
 		reel: number;
@@ -63,6 +86,8 @@
 		second: boolean;
 		onCell: (position: Position) => void;
 		ondone: () => void;
+		/** 12-09 B4: no paying line used this road (10x and up only): the plate goes grey */
+		dimmed?: boolean;
 	};
 	const props: Props = $props();
 	const context = getContext();
@@ -240,7 +265,8 @@
 		s.alpha = Math.min(1, alpha);
 	};
 	// the reveal mask lives in the same container as the road so it is in board units
-	driving.addChild(stage, reveal, road, omen, ...sparks, streaks, carShadow, carEdge, car, smoke);
+	// 12-16: the smoke under the car (it used to cover the car through the launch and the first cells)
+	driving.addChild(stage, reveal, road, omen, ...sparks, streaks, smoke, carShadow, carEdge, car);
 
 	// the plate: hud/multiplier_plate_0/1/2 (grade 0 / 1 / 2 and up; 200x shares the top plate and goes
 	// bigger and harder), the number typeset on its plain face
@@ -274,6 +300,38 @@
 			word.y = wildWordOffset(plate.y - tile.y, SYMBOL_SIZE, size.height);
 		});
 	}
+
+	// 12-09 B3: the rolling plate (multiplier_plate_0 at CAR_PLATE_ROLL.scale, the plates' lettering at the x1-x9
+	// size): one tick of plateRollTicks at a time, from the move step to the slam; the slam keeps its own plate
+	const ride = new PIXI.Container();
+	const rideBack = new PIXI.Sprite(tex('hhMultPlate0'));
+	rideBack.anchor.set(0.5);
+	const rideText = new PIXI.Text({ text: '×1', style: plateNumberStyle(1, CAR_STAGE.plate.fontSize[0]) });
+	rideText.anchor.set(0.5);
+	ride.addChild(rideBack, rideText);
+	ride.visible = false;
+	const roll = plateRollTicks(props.multiplier, plateAt - B.move, turbo);
+	let rideTick = -1;
+	let rideH = 0;
+	const rideShow = (tick: number) => {
+		rideTick = tick;
+		rideText.text = `×${roll.values[tick]}`;
+		const size = fitPlate(
+			rideBack,
+			rideText,
+			SYMBOL_SIZE * CAR_STAGE.plate.artHeight[0] * CAR_PLATE_ROLL.scale,
+			SYMBOL_WIDTH * PLATE_MAX_CELL * CAR_PLATE_ROLL.scale,
+		);
+		rideH = size.height;
+	};
+
+	// 12-09 B4: grey, mixed in by the filter's alpha over the fade
+	const dimFilter = new PIXI.ColorMatrixFilter();
+	dimFilter.desaturate();
+	dimFilter.brightness(CAR_PLATE_DIM.brightness, true);
+	dimFilter.alpha = 0;
+	const dimFade = CAR_PLATE_DIM.fade * (turbo ? CAR_PLATE_DIM.turbo : 1);
+	let dimFrom = -1;
 
 	function mulberry(seed: number) {
 		let a = seed >>> 0;
@@ -404,7 +462,9 @@
 				context.eventEmitter.broadcast({ type: 'soundCue', name: 'volley_expand', volume: 0.85, rate: turbo || props.second ? 1.5 : 1 });
 				context.eventEmitter.broadcast({ type: 'carBeat', beat: 'launch', reel: props.reel });
 			}
-			const at = carLaunchStepAt(t - B.launch, T.holds);
+			const lt = B.launchClock(t);
+			// 12-16: fishtailing on the spot (a bottom-row car): the rev pair, between step 5 and the move step
+			const at = lt === null ? { step, drawing: fishtailDrawing(B.move - t) } : carLaunchStepAt(lt, T.holds);
 			drawing = at.drawing;
 			texture = launchFrames[at.drawing] ?? restTexture;
 			if (at.step !== step) {
@@ -442,12 +502,24 @@
 			s.texture = texture;
 			s.visible = visible;
 		}
-		car.position.set(centreX, centreY);
+		// 12-16: the fishtail turns the car about its ground point (between the front wheels): the tail swings
+		const turn = fishtailAngle(t - B.burnAt, B.burn, t - B.move);
+		const turnAbout = (x: number, y: number): [number, number] => {
+			if (turn === 0) return [x, y];
+			const dx = x - groundX;
+			const dy = y - gy;
+			const c = Math.cos(turn);
+			const s = Math.sin(turn);
+			return [groundX + dx * c - dy * s, gy + dx * s + dy * c];
+		};
+		const [carX, carY] = turnAbout(centreX, centreY);
+		car.position.set(carX, carY);
 		car.scale.set(sNow);
-		carEdge.position.set(centreX, centreY);
+		carEdge.position.set(carX, carY);
 		carEdge.scale.set(sNow * EDGE.scale);
-		carShadow.position.set(centreX + SHADOW.x * gf, centreY + SHADOW.y * gf);
+		carShadow.position.set(carX + SHADOW.x * gf, carY + SHADOW.y * gf);
 		carShadow.scale.set(sNow * SHADOW.scale);
+		for (const s of carParts) s.rotation = turn;
 
 		// the stage: in as the car grows, out after the plate has slammed (its cells above the landing row read again)
 		if (BIG && took) {
@@ -576,6 +648,28 @@
 			context.eventEmitter.broadcast({ type: 'carBeat', beat: 'plate', reel: props.reel });
 		}
 
+		// the rolling plate: from the move step until the real plate slams in (above the tail, parked on the plate's spot
+		// once it gets there, never off the board's top)
+		const rideOn = took && pm <= 0 && t >= B.move && roll.times.length > 0;
+		ride.visible = rideOn;
+		if (rideOn) {
+			const u = t - B.move;
+			let tick = Math.max(0, rideTick);
+			while (tick + 1 < roll.times.length && roll.times[tick + 1] <= u) tick += 1;
+			if (tick !== rideTick) rideShow(tick);
+			ride.x = plate.x;
+			ride.y = Math.min(plate.y, Math.max(rideH / 2 + 4, carTop - CAR_PLATE_ROLL.gap - rideH / 2));
+			const pop = clamp01(u / CAR_PLATE_ROLL.popIn);
+			ride.scale.set(0.6 + 0.4 * (1 - (1 - pop) ** 3));
+		}
+
+		// a 10x+ plate no paying line used goes grey (and stays so until the next spin clears this run)
+		if (props.dimmed && dimFrom < 0 && plate.visible) {
+			dimFrom = t;
+			plate.filters = [dimFilter];
+		}
+		if (dimFrom >= 0) dimFilter.alpha = clamp01((t - dimFrom) / dimFade);
+
 		if (BIG && stageFade < 0 && t >= plateAt + T.platePunch) stageFade = t;
 
 		qa.__HM_CARLOG__?.push({
@@ -589,6 +683,9 @@
 			revealY: +revealY.toFixed(2),
 			visible,
 			plate: plate.visible,
+			ride: ride.visible ? (roll.values[rideTick] ?? 0) : 0,
+			rideY: ride.visible ? +ride.y.toFixed(1) : null,
+			dim: dimFrom >= 0 ? +dimFilter.alpha.toFixed(2) : 0,
 			carTop: +(gy - carH).toFixed(2),
 		});
 
@@ -603,7 +700,7 @@
 		}
 	});
 
-	root.addChild(boardMask, driving, plate);
+	root.addChild(boardMask, driving, ride, plate);
 	root.zIndex = 1;
 	root.label = 'car-run';
 </script>

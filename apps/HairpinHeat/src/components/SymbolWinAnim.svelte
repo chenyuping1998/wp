@@ -81,6 +81,7 @@
 		const tick = (now: number) => {
 			elapsed = (now - started) * featureTimeScale();
 			pulse = 0.5 + 0.5 * Math.sin(now / rate + phase);
+			beatsFit = inShow && winShow.id === showId ? Math.max(0, Math.floor(((winShow.holdUntil - started) * featureTimeScale() - HOLD_MS) / BEAT_MS)) : 0;
 			const releaseAt = inShow && winShow.id === showId ? winShow.releaseAt : started + fs(WIN_HOLD_MS);
 			if (relStart < 0 && now >= releaseAt) relStart = now;
 			if (relStart >= 0) {
@@ -107,6 +108,31 @@
 	});
 
 	const relE = $derived(cubicInOut(release));
+
+	// 12-21 (sixth review): a cell that stays lit after its own act (a second symbol's lines are still growing, a
+	// long hold) used to stand still at its settled size until the release. It now keeps the beat: a foot-anchored
+	// hop every BEAT_MS, only while a whole hop still fits before the show's hold ends (winShow.holdUntil: a cell is
+	// never caught mid-hop by the release, and a single-symbol win, which lets go at HOLD_MS, has none) — crouch, spring up tall, land wide, recover (the squash-and-stretch of the collaborator's
+	// Fang Frenzy three-beat card bounce) — the feature symbols hardest (the letters as much as the premiums: a win is the one moment they do not recede).
+	const BEAT_MS = 300;
+	const beatK = untrack(() => (getSymbolWinMotion(props.symbolName).hitScale >= 1.25 ? 1.1 : 1)) * crowdK;
+	/** how many whole hops fit between this cell's own act and the end of the show's hold; 0 outside a show */
+	let beatsFit = $state(0);
+	const beat = $derived.by(() => {
+		const t = elapsed - HOLD_MS;
+		if (t < 0) return { sx: 1, sy: 1, dy: 0 };
+		const n = Math.floor(t / BEAT_MS);
+		if (n >= beatsFit) return { sx: 1, sy: 1, dy: 0 };
+		const u = (t - n * BEAT_MS) / BEAT_MS;
+		const k = beatK * Math.max(0.6, 0.85 ** n) * (1 - relE);
+		const hump = (a: number, b: number) => (u <= a || u >= b ? 0 : Math.sin((Math.PI * (u - a)) / (b - a)));
+		// crouch 0-.22, airborne .18-.62, landing squash .6-.82
+		const sy = 1 + k * (-0.09 * hump(0, 0.22) + 0.08 * hump(0.18, 0.62) - 0.07 * hump(0.6, 0.82));
+		const sx = 1 + k * (0.07 * hump(0, 0.22) - 0.05 * hump(0.18, 0.62) + 0.07 * hump(0.6, 0.82));
+		// the foot stays on the card: the art's half height is about 0.4 of the cell
+		const dy = (1 - sy) * 0.4 - k * 0.07 * hump(0.2, 0.62);
+		return { sx, sy, dy };
+	});
 	// the cell's scale: the hit while lit, eased back to 1 by the release
 	const cellScale = $derived(hit.current + (1 - hit.current) * relE);
 	const lit = $derived(litIn.current * (1 - relE));
@@ -185,10 +211,10 @@
 
 	<Container
 		zIndex={0}
-		scale={{ x: cellScale * (frame.scaleX + (1 - frame.scaleX) * relE), y: cellScale * (frame.scaleY + (1 - frame.scaleY) * relE) }}
+		scale={{ x: cellScale * beat.sx * (frame.scaleX + (1 - frame.scaleX) * relE), y: cellScale * beat.sy * (frame.scaleY + (1 - frame.scaleY) * relE) }}
 		rotation={frame.rotation * (1 - relE)}
 		x={frame.dx * SYMBOL_SIZE * (1 - relE)}
-		y={frame.dy * SYMBOL_SIZE * (1 - relE)}
+		y={(frame.dy * (1 - relE) + beat.dy) * SYMBOL_SIZE}
 	>
 		<SymbolArt
 			symbolInfo={props.symbolInfo}

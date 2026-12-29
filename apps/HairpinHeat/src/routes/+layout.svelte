@@ -6,6 +6,7 @@
 	import ReplayModeGuard from '../components/ReplayModeGuard.svelte';
 	import IntroFeatures from '../components/ui/IntroFeatures.svelte';
 	import { setContext } from '../game/context';
+	import { stateI18n } from 'state-shared';
 
 	import messagesMap from '../i18n/messagesMap';
 
@@ -20,6 +21,11 @@
 	let showIntro = $state(true);
 
 	setContext();
+	// 12-09 (ported from Starboard Sweetheart's package QA via Tunnel Teller 12-08): every translate() printed
+	// "Uncompiled message detected" (hundreds per load). The catalogues are plain strings and the shared translate()
+	// returns them as they are; lingui only warns because no compiler is set. A pass-through compiler gives the same
+	// strings without the warning.
+	stateI18n.i18n.setMessagesCompiler((message: string) => message);
 </script>
 
 <GlobalStyle>

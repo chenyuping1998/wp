@@ -41,6 +41,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		/* 12-11: phones too — the painted volume meter (ModalSettingsSound) has no width of its own the way the browser's
+		   range had (~130 px), so below 480 px the panel shrank to its captions and the meter to ~35 px */
+		min-width: min(300px, 76vw);
 
 		@media (min-width: 480px) {
 			min-width: 360px;

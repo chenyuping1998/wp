@@ -18,7 +18,7 @@ import {
 	WARM_GREY,
 } from './palette';
 import { setUiTheme } from 'components-ui-pixi';
-import MummyBar from '../components/ui/MummyBar.svelte';
+import MummyBarGate from '../components/ui/MummyBarGate.svelte';
 import { UI_BASE_FONT_SIZE } from 'components-ui-pixi/src/constants';
 import barMessages from 'components-ui-pixi/src/i18n/messagesMap';
 import { BOUNTY_BLADE_BET_MODE_META } from './betModeMeta';
@@ -259,6 +259,10 @@ setUiTheme({
 // scaffold copy — the reskin would have shipped the exact finding review has
 // already raised twice on this codebase.
 stateConfig.explainInsufficientBalance = true;
+// Engine [77] (Rap Sheet v34 self-check 2026-12-24): the social wording also when only the server says so
+// (config.jurisdiction.socialCasino, no ?social=true in the address). It is known once authenticate answers, so the
+// opening card, drawn before that, reads it through $derived (house rule A26).
+stateConfig.useRgsSocialCasino = true;
 
 // ── BET BAR V3 (2026-11-11, Stone: 「UI換成新版」; house-rules D2 「以後 UI 都先
 // 預設那樣」) ─────────────────────────────────────────────────────────────────
@@ -276,9 +280,11 @@ stateConfig.explainInsufficientBalance = true;
 // bar is fitted into the room those leave (ui/mummyBarGeometry.ts barGroup).
 // Do not change them to move the bar.
 //
+// 12-06: the bar reads the hud_1206 kit's measurements (slices.json, fetched at
+// run time), so it is mounted through MummyBarGate, which waits for them.
 // To go back to the old strip, delete this call.
 setUiTheme({
-	customLayout: MummyBar,
+	customLayout: MummyBarGate,
 	customLayoutOwnsReplay: true,
 });
 

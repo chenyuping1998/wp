@@ -30,6 +30,7 @@
 	 *   brazier  a standing fire: the art breathes 1 %, a warm glow flickers
 	 *   float    gulls / balloons hang in the air: a slow bob with a little sideways sway (Hairpin Heat 飄)
 	 *   cheer    a crowd strip bounces on its feet, a small quick hop (Hairpin Heat 擺 for the stands)
+	 *   billow   an awning valance cut from the plate lifts in gusts about its top bar (`slope` = the bar's dy/dx)
 	 *
 	 * Hairpin Heat (1123C): each scene has a landscape plate (`base`, 1920x1080) and a portrait plate
 	 * (`basePort`, 1080x1920); layers marked only:'land' / 'port' are placed in that plate's space.
@@ -82,6 +83,7 @@
 		dur?: number;
 		dir?: number;
 		ys?: number[];
+		slope?: number;
 	};
 	type Layer = { key: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; motion?: Motion };
 	type Scene = { base: string; basePort?: string; edgeAnchor?: boolean; layers: Layer[] };
@@ -501,6 +503,21 @@
 					const a = w * t + ph;
 					holder.skew.y = 0.05 * Math.sin(a);
 					holder.scale.set(1 + 0.035 * Math.sin(a * 2 + 1), 1 + 0.015 * Math.sin(a + 2));
+				});
+			} else if (kind === 'billow') {
+				// an awning valance cut from the plate (Hairpin Heat 12-11): lifts in gusts about its top bar.
+				// Only shorter (scale.y <= 1, the plate under its bottom band is patched to what is below it), and
+				// sheared along the bar's slope so the whole bar stays put: x' = x, y' = sy*y + (1 - sy)*slope*x
+				// about the anchor (pixi: skew.y = atan((1 - sy)*slope), scale.x = 1/cos(skew.y)).
+				const amp = m?.amp ?? 0.15;
+				const k = m?.slope ?? 0;
+				actors.push((t) => {
+					const a = w * t + ph;
+					const gust = Math.max(0, Math.sin(a)) ** 1.5 * (0.75 + 0.25 * Math.sin(a * 3.1 + 0.4));
+					const sy = Math.min(1, 1 - amp * gust + 0.015 * Math.sin(a * 5.3 + 1.2));
+					const sk = Math.atan((1 - sy) * k);
+					holder.skew.y = sk;
+					holder.scale.set(1 / Math.cos(sk), sy);
 				});
 			} else if (kind === 'drift') {
 				// wraps round the plate: off one side, back in at the other

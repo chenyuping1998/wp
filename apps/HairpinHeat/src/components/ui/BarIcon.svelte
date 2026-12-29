@@ -1,17 +1,64 @@
-<script lang="ts">
-	import * as P from '../../game/palette';
-	/**
-	 * The bet bar's controls as small inline SVGs for the rules page's controls
-	 * guide, so what the player reads matches what is on the bar (house-rules D2
-	 * item 9). The bar is v3 (ui/MummyBar.svelte): the parchment buy tile with the
-	 * flask, then one sepia console holding the menu bars, BALANCE, the BET box
-	 * with its level track, the chevrons, the Spin roundel, and Auto Spin over
-	 * Turbo. The shapes are copies of the bar's drawing code (crescent, bolt,
-	 * chevron, flask); the menu panel's rows use the same HUD icons the panel does.
-	 * After Dragon Tide's BarIcon (wp-dragon 80395e5e), dressed for Wild Alchemy.
-	 */
+<script lang="ts" module>
 	import assets from '../../game/assets';
-	import { BUY_ICON, type BuyIconFill } from '../../game/buyIcon';
+
+	// The painted parts by asset key (game/assets.ts resolves them two folders under the app root). Never a
+	// relative '../../../assets' from here: on the platform that is one folder above the package (preflight B15).
+	const registry = assets as unknown as Record<string, { src?: string } | undefined>;
+	const url = (key: string) => {
+		const src = registry[key]?.src;
+		if (!src) console.error(`[BarIcon] no "${key}" in game/assets.ts`);
+		return src ?? '';
+	};
+	const ART = {
+		disc: url('hhRoundBtn'),
+		spin: url('hhSpinBtn'),
+		buy: url('hhBuyBtn'),
+		plate: url('hhReadoutPlate'),
+	};
+	/** the drawn icons the bar puts on its round buttons and in its menu panel (hud/icon_*.png, full colour) */
+	const ICON: Record<string, string> = {
+		menu: url('bbIconMenu'),
+		info: url('bbIconInfo'),
+		paytable: url('bbIconPayTable'),
+		settings: url('bbIconSettings'),
+		sfx: url('bbIconSoundOn'),
+		auto: url('bbIconAutoSpin'),
+		turbo: url('bbIconTurbo'),
+		minus: url('bbIconDecrease'),
+		plus: url('bbIconIncrease'),
+	};
+</script>
+
+<script lang="ts">
+	/**
+	 * The bet bar's controls as small pictures for the rules page's controls guide (ui/ModalGameRules.svelte), so
+	 * what the player reads matches what is on the bar (house-rules D2 item 9). 12-07: drawn with the bar's own
+	 * painted kit (hud_1206/, what ui/MummyBar.svelte draws since the third review's "Low quality assets" / "Poor
+	 * bet UI bar"): no code-drawn frames, no gradients.
+	 *
+	 *   buy                        the upright BUY BONUS sign (buy_btn.png: racing car, chequered strip, plaque) with
+	 *                              `label` on the plaque in two lines as the bar writes it (twoLines: BUY / BONUS);
+	 *                              the box keeps the sign's own shape (ModalGameRules gives it a taller slot)
+	 *   menu, auto, turbo,         the cream round button (round_btn.png) with its drawn icon at the bar's proportion
+	 *   minus, plus                (MummyBar faceIcon: the face's radius x ICON_OF_FACE). Turbo is shown off
+	 *   step                       − and + side by side in one square (ModalGameRules gives the stepper one icon)
+	 *   info, paytable, settings,  the menu panel's rows: the same drawn icons on the round button, so every row of the
+	 *   sfx, music                 guide reads as a control; music is the panel's quaver (MummyBar drawNote, no PNG)
+	 *   readout, bet               the readout plate (readout_plate.png) nine-sliced at the bar's frame depth, with the
+	 *                              plate's own caption (`label`: BALANCE / BET as the bar prints them); wide or
+	 *                              squarish to fit the slot the guide gives it (measured)
+	 *   spin                       the red Spin button (spin_btn.png) with the two cream refresh arrows, which the bar
+	 *                              draws in code as well (MummyBar drawSpinIcon / crescent)
+	 *
+	 * The art's numbers (disc faces, texture sizes, nine-slice margins) are slices.json's, read through
+	 * game/hudSlices.svelte.ts as the bar reads them; FALLBACK only covers the instant before that file is in (the
+	 * bar itself is mounted only after it, so in practice the rules page never sees it).
+	 */
+	import { BAR_LABEL_FONT } from '../../game/fonts';
+	import { hudSlices, type SliceEntry } from '../../game/hudSlices.svelte';
+	import { BONE, INK, WINE } from '../../game/palette';
+	import { fieldOf, type Rect } from './mummyBarGeometry';
+	import { twoLines } from '../../game/twoLines';
 
 	type Kind =
 		| 'buy'
@@ -24,39 +71,61 @@
 		| 'readout'
 		| 'bet'
 		| 'step'
+		| 'minus'
+		| 'plus'
 		| 'spin'
 		| 'auto'
 		| 'turbo';
 	const { kind, label = '' }: { kind: Kind; label?: string } = $props();
 
-	// game/palette.ts, as the bar uses it (Hairpin Heat 1123C: racing-blue console, cream discs, ink icons)
 	const css = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
-	const INK = css(P.INK);
-	const CONSOLE = css(P.WINE);
-	const RULE = css(P.GOLD);
-	const GOLD = css(P.GOLD);
-	const VERDIGRIS = css(P.GUNMETAL);
-	const BONE = css(P.BONE);
-	const PARCHMENT = css(P.PARCHMENT);
-	const WINE = css(P.GOLD); // the buy tile's inner rule (red is reserved, palette.ts)
-	const BOX = css(P.WINE_DEEP);
-	const TRACK = css(P.WINE);
-	const FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
-	const FILL: Record<BuyIconFill, string> = { ink: INK, tile: PARCHMENT, accent: VERDIGRIS };
+	/** the plates' captions (MummyBar CAPTION) */
+	const CAPTION = css(WINE);
+	/** Spin's arrows (MummyBar SPIN_MARK) */
+	const SPIN_MARK = css(BONE);
+	const NOTE = css(INK);
+	const FONT = BAR_LABEL_FONT;
 
-	// the HUD's drawn icons the menu panel shows, through the asset registry so a
-	// renamed file fails the build's asset guard rather than leaving a hole here
-	const registry = assets as unknown as Record<string, { src?: string } | undefined>;
-	const SPRITE: Partial<Record<Kind, string>> = {
-		// cream (_light) copies: these tiles are racing blue (CONSOLE)
-		info: registry.hhIconInfoLight?.src ?? '',
-		paytable: registry.hhIconPayTableLight?.src ?? '',
-		settings: registry.hhIconSettingsLight?.src ?? '',
-		sfx: registry.hhIconSoundOnLight?.src ?? '',
+	/** slices.json (12-07 kit) for the instant before it has loaded */
+	const FALLBACK = {
+		round_btn: { face: 0.718, size: [709, 727] as [number, number] },
+		spin_btn: { face: 0.66, size: [755, 764] as [number, number] },
+		buy: [642, 839] as [number, number],
+		readout_plate: { l: 108, r: 107, t: 124, b: 100, field: { l: 78, r: 79, t: 124, b: 81 }, size: [263, 272] } as SliceEntry,
 	};
-	const ROUNDEL = registry.bbUiSpin?.src ?? '';
+	const S = $derived(hudSlices.data);
+	const roundE = $derived(S?.round_btn ?? FALLBACK.round_btn);
+	const spinE = $derived(S?.spin_btn ?? FALLBACK.spin_btn);
+	const buySize = $derived(S?.buy_btn.size ?? FALLBACK.buy);
+	const plateE = $derived(S?.readout_plate ?? FALLBACK.readout_plate);
 
-	// one refresh arrow: hairline tail thickening to a broad head (MummyBar crescent)
+	/** MummyBar ICON_OF_FACE: a drawn icon (256 canvas, ~82 % filled) is this many face radii across */
+	const ICON_OF_FACE = 1.56;
+	/** mummyBarGeometry: a plate's frame (field top inset PLATE_FIELD_TOP = 18) on a 110-unit landscape plate */
+	const FRAME_OF_HEIGHT = 18 / 110;
+
+	/** a drawing of `size` texels, as large as fits a `side`-unit square, centred on (cx, cy) */
+	const fit = (size: readonly number[] | undefined, cx: number, cy: number, side: number): Rect => {
+		const [tw, th] = size && size[0] > 0 && size[1] > 0 ? size : [1, 1];
+		const k = side / Math.max(tw, th);
+		return { x: cx - (tw * k) / 2, y: cy - (th * k) / 2, w: tw * k, h: th * k };
+	};
+
+	// ── round buttons ─────────────────────────────────────────────────────────
+	type Disc = Rect & { cx: number; cy: number; icon: string; size: number; key: string };
+	/** a round button `side` units tall on (cx, cy) with the icon `key` on its face, sized as the bar sizes it */
+	const disc = (key: string, cx: number, cy: number, side: number): Disc => {
+		const box = fit(roundE.size, cx, cy, side);
+		return { ...box, cx, cy, key, icon: ICON[key] ?? '', size: (box.w / 2) * roundE.face * ICON_OF_FACE };
+	};
+	const discs = $derived.by((): Disc[] => {
+		if (kind === 'step') return [disc('minus', -25, 0, 49), disc('plus', 25, 0, 49)];
+		if (kind === 'buy' || kind === 'spin' || kind === 'readout' || kind === 'bet') return [];
+		return [disc(kind, 0, 0, 100)];
+	});
+
+	// ── Spin: the painted button, the bar's two refresh arrows on its face ────
+	// one arrow: a hairline tail thickening to a broad head (MummyBar crescent, angles in radians, y down)
 	const crescent = (r: number, a0: number, a1: number, wMax: number) => {
 		const N = 28;
 		const outer: string[] = [];
@@ -77,89 +146,174 @@
 		];
 		return [[...outer, ...inner].join(' '), head.join(' ')];
 	};
-	const refresh = (r: number) => [
-		...crescent(r, -Math.PI * 0.1, -Math.PI * 0.8, r * 0.5),
-		...crescent(r, Math.PI * 0.9, Math.PI * 0.2, r * 0.5),
-	];
-	const MENU_BARS = [-18, 0, 18];
-	// the roundel's well is 0.58 of its radius; the mark fills about half of it
-	const spinArrows = refresh(16);
-	const smallArrows = refresh(22);
-	const BOLT = [0.12, -1, 0.62, -1, 0.22, -0.18, 0.58, -0.18, -0.32, 1, -0.06, 0.14, -0.44, 0.14];
-	const bolt = Array.from({ length: BOLT.length / 2 }, (_, i) => `${BOLT[i * 2] * 26},${BOLT[i * 2 + 1] * 26}`).join(' ');
+	const spinBox = $derived(fit(spinE.size, 0, 0, 100));
+	// MummyBar drawSpinIcon(g, spinFace * 0.52): spinFace = the button's radius x its face share
+	const spinArrows = $derived.by(() => {
+		const r = (spinBox.w / 2) * spinE.face * 0.52;
+		return [...crescent(r, -Math.PI * 0.1, -Math.PI * 0.8, r * 0.5), ...crescent(r, Math.PI * 0.9, Math.PI * 0.2, r * 0.5)];
+	});
+
+	// ── the buy sign ──────────────────────────────────────────────────────────
+	const buyBox = $derived(fit(buySize, 0, 0, 100));
+	/** the plaque's caption (slices.json buy_btn.label: centre and size as fractions of the sign), two lines like the
+	 *  bar: capitals ~0.7 em, a 0.25 em gap, the block 78 % of the plaque's height, each line inside 92 % of its width */
+	const buyText = $derived.by(() => {
+		if (kind !== 'buy' || !label) return null;
+		const L = S?.buy_btn.label ?? { x: 0.499, y: 0.738, w: 0.78, h: 0.331 };
+		const cx = buyBox.x + L.x * buyBox.w;
+		const cy = buyBox.y + L.y * buyBox.h;
+		const bw = L.w * buyBox.w;
+		const bh = L.h * buyBox.h;
+		const lines = twoLines(label);
+		const n = lines.length;
+		const ems = Math.max(1, ...lines.map((t) => [...t].reduce((a, ch) => a + emOf(ch), 0)));
+		const size = Math.min((bh * 0.78) / (0.7 * n + 0.25 * (n - 1)), (bw * 0.92) / ems);
+		const cap = size * 0.7;
+		const gap = size * 0.25;
+		const top = cy - (cap * n + gap * (n - 1)) / 2;
+		return { size, cx, lines: lines.map((str, i) => ({ str, y: top + cap + i * (cap + gap) })) };
+	});
+
+	// ── readout plates: the painted plate nine-sliced in SVG ──────────────────
+	// Each piece is a nested <svg> whose viewBox picks its part of the texture. The stretched pieces reach half a
+	// neighbouring margin (1.7-2.4 CSS px at the guide's 2.1 rem) under the pieces drawn after them (middle → edges →
+	// corners), so no hairline of the page shows where two pieces meet on a fractional pixel. The reach is set in
+	// DESTINATION units and converted at each piece's own stretch: the plate's middle is only ~48 texels, drawn
+	// ~1.6-2.4x, so a reach counted in texels would carry the middle out past the plate's edge.
+	type Piece = Rect & { vb: string };
+	const nineSlice = (b: Rect, e: SliceEntry, k: number): Piece[] => {
+		const [W, H] = e.size ?? [e.l + e.r + 2, e.t + e.b + 2];
+		// [destination from, to, texture from, to]
+		const cols = [
+			[b.x, b.x + e.l * k, 0, e.l],
+			[b.x + e.l * k, b.x + b.w - e.r * k, e.l, W - e.r],
+			[b.x + b.w - e.r * k, b.x + b.w, W - e.r, W],
+		];
+		const rows = [
+			[b.y, b.y + e.t * k, 0, e.t],
+			[b.y + e.t * k, b.y + b.h - e.b * k, e.t, H - e.b],
+			[b.y + b.h - e.b * k, b.y + b.h, H - e.b, H],
+		];
+		/** a stretched span `s` reaching `d` destination units further at both ends (its texture range in step) */
+		const under = (s: number[], d: number) => {
+			const perTexel = (s[1] - s[0]) / Math.max(1e-6, s[3] - s[2]);
+			const by = d / Math.max(1e-6, perTexel);
+			return [s[0] - d, s[1] + d, s[2] - by, s[3] + by];
+		};
+		const midC = under(cols[1], Math.min(e.l, e.r) * k * 0.5);
+		const midR = under(rows[1], Math.min(e.t, e.b) * k * 0.5);
+		const piece = (c: number[], r: number[]): Piece => ({
+			x: c[0],
+			y: r[0],
+			w: c[1] - c[0],
+			h: r[1] - r[0],
+			vb: `${c[2]} ${r[2]} ${c[3] - c[2]} ${r[3] - r[2]}`,
+		});
+		return [
+			piece(midC, midR),
+			piece(midC, rows[0]),
+			piece(midC, rows[2]),
+			piece(cols[0], midR),
+			piece(cols[2], midR),
+			piece(cols[0], rows[0]),
+			piece(cols[2], rows[0]),
+			piece(cols[0], rows[2]),
+			piece(cols[2], rows[2]),
+		];
+	};
+	/** a character's rough advance in Saira bold (capitals), CJK / Hangul full width, Arabic narrower */
+	const emOf = (ch: string) =>
+		/[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 1 : /[\u0600-\u06ff]/.test(ch) ? 0.55 : 0.7;
+	// A plate takes the shape of the slot it is given: the guide gives BALANCE a 4.6 x 2.1 rem slot and BET a square
+	// one (ModalGameRules .wp-bar-plate). Measured, so BET widens by itself if its slot ever does; until the first
+	// measurement BALANCE is wide and everything else square.
+	let boxW = $state(0);
+	let boxH = $state(0);
+	const wide = $derived(
+		(kind === 'readout' || kind === 'bet') && (boxW > 0 && boxH > 0 ? boxW / boxH >= 1.6 : kind === 'readout'),
+	);
+	const VIEW = $derived(
+		kind === 'buy'
+			? { x: buyBox.x, y: buyBox.y, w: buyBox.w, h: buyBox.h }
+			: wide
+				? { x: -66, y: -30, w: 132, h: 60 }
+				: { x: -50, y: -50, w: 100, h: 100 },
+	);
+	const plate = $derived.by(() => {
+		if (kind !== 'readout' && kind !== 'bet') return null;
+		const b: Rect = wide ? { ...VIEW } : { x: -50, y: -38, w: 100, h: 76 };
+		const k = (b.h * FRAME_OF_HEIGHT) / Math.max(1, plateE.field?.t ?? plateE.t);
+		const f = fieldOf(b, plateE, k);
+		// the caption as large as the field lets it: capitals ~40 % of its height, the word inside 92 % of its width
+		const ems = [...label].reduce((a, ch) => a + emOf(ch), 0);
+		const size = Math.min((f.h * 0.4) / 0.7, (f.w * 0.92) / Math.max(1, ems));
+		const [W, H] = plateE.size ?? [1, 1];
+		return { pieces: nineSlice(b, plateE, k), W, H, x: f.x + f.w / 2, y: f.y + f.h / 2, size };
+	});
 </script>
 
-<!-- the BALANCE readout is twice as wide as it is tall, everything else square -->
-<svg viewBox={kind === 'readout' ? '-60 -30 120 60' : '-50 -50 100 100'} aria-hidden="true" class="bar-icon">
-	{#if kind === 'buy'}
-		<rect x="-46" y="-46" width="92" height="92" rx="13" fill={PARCHMENT} stroke={INK} stroke-width="4" />
-		<rect x="-40" y="-40" width="80" height="80" rx="8" fill="none" stroke={WINE} stroke-width="2" />
-		<!-- the chequered flag (game/buyIcon.ts), at the bar's 0.72-of-tile size -->
-		<g transform="scale(0.68)">
-			{#each BUY_ICON as sh, i (i)}
-				{#if 'c' in sh}
-					<circle cx={sh.c[0]} cy={sh.c[1]} r={sh.c[2]} fill={FILL[sh.fill]} />
-				{:else if 's' in sh}
-					<path d={sh.s} fill="none" stroke={FILL[sh.fill]} stroke-width={sh.w} stroke-linecap="round" stroke-linejoin="round" />
-				{:else}
-					<path d={sh.d} fill={FILL[sh.fill]} />
+<span class="bar-icon" bind:clientWidth={boxW} bind:clientHeight={boxH}>
+	<svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-hidden="true">
+		{#if kind === 'buy'}
+			<image href={ART.buy} x={buyBox.x} y={buyBox.y} width={buyBox.w} height={buyBox.h} />
+			{#if buyText}
+				{#each buyText.lines as line, i (i)}
+					<text
+						x={buyText.cx}
+						y={line.y}
+						text-anchor="middle"
+						font-family={FONT}
+						font-weight="700"
+						font-size={buyText.size}
+						fill={NOTE}>{line.str}</text
+					>
+				{/each}
+			{/if}
+		{:else if kind === 'spin'}
+			<image href={ART.spin} x={spinBox.x} y={spinBox.y} width={spinBox.w} height={spinBox.h} />
+			{#each spinArrows as pts, i (i)}<polygon points={pts} fill={SPIN_MARK} />{/each}
+		{:else if plate}
+			{#each plate.pieces as p, i (i)}
+				<svg x={p.x} y={p.y} width={p.w} height={p.h} viewBox={p.vb} preserveAspectRatio="none" overflow="hidden">
+					<image href={ART.plate} x="0" y="0" width={plate.W} height={plate.H} />
+				</svg>
+			{/each}
+			{#if label}
+				<text
+					x={plate.x}
+					y={plate.y}
+					text-anchor="middle"
+					dominant-baseline="central"
+					font-family={FONT}
+					font-weight="700"
+					font-size={plate.size}
+					fill={CAPTION}>{label}</text
+				>
+			{/if}
+		{:else}
+			{#each discs as d (d.key)}
+				<image href={ART.disc} x={d.x} y={d.y} width={d.w} height={d.h} />
+				{#if d.icon}
+					<image href={d.icon} x={d.cx - d.size / 2} y={d.cy - d.size / 2} width={d.size} height={d.size} />
+				{:else if d.key === 'music'}
+					<!-- the menu panel's quaver (MummyBar drawNote: 24 units, drawn at 32 beside 52-unit icons) -->
+					<g
+						transform={`translate(${d.cx} ${d.cy}) scale(${(d.size * 32) / 52 / 24})`}
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<ellipse cx="-4" cy="7" rx="5" ry="3.8" fill={NOTE} />
+						<path d="M0.6 7 L0.6 -10 Q6 -6 8 -1" fill="none" stroke={NOTE} stroke-width="2.8" />
+					</g>
 				{/if}
 			{/each}
-		</g>
-	{:else if kind === 'menu'}
-		<!-- the three bars at the console's left end -->
-		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />
-		{#each MENU_BARS as y (y)}
-			<rect x="-24" y={y - 4} width="48" height="8" rx="4" fill={BONE} />
-		{/each}
-	{:else if SPRITE[kind]}
-		<!-- a row of the menu panel: the HUD icon it shows, on the panel's sepia -->
-		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />
-		<image href={SPRITE[kind]} x="-32" y="-32" width="64" height="64" />
-	{:else if kind === 'music'}
-		<!-- the music row's quaver, bone with a sepia outline like the HUD icons -->
-		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />
-		<g transform="scale(2.1)" stroke-linecap="round" stroke-linejoin="round">
-			<ellipse cx="-4" cy="7" rx="6.3" ry="5.1" fill={INK} />
-			<path d="M0.6 7 L0.6 -10 Q6 -6 8 -1" fill="none" stroke={INK} stroke-width="5.2" />
-			<ellipse cx="-4" cy="7" rx="5" ry="3.8" fill={BONE} />
-			<path d="M0.6 7 L0.6 -10 Q6 -6 8 -1" fill="none" stroke={BONE} stroke-width="2.6" />
-		</g>
-	{:else if kind === 'readout'}
-		<!-- BALANCE on the console: ochre caption over a bone amount -->
-		<rect x="-57" y="-27" width="114" height="54" rx="9" fill={CONSOLE} stroke={RULE} stroke-width="2" />
-		<text x="-46" y="-8" dominant-baseline="middle" font-family={FONT} font-weight="700" font-size={label.length > 9 ? 12 : 16} fill={GOLD}>{label}</text>
-		<rect x="-46" y="5" width="72" height="10" rx="5" fill={BONE} />
-	{:else if kind === 'bet'}
-		<!-- the BET box on the console: caption, amount, level track along its foot -->
-		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />
-		<rect x="-38" y="-28" width="76" height="56" rx="6" fill={BOX} stroke={VERDIGRIS} stroke-width="1.5" />
-		<text x="0" y="-12" text-anchor="middle" dominant-baseline="middle" font-family={FONT} font-weight="700" font-size={label.length > 6 ? 11 : label.length > 4 ? 13 : 17} fill={GOLD}>{label}</text>
-		<rect x="-22" y="2" width="44" height="9" rx="4.5" fill={BONE} />
-		<rect x="-35" y="20" width="70" height="5" rx="2.5" fill={TRACK} />
-		<rect x="-35" y="20" width="28" height="5" rx="2.5" fill={BONE} />
-	{:else if kind === 'step'}
-		<!-- up over down, bone chevrons on the console -->
-		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />
-		<path d="M-14 -10 L0 -24 L14 -10" fill="none" stroke={BONE} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-		<path d="M-14 10 L0 24 L14 10" fill="none" stroke={BONE} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-	{:else if kind === 'spin'}
-		<!-- the illuminated roundel (hud/spin_plate.png) with the bone mark in its well -->
-		<image href={ROUNDEL} x="-50" y="-50" width="100" height="100" />
-		{#each spinArrows as pts, i (i)}<polygon points={pts} fill={BONE} />{/each}
-	{:else}
-		<circle r="44" fill={BONE} stroke={INK} stroke-width="6" />
-		{#if kind === 'auto'}
-			{#each smallArrows as pts, i (i)}<polygon points={pts} fill={INK} />{/each}
-			<polygon points="-5.5,-9 10,0 -5.5,9" fill={INK} />
-		{:else}
-			<polygon points={bolt} fill={INK} />
 		{/if}
-	{/if}
-</svg>
+	</svg>
+</span>
 
 <style>
-	.bar-icon {
+	.bar-icon,
+	.bar-icon > svg {
 		width: 100%;
 		height: 100%;
 		display: block;

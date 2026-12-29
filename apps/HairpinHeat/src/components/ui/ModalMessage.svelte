@@ -64,7 +64,8 @@
 		padding: 1.1rem 1.4rem 1.2rem;
 		border-style: solid;
 		border-width: 22px;
-		border-image: var(--frame) 58 fill stretch;
+		/* 70: past the 12-06 panel corners (62–69 px; the checker squares must not stretch along the edges) */
+		border-image: var(--frame) 70 fill stretch;
 		color: var(--capo-ink);
 		text-align: center;
 		font-family: var(--gb-body-font);
@@ -88,13 +89,16 @@
 		overflow-wrap: anywhere;
 	}
 
+	/* 12-07: the painted red pill (hud_1206/cta_btn.png, lit on hover), like every other action button */
 	.ok {
-		min-width: 7rem;
-		padding: 0.5rem 1.4rem;
-		border: 2px solid var(--capo-gold-dark);
-		border-radius: 8px;
-		background: var(--capo-ink);
-		color: var(--capo-bone);
+		min-width: 8rem;
+		padding: 0.1rem 1.2rem 0;
+		border: solid transparent;
+		border-width: var(--hh-btn-w);
+		border-image: var(--hh-btn) var(--hh-btn-cut) fill / var(--hh-btn-w) stretch;
+		border-radius: 0;
+		background: none;
+		color: #f4ead2;
 		font-family: var(--hm-title-font, var(--gb-display-font));
 		font-size: 1.05rem;
 		font-weight: 700;
@@ -103,14 +107,16 @@
 
 		&:hover,
 		&:focus-visible {
-			background: var(--capo-ink-deep);
-			border-color: var(--capo-gold);
-			color: var(--capo-gold-light);
+			border-image-source: var(--hh-btn-lit);
 			outline: none;
 		}
 	}
 
 	@media (max-width: 500px) {
+		.ok {
+			border-width: var(--hh-btn-w-s);
+			border-image-width: var(--hh-btn-w-s);
+		}
 		.wa-msg {
 			border-width: 16px;
 			padding: 0.8rem 0.9rem 0.9rem;

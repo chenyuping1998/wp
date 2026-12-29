@@ -1,6 +1,7 @@
 import {
 	AnimationState,
 	AnimationStateData,
+	MeshAttachment,
 	Physics,
 	RegionAttachment,
 	Skeleton,
@@ -8,6 +9,8 @@ import {
 	SkeletonJson,
 	TextureRegion,
 	type AttachmentLoader,
+	type Sequence,
+	type Slot,
 } from '../vendor/spine-core-4.3.13/index.js';
 import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
 
@@ -16,7 +19,8 @@ import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
  *
  * The rigs (new-games/hairpin-heat/art/2026-11-23-side-cast/<driver|rival>/<name>_spine,
  * stand34 template, packed by
- * design/build_game_cast.py) are region attachments only; the head and a hand swap
+ * design/build_game_cast.py) are region attachments; the 12-26 rigs (castSet.ts, design/build_cast_spine.py)
+ * add weighted meshes (the trousers, the arm on the belt). The head and a hand swap
  * drawings (driver: head idle / blink, hand open / fist), so each slot holds one mesh per drawing it
  * can show and only the one the slot points at is visible. The rest of the game
  * keeps the shared 4.2 runtime; this file and castRig43.ts are the only users of the vendored 4.3.
@@ -26,23 +30,35 @@ import { Container, Mesh, MeshGeometry, Texture } from 'pixi.js';
  */
 
 /** the packed rig: the kit's json plus what the exporter stamped on it (atlas prefix, source, art sha1) */
-export type CastRig = { skeleton: { spine: string }; castPack: { prefix: string; source?: string; sha1?: string } };
+export type CastRig = {
+	skeleton: { spine: string };
+	castPack: {
+		prefix: string;
+		source?: string;
+		sha1?: string;
+		/** 12-26 rigs: the placement numbers of the figure's v25 rig (same size, same spot), stamped by the packer */
+		place?: { height: number; toward: number; away: number; top: number };
+		/** … the ink height of that rig's rest pose (cardCast.inkTop) … */
+		restTop?: number;
+		/** … and how far each of this rig's own clips reaches */
+		clips?: Record<string, { toward: number; away: number; top: number }>;
+	};
+};
 /** a box in skeleton units, y UP */
 export type CastBox = { minX: number; maxX: number; minY: number; maxY: number };
 
 // The textures are separate Pixi frames, so no Spine atlas: a unit region makes
 // the region attachment size its quad from its own width/height.
+const unitRegion = (sequence: Sequence) => {
+	const region = new TextureRegion();
+	region.u2 = region.v2 = 1;
+	region.width = region.height = region.originalWidth = region.originalHeight = 1;
+	sequence.regions.fill(region);
+	return sequence;
+};
 const loader: AttachmentLoader = {
-	newRegionAttachment: (_skin, _placeholder, name, _path, sequence) => {
-		const region = new TextureRegion();
-		region.u2 = region.v2 = 1;
-		region.width = region.height = region.originalWidth = region.originalHeight = 1;
-		sequence.regions.fill(region);
-		return new RegionAttachment(name, sequence);
-	},
-	newMeshAttachment: () => {
-		throw new Error('Cast rigs have no mesh attachments');
-	},
+	newRegionAttachment: (_skin, _placeholder, name, _path, sequence) => new RegionAttachment(name, unitRegion(sequence)),
+	newMeshAttachment: (_skin, _placeholder, name, _path, sequence) => new MeshAttachment(name, unitRegion(sequence)),
 	newBoundingBoxAttachment: () => {
 		throw new Error('Cast rigs have no bounding boxes');
 	},
@@ -57,14 +73,21 @@ const loader: AttachmentLoader = {
 	},
 };
 
-type Part = { attachment: RegionAttachment; mesh: Mesh; positions: Float32Array };
+type CastAttachment = RegionAttachment | MeshAttachment;
+type Part = { attachment: CastAttachment; mesh: Mesh; positions: Float32Array };
+const isCast = (attachment: unknown): attachment is CastAttachment => attachment instanceof RegionAttachment || attachment instanceof MeshAttachment;
+const valuesOf = (attachment: CastAttachment) => (attachment instanceof MeshAttachment ? attachment.worldVerticesLength : 8);
+/** the drawing's corners / mesh points in skeleton units (y up) into `out` */
+const worldVertices = (skeleton: Skeleton, slot: Slot, attachment: CastAttachment, out: Float32Array) => {
+	if (attachment instanceof MeshAttachment) attachment.computeWorldVertices(skeleton, slot, 0, attachment.worldVerticesLength, out, 0, 2);
+	else attachment.computeWorldVertices(slot, attachment.getOffsets(slot.getAppliedPose()), out, 0, 2);
+};
 
 export const readCastData = (json: CastRig) => {
 	if (!json.skeleton.spine.startsWith('4.3.')) throw new Error('Cast needs a Spine 4.3 rig');
 	return new SkeletonJson(loader).readSkeletonData(json);
 };
 
-const corners = new Float32Array(8);
 /**
  * The ink's reach over a whole clip, in skeleton units (y up): every frame at
  * 30 fps on a private skeleton, every visible quad (crops are alpha-tight).
@@ -76,21 +99,23 @@ export const measureClip = (data: SkeletonData, animation: string): CastBox => {
 	const state = new AnimationState(new AnimationStateData(data));
 	const duration = state.setAnimation(0, animation, false).animation?.duration ?? 0;
 	const box: CastBox = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+	const corners = new Map<CastAttachment, Float32Array>();
 	skeleton.setupPose();
 	for (let t = 0; ; t += 1 / 30) {
 		state.update(t === 0 ? 0 : 1 / 30);
 		state.apply(skeleton);
 		skeleton.updateWorldTransform(Physics.none);
 		for (const slot of skeleton.slots) {
-			const pose = slot.getAppliedPose();
-			const attachment = pose.attachment;
-			if (!(attachment instanceof RegionAttachment)) continue;
-			attachment.computeWorldVertices(slot, attachment.getOffsets(pose), corners, 0, 2);
-			for (let k = 0; k < 8; k += 2) {
-				box.minX = Math.min(box.minX, corners[k]);
-				box.maxX = Math.max(box.maxX, corners[k]);
-				box.minY = Math.min(box.minY, corners[k + 1]);
-				box.maxY = Math.max(box.maxY, corners[k + 1]);
+			const attachment = slot.getAppliedPose().attachment;
+			if (!isCast(attachment)) continue;
+			let at = corners.get(attachment);
+			if (!at) corners.set(attachment, (at = new Float32Array(valuesOf(attachment))));
+			worldVertices(skeleton, slot, attachment, at);
+			for (let k = 0; k < at.length; k += 2) {
+				box.minX = Math.min(box.minX, at[k]);
+				box.maxX = Math.max(box.maxX, at[k]);
+				box.minY = Math.min(box.minY, at[k + 1]);
+				box.maxY = Math.max(box.maxY, at[k + 1]);
 			}
 		}
 		if (t >= duration) break;
@@ -98,12 +123,12 @@ export const measureClip = (data: SkeletonData, animation: string): CastBox => {
 	return box;
 };
 
-const regionAttachments = (skeleton: Skeleton) => {
-	const out: { slotIndex: number; attachment: RegionAttachment }[] = [];
+const castAttachments = (skeleton: Skeleton) => {
+	const out: { slotIndex: number; attachment: CastAttachment }[] = [];
 	const skin = skeleton.data.defaultSkin;
 	if (!skin) throw new Error('Cast rig has no default skin');
 	for (const entry of skin.getAttachments()) {
-		if (!(entry.attachment instanceof RegionAttachment)) throw new Error(`Cast attachment ${entry.placeholder} is not a region`);
+		if (!isCast(entry.attachment)) throw new Error(`Cast attachment ${entry.placeholder} is neither a region nor a mesh`);
 		out.push({ slotIndex: entry.slotIndex, attachment: entry.attachment });
 	}
 	return out;
@@ -115,7 +140,7 @@ export class CastSpine43 {
 	readonly state: AnimationState;
 	/** fired at the rig's keyed events */
 	onEvent: ((name: string) => void) | null = null;
-	private readonly parts = new Map<RegionAttachment, Part>();
+	private readonly parts = new Map<CastAttachment, Part>();
 	private readonly shown: (Part | null)[];
 	private readonly slotLayers: Container[] = [];
 	private lastMs: number | null = null;
@@ -135,7 +160,7 @@ export class CastSpine43 {
 			this.view.addChild(layer);
 		}
 		const sources = new Map<unknown, Texture>();
-		for (const { slotIndex, attachment } of regionAttachments(this.skeleton)) {
+		for (const { slotIndex, attachment } of castAttachments(this.skeleton)) {
 			const name = json.castPack.prefix + attachment.name;
 			const frame = texture(name);
 			if (!frame) throw new Error(`Missing cast texture ${name}`);
@@ -143,16 +168,17 @@ export class CastSpine43 {
 			let page = sources.get(frame.source);
 			if (!page) sources.set(frame.source, (page = new Texture({ source: frame.source })));
 			attachment.updateSequence();
-			const unit = attachment.sequence.getUVs(0);
+			const isMesh = attachment instanceof MeshAttachment;
+			const unit = isMesh ? attachment.regionUVs : attachment.sequence.getUVs(0);
 			const { x, y, width, height } = frame.frame;
-			const uvs = new Float32Array(8);
-			for (let i = 0; i < 8; i += 2) {
+			const uvs = new Float32Array(valuesOf(attachment));
+			for (let i = 0; i < uvs.length; i += 2) {
 				uvs[i] = (x + unit[i] * width) / frame.source.width;
 				uvs[i + 1] = (y + unit[i + 1] * height) / frame.source.height;
 			}
-			const positions = new Float32Array(8);
+			const positions = new Float32Array(uvs.length);
 			const mesh = new Mesh({
-				geometry: new MeshGeometry({ positions, uvs, indices: new Uint32Array([0, 1, 2, 2, 3, 0]) }),
+				geometry: new MeshGeometry({ positions, uvs, indices: new Uint32Array(isMesh ? attachment.triangles : [0, 1, 2, 2, 3, 0]) }),
 				texture: page,
 			});
 			mesh.label = attachment.name;
@@ -179,7 +205,7 @@ export class CastSpine43 {
 			const slot = slots[i];
 			const pose = slot.getAppliedPose();
 			const attachment = pose.attachment;
-			const part = attachment instanceof RegionAttachment ? (this.parts.get(attachment) ?? null) : null;
+			const part = isCast(attachment) ? (this.parts.get(attachment) ?? null) : null;
 			const was = this.shown[i];
 			if (was !== part) {
 				if (was) was.mesh.visible = false;
@@ -187,8 +213,8 @@ export class CastSpine43 {
 				this.shown[i] = part;
 			}
 			if (!part) continue;
-			part.attachment.computeWorldVertices(slot, part.attachment.getOffsets(pose), part.positions, 0, 2);
-			for (let k = 1; k < 8; k += 2) part.positions[k] = -part.positions[k];
+			worldVertices(this.skeleton, slot, part.attachment, part.positions);
+			for (let k = 1; k < part.positions.length; k += 2) part.positions[k] = -part.positions[k];
 			part.mesh.alpha = pose.color.a;
 			part.mesh.geometry.getBuffer('aPosition').update();
 		}
@@ -202,7 +228,7 @@ export class CastSpine43 {
 		let max = -Infinity;
 		for (const part of this.shown) {
 			if (!part) continue;
-			for (let k = 0; k < 8; k += 2) max = Math.max(max, dir * part.positions[k]);
+			for (let k = 0; k < part.positions.length; k += 2) max = Math.max(max, dir * part.positions[k]);
 		}
 		return max;
 	}
@@ -233,6 +259,33 @@ export class CastSpine43 {
 		const entry = this.state.setAnimation(0, name, loop);
 		if (snap) entry.mixDuration = 0;
 		then.forEach((next, i) => this.state.addAnimation(0, next, i === then.length - 1, 0));
+	}
+
+	/**
+	 * One of the rig's big moves (castSet.ts): `name` from `at` s into the clip, blended in over `mix` s (0 = cut), then `next`
+	 * looping. The follow-up starts on the move's last frame with no blend: a blend would begin before the move is over, while
+	 * its arm drawings still change.
+	 */
+	playMove(name: string, next: string | null = null, at = 0, mix = 0) {
+		const entry = this.state.setAnimation(0, name, false);
+		entry.mixDuration = mix;
+		entry.trackTime = at;
+		if (next) this.state.addAnimation(0, next, true, 0).setMixDuration(0, 0);
+	}
+
+	/** Pose the figure exactly `t` s into `name`, whatever it did before (a reel that runs on its own clock). */
+	poseAt(name: string, t: number) {
+		const track = this.state.getTrack(0);
+		const entry = track?.animation?.name === name && !track.mixingFrom ? track : this.state.setAnimation(0, name, false);
+		entry.mixDuration = 0;
+		entry.trackTime = Math.max(0, t);
+		this.lastMs = null;
+		this.update(0);
+	}
+
+	/** Seconds of a clip (0 when the rig lacks it). */
+	clipSeconds(name: string) {
+		return this.skeleton.data.findAnimation(name)?.duration ?? 0;
 	}
 
 	/** Replace whatever is queued after the current clip. */

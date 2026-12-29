@@ -33,6 +33,12 @@
 
 	let t = $state(-1); // ms since this runner's own start; < 0 while delayed
 	let lastReel = -1;
+	// 12-21: speed afterimages (the collaborator's Hero Squad runner: one every 34 ms, .55/.35/.2/.12, each 8 %
+	// smaller, in the line's colour), so the car reads as fast instead of sliding
+	const GHOST_EVERY_MS = 34;
+	const GHOST_ALPHA = [0.55, 0.35, 0.2, 0.12];
+	let ghosts = $state<{ x: number; y: number; rotation: number }[]>([]);
+	let ghostAt = 0;
 
 	// Emit every reel between the last one reported and `reel`. Back-filling
 	// matters on a dropped frame: the grenade can jump two reels in one tick and
@@ -51,6 +57,10 @@
 			t = now - start;
 			if (t >= entryMs) reportReelsUpTo(reelAt(travelAt(t)));
 			props.onprogress?.(t < 0 ? 0 : travelAt(t));
+			if (t >= entryMs && now - ghostAt >= GHOST_EVERY_MS) {
+				ghostAt = now;
+				ghosts = [{ x: pose.x, y: pose.y + bob, rotation: heading * 0.85 }, ...ghosts].slice(0, GHOST_ALPHA.length);
+			}
 			if (t >= total) {
 				// guarantee the far end reported before handing back
 				reportReelsUpTo(props.points.length - 1);
@@ -172,6 +182,19 @@
 		rotation={heading}
 		alpha={alpha * 0.55}
 	/>
+	{#each ghosts as ghost, i (i)}
+		<Sprite
+			key="hhRunnerCar"
+			anchor={{ x: 0.55, y: 0.62 }}
+			x={ghost.x}
+			y={ghost.y}
+			rotation={ghost.rotation}
+			width={CAR_LEN * (1 - 0.08 * (i + 1))}
+			height={CAR_LEN * (151 / 360) * (1 - 0.08 * (i + 1))}
+			tint={props.color}
+			alpha={alpha * GHOST_ALPHA[i] * (travel < 1 ? 1 : 0)}
+		/>
+	{/each}
 	<Sprite
 		key="hhRunnerCar"
 		anchor={{ x: 0.55, y: 0.62 }}

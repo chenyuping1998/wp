@@ -23,6 +23,9 @@ export const winShow = $state({
 	cells: new Set<string>(),
 	/** performance.now() at which every cell of the show lets go; Infinity until all are lit */
 	releaseAt: Infinity,
+	/** performance.now() until which the show is known to hold (its lines growing, its amounts read): a lit cell
+	 *  only starts a beat hop that ends before this, so no cell is caught mid-hop by the release (12-21) */
+	holdUntil: 0,
 });
 
 /** release ease of a lit cell: scale back to rest, the gold frame and the lit card fade out */

@@ -1,0 +1,441 @@
+{
+ "_comment": "12-07 package_ui_shots steps (house-rules D9). Click points measured on the packaged v14 bar at each size. The buy step's expect fails the run when a BUY pill sits under the scroll cue (landscape) or a panel leaves the viewport. Menu walk (12-07): menu -> INFO (rules), PAYTABLE, SETTINGS, each with an in-view expectation. 12-29 (v27): the buy sign stands beside the board (portrait: over the button row) and the portrait menu button left of WIN; buy window also checked at 1024x576, 844x390, 667x375 (self-check 12-27 [193]).",
+ "1000x452": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.113,
+    0.573
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const vis=(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight});const m=[...document.querySelectorAll('.hm-buy')].find(vis);if(!m)return {ok:false,why:'no buy window'};const mr=m.getBoundingClientRect();const cue=m.querySelector('.more.show .cue');const limit=cue?cue.getBoundingClientRect().top:mr.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.go')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=mr.left>=-1&&mr.top>=-1&&mr.right<=innerWidth+1&&mr.bottom<=innerHeight+1;return {ok:pills.length>0&&pills.every(y=>y<=limit+1)&&inView,limit:Math.round(limit),pills,inView,box:[mr.left,mr.top,mr.width,mr.height].map(Math.round)}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const b=[...document.querySelectorAll('.hm-buy .go')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(b){b.click();return true}return false})()",
+   "wait": 300
+  },
+  {
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.548,
+    0.925
+   ],
+   "wait": 1500,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.727,
+    0.912
+   ],
+   "wait": 1500,
+   "name": "auto"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.917
+   ],
+   "wait": 1500,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.235,
+    0.524
+   ],
+   "wait": 1800,
+   "name": "rules",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-rules')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.917
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.235,
+    0.589
+   ],
+   "wait": 1800,
+   "name": "paytable",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-paytable')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.234,
+    0.917
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.235,
+    0.653
+   ],
+   "wait": 1500,
+   "name": "settings",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.ui-popup-standard-content-wrap')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ],
+ "1440x900": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.105,
+    0.531
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const vis=(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight});const m=[...document.querySelectorAll('.hm-buy')].find(vis);if(!m)return {ok:false,why:'no buy window'};const mr=m.getBoundingClientRect();const cue=m.querySelector('.more.show .cue');const limit=cue?cue.getBoundingClientRect().top:mr.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.go')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=mr.left>=-1&&mr.top>=-1&&mr.right<=innerWidth+1&&mr.bottom<=innerHeight+1;return {ok:pills.length>0&&pills.every(y=>y<=limit+1)&&inView,limit:Math.round(limit),pills,inView,box:[mr.left,mr.top,mr.width,mr.height].map(Math.round)}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const b=[...document.querySelectorAll('.hm-buy .go')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(b){b.click();return true}return false})()",
+   "wait": 300
+  },
+  {
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.566,
+    0.924
+   ],
+   "wait": 1500,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.785,
+    0.924
+   ],
+   "wait": 1500,
+   "name": "auto"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.166,
+    0.924
+   ],
+   "wait": 1500,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.168,
+    0.569
+   ],
+   "wait": 1800,
+   "name": "rules",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-rules')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.166,
+    0.924
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.168,
+    0.629
+   ],
+   "wait": 1800,
+   "name": "paytable",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-paytable')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.166,
+    0.924
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.168,
+    0.687
+   ],
+   "wait": 1500,
+   "name": "settings",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.ui-popup-standard-content-wrap')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ],
+ "390x844": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.853,
+    0.733
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.hm-buy')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "eval": "(()=>{const b=[...document.querySelectorAll('.hm-buy .go')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(b){b.click();return true}return false})()",
+   "wait": 300
+  },
+  {
+   "wait": 1500,
+   "name": "confirm"
+  },
+  {
+   "key": "Escape",
+   "wait": 1000
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.744,
+    0.972
+   ],
+   "wait": 1500,
+   "name": "betmenu",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.bet-panel')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.193,
+    0.902
+   ],
+   "wait": 1500,
+   "name": "auto"
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.193,
+    0.836
+   ],
+   "wait": 1500,
+   "name": "menu"
+  },
+  {
+   "click": [
+    0.205,
+    0.572
+   ],
+   "wait": 1800,
+   "name": "rules",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-rules')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.193,
+    0.836
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.205,
+    0.62
+   ],
+   "wait": 1800,
+   "name": "paytable",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.wp-paytable')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  },
+  {
+   "click": [
+    0.193,
+    0.836
+   ],
+   "wait": 1500
+  },
+  {
+   "click": [
+    0.205,
+    0.668
+   ],
+   "wait": 1500,
+   "name": "settings",
+   "eval": "(()=>{const m=[...document.querySelectorAll('.ui-popup-standard-content-wrap')].find((e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight}));if(!m)return {ok:false,why:'not open'};const r=m.getBoundingClientRect();const inView=r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;return {ok:inView,box:[r.left,r.top,r.width,r.height].map(Math.round),scroll:m.scrollHeight,client:m.clientHeight}})()",
+   "expect": true
+  },
+  {
+   "key": "Escape",
+   "wait": 1200
+  }
+ ],
+ "1024x576": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.105,
+    0.543
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const vis=(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight});const m=[...document.querySelectorAll('.hm-buy')].find(vis);if(!m)return {ok:false,why:'no buy window'};const mr=m.getBoundingClientRect();const cue=m.querySelector('.more.show .cue');const limit=cue?cue.getBoundingClientRect().top:mr.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.go')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=mr.left>=-1&&mr.top>=-1&&mr.right<=innerWidth+1&&mr.bottom<=innerHeight+1;return {ok:pills.length>0&&pills.every(y=>y<=limit+1)&&inView,limit:Math.round(limit),pills,inView,box:[mr.left,mr.top,mr.width,mr.height].map(Math.round)}})()",
+   "expect": true
+  }
+ ],
+ "844x390": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.111,
+    0.57
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const vis=(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight});const m=[...document.querySelectorAll('.hm-buy')].find(vis);if(!m)return {ok:false,why:'no buy window'};const mr=m.getBoundingClientRect();const cue=m.querySelector('.more.show .cue');const limit=cue?cue.getBoundingClientRect().top:mr.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.go')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=mr.left>=-1&&mr.top>=-1&&mr.right<=innerWidth+1&&mr.bottom<=innerHeight+1;return {ok:pills.length>0&&pills.every(y=>y<=limit+1)&&inView,limit:Math.round(limit),pills,inView,box:[mr.left,mr.top,mr.width,mr.height].map(Math.round)}})()",
+   "expect": true
+  }
+ ],
+ "667x375": [
+  {
+   "click": [
+    0.5,
+    0.5
+   ],
+   "wait": 4500,
+   "name": "base"
+  },
+  {
+   "click": [
+    0.105,
+    0.543
+   ],
+   "wait": 1800,
+   "name": "buy",
+   "eval": "(()=>{const vis=(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight});const m=[...document.querySelectorAll('.hm-buy')].find(vis);if(!m)return {ok:false,why:'no buy window'};const mr=m.getBoundingClientRect();const cue=m.querySelector('.more.show .cue');const limit=cue?cue.getBoundingClientRect().top:mr.top+m.clientTop+m.clientHeight;const pills=[...m.querySelectorAll('.go')].map(b=>Math.round(b.getBoundingClientRect().bottom));const inView=mr.left>=-1&&mr.top>=-1&&mr.right<=innerWidth+1&&mr.bottom<=innerHeight+1;return {ok:pills.length>0&&pills.every(y=>y<=limit+1)&&inView,limit:Math.round(limit),pills,inView,box:[mr.left,mr.top,mr.width,mr.height].map(Math.round)}})()",
+   "expect": true
+  }
+ ]
+}

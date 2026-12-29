@@ -1,3 +1,4 @@
+import { SPINE_MOVES } from './castSet';
 import { EventTimeline } from '../vendor/spine-core-4.3.13/index.js';
 import { loadCast, type CastLoaded, type CastWho } from './castRig43';
 
@@ -85,4 +86,17 @@ export const inheritedAlpha = (parent: { alpha: number; parent: unknown } | null
 	let alpha = 1;
 	for (let node = parent; node; node = node.parent as { alpha: number; parent: unknown } | null) alpha *= node.alpha;
 	return alpha;
+};
+
+/**
+ * 12-26 (castSet.ts): how far a card figure `height` tall (crown to soles) reaches to the left of its feet in the big reaction, in the
+ * card's units. The Spine driver swings his cap wider than the v25 clip did, so the card stands him far enough from the screen's edge.
+ * 0 for a figure that still plays the v25 clip.
+ */
+export const cardReach = (who: CastWho, height: number) => {
+	const loaded = cardCastNow(who);
+	const clip = SPINE_MOVES.big.low ?? SPINE_MOVES.big.high;
+	const pack = loaded?.spine ? loaded.rig.castPack : null;
+	const reach = pack?.clips?.[clip];
+	return reach && pack?.restTop ? (reach.toward / pack.restTop) * height : 0;
 };
