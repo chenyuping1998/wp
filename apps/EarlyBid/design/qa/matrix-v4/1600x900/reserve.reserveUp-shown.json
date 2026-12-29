@@ -1,0 +1,481 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 10,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 2,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 23,
+   "at": "swanCall"
+  },
+  {
+   "kind": "sold",
+   "amount": 230,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 230,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 230,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 250,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 260,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 270,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 280,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 290,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 2,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 26,
+   "at": "swanCall"
+  },
+  {
+   "kind": "sold",
+   "amount": 1560,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 1790,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 1790,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 2,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 22,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1830,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1850,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 1320,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 3110,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 3110,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 2,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 22,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 3150,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 3210,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 3270,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 3310,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 4400,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 7510,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 4400,
+   "at": "setWin"
+  },
+  {
+   "kind": "win",
+   "amount": 7510,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 3,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 34,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "lines",
+   "amount": 50,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 7560,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 7590,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 2720,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 10230,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 2720,
+   "at": "setWin"
+  },
+  {
+   "kind": "win",
+   "amount": 10230,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 10230,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 10240,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 3,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 33,
+   "at": "swanCall"
+  },
+  {
+   "kind": "sold",
+   "amount": 330,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 10560,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 10560,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 10560,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 3,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 34,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "lines",
+   "amount": 80,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 10640,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 10700,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 44,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "sold",
+   "amount": 6160,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 16720,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 6160,
+   "at": "setWin"
+  },
+  {
+   "kind": "win",
+   "amount": 16720,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "outro",
+   "amount": 16720,
+   "at": "freeSpinEnd"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "settle during idle@0.87"
+ ]
+}

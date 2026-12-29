@@ -1,0 +1,6 @@
+noticed  a PADDLE does not turn WILD: 400 problem(s), first: base.paddleNoWin: after 1 paddleRaise the table is [[["H4","L3","L3","L2"],["L1","L1","P","H1"],["L4","L1","H3","H4"],["H2","H5","S","L4"],["L1","L4","H5","L3"]],[0,5,0,0
+noticed  the push drops the wrong row: 400 problem(s), first: base.win: after 3 rowPush the table is [[["L4","H3","L4","L1"],["L4","L2","L2","L1"],["L3","L1","L2","L1"],["L2","H3","L3","L4"],["L4","H5","H5","L3"]],[0,0,0,0,0]], the 
+noticed  a sale closes its two seats on the reveal: 288 problem(s), first: base.fgB: after 4 reveal the table is [[["H1","H4","H1","H2"],["H5","H2","H4","H4"],["H3","H5","H3","H3"],["H5","H5","H5","H5"],["H3","H2","H2","H4"]],[0,0,0,0,0]], the b
+noticed  the swan is forgotten: 201 problem(s), first: base.digit4: after 24 swanCall the table is [[["L4","H2","H2","H2"],["L1","L3","H5","L1"],["H4","H4","H3","L1"],["H5","H2","H2","W"],["L3","L2","H4","H4"]],[0,1,1,1,0]], 
+noticed  index used as a position (the Tan Lines bug): 400 problem(s), first: base.digit1: resumed at 0, bidRead 5 shows undefined, the book pays 40
+noticed  a handler that indexes by bookEvent.index

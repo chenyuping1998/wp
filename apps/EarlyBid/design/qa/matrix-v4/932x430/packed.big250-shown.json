@@ -1,0 +1,74 @@
+{
+ "shown": [
+  {
+   "kind": "multiplier",
+   "amount": 2,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 23,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 234,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "lines",
+   "amount": 70,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 70,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 110,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 25740,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 25740,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 25740,
+   "at": "setWin"
+  },
+  {
+   "kind": "win",
+   "amount": 25740,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": null
+}

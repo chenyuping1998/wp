@@ -1,0 +1,19 @@
+{
+ "_comment": "Sold to the Swan plan for play_matrix.mjs (packaging.md 7c). Books by scenario name from the playtest stub (dist/earlybid-playtest, math-sdk/games/early_bid/design/build_stub.py). step 17 = every 60 fps frame of game time, step 33 = 30 fps.",
+ "sizes": ["1440x900", "390x844"],
+ "scenes": [
+  {"name": "idle", "idle": 10000, "every": 2500, "sizes": ["1440x900"]},
+  {"name": "idle_motion", "press": "none", "film": {"clock": "slow", "secs": 6, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "dead", "book": "cat:dead", "film": {"clock": "slow", "secs": 5, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "small", "book": "cat:win", "film": {"clock": "slow", "secs": 9, "step": 33}, "sizes": ["1440x900", "390x844"]},
+  {"name": "paddles", "book": "cat:digit2", "film": {"clock": "slow", "secs": 18, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "paddles_portrait", "book": "cat:digit2", "film": {"clock": "slow", "secs": 18, "step": 33}, "sizes": ["390x844"]},
+  {"name": "void", "book": "cat:voidGap", "film": {"clock": "slow", "secs": 14, "step": 33}, "sizes": ["1440x900"]},
+  {"name": "swan_wakes", "book": "cat:swanWakesTriple", "film": {"clock": "slow", "secs": 18, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "swan_sleeps", "book": "cat:swanAsleep", "film": {"clock": "slow", "secs": 10, "step": 33}, "sizes": ["1440x900"]},
+  {"name": "row_push", "book": "cat:longPush", "film": {"clock": "slow", "secs": 22, "step": 17}, "sizes": ["1440x900"]},
+  {"name": "fg_reserve", "book": "cat:fgA", "film": {"clock": "real", "secs": 150, "gap": 110}, "sizes": ["1440x900"]},
+  {"name": "fg_sale", "mode": "GLOVE", "book": "cat:glove20", "film": {"clock": "real", "secs": 150, "gap": 110}, "sizes": ["1440x900"]},
+  {"name": "win", "book": "winlevel:each", "minLevel": 2, "film": {"clock": "real", "secs": 90, "gap": 110}, "sizes": ["1440x900"]}
+ ]
+}

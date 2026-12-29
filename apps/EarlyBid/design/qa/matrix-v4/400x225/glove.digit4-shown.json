@@ -1,0 +1,156 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "saleStart"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 17,
+   "at": "saleStart"
+  },
+  {
+   "kind": "lines",
+   "amount": 160,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 160,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 240,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 300,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 18,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 19,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1932,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 100,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 40,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 40,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 500,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 320,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 820,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 1584240,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 1584240,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 1584240,
+   "at": "setWin"
+  },
+  {
+   "kind": "win",
+   "amount": 1584240,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "outro",
+   "amount": 1584240,
+   "at": "freeSpinEnd"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "settle during idle@0.87"
+ ]
+}

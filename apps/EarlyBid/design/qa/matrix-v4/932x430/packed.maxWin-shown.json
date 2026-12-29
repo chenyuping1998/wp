@@ -1,0 +1,159 @@
+{
+ "shown": [
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 60,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 60,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 60,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 200,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 440,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 640,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 420,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1060,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1113,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 60,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 60,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1180,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 2113,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1210,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1240,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1270,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1280,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 2500000,
+   "at": "wincap"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": null
+}

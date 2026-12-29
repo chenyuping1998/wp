@@ -1,0 +1,33 @@
+{
+ "shown": [
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 10,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "win",
+   "amount": 10,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "ready during idle@4.05",
+  "settle during ready@0.62",
+  "paddle during ready_up@0.12",
+  "settle during idle@0.07",
+  "winSmall during idle@0.16",
+  "gaze during idle@0.91",
+  "dud during gaze@1.10",
+  "settle during gaze_dud@1.05"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "shown": [
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 30,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "ready during idle@3.98",
+  "settle during ready@0.64",
+  "paddle during ready_up@0.12",
+  "settle during idle@0.84",
+  "winSmall during idle@0.92",
+  "settle during idle@1.12"
+ ]
+}

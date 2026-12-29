@@ -1,0 +1,20 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "ready during idle@4.10",
+  "settle during ready@0.61",
+  "paddle during ready_up@0.13",
+  "settle during idle@0.09",
+  "settle during idle@0.09"
+ ]
+}

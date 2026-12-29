@@ -1,0 +1,116 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "saleStart"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 17,
+   "at": "saleStart"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 27,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 37,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 3722,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 80,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 80,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 200,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 360,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 560,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 4722,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "lines",
+   "amount": 460,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 1020,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "sold",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 2500000,
+   "at": "wincap"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "outro",
+   "amount": 2500000,
+   "at": "freeSpinEnd"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "settle during idle@0.87"
+ ]
+}

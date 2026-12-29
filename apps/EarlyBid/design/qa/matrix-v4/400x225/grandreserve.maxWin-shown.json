@@ -1,0 +1,146 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 30,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 80,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 110,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 140,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 250,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "lines",
+   "amount": 130,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 380,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 10,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 450,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 470,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 5,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 57,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 573,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 5734,
+   "at": "swanCall"
+  },
+  {
+   "kind": "sold",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "bidRead"
+  },
+  {
+   "kind": "banner",
+   "amount": 2500000,
+   "at": "wincap"
+  },
+  {
+   "kind": "win",
+   "amount": 2500000,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "outro",
+   "amount": 2500000,
+   "at": "freeSpinEnd"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "settle during idle@0.87"
+ ]
+}

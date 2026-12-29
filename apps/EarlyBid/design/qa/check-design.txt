@@ -1,0 +1,23 @@
+
+> early-bid@0.0.0 check:design /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid
+> node design/check_undefined_refs.mjs && node design/check_layer_order.mjs && node design/check_replay_order.mjs && node design/check_show_timing.mjs && node design/check_assets_exist.mjs && node design/check_sprite_keys.mjs && node design/check_social_words.mjs && node design/check_symbol_motion.mjs && node design/check_reel_motion.mjs && node design/check_anticipation.mjs && node design/check_symbol_idle.mjs && node design/check_idle_breathe.mjs && node design/check_sounds.mjs && node design/check_reel_stop_sound.mjs && /Applications/anaconda3/envs/math-sdk/bin/python design/slots/build_slots.py check && python3 design/build_game_cast.py --check
+
+OK: no undefined template references
+PASS  53 components: nothing that mounts late sits over a layer written after it
+OK: 113 real books, cut at all 4079 places: 150458 tables and 5734 multiplied wins are those of the straight round
+OK: 11 suspense beats keep 0.6x or more in both turbo tiers; no beat's length depends on a digit or on the swan's answer
+OK: all 262 asset references resolve (1 registry files + literal paths in src/)
+OK: every static sprite key resolves (246 registry entries)
+OK: no restricted words in social-facing copy
+  -- [inherited] win: H5, P have no counterpart in TanLines (renamed symbol) — NOT compared, check by hand
+  -- [inherited] land: H5, P have no counterpart in TanLines (renamed symbol) — NOT compared, check by hand
+OK: 12 win motions (closest 1.10/0.9), 12 land motions (closest 0.94/0.9)
+OK: reel blur is frame-rate independent; strip replacement is stable; stop sharpens before landing
+OK: anticipation escalates (tier, reel, beam)
+check_symbol_idle OK — 12 symbols, each its own idle act
+OK: idle breath 0.9% over 2600ms, 20 cells all out of phase
+OK: 99 sounds are the delivered ones
+OK: 99 sounds, all there, all played (2 spare); loops run between their points; nothing is heard before it is seen
+OK: every reel stop is heard, 60 ms apart at least
+check: 258 slots, 258 delivered, 0 still placeholder
+OK: cast rigs in the game: auctioneer, swan

@@ -1,0 +1,1 @@
+[{"i":0,"type":"reveal","phase":"enter","t":5557},{"i":0,"type":"reveal","phase":"exit","t":8417,"ms":2860},{"i":1,"type":"setTotalWin","phase":"enter","t":8417},{"i":1,"type":"setTotalWin","phase":"exit","t":8418,"ms":1},{"i":2,"type":"finalWin","phase":"enter","t":8418},{"i":2,"type":"finalWin","phase":"exit","t":8418,"ms":1}]

@@ -1,0 +1,9 @@
+  base        books=100000 lut=100000 payout mismatches=0      RTP=0.9602 max=25,000x  ok
+  glove       books=100000 lut=100000 payout mismatches=0      RTP=0.9606 max=25,000x  ok
+  grandglove  books= 50000 lut= 50000 payout mismatches=0      RTP=0.9608 max=25,000x  ok
+  grandreserve books=100000 lut=100000 payout mismatches=0      RTP=0.9607 max=25,000x  ok
+  packed      books=100000 lut=100000 payout mismatches=0      RTP=0.9604 max=25,000x  ok
+  reserve     books=100000 lut=100000 payout mismatches=0      RTP=0.9605 max=25,000x  ok
+  warm        books=100000 lut=100000 payout mismatches=0      RTP=0.9603 max=25,000x  ok
+  RTP spread across modes: 0.0006 (limit 0.005)
+OK: math bundle is internally consistent

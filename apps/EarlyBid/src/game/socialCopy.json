@@ -1,0 +1,9 @@
+[
+	["\\bevery paid spin\\b", "every spin outside free spins"],
+	["\\bare paid as they are\\b", "are awarded as they are"],
+	["\\bpaid ", ""],
+	["\\bpaylines\\b", "playlines"],
+	["\\bpayline\\b", "playline"],
+	["\\bpays\\b", "counts"],
+	["\\bpay\\b", "win"]
+]

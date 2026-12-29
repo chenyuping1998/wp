@@ -1,0 +1,59 @@
+{
+ "phone": {
+  "key": {
+   "pkg": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f",
+   "stub": "acc6be8f69c93ecf7a074e3aebc152aa9e93167ee8b3c44fa2658073871bdfb4",
+   "args": [
+    "--intro-click"
+   ],
+   "tool": "8e9199dc7e70ea08e69e44da27a0a01a3483c567768881ea85e0f8a98170620d"
+  },
+  "code": 3,
+  "at": "12-28 18:35",
+  "result_sha": "a4ea55f5106a1ce94cffb5e3cb1f35a06270e379f21b6ac1f40044ec20278fc3"
+ },
+ "bar": {
+  "key": {
+   "pkg": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f",
+   "stub": "acc6be8f69c93ecf7a074e3aebc152aa9e93167ee8b3c44fa2658073871bdfb4",
+   "args": [],
+   "tool": "62c12abf22a95a863e983257a58c0ae7d5b721c3e4df48d6b5d4f068e5b02214"
+  },
+  "code": 0,
+  "at": "12-28 18:35",
+  "result_sha": "ff3483dddef9d39d9efcc3bb2e010631466affea476117035a02cbba2f067d4e"
+ },
+ "ui": {
+  "key": {
+   "pkg": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f",
+   "stub": "acc6be8f69c93ecf7a074e3aebc152aa9e93167ee8b3c44fa2658073871bdfb4",
+   "steps": "26b96c8887ef9ff5e7649a2712a78d8199976c97fc64b17d2b47e3ba45e8ede7",
+   "tool": "283ff556373016d1d3650b5744eddae9d7347cfbce5df416109538677c86d52d"
+  },
+  "code": 0,
+  "at": "12-28 18:38",
+  "result_sha": "4cd4288575cc277ee0b27ec1551d625cf16d6c4630704f9dbd0f27c6c9011b14"
+ },
+ "motion": {
+  "key": {
+   "pkg": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f",
+   "stub": "acc6be8f69c93ecf7a074e3aebc152aa9e93167ee8b3c44fa2658073871bdfb4",
+   "boxes": "1b1a7b6dbc8c68a5981917329d7f9f1c10c331507580861523616ea5b1745be5",
+   "tool": "2a9aa31d414908aed2a371edfacedf89df65b7f6ec19c1c6065710a83cbfa7da"
+  },
+  "code": 0,
+  "at": "12-28 18:39",
+  "result_sha": "110c103e269f28fe13a4329d95045af05f89963c1ca4fd458f41160c23cbe7d2"
+ },
+ "feedback": {
+  "key": {
+   "pkg": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f",
+   "stub": "acc6be8f69c93ecf7a074e3aebc152aa9e93167ee8b3c44fa2658073871bdfb4",
+   "args": [],
+   "tool": "471b7266f7f9a52e315fe44b86153f8cb20a5e85a25d80675ef8939486f3b57f"
+  },
+  "code": 0,
+  "at": "12-28 18:36",
+  "result_sha": "8a2fa526c4571f60a1aeefd11e2fdd95a54deb8098e8c8f58e0704a7b3c0b3c8"
+ }
+}

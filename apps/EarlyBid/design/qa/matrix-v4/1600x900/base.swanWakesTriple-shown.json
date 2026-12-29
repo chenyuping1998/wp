@@ -1,0 +1,61 @@
+{
+ "shown": [
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 20,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 11,
+   "at": "swanCall"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 112,
+   "at": "swanCall"
+  },
+  {
+   "kind": "sold",
+   "amount": 2240,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 2240,
+   "at": "bidRead"
+  },
+  {
+   "kind": "win",
+   "amount": 2240,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "ready during idle@3.80",
+  "settle during ready@1.59",
+  "paddle during ready_up@0.12",
+  "paddle during idle@0.07",
+  "settle during idle@0.11",
+  "winSmall during idle@0.19",
+  "gaze during idle@0.91",
+  "winSmall during gaze@1.10",
+  "gavel(0.48) during idle@1.61",
+  "struck during gavel_slam@0.50",
+  "settle during idle@0.82"
+ ]
+}

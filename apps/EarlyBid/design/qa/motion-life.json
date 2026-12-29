@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-28 18:39:35",
+ "size": "1440x900",
+ "cast": {
+  "jumps": 0,
+  "gap_ms": 0,
+  "at_ms": [],
+  "moving_frames": 286,
+  "longest_still_ms": 0
+ },
+ "background": {
+  "free": 28.3,
+  "moving_2s": 39.4
+ },
+ "limits": {
+  "jump_fail": 4,
+  "jump_warn": 2,
+  "gap_fail": 60,
+  "bg_fail": 13,
+  "bg_warn": 20
+ },
+ "frontend_tree_sha256": "3e1f04beea3d4c3cc624b83ddf6ba92be6c620057430dd2bd8c48aa4dca5329f"
+}

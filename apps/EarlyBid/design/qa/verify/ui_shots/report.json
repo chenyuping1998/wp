@@ -1,0 +1,208 @@
+{
+ "served": "/games/studio/game-slug/1/",
+ "missing": [],
+ "errors": [],
+ "failed": [],
+ "shots": [
+  "1000x452_intro.png",
+  "1000x452_base.png",
+  "1000x452_buy.png",
+  "1000x452_buy_scrolled.png",
+  "1000x452_confirm_click.png",
+  "1000x452_confirm.png",
+  "1000x452_rules.png",
+  "1000x452_rules_end.png",
+  "1000x452_paytable.png",
+  "1000x452_settings.png",
+  "1000x452_autoplay.png",
+  "1000x452_betmenu.png",
+  "1440x900_intro.png",
+  "1440x900_base.png",
+  "1440x900_buy.png",
+  "1440x900_buy_scrolled.png",
+  "1440x900_confirm_click.png",
+  "1440x900_confirm.png",
+  "1440x900_rules.png",
+  "1440x900_rules_end.png",
+  "1440x900_paytable.png",
+  "1440x900_settings.png",
+  "1440x900_autoplay.png",
+  "1440x900_betmenu.png",
+  "390x844_intro.png",
+  "390x844_base.png",
+  "390x844_buy.png",
+  "390x844_buy_scrolled.png",
+  "390x844_confirm_click.png",
+  "390x844_confirm.png",
+  "390x844_rules.png",
+  "390x844_rules_end.png",
+  "390x844_paytable.png",
+  "390x844_settings.png",
+  "390x844_autoplay.png",
+  "390x844_betmenu.png"
+ ],
+ "measures": [
+  {
+   "size": "1000x452",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "res": [
+     {
+      "bottom": 322,
+      "limit": 427,
+      "scroll": true
+     },
+     {
+      "bottom": 322,
+      "limit": 427,
+      "scroll": true
+     },
+     {
+      "bottom": 322,
+      "limit": 427,
+      "scroll": true
+     },
+     {
+      "bottom": 322,
+      "limit": 427,
+      "scroll": true
+     }
+    ]
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "buy_scrolled",
+   "value": [
+    "swan-buy svelte-1snsw0 520/402"
+   ]
+  },
+  {
+   "size": "1000x452",
+   "name": "confirm_click",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "confirm",
+   "value": {
+    "ok": true,
+    "opacity": 1,
+    "bottom": 319
+   }
+  },
+  {
+   "size": "1000x452",
+   "name": "rules_end",
+   "value": [
+    "wp-rules swan-book-scroll svelte-cd4ptc 3324/308"
+   ]
+  },
+  {
+   "size": "1440x900",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "res": [
+     {
+      "bottom": 579,
+      "limit": 900,
+      "scroll": false
+     },
+     {
+      "bottom": 579,
+      "limit": 900,
+      "scroll": false
+     },
+     {
+      "bottom": 579,
+      "limit": 900,
+      "scroll": false
+     },
+     {
+      "bottom": 579,
+      "limit": 900,
+      "scroll": false
+     }
+    ]
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "buy_scrolled",
+   "value": []
+  },
+  {
+   "size": "1440x900",
+   "name": "confirm_click",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "confirm",
+   "value": {
+    "ok": true,
+    "opacity": 1,
+    "bottom": 543
+   }
+  },
+  {
+   "size": "1440x900",
+   "name": "rules_end",
+   "value": [
+    "wp-rules swan-book-scroll svelte-cd4ptc 3324/624"
+   ]
+  },
+  {
+   "size": "390x844",
+   "name": "buy",
+   "value": {
+    "ok": true,
+    "top": 17,
+    "bottom": 827,
+    "first": 343
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "buy_scrolled",
+   "value": [
+    "swan-buy svelte-1snsw0 1339/786"
+   ]
+  },
+  {
+   "size": "390x844",
+   "name": "confirm_click",
+   "value": {
+    "ok": true
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "confirm",
+   "value": {
+    "ok": true,
+    "opacity": 1,
+    "bottom": 494
+   }
+  },
+  {
+   "size": "390x844",
+   "name": "rules_end",
+   "value": [
+    "wp-rules swan-book-scroll svelte-cd4ptc 4385/593"
+   ]
+  }
+ ],
+ "load_ms": {
+  "1000x452": 5550,
+  "1440x900": 5266,
+  "390x844": 5277
+ },
+ "fixed_wait": false
+}

@@ -1,0 +1,279 @@
+== 1600x900 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.3s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.7s 7 texts of the book read on screen, table matches
+done base.big250 14.3s 10 texts of the book read on screen, table matches
+done base.maxWin 42.4s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1600x900 ['base.dead', 'base.digit1x1', 'base.voidGap', 'base.fgARetrigger'] exit 0
+done base.dead 1.9s 1 texts of the book read on screen, table matches
+done base.digit1x1 4.7s 4 texts of the book read on screen, table matches
+done base.voidGap 6.6s 7 texts of the book read on screen, table matches
+done base.fgARetrigger 32.6s 28 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1600x900 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 87.3s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.0s 26 texts of the book read on screen, table matches
+done glove.glove20 36.7s 29 texts of the book read on screen, table matches
+done base.fgA 45.4s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1600x900 ['warm.win', 'warm.digit4', 'warm.scatterTease', 'warm.fgAAfterWin'] exit 0
+done warm.win 3.5s 3 texts of the book read on screen, table matches
+done warm.digit4 16.4s 10 texts of the book read on screen, table matches
+done warm.scatterTease 4.5s 1 texts of the book read on screen, table matches
+done warm.fgAAfterWin 31.0s 28 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1600x900 ['packed.twoPaddlesNoWin', 'packed.digit4', 'packed.scatterTease', 'packed.fgAAfterWin'] exit 0
+done packed.twoPaddlesNoWin 4.8s 2 texts of the book read on screen, table matches
+done packed.digit4 21.2s 15 texts of the book read on screen, table matches
+done packed.scatterTease 3.3s 1 texts of the book read on screen, table matches
+done packed.fgAAfterWin 28.6s 27 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1280x800 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.1s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.6s 7 texts of the book read on screen, table matches
+done base.big250 14.5s 10 texts of the book read on screen, table matches
+done base.maxWin 42.7s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1280x800 ['base.paddleNoWin', 'base.digit2', 'base.scatterTease', 'base.reserveUp'] exit 0
+done base.paddleNoWin 2.3s 1 texts of the book read on screen, table matches
+done base.digit2 7.5s 7 texts of the book read on screen, table matches
+done base.scatterTease 2.7s 1 texts of the book read on screen, table matches
+done base.reserveUp 78.3s 94 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1280x800 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 88.0s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.2s 26 texts of the book read on screen, table matches
+done glove.glove20 34.3s 29 texts of the book read on screen, table matches
+done base.fgA 44.9s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1280x800 ['warm.longPush', 'warm.swanAsleep', 'warm.big20', 'warm.fgARetrigger'] exit 0
+done warm.longPush 10.5s 21 texts of the book read on screen, table matches
+done warm.swanAsleep 5.2s 3 texts of the book read on screen, table matches
+done warm.big20 8.5s 8 texts of the book read on screen, table matches
+done warm.fgARetrigger 29.6s 30 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1280x800 ['packed.longPush', 'packed.swanAsleep', 'packed.big20', 'packed.fgARetrigger'] exit 0
+done packed.longPush 12.0s 14 texts of the book read on screen, table matches
+done packed.swanAsleep 5.4s 3 texts of the book read on screen, table matches
+done packed.big20 10.7s 8 texts of the book read on screen, table matches
+done packed.fgARetrigger 28.9s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1280x800 ['grandglove.gloveOver20', 'grandglove.stepCap'] exit 0
+done grandglove.gloveOver20 32.6s 14 texts of the book read on screen, table matches
+done grandglove.stepCap 63.7s 54 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1024x768 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.2s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.9s 7 texts of the book read on screen, table matches
+done base.big250 14.3s 10 texts of the book read on screen, table matches
+done base.maxWin 42.6s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1280x800 ['reserve.fgARetrigger', 'glove.gloveOver20', 'glove.maxWin', 'grandreserve.reserveTop'] exit 0
+done reserve.fgARetrigger 61.0s 62 texts of the book read on screen, table matches
+done glove.gloveOver20 28.4s 14 texts of the book read on screen, table matches
+done glove.maxWin 41.0s 24 texts of the book read on screen, table matches
+done grandreserve.reserveTop 70.2s 64 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1280x800
+
+== 1024x768 ['base.twoPaddlesNoWin', 'base.digit4', 'base.big20', 'base.fgB'] exit 0
+done base.twoPaddlesNoWin 5.1s 2 texts of the book read on screen, table matches
+done base.digit4 23.6s 28 texts of the book read on screen, table matches
+done base.big20 9.7s 9 texts of the book read on screen, table matches
+done base.fgB 39.8s 37 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1024x768 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 87.3s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.1s 26 texts of the book read on screen, table matches
+done glove.glove20 34.2s 29 texts of the book read on screen, table matches
+done base.fgA 44.5s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1024x768 ['warm.digit1', 'warm.swanWakes', 'warm.big50', 'warm.reserveUp'] exit 0
+done warm.digit1 5.8s 8 texts of the book read on screen, table matches
+done warm.swanWakes 7.7s 7 texts of the book read on screen, table matches
+done warm.big50 14.2s 9 texts of the book read on screen, table matches
+done warm.reserveUp 90.8s 112 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1024x768 ['packed.digit1', 'packed.swanWakes', 'packed.big50', 'packed.reserveUp'] exit 0
+done packed.digit1 5.7s 7 texts of the book read on screen, table matches
+done packed.swanWakes 7.6s 7 texts of the book read on screen, table matches
+done packed.big50 15.0s 10 texts of the book read on screen, table matches
+done packed.reserveUp 76.6s 81 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1024x768 ['grandglove.gloveGoing', 'grandglove.maxWin'] exit 0
+done grandglove.gloveGoing 39.6s 32 texts of the book read on screen, table matches
+done grandglove.maxWin 39.8s 25 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 1024x768 ['reserve.fgARetriggerTwice', 'glove.gloveLateBid', 'grandreserve.fgA', 'grandreserve.swanWakes'] exit 0
+done reserve.fgARetriggerTwice 31.8s 37 texts of the book read on screen, table matches
+done glove.gloveLateBid 36.0s 30 texts of the book read on screen, table matches
+done grandreserve.fgA 83.0s 94 texts of the book read on screen, table matches
+done grandreserve.swanWakes 96.3s 113 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1024x768
+
+== 430x932 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.1s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.5s 7 texts of the book read on screen, table matches
+done base.big250 14.4s 10 texts of the book read on screen, table matches
+done base.maxWin 42.4s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 430x932 ['base.win', 'base.swanAsleep', 'base.big50', 'warm.dead'] exit 0
+done base.win 3.5s 3 texts of the book read on screen, table matches
+done base.swanAsleep 5.1s 3 texts of the book read on screen, table matches
+done base.big50 14.1s 10 texts of the book read on screen, table matches
+done warm.dead 1.9s 1 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 430x932 ['warm.digit1x1', 'warm.swanWakesTriple', 'warm.big100', 'warm.fgB'] exit 0
+done warm.digit1x1 5.1s 6 texts of the book read on screen, table matches
+done warm.swanWakesTriple 16.2s 11 texts of the book read on screen, table matches
+done warm.big100 15.9s 10 texts of the book read on screen, table matches
+done warm.fgB 35.4s 25 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 430x932 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 87.5s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.4s 26 texts of the book read on screen, table matches
+done glove.glove20 34.4s 29 texts of the book read on screen, table matches
+done base.fgA 45.5s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 430x932 ['packed.digit1x1', 'packed.swanWakesTriple', 'packed.big100', 'packed.fgB'] exit 0
+done packed.digit1x1 4.8s 5 texts of the book read on screen, table matches
+done packed.swanWakesTriple 10.8s 7 texts of the book read on screen, table matches
+done packed.big100 15.4s 10 texts of the book read on screen, table matches
+done packed.fgB 40.0s 41 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 430x932 ['grandglove.gloveLateBid'] exit 0
+done grandglove.gloveLateBid 40.3s 41 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 932x430 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.1s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.6s 7 texts of the book read on screen, table matches
+done base.big250 14.5s 10 texts of the book read on screen, table matches
+done base.maxWin 42.5s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 430x932 ['reserve.swanWakes', 'glove.gloveNoBid', 'grandreserve.fgALow', 'grandreserve.digit3'] exit 0
+done reserve.swanWakes 52.1s 69 texts of the book read on screen, table matches
+done glove.gloveNoBid 30.2s 17 texts of the book read on screen, table matches
+done grandreserve.fgALow 41.3s 35 texts of the book read on screen, table matches
+done grandreserve.digit3 91.2s 102 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/430x932
+
+== 932x430 ['base.longPush', 'base.swanWakes', 'base.big100', 'warm.paddleNoWin'] exit 0
+done base.longPush 10.7s 17 texts of the book read on screen, table matches
+done base.swanWakes 7.8s 7 texts of the book read on screen, table matches
+done base.big100 15.3s 11 texts of the book read on screen, table matches
+done warm.paddleNoWin 2.6s 1 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 932x430 ['warm.digit2', 'warm.raisePlus1', 'warm.big250', 'warm.maxWin'] exit 0
+done warm.digit2 7.4s 8 texts of the book read on screen, table matches
+done warm.raisePlus1 6.3s 9 texts of the book read on screen, table matches
+done warm.big250 14.2s 11 texts of the book read on screen, table matches
+done warm.maxWin 45.5s 32 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 932x430 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 87.7s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.0s 26 texts of the book read on screen, table matches
+done glove.glove20 34.3s 29 texts of the book read on screen, table matches
+done base.fgA 44.8s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 932x430 ['packed.digit2', 'packed.raisePlus1', 'packed.big250', 'packed.maxWin'] exit 0
+done packed.digit2 7.9s 9 texts of the book read on screen, table matches
+done packed.raisePlus1 6.3s 9 texts of the book read on screen, table matches
+done packed.big250 17.9s 12 texts of the book read on screen, table matches
+done packed.maxWin 27.0s 32 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 932x430 ['grandglove.gloveNoBid'] exit 0
+done grandglove.gloveNoBid 34.3s 17 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 400x225 ['base.digit3', 'base.swanWakesTriple', 'base.big250', 'base.maxWin'] exit 0
+done base.digit3 14.1s 10 texts of the book read on screen, table matches
+done base.swanWakesTriple 9.6s 7 texts of the book read on screen, table matches
+done base.big250 14.3s 10 texts of the book read on screen, table matches
+done base.maxWin 42.2s 29 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 932x430 ['reserve.digit3', 'glove.digit3', 'grandreserve.fgARetrigger', 'grandreserve.digit4'] exit 0
+done reserve.digit3 59.1s 61 texts of the book read on screen, table matches
+done glove.digit3 49.0s 50 texts of the book read on screen, table matches
+done grandreserve.fgARetrigger 94.9s 114 texts of the book read on screen, table matches
+done grandreserve.digit4 61.1s 52 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/932x430
+
+== 400x225 ['base.digit1', 'base.raisePlus1', 'base.fgAAfterWin', 'warm.twoPaddlesNoWin'] exit 0
+done base.digit1 5.8s 7 texts of the book read on screen, table matches
+done base.raisePlus1 6.5s 9 texts of the book read on screen, table matches
+done base.fgAAfterWin 26.2s 26 texts of the book read on screen, table matches
+done warm.twoPaddlesNoWin 3.5s 2 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 400x225 ['reserve.reserveUp', 'glove.gloveGoing', 'glove.glove20', 'base.fgA'] exit 0
+done reserve.reserveUp 87.8s 104 texts of the book read on screen, table matches
+done glove.gloveGoing 35.7s 26 texts of the book read on screen, table matches
+done glove.glove20 34.4s 29 texts of the book read on screen, table matches
+done base.fgA 45.1s 56 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 400x225 ['warm.digit3', 'warm.voidGap', 'warm.fgA', 'packed.paddleNoWin'] exit 0
+done warm.digit3 14.3s 9 texts of the book read on screen, table matches
+done warm.voidGap 6.2s 5 texts of the book read on screen, table matches
+done warm.fgA 39.3s 40 texts of the book read on screen, table matches
+done packed.paddleNoWin 3.2s 2 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 400x225 ['packed.digit3', 'packed.voidGap', 'packed.fgA', 'reserve.fgA'] exit 0
+done packed.digit3 15.2s 10 texts of the book read on screen, table matches
+done packed.voidGap 8.3s 9 texts of the book read on screen, table matches
+done packed.fgA 38.2s 46 texts of the book read on screen, table matches
+done reserve.fgA 47.5s 58 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 400x225 ['grandglove.digit3'] exit 0
+done grandglove.digit3 46.0s 38 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 400x225 ['reserve.digit4', 'glove.digit4', 'grandreserve.fgARetriggerTwice', 'grandreserve.maxWin'] exit 0
+done reserve.digit4 48.6s 41 texts of the book read on screen, table matches
+done glove.digit4 43.2s 34 texts of the book read on screen, table matches
+done grandreserve.fgARetriggerTwice 67.1s 64 texts of the book read on screen, table matches
+done grandreserve.maxWin 41.3s 27 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/400x225
+
+== 1600x900 ['grandglove.glove20', 'grandglove.digit4'] exit 0
+done grandglove.glove20 35.6s 23 texts of the book read on screen, table matches
+done grandglove.digit4 40.3s 23 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+
+== 1600x900 ['reserve.fgALow', 'reserve.maxWin', 'glove.stepCap', 'grandreserve.reserveUp'] exit 0
+done reserve.fgALow 34.7s 31 texts of the book read on screen, table matches
+done reserve.maxWin 52.6s 35 texts of the book read on screen, table matches
+done glove.stepCap 52.5s 38 texts of the book read on screen, table matches
+done grandreserve.reserveUp 83.5s 94 texts of the book read on screen, table matches
+[qa] output /Users/stone/stake-engine/wp-earlybid/apps/EarlyBid/design/qa/matrix-v4/1600x900
+

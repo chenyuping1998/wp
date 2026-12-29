@@ -1,0 +1,101 @@
+{
+ "shown": [
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "line",
+   "amount": 20,
+   "at": "winInfo"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "updateTumbleWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "win",
+   "amount": 40,
+   "at": "setTotalWin"
+  },
+  {
+   "kind": "outro",
+   "amount": 40,
+   "at": "freeSpinEnd"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "settle during idle@0.87"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "shown": [
+  {
+   "kind": "multiplier",
+   "amount": 1,
+   "at": "paddleRaise"
+  },
+  {
+   "kind": "win",
+   "amount": 0,
+   "at": "setTotalWin"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "now": []
+ },
+ "cast": [
+  "ready during idle@3.78",
+  "settle during ready@0.64",
+  "paddle during ready_up@0.12",
+  "paddle during idle@0.64",
+  "settle during idle@0.22",
+  "settle during idle@0.22"
+ ]
+}
